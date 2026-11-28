@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
+import { derivarVehicleType, serviceTypePersistivel } from './service-type.ts';
 import {
   errorResponse,
   parseJsonBody,
@@ -739,7 +740,11 @@ serve(async (req) => {
           // aqui, então check-driver-alerts sempre lia null/default pra eles.
           const requestMetadata = (body as Record<string, unknown>).metadata as Record<string, unknown> | undefined;
 
-          const { data: insertedOrder } = await supabase.from('lalamove_orders').insert({
+          // C-014: `vehicle_type` é enum de 4 valores; gravar o serviceType cru
+          // (LALAGO, LALAPRO, ...) fazia o Postgres recusar o insert com 22P02 e
+          // o pedido cobrado na Lalamove ficava fora do banco. O serviceType real
+          // vai para `service_type` (text com CHECK) e o enum é derivado.
+          const { data: insertedOrder, error: insertError } = await supabase.from('lalamove_orders').insert({
             lalamove_id: orderData.orderId,
             quotation_id: body.quotationId,
             status: orderData.status, // ASSIGNING_DRIVER
@@ -750,7 +755,8 @@ serve(async (req) => {
             share_link: orderData.shareLink as string || null,
             total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
             distance_meters: distance ? parseInt(distance.value) : null,
-            vehicle_type: body.serviceType || 'MOTORCYCLE',
+            vehicle_type: derivarVehicleType(body.serviceType),
+            service_type: serviceTypePersistivel(body.serviceType),
             metadata: orderData.metadata || {},
             internal_order_id: requestMetadata?.internalOrderId as string ?? null,
             auto_notify_supplier: requestMetadata?.autoNotifySupplier as boolean ?? false,
@@ -769,6 +775,20 @@ serve(async (req) => {
             approach_eta_min: typeof requestMetadata?.approachEtaMin === 'number' ? requestMetadata.approachEtaMin as number : null,
             notify_delivery_contact: typeof requestMetadata?.notifyDeliveryContact === 'boolean' ? requestMetadata.notifyDeliveryContact as boolean : null,
           }).select('id').single();
+
+          if (insertError) {
+            // O pedido existe e foi cobrado na Lalamove: o operador precisa saber
+            // que ele não entrou no painel, em vez de receber "criado com sucesso".
+            logger.error('Falha ao gravar pedido Lalamove no banco:', insertError);
+            return new Response(
+              JSON.stringify({
+                ...result,
+                persistence_error:
+                  `Pedido ${String(orderData.orderId ?? '')} foi criado na Lalamove mas não foi gravado no painel: ${insertError.message}`,
+              }),
+              { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+            );
+          }
 
           // As coordenadas reais vêm da resposta da Lalamove (a cotação geocodifica).
           // Antes disto pickup_/delivery_latitude ficavam sempre NULL e o /map não

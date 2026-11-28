@@ -473,6 +473,13 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
         throw new Error(response.error);
       }
 
+      // C-014: o pedido já foi cobrado na Lalamove; se a edge não conseguiu
+      // gravá-lo no painel ela devolve `persistence_error` — mostrar "criado
+      // com sucesso" esconderia um pedido pago que não vai aparecer na lista.
+      if (response.persistence_error) {
+        throw new Error(response.persistence_error);
+      }
+
       setStep('done');
       setPriceChange(null);
       toast.success('Pedido criado com sucesso na Lalamove!');

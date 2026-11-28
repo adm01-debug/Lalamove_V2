@@ -54,7 +54,10 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 
   - **Mesma correção da etapa 004 (PR #422, aguardando o dono por ser DDL).** `20261128140000_harden_user_roles_rls.sql` dropa as policies `Authenticated users can insert/update/view roles` e devolve a leitura a `auth.uid() = user_id or has_role(admin)`, com bloco final que aborta a transação se alguma policy permissiva sobreviver. Não é código novo: nada a duplicar aqui.
 
-- [ ] 015 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco — onda 1 — Crítica
+- [x] 015 — Pedido pago não é gravado no banco
+  > **Causa (evidência):** `lalamove-api/index.ts:753` gravava `vehicle_type: body.serviceType || 'MOTORCYCLE'` — o `serviceType` da v3 tem 14 valores (`src/types/lalamove.ts:18-33`) e a coluna é o enum de 4 `MOTORCYCLE|CAR|VAN|TRUCK` (migration `20251224143803`), então LALAGO/LALAPRO/UV_*/TRUCK330 eram recusados. O `error` do insert era descartado (`const { data: insertedOrder } =`), a edge respondia sucesso e o pedido **cobrado** na Lalamove não existia no painel. `service_type` (text com CHECK, `20261122120100`) nunca era preenchido.
+  > **Correção:** novo `supabase/functions/lalamove-api/service-type.ts` — `derivarVehicleType()` mapeia os 14 tipos para o enum (nunca sai dele) e `serviceTypePersistivel()` só grava valor que passa no CHECK. O insert grava os dois campos, captura `error` e, se falhar, responde 502 com `persistence_error` e o `orderId` real; `NewOrderDialog.tsx` mostra esse erro em vez de "Pedido criado com sucesso".
+  > **Testado:** `deno test service-type.test.ts` 7/7 (inclui "nenhum dos 14 tipos sai do enum"); `deno check --node-modules-dir=auto index.ts` limpo; `npx tsc --noEmit` exit 0.
 - [ ] 016 — Chave do dispatcher gravada em texto puro no comando do cron e chave publishable literal dentro de migration — contra a regra escrita do próprio repo — onda 1 — Alta
 - [ ] 017 — audit_log aberto a qualquer usuário logado: política de leitura sem papel e RPC de escrita concedida a authenticated — onda 1 — Alta
 - [ ] 018 — geo_evaluate_tracking perdeu as atribuições de v_notify_del e v_driver_name — notificação de entrega nunca é enfileirada e o nome do motorista some das mensagens — onda 1 — Alta
