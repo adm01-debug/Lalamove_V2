@@ -152,7 +152,13 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
 - [ ] 041 — geo_blocks: tabela usada pelo front não é criada por nenhuma migration, não tem ENABLE RLS nem policy de SELECT no repo, e quebra o banco descartável — onda 1 — Média
 - [ ] 042 — job_queue: policies permissivas de 2025 nunca removidas — leitura por qualquer autenticado e INSERT validado por metadado que o próprio usuário controla — onda 1 — Média
-- [ ] 043 — refresh_cache_view executável por qualquer autenticado, sem checagem de papel — onda 1 — Média
+- [x] 043 — refresh_cache_view executável por qualquer autenticado, sem checagem de papel — onda 1 — Média
+  > `20261123150000:116` concedia EXECUTE a todo `authenticated` e o corpo (`:58-114`, SECURITY DEFINER) não tinha
+  > guard: qualquer perfil mandava recalcular as 3 materialized views. Migration `20261128210000_refresh_cache_view_guarda_papel.sql`
+  > põe o guard `IF auth.uid() IS NOT NULL AND NOT (has_role manager OR admin) THEN RAISE 42501`. O `auth.uid() IS NOT NULL`
+  > **não** é opcional: o cron `20261123110000:22-25` chama sem JWT e um guard de admin puro mataria o refresh horário.
+  > Provado em Postgres 15 descartável: cron (uid NULL) = `success` e grava as 3 views com `triggered_by=cron`;
+  > viewer = `42501`; manager = `success`; admin = `success`.
 - [ ] 044 — check-external-api: health check sem autorização alguma que queima credenciais pagas (Mapbox/Google geocoding) por request e fora do orçamento do geo-gateway — onda 1 — Média
 - [ ] 045 — geo-admin: `manager` cunha e revoga credenciais de faturamento da Mapbox, e o token secreto novo volta no corpo da resposta para o navegador — onda 1 — Média
 - [ ] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
