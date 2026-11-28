@@ -9,10 +9,18 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
+import { requireManagerOrServiceRole } from "./gate.ts";
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
 };
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -33,6 +41,10 @@ serve(async (req) => {
     }
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+
+    // Analise de rota/desempenho e informacao de gestao: so admin/manager. Ver gate.ts.
+    const gate = await requireManagerOrServiceRole(req, supabase as unknown as Parameters<typeof requireManagerOrServiceRole>[1]);
+    if (!gate.ok) return json({ error: gate.error }, gate.status);
 
     const version = resolveContractVersion(req);
     trackContractUsage("route-analyzer", version);

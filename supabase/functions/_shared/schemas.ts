@@ -108,7 +108,7 @@ const routeAnalyzerV1 = z.object({
     "analyze-drivers",
     "analyze-alerts",
   ]),
-  message: z.string().optional(),
+  message: z.string().max(1000).optional(),
   orderId: z.string().uuid().optional(),
 });
 
