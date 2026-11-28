@@ -1903,7 +1903,7 @@
    "hooks_exportados": [
     "usePermissions"
    ],
-   "linhas": 194,
+   "linhas": 197,
    "dominio": "hooks",
    "tabelas": [
     "permissions",

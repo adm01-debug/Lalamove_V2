@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fd1d0505845b910d98564b01b34e180f810bdbb6",
+  "sha": "2814d75b327c7ff1a5c3bc6f0d29e28f68f0afa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 21:36 UTC",
+  "generated_at": "2026-11-28 21:42 UTC",
   "files_total": 1187,
   "code_files": 996,
-  "code_lines": 171273
+  "code_lines": 171336
  },
  "version": "1.3.2",
- "facts_hash": "d223c4088db2030b",
+ "facts_hash": "d8c14c50bab3f2e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22783,7 +22783,7 @@
   {
    "module": "src/hooks",
    "files": 117,
-   "lines": 20274,
+   "lines": 20296,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23043,7 +23043,7 @@
   {
    "module": "src/lib",
    "files": 56,
-   "lines": 5138,
+   "lines": 5179,
    "tables": [],
    "exports": [
     "bitrix-config.ts: isBitrixConfigured, setBitrixConfigured",
@@ -41266,6 +41266,10 @@
    },
    {
     "file": "src/hooks/__tests__/usePermissions.test.ts",
+    "name": "empurra o prazo do papel temporário para a consulta, e não para o JavaScript"
+   },
+   {
+    "file": "src/hooks/__tests__/usePermissions.test.ts",
     "name": "deve retornar false para permissões inexistentes"
    },
    {
@@ -42507,6 +42511,26 @@
    {
     "file": "src/lib/__tests__/roles.test.ts",
     "name": "traduz cada papel"
+   },
+   {
+    "file": "src/lib/__tests__/roles.test.ts",
+    "name": "papel temporário vencido"
+   },
+   {
+    "file": "src/lib/__tests__/roles.test.ts",
+    "name": "hasRole ignora papel com expires_at no passado"
+   },
+   {
+    "file": "src/lib/__tests__/roles.test.ts",
+    "name": "hasRole aceita papel sem prazo e papel ainda no prazo"
+   },
+   {
+    "file": "src/lib/__tests__/roles.test.ts",
+    "name": "getHighestRole cai para o papel vigente quando o mais alto venceu"
+   },
+   {
+    "file": "src/lib/__tests__/roles.test.ts",
+    "name": "getHighestRole devolve null quando só há papel vencido"
    },
    {
     "file": "src/lib/__tests__/sidebarRoutes.test.ts",
@@ -70066,7 +70090,7 @@
   },
   "src/hooks/usePermissions.ts": {
    "path": "src/hooks/usePermissions.ts",
-   "lines": 194,
+   "lines": 197,
    "exports": [
     "type AppRole",
     "interface Permission",
@@ -71749,7 +71773,7 @@
   },
   "src/hooks/__tests__/usePermissions.test.ts": {
    "path": "src/hooks/__tests__/usePermissions.test.ts",
-   "lines": 193,
+   "lines": 212,
    "is_test": true,
    "role_checks": [
     "admin",
@@ -71759,6 +71783,7 @@
    "tests": [
     "usePermissions",
     "deve carregar roles e permissões do usuário",
+    "empurra o prazo do papel temporário para a consulta, e não para o JavaScript",
     "deve retornar false para permissões inexistentes",
     "deve suportar usuário não autenticado sem quebrar",
     "deve simular matriz com 240 cenários de acesso (20 módulos x 12 ações)",
@@ -72570,7 +72595,7 @@
   },
   "src/lib/roles.ts": {
    "path": "src/lib/roles.ts",
-   "lines": 68,
+   "lines": 83,
    "exports": [
     "type AppRole",
     "const ROLE_ORDER",
@@ -73010,7 +73035,7 @@
   },
   "src/lib/__tests__/roles.test.ts": {
    "path": "src/lib/__tests__/roles.test.ts",
-   "lines": 68,
+   "lines": 94,
    "is_test": true,
    "role_checks": [
     "admin",
@@ -73031,7 +73056,12 @@
     "true somente se o papel exato está ativo",
     "false para lista nula",
     "getRoleDisplayName",
-    "traduz cada papel"
+    "traduz cada papel",
+    "papel temporário vencido",
+    "hasRole ignora papel com expires_at no passado",
+    "hasRole aceita papel sem prazo e papel ainda no prazo",
+    "getHighestRole cai para o papel vigente quando o mais alto venceu",
+    "getHighestRole devolve null quando só há papel vencido"
    ]
   },
   "src/lib/__tests__/sidebarRoutes.test.ts": {
@@ -83101,10 +83131,23 @@
   }
  },
  "git": {
-  "sha": "fd1d0505845b910d98564b01b34e180f810bdbb6",
+  "sha": "2814d75b327c7ff1a5c3bc6f0d29e28f68f0afa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "2814d75",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: papel temporario vencido deixa de liberar acesso na interface (#449)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/usePermissions.test.ts",
+     "src/hooks/usePermissions.ts",
+     "src/lib/__tests__/roles.test.ts",
+     "src/lib/roles.ts"
+    ]
+   },
    {
     "sha": "fd1d050",
     "date": "2026-11-28",
@@ -83460,25 +83503,12 @@
      "supabase/functions/lalamove-token-refresh/snapshot-watchdog.test.ts",
      "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts"
     ]
-   },
-   {
-    "sha": "369bb44",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: status da sessão UAPI deixa de usar token_expires_at como verdade (#398)",
-    "files": [
-     "src/lib/uapi-proxy.ts",
-     "src/pages/UAPISettingsPage.tsx",
-     "supabase/functions/lalamove-uapi/index.ts",
-     "supabase/functions/lalamove-uapi/session-health.test.ts",
-     "supabase/functions/lalamove-uapi/session-health.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    16
    ],
    [
     ".github/workflows/ci.yml",
@@ -83487,10 +83517,6 @@
    [
     "supabase/functions/_shared/schemas.ts",
     5
-   ],
-   [
-    "supabase/functions/lalamove-uapi/index.ts",
-    4
    ],
    [
     "package-lock.json",
@@ -83503,6 +83529,10 @@
    [
     "scripts/uapi-collector/collect.mjs",
     4
+   ],
+   [
+    "supabase/functions/lalamove-uapi/index.ts",
+    3
    ],
    [
     "supabase/functions/lalamove-api/index.ts",

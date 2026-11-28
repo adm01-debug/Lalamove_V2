@@ -892,12 +892,12 @@
   {
    "arquivo": "src/hooks/__tests__/usePermissions.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 193,
+   "linhas": 212,
    "testa": [
     "src/hooks/usePermissions.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useRateLimiting.test.ts",
@@ -1114,11 +1114,11 @@
   {
    "arquivo": "src/lib/__tests__/roles.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 68,
+   "linhas": 94,
    "testa": [
     "src/lib/roles.ts"
    ],
-   "casos": 10
+   "casos": 14
   },
   {
    "arquivo": "src/lib/__tests__/sidebarRoutes.test.ts",
