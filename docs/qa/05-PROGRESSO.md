@@ -197,7 +197,14 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > anon→401, viewer→403 (mapbox e lalamove), operator→403 em mapbox, operator→200 em lalamove, manager→200 em bitrix24,
   > admin→200 em google; **0 chamadas externas** em todas as recusas. `deno check` limpo; `deno fmt --check` já vinha
   > sujo antes da mudança (baseline).
-- [ ] 045 — geo-admin: `manager` cunha e revoga credenciais de faturamento da Mapbox, e o token secreto novo volta no corpo da resposta para o navegador — onda 1 — Média
+- [x] 045 — geo-admin: `manager` cunha e revoga credenciais de faturamento da Mapbox, e o token secreto novo volta no corpo da resposta para o navegador — onda 1 — Média
+  > Só o item (1) do plano, como pediu o revisor: `.in("role", ["admin", "manager"])` virou `.eq("role", "admin")`
+  > (`geo-admin/index.ts:78`) e a mensagem passou a `requires admin role`. O item (2) — tirar `new_token` do corpo —
+  > **não** foi feito: a Tokens API da Mapbox nunca reexibe um `sk.` criado, então sem o valor na resposta a rotação fica
+  > impossível. Gravar direto no secret exigiria um PAT `sbp_*` como segredo da edge, o que é decisão do dono.
+  > Provado com o handler real (`serve` e `createClient` interceptados): manager → **403** com **0 chamadas à Mapbox**;
+  > admin → 200, filtro `{"user_id":"…","role":"admin"}`, 1 chamada (listagem) e `dry_run` sem `new_token`.
+  > `deno check` limpo; `deno test rotation.test.ts` → 11 passed.
 - [ ] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
 - [x] 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição — onda 1 — Média
   > O token de mapa é a credencial da empresa e saía inteiro para qualquer chamador com a chave públicavel (que está no
