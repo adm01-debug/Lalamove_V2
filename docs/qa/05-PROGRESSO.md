@@ -132,7 +132,12 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 034 — Formulários de credencial da Lalamove (token UAPI e chaves V3) nunca conseguem salvar — o gateway devolve 501 — onda 1 — Alta
 - [ ] 035 — Exportação em PDF injeta texto do banco no HTML sem escapar, em janela de mesma origem — onda 1 — Alta
 - [ ] 036 — UI concede acesso por papel já expirado (front-end ignora expires_at que o banco respeita) — onda 1 — Alta
-- [ ] 037 — Exigir MFA nas rotas que concedem privilégio — onda 1 — Alta
+- [x] 037 — Exigir MFA nas rotas que concedem privilégio — onda 1 — Alta — RBAC
+  > **Causa (evidência):** o MFA é aplicado por rota, e só 8 rotas em `src/App.tsx` declaram `requireMFA` (194-208). As telas que concedem privilégio — `/roles`, `/permissions`, `/ip-whitelist`, `/geo-blocking`, `/password-reset-approvals`, `/security`, `/rate-limiting`, `/telemetria` — abriam numa sessão que parou no aal1: só com a senha de um admin já dava para distribuir papéis.
+  > **Correção:** `requireMFA` acrescentado nas 8 rotas do plano **e em `/lalamove-quota`** (`App.tsx:210`), que o próprio teste de guarda revelou ser a única outra rota `requiredRole="admin"` sem a flag — 17 rotas admin, todas com MFA.
+  > **Armadilha do plano, conferida:** `ProtectedRoute.tsx:49-51` já trata `needsMFAEnrollment` antes de `needsMFAVerification`, então admin sem fator cadastrado cai em `/mfa-enroll` (para cadastrar), não num beco.
+  > **Verificado:** `vitest` de `src/lib/__tests__/privilegedRoutesMfa.test.ts` (novo, 9 casos) + `src/components/auth/` → **14 passed**. Prova de que pega o defeito: com `git stash` do `App.tsx` → **10 failed**. `npx tsc --noEmit` sem saída; `eslint` nos 2 arquivos sem saída.
+  > **Aprovação humana:** a mudança tranca as telas atrás do segundo fator. Reverter = `git revert` do commit e confirmar o deploy. NÃO VERIFICADO em produção (sem sessão real).
 - [ ] 038 — Inverter o default do ProtectedRoute para exigir MFA, liberando explicitamente as exceções — onda 1 — Alta
 - [ ] 039 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado — onda 1 — Média
 - [ ] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
