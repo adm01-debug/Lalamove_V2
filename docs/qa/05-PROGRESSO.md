@@ -214,6 +214,21 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > Provado com o handler real (`serve` e `createClient` interceptados): manager → **403** com **0 chamadas à Mapbox**;
   > admin → 200, filtro `{"user_id":"…","role":"admin"}`, 1 chamada (listagem) e `dry_run` sem `new_token`.
   > `deno check` limpo; `deno test rotation.test.ts` → 11 passed.
+- [ ] 039 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado — onda 1 — Média
+- [ ] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
+- [ ] 041 — geo_blocks: tabela usada pelo front não é criada por nenhuma migration, não tem ENABLE RLS nem policy de SELECT no repo, e quebra o banco descartável — onda 1 — Média
+- [x] 042 — job_queue: policies permissivas de 2025 nunca removidas — leitura por qualquer autenticado e INSERT validado por metadado que o próprio usuário controla — onda 1 — Média
+  > `20251226000003:399` dava SELECT a **todo** `authenticated` (o nome dizia "admin") e `20251226010000:390`
+  > validava INSERT por `raw_user_meta_data->>'role'`, que o usuário controla no signUp. `20261122120200` dropava
+  > só "Service role full access"/"Admins view jobs". Migration `20261128203000_job_queue_remove_policies_2025.sql`
+  > dropa as 4 antigas e reafirma as 2 corretas. Provado em Postgres 15 descartável: antes, usuário comum lia o job
+  > de outro (`comum_le_1`) e quem só pôs `{"role":"admin"}` no cadastro enfileirava (`metadado_enfileirou=SIM`);
+  > depois, `comum_le_0 / NAO / NAO`, reaplicação com 0 erros, nenhuma policy citando `raw_user_meta_data` ou
+  > `auth.role()`, e sem regressão: `service_role` insere e admin legítimo lê. Em produção é no-op (as 2025 estão no
+  > ledger sem terem sido aplicadas — MIGRATION_RECONCILIATION).
+- [ ] 043 — refresh_cache_view executável por qualquer autenticado, sem checagem de papel — onda 1 — Média
+- [ ] 044 — check-external-api: health check sem autorização alguma que queima credenciais pagas (Mapbox/Google geocoding) por request e fora do orçamento do geo-gateway — onda 1 — Média
+- [ ] 045 — geo-admin: `manager` cunha e revoga credenciais de faturamento da Mapbox, e o token secreto novo volta no corpo da resposta para o navegador — onda 1 — Média
 - [ ] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
 - [x] 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição — onda 1 — Média
   > O token de mapa é a credencial da empresa e saía inteiro para qualquer chamador com a chave públicavel (que está no
