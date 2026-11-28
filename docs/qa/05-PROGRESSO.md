@@ -79,7 +79,20 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 025 — Botão "Entrar com Biometria" nunca loga ninguém: o challenge é inserido como anônimo e a RLS recusa — onda 1 — Alta
 - [ ] 026 — Registro de dispositivo e alerta de "novo acesso" gravam sempre IP 0.0.0.0, vindo do cliente — onda 1 — Alta
 - [ ] 027 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao — onda 1 — Alta
-- [ ] 028 — Renovação do token Bitrix24 quebrada em dois pontos: self-call sem Authorization e erro do provedor virando 500 genérico — onda 1 — Alta
+- [x] 028 — Renovação do token Bitrix24 quebrada em dois pontos — onda 1 — Alta — Integrações
+  > (a) `sync_order` renovava por **HTTP contra a própria edge** sem `Authorization`; `verify_jwt = true`
+  > respondia 401, o retorno nem era lido e a sincronização seguia com o `access_token` lido **antes**
+  > do refresh. Passou a chamar `renovarTokenBitrix24` em processo e a usar o token devolvido
+  > (`accessTokenAtual`, linhas 310 e 322). (b) O case `refresh_token` não checava `tokenResponse.ok`
+  > nem `tokens.error`: recusa do Bitrix deixava `expires_in` indefinido, `new Date(NaN).toISOString()`
+  > lançava `RangeError` e o catch genérico respondia `500 "Internal server error"`. Agora o código do
+  > provedor volta como 400 (credencial) ou 502 (indisponibilidade) com `error_description` em `detail`.
+  > Extraído para `_shared/bitrix24-token.ts` com `tokenExpirado()` — data vazia ou ilegível conta como
+  > expirada. Duas guardas que o rascunho não previa: `expires_at` calculado com **margem de 60s**
+  > (token renovado que vence no request seguinte devolve a gerar 401) e **abortar com 500 se a gravação
+  > falhar**, porque o Bitrix rotaciona o refresh_token e seguir só com o token em memória perderia a
+  > conexão. **15 testes Deno** do módulo; suíte do CI **276 passando**; `deno check` limpo;
+  > `actionlint` OK.
 - [ ] 029 — `cancel` devolve HTTP 204 com corpo JSON: o pedido é cancelado na Lalamove e a tela recebe erro — onda 1 — Alta
 - [ ] 030 — Duas edge functions de DDL destrutivo (apply-fixes, seed-fix-rls) continuam no repo e no deploy automático, sem nenhum chamador e sem checagem de papel — onda 1 — Alta
 - [ ] 031 — A restrição de pod_status proíbe o próprio valor padrão da coluna, o que pode estar derrubando em silêncio toda a gravação de paradas do pedido — onda 1 — Alta

@@ -10,6 +10,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
+import { renovarTokenBitrix24, tokenExpirado } from "../_shared/bitrix24-token.ts";
 
 const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
 
@@ -165,9 +166,6 @@ serve(async (req) => {
           );
         }
 
-        const clientId = Deno.env.get("BITRIX24_CLIENT_ID");
-        const clientSecret = Deno.env.get("BITRIX24_CLIENT_SECRET");
-
         const dominioRefresh = resolverDominioBitrix24(Deno.env, tokenData.domain);
         if (!dominioRefresh.ok) {
           return new Response(JSON.stringify({ error: dominioRefresh.motivo }), {
@@ -176,25 +174,28 @@ serve(async (req) => {
           });
         }
 
-        const tokenResponse = await fetch(`${urlPortalBitrix24(dominioRefresh.domain)}/oauth/token/`, {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            grant_type: "refresh_token",
-            client_id: clientId!,
-            client_secret: clientSecret!,
-            refresh_token: tokenData.refresh_token,
-          }),
-        });
-
-        const tokens = await tokenResponse.json();
-        const expiresAt = new Date(Date.now() + tokens.expires_in * 1000).toISOString();
-
-        await supabase.from("bitrix24_tokens").update({
-          access_token: tokens.access_token,
-          refresh_token: tokens.refresh_token,
-          expires_at: expiresAt,
-        }).eq("id", tokenData.id);
+        // Recusa do provedor vira 400/502 com o codigo dele, nao 500 generico.
+        const renovacao = await renovarTokenBitrix24(
+          {
+            env: Deno.env,
+            fetch,
+            domain: dominioRefresh.domain,
+            persistir: async (novos) => {
+              const { error } = await supabase
+                .from("bitrix24_tokens")
+                .update(novos)
+                .eq("id", tokenData.id);
+              return { error };
+            },
+          },
+          tokenData as BitrixTokens & { id: string },
+        );
+        if (!renovacao.ok) {
+          return new Response(
+            JSON.stringify({ error: renovacao.error, detail: renovacao.detalhe }),
+            { status: renovacao.status, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
 
         return new Response(
           JSON.stringify({ success: true }),
@@ -229,13 +230,40 @@ serve(async (req) => {
           );
         }
 
-        // Check if token needs refresh
-        if (new Date(tokenData.expires_at) < new Date()) {
-          await fetch(`${supabaseUrl}/functions/v1/bitrix24-sync`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "refresh_token" }),
-          });
+        // Renova em processo, nao por HTTP contra esta mesma edge: o `verify_jwt = true`
+        // de config.toml fazia o self-call sem Authorization voltar 401, e o token novo
+        // nunca era usado. Agora o access_token renovado volta em `renovacao.accessToken`.
+        let accessTokenAtual = tokenData.access_token;
+        if (tokenExpirado(tokenData.expires_at, Date.now())) {
+          const renovacao = await renovarTokenBitrix24(
+            {
+              env: Deno.env,
+              fetch,
+              domain: dominioSync.domain,
+              persistir: async (novos) => {
+                const { error } = await supabase
+                  .from("bitrix24_tokens")
+                  .update(novos)
+                  .eq("id", tokenData.id);
+                return { error };
+              },
+            },
+            tokenData as BitrixTokens & { id: string },
+          );
+          if (!renovacao.ok) {
+            // Antes: seguia com o token vencido e o CRM respondia erro de autorizacao.
+            return new Response(
+              JSON.stringify({
+                error: `Falha ao renovar o token do Bitrix24: ${renovacao.error}`,
+                detail: renovacao.detalhe,
+              }),
+              {
+                status: renovacao.status >= 400 && renovacao.status < 500 ? 400 : 502,
+                headers: { ...corsHeaders, "Content-Type": "application/json" },
+              },
+            );
+          }
+          accessTokenAtual = renovacao.accessToken;
         }
 
         const { data: order } = await supabase
@@ -280,7 +308,7 @@ serve(async (req) => {
         const updateResponse = await fetch(
           `${urlPortalBitrix24(dominioSync.domain)}/rest/crm.deal.update?` +
           new URLSearchParams({
-            auth: tokenData.access_token,
+            auth: accessTokenAtual,
             id: dealId.toString(),
             fields: JSON.stringify(dealFields),
           })
@@ -292,7 +320,7 @@ serve(async (req) => {
         const activityResponse = await fetch(
           `${urlPortalBitrix24(dominioSync.domain)}/rest/crm.activity.add?` +
           new URLSearchParams({
-            auth: tokenData.access_token,
+            auth: accessTokenAtual,
             fields: JSON.stringify({
               OWNER_TYPE_ID: 2, // Deal
               OWNER_ID: dealId,
