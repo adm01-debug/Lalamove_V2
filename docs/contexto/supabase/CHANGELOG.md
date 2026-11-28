@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-28 21:13 UTC
+
+- **colunas** alterado (1): `public.lalamove_stops.pod_status`
+- **constraints** alterado (1): `public.lalamove_stops.lalamove_stops_pod_status_valid`
+- **migrations** adicionado (1): `20261128120000_lalamove_stops_pod_status_default`
+
 ## 2026-11-28 11:12 UTC
 
 - **colunas** adicionado (6): `public.lalamove_uapi_statement_item.city_id`, `public.lalamove_uapi_statement_item.first_seen_at`, `public.lalamove_uapi_statement_item.item_key`, `public.lalamove_uapi_statement_item.last_seen_at`, `public.lalamove_uapi_statement_item.occurred_at_local`, `public.lalamove_uapi_statement_item.payload`

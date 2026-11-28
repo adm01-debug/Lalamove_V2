@@ -29,7 +29,7 @@
 | 9 | `arrived_at` | `timestamp with time zone` | sim |  |  |  |
 | 10 | `completed_at` | `timestamp with time zone` | sim |  |  |  |
 | 11 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
-| 12 | `pod_status` | `text` | sim | `'NOT_REQUIRED'::text` |  |  |
+| 12 | `pod_status` | `text` | sim | `'NOT_REQUIRED'::text` |  | Status do comprovante de entrega: NOT_REQUIRED (nenhum comprovante a entregar), pending, delivered, failed |
 | 13 | `pod_image_url` | `text` | sim |  |  |  |
 | 14 | `pod_delivered_at` | `timestamp with time zone` | sim |  |  |  |
 | 15 | `remarks` | `text` | sim |  |  |  |
@@ -49,7 +49,7 @@
 | lalamove_stops_order_id_fkey | FOREIGN KEY | `FOREIGN KEY (order_id) REFERENCES lalamove_orders(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | lalamove_stops_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | lalamove_stops_place_id_prefix_chk | CHECK | `CHECK (place_id IS NULL OR place_id ~ '^(mapbox\|google\|lalamove):'::text)` |  |  | sim |
-| lalamove_stops_pod_status_valid | CHECK | `CHECK (pod_status IS NULL OR (pod_status = ANY (ARRAY['pending'::text, 'delivered'::text, 'failed'::text])))` |  |  | sim |
+| lalamove_stops_pod_status_valid | CHECK | `CHECK (pod_status IS NULL OR (pod_status = ANY (ARRAY['NOT_REQUIRED'::text, 'pending'::text, 'delivered'::text, 'failed'::text])))` |  |  | sim |
 | lalamove_stops_stop_index_non_negative | CHECK | `CHECK (stop_index >= 0)` |  |  | sim |
 
 

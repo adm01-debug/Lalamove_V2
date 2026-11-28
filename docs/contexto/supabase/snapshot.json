@@ -8001,7 +8001,7 @@
         "type": "timestamp with time zone"
       },
       {
-        "comment": null,
+        "comment": "Status do comprovante de entrega: NOT_REQUIRED (nenhum comprovante a entregar), pending, delivered, failed",
         "default": "'NOT_REQUIRED'::text",
         "generated": null,
         "identity": null,
@@ -17343,7 +17343,7 @@
           "pod_status"
         ],
         "deferrable": false,
-        "definition": "CHECK (pod_status IS NULL OR (pod_status = ANY (ARRAY['pending'::text, 'delivered'::text, 'failed'::text])))",
+        "definition": "CHECK (pod_status IS NULL OR (pod_status = ANY (ARRAY['NOT_REQUIRED'::text, 'pending'::text, 'delivered'::text, 'failed'::text])))",
         "name": "lalamove_stops_pod_status_valid",
         "on_delete": null,
         "on_update": null,
@@ -30732,6 +30732,12 @@
         "statements": 8,
         "statements_sha": "c2b916a2cc720624",
         "version": "20261127010000"
+      },
+      {
+        "name": "lalamove_stops_pod_status_default",
+        "statements": 4,
+        "statements_sha": "700b610361610e1c",
+        "version": "20261128120000"
       }
     ],
     "policies": [

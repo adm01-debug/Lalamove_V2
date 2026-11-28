@@ -218,3 +218,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261126220000 | [revoke_anon_funcoes_definer](migrations/20261126220000_revoke_anon_funcoes_definer.sql) | 0 |
 | 20261126230000 | [revoke_authenticated_manutencao](migrations/20261126230000_revoke_authenticated_manutencao.sql) | 0 |
 | 20261127010000 | [lalamove_uapi_statement_item](migrations/20261127010000_lalamove_uapi_statement_item.sql) | 8 |
+| 20261128120000 | [lalamove_stops_pod_status_default](migrations/20261128120000_lalamove_stops_pod_status_default.sql) | 4 |

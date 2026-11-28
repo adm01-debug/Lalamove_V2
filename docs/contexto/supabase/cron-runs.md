@@ -74,9 +74,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-28 20:20:00 | succeeded | 0.01 | 1 row |
-| 2026-11-28 20:15:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 20:10:00 | succeeded | 0.01 | 1 row |
+| 2026-11-28 21:10:00 | succeeded | 0.02 | 1 row |
+| 2026-11-28 21:05:00 | succeeded | 0.01 | 1 row |
+| 2026-11-28 21:00:00 | succeeded | 0.02 | 1 row |
 
 
 ## 19 · lalamove_uapi_token_refresh_hourly
@@ -92,36 +92,36 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-28 20:23:00 | succeeded | 0.04 | 1 row |
-| 2026-11-28 20:22:00 | succeeded | 0.01 | 1 row |
-| 2026-11-28 20:21:00 | succeeded | 0.03 | 1 row |
+| 2026-11-28 21:13:00 | succeeded | 0.02 | 1 row |
+| 2026-11-28 21:12:00 | succeeded | 0.03 | 1 row |
+| 2026-11-28 21:11:00 | succeeded | 0.01 | 1 row |
 
 
 ## 25 · geo-jobs-refresh
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-28 20:21:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 20:16:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 20:11:00 | succeeded | 0.02 | 1 row |
+| 2026-11-28 21:11:00 | succeeded | 0.01 | 1 row |
+| 2026-11-28 21:06:00 | succeeded | 0.02 | 1 row |
+| 2026-11-28 21:01:00 | succeeded | 0.03 | 1 row |
 
 
 ## 26 · refresh-cache-views
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-28 21:03:00 | succeeded | 0.20 | 3 rows |
 | 2026-11-28 20:03:00 | succeeded | 0.31 | 3 rows |
 | 2026-11-28 19:03:00 | succeeded | 0.21 | 3 rows |
-| 2026-11-28 18:03:00 | succeeded | 0.23 | 3 rows |
 
 
 ## 29 · check-driver-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-28 20:22:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 20:20:00 | succeeded | 0.02 | 1 row |
-| 2026-11-28 20:18:00 | succeeded | 0.02 | 1 row |
+| 2026-11-28 21:12:00 | succeeded | 0.02 | 1 row |
+| 2026-11-28 21:10:00 | succeeded | 0.02 | 1 row |
+| 2026-11-28 21:08:00 | succeeded | 0.02 | 1 row |
 
 
 ## 30 · notification_messages_scrub_bodies
