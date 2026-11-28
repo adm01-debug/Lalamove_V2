@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b4bf3437ca` · branch `main` · 2026-11-28 22:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ee8ab0510` · branch `main` · 2026-11-28 22:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -674,6 +674,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `MISSING_POD` | escreve, filtra | `supabase/functions/check-driver-alerts/index.ts` |
 | `type` | `MOTORCYCLE` | compara | `src/components/map/MapLegend.tsx` |
 | `type` | `Moto` | compara | `src/pages/reports/ReportDistributionTab.tsx` |
+| `type` | `ORDER_CANCELLED` | escreve | `supabase/functions/lalamove-api/index.ts` |
 | `type` | `Point` | compara, escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/orders/AddressAutocomplete.tsx`<br>`src/components/reports/GeoHeatmap.tsx`<br>`src/hooks/useMapbox.ts`<br>`src/pages/HeatmapPage.tsx` |
 | `type` | `Polygon` | escreve | `src/components/map/LiveMap.tsx`<br>`src/components/map/mapLayers.ts`<br>`src/hooks/useMapbox.ts` |
 | `type` | `ROUTE_DEVIATION` | escreve, filtra | `supabase/functions/check-driver-alerts/index.ts` |
@@ -757,8 +758,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `ASSIGNING_DRIVER` | compara, escreve, filtra | `src/lib/lalamoveOrderEdit.ts`<br>`supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
 | `status` | `BLACKLIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/components/drivers/DriverProfileTabs.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +3 |
 | `status` | `BLOCKED` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +3 |
-| `status` | `CANCELED` | escreve | `supabase/functions/lalamove-api/index.ts` |
-| `status` | `CANCELLED` | compara | `src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/pages/reports/useReportData.ts`<br>`supabase/functions/evaluate-driver/index.ts` |
+| `status` | `CANCELLED` | compara, escreve | `src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/pages/reports/useReportData.ts`<br>`supabase/functions/evaluate-driver/index.ts`<br>`supabase/functions/lalamove-api/index.ts` |
 | `status` | `COMPLETED` | compara, escreve, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/hooks/useAnalyticsData.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useDeliveryHeatmapData.ts`<br>… +8 |
 | `status` | `DELETED` | compara | `supabase/migrations/20251226020000_create_materialized_views_cache.sql` |
 | `status` | `DELIVERING` | compara | `src/lib/lalamoveOrderEdit.ts` |

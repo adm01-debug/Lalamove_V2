@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "b4bf3437ca3e17eecf0bd45a4f81c69fd722dbcf",
+  "commit": "1ee8ab0510e9d166a3a835a2c2c3506d0183e832",
   "branch": "main",
-  "data_commit": "2026-11-28T19:14:08-03:00",
+  "data_commit": "2026-11-28T19:46:25-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "1ee8ab0",
+    "data": "2026-11-28",
+    "assunto": "fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)"
+   },
+   {
+    "sha": "d0d6d3a",
+    "data": "2026-11-28",
+    "assunto": "fix: geo-admin exige admin, nao manager (#457)"
+   },
    {
     "sha": "b4bf343",
     "data": "2026-11-28",
@@ -121,19 +131,9 @@
     "sha": "e53b214",
     "data": "2026-11-28",
     "assunto": "chore: TypeScript 6.0.3 com i18next 27 (TS 7 bloqueado pelo typescript-eslint) (#420)"
-   },
-   {
-    "sha": "3b9de85",
-    "data": "2026-11-28",
-    "assunto": "chore: sobe React para 19.3.1 com os types e o react-dom (#419)"
-   },
-   {
-    "sha": "db76ad8",
-    "data": "2026-11-28",
-    "assunto": "feat: extrato paginado pela identidade do lancamento (#416)"
    }
   ],
-  "arquivos_mudados_7d": 511,
+  "arquivos_mudados_7d": 508,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,11 +165,15 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
     "mudancas": 26
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 24
    },
    {
     "pasta": "supabase/functions/job-worker",
@@ -178,10 +182,6 @@
    {
     "pasta": "supabase/functions/send-notification",
     "mudancas": 23
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 22
    },
    {
     "pasta": "src/components/layout",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 22
+    "mudancas": 24
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -234,12 +234,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 12
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
@@ -266,10 +266,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/orders/NewOrderDialog.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/LiveMapPage.tsx",
     "mudancas": 10
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/orders/NewOrderDialog.tsx",
     "mudancas": 9
    },
    {
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1196,
   "arquivos_codigo": 763,
-  "linhas_codigo": 148951,
+  "linhas_codigo": 148988,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 154,
-   "linhas": 33875
+   "linhas": 33912
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1265
+   "linhas": 1302
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",

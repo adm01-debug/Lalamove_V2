@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `b4bf3437ca3e17eecf0bd45a4f81c69fd722dbcf` (2026-11-28T19:14:08-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `1ee8ab0510e9d166a3a835a2c2c3506d0183e832` (2026-11-28T19:46:25-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1196 |
 | arquivos_codigo | 763 |
-| linhas_codigo | 148951 |
+| linhas_codigo | 148988 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -295,22 +295,22 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10276 nós · 21350 arestas · 719 comunidades · grafo do commit `b4bf3437`
-- comunidades maiores: cn (203), client.ts (160), badge.tsx (128), DashboardRedesigned.tsx (126), react (124), lucide-react (114), contract.ts (113), dependencies (81), ref_node_path (79), gerar.mjs (76), generate.py (74), package.json (74)
+- 10276 nós · 21351 arestas · 715 comunidades · grafo do commit `1ee8ab05`
+- comunidades maiores: cn (271), react (171), client.ts (162), App.tsx (144), badge.tsx (125), geo-gateway/index.ts (103), ref_node_path (103), AlertsPage.tsx (99), send-notification/index.ts (83), providers/types.ts (82), dependencies (81), gerar.mjs (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- docs/qa/05-PROGRESSO.md (22)
+- docs/qa/05-PROGRESSO.md (24)
 - .github/workflows/ci.yml (20)
 - supabase/functions/_shared/schemas.ts (18)
 - supabase/functions/job-worker/index.ts (15)
 - docs/MAPBOX.md (13)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/geo-gateway/index.ts (13)
+- supabase/functions/lalamove-api/index.ts (13)
 - supabase/functions/send-notification/index.ts (13)
-- supabase/functions/lalamove-api/index.ts (12)
 - supabase/functions/lalamove-uapi/index.ts (12)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
@@ -398,6 +398,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `1ee8ab0` fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)
+- 2026-11-28 `d0d6d3a` fix: geo-admin exige admin, nao manager (#457)
 - 2026-11-28 `b4bf343` fix: gateway nao deixa o chamador trocar a action roteada (#463)
 - 2026-11-28 `de916bc` fix: webhook exige frescor sobre o timestamp assinado (#461)
 - 2026-11-28 `325cb4b` fix: geo-gateway não põe as chamadas internas no mesmo balde (etapa 046) (#458)
@@ -411,8 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `d1c8152` fix: IP do dispositivo vem da requisicao, nao do corpo (#439)
 - 2026-11-28 `8681a09` fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)
 - 2026-11-28 `01040ba` fix: new-device-alert so aceita userId/userEmail do proprio JWT (#436)
-- 2026-11-28 `cfb6513` fix: evaluate-driver exige papel e ignora estatisticas inventadas (#425)
-- 2026-11-28 `924cd11` fix: route-analyzer exige admin/manager, limita IA por usuario e corta message em 1000 (#435)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

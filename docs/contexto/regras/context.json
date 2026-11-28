@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b4bf3437ca3e17eecf0bd45a4f81c69fd722dbcf",
+  "sha": "1ee8ab0510e9d166a3a835a2c2c3506d0183e832",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 22:19 UTC",
+  "generated_at": "2026-11-28 22:51 UTC",
   "files_total": 1190,
   "code_files": 999,
-  "code_lines": 171680
+  "code_lines": 171717
  },
  "version": "1.3.2",
- "facts_hash": "9b71ba85d3b650d8",
+ "facts_hash": "bdc58a1ce760dcd4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23469,7 +23469,7 @@
   {
    "module": "supabase/functions",
    "files": 154,
-   "lines": 33875,
+   "lines": 33912,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -37591,7 +37591,13 @@
    {
     "file": "supabase/functions/lalamove-api/index.ts",
     "field": "status",
-    "value": "CANCELED",
+    "value": "CANCELLED",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/index.ts",
+    "field": "type",
+    "value": "ORDER_CANCELLED",
     "kind": "escreve"
    },
    {
@@ -51769,6 +51775,9 @@
      "eta_refresh": [
       "compara:supabase/functions/job-worker/index.ts"
      ],
+     "ORDER_CANCELLED": [
+      "escreve:supabase/functions/lalamove-api/index.ts"
+     ],
      "authentication": [
       "compara:supabase/functions/passkey-login/verify.ts",
       "escreve:supabase/functions/passkey-login/index.ts"
@@ -51984,7 +51993,8 @@
       "compara:src/hooks/useCommandPaletteSearch.ts",
       "compara:src/hooks/useDeliveryMetrics.ts",
       "compara:src/pages/reports/useReportData.ts",
-      "compara:supabase/functions/evaluate-driver/index.ts"
+      "compara:supabase/functions/evaluate-driver/index.ts",
+      "escreve:supabase/functions/lalamove-api/index.ts"
      ],
      "rejected": [
       "compara:src/hooks/useDashboardStats.ts",
@@ -52123,9 +52133,6 @@
      ],
      "not_found": [
       "compara:supabase/functions/job-worker/index.ts"
-     ],
-     "CANCELED": [
-      "escreve:supabase/functions/lalamove-api/index.ts"
      ],
      "DRIVER_CHANGED": [
       "escreve:supabase/functions/lalamove-api/index.ts"
@@ -79514,7 +79521,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1265,
+   "lines": 1302,
    "exports": [
     "const CHANGE_DRIVER_REASONS"
    ],
@@ -79570,6 +79577,10 @@
     {
      "table": "lalamove_orders",
      "op": "update"
+    },
+    {
+     "table": "alerts",
+     "op": "insert"
     },
     {
      "table": "lalamove_orders",
@@ -79636,7 +79647,12 @@
     },
     {
      "field": "status",
-     "value": "CANCELED",
+     "value": "CANCELLED",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "ORDER_CANCELLED",
      "kind": "escreve"
     },
     {
@@ -83317,10 +83333,29 @@
   }
  },
  "git": {
-  "sha": "b4bf3437ca3e17eecf0bd45a4f81c69fd722dbcf",
+  "sha": "1ee8ab0510e9d166a3a835a2c2c3506d0183e832",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "1ee8ab0",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/lalamove-api/index.ts"
+    ]
+   },
+   {
+    "sha": "d0d6d3a",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: geo-admin exige admin, nao manager (#457)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "b4bf343",
     "date": "2026-11-28",
@@ -83673,37 +83708,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "86c8ed9",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: fim do extrato devolve lista vazia em vez de erro do gateway (#414)",
-    "files": [
-     "src/components/lalamove/UapiStatementPanel.tsx",
-     "src/hooks/useLalamoveUapi.ts",
-     "src/lib/lalamoveUapiPayload.test.ts",
-     "src/lib/lalamoveUapiPayload.ts",
-     "supabase/functions/lalamove-uapi/index.ts",
-     "supabase/functions/lalamove-uapi/statement-history.test.ts",
-     "supabase/functions/lalamove-uapi/statement-history.ts"
-    ]
-   },
-   {
-    "sha": "b086638",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: extrato completo (580 paginas) com varredura profunda diaria (#404)",
-    "files": [
-     "scripts/uapi-collector/README.md",
-     "scripts/uapi-collector/collect.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    22
    ],
    [
     ".github/workflows/ci.yml",
@@ -83722,15 +83732,11 @@
     4
    ],
    [
-    "supabase/functions/lalamove-uapi/index.ts",
+    "supabase/functions/lalamove-api/index.ts",
     3
    ],
    [
     "supabase/functions/geo-gateway/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-api/index.ts",
     2
    ],
    [
@@ -83743,6 +83749,10 @@
    ],
    [
     "supabase/functions/route-analyzer/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-uapi/index.ts",
     2
    ],
    [
@@ -83774,12 +83784,12 @@
     2
    ],
    [
-    "scripts/uapi-collector/README.md",
-    2
+    "supabase/functions/lalamove-gateway/index.ts",
+    1
    ],
    [
-    "scripts/uapi-collector/collect.mjs",
-    2
+    "supabase/functions/lalamove-gateway/route.test.ts",
+    1
    ]
   ]
  }
