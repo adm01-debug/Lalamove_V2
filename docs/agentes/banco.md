@@ -30,7 +30,7 @@ cria/apaga dado real.
 | URL | `https://iecgydonctmabiijadsf.supabase.co` |
 | Dashboard | https://supabase.com/dashboard/project/iecgydonctmabiijadsf |
 | MCP para SQL | **nenhum nesta sessão** — ver abaixo |
-| Ledger | `supabase_migrations.schema_migrations` (`docs/DEPLOYMENT.md` > Migrations) |
+| Ledger | `supabase_migrations.schema_migrations` (registrado por `.github/workflows/apply-migrations.yml`) |
 | Migrations no repo | 153 arquivos `.sql` (`20241231000000` … `20260902000000`), sem versão duplicada |
 | Edge functions no repo | 27 pastas em `supabase/functions/` (+ `_shared/`) |
 
@@ -48,13 +48,24 @@ dono), toda afirmação sobre tabelas, RLS, policies, funções, crons e ledger 
 
 ## Como o DDL entra em produção
 
-1. **Caminho documentado hoje:** arquivo em `supabase/migrations/` → push/merge em `main` → a Lovable
-   sincroniza e aplica (`docs/DEPLOYMENT.md` > Deploy Process / Migrations). Não há workflow de migration
-   no repo (`.github/workflows/ci.yml` é o único arquivo, e o job `deploy` só dá `echo "Deploy automático
-   via Lovable"`). Logo: **o merge é o apply** — não existe passo de aprovação humana entre os dois.
+1. **Fluxo real (2026-11): merge NÃO aplica nada.** Arquivo em `supabase/migrations/` → PR → merge em
+   `main` → **alguém dispara `.github/workflows/apply-migrations.yml`** (`workflow_dispatch`, inputs
+   `files` — lista em ordem de aplicação — e `dry_run`) → conferir o ledger
+   `supabase_migrations.schema_migrations` (o próprio workflow registra `version`/`name`, best-effort).
+
+   - **O único gatilho é `workflow_dispatch`**: não há `push` nem `schedule`. Migration mergeada **não
+     está em produção** até esse disparo.
+   - O disparo roda DDL na produção `iecgydonctmabiijadsf` e é **ação do dono** (regra 8 do AGENTS.md).
+   - **Cada arquivo roda em requisição própria** (transação própria): permite `ALTER TYPE ... ADD VALUE`
+     num arquivo e o uso no seguinte, e significa que erro no meio da lista deixa os anteriores
+     aplicados.
+   - Referências de deploy: `.github/workflows/deploy-edges.yml` (edges) e `docs/agentes/deploy.md`.
+     `docs/DEPLOYMENT.md` estava desatualizado e foi retificado em 2026-11-29.
 2. **Ordem obrigatória: arquivo → PR → merge em `main` → deploy do código → apply.** Nunca DDL a partir de
    branch aberta. `REVOKE`, `DROP`, rename ou mudança de contrato de função usada pelo front/edges: nunca
-   antes do deploy do código correspondente.
+   antes do deploy do código correspondente. Depois do apply, confira o ledger
+   (`SELECT max(version) FROM supabase_migrations.schema_migrations`) antes de dizer que a produção
+   está na altura do repo.
 3. **Versão sem colisão:** antes de criar o arquivo, `ls supabase/migrations | tail` e busque PRs abertas
    tocando `supabase/migrations/`. Padrão de nome: `YYYYMMDDHHMMSS_slug.sql` (as antigas da Lovable usam
    um UUID no lugar do slug). Confirme no ledger (`SELECT max(version) FROM
