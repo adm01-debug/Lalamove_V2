@@ -157,9 +157,20 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 036 — UI concede acesso por papel já expirado (front-end ignora expires_at que o banco respeita) — onda 1 — Alta
 - [ ] 037 — Exigir MFA nas rotas que concedem privilégio — onda 1 — Alta
 - [ ] 038 — Inverter o default do ProtectedRoute para exigir MFA, liberando explicitamente as exceções — onda 1 — Alta
-- [ ] 039 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado — onda 1 — Média
-- [ ] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
-- [ ] 041 — geo_blocks: tabela usada pelo front não é criada por nenhuma migration, não tem ENABLE RLS nem policy de SELECT no repo, e quebra o banco descartável — onda 1 — Média
+- [x] 039 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado — onda 1 — Média
+  > Os dois triggers passam a fazer `RETURNING id` + `add_job('notification', …, 9|7, …)`; corrige também a escala do `usage_ratio` (0-100, não 0-1). PR #451 (DDL, aguarda o dono).
+- [x] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
+  > Edge pública `password-reset-request` (+ RPC `email_has_account`) grava a solicitação com service_role; sempre responde 202. PR #452 (DDL + edge nova, aguarda o dono).
+- [x] 041 — geo_blocks: tabela usada pelo front não é criada por nenhuma migration, não tem ENABLE RLS nem policy de SELECT no repo, e quebra o banco descartável — onda 1 — Média
+  > Nenhuma das 216 migrations criava `geo_blocks` (drift de sync Lovable): 20260108144121:228 abortava com
+  > `relation public.geo_blocks does not exist` em banco novo. Migration `20261128200000_geo_blocks_baseline.sql`
+  > versiona o shape (do `types.ts` gerado + as 2 constraints que as migrations nomeiam), liga `ENABLE ROW LEVEL
+  > SECURITY` e cria as 5 policies que a P-08 verificou em produção (admin ALL/INSERT/UPDATE/DELETE + manager SELECT),
+  > cada uma só se não existir. Provado em Postgres 15 descartável: sem a baseline o bloco 15 dá 42P01; com ela,
+  > 0 erros, `relrowsecurity = t` e as 5 policies idênticas às de produção; reaplicar dá 0 erros (idempotente).
+  > `geo_blocks` era a ÚNICA tabela referenciada pela 20260108144121 sem CREATE anterior (27 referenciadas, 1 faltando).
+  > Achado colateral anotado, fora do escopo: rodar as 216 migrations numa base virgem ainda dá 45 falhas
+  > (publication `supabase_realtime`, schema `cron`, `vault`, `auth.role()` — ausências do Supabase, mais 5 de shape real).
 - [ ] 042 — job_queue: policies permissivas de 2025 nunca removidas — leitura por qualquer autenticado e INSERT validado por metadado que o próprio usuário controla — onda 1 — Média
 - [ ] 043 — refresh_cache_view executável por qualquer autenticado, sem checagem de papel — onda 1 — Média
 - [ ] 044 — check-external-api: health check sem autorização alguma que queima credenciais pagas (Mapbox/Google geocoding) por request e fora do orçamento do geo-gateway — onda 1 — Média
