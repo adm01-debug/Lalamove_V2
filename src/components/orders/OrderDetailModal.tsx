@@ -556,6 +556,9 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
         });
       } catch (error) {
         logger.error('Failed to evaluate driver:', error);
+        toast.error('Não foi possível avaliar o motorista', {
+          description: error instanceof Error ? error.message : 'Tente novamente em instantes.',
+        });
       }
     };
 
