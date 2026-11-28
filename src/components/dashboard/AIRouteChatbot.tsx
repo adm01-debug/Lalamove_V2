@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { useFeatureFlag } from '@/hooks/useFeatureFlags';
+import { usePermissions } from '@/hooks/usePermissions';
 
 interface Message {
   id: string;
@@ -26,6 +27,9 @@ export function AIRouteChatbot() {
   // Kill-switch de produto: a flag `ai_route_optimization` desliga o assistente
   // sem precisar de deploy. Enquanto carrega, não renderiza para evitar flash.
   const { isEnabled: aiRouteEnabled, isLoading: flagsLoading } = useFeatureFlag('ai_route_optimization');
+  // A edge route-analyzer exige admin/manager (consome IA paga e le pedidos completos).
+  // Esconder aqui evita oferecer um botao que so devolveria 403.
+  const { isManagerOrAbove, isLoading: rolesLoading } = usePermissions();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -111,7 +115,7 @@ export function AIRouteChatbot() {
     sendMessage(action.message, action.action);
   };
 
-  if (flagsLoading || !aiRouteEnabled) {
+  if (flagsLoading || rolesLoading || !aiRouteEnabled || !isManagerOrAbove()) {
     return null;
   }
 
