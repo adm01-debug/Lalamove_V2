@@ -201,7 +201,7 @@ export async function importCoseKey(key: CoseKey): Promise<CryptoKey> {
     // ES256: a chave publica P-256 vai como ponto nao comprimido 0x04 || X || Y.
     return await crypto.subtle.importKey(
       "raw",
-      concat([new Uint8Array([0x04]), key.x, key.y]),
+      toBuffer(concat([new Uint8Array([0x04]), key.x, key.y])),
       { name: "ECDSA", namedCurve: "P-256" },
       false,
       ["verify"],
@@ -210,7 +210,7 @@ export async function importCoseKey(key: CoseKey): Promise<CryptoKey> {
   if (key.kty === 3 && key.n && key.e) {
     return await crypto.subtle.importKey(
       "spki",
-      rsaToSpki(key.n, key.e),
+      toBuffer(rsaToSpki(key.n, key.e)),
       { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
       false,
       ["verify"],
@@ -269,11 +269,19 @@ export function readAuthenticatorData(authenticatorData: Uint8Array): {
 }
 
 export async function sha256(bytes: Uint8Array): Promise<Uint8Array> {
-  return new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", toBuffer(bytes)));
 }
 
 /** ECDSA do WebAuthn vem em DER; WebCrypto espera r||s. */
-export function derToRawSignature(der: Uint8Array): Uint8Array {
+/** Copia para um ArrayBuffer concreto: `Uint8Array<ArrayBufferLike>` (o que vem de
+ * `.slice`) nao satisfaz `BufferSource` no TypeScript 5.7+ por causa de SharedArrayBuffer. */
+function toBuffer(bytes: Uint8Array): ArrayBuffer {
+  const out = new ArrayBuffer(bytes.byteLength);
+  new Uint8Array(out).set(bytes);
+  return out;
+}
+
+export function derToRawSignature(der: Uint8Array): ArrayBuffer {
   if (der[0] !== 0x30) throw new Error("assinatura nao e DER");
   let i = 2;
   if (der[1] & 0x80) i += der[1] & 0x7f;
@@ -294,8 +302,9 @@ export function derToRawSignature(der: Uint8Array): Uint8Array {
     out.set(v.slice(Math.max(0, v.length - 32)), 32 - Math.min(32, v.length));
     return out;
   };
-  return concat([pad(trim(r)), pad(trim(s))]);
+  return toBuffer(concat([pad(trim(r)), pad(trim(s))]));
 }
+
 function isPasskeyRow(v: unknown): v is PasskeyRow {
   return typeof v === "object" && v !== null &&
     typeof (v as PasskeyRow).id === "string" &&
@@ -412,14 +421,14 @@ export async function verifyAssertion(
         { name: "ECDSA", hash: "SHA-256" },
         key,
         derToRawSignature(signature),
-        signed,
+        toBuffer(signed),
       );
     } else {
       verified = await crypto.subtle.verify(
         "RSASSA-PKCS1-v1_5",
         key,
-        signature,
-        signed,
+        toBuffer(signature),
+        toBuffer(signed),
       );
     }
   } catch {

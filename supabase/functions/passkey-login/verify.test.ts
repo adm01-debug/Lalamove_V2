@@ -358,7 +358,10 @@ Deno.test("derToRawSignature desfaz o DER do ECDSA", async () => {
     ),
   );
   const der = derFromRaw(raw);
-  assertEquals(bytesToB64url(derToRawSignature(der)), bytesToB64url(raw));
+  assertEquals(
+    bytesToB64url(new Uint8Array(derToRawSignature(der))),
+    bytesToB64url(raw),
+  );
   const pub = await crypto.subtle.importKey(
     "raw",
     new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey)),
