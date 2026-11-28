@@ -123,6 +123,24 @@ Deno.test('translateParams ignora valor não-string e não inventa chave', () =>
   assertEquals(translateParams(), {});
 });
 
+Deno.test('params reservados (action, key) são descartados: o chamador não troca a ação roteada', () => {
+  // Etapa 051: sem este filtro, `{"action":"cities","params":{"action":"set-webhook"}}`
+  // fazia a telemetria registrar `cities` e a URL final chamar `set-webhook`.
+  assertEquals(
+    translateParams({ action: 'set-webhook', key: 'outra-chave', page: '2' }),
+    { page: '2' },
+  );
+  assertEquals(translateParams({ action: 'cities' }).action, undefined);
+});
+
+Deno.test('alias também não escapa do filtro de reservados', () => {
+  // Um alias apontando para nome reservado também precisa ser bloqueado.
+  const entrada = { action: 'x', order_id: 'O1' };
+  const saida = translateParams(entrada);
+  assertEquals(saida, { orderId: 'O1' });
+  assertEquals(Object.keys(saida).includes('action'), false);
+});
+
 Deno.test('target uapi também resolve as ações v3 (o front manda tudo como unified)', () => {
   const r = routeAction('uapi', 'cities');
   if (isUnsupported(r) || r === null) throw new Error('deveria rotear');

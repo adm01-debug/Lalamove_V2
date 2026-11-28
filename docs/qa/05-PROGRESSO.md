@@ -220,7 +220,21 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 048 — llm-wh: o proxy de webhook quebra a assinatura v3 da Lalamove — todo evento repassado por ele é recusado com 401 — onda 1 — Média
 - [ ] 049 — O campo que decide o efeito colateral do webhook (eventType) fica de fora da assinatura HMAC, e a checagem de frescor e opcional — onda 1 — Média
 - [ ] 050 — O webhook grava no banco antes de qualquer autenticacao valida, com limite de requisicoes guardado so na memoria do processo e sem politica de retencao — onda 1 — Média
-- [ ] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a propria lista branca de acoes — onda 1 — Média
+- [x] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a própria lista branca —
+  > onda 1 — Média
+  > A action de destino era escrita na query **antes** do loop que copia os `params` do chamador, e `URLSearchParams.set`
+  > substitui: com `{"action":"cities","params":{"action":"set-webhook"}}` o gateway acreditava ter roteado para `cities`
+  > (telemetria, logs e alertas registrando `cities`) e a URL final chamava `set-webhook` — o que anulava as ações
+  > marcadas `unsupported` e as que nem estão na tabela.
+  > Feito na forma que o revisor pediu: `CHAVES_RESERVADAS = {action, key}` filtradas em **`translateParams`** (o ponto que
+  > monta a URL), incluindo o nome **depois** do alias, e no caminho do proxy externo os params passam a ser copiados
+  > **antes** de `key`/`action`. Não virou lista negra no schema, pelo motivo que ele deu: a defesa pertence a quem monta
+  > a URL, senão volta na próxima chave reservada. `PARAM_ALIASES` continua funcionando (`order_id` → `orderId`).
+  > Registrado o enquadramento do revisor: isto **não** é correção de segurança — a falta de RBAC por action na
+  > `lalamove-api` (onde `set-webhook`, `cancel` e `change-driver` estão abertos a qualquer autenticado, inclusive viewer)
+  > é item maior e separado.
+  > Provado em `route.test.ts` (**16 passed**, 2 casos novos): `{action:'set-webhook', key:'outra-chave', page:'2'}` →
+  > `{page:'2'}`; o alias não escapa do filtro. `deno check` limpo.
 - [ ] 052 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador — onda 1 — Média
 - [ ] 053 — Token de acesso do Bitrix24 viaja na query string e o telefone completo vai para o log no caminho Zapp — onda 1 — Média
 - [ ] 054 — Telemetria de erro do front escreve com a chave publica sem o token da sessao, e a policy exige usuario autenticado — onda 1 — Média

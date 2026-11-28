@@ -51,11 +51,22 @@ const PARAM_ALIASES: Record<string, string> = {
   http_method: 'httpMethod',
 };
 
+// Etapa 051: nomes que a propria montagem da URL usa. Se o chamador puder
+// manda-los, `url.searchParams.set` substitui o valor roteado e a acao de
+// destino deixa de ser a da lista branca — com `{"action":"cities","params":
+// {"action":"set-webhook"}}` a telemetria registraria `cities` e a Lalamove
+// receberia `set-webhook`. A defesa fica AQUI, no ponto que monta a URL, e nao
+// numa lista negra no schema: a proxima chave reservada ja nasce protegida.
+const CHAVES_RESERVADAS = new Set(['action', 'key']);
+
 export function translateParams(params: Record<string, string> = {}): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(params)) {
     if (typeof v !== 'string') continue;
-    out[PARAM_ALIASES[k] ?? k] = v;
+    if (CHAVES_RESERVADAS.has(k)) continue;
+    const nome = PARAM_ALIASES[k] ?? k;
+    if (CHAVES_RESERVADAS.has(nome)) continue;
+    out[nome] = v;
   }
   return out;
 }
