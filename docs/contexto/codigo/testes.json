@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 203,
+ "total": 205,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 56,
+  "edge (deno)": 58,
   "guard (node --test)": 34,
   "unit (vitest)": 95
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 58
+   "arquivos": 60
   },
   {
    "padrao": "guards em scripts/",
@@ -1318,6 +1318,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/_shared/bitrix24-token.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 174,
+   "testa": [
+    "supabase/functions/_shared/bitrix24-token.ts"
+   ],
+   "casos": 15
+  },
+  {
    "arquivo": "supabase/functions/_shared/channels/sms.test.ts",
    "tipo": "edge (deno)",
    "linhas": 139,
@@ -1725,6 +1734,15 @@
    "casos": 21
   },
   {
+   "arquivo": "supabase/functions/new-device-alert/authorize.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 70,
+   "testa": [
+    "supabase/functions/new-device-alert/authorize.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/route-analyzer/gate.test.ts",
    "tipo": "edge (deno)",
    "linhas": 195,
@@ -1995,6 +2013,7 @@
   "src/utils/exportUtils.ts": 1,
   "src/utils/timeUtils.ts": 1,
   "supabase/functions/_shared/bitrix24-domain.ts": 1,
+  "supabase/functions/_shared/bitrix24-token.ts": 1,
   "supabase/functions/_shared/channels/sms.ts": 2,
   "supabase/functions/_shared/channels/whatsapp-test.ts": 1,
   "supabase/functions/_shared/channels/zapp.ts": 1,
@@ -2034,6 +2053,7 @@
   "supabase/functions/lalamove-uapi/statement-items.ts": 1,
   "supabase/functions/lalamove-webhook/normalize.ts": 1,
   "supabase/functions/lalamove-webhook/security.ts": 1,
+  "supabase/functions/new-device-alert/authorize.ts": 1,
   "supabase/functions/route-analyzer/gate.ts": 1,
   "supabase/functions/send-notification/message-id.ts": 1,
   "supabase/functions/send-notification/quiet-hours.ts": 1,
@@ -2174,7 +2194,6 @@
    "get-mapbox-token",
    "llm-wh",
    "mcp-query",
-   "new-device-alert",
    "rotate-tokens",
    "seed-fix-rls"
   ],

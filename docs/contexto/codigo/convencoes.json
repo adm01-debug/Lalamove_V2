@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (62)",
-   "supabase/functions/<edge> (58)",
+   "supabase/functions/<edge> (60)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)",
+   "fix: new-device-alert so aceita userId/userEmail do proprio JWT (#436)",
+   "fix: evaluate-driver exige papel e ignora estatisticas inventadas (#425)",
    "fix: route-analyzer exige admin/manager, limita IA por usuario e corta message em 1000 (#435)",
-   "fix: test-notification so chama o webhook N8N gravado na configuracao do alerta (#437)",
-   "fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)",
-   "fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)",
-   "fix: lalamove-api exige papel minimo por acao (#426)"
+   "fix: test-notification so chama o webhook N8N gravado na configuracao do alerta (#437)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "924cd11dadc191f781519023ef37bd99b2bfacad",
+  "commit": "8681a0905910dbcf8ab371ee57b66e9cdb6f1c38",
   "branch": "main",
-  "data_commit": "2026-11-28T16:40:10-03:00",
+  "data_commit": "2026-11-28T17:17:32-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "8681a09",
+    "data": "2026-11-28",
+    "assunto": "fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)"
+   },
+   {
+    "sha": "01040ba",
+    "data": "2026-11-28",
+    "assunto": "fix: new-device-alert so aceita userId/userEmail do proprio JWT (#436)"
+   },
+   {
+    "sha": "cfb6513",
+    "data": "2026-11-28",
+    "assunto": "fix: evaluate-driver exige papel e ignora estatisticas inventadas (#425)"
+   },
    {
     "sha": "924cd11",
     "data": "2026-11-28",
@@ -116,28 +131,13 @@
     "sha": "369bb44",
     "data": "2026-11-26",
     "assunto": "fix: status da sessão UAPI deixa de usar token_expires_at como verdade (#398)"
-   },
-   {
-    "sha": "70d6fad",
-    "data": "2026-11-26",
-    "assunto": "fix: status de conexão lê a sessão UAPI real em vez de listar cidades (#397)"
-   },
-   {
-    "sha": "81000bb",
-    "data": "2026-11-26",
-    "assunto": "fix: le o payload cru da UAPI no saldo, perfil, extrato, veiculos e areas (#396)"
-   },
-   {
-    "sha": "65e8ade",
-    "data": "2026-11-26",
-    "assunto": "fix: botao Atualizar Token grava sessao UAPI e admin real deixa de levar 403 (#395)"
    }
   ],
-  "arquivos_mudados_7d": 502,
+  "arquivos_mudados_7d": 499,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 84
+    "mudancas": 86
    },
    {
     "pasta": "src/components/map",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -228,6 +228,10 @@
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 13
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/geo-gateway/index.ts",
@@ -282,10 +286,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 9
    },
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1183,
-  "arquivos_codigo": 752,
-  "linhas_codigo": 146774,
+  "arquivos_total": 1187,
+  "arquivos_codigo": 756,
+  "linhas_codigo": 147266,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 214,
   "cron_jobs": 24,
-  "testes": 203,
+  "testes": 205,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -563,8 +563,8 @@
    "linhas": 1091
   },
   "supabase/functions": {
-   "arquivos": 143,
-   "linhas": 31781
+   "arquivos": 147,
+   "linhas": 32273
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "supabase/functions/evaluate-driver/index.ts",
-   "linhas": 844
+   "linhas": 868
   },
   {
    "arquivo": "scripts/uapi-collector/collect.mjs",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 556,
- "arestas": 1848,
+ "nos": 558,
+ "arestas": 1851,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -153,15 +153,15 @@
    "importado_por": 9
   },
   {
+   "arquivo": "supabase/functions/_shared/auth.ts",
+   "importado_por": 9
+  },
+  {
    "arquivo": "src/components/map/types.ts",
    "importado_por": 8
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 8
-  },
-  {
-   "arquivo": "src/components/ui/separator.tsx",
    "importado_por": 8
   }
  ],

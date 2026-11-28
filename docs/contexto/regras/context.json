@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "924cd11dadc191f781519023ef37bd99b2bfacad",
+  "sha": "8681a0905910dbcf8ab371ee57b66e9cdb6f1c38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 19:58 UTC",
-  "files_total": 1177,
-  "code_files": 986,
-  "code_lines": 169362
+  "generated_at": "2026-11-28 20:34 UTC",
+  "files_total": 1181,
+  "code_files": 990,
+  "code_lines": 169854
  },
  "version": "1.3.2",
- "facts_hash": "be84221f0e97dcaa",
+ "facts_hash": "f14efdf584a56d4f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 390,
+   ".ts": 394,
    ".tsx": 247,
    ".sql": 225,
    ".mjs": 111,
@@ -19501,7 +19501,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "alerts",
      "driver_approval_queue",
@@ -19509,7 +19509,8 @@
      "driver_incidents",
      "drivers",
      "lalamove_orders",
-     "risk_rules"
+     "risk_rules",
+     "user_roles"
     ],
     "env": [
      "ALLOWED_ORIGINS",
@@ -19920,7 +19921,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "auth_logs",
      "new_device_alerts",
@@ -19929,6 +19930,7 @@
     "env": [
      "ALLOWED_ORIGINS",
      "RESEND_API_KEY",
+     "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -23402,8 +23404,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 143,
-   "lines": 31781,
+   "files": 147,
+   "lines": 32273,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23456,6 +23458,7 @@
    "exports": [
     "auth.ts: requireRole, requireAdmin",
     "bitrix24-domain.ts: ResolucaoDominio, normalizarHost, resolverDominioBitrix24, urlPortalBitrix24",
+    "bitrix24-token.ts: BitrixTokensRefreshable, RefreshResult, RefreshDeps, tokenExpirado, renovarTokenBitrix24",
     "contract.ts: ContractVersion, SUPPORTED_VERSIONS, DEFAULT_VERSION, RECOMMENDED_VERSION, DEPRECATED_VERSIONS, DEPRECATION_SCHEDULE",
     "cors.ts: corsHeaders",
     "geo-precision.ts: GeoPrecision, ACCURACY_TO_PRECISION, precisionFromAccuracy",
@@ -23492,16 +23495,15 @@
     "geocode-fallback.ts: GeocodeFallbackResult, GeocodeFallbackDeps, geocodeAddress, geocodeOrderFallback",
     "index.ts: CHANGE_DRIVER_REASONS",
     "route.ts: GatewayTarget, RoutedCall, UnsupportedCall, RouteResult, isUnsupported, translateParams",
-    "session-renewal.ts: REFRESH_TOKEN_MIN_LENGTH, hasUsableRefreshToken",
-    "snapshot-watchdog.ts: SnapshotHealthReason, SnapshotHealth, evaluateSnapshotHealth, CRITICAL_SNAPSHOT_RESOURCES, SnapshotResourceRow, ResourceFreshness"
+    "session-renewal.ts: REFRESH_TOKEN_MIN_LENGTH, hasUsableRefreshToken"
    ],
    "docs": [
     "bitrix24-domain.ts: Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …",
+    "bitrix24-token.ts: Renovacao do token OAuth do Bitrix24. Extraido do `bitrix24-sync` para poder ser chamado direto (sem HTTP contra a propria edge, que exige JWT e devolvia 401). Duas licoes que este modulo carrega, ambas observadas no defeito original: 1. o token renovado PRECISA voltar para quem chamou -- renovar e …",
     "contract.integration.test.ts: ============================================================================ Testes de INTEGRAÇÃO I/O REAIS — chamam as Edge Functions IMPLANTADAS via HTTP e validam, contra o runtime real: 1. 422 → payload sem campo obrigatório retorna o formato único de erro. 2. Tipos → payload com tipo/enum incor …",
     "contract.test.ts: ============================================================================ Testes de Contrato — Validam que payloads válidos e inválidos produzem respostas CONSISTENTES em todos os webhooks e Edge Functions. Cobertura: - Payload válido → ok:true - Campos ausentes → 422 + formato único - Tipos inco …",
     "contract.ts: ============================================================================ Contract Layer — Validação de schema + formato único de erro para todas as Edge Functions e webhooks. Objetivos (Front-End/Back-End Sênior): - Formato de erro 422 CONSISTENTE em TODOS os endpoints: { error: { code, message, …",
-    "cors.ts: Shared CORS headers for Edge Functions In production, you should ideally restrict 'Access-Control-Allow-Origin' to your specific frontend domain(s).",
-    "geo-precision.ts: Precisao de geocodificacao — fonte unica do mapeamento `accuracy` do Mapbox (`properties.coordinates.accuracy`) para o vocabulario de negocio `GeoPrecision`. Etapa 13 do plano de 100 etapas: o mapa vivia so dentro de `geo-gateway/providers/mapbox.ts`. Extraido para ca porque o `geo-gateway` nao e o …"
+    "cors.ts: Shared CORS headers for Edge Functions In production, you should ideally restrict 'Access-Control-Allow-Origin' to your specific frontend domain(s)."
    ],
    "deps": [
     "https:",
@@ -23516,6 +23518,8 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/bitrix24-domain.test.ts",
     "supabase/functions/_shared/bitrix24-domain.ts",
+    "supabase/functions/_shared/bitrix24-token.test.ts",
+    "supabase/functions/_shared/bitrix24-token.ts",
     "supabase/functions/_shared/contract.integration.test.ts",
     "supabase/functions/_shared/contract.test.ts",
     "supabase/functions/_shared/contract.ts",
@@ -23590,9 +23594,7 @@
     "supabase/functions/job-worker/geo-freshness.test.ts",
     "supabase/functions/job-worker/index.ts",
     "supabase/functions/job-worker/notification-bridge.test.ts",
-    "supabase/functions/job-worker/route-fixture-replay.test.ts",
-    "supabase/functions/lalamove-api/coordinates.test.ts",
-    "supabase/functions/lalamove-api/coordinates.ts"
+    "supabase/functions/job-worker/route-fixture-replay.test.ts"
    ]
   },
   {
@@ -25423,7 +25425,8 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/lalamove-gateway/index.ts",
-    "supabase/functions/mcp-query/index.ts"
+    "supabase/functions/mcp-query/index.ts",
+    "supabase/functions/new-device-alert/index.ts"
    ],
    "SUPABASE_API_URL": [
     "scripts/inventario/gerar-banco.mjs"
@@ -25817,6 +25820,9 @@
    ]
   },
   "external": {
+   "https://${deps.domain}": [
+    "supabase/functions/_shared/bitrix24-token.ts"
+   ],
    "https://${domain}": [
     "supabase/functions/bitrix24-sync/index.ts"
    ],
@@ -42861,6 +42867,66 @@
     "name": "secret invalido falha em vez de cair no gravado"
    },
    {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "tokenExpirado: data no passado expira"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "tokenExpirado: data no futuro vale"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "tokenExpirado: data vazia conta como expirada"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "tokenExpirado: data ilegivel conta como expirada"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: sucesso devolve o access_token NOVO"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: grava o refresh_token rotacionado"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: expires_at respeita o expires_in menos a margem de 60s"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: provedor devolve error -> erro legivel, nao RangeError/500"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: 401 do provedor vira 400 (credencial, nao indisponibilidade)"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: 500 do provedor vira 502"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: sem expires_in nao monta data invalida"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: resposta sem JSON vira 502"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: falha de rede vira 502 com detalhe"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: sem credenciais nao chama o provedor"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
+    "name": "renovar: falha ao gravar aborta com 500 (refresh ja rotacionado no Bitrix)"
+   },
+   {
     "file": "supabase/functions/_shared/contract.integration.test.ts",
     "name": "[I/O][${c.fn}] campo ausente → 422 formato único"
    },
@@ -45023,6 +45089,30 @@
    {
     "file": "supabase/functions/lalamove-webhook/security.test.ts",
     "name": "[classify] assinatura errada no header permanece falha real"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/authorize.test.ts",
+    "name": "usuario do JWT igual ao do corpo passa"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/authorize.test.ts",
+    "name": "userId de outra pessoa e 403 (nao grava device/auditoria no nome de B)"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/authorize.test.ts",
+    "name": "e-mail diferente do JWT e 403 (nao manda alerta para terceiro)"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/authorize.test.ts",
+    "name": "comparacao de e-mail ignora maiusculas"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/authorize.test.ts",
+    "name": "sem JWT valido e 401 e nada e gravado"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/authorize.test.ts",
+    "name": "usuario sem e-mail no JWT usa o do corpo (fluxo de service_role/telefone)"
    },
    {
     "file": "supabase/functions/route-analyzer/gate.test.ts",
@@ -53237,6 +53327,8 @@
    "supabase/functions/lalamove-uapi/index.ts",
    "supabase/functions/lalamove-webhook/index.ts",
    "supabase/functions/llm-wh/index.ts",
+   "supabase/functions/new-device-alert/authorize.test.ts",
+   "supabase/functions/new-device-alert/authorize.ts",
    "supabase/functions/new-device-alert/index.ts",
    "supabase/functions/rotate-tokens/index.ts",
    "supabase/functions/route-analyzer/gate.test.ts",
@@ -75177,6 +75269,50 @@
    ],
    "doc": "Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …"
   },
+  "supabase/functions/_shared/bitrix24-token.test.ts": {
+   "path": "supabase/functions/_shared/bitrix24-token.test.ts",
+   "lines": 174,
+   "is_test": true,
+   "temporal": [
+    "const { d } = deps(json({ access_token: \"a\", refresh_token: \"r\", expires_in: 3600 }), async (n) => {",
+    "const { d, chamadas } = deps(json({ access_token: \"a\", expires_in: 1 }));",
+    "json({ access_[REDACTED], refresh_[REDACTED], expires_in: 3600 }),",
+    "json({ access_token: \"a\", refresh_token: \"r2\", expires_in: 3600 }),",
+    "json({ access_token: \"novo\", refresh_[REDACTED], expires_in: 3600 }),"
+   ],
+   "tests": [
+    "tokenExpirado: data no passado expira",
+    "tokenExpirado: data no futuro vale",
+    "tokenExpirado: data vazia conta como expirada",
+    "tokenExpirado: data ilegivel conta como expirada",
+    "renovar: sucesso devolve o access_token NOVO",
+    "renovar: grava o refresh_token rotacionado",
+    "renovar: expires_at respeita o expires_in menos a margem de 60s",
+    "renovar: provedor devolve error -> erro legivel, nao RangeError/500",
+    "renovar: 401 do provedor vira 400 (credencial, nao indisponibilidade)",
+    "renovar: 500 do provedor vira 502",
+    "renovar: sem expires_in nao monta data invalida",
+    "renovar: resposta sem JSON vira 502",
+    "renovar: falha de rede vira 502 com detalhe",
+    "renovar: sem credenciais nao chama o provedor",
+    "renovar: falha ao gravar aborta com 500 (refresh ja rotacionado no Bitrix)"
+   ]
+  },
+  "supabase/functions/_shared/bitrix24-token.ts": {
+   "path": "supabase/functions/_shared/bitrix24-token.ts",
+   "lines": 135,
+   "exports": [
+    "interface BitrixTokensRefreshable",
+    "type RefreshResult",
+    "interface RefreshDeps",
+    "function tokenExpirado",
+    "function renovarTokenBitrix24"
+   ],
+   "external_urls": [
+    "https://${deps.domain}/oauth/token/…"
+   ],
+   "doc": "Renovacao do token OAuth do Bitrix24. Extraido do `bitrix24-sync` para poder ser chamado direto (sem HTTP contra a propria edge, que exige JWT e devolvia 401). Duas licoes que este modulo carrega, ambas observadas no defeito original: 1. o token renovado PRECISA voltar para quem chamou -- renovar e …"
+  },
   "supabase/functions/_shared/contract.integration.test.ts": {
    "path": "supabase/functions/_shared/contract.integration.test.ts",
    "lines": 271,
@@ -76904,7 +77040,7 @@
   },
   "supabase/functions/bitrix24-sync/index.ts": {
    "path": "supabase/functions/bitrix24-sync/index.ts",
-   "lines": 418,
+   "lines": 446,
    "tables": [
     {
      "table": "bitrix24_tokens",
@@ -76921,6 +77057,10 @@
     {
      "table": "bitrix24_tokens",
      "op": "select"
+    },
+    {
+     "table": "bitrix24_tokens",
+     "op": "update"
     },
     {
      "table": "lalamove_orders",
@@ -77298,7 +77438,7 @@
   },
   "supabase/functions/evaluate-driver/index.ts": {
    "path": "supabase/functions/evaluate-driver/index.ts",
-   "lines": 844,
+   "lines": 868,
    "tables": [
     {
      "table": "drivers",
@@ -80121,9 +80261,32 @@
    ],
    "doc": "============================================================================ mcp-query — introspecção e diagnóstico de banco para administradores. Modelo de segurança (mesmo padrão do external-db-bridge / migrate-helper): 1. Exige `Authorization: Bearer <JWT>` válido (validado em código, pois a funç …"
   },
+  "supabase/functions/new-device-alert/authorize.test.ts": {
+   "path": "supabase/functions/new-device-alert/authorize.test.ts",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "usuario do JWT igual ao do corpo passa",
+    "userId de outra pessoa e 403 (nao grava device/auditoria no nome de B)",
+    "e-mail diferente do JWT e 403 (nao manda alerta para terceiro)",
+    "comparacao de e-mail ignora maiusculas",
+    "sem JWT valido e 401 e nada e gravado",
+    "usuario sem e-mail no JWT usa o do corpo (fluxo de service_role/telefone)"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/new-device-alert/authorize.ts": {
+   "path": "supabase/functions/new-device-alert/authorize.ts",
+   "lines": 42,
+   "exports": [
+    "type CallerCheck",
+    "function authorizeCaller"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/new-device-alert/index.ts": {
    "path": "supabase/functions/new-device-alert/index.ts",
-   "lines": 291,
+   "lines": 310,
    "tables": [
     {
      "table": "user_devices",
@@ -80161,6 +80324,7 @@
    "env": [
     "ALLOWED_ORIGINS",
     "RESEND_API_KEY",
+    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -82484,10 +82648,45 @@
   }
  },
  "git": {
-  "sha": "924cd11dadc191f781519023ef37bd99b2bfacad",
+  "sha": "8681a0905910dbcf8ab371ee57b66e9cdb6f1c38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "8681a09",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/bitrix24-token.test.ts",
+     "supabase/functions/_shared/bitrix24-token.ts",
+     "supabase/functions/bitrix24-sync/index.ts"
+    ]
+   },
+   {
+    "sha": "01040ba",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: new-device-alert so aceita userId/userEmail do proprio JWT (#436)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/new-device-alert/authorize.test.ts",
+     "supabase/functions/new-device-alert/authorize.ts",
+     "supabase/functions/new-device-alert/index.ts"
+    ]
+   },
+   {
+    "sha": "cfb6513",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: evaluate-driver exige papel e ignora estatisticas inventadas (#425)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/evaluate-driver/index.ts"
+    ]
+   },
    {
     "sha": "924cd11",
     "date": "2026-11-28",
@@ -82835,50 +83034,20 @@
      "supabase/functions/telemetry-csp-report/report.ts",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "ae61223",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "infra: hardening de banco - search_path, indices de FK, initplan de RLS, audit_log e PK de tracking_events (#392)",
-    "files": [
-     "supabase/migrations/20261126180000_hardening_searchpath_indices_fk.sql",
-     "supabase/migrations/20261126190000_audit_log_policies_restritas.sql",
-     "supabase/migrations/20261126200000_rls_auth_initplan.sql",
-     "supabase/migrations/20261126210000_tracking_events_pk.sql",
-     "supabase/migrations/20261126220000_revoke_anon_funcoes_definer.sql",
-     "supabase/migrations/20261126230000_revoke_authenticated_manutencao.sql"
-    ]
-   },
-   {
-    "sha": "1a40403",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: seed-fix-rls exige admin/manager e nao abre policies para anon (#393)",
-    "files": [
-     "supabase/functions/seed-fix-rls/index.ts"
-    ]
-   },
-   {
-    "sha": "70c35c5",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: filial mostra o fornecedor dono e aba sem tabela some do painel (#391)",
-    "files": [
-     "src/hooks/useExternalData.ts",
-     "src/pages/ExternalDataPage.tsx",
-     "supabase/functions/external-companies/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    10
    ],
    [
     "supabase/functions/lalamove-uapi/index.ts",
     6
+   ],
+   [
+    ".github/workflows/ci.yml",
+    4
    ],
    [
     "supabase/functions/_shared/schemas.ts",
@@ -82905,16 +83074,16 @@
     4
    ],
    [
-    ".github/workflows/ci.yml",
-    3
-   ],
-   [
     "src/hooks/useLalamove.ts",
     3
    ],
    [
     "src/hooks/useUAPI.ts",
     3
+   ],
+   [
+    "supabase/functions/bitrix24-sync/index.ts",
+    2
    ],
    [
     "supabase/functions/route-analyzer/index.ts",
@@ -82946,10 +83115,6 @@
    ],
    [
     "n8n/workflows/f02-pedido.json",
-    2
-   ],
-   [
-    "n8n/workflows/f03-rastreamento.json",
     2
    ]
   ]
