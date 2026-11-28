@@ -121,6 +121,9 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v1.x
+      # Login por biometria: verifica assinatura ECDSA real, origin, rpId,
+      # expiracao e replay do contador. Se quebrar, o painel
+      # volta a aceitar entrada sem conferir a assinatura do passkey.
       - name: Run Edge Function contract tests (in-memory)
         run: |
           deno test --allow-net --allow-env \
@@ -129,7 +132,8 @@ jobs:
             supabase/functions/lalamove-webhook/security.test.ts \
             supabase/functions/lalamove-gateway/route.test.ts \
             supabase/functions/_shared/bitrix24-token.test.ts \
-            supabase/functions/new-device-alert/client-ip.test.ts
+            supabase/functions/new-device-alert/client-ip.test.ts \
+            supabase/functions/passkey-login/verify.test.ts
       # Coletor de CSP: parser, sanitizacao e rate limit sem rede. Se quebrar, o
       # report-uri do vercel.json aponta para uma funcao que nao responde.
       - name: Run CSP report collector tests
