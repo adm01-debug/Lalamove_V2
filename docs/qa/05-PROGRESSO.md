@@ -51,8 +51,20 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 
 - [ ] 010 — Edges sensiveis so exigem login, sem nenhuma checagem de papel: viewer cria frete pago e redireciona o webhook da Lalamove — onda 1 — Crítica
 - [ ] 011 — requireAdmin da lalamove-uapi aceita papel escrito pelo proprio usuario (escalonamento) e nunca reconhece o admin de verdade — onda 1 — Crítica
-- [ ] 012 — `bitrix24-sync` action `oauth_callback` manda `BITRIX24_CLIENT_SECRET` para o domínio que vem na query — sem allowlist — onda 1 — Crítica
-- [ ] 013 — Importação em massa da UAPI rebaixa o status de pedidos existentes e sobrescreve endereço e cliente com valores de espaço reservado — onda 1 — Crítica
+- [~] 012 — `bitrix24-sync` action `oauth_callback` manda `BITRIX24_CLIENT_SECRET` para o domínio que vem na query — sem allowlist — onda 1 — Crítica
+
+  - **Já resolvido por outro agente — não aplicável.** O `case "oauth_callback"` (`bitrix24-sync/index.ts:96-111`) não lê mais `domain` da query: chama `resolverDominioBitrix24(Deno.env, null)` e só usa o host do secret/do que já está gravado; a query de `oauth_callback` (`:53-56`) serve só para a validação de contrato. Foi o mesmo trabalho da etapa 006 (PR #423). Nada a fazer.
+
+- [x] 013 — Importação em massa da UAPI rebaixa o status de pedidos existentes e sobrescreve endereço e cliente com valores de espaço reservado — onda 1 — Crítica
+
+  - **Corrigido.** `bulkImportOrders` (`lalamove-uapi/index.ts:566-...`) deixou de fazer upsert de todas as colunas:
+    - **Criação x atualização separadas**: busca por `lalamove_id` e, se o pedido existe, atualiza só `total_cost`, `metadata` e `updated_at` — endereço e cliente nunca são sobrescritos com `'N/A'`/`'Importado UAPI'` (que agora só entram quando a UAPI manda `addr_info` real, e como `null`, não literal).
+    - **Sem rebaixamento de status**: `statusPodeAvancar` (`lalamove-uapi/import-status.ts`) usa a mesma ordem de `ORDER_STATUS_RANK` do front; código da UAPI não mapeado não mexe na coluna e nada regride nem sobrescreve estado terminal. O fallback `|| 'PENDING'` só ficou na criação.
+    - **Erro do PostgREST checado**: cada `select`/`update`/`insert` captura `{ error }` e soma em `errors`; `totalImported` deixou de contar falha como sucesso (há também `totalUpdated`).
+    - **Gate**: `requireAdmin` antes do case (`index.ts:983-987`) — hoje qualquer autenticado disparava a sobrescrita.
+  - Verificação: `deno check --node-modules-dir=auto` limpo; **7 testes novos** em `lalamove-uapi/import-status.test.ts` (não regride PICKED_UP/DELIVERING, terminal não é sobrescrito, código 99/undefined não toca a coluna, mapa só com 0..3) → **7/7**; suíte da pasta `lalamove-uapi/` → **20/20**. `deno fmt --check` do `index.ts` acusa 1 arquivo não formatado **pré-existente** (confirmado por `git stash` no `main`).
+  - Pendente fora do código: dados já sobrescritos por `'N/A'`/`'Importado UAPI'` precisam de correção à parte (o plano marca como tarefa do dono; sem credencial de produção nesta sessão, não dá para medir `select count(*) from lalamove_orders where customer_name = 'Importado UAPI'`).
+
 - [ ] 014 — RLS de user_roles deixa qualquer usuario logado se promover a admin — onda 1 — Crítica
 - [ ] 015 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco — onda 1 — Crítica
 - [ ] 016 — Chave do dispatcher gravada em texto puro no comando do cron e chave publishable literal dentro de migration — contra a regra escrita do próprio repo — onda 1 — Alta

@@ -10,6 +10,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { statusPodeAvancar, UAPI_STATUS_PARA_LOCAL } from "./import-status.ts";
 import { evaluateSessionHealth } from "./session-health.ts";
 import {
   EMPTY_STATEMENT_PAGE,
@@ -564,17 +565,29 @@ async function getCancelEligibility(token: string, orderUuid: string) {
   return uapiRequest('order_cancellation_eligibility', token, { order_uuid: orderUuid });
 }
 
-// Bulk import: paginate through all orders and save to DB
+// Bulk import: percorre todas as páginas da UAPI e grava em lalamove_orders.
+//
+// C-009: o upsert por lalamove_id reescrevia TODAS as colunas. Pedido já
+// criado pelo fluxo normal (endereço, cliente, status corretos) voltava para
+// "N/A"/"Importado UAPI" quando a UAPI não trazia `addr_info`, e o mapa
+// numérico de 4 estados rebaixava PICKED_UP/DELIVERING para PENDING.
+// Regras agora:
+//  - pedido existente: só atualiza custo e metadados, nunca endereço/cliente,
+//    e só mexe no status quando a UAPI realmente informa um estado mapeado;
+//  - status nunca regride (mesma ordem de ORDER_STATUS_RANK do front);
+//  - o retorno de cada operação é checado — supabase-js devolve `error` em vez
+//    de lançar, então o try/catch sozinho contava falha como importado.
 // deno-lint-ignore no-explicit-any
 async function bulkImportOrders(
   supabase: any,
   token: string,
   args: { maxPages?: number; pageSize?: number }
-): Promise<{ totalImported: number; totalPages: number; errors: string[] }> {
+): Promise<{ totalImported: number; totalUpdated: number; totalPages: number; errors: string[] }> {
   const maxPages = args.maxPages || 10;
   const pageSize = args.pageSize || 20;
   let lastId = '';
   let totalImported = 0;
+  let totalUpdated = 0;
   let totalPages = 0;
   const errors: string[] = [];
 
@@ -592,49 +605,90 @@ async function bulkImportOrders(
 
     if (!orders || orders.length === 0) break;
 
-    // Map and upsert each order
     for (const order of orders) {
       try {
-        const statusMap: Record<number, string> = {
-          0: 'PENDING',    // Matching
-          1: 'ON_GOING',   // Em andamento
-          2: 'COMPLETED',  // Concluído
-          3: 'CANCELLED',  // Cancelado
-        };
-
-        const orderData = {
-          lalamove_id: (order.order_uuid as string) || (order.order_display_id_str as string) || '',
-          status: statusMap[order.order_status as number] || 'PENDING',
-          total_cost: ((order.final_price_fen as number) || 0) / 100,
-          currency: 'BRL',
-          pickup_address: 'N/A',
-          delivery_address: 'N/A',
-          customer_name: 'Importado UAPI',
-          updated_at: new Date().toISOString(),
-          metadata: {
-            source: 'uapi_bulk_import',
-            uapi_order_status: order.order_status,
-            vehicle_name: order.order_vehicle_name,
-            pay_type: order.pay_type,
-            display_id: order.order_display_id_str,
-            created_at_uapi: order.order_create_time,
-          },
-        };
-
-        // Extract addresses from waypoints if available
-        const waypoints = order.addr_info as Array<Record<string, unknown>> | undefined;
-        if (waypoints?.length) {
-          orderData.pickup_address = (waypoints[0]?.addr as string) || 'N/A';
-          if (waypoints.length > 1) {
-            orderData.delivery_address = (waypoints[waypoints.length - 1]?.addr as string) || 'N/A';
-            orderData.customer_name = (waypoints[waypoints.length - 1]?.contacts_name as string) || 'Importado UAPI';
-          }
+        const lalamoveId =
+          (order.order_uuid as string) || (order.order_display_id_str as string) || '';
+        if (!lalamoveId) {
+          errors.push(`Order sem identificador: ${JSON.stringify(order).slice(0, 120)}`);
+          continue;
         }
 
-        await supabase
-          .from('lalamove_orders')
-          .upsert(orderData, { onConflict: 'lalamove_id' });
+        const statusUapi = UAPI_STATUS_PARA_LOCAL[order.order_status as number];
+        const totalCost = ((order.final_price_fen as number) || 0) / 100;
+        const metadata = {
+          source: 'uapi_bulk_import',
+          uapi_order_status: order.order_status,
+          vehicle_name: order.order_vehicle_name,
+          pay_type: order.pay_type,
+          display_id: order.order_display_id_str,
+          created_at_uapi: order.order_create_time,
+        };
 
+        // Endereços só entram quando a UAPI manda waypoints de verdade.
+        const waypoints = order.addr_info as Array<Record<string, unknown>> | undefined;
+        const pickupAddress = waypoints?.length ? (waypoints[0]?.addr as string) || '' : '';
+        const deliveryAddress = waypoints && waypoints.length > 1
+          ? (waypoints[waypoints.length - 1]?.addr as string) || ''
+          : '';
+        const customerName = waypoints && waypoints.length > 1
+          ? (waypoints[waypoints.length - 1]?.contacts_name as string) || ''
+          : '';
+
+        const { data: existente, error: erroBusca } = await supabase
+          .from('lalamove_orders')
+          .select('id, status')
+          .eq('lalamove_id', lalamoveId)
+          .maybeSingle();
+
+        if (erroBusca) {
+          errors.push(`Order ${lalamoveId}: falha ao consultar (${erroBusca.message})`);
+          continue;
+        }
+
+        if (existente) {
+          // Só avança; nunca regride nem sobrescreve estado terminal.
+          const avanco = statusPodeAvancar(
+            existente.status as string | null,
+            order.order_status as number | undefined,
+          );
+
+          const { error: erroUpdate } = await supabase
+            .from('lalamove_orders')
+            .update({
+              total_cost: totalCost,
+              metadata,
+              updated_at: new Date().toISOString(),
+              ...(avanco.avanca ? { status: avanco.status } : {}),
+            })
+            .eq('id', existente.id);
+
+          if (erroUpdate) {
+            errors.push(`Order ${lalamoveId}: falha ao atualizar (${erroUpdate.message})`);
+            continue;
+          }
+          totalUpdated++;
+          continue;
+        }
+
+        const { error: erroInsert } = await supabase
+          .from('lalamove_orders')
+          .insert({
+            lalamove_id: lalamoveId,
+            status: statusUapi ?? 'PENDING',
+            total_cost: totalCost,
+            currency: 'BRL',
+            pickup_address: pickupAddress || null,
+            delivery_address: deliveryAddress || null,
+            customer_name: customerName || null,
+            updated_at: new Date().toISOString(),
+            metadata,
+          });
+
+        if (erroInsert) {
+          errors.push(`Order ${lalamoveId}: falha ao inserir (${erroInsert.message})`);
+          continue;
+        }
         totalImported++;
       } catch (e) {
         errors.push(`Order ${order.order_uuid}: ${e instanceof Error ? e.message : 'Unknown error'}`);
@@ -652,7 +706,7 @@ async function bulkImportOrders(
     await new Promise(resolve => setTimeout(resolve, 500));
   }
 
-  return { totalImported, totalPages, errors };
+  return { totalImported, totalUpdated, totalPages, errors };
 }
 
 // ========== Main Handler ==========
@@ -981,6 +1035,10 @@ serve(async (req) => {
 
       // --- Bulk Import ---
       case 'bulk-import': {
+        // C-009: sobrescrevia pedidos em lote com a service_role e nenhuma
+        // checagem — qualquer usuário autenticado reescrevia a base.
+        const adminCheck = await requireRole(req, ['admin'], corsHeaders);
+        if (adminCheck.error) return adminCheck.error;
         const importResult = await bulkImportOrders(supabase, accessToken, body);
         return new Response(
           JSON.stringify({ success: true, ...importResult, tokenRefreshed: wasRefreshed }),
