@@ -280,10 +280,10 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 060 — Nenhuma guarda de transição na única função que muda status do pedido: evento desconhecido vira 'ON_GOING' e ressuscita pedido já concluído — onda 2 — Crítica
 - [x] 061 — Job travado volta para PENDING sem incrementar attempts — laço infinito de redispatch, sem limite de tentativas — onda 2 — Alta
 - [x] 062 — banco.md ensina que "o merge e o apply" de migration e nega a existencia de workflow de migration; existe .github/workflows/apply-migrations.yml, manual — onda 2 — Alta
-- [ ] 063 — deploy.md afirma que nao existe automacao de deploy de edge function; .github/workflows/deploy-edges.yml faz exatamente isso em push para main — onda 2 — Alta
+- [x] 063 — deploy.md afirma que nao existe automacao de deploy de edge function; .github/workflows/deploy-edges.yml faz exatamente isso em push para main — onda 2 — Alta
 - [x] 064 — docs/DEPLOYMENT.md e README.md descrevem a producao na Lovable, e banco.md usa o DEPLOYMENT.md como fonte do fluxo de migration — onda 2 — Alta
-- [ ] 065 — mensageria.md manda o plantao olhar o ledger notification_messages e a edge zapp-callback; nenhum dos dois existe no repo — onda 2 — Alta
-- [ ] 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe — onda 2 — Alta
+- [x] 065 — mensageria.md manda o plantao olhar o ledger notification_messages e a edge zapp-callback; nenhum dos dois existe no repo — onda 2 — Alta
+- [x] 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe — onda 2 — Alta
 - [ ] 067 — O worker horario de renovacao do token UAPI nunca renova nada: depende de um proxy que nao existe e, no caminho de sucesso, nao grava o token novo — so zera o contador de idade — onda 2 — Alta
 - [ ] 068 — Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia — onda 2 — Alta
 - [ ] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
@@ -574,3 +574,74 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 058 — CORS das edges cai em `'*'` por omissao e ignora todas as origens alem da primeira
+  > `_shared/cors.ts` reescrito: `ORIGENS_PERMITIDAS` (de `ALLOWED_ORIGINS`, lista separada por
+  > virgula), `corsOrigin(req)` compara a origem da requisicao e **sempre** emite `Vary: Origin`;
+  > sem origem reconhecida nao emite `Access-Control-Allow-Origin` (fail-closed). `corsFor(req)` e a
+  > entrada nova; `corsHeaders` fixo ficou `@deprecated` e so os dois endpoints servidor-a-servidor
+  > (`lalamove-webhook`, `llm-wh`) e o `lalamove-token-refresh` continuam nele.
+  > 21 edges migradas; em `passkey-login`, `geo-admin` e `route-analyzer` o helper `json(body, status)`
+  > passou a receber `req` (senao `corsFor(req)` ficava fora de escopo — erro real pego pelo `deno check`).
+  > **Provado em producao:** `OPTIONS /functions/v1/lalamove-api` com `Origin:
+  > https://site-de-teste.invalid` respondia `HTTP/2 200` + `access-control-allow-origin: *` **sem**
+  > `Vary: Origin`; o secret `ALLOWED_ORIGINS` nao existia e foi criado com o dominio da Vercel.
+  > **Testes:** `_shared/cors.test.ts` = **6 passed**; `deno check` das 21 edges sem erro novo.
+  > **Pendencia do dono:** incluir os dominios de preview da Vercel em `ALLOWED_ORIGINS` antes do
+  > merge, senao previews passam a ser barrados por CORS.
+
+- [x] 063 — `deploy.md` nega o deploy automatico de edge functions
+  > `docs/agentes/deploy.md` reescrito: `deploy-edges.yml` roda em `push` para `main` filtrado por
+  > paths (`supabase/functions/**`, `supabase/config.toml`) e em `workflow_dispatch`, com CLI pinado em
+  > 3.2.0, `functions deploy --yes` **sem nome** (publica todas), `concurrency: deploy-edges` com
+  > `cancel-in-progress: false` (rodadas enfileiram) e secret `SUPABASE_ACCESS_TOKEN`. Registrado o
+  > aviso do `config.toml:93-97` (`mapbox-proxy` derruba o deploy inteiro).
+  > **Verificado:** `grep -c "push:" .github/workflows/deploy-edges.yml` != 0; `deploy.md` sem a frase
+  > "Nao existe automacao".
+
+- [x] 064 — `DEPLOYMENT.md` e `README.md` descrevem a producao na Lovable
+  > `docs/DEPLOYMENT.md`: a secao "Ambientes"/"Deploy Process" foi substituida pela tabela de gatilhos
+  > reais (front -> Vercel; edges -> `deploy-edges.yml`; migrations -> `workflow_dispatch` de
+  > `apply-migrations.yml`), com nota de correcao datada nomeando o texto antigo. Removido o
+  > `curl .../health` (endpoint inexistente), trocado por verificacao que prova algo (chamada a
+  > `lalamove-api` + `SELECT` no ledger). `git push  # Deploy automatico` virou
+  > `# PR -> merge (o merge NAO aplica nada)`. `README.md`, secao "Deploy", virou a mesma tabela — as
+  > outras 16 ocorrencias de "Lovable" sao Lovable AI e ficaram intactas. `banco.md` deixou de citar o
+  > `DEPLOYMENT.md` como fonte do fluxo de migration.
+  > **Verificado:** `grep -c "o merge e o apply\|Lovable sincroniza"` = 0 nos tres arquivos.
+
+- [x] 065 — `mensageria.md` mandava olhar `notification_messages` e `zapp-callback`, que nao existiam — **nao aplicavel**
+  > O achado envelheceu: `supabase/migrations/20261125120000_notification_ledger.sql` cria
+  > `notification_messages` e `supabase/functions/zapp-callback/` existe no `main`. Verificado com
+  > `ls supabase/functions | grep zapp` e `grep -rl "CREATE TABLE.*notification_messages"`. O runbook
+  > descreve o que existe. Nada a corrigir.
+
+- [x] 066 — cancelamento respondia 500 por corpo em HTTP 204
+  > `lalamove-api/index.ts` (~:1286) montava `new Response(JSON.stringify(result), { status:
+  > result.status || 200 })`. `cancel` e `change-driver` propagam o **204** do upstream (o
+  > `lalamoveRequest` devolve `{ data: { success: true }, status: 204 }`), e 204/205/304 sao
+  > "null body status" no padrao Fetch — o construtor lanca `TypeError`, cai no catch generico e vira
+  > 500 `Internal server error` **depois** de o cancelamento ja ter sido efetuado. Agora esses status
+  > saem como 200 no ponto de resposta; o 204 interno segue indo para `persistRateLimit`.
+  > **Verificado:** `deno eval` reproduziu o `TypeError` antes; simulacao da regra nova da 204/205/304
+  > -> 200 com corpo, 400 e 200 intactos; `deno check` limpo. **Nao verificado em producao**:
+  > exercitar `cancel` exige JWT de operador (sem ele a edge devolve 401). O front
+  > (`OrderDetailModal.tsx:143-159`) so olha `error`, por isso o 500 virava "Erro ao cancelar".
+
+- [x] 061 — Job travado volta para PENDING sem incrementar `attempts`
+  > Migration nova `20261129020000_process_job_queue_conta_tentativa.sql`: a CTE `stale` faz
+  > `SET attempts = attempts + 1` e corta sobre `attempts + 1 >= max_attempts`. `mark_job_processing`
+  > ficou intocado de proposito — incrementar la dobraria a contagem (o job ja passou por ela).
+  > **Testado em Postgres 15 descartavel** com a funcao real e 4 jobs: `0 -> 1 PENDING`,
+  > `1 -> 2 PENDING`, `2 -> 3 FAILED` com `completed_at` preenchido, e o job de 1 minuto em
+  > PROCESSING ficou intocado; segunda rodada devolveu `(0,0)`. **DDL — aguarda o dono.**
+
+- [x] 062 — `banco.md` ensinava que "o merge e o apply"
+  > `docs/agentes/banco.md` item 1 reescrito: o apply e o `workflow_dispatch` de
+  > `.github/workflows/apply-migrations.yml` (inputs `files`/`dry_run`), **nao** o merge. Documentado
+  > que cada arquivo roda em requisicao propria (permite `ALTER TYPE ... ADD VALUE` num arquivo e uso
+  > no seguinte, e erro no meio deixa os anteriores aplicados) e que o registro no ledger e
+  > best-effort. Item 2 ganhou o passo de conferir `supabase_migrations.schema_migrations` depois do
+  > apply; as citacoes do `docs/DEPLOYMENT.md` passaram a apontar para o workflow.
+  > **Verificado:** `grep -c "push:" .github/workflows/apply-migrations.yml` = 0 (unico gatilho e
+  > `workflow_dispatch`); `banco.md` nao contem mais "o merge e o apply".
+
