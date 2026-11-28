@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "1ee8ab0510e9d166a3a835a2c2c3506d0183e832",
+  "commit": "0655de1df0bd1f952075dd16c2ac95a7cc45d602",
   "branch": "main",
-  "data_commit": "2026-11-28T19:46:25-03:00",
+  "data_commit": "2026-11-28T20:07:39-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0655de1",
+    "data": "2026-11-28",
+    "assunto": "fix: guarda de transicao de status no webhook (etapa 060) (#472)"
+   },
    {
     "sha": "1ee8ab0",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "2a2a553",
     "data": "2026-11-28",
     "assunto": "fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)"
-   },
-   {
-    "sha": "e53b214",
-    "data": "2026-11-28",
-    "assunto": "chore: TypeScript 6.0.3 com i18next 27 (TS 7 bloqueado pelo typescript-eslint) (#420)"
    }
   ],
-  "arquivos_mudados_7d": 508,
+  "arquivos_mudados_7d": 488,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 89
+    "mudancas": 91
    },
    {
     "pasta": "src/components/map",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "supabase/functions/job-worker",
@@ -188,11 +188,11 @@
     "mudancas": 21
    },
    {
-    "pasta": ".github/workflows/ci.yml",
+    "pasta": "src/lib/__tests__",
     "mudancas": 20
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "supabase/functions/lalamove-uapi",
     "mudancas": 20
    }
   ],
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -258,10 +258,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/orders/AddressAutocomplete.tsx",
     "mudancas": 10
    },
@@ -278,7 +274,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
@@ -286,8 +286,8 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-    "mudancas": 9
+    "arquivo": "package.json",
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/_shared/contract.test.ts",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1196,
-  "arquivos_codigo": 763,
-  "linhas_codigo": 148988,
+  "arquivos_total": 1198,
+  "arquivos_codigo": 765,
+  "linhas_codigo": 149194,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 216,
   "cron_jobs": 24,
-  "testes": 208,
+  "testes": 209,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 154,
-   "linhas": 33912
+   "arquivos": 156,
+   "linhas": 34118
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -605,16 +605,16 @@
    "linhas": 1162
   },
   {
+   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+   "linhas": 1144
+  },
+  {
    "arquivo": "src/pages/MessagingSettingsPage.tsx",
    "linhas": 1130
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
    "linhas": 1113
-  },
-  {
-   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1095
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",

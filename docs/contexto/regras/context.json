@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1ee8ab0510e9d166a3a835a2c2c3506d0183e832",
+  "sha": "0655de1df0bd1f952075dd16c2ac95a7cc45d602",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 22:51 UTC",
-  "files_total": 1190,
-  "code_files": 999,
-  "code_lines": 171717
+  "generated_at": "2026-11-28 23:26 UTC",
+  "files_total": 1192,
+  "code_files": 1001,
+  "code_lines": 171923
  },
  "version": "1.3.2",
- "facts_hash": "bdc58a1ce760dcd4",
+ "facts_hash": "9196bd72bc0729b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 401,
+   ".ts": 403,
    ".tsx": 247,
    ".sql": 227,
    ".mjs": 111,
@@ -23468,8 +23468,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 154,
-   "lines": 33912,
+   "files": 156,
+   "lines": 34118,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23530,6 +23530,7 @@
     "geo-precision.ts: GeoPrecision, ACCURACY_TO_PRECISION, precisionFromAccuracy",
     "guardian-freshness.ts: MAX_TRACKING_AGE_MIN, POD_ALERT_LOOKBACK_HOURS, trackingAgeMinutes, isRecent, isTrackingFresh, isWithinLookbackHours",
     "logger.ts: logger",
+    "orderStatus.ts: RANK, TERMINAL, LALAMOVE_TO_INTERNAL, mapLalamoveStatus, TransitionDecision, decideTransition",
     "phone.ts: normalizePhone, maskPhone, isDeliverablePhone, resolveGeoRecipient",
     "schemas.ts: ContractName, CONTRACT_REGISTRY, OPTIONAL_BODY_CONTRACTS, getSchema",
     "telemetry.ts: trackContractUsage",
@@ -23560,8 +23561,7 @@
     "index.ts: geoAlertDriverEvent, processGeoBackfillOrders, DriverAvisoFn, avisarMotorista, maybeEmitEtaDelay, GEO_POSITION_MAX_AGE_MIN",
     "coordinates.ts: stopsCoords, persistOrderCoordinates",
     "geocode-fallback.ts: GeocodeFallbackResult, GeocodeFallbackDeps, geocodeAddress, geocodeOrderFallback",
-    "index.ts: CHANGE_DRIVER_REASONS",
-    "route.ts: GatewayTarget, RoutedCall, UnsupportedCall, RouteResult, isUnsupported, translateParams"
+    "index.ts: CHANGE_DRIVER_REASONS"
    ],
    "docs": [
     "bitrix24-domain.ts: Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …",
@@ -23595,6 +23595,8 @@
     "supabase/functions/_shared/guardian-freshness.test.ts",
     "supabase/functions/_shared/guardian-freshness.ts",
     "supabase/functions/_shared/logger.ts",
+    "supabase/functions/_shared/orderStatus.test.ts",
+    "supabase/functions/_shared/orderStatus.ts",
     "supabase/functions/_shared/phone.test.ts",
     "supabase/functions/_shared/phone.ts",
     "supabase/functions/_shared/schemas.ts",
@@ -23658,9 +23660,7 @@
     "supabase/functions/get-mapbox-token/index.ts",
     "supabase/functions/job-worker/eta-cadence.test.ts",
     "supabase/functions/job-worker/eta-delay.test.ts",
-    "supabase/functions/job-worker/geo-backfill-orders.test.ts",
-    "supabase/functions/job-worker/geo-freshness.test.ts",
-    "supabase/functions/job-worker/index.ts"
+    "supabase/functions/job-worker/geo-backfill-orders.test.ts"
    ]
   },
   {
@@ -29234,6 +29234,10 @@
     "text": "* `true` somente quando o tracking foi atualizado dentro da janela aceitavel."
    },
    {
+    "file": "supabase/functions/_shared/orderStatus.ts",
+    "text": "o chamador deve ignorar o evento em vez de assumir um estado (o antigo"
+   },
+   {
     "file": "supabase/functions/_shared/schemas.ts",
     "text": "1) o servidor emite o challenge (o cliente anonimo nao pode gravar em"
    },
@@ -29679,7 +29683,15 @@
    },
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
+    "text": "regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING')."
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/index.ts",
     "text": "HMAC validation."
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/index.ts",
+    "text": "(entregue/cancelado voltava a 'ON_GOING'). A regra fica em"
    },
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
@@ -43471,6 +43483,46 @@
    {
     "file": "supabase/functions/_shared/guardian-freshness.test.ts",
     "name": "janela de POD aceita valor de horas customizado"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "mapLalamoveStatus: DELIVERING vira ON_GOING (nao um terceiro nome)"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "mapLalamoveStatus: desconhecido devolve null em vez de "
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: evento atrasado nao reabre pedido entregue"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: cancelado nao volta para em transito"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: regressao de posto e ignorada"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: avanca no fluxo feliz"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: previousStatus divergente = evento fora de ordem"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: previousStatus coerente deixa passar"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: sem oldStatus (SELECT falhou) ainda aplica"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: mesmo status e status fora do enum nao aplicam"
    },
    {
     "file": "supabase/functions/_shared/phone.test.ts",
@@ -76011,6 +76063,39 @@
     "SUPABASE_URL"
    ]
   },
+  "supabase/functions/_shared/orderStatus.test.ts": {
+   "path": "supabase/functions/_shared/orderStatus.test.ts",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "mapLalamoveStatus: DELIVERING vira ON_GOING (nao um terceiro nome)",
+    "mapLalamoveStatus: desconhecido devolve null em vez de ",
+    "decideTransition: evento atrasado nao reabre pedido entregue",
+    "decideTransition: cancelado nao volta para em transito",
+    "decideTransition: regressao de posto e ignorada",
+    "decideTransition: avanca no fluxo feliz",
+    "decideTransition: previousStatus divergente = evento fora de ordem",
+    "decideTransition: previousStatus coerente deixa passar",
+    "decideTransition: sem oldStatus (SELECT falhou) ainda aplica",
+    "decideTransition: mesmo status e status fora do enum nao aplicam"
+   ]
+  },
+  "supabase/functions/_shared/orderStatus.ts": {
+   "path": "supabase/functions/_shared/orderStatus.ts",
+   "lines": 99,
+   "exports": [
+    "const RANK",
+    "const TERMINAL",
+    "const LALAMOVE_TO_INTERNAL",
+    "function mapLalamoveStatus",
+    "type TransitionDecision",
+    "function decideTransition"
+   ],
+   "rule_comments": [
+    "o chamador deve ignorar o evento em vez de assumir um estado (o antigo"
+   ],
+   "doc": "Guarda de transicao de status de pedido (etapa 060 / C-016). `lalamove_orders.status` e o enum `order_status` (vocabulario interno); a Lalamove fala a variante dela (`ASSIGNING_DRIVER`, `CANCELED`, ...). Este modulo traduz as duas coisas e decide se um evento pode mudar o pedido. Espelha `ORDER_STAT …"
+  },
   "supabase/functions/_shared/phone.test.ts": {
    "path": "supabase/functions/_shared/phone.test.ts",
    "lines": 139,
@@ -80314,7 +80399,7 @@
   },
   "supabase/functions/lalamove-webhook/index.ts": {
    "path": "supabase/functions/lalamove-webhook/index.ts",
-   "lines": 1095,
+   "lines": 1144,
    "exports": [
     "function validateTimestampFreshness"
    ],
@@ -80348,8 +80433,16 @@
      "op": "select"
     },
     {
+     "table": "lalamove_status_history",
+     "op": "insert"
+    },
+    {
      "table": "lalamove_orders",
      "op": "update"
+    },
+    {
+     "table": "webhook_events",
+     "op": "insert"
     },
     {
      "table": "lalamove_status_history",
@@ -80374,6 +80467,10 @@
     {
      "table": "lalamove_orders",
      "op": "select,update"
+    },
+    {
+     "table": "webhook_events",
+     "op": "insert"
     },
     {
      "table": "lalamove_stops",
@@ -80613,7 +80710,9 @@
     }
    ],
    "rule_comments": [
+    "regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING').",
     "HMAC validation.",
+    "(entregue/cancelado voltava a 'ON_GOING'). A regra fica em",
     "Atualiza lalamove_id somente se ainda estiver no ID antigo (evita sobrescrever migrações posteriores)."
    ],
    "calc_fns": [
@@ -83333,10 +83432,22 @@
   }
  },
  "git": {
-  "sha": "1ee8ab0510e9d166a3a835a2c2c3506d0183e832",
+  "sha": "0655de1df0bd1f952075dd16c2ac95a7cc45d602",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0655de1",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: guarda de transicao de status no webhook (etapa 060) (#472)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/orderStatus.test.ts",
+     "supabase/functions/_shared/orderStatus.ts",
+     "supabase/functions/lalamove-webhook/index.ts"
+    ]
+   },
    {
     "sha": "1ee8ab0",
     "date": "2026-11-28",
@@ -83698,22 +83809,12 @@
      "package.json",
      "src/components/ui/__tests__/button-aschild.test.tsx"
     ]
-   },
-   {
-    "sha": "d771fb6",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "chore: aplica os 6 bumps seguros do Dependabot (#415)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    22
+    23
    ],
    [
     ".github/workflows/ci.yml",
@@ -83724,16 +83825,20 @@
     5
    ],
    [
+    "supabase/functions/lalamove-api/index.ts",
+    3
+   ],
+   [
     "package-lock.json",
-    4
+    3
    ],
    [
     "package.json",
-    4
+    3
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
-    3
+    "supabase/functions/lalamove-webhook/index.ts",
+    2
    ],
    [
     "supabase/functions/geo-gateway/index.ts",
@@ -83784,11 +83889,7 @@
     2
    ],
    [
-    "supabase/functions/lalamove-gateway/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-gateway/route.test.ts",
+    "supabase/functions/_shared/orderStatus.test.ts",
     1
    ]
   ]

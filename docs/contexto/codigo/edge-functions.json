@@ -46,6 +46,8 @@
   "supabase/functions/_shared/messaging/registry.ts",
   "supabase/functions/_shared/messaging/router.test.ts",
   "supabase/functions/_shared/messaging/router.ts",
+  "supabase/functions/_shared/orderStatus.test.ts",
+  "supabase/functions/_shared/orderStatus.ts",
   "supabase/functions/_shared/phone.test.ts",
   "supabase/functions/_shared/phone.ts",
   "supabase/functions/_shared/schemas.ts",
@@ -820,7 +822,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
    "arquivos": 3,
-   "linhas": 1282,
+   "linhas": 1331,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -861,6 +863,7 @@
     "contract.ts",
     "logger.ts",
     "notify-driver.ts",
+    "orderStatus.ts",
     "phone.ts",
     "schemas.ts",
     "telemetry.ts"
