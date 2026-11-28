@@ -49,6 +49,14 @@ export async function requireRole(
     return { error: unauthorized("Unauthorized", extraHeaders) };
   }
 
+  // Chamadas internas entre edges (job-worker, cron, webhook) chegam com o
+  // Bearer da service_role e não têm linha em user_roles; sem esta saída todo
+  // job agendado viraria 403 depois que uma edge ganha gate de papel.
+  const bearer = authHeader.replace(/^Bearer\s+/i, "").trim();
+  if (SUPABASE_SERVICE_ROLE_KEY && bearer === SUPABASE_SERVICE_ROLE_KEY) {
+    return { error: null };
+  }
+
   const anonClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { headers: { Authorization: authHeader } },
     auth: { persistSession: false, autoRefreshToken: false },

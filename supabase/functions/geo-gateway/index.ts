@@ -12,6 +12,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { requireRole } from "../_shared/auth.ts";
 import { MAPBOX_RATE_LIMITS, MapboxProvider } from "./providers/mapbox.ts";
 import { GoogleProvider } from "./providers/google.ts";
 import { GeoProviderError } from "./providers/types.ts";
@@ -251,6 +252,10 @@ Deno.serve(async (req) => {
   try {
     // ── status ─────────────────────────────────────────────────────────────
     if (action === "provider-status") {
+      // C-011: expõe configuração e orçamento dos provedores de mapa; só o
+      // painel de administração usa (src/hooks/useGeoAdmin.ts:71).
+      const authGate = await requireRole(req, ["admin", "manager"], corsHeaders);
+      if (authGate.error) return authGate.error;
       await resolver.refresh(true);
       const providers: ProviderName[] = ["mapbox", "google"];
       const status = providers.map((p) => ({

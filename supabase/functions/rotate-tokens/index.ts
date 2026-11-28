@@ -14,6 +14,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { requireAdmin } from "../_shared/auth.ts";
 
 const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
 
@@ -89,6 +90,13 @@ Deno.serve(async (req) => {
       contractVersion,
     );
     if (!contract.ok) return errorResponse(contract, corsHeaders);
+
+    // C-011: rodava com service_role e sem checagem de papel — qualquer conta
+    // logada forçava a rotação de todos os tokens Bitrix24. Chamada agendada
+    // (service_role) continua passando; usuário precisa ser admin.
+    const authGate = await requireAdmin(req, corsHeaders);
+    if (authGate.error) return authGate.error;
+
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
