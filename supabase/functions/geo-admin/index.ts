@@ -65,7 +65,9 @@ serve(async (req) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-  // So admin/manager: esta function cunha e revoga credenciais de faturamento.
+  // So admin: esta function cunha e revoga as chaves que fazem o mapa funcionar e que
+  // geram a fatura da Mapbox. Revogar a errada derruba mapa e calculo de rota, entao a
+  // operacao fica no nivel de administrador — gerente nao cunha nem apaga credencial.
   const { uid, isServiceRole } = getCaller(req);
   if (!isServiceRole) {
     if (!uid) return json({ error: "Unauthorized" }, 401);
@@ -75,13 +77,13 @@ serve(async (req) => {
       .from("user_roles")
       .select("role, is_active, expires_at")
       .eq("user_id", uid)
-      .in("role", ["admin", "manager"]);
+      .eq("role", "admin");
     if (rolesError) return json({ error: "Internal server error" }, 500);
     const now = Date.now();
     const allowed = (roles ?? []).some(
       (r) => r.is_active === true && (!r.expires_at || new Date(r.expires_at).getTime() > now),
     );
-    if (!allowed) return json({ error: "Forbidden: requires admin or manager role" }, 403);
+    if (!allowed) return json({ error: "Forbidden: requires admin role" }, 403);
   }
 
   let body: { action?: string; note?: string; dry_run?: boolean; token_id?: string } = {};
