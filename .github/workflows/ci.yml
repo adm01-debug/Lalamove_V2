@@ -49,14 +49,44 @@ jobs:
       - run: npm ci
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
-      - name: Run E2E tests
+      # Sessão de usuário de TESTE (nunca conta real). Sem ela os specs de
+      # rbac/mfa/autocomplete/novo pedido são pulados pelo test.skip condicional e o
+      # check fica verde tendo exercitado só login-lockout e password-reset.
+      - id: e2e
+        name: Run E2E tests
         run: npx playwright test
         env:
           CI: 'true'
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-      - name: Upload Playwright report
+          LOVABLE_BROWSER_SUPABASE_STORAGE_KEY: ${{ secrets.LOVABLE_BROWSER_SUPABASE_STORAGE_KEY }}
+          LOVABLE_BROWSER_SUPABASE_SESSION_JSON: ${{ secrets.LOVABLE_BROWSER_SUPABASE_SESSION_JSON }}
+      # Obrigatório ANTES do upload: playwright.config.ts usa trace 'on-first-retry' com
+      # retries 2 em CI, então o retry grava o token da sessão no trace e no
+      # error-context. Redige todos os segredos que este job recebe; se sobrar
+      # ocorrência, o passo falha e o report não sobe.
+      - id: redigir
+        name: Redigir segredos do relatório
         if: ${{ !cancelled() }}
+        run: |
+          node scripts/ci/redigir-relatorio.mjs playwright-report \
+            --segredo-env=LOVABLE_BROWSER_SUPABASE_SESSION_JSON \
+            --segredo-env=LOVABLE_BROWSER_SUPABASE_STORAGE_KEY \
+            --segredo-env=VITE_SUPABASE_PUBLISHABLE_KEY
+      # Playwright conta skip como sucesso. Se a sessão não chegou (secret ausente ou
+      # vazio), o job passa a falhar dizendo isso, em vez de fingir cobertura de RBAC.
+      - name: Exigir cobertura autenticada
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -z "${LOVABLE_BROWSER_SUPABASE_SESSION_JSON:-}" ] || [ -z "${LOVABLE_BROWSER_SUPABASE_STORAGE_KEY:-}" ]; then
+            echo "::error::E2E autenticado pulado: os secrets LOVABLE_BROWSER_SUPABASE_STORAGE_KEY e LOVABLE_BROWSER_SUPABASE_SESSION_JSON nao chegaram ao job. RBAC e MFA nao foram exercitados, logo este check nao prova nada sobre permissoes."
+            exit 1
+          fi
+        env:
+          LOVABLE_BROWSER_SUPABASE_STORAGE_KEY: ${{ secrets.LOVABLE_BROWSER_SUPABASE_STORAGE_KEY }}
+          LOVABLE_BROWSER_SUPABASE_SESSION_JSON: ${{ secrets.LOVABLE_BROWSER_SUPABASE_SESSION_JSON }}
+      - name: Upload Playwright report
+        if: ${{ !cancelled() && steps.redigir.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
@@ -111,6 +141,11 @@ jobs:
       # voltar para um arquivo versionado.
       - name: Guarda de credenciais versionadas
         run: node scripts/ci/check-repo-secrets.mjs
+      # Regra "injetou sessão no E2E, redija o report antes do upload" vira check, não
+      # convenção: quando alguém puser LOVABLE_BROWSER_SUPABASE_* no ci.yml sem o passo
+      # de redação, este passo falha com o comando pronto.
+      - name: Guarda de artefato E2E com credencial
+        run: node scripts/ci/check-e2e-artifact-secrets.mjs
 
   contract-tests:
     name: Deno Contract Tests

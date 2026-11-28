@@ -78,7 +78,24 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 024 — test-notification envia para destinatário e webhook arbitrários, sem papel e com CORS aberto — onda 1 — Alta
 - [ ] 025 — Botão "Entrar com Biometria" nunca loga ninguém: o challenge é inserido como anônimo e a RLS recusa — onda 1 — Alta
 - [ ] 026 — Registro de dispositivo e alerta de "novo acesso" gravam sempre IP 0.0.0.0, vindo do cliente — onda 1 — Alta
-- [ ] 027 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao — onda 1 — Alta
+- [x] 027 — O required check `E2E (Playwright)` passa sem exercitar RBAC e MFA — onda 1 — Alta — CI
+  > O job `e2e` do `ci.yml` nunca recebia `LOVABLE_BROWSER_SUPABASE_*`, então `getInjectedSession()`
+  > devolvia null e os 8 `test.skip` de rbac/mfa/autocomplete/livemap/novo pedido eram acionados —
+  > e o Playwright conta skip como sucesso. Uma regressão de permissão passaria com a CI verde.
+  > Medido localmente: sem as variáveis, `e2e/rbac.e2e.ts` = **1 passed, 2 skipped**; com a sessão,
+  > **2 passed, 0 skipped**. Ordenei como o plano manda: (1) passo de **redação** do relatório
+  > antes do upload — obrigatório porque `playwright.config.ts` usa `trace: 'on-first-retry'` com
+  > `retries: 2`, então o retry grava o token no trace e no `error-context`; (2) as duas variáveis
+  > no `env:` vindo de secrets; (3) passo que **falha** quando a sessão não chegou, para o check
+  > não fingir cobertura. Upload condicionado a `steps.redigir.outcome == 'success'` — provado:
+  > forçando o token em 2 arquivos do report, o redator levou a **0 ocorrências** e reconferiu o
+  > diretório. Liguei também `scripts/ci/check-e2e-artifact-secrets.mjs` ao job `security`: ele
+  > acusa a configuração sem redação (removi o passo de propósito → **1 violação** com o comando
+  > pronto). `.env.example` documenta as duas variáveis. 5 testes do guarda passando,
+  > `actionlint` OK.
+  > **Falta do dono:** criar os secrets `LOVABLE_BROWSER_SUPABASE_STORAGE_KEY` e
+  > `LOVABLE_BROWSER_SUPABASE_SESSION_JSON` (usuário de teste dedicado) — enquanto não existirem,
+  > o passo novo falha de propósito e o job fica vermelho; é o comportamento correto.
 - [ ] 028 — Renovação do token Bitrix24 quebrada em dois pontos: self-call sem Authorization e erro do provedor virando 500 genérico — onda 1 — Alta
 - [ ] 029 — `cancel` devolve HTTP 204 com corpo JSON: o pedido é cancelado na Lalamove e a tela recebe erro — onda 1 — Alta
 - [ ] 030 — Duas edge functions de DDL destrutivo (apply-fixes, seed-fix-rls) continuam no repo e no deploy automático, sem nenhum chamador e sem checagem de papel — onda 1 — Alta
