@@ -783,8 +783,10 @@ serve(async (req) => {
             return new Response(
               JSON.stringify({
                 ...result,
+                // Sem insertError.message: detalhe interno nao vai para o cliente
+                // (check-edge-error-exposure); o erro completo ja esta no logger acima.
                 persistence_error:
-                  `Pedido ${String(orderData.orderId ?? '')} foi criado na Lalamove mas não foi gravado no painel: ${insertError.message}`,
+                  `Pedido ${String(orderData.orderId ?? '')} foi criado na Lalamove mas não foi gravado no painel`,
               }),
               { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
             );
