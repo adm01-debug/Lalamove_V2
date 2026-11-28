@@ -450,6 +450,22 @@ async function setWebhookUrl(url: string) {
   return lalamoveRequest('PATCH', '/webhook', { data: { url } });
 }
 
+// Mapa unico de status da Lalamove para o enum `order_status` do banco.
+// `CANCELED` (um L, grafia da API v3) e `CANCELLED` (dois L, do enum): escrever o
+// valor cru fazia o UPDATE falhar com 22P02 — o pedido cancelado continuava
+// "ativo" e era re-sincronizado para sempre, pagando chamada de API a cada ciclo.
+const LALAMOVE_STATUS_MAP: Record<string, string> = {
+  'ASSIGNING_DRIVER': 'PENDING',
+  'ON_GOING': 'ON_GOING',
+  'PICKED_UP': 'PICKED_UP',
+  'DELIVERING': 'ON_GOING',
+  'COMPLETED': 'COMPLETED',
+  'CANCELED': 'CANCELLED',
+  'CANCELLED': 'CANCELLED',
+  'REJECTED': 'REJECTED',
+  'EXPIRED': 'EXPIRED',
+};
+
 // ========== Database Sync ==========
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function syncOrderToDatabase(
@@ -461,9 +477,13 @@ async function syncOrderToDatabase(
   const priceBreakdown = orderData.priceBreakdown as Record<string, string> | undefined;
   const distance = orderData.distance as Record<string, string> | undefined;
   
+  // Status desconhecido NAO e reescrito (antes ia o valor cru e o UPDATE morria
+  // com 22P02, deixando o pedido preso no status antigo para sempre).
+  const mappedStatus = LALAMOVE_STATUS_MAP[String(orderData.status ?? '')];
+
   const order: Record<string, unknown> = {
     lalamove_id: orderData.orderId as string,
-    status: orderData.status as string,
+    ...(mappedStatus ? { status: mappedStatus } : {}),
     total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
     currency: priceBreakdown?.currency || 'BRL',
     share_link: orderData.shareLink as string || null,
@@ -515,8 +535,8 @@ async function syncOrderToDatabase(
   // Insert status history
   await supabase.from('lalamove_status_history').insert({
     order_id: updatedOrder.id,
-    status: orderData.status as string,
-    metadata: { source: 'api_sync' },
+    status: mappedStatus ?? String(orderData.status ?? ''),
+    metadata: { source: 'api_sync', lalamove_status: orderData.status ?? null },
   });
 
   // GET /v3/orders/{id} devolve stops[].coordinates: pedidos antigos (criados antes
@@ -546,18 +566,8 @@ async function upsertOrderToDatabase(
   const distance = orderData.distance as Record<string, string> | undefined;
   const stops = orderData.stops as Array<Record<string, unknown>> | undefined;
 
-  // Map Lalamove status to our enum
-  const statusMap: Record<string, string> = {
-    'ASSIGNING_DRIVER': 'PENDING',
-    'ON_GOING': 'ON_GOING',
-    'PICKED_UP': 'PICKED_UP',
-    'DELIVERING': 'ON_GOING',
-    'COMPLETED': 'COMPLETED',
-    'CANCELED': 'CANCELLED',
-    'REJECTED': 'REJECTED',
-    'EXPIRED': 'EXPIRED',
-  };
-  const mappedStatus = statusMap[orderData.status as string] || 'PENDING';
+  // Map Lalamove status to our enum (mapa unico no topo do arquivo)
+  const mappedStatus = LALAMOVE_STATUS_MAP[String(orderData.status ?? '')] || 'PENDING';
 
   const order: Record<string, unknown> = {
     lalamove_id: orderData.orderId as string,
