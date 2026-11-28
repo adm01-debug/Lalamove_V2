@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "nos": 561,
- "arestas": 1860,
+ "arestas": 1861,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -141,11 +141,11 @@
    "importado_por": 11
   },
   {
-   "arquivo": "src/hooks/useMapbox.ts",
-   "importado_por": 10
+   "arquivo": "supabase/functions/_shared/auth.ts",
+   "importado_por": 11
   },
   {
-   "arquivo": "supabase/functions/_shared/auth.ts",
+   "arquivo": "src/hooks/useMapbox.ts",
    "importado_por": 10
   },
   {

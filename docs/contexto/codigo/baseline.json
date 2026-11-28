@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "6e3e44bef59927f605ac34f9d389c39d857f532e",
+  "commit": "fb6a2ae7cd11281a9559adb0c38ea6ca5521b154",
   "branch": "main",
-  "data_commit": "2026-11-28T18:49:51-03:00",
+  "data_commit": "2026-11-28T19:02:14-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb6a2ae",
+    "data": "2026-11-28",
+    "assunto": "fix: get-mapbox-token exige papel e nao devolve o token no health check (#459)"
+   },
    {
     "sha": "6e3e44b",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "d771fb6",
     "data": "2026-11-26",
     "assunto": "chore: aplica os 6 bumps seguros do Dependabot (#415)"
-   },
-   {
-    "sha": "86c8ed9",
-    "data": "2026-11-26",
-    "assunto": "feat: fim do extrato devolve lista vazia em vez de erro do gateway (#414)"
    }
   ],
   "arquivos_mudados_7d": 508,
@@ -188,11 +188,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 20
    },
    {
-    "pasta": "supabase/functions/lalamove-uapi",
+    "pasta": "src/lib/__tests__",
     "mudancas": 20
    }
   ],
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1194,
   "arquivos_codigo": 761,
-  "linhas_codigo": 148756,
+  "linhas_codigo": 148783,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -524,7 +524,7 @@
   },
   "src/hooks": {
    "arquivos": 117,
-   "linhas": 20296
+   "linhas": 20297
   },
   "src/i18n": {
    "arquivos": 1,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 152,
-   "linhas": 33681
+   "linhas": 33707
   },
   "tailwind.config.ts": {
    "arquivos": 1,

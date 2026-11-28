@@ -2493,6 +2493,7 @@
    "supabase/functions/geo-gateway/providers/types.ts"
   ],
   "supabase/functions/get-mapbox-token/index.ts": [
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"

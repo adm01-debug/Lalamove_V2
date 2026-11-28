@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `6e3e44bef59927f605ac34f9d389c39d857f532e` (2026-11-28T18:49:51-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `fb6a2ae7cd11281a9559adb0c38ea6ca5521b154` (2026-11-28T19:02:14-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1194 |
 | arquivos_codigo | 761 |
-| linhas_codigo | 148756 |
+| linhas_codigo | 148783 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -295,15 +295,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10270 nós · 21329 arestas · 745 comunidades · grafo do commit `6e3e44be`
-- comunidades maiores: cn (261), button.tsx (153), ref_https (138), react (122), card.tsx (113), snapshot.py (106), 4. Componentes, hooks, libs e estado — **revisado** (103), @tanstack/react-query (101), DriversPage.tsx (97), ref_node_path (97), providers/types.ts (87), lucide-react (86)
+- 10271 nós · 21334 arestas · 711 comunidades · grafo do commit `fb6a2ae7`
+- comunidades maiores: cn (207), RateLimitDashboardPage.tsx (157), geo-gateway/index.ts (137), utils.ts (126), App.tsx (110), button.tsx (108), snapshot.py (106), ref_node_path (101), types/index.ts (86), job-worker/index.ts (84), dependencies (81), lucide-react (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (20)
-- docs/qa/05-PROGRESSO.md (19)
+- docs/qa/05-PROGRESSO.md (20)
 - supabase/functions/_shared/schemas.ts (18)
 - supabase/functions/job-worker/index.ts (15)
 - docs/MAPBOX.md (13)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `fb6a2ae` fix: get-mapbox-token exige papel e nao devolve o token no health check (#459)
 - 2026-11-28 `6e3e44b` fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)
 - 2026-11-28 `2814d75` fix: papel temporario vencido deixa de liberar acesso na interface (#449)
 - 2026-11-28 `fd1d050` fix: login por biometria verifica a assinatura no servidor (#438)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `f98e69f` fix: test-notification so chama o webhook N8N gravado na configuracao do alerta (#437)
 - 2026-11-28 `da51bca` fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)
 - 2026-11-28 `a715454` fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)
-- 2026-11-28 `b273422` fix: lalamove-api exige papel minimo por acao (#426)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

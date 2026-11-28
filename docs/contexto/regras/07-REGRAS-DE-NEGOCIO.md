@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e3e44bef5` · branch `main` · 2026-11-28 21:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb6a2ae7cd` · branch `main` · 2026-11-28 22:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2319,6 +2319,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useRegionResolver.ts` |
 | `.add('dark'` | `src/hooks/useScheduledTheme.ts` |
 | `.add('theme-transition'` | `src/hooks/useScheduledTheme.ts` |
+| `invoke(` | `src/hooks/useSystemHealth.ts` |
 | `invoke(` | `src/hooks/useTestNotification.ts` |
 | `.add('dark'` | `src/hooks/useTheme.ts` |
 | `.add('theme-transition'` | `src/hooks/useTheme.ts` |

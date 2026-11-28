@@ -544,7 +544,7 @@
    "servico": "Mapbox",
    "entrada": "supabase/functions/get-mapbox-token/index.ts",
    "arquivos": 1,
-   "linhas": 67,
+   "linhas": 93,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -554,12 +554,14 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
+    "ALLOWED_ORIGINS",
     "MAPBOX_ACCESS_TOKEN"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "contract.ts",
     "schemas.ts",
     "telemetry.ts"
