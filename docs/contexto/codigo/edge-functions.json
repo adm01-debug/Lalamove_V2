@@ -946,8 +946,8 @@
    "nome": "new-device-alert",
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/new-device-alert/index.ts",
-   "arquivos": 2,
-   "linhas": 352,
+   "arquivos": 3,
+   "linhas": 389,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -984,7 +984,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "rotate-tokens",

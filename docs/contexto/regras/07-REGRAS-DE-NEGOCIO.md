@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8681a09059` · branch `main` · 2026-11-28 20:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d1c81522d6` · branch `main` · 2026-11-28 20:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -993,7 +993,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **newDeviceAlertV1** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
-  { userId: z.string().min(1, "userId é obrigatório"), userEmail: z.string().email("userEmail inválido"), deviceFingerprint: z.string().min(1, "deviceFingerprint é obrigatório"), ipAddress: z.string().min(1, "ipAddress é obrigatório"), userAgent: z.string().min(1, "userAgent é obrigatório"), browser: z.string().optional().nullable(), os: z.string().optional().nullable(), locationCity: z.string().optional().nullable(), locationCountry: z.string().optional().nullable(), }
+  { userId: z.string().min(1, "userId é obrigatório"), userEmail: z.string().email("userEmail inválido"), deviceFingerprint: z.string().min(1, "deviceFingerprint é obrigatório"), // Opcional: o IP real vem da requisicao na edge; o valor enviado e ignorado. ipAddress: z.string().optional(), userAgent: z.string().min(1, "userAgent é obrigatório"), browser: z.string().optional().nullable(), os: z.string().optional().nullable(), locationCity: z.string().optional().nullable(), locationCountry: z.string().optional().nullable(), }
   ```
 - **routeAnalyzerV1** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
@@ -2106,7 +2106,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1719 testes em 155 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1728 testes em 156 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2192,6 +2192,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/lalamoveContract.test.ts` | 9 | contrato Lalamove — fixtures reais · parseia a resposta de cotação preservando o TTL de 5 minutos · trata driverId vazio na criação como  · normaliza o status do webhook para o enum canônico … |
 | `supabase/functions/_shared/template.test.ts` | 9 | renderTemplate: substitui as variaveis do template PT-BR de coleta · renderTemplate: placeholder sem valor e preservado, nunca vira undefined · renderTemplate: null e string vazia tambem preservam o placeholder · renderTemplate: aceita espacos dentro das chaves … |
 | `supabase/functions/job-worker/geo-backfill-orders.test.ts` | 9 | grava coordenada de coleta e entrega e marca provedor/precisão · endereço sem número liga requires_address_review · precisão low liga requires_address_review · lado que já tem coordenada não é recotado nem sobrescrito … |
+| `supabase/functions/new-device-alert/client-ip.test.ts` | 9 | x-forwarded-for com um salto devolve o proprio IP · x-forwarded-for com varios saltos devolve o cliente, nao o proxy · espacos em volta do valor sao removidos · cf-connecting-ip e usado quando nao ha x-forwarded-for … |
 | `supabase/functions/route-analyzer/gate.test.ts` | 9 | getCaller reconhece service_role e o sub do usuario · service_role passa sem consultar user_roles · sem JWT e 401 · viewer recebe 403 (nao gasta IA) … |
 | `supabase/functions/send-notification/message-id.test.ts` | 9 | etapa 89: mesmo evento devolve o mesmo id (idempotência) · etapa 89: telefone com máscara não muda o id · etapa 89: eventos diferentes geram ids diferentes · etapa 89: papéis diferentes no mesmo telefone geram ids diferentes … |
 | `supabase/functions/zapp-callback/inbound-exec.test.ts` | 9 | etapa 114: coleta carimba o pedido e grava evento de rastreio · etapa 114: carimbo nao sobrescreve o que ja aconteceu · etapa 114: problema vira incidente do motorista · etapa 114: sem posicao conhecida nao inventa evento de rastreio … |

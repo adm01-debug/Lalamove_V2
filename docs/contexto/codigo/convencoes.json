@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (62)",
-   "supabase/functions/<edge> (60)",
+   "supabase/functions/<edge> (61)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: IP do dispositivo vem da requisicao, nao do corpo (#439)",
    "fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)",
    "fix: new-device-alert so aceita userId/userEmail do proprio JWT (#436)",
    "fix: evaluate-driver exige papel e ignora estatisticas inventadas (#425)",
-   "fix: route-analyzer exige admin/manager, limita IA por usuario e corta message em 1000 (#435)",
-   "fix: test-notification so chama o webhook N8N gravado na configuracao do alerta (#437)"
+   "fix: route-analyzer exige admin/manager, limita IA por usuario e corta message em 1000 (#435)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "8681a0905910dbcf8ab371ee57b66e9cdb6f1c38",
+  "commit": "d1c81522d64fc3224e678902fb3efad431e1876f",
   "branch": "main",
-  "data_commit": "2026-11-28T17:17:32-03:00",
+  "data_commit": "2026-11-28T17:33:56-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d1c8152",
+    "data": "2026-11-28",
+    "assunto": "fix: IP do dispositivo vem da requisicao, nao do corpo (#439)"
+   },
    {
     "sha": "8681a09",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "380d9da",
     "data": "2026-11-26",
     "assunto": "feat: watchdog da UAPI nomeia o recurso que congelou (#399)"
-   },
-   {
-    "sha": "369bb44",
-    "data": "2026-11-26",
-    "assunto": "fix: status da sessão UAPI deixa de usar token_expires_at como verdade (#398)"
    }
   ],
-  "arquivos_mudados_7d": 499,
+  "arquivos_mudados_7d": 502,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 86
+    "mudancas": 87
    },
    {
     "pasta": "src/components/map",
@@ -188,11 +188,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": ".github/workflows/ci.yml",
     "mudancas": 19
    },
    {
-    "pasta": "src/components/lalamove",
+    "pasta": "src/components/dashboard",
     "mudancas": 19
    }
   ],
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
@@ -226,12 +226,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 13
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 12
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/geo-gateway/index.ts",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1187,
-  "arquivos_codigo": 756,
-  "linhas_codigo": 147266,
+  "arquivos_total": 1189,
+  "arquivos_codigo": 758,
+  "linhas_codigo": 147371,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 214,
   "cron_jobs": 24,
-  "testes": 205,
+  "testes": 206,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -524,7 +524,7 @@
   },
   "src/hooks": {
    "arquivos": 117,
-   "linhas": 20297
+   "linhas": 20290
   },
   "src/i18n": {
    "arquivos": 1,
@@ -563,8 +563,8 @@
    "linhas": 1091
   },
   "supabase/functions": {
-   "arquivos": 147,
-   "linhas": 32273
+   "arquivos": 149,
+   "linhas": 32385
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -614,7 +614,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1037
+   "linhas": 1038
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",

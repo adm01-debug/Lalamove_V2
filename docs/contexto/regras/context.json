@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8681a0905910dbcf8ab371ee57b66e9cdb6f1c38",
+  "sha": "d1c81522d64fc3224e678902fb3efad431e1876f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 20:34 UTC",
-  "files_total": 1181,
-  "code_files": 990,
-  "code_lines": 169854
+  "generated_at": "2026-11-28 20:41 UTC",
+  "files_total": 1183,
+  "code_files": 992,
+  "code_lines": 169959
  },
  "version": "1.3.2",
- "facts_hash": "f14efdf584a56d4f",
+ "facts_hash": "ae4d2663c8721752",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 394,
+   ".ts": 396,
    ".tsx": 247,
    ".sql": 225,
    ".mjs": 111,
@@ -22752,7 +22752,7 @@
   {
    "module": "src/hooks",
    "files": 117,
-   "lines": 20297,
+   "lines": 20290,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23404,8 +23404,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 147,
-   "lines": 32273,
+   "files": 149,
+   "lines": 32385,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -26066,7 +26066,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "newDeviceAlertV1",
     "kind": "object",
-    "body": "{ userId: z.string().min(1, \"userId é obrigatório\"), userEmail: z.string().email(\"userEmail inválido\"), deviceFingerprint: z.string().min(1, \"deviceFingerprint é obrigatório\"), ipAddress: z.string().min(1, \"ipAddress é obrigatório\"), userAgent: z.string().min(1, \"userAgent é obrigatório\"), browser: z.string().optional().nullable(), os: z.string().optional().nullable(), locationCity: z.string().optional().nullable(), locationCountry: z.string().optional().nullable(), }",
+    "body": "{ userId: z.string().min(1, \"userId é obrigatório\"), userEmail: z.string().email(\"userEmail inválido\"), deviceFingerprint: z.string().min(1, \"deviceFingerprint é obrigatório\"), // Opcional: o IP real vem da requisicao na edge; o valor enviado e ignorado. ipAddress: z.string().optional(), userAgent: z.string().min(1, \"userAgent é obrigatório\"), browser: z.string().optional().nullable(), os: z.string().optional().nullable(), locationCity: z.string().optional().nullable(), locationCountry: z.string().optional().nullable(), }",
     "refines": [],
     "chain": []
    },
@@ -45113,6 +45113,42 @@
    {
     "file": "supabase/functions/new-device-alert/authorize.test.ts",
     "name": "usuario sem e-mail no JWT usa o do corpo (fluxo de service_role/telefone)"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/client-ip.test.ts",
+    "name": "x-forwarded-for com um salto devolve o proprio IP"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/client-ip.test.ts",
+    "name": "x-forwarded-for com varios saltos devolve o cliente, nao o proxy"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/client-ip.test.ts",
+    "name": "espacos em volta do valor sao removidos"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/client-ip.test.ts",
+    "name": "cf-connecting-ip e usado quando nao ha x-forwarded-for"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/client-ip.test.ts",
+    "name": "x-real-ip e o ultimo recurso"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/client-ip.test.ts",
+    "name": "x-forwarded-for tem prioridade sobre cf-connecting-ip"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/client-ip.test.ts",
+    "name": "sem cabecalho nenhum devolve null em vez de inventar 0.0.0.0"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/client-ip.test.ts",
+    "name": "cabecalho vazio ou so espacos devolve null"
+   },
+   {
+    "file": "supabase/functions/new-device-alert/client-ip.test.ts",
+    "name": "IPv6 passa intacto"
    },
    {
     "file": "supabase/functions/route-analyzer/gate.test.ts",
@@ -67859,7 +67895,7 @@
   },
   "src/hooks/useDeviceDetection.ts": {
    "path": "src/hooks/useDeviceDetection.ts",
-   "lines": 122,
+   "lines": 115,
    "exports": [
     "function useDeviceDetection"
    ],
@@ -75617,7 +75653,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1037,
+   "lines": 1038,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -75652,7 +75688,7 @@
     {
      "name": "newDeviceAlertV1",
      "kind": "object",
-     "body": "{ userId: z.string().min(1, \"userId é obrigatório\"), userEmail: z.string().email(\"userEmail inválido\"), deviceFingerprint: z.string().min(1, \"deviceFingerprint é obrigatório\"), ipAddress: z.string().min(1, \"ipAddress é obrigatório\"), userAgent: z.string().min(1, \"userAgent é obrigatório\"), browser: z.string().optional().nullable(), os: z.string().optional().nullable(), locationCity: z.string().optional().nullable(), locationCountry: z.string().optional().nullable(), }",
+     "body": "{ userId: z.string().min(1, \"userId é obrigatório\"), userEmail: z.string().email(\"userEmail inválido\"), deviceFingerprint: z.string().min(1, \"deviceFingerprint é obrigatório\"), // Opcional: o IP real vem da requisicao na edge; o valor enviado e ignorado. ipAddress: z.string().optional(), userAgent: z.string().min(1, \"userAgent é obrigatório\"), browser: z.string().optional().nullable(), os: z.string().optional().nullable(), locationCity: z.string().optional().nullable(), locationCountry: z.string().optional().nullable(), }",
      "refines": [],
      "chain": []
     },
@@ -80284,9 +80320,33 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/new-device-alert/client-ip.test.ts": {
+   "path": "supabase/functions/new-device-alert/client-ip.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "x-forwarded-for com um salto devolve o proprio IP",
+    "x-forwarded-for com varios saltos devolve o cliente, nao o proxy",
+    "espacos em volta do valor sao removidos",
+    "cf-connecting-ip e usado quando nao ha x-forwarded-for",
+    "x-real-ip e o ultimo recurso",
+    "x-forwarded-for tem prioridade sobre cf-connecting-ip",
+    "sem cabecalho nenhum devolve null em vez de inventar 0.0.0.0",
+    "cabecalho vazio ou so espacos devolve null",
+    "IPv6 passa intacto"
+   ]
+  },
+  "supabase/functions/new-device-alert/client-ip.ts": {
+   "path": "supabase/functions/new-device-alert/client-ip.ts",
+   "lines": 21,
+   "exports": [
+    "function clientIpFrom"
+   ],
+   "doc": "IP real do chamador, lido da PRÓPRIA requisição. O navegador não tem como saber o IP dele (`useDeviceDetection` mandava `0.0.0.0` fixo) e, pior, o valor vinha no corpo: quem chamasse a função direto registrava qualquer IP na trilha de auditoria. `x-forwarded-for` pode ter vários saltos (`cliente, pr …"
+  },
   "supabase/functions/new-device-alert/index.ts": {
    "path": "supabase/functions/new-device-alert/index.ts",
-   "lines": 310,
+   "lines": 326,
    "tables": [
     {
      "table": "user_devices",
@@ -82648,10 +82708,25 @@
   }
  },
  "git": {
-  "sha": "8681a0905910dbcf8ab371ee57b66e9cdb6f1c38",
+  "sha": "d1c81522d64fc3224e678902fb3efad431e1876f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d1c8152",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: IP do dispositivo vem da requisicao, nao do corpo (#439)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useDeviceDetection.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/new-device-alert/client-ip.test.ts",
+     "supabase/functions/new-device-alert/client-ip.ts",
+     "supabase/functions/new-device-alert/index.ts"
+    ]
+   },
    {
     "sha": "8681a09",
     "date": "2026-11-28",
@@ -83020,37 +83095,23 @@
      "supabase/functions/_shared/auth.ts",
      "supabase/functions/test-notification/index.ts"
     ]
-   },
-   {
-    "sha": "28be79b",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "infra: coletor de violações de CSP e header report-only (#390)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/config.toml",
-     "supabase/functions/telemetry-csp-report/index.ts",
-     "supabase/functions/telemetry-csp-report/report.test.ts",
-     "supabase/functions/telemetry-csp-report/report.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    11
    ],
    [
     "supabase/functions/lalamove-uapi/index.ts",
     6
    ],
    [
-    ".github/workflows/ci.yml",
-    4
+    "supabase/functions/_shared/schemas.ts",
+    5
    ],
    [
-    "supabase/functions/_shared/schemas.ts",
+    ".github/workflows/ci.yml",
     4
    ],
    [
@@ -83082,6 +83143,10 @@
     3
    ],
    [
+    "supabase/functions/new-device-alert/index.ts",
+    2
+   ],
+   [
     "supabase/functions/bitrix24-sync/index.ts",
     2
    ],
@@ -83111,10 +83176,6 @@
    ],
    [
     "n8n/workflows/f01-cotacao.json",
-    2
-   ],
-   [
-    "n8n/workflows/f02-pedido.json",
     2
    ]
   ]

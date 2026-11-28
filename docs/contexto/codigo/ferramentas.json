@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (641)",
+   "TypeScript (643)",
    "SQL (225)",
    "JavaScript (116)",
    "Markdown (116)",
@@ -1016,6 +1016,10 @@
    },
    {
     "host": "x.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "x.test",
     "arquivos": 1
    }
   ],

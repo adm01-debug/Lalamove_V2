@@ -1100,7 +1100,7 @@
    "hooks_exportados": [
     "useDeviceDetection"
    ],
-   "linhas": 122,
+   "linhas": 115,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

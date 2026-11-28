@@ -2574,7 +2574,8 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
-   "supabase/functions/new-device-alert/authorize.ts"
+   "supabase/functions/new-device-alert/authorize.ts",
+   "supabase/functions/new-device-alert/client-ip.ts"
   ],
   "supabase/functions/rotate-tokens/index.ts": [
    "supabase/functions/_shared/auth.ts",
