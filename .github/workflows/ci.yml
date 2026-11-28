@@ -129,7 +129,8 @@ jobs:
             supabase/functions/lalamove-webhook/security.test.ts \
             supabase/functions/lalamove-gateway/route.test.ts \
             supabase/functions/_shared/bitrix24-token.test.ts \
-            supabase/functions/new-device-alert/client-ip.test.ts
+            supabase/functions/new-device-alert/client-ip.test.ts \
+            supabase/functions/lalamove-api/no-content-status.test.ts
       # Coletor de CSP: parser, sanitizacao e rate limit sem rede. Se quebrar, o
       # report-uri do vercel.json aponta para uma funcao que nao responde.
       - name: Run CSP report collector tests

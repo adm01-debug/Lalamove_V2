@@ -114,20 +114,19 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > Suíte do CI 270 passando; `deno check` e `tsc --noEmit` limpos; `actionlint` OK.
 - [ ] 027 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao — onda 1 — Alta
 - [x] 028 — Renovação do token Bitrix24 quebrada em dois pontos — onda 1 — Alta — Integrações
-  > (a) `sync_order` renovava por **HTTP contra a própria edge** sem `Authorization`; `verify_jwt = true`
-  > respondia 401, o retorno nem era lido e a sincronização seguia com o `access_token` lido **antes**
-  > do refresh. Passou a chamar `renovarTokenBitrix24` em processo e a usar o token devolvido
-  > (`accessTokenAtual`, linhas 310 e 322). (b) O case `refresh_token` não checava `tokenResponse.ok`
-  > nem `tokens.error`: recusa do Bitrix deixava `expires_in` indefinido, `new Date(NaN).toISOString()`
-  > lançava `RangeError` e o catch genérico respondia `500 "Internal server error"`. Agora o código do
-  > provedor volta como 400 (credencial) ou 502 (indisponibilidade) com `error_description` em `detail`.
-  > Extraído para `_shared/bitrix24-token.ts` com `tokenExpirado()` — data vazia ou ilegível conta como
-  > expirada. Duas guardas que o rascunho não previa: `expires_at` calculado com **margem de 60s**
-  > (token renovado que vence no request seguinte devolve a gerar 401) e **abortar com 500 se a gravação
-  > falhar**, porque o Bitrix rotaciona o refresh_token e seguir só com o token em memória perderia a
-  > conexão. **15 testes Deno** do módulo; suíte do CI **276 passando**; `deno check` limpo;
-  > `actionlint` OK.
-- [ ] 029 — `cancel` devolve HTTP 204 com corpo JSON: o pedido é cancelado na Lalamove e a tela recebe erro — onda 1 — Alta
+- [x] 029 — `cancel` devolve HTTP 204 com corpo JSON: o pedido é cancelado e a tela recebe erro — onda 1 — Alta — Integrações
+  > `DELETE /v3/orders/{id}` responde **204** e o wrapper propagava o status cru até
+  > `new Response(JSON.stringify(result), {status: 204})`. 204 é "null body status" no WHATWG e o
+  > construtor **lança `TypeError`** com corpo não nulo — o throw caía no catch do handler e devolvia
+  > `500 "Internal server error"` **depois** de o cancelamento já ter ido para a Lalamove e de
+  > `lalamove_orders` já ter sido atualizada. O operador via erro numa operação que teve sucesso e
+  > tendia a repetir. A normalização foi extraída para `lalamove-api/resposta-provedor.ts` (não solta
+  > no handler) para o teste exercitar o código que roda em produção: 204 e 205 viram **200** com o
+  > corpo JSON preservado e o status original em `upstreamStatus`. Isso cobre os **dois** endpoints
+  > com 204 (`cancel` e `change-driver`). Confirmei no código que `lalamove-gateway` já devolve 200
+  > ao front no sucesso (`index.ts:422`) e que nenhum consumidor lia o status — o reparo não muda
+  > contrato. **8 testes Deno**, incluindo um que fixa o próprio `TypeError` (prova que o defeito é
+  > real); `deno check` do handler limpo; `actionlint` OK.
 - [ ] 030 — Duas edge functions de DDL destrutivo (apply-fixes, seed-fix-rls) continuam no repo e no deploy automático, sem nenhum chamador e sem checagem de papel — onda 1 — Alta
 - [x] 031 — A restrição de pod_status proíbe o próprio valor padrão da coluna, o que pode estar derrubando em silêncio toda a gravação de paradas do pedido — onda 1 — Alta
   > **Causa:** `20251224181640:19` cria `lalamove_stops.pod_status TEXT DEFAULT 'NOT_REQUIRED'`; `20260712112618:5` acrescenta uma CHECK que só aceita `pending|delivered|failed`. Todo INSERT sem a coluna cai no default proibido — e o único INSERT do repo (`lalamove-api/coordinates.ts:103-128`) nunca envia `pod_status`.
