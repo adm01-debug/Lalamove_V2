@@ -8,6 +8,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { requireRole } from "../_shared/auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -49,6 +50,12 @@ serve(async (req) => {
     if (!validation.ok) {
       return errorResponse(validation, corsHeaders);
     }
+
+    // C-011: a edge usava a service_role e nunca olhava o papel do chamador —
+    // qualquer conta logada puxava visão consolidada de risco de motorista.
+    // Chamadas internas (service_role) continuam liberadas, como em geo-admin.
+    const authGate = await requireRole(req, ["admin", "manager", "operator"], corsHeaders);
+    if (authGate.error) return authGate.error;
 
     const { action, message, orderId } = validation.data as {
       action: "analyze-routes" | "analyze-order" | "analyze-drivers" | "analyze-alerts";
