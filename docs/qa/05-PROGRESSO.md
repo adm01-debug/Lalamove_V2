@@ -180,7 +180,24 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 044 — check-external-api: health check sem autorização alguma que queima credenciais pagas (Mapbox/Google geocoding) por request e fora do orçamento do geo-gateway — onda 1 — Média
 - [ ] 045 — geo-admin: `manager` cunha e revoga credenciais de faturamento da Mapbox, e o token secreto novo volta no corpo da resposta para o navegador — onda 1 — Média
 - [ ] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
-- [ ] 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição, por fora do controle de custo do geo-gateway — onda 1 — Média
+- [x] 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição — onda 1 — Média
+  > O token de mapa é a credencial da empresa e saía inteiro para qualquer chamador com a chave públicavel (que está no
+  > bundle). Feito: (1) `requireRole([admin, manager, operator])` antes de devolver o token — os perfis que abrem o mapa
+  > operacional (`LiveMap.tsx:104` -> `useMapboxToken`); (2) o `healthCheck: true` que o contrato já aceitava e a edge
+  > ignorava agora responde `{ ok: true }` **sem** o campo `token` — antes o segredo circulava a cada ciclo de monitoramento
+  > nos logs de rede do navegador (consumidores `healthChecks.ts:49` só olham o erro, não precisaram mudar); (3) CORS deixa
+  > `*` e passa a `ALLOWED_ORIGINS[0]`, como `rotate-tokens`/`lalamove-uapi` já fazem.
+  > Item (3) do caminho recomendado (confirmar no painel Mapbox que o token é `pk.` com restrição de domínio): NÃO
+  > VERIFICADO — exige o painel Mapbox, fora do meu alcance nesta sessão. O caminho que mediria o custo dos tiles já
+  > existe no front (`countMapLoad('mapbox')` em `LiveMap.tsx:141`, logo após criar o mapa).
+  > **Achado colateral corrigido de passagem por ser o mesmo defeito:** `useSystemHealth.ts:29-38` (tela de saúde) fazia
+  > `HEAD` na edge — o gateway de functions responde ao preflight sem invocá-la — e tratava `401` como `ok`, então a tela
+  > dizia verde sem saber se a edge subiu. Passou a usar `invoke(..., { body: { healthCheck: true } })`, o mesmo caminho do
+  > `healthChecks.ts`.
+  > Provado com harness no handler real: healthCheck (operator) -> 200 `{ok:true}` sem `token`; sem papel -> 403 sem token;
+  > viewer -> 403 sem token; manager/admin/operator -> 200 com o token (o mapa continua carregando). `deno check` limpo
+  > (precisou de cast `as { healthCheck?: boolean }`: `parsedBody.value` é `{}`); `tsc --noEmit` limpo; `vitest` de
+  > `useMapboxToken` + `error-state` -> **13 passed**.
 - [ ] 048 — llm-wh: o proxy de webhook quebra a assinatura v3 da Lalamove — todo evento repassado por ele é recusado com 401 — onda 1 — Média
 - [ ] 049 — O campo que decide o efeito colateral do webhook (eventType) fica de fora da assinatura HMAC, e a checagem de frescor e opcional — onda 1 — Média
 - [ ] 050 — O webhook grava no banco antes de qualquer autenticacao valida, com limite de requisicoes guardado so na memoria do processo e sem politica de retencao — onda 1 — Média

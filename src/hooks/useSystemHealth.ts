@@ -28,13 +28,14 @@ export const useSystemHealth = () => {
       const fnStart = Date.now();
       let functionsStatus: 'ok' | 'down' = 'ok';
       try {
-        const fnUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/get-mapbox-token`;
-        const fnRes = await fetch(fnUrl, {
-          method: 'HEAD',
-          headers: { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
-          signal: AbortSignal.timeout(5000),
+        // Etapa 047: HEAD nao executava a edge — o gateway de functions responde
+        // ao preflight sem invoca-la — e com verify_jwt=true voltava 401, que o
+        // codigo tratava como 'ok'. Agora o painel usa o healthCheck, que de fato
+        // roda a function e nao devolve o token.
+        const { error } = await supabase.functions.invoke('get-mapbox-token', {
+          body: { healthCheck: true },
         });
-        functionsStatus = fnRes.ok || fnRes.status === 401 ? 'ok' : 'down';
+        functionsStatus = error ? 'down' : 'ok';
       } catch {
         functionsStatus = 'down';
       }
