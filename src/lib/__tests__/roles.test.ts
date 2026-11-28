@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { roleHierarchy, roleLevel, meetsRole, hasRole, getRoleDisplayName, ROLE_ORDER } from '../roles';
+import { roleHierarchy, roleLevel, meetsRole, hasRole, getHighestRole, getRoleDisplayName, ROLE_ORDER } from '../roles';
 
 describe('roleHierarchy', () => {
   it('admin > manager > operator > viewer', () => {
@@ -63,5 +63,31 @@ describe('getRoleDisplayName', () => {
     expect(getRoleDisplayName('operator')).toBe('Operador');
     expect(getRoleDisplayName('viewer')).toBe('Visualizador');
     expect(getRoleDisplayName(null)).toBe('Membro');
+  });
+});
+
+describe('papel temporário vencido', () => {
+  const passado = new Date(Date.now() - 60_000).toISOString();
+  const futuro = new Date(Date.now() + 60_000).toISOString();
+
+  it('hasRole ignora papel com expires_at no passado', () => {
+    expect(hasRole([{ role: 'admin', is_active: true, expires_at: passado }], 'admin')).toBe(false);
+  });
+
+  it('hasRole aceita papel sem prazo e papel ainda no prazo', () => {
+    expect(hasRole([{ role: 'admin', is_active: true, expires_at: null }], 'admin')).toBe(true);
+    expect(hasRole([{ role: 'admin', is_active: true, expires_at: futuro }], 'admin')).toBe(true);
+  });
+
+  it('getHighestRole cai para o papel vigente quando o mais alto venceu', () => {
+    const roles = [
+      { role: 'admin' as const, is_active: true, expires_at: passado },
+      { role: 'operator' as const, is_active: true, expires_at: null },
+    ];
+    expect(getHighestRole(roles)).toBe('operator');
+  });
+
+  it('getHighestRole devolve null quando só há papel vencido', () => {
+    expect(getHighestRole([{ role: 'manager', is_active: true, expires_at: passado }])).toBeNull();
   });
 });
