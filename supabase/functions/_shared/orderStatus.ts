@@ -12,9 +12,23 @@
 
 /** Status internos, na ordem do fluxo feliz. Vale o que `order_status` aceita. */
 export const RANK: Readonly<Record<string, number>> = {
+  // `QUOTED` e o mais cedo do fluxo: a cotação existe e ainda não virou pedido.
+  QUOTED: 0,
   PENDING: 0,
+  // Gravado por `lalamove-webhook` (DRIVER_ASSIGNED sem motorista) e por
+  // `lalamove-api` ao reabrir; sem posto aqui, a guarda aceitaria voltar de
+  // PICKED_UP para ASSIGNING_DRIVER — regressão que o enum permite.
+  ASSIGNING_DRIVER: 0,
+  // `MATCHED` faz parte de `order_status` e e gravado pelo webhook quando o
+  // motorista e atribuido (`lalamove-webhook`, eventType DRIVER_ASSIGNED). Sem
+  // entrada aqui, `MATCHED -> PENDING` passava pela guarda e o pedido
+  // regredia; todo estado do enum precisa de posto.
+  MATCHED: 1,
   ON_GOING: 1,
-  PICKED_UP: 2,
+  // Em trânsito: mais adiantado que ON_GOING, menos que PICKED_UP na ordem do
+  // fluxo feliz usada pelos relatórios (espelha ORDER_STATUS_RANK do front).
+  DELIVERING: 2,
+  PICKED_UP: 3,
   COMPLETED: 4,
   CANCELLED: 4,
   REJECTED: 4,
