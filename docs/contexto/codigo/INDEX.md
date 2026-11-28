@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `2814d75b327c7ff1a5c3bc6f0d29e28f68f0afa0` (2026-11-28T18:34:15-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `6e3e44bef59927f605ac34f9d389c39d857f532e` (2026-11-28T18:49:51-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (646), SQL (226), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
+- linguagens: TypeScript (646), SQL (227), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1193 |
+| arquivos_total | 1194 |
 | arquivos_codigo | 761 |
-| linhas_codigo | 148708 |
+| linhas_codigo | 148756 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -47,7 +47,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 102 |
 | edge_functions | 30 |
 | tabelas | 95 |
-| migrations | 215 |
+| migrations | 216 |
 | cron_jobs | 24 |
 | testes | 207 |
 | workflows | 5 |
@@ -261,7 +261,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Integrações externas
 - SDKs: CSV (papaparse), IndexedDB (idb), Lovable Cloud, Mapbox GL, Postgres (pg, scripts), Recharts, Supabase, Web Vitals, XLSX (export), i18next, jsPDF (export), react-query, zod, zustand
 - serviços por edge: Lalamove API v3 (5), Notificações/Alertas (5), Dados externos (3), Bitrix24 (2), Manutenção/DDL (2), Motoristas (2), Fila de jobs (1), Lovable AI (custo por token) (1), Mapbox (1), Segredos/token (1)
-- hosts mais citados: iecgydonctmabiijadsf.supabase.co, api.supabase.com, api.mapbox.com, www.google.com, br-uapi.lalamove.com, maps.googleapis.com, supabase.com, web.lalamove.com, api.resend.com, lalamove-v2.vercel.app, rest.lalamove.com, routes.googleapis.com, x.supabase.co, a.tile.openstreetmap.org, abc.supabase.co
+- hosts mais citados: iecgydonctmabiijadsf.supabase.co, api.supabase.com, api.mapbox.com, www.google.com, br-uapi.lalamove.com, supabase.com, web.lalamove.com, api.resend.com, lalamove-v2.vercel.app, maps.googleapis.com, rest.lalamove.com, routes.googleapis.com, x.supabase.co, a.tile.openstreetmap.org, abc.supabase.co
 - webhooks recebidos (verify_jwt=false): lalamove-webhook, llm-wh, mcp-query, telemetry-csp-report
 - env de integração (só NOMES, nunca valores): BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BITRIX24_WEBHOOK_URL, EVOLUTION_API_KEY, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY, EXTERNAL_SUPABASE_URL, GOOGLE_MAPS_API_KEY, LALAMOVE_API_KEY, LALAMOVE_API_SECRET, LALAMOVE_API_URL, LALAMOVE_BASE_URL, LALAMOVE_TRUSTED_IPS, LALAMOVE_UNIFIED_PROXY_KEY, LALAMOVE_UNIFIED_PROXY_URL, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, MAPBOX_SERVER_TOKEN, MAPBOX_TOKENS_API_TOKEN, MAPBOX_USERNAME, RESEND_API_KEY, SLACK_WEBHOOK_URL, SUPABASE_ANON_KEY, SUPABASE_PROJECT_REF, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_URL, ZAPP_CALLBACK_SECRET
 
@@ -295,15 +295,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10268 nós · 21321 arestas · 712 comunidades · grafo do commit `2814d75b`
-- comunidades maiores: cn (197), App.tsx (151), react (144), badge.tsx (141), ref_https (131), DashboardRedesigned.tsx (111), AlertsPage.tsx (100), @tanstack/react-query (98), geo-gateway/index.ts (90), ref_node_path (85), client.ts (84), 4. Componentes, hooks, libs e estado — **revisado** (82)
+- 10270 nós · 21329 arestas · 745 comunidades · grafo do commit `6e3e44be`
+- comunidades maiores: cn (261), button.tsx (153), ref_https (138), react (122), card.tsx (113), snapshot.py (106), 4. Componentes, hooks, libs e estado — **revisado** (103), @tanstack/react-query (101), DriversPage.tsx (97), ref_node_path (97), providers/types.ts (87), lucide-react (86)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (20)
-- docs/qa/05-PROGRESSO.md (18)
+- docs/qa/05-PROGRESSO.md (19)
 - supabase/functions/_shared/schemas.ts (18)
 - supabase/functions/job-worker/index.ts (15)
 - docs/MAPBOX.md (13)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `6e3e44b` fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)
 - 2026-11-28 `2814d75` fix: papel temporario vencido deixa de liberar acesso na interface (#449)
 - 2026-11-28 `fd1d050` fix: login por biometria verifica a assinatura no servidor (#438)
 - 2026-11-28 `32c7f3b` fix: exportacao em PDF escapa o texto do banco (#448)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `da51bca` fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)
 - 2026-11-28 `a715454` fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)
 - 2026-11-28 `b273422` fix: lalamove-api exige papel minimo por acao (#426)
-- 2026-11-28 `92d67ff` fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

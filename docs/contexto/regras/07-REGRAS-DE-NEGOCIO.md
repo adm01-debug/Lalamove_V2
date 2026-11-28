@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2814d75b32` · branch `main` · 2026-11-28 21:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e3e44bef5` · branch `main` · 2026-11-28 21:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -606,6 +606,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `mcp_introspect` | Parâmetro "table" obrigatório | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 | `mcp_introspect` | Parâmetros "table" e "column" obrigatórios | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 | `mcp_introspect` | Operação não permitida: % | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
+| `refresh_cache_view` | Acesso negado: refresh de cache requer papel manager ou admin | `supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql` |
 | `assert_true` | FALHOU: % | `supabase/tests/02_scenarios.sql` |
 
 ## E. Estados, máquinas de estado e transições
@@ -2553,7 +2554,9 @@ _nenhum item encontrado_
 | Tracking sem atualizacao recente nao pode virar alerta: os registros | `supabase/functions/check-driver-alerts/index.ts` |
 | If order is COMPLETED but no POD received after deadline | `supabase/functions/check-driver-alerts/index.ts` |
 | M2 (etapa 102): vencido o prazo de resposta da cobranca, a operacao recebe | `supabase/functions/check-driver-alerts/index.ts` |
+| Best-effort, igual ao gateway: a medicao nao pode derrubar o health check. | `supabase/functions/check-external-api/index.ts` |
 | Geocoda um endereço fixo e devolve latência, SKU e o saldo de rate limit do | `supabase/functions/check-external-api/index.ts` |
+| 4xx do provedor tambem e requisicao cobrada; 429 e limite local/do provedor, nao cobra. | `supabase/functions/check-external-api/index.ts` |
 | ============= RULE EVALUATOR ============= | `supabase/functions/evaluate-driver/index.ts` |
 | Add rule bonus to score | `supabase/functions/evaluate-driver/index.ts` |
 | Add rule factors to reasons | `supabase/functions/evaluate-driver/index.ts` |

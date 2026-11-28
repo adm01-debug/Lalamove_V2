@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "2814d75b327c7ff1a5c3bc6f0d29e28f68f0afa0",
+  "commit": "6e3e44bef59927f605ac34f9d389c39d857f532e",
   "branch": "main",
-  "data_commit": "2026-11-28T18:34:15-03:00",
+  "data_commit": "2026-11-28T18:49:51-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "6e3e44b",
+    "data": "2026-11-28",
+    "assunto": "fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)"
+   },
    {
     "sha": "2814d75",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "86c8ed9",
     "data": "2026-11-26",
     "assunto": "feat: fim do extrato devolve lista vazia em vez de erro do gateway (#414)"
-   },
-   {
-    "sha": "b086638",
-    "data": "2026-11-26",
-    "assunto": "feat: extrato completo (580 paginas) com varredura profunda diaria (#404)"
    }
   ],
-  "arquivos_mudados_7d": 507,
+  "arquivos_mudados_7d": 508,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1193,
+  "arquivos_total": 1194,
   "arquivos_codigo": 761,
-  "linhas_codigo": 148708,
+  "linhas_codigo": 148756,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -318,7 +318,7 @@
   "hooks": 102,
   "edge_functions": 30,
   "tabelas": 95,
-  "migrations": 215,
+  "migrations": 216,
   "cron_jobs": 24,
   "testes": 207,
   "workflows": 5,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 152,
-   "linhas": 33633
+   "linhas": 33681
   },
   "tailwind.config.ts": {
    "arquivos": 1,

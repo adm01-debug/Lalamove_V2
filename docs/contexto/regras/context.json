@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2814d75b327c7ff1a5c3bc6f0d29e28f68f0afa0",
+  "sha": "6e3e44bef59927f605ac34f9d389c39d857f532e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 21:42 UTC",
-  "files_total": 1187,
-  "code_files": 996,
-  "code_lines": 171336
+  "generated_at": "2026-11-28 21:52 UTC",
+  "files_total": 1188,
+  "code_files": 997,
+  "code_lines": 171485
  },
  "version": "1.3.2",
- "facts_hash": "d8c14c50bab3f2e0",
+ "facts_hash": "7c9e12d9c3c7455b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -189,7 +189,7 @@
   "languages": {
    ".ts": 399,
    ".tsx": 247,
-   ".sql": 226,
+   ".sql": 227,
    ".mjs": 111,
    ".py": 8,
    ".js": 4,
@@ -12962,11 +12962,13 @@
     "args": "p_view_name text DEFAULT NULL, p_triggered_by text DEFAULT 'system'",
     "returns": "TABLE(view_refreshed text, duration_ms integer, row_count bigint, status text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql",
+    "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_name TEXT; v_start TIMESTAMPTZ; v_dur INTEGER; v_count BIGINT; v_log_id UUID; BEGIN IF p_view_name IS NULL THEN FOR v_name IN SELECT unnest(ARRAY['driver_stats_cache','delivery_metrics_cache','hourly_metrics_cache']) LOOP RETURN QUERY SELECT * FROM public.refresh_cache_view(v_name, p_triggered_by); END LOOP; RETURN; END IF; IF p_view_name NOT IN ('driver_stats_cache','delivery_metrics_cache','hourly_metrics_cache') THEN RETURN QUERY SELECT p_view_name, NULL::INTEGER, NULL::BIGINT, 'failed'::TEXT; RETURN; END IF; INSERT INTO public.cache_refresh_log (view_name, status, triggered_by) VALUES (p_view_name, 'running', p_triggered_by) RETURNING id INTO v_log_id; v_start := clock_timestam …",
-    "raises": [],
+    "body": "DECLARE v_name TEXT; v_start TIMESTAMPTZ; v_dur INTEGER; v_count BIGINT; v_log_id UUID; BEGIN IF auth.uid() IS NOT NULL AND NOT (public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)) THEN RAISE EXCEPTION 'Acesso negado: refresh de cache requer papel manager ou admin' USING ERRCODE = '42501'; END IF; IF p_view_name IS NULL THEN FOR v_name IN SELECT unnest(ARRAY['driver_stats_cache','delivery_metrics_cache','hourly_metrics_cache']) LOOP RETURN QUERY SELECT * FROM public.refresh_cache_view(v_name, p_triggered_by); END LOOP; RETURN; END IF; IF p_view_name NOT IN ('driver_stats_cache','delivery_metrics_cache','hourly_metrics_cache') THEN …",
+    "raises": [
+     "Acesso negado: refresh de cache requer papel manager ou admin"
+    ],
     "tables": [
      "cache_refresh_log",
      "clock_timestamp",
@@ -15674,6 +15676,7 @@
    "supabase/migrations/20261126230000_revoke_authenticated_manutencao.sql",
    "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql",
    "supabase/migrations/20261128120000_lalamove_stops_pod_status_default.sql",
+   "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -18317,6 +18320,22 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_cache_view",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "refresh_cache_view",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
    }
   ],
   "raises": [
@@ -18364,6 +18383,11 @@
     "function": "mcp_introspect",
     "msg": "Operação não permitida: %",
     "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+   },
+   {
+    "function": "refresh_cache_view",
+    "msg": "Acesso negado: refresh de cache requer papel manager ou admin",
+    "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
    },
    {
     "function": "assert_true",
@@ -19453,7 +19477,9 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "user_roles"
+    ],
     "env": [
      "BITRIX24_WEBHOOK_URL",
      "EVOLUTION_API_KEY",
@@ -19462,7 +19488,9 @@
      "LALAMOVE_API_KEY",
      "LALAMOVE_API_URL",
      "MAPBOX_ACCESS_TOKEN",
-     "MAPBOX_SERVER_TOKEN"
+     "MAPBOX_SERVER_TOKEN",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
     ],
     "external": [],
     "invokes": [],
@@ -23436,7 +23464,7 @@
   {
    "module": "supabase/functions",
    "files": 152,
-   "lines": 33633,
+   "lines": 33681,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23632,8 +23660,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 215,
-   "lines": 14644,
+   "files": 216,
+   "lines": 14745,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -25512,6 +25540,7 @@
     "supabase/functions/bitrix24-process-queue/index.ts",
     "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
+    "supabase/functions/check-external-api/index.ts",
     "supabase/functions/escalate-alerts/index.ts",
     "supabase/functions/evaluate-driver/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
@@ -25548,6 +25577,7 @@
     "supabase/functions/bitrix24-process-queue/index.ts",
     "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
+    "supabase/functions/check-external-api/index.ts",
     "supabase/functions/escalate-alerts/index.ts",
     "supabase/functions/evaluate-driver/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
@@ -25709,6 +25739,7 @@
     "supabase/functions/job-worker/index.ts"
    ],
    "geo_usage_increment": [
+    "supabase/functions/check-external-api/index.ts",
     "supabase/functions/geo-gateway/metering.ts"
    ],
    "get_active_uapi_token": [
@@ -29323,7 +29354,15 @@
    },
    {
     "file": "supabase/functions/check-external-api/index.ts",
+    "text": "Best-effort, igual ao gateway: a medicao nao pode derrubar o health check."
+   },
+   {
+    "file": "supabase/functions/check-external-api/index.ts",
     "text": "Geocoda um endereço fixo e devolve latência, SKU e o saldo de rate limit do"
+   },
+   {
+    "file": "supabase/functions/check-external-api/index.ts",
+    "text": "4xx do provedor tambem e requisicao cobrada; 429 e limite local/do provedor, nao cobra."
    },
    {
     "file": "supabase/functions/evaluate-driver/index.ts",
@@ -37199,7 +37238,13 @@
    {
     "file": "supabase/functions/check-external-api/index.ts",
     "field": "status",
-    "value": "unknown",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/index.ts",
+    "field": "status",
+    "value": "down",
     "kind": "escreve"
    },
    {
@@ -37217,25 +37262,7 @@
    {
     "file": "supabase/functions/check-external-api/index.ts",
     "field": "status",
-    "value": "degraded",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/check-external-api/index.ts",
-    "field": "status",
     "value": "ok",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/check-external-api/index.ts",
-    "field": "status",
-    "value": "ok",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/check-external-api/index.ts",
-    "field": "status",
-    "value": "down",
     "kind": "escreve"
    },
    {
@@ -50281,11 +50308,13 @@
     "args": "p_view_name text DEFAULT NULL, p_triggered_by text DEFAULT 'system'",
     "returns": "TABLE(view_refreshed text, duration_ms integer, row_count bigint, status text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql",
+    "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_name TEXT; v_start TIMESTAMPTZ; v_dur INTEGER; v_count BIGINT; v_log_id UUID; BEGIN IF p_view_name IS NULL THEN FOR v_name IN SELECT unnest(ARRAY['driver_stats_cache','delivery_metrics_cache','hourly_metrics_cache']) LOOP RETURN QUERY SELECT * FROM public.refresh_cache_view(v_name, p_triggered_by); END LOOP; RETURN; END IF; IF p_view_name NOT IN ('driver_stats_cache','delivery_metrics_cache','hourly_metrics_cache') THEN RETURN QUERY SELECT p_view_name, NULL::INTEGER, NULL::BIGINT, 'failed'::TEXT; RETURN; END IF; INSERT INTO public.cache_refresh_log (view_name, status, triggered_by) VALUES (p_view_name, 'running', p_triggered_by) RETURNING id INTO v_log_id; v_start := clock_timestam …",
-    "raises": [],
+    "body": "DECLARE v_name TEXT; v_start TIMESTAMPTZ; v_dur INTEGER; v_count BIGINT; v_log_id UUID; BEGIN IF auth.uid() IS NOT NULL AND NOT (public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)) THEN RAISE EXCEPTION 'Acesso negado: refresh de cache requer papel manager ou admin' USING ERRCODE = '42501'; END IF; IF p_view_name IS NULL THEN FOR v_name IN SELECT unnest(ARRAY['driver_stats_cache','delivery_metrics_cache','hourly_metrics_cache']) LOOP RETURN QUERY SELECT * FROM public.refresh_cache_view(v_name, p_triggered_by); END LOOP; RETURN; END IF; IF p_view_name NOT IN ('driver_stats_cache','delivery_metrics_cache','hourly_metrics_cache') THEN …",
+    "raises": [
+     "Acesso negado: refresh de cache requer papel manager ou admin"
+    ],
     "tables": [
      "cache_refresh_log",
      "clock_timestamp",
@@ -50680,6 +50709,11 @@
     "function": "mcp_introspect",
     "msg": "Operação não permitida: %",
     "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+   },
+   {
+    "function": "refresh_cache_view",
+    "msg": "Acesso negado: refresh de cache requer papel manager ou admin",
+    "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
    },
    {
     "function": "assert_true",
@@ -53596,6 +53630,7 @@
    "supabase/functions/bitrix24-process-queue/index.ts",
    "supabase/functions/bitrix24-sync/index.ts",
    "supabase/functions/check-driver-alerts/index.ts",
+   "supabase/functions/check-external-api/index.ts",
    "supabase/functions/escalate-alerts/index.ts",
    "supabase/functions/evaluate-driver/index.ts",
    "supabase/functions/external-companies/index.ts",
@@ -53697,7 +53732,8 @@
    "supabase/migrations/20261126190000_audit_log_policies_restritas.sql",
    "supabase/migrations/20261126220000_revoke_anon_funcoes_definer.sql",
    "supabase/migrations/20261126230000_revoke_authenticated_manutencao.sql",
-   "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql"
+   "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql",
+   "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
   ],
   "security_definer_fns": [
    "acknowledge_alert",
@@ -56328,6 +56364,22 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_cache_view",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "refresh_cache_view",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
    }
   ],
   "guards": [
@@ -77584,7 +77636,10 @@
   },
   "supabase/functions/check-external-api/index.ts": {
    "path": "supabase/functions/check-external-api/index.ts",
-   "lines": 346,
+   "lines": 394,
+   "rpc": [
+    "geo_usage_increment"
+   ],
    "env": [
     "BITRIX24_WEBHOOK_URL",
     "EVOLUTION_API_KEY",
@@ -77593,7 +77648,9 @@
     "LALAMOVE_API_KEY",
     "LALAMOVE_API_URL",
     "MAPBOX_ACCESS_TOKEN",
-    "MAPBOX_SERVER_TOKEN"
+    "MAPBOX_SERVER_TOKEN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
    ],
    "errors": [
     "Unknown service: ${service}"
@@ -77677,7 +77734,12 @@
     },
     {
      "field": "status",
-     "value": "unknown",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "down",
      "kind": "escreve"
     },
     {
@@ -77692,29 +77754,17 @@
     },
     {
      "field": "status",
-     "value": "degraded",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
      "value": "ok",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ok",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "down",
      "kind": "escreve"
     }
    ],
    "rule_comments": [
-    "Geocoda um endereço fixo e devolve latência, SKU e o saldo de rate limit do"
+    "Best-effort, igual ao gateway: a medicao nao pode derrubar o health check.",
+    "Geocoda um endereço fixo e devolve latência, SKU e o saldo de rate limit do",
+    "4xx do provedor tambem e requisicao cobrada; 429 e limite local/do provedor, nao cobra."
    ],
-   "doc": "Edge Function: check-external-api Objetivo: Verificar health de APIs externas de forma segura Evita expor API keys no frontend"
+   "doc": "Edge Function: check-external-api Objetivo: Verificar health de APIs externas de forma segura Evita expor API keys no frontend",
+   "uses_service_role": true
   },
   "supabase/functions/escalate-alerts/index.ts": {
    "path": "supabase/functions/escalate-alerts/index.ts",
@@ -83077,6 +83127,11 @@
    "path": "supabase/migrations/20261128120000_lalamove_stops_pod_status_default.sql",
    "lines": 40
   },
+  "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql": {
+   "path": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
+   "lines": 101,
+   "uses_service_role": true
+  },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
    "lines": 146,
@@ -83131,10 +83186,21 @@
   }
  },
  "git": {
-  "sha": "2814d75b327c7ff1a5c3bc6f0d29e28f68f0afa0",
+  "sha": "6e3e44bef59927f605ac34f9d389c39d857f532e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "6e3e44b",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/check-external-api/index.ts",
+     "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
+    ]
+   },
    {
     "sha": "2814d75",
     "date": "2026-11-28",
@@ -83492,23 +83558,12 @@
     "files": [
      "scripts/uapi-collector/collect.mjs"
     ]
-   },
-   {
-    "sha": "380d9da",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: watchdog da UAPI nomeia o recurso que congelou (#399)",
-    "files": [
-     "supabase/functions/lalamove-token-refresh/index.ts",
-     "supabase/functions/lalamove-token-refresh/snapshot-watchdog.test.ts",
-     "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    16
+    17
    ],
    [
     ".github/workflows/ci.yml",
@@ -83583,8 +83638,8 @@
     2
    ],
    [
-    "supabase/functions/lalamove-token-refresh/index.ts",
-    2
+    "supabase/functions/check-external-api/index.ts",
+    1
    ]
   ]
  }

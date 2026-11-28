@@ -230,15 +230,17 @@
    "servico": null,
    "entrada": "supabase/functions/check-external-api/index.ts",
    "arquivos": 1,
-   "linhas": 346,
+   "linhas": 394,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "assina_hmac": false,
-   "usa_service_role": false,
+   "usa_service_role": true,
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "geo_usage_increment"
+   ],
    "env": [
     "BITRIX24_WEBHOOK_URL",
     "EVOLUTION_API_KEY",
@@ -247,16 +249,17 @@
     "LALAMOVE_API_KEY",
     "LALAMOVE_API_URL",
     "MAPBOX_ACCESS_TOKEN",
-    "MAPBOX_SERVER_TOKEN"
+    "MAPBOX_SERVER_TOKEN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "api.mapbox.com",
-    "maps.googleapis.com",
     "rest.lalamove.com"
    ],
    "usa_shared": [
+    "auth.ts",
     "contract.ts",
     "cors.ts",
     "schemas.ts",

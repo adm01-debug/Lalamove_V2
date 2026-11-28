@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (646)",
-   "SQL (226)",
+   "SQL (227)",
    "JavaScript (116)",
    "Markdown (116)",
    "JSON (37)",
@@ -837,7 +837,7 @@
    },
    {
     "host": "api.mapbox.com",
-    "arquivos": 6
+    "arquivos": 5
    },
    {
     "host": "www.google.com",
@@ -846,10 +846,6 @@
    {
     "host": "br-uapi.lalamove.com",
     "arquivos": 4
-   },
-   {
-    "host": "maps.googleapis.com",
-    "arquivos": 3
    },
    {
     "host": "supabase.com",
@@ -865,6 +861,10 @@
    },
    {
     "host": "lalamove-v2.vercel.app",
+    "arquivos": 2
+   },
+   {
+    "host": "maps.googleapis.com",
     "arquivos": 2
    },
    {
