@@ -28,7 +28,7 @@ REVOKE ALL ON TABLE public.lalamove_uapi_sessions FROM PUBLIC;
 
 DROP POLICY IF EXISTS "Admins can manage UAPI sessions" ON public.lalamove_uapi_sessions;
 
--- RLS continua ligada e sem policy de cliente: so service_role (BY PASSRLS) enxerga.
+-- RLS continua ligada e sem policy de cliente: so service_role (bypassrls) enxerga.
 ALTER TABLE public.lalamove_uapi_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.lalamove_uapi_sessions FORCE ROW LEVEL SECURITY;
 
