@@ -457,7 +457,7 @@ async function setWebhookUrl(url: string) {
 async function syncOrderToDatabase(
   supabase: any,
   lalamoveOrder: Record<string, unknown>
-): Promise<Record<string, unknown> | null> {
+): Promise<{ order: Record<string, unknown>; paradas: ParadasResultado } | null> {
   const orderData = lalamoveOrder.data as Record<string, unknown>;
   
   const priceBreakdown = orderData.priceBreakdown as Record<string, string> | undefined;
@@ -523,21 +523,26 @@ async function syncOrderToDatabase(
 
   // GET /v3/orders/{id} devolve stops[].coordinates: pedidos antigos (criados antes
   // desta correção) ganham a coordenada no primeiro sync, sem depender de nova cotação.
-  await persistOrderCoordinates(
+  const paradas = await persistOrderCoordinates(
     supabase,
     updatedOrder.id as string,
     orderData.stops as Array<Record<string, unknown>> | undefined,
   );
 
-  return updatedOrder;
+  return { order: updatedOrder, paradas };
 }
+
+// Resultado da gravação das paradas (coordinates.ts) e da sincronização do pedido.
+type ParadasResultado =
+  | { ok: true; paradas: number }
+  | { ok: false; erro: string; mensagem: string };
 
 // Upsert order to database (for importing orders not yet in DB)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function upsertOrderToDatabase(
   supabase: any,
   lalamoveOrder: Record<string, unknown>
-): Promise<Record<string, unknown> | null> {
+): Promise<{ order: Record<string, unknown>; paradas: ParadasResultado } | null> {
   const orderData = lalamoveOrder.data as Record<string, unknown>;
   const priceBreakdown = orderData.priceBreakdown as Record<string, string> | undefined;
   const distance = orderData.distance as Record<string, string> | undefined;
@@ -608,11 +613,11 @@ async function upsertOrderToDatabase(
     return null;
   }
 
-  if (upsertedOrder?.id) {
-    await persistOrderCoordinates(supabase, upsertedOrder.id as string, stops);
-  }
+  if (!upsertedOrder?.id) return null;
 
-  return upsertedOrder;
+  const paradas = await persistOrderCoordinates(supabase, upsertedOrder.id as string, stops);
+
+  return { order: upsertedOrder, paradas };
 }
 
 // Sync all active orders
@@ -639,7 +644,12 @@ async function syncActiveOrders(supabase: any): Promise<{ synced: number; errors
       continue;
     }
 
-    await syncOrderToDatabase(supabase, result.data as Record<string, unknown>);
+    // Etapa 031: a gravação das paradas devolve o resultado em vez de sumir no log.
+    // Sem isto, uma parada recusada pelo banco deixava o pedido "sincronizado".
+    const sincronizado = await syncOrderToDatabase(supabase, result.data as Record<string, unknown>);
+    if (sincronizado?.paradas && !sincronizado.paradas.ok) {
+      errors.push(`Order ${order.lalamove_id}: paradas não gravadas (${sincronizado.paradas.erro}: ${sincronizado.paradas.mensagem})`);
+    }
     synced++;
   }
 
