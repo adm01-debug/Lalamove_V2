@@ -12,6 +12,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { respostaDoProvedor } from "./resposta-provedor.ts";
 
 const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
 
@@ -1246,13 +1247,9 @@ serve(async (req) => {
         );
     }
 
-    return new Response(
-      JSON.stringify(result),
-      { 
-        status: result.status || 200, 
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
-      }
-    );
+    // 204/205 são "null body status": montar a Response com corpo lançaria TypeError e o
+    // catch abaixo devolveria 500 num cancelamento que já foi efetuado. Ver resposta-provedor.ts.
+    return respostaDoProvedor(result, corsHeaders);
 
   } catch (error) {
     logger.error('Lalamove API error:', error);
