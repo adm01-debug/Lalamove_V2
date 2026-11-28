@@ -10,6 +10,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { authorizeCaller } from "./authorize.ts";
 
 const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
 
@@ -57,9 +58,16 @@ const handler = async (req: Request): Promise<Response> => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const resend = new Resend(Deno.env.get("RESEND_API_KEY")!);
 
+    // userId/userEmail do corpo so valem se forem do dono do JWT (ver authorize.ts).
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const supabaseAuth = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const authResult = await supabaseAuth.auth.getUser();
+
     const {
-      userId,
-      userEmail,
+      userId: bodyUserId,
+      userEmail: bodyUserEmail,
       deviceFingerprint,
       ipAddress,
       userAgent,
@@ -78,6 +86,17 @@ const handler = async (req: Request): Promise<Response> => {
       locationCity?: string | null;
       locationCountry?: string | null;
     };
+
+    const caller = authorizeCaller(bodyUserId, bodyUserEmail, authResult);
+    if (!caller.ok) {
+      return new Response(JSON.stringify({ error: caller.error }), {
+        status: caller.status,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    const userId = caller.userId;
+    // O destino do e-mail vem do JWT, nunca do corpo.
+    const userEmail = caller.email ?? bodyUserEmail;
 
     logger.log(`Checking device for user ${userId}, fingerprint: ${deviceFingerprint}`);
 
