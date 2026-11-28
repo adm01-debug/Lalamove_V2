@@ -1,5 +1,5 @@
 import { assertEquals } from "jsr:@std/assert@1";
-import { missingTemplateVars, renderTemplate } from "./template.ts";
+import { escapeHtml, missingTemplateVars, renderTemplate } from "./template.ts";
 
 Deno.test("renderTemplate: substitui as variaveis do template PT-BR de coleta", () => {
   const out = renderTemplate(
@@ -62,4 +62,29 @@ Deno.test("missingTemplateVars: lista so as variaveis sem valor", () => {
 
 Deno.test("missingTemplateVars: template completo devolve lista vazia", () => {
   assertEquals(missingTemplateVars("{{order_ref}}", { order_ref: "LM-1" }), []);
+});
+
+Deno.test("escapeHtml: tag, aspas e & saem inertes", () => {
+  assertEquals(
+    escapeHtml('<img src=x onerror=1>'),
+    "&lt;img src=x onerror=1&gt;",
+  );
+  assertEquals(escapeHtml('a & b "c" \'d\''), "a &amp; b &quot;c&quot; &#39;d&#39;");
+  assertEquals(escapeHtml(null), "");
+  assertEquals(escapeHtml(undefined), "");
+});
+
+Deno.test("escapeHtml: endereco vindo do banco nao quebra o HTML do e-mail", () => {
+  const endereco = '<b>Rua X</b>, 10 <script>alert(1)</script>';
+  const out = escapeHtml(endereco);
+  assertEquals(out.includes("<"), false);
+  assertEquals(out.includes(">"), false);
+  assertEquals(out.includes("&lt;b&gt;Rua X&lt;/b&gt;"), true);
+});
+
+Deno.test("renderTemplate NAO escapa: o texto tambem vai para WhatsApp/SMS", () => {
+  const out = renderTemplate("Endereco: {{pickup_address}}", {
+    pickup_address: "Rua A & B",
+  });
+  assertEquals(out, "Endereco: Rua A & B");
 });

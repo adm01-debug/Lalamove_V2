@@ -218,39 +218,23 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > (precisou de cast `as { healthCheck?: boolean }`: `parsedBody.value` é `{}`); `tsc --noEmit` limpo; `vitest` de
   > `useMapboxToken` + `error-state` -> **13 passed**.
 - [ ] 048 — llm-wh: o proxy de webhook quebra a assinatura v3 da Lalamove — todo evento repassado por ele é recusado com 401 — onda 1 — Média
-- [x] 049 — o campo que decide o efeito colateral do webhook (eventType) fica fora da assinatura HMAC, e a checagem de frescor é opcional — onda 1 — Média
-  > A fórmula oficial assina só o bloco `data` (`security.ts:56-59`), mas o switch decide pelo `eventType`, que está fora
-  > dele: uma chamada legítima capturada podia ser reapresentada como outro evento, e a assinatura continuava válida. O
-  > frescor não segurava porque `validateTimestampFreshness` devolvia `valid: true` **sem** timestamp (`index.ts:146`), e
-  > `normalize.ts` zerava o timestamp quando o topo vinha como string.
-  > Feito os itens (1) e (2) do revisor — que ele marcou como os que de fato fecham o buraco: frescor **obrigatório**,
-  > lido do `timestamp` do TOPO (o único campo temporal que está no texto assinado), com epoch em segundos convertido antes
-  > de comparar; e `normalize.ts` aceitando timestamp string numérica. Item (3) do plano (`eventId` como chave de
-  > idempotência) **não** entrou, como o revisor pediu: `eventId` também está fora da assinatura, então o atacante que troca
-  > um troca o outro — daria falsa sensação de segurança.
-  > O handshake sem corpo continua devolvendo 200 antes de qualquer gate (`index.ts:180-186`, intocado) e a fórmula do HMAC
-  > não mudou.
-  > Provado em `security.test.ts` (**26 passed**, 5 casos novos): sem timestamp → recusado; corpo de 10 min atrás →
-  > `Timestamp too old` (vira 409 `REPLAY_REJECTED`); epoch em segundos do topo → aceito; timestamp string numérica não
-  > vira `null`; e um teste que **documenta a superfície real** — trocar `eventType` mantém a assinatura válida (por isso o
-  > gate é o frescor, não a HMAC) e a captura envelhecida é recusada. `deno check` limpo.
+- [ ] 049 — O campo que decide o efeito colateral do webhook (eventType) fica de fora da assinatura HMAC, e a checagem de frescor e opcional — onda 1 — Média
 - [ ] 050 — O webhook grava no banco antes de qualquer autenticacao valida, com limite de requisicoes guardado so na memoria do processo e sem politica de retencao — onda 1 — Média
-- [x] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a própria lista branca —
+- [ ] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a propria lista branca de acoes — onda 1 — Média
+- [x] 052 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador —
   > onda 1 — Média
-  > A action de destino era escrita na query **antes** do loop que copia os `params` do chamador, e `URLSearchParams.set`
-  > substitui: com `{"action":"cities","params":{"action":"set-webhook"}}` o gateway acreditava ter roteado para `cities`
-  > (telemetria, logs e alertas registrando `cities`) e a URL final chamava `set-webhook` — o que anulava as ações
-  > marcadas `unsupported` e as que nem estão na tabela.
-  > Feito na forma que o revisor pediu: `CHAVES_RESERVADAS = {action, key}` filtradas em **`translateParams`** (o ponto que
-  > monta a URL), incluindo o nome **depois** do alias, e no caminho do proxy externo os params passam a ser copiados
-  > **antes** de `key`/`action`. Não virou lista negra no schema, pelo motivo que ele deu: a defesa pertence a quem monta
-  > a URL, senão volta na próxima chave reservada. `PARAM_ALIASES` continua funcionando (`order_id` → `orderId`).
-  > Registrado o enquadramento do revisor: isto **não** é correção de segurança — a falta de RBAC por action na
-  > `lalamove-api` (onde `set-webhook`, `cancel` e `change-driver` estão abertos a qualquer autenticado, inclusive viewer)
-  > é item maior e separado.
-  > Provado em `route.test.ts` (**16 passed**, 2 casos novos): `{action:'set-webhook', key:'outra-chave', page:'2'}` →
-  > `{page:'2'}`; o alias não escapa do filtro. `deno check` limpo.
-- [ ] 052 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador — onda 1 — Média
+  > `escapeHtml` novo em `_shared/template.ts` (troca `& < > " '`), aplicado **só** nos dois pontos que montam HTML:
+  > `send-notification/index.ts:1263-1284` (`title`, `message`, `orderId`, `driverId`) e `new-device-alert/index.ts:228-247`
+  > (`loginTime`, `browser`, `os`, `locationInfo`, `ipAddress`). Não mexi dentro de `renderTemplate`: o mesmo texto
+  > renderizado vai para WhatsApp/SMS/Slack, onde `&amp;` apareceria literal — um teste cobre isso (`renderTemplate`
+  > devolve `Rua A & B` cru). Também não troquei `html` por `text` no Resend, para não perder a formatação que a
+  > operação já usa.
+  > Como o revisor registrou, isto **não** é pré-requisito de segurança urgente: em `new-device-alert` o problema que
+  > importa é o destinatário arbitrário (achado 2), que tem etapa própria.
+  > `_shared/template.test.ts` (**12 passed**, 3 casos novos): `<img src=x onerror=1>` → `&lt;img …&gt;`; endereço com
+  > `<script>` sai sem `</>`; `renderTemplate` não escapa.
+  > `deno check` dos dois arquivos: 4 erros TS2345 em `order_id` — **pré-existentes**, baseline com `git stash`
+  > mostra os mesmos 4.
 - [ ] 053 — Token de acesso do Bitrix24 viaja na query string e o telefone completo vai para o log no caminho Zapp — onda 1 — Média
 - [ ] 054 — Telemetria de erro do front escreve com a chave publica sem o token da sessao, e a policy exige usuario autenticado — onda 1 — Média
 - [ ] 055 — Bloco DO de 20260828000003 compara variável com coluna de mesmo nome e tenta abrir FOR ALL USING(true) em 13 tabelas sensíveis — onda 1 — Baixa

@@ -37,6 +37,7 @@ import {
 
 import { buildClientMessageId, buildCorrelation } from "./message-id.ts";
 import { maskPhone, normalizePhone } from "../_shared/phone.ts";
+import { escapeHtml } from "../_shared/template.ts";
 import {
   normalizeRecipients,
   recipientKey,
@@ -1265,18 +1266,18 @@ async function sendEmail(
     }; color: white; padding: 20px; border-radius: 8px 8px 0 0;">
           <h1 style="margin: 0; font-size: 20px;">${
       getSeverityEmoji(severity)
-    } ${title}</h1>
+    } ${escapeHtml(title)}</h1>
         </div>
         <div style="background: #f9fafb; padding: 20px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;">
-          <p style="color: #374151; line-height: 1.6; margin: 0 0 16px 0;">${message}</p>
+          <p style="color: #374151; line-height: 1.6; margin: 0 0 16px 0;">${escapeHtml(message)}</p>
           ${
       orderId
-        ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Pedido:</strong> ${orderId}</p>`
+        ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Pedido:</strong> ${escapeHtml(orderId)}</p>`
         : ""
     }
           ${
       driverId
-        ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Motorista:</strong> ${driverId}</p>`
+        ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Motorista:</strong> ${escapeHtml(driverId)}</p>`
         : ""
     }
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
