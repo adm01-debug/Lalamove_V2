@@ -11,6 +11,11 @@ import {
 } from '../_shared/contract.ts';
 import { getSchema } from '../_shared/schemas.ts';
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { requireRole } from '../_shared/auth.ts';
+import { MapboxProvider } from '../geo-gateway/providers/mapbox.ts';
+import { GoogleProvider } from '../geo-gateway/providers/google.ts';
+import { GeoProviderError } from '../geo-gateway/providers/types.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
 
 Deno.serve(async (req) => {
   // Handle CORS
@@ -37,10 +42,24 @@ Deno.serve(async (req) => {
 
     const { service } = validation.data as { service: string };
 
+    // M-006: o endpoint nao tinha autorizacao nenhuma alem do JWT do projeto (a chave
+    // publicavel serve), e cada chamada gasta credencial paga — geocodificacao real na
+    // Mapbox/Google, ping autenticado na Lalamove, GET no webhook Bitrix24 e health na
+    // Evolution. Fora do geo-gateway, esse gasto nao entra em geo_usage nem respeita
+    // geo_budget. Os probes geo (manager) revelam se a credencial esta valida e alimentam
+    // /settings/maps (requiredRole="manager"); os pings de integracao (operator) alimentam
+    // o painel de status da operacao (src/hooks/healthChecks.ts).
+    const requiredRoles = service === 'mapbox' || service === 'google'
+      ? ['admin', 'manager']
+      : ['admin', 'manager', 'operator'];
+    const authGate = await requireRole(req, requiredRoles, corsHeaders);
+    if (authGate.error) return authGate.error;
+
     let status = 'unknown';
     let message = '';
     let latency = 0;
     let details: Record<string, unknown> | undefined;
+    let geoProbeSku: string | undefined;
 
     const startTime = Date.now();
 
@@ -61,6 +80,7 @@ Deno.serve(async (req) => {
         const probe = await probeGeoProvider('mapbox');
         ({ status, message } = probe);
         details = probe.details;
+        geoProbeSku = probe.details.sku;
         break;
       }
 
@@ -68,6 +88,7 @@ Deno.serve(async (req) => {
         const probe = await probeGeoProvider('google');
         ({ status, message } = probe);
         details = probe.details;
+        geoProbeSku = probe.details.sku;
         break;
       }
 
@@ -76,6 +97,30 @@ Deno.serve(async (req) => {
     }
 
     latency = Date.now() - startTime;
+
+    // M-006: o probe geo continua fora do geo-gateway (o cache por conteudo devolveria
+    // HIT e o health passaria com o provedor fora do ar), entao o consumo e medido aqui
+    // com a mesma RPC do gateway — geo_usage_increment respeita a cota gratis do mes e
+    // recalcula custo, e o gasto passa a aparecer no painel de geo.
+    if (geoProbeSku && details) {
+      const count = Number(details.count ?? 1);
+      const db = createClient(
+        Deno.env.get('SUPABASE_URL')!,
+        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+        { auth: { persistSession: false, autoRefreshToken: false } },
+      );
+      try {
+        await db.rpc('geo_usage_increment', {
+          p_provider: service,
+          p_function: 'geocode',
+          p_sku: geoProbeSku,
+          p_count: count,
+        });
+      } catch (e) {
+        // Best-effort, igual ao gateway: a medicao nao pode derrubar o health check.
+        console.error('[CHECK-API] geo_usage_increment falhou', e);
+      }
+    }
 
     return new Response(
       JSON.stringify({
@@ -232,6 +277,15 @@ async function checkEvolution(): Promise<{ status: string; message: string }> {
 // Geocoda um endereço fixo e devolve latência, SKU e o saldo de rate limit do
 // provedor. Mapbox vai com `permanent=false`, então a chamada não é gravada
 // (não é cobrada como permanente nem entra no cache do provedor).
+//
+// Etapa 044 (M-006): o probe usava `fetch` cru numa URL montada aqui, por fora do
+// geo-gateway — logo fora do orçamento (geo_budget) e sem registrar consumo em
+// `geo_usage`, então esse gasto nunca aparecia no painel nem disparava
+// GEO_BUDGET_WARNING. Para medir o custo sem depender de cache, a consulta usa um
+// endereço que nunca casa com o health (o cache do gateway é HIT por conteúdo: um
+// probe com o MESMO endereço devolveria a resposta cacheada e passaria mesmo com o
+// provedor fora do ar, o que anularia o teste). Como só `geocode`/`reverse` passam
+// por `callGeocode`/`call`, o SKU é sempre o de geocoding (temporary ou permanent).
 
 const HEALTH_ADDRESS = 'Avenida Paulista 1578, São Paulo';
 
@@ -246,38 +300,83 @@ interface GeoProbe {
     latency_ms: number;
     rate_limit_remaining: number | null;
     rate_limit_interval: number | null;
+    /** quantas requisições pagas o probe consumiu (1 quando o provedor respondeu) */
+    count?: number;
   };
 }
 
+const HEALTH_PROVIDERS = {
+  mapbox: () => new MapboxProvider({
+    token: Deno.env.get('MAPBOX_SERVER_TOKEN') ?? Deno.env.get('MAPBOX_ACCESS_TOKEN') ?? '',
+  }),
+  google: () => new GoogleProvider({
+    key: Deno.env.get('GOOGLE_MAPS_SERVER_KEY') ?? '',
+  }),
+};
+
 async function probeGeoProvider(provider: 'mapbox' | 'google'): Promise<GeoProbe> {
-  const q = encodeURIComponent(HEALTH_ADDRESS);
-
-  if (provider === 'mapbox') {
-    const token = Deno.env.get('MAPBOX_SERVER_TOKEN') ?? Deno.env.get('MAPBOX_ACCESS_TOKEN');
-    if (!token) {
-      return {
-        status: 'unknown',
-        message: 'MAPBOX_SERVER_TOKEN não configurado',
-        details: emptyProbe('mapbox', 'geocoding_temporary'),
-      };
-    }
-    const url =
-      `https://api.mapbox.com/search/geocode/v6/forward?q=${q}` +
-      `&limit=1&permanent=false&access_token=${encodeURIComponent(token)}`;
-    return runProbe('mapbox', 'geocoding_temporary', url);
-  }
-
-  const key = Deno.env.get('GOOGLE_MAPS_SERVER_KEY');
-  if (!key) {
+  const missing = provider === 'mapbox'
+    ? !(Deno.env.get('MAPBOX_SERVER_TOKEN') ?? Deno.env.get('MAPBOX_ACCESS_TOKEN'))
+    : !Deno.env.get('GOOGLE_MAPS_SERVER_KEY');
+  if (missing) {
+    const sku = provider === 'mapbox' ? 'geocoding_temporary' : 'geocoding';
+    const envVar = provider === 'mapbox' ? 'MAPBOX_SERVER_TOKEN' : 'GOOGLE_MAPS_SERVER_KEY';
     return {
       status: 'unknown',
-      message: 'GOOGLE_MAPS_SERVER_KEY não configurado',
-      details: emptyProbe('google', 'geocoding'),
+      message: `${envVar} não configurado`,
+      details: emptyProbe(provider, sku),
     };
   }
-  const url =
-    `https://maps.googleapis.com/maps/api/geocode/json?address=${q}&key=${encodeURIComponent(key)}`;
-  return runProbe('google', 'geocoding', url);
+
+  const address = `${HEALTH_ADDRESS} (health ${Date.now()})`;
+  const instance = HEALTH_PROVIDERS[provider]();
+  const started = Date.now();
+  try {
+    const result = await instance.geocode({ address, limit: 1, persist: false });
+    const latency = Date.now() - started;
+    const found = result.data.length;
+    return {
+      status: 'ok',
+      message: `Geocoding respondeu em ${latency} ms (${found} resultado(s))`,
+      details: {
+        provider,
+        sku: result.sku,
+        address,
+        http_status: 200,
+        latency_ms: latency,
+        rate_limit_remaining: null,
+        rate_limit_interval: null,
+        count: 1,
+      },
+    };
+  } catch (error) {
+    const latency = Date.now() - started;
+    const details = emptyProbe(provider, provider === 'mapbox' ? 'geocoding_temporary' : 'geocoding');
+    details.address = address;
+    details.latency_ms = latency;
+    if (!(error instanceof GeoProviderError)) {
+      return { status: 'down', message: error instanceof Error ? error.message : 'Connection failed', details };
+    }
+    details.http_status = error.status;
+    // 4xx do provedor tambem e requisicao cobrada; 429 e limite local/do provedor, nao cobra.
+    details.count = error.code === 'GEO_RATE_LIMITED' ? 0 : 1;
+    // 401/403 e chave recusada pelo Google chegam como GEO_NOT_CONFIGURED: o valor
+    // diagnostico do health é justamente distinguir credencial quebrada de provedor fora.
+    if (error.code === 'GEO_NOT_CONFIGURED') {
+      return { status: 'down', message: 'Credencial recusada pelo provedor', details };
+    }
+    if (error.code === 'GEO_RATE_LIMITED') {
+      return { status: 'degraded', message: 'Provedor respondeu 429 (rate limit)', details };
+    }
+    if (error.code === 'GEO_NOT_FOUND') {
+      return { status: 'ok', message: `Geocoding respondeu em ${latency} ms (0 resultado(s))`, details: { ...details, http_status: 200 } };
+    }
+    return {
+      status: error.status >= 500 ? 'degraded' : 'down',
+      message: `Provedor respondeu ${error.status}: ${error.message}`,
+      details,
+    };
+  }
 }
 
 function emptyProbe(provider: string, sku: string): GeoProbe['details'] {
@@ -292,54 +391,3 @@ function emptyProbe(provider: string, sku: string): GeoProbe['details'] {
   };
 }
 
-async function runProbe(provider: string, sku: string, url: string): Promise<GeoProbe> {
-  const start = Date.now();
-  try {
-    const res = await fetch(url, { method: 'GET', signal: AbortSignal.timeout(8000) });
-    const latency = Date.now() - start;
-    const remainingHeader = res.headers.get('X-Rate-Limit-Remaining');
-    const intervalHeader = res.headers.get('X-Rate-Limit-Interval');
-
-    const details: GeoProbe['details'] = {
-      provider,
-      sku,
-      address: HEALTH_ADDRESS,
-      http_status: res.status,
-      latency_ms: latency,
-      rate_limit_remaining: remainingHeader === null ? null : Number(remainingHeader),
-      rate_limit_interval: intervalHeader === null ? null : Number.parseInt(intervalHeader, 10),
-    };
-
-    const body = await res.text();
-    let parsed: Record<string, unknown> = {};
-    try { parsed = body ? JSON.parse(body) : {}; } catch { /* corpo não-JSON */ }
-
-    if (res.status === 401 || res.status === 403) {
-      return { status: 'down', message: 'Credencial recusada pelo provedor', details };
-    }
-    if (res.status === 429) {
-      return { status: 'degraded', message: 'Provedor respondeu 429 (rate limit)', details };
-    }
-    if (!res.ok) {
-      return { status: 'degraded', message: `Provedor respondeu ${res.status}`, details };
-    }
-
-    if (provider === 'google') {
-      const gStatus = String((parsed.status as string | undefined) ?? '');
-      if (gStatus && gStatus !== 'OK' && gStatus !== 'ZERO_RESULTS') {
-        return { status: gStatus === 'REQUEST_DENIED' ? 'down' : 'degraded', message: `Google Geocoding: ${gStatus}`, details };
-      }
-      const found = Array.isArray(parsed.results) ? parsed.results.length : 0;
-      return { status: 'ok', message: `Geocoding respondeu em ${latency} ms (${found} resultado(s))`, details };
-    }
-
-    const features = Array.isArray(parsed.features) ? parsed.features.length : 0;
-    return { status: 'ok', message: `Geocoding respondeu em ${latency} ms (${features} resultado(s))`, details };
-  } catch (error) {
-    return {
-      status: 'down',
-      message: error instanceof Error ? error.message : 'Connection failed',
-      details: { ...emptyProbe(provider, sku), latency_ms: Date.now() - start },
-    };
-  }
-}

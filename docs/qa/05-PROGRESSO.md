@@ -159,7 +159,20 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > **não** é opcional: o cron `20261123110000:22-25` chama sem JWT e um guard de admin puro mataria o refresh horário.
   > Provado em Postgres 15 descartável: cron (uid NULL) = `success` e grava as 3 views com `triggered_by=cron`;
   > viewer = `42501`; manager = `success`; admin = `success`.
-- [ ] 044 — check-external-api: health check sem autorização alguma que queima credenciais pagas (Mapbox/Google geocoding) por request e fora do orçamento do geo-gateway — onda 1 — Média
+- [x] 044 — check-external-api: health check sem autorização alguma que queima credenciais pagas (Mapbox/Google geocoding) por request e fora do orçamento do geo-gateway — onda 1 — Média
+  > `check-external-api` só exigia o JWT do projeto (a chave publicável serve), então qualquer conta disparava
+  > geocodificação paga na Mapbox/Google, ping na Lalamove, GET no Bitrix24 e health na Evolution — e esse gasto não
+  > entrava em `geo_usage` nem respeitava `geo_budget`.
+  > Gate `requireRole` antes do `switch`: probes geo = admin/manager (alimentam `/settings/maps`, `requiredRole="manager"`);
+  > pings de integração = admin/manager/operator (alimentam o painel de status da operação, `src/hooks/healthChecks.ts`).
+  > Os probes passaram a usar os providers do geo-gateway em vez de `fetch` numa URL montada à mão (por isso o SKU vem
+  > calculado e não mais chumbado), e o consumo é registrado com `geo_usage_increment` — a mesma RPC do gateway, então
+  > respeita a cota grátis do mês e aparece no painel. Não dá para rotear pelo gateway: o cache é HIT por conteúdo, e um
+  > probe com o mesmo endereço devolveria a resposta cacheada e passaria com o provedor fora do ar.
+  > Provado com o handler real (`Deno.serve` e `requireRole` interceptados, `fetch` contando chamadas externas):
+  > anon→401, viewer→403 (mapbox e lalamove), operator→403 em mapbox, operator→200 em lalamove, manager→200 em bitrix24,
+  > admin→200 em google; **0 chamadas externas** em todas as recusas. `deno check` limpo; `deno fmt --check` já vinha
+  > sujo antes da mudança (baseline).
 - [ ] 045 — geo-admin: `manager` cunha e revoga credenciais de faturamento da Mapbox, e o token secreto novo volta no corpo da resposta para o navegador — onda 1 — Média
 - [ ] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
 - [ ] 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição, por fora do controle de custo do geo-gateway — onda 1 — Média
