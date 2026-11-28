@@ -262,15 +262,15 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 054 — Telemetria de erro do front escreve com a chave publica sem o token da sessao, e a policy exige usuario autenticado — onda 1 — Média
 - [ ] 055 — Bloco DO de 20260828000003 compara variável com coluna de mesmo nome e tenta abrir FOR ALL USING(true) em 13 tabelas sensíveis — onda 1 — Baixa
 - [ ] 056 — Policy pública de leitura em alert_configurations sobreviveu ao fix de 22/11 — onda 1 — Baixa
-- [ ] 057 — Arquivos de documentacao e bundle n8n na raiz expoem dado real de negocio e identificacao da conta — onda 1 — Baixa
-- [ ] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
+- [x] 057 — Arquivos de documentacao e bundle n8n na raiz expoem dado real de negocio e identificacao da conta — onda 1 — Baixa
+- [x] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
 
 ### Onda 2 — Fluxos principais quebrados
 
-- [ ] 059 — Cancelamento manual grava 'CANCELED' numa coluna que só aceita 'CANCELLED' — o pedido nunca é marcado como cancelado no banco — onda 2 — Crítica
-- [ ] 060 — Nenhuma guarda de transição na única função que muda status do pedido: evento desconhecido vira 'ON_GOING' e ressuscita pedido já concluído — onda 2 — Crítica
-- [ ] 061 — Job travado volta para PENDING sem incrementar attempts — laço infinito de redispatch, sem limite de tentativas — onda 2 — Alta
-- [ ] 062 — banco.md ensina que "o merge e o apply" de migration e nega a existencia de workflow de migration; existe .github/workflows/apply-migrations.yml, manual — onda 2 — Alta
+- [x] 059 — Cancelamento manual grava 'CANCELED' numa coluna que só aceita 'CANCELLED' — o pedido nunca é marcado como cancelado no banco — onda 2 — Crítica
+- [x] 060 — Nenhuma guarda de transição na única função que muda status do pedido: evento desconhecido vira 'ON_GOING' e ressuscita pedido já concluído — onda 2 — Crítica
+- [x] 061 — Job travado volta para PENDING sem incrementar attempts — laço infinito de redispatch, sem limite de tentativas — onda 2 — Alta
+- [x] 062 — banco.md ensina que "o merge e o apply" de migration e nega a existencia de workflow de migration; existe .github/workflows/apply-migrations.yml, manual — onda 2 — Alta
 - [ ] 063 — deploy.md afirma que nao existe automacao de deploy de edge function; .github/workflows/deploy-edges.yml faz exatamente isso em push para main — onda 2 — Alta
 - [ ] 064 — docs/DEPLOYMENT.md e README.md descrevem a producao na Lovable, e banco.md usa o DEPLOYMENT.md como fonte do fluxo de migration — onda 2 — Alta
 - [ ] 065 — mensageria.md manda o plantao olhar o ledger notification_messages e a edge zapp-callback; nenhum dos dois existe no repo — onda 2 — Alta
@@ -539,17 +539,13 @@ de impacto, e siga a etapa em curso.
 |---|---|---|---|---|
 | | | | | |
 
-- [x] 059 — Cancelamento manual gravava `'CANCELED'` (C-015)
-  > `lalamove-api/index.ts` (case `cancel`) trocado para `status: 'CANCELLED'` — a grafia que
-  > o proprio arquivo ja usa em `statusMap` (`'CANCELED': 'CANCELLED'`) e que o webhook aplica.
-  > O UPDATE passou a desestruturar `{ error: cancelUpdateError }`. Se falhar, devolve
-  > **sucesso parcial explicito** (`warning` + `db_sync: false` em `ApiResult`) e insere em
-  > `alerts` (`ORDER_CANCELLED`/`CRITICAL`) — o pedido ja foi cancelado na Lalamove, entao erro
-  > puro faria o operador repetir a acao. Enum `order_status` **nao** foi alterado.
-  > **Reproduzido em Postgres 15 descartavel:** `UPDATE ... SET status='CANCELED'` ->
-  > `22P02 invalid input value for enum order_status: "CANCELED"`, e o pedido continuava
-  > `PENDING` com `cancelled_at` NULL. Com `'CANCELLED'` -> `CANCELLED` +
-  > `cancellation_reason=USER_REQUESTED` + `cancelled_at` preenchido.
-  > `deno check lalamove-api/index.ts` limpo.
-  > **Fora do escopo:** pedidos ja cancelados na Lalamove e presos como ativos no banco exigem
-  > DML em producao (dono).
+- [x] 060 — Guarda de transicao no webhook (C-016)
+  > Novo `supabase/functions/_shared/orderStatus.ts` (`RANK`, `TERMINAL`, `mapLalamoveStatus`,
+  > `decideTransition`) espelhando `src/types/lalamove.ts`. `lalamove-webhook`
+  > `index.ts`: sumiu o fallback `|| 'ON_GOING'` (status desconhecido agora grava
+  > `UNKNOWN_STATUS_IGNORED` em `webhook_events` e nao altera o pedido), `DELIVERING` mapeado
+  > para `ON_GOING` e `updateOrderStatus` passou a recusar `terminal`/`regression`/`same_status`/
+  > `previous_status_mismatch`, registrando a recusa em `lalamove_status_history` (`ignored`).
+  > UPDATE condicional so quando `oldStatus` existe; erro do UPDATE vai para log +
+  > `webhook_events` (`STATUS_UPDATE_FAILED`) em vez de silencio.
+  > `deno test _shared/orderStatus.test.ts` = **10 passed**; `deno check` limpo.
