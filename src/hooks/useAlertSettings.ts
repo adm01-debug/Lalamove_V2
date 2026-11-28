@@ -13,6 +13,13 @@ export interface AlertSettings {
   late_delivery_minutes: number;
 }
 
+/**
+ * Canal dono da liga/desliga e dos limites de cada alerta. As linhas dos outros
+ * canais (`email`, `whatsapp`, ...) guardam destinatarios e sao lidas pelo motor
+ * de envio; elas nao decidem se o alerta esta ativo.
+ */
+export const ALERT_RULE_CHANNEL = 'in_app';
+
 export const defaultAlertSettings: AlertSettings = {
   stopped_alert_enabled: true,
   stopped_alert_minutes: 5,
@@ -21,6 +28,40 @@ export const defaultAlertSettings: AlertSettings = {
   late_delivery_alert_enabled: true,
   late_delivery_minutes: 15,
 };
+
+/**
+ * Converte as linhas de `alert_configurations` em `AlertSettings`.
+ *
+ * Etapa 033: (alert_type, channel) e unico, entao o mesmo tipo aparece em varias
+ * linhas (uma por canal de envio). Só a linha de `in_app` carrega a regra — as
+ * outras guardam destinatarios e nao podem decidir o liga/desliga.
+ */
+export function mapAlertSettings(
+  configs: Array<{ alert_type: string; channel?: string | null; is_enabled?: boolean | null; config?: unknown }>,
+): AlertSettings {
+  const newSettings = { ...defaultAlertSettings };
+
+  configs.forEach((config) => {
+    if (config.channel !== ALERT_RULE_CHANNEL) return;
+    const configData = (config.config as Record<string, unknown>) || {};
+    switch (config.alert_type) {
+      case 'DRIVER_STOPPED':
+        newSettings.stopped_alert_enabled = config.is_enabled ?? true;
+        newSettings.stopped_alert_minutes = (configData.warning_minutes as number) || 5;
+        newSettings.stopped_critical_minutes = (configData.critical_minutes as number) || 10;
+        break;
+      case 'ROUTE_DEVIATION':
+        newSettings.off_route_alert_enabled = config.is_enabled ?? true;
+        break;
+      case 'LATE_DELIVERY':
+        newSettings.late_delivery_alert_enabled = config.is_enabled ?? true;
+        newSettings.late_delivery_minutes = (configData.threshold_minutes as number) || 15;
+        break;
+    }
+  });
+
+  return newSettings;
+}
 
 export function useAlertSettings() {
   const [settings, setSettings] = useState<AlertSettings>(defaultAlertSettings);
@@ -31,32 +72,18 @@ export function useAlertSettings() {
   const fetchSettings = async () => {
     setLoading(true);
     try {
+      // Etapa 033: (alert_type, channel) e unico, entao um tipo tem varias
+      // linhas (uma por canal de envio). A regra desta tela vive em 'in_app' —
+      // a mesma que saveSettings grava — e ler todas fazia o toggle exibir o
+      // valor de outra linha.
       const { data, error } = await supabase
         .from('alert_configurations')
-        .select('*');
+        .select('*')
+        .eq('channel', ALERT_RULE_CHANNEL);
 
       if (error) throw error;
 
-      const configs = data || [];
-      const newSettings = { ...defaultAlertSettings };
-
-      configs.forEach((config) => {
-        const configData = config.config as Record<string, unknown> || {};
-        switch (config.alert_type) {
-          case 'DRIVER_STOPPED':
-            newSettings.stopped_alert_enabled = config.is_enabled ?? true;
-            newSettings.stopped_alert_minutes = (configData.warning_minutes as number) || 5;
-            newSettings.stopped_critical_minutes = (configData.critical_minutes as number) || 10;
-            break;
-          case 'ROUTE_DEVIATION':
-            newSettings.off_route_alert_enabled = config.is_enabled ?? true;
-            break;
-          case 'LATE_DELIVERY':
-            newSettings.late_delivery_alert_enabled = config.is_enabled ?? true;
-            newSettings.late_delivery_minutes = (configData.threshold_minutes as number) || 15;
-            break;
-        }
-      });
+      const newSettings = mapAlertSettings(data || []);
 
       setSettings(newSettings);
     } catch (error) {
