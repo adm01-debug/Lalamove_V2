@@ -1134,7 +1134,7 @@ async function sendWhatsApp(
       : await zapp.sendText(number, text, options);
     if (zappResult.success) {
       logger.log(
-        `[WhatsApp] Sent via Zapp to ${number.replace(/\D/g, "")}${
+        `[WhatsApp] Sent via Zapp to ${maskPhone(number) ?? "numero invalido"}${
           mediaDataUrl ? " (com imagem)" : ""
         }` +
           (zappResult.providerMessageId
@@ -1423,12 +1423,16 @@ async function sendBitrix24Task(
       },
     };
 
+    // Etapa 053 (M-015): o token vai no CORPO, nao na query. O TypeError de
+    // rede do Deno carrega a URL na propria `message`, entao `auth=` na URL
+    // imprimia a credencial do CRM no log da funcao. Mesmo formato de
+    // bitrix24-process-queue/index.ts:193-197.
     const response = await fetch(
-      `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add?auth=${token.access_token}`,
+      `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(taskData),
+        body: JSON.stringify({ auth: token.access_token, ...taskData }),
       },
     );
 
