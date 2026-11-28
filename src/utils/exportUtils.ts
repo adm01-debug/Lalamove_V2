@@ -83,6 +83,20 @@ export async function exportToExcel(
 
 
 /**
+ * Escapa texto vindo do banco antes de interpolar em HTML. O documento é
+ * escrito numa janela `about:blank`, que herda a origem da aplicação e
+ * portanto tem acesso ao localStorage onde fica a sessão.
+ */
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
  * Export a simple text-based PDF-like report (HTML rendered as printable)
  */
 export function exportToPDFText(
@@ -97,7 +111,7 @@ export function exportToPDFText(
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>${report.title}</title>
+  <title>${escapeHtml(report.title)}</title>
   <style>
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; color: #333; }
     h1 { color: #1a1a2e; border-bottom: 3px solid #4361ee; padding-bottom: 10px; }
@@ -108,9 +122,9 @@ export function exportToPDFText(
   </style>
 </head>
 <body>
-  <h1>${report.title}</h1>
+  <h1>${escapeHtml(report.title)}</h1>
   <p class="meta">Gerado em: ${now}</p>
-  ${report.sections.map(s => `<h2>${s.title}</h2><pre>${s.content}</pre>`).join('\n')}
+  ${report.sections.map(s => `<h2>${escapeHtml(s.title)}</h2><pre>${escapeHtml(s.content)}</pre>`).join('\n')}
 </body>
 </html>`;
 
