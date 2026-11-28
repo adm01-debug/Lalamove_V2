@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `32c7f3b643` · branch `main` · 2026-11-28 21:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd1d050584` · branch `main` · 2026-11-28 21:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -687,7 +687,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `approval` | compara, escreve | `src/components/CommandPaletteEnhanced.tsx`<br>`src/components/ui/activity-timeline.tsx`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/usePushNotifications.ts`<br>`src/pages/DashboardRedesigned.tsx` |
 | `type` | `approve` | escreve | `src/hooks/useOfflineStorage.ts` |
 | `type` | `area_hotspot` | escreve | `src/hooks/usePredictiveAnalysis.ts` |
-| `type` | `authentication` | escreve | `src/hooks/useWebAuthn.ts` |
+| `type` | `authentication` | compara, escreve | `supabase/functions/passkey-login/index.ts`<br>`supabase/functions/passkey-login/verify.ts` |
 | `type` | `beep` | escreve | `src/hooks/useSoundSettings.ts` |
 | `type` | `bitrix_sync` | compara | `supabase/functions/job-worker/index.ts` |
 | `type` | `block` | escreve | `src/components/drivers/BulkActions.tsx` |
@@ -712,6 +712,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `incident` | compara | `src/components/ui/activity-timeline.tsx` |
 | `type` | `lalamove_sync` | compara | `supabase/functions/job-worker/index.ts` |
 | `type` | `line` | escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/hooks/useMapMarkers.ts`<br>`src/components/map/mapLayers.ts` |
+| `type` | `magiclink` | escreve | `src/hooks/useWebAuthn.ts`<br>`supabase/functions/passkey-login/index.ts` |
 | `type` | `mfa_session` | escreve | `src/hooks/useSecurityPushNotifications.ts` |
 | `type` | `neighborhood` | escreve | `src/hooks/useMapbox.ts` |
 | `type` | `network` | escreve | `src/components/orders/AddressAutocomplete.tsx` |
@@ -932,7 +933,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | UAPI_POD_STATUS | 'PENDING', 'SIGNED', 'DELIVERED', 'FAILED', 'NOT_APPLICABLE' | `src/types/lalamove.ts` |
 | ContractVersion | v1 \| v2 | `supabase/functions/_shared/contract.ts` |
 | GeoPrecision | exact \| high \| medium \| low \| unknown | `supabase/functions/_shared/geo-precision.ts` |
-| ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| apply-fixes \| bitrix24-process-queue \| bitrix24-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| seed-fix-rls \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi | `supabase/functions/_shared/schemas.ts` |
+| ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| apply-fixes \| bitrix24-process-queue \| bitrix24-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| seed-fix-rls \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi | `supabase/functions/_shared/schemas.ts` |
 | TEMPLATE_VARS | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", | `supabase/functions/_shared/template.ts` |
 | DeliveryStatus | sent \| delivered \| failed \| unknown | `supabase/functions/_shared/channels/sms.ts` |
 | ErrorAction | fallback \| retry \| give_up \| alert | `supabase/functions/_shared/channels/zapp.ts` |
@@ -995,6 +996,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { userId: z.string().min(1, "userId é obrigatório"), userEmail: z.string().email("userEmail inválido"), deviceFingerprint: z.string().min(1, "deviceFingerprint é obrigatório"), // Opcional: o IP real vem da requisicao na edge; o valor enviado e ignorado. ipAddress: z.string().optional(), userAgent: z.string().min(1, "userAgent é obrigatório"), browser: z.string().optional().nullable(), os: z.string().optional().nullable(), locationCity: z.string().optional().nullable(), locationCountry: z.string().optional().nullable(), }
   ```
+- **passkeyLoginV1** (`supabase/functions/_shared/schemas.ts`, z.discriminatedUnion):
+  ```ts
+  "action", [ // 1
+  ```
 - **routeAnalyzerV1** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
   { action: z.enum([ "analyze-routes", "analyze-order", "analyze-drivers", "analyze-alerts", ]), message: z.string().max(1000).optional(), orderId: z.string().uuid().optional(), }
@@ -1017,7 +1022,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **geoGatewayV1** (`supabase/functions/_shared/schemas.ts`, z.discriminatedUnion):
   ```ts
-  "action", [ z.object({ action: z.literal("provider-status"), provider: geoProvider }), z.object({ action: z.literal("count-map-load"), provider: z.enum(["google", "mapbox"]) }), z.object({ action: z.literal("autocomplete"), input: z.string().min(1).max(256), session_token: z.string().min(8).max(64).optional(), bias: geoBias, country: z.string().length(2).optional(), language: z.string().min(2).max(5).optional(), limit: z.number().int().min(1).max(10).optional(), // Etapa 22: troca o Search Box pelo Geocoding v6 `autocomplete=true`. mode: z.enum(["searchbox", "geocoding"]).optional(), provider: geoProvider, }), z.object({ action: z.literal("place-details"), // Os `mapbox_id` do Search Box/Geocoding v6 são base64url opacos e variam com o // tamanho do endereço: 70 chars em SP (rodovia/POI) e …
+  "action", [ z.object({ action: z.literal("provider-status"), provider: geoProvider }), z.object({ action: z.literal("count-map-load"), provider: z.enum(["google", "mapbox"]), }), z.object({ action: z.literal("autocomplete"), input: z.string().min(1).max(256), session_token: z.string().min(8).max(64).optional(), bias: geoBias, country: z.string().length(2).optional(), language: z.string().min(2).max(5).optional(), limit: z.number().int().min(1).max(10).optional(), // Etapa 22: troca o Search Box pelo Geocoding v6 `autocomplete=true`. mode: z.enum(["searchbox", "geocoding"]).optional(), provider: geoProvider, }), z.object({ action: z.literal("place-details"), // Os `mapbox_id` do Search Box/Geocoding v6 são base64url opacos e variam com o // tamanho do endereço: 70 chars em SP (rodovia/POI) …
   ```
 - **cronWorkerBody** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
@@ -1033,7 +1038,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **simulateReplayFixture** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
-  { name: z.string().min(1, "fixture.name é obrigatório"), vehicle_type: z.string().optional(), total_distance_m: z.number().optional(), points: z.array(simulateReplayPoint).min(1, "fixture.points não pode ser vazio"), }
+  { name: z.string().min(1, "fixture.name é obrigatório"), vehicle_type: z.string().optional(), total_distance_m: z.number().optional(), points: z.array(simulateReplayPoint).min( 1, "fixture.points não pode ser vazio", ), }
   ```
 - **bitrix24SyncV1** (`supabase/functions/_shared/schemas.ts`, z.discriminatedUnion):
   ```ts
@@ -1041,7 +1046,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **externalCompaniesTable** (`supabase/functions/_shared/schemas.ts`, z.enum, encadeia default):
   ```ts
-  ["companies", "customers", "suppliers", "carriers", "contacts", "supplier_branches"]
+  [ "companies", "customers", "suppliers", "carriers", "contacts", "supplier_branches", ]
   ```
 - **externalCompaniesV1** (`supabase/functions/_shared/schemas.ts`, z.discriminatedUnion):
   ```ts
@@ -1050,7 +1055,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   - Regras cruzadas (refine): “id é obrigatório”
 - **externalDbBridgeV1** (`supabase/functions/_shared/schemas.ts`, z.discriminatedUnion):
   ```ts
-  "operation", [ z.object({ operation: z.literal("select"), table: z.string().min(1, "table é obrigatório"), select: z.string().nullish(), filters: externalDbBridgeFilters.nullish(), order: z .object({ column: z.string().min(1, "order.column é obrigatório"), ascending: z.boolean().optional(), }) .nullish(), limit: z.number().int().nonnegative().nullish(), offset: z.number().int().nonnegative().nullish(), count_mode: z.enum(["exact", "planned", "estimated"]).nullish(), }), z.object({ operation: z.literal("insert"), table: z.string().min(1, "table é obrigatório"), body: z.union([externalDbBridgeRow, z.array(externalDbBridgeRow)]).optional(), }), z.object({ operation: z.literal("update"), table: z.string().min(1, "table é obrigatório"), filters: externalDbBridgeRequiredFilters, body: externalDb …
+  "operation", [ z.object({ operation: z.literal("select"), table: z.string().min(1, "table é obrigatório"), select: z.string().nullish(), filters: externalDbBridgeFilters.nullish(), order: z .object({ column: z.string().min(1, "order.column é obrigatório"), ascending: z.boolean().optional(), }) .nullish(), limit: z.number().int().nonnegative().nullish(), offset: z.number().int().nonnegative().nullish(), count_mode: z.enum(["exact", "planned", "estimated"]).nullish(), }), z.object({ operation: z.literal("insert"), table: z.string().min(1, "table é obrigatório"), body: z.union([externalDbBridgeRow, z.array(externalDbBridgeRow)]) .optional(), }), z.object({ operation: z.literal("update"), table: z.string().min(1, "table é obrigatório"), filters: externalDbBridgeRequiredFilters, body: externalD …
   ```
 - **mcpQueryV1** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
@@ -1066,7 +1071,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **jobWorkerPayload** (`supabase/functions/_shared/schemas.ts`, z.union):
   ```ts
-  [ z.object({}).passthrough(), z.array(z.unknown()), z.string(), z.number(), z.boolean(), z.null(), ], // o invalid_union do zod viraria "Invalid input" no 422; a fila precisa do motivo legível. { errorMap: () => ({ message: "payload é obrigatório (qualquer valor JSON)" }) },
+  [ z.object({}).passthrough(), z.array(z.unknown()), z.string(), z.number(), z.boolean(), z.null(), ], // o invalid_union do zod viraria "Invalid input" no 422; a fila precisa do motivo legível. { errorMap: () => ({ message: "payload é obrigatório (qualquer valor JSON)", }), },
   ```
 - **jobWorkerV1** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
@@ -1638,7 +1643,6 @@ _nenhum item encontrado_
 | `'7d': 7 * 24 * 60 * 60 * 1000,` | `src/hooks/useSLOMetrics.ts` |
 | `const hour = 60 * 60 * 1000;` | `src/hooks/useSLOMetrics.ts` |
 | `setTimeout(() => notif.close(), 10000);` | `src/hooks/useSecurityPushNotifications.ts` |
-| `const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();` | `src/hooks/useWebAuthn.ts` |
 | `const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // 5 minutes` | `src/hooks/useWebAuthn.ts` |
 | `timeout: 60000,` | `src/hooks/useWebAuthn.ts` |
 | `const TIMEOUT = 2000;` | `src/integrations/supabase/previewAuthStorage.ts` |
@@ -1657,6 +1661,8 @@ _nenhum item encontrado_
 | `token_expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),` | `supabase/functions/lalamove-uapi/index.ts` |
 | `export const VERIFICATION_WINDOW_MS = 2 * 60 * 60 * 1000;` | `supabase/functions/lalamove-uapi/session-health.ts` |
 | `const WEBHOOK_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes` | `supabase/functions/lalamove-webhook/index.ts` |
+| `expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),` | `supabase/functions/passkey-login/index.ts` |
+| `return json({ challenge, rpId, origin, timeout: 60000 });` | `supabase/functions/passkey-login/index.ts` |
 | `expires_at TIMESTAMP WITH TIME ZONE DEFAULT (now() + interval '24 hours'),` | `supabase/migrations/20251231131206_017e19aa-c6cc-438f-a6ac-b3ec6f486172.sql` |
 | `IF v_lockout_duration > interval '15 minutes' THEN` | `supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql` |
 | `IF v_record IS NOT NULL AND v_record.first_attempt_at < now() - interval '24 hours' THEN` | `supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql` |
@@ -2005,18 +2011,18 @@ _nenhum item encontrado_
 | Erro ao testar notificação | `src/hooks/useTestNotification.ts` |
 | Teste executado | `src/hooks/useTestNotification.ts` |
 | Erro: ${error.message} | `src/hooks/useUserDevices.ts` |
-| Autenticação cancelada pelo usuário | `src/hooks/useWebAuthn.ts` |
+| Autenticacao cancelada pelo usuario | `src/hooks/useWebAuthn.ts` |
 | Erro ao registrar passkey: ${error.message} | `src/hooks/useWebAuthn.ts` |
 | Erro ao remover passkey: ${error.message} | `src/hooks/useWebAuthn.ts` |
 | Erro ao renomear: ${error.message} | `src/hooks/useWebAuthn.ts` |
-| Erro na autenticação: ${error.message} | `src/hooks/useWebAuthn.ts` |
+| Erro na autenticacao: ${error.message} | `src/hooks/useWebAuthn.ts` |
 | Este dispositivo já está registrado | `src/hooks/useWebAuthn.ts` |
 | Falha ao criar credencial | `src/hooks/useWebAuthn.ts` |
 | Falha ao obter chave pública | `src/hooks/useWebAuthn.ts` |
-| Falha na autenticação | `src/hooks/useWebAuthn.ts` |
-| Passkey não encontrada | `src/hooks/useWebAuthn.ts` |
+| Falha na autenticacao | `src/hooks/useWebAuthn.ts` |
 | Registro cancelado pelo usuário | `src/hooks/useWebAuthn.ts` |
 | Usuário não autenticado | `src/hooks/useWebAuthn.ts` |
+| WebAuthn nao e suportado neste navegador | `src/hooks/useWebAuthn.ts` |
 | WebAuthn não é suportado neste navegador | `src/hooks/useWebAuthn.ts` |
 | CEP incompleto na base pública | `src/lib/cep.ts` |
 | CEP não encontrado | `src/lib/cep.ts` |
@@ -2062,7 +2068,7 @@ _nenhum item encontrado_
 | Falha no teste: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Escolha ao menos um canal para a rota | `src/pages/MessagingSettingsPage.tsx` |
 | Falha ao salvar: ${(error as Error).message} | `src/pages/MessagingSettingsPage.tsx` |
-| … +125 linhas — lista completa em `context.json` | |
+| … +135 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2106,7 +2112,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1734 testes em 156 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1746 testes em 157 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2159,6 +2165,7 @@ _nenhum item encontrado_
 | `supabase/functions/job-worker/eta-cadence.test.ts` | 12 | nunca medido: nao pula (primeira medicao sempre acontece) · ETA na janela de aproximacao sempre mede, mesmo recem-medido e parado · ETA 15 (fronteira) ainda mede; 16 ja entra na regra de custo · motorista andou mais de 300 m: mede mesmo com ETA alto … |
 | `supabase/functions/lalamove-api/geocode-fallback.test.ts` | 12 | geocodeAddress devolve coordenada e place_id do gateway · geocodeAddress marca revisao quando o endereco nao tem numero · geocodeAddress marca revisao com precisao baixa · geocodeAddress nao marca revisao com precisao exact e numero … |
 | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.test.ts` | 12 | [watchdog] coleta recente mantém o painel servido e sem alerta · [watchdog] fronteira de 120 min ainda é considerada saudável · [watchdog] 121 min já alerta: é o que evita carteira congelada em silêncio · [watchdog] snapshot vazio alerta mesmo sem data … |
+| `supabase/functions/passkey-login/verify.test.ts` | 12 | assercao valida autentica o dono da credencial e consome o challenge · assinatura adulterada e 401 e nada e consumido · credencial de outra chave nao autentica (assinatura de terceiro) · origin diferente e 401 (cerimonia de outro site) … |
 | `supabase/functions/send-notification/static-map.test.ts` | 12 | só as aproximações levam imagem · markers na ordem coleta → entrega → motorista, com rota quando há 2+ pontos · rota de um ponto só não vira path (path exige 2) · sem nenhum ponto não gera request (Google exige center/markers/path) … |
 | `scripts/db-audit/psql-environment.test.mjs` | 11 | separates URI parameters, preserves TLS and hides credentials in private temporary passfile · cleans the exact temporary password file on child failure · IPv6, escaped usernames/databases and empty password preserve libpq semantics · rejects URI overrides/ambiguous options: ${query.split( … |
 | `src/components/orders/AddressAutocomplete.test.tsx` | 11 | AddressAutocomplete — estados de falha (etapa 40) · 429 mostra  · erro sem status (rede) tem mensagem distinta do 429 · sem resultado e sem falha sugere incluir número ou CEP … |
@@ -2273,6 +2280,7 @@ _nenhum item encontrado_
 |---|---|
 | `dismiss` | `public/sw.js` |
 | `string` | `supabase/functions/_shared/messaging/registry.ts` |
+| `challenge` | `supabase/functions/passkey-login/index.ts` |
 
 ## M. Efeitos colaterais (e-mail, SMS, cobrança, fila — não são idempotentes por padrão)
 
@@ -2313,6 +2321,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useTestNotification.ts` |
 | `.add('dark'` | `src/hooks/useTheme.ts` |
 | `.add('theme-transition'` | `src/hooks/useTheme.ts` |
+| `invoke(` | `src/hooks/useWebAuthn.ts` |
 | `notify_bitrix24_task` | `src/integrations/supabase/types.ts` |
 | `notify_delivery_contact` | `src/integrations/supabase/types.ts` |
 | `notify_email` | `src/integrations/supabase/types.ts` |
@@ -2467,6 +2476,7 @@ _nenhum item encontrado_
 | Fetch all required data in parallel | `src/hooks/useSLAMetrics.ts` |
 | Latência (apenas operações com duração medida) | `src/hooks/useSLOMetrics.ts` |
 | Request notification permission | `src/hooks/useSecurityPushNotifications.ts` |
+| `passkey-login`): o navegador anonimo nao tem permissao para gravar em | `src/hooks/useWebAuthn.ts` |
 | - Validação de formato (8 dígitos, não sequencial) | `src/lib/cep.ts` |
 | Silently fail - métrica de uso não pode travar o mapa | `src/lib/geo-gateway.ts` |
 | cidade de coleta nao ofereca — ex.: Curitiba aceita apenas CAR, HATCHBACK, | `src/lib/lalamoveCatalog.ts` |
@@ -2511,6 +2521,7 @@ _nenhum item encontrado_
 | * Mapeamento oficial Mapbox Geocoding v6 `accuracy` -> precisao de negocio. */ | `supabase/functions/_shared/geo-precision.ts` |
 | * `true` somente quando o dado tem no maximo `maxAgeMin` minutos. */ | `supabase/functions/_shared/guardian-freshness.ts` |
 | * `true` somente quando o tracking foi atualizado dentro da janela aceitavel. | `supabase/functions/_shared/guardian-freshness.ts` |
+| 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em | `supabase/functions/_shared/schemas.ts` |
 | Etapa 38: Address Validation. Google-only (o Mapbox não tem equivalente; o gateway | `supabase/functions/_shared/schemas.ts` |
 | validação (ou derrubava a função em 500, quando `req.json()` falhava). O | `supabase/functions/_shared/schemas.ts` |
 | index.ts:104 usa Number(src.limit): string numérica é aceita e o clamp | `supabase/functions/_shared/schemas.ts` |
@@ -2626,6 +2637,7 @@ _nenhum item encontrado_
 | `mcp_introspect`, que aceita apenas operações de uma allowlist fixa. | `supabase/functions/mcp-query/index.ts` |
 | * Normaliza os parâmetros: apenas campos conhecidos, tipos coagidos e | `supabase/functions/mcp-query/index.ts` |
 | ── 3. Validação de entrada (contrato: 422 no formato único + v1/v2) ───── | `supabase/functions/mcp-query/index.ts` |
+| Replay: o contador nao pode retroceder (0 significa "autenticador sem contador"). | `supabase/functions/passkey-login/verify.ts` |
 | Deve ser chamada periodicamente (ex: a cada hora via cron job externo) | `supabase/functions/rotate-tokens/index.ts` |
 | verify_jwt=true so a valid JWT is required, but that includes ordinary | `supabase/functions/send-notification/index.ts` |
 | lets the caller pick an arbitrary destination, so it must be restricted to | `supabase/functions/send-notification/index.ts` |

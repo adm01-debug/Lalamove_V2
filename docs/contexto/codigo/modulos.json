@@ -226,10 +226,10 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "new-device-alert"
+    "new-device-alert",
+    "passkey-login"
    ],
    "tabelas": [
-    "auth_logs",
     "permissions",
     "role_permissions",
     "user_passkeys",
@@ -798,6 +798,7 @@
     "lalamove-api",
     "lalamove-gateway",
     "lalamove-uapi",
+    "passkey-login",
     "route-analyzer",
     "send-notification",
     "simulate-driver-movement",
@@ -1449,9 +1450,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 88,
-   "testes": 61,
-   "linhas": 23085,
+   "arquivos": 90,
+   "testes": 62,
+   "linhas": 23780,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1512,7 +1513,9 @@
     "suppliers",
     "tracking_events",
     "user_devices",
+    "user_passkeys",
     "user_roles",
+    "webauthn_challenges",
     "webhook_events"
    ],
    "rpcs": [
@@ -1562,6 +1565,7 @@
     "MAPBOX_SERVER_TOKEN",
     "MAPBOX_TOKENS_API_TOKEN",
     "MAPBOX_USERNAME",
+    "PASSKEY_EXPECTED_ORIGIN",
     "RESEND_API_KEY",
     "SLACK_WEBHOOK_URL",
     "SUPABASE_ANON_KEY",
@@ -1636,7 +1640,9 @@
      "suppliers",
      "tracking_events",
      "user_devices",
+     "user_passkeys",
      "user_roles",
+     "webauthn_challenges",
      "webhook_events"
     ],
     "rpcs": [
@@ -1671,7 +1677,7 @@
    "modulo": "hooks",
    "arquivos": 87,
    "testes": 4,
-   "linhas": 16414,
+   "linhas": 16398,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2154,6 +2160,7 @@
     "lalamove-gateway",
     "lalamove-uapi",
     "new-device-alert",
+    "passkey-login",
     "route-analyzer",
     "send-notification",
     "simulate-driver-movement",
@@ -2272,6 +2279,7 @@
      "get-mapbox-token",
      "lalamove-uapi",
      "new-device-alert",
+     "passkey-login",
      "test-notification"
     ],
     "tabelas": [
@@ -2943,6 +2951,7 @@
     "lalamove-api",
     "lalamove-gateway",
     "lalamove-uapi",
+    "passkey-login",
     "route-analyzer",
     "send-notification",
     "simulate-driver-movement",

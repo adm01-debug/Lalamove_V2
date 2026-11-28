@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "32c7f3b64388543de37b0c1dfb050a56621f0ea7",
+  "commit": "fd1d0505845b910d98564b01b34e180f810bdbb6",
   "branch": "main",
-  "data_commit": "2026-11-28T18:13:03-03:00",
+  "data_commit": "2026-11-28T18:34:10-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd1d050",
+    "data": "2026-11-28",
+    "assunto": "fix: login por biometria verifica a assinatura no servidor (#438)"
+   },
    {
     "sha": "32c7f3b",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "b1774dc",
     "data": "2026-11-26",
     "assunto": "feat: coletor pagina extrato e cupons dinamicamente (#403)"
-   },
-   {
-    "sha": "2725ebd",
-    "data": "2026-11-26",
-    "assunto": "feat: alerta quando a sessao UAPI nao tem renovacao automatica (#402)"
    }
   ],
-  "arquivos_mudados_7d": 502,
+  "arquivos_mudados_7d": 506,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 87
+    "mudancas": 89
    },
    {
     "pasta": "src/components/map",
@@ -184,12 +184,12 @@
     "mudancas": 21
    },
    {
-    "pasta": "supabase/functions/lalamove-uapi",
+    "pasta": ".github/workflows/ci.yml",
     "mudancas": 20
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "pasta": "supabase/functions/lalamove-uapi",
+    "mudancas": 20
    },
    {
     "pasta": "src/components/dashboard",
@@ -207,15 +207,15 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
@@ -294,7 +294,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
+    "arquivo": "supabase/functions/_shared/contract.test.ts",
     "mudancas": 8
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1190,
-  "arquivos_codigo": 758,
-  "linhas_codigo": 147473,
+  "arquivos_total": 1193,
+  "arquivos_codigo": 761,
+  "linhas_codigo": 148645,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -316,11 +316,11 @@
   "modulos": 43,
   "componentes": 224,
   "hooks": 102,
-  "edge_functions": 29,
+  "edge_functions": 30,
   "tabelas": 95,
   "migrations": 215,
   "cron_jobs": 24,
-  "testes": 206,
+  "testes": 207,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -524,7 +524,7 @@
   },
   "src/hooks": {
    "arquivos": 117,
-   "linhas": 20290
+   "linhas": 20274
   },
   "src/i18n": {
    "arquivos": 1,
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 149,
-   "linhas": 32445
+   "arquivos": 152,
+   "linhas": 33633
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -609,12 +609,12 @@
    "linhas": 1130
   },
   {
-   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1079
+   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "linhas": 1113
   },
   {
-   "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1038
+   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+   "linhas": 1079
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",

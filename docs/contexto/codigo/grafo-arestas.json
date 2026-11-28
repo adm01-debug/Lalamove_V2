@@ -2577,6 +2577,12 @@
    "supabase/functions/new-device-alert/authorize.ts",
    "supabase/functions/new-device-alert/client-ip.ts"
   ],
+  "supabase/functions/passkey-login/index.ts": [
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/schemas.ts",
+   "supabase/functions/_shared/telemetry.ts",
+   "supabase/functions/passkey-login/verify.ts"
+  ],
   "supabase/functions/rotate-tokens/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",

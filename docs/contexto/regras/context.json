@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "32c7f3b64388543de37b0c1dfb050a56621f0ea7",
+  "sha": "fd1d0505845b910d98564b01b34e180f810bdbb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 21:18 UTC",
-  "files_total": 1184,
-  "code_files": 993,
-  "code_lines": 170101
+  "generated_at": "2026-11-28 21:36 UTC",
+  "files_total": 1187,
+  "code_files": 996,
+  "code_lines": 171273
  },
  "version": "1.3.2",
- "facts_hash": "cd9b80b37ddeb3f8",
+ "facts_hash": "d223c4088db2030b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 396,
+   ".ts": 399,
    ".tsx": 247,
    ".sql": 226,
    ".mjs": 111,
@@ -18593,11 +18593,12 @@
     "file": "src/pages/AuthPage.tsx",
     "component": "AuthPage",
     "tables_transitive": [
-     "auth_logs",
      "user_passkeys",
      "webauthn_challenges"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "passkey-login"
+    ],
     "rpc_transitive": [
      "check_login_lockout_v2",
      "clear_login_attempts",
@@ -19192,7 +19193,9 @@
      "user_roles",
      "webauthn_challenges"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "passkey-login"
+    ],
     "rpc_transitive": [
      "get_user_permissions"
     ],
@@ -19945,6 +19948,33 @@
      "resend.emails.send"
     ],
     "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "passkey-login",
+    "file": "supabase/functions/passkey-login/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "user_passkeys",
+     "webauthn_challenges"
+    ],
+    "env": [
+     "ALLOWED_ORIGINS",
+     "PASSKEY_EXPECTED_ORIGIN",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [
+     "challenge"
+    ],
     "idempotency": false
    },
    {
@@ -22753,7 +22783,7 @@
   {
    "module": "src/hooks",
    "files": 117,
-   "lines": 20290,
+   "lines": 20274,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23405,8 +23435,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 149,
-   "lines": 32445,
+   "files": 152,
+   "lines": 33633,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23453,7 +23483,9 @@
     "suppliers",
     "tracking_events",
     "user_devices",
+    "user_passkeys",
     "user_roles",
+    "webauthn_challenges",
     "webhook_events"
    ],
    "exports": [
@@ -23821,7 +23853,6 @@
      "src/hooks/useAuthLogs.ts"
     ],
     "insert": [
-     "src/hooks/useWebAuthn.ts",
      "supabase/functions/new-device-alert/index.ts"
     ]
    },
@@ -24559,16 +24590,18 @@
    },
    "user_passkeys": {
     "select": [
-     "src/hooks/useWebAuthn.ts"
+     "src/hooks/useWebAuthn.ts",
+     "supabase/functions/passkey-login/verify.ts"
     ],
     "insert": [
      "src/hooks/useWebAuthn.ts"
     ],
-    "update": [
-     "src/hooks/useWebAuthn.ts"
-    ],
     "delete": [
      "src/hooks/useWebAuthn.ts"
+    ],
+    "update": [
+     "src/hooks/useWebAuthn.ts",
+     "supabase/functions/passkey-login/verify.ts"
     ]
    },
    "user_roles": {
@@ -24607,7 +24640,14 @@
      "src/hooks/useWebAuthn.ts"
     ],
     "delete": [
-     "src/hooks/useWebAuthn.ts"
+     "src/hooks/useWebAuthn.ts",
+     "supabase/functions/passkey-login/verify.ts"
+    ],
+    "ref": [
+     "supabase/functions/passkey-login/index.ts"
+    ],
+    "select": [
+     "supabase/functions/passkey-login/verify.ts"
     ]
    },
    "webhook_events": {
@@ -25052,6 +25092,7 @@
     "friendly_name",
     "id",
     "last_used_at",
+    "public_key",
     "user_id"
    ],
    "user_roles": [
@@ -25061,7 +25102,10 @@
     "user_id"
    ],
    "webauthn_challenges": [
-    "challenge"
+    "challenge",
+    "expires_at",
+    "id",
+    "type"
    ],
    "webhook_events": [
     "error_message",
@@ -25112,6 +25156,7 @@
     "supabase/functions/lalamove-uapi/index.ts",
     "supabase/functions/lalamove-webhook/index.ts",
     "supabase/functions/new-device-alert/index.ts",
+    "supabase/functions/passkey-login/index.ts",
     "supabase/functions/rotate-tokens/index.ts",
     "supabase/functions/send-notification/index.ts"
    ],
@@ -25340,6 +25385,9 @@
    "NODE_ENV": [
     "scripts/ai-context/cenarios.mjs"
    ],
+   "PASSKEY_EXPECTED_ORIGIN": [
+    "supabase/functions/passkey-login/index.ts"
+   ],
    "PATH": [
     "scripts/ci/actions-kpi.unit.mjs",
     "scripts/ci/check-test-inventory.mjs",
@@ -25477,6 +25525,7 @@
     "supabase/functions/lalamove-webhook/index.ts",
     "supabase/functions/llm-wh/index.ts",
     "supabase/functions/new-device-alert/index.ts",
+    "supabase/functions/passkey-login/index.ts",
     "supabase/functions/rotate-tokens/index.ts",
     "supabase/functions/route-analyzer/index.ts",
     "supabase/functions/seed-fix-rls/index.ts",
@@ -25513,6 +25562,7 @@
     "supabase/functions/llm-wh/index.ts",
     "supabase/functions/mcp-query/index.ts",
     "supabase/functions/new-device-alert/index.ts",
+    "supabase/functions/passkey-login/index.ts",
     "supabase/functions/rotate-tokens/index.ts",
     "supabase/functions/route-analyzer/index.ts",
     "supabase/functions/seed-fix-rls/index.ts",
@@ -25786,6 +25836,9 @@
    ],
    "new-device-alert": [
     "src/hooks/useDeviceDetection.ts"
+   ],
+   "passkey-login": [
+    "src/hooks/useWebAuthn.ts"
    ],
    "route-analyzer": [
     "src/components/dashboard/AIRouteChatbot.tsx"
@@ -26073,6 +26126,14 @@
    },
    {
     "file": "supabase/functions/_shared/schemas.ts",
+    "name": "passkeyLoginV1",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ // 1",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/schemas.ts",
     "name": "routeAnalyzerV1",
     "kind": "object",
     "body": "{ action: z.enum([ \"analyze-routes\", \"analyze-order\", \"analyze-drivers\", \"analyze-alerts\", ]), message: z.string().max(1000).optional(), orderId: z.string().uuid().optional(), }",
@@ -26117,7 +26178,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "geoGatewayV1",
     "kind": "discriminatedUnion",
-    "body": "\"action\", [ z.object({ action: z.literal(\"provider-status\"), provider: geoProvider }), z.object({ action: z.literal(\"count-map-load\"), provider: z.enum([\"google\", \"mapbox\"]) }), z.object({ action: z.literal(\"autocomplete\"), input: z.string().min(1).max(256), session_token: z.string().min(8).max(64).optional(), bias: geoBias, country: z.string().length(2).optional(), language: z.string().min(2).max(5).optional(), limit: z.number().int().min(1).max(10).optional(), // Etapa 22: troca o Search Box pelo Geocoding v6 `autocomplete=true`. mode: z.enum([\"searchbox\", \"geocoding\"]).optional(), provider: geoProvider, }), z.object({ action: z.literal(\"place-details\"), // Os `mapbox_id` do Search Box/Geocoding v6 são base64url opacos e variam com o // tamanho do endereço: 70 chars em SP (rodovia/POI) e …",
+    "body": "\"action\", [ z.object({ action: z.literal(\"provider-status\"), provider: geoProvider }), z.object({ action: z.literal(\"count-map-load\"), provider: z.enum([\"google\", \"mapbox\"]), }), z.object({ action: z.literal(\"autocomplete\"), input: z.string().min(1).max(256), session_token: z.string().min(8).max(64).optional(), bias: geoBias, country: z.string().length(2).optional(), language: z.string().min(2).max(5).optional(), limit: z.number().int().min(1).max(10).optional(), // Etapa 22: troca o Search Box pelo Geocoding v6 `autocomplete=true`. mode: z.enum([\"searchbox\", \"geocoding\"]).optional(), provider: geoProvider, }), z.object({ action: z.literal(\"place-details\"), // Os `mapbox_id` do Search Box/Geocoding v6 são base64url opacos e variam com o // tamanho do endereço: 70 chars em SP (rodovia/POI) …",
     "refines": [],
     "chain": []
    },
@@ -26149,7 +26210,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "simulateReplayFixture",
     "kind": "object",
-    "body": "{ name: z.string().min(1, \"fixture.name é obrigatório\"), vehicle_type: z.string().optional(), total_distance_m: z.number().optional(), points: z.array(simulateReplayPoint).min(1, \"fixture.points não pode ser vazio\"), }",
+    "body": "{ name: z.string().min(1, \"fixture.name é obrigatório\"), vehicle_type: z.string().optional(), total_distance_m: z.number().optional(), points: z.array(simulateReplayPoint).min( 1, \"fixture.points não pode ser vazio\", ), }",
     "refines": [],
     "chain": []
    },
@@ -26165,7 +26226,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "externalCompaniesTable",
     "kind": "enum",
-    "body": "[\"companies\", \"customers\", \"suppliers\", \"carriers\", \"contacts\", \"supplier_branches\"]",
+    "body": "[ \"companies\", \"customers\", \"suppliers\", \"carriers\", \"contacts\", \"supplier_branches\", ]",
     "refines": [],
     "chain": [
      "default"
@@ -26185,7 +26246,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "externalDbBridgeV1",
     "kind": "discriminatedUnion",
-    "body": "\"operation\", [ z.object({ operation: z.literal(\"select\"), table: z.string().min(1, \"table é obrigatório\"), select: z.string().nullish(), filters: externalDbBridgeFilters.nullish(), order: z .object({ column: z.string().min(1, \"order.column é obrigatório\"), ascending: z.boolean().optional(), }) .nullish(), limit: z.number().int().nonnegative().nullish(), offset: z.number().int().nonnegative().nullish(), count_mode: z.enum([\"exact\", \"planned\", \"estimated\"]).nullish(), }), z.object({ operation: z.literal(\"insert\"), table: z.string().min(1, \"table é obrigatório\"), body: z.union([externalDbBridgeRow, z.array(externalDbBridgeRow)]).optional(), }), z.object({ operation: z.literal(\"update\"), table: z.string().min(1, \"table é obrigatório\"), filters: externalDbBridgeRequiredFilters, body: externalDb …",
+    "body": "\"operation\", [ z.object({ operation: z.literal(\"select\"), table: z.string().min(1, \"table é obrigatório\"), select: z.string().nullish(), filters: externalDbBridgeFilters.nullish(), order: z .object({ column: z.string().min(1, \"order.column é obrigatório\"), ascending: z.boolean().optional(), }) .nullish(), limit: z.number().int().nonnegative().nullish(), offset: z.number().int().nonnegative().nullish(), count_mode: z.enum([\"exact\", \"planned\", \"estimated\"]).nullish(), }), z.object({ operation: z.literal(\"insert\"), table: z.string().min(1, \"table é obrigatório\"), body: z.union([externalDbBridgeRow, z.array(externalDbBridgeRow)]) .optional(), }), z.object({ operation: z.literal(\"update\"), table: z.string().min(1, \"table é obrigatório\"), filters: externalDbBridgeRequiredFilters, body: externalD …",
     "refines": [],
     "chain": []
    },
@@ -26217,7 +26278,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "jobWorkerPayload",
     "kind": "union",
-    "body": "[ z.object({}).passthrough(), z.array(z.unknown()), z.string(), z.number(), z.boolean(), z.null(), ], // o invalid_union do zod viraria \"Invalid input\" no 422; a fila precisa do motivo legível. { errorMap: () => ({ message: \"payload é obrigatório (qualquer valor JSON)\" }) },",
+    "body": "[ z.object({}).passthrough(), z.array(z.unknown()), z.string(), z.number(), z.boolean(), z.null(), ], // o invalid_union do zod viraria \"Invalid input\" no 422; a fila precisa do motivo legível. { errorMap: () => ({ message: \"payload é obrigatório (qualquer valor JSON)\", }), },",
     "refines": [],
     "chain": []
    },
@@ -26671,7 +26732,7 @@
    {
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "ContractName",
-    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | route-analyzer | check-external-api | test-notification | geo-gateway | apply-fixes | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | seed-fix-rls | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
+    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | apply-fixes | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | seed-fix-rls | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
    },
    {
     "file": "supabase/functions/_shared/template.ts",
@@ -27774,7 +27835,7 @@
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
-    "msg": "Autenticação cancelada pelo usuário"
+    "msg": "Autenticacao cancelada pelo usuario"
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
@@ -27790,7 +27851,7 @@
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
-    "msg": "Erro na autenticação: ${error.message}"
+    "msg": "Erro na autenticacao: ${error.message}"
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
@@ -27806,11 +27867,7 @@
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
-    "msg": "Falha na autenticação"
-   },
-   {
-    "file": "src/hooks/useWebAuthn.ts",
-    "msg": "Passkey não encontrada"
+    "msg": "Falha na autenticacao"
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
@@ -27819,6 +27876,10 @@
    {
     "file": "src/hooks/useWebAuthn.ts",
     "msg": "Usuário não autenticado"
+   },
+   {
+    "file": "src/hooks/useWebAuthn.ts",
+    "msg": "WebAuthn nao e suportado neste navegador"
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
@@ -28275,6 +28336,46 @@
    {
     "file": "supabase/functions/new-device-alert/index.ts",
     "msg": ");\n\n    // Register new device\n    const { data: newDevice, error: deviceError } = await supabase\n      .from("
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "COSE_Key com rotulo nao inteiro"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "COSE_Key com tipo CBOR nao suportado: ${valHead.major}"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "COSE_Key nao e um mapa CBOR"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "Tipo de chave COSE nao suportado"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "assinatura DER sem r"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "assinatura DER sem s"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "assinatura nao e DER"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "authenticatorData curto demais"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "credentialId invalido"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "msg": "valor nao e base64url"
    },
    {
     "file": "supabase/functions/route-analyzer/index.ts",
@@ -28913,6 +29014,10 @@
     "text": "Request notification permission"
    },
    {
+    "file": "src/hooks/useWebAuthn.ts",
+    "text": "`passkey-login`): o navegador anonimo nao tem permissao para gravar em"
+   },
+   {
     "file": "src/lib/cep.ts",
     "text": "- Validação de formato (8 dígitos, não sequencial)"
    },
@@ -29087,6 +29192,10 @@
    {
     "file": "supabase/functions/_shared/guardian-freshness.ts",
     "text": "* `true` somente quando o tracking foi atualizado dentro da janela aceitavel."
+   },
+   {
+    "file": "supabase/functions/_shared/schemas.ts",
+    "text": "1) o servidor emite o challenge (o cliente anonimo nao pode gravar em"
    },
    {
     "file": "supabase/functions/_shared/schemas.ts",
@@ -29547,6 +29656,10 @@
    {
     "file": "supabase/functions/mcp-query/index.ts",
     "text": "── 3. Validação de entrada (contrato: 422 no formato único + v1/v2) ─────"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "text": "Replay: o contador nao pode retroceder (0 significa \"autenticador sem contador\")."
    },
    {
     "file": "supabase/functions/rotate-tokens/index.ts",
@@ -35856,7 +35969,7 @@
    {
     "file": "src/hooks/useWebAuthn.ts",
     "field": "type",
-    "value": "authentication",
+    "value": "magiclink",
     "kind": "escreve"
    },
    {
@@ -37552,6 +37665,30 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/passkey-login/index.ts",
+    "field": "type",
+    "value": "authentication",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/passkey-login/index.ts",
+    "field": "type",
+    "value": "magiclink",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/passkey-login/index.ts",
+    "field": "type",
+    "value": "magiclink",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.ts",
+    "field": "type",
+    "value": "authentication",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/rotate-tokens/index.ts",
     "field": "type",
     "value": "INTEGRATION_FAILURE",
@@ -38325,10 +38462,6 @@
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
-    "line": "const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();"
-   },
-   {
-    "file": "src/hooks/useWebAuthn.ts",
     "line": "const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // 5 minutes"
    },
    {
@@ -38398,6 +38531,14 @@
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
     "line": "const WEBHOOK_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes"
+   },
+   {
+    "file": "supabase/functions/passkey-login/index.ts",
+    "line": "expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),"
+   },
+   {
+    "file": "supabase/functions/passkey-login/index.ts",
+    "line": "return json({ challenge, rpId, origin, timeout: 60000 });"
    },
    {
     "file": "supabase/migrations/20251231131206_017e19aa-c6cc-438f-a6ac-b3ec6f486172.sql",
@@ -45176,6 +45317,54 @@
     "name": "IPv6 passa intacto"
    },
    {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "assercao valida autentica o dono da credencial e consome o challenge"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "assinatura adulterada e 401 e nada e consumido"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "credencial de outra chave nao autentica (assinatura de terceiro)"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "origin diferente e 401 (cerimonia de outro site)"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "rpId diferente e 401"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "challenge expirado e 401"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "challenge desconhecido e 401"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "contador que nao avanca e 401 (replay)"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "credencial inexistente e 404"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "helpers: b64url, clientData e authenticatorData"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "derToRawSignature desfaz o DER do ECDSA"
+   },
+   {
+    "file": "supabase/functions/passkey-login/verify.test.ts",
+    "name": "parseCoseKey le kty/crv/x/y do formato gravado no banco"
+   },
+   {
     "file": "supabase/functions/route-analyzer/gate.test.ts",
     "name": "getCaller reconhece service_role e o sub do usuario"
    },
@@ -45664,6 +45853,10 @@
    {
     "file": "supabase/functions/_shared/messaging/registry.ts",
     "event": "string"
+   },
+   {
+    "file": "supabase/functions/passkey-login/index.ts",
+    "event": "challenge"
    }
   ],
   "side_effects": [
@@ -45806,6 +45999,10 @@
    {
     "file": "src/hooks/useTheme.ts",
     "call": ".add('theme-transition'"
+   },
+   {
+    "file": "src/hooks/useWebAuthn.ts",
+    "call": "invoke("
    },
    {
     "file": "src/integrations/supabase/types.ts",
@@ -51346,8 +51543,9 @@
      "public-key": [
       "escreve:src/hooks/useWebAuthn.ts"
      ],
-     "authentication": [
-      "escreve:src/hooks/useWebAuthn.ts"
+     "magiclink": [
+      "escreve:src/hooks/useWebAuthn.ts",
+      "escreve:supabase/functions/passkey-login/index.ts"
      ],
      "whitelist": [
       "escreve:src/pages/DriversPage.tsx",
@@ -51437,6 +51635,10 @@
      ],
      "eta_refresh": [
       "compara:supabase/functions/job-worker/index.ts"
+     ],
+     "authentication": [
+      "compara:supabase/functions/passkey-login/verify.ts",
+      "escreve:supabase/functions/passkey-login/index.ts"
      ],
      "csp-violation": [
       "compara:supabase/functions/telemetry-csp-report/report.ts"
@@ -53391,6 +53593,7 @@
    "supabase/functions/new-device-alert/authorize.test.ts",
    "supabase/functions/new-device-alert/authorize.ts",
    "supabase/functions/new-device-alert/index.ts",
+   "supabase/functions/passkey-login/index.ts",
    "supabase/functions/rotate-tokens/index.ts",
    "supabase/functions/route-analyzer/gate.test.ts",
    "supabase/functions/route-analyzer/gate.ts",
@@ -58227,6 +58430,13 @@
     "msg": "função `log_mfa_session` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql"
+    ]
+   },
+   {
+    "kind": "webhook",
+    "msg": "edge function `passkey-login` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado)",
+    "where": [
+     "supabase/functions/passkey-login/index.ts"
     ]
    }
   ],
@@ -71082,7 +71292,7 @@
   },
   "src/hooks/useWebAuthn.ts": {
    "path": "src/hooks/useWebAuthn.ts",
-   "lines": 366,
+   "lines": 350,
    "exports": [
     "interface Passkey",
     "function useWebAuthn"
@@ -71105,26 +71315,6 @@
      "op": "delete"
     },
     {
-     "table": "webauthn_challenges",
-     "op": "insert"
-    },
-    {
-     "table": "user_passkeys",
-     "op": "select"
-    },
-    {
-     "table": "user_passkeys",
-     "op": "update"
-    },
-    {
-     "table": "webauthn_challenges",
-     "op": "delete"
-    },
-    {
-     "table": "auth_logs",
-     "op": "insert"
-    },
-    {
      "table": "user_passkeys",
      "op": "delete"
     },
@@ -71136,7 +71326,6 @@
    "table_cols": {
     "user_passkeys": [
      "backed_up",
-     "counter",
      "created_at",
      "credential_id",
      "device_type",
@@ -71149,19 +71338,22 @@
      "challenge"
     ]
    },
+   "invokes": [
+    "passkey-login"
+   ],
    "errors": [
-    "Autenticação cancelada pelo usuário",
+    "Autenticacao cancelada pelo usuario",
     "Erro ao registrar passkey: ${error.message}",
     "Erro ao remover passkey: ${error.message}",
     "Erro ao renomear: ${error.message}",
-    "Erro na autenticação: ${error.message}",
+    "Erro na autenticacao: ${error.message}",
     "Este dispositivo já está registrado",
     "Falha ao criar credencial",
     "Falha ao obter chave pública",
-    "Falha na autenticação",
-    "Passkey não encontrada",
+    "Falha na autenticacao",
     "Registro cancelado pelo usuário",
     "Usuário não autenticado",
+    "WebAuthn nao e suportado neste navegador",
     "WebAuthn não é suportado neste navegador"
    ],
    "status_values": [
@@ -71187,9 +71379,12 @@
     },
     {
      "field": "type",
-     "value": "authentication",
+     "value": "magiclink",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "`passkey-login`): o navegador anonimo nao tem permissao para gravar em"
    ],
    "hooks": [
     "useWebAuthn"
@@ -71202,9 +71397,11 @@
     }
    ],
    "temporal": [
-    "const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();",
     "const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // 5 minutes",
     "timeout: 60000,"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/useWebhookEvents.ts": {
@@ -75414,7 +75611,7 @@
   },
   "supabase/functions/_shared/contract.test.ts": {
    "path": "supabase/functions/_shared/contract.test.ts",
-   "lines": 916,
+   "lines": 1018,
    "is_test": true,
    "errors": [
     ": {\n    payload: { ...VALID_PAYLOADS[",
@@ -75681,7 +75878,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1038,
+   "lines": 1113,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -75717,6 +75914,13 @@
      "name": "newDeviceAlertV1",
      "kind": "object",
      "body": "{ userId: z.string().min(1, \"userId é obrigatório\"), userEmail: z.string().email(\"userEmail inválido\"), deviceFingerprint: z.string().min(1, \"deviceFingerprint é obrigatório\"), // Opcional: o IP real vem da requisicao na edge; o valor enviado e ignorado. ipAddress: z.string().optional(), userAgent: z.string().min(1, \"userAgent é obrigatório\"), browser: z.string().optional().nullable(), os: z.string().optional().nullable(), locationCity: z.string().optional().nullable(), locationCountry: z.string().optional().nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "passkeyLoginV1",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ // 1",
      "refines": [],
      "chain": []
     },
@@ -75760,7 +75964,7 @@
     {
      "name": "geoGatewayV1",
      "kind": "discriminatedUnion",
-     "body": "\"action\", [ z.object({ action: z.literal(\"provider-status\"), provider: geoProvider }), z.object({ action: z.literal(\"count-map-load\"), provider: z.enum([\"google\", \"mapbox\"]) }), z.object({ action: z.literal(\"autocomplete\"), input: z.string().min(1).max(256), session_token: z.string().min(8).max(64).optional(), bias: geoBias, country: z.string().length(2).optional(), language: z.string().min(2).max(5).optional(), limit: z.number().int().min(1).max(10).optional(), // Etapa 22: troca o Search Box pelo Geocoding v6 `autocomplete=true`. mode: z.enum([\"searchbox\", \"geocoding\"]).optional(), provider: geoProvider, }), z.object({ action: z.literal(\"place-details\"), // Os `mapbox_id` do Search Box/Geocoding v6 são base64url opacos e variam com o // tamanho do endereço: 70 chars em SP (rodovia/POI) e …",
+     "body": "\"action\", [ z.object({ action: z.literal(\"provider-status\"), provider: geoProvider }), z.object({ action: z.literal(\"count-map-load\"), provider: z.enum([\"google\", \"mapbox\"]), }), z.object({ action: z.literal(\"autocomplete\"), input: z.string().min(1).max(256), session_token: z.string().min(8).max(64).optional(), bias: geoBias, country: z.string().length(2).optional(), language: z.string().min(2).max(5).optional(), limit: z.number().int().min(1).max(10).optional(), // Etapa 22: troca o Search Box pelo Geocoding v6 `autocomplete=true`. mode: z.enum([\"searchbox\", \"geocoding\"]).optional(), provider: geoProvider, }), z.object({ action: z.literal(\"place-details\"), // Os `mapbox_id` do Search Box/Geocoding v6 são base64url opacos e variam com o // tamanho do endereço: 70 chars em SP (rodovia/POI) …",
      "refines": [],
      "chain": []
     },
@@ -75788,7 +75992,7 @@
     {
      "name": "simulateReplayFixture",
      "kind": "object",
-     "body": "{ name: z.string().min(1, \"fixture.name é obrigatório\"), vehicle_type: z.string().optional(), total_distance_m: z.number().optional(), points: z.array(simulateReplayPoint).min(1, \"fixture.points não pode ser vazio\"), }",
+     "body": "{ name: z.string().min(1, \"fixture.name é obrigatório\"), vehicle_type: z.string().optional(), total_distance_m: z.number().optional(), points: z.array(simulateReplayPoint).min( 1, \"fixture.points não pode ser vazio\", ), }",
      "refines": [],
      "chain": []
     },
@@ -75802,7 +76006,7 @@
     {
      "name": "externalCompaniesTable",
      "kind": "enum",
-     "body": "[\"companies\", \"customers\", \"suppliers\", \"carriers\", \"contacts\", \"supplier_branches\"]",
+     "body": "[ \"companies\", \"customers\", \"suppliers\", \"carriers\", \"contacts\", \"supplier_branches\", ]",
      "refines": [],
      "chain": [
       "default"
@@ -75820,7 +76024,7 @@
     {
      "name": "externalDbBridgeV1",
      "kind": "discriminatedUnion",
-     "body": "\"operation\", [ z.object({ operation: z.literal(\"select\"), table: z.string().min(1, \"table é obrigatório\"), select: z.string().nullish(), filters: externalDbBridgeFilters.nullish(), order: z .object({ column: z.string().min(1, \"order.column é obrigatório\"), ascending: z.boolean().optional(), }) .nullish(), limit: z.number().int().nonnegative().nullish(), offset: z.number().int().nonnegative().nullish(), count_mode: z.enum([\"exact\", \"planned\", \"estimated\"]).nullish(), }), z.object({ operation: z.literal(\"insert\"), table: z.string().min(1, \"table é obrigatório\"), body: z.union([externalDbBridgeRow, z.array(externalDbBridgeRow)]).optional(), }), z.object({ operation: z.literal(\"update\"), table: z.string().min(1, \"table é obrigatório\"), filters: externalDbBridgeRequiredFilters, body: externalDb …",
+     "body": "\"operation\", [ z.object({ operation: z.literal(\"select\"), table: z.string().min(1, \"table é obrigatório\"), select: z.string().nullish(), filters: externalDbBridgeFilters.nullish(), order: z .object({ column: z.string().min(1, \"order.column é obrigatório\"), ascending: z.boolean().optional(), }) .nullish(), limit: z.number().int().nonnegative().nullish(), offset: z.number().int().nonnegative().nullish(), count_mode: z.enum([\"exact\", \"planned\", \"estimated\"]).nullish(), }), z.object({ operation: z.literal(\"insert\"), table: z.string().min(1, \"table é obrigatório\"), body: z.union([externalDbBridgeRow, z.array(externalDbBridgeRow)]) .optional(), }), z.object({ operation: z.literal(\"update\"), table: z.string().min(1, \"table é obrigatório\"), filters: externalDbBridgeRequiredFilters, body: externalD …",
      "refines": [],
      "chain": []
     },
@@ -75848,7 +76052,7 @@
     {
      "name": "jobWorkerPayload",
      "kind": "union",
-     "body": "[ z.object({}).passthrough(), z.array(z.unknown()), z.string(), z.number(), z.boolean(), z.null(), ], // o invalid_union do zod viraria \"Invalid input\" no 422; a fila precisa do motivo legível. { errorMap: () => ({ message: \"payload é obrigatório (qualquer valor JSON)\" }) },",
+     "body": "[ z.object({}).passthrough(), z.array(z.unknown()), z.string(), z.number(), z.boolean(), z.null(), ], // o invalid_union do zod viraria \"Invalid input\" no 422; a fila precisa do motivo legível. { errorMap: () => ({ message: \"payload é obrigatório (qualquer valor JSON)\", }), },",
      "refines": [],
      "chain": []
     },
@@ -75911,10 +76115,11 @@
    "enums": [
     {
      "name": "ContractName",
-     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | route-analyzer | check-external-api | test-notification | geo-gateway | apply-fixes | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | seed-fix-rls | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
+     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | apply-fixes | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | seed-fix-rls | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
     }
    ],
    "rule_comments": [
+    "1) o servidor emite o challenge (o cliente anonimo nao pode gravar em",
     "Etapa 38: Address Validation. Google-only (o Mapbox não tem equivalente; o gateway",
     "validação (ou derrubava a função em 500, quando `req.json()` falhava). O",
     "index.ts:104 usa Number(src.limit): string numérica é aceita e o clamp",
@@ -80428,6 +80633,158 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/passkey-login/index.ts": {
+   "path": "supabase/functions/passkey-login/index.ts",
+   "lines": 148,
+   "exports": [
+    "function expectedOrigin",
+    "function expectedRpId"
+   ],
+   "tables": [
+    {
+     "table": "webauthn_challenges",
+     "op": "ref"
+    }
+   ],
+   "env": [
+    "ALLOWED_ORIGINS",
+    "PASSKEY_EXPECTED_ORIGIN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "authentication",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "magiclink",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "magiclink",
+     "kind": "escreve"
+    }
+   ],
+   "temporal": [
+    "expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),",
+    "return json({ challenge, rpId, origin, timeout: 60000 });"
+   ],
+   "webhook_events": [
+    "challenge"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/passkey-login/verify.test.ts": {
+   "path": "supabase/functions/passkey-login/verify.test.ts",
+   "lines": 391,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORIGIN",
+     "value": "\"https://painel.lalamove.test\""
+    },
+    {
+     "name": "CHALLENGE",
+     "value": "\"Y2hhbGxlbmdlLWRlLXRlc3Rl\""
+    },
+    {
+     "name": "USER",
+     "value": "\"33333333-3333-4333-8333-333333333333\""
+    }
+   ],
+   "tests": [
+    "assercao valida autentica o dono da credencial e consome o challenge",
+    "assinatura adulterada e 401 e nada e consumido",
+    "credencial de outra chave nao autentica (assinatura de terceiro)",
+    "origin diferente e 401 (cerimonia de outro site)",
+    "rpId diferente e 401",
+    "challenge expirado e 401",
+    "challenge desconhecido e 401",
+    "contador que nao avanca e 401 (replay)",
+    "credencial inexistente e 404",
+    "helpers: b64url, clientData e authenticatorData",
+    "derToRawSignature desfaz o DER do ECDSA",
+    "parseCoseKey le kty/crv/x/y do formato gravado no banco"
+   ]
+  },
+  "supabase/functions/passkey-login/verify.ts": {
+   "path": "supabase/functions/passkey-login/verify.ts",
+   "lines": 472,
+   "exports": [
+    "interface AuthenticatorAssertion",
+    "interface PasskeyRow",
+    "type PasskeyClient",
+    "type VerifyResult",
+    "function b64urlToBytes",
+    "function bytesToB64url",
+    "function parseCoseKey",
+    "function importCoseKey",
+    "function checkClientData",
+    "function readAuthenticatorData",
+    "function sha256",
+    "function derToRawSignature",
+    "function verifyAssertion"
+   ],
+   "tables": [
+    {
+     "table": "webauthn_challenges",
+     "op": "select"
+    },
+    {
+     "table": "user_passkeys",
+     "op": "select"
+    },
+    {
+     "table": "webauthn_challenges",
+     "op": "delete"
+    },
+    {
+     "table": "user_passkeys",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "webauthn_challenges": [
+     "challenge",
+     "expires_at",
+     "id",
+     "type"
+    ],
+    "user_passkeys": [
+     "counter",
+     "credential_id",
+     "id",
+     "public_key",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "COSE_Key com rotulo nao inteiro",
+    "COSE_Key com tipo CBOR nao suportado: ${valHead.major}",
+    "COSE_Key nao e um mapa CBOR",
+    "Tipo de chave COSE nao suportado",
+    "assinatura DER sem r",
+    "assinatura DER sem s",
+    "assinatura nao e DER",
+    "authenticatorData curto demais",
+    "credentialId invalido",
+    "valor nao e base64url"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "authentication",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Replay: o contador nao pode retroceder (0 significa \"autenticador sem contador\")."
+   ]
+  },
   "supabase/functions/rotate-tokens/index.ts": {
    "path": "supabase/functions/rotate-tokens/index.ts",
    "lines": 232,
@@ -82744,10 +83101,26 @@
   }
  },
  "git": {
-  "sha": "32c7f3b64388543de37b0c1dfb050a56621f0ea7",
+  "sha": "fd1d0505845b910d98564b01b34e180f810bdbb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "fd1d050",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: login por biometria verifica a assinatura no servidor (#438)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useWebAuthn.ts",
+     "supabase/functions/_shared/contract.test.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/passkey-login/index.ts",
+     "supabase/functions/passkey-login/verify.test.ts",
+     "supabase/functions/passkey-login/verify.ts"
+    ]
+   },
    {
     "sha": "32c7f3b",
     "date": "2026-11-28",
@@ -83100,29 +83473,16 @@
      "supabase/functions/lalamove-uapi/session-health.test.ts",
      "supabase/functions/lalamove-uapi/session-health.ts"
     ]
-   },
-   {
-    "sha": "70d6fad",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: status de conexão lê a sessão UAPI real em vez de listar cidades (#397)",
-    "files": [
-     "src/hooks/useLalamove.ts",
-     "src/hooks/useLalamoveStatus.test.ts",
-     "src/hooks/useUAPI.ts",
-     "src/lib/uapi-proxy.ts",
-     "src/pages/UAPISettingsPage.tsx",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/lalamove-gateway/route.test.ts",
-     "supabase/functions/lalamove-gateway/route.ts",
-     "supabase/functions/lalamove-uapi/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    14
+    15
+   ],
+   [
+    ".github/workflows/ci.yml",
+    5
    ],
    [
     "supabase/functions/_shared/schemas.ts",
@@ -83130,10 +83490,6 @@
    ],
    [
     "supabase/functions/lalamove-uapi/index.ts",
-    5
-   ],
-   [
-    ".github/workflows/ci.yml",
     4
    ],
    [

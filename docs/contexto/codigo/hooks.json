@@ -2558,15 +2558,16 @@
    "hooks_exportados": [
     "useWebAuthn"
    ],
-   "linhas": 366,
+   "linhas": 350,
    "dominio": "hooks",
    "tabelas": [
-    "auth_logs",
     "user_passkeys",
     "webauthn_challenges"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "passkey-login"
+   ],
    "hooks_internos": [
     "useAuth",
     "useCallback",

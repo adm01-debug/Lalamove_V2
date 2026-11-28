@@ -543,7 +543,6 @@
     "useWebAuthn"
    ],
    "tabelas": [
-    "auth_logs",
     "user_passkeys",
     "webauthn_challenges"
    ],
@@ -552,7 +551,9 @@
     "clear_login_attempts",
     "record_failed_login_v2"
    ],
-   "edges": [],
+   "edges": [
+    "passkey-login"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
@@ -2722,7 +2723,9 @@
    "rpcs": [
     "get_user_permissions"
    ],
-   "edges": [],
+   "edges": [
+    "passkey-login"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
@@ -3799,6 +3802,7 @@
     "lalamove-api",
     "lalamove-gateway",
     "lalamove-uapi",
+    "passkey-login",
     "route-analyzer",
     "send-notification",
     "simulate-driver-movement",

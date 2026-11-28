@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (643)",
+   "TypeScript (646)",
    "SQL (226)",
    "JavaScript (116)",
    "Markdown (116)",
@@ -617,6 +617,7 @@
    "MAPBOX_SERVER_TOKEN",
    "MAPBOX_TOKENS_API_TOKEN",
    "MAPBOX_USERNAME",
+   "PASSKEY_EXPECTED_ORIGIN",
    "RESEND_API_KEY",
    "SLACK_WEBHOOK_URL",
    "SUPABASE_ANON_KEY",
@@ -971,11 +972,19 @@
     "arquivos": 1
    },
    {
+    "host": "malicioso.test",
+    "arquivos": 1
+   },
+   {
     "host": "n8n.interno",
     "arquivos": 1
    },
    {
     "host": "painel.example",
+    "arquivos": 1
+   },
+   {
+    "host": "painel.lalamove.test",
     "arquivos": 1
    },
    {

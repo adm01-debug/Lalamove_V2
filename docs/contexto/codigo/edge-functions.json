@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "pasta": "supabase/functions",
- "total": 29,
+ "total": 30,
  "verify_jwt_false": [
   "lalamove-webhook",
   "llm-wh",
@@ -985,6 +985,45 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 2
+  },
+  {
+   "nome": "passkey-login",
+   "servico": null,
+   "entrada": "supabase/functions/passkey-login/index.ts",
+   "arquivos": 2,
+   "linhas": 620,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": true,
+   "usa_service_role": true,
+   "tabelas": [
+    "user_passkeys",
+    "webauthn_challenges"
+   ],
+   "rpcs": [],
+   "env": [
+    "ALLOWED_ORIGINS",
+    "PASSKEY_EXPECTED_ORIGIN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useWebAuthn.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "rotate-tokens",
