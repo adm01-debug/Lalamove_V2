@@ -294,7 +294,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
 - [ ] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
 - [ ] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
-- [ ] 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
+- [x] 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
 - [ ] 078 — Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta
 - [ ] 079 — Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta
 - [ ] 080 — Salvar permissões sempre falha: a chave do pendingChanges é quebrada por split('-') em UUID — onda 2 — Alta
@@ -574,3 +574,15 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 077 — Botões 'Trajeto' e 'Google' do balão do motorista (A-038)
+  > `createDriverPopup` chamava `popup.getElement()` logo após construir o popup. No
+  > mapbox-gl (`mapbox-gl-dev.js:114947`) `getElement()` devolve `_container`, que só é
+  > criado por `addTo(map)` — antes disso é `undefined` (`:114829` faz `_container = void 0`).
+  > Resultado: `if (!root) return popup;` descartava os dois `addEventListener`; nenhum
+  > dos botões jamais funcionou em produção. O mock do teste devolvia elemento sempre,
+  > por isso a suíte passava. Correção: o conteúdo é montado como nó DOM e entregue via
+  > `setDOMContent`, ligando os listeners antes de o popup entrar no mapa (sem acumular
+  > listener por abertura, como aconteceria com `popup.on('open')`). Mock refeito para
+  > refletir o ciclo real (container só em `addTo`). Prova: com o código antigo o mesmo
+  > arquivo de teste dá **2 failed**; com a correção 20 passed. Área do mapa: 93 passed;
+  > `tsc` limpo.
