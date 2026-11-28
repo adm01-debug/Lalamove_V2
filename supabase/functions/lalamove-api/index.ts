@@ -698,6 +698,39 @@ serve(async (req) => {
     // deno-lint-ignore no-explicit-any
     const { action, ...body } = contract.data as { action: string } & Record<string, any>;
 
+    // C-005: a função só era protegida por `verify_jwt = true` (existe sessão,
+    // não que o papel autorize). O cliente é service_role, então a RLS não
+    // segurava nada: viewer criava pedido pago, cancelava e repontava o webhook
+    // da conta. Papel mínimo por ação, abaixo.
+    const PAPEIS_POR_ACAO: Record<string, string[]> = {
+      cities: ['viewer'],
+      'get-order': ['viewer'],
+      'fetch-order': ['viewer'],
+      'get-quotation': ['viewer'],
+      'get-driver': ['viewer'],
+      quotation: ['operator'],
+      order: ['operator'],
+      cancel: ['operator'],
+      'edit-order': ['operator'],
+      'change-driver': ['manager'],
+      'priority-fee': ['manager'],
+      'fetch-orders-bulk': ['manager'],
+      sync: ['manager'],
+      'set-webhook': ['admin'],
+      'webhook-selftest': ['admin'],
+    };
+    const papeisAceitos = PAPEIS_POR_ACAO[action];
+    const authHeader = req.headers.get('Authorization') ?? '';
+    const bearer = authHeader.replace(/^Bearer\s+/i, '').trim();
+    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+    // Chamadas internas (job-worker) usam a service_role e não têm linha em
+    // user_roles — sem esta saída o sync de pedidos pararia.
+    const chamadorServico = serviceKey.length > 0 && bearer === serviceKey;
+    if (papeisAceitos && !chamadorServico) {
+      const authCheck = await requireRole(req, papeisAceitos, corsHeaders);
+      if (authCheck.error) return authCheck.error;
+    }
+
     let result: ApiResult;
 
     switch (action) {
