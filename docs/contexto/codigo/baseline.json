@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "b273422bc3775d842f7056307cad738dbf7e5118",
+  "commit": "a71545421730595ea17707c41d5905ccaf2b9549",
   "branch": "main",
-  "data_commit": "2026-11-28T15:58:04-03:00",
+  "data_commit": "2026-11-28T15:58:11-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "a715454",
+    "data": "2026-11-28",
+    "assunto": "fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)"
+   },
    {
     "sha": "b273422",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "ae61223",
     "data": "2026-11-25",
     "assunto": "infra: hardening de banco - search_path, indices de FK, initplan de RLS, audit_log e PK de tracking_events (#392)"
-   },
-   {
-    "sha": "1a40403",
-    "data": "2026-11-25",
-    "assunto": "fix: seed-fix-rls exige admin/manager e nao abre policies para anon (#393)"
    }
   ],
-  "arquivos_mudados_7d": 496,
+  "arquivos_mudados_7d": 498,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -184,16 +184,16 @@
     "mudancas": 21
    },
    {
+    "pasta": "supabase/functions/lalamove-uapi",
+    "mudancas": 20
+   },
+   {
     "pasta": "src/components/lalamove",
     "mudancas": 19
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 19
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 18
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -230,6 +230,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
     "mudancas": 11
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 11
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1177,
-  "arquivos_codigo": 746,
-  "linhas_codigo": 146129,
+  "arquivos_total": 1179,
+  "arquivos_codigo": 748,
+  "linhas_codigo": 146270,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 214,
   "cron_jobs": 24,
-  "testes": 200,
+  "testes": 201,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -563,8 +563,8 @@
    "linhas": 1091
   },
   "supabase/functions": {
-   "arquivos": 137,
-   "linhas": 31140
+   "arquivos": 139,
+   "linhas": 31281
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -601,12 +601,12 @@
    "linhas": 1186
   },
   {
-   "arquivo": "src/pages/MessagingSettingsPage.tsx",
-   "linhas": 1130
+   "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+   "linhas": 1162
   },
   {
-   "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-   "linhas": 1104
+   "arquivo": "src/pages/MessagingSettingsPage.tsx",
+   "linhas": 1130
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b273422bc3775d842f7056307cad738dbf7e5118",
+  "sha": "a71545421730595ea17707c41d5905ccaf2b9549",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 19:04 UTC",
-  "files_total": 1171,
-  "code_files": 980,
-  "code_lines": 168717
+  "generated_at": "2026-11-28 19:22 UTC",
+  "files_total": 1173,
+  "code_files": 982,
+  "code_lines": 168858
  },
  "version": "1.3.2",
- "facts_hash": "4c650ff48c343276",
+ "facts_hash": "2ce5e0d5d0b13ade",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 384,
+   ".ts": 386,
    ".tsx": 247,
    ".sql": 225,
    ".mjs": 111,
@@ -23394,8 +23394,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 137,
-   "lines": 31140,
+   "files": 139,
+   "lines": 31281,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24159,6 +24159,7 @@
      "scripts/ai-context/gerar.unit.mjs",
      "scripts/seed-database.ts",
      "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-uapi/index.ts",
      "supabase/functions/lalamove-webhook/index.ts"
     ],
     "select": [
@@ -24184,6 +24185,7 @@
      "supabase/functions/evaluate-driver/index.ts",
      "supabase/functions/job-worker/index.ts",
      "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-uapi/index.ts",
      "supabase/functions/lalamove-webhook/index.ts",
      "supabase/functions/route-analyzer/index.ts",
      "supabase/functions/send-notification/index.ts",
@@ -24194,6 +24196,7 @@
      "supabase/functions/job-worker/index.ts",
      "supabase/functions/lalamove-api/coordinates.ts",
      "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-uapi/index.ts",
      "supabase/functions/lalamove-webhook/index.ts",
      "supabase/functions/zapp-callback/inbound-exec.ts"
     ],
@@ -24201,8 +24204,7 @@
      "src/hooks/useGeoSearch.ts"
     ],
     "upsert": [
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/lalamove-uapi/index.ts"
+     "supabase/functions/lalamove-api/index.ts"
     ]
    },
    "lalamove_priority_fee_history": {
@@ -37999,6 +38001,12 @@
     "body": "const rawSignature = `${timestamp}\\r\\n${method}\\r\\n${path}\\r\\n\\r\\n${body}`; const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( 'raw', encoder.encode(LALAMOVE_API_SECRET!), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'] ); const signatureBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(rawSignature)); return Array.from(new Uint8Array(signatureBuffer)) .map(b => b.toString(16).padStart(2, '0')) .join('');"
    },
    {
+    "file": "supabase/functions/lalamove-uapi/import-status.ts",
+    "name": "statusPodeAvancar",
+    "params": "statusAtual: string | null | undefined, codigoUapi: number | undefined,",
+    "body": "avanca: boolean; status: string | undefined"
+   },
+   {
     "file": "supabase/functions/lalamove-uapi/index.ts",
     "name": "generateSu",
     "params": "",
@@ -44819,6 +44827,34 @@
    {
     "file": "supabase/functions/lalamove-token-refresh/uapi-direct.test.ts",
     "name": "[uapi-direct] resposta sem data.token falha"
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/import-status.test.ts",
+    "name": "[bulk-import] pedido novo (sem status) aceita o status mapeado da UAPI"
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/import-status.test.ts",
+    "name": "[bulk-import] PICKED_UP não regride para ON_GOING vindo da UAPI"
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/import-status.test.ts",
+    "name": "[bulk-import] DELIVERING não regride para ASSIGNING_DRIVER"
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/import-status.test.ts",
+    "name": "[bulk-import] COMPLETED é terminal: não é sobrescrito"
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/import-status.test.ts",
+    "name": "[bulk-import] ON_GOING avança para COMPLETED"
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/import-status.test.ts",
+    "name": "[bulk-import] código desconhecido da UAPI não mexe na coluna"
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/import-status.test.ts",
+    "name": "[bulk-import] o mapa da UAPI só tem os 4 códigos confirmados"
    },
    {
     "file": "supabase/functions/lalamove-uapi/session-health.test.ts",
@@ -79300,9 +79336,40 @@
    ],
    "doc": "Renovação do token UAPI sem o proxy externo. `LALAMOVE_UNIFIED_PROXY_URL`/`_KEY` nunca existiram na produção, então a renovação automática sempre morria em \"Configuração do proxy Lalamove ausente\". Este módulo monta a chamada `refresh_token` direto na UAPI, com o mesmo formato usado por `lalamove-ua …"
   },
+  "supabase/functions/lalamove-uapi/import-status.test.ts": {
+   "path": "supabase/functions/lalamove-uapi/import-status.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "[bulk-import] pedido novo (sem status) aceita o status mapeado da UAPI",
+    "[bulk-import] PICKED_UP não regride para ON_GOING vindo da UAPI",
+    "[bulk-import] DELIVERING não regride para ASSIGNING_DRIVER",
+    "[bulk-import] COMPLETED é terminal: não é sobrescrito",
+    "[bulk-import] ON_GOING avança para COMPLETED",
+    "[bulk-import] código desconhecido da UAPI não mexe na coluna",
+    "[bulk-import] o mapa da UAPI só tem os 4 códigos confirmados"
+   ]
+  },
+  "supabase/functions/lalamove-uapi/import-status.ts": {
+   "path": "supabase/functions/lalamove-uapi/import-status.ts",
+   "lines": 49,
+   "exports": [
+    "const UAPI_STATUS_PARA_LOCAL",
+    "const ORDEM_STATUS",
+    "function statusPodeAvancar"
+   ],
+   "doc": "Regras puras da importação em massa da UAPI (ação `bulk-import`). Extraídas do `index.ts` para poder testar sem rede: o achado C-009 foi um upsert que rebaixava status e apagava endereço/cliente de pedidos já corretos, porque o mapa da UAPI só cobre 4 estados.",
+   "calc_fns": [
+    {
+     "name": "statusPodeAvancar",
+     "params": "statusAtual: string | null | undefined, codigoUapi: number | undefined,",
+     "body": "avanca: boolean; status: string | undefined"
+    }
+   ]
+  },
   "supabase/functions/lalamove-uapi/index.ts": {
    "path": "supabase/functions/lalamove-uapi/index.ts",
-   "lines": 1104,
+   "lines": 1162,
    "tables": [
     {
      "table": "lalamove_uapi_sessions",
@@ -79322,7 +79389,15 @@
     },
     {
      "table": "lalamove_orders",
-     "op": "upsert"
+     "op": "select"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "update"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "insert"
     },
     {
      "table": "lalamove_uapi_sessions",
@@ -79350,6 +79425,11 @@
     ],
     "lalamove_uapi_statement_item": [
      "payload"
+    ],
+    "lalamove_orders": [
+     "id",
+     "lalamove_id",
+     "status"
     ],
     "lalamove_uapi_sessions": [
      "access_token",
@@ -82217,10 +82297,22 @@
   }
  },
  "git": {
-  "sha": "b273422bc3775d842f7056307cad738dbf7e5118",
+  "sha": "a71545421730595ea17707c41d5905ccaf2b9549",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "a715454",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/lalamove-uapi/import-status.test.ts",
+     "supabase/functions/lalamove-uapi/import-status.ts",
+     "supabase/functions/lalamove-uapi/index.ts"
+    ]
+   },
    {
     "sha": "b273422",
     "date": "2026-11-28",
@@ -82580,29 +82672,15 @@
      "src/hooks/__tests__/useDashboardStats.test.ts",
      "src/hooks/useDashboardStats.ts"
     ]
-   },
-   {
-    "sha": "3d6697c",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: painel lista as filiais dos fornecedores (#386)",
-    "files": [
-     "src/components/orders/AddressAutocomplete.tsx",
-     "src/hooks/useExternalData.ts",
-     "src/pages/ExternalDataPage.tsx",
-     "supabase/functions/_shared/contract.test.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/external-companies/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/lalamove-uapi/index.ts",
-    5
+    6
    ],
    [
-    "supabase/functions/_shared/schemas.ts",
+    "docs/qa/05-PROGRESSO.md",
     4
    ],
    [
@@ -82626,7 +82704,7 @@
     4
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
+    "supabase/functions/_shared/schemas.ts",
     3
    ],
    [

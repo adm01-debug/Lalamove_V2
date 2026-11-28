@@ -761,8 +761,8 @@
    "nome": "lalamove-uapi",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-uapi/index.ts",
-   "arquivos": 4,
-   "linhas": 1213,
+   "arquivos": 5,
+   "linhas": 1320,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -803,7 +803,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "lalamove-webhook",

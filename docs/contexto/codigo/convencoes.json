@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (62)",
-   "supabase/functions/<edge> (55)",
+   "supabase/functions/<edge> (56)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)",
    "fix: lalamove-api exige papel minimo por acao (#426)",
    "fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)",
    "fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)",
-   "fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)",
-   "chore: TypeScript 6.0.3 com i18next 27 (TS 7 bloqueado pelo typescript-eslint) (#420)"
+   "fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
