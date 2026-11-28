@@ -276,11 +276,14 @@ Deno.serve(async (req) => {
 
     if (baseUrl && proxyKey) {
       url = new URL(baseUrl);
+      // Etapa 051: params do chamador primeiro, reservados DEPOIS — a ordem
+      // inversa deixava `params.key`/`params.action` sobrescreverem o que o
+      // gateway decidiu.
+      for (const [k, v] of Object.entries(translateParams(payload.params ?? {}))) {
+        url.searchParams.set(k, v);
+      }
       url.searchParams.set('key', proxyKey);
       url.searchParams.set('action', action);
-      for (const [k, v] of Object.entries(payload.params ?? {})) {
-        if (typeof v === 'string') url.searchParams.set(k, v);
-      }
     } else {
       const routed = routeAction(target, action);
       if (routed === null) {
