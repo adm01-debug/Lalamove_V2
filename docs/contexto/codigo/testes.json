@@ -1293,11 +1293,11 @@
   {
    "arquivo": "src/utils/__tests__/exportUtils.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 276,
+   "linhas": 304,
    "testa": [
     "src/utils/exportUtils.ts"
    ],
-   "casos": 19
+   "casos": 21
   },
   {
    "arquivo": "src/utils/__tests__/timeUtils.test.ts",

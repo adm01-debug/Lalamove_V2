@@ -1357,13 +1357,14 @@
    "arquivo": "src/utils/exportUtils.ts",
    "camada": "utils",
    "exports": [
+    "escapeHtml",
     "exportToCSV",
     "exportToExcel",
     "exportToJSON",
     "exportToPDFText"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 143,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

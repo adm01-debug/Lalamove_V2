@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a9260c5bd3a0e530c349bcfdc952f29b7455b1ec",
+  "sha": "32c7f3b64388543de37b0c1dfb050a56621f0ea7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 21:02 UTC",
+  "generated_at": "2026-11-28 21:18 UTC",
   "files_total": 1184,
   "code_files": 993,
-  "code_lines": 170059
+  "code_lines": 170101
  },
  "version": "1.3.2",
- "facts_hash": "c956d91689cb153b",
+ "facts_hash": "cd9b80b37ddeb3f8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23367,12 +23367,12 @@
   {
    "module": "src/utils",
    "files": 8,
-   "lines": 1091,
+   "lines": 1133,
    "tables": [],
    "exports": [
     "alertSounds.ts: playToneType, playAlertSound, playTestSound, previewTone, enableAudioOnInteraction, isAudioEnabled",
     "circuitBreaker.ts: withCircuitBreaker",
-    "exportUtils.ts: exportToCSV, exportToJSON, exportToExcel, exportToPDFText",
+    "exportUtils.ts: exportToCSV, exportToJSON, exportToExcel, escapeHtml, exportToPDFText",
     "logger.ts: logger",
     "timeUtils.ts: ElapsedTime, getElapsedTime, formatElapsedTimeCompact, formatElapsedTimeDetailed",
     "webVitals.ts: getStoredMetrics, initWebVitals, useWebVitals, calculatePerformanceScore"
@@ -42722,6 +42722,14 @@
    {
     "file": "src/utils/__tests__/exportUtils.test.ts",
     "name": "deve abrir nova janela com window.open"
+   },
+   {
+    "file": "src/utils/__tests__/exportUtils.test.ts",
+    "name": "escapa a marcação que vem do banco no title, no h1 e nas seções"
+   },
+   {
+    "file": "src/utils/__tests__/exportUtils.test.ts",
+    "name": "escapeHtml cobre os cinco caracteres e não perde acento"
    },
    {
     "file": "src/utils/__tests__/exportUtils.test.ts",
@@ -75134,11 +75142,12 @@
   },
   "src/utils/exportUtils.ts": {
    "path": "src/utils/exportUtils.ts",
-   "lines": 129,
+   "lines": 143,
    "exports": [
     "function exportToCSV",
     "function exportToJSON",
     "function exportToExcel",
+    "function escapeHtml",
     "function exportToPDFText"
    ],
    "doc": "Export utilities for CSV, JSON, Excel (.xlsx), and PDF text download"
@@ -75197,7 +75206,7 @@
   },
   "src/utils/__tests__/exportUtils.test.ts": {
    "path": "src/utils/__tests__/exportUtils.test.ts",
-   "lines": 276,
+   "lines": 304,
    "is_test": true,
    "tests": [
     "exportToCSV",
@@ -75214,6 +75223,8 @@
     "deve lidar com null",
     "exportToPDFText",
     "deve abrir nova janela com window.open",
+    "escapa a marcação que vem do banco no title, no h1 e nas seções",
+    "escapeHtml cobre os cinco caracteres e não perde acento",
     "deve fazer fallback para download se window.open retorna null",
     "deve incluir múltiplas seções no HTML",
     "exportToExcel",
@@ -82733,10 +82744,21 @@
   }
  },
  "git": {
-  "sha": "a9260c5bd3a0e530c349bcfdc952f29b7455b1ec",
+  "sha": "32c7f3b64388543de37b0c1dfb050a56621f0ea7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "32c7f3b",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: exportacao em PDF escapa o texto do banco (#448)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/utils/__tests__/exportUtils.test.ts",
+     "src/utils/exportUtils.ts"
+    ]
+   },
    {
     "sha": "a9260c5",
     "date": "2026-11-28",
@@ -83095,35 +83117,12 @@
      "supabase/functions/lalamove-gateway/route.ts",
      "supabase/functions/lalamove-uapi/index.ts"
     ]
-   },
-   {
-    "sha": "81000bb",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: le o payload cru da UAPI no saldo, perfil, extrato, veiculos e areas (#396)",
-    "files": [
-     "src/components/lalamove/UapiFleetPanel.tsx",
-     "src/hooks/useLalamove.ts",
-     "src/hooks/useLalamoveUapi.test.ts",
-     "src/hooks/useLalamoveUapi.ts",
-     "src/hooks/useUAPI.ts",
-     "src/lib/__tests__/lalamoveReasons.test.ts",
-     "src/lib/lalamove-api.ts",
-     "src/lib/lalamove-config.ts",
-     "src/lib/lalamoveUapiPayload.test.ts",
-     "src/lib/lalamoveUapiPayload.ts",
-     "src/lib/uapi-proxy.ts",
-     "src/lib/uapiStatement.ts",
-     "src/pages/LalamoveSettingsPage.tsx",
-     "src/pages/UAPISettingsPage.tsx",
-     "supabase/functions/lalamove-gateway/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    14
    ],
    [
     "supabase/functions/_shared/schemas.ts",
@@ -83148,14 +83147,6 @@
    [
     "scripts/uapi-collector/collect.mjs",
     4
-   ],
-   [
-    "src/lib/uapi-proxy.ts",
-    3
-   ],
-   [
-    "src/pages/UAPISettingsPage.tsx",
-    3
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -83199,6 +83190,14 @@
    ],
    [
     "n8n/workflows/f04-pop-pod.json",
+    2
+   ],
+   [
+    "scripts/uapi-collector/README.md",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-token-refresh/index.ts",
     2
    ]
   ]

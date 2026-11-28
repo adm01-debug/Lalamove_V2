@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: exportacao em PDF escapa o texto do banco (#448)",
    "fix: pod_status aceita o proprio default e falha de paradas nao se perde (#444)",
    "docs: P-04 e P-10 alinhados com a evidencia de banco.md (chaves nao verificadas como invalidadas) (#434)",
    "fix: IP do dispositivo vem da requisicao, nao do corpo (#439)",
-   "fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)",
-   "fix: new-device-alert so aceita userId/userEmail do proprio JWT (#436)"
+   "fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

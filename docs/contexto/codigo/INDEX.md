@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9260c5bd3a0e530c349bcfdc952f29b7455b1ec` (2026-11-28T17:54:42-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `32c7f3b64388543de37b0c1dfb050a56621f0ea7` (2026-11-28T18:13:03-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1190 |
 | arquivos_codigo | 758 |
-| linhas_codigo | 147431 |
+| linhas_codigo | 147473 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -294,8 +294,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10230 nós · 21232 arestas · 732 comunidades · grafo do commit `a9260c5b`
-- comunidades maiores: cn (209), lucide-react (202), framer-motion (149), useAuth (129), badge.tsx (107), ref_https (105), App.tsx (93), client.ts (86), ref_node_assert (85), dependencies (81), react (80), AlertsPage.tsx (79)
+- 10231 nós · 21231 arestas · 747 comunidades · grafo do commit `32c7f3b6`
+- comunidades maiores: cn (203), client.ts (197), 4. Componentes, hooks, libs e estado — **revisado** (121), ref_https (117), button.tsx (103), Header.tsx (88), send-notification/index.ts (85), ref_node_path (85), dependencies (81), badge.tsx (78), gerar.mjs (76), package.json (73)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -303,7 +303,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (17)
-- docs/qa/05-PROGRESSO.md (15)
+- docs/qa/05-PROGRESSO.md (16)
 - supabase/functions/job-worker/index.ts (15)
 - docs/MAPBOX.md (13)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
@@ -397,6 +397,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `32c7f3b` fix: exportacao em PDF escapa o texto do banco (#448)
 - 2026-11-28 `a9260c5` fix: pod_status aceita o proprio default e falha de paradas nao se perde (#444)
 - 2026-11-28 `7de7188` docs: P-04 e P-10 alinhados com a evidencia de banco.md (chaves nao verificadas como invalidadas) (#434)
 - 2026-11-28 `d1c8152` fix: IP do dispositivo vem da requisicao, nao do corpo (#439)
@@ -411,7 +412,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `92d67ff` fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)
 - 2026-11-28 `9d0e75b` fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)
 - 2026-11-28 `2a2a553` fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)
-- 2026-11-28 `e53b214` chore: TypeScript 6.0.3 com i18next 27 (TS 7 bloqueado pelo typescript-eslint) (#420)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
