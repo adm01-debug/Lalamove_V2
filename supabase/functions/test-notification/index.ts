@@ -9,6 +9,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { whatsAppTestSender, WHATSAPP_TEST_MISSING_CONFIG } from "../_shared/channels/whatsapp-test.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { resolveN8nWebhook, type WebhookLookupClient } from "./webhook.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -22,11 +23,19 @@ interface TestRequest {
   webhookUrl?: string;
 }
 
+async function serviceClient(): Promise<WebhookLookupClient> {
+  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.39.3");
+  return createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    { auth: { persistSession: false, autoRefreshToken: false } },
+  ) as unknown as WebhookLookupClient;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
-
   try {
     const version = resolveContractVersion(req);
     trackContractUsage("test-notification", version);
@@ -48,6 +57,8 @@ serve(async (req) => {
     // com a anon key esperando 422, por isso a validação de contrato vem antes).
     const auth = await requireRole(req, ["admin", "manager"], corsHeaders);
     if (auth.error) return auth.error;
+
+    const supabase = await serviceClient();
 
     const { channel, alertType, recipients, webhookUrl } = validation.data as TestRequest;
 
@@ -71,7 +82,7 @@ serve(async (req) => {
         result = await testBitrix24(testMessage, alertType);
         break;
       case 'n8n':
-        result = await testN8N(testMessage, alertType, webhookUrl);
+        result = await testN8N(supabase, testMessage, alertType, webhookUrl);
         break;
       default:
         result = { success: false, message: `Canal ${channel} não suportado` };
@@ -244,7 +255,12 @@ async function testBitrix24(message: string, alertType: string): Promise<{ succe
   }
 }
 
-async function testN8N(message: string, alertType: string, webhookUrl?: string): Promise<{ success: boolean; message: string }> {
+async function testN8N(
+  supabase: WebhookLookupClient,
+  message: string,
+  alertType: string,
+  webhookUrl?: string,
+): Promise<{ success: boolean; message: string }> {
   if (!webhookUrl) {
     return { 
       success: false, 
@@ -252,8 +268,16 @@ async function testN8N(message: string, alertType: string, webhookUrl?: string):
     };
   }
 
+  // A URL do corpo e so um pedido: o destino efetivo e a que esta gravada na
+  // configuracao do alerta. Ver webhook.ts.
+  const { url, error } = await resolveN8nWebhook(supabase, alertType);
+  if (error) {
+    return { success: false, message: "Falha ao ler a configuração do webhook N8N" };
+  }
+  const allowedUrl = url ?? webhookUrl;
+
   try {
-    const response = await fetch(webhookUrl, {
+    const response = await fetch(allowedUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
