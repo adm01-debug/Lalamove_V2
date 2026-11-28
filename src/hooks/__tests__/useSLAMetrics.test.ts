@@ -57,7 +57,6 @@ describe('useSLAMetrics', () => {
       if (table === 'active_tracking') return chainable({ data: tracking, error: null });
       if (table === 'alerts') return chainable({ data: alerts, error: null });
       if (table === 'driver_approval_queue') return chainable({ data: [{ id: 'a1' }], error: null });
-      if (table === 'drivers') return chainable({ data: [], error: null });
       return chainable({ data: [], error: null });
     });
 
@@ -65,6 +64,9 @@ describe('useSLAMetrics', () => {
     const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    // `drivers` era buscado com select('*') a cada ciclo e nunca usado
+    expect(supabase.from).not.toHaveBeenCalledWith('drivers');
 
     const m = result.current.data!;
     expect(m.onTimeDeliveries).toBe(1);
@@ -79,7 +81,7 @@ describe('useSLAMetrics', () => {
     expect(m.hourlyStats).toHaveLength(24);
   });
 
-  it('deve retornar onTimeRate 100 sem pedidos completos', async () => {
+  it('deve retornar onTimeRate null sem pedidos completos', async () => {
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
       chainable({ data: [], error: null })
     );
@@ -88,7 +90,7 @@ describe('useSLAMetrics', () => {
     const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data!.onTimeRate).toBe(100);
+    expect(result.current.data!.onTimeRate).toBeNull();
     expect(result.current.data!.avgDeliveryTime).toBe(0);
     expect(result.current.data!.statusBreakdown).toHaveLength(0);
   });
@@ -135,5 +137,19 @@ describe('useSLAMetrics', () => {
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data!.avgDeliveryTime).toBe(30);
+  });
+
+  it('deve propagar erro de consulta em vez de publicar pontualidade fabricada', async () => {
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
+      if (table === 'alerts') return chainable({ data: null, error: { message: 'permission denied' } });
+      return chainable({ data: [], error: null });
+    });
+
+    const { useSLAMetrics } = await import('../useSLAMetrics');
+    const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
+
+    await vi.waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.data).toBeUndefined();
+    expect((result.current.error as { message: string }).message).toBe('permission denied');
   });
 });
