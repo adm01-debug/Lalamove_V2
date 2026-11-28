@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-28 22:14 UTC
+
+- **functions** alterado (3): `public.geo_usage_increment(p_provider text, p_function text, p_sku text, p_count integer)`, `public.has_role(_user_id uuid, _role app_role)`, `public.refresh_cache_view(p_view_name text, p_triggered_by text)`
+- **migrations** adicionado (1): `20261128210000_refresh_cache_view_guarda_papel`
+
 ## 2026-11-28 21:13 UTC
 
 - **colunas** alterado (1): `public.lalamove_stops.pod_status`

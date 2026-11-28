@@ -21164,11 +21164,15 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/check-external-api/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/geo-gateway/metering.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -21521,6 +21525,14 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/usePermissions.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/roles.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql",
               "hits": 10
             },
@@ -21627,17 +21639,9 @@
             {
               "file": "supabase/migrations/20260712195355_29d8addb-637f-453a-a340-408fab3d621b.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260712200453_da8e70b1-bf6a-4701-bb64-4a4c09f9c849.sql",
-              "hits": 8
-            },
-            {
-              "file": "supabase/migrations/20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql",
-              "hits": 6
             }
           ],
-          "code_total_files": 55,
+          "code_total_files": 58,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
@@ -21646,7 +21650,8 @@
             "public.get_contract_v1_sunset_readiness",
             "public.get_cron_jobs_health",
             "public.get_user_permissions",
-            "public.get_user_roles"
+            "public.get_user_roles",
+            "public.refresh_cache_view"
           ],
           "triggers": [],
           "views": [
@@ -22812,9 +22817,13 @@
             {
               "file": "supabase/migrations/20261126220000_revoke_anon_funcoes_definer.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [
             "26:refresh-cache-views"
           ],
@@ -22822,12 +22831,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Atualiza uma materialized view de cache (ou todas) e registra em cache_refresh_log.",
+        "comment": "Atualiza uma materialized view de cache (ou todas) e registra em cache_refresh_log. Requer manager/admin quando ha usuario; o cron (sem JWT) segue livre.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8beae288b316685f",
+        "definition_sha": "4cc9f4435c24bffe",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -30738,6 +30747,12 @@
         "statements": 4,
         "statements_sha": "700b610361610e1c",
         "version": "20261128120000"
+      },
+      {
+        "name": "refresh_cache_view_guarda_papel",
+        "statements": 4,
+        "statements_sha": "887b832ba3ae1034",
+        "version": "20261128210000"
       }
     ],
     "policies": [

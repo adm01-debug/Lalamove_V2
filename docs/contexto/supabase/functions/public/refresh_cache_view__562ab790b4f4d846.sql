@@ -11,6 +11,20 @@ DECLARE
   v_count BIGINT;
   v_log_id UUID;
 BEGIN
+  -- Guard de papel (M-005): a funcao e SECURITY DEFINER e roda REFRESH
+  -- MATERIALIZED VIEW CONCURRENTLY nas 3 views pesadas — qualquer autenticado
+  -- podia martelar o botao e derrubar a performance do banco.
+  -- `auth.uid() IS NOT NULL` preserva o cron (pg_cron roda sem JWT) e o
+  -- service_role; manager/admin continuam podendo porque a tela
+  -- /cache-monitoring exige papel manager (src/App.tsx:172) e o botao manual
+  -- chama esta RPC direto com a sessao do usuario (useCacheViews.ts:137).
+  IF auth.uid() IS NOT NULL
+     AND NOT (public.has_role(auth.uid(), 'manager'::public.app_role)
+              OR public.has_role(auth.uid(), 'admin'::public.app_role)) THEN
+    RAISE EXCEPTION 'Acesso negado: refresh de cache requer papel manager ou admin'
+      USING ERRCODE = '42501';
+  END IF;
+
   IF p_view_name IS NULL THEN
     FOR v_name IN SELECT unnest(ARRAY['driver_stats_cache','delivery_metrics_cache','hourly_metrics_cache'])
     LOOP
