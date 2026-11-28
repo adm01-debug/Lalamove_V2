@@ -1636,11 +1636,11 @@
   {
    "arquivo": "supabase/functions/lalamove-api/coordinates.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 134,
+   "linhas": 172,
    "testa": [
     "supabase/functions/lalamove-api/coordinates.ts"
    ],
-   "casos": 13
+   "casos": 17
   },
   {
    "arquivo": "supabase/functions/lalamove-api/geocode-fallback.test.ts",

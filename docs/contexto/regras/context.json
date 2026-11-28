@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d1c81522d64fc3224e678902fb3efad431e1876f",
+  "sha": "a9260c5bd3a0e530c349bcfdc952f29b7455b1ec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 20:41 UTC",
-  "files_total": 1183,
-  "code_files": 992,
-  "code_lines": 169959
+  "generated_at": "2026-11-28 21:02 UTC",
+  "files_total": 1184,
+  "code_files": 993,
+  "code_lines": 170059
  },
  "version": "1.3.2",
- "facts_hash": "ae4d2663c8721752",
+ "facts_hash": "c956d91689cb153b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -189,7 +189,7 @@
   "languages": {
    ".ts": 396,
    ".tsx": 247,
-   ".sql": 225,
+   ".sql": 226,
    ".mjs": 111,
    ".py": 8,
    ".js": 4,
@@ -15673,6 +15673,7 @@
    "supabase/migrations/20261126220000_revoke_anon_funcoes_definer.sql",
    "supabase/migrations/20261126230000_revoke_authenticated_manutencao.sql",
    "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql",
+   "supabase/migrations/20261128120000_lalamove_stops_pod_status_default.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -18381,7 +18382,7 @@
    "table:driver_locations": "Historico detalhado de posicoes GPS dos motoristas.",
    "column:lalamove_orders.bitrix24_deal_id": "ID do deal no Bitrix24 para integração",
    "column:lalamove_orders.is_urgent": "Indica se o pedido é urgente/prioritário",
-   "column:lalamove_stops.pod_status": "Status do comprovante de entrega: NOT_REQUIRED, PENDING, COMPLETED, FAILED",
+   "column:lalamove_stops.pod_status": "Status do comprovante de entrega: NOT_REQUIRED (nenhum comprovante a entregar), pending, delivered, failed",
    "column:drivers.risk_level": "Nível de risco calculado: LOW, MEDIUM, HIGH, CRITICAL",
    "column:alert_configurations.min_interval_seconds": "Intervalo mínimo entre alertas do mesmo tipo (throttling)",
    "table:system_logs": "Logs estruturados do sistema",
@@ -23405,7 +23406,7 @@
   {
    "module": "supabase/functions",
    "files": 149,
-   "lines": 32385,
+   "lines": 32445,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23599,8 +23600,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 214,
-   "lines": 14604,
+   "files": 215,
+   "lines": 14644,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -29377,7 +29378,7 @@
    },
    {
     "file": "supabase/functions/lalamove-api/coordinates.ts",
-    "text": "Conflito ausente na tabela não pode derrubar o pedido: o pedido já existe na Lalamove."
+    "text": "A falha não derruba o pedido (ele já existe na Lalamove), mas também não pode"
    },
    {
     "file": "supabase/functions/lalamove-api/geocode-fallback.ts",
@@ -44733,6 +44734,22 @@
    {
     "file": "supabase/functions/lalamove-api/coordinates.test.ts",
     "name": "stopsCoords normaliza contato ausente ou vazio para null"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/coordinates.test.ts",
+    "name": "persistOrderCoordinates devolve ok com quantas paradas gravou"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/coordinates.test.ts",
+    "name": "persistOrderCoordinates devolve ok com 0 paradas quando nada tem coordenada"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/coordinates.test.ts",
+    "name": "persistOrderCoordinates devolve ok com 0 sem parada nenhuma"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/coordinates.test.ts",
+    "name": "falha do upsert de paradas NAO se perde: volta em ok:false com a causa"
    },
    {
     "file": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
@@ -78989,7 +79006,7 @@
   },
   "supabase/functions/lalamove-api/coordinates.test.ts": {
    "path": "supabase/functions/lalamove-api/coordinates.test.ts",
-   "lines": 134,
+   "lines": 172,
    "is_test": true,
    "rule_comments": [
     "── Etapa 36: place_id do provedor não pode ser sobrescrito pelo id da parada ──"
@@ -79007,12 +79024,16 @@
     "persistOrderCoordinates nao sobrescreve o provedor do autocomplete para ",
     "persistOrderCoordinates mantem ",
     "stopsCoords extrai nome e telefone do contato da parada",
-    "stopsCoords normaliza contato ausente ou vazio para null"
+    "stopsCoords normaliza contato ausente ou vazio para null",
+    "persistOrderCoordinates devolve ok com quantas paradas gravou",
+    "persistOrderCoordinates devolve ok com 0 paradas quando nada tem coordenada",
+    "persistOrderCoordinates devolve ok com 0 sem parada nenhuma",
+    "falha do upsert de paradas NAO se perde: volta em ok:false com a causa"
    ]
   },
   "supabase/functions/lalamove-api/coordinates.ts": {
    "path": "supabase/functions/lalamove-api/coordinates.ts",
-   "lines": 132,
+   "lines": 144,
    "exports": [
     "function stopsCoords",
     "function persistOrderCoordinates"
@@ -79034,7 +79055,7 @@
    },
    "rule_comments": [
     "place_id do provedor (google:/mapbox:) — ele identifica o ENDEREÇO e não pode",
-    "Conflito ausente na tabela não pode derrubar o pedido: o pedido já existe na Lalamove."
+    "A falha não derruba o pedido (ele já existe na Lalamove), mas também não pode"
    ],
    "percents": [
     "// Etapa 36: `contact_name`/`contact_phone` de `lalamove_stops` eram 100% NULL",
@@ -79079,7 +79100,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1255,
+   "lines": 1265,
    "exports": [
     "const CHANGE_DRIVER_REASONS"
    ],
@@ -82654,6 +82675,10 @@
    "lines": 33,
    "uses_service_role": true
   },
+  "supabase/migrations/20261128120000_lalamove_stops_pod_status_default.sql": {
+   "path": "supabase/migrations/20261128120000_lalamove_stops_pod_status_default.sql",
+   "lines": 40
+  },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
    "lines": 146,
@@ -82708,10 +82733,34 @@
   }
  },
  "git": {
-  "sha": "d1c81522d64fc3224e678902fb3efad431e1876f",
+  "sha": "a9260c5bd3a0e530c349bcfdc952f29b7455b1ec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "a9260c5",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: pod_status aceita o proprio default e falha de paradas nao se perde (#444)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/lalamove-api/coordinates.test.ts",
+     "supabase/functions/lalamove-api/coordinates.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/migrations/20261128120000_lalamove_stops_pod_status_default.sql"
+    ]
+   },
+   {
+    "sha": "7de7188",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs: P-04 e P-10 alinhados com a evidencia de banco.md (chaves nao verificadas como invalidadas) (#434)",
+    "files": [
+     "docs/pendencias/P-04-rotacionar-jwt-secret-painel.md",
+     "docs/pendencias/P-10-scripts-chaves-legacy.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "d1c8152",
     "date": "2026-11-28",
@@ -83069,45 +83118,19 @@
      "src/pages/UAPISettingsPage.tsx",
      "supabase/functions/lalamove-gateway/index.ts"
     ]
-   },
-   {
-    "sha": "65e8ade",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: botao Atualizar Token grava sessao UAPI e admin real deixa de levar 403 (#395)",
-    "files": [
-     "docs/agentes/lalamove-api.md",
-     "src/hooks/useLalamove.ts",
-     "src/hooks/useUAPI.ts",
-     "src/lib/lalamove-api.ts",
-     "src/lib/uapi-proxy.ts",
-     "src/pages/LalamoveSettingsPage.tsx",
-     "src/pages/UAPISettingsPage.tsx",
-     "supabase/functions/lalamove-uapi/index.ts"
-    ]
-   },
-   {
-    "sha": "1285697",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: exige admin ou manager para enviar notificacao de teste (#394)",
-    "files": [
-     "supabase/functions/_shared/auth.ts",
-     "supabase/functions/test-notification/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
-   ],
-   [
-    "supabase/functions/lalamove-uapi/index.ts",
-    6
+    13
    ],
    [
     "supabase/functions/_shared/schemas.ts",
+    5
+   ],
+   [
+    "supabase/functions/lalamove-uapi/index.ts",
     5
    ],
    [
@@ -83128,19 +83151,15 @@
    ],
    [
     "src/lib/uapi-proxy.ts",
-    4
+    3
    ],
    [
     "src/pages/UAPISettingsPage.tsx",
-    4
-   ],
-   [
-    "src/hooks/useLalamove.ts",
     3
    ],
    [
-    "src/hooks/useUAPI.ts",
-    3
+    "supabase/functions/lalamove-api/index.ts",
+    2
    ],
    [
     "supabase/functions/new-device-alert/index.ts",
@@ -83152,14 +83171,6 @@
    ],
    [
     "supabase/functions/route-analyzer/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/test-notification/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/auth.ts",
     2
    ],
    [
@@ -83176,6 +83187,18 @@
    ],
    [
     "n8n/workflows/f01-cotacao.json",
+    2
+   ],
+   [
+    "n8n/workflows/f02-pedido.json",
+    2
+   ],
+   [
+    "n8n/workflows/f03-rastreamento.json",
+    2
+   ],
+   [
+    "n8n/workflows/f04-pop-pod.json",
     2
    ]
   ]
