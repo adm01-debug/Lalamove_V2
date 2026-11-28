@@ -538,3 +538,18 @@ de impacto, e siga a etapa em curso.
 | # | Encontrado durante | Arquivo:linha | O que é | Impacto |
 |---|---|---|---|---|
 | | | | | |
+
+- [x] 059 — Cancelamento manual gravava `'CANCELED'` (C-015)
+  > `lalamove-api/index.ts` (case `cancel`) trocado para `status: 'CANCELLED'` — a grafia que
+  > o proprio arquivo ja usa em `statusMap` (`'CANCELED': 'CANCELLED'`) e que o webhook aplica.
+  > O UPDATE passou a desestruturar `{ error: cancelUpdateError }`. Se falhar, devolve
+  > **sucesso parcial explicito** (`warning` + `db_sync: false` em `ApiResult`) e insere em
+  > `alerts` (`ORDER_CANCELLED`/`CRITICAL`) — o pedido ja foi cancelado na Lalamove, entao erro
+  > puro faria o operador repetir a acao. Enum `order_status` **nao** foi alterado.
+  > **Reproduzido em Postgres 15 descartavel:** `UPDATE ... SET status='CANCELED'` ->
+  > `22P02 invalid input value for enum order_status: "CANCELED"`, e o pedido continuava
+  > `PENDING` com `cancelled_at` NULL. Com `'CANCELLED'` -> `CANCELLED` +
+  > `cancellation_reason=USER_REQUESTED` + `cancelled_at` preenchido.
+  > `deno check lalamove-api/index.ts` limpo.
+  > **Fora do escopo:** pedidos ja cancelados na Lalamove e presos como ativos no banco exigem
+  > DML em producao (dono).
