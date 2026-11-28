@@ -140,7 +140,11 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 032 — SSRF em test-notification: a edge faz POST em qualquer URL enviada pelo caller, e dispara WhatsApp/e-mail para destinatario arbitrario — onda 1 — Alta
 - [ ] 033 — Duas telas gravam alert_configurations com canais diferentes e o motor de alertas usa só o alert_type — desligar alerta pode não ter efeito — onda 1 — Alta
 - [ ] 034 — Formulários de credencial da Lalamove (token UAPI e chaves V3) nunca conseguem salvar — o gateway devolve 501 — onda 1 — Alta
-- [ ] 035 — Exportação em PDF injeta texto do banco no HTML sem escapar, em janela de mesma origem — onda 1 — Alta
+- [x] 035 — Exportação em PDF injeta texto do banco no HTML sem escapar, em janela de mesma origem — onda 1 — Alta — Relatórios
+  > **Causa (evidência):** `src/utils/exportUtils.ts` interpolava `report.title`, `s.title` e `s.content` direto na string HTML e escrevia em `window.open('', '_blank')` + `document.write` — janela de mesma origem, com acesso ao `localStorage` onde fica a sessão do Supabase. O conteúdo vem de integração externa (Bitrix24/webhook), então é texto de terceiro.
+  > **Correção:** `escapeHtml()` exportada no próprio `exportUtils` (escapa `& < > " '`) aplicada nos **três** pontos de interpolação: `<title>`, `<h1>` e o `<h2>/<pre>` de cada seção. Só o `title` não bastava, como o revisor alertou.
+  > **Escopo:** diff mínimo, como o revisor pediu — as 3 páginas chamadoras (`AdvancedReportsPage.tsx:209`, `ReportsPage.tsx:90`, `AnalyticsDashboardPage.tsx:44`) não mudam. Migrar para jspdf (que baixa `.pdf` em vez de abrir o diálogo de impressão) fica fora deste PR porque muda o formato entregue ao usuário.
+  > **Verificado:** `vitest run src/utils/__tests__/exportUtils.test.ts` → **21 passed** (2 novos, incluindo o payload literal `<img src=x onerror=alert(1)>` no title, no título da seção e no conteúdo). Prova de que o teste pega o defeito: com `git stash` só do `exportUtils.ts` → **2 failed | 19 passed**. `npx tsc --noEmit` sem saída; `eslint` nos 2 arquivos → **0 errors** (2 warnings de `removeChildSpy` já existentes no teste). NÃO VERIFICADO: geração do PDF num navegador real.
 - [ ] 036 — UI concede acesso por papel já expirado (front-end ignora expires_at que o banco respeita) — onda 1 — Alta
 - [ ] 037 — Exigir MFA nas rotas que concedem privilégio — onda 1 — Alta
 - [ ] 038 — Inverter o default do ProtectedRoute para exigir MFA, liberando explicitamente as exceções — onda 1 — Alta

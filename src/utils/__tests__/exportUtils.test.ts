@@ -14,7 +14,7 @@ vi.mock('xlsx', () => ({
   writeFile: (...args: unknown[]) => mockWriteFile(...(args as [])),
 }));
 
-import { exportToCSV, exportToJSON, exportToPDFText, exportToExcel } from '../exportUtils';
+import { escapeHtml, exportToCSV, exportToJSON, exportToPDFText, exportToExcel } from '../exportUtils';
 
 describe('exportToCSV', () => {
   let createObjectURL: ReturnType<typeof vi.fn>;
@@ -160,6 +160,34 @@ describe('exportToPDFText', () => {
     expect(mockWin.print).toHaveBeenCalled();
 
     vi.useRealTimers();
+  });
+
+  it('escapa a marcação que vem do banco no title, no h1 e nas seções', () => {
+    const mockWin = {
+      document: { write: vi.fn(), close: vi.fn() },
+      print: vi.fn(),
+    };
+    vi.spyOn(window, 'open').mockReturnValue(mockWin as unknown as Window);
+    vi.useFakeTimers();
+
+    const ataque = '<img src=x onerror=alert(1)>';
+    exportToPDFText(
+      { title: ataque, sections: [{ title: `Depto ${ataque}`, content: `Endereço ${ataque}` }] },
+      'relatorio'
+    );
+
+    const html = mockWin.document.write.mock.calls[0][0] as string;
+    expect(html).not.toContain('<img src=x');
+    expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;');
+    // aparece uma vez no <title>, uma no <h1> e mais duas nas seções = 4
+    expect(html.match(/&lt;img/g)).toHaveLength(4);
+    vi.advanceTimersByTime(600);
+    vi.useRealTimers();
+  });
+
+  it('escapeHtml cobre os cinco caracteres e não perde acento', () => {
+    expect(escapeHtml(`&<>"'`)).toBe('&amp;&lt;&gt;&quot;&#39;');
+    expect(escapeHtml('São Paulo — Zona Leste')).toBe('São Paulo — Zona Leste');
   });
 
   it('deve fazer fallback para download se window.open retorna null', () => {
