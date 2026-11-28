@@ -209,95 +209,79 @@ export function useWebAuthn() {
   });
 
   // Authenticate with passkey
+  //
+  // O desafio e a verificacao da assinatura ficam SERVER-SIDE (edge
+  // `passkey-login`): o navegador anonimo nao tem permissao para gravar em
+  // `webauthn_challenges` nem para ler `user_passkeys`, e aceitar {success:true}
+  // do cliente sem conferir a assinatura permitia entrar como qualquer usuario.
   const authenticateMutation = useMutation({
     mutationFn: async (email?: string) => {
       if (!isSupported) {
-        throw new Error('WebAuthn não é suportado neste navegador');
+        throw new Error('WebAuthn nao e suportado neste navegador');
       }
 
-      // Generate challenge
-      const challenge = generateChallenge();
-      const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
+      const { data: options, error: optionsError } = await supabase.functions.invoke(
+        'passkey-login',
+        { body: { action: 'challenge' } },
+      );
+      if (optionsError) throw optionsError;
+      if (!options?.challenge) throw new Error(options?.error ?? 'Falha ao gerar o desafio');
 
-      // Store challenge
-      const { error: challengeError } = await supabase
-        .from('webauthn_challenges')
-        .insert({
-          challenge,
-          type: 'authentication',
-          expires_at: expiresAt,
-        });
-
-      if (challengeError) throw challengeError;
-
-      // Get credential options
       const publicKeyCredentialRequestOptions: PublicKeyCredentialRequestOptions = {
-        challenge: base64URLToBuffer(challenge),
-        timeout: 60000,
+        challenge: base64URLToBuffer(options.challenge),
+        timeout: options.timeout ?? 60000,
         userVerification: 'required',
-        rpId: window.location.hostname,
+        rpId: options.rpId ?? window.location.hostname,
       };
 
-      // Request credential
       const assertion = await navigator.credentials.get({
         publicKey: publicKeyCredentialRequestOptions,
-      }) as PublicKeyCredential;
+      }) as PublicKeyCredential | null;
 
       if (!assertion) {
-        throw new Error('Falha na autenticação');
+        throw new Error('Falha na autenticacao');
       }
 
-      const credentialId = bufferToBase64URL(assertion.rawId);
+      const response = assertion.response as AuthenticatorAssertionResponse;
 
-      // Find the passkey and user
-      const { data: passkey, error: findError } = await supabase
-        .from('user_passkeys')
-        .select('id, user_id, counter')
-        .eq('credential_id', credentialId)
-        .single();
-
-      if (findError || !passkey) {
-        throw new Error('Passkey não encontrada');
-      }
-
-      // Update last used and counter
-      await supabase
-        .from('user_passkeys')
-        .update({
-          last_used_at: new Date().toISOString(),
-          counter: (passkey.counter || 0) + 1,
-        })
-        .eq('id', passkey.id);
-
-      // Clean up challenge
-      await supabase
-        .from('webauthn_challenges')
-        .delete()
-        .eq('challenge', challenge);
-
-      // Log auth event
-      await supabase.from('auth_logs').insert({
-        user_id: passkey.user_id,
-        event_type: 'passkey_login',
-        success: true,
-        metadata: { credential_id: credentialId },
+      const { data, error } = await supabase.functions.invoke('passkey-login', {
+        body: {
+          action: 'login',
+          credentialId: bufferToBase64URL(assertion.rawId),
+          clientDataJSON: bufferToBase64URL(response.clientDataJSON),
+          authenticatorData: bufferToBase64URL(response.authenticatorData),
+          signature: bufferToBase64URL(response.signature),
+        },
       });
 
-      return { 
-        userId: passkey.user_id,
-        credentialId,
-        success: true 
+      if (error) throw error;
+      if (!data?.token) {
+        throw new Error(data?.error ?? 'Falha na autenticacao');
+      }
+
+      // Troca o token de uso unico por sessao real.
+      const { data: sessionData, error: sessionError } = await supabase.auth.verifyOtp({
+        type: 'magiclink',
+        token_hash: data.token,
+      });
+
+      if (sessionError) throw sessionError;
+
+      return {
+        userId: (sessionData.user?.id ?? data.userId) as string,
+        credentialId: bufferToBase64URL(assertion.rawId),
+        success: true,
       };
     },
     onSuccess: () => {
-      toast.success('Autenticação biométrica bem-sucedida!');
+      toast.success('Autenticacao biometrica bem-sucedida!');
     },
     onError: (error: Error) => {
       logger.error('Authentication error:', error);
       if (error.name === 'NotAllowedError') {
-        toast.error('Autenticação cancelada pelo usuário');
+        toast.error('Autenticacao cancelada pelo usuario');
       } else {
-        toast.error(`Erro na autenticação: ${error.message}`);
+        toast.error(`Erro na autenticacao: ${error.message}`);
       }
     },
   });

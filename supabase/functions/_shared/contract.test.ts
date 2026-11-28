@@ -23,6 +23,7 @@ import {
 import {
   buildContractUsageEvent,
   buildErrorBody,
+  type ContractVersion,
   DEFAULT_VERSION,
   DEPRECATED_VERSIONS,
   DEPRECATION_SCHEDULE,
@@ -35,7 +36,6 @@ import {
   resolveContractVersion,
   SUPPORTED_VERSIONS,
   validateContract,
-  type ContractVersion,
 } from "./contract.ts";
 
 import {
@@ -63,6 +63,13 @@ const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
     deviceFingerprint: "fp",
     ipAddress: "1.2.3.4",
     userAgent: "UA",
+  },
+  "passkey-login": {
+    action: "login",
+    credentialId: "cred",
+    clientDataJSON: "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0In0",
+    authenticatorData: "AAAA",
+    signature: "AAA",
   },
   "route-analyzer": { action: "analyze-routes" },
   "check-external-api": { service: "lalamove" },
@@ -108,7 +115,10 @@ interface FieldCase {
 /** TIPO INCORRETO (número onde se espera string, enum inválido, etc.). */
 const WRONG_TYPE: Record<ContractName, FieldCase> = {
   "lalamove-webhook": { payload: { event: 123 }, field: "event" },
-  "evaluate-driver": { payload: { driverId: "d1", rating: "cinco" }, field: "rating" },
+  "evaluate-driver": {
+    payload: { driverId: "d1", rating: "cinco" },
+    field: "rating",
+  },
   "send-notification": {
     payload: { ...VALID_PAYLOADS["send-notification"], severity: "FATAL" },
     field: "severity",
@@ -117,18 +127,25 @@ const WRONG_TYPE: Record<ContractName, FieldCase> = {
     payload: { ...VALID_PAYLOADS["new-device-alert"], userEmail: 42 },
     field: "userEmail",
   },
+  "passkey-login": { payload: { action: 123 }, field: "action" },
   "route-analyzer": { payload: { action: 123 }, field: "action" },
   "check-external-api": { payload: { service: 123 }, field: "service" },
   "test-notification": {
     payload: { channel: "pombo-correio", alertType: "STOP" },
     field: "channel",
   },
-  "geo-gateway": { payload: { action: "place-details", place_id: 123 }, field: "place_id" },
+  "geo-gateway": {
+    payload: { action: "place-details", place_id: 123 },
+    field: "place_id",
+  },
   "apply-fixes": { payload: { action: 123 }, field: "action" },
   "bitrix24-process-queue": { payload: { time: 123 }, field: "time" },
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
-  "get-mapbox-token": { payload: { healthCheck: "true" }, field: "healthCheck" },
+  "get-mapbox-token": {
+    payload: { healthCheck: "true" },
+    field: "healthCheck",
+  },
   "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
   "rotate-tokens": { payload: { source: 123 }, field: "source" },
   "seed-fix-rls": { payload: { time: 123 }, field: "time" },
@@ -177,10 +194,17 @@ const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
     payload: { ...VALID_PAYLOADS["new-device-alert"], userEmail: "" },
     field: "userEmail",
   },
+  "passkey-login": { payload: { action: "" }, field: "action" },
   "route-analyzer": { payload: { action: "" }, field: "action" },
   "check-external-api": { payload: { service: "" }, field: "service" },
-  "test-notification": { payload: { channel: "", alertType: "STOP" }, field: "channel" },
-  "geo-gateway": { payload: { action: "place-details", place_id: "" }, field: "place_id" },
+  "test-notification": {
+    payload: { channel: "", alertType: "STOP" },
+    field: "channel",
+  },
+  "geo-gateway": {
+    payload: { action: "place-details", place_id: "" },
+    field: "place_id",
+  },
   "apply-fixes": { payload: { action: "" }, field: "action" },
   // Contratos de corpo opcional não leem campo nenhum: `null` em campo tipado
   // é o único "vazio" que o contrato rejeita.
@@ -197,15 +221,24 @@ const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
     payload: { action: "sync_order", orderId: "", dealId: 42 },
     field: "orderId",
   },
-  "external-companies": { payload: { action: "get", table: "companies", id: "" }, field: "id" },
-  "external-db-bridge": { payload: { operation: "select", table: "" }, field: "table" },
+  "external-companies": {
+    payload: { action: "get", table: "companies", id: "" },
+    field: "id",
+  },
+  "external-db-bridge": {
+    payload: { operation: "select", table: "" },
+    field: "table",
+  },
   "lalamove-gateway": { payload: { action: "   " }, field: "action" },
   "mcp-query": { payload: { operation: "" }, field: "operation" },
   "job-worker": {
     payload: { jobId: "", type: "webhook", payload: {} },
     field: "jobId",
   },
-  "lalamove-api": { payload: { action: "fetch-order", orderId: "" }, field: "orderId" },
+  "lalamove-api": {
+    payload: { action: "fetch-order", orderId: "" },
+    field: "orderId",
+  },
   "lalamove-uapi": {
     payload: { action: "order-detail", order_uuid: "" },
     field: "order_uuid",
@@ -235,7 +268,11 @@ Deno.test("formato único de erro: estrutura consistente", () => {
 
 for (const name of ALL_CONTRACTS) {
   Deno.test(`[${name}] payload válido é aceito (v1)`, () => {
-    const result = validateContract(getSchema(name, "v1"), VALID_PAYLOADS[name], "v1");
+    const result = validateContract(
+      getSchema(name, "v1"),
+      VALID_PAYLOADS[name],
+      "v1",
+    );
     assert(result.ok, `esperado ok=true para ${name}`);
   });
 }
@@ -259,7 +296,10 @@ for (const name of ALL_CONTRACTS) {
     Deno.test(`[${name}] corpo que não é objeto retorna 422 no formato único`, () => {
       for (const body of NON_OBJECT_BODIES) {
         const result = validateContract(getSchema(name, "v1"), body, "v1");
-        assert(!result.ok, `esperado 422 para ${name} com ${JSON.stringify(body)}`);
+        assert(
+          !result.ok,
+          `esperado 422 para ${name} com ${JSON.stringify(body)}`,
+        );
         if (!result.ok) {
           assertEquals(result.status, 422);
           assertEquals(result.body.error.code, ERROR_CODES.VALIDATION_FAILED);
@@ -399,7 +439,11 @@ Deno.test("[new-device-alert] email vazio/ inválido retorna 422", () => {
 
 for (const name of ALL_CONTRACTS) {
   Deno.test(`[${name}] payload v1 válido continua válido em v2 (superset)`, () => {
-    const v2 = validateContract(getSchema(name, "v2"), VALID_PAYLOADS[name], "v2");
+    const v2 = validateContract(
+      getSchema(name, "v2"),
+      VALID_PAYLOADS[name],
+      "v2",
+    );
     assert(v2.ok, `payload v1 deveria ser aceito em v2 para ${name}`);
   });
 }
@@ -437,7 +481,10 @@ Deno.test("resolveContractVersion: query param quando sem header", () => {
 });
 
 Deno.test("resolveContractVersion: default quando ausente/ inválido", () => {
-  assertEquals(resolveContractVersion(new Request("https://x.dev/fn")), DEFAULT_VERSION);
+  assertEquals(
+    resolveContractVersion(new Request("https://x.dev/fn")),
+    DEFAULT_VERSION,
+  );
   assertEquals(
     resolveContractVersion(new Request("https://x.dev/fn?v=v99")),
     DEFAULT_VERSION,
@@ -479,7 +526,10 @@ Deno.test("todos os contratos definem todas as versões suportadas", () => {
 // ── Estratégia de deprecação ──────────────────────────────────────────────────
 
 Deno.test("v1 está descontinuada e v2 é a recomendada", () => {
-  assert(DEPRECATED_VERSIONS.includes("v1"), "v1 deve estar em DEPRECATED_VERSIONS");
+  assert(
+    DEPRECATED_VERSIONS.includes("v1"),
+    "v1 deve estar em DEPRECATED_VERSIONS",
+  );
   assert(isDeprecated("v1"));
   assert(!isDeprecated("v2"));
   assertEquals(RECOMMENDED_VERSION, "v2");
@@ -499,8 +549,14 @@ Deno.test("deprecationNotice retorna aviso acionável para v1", () => {
   assertEquals(notice!.deprecated, true);
   assertEquals(notice!.recommendedVersion, "v2");
   assertEquals(notice!.sunsetDate, DEPRECATION_SCHEDULE.v1!.sunsetDate);
-  assert(notice!.message.includes("v2"), "mensagem deve orientar a migração para v2");
-  assert(notice!.message.includes(notice!.sunsetDate), "mensagem deve citar o sunset");
+  assert(
+    notice!.message.includes("v2"),
+    "mensagem deve orientar a migração para v2",
+  );
+  assert(
+    notice!.message.includes(notice!.sunsetDate),
+    "mensagem deve citar o sunset",
+  );
 });
 
 Deno.test("deprecationNotice retorna null para versão ativa (v2)", () => {
@@ -525,7 +581,6 @@ Deno.test("erro 422 em v2 NÃO inclui meta.deprecation", () => {
     assertEquals(result.body.meta.deprecation, undefined);
   }
 });
-
 
 // ── Telemetria de uso de versão (evento puro) ────────────────────────────────
 
@@ -562,7 +617,10 @@ Deno.test("geo-gateway place-details aceita mapbox_id de 370 caracteres", () => 
     { action: "place-details", place_id: mapboxId },
     "v1",
   );
-  assert(result.ok, `payload com mapbox_id real foi rejeitado: ${JSON.stringify(result)}`);
+  assert(
+    result.ok,
+    `payload com mapbox_id real foi rejeitado: ${JSON.stringify(result)}`,
+  );
 });
 
 Deno.test("geo-gateway place-details rejeita place_id acima de 1024", () => {
@@ -593,7 +651,10 @@ Deno.test("[simulate-driver-movement] replay com fixture válida é aceito", () 
     getSchema("simulate-driver-movement", "v1"),
     {
       replay: true,
-      fixture: { name: "route_curitiba", points: [{ seq: 0, lat: -25.43, lng: -49.27 }] },
+      fixture: {
+        name: "route_curitiba",
+        points: [{ seq: 0, lat: -25.43, lng: -49.27 }],
+      },
       cursor: 0,
       steps: 1,
     },
@@ -635,7 +696,9 @@ Deno.test("[external-db-bridge] null em campo opcional é aceito (handler trata 
 });
 
 Deno.test("[mcp-query] operação fora da allowlist retorna 422", () => {
-  const result = validateContract(getSchema("mcp-query", "v1"), { operation: "drop_table" }, "v1");
+  const result = validateContract(getSchema("mcp-query", "v1"), {
+    operation: "drop_table",
+  }, "v1");
   assert(!result.ok);
   if (!result.ok) {
     assert(result.body.error.fields.some((f) => f.field === "operation"));
@@ -691,7 +754,9 @@ Deno.test("[external-companies] tabela fora da allowlist retorna 422", () => {
 });
 
 Deno.test("[external-companies] defaults do contrato (table/limit/offset) são aplicados", () => {
-  const result = validateContract(getSchema("external-companies", "v1"), { action: "list" }, "v1");
+  const result = validateContract(getSchema("external-companies", "v1"), {
+    action: "list",
+  }, "v1");
   assert(result.ok);
   if (result.ok) {
     assertEquals((result.data as Record<string, unknown>).table, "companies");
@@ -719,16 +784,22 @@ Deno.test("[llm-wh] envelope cru da Lalamove passa sem perder campos", () => {
 });
 
 Deno.test("[apply-fixes] única ação aceita é fix_dashboard", () => {
-  assert(validateContract(getSchema("apply-fixes", "v1"), { action: "fix_dashboard" }, "v1").ok);
-  const bad = validateContract(getSchema("apply-fixes", "v1"), { action: "fix_rls" }, "v1");
+  assert(
+    validateContract(getSchema("apply-fixes", "v1"), {
+      action: "fix_dashboard",
+    }, "v1").ok,
+  );
+  const bad = validateContract(getSchema("apply-fixes", "v1"), {
+    action: "fix_rls",
+  }, "v1");
   assert(!bad.ok);
   if (!bad.ok) assert(bad.body.error.fields.some((f) => f.field === "action"));
 });
 
 Deno.test("cobertura: todas as Edge Functions com entrada estão no registro", () => {
-  // Guarda contra regressão: as 26 Edge Functions com entrada estão cobertas.
+  // Guarda contra regressão: as 27 Edge Functions com entrada estão cobertas.
   // Uma função nova sem contrato tem de falhar aqui (e nas fixtures tipadas).
-  assertEquals(Object.keys(CONTRACT_REGISTRY).length, 26);
+  assertEquals(Object.keys(CONTRACT_REGISTRY).length, 27);
 });
 
 // ── lalamove-api: o input validado é query + corpo (a query vence) ───────────
@@ -740,14 +811,25 @@ Deno.test("cobertura: todas as Edge Functions com entrada estão no registro", (
 Deno.test("[lalamove-api] action vinda apenas da query é aceita", () => {
   for (const action of ["cities", "sync"]) {
     const merged = { ...{}, action }; // corpo {} + query ?action=
-    const result = validateContract(getSchema("lalamove-api", "v1"), merged, "v1");
-    assert(result.ok, `esperado ok para action=${action}: ${JSON.stringify(result)}`);
+    const result = validateContract(
+      getSchema("lalamove-api", "v1"),
+      merged,
+      "v1",
+    );
+    assert(
+      result.ok,
+      `esperado ok para action=${action}: ${JSON.stringify(result)}`,
+    );
   }
 });
 
 Deno.test("[lalamove-api] orderId vindo apenas da query é aceito", () => {
   const merged = { action: "cancel", orderId: "LAL-123", reason: "OTHER" };
-  const result = validateContract(getSchema("lalamove-api", "v1"), merged, "v1");
+  const result = validateContract(
+    getSchema("lalamove-api", "v1"),
+    merged,
+    "v1",
+  );
   assert(result.ok, JSON.stringify(result));
 });
 
@@ -764,7 +846,9 @@ Deno.test("[lalamove-api] priority-fee aceita `fee` (nome usado pelo gateway)", 
     "v1",
   );
   assert(!semValor.ok);
-  if (!semValor.ok) assert(semValor.body.error.fields.some((f) => f.field === "amount"));
+  if (!semValor.ok) {
+    assert(semValor.body.error.fields.some((f) => f.field === "amount"));
+  }
 });
 
 Deno.test("[lalamove-api] telefone fora de E.164 em `order` retorna 422 nomeando o campo", () => {
@@ -829,7 +913,9 @@ Deno.test("[job-worker] payload ausente retorna 422 nomeando o campo", () => {
     "v1",
   );
   assert(!result.ok);
-  if (!result.ok) assert(result.body.error.fields.some((f) => f.field === "payload"));
+  if (!result.ok) {
+    assert(result.body.error.fields.some((f) => f.field === "payload"));
+  }
 });
 
 // ── lalamove-uapi ────────────────────────────────────────────────────────────
@@ -851,7 +937,9 @@ Deno.test("[lalamove-uapi] ação inexistente retorna 422 nomeando action", () =
     "v1",
   );
   assert(!result.ok);
-  if (!result.ok) assert(result.body.error.fields.some((f) => f.field === "action"));
+  if (!result.ok) {
+    assert(result.body.error.fields.some((f) => f.field === "action"));
+  }
 });
 
 Deno.test("[lalamove-uapi] favorite-driver/block-driver exigem driver_action", () => {
@@ -870,13 +958,17 @@ Deno.test("[lalamove-uapi] favorite-driver/block-driver exigem driver_action", (
     );
     assert(!semSubAcao.ok, `${action} sem driver_action deveria falhar`);
     if (!semSubAcao.ok) {
-      assert(semSubAcao.body.error.fields.some((f) => f.field === "driver_action"));
+      assert(
+        semSubAcao.body.error.fields.some((f) => f.field === "driver_action"),
+      );
     }
   }
 });
 
 Deno.test("[lalamove-uapi] ação 'add'/'remove' (ramos legacy) não é mais aceita", () => {
-  const result = validateContract(getSchema("lalamove-uapi", "v1"), { action: "add" }, "v1");
+  const result = validateContract(getSchema("lalamove-uapi", "v1"), {
+    action: "add",
+  }, "v1");
   assert(!result.ok, "ramo legacy 'add' deveria ter sido removido");
 });
 
@@ -887,7 +979,9 @@ Deno.test("[lalamove-uapi] set-token exige access_token e refresh_token", () => 
     "v1",
   );
   assert(!result.ok);
-  if (!result.ok) assert(result.body.error.fields.some((f) => f.field === "refresh_token"));
+  if (!result.ok) {
+    assert(result.body.error.fields.some((f) => f.field === "refresh_token"));
+  }
 });
 
 // ── external-companies: filiais do fornecedor (pontos de coleta) ─────────────
@@ -896,11 +990,19 @@ Deno.test("[external-companies] supplier_branches é uma tabela válida", () => 
   for (
     const payload of [
       { action: "list", table: "supplier_branches" },
-      { action: "get", table: "supplier_branches", id: "e774f024-0000-4000-8000-000000000000" },
+      {
+        action: "get",
+        table: "supplier_branches",
+        id: "e774f024-0000-4000-8000-000000000000",
+      },
       { action: "schema", table: "supplier_branches" },
     ]
   ) {
-    const result = validateContract(getSchema("external-companies", "v1"), payload, "v1");
+    const result = validateContract(
+      getSchema("external-companies", "v1"),
+      payload,
+      "v1",
+    );
     assert(result.ok, `esperado ok=true para ${JSON.stringify(payload)}`);
   }
 });

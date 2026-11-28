@@ -101,7 +101,20 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > **Causa (evidência):** `docs/pendencias/P-04-rotacionar-jwt-secret-painel.md:7` dizia "as chaves anon/service_role legacy foram desabilitadas (401) na rotação de 2026-11-20 17:25Z" e `P-10-scripts-chaves-legacy.md:8` fala em "~12 scripts com chaves legacy hardcoded (todas 401 após rotação)" com "Impacto no negócio: Nenhum" — contra `docs/agentes/banco.md:90-98`, que registra a evidência de 22/11 (o JWT ativo tem `iat` = `created_at` do projeto, 2026-08-02, logo é a chave original) e manda tratar como **NÃO VERIFICADO**.
   > **Correção:** P-04 passa a dizer explicitamente que não está verificado que as chaves foram invalidadas, citando `banco.md:69-115` e o `b819be8` (78/78 401 nos crons em 20/11 provam quebra em produção, não rotação). P-10 vira **OBSOLETO quanto ao código** (a limpeza da PR #80 está no main) e o "impacto nenhum" foi substituído pela dependência do P-04. Nenhum valor de chave foi escrito nos docs.
   > **Prova de que não há script com chave:** `grep -rln "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" scripts/` → só `scripts/ai-context/cenarios.mjs` (fixture de teste) e `scripts/pre-commit-secrets.sh` (o próprio detector).
-- [ ] 025 — Botão "Entrar com Biometria" nunca loga ninguém: o challenge é inserido como anônimo e a RLS recusa — onda 1 — Alta
+- [x] 025 — Botão "Entrar com Biometria" nunca loga ninguém: o challenge é inserido como anônimo e a RLS recusa — onda 1 — Alta
+  > Corrigido de verdade: a verificação da assinatura foi para o servidor. Nova edge
+  > `passkey-login` (`index.ts` + `verify.ts`): ação `challenge` emite 32 bytes aleatórios
+  > e grava em `webauthn_challenges` com `service_role`; ação `login` confere
+  > `clientDataJSON` (type/challenge/origin), `rpId`, assinatura **ECDSA P-256 sobre
+  > COSE_Key** (base64url, formato já gravado em `user_passkeys.public_key`), avanço do
+  > contador (replay) e só então emite sessão Supabase via `admin.generateLink`.
+  > `useWebAuthn.authenticateMutation` passou a chamar a edge e trocar o token por
+  > sessão com `verifyOtp`; o `insert` anônimo e o `{success:true}` sem verificação
+  > sumiram. 12 testes Deno com criptografia real (chave gerada no teste): assinatura
+  > válida, assinatura adulterada, chave de terceiro, origin errado, rpId errado,
+  > challenge expirado, challenge desconhecido, replay do contador, credencial
+  > inexistente, helpers e DER→raw. Contrato `passkey-login` v1/v2 registrado
+  > (27 contratos, `contract.test.ts` 223 passando; suíte do CI 279 passando).
 - [x] 026 — Registro de dispositivo e alerta de "novo acesso" gravam sempre IP 0.0.0.0, vindo do cliente — onda 1 — Alta
   > IP passou a ser lido da **própria requisição** na edge (`new-device-alert/client-ip.ts`:
   > `x-forwarded-for` → `cf-connecting-ip` → `x-real-ip`), e o `ipAddress` do corpo deixou de ser usado
@@ -144,9 +157,20 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 036 — UI concede acesso por papel já expirado (front-end ignora expires_at que o banco respeita) — onda 1 — Alta
 - [ ] 037 — Exigir MFA nas rotas que concedem privilégio — onda 1 — Alta
 - [ ] 038 — Inverter o default do ProtectedRoute para exigir MFA, liberando explicitamente as exceções — onda 1 — Alta
-- [ ] 039 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado — onda 1 — Média
-- [ ] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
-- [ ] 041 — geo_blocks: tabela usada pelo front não é criada por nenhuma migration, não tem ENABLE RLS nem policy de SELECT no repo, e quebra o banco descartável — onda 1 — Média
+- [x] 039 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado — onda 1 — Média
+  > Os dois triggers passam a fazer `RETURNING id` + `add_job('notification', …, 9|7, …)`; corrige também a escala do `usage_ratio` (0-100, não 0-1). PR #451 (DDL, aguarda o dono).
+- [x] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
+  > Edge pública `password-reset-request` (+ RPC `email_has_account`) grava a solicitação com service_role; sempre responde 202. PR #452 (DDL + edge nova, aguarda o dono).
+- [x] 041 — geo_blocks: tabela usada pelo front não é criada por nenhuma migration, não tem ENABLE RLS nem policy de SELECT no repo, e quebra o banco descartável — onda 1 — Média
+  > Nenhuma das 216 migrations criava `geo_blocks` (drift de sync Lovable): 20260108144121:228 abortava com
+  > `relation public.geo_blocks does not exist` em banco novo. Migration `20261128200000_geo_blocks_baseline.sql`
+  > versiona o shape (do `types.ts` gerado + as 2 constraints que as migrations nomeiam), liga `ENABLE ROW LEVEL
+  > SECURITY` e cria as 5 policies que a P-08 verificou em produção (admin ALL/INSERT/UPDATE/DELETE + manager SELECT),
+  > cada uma só se não existir. Provado em Postgres 15 descartável: sem a baseline o bloco 15 dá 42P01; com ela,
+  > 0 erros, `relrowsecurity = t` e as 5 policies idênticas às de produção; reaplicar dá 0 erros (idempotente).
+  > `geo_blocks` era a ÚNICA tabela referenciada pela 20260108144121 sem CREATE anterior (27 referenciadas, 1 faltando).
+  > Achado colateral anotado, fora do escopo: rodar as 216 migrations numa base virgem ainda dá 45 falhas
+  > (publication `supabase_realtime`, schema `cron`, `vault`, `auth.role()` — ausências do Supabase, mais 5 de shape real).
 - [ ] 042 — job_queue: policies permissivas de 2025 nunca removidas — leitura por qualquer autenticado e INSERT validado por metadado que o próprio usuário controla — onda 1 — Média
 - [ ] 043 — refresh_cache_view executável por qualquer autenticado, sem checagem de papel — onda 1 — Média
 - [ ] 044 — check-external-api: health check sem autorização alguma que queima credenciais pagas (Mapbox/Google geocoding) por request e fora do orçamento do geo-gateway — onda 1 — Média

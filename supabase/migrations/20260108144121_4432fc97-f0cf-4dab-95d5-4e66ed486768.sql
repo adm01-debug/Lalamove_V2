@@ -1,3 +1,9 @@
+-- NOTA (2026-11-28): `CREATE POLICY "Admins can insert geo blocks"` (bloco 15)
+-- aborta com `relation public.geo_blocks does not exist` num banco onde a tabela
+-- ainda nao existe — era por isso que `supabase db reset` (make db-reset) nunca
+-- terminava. O CREATE TABLE passou a ser versionado em
+-- 20261128200000_geo_blocks_baseline.sql, que roda antes deste arquivo por ordem
+-- cronologica. Nenhuma policy abaixo foi alterada.
 -- =====================================================
 -- MIGRAÇÃO: Corrigir políticas RLS permissivas
 -- Substituir (true) por verificações de role
