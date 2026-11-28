@@ -38,11 +38,22 @@ confirme no painel — não repita o doc.
 
 ## Edge functions
 
-- **Não existe automação de deploy de edge function neste repo**: o único workflow é o `ci.yml`, que roda
-  testes e um `echo` no job `deploy`. Nada chama `supabase functions deploy`.
-- Logo, o deploy das 27 funções em `supabase/functions/` é manual (CLI/painel) ou vem pela sincronização
-  da Lovable. **Merge em `main` não garante edge nova em produção** — confirme pelo painel do Supabase ou
-  por `functions_ping`/chamada inócua antes de dizer "pronto".
+- **O deploy É automático** (desde que `.github/workflows/deploy-edges.yml` entrou no repo — a versão
+  anterior deste arquivo, de 2026-11-08, dizia o contrário e estava desatualizada). Gatilho: `push` em
+  `main` **filtrado por paths** — só dispara quando muda `supabase/functions/**` ou
+  `supabase/config.toml`. Também tem `workflow_dispatch` (disparo manual) para reaplicar sem mudar arquivo.
+- O que ele faz: `supabase/setup-cli` **pinado em 3.2.0** (não é `latest`: o pin existe por rate limit do
+  runner) e `supabase functions deploy --yes --project-ref iecgydonctmabiijadsf` **sem nome de função** —
+  ou seja, publica **todas** as funções de `supabase/functions/` de uma vez, aplicando o `verify_jwt` de
+  cada uma declarado em `supabase/config.toml`. Autentica por `secrets.SUPABASE_ACCESS_TOKEN`.
+- **Consequência do deploy "sem nome":** declarar no `config.toml` uma função cujo diretório não existe
+  **derruba o deploy inteiro** com `entrypoint path does not exist` — nenhuma função sobe. O aviso sobre
+  `mapbox-proxy` em `supabase/config.toml:93-97` é exatamente isso: **não** recrie aquele bloco.
+- `concurrency: deploy-edges` com `cancel-in-progress: false`: dois merges em `main` que tocam funções
+  **enfileiram**, não se cancelam. Ao confirmar o deploy, procure a rodada do seu commit e espere a
+  anterior terminar — a rodada corrente pode estar aplicando o commit anterior.
+- Se o secret `SUPABASE_ACCESS_TOKEN` não existir/estiver vencido, a rodada falha no `functions deploy`
+  (não em silêncio, mas o job anterior de CI continua verde) — "CI verde" não prova que a função subiu.
 - O job `edge-integration-tests` (só em `refs/heads/main`) chama as funções **implantadas**: se a função
   do repo não foi implantada, ele testa a versão antiga e passa — "verde" ali não prova deploy.
 
