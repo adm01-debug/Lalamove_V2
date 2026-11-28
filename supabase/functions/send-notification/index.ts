@@ -829,15 +829,39 @@ serve(async (req) => {
       // reenviado, e o mesmo destino repetido dentro da própria config também
       // não. Sem isso o contato da coleta podia receber o alerta duas vezes
       // quando estava nos dois lugares.
-      const dispatchIfNew = async (channel: string, destination: string) => {
+      const dispatchIfNew = async (channel: string, rawDestination: string) => {
         anyAttempted = true;
         // A configuração guarda o telefone como o operador digitou; o pedido
         // chega já em E.164. Sem normalizar dos dois lados, o mesmo contato
         // entraria na dedup como dois destinos diferentes.
-        const comparable = (channel === "whatsapp" || channel === "sms")
-          ? (normalizePhone(destination) ?? destination)
-          : destination;
-        const key = recipientKey(channel, comparable);
+        //
+        // O valor normalizado tem de ser o que vai ao provedor: antes ele só
+        // servia para a dedup e o opt-out, e o número cru (`(41) 99999-8888`,
+        // sem DDI) seguia para o dispatch — `sendWhatsApp`/`normalizeSmsNumber`
+        // só tiram não-dígitos, não acrescentam o 55 nem removem o 0 de
+        // discagem, então o alerta caía no destinatário errado ou morria com
+        // 400. Diferente do caminho ad-hoc, aqui o destinatário é a própria
+        // configuração: telefone inutilizável vira erro registrado, não é
+        // descartado em silêncio.
+        let destination = rawDestination;
+        if (channel === "whatsapp" || channel === "sms") {
+          const normalized = normalizePhone(rawDestination);
+          if (!normalized) {
+            logger.log(
+              `[Notification] Destinatário da configuração sem telefone utilizável: ${
+                JSON.stringify({ channel, to: rawDestination })
+              }`,
+            );
+            results.push({
+              channel: `${channel}:invalid_phone`,
+              success: false,
+              error: "invalid_phone",
+            });
+            return;
+          }
+          destination = normalized;
+        }
+        const key = recipientKey(channel, destination);
         if (
           orderRecipientsDelivered.has(key) ||
           configRecipientsDelivered.has(key)
@@ -853,8 +877,7 @@ serve(async (req) => {
         // continuava sendo avisado quando o telefone vinha de
         // `alert_configurations` — o caminho mais comum em produção.
         if (channel === "whatsapp" || channel === "sms") {
-          const optedPhone = normalizePhone(destination) ?? destination;
-          if (await isPhoneOptedOut(optedPhone)) {
+          if (await isPhoneOptedOut(destination)) {
             logger.log(
               `[Notification] Destinatário em opt-out ignorado: ${channel}`,
             );
@@ -950,7 +973,27 @@ serve(async (req) => {
             `[Notification] Triggering fallback channel: ${cfg.fallback_channel}`,
           );
           for (const recipient of fallbackRecipients) {
-            await dispatch(cfg.fallback_channel, recipient, effectiveMessage);
+            // Mesma regra do dispatchIfNew: o contato de contingência também é
+            // digitado à mão na tela e precisa do DDI antes de sair.
+            let fallbackTo = recipient;
+            if (cfg.fallback_channel === "whatsapp" || cfg.fallback_channel === "sms") {
+              const normalizedFallback = normalizePhone(recipient);
+              if (!normalizedFallback) {
+                logger.log(
+                  `[Notification] Fallback sem telefone utilizável: ${
+                    JSON.stringify({ channel: cfg.fallback_channel, to: recipient })
+                  }`,
+                );
+                results.push({
+                  channel: `${cfg.fallback_channel}:invalid_phone`,
+                  success: false,
+                  error: "invalid_phone",
+                });
+                continue;
+              }
+              fallbackTo = normalizedFallback;
+            }
+            await dispatch(cfg.fallback_channel, fallbackTo, effectiveMessage);
           }
         } else {
           logger.log(

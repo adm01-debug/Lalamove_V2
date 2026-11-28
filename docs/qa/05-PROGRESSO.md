@@ -286,7 +286,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe — onda 2 — Alta
 - [ ] 067 — O worker horario de renovacao do token UAPI nunca renova nada: depende de um proxy que nao existe e, no caminho de sucesso, nao grava o token novo — so zera o contador de idade — onda 2 — Alta
 - [ ] 068 — Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia — onda 2 — Alta
-- [ ] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
+- [x] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
 - [ ] 070 — Botão "Avaliar motorista" nunca mostra o resultado: o hook lê um formato de resposta que a edge evaluate-driver não devolve — onda 2 — Alta
 - [x] 071 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo" — onda 2 — Alta
 - [ ] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
@@ -574,3 +574,19 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+
+- [x] 069 — telefone vindo de `alert_configurations` saia sem normalizacao
+  > Em `dispatchIfNew` (`send-notification/index.ts`) o `normalizePhone` so alimentava a chave de dedup
+  > e a consulta de opt-out; o valor enviado ao `dispatch` era o **cru** (`(41) 99999-8888`). A jusante,
+  > `sendWhatsApp` e `normalizeSmsNumber` apenas removem nao-digitos — nao acrescentam o DDI 55 nem tiram
+  > o `0` de discagem —, entao o alerta configurado na tela caia no destinatario errado ou morria com
+  > 400, enquanto o contato do pedido (que chega em E.164) funcionava: sintoma intermitente.
+  > Agora o destino e reatribuido uma vez, como no laco ad-hoc: `normalizePhone` para whatsapp/sms, e o
+  > valor normalizado e o que vai a dedup, ao `isPhoneOptedOut` e ao `dispatch`. Telefone inutilizavel
+  > **nao** e descartado em silencio (e a propria configuracao que falhou): vira
+  > `results.push({ channel: "whatsapp:invalid_phone", success: false, error: "invalid_phone" })`.
+  > O laco de `fallback_recipients` recebeu a mesma regra.
+  > **Verificado:** `normalizePhone` exercitado — `(41) 99999-8888`, `041 ...`, `+55 41 ...`,
+  > `5541999998888` -> `+5541999998888`; `****`, `""`, `abc`, `4199999888` (DDD invalido) -> `null`.
+  > `deno check` mostra apenas os 4 `TS2345` de `order_id` que ja existiam no `main`.
+
