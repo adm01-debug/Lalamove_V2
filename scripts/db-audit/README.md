@@ -97,10 +97,12 @@ Três auditores exigem um snapshot do banco que este repo ainda não tem
 
 Levantados pela execução dos guardas offline em 2026-11-08. Corrigir é decisão do dono.
 
-1. **`.rpc('exec')` em duas edges** — `supabase/functions/apply-fixes/index.ts:41` e
-   `supabase/functions/seed-fix-rls/index.ts:120` chamam uma função `public.exec` que **nenhuma
-   migration cria** e que **não existe** em `types.ts`. São edges que rodariam DDL arbitrário por
-   RPC, fora do fluxo de `docs/agentes/banco.md`. Registradas em `known-violations.json`.
+1. **REMOVIDO na etapa 030** — as duas edges (`apply-fixes`, `seed-fix-rls`) foram apagadas do
+   repo. Elas chamavam uma função `public.exec` que **nenhuma migration cria** e que **não existe**
+   em `types.ts` (só `mcp_exec`/`mcp_exec_many`), então o SQL nunca chegou a rodar: o risco real
+   era o endpoint publicado e a intenção, não a execução. Saíram também de `known-violations.json`
+   e da baseline de `check-edge-error-exposure`. Elas ainda estão deployadas em produção — excluir
+   no painel exige credencial que a sessão não tem (ver comentário em `supabase/config.toml`).
 2. **4 assinaturas Realtime sem publicação** — o front assina `public.auth_logs`,
    `public.blocked_ips`, `public.mfa_sessions` e `public.new_device_alerts`, e nenhum
    `ALTER PUBLICATION supabase_realtime ADD TABLE` commitado as inclui. Se a publicação no banco

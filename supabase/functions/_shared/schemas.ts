@@ -287,12 +287,6 @@ const cronWorkerBody = z
   })
   .passthrough();
 
-// apply-fixes — `action` é o único campo lido (index.ts:19) e só aceita uma ação.
-const applyFixesV1 = z.object({
-  action: z.literal("fix_dashboard"),
-});
-const applyFixesV2 = applyFixesV1;
-
 // bitrix24-process-queue — processa a fila; o corpo é ignorado (index.ts:17-29).
 const bitrix24ProcessQueueV1 = cronWorkerBody;
 const bitrix24ProcessQueueV2 = bitrix24ProcessQueueV1;
@@ -314,10 +308,6 @@ const rotateTokensV1 = cronWorkerBody.extend({
   source: z.string().optional(),
 });
 const rotateTokensV2 = rotateTokensV1;
-
-// seed-fix-rls — script legado; o corpo é ignorado (index.ts:8-120).
-const seedFixRlsV1 = cronWorkerBody;
-const seedFixRlsV2 = seedFixRlsV1;
 
 // get-mapbox-token — devolve o token; `healthCheck` é o único campo que algum
 // chamador envia hoje (src/hooks/healthChecks.ts:49) e a edge não o lê.
@@ -956,7 +946,6 @@ export type ContractName =
   | "check-external-api"
   | "test-notification"
   | "geo-gateway"
-  | "apply-fixes"
   | "bitrix24-process-queue"
   | "bitrix24-sync"
   | "check-driver-alerts"
@@ -969,7 +958,6 @@ export type ContractName =
   | "llm-wh"
   | "mcp-query"
   | "rotate-tokens"
-  | "seed-fix-rls"
   | "simulate-driver-movement"
   | "job-worker"
   | "lalamove-api"
@@ -986,7 +974,6 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "check-external-api": { v1: checkExternalApiV1, v2: checkExternalApiV2 },
   "test-notification": { v1: testNotificationV1, v2: testNotificationV2 },
   "geo-gateway": { v1: geoGatewayV1, v2: geoGatewayV2 },
-  "apply-fixes": { v1: applyFixesV1, v2: applyFixesV2 },
   "bitrix24-process-queue": { v1: bitrix24ProcessQueueV1, v2: bitrix24ProcessQueueV2 },
   "bitrix24-sync": { v1: bitrix24SyncV1, v2: bitrix24SyncV2 },
   "check-driver-alerts": { v1: checkDriverAlertsV1, v2: checkDriverAlertsV2 },
@@ -999,7 +986,6 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "llm-wh": { v1: llmWhV1, v2: llmWhV2 },
   "mcp-query": { v1: mcpQueryV1, v2: mcpQueryV2 },
   "rotate-tokens": { v1: rotateTokensV1, v2: rotateTokensV2 },
-  "seed-fix-rls": { v1: seedFixRlsV1, v2: seedFixRlsV2 },
   "simulate-driver-movement": { v1: simulateDriverMovementV1, v2: simulateDriverMovementV2 },
   "job-worker": { v1: jobWorkerV1, v2: jobWorkerV2 },
   "lalamove-api": { v1: lalamoveApiV1, v2: lalamoveApiV2 },
@@ -1021,7 +1007,6 @@ export const OPTIONAL_BODY_CONTRACTS: readonly ContractName[] = [
   "lalamove-token-refresh",
   "llm-wh",
   "rotate-tokens",
-  "seed-fix-rls",
   "simulate-driver-movement",
 ] as const;
 

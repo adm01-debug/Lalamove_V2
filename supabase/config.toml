@@ -96,6 +96,13 @@ verify_jwt = true
 # does not exist". A function ainda esta deployada em producao (sem chamador) e sera removida la
 # quando autorizado; remover do painel nao depende deste arquivo.
 
+# apply-fixes e seed-fix-rls: REMOVIDAS do repo na etapa 030 (edges de DDL mortas, sem chamador,
+# que executavam SQL arbitrario por service_role contra uma RPC public.exec que nenhuma migration
+# cria). Mesma regra do mapbox-proxy acima: nenhum bloco [functions.*] aqui, senao o deploy sem
+# nome falha com "entrypoint path does not exist". Elas continuam DEPLOYADAS em producao ate
+# serem excluidas no painel do Supabase; ate la o que as segura e o verify_jwt padrao mais a
+# ausencia da RPC. Excluir no painel exige credencial que esta sessao nao tem.
+
 # telemetry-csp-report: coletor do header Content-Security-Policy-Report-Only de vercel.json.
 # O navegador nao envia JWT em relatorio de CSP, entao a funcao e publica por natureza; o
 # limite de corpo (8 KB), o rate limit por IP e a ausencia de persistencia estao no codigo.

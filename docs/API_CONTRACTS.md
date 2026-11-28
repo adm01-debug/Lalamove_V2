@@ -160,7 +160,6 @@ Efeitos colaterais são evitados: funções que disparam e-mail/IA/notificaçõe
 | test-notification         |    ✅     | —                                                                |
 | check-external-api        |    ✅     | —                                                                |
 | geo-gateway               |    ✅     | `place_id` aceita `mapbox_id` real (até 1024)                    |
-| apply-fixes               |    ✅     | ação única `fix_dashboard` (edge legada, ver `AGENTS.md`)         |
 | bitrix24-process-queue    |    ✅     | corpo opcional (fila disparada pela UI)                          |
 | bitrix24-sync             |    ✅     | união por `action`; `action`/`code`/`domain` também pela query    |
 | check-driver-alerts       |    ✅     | corpo opcional (cron a cada 2 min)                               |
@@ -173,7 +172,6 @@ Efeitos colaterais são evitados: funções que disparam e-mail/IA/notificaçõe
 | llm-wh                    |    ✅     | valida uma cópia já lida; repassa o corpo **cru** (HMAC)          |
 | mcp-query                 |    ✅     | `operation` na allowlist de `mcp_introspect`; 401/403 antes       |
 | rotate-tokens             |    ✅     | corpo opcional                                                   |
-| seed-fix-rls              |    ✅     | corpo opcional (edge legada, ver `AGENTS.md`)                     |
 | simulate-driver-movement  |    ✅     | `replay:true` exige `fixture`; só em desenvolvimento              |
 | job-worker                |    ✅     | valida só o envelope `{jobId,type,payload}` — ver nota abaixo     |
 | lalamove-api              |    ✅     | união por `action`; input MESCLADO (query + corpo)                |
