@@ -143,6 +143,9 @@ interface ApiResult {
   status: number;
   rateLimits?: Record<string, string>;
   attempts?: number;
+  /** Cancelamento: pedido cancelado na Lalamove mas gravacao local falhou. */
+  warning?: string;
+  db_sync?: boolean;
 }
 
 interface RequestOptions {
@@ -969,10 +972,14 @@ serve(async (req) => {
             }
           } catch (_) { /* audit is best-effort */ }
 
-          await supabase
+          // A coluna lalamove_orders.status e o enum order_status, que grafa
+          // 'CANCELLED' (dois L) — 'CANCELED' (grafia da API v3) e rejeitado com
+          // 22P02 e o UPDATE inteiro voltava atras. Ver statusMap acima e
+          // lalamove-webhook/index.ts, que ja traduzem a grafia.
+          const { error: cancelUpdateError } = await supabase
             .from('lalamove_orders')
             .update({
-              status: 'CANCELED',
+              status: 'CANCELLED',
               cancellation_reason: cancellationReason,
               cancellation_notes: cancellationNotes,
               cancelled_by: cancelledBy,
@@ -980,6 +987,36 @@ serve(async (req) => {
               updated_at: new Date().toISOString(),
             })
             .eq('lalamove_id', cancelOrderId);
+
+          if (cancelUpdateError) {
+            // O pedido JA foi cancelado na Lalamove: devolver erro puro faria o
+            // operador achar que nada aconteceu e tentar de novo. Devolvemos
+            // sucesso parcial explicito e registramos para reconciliar depois.
+            logger.error('Cancel: pedido cancelado na Lalamove mas Update no banco falhou', {
+              orderId: cancelOrderId,
+              error: cancelUpdateError.message,
+              code: cancelUpdateError.code,
+            });
+            try {
+              await supabase.from('alerts').insert({
+                type: 'ORDER_CANCELLED',
+                severity: 'CRITICAL',
+                title: 'Cancelamento na Lalamove sem reflexo no banco',
+                message: `Pedido ${cancelOrderId} foi cancelado na Lalamove mas o status local nao foi gravado: ${cancelUpdateError.message}`,
+                metadata: {
+                  lalamove_id: cancelOrderId,
+                  pg_code: cancelUpdateError.code,
+                  cancellation_reason: cancellationReason,
+                  db_sync: false,
+                },
+              });
+            } catch (_) { /* o alerta e best-effort; o log acima e a garantia */ }
+            result = {
+              ...result,
+              warning: 'Pedido cancelado na Lalamove, mas a gravacao local falhou; a reconciliacao corrige no proximo sync.',
+              db_sync: false,
+            };
+          }
         }
         break;
       }
