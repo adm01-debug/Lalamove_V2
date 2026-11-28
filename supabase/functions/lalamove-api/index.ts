@@ -450,6 +450,8 @@ async function setWebhookUrl(url: string) {
   return lalamoveRequest('PATCH', '/webhook', { data: { url } });
 }
 
+import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
+
 // ========== Database Sync ==========
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function syncOrderToDatabase(
@@ -546,18 +548,10 @@ async function upsertOrderToDatabase(
   const distance = orderData.distance as Record<string, string> | undefined;
   const stops = orderData.stops as Array<Record<string, unknown>> | undefined;
 
-  // Map Lalamove status to our enum
-  const statusMap: Record<string, string> = {
-    'ASSIGNING_DRIVER': 'PENDING',
-    'ON_GOING': 'ON_GOING',
-    'PICKED_UP': 'PICKED_UP',
-    'DELIVERING': 'ON_GOING',
-    'COMPLETED': 'COMPLETED',
-    'CANCELED': 'CANCELLED',
-    'REJECTED': 'REJECTED',
-    'EXPIRED': 'EXPIRED',
-  };
-  const mappedStatus = statusMap[orderData.status as string] || 'PENDING';
+  // Status cru da API v3 -> enum interno. Fonte unica: _shared/orderStatus.ts.
+  // O mapa local que existia aqui divergia do webhook (DELIVERING: ON_GOING e
+  // fallback fixo 'PENDING', que ressuscitava pedido concluido sem status).
+  const mappedStatus = mapLalamoveStatus(orderData.status) ?? 'PENDING';
 
   const order: Record<string, unknown> = {
     lalamove_id: orderData.orderId as string,
@@ -783,7 +777,8 @@ serve(async (req) => {
           const { data: insertedOrder } = await supabase.from('lalamove_orders').insert({
             lalamove_id: orderData.orderId,
             quotation_id: body.quotationId,
-            status: orderData.status, // ASSIGNING_DRIVER
+            // Era o status cru ('ASSIGNING_DRIVER'), recusado pelo enum
+            status: mapLalamoveStatus(orderData.status) ?? 'PENDING',
             pickup_address: stops?.[0]?.address || 'N/A',
             delivery_address: stops?.[1]?.address || 'N/A',
             customer_name: stops?.[1]?.name || body.recipients?.[0]?.name || 'N/A',

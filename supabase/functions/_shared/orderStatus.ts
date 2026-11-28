@@ -58,6 +58,37 @@ export function mapLalamoveStatus(raw: unknown): string | null {
   return LALAMOVE_TO_INTERNAL[chave] ?? null;
 }
 
+/**
+ * Codigos numericos da UAPI (painel Lalamove) -> status interno.
+ * Antes vivia em lalamove-uapi/import-status.ts e devolvia 'CANCELED'
+ * (grafia da API v3), que o enum order_status NAO aceita (so 'CANCELLED'):
+ * importar pedido cancelado pela UAPI falhava com 22P02.
+ */
+export const UAPI_TO_INTERNAL: Readonly<Record<number, string>> = {
+  0: 'ASSIGNING_DRIVER',
+  1: 'ON_GOING',
+  2: 'COMPLETED',
+  3: 'CANCELLED',
+};
+
+/**
+ * Decide se um codigo UAPI pode sobrescrever o status atual do pedido.
+ * Nunca regride nem sobrescreve estado terminal.
+ */
+export function statusPodeAvancar(
+  statusAtual: string | null | undefined,
+  codigoUapi: number | undefined,
+): { avanca: boolean; status: string | undefined } {
+  const status = codigoUapi != null ? UAPI_TO_INTERNAL[codigoUapi] : undefined;
+  if (!status) return { avanca: false, status: undefined };
+  if (statusAtual == null) return { avanca: true, status };
+
+  const atualRank = RANK[statusAtual];
+  const novoRank = RANK[status];
+  if (atualRank === undefined || novoRank === undefined) return { avanca: false, status };
+  return { avanca: novoRank > atualRank, status };
+}
+
 export type TransitionDecision =
   | { apply: true }
   | { apply: false; reason: 'same_status' | 'terminal' | 'regression' | 'previous_status_mismatch' | 'unknown_status' };
