@@ -99,7 +99,16 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > **Decisão de compatibilidade:** usuário sem e-mail no JWT (login por telefone) continua usando o e-mail do corpo — nesse caso não há o que comparar e o `userEmail` já é validado como e-mail pelo contrato. Isso evita regressão para contas sem e-mail. Não foi adicionado `verify_jwt = true` no `config.toml`: é o default do Supabase (observação do revisor, e `config.toml:44-58` só lista as funções que precisam de `false`).
   > **Verificado:** `deno test` do `authorize.test.ts` → **6 passed, 0 failed** (mesmo usuário passa; `userId` de B com JWT de A → 403; e-mail de terceiro → 403; case-insensitive; JWT ausente → 401; erro na checagem → 500; usuário sem e-mail usa o do corpo). `deno check` do `index.ts` OK; `contract.test.ts` **217 passed**; `check-edge-error-exposure.mjs` → novas=0. Único chamador no repo: `src/hooks/useDeviceDetection.ts:85`, que já envia `user.id`/`user.email` da sessão — nenhuma mudança no front necessária.
 - [ ] 025 — Botão "Entrar com Biometria" nunca loga ninguém: o challenge é inserido como anônimo e a RLS recusa — onda 1 — Alta
-- [ ] 026 — Registro de dispositivo e alerta de "novo acesso" gravam sempre IP 0.0.0.0, vindo do cliente — onda 1 — Alta
+- [x] 026 — Registro de dispositivo e alerta de "novo acesso" gravam sempre IP 0.0.0.0, vindo do cliente — onda 1 — Alta
+  > IP passou a ser lido da **própria requisição** na edge (`new-device-alert/client-ip.ts`:
+  > `x-forwarded-for` → `cf-connecting-ip` → `x-real-ip`), e o `ipAddress` do corpo deixou de ser usado
+  > nos 4 pontos que gravavam (`user_devices` update/insert, `new_device_alerts`, template do e-mail,
+  > `auth_logs`). Sem cabeçalho, grava `null` em vez de inventar `0.0.0.0` — as três colunas são
+  > `INET` nulável (`20251231121414:6,47`, `20251231115949:101`). O schema perdeu o `min(1)` e
+  > obrigatoriedade nas duas versões (`schemas.ts:93`), então cliente antigo que ainda manda o campo
+  > não quebra. No cliente saiu o `const ipAddress = '0.0.0.0'` e o `try/catch` vazio.
+  > 9 testes Deno do helper (salto único, múltiplos saltos, espaços, precedência, IPv6, vazio → null).
+  > Suíte do CI 270 passando; `deno check` e `tsc --noEmit` limpos; `actionlint` OK.
 - [ ] 027 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao — onda 1 — Alta
 - [x] 028 — Renovação do token Bitrix24 quebrada em dois pontos — onda 1 — Alta — Integrações
   > (a) `sync_order` renovava por **HTTP contra a própria edge** sem `Authorization`; `verify_jwt = true`

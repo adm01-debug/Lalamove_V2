@@ -89,7 +89,8 @@ const newDeviceAlertV1 = z.object({
   userId: z.string().min(1, "userId é obrigatório"),
   userEmail: z.string().email("userEmail inválido"),
   deviceFingerprint: z.string().min(1, "deviceFingerprint é obrigatório"),
-  ipAddress: z.string().min(1, "ipAddress é obrigatório"),
+  // Opcional: o IP real vem da requisicao na edge; o valor enviado e ignorado.
+  ipAddress: z.string().optional(),
   userAgent: z.string().min(1, "userAgent é obrigatório"),
   browser: z.string().optional().nullable(),
   os: z.string().optional().nullable(),
