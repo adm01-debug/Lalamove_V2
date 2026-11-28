@@ -12,6 +12,13 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { MAX_TRACKING_AGE_MIN, POD_ALERT_LOOKBACK_HOURS, isTrackingFresh, isWithinLookbackHours } from "../_shared/guardian-freshness.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import {
+  ALERT_RULE_CHANNEL,
+  indexAlertRules,
+  type AlertConfigRow,
+  isAlertEnabled,
+  resolveAlertRule,
+} from "./rule-config.ts";
+import {
   sendConfirmationEscalations,
   sendConfirmationNudges,
   sendScheduledReminders,
@@ -81,29 +88,34 @@ serve(async (req) => {
     logger.log('Checking for driver alerts (Guardian System)...');
 
     // Fetch alert configurations from database
+    //
+    // Etapa 033: (alert_type, channel) e unico, entao um tipo pode ter varias
+    // linhas. Ler todas e deixar a ultima vencer tornava o liga/desliga
+    // indefinido — a ordem do Postgres nao e garantida e a tela grava em
+    // 'in_app'. Aqui a regra vem so do canal 'in_app' (mesmo que
+    // useAlertSettings.ts le e grava); as demais linhas continuam sendo destino
+    // de envio de send-notification e nao decidem nada neste motor.
     const { data: configsData, error: configError } = await supabase
       .from('alert_configurations')
-      .select('alert_type, is_enabled, config');
+      .select('alert_type, is_enabled, config')
+      .eq('channel', ALERT_RULE_CHANNEL);
 
     if (configError) {
       logger.error('Error fetching alert configs:', configError);
     }
 
-    // Parse configurations
-    const configs: Record<string, AlertConfig> = {};
-    (configsData || []).forEach((c: AlertConfig) => {
-      configs[c.alert_type] = c;
-    });
+    // Parse configurations — so o canal de regra, sem depender da ordem de retorno.
+    const configs = indexAlertRules(configsData as unknown as AlertConfigRow[] | null);
 
     // Get settings with defaults
-    const stoppedConfig = configs['DRIVER_STOPPED'] || { is_enabled: true, config: {} };
-    const routeConfig = configs['ROUTE_DEVIATION'] || { is_enabled: true, config: {} };
-    const podConfig = configs['MISSING_POD'] || { is_enabled: true, config: {} };
-    
-    const STOPPED_ALERT_ENABLED = stoppedConfig.is_enabled !== false;
-    const OFF_ROUTE_ALERT_ENABLED = routeConfig.is_enabled !== false;
-    const POD_ALERT_ENABLED = podConfig.is_enabled !== false;
-    const POD_DEADLINE = podConfig.config?.pod_deadline_minutes || DEFAULT_POD_DEADLINE_MINUTES;
+    const stoppedConfig = resolveAlertRule(configs, 'DRIVER_STOPPED');
+    const routeConfig = resolveAlertRule(configs, 'ROUTE_DEVIATION');
+    const podConfig = resolveAlertRule(configs, 'MISSING_POD');
+
+    const STOPPED_ALERT_ENABLED = isAlertEnabled(stoppedConfig);
+    const OFF_ROUTE_ALERT_ENABLED = isAlertEnabled(routeConfig);
+    const POD_ALERT_ENABLED = isAlertEnabled(podConfig);
+    const POD_DEADLINE = Number(podConfig.config?.pod_deadline_minutes) || DEFAULT_POD_DEADLINE_MINUTES;
 
     // Fetch all active tracking records with driver and order details.
     // Só tracking ACTIVE: end_order_tracking() marca 'ended' e atualiza

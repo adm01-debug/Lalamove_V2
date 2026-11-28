@@ -13,6 +13,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { AlertConfigCard } from './alert-configurations/AlertConfigCard';
+import { ALERT_RULE_CHANNEL } from '@/hooks/useAlertSettings';
 
 // O par (alert_type, channel) e unico no banco. Alertas sem configuracao nao
 // podem ser desligados nem escalados, por isso a tela precisa permitir criar.
@@ -60,6 +61,10 @@ export function AlertConfigurationsPage() {
   const [newEmails, setNewEmails] = useState('');
   const [newSlack, setNewSlack] = useState('');
 
+  // Etapa 033: "Nova config." cria a linha de REGRA (canal `in_app`), então só
+  // aparece para tipo sem nenhuma linha. Um tipo que já existe é editado no
+  // próprio card — oferecer a criação abriria uma segunda linha por canal, que
+  // não controla o alerta e faria o operador achar que desligou.
   const availableTypes = ALL_ALERT_TYPES.filter(
     (t) => !(configs ?? []).some((c) => c.alert_type === t.value),
   );
@@ -69,7 +74,7 @@ export function AlertConfigurationsPage() {
     createMutation.mutate(
       {
         alert_type: newType as AlertConfigurationDbType,
-        channel: 'email',
+        channel: ALERT_RULE_CHANNEL,
         name: ALL_ALERT_TYPES.find((t) => t.value === newType)?.label ?? newType,
         is_enabled: true,
         message_template: null,
