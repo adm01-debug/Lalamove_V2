@@ -142,8 +142,10 @@ const statusMapping: Record<string, string> = {
 // are rejected to prevent replay attacks even when the signature is valid.
 const WEBHOOK_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes
 
-function validateTimestampFreshness(timestamp: string | null | undefined): { valid: boolean; reason?: string } {
-  if (!timestamp) return { valid: true, reason: 'No timestamp provided (skipped)' };
+export function validateTimestampFreshness(timestamp: string | null | undefined): { valid: boolean; reason?: string } {
+  // Etapa 049: sem timestamp nao ha como provar que o corpo e desta janela, e o
+  // replay caia fora do gate. Passa a recusar.
+  if (!timestamp) return { valid: false, reason: 'Missing timestamp' };
   const parsed = new Date(timestamp).getTime();
   if (Number.isNaN(parsed)) return { valid: false, reason: 'Invalid timestamp format' };
   const age = Date.now() - parsed;
@@ -280,13 +282,27 @@ serve(async (req) => {
     const lalamoveOrderId: string | null = payload.orderId || null;
 
     // Replay protection: reject payloads whose timestamp is stale or futuristic.
-    const freshness = validateTimestampFreshness(payload.timestamp);
+    // Etapa 049: o campo que decide o efeito colateral (eventType) fica FORA do
+    // bloco `data`, portanto fora da assinatura HMAC (security.ts:56-59 assina
+    // `${ts}\r\nPOST\r\n${path}\r\n\r\n${JSON.stringify(data)}`). Quem tenha
+    // visto uma chamada legitima podia reenviar o mesmo `data` com outro
+    // `eventType` (ex.: ORDER_CANCELLED) e a assinatura continuava valendo. O
+    // que fecha isso e o frescor OBRIGATORIO sobre o `timestamp` do topo — o
+    // unico campo temporal que a Lalamove assina (esta no texto da sig). Uma
+    // copia capturada envelhece e passa a receber 409 (REPLAY_REJECTED).
+    const topoTimestamp = (preParsed as { timestamp?: unknown } | null)?.timestamp;
+    const freshnessSource = typeof topoTimestamp === 'number'
+      ? new Date(topoTimestamp * 1000).toISOString() // epoch em SEGUNDOS
+      : typeof topoTimestamp === 'string'
+        ? topoTimestamp
+        : payload.timestamp;
+    const freshness = validateTimestampFreshness(freshnessSource);
     if (!freshness.valid) {
       logger.warn(`[Webhook] Rejected replay: ${freshness.reason}`);
       await supabase.from('webhook_events').insert({
         event_type: 'REPLAY_REJECTED',
         lalamove_order_id: lalamoveOrderId,
-        raw_payload: { event: eventType, timestamp: payload.timestamp, reason: freshness.reason },
+        raw_payload: { event: eventType, timestamp: freshnessSource ?? null, reason: freshness.reason },
         processed: true,
         error_message: freshness.reason,
       });

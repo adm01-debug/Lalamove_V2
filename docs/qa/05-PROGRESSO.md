@@ -201,7 +201,22 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
 - [ ] 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição, por fora do controle de custo do geo-gateway — onda 1 — Média
 - [ ] 048 — llm-wh: o proxy de webhook quebra a assinatura v3 da Lalamove — todo evento repassado por ele é recusado com 401 — onda 1 — Média
-- [ ] 049 — O campo que decide o efeito colateral do webhook (eventType) fica de fora da assinatura HMAC, e a checagem de frescor e opcional — onda 1 — Média
+- [x] 049 — o campo que decide o efeito colateral do webhook (eventType) fica fora da assinatura HMAC, e a checagem de frescor é opcional — onda 1 — Média
+  > A fórmula oficial assina só o bloco `data` (`security.ts:56-59`), mas o switch decide pelo `eventType`, que está fora
+  > dele: uma chamada legítima capturada podia ser reapresentada como outro evento, e a assinatura continuava válida. O
+  > frescor não segurava porque `validateTimestampFreshness` devolvia `valid: true` **sem** timestamp (`index.ts:146`), e
+  > `normalize.ts` zerava o timestamp quando o topo vinha como string.
+  > Feito os itens (1) e (2) do revisor — que ele marcou como os que de fato fecham o buraco: frescor **obrigatório**,
+  > lido do `timestamp` do TOPO (o único campo temporal que está no texto assinado), com epoch em segundos convertido antes
+  > de comparar; e `normalize.ts` aceitando timestamp string numérica. Item (3) do plano (`eventId` como chave de
+  > idempotência) **não** entrou, como o revisor pediu: `eventId` também está fora da assinatura, então o atacante que troca
+  > um troca o outro — daria falsa sensação de segurança.
+  > O handshake sem corpo continua devolvendo 200 antes de qualquer gate (`index.ts:180-186`, intocado) e a fórmula do HMAC
+  > não mudou.
+  > Provado em `security.test.ts` (**26 passed**, 5 casos novos): sem timestamp → recusado; corpo de 10 min atrás →
+  > `Timestamp too old` (vira 409 `REPLAY_REJECTED`); epoch em segundos do topo → aceito; timestamp string numérica não
+  > vira `null`; e um teste que **documenta a superfície real** — trocar `eventType` mantém a assinatura válida (por isso o
+  > gate é o frescor, não a HMAC) e a captura envelhecida é recusada. `deno check` limpo.
 - [ ] 050 — O webhook grava no banco antes de qualquer autenticacao valida, com limite de requisicoes guardado so na memoria do processo e sem politica de retencao — onda 1 — Média
 - [ ] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a propria lista branca de acoes — onda 1 — Média
 - [ ] 052 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador — onda 1 — Média

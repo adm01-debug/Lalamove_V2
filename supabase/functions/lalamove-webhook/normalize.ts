@@ -28,10 +28,17 @@ export function normalizeLalamoveV3Payload(
   const price = (typeof order.price === 'object' && order.price !== null ? order.price : null) as Record<string, unknown> | null;
 
   // timestamp do topo e epoch em SEGUNDOS (ex.: 1775027436); data.updatedAt ja e ISO.
+  // Etapa 049: aceita timestamp em string numerica. Antes caia em null e o
+  // frescor era pulado por falta de campo.
+  const epoch = typeof p.timestamp === 'number'
+    ? p.timestamp
+    : typeof p.timestamp === 'string' && p.timestamp.trim() !== '' && Number.isFinite(Number(p.timestamp))
+      ? Number(p.timestamp)
+      : null;
   const timestamp = typeof d.updatedAt === 'string'
     ? d.updatedAt
-    : typeof p.timestamp === 'number'
-      ? new Date(p.timestamp * 1000).toISOString()
+    : epoch !== null
+      ? new Date(epoch * 1000).toISOString()
       : null;
 
   // "data" plano: campos do order sobem um nivel (status, previousStatus,
