@@ -57,6 +57,23 @@ export function renderTemplate(template: string, vars: TemplateVars): string {
   });
 }
 
+/**
+ * Escapa texto para interpolação em HTML (etapa 052 / M-014).
+ *
+ * Fica separado de `renderTemplate` de propósito: o mesmo texto renderizado vai
+ * para WhatsApp, SMS e Slack, onde `&amp;` apareceria literal para o operador.
+ * Escapar no ponto que monta o HTML — nunca dentro do renderizador.
+ */
+export function escapeHtml(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 /** Variáveis do template que ficaram sem valor — usado no log de envio. */
 export function missingTemplateVars(template: string, vars: TemplateVars): string[] {
   const missing = new Set<string>();
