@@ -2469,6 +2469,7 @@
    "supabase/functions/geo-gateway/providers/google.ts",
    "supabase/functions/geo-gateway/providers/mapbox.ts",
    "supabase/functions/geo-gateway/providers/types.ts",
+   "supabase/functions/geo-gateway/rate-limit.ts",
    "supabase/functions/geo-gateway/resolver.ts"
   ],
   "supabase/functions/geo-gateway/metering.ts": [
@@ -2488,6 +2489,9 @@
   ],
   "supabase/functions/geo-gateway/providers/types.ts": [
    "supabase/functions/_shared/geo-precision.ts"
+  ],
+  "supabase/functions/geo-gateway/rate-limit.ts": [
+   "supabase/functions/geo-gateway/providers/types.ts"
   ],
   "supabase/functions/geo-gateway/resolver.ts": [
    "supabase/functions/geo-gateway/providers/types.ts"

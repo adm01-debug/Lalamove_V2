@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb6a2ae7cd` · branch `main` · 2026-11-28 22:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b4bf3437ca` · branch `main` · 2026-11-28 22:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -828,7 +828,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `operator` | compara | `src/lib/roles.ts`<br>`src/pages/PermissionsPage.tsx` |
 | `role` | `option` | compara | `src/components/ui/accessible-card.tsx` |
 | `role` | `pickup_contact` | escreve | `supabase/functions/_shared/messaging/router.ts`<br>`supabase/functions/job-worker/index.ts` |
-| `role` | `service_role` | compara | `supabase/functions/geo-admin/index.ts`<br>`supabase/functions/route-analyzer/gate.ts`<br>`supabase/functions/seed-fix-rls/index.ts`<br>`supabase/functions/send-notification/index.ts`<br>`supabase/functions/simulate-driver-movement/index.ts` |
+| `role` | `service_role` | compara | `supabase/functions/geo-admin/index.ts`<br>`supabase/functions/geo-gateway/rate-limit.ts`<br>`supabase/functions/route-analyzer/gate.ts`<br>`supabase/functions/seed-fix-rls/index.ts`<br>`supabase/functions/send-notification/index.ts`<br>… +1 |
 | `role` | `string` | compara | `supabase/functions/send-notification/recipients.ts` |
 | `role` | `supplier` | escreve | `supabase/functions/check-driver-alerts/index.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
 | `role` | `system` | escreve | `supabase/functions/route-analyzer/index.ts` |
@@ -2103,6 +2103,7 @@ _nenhum item encontrado_
 | `driver` | `supabase/functions/_shared/messaging/router.ts` |
 | `role` | `supabase/functions/_shared/messaging/router.ts` |
 | `service_role` | `supabase/functions/geo-admin/index.ts` |
+| `service_role` | `supabase/functions/geo-gateway/rate-limit.ts` |
 | `true` | `supabase/functions/mcp-query/index.ts` |
 | `service_role` | `supabase/functions/route-analyzer/gate.ts` |
 | `service_role` | `supabase/functions/seed-fix-rls/index.ts` |
@@ -2113,7 +2114,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1752 testes em 157 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1764 testes em 158 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2122,6 +2123,7 @@ _nenhum item encontrado_
 | `src/__tests__/improvements-validation.test.tsx` | 48 | App QueryClient Stability · getQueryClient pattern ensures singleton behavior · Sidebar Role Filtering Logic · admin can access all items … |
 | `src/lib/lalamoveUapiPayload.test.ts` | 34 | uapiData · desembrulha o payload cru da UAPI · continua aceitando o envelope do proxy externo legado · devolve undefined quando a UAPI recusa a chamada … |
 | `src/types/__tests__/types.test.ts` | 29 | Type Contracts - Order · deve aceitar todas as propriedades obrigatórias · deve aceitar propriedades opcionais · deve validar todos os OrderStatus … |
+| `supabase/functions/lalamove-webhook/security.test.ts` | 26 | [HMAC] FAIL-CLOSED: secret ausente rejeita mesmo com assinatura válida presente · [HMAC] assinatura correta é aceita · [HMAC] assinatura incorreta é rejeitada · [HMAC] prefixo sha256= e caixa alta são normalizados … |
 | `src/utils/__tests__/exportUtils.test.ts` | 25 | exportToCSV · não deve fazer nada com array vazio · deve gerar CSV com headers corretos · deve escapar valores com vírgula … |
 | `supabase/functions/external-db-bridge/index.test.ts` | 25 | classifySeverity: error takes priority · classifySeverity: very_slow threshold at 8000ms · classifySeverity: slow threshold at 3000ms · classifySeverity: normal for fast queries … |
 | `src/components/map/__tests__/markerFactories.test.ts` | 24 | markerFactories · createClusterMarkerElement · escala tamanho logaritmicamente e usa cor crítica quando há criticos · renderiza badges por tipo de veículo ordenados por volume … |
@@ -2129,7 +2131,6 @@ _nenhum item encontrado_
 | `src/components/admin/telemetry/__tests__/AdminTelemetriaPage.test.tsx` | 23 | AdminTelemetriaPage · renders page header · renders stat cards · renders filter controls … |
 | `supabase/functions/_shared/channels/zapp.test.ts` | 23 | zapp: envia POST com Bearer, número só com dígitos e corpo JSON · zapp: omite instance quando ausente · zapp: destinatário vazio não chama a API · zapp: erro HTTP devolve status e trecho do corpo … |
 | `supabase/functions/geo-gateway/mapbox.test.ts` | 22 | autocomplete: Search Box suggest normalizado, sessão exigida, units=0 (sessão conta no gateway) · placeDetails: retrieve → endereço com componentes, precisão exact, routable_point, não retível · geocode: temporário vs permanent decide sku e retainable; structured input vira parâmetros v6 · route: Directions driving-traffic, polyline6 decodificada, legs … |
-| `supabase/functions/lalamove-webhook/security.test.ts` | 21 | [HMAC] FAIL-CLOSED: secret ausente rejeita mesmo com assinatura válida presente · [HMAC] assinatura correta é aceita · [HMAC] assinatura incorreta é rejeitada · [HMAC] prefixo sha256= e caixa alta são normalizados … |
 | `src/hooks/useGeoSearch.test.tsx` | 20 | useAddressSearchBox · busca sugestÃµes com action autocomplete e session_token · isError fica true quando a busca de sugestÃµes falha (ex.: 429) · retrieve manda o mesmo session_token do autocomplete e depois renova para a prÃ³xima sessÃ£o … |
 | `src/lib/__tests__/roles.test.ts` | 20 | roleHierarchy · admin > manager > operator > viewer · ROLE_ORDER é a sequência crescente dos papéis · roleLevel … |
 | `src/utils/__tests__/timeUtils.test.ts` | 20 | getElapsedTime · deve calcular segundos corretamente · deve calcular minutos corretamente · deve calcular horas corretamente … |
@@ -2148,6 +2149,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/lalamoveCatalogCities.test.ts` | 16 | matriz servico x cidade (conferida com a API real) · Curitiba oferece exatamente os 6 servicos que a API lista · Sao Paulo oferece os 14 servicos · LALAGOFOUR existe so em RIO e SAO (nao em BHZ/CWB) … |
 | `src/lib/__tests__/lalamoveReasons.test.ts` | 16 | motivos canônicos Lalamove · todo motivo tem rótulo PT-BR (nenhum fallback para o código) · não há códigos duplicados dentro de cada lista · as opções de UI espelham exatamente o contrato … |
 | `supabase/functions/_shared/messaging/inbound-actions.test.ts` | 16 | etapa 114: confirmacao carimba o pedido e abre evento de rastreio · etapa 114: chegada carimba driver_arrived_at · etapa 114: problema abre incidente, nao confirmacao · etapa 114: atraso sem avaria e LATE_DELIVERY e severidade MEDIUM … |
+| `supabase/functions/lalamove-gateway/route.test.ts` | 16 | nenhuma ação do cliente cai em 400 por ser desconhecida · uapi.getStatus ( · testConnection ( · uapi.getOrders ( … |
 | `scripts/db-audit/check-grants-fresh.test.mjs` | 15 | aceita baselines identicas · ignora mudanca so em metadados (generated_at/note/how_to_regenerate) · falha quando um grant novo aparece no banco (anon_execute) · falha quando um grant e removido do banco (anon_table_select) … |
 | `scripts/db-audit/check-manifest-fresh.test.mjs` | 15 | aceita manifesto identico apesar da ordem e do generated_at · detecta objeto novo na secao  · detecta alteracao de default pelo hash · detecta constraint removida do banco … |
 | `src/hooks/__tests__/useContractVersionUsage.trend.test.ts` | 15 | detectTrend — alerta de reversão de uso v1 · marca amostra insuficiente com menos de 4 pontos válidos · não alerta quando a proporção está descendo · não alerta quando a proporção é estável em zero … |
@@ -2158,7 +2160,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/lalamoveTimeline.test.ts` | 14 | normalizeOrderStatus · mapeia aliases legados e UAPI · retorna null para valores inválidos · buildOrderTimeline … |
 | `supabase/functions/_shared/messaging/inbound.test.ts` | 14 | etapa 113: id da opcao tem prioridade sobre qualquer palavra · etapa 113: digito escolhe a opcao oferecida no envio · etapa 113: digito sem mapa de opcoes nao vira escolha · etapa 113: variacoes de chegada caem na mesma intencao … |
 | `supabase/functions/geo-gateway/error-monitor.test.ts` | 14 | shouldAlert: taxa abaixo do limite não dispara · shouldAlert: taxa exatamente no limite não dispara (é > 5%, não >=) · shouldAlert: taxa acima do limite dispara · shouldAlert: amostra pequena não dispara mesmo com 100% de erro … |
-| `supabase/functions/lalamove-gateway/route.test.ts` | 14 | nenhuma ação do cliente cai em 400 por ser desconhecida · uapi.getStatus ( · testConnection ( · uapi.getOrders ( … |
 | `scripts/db-audit/check-realtime-subscriptions.test.mjs` | 13 | extracts direct channel and shared-hook subscriptions from TypeScript · fails closed for dynamic schemas and object spreads · resolves const event aliases and bracket/bound on calls · resolves imported wrapper aliases and namespaces … |
 | `scripts/db-audit/database-identity.test.mjs` | 13 | fingerprint versionado corresponde ao projeto oficial documentado · extrai project-ref do host direto sem depender de senha · extrai project-ref do usuario do pooler · rejeita host parecido que nao e Supabase Cloud … |
 | `supabase/functions/zapp-callback/ledger.test.ts` | 13 | status delivered atualiza a linha e grava delivered_at · status atrasado nao regride o ledger · status de mensagem desconhecida nao inventa linha · status failed grava failed_at e o codigo do erro … |
@@ -2248,6 +2249,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSLAMetrics.test.ts` | 5 | useSLAMetrics · deve calcular métricas SLA com pedidos completos · deve retornar onTimeRate 100 sem pedidos completos · deve simular 200 pedidos para stress test de statusBreakdown … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
 | `supabase/functions/_shared/channels/whatsapp-test.test.ts` | 5 | teste whatsapp: usa Zapp quando ZAPP_API_URL/KEY existem · teste whatsapp: cai no Evolution quando so ele tem secrets · teste whatsapp: sem secrets devolve null e mensagem de configuracao · teste whatsapp: 401 do Evolution vira provider_rejected/give_up … |
+| `supabase/functions/geo-gateway/rate-limit.test.ts` | 5 | service_role nao tem sub: vira null (sem balde por usuario) · usuario comum usa o sub; sem sub cai em anon · chamada interna nao consume o balde mesmo passando de 20 rotas · a mesma chamada interna nao bloqueia o usuario real no mesmo minuto … |
 | `supabase/functions/job-worker/notification-bridge.test.ts` | 5 | M4: chegada na coleta avisa o motorista · M4: sem motorista nao ha aviso · M4: sem pedido nao ha aviso · M4: evento que fala com o contato da coleta nao vira aviso ao motorista … |
 | `supabase/functions/lalamove-uapi/statement-history.test.ts` | 5 | pagina anterior incompleta prova o fim do historico · pagina anterior cheia nao prova nada · sem pagina anterior no snapshot nao ha prova · pagina vazia mantem o formato da UAPI … |
 | `src/hooks/useNotificationHistory.test.ts` | 4 | historico de notificacoes lendo o ledger (etapa 138) · mapeia a linha de notification_messages para a timeline · linha sem telefone, alerta ou tentativa continua renderizavel · soma ledger e legado no mesmo criterio dos cards |
@@ -2574,13 +2576,15 @@ _nenhum item encontrado_
 | * Função geo → chave de rate limit do Mapbox (`MAPBOX_RATE_LIMITS`). */ | `supabase/functions/geo-gateway/index.ts` |
 | * Limite local por minuto das APIs do Google usadas pelo gateway — guarda de segurança própria, | `supabase/functions/geo-gateway/index.ts` |
 | * Função geo → chave de rate limit do Google (`GOOGLE_RATE_LIMITS`). */ | `supabase/functions/geo-gateway/index.ts` |
-| Rate limit por usuário (uid do JWT): autocomplete 60/min, demais 20/min — em memória por instância. | `supabase/functions/geo-gateway/index.ts` |
 | Nunca lança: falha de alerta não pode derrubar a requisição de mapa. | `supabase/functions/geo-gateway/index.ts` |
 | ── rate limit do provedor (espera a virada da janela) ───────────────── | `supabase/functions/geo-gateway/index.ts` |
 | Etapa 76: se a janela de rate limit do provedor está cheia, aguarda a virada | `supabase/functions/geo-gateway/index.ts` |
 | RATE_LIMITED, indistinguível do rate limit por minuto da etapa 32 — o front | `supabase/functions/geo-gateway/index.ts` |
 | * TTL por (provider, função). 0 = não cacheia. Mapbox temporário não pode ser retido (termos) → 0. */ | `supabase/functions/geo-gateway/metering.ts` |
 | * Etapa 15/211 do plano Mapbox: o TTL não pode ser só constante de código — a política de | `supabase/functions/geo-gateway/metering.ts` |
+| Rate limit por chamador do geo-gateway - extraido do index.ts para ser testavel | `supabase/functions/geo-gateway/rate-limit.ts` |
+| Rate limit por usuário (uid do JWT): autocomplete 60/min, demais 20/min — em memória por instância. | `supabase/functions/geo-gateway/rate-limit.ts` |
+| `resolver.rateGuard`/`waitForCapacity` e pelo `geo_budget`, que é o limite que importa. | `supabase/functions/geo-gateway/rate-limit.ts` |
 | Um lote maior que o limite do minuto nunca cabe: recusa sem gravar o bucket. | `supabase/functions/geo-gateway/resolver.ts` |
 | (até `maxWaitMs`). Retorna `true` quando há folga; `false` se o limite continuar | `supabase/functions/geo-gateway/resolver.ts` |
 | ── Address Validation API (etapa 38; D7: desligada por padrão) ───────── | `supabase/functions/geo-gateway/providers/google.ts` |

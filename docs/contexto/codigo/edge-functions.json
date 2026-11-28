@@ -442,7 +442,7 @@
    "servico": null,
    "entrada": "supabase/functions/geo-admin/index.ts",
    "arquivos": 2,
-   "linhas": 344,
+   "linhas": 346,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -479,8 +479,8 @@
    "nome": "geo-gateway",
    "servico": null,
    "entrada": "supabase/functions/geo-gateway/index.ts",
-   "arquivos": 9,
-   "linhas": 2206,
+   "arquivos": 10,
+   "linhas": 2222,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -537,7 +537,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 9
+   "testes": 10
   },
   {
    "nome": "get-mapbox-token",
@@ -688,7 +688,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-gateway/index.ts",
    "arquivos": 2,
-   "linhas": 578,
+   "linhas": 592,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -820,7 +820,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
    "arquivos": 3,
-   "linhas": 1259,
+   "linhas": 1282,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

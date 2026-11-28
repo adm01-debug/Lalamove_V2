@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "fb6a2ae7cd11281a9559adb0c38ea6ca5521b154",
+  "commit": "b4bf3437ca3e17eecf0bd45a4f81c69fd722dbcf",
   "branch": "main",
-  "data_commit": "2026-11-28T19:02:14-03:00",
+  "data_commit": "2026-11-28T19:14:08-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "b4bf343",
+    "data": "2026-11-28",
+    "assunto": "fix: gateway nao deixa o chamador trocar a action roteada (#463)"
+   },
+   {
+    "sha": "de916bc",
+    "data": "2026-11-28",
+    "assunto": "fix: webhook exige frescor sobre o timestamp assinado (#461)"
+   },
+   {
+    "sha": "325cb4b",
+    "data": "2026-11-28",
+    "assunto": "fix: geo-gateway não põe as chamadas internas no mesmo balde (etapa 046) (#458)"
+   },
    {
     "sha": "fb6a2ae",
     "data": "2026-11-28",
@@ -116,24 +131,9 @@
     "sha": "db76ad8",
     "data": "2026-11-28",
     "assunto": "feat: extrato paginado pela identidade do lancamento (#416)"
-   },
-   {
-    "sha": "abd4a28",
-    "data": "2026-11-26",
-    "assunto": "chore: preserva no repositorio os workflows n8n da operacao (#418)"
-   },
-   {
-    "sha": "f81f8ee",
-    "data": "2026-11-26",
-    "assunto": "chore: atualiza @radix-ui/react-slot para 1.5.0 (#417)"
-   },
-   {
-    "sha": "d771fb6",
-    "data": "2026-11-26",
-    "assunto": "chore: aplica os 6 bumps seguros do Dependabot (#415)"
    }
   ],
-  "arquivos_mudados_7d": 508,
+  "arquivos_mudados_7d": 511,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -144,12 +144,12 @@
     "mudancas": 74
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 65
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 66
    },
    {
-    "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 63
+    "pasta": "src/components/ui",
+    "mudancas": 65
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -180,15 +180,15 @@
     "mudancas": 23
    },
    {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 22
+   },
+   {
     "pasta": "src/components/layout",
     "mudancas": 21
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 20
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 20
    },
    {
@@ -206,11 +206,11 @@
     "mudancas": 26
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 22
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 20
    },
    {
@@ -230,12 +230,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
+    "arquivo": "supabase/functions/geo-gateway/index.ts",
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/index.ts",
-    "mudancas": 12
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -282,11 +282,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-    "mudancas": 10
+    "arquivo": "package.json",
+    "mudancas": 9
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 9
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1194,
-  "arquivos_codigo": 761,
-  "linhas_codigo": 148783,
+  "arquivos_total": 1196,
+  "arquivos_codigo": 763,
+  "linhas_codigo": 148951,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 216,
   "cron_jobs": 24,
-  "testes": 207,
+  "testes": 208,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 152,
-   "linhas": 33707
+   "arquivos": 154,
+   "linhas": 33875
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -614,7 +614,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1079
+   "linhas": 1095
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",
@@ -686,7 +686,7 @@
   "console_log": 433,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 5,
+  "todos": 6,
   "arquivos_acima_500_linhas": 26
  },
  "todos": [
@@ -719,6 +719,12 @@
    "linha": 345,
    "tipo": "TODO",
    "texto": "o resto de `p` (geometries, overview, steps,"
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/rate-limit.ts",
+   "linha": 10,
+   "tipo": "TODO",
+   "texto": "o trabalho de fila"
   }
  ],
  "alertas": {

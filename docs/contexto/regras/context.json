@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fb6a2ae7cd11281a9559adb0c38ea6ca5521b154",
+  "sha": "b4bf3437ca3e17eecf0bd45a4f81c69fd722dbcf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 22:07 UTC",
-  "files_total": 1188,
-  "code_files": 997,
-  "code_lines": 171512
+  "generated_at": "2026-11-28 22:19 UTC",
+  "files_total": 1190,
+  "code_files": 999,
+  "code_lines": 171680
  },
  "version": "1.3.2",
- "facts_hash": "572a2b7b2dd13571",
+ "facts_hash": "9b71ba85d3b650d8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 399,
+   ".ts": 401,
    ".tsx": 247,
    ".sql": 227,
    ".mjs": 111,
@@ -23468,8 +23468,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 152,
-   "lines": 33707,
+   "files": 154,
+   "lines": 33875,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23552,6 +23552,7 @@
     "index.ts: DEFAULT_SETTINGS",
     "metering.ts: CACHE_TTL_S, resolveTtl, sha256, stableStringify, cacheKey, cacheGet",
     "polyline.ts: decodePolyline, encodePolyline, simplify",
+    "rate-limit.ts: userAllowed, uidFromJwt",
     "resolver.ts: GeoSettingRow, BudgetRow, QuotaRow, ResolverDeps, PRIMARY_SKU, mergeSettings",
     "google.ts: GoogleOptions, GoogleProvider",
     "mapbox.ts: MAPBOX_RATE_LIMITS, MapboxOptions, MapboxProvider",
@@ -23560,8 +23561,7 @@
     "coordinates.ts: stopsCoords, persistOrderCoordinates",
     "geocode-fallback.ts: GeocodeFallbackResult, GeocodeFallbackDeps, geocodeAddress, geocodeOrderFallback",
     "index.ts: CHANGE_DRIVER_REASONS",
-    "route.ts: GatewayTarget, RoutedCall, UnsupportedCall, RouteResult, isUnsupported, translateParams",
-    "session-renewal.ts: REFRESH_TOKEN_MIN_LENGTH, hasUsableRefreshToken"
+    "route.ts: GatewayTarget, RoutedCall, UnsupportedCall, RouteResult, isUnsupported, translateParams"
    ],
    "docs": [
     "bitrix24-domain.ts: Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …",
@@ -23648,6 +23648,8 @@
     "supabase/functions/geo-gateway/metering.ts",
     "supabase/functions/geo-gateway/polyline.test.ts",
     "supabase/functions/geo-gateway/polyline.ts",
+    "supabase/functions/geo-gateway/rate-limit.test.ts",
+    "supabase/functions/geo-gateway/rate-limit.ts",
     "supabase/functions/geo-gateway/resolver.test.ts",
     "supabase/functions/geo-gateway/resolver.ts",
     "supabase/functions/geo-gateway/providers/google.ts",
@@ -23658,9 +23660,7 @@
     "supabase/functions/job-worker/eta-delay.test.ts",
     "supabase/functions/job-worker/geo-backfill-orders.test.ts",
     "supabase/functions/job-worker/geo-freshness.test.ts",
-    "supabase/functions/job-worker/index.ts",
-    "supabase/functions/job-worker/notification-bridge.test.ts",
-    "supabase/functions/job-worker/route-fixture-replay.test.ts"
+    "supabase/functions/job-worker/index.ts"
    ]
   },
   {
@@ -28752,6 +28752,10 @@
     "value": "service_role"
    },
    {
+    "file": "supabase/functions/geo-gateway/rate-limit.ts",
+    "value": "service_role"
+   },
+   {
     "file": "supabase/functions/mcp-query/index.ts",
     "value": "true"
    },
@@ -29435,10 +29439,6 @@
    },
    {
     "file": "supabase/functions/geo-gateway/index.ts",
-    "text": "Rate limit por usuário (uid do JWT): autocomplete 60/min, demais 20/min — em memória por instância."
-   },
-   {
-    "file": "supabase/functions/geo-gateway/index.ts",
     "text": "Nunca lança: falha de alerta não pode derrubar a requisição de mapa."
    },
    {
@@ -29460,6 +29460,18 @@
    {
     "file": "supabase/functions/geo-gateway/metering.ts",
     "text": "* Etapa 15/211 do plano Mapbox: o TTL não pode ser só constante de código — a política de"
+   },
+   {
+    "file": "supabase/functions/geo-gateway/rate-limit.ts",
+    "text": "Rate limit por chamador do geo-gateway - extraido do index.ts para ser testavel"
+   },
+   {
+    "file": "supabase/functions/geo-gateway/rate-limit.ts",
+    "text": "Rate limit por usuário (uid do JWT): autocomplete 60/min, demais 20/min — em memória por instância."
+   },
+   {
+    "file": "supabase/functions/geo-gateway/rate-limit.ts",
+    "text": "`resolver.rateGuard`/`waitForCapacity` e pelo `geo_budget`, que é o limite que importa."
    },
    {
     "file": "supabase/functions/geo-gateway/resolver.ts",
@@ -37349,6 +37361,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/geo-gateway/rate-limit.ts",
+    "field": "role",
+    "value": "service_role",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/geo-gateway/providers/google.ts",
     "field": "status",
     "value": "ZERO_RESULTS",
@@ -44601,6 +44619,26 @@
     "name": "simplify: remove pontos colineares, mantém extremos e curvas"
    },
    {
+    "file": "supabase/functions/geo-gateway/rate-limit.test.ts",
+    "name": "service_role nao tem sub: vira null (sem balde por usuario)"
+   },
+   {
+    "file": "supabase/functions/geo-gateway/rate-limit.test.ts",
+    "name": "usuario comum usa o sub; sem sub cai em anon"
+   },
+   {
+    "file": "supabase/functions/geo-gateway/rate-limit.test.ts",
+    "name": "chamada interna nao consume o balde mesmo passando de 20 rotas"
+   },
+   {
+    "file": "supabase/functions/geo-gateway/rate-limit.test.ts",
+    "name": "a mesma chamada interna nao bloqueia o usuario real no mesmo minuto"
+   },
+   {
+    "file": "supabase/functions/geo-gateway/rate-limit.test.ts",
+    "name": "balde por usuario continua barrando na 21a rota do minuto"
+   },
+   {
     "file": "supabase/functions/geo-gateway/resolver.test.ts",
     "name": "primário configurado é escolhido; Google sem chave cai para fallback Mapbox"
    },
@@ -45058,6 +45096,14 @@
    },
    {
     "file": "supabase/functions/lalamove-gateway/route.test.ts",
+    "name": "params reservados (action, key) são descartados: o chamador não troca a ação roteada"
+   },
+   {
+    "file": "supabase/functions/lalamove-gateway/route.test.ts",
+    "name": "alias também não escapa do filtro de reservados"
+   },
+   {
+    "file": "supabase/functions/lalamove-gateway/route.test.ts",
     "name": "target uapi também resolve as ações v3 (o front manda tudo como unified)"
    },
    {
@@ -45271,6 +45317,26 @@
    {
     "file": "supabase/functions/lalamove-webhook/security.test.ts",
     "name": "[HMAC v3] path alternativo na lista tambem valida"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/security.test.ts",
+    "name": "[frescor] sem timestamp e recusado (antes era pulado)"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/security.test.ts",
+    "name": "[frescor] corpo assinado ha 10 min e recusado: replay de captura vira 409"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/security.test.ts",
+    "name": "[frescor] timestamp epoch em SEGUNDOS do topo do corpo e aceito quando novo"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/security.test.ts",
+    "name": "[v3 normalize] timestamp do topo em string numerica nao vira null"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/security.test.ts",
+    "name": "[HMAC v3] eventType trocado nao invalida a assinatura: quem defende e o frescor"
    },
    {
     "file": "supabase/functions/lalamove-webhook/security.test.ts",
@@ -52126,6 +52192,7 @@
      ],
      "service_role": [
       "compara:supabase/functions/geo-admin/index.ts",
+      "compara:supabase/functions/geo-gateway/rate-limit.ts",
       "compara:supabase/functions/route-analyzer/gate.ts",
       "compara:supabase/functions/seed-fix-rls/index.ts",
       "compara:supabase/functions/send-notification/index.ts",
@@ -53648,6 +53715,8 @@
    "supabase/functions/geo-admin/index.ts",
    "supabase/functions/geo-gateway/index.ts",
    "supabase/functions/geo-gateway/metering.ts",
+   "supabase/functions/geo-gateway/rate-limit.test.ts",
+   "supabase/functions/geo-gateway/rate-limit.ts",
    "supabase/functions/job-worker/index.ts",
    "supabase/functions/lalamove-api/geocode-fallback.test.ts",
    "supabase/functions/lalamove-api/geocode-fallback.ts",
@@ -78088,7 +78157,7 @@
   },
   "supabase/functions/geo-admin/index.ts": {
    "path": "supabase/functions/geo-admin/index.ts",
-   "lines": 235,
+   "lines": 237,
    "tables": [
     {
      "table": "user_roles",
@@ -78396,7 +78465,7 @@
   },
   "supabase/functions/geo-gateway/index.ts": {
    "path": "supabase/functions/geo-gateway/index.ts",
-   "lines": 368,
+   "lines": 347,
    "exports": [
     "const DEFAULT_SETTINGS"
    ],
@@ -78474,7 +78543,6 @@
     "* Função geo → chave de rate limit do Mapbox (`MAPBOX_RATE_LIMITS`). */",
     "* Limite local por minuto das APIs do Google usadas pelo gateway — guarda de segurança própria,",
     "* Função geo → chave de rate limit do Google (`GOOGLE_RATE_LIMITS`). */",
-    "Rate limit por usuário (uid do JWT): autocomplete 60/min, demais 20/min — em memória por instância.",
     "Nunca lança: falha de alerta não pode derrubar a requisição de mapa.",
     "── rate limit do provedor (espera a virada da janela) ─────────────────",
     "Etapa 76: se a janela de rate limit do provedor está cheia, aguarda a virada",
@@ -78602,6 +78670,44 @@
     "function simplify"
    ],
    "doc": "Polyline (Google Encoded Polyline Algorithm). precision 5 = Google/Mapbox `polyline`, 6 = Mapbox `polyline6`."
+  },
+  "supabase/functions/geo-gateway/rate-limit.test.ts": {
+   "path": "supabase/functions/geo-gateway/rate-limit.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "service_role nao tem sub: vira null (sem balde por usuario)",
+    "usuario comum usa o sub; sem sub cai em anon",
+    "chamada interna nao consume o balde mesmo passando de 20 rotas",
+    "a mesma chamada interna nao bloqueia o usuario real no mesmo minuto",
+    "balde por usuario continua barrando na 21a rota do minuto"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/geo-gateway/rate-limit.ts": {
+   "path": "supabase/functions/geo-gateway/rate-limit.ts",
+   "lines": 37,
+   "exports": [
+    "function userAllowed",
+    "function uidFromJwt"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "service_role",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "service_role"
+   ],
+   "rule_comments": [
+    "Rate limit por chamador do geo-gateway - extraido do index.ts para ser testavel",
+    "Rate limit por usuário (uid do JWT): autocomplete 60/min, demais 20/min — em memória por instância.",
+    "`resolver.rateGuard`/`waitForCapacity` e pelo `geo_budget`, que é o limite que importa."
+   ],
+   "doc": "Rate limit por chamador do geo-gateway - extraido do index.ts para ser testavel (importar o index dispara Deno.serve e cria o client Supabase no topo).",
+   "uses_service_role": true
   },
   "supabase/functions/geo-gateway/resolver.test.ts": {
    "path": "supabase/functions/geo-gateway/resolver.test.ts",
@@ -79592,7 +79698,7 @@
   },
   "supabase/functions/lalamove-gateway/index.ts": {
    "path": "supabase/functions/lalamove-gateway/index.ts",
-   "lines": 428,
+   "lines": 431,
    "tables": [
     {
      "table": "lalamove_rate_limits",
@@ -79641,7 +79747,7 @@
   },
   "supabase/functions/lalamove-gateway/route.test.ts": {
    "path": "supabase/functions/lalamove-gateway/route.test.ts",
-   "lines": 131,
+   "lines": 149,
    "is_test": true,
    "errors": [
     "${action} deveria ser unsupported",
@@ -79668,13 +79774,15 @@
     "ação desconhecida devolve null (vira 400, não 500)",
     "params em snake_case viram camelCase para as edges",
     "translateParams ignora valor não-string e não inventa chave",
+    "params reservados (action, key) são descartados: o chamador não troca a ação roteada",
+    "alias também não escapa do filtro de reservados",
     "target uapi também resolve as ações v3 (o front manda tudo como unified)"
    ],
    "uses_service_role": true
   },
   "supabase/functions/lalamove-gateway/route.ts": {
    "path": "supabase/functions/lalamove-gateway/route.ts",
-   "lines": 150,
+   "lines": 161,
    "exports": [
     "type GatewayTarget",
     "interface RoutedCall",
@@ -80190,7 +80298,10 @@
   },
   "supabase/functions/lalamove-webhook/index.ts": {
    "path": "supabase/functions/lalamove-webhook/index.ts",
-   "lines": 1079,
+   "lines": 1095,
+   "exports": [
+    "function validateTimestampFreshness"
+   ],
    "tables": [
     {
      "table": "webhook_events",
@@ -80516,7 +80627,7 @@
   },
   "supabase/functions/lalamove-webhook/normalize.ts": {
    "path": "supabase/functions/lalamove-webhook/normalize.ts",
-   "lines": 72,
+   "lines": 79,
    "exports": [
     "function normalizeLalamoveV3Payload"
    ],
@@ -80524,9 +80635,12 @@
   },
   "supabase/functions/lalamove-webhook/security.test.ts": {
    "path": "supabase/functions/lalamove-webhook/security.test.ts",
-   "lines": 204,
+   "lines": 255,
    "is_test": true,
    "doc": "Testes do gate de assinatura HMAC do webhook (fail-closed). Rodam in-memory (só WebCrypto local, sem rede). Executados no job contract-tests do CI.",
+   "temporal": [
+    "const dezMinAtras = new Date(Date.now() - 10 * 60 * 1000).toISOString();"
+   ],
    "tests": [
     "[HMAC] FAIL-CLOSED: secret ausente rejeita mesmo com assinatura válida presente",
     "[HMAC] assinatura correta é aceita",
@@ -80539,6 +80653,11 @@
     "[HMAC v3] assinatura errada e rejeitada",
     "[HMAC v3] FAIL-CLOSED sem secret",
     "[HMAC v3] path alternativo na lista tambem valida",
+    "[frescor] sem timestamp e recusado (antes era pulado)",
+    "[frescor] corpo assinado ha 10 min e recusado: replay de captura vira 409",
+    "[frescor] timestamp epoch em SEGUNDOS do topo do corpo e aceito quando novo",
+    "[v3 normalize] timestamp do topo em string numerica nao vira null",
+    "[HMAC v3] eventType trocado nao invalida a assinatura: quem defende e o frescor",
     "[v3 normalize] ORDER_STATUS_CHANGED (PDF p.14): event/orderId/status/timestamp",
     "[v3 normalize] DRIVER_ASSIGNED (PDF p.22): campos do driver sobem renomeados",
     "[v3 normalize] WALLET_BALANCE_CHANGED (PDF p.26): balance vira escalar, sem orderId",
@@ -83198,10 +83317,46 @@
   }
  },
  "git": {
-  "sha": "fb6a2ae7cd11281a9559adb0c38ea6ca5521b154",
+  "sha": "b4bf3437ca3e17eecf0bd45a4f81c69fd722dbcf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "b4bf343",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: gateway nao deixa o chamador trocar a action roteada (#463)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/lalamove-gateway/index.ts",
+     "supabase/functions/lalamove-gateway/route.test.ts",
+     "supabase/functions/lalamove-gateway/route.ts"
+    ]
+   },
+   {
+    "sha": "de916bc",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: webhook exige frescor sobre o timestamp assinado (#461)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/normalize.ts",
+     "supabase/functions/lalamove-webhook/security.test.ts"
+    ]
+   },
+   {
+    "sha": "325cb4b",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: geo-gateway não põe as chamadas internas no mesmo balde (etapa 046) (#458)",
+    "files": [
+     "supabase/functions/geo-admin/index.ts",
+     "supabase/functions/geo-gateway/index.ts",
+     "supabase/functions/geo-gateway/rate-limit.test.ts",
+     "supabase/functions/geo-gateway/rate-limit.ts"
+    ]
+   },
    {
     "sha": "fb6a2ae",
     "date": "2026-11-28",
@@ -83543,41 +83698,12 @@
      "scripts/uapi-collector/README.md",
      "scripts/uapi-collector/collect.mjs"
     ]
-   },
-   {
-    "sha": "b1774dc",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: coletor pagina extrato e cupons dinamicamente (#403)",
-    "files": [
-     "scripts/uapi-collector/collect.mjs"
-    ]
-   },
-   {
-    "sha": "2725ebd",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: alerta quando a sessao UAPI nao tem renovacao automatica (#402)",
-    "files": [
-     "supabase/functions/lalamove-token-refresh/index.ts",
-     "supabase/functions/lalamove-token-refresh/session-renewal.test.ts",
-     "supabase/functions/lalamove-token-refresh/session-renewal.ts"
-    ]
-   },
-   {
-    "sha": "6667c5b",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: coletor UAPI passa a rodar o collect.mjs da main (#401)",
-    "files": [
-     "scripts/uapi-collector/run.sh"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    18
+    20
    ],
    [
     ".github/workflows/ci.yml",
@@ -83600,8 +83726,8 @@
     3
    ],
    [
-    "scripts/uapi-collector/collect.mjs",
-    3
+    "supabase/functions/geo-gateway/index.ts",
+    2
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -83652,8 +83778,8 @@
     2
    ],
    [
-    "src/hooks/useSystemHealth.ts",
-    1
+    "scripts/uapi-collector/collect.mjs",
+    2
    ]
   ]
  }

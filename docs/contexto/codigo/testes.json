@@ -14,21 +14,21 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 207,
+ "total": 208,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 60,
+  "edge (deno)": 61,
   "guard (node --test)": 34,
   "unit (vitest)": 95
  },
  "onde_ficam": [
   {
-   "padrao": "co-localizado (__tests__)",
-   "arquivos": 62
+   "padrao": "supabase/functions/<edge>",
+   "arquivos": 63
   },
   {
-   "padrao": "supabase/functions/<edge>",
+   "padrao": "co-localizado (__tests__)",
    "arquivos": 62
   },
   {
@@ -1571,6 +1571,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/geo-gateway/rate-limit.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 44,
+   "testa": [
+    "supabase/functions/geo-gateway/rate-limit.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/geo-gateway/resolver.test.ts",
    "tipo": "edge (deno)",
    "linhas": 160,
@@ -1654,11 +1663,11 @@
   {
    "arquivo": "supabase/functions/lalamove-gateway/route.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 131,
+   "linhas": 149,
    "testa": [
     "supabase/functions/lalamove-gateway/route.ts"
    ],
-   "casos": 16
+   "casos": 18
   },
   {
    "arquivo": "supabase/functions/lalamove-token-refresh/session-renewal.test.ts",
@@ -1726,12 +1735,13 @@
   {
    "arquivo": "supabase/functions/lalamove-webhook/security.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 204,
+   "linhas": 255,
    "testa": [
+    "supabase/functions/lalamove-webhook/index.ts",
     "supabase/functions/lalamove-webhook/normalize.ts",
     "supabase/functions/lalamove-webhook/security.ts"
    ],
-   "casos": 21
+   "casos": 26
   },
   {
    "arquivo": "supabase/functions/new-device-alert/authorize.test.ts",
@@ -2057,6 +2067,7 @@
   "supabase/functions/geo-gateway/providers/google.ts": 1,
   "supabase/functions/geo-gateway/providers/mapbox.ts": 1,
   "supabase/functions/geo-gateway/providers/types.ts": 3,
+  "supabase/functions/geo-gateway/rate-limit.ts": 1,
   "supabase/functions/geo-gateway/resolver.ts": 2,
   "supabase/functions/job-worker/index.ts": 5,
   "supabase/functions/lalamove-api/coordinates.ts": 1,
@@ -2069,6 +2080,7 @@
   "supabase/functions/lalamove-uapi/session-health.ts": 1,
   "supabase/functions/lalamove-uapi/statement-history.ts": 1,
   "supabase/functions/lalamove-uapi/statement-items.ts": 1,
+  "supabase/functions/lalamove-webhook/index.ts": 1,
   "supabase/functions/lalamove-webhook/normalize.ts": 1,
   "supabase/functions/lalamove-webhook/security.ts": 1,
   "supabase/functions/new-device-alert/authorize.ts": 1,

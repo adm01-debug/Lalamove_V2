@@ -21,8 +21,8 @@
    "src/integrations (4)"
   ],
   "testes": [
+   "supabase/functions/<edge> (63)",
    "co-localizado (__tests__) (62)",
-   "supabase/functions/<edge> (62)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: gateway nao deixa o chamador trocar a action roteada (#463)",
+   "fix: webhook exige frescor sobre o timestamp assinado (#461)",
+   "fix: geo-gateway não põe as chamadas internas no mesmo balde (etapa 046) (#458)",
    "fix: get-mapbox-token exige papel e nao devolve o token no health check (#459)",
-   "fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)",
-   "fix: papel temporario vencido deixa de liberar acesso na interface (#449)",
-   "fix: login por biometria verifica a assinatura no servidor (#438)",
-   "fix: exportacao em PDF escapa o texto do banco (#448)"
+   "fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
