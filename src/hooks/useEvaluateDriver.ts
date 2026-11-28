@@ -71,7 +71,7 @@ interface FlatEvaluationResponse {
  * nao via score, bloqueio nem aviso de aprovacao manual.
  */
 export function normalizeEvaluationResponse(
-  data: EvaluationResult | FlatEvaluationResponse,
+  data: EvaluationResult | FlatEvaluationResponse | null | undefined,
   input: EvaluateDriverInput,
 ): EvaluationResult {
   if (data && typeof data === 'object' && 'evaluation' in data && data.evaluation) {
