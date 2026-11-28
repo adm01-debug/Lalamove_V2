@@ -2388,12 +2388,14 @@
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/bitrix24-process-queue/index.ts": [
+   "supabase/functions/_shared/bitrix24-domain.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/bitrix24-sync/index.ts": [
+   "supabase/functions/_shared/bitrix24-domain.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
@@ -2433,6 +2435,7 @@
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/external-db-bridge/index.ts": [
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
@@ -2584,6 +2587,7 @@
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/send-notification/index.ts": [
+   "supabase/functions/_shared/bitrix24-domain.ts",
    "supabase/functions/_shared/channels/sms.ts",
    "supabase/functions/_shared/channels/zapp.ts",
    "supabase/functions/_shared/contract.ts",

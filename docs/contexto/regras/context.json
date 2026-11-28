@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2a2a553bc59e68508bbc8df008f510f1ee089dcc",
+  "sha": "92d67ffd1739bcff0b907f3d44396c979ed0f54b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 16:51 UTC",
-  "files_total": 1169,
-  "code_files": 978,
-  "code_lines": 168487
+  "generated_at": "2026-11-28 17:13 UTC",
+  "files_total": 1171,
+  "code_files": 980,
+  "code_lines": 168682
  },
  "version": "1.3.2",
- "facts_hash": "68765ca282c498a9",
+ "facts_hash": "33be3ce857dfc3c2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 382,
+   ".ts": 384,
    ".tsx": 247,
    ".sql": 225,
    ".mjs": 111,
@@ -19358,10 +19358,7 @@
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://${tokenData.domain}/oauth/token/…",
-     "https://${tokenData.domain}/rest/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -19391,9 +19388,7 @@
      "SUPABASE_URL"
     ],
     "external": [
-     "https://${domain}/oauth/token/…",
-     "https://${tokenData.domain}/oauth/token/…",
-     "https://${tokenData.domain}/rest/…"
+     "https://${domain}/oauth/token/…"
     ],
     "invokes": [],
     "doc": "",
@@ -19557,7 +19552,8 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
-     "query_telemetry"
+     "query_telemetry",
+     "user_roles"
     ],
     "env": [
      "EXTERNAL_DB_ALLOWED_RPCS",
@@ -20056,7 +20052,6 @@
      "SUPABASE_URL"
     ],
     "external": [
-     "https://${token.domain}/rest/…",
      "https://api.resend.com/emails"
     ],
     "invokes": [
@@ -22747,7 +22742,7 @@
   {
    "module": "src/hooks",
    "files": 117,
-   "lines": 20293,
+   "lines": 20297,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23399,8 +23394,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 135,
-   "lines": 30914,
+   "files": 137,
+   "lines": 31105,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23452,6 +23447,7 @@
    ],
    "exports": [
     "auth.ts: requireRole, requireAdmin",
+    "bitrix24-domain.ts: ResolucaoDominio, normalizarHost, resolverDominioBitrix24, urlPortalBitrix24",
     "contract.ts: ContractVersion, SUPPORTED_VERSIONS, DEFAULT_VERSION, RECOMMENDED_VERSION, DEPRECATED_VERSIONS, DEPRECATION_SCHEDULE",
     "cors.ts: corsHeaders",
     "geo-precision.ts: GeoPrecision, ACCURACY_TO_PRECISION, precisionFromAccuracy",
@@ -23489,16 +23485,15 @@
     "index.ts: CHANGE_DRIVER_REASONS",
     "route.ts: GatewayTarget, RoutedCall, UnsupportedCall, RouteResult, isUnsupported, translateParams",
     "session-renewal.ts: REFRESH_TOKEN_MIN_LENGTH, hasUsableRefreshToken",
-    "snapshot-watchdog.ts: SnapshotHealthReason, SnapshotHealth, evaluateSnapshotHealth, CRITICAL_SNAPSHOT_RESOURCES, SnapshotResourceRow, ResourceFreshness",
-    "uapi-direct.ts: UAPI_HEADERS, UapiRefreshRequest, buildUapiRefreshRequest, UapiRefreshResult, parseUapiRefreshResponse"
+    "snapshot-watchdog.ts: SnapshotHealthReason, SnapshotHealth, evaluateSnapshotHealth, CRITICAL_SNAPSHOT_RESOURCES, SnapshotResourceRow, ResourceFreshness"
    ],
    "docs": [
+    "bitrix24-domain.ts: Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …",
     "contract.integration.test.ts: ============================================================================ Testes de INTEGRAÇÃO I/O REAIS — chamam as Edge Functions IMPLANTADAS via HTTP e validam, contra o runtime real: 1. 422 → payload sem campo obrigatório retorna o formato único de erro. 2. Tipos → payload com tipo/enum incor …",
     "contract.test.ts: ============================================================================ Testes de Contrato — Validam que payloads válidos e inválidos produzem respostas CONSISTENTES em todos os webhooks e Edge Functions. Cobertura: - Payload válido → ok:true - Campos ausentes → 422 + formato único - Tipos inco …",
     "contract.ts: ============================================================================ Contract Layer — Validação de schema + formato único de erro para todas as Edge Functions e webhooks. Objetivos (Front-End/Back-End Sênior): - Formato de erro 422 CONSISTENTE em TODOS os endpoints: { error: { code, message, …",
     "cors.ts: Shared CORS headers for Edge Functions In production, you should ideally restrict 'Access-Control-Allow-Origin' to your specific frontend domain(s).",
-    "geo-precision.ts: Precisao de geocodificacao — fonte unica do mapeamento `accuracy` do Mapbox (`properties.coordinates.accuracy`) para o vocabulario de negocio `GeoPrecision`. Etapa 13 do plano de 100 etapas: o mapa vivia so dentro de `geo-gateway/providers/mapbox.ts`. Extraido para ca porque o `geo-gateway` nao e o …",
-    "guardian-freshness.ts: Atualidade do dado antes de virar alerta. O cron do Guardian roda a cada 2 min e lia TODO registro de `active_tracking`, sem olhar quando o dado foi atualizado. Com trackings orfaos (nunca encerrados depois que a sincronizacao parou) ligar DRIVER_STOPPED/ROUTE_DEVIATION gerava alerta CRITICO falso d …"
+    "geo-precision.ts: Precisao de geocodificacao — fonte unica do mapeamento `accuracy` do Mapbox (`properties.coordinates.accuracy`) para o vocabulario de negocio `GeoPrecision`. Etapa 13 do plano de 100 etapas: o mapa vivia so dentro de `geo-gateway/providers/mapbox.ts`. Extraido para ca porque o `geo-gateway` nao e o …"
    ],
    "deps": [
     "https:",
@@ -23511,6 +23506,8 @@
    ],
    "file_list": [
     "supabase/functions/_shared/auth.ts",
+    "supabase/functions/_shared/bitrix24-domain.test.ts",
+    "supabase/functions/_shared/bitrix24-domain.ts",
     "supabase/functions/_shared/contract.integration.test.ts",
     "supabase/functions/_shared/contract.test.ts",
     "supabase/functions/_shared/contract.ts",
@@ -23587,9 +23584,7 @@
     "supabase/functions/job-worker/notification-bridge.test.ts",
     "supabase/functions/job-worker/route-fixture-replay.test.ts",
     "supabase/functions/lalamove-api/coordinates.test.ts",
-    "supabase/functions/lalamove-api/coordinates.ts",
-    "supabase/functions/lalamove-api/geocode-fallback.test.ts",
-    "supabase/functions/lalamove-api/geocode-fallback.ts"
+    "supabase/functions/lalamove-api/coordinates.ts"
    ]
   },
   {
@@ -25813,12 +25808,7 @@
     "supabase/functions/bitrix24-sync/index.ts"
    ],
    "https://${token.domain}": [
-    "supabase/functions/send-notification/index.ts",
     "supabase/functions/test-notification/index.ts"
-   ],
-   "https://${tokenData.domain}": [
-    "supabase/functions/bitrix24-process-queue/index.ts",
-    "supabase/functions/bitrix24-sync/index.ts"
    ],
    "https://ai.gateway.lovable.dev": [
     "supabase/functions/route-analyzer/index.ts"
@@ -28601,10 +28591,6 @@
     "value": "role"
    },
    {
-    "file": "supabase/functions/external-db-bridge/index.ts",
-    "value": "admin"
-   },
-   {
     "file": "supabase/functions/geo-admin/index.ts",
     "value": "service_role"
    },
@@ -29031,6 +29017,14 @@
     "text": "* O role é resolvido em duas etapas, para não bloquear quem tem permissão:"
    },
    {
+    "file": "supabase/functions/_shared/bitrix24-domain.ts",
+    "text": "// A regra aqui e igualdade com valor configurado, nunca sufixo/regex: um dominio"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-domain.ts",
+    "text": "Aceita apenas host puro (sem esquema, sem caminho, sem porta, sem espaco)."
+   },
+   {
     "file": "supabase/functions/_shared/contract.ts",
     "text": "Contract Layer — Validação de schema + formato único de erro para todas as"
    },
@@ -29220,7 +29214,7 @@
    },
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
-    "text": "Apenas administradores podem acessar o banco externo."
+    "text": "Apenas administradores: leitura E escrita no banco externo rodam com a"
    },
    {
     "file": "supabase/functions/geo-admin/index.ts",
@@ -42795,6 +42789,34 @@
     "name": "deve formatar dias horas minutos"
    },
    {
+    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
+    "name": "normalizarHost aceita host puro e limpa esquema/caminho"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
+    "name": "normalizarHost rejeita esquema, porta, espaco interno e valores nao-string"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
+    "name": "secret vence o dominio gravado"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
+    "name": "dominio envenenado por sufixo e recusado quando o secret define o portal"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
+    "name": "sem secret, cai no dominio gravado quando ele e host valido"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
+    "name": "sem secret e sem dominio gravado, falha com motivo"
+   },
+   {
+    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
+    "name": "secret invalido falha em vez de cair no gravado"
+   },
+   {
     "file": "supabase/functions/_shared/contract.integration.test.ts",
     "name": "[I/O][${c.fn}] campo ausente → 422 formato único"
    },
@@ -43885,6 +43907,10 @@
    {
     "file": "supabase/functions/external-db-bridge/index.test.ts",
     "name": "external-db-bridge: CORS preflight responds 200"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/index.test.ts",
+    "name": "external-db-bridge: sessao sem papel admin recebe 403"
    },
    {
     "file": "supabase/functions/external-db-bridge/index.test.ts",
@@ -53070,6 +53096,7 @@
    "supabase/functions/escalate-alerts/index.ts",
    "supabase/functions/evaluate-driver/index.ts",
    "supabase/functions/external-companies/index.ts",
+   "supabase/functions/external-db-bridge/index.test.ts",
    "supabase/functions/external-db-bridge/index.ts",
    "supabase/functions/geo-admin/index.ts",
    "supabase/functions/geo-gateway/index.ts",
@@ -66733,7 +66760,7 @@
   },
   "src/hooks/useBitrix24.ts": {
    "path": "src/hooks/useBitrix24.ts",
-   "lines": 262,
+   "lines": 266,
    "exports": [
     "function useBitrix24"
    ],
@@ -74993,6 +75020,35 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/bitrix24-domain.test.ts": {
+   "path": "supabase/functions/_shared/bitrix24-domain.test.ts",
+   "lines": 51,
+   "is_test": true,
+   "tests": [
+    "normalizarHost aceita host puro e limpa esquema/caminho",
+    "normalizarHost rejeita esquema, porta, espaco interno e valores nao-string",
+    "secret vence o dominio gravado",
+    "dominio envenenado por sufixo e recusado quando o secret define o portal",
+    "sem secret, cai no dominio gravado quando ele e host valido",
+    "sem secret e sem dominio gravado, falha com motivo",
+    "secret invalido falha em vez de cair no gravado"
+   ]
+  },
+  "supabase/functions/_shared/bitrix24-domain.ts": {
+   "path": "supabase/functions/_shared/bitrix24-domain.ts",
+   "lines": 61,
+   "exports": [
+    "type ResolucaoDominio",
+    "function normalizarHost",
+    "function resolverDominioBitrix24",
+    "function urlPortalBitrix24"
+   ],
+   "rule_comments": [
+    "// A regra aqui e igualdade com valor configurado, nunca sufixo/regex: um dominio",
+    "Aceita apenas host puro (sem esquema, sem caminho, sem porta, sem espaco)."
+   ],
+   "doc": "Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …"
+  },
   "supabase/functions/_shared/contract.integration.test.ts": {
    "path": "supabase/functions/_shared/contract.integration.test.ts",
    "lines": 271,
@@ -75297,7 +75353,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1033,
+   "lines": 1035,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -76636,7 +76692,7 @@
   },
   "supabase/functions/bitrix24-process-queue/index.ts": {
    "path": "supabase/functions/bitrix24-process-queue/index.ts",
-   "lines": 281,
+   "lines": 293,
    "tables": [
     {
      "table": "bitrix24_sync",
@@ -76683,10 +76739,6 @@
      "id"
     ]
    },
-   "external_urls": [
-    "https://${tokenData.domain}/oauth/token/…",
-    "https://${tokenData.domain}/rest/…"
-   ],
    "env": [
     "ALLOWED_ORIGINS",
     "BITRIX24_CLIENT_ID",
@@ -76724,7 +76776,7 @@
   },
   "supabase/functions/bitrix24-sync/index.ts": {
    "path": "supabase/functions/bitrix24-sync/index.ts",
-   "lines": 373,
+   "lines": 418,
    "tables": [
     {
      "table": "bitrix24_tokens",
@@ -76785,9 +76837,7 @@
     ]
    },
    "external_urls": [
-    "https://${domain}/oauth/token/…",
-    "https://${tokenData.domain}/oauth/token/…",
-    "https://${tokenData.domain}/rest/…"
+    "https://${domain}/oauth/token/…"
    ],
    "env": [
     "ALLOWED_ORIGINS",
@@ -77322,11 +77372,14 @@
   },
   "supabase/functions/external-db-bridge/index.test.ts": {
    "path": "supabase/functions/external-db-bridge/index.test.ts",
-   "lines": 404,
+   "lines": 422,
    "is_test": true,
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "não apenas sessão. Uma sessão válida sem papel (o caso de quem só tem a chave"
    ],
    "calc_fns": [
     {
@@ -77357,6 +77410,7 @@
     "buildTelemetry: handles all null optionals",
     "external-db-bridge: rejects unauthenticated requests",
     "external-db-bridge: CORS preflight responds 200",
+    "external-db-bridge: sessao sem papel admin recebe 403",
     "external-db-bridge: rejects missing operation",
     "external-db-bridge: rejects invalid bearer token",
     "external-db-bridge: responds with JSON content-type",
@@ -77373,11 +77427,12 @@
    ],
    "side_effects": [
     "invoke("
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 348,
+   "lines": 343,
    "exports": [
     "function classifySeverity",
     "function buildTelemetry",
@@ -77398,11 +77453,8 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "role_checks": [
-    "admin"
-   ],
    "rule_comments": [
-    "Apenas administradores podem acessar o banco externo."
+    "Apenas administradores: leitura E escrita no banco externo rodam com a"
    ],
    "uses_service_role": true
   },
@@ -80103,7 +80155,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1471,
+   "lines": 1478,
    "tables": [
     {
      "table": "geo_defaults",
@@ -80197,7 +80249,6 @@
     "geo-gateway"
    ],
    "external_urls": [
-    "https://${token.domain}/rest/…",
     "https://api.resend.com/emails"
    ],
    "env": [
@@ -82161,10 +82212,36 @@
   }
  },
  "git": {
-  "sha": "2a2a553bc59e68508bbc8df008f510f1ee089dcc",
+  "sha": "92d67ffd1739bcff0b907f3d44396c979ed0f54b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "92d67ff",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/external-db-bridge/index.test.ts",
+     "supabase/functions/external-db-bridge/index.ts"
+    ]
+   },
+   {
+    "sha": "9d0e75b",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)",
+    "files": [
+     "src/hooks/useBitrix24.ts",
+     "supabase/functions/_shared/bitrix24-domain.test.ts",
+     "supabase/functions/_shared/bitrix24-domain.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/bitrix24-process-queue/index.ts",
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
    {
     "sha": "2a2a553",
     "date": "2026-11-28",
@@ -82510,34 +82587,11 @@
     "files": [
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "b3e820b",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: sessao UAPI registra a ultima verificacao real do token (#385)",
-    "files": [
-     "scripts/uapi-collector/collect.mjs",
-     "supabase/functions/lalamove-uapi/index.ts"
-    ]
-   },
-   {
-    "sha": "a3a43e6",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: painel deixa de receber a credencial da API do fornecedor (#384)",
-    "files": [
-     "supabase/functions/external-companies/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/lalamove-uapi/index.ts",
-    6
-   ],
-   [
-    "scripts/uapi-collector/collect.mjs",
     5
    ],
    [
@@ -82553,12 +82607,20 @@
     4
    ],
    [
+    "scripts/uapi-collector/collect.mjs",
+    4
+   ],
+   [
     "src/lib/uapi-proxy.ts",
     4
    ],
    [
     "src/pages/UAPISettingsPage.tsx",
     4
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
+    3
    ],
    [
     "src/hooks/useLalamove.ts",
@@ -82569,8 +82631,8 @@
     3
    ],
    [
-    "supabase/functions/external-companies/index.ts",
-    3
+    "docs/qa/05-PROGRESSO.md",
+    2
    ],
    [
     "n8n/README.md",
@@ -82606,10 +82668,6 @@
    ],
    [
     "src/hooks/useLalamoveUapi.ts",
-    2
-   ],
-   [
-    "src/lib/lalamoveUapiPayload.test.ts",
     2
    ]
   ]

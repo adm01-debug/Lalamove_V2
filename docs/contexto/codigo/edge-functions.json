@@ -11,6 +11,8 @@
  ],
  "shared": [
   "supabase/functions/_shared/auth.ts",
+  "supabase/functions/_shared/bitrix24-domain.test.ts",
+  "supabase/functions/_shared/bitrix24-domain.ts",
   "supabase/functions/_shared/channels/sms.test.ts",
   "supabase/functions/_shared/channels/sms.ts",
   "supabase/functions/_shared/channels/whatsapp-test.test.ts",
@@ -89,7 +91,7 @@
    "servico": "Bitrix24",
    "entrada": "supabase/functions/bitrix24-process-queue/index.ts",
    "arquivos": 1,
-   "linhas": 281,
+   "linhas": 293,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -114,6 +116,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "bitrix24-domain.ts",
     "contract.ts",
     "logger.ts",
     "schemas.ts",
@@ -132,7 +135,7 @@
    "servico": "Bitrix24",
    "entrada": "supabase/functions/bitrix24-sync/index.ts",
    "arquivos": 1,
-   "linhas": 373,
+   "linhas": 418,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -158,6 +161,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "bitrix24-domain.ts",
     "contract.ts",
     "logger.ts",
     "schemas.ts",
@@ -392,7 +396,7 @@
    "servico": "Dados externos",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 1,
-   "linhas": 348,
+   "linhas": 343,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -415,6 +419,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "contract.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -1096,7 +1101,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 6,
-   "linhas": 1953,
+   "linhas": 1960,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1138,6 +1143,7 @@
     "api.resend.com"
    ],
    "usa_shared": [
+    "bitrix24-domain.ts",
     "contract.ts",
     "logger.ts",
     "phone.ts",

@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 199,
+ "total": 200,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 52,
+  "edge (deno)": 53,
   "guard (node --test)": 34,
   "unit (vitest)": 95
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 54
+   "arquivos": 55
   },
   {
    "padrao": "guards em scripts/",
@@ -1309,6 +1309,15 @@
    "casos": 17
   },
   {
+   "arquivo": "supabase/functions/_shared/bitrix24-domain.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 51,
+   "testa": [
+    "supabase/functions/_shared/bitrix24-domain.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/_shared/channels/sms.test.ts",
    "tipo": "edge (deno)",
    "linhas": 139,
@@ -1470,9 +1479,9 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/index.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 404,
+   "linhas": 422,
    "testa": [],
-   "casos": 24
+   "casos": 25
   },
   {
    "arquivo": "supabase/functions/geo-admin/rotation.test.ts",
@@ -1958,6 +1967,7 @@
   "src/types/lalamove.ts": 3,
   "src/utils/exportUtils.ts": 1,
   "src/utils/timeUtils.ts": 1,
+  "supabase/functions/_shared/bitrix24-domain.ts": 1,
   "supabase/functions/_shared/channels/sms.ts": 2,
   "supabase/functions/_shared/channels/whatsapp-test.ts": 1,
   "supabase/functions/_shared/channels/zapp.ts": 1,

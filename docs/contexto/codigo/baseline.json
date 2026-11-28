@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "2a2a553bc59e68508bbc8df008f510f1ee089dcc",
+  "commit": "92d67ffd1739bcff0b907f3d44396c979ed0f54b",
   "branch": "main",
-  "data_commit": "2026-11-28T13:50:58-03:00",
+  "data_commit": "2026-11-28T14:10:52-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "92d67ff",
+    "data": "2026-11-28",
+    "assunto": "fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)"
+   },
+   {
+    "sha": "9d0e75b",
+    "data": "2026-11-28",
+    "assunto": "fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)"
+   },
    {
     "sha": "2a2a553",
     "data": "2026-11-28",
@@ -121,23 +131,13 @@
     "sha": "70c35c5",
     "data": "2026-11-25",
     "assunto": "feat: filial mostra o fornecedor dono e aba sem tabela some do painel (#391)"
-   },
-   {
-    "sha": "148b657",
-    "data": "2026-11-25",
-    "assunto": "fix: le o limiar de LATE_DELIVERY no canal whatsapp do job-worker (#389)"
-   },
-   {
-    "sha": "0bd75b9",
-    "data": "2026-11-25",
-    "assunto": "fix: religa alertas que nasceram desligados e morriam em silencio (#387)"
    }
   ],
-  "arquivos_mudados_7d": 518,
+  "arquivos_mudados_7d": 521,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 78
+    "mudancas": 81
    },
    {
     "pasta": "src/components/map",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "src/components/layout",
@@ -214,6 +214,10 @@
     "mudancas": 15
    },
    {
+    "arquivo": "supabase/functions/_shared/schemas.ts",
+    "mudancas": 14
+   },
+   {
     "arquivo": "docs/MAPBOX.md",
     "mudancas": 13
    },
@@ -222,12 +226,8 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
@@ -248,10 +248,6 @@
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 10
    },
    {
     "arquivo": "package.json",
@@ -290,6 +286,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 8
    },
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1175,
-  "arquivos_codigo": 744,
-  "linhas_codigo": 145899,
+  "arquivos_total": 1177,
+  "arquivos_codigo": 746,
+  "linhas_codigo": 146094,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 214,
   "cron_jobs": 24,
-  "testes": 199,
+  "testes": 200,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -524,7 +524,7 @@
   },
   "src/hooks": {
    "arquivos": 117,
-   "linhas": 20293
+   "linhas": 20297
   },
   "src/i18n": {
    "arquivos": 1,
@@ -563,8 +563,8 @@
    "linhas": 1091
   },
   "supabase/functions": {
-   "arquivos": 135,
-   "linhas": 30914
+   "arquivos": 137,
+   "linhas": 31105
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -586,7 +586,7 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1471
+   "linhas": 1478
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
@@ -614,7 +614,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1033
+   "linhas": 1035
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",

@@ -717,7 +717,7 @@
    "hooks_exportados": [
     "useBitrix24"
    ],
-   "linhas": 262,
+   "linhas": 266,
    "dominio": "hooks",
    "tabelas": [
     "bitrix24_stage_mappings",

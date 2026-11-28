@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `2a2a553bc59e68508bbc8df008f510f1ee089dcc` (2026-11-28T13:50:58-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `92d67ffd1739bcff0b907f3d44396c979ed0f54b` (2026-11-28T14:10:52-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (629), SQL (225), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
+- linguagens: TypeScript (631), SQL (225), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1175 |
-| arquivos_codigo | 744 |
-| linhas_codigo | 145899 |
+| arquivos_total | 1177 |
+| arquivos_codigo | 746 |
+| linhas_codigo | 146094 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 214 |
 | cron_jobs | 24 |
-| testes | 199 |
+| testes | 200 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 116 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (132), src/pages (88), src/hooks (3)
 - hooks: src/hooks (86), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (32), src/utils (6), src/integrations (4)
-- testes: co-localizado (__tests__) (62), supabase/functions/<edge> (54), guards em scripts/ (47)
+- testes: co-localizado (__tests__) (62), supabase/functions/<edge> (55), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -79,7 +79,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/map | 0 | 0 | 20 | 22 | 2 | 4 |
 | components/orders | 0 | 0 | 9 | 37 | 7 | 8 |
 | components/ui | 0 | 0 | 63 | 8 | 0 | 0 |
-| functions | 0 | 0 | 81 | 0 | 6 | 47 |
+| functions | 0 | 0 | 82 | 0 | 6 | 47 |
 | hooks | 0 | 0 | 87 | 232 | 15 | 54 |
 | lib | 0 | 0 | 32 | 8 | 3 | 0 |
 | pages | 49 | 56 | 57 | 211 | 14 | 54 |
@@ -294,8 +294,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10168 nós · 21089 arestas · 707 comunidades · grafo do commit `2a2a553b`
-- comunidades maiores: cn (228), client.ts (151), react (150), badge.tsx (132), ref_https (117), App.tsx (108), send-notification/index.ts (95), ref_node_url (95), DashboardRedesigned.tsx (92), dependencies (81), 4. Componentes, hooks, libs e estado — **revisado** (77), gerar.mjs (76)
+- 10175 nós · 21113 arestas · 737 comunidades · grafo do commit `92d67ffd`
+- comunidades maiores: cn (165), lucide-react (161), ref_https (130), client.ts (112), ref_node_path (108), geo-gateway/index.ts (107), utils.ts (101), AlertConfigCard.tsx (94), DashboardRedesigned.tsx (81), dependencies (81), 4. Componentes, hooks, libs e estado — **revisado** (79), gerar.mjs (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -303,17 +303,17 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (18)
 - supabase/functions/job-worker/index.ts (15)
+- supabase/functions/_shared/schemas.ts (14)
 - docs/MAPBOX.md (13)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
-- supabase/functions/_shared/schemas.ts (13)
-- supabase/functions/send-notification/index.ts (12)
+- supabase/functions/send-notification/index.ts (13)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/geo-gateway/index.ts (11)
 - supabase/functions/lalamove-uapi/index.ts (11)
-- docs/pendencias/_ordem.md (10)
 - package.json (10)
+- src/App.tsx (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -397,6 +397,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `92d67ff` fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)
+- 2026-11-28 `9d0e75b` fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)
 - 2026-11-28 `2a2a553` fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)
 - 2026-11-28 `e53b214` chore: TypeScript 6.0.3 com i18next 27 (TS 7 bloqueado pelo typescript-eslint) (#420)
 - 2026-11-28 `3b9de85` chore: sobe React para 19.3.1 com os types e o react-dom (#419)
@@ -410,8 +412,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-26 `2725ebd` feat: alerta quando a sessao UAPI nao tem renovacao automatica (#402)
 - 2026-11-26 `6667c5b` fix: coletor UAPI passa a rodar o collect.mjs da main (#401)
 - 2026-11-26 `a27ce9e` feat: coletor cobre 3 páginas de extrato/cupons e 10 recibos (#400)
-- 2026-11-26 `380d9da` feat: watchdog da UAPI nomeia o recurso que congelou (#399)
-- 2026-11-26 `369bb44` fix: status da sessão UAPI deixa de usar token_expires_at como verdade (#398)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

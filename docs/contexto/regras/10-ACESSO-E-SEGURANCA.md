@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a2a553bc5` · branch `main` · 2026-11-28 16:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92d67ffd17` · branch `main` · 2026-11-28 17:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -116,7 +116,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 137 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 138 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -162,6 +162,7 @@
 - `supabase/functions/escalate-alerts/index.ts`
 - `supabase/functions/evaluate-driver/index.ts`
 - `supabase/functions/external-companies/index.ts`
+- `supabase/functions/external-db-bridge/index.test.ts`
 - `supabase/functions/external-db-bridge/index.ts`
 - `supabase/functions/geo-admin/index.ts`
 - `supabase/functions/geo-gateway/index.ts`
