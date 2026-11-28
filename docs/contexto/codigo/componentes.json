@@ -317,10 +317,11 @@
     "AIRouteChatbot"
    ],
    "export_default": null,
-   "linhas": 261,
+   "linhas": 265,
    "dominio": "components/dashboard",
    "hooks_locais": [
-    "useFeatureFlag"
+    "useFeatureFlag",
+    "usePermissions"
    ],
    "tabelas": [],
    "edges": [

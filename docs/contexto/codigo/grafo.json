@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 554,
- "arestas": 1845,
+ "nos": 556,
+ "arestas": 1848,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -93,6 +93,10 @@
    "importado_por": 14
   },
   {
+   "arquivo": "src/hooks/usePermissions.ts",
+   "importado_por": 14
+  },
+  {
    "arquivo": "src/lib/geo-gateway.ts",
    "importado_por": 14
   },
@@ -102,10 +106,6 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 13
-  },
-  {
-   "arquivo": "src/hooks/usePermissions.ts",
    "importado_por": 13
   },
   {

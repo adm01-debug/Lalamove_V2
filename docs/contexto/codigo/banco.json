@@ -1286,7 +1286,8 @@
    "usada_em_edges": [
     "check-driver-alerts",
     "job-worker",
-    "send-notification"
+    "send-notification",
+    "test-notification"
    ],
    "triggers": [
     "update_alert_config_updated_at"
@@ -12167,6 +12168,7 @@
    "usada_em_edges": [
     "_shared",
     "geo-admin",
+    "route-analyzer",
     "seed-fix-rls",
     "simulate-driver-movement"
    ],

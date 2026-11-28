@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "da51bca5487f36a0f7b070e7f5210a80c80fac8c",
+  "sha": "924cd11dadc191f781519023ef37bd99b2bfacad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 19:45 UTC",
-  "files_total": 1173,
-  "code_files": 982,
-  "code_lines": 168886
+  "generated_at": "2026-11-28 19:58 UTC",
+  "files_total": 1177,
+  "code_files": 986,
+  "code_lines": 169362
  },
  "version": "1.3.2",
- "facts_hash": "cfb4d4025b713132",
+ "facts_hash": "be84221f0e97dcaa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 386,
+   ".ts": 390,
    ".tsx": 247,
    ".sql": 225,
    ".mjs": 111,
@@ -18673,7 +18673,10 @@
      "geo_settings",
      "lalamove_orders",
      "map_settings_overrides",
-     "tracking_events"
+     "permissions",
+     "role_permissions",
+     "tracking_events",
+     "user_roles"
     ],
     "invokes_transitive": [
      "geo-gateway",
@@ -18683,9 +18686,10 @@
      "route-analyzer"
     ],
     "rpc_transitive": [
-     "acknowledge_alert"
+     "acknowledge_alert",
+     "get_user_permissions"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -20140,6 +20144,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "alert_configurations",
      "bitrix24_tokens",
      "user_roles"
     ],
@@ -22567,7 +22572,7 @@
   {
    "module": "src/components",
    "files": 168,
-   "lines": 30007,
+   "lines": 30011,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -23397,8 +23402,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 139,
-   "lines": 31309,
+   "files": 143,
+   "lines": 31781,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23740,7 +23745,8 @@
      "src/hooks/useAlertSettings.ts",
      "supabase/functions/check-driver-alerts/index.ts",
      "supabase/functions/job-worker/index.ts",
-     "supabase/functions/send-notification/index.ts"
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/test-notification/webhook.ts"
     ],
     "update": [
      "src/hooks/useAlertConfigurations.ts",
@@ -24572,6 +24578,7 @@
      "src/hooks/useRole.ts",
      "supabase/functions/_shared/auth.ts",
      "supabase/functions/geo-admin/index.ts",
+     "supabase/functions/route-analyzer/gate.ts",
      "supabase/functions/seed-fix-rls/index.ts",
      "supabase/functions/simulate-driver-movement/index.ts"
     ],
@@ -24654,7 +24661,8 @@
     "config",
     "id",
     "is_enabled",
-    "min_interval_seconds"
+    "min_interval_seconds",
+    "n8n_webhook_url"
    ],
    "alerts": [
     "created_at",
@@ -26060,7 +26068,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "routeAnalyzerV1",
     "kind": "object",
-    "body": "{ action: z.enum([ \"analyze-routes\", \"analyze-order\", \"analyze-drivers\", \"analyze-alerts\", ]), message: z.string().optional(), orderId: z.string().uuid().optional(), }",
+    "body": "{ action: z.enum([ \"analyze-routes\", \"analyze-order\", \"analyze-drivers\", \"analyze-alerts\", ]), message: z.string().max(1000).optional(), orderId: z.string().uuid().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -28602,6 +28610,10 @@
    {
     "file": "supabase/functions/mcp-query/index.ts",
     "value": "true"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.ts",
+    "value": "service_role"
    },
    {
     "file": "supabase/functions/seed-fix-rls/index.ts",
@@ -33332,6 +33344,11 @@
     "value": "8000"
    },
    {
+    "file": "supabase/functions/route-analyzer/gate.ts",
+    "name": "AI_REQUESTS_PER_MINUTE",
+    "value": "10"
+   },
+   {
     "file": "supabase/functions/telemetry-csp-report/index.ts",
     "name": "RATE_LIMIT_MAX",
     "value": "120"
@@ -37532,6 +37549,18 @@
     "field": "type",
     "value": "INTEGRATION_FAILURE",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.ts",
+    "field": "role",
+    "value": "service_role",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/route-analyzer/index.ts",
@@ -44996,6 +45025,42 @@
     "name": "[classify] assinatura errada no header permanece falha real"
    },
    {
+    "file": "supabase/functions/route-analyzer/gate.test.ts",
+    "name": "getCaller reconhece service_role e o sub do usuario"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.test.ts",
+    "name": "service_role passa sem consultar user_roles"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.test.ts",
+    "name": "sem JWT e 401"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.test.ts",
+    "name": "viewer recebe 403 (nao gasta IA)"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.test.ts",
+    "name": "manager e admin ativos passam"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.test.ts",
+    "name": "role expirada ou inativa nao passa"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.test.ts",
+    "name": "role ativa mas expirada no futuro passa"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.test.ts",
+    "name": "falha ao ler user_roles e 500 (nao libera por padrao)"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/gate.test.ts",
+    "name": "limite de ${AI_REQUESTS_PER_MINUTE}/min por usuario, renovando a cada minuto"
+   },
+   {
     "file": "supabase/functions/send-notification/message-id.test.ts",
     "name": "etapa 89: mesmo evento devolve o mesmo id (idempotência)"
    },
@@ -45214,6 +45279,18 @@
    {
     "file": "supabase/functions/telemetry-csp-report/report.test.ts",
     "name": "rate limiter bloqueia acima do teto e libera após a janela"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "URL sai de alert_configurations pelo alertType, nao do corpo"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "configuracao sem URL devolve null (edge cai no fallback do corpo)"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "falha de leitura e sinalizada (edge para, nao usa o corpo)"
    },
    {
     "file": "supabase/functions/zapp-callback/inbound-exec.test.ts",
@@ -50487,6 +50564,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/test-notification/webhook.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/zapp-callback/index.ts",
     "limit": "50"
    },
@@ -51593,6 +51674,7 @@
       "compara:src/pages/ProfilePage.tsx",
       "escreve:supabase/functions/_shared/auth.ts",
       "filtra:supabase/functions/geo-admin/index.ts",
+      "filtra:supabase/functions/route-analyzer/gate.ts",
       "filtra:supabase/functions/seed-fix-rls/index.ts",
       "filtra:supabase/functions/simulate-driver-movement/index.ts"
      ],
@@ -51624,6 +51706,7 @@
      ],
      "service_role": [
       "compara:supabase/functions/geo-admin/index.ts",
+      "compara:supabase/functions/route-analyzer/gate.ts",
       "compara:supabase/functions/seed-fix-rls/index.ts",
       "compara:supabase/functions/send-notification/index.ts",
       "compara:supabase/functions/simulate-driver-movement/index.ts"
@@ -53156,6 +53239,8 @@
    "supabase/functions/llm-wh/index.ts",
    "supabase/functions/new-device-alert/index.ts",
    "supabase/functions/rotate-tokens/index.ts",
+   "supabase/functions/route-analyzer/gate.test.ts",
+   "supabase/functions/route-analyzer/gate.ts",
    "supabase/functions/route-analyzer/index.ts",
    "supabase/functions/seed-fix-rls/index.ts",
    "supabase/functions/send-notification/index.ts",
@@ -63171,7 +63256,7 @@
   },
   "src/components/dashboard/AIRouteChatbot.tsx": {
    "path": "src/components/dashboard/AIRouteChatbot.tsx",
-   "lines": 261,
+   "lines": 265,
    "exports": [
     "function AIRouteChatbot"
    ],
@@ -75438,7 +75523,7 @@
     {
      "name": "routeAnalyzerV1",
      "kind": "object",
-     "body": "{ action: z.enum([ \"analyze-routes\", \"analyze-order\", \"analyze-drivers\", \"analyze-alerts\", ]), message: z.string().optional(), orderId: z.string().uuid().optional(), }",
+     "body": "{ action: z.enum([ \"analyze-routes\", \"analyze-order\", \"analyze-drivers\", \"analyze-alerts\", ]), message: z.string().max(1000).optional(), orderId: z.string().uuid().optional(), }",
      "refines": [],
      "chain": []
     },
@@ -80131,9 +80216,75 @@
    "doc": "============================================================================ ROTATE-TOKENS EDGE FUNCTION ============================================================================ Rotaciona tokens Bitrix24 que estão próximos de expirar Deve ser chamada periodicamente (ex: a cada hora via cron job …",
    "uses_service_role": true
   },
+  "supabase/functions/route-analyzer/gate.test.ts": {
+   "path": "supabase/functions/route-analyzer/gate.test.ts",
+   "lines": 195,
+   "is_test": true,
+   "tests": [
+    "getCaller reconhece service_role e o sub do usuario",
+    "service_role passa sem consultar user_roles",
+    "sem JWT e 401",
+    "viewer recebe 403 (nao gasta IA)",
+    "manager e admin ativos passam",
+    "role expirada ou inativa nao passa",
+    "role ativa mas expirada no futuro passa",
+    "falha ao ler user_roles e 500 (nao libera por padrao)",
+    "limite de ${AI_REQUESTS_PER_MINUTE}/min por usuario, renovando a cada minuto"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/route-analyzer/gate.ts": {
+   "path": "supabase/functions/route-analyzer/gate.ts",
+   "lines": 115,
+   "exports": [
+    "function getCaller",
+    "const AI_REQUESTS_PER_MINUTE",
+    "function userAllowed",
+    "function resetBuckets",
+    "type GateResult",
+    "function requireManagerOrServiceRole"
+   ],
+   "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_roles": [
+     "expires_at",
+     "is_active",
+     "role",
+     "user_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "AI_REQUESTS_PER_MINUTE",
+     "value": "10"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "service_role",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "filtra"
+    }
+   ],
+   "role_checks": [
+    "service_role"
+   ],
+   "doc": "verify_jwt=true ja validou a assinatura; aqui so lemos o payload para saber quem chamou (mesmo padrao de geo-admin/simulate-driver-movement).",
+   "uses_service_role": true
+  },
   "supabase/functions/route-analyzer/index.ts": {
    "path": "supabase/functions/route-analyzer/index.ts",
-   "lines": 235,
+   "lines": 247,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -80757,7 +80908,7 @@
   },
   "supabase/functions/test-notification/index.ts": {
    "path": "supabase/functions/test-notification/index.ts",
-   "lines": 277,
+   "lines": 301,
    "tables": [
     {
      "table": "bitrix24_tokens",
@@ -80788,6 +80939,39 @@
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/test-notification/webhook.test.ts": {
+   "path": "supabase/functions/test-notification/webhook.test.ts",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "URL sai de alert_configurations pelo alertType, nao do corpo",
+    "configuracao sem URL devolve null (edge cai no fallback do corpo)",
+    "falha de leitura e sinalizada (edge para, nao usa o corpo)"
+   ]
+  },
+  "supabase/functions/test-notification/webhook.ts": {
+   "path": "supabase/functions/test-notification/webhook.ts",
+   "lines": 45,
+   "exports": [
+    "interface WebhookLookupClient",
+    "function resolveN8nWebhook"
+   ],
+   "tables": [
+    {
+     "table": "alert_configurations",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "alert_configurations": [
+     "alert_type",
+     "n8n_webhook_url"
+    ]
+   },
+   "pagination": [
+    "1"
+   ]
   },
   "supabase/functions/zapp-callback/inbound-exec.test.ts": {
    "path": "supabase/functions/zapp-callback/inbound-exec.test.ts",
@@ -82300,10 +82484,36 @@
   }
  },
  "git": {
-  "sha": "da51bca5487f36a0f7b070e7f5210a80c80fac8c",
+  "sha": "924cd11dadc191f781519023ef37bd99b2bfacad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "924cd11",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: route-analyzer exige admin/manager, limita IA por usuario e corta message em 1000 (#435)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/dashboard/AIRouteChatbot.tsx",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/route-analyzer/gate.test.ts",
+     "supabase/functions/route-analyzer/gate.ts",
+     "supabase/functions/route-analyzer/index.ts"
+    ]
+   },
+   {
+    "sha": "f98e69f",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: test-notification so chama o webhook N8N gravado na configuracao do alerta (#437)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/test-notification/index.ts",
+     "supabase/functions/test-notification/webhook.test.ts",
+     "supabase/functions/test-notification/webhook.ts"
+    ]
+   },
    {
     "sha": "da51bca",
     "date": "2026-11-28",
@@ -82659,35 +82869,20 @@
      "src/pages/ExternalDataPage.tsx",
      "supabase/functions/external-companies/index.ts"
     ]
-   },
-   {
-    "sha": "148b657",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: le o limiar de LATE_DELIVERY no canal whatsapp do job-worker (#389)",
-    "files": [
-     "supabase/functions/job-worker/eta-delay.test.ts",
-     "supabase/functions/job-worker/index.ts"
-    ]
-   },
-   {
-    "sha": "0bd75b9",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: religa alertas que nasceram desligados e morriam em silencio (#387)",
-    "files": [
-     "supabase/migrations/20261126170000_enable_delivery_alert_notifications.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/qa/05-PROGRESSO.md",
+    7
+   ],
    [
     "supabase/functions/lalamove-uapi/index.ts",
     6
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    5
+    "supabase/functions/_shared/schemas.ts",
+    4
    ],
    [
     "package-lock.json",
@@ -82710,10 +82905,6 @@
     4
    ],
    [
-    "supabase/functions/_shared/schemas.ts",
-    3
-   ],
-   [
     ".github/workflows/ci.yml",
     3
    ],
@@ -82724,6 +82915,14 @@
    [
     "src/hooks/useUAPI.ts",
     3
+   ],
+   [
+    "supabase/functions/route-analyzer/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/test-notification/index.ts",
+    2
    ],
    [
     "supabase/functions/_shared/auth.ts",
@@ -82751,14 +82950,6 @@
    ],
    [
     "n8n/workflows/f03-rastreamento.json",
-    2
-   ],
-   [
-    "n8n/workflows/f04-pop-pod.json",
-    2
-   ],
-   [
-    "scripts/uapi-collector/README.md",
     2
    ]
   ]

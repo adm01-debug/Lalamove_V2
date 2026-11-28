@@ -1025,8 +1025,8 @@
    "nome": "route-analyzer",
    "servico": "Lovable AI (custo por token)",
    "entrada": "supabase/functions/route-analyzer/index.ts",
-   "arquivos": 1,
-   "linhas": 235,
+   "arquivos": 2,
+   "linhas": 362,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1036,7 +1036,8 @@
    "tabelas": [
     "alerts",
     "drivers",
-    "lalamove_orders"
+    "lalamove_orders",
+    "user_roles"
    ],
    "rpcs": [],
    "env": [
@@ -1061,7 +1062,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "seed-fix-rls",
@@ -1241,8 +1242,8 @@
    "nome": "test-notification",
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/test-notification/index.ts",
-   "arquivos": 1,
-   "linhas": 277,
+   "arquivos": 2,
+   "linhas": 346,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1250,6 +1251,7 @@
    "assina_hmac": false,
    "usa_service_role": true,
    "tabelas": [
+    "alert_configurations",
     "bitrix24_tokens"
    ],
    "rpcs": [],
@@ -1278,7 +1280,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "zapp-callback",

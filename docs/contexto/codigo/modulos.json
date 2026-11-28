@@ -277,13 +277,14 @@
    "modulo": "components/dashboard",
    "arquivos": 13,
    "testes": 0,
-   "linhas": 2341,
+   "linhas": 2345,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
    "componentes": 13,
    "hooks_locais": [
     "useAllowedMapProviders",
+    "useAuth",
     "useCities",
     "useDriverLocation",
     "useEffectiveMapProvider",
@@ -312,6 +313,7 @@
     "useOrderCancel",
     "useOrderCreate",
     "useOrderGet",
+    "usePermissions",
     "useQuote",
     "useRefreshUapiToken",
     "useServiceAreas",
@@ -340,9 +342,14 @@
     "feature_flags",
     "geo_settings",
     "map_settings_overrides",
-    "tracking_events"
+    "permissions",
+    "role_permissions",
+    "tracking_events",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_user_permissions"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -357,8 +364,10 @@
     "ai_route_optimization"
    ],
    "papeis": [
+    "admin",
     "assistant",
     "img",
+    "manager",
     "radio",
     "radiogroup",
     "status",
@@ -1440,9 +1449,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 83,
-   "testes": 56,
-   "linhas": 22581,
+   "arquivos": 85,
+   "testes": 58,
+   "linhas": 22777,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

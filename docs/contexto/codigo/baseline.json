@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "da51bca5487f36a0f7b070e7f5210a80c80fac8c",
+  "commit": "924cd11dadc191f781519023ef37bd99b2bfacad",
   "branch": "main",
-  "data_commit": "2026-11-28T16:37:14-03:00",
+  "data_commit": "2026-11-28T16:40:10-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "924cd11",
+    "data": "2026-11-28",
+    "assunto": "fix: route-analyzer exige admin/manager, limita IA por usuario e corta message em 1000 (#435)"
+   },
+   {
+    "sha": "f98e69f",
+    "data": "2026-11-28",
+    "assunto": "fix: test-notification so chama o webhook N8N gravado na configuracao do alerta (#437)"
+   },
    {
     "sha": "da51bca",
     "data": "2026-11-28",
@@ -121,23 +131,13 @@
     "sha": "65e8ade",
     "data": "2026-11-26",
     "assunto": "fix: botao Atualizar Token grava sessao UAPI e admin real deixa de levar 403 (#395)"
-   },
-   {
-    "sha": "1285697",
-    "data": "2026-11-26",
-    "assunto": "fix: exige admin ou manager para enviar notificacao de teste (#394)"
-   },
-   {
-    "sha": "28be79b",
-    "data": "2026-11-25",
-    "assunto": "infra: coletor de violações de CSP e header report-only (#390)"
    }
   ],
-  "arquivos_mudados_7d": 498,
+  "arquivos_mudados_7d": 502,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "src/components/map",
@@ -188,11 +188,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "src/components/lalamove",
+    "pasta": "src/components/dashboard",
     "mudancas": 19
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "src/components/lalamove",
     "mudancas": 19
    }
   ],
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
@@ -254,10 +254,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 10
    },
@@ -286,15 +282,19 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 8
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 9
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 8
+    "arquivo": "package.json",
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
     "mudancas": 8
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1179,
-  "arquivos_codigo": 748,
-  "linhas_codigo": 146298,
+  "arquivos_total": 1183,
+  "arquivos_codigo": 752,
+  "linhas_codigo": 146774,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 214,
   "cron_jobs": 24,
-  "testes": 201,
+  "testes": 203,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -520,7 +520,7 @@
   },
   "src/components": {
    "arquivos": 168,
-   "linhas": 30007
+   "linhas": 30011
   },
   "src/hooks": {
    "arquivos": 117,
@@ -563,8 +563,8 @@
    "linhas": 1091
   },
   "supabase/functions": {
-   "arquivos": 139,
-   "linhas": 31309
+   "arquivos": 143,
+   "linhas": 31781
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -244,6 +244,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useFeatureFlags.ts",
+   "src/hooks/usePermissions.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
@@ -2583,7 +2584,8 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/schemas.ts",
-   "supabase/functions/_shared/telemetry.ts"
+   "supabase/functions/_shared/telemetry.ts",
+   "supabase/functions/route-analyzer/gate.ts"
   ],
   "supabase/functions/seed-fix-rls/index.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -2627,7 +2629,8 @@
    "supabase/functions/_shared/channels/whatsapp-test.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/schemas.ts",
-   "supabase/functions/_shared/telemetry.ts"
+   "supabase/functions/_shared/telemetry.ts",
+   "supabase/functions/test-notification/webhook.ts"
   ],
   "supabase/functions/zapp-callback/inbound-exec.ts": [
    "supabase/functions/_shared/messaging/inbound-actions.ts",

@@ -1921,10 +1921,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/components/auth/PermissionGate.tsx",
     "src/components/auth/ProtectedRoute.tsx",
+    "src/components/dashboard/AIRouteChatbot.tsx",
     "src/components/layout/MobileSidebar.tsx",
     "src/components/layout/Sidebar.tsx",
     "src/hooks/useContextualHints.ts",

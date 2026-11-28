@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `da51bca5487f36a0f7b070e7f5210a80c80fac8c` (2026-11-28T16:37:14-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `924cd11dadc191f781519023ef37bd99b2bfacad` (2026-11-28T16:40:10-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (633), SQL (225), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
+- linguagens: TypeScript (637), SQL (225), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1179 |
-| arquivos_codigo | 748 |
-| linhas_codigo | 146298 |
+| arquivos_total | 1183 |
+| arquivos_codigo | 752 |
+| linhas_codigo | 146774 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 214 |
 | cron_jobs | 24 |
-| testes | 201 |
+| testes | 203 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 116 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (132), src/pages (88), src/hooks (3)
 - hooks: src/hooks (86), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (32), src/utils (6), src/integrations (4)
-- testes: co-localizado (__tests__) (62), supabase/functions/<edge> (56), guards em scripts/ (47)
+- testes: co-localizado (__tests__) (62), supabase/functions/<edge> (58), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -73,13 +73,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | módulo | itens de menu | telas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | components/auth | 0 | 0 | 9 | 5 | 1 | 6 |
-| components/dashboard | 0 | 0 | 13 | 43 | 5 | 5 |
+| components/dashboard | 0 | 0 | 13 | 45 | 5 | 8 |
 | components/lalamove | 0 | 0 | 6 | 8 | 1 | 0 |
 | components/layout | 0 | 0 | 6 | 172 | 14 | 37 |
 | components/map | 0 | 0 | 20 | 22 | 2 | 4 |
 | components/orders | 0 | 0 | 9 | 37 | 7 | 8 |
 | components/ui | 0 | 0 | 63 | 8 | 0 | 0 |
-| functions | 0 | 0 | 83 | 0 | 6 | 47 |
+| functions | 0 | 0 | 85 | 0 | 6 | 47 |
 | hooks | 0 | 0 | 87 | 232 | 15 | 54 |
 | lib | 0 | 0 | 32 | 8 | 3 | 0 |
 | pages | 49 | 56 | 57 | 211 | 14 | 54 |
@@ -223,12 +223,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `mcp-query` (verify_jwt=false) — tabelas: query_telemetry; chamada por 0 arquivo(s) do front
 - `new-device-alert` [Notificações/Alertas] — tabelas: auth_logs, new_device_alerts, user_devices; chamada por 1 arquivo(s) do front
 - `rotate-tokens` [Segredos/token] — tabelas: alerts, bitrix24_tokens; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `route-analyzer` [Lovable AI (custo por token)] — tabelas: alerts, drivers, lalamove_orders; chamada por 1 arquivo(s) do front
+- `route-analyzer` [Lovable AI (custo por token)] — tabelas: alerts, drivers, lalamove_orders, user_roles; chamada por 1 arquivo(s) do front
 - `seed-fix-rls` [Manutenção/DDL] — tabelas: user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `send-notification` [Notificações/Alertas] — tabelas: active_tracking, alert_configurations, alerts, alerts_sent, bitrix24_tokens, drivers, geo_defaults, job_queue, lalamove_orders, order_geo_events; chamada por 1 arquivo(s) do front
 - `simulate-driver-movement` [Motoristas] — tabelas: active_tracking, tracking_events, user_roles; chamada por 1 arquivo(s) do front
 - `telemetry-csp-report` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
-- `test-notification` [Notificações/Alertas] — tabelas: bitrix24_tokens; chamada por 2 arquivo(s) do front
+- `test-notification` [Notificações/Alertas] — tabelas: alert_configurations, bitrix24_tokens; chamada por 2 arquivo(s) do front
 - `zapp-callback` — tabelas: active_tracking, alerts, driver_incidents, drivers, lalamove_orders, notification_messages, notification_optouts, tracking_events; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 
 ## Cron jobs (pg_cron)
@@ -294,15 +294,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10180 nós · 21140 arestas · 716 comunidades · grafo do commit `da51bca5`
-- comunidades maiores: cn (288), lucide-react (171), App.tsx (150), RateLimitDashboardPage.tsx (129), ref_https (113), AdvancedReportsPage.tsx (102), @tanstack/react-query (98), AlertsPage.tsx (92), 4. Componentes, hooks, libs e estado — **revisado** (82), dependencies (81), ref_node_path (79), client.ts (77)
+- 10203 nós · 21209 arestas · 715 comunidades · grafo do commit `924cd11d`
+- comunidades maiores: cn (209), lucide-react (154), button.tsx (150), client.ts (138), badge.tsx (124), ref_https (94), DashboardRedesigned.tsx (93), ref_node_url (89), providers/types.ts (88), types/index.ts (87), AdvancedReportsPage.tsx (86), schemas.ts (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (17)
-- supabase/functions/_shared/schemas.ts (15)
+- supabase/functions/_shared/schemas.ts (16)
 - supabase/functions/job-worker/index.ts (15)
 - docs/MAPBOX.md (13)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
@@ -313,7 +313,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/lalamove-api/index.ts (11)
-- package.json (10)
+- src/App.tsx (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -397,6 +397,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `924cd11` fix: route-analyzer exige admin/manager, limita IA por usuario e corta message em 1000 (#435)
+- 2026-11-28 `f98e69f` fix: test-notification so chama o webhook N8N gravado na configuracao do alerta (#437)
 - 2026-11-28 `da51bca` fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)
 - 2026-11-28 `a715454` fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)
 - 2026-11-28 `b273422` fix: lalamove-api exige papel minimo por acao (#426)
@@ -410,8 +412,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-26 `f81f8ee` chore: atualiza @radix-ui/react-slot para 1.5.0 (#417)
 - 2026-11-26 `d771fb6` chore: aplica os 6 bumps seguros do Dependabot (#415)
 - 2026-11-26 `86c8ed9` feat: fim do extrato devolve lista vazia em vez de erro do gateway (#414)
-- 2026-11-26 `b086638` feat: extrato completo (580 paginas) com varredura profunda diaria (#404)
-- 2026-11-26 `b1774dc` feat: coletor pagina extrato e cupons dinamicamente (#403)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

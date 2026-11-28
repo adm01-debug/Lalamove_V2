@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `da51bca548` · branch `main` · 2026-11-28 19:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `924cd11dad` · branch `main` · 2026-11-28 19:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -818,7 +818,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `updated` | escreve | `supabase/functions/job-worker/index.ts` |
 | `status` | `valid` | compara | `supabase/functions/_shared/messaging/notify-driver.ts` |
 | `status` | `verified` | compara, escreve | `src/components/auth/MFASettings.tsx`<br>`src/hooks/useMFA.ts`<br>`supabase/functions/lalamove-uapi/index.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/lib/roles.ts`<br>`src/pages/PermissionsPage.tsx`<br>`src/pages/ProfilePage.tsx`<br>`supabase/functions/_shared/auth.ts`<br>`supabase/functions/geo-admin/index.ts`<br>… +2 |
+| `role` | `admin` | compara, escreve, filtra | `src/lib/roles.ts`<br>`src/pages/PermissionsPage.tsx`<br>`src/pages/ProfilePage.tsx`<br>`supabase/functions/_shared/auth.ts`<br>`supabase/functions/geo-admin/index.ts`<br>… +3 |
 | `role` | `assistant` | compara, escreve | `src/components/dashboard/AIRouteChatbot.tsx` |
 | `role` | `delivery_contact` | compara, escreve | `supabase/functions/job-worker/index.ts`<br>`supabase/functions/send-notification/index.ts` |
 | `role` | `driver` | compara, escreve | `supabase/functions/_shared/messaging/dispatch.ts`<br>`supabase/functions/_shared/messaging/router.ts`<br>`supabase/functions/zapp-callback/ledger.ts` |
@@ -826,7 +826,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `operator` | compara | `src/lib/roles.ts`<br>`src/pages/PermissionsPage.tsx` |
 | `role` | `option` | compara | `src/components/ui/accessible-card.tsx` |
 | `role` | `pickup_contact` | escreve | `supabase/functions/_shared/messaging/router.ts`<br>`supabase/functions/job-worker/index.ts` |
-| `role` | `service_role` | compara | `supabase/functions/geo-admin/index.ts`<br>`supabase/functions/seed-fix-rls/index.ts`<br>`supabase/functions/send-notification/index.ts`<br>`supabase/functions/simulate-driver-movement/index.ts` |
+| `role` | `service_role` | compara | `supabase/functions/geo-admin/index.ts`<br>`supabase/functions/route-analyzer/gate.ts`<br>`supabase/functions/seed-fix-rls/index.ts`<br>`supabase/functions/send-notification/index.ts`<br>`supabase/functions/simulate-driver-movement/index.ts` |
 | `role` | `string` | compara | `supabase/functions/send-notification/recipients.ts` |
 | `role` | `supplier` | escreve | `supabase/functions/check-driver-alerts/index.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
 | `role` | `system` | escreve | `supabase/functions/route-analyzer/index.ts` |
@@ -997,7 +997,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **routeAnalyzerV1** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
-  { action: z.enum([ "analyze-routes", "analyze-order", "analyze-drivers", "analyze-alerts", ]), message: z.string().optional(), orderId: z.string().uuid().optional(), }
+  { action: z.enum([ "analyze-routes", "analyze-order", "analyze-drivers", "analyze-alerts", ]), message: z.string().max(1000).optional(), orderId: z.string().uuid().optional(), }
   ```
 - **checkExternalApiV1** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
@@ -1574,6 +1574,7 @@ _nenhum item encontrado_
 | `WEBHOOK_MAX_AGE_MS` | `5` | `supabase/functions/lalamove-webhook/index.ts` |
 | `SLOW_MS` | `3000` | `supabase/functions/mcp-query/index.ts` |
 | `VERY_SLOW_MS` | `8000` | `supabase/functions/mcp-query/index.ts` |
+| `AI_REQUESTS_PER_MINUTE` | `10` | `supabase/functions/route-analyzer/gate.ts` |
 | `RATE_LIMIT_MAX` | `120` | `supabase/functions/telemetry-csp-report/index.ts` |
 | `RATE_LIMIT_WINDOW_MS` | `60` | `supabase/functions/telemetry-csp-report/index.ts` |
 | `MAX_BODY_BYTES` | `8192` | `supabase/functions/telemetry-csp-report/report.ts` |
@@ -1753,6 +1754,7 @@ _nenhum item encontrado_
 | 20 | `supabase/functions/route-analyzer/index.ts` |
 | 1 | `supabase/functions/send-notification/index.ts` |
 | 1 | `supabase/functions/test-notification/index.ts` |
+| 1 | `supabase/functions/test-notification/webhook.ts` |
 | 50 | `supabase/functions/zapp-callback/index.ts` |
 | 1 | `supabase/functions/zapp-callback/ledger.ts` |
 
@@ -2095,6 +2097,7 @@ _nenhum item encontrado_
 | `role` | `supabase/functions/_shared/messaging/router.ts` |
 | `service_role` | `supabase/functions/geo-admin/index.ts` |
 | `true` | `supabase/functions/mcp-query/index.ts` |
+| `service_role` | `supabase/functions/route-analyzer/gate.ts` |
 | `service_role` | `supabase/functions/seed-fix-rls/index.ts` |
 | `delivery_contact` | `supabase/functions/send-notification/index.ts` |
 | `service_role` | `supabase/functions/send-notification/index.ts` |
@@ -2103,7 +2106,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1686 testes em 151 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1698 testes em 153 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2188,6 +2191,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/lalamoveContract.test.ts` | 9 | contrato Lalamove — fixtures reais · parseia a resposta de cotação preservando o TTL de 5 minutos · trata driverId vazio na criação como  · normaliza o status do webhook para o enum canônico … |
 | `supabase/functions/_shared/template.test.ts` | 9 | renderTemplate: substitui as variaveis do template PT-BR de coleta · renderTemplate: placeholder sem valor e preservado, nunca vira undefined · renderTemplate: null e string vazia tambem preservam o placeholder · renderTemplate: aceita espacos dentro das chaves … |
 | `supabase/functions/job-worker/geo-backfill-orders.test.ts` | 9 | grava coordenada de coleta e entrega e marca provedor/precisão · endereço sem número liga requires_address_review · precisão low liga requires_address_review · lado que já tem coordenada não é recotado nem sobrescrito … |
+| `supabase/functions/route-analyzer/gate.test.ts` | 9 | getCaller reconhece service_role e o sub do usuario · service_role passa sem consultar user_roles · sem JWT e 401 · viewer recebe 403 (nao gasta IA) … |
 | `supabase/functions/send-notification/message-id.test.ts` | 9 | etapa 89: mesmo evento devolve o mesmo id (idempotência) · etapa 89: telefone com máscara não muda o id · etapa 89: eventos diferentes geram ids diferentes · etapa 89: papéis diferentes no mesmo telefone geram ids diferentes … |
 | `supabase/functions/zapp-callback/inbound-exec.test.ts` | 9 | etapa 114: coleta carimba o pedido e grava evento de rastreio · etapa 114: carimbo nao sobrescreve o que ja aconteceu · etapa 114: problema vira incidente do motorista · etapa 114: sem posicao conhecida nao inventa evento de rastreio … |
 | `src/components/map/hooks/__tests__/useGoogleMapsLoader.test.ts` | 8 | useGoogleMapsLoader · reporta não configurado quando falta a chave do conector · respeita a chave injetada via env do conector · resolve imediatamente quando window.google já existe … |
@@ -2255,6 +2259,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/geo-precision.test.ts` | 3 | precisionFromAccuracy: mapeia o vocabulário do Geocoding v6 · precisionFromAccuracy: ausente ou fora do vocabulário nunca vira exact · ACCURACY_TO_PRECISION: cobre exatamente as 7 chaves do provedor |
 | `supabase/functions/geo-gateway/budget-error.test.ts` | 3 | orçamento bloqueado sem fallback lança ResolveError 429 · o código do erro de orçamento é GEO_BUDGET_EXCEEDED, não RATE_LIMITED · job-worker trata GEO_BUDGET_EXCEEDED como skip, não como falha retentável |
 | `supabase/functions/geo-gateway/polyline.test.ts` | 3 | polyline: exemplo oficial do Google (precisão 5) · polyline6: ida e volta preserva 6 casas · simplify: remove pontos colineares, mantém extremos e curvas |
+| `supabase/functions/test-notification/webhook.test.ts` | 3 | URL sai de alert_configurations pelo alertType, nao do corpo · configuracao sem URL devolve null (edge cai no fallback do corpo) · falha de leitura e sinalizada (edge para, nao usa o corpo) |
 | `src/hooks/__tests__/realtimeChannels.test.ts` | 2 | canais realtime · dois consumidores do mesmo hook nao reutilizam o canal ja subscrito |
 | `src/lib/__tests__/realtimeTopic.test.ts` | 2 | uniqueTopic · nao repete o topic entre duas montagens |
 | `supabase/functions/lalamove-uapi/statement-items.test.ts` | 2 | faixa da página segue a regra do range · página montada mantém o formato da UAPI |
