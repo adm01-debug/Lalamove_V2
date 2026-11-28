@@ -1,3 +1,4 @@
+import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { crypto } from "https://deno.land/std@0.190.0/crypto/mod.ts";
@@ -126,16 +127,9 @@ function cleanupRateLimitStore() {
 }
 
 // ── Status Mapping ──
-const statusMapping: Record<string, string> = {
-  'ASSIGNING_DRIVER': 'PENDING',
-  'ON_GOING': 'ON_GOING',
-  'PICKED_UP': 'PICKED_UP',
-  'COMPLETED': 'COMPLETED',
-  'CANCELED': 'CANCELLED',
-  'CANCELLED': 'CANCELLED',
-  'REJECTED': 'REJECTED',
-  'EXPIRED': 'EXPIRED',
-};
+// Etapa 060 (C-016): a tabela e a guarda de transicao vivem em
+// _shared/orderStatus.ts, porque lalamove-api e o webhook precisam da mesma
+// regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING').
 
 // ── Replay Protection ──
 // Maximum age (in ms) of a webhook payload timestamp. Requests older than this
@@ -362,10 +356,48 @@ serve(async (req) => {
         .from('lalamove_orders').select('status').eq('id', orderUuid).single();
       
       const oldStatus = currentOrder ? (currentOrder as OrderStatusRecord).status : null;
+
+      // Etapa 060 (C-016): sem guarda, um evento atrasado reabria pedido terminal
+      // (entregue/cancelado voltava a 'ON_GOING'). A regra fica em
+      // _shared/orderStatus.ts para o lalamove-api usar a mesma.
+      const previousStatus = (metadata?.previous_status ?? null) as string | null;
+      const decisao = decideTransition(oldStatus, newStatus, previousStatus);
+      if (!decisao.apply) {
+        logger.log(`[Webhook] Transicao ignorada (${decisao.reason}): ${oldStatus} -> ${newStatus}`);
+        await supabase.from('lalamove_status_history').insert({
+          order_id: orderUuid, status: oldStatus ?? newStatus, old_status: oldStatus,
+          change_reason: `Webhook: ${eventType} (ignorado: ${decisao.reason}; pedido em ${newStatus})`,
+          metadata: { ...(metadata || {}), ignored: true, target_status: newStatus },
+        });
+        return;
+      }
+
       const updateData: Record<string, unknown> = { status: newStatus, updated_at: new Date().toISOString() };
       if (newStatus === 'COMPLETED') updateData.actual_delivery = new Date().toISOString();
       
-      await supabase.from('lalamove_orders').update(updateData).eq('id', orderUuid);
+      // UPDATE condicional: duas entregas concorrentes do mesmo pedido nao se
+      // sobrescrevem (a segunda nao casa com o status que ela leu). O filtro so
+      // entra quando oldStatus existe — `.eq('status', null)` nunca casaria.
+      let updateQuery = supabase.from('lalamove_orders').update(updateData).eq('id', orderUuid);
+      if (oldStatus) updateQuery = updateQuery.eq('status', oldStatus);
+      const { data: updatedRows, error: updateError } = await updateQuery.select('id');
+      if (updateError) {
+        // 22P02 = valor fora do enum; 23P01/23505 nao se aplicam aqui. Qualquer
+        // erro aqui antes era silencioso e o historico mentia.
+        logger.error(`[Webhook] Falha ao gravar status ${oldStatus} -> ${newStatus}:`, updateError);
+        await supabase.from('webhook_events').insert({
+          event_type: 'STATUS_UPDATE_FAILED',
+          lalamove_order_id: null,
+          raw_payload: { orderUuid, from: oldStatus, to: newStatus, code: updateError.code, message: updateError.message },
+          processed: true,
+          error_message: updateError.message,
+        });
+        return;
+      }
+      if (!updatedRows || updatedRows.length === 0) {
+        logger.log(`[Webhook] Transicao perdida para concorrente: ${oldStatus} -> ${newStatus}`);
+        return;
+      }
       await supabase.from('lalamove_status_history').insert({
         order_id: orderUuid, status: newStatus, old_status: oldStatus,
         change_reason: `Webhook: ${eventType}`, metadata: metadata || {},
@@ -602,8 +634,25 @@ serve(async (req) => {
           const orderUuid = await getOrderUuid(lalamoveOrderId);
           if (orderUuid) {
             const newLalamoveStatus = payload.data?.status || payload.status;
-            const mappedStatus = statusMapping[(newLalamoveStatus ?? '').toUpperCase()] || 'ON_GOING';
-            await updateOrderStatus(orderUuid, mappedStatus, { lalamove_status: newLalamoveStatus, timestamp: payload.timestamp });
+            // Sem fallback: status que a gente nao conhece NAO vira 'ON_GOING'
+            // (era o que ressuscitava pedido ja concluido). So loga e segue.
+            const mappedStatus = mapLalamoveStatus(newLalamoveStatus);
+            if (mappedStatus === null) {
+              logger.warn(`[Webhook] Status Lalamove desconhecido ignorado: ${String(newLalamoveStatus)}`);
+              await supabase.from('webhook_events').insert({
+                event_type: 'UNKNOWN_STATUS_IGNORED',
+                lalamove_order_id: lalamoveOrderId,
+                raw_payload: { status: newLalamoveStatus ?? null, timestamp: payload.timestamp ?? null },
+                processed: true,
+                error_message: `status desconhecido: ${String(newLalamoveStatus)}`,
+              });
+              break;
+            }
+            await updateOrderStatus(orderUuid, mappedStatus, {
+              lalamove_status: newLalamoveStatus,
+              previous_status: payload.data?.previousStatus ?? null,
+              timestamp: payload.timestamp,
+            });
           } else {
             logger.log(`[Webhook] Order ${lalamoveOrderId} not found in database`);
           }
