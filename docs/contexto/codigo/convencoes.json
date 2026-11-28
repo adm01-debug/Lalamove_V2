@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: lalamove-api exige papel minimo por acao (#426)",
    "fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)",
    "fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)",
    "fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)",
-   "chore: TypeScript 6.0.3 com i18next 27 (TS 7 bloqueado pelo typescript-eslint) (#420)",
-   "chore: sobe React para 19.3.1 com os types e o react-dom (#419)"
+   "chore: TypeScript 6.0.3 com i18next 27 (TS 7 bloqueado pelo typescript-eslint) (#420)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

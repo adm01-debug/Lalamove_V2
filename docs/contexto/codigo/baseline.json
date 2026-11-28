@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "92d67ffd1739bcff0b907f3d44396c979ed0f54b",
+  "commit": "b273422bc3775d842f7056307cad738dbf7e5118",
   "branch": "main",
-  "data_commit": "2026-11-28T14:10:52-03:00",
+  "data_commit": "2026-11-28T15:58:04-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "b273422",
+    "data": "2026-11-28",
+    "assunto": "fix: lalamove-api exige papel minimo por acao (#426)"
+   },
    {
     "sha": "92d67ff",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "1a40403",
     "data": "2026-11-25",
     "assunto": "fix: seed-fix-rls exige admin/manager e nao abre policies para anon (#393)"
-   },
-   {
-    "sha": "70c35c5",
-    "data": "2026-11-25",
-    "assunto": "feat: filial mostra o fornecedor dono e aba sem tabela some do painel (#391)"
    }
   ],
-  "arquivos_mudados_7d": 521,
+  "arquivos_mudados_7d": 496,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "src/components/map",
@@ -168,11 +168,11 @@
     "mudancas": 26
    },
    {
-    "pasta": "supabase/functions/job-worker",
-    "mudancas": 24
+    "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 25
    },
    {
-    "pasta": "supabase/functions/lalamove-api",
+    "pasta": "supabase/functions/job-worker",
     "mudancas": 24
    },
    {
@@ -192,7 +192,7 @@
     "mudancas": 19
    },
    {
-    "pasta": ".github/workflows/ci.yml",
+    "pasta": "src/components/dashboard",
     "mudancas": 18
    }
   ],
@@ -207,15 +207,15 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 18
+    "mudancas": 17
+   },
+   {
+    "arquivo": "supabase/functions/_shared/schemas.ts",
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 15
-   },
-   {
-    "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 14
    },
    {
     "arquivo": "docs/MAPBOX.md",
@@ -246,6 +246,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 11
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "supabase/functions/external-companies/index.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 10
    },
    {
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1177,
   "arquivos_codigo": 746,
-  "linhas_codigo": 146094,
+  "linhas_codigo": 146129,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 137,
-   "linhas": 31105
+   "linhas": 31140
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1222
+   "linhas": 1255
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
@@ -614,7 +614,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1035
+   "linhas": 1037
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",

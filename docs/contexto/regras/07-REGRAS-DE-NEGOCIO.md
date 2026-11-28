@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92d67ffd17` · branch `main` · 2026-11-28 17:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b273422bc3` · branch `main` · 2026-11-28 19:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2581,6 +2581,7 @@ _nenhum item encontrado_
 | Extract rate limit headers | `supabase/functions/lalamove-api/index.ts` |
 | Guarda server-side: mesmo com validação de UI, nunca confie no cliente. | `supabase/functions/lalamove-api/index.ts` |
 | corpo, com `action` e ids apenas na query | `supabase/functions/lalamove-api/index.ts` |
+| da conta. Papel mínimo por ação, abaixo. | `supabase/functions/lalamove-api/index.ts` |
 | body ja passou pelo contrato (_shared/schemas.ts, lalamoveApiV1); a validacao de forma | `supabase/functions/lalamove-api/index.ts` |
 | não pode ser sobrescrita para 'lalamove' — sem isso o custo do geocode | `supabase/functions/lalamove-api/index.ts` |
 | `orderId` identifica o pedido na URL do PATCH e não pode viajar | `supabase/functions/lalamove-api/index.ts` |

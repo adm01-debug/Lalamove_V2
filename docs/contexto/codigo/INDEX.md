@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `92d67ffd1739bcff0b907f3d44396c979ed0f54b` (2026-11-28T14:10:52-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `b273422bc3775d842f7056307cad738dbf7e5118` (2026-11-28T15:58:04-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1177 |
 | arquivos_codigo | 746 |
-| linhas_codigo | 146094 |
+| linhas_codigo | 146129 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -294,16 +294,16 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10175 nós · 21113 arestas · 737 comunidades · grafo do commit `92d67ffd`
-- comunidades maiores: cn (165), lucide-react (161), ref_https (130), client.ts (112), ref_node_path (108), geo-gateway/index.ts (107), utils.ts (101), AlertConfigCard.tsx (94), DashboardRedesigned.tsx (81), dependencies (81), 4. Componentes, hooks, libs e estado — **revisado** (79), gerar.mjs (76)
+- 10175 nós · 21114 arestas · 724 comunidades · grafo do commit `b273422b`
+- comunidades maiores: cn (231), button.tsx (155), lucide-react (126), ref_https (117), DashboardRedesigned.tsx (109), ref_node_path (107), DriversPage.tsx (91), 4. Componentes, hooks, libs e estado — **revisado** (89), @tanstack/react-query (86), badge.tsx (83), client.ts (83), App.tsx (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- .github/workflows/ci.yml (18)
+- .github/workflows/ci.yml (17)
+- supabase/functions/_shared/schemas.ts (15)
 - supabase/functions/job-worker/index.ts (15)
-- supabase/functions/_shared/schemas.ts (14)
 - docs/MAPBOX.md (13)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/send-notification/index.ts (13)
@@ -311,9 +311,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/geo-gateway/index.ts (11)
+- supabase/functions/lalamove-api/index.ts (11)
 - supabase/functions/lalamove-uapi/index.ts (11)
 - package.json (10)
-- src/App.tsx (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -397,6 +397,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `b273422` fix: lalamove-api exige papel minimo por acao (#426)
 - 2026-11-28 `92d67ff` fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)
 - 2026-11-28 `9d0e75b` fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)
 - 2026-11-28 `2a2a553` fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)
@@ -411,7 +412,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-26 `b1774dc` feat: coletor pagina extrato e cupons dinamicamente (#403)
 - 2026-11-26 `2725ebd` feat: alerta quando a sessao UAPI nao tem renovacao automatica (#402)
 - 2026-11-26 `6667c5b` fix: coletor UAPI passa a rodar o collect.mjs da main (#401)
-- 2026-11-26 `a27ce9e` feat: coletor cobre 3 páginas de extrato/cupons e 10 recibos (#400)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
