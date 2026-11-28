@@ -55,13 +55,15 @@ export async function persistOrderCoordinates(
     deliveryGeocodeProvider?: string | null;
     deliveryGeocodePrecision?: string | null;
   },
-) {
+): Promise<{ ok: true; paradas: number } | { ok: false; erro: string; mensagem: string }> {
   const coords = stopsCoords(stops);
   const first = coords[0];
   const second = coords[1];
   // A parada pode ter contato sem coordenada (cotação rejeitou 0,0). Nesse caso ainda
   // vale gravar o contato: é ele que define o destinatário do alerta.
-  if (!first?.lat && !second?.lat && !first?.phone && !first?.name) return;
+  if (!first?.lat && !second?.lat && !first?.phone && !first?.name) {
+    return { ok: true, paradas: 0 } as const;
+  }
 
   const patch: Record<string, unknown> = {};
   if (first?.lat !== null && first?.lat !== undefined) {
@@ -87,7 +89,7 @@ export async function persistOrderCoordinates(
     const placeId = preferred?.deliveryPlaceId ?? (second.stopId ? `lalamove:${second.stopId}` : null);
     if (placeId) patch.delivery_place_id = placeId;
   }
-  if (Object.keys(patch).length === 0) return;
+  if (Object.keys(patch).length === 0) return { ok: true, paradas: 0 } as const;
 
   // O alerta de COLETA usa COALESCE(o.pickup_contact_name, o.supplier_contact) e
   // COALESCE(o.pickup_contact_phone, stops[0].contact_phone) (geo_foundation.sql:480-481).
@@ -98,7 +100,10 @@ export async function persistOrderCoordinates(
   if (first?.phone) patch.pickup_contact_phone = first.phone;
 
   const { error } = await supabase.from("lalamove_orders").update(patch).eq("id", orderId);
-  if (error) { logger.error("Error saving order coordinates:", error); return; }
+  if (error) {
+    logger.error("Error saving order coordinates:", error);
+    return { ok: false, erro: "lalamove_orders", mensagem: error.message } as const;
+  }
 
   const rows = coords
     .map((c, i) => ({ c, i }))
@@ -120,12 +125,19 @@ export async function persistOrderCoordinates(
       ...(c.phone ? { contact_phone: c.phone } : {}),
       ...(c.stopId ? { place_id: `lalamove:${c.stopId}` } : {}),
     }));
-  if (rows.length > 0) {
-    const { error: stopError } = await supabase
-      .from("lalamove_stops")
-      .upsert(rows, { onConflict: "order_id,stop_index" });
-    // Conflito ausente na tabela não pode derrubar o pedido: o pedido já existe na Lalamove.
-    if (stopError) logger.error("Error saving lalamove_stops:", stopError);
+  if (rows.length === 0) return { ok: true, paradas: 0 } as const;
+
+  const { error: stopError } = await supabase
+    .from("lalamove_stops")
+    .upsert(rows, { onConflict: "order_id,stop_index" });
+  if (stopError) {
+    // A falha não derruba o pedido (ele já existe na Lalamove), mas também não pode
+    // desaparecer: era só um log e toda parada era recusada pela CHECK de
+    // `pod_status` sem ninguém perceber — e é destas linhas que saem o telefone do
+    // destinatário e a prova de entrega. Devolver o erro faz o chamador contabilizar.
+    logger.error("Error saving lalamove_stops:", stopError);
+    return { ok: false, erro: "lalamove_stops", mensagem: stopError.message } as const;
   }
+  return { ok: true, paradas: rows.length } as const;
 }
 

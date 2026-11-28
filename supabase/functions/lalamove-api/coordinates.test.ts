@@ -42,7 +42,7 @@ Deno.test("stopsCoords devolve lista vazia para undefined", () => {
 
 // ── Etapa 36: place_id do provedor não pode ser sobrescrito pelo id da parada ──
 
-function fakeSupabase() {
+function fakeSupabase(erroUpsert: { message: string } | null = null) {
   const updates: Array<Record<string, unknown>> = [];
   const upserts: Array<Array<Record<string, unknown>>> = [];
   const client = {
@@ -54,7 +54,7 @@ function fakeSupabase() {
         },
         upsert(rows: Array<Record<string, unknown>>) {
           upserts.push(rows);
-          return Promise.resolve({ error: null });
+          return Promise.resolve({ error: erroUpsert });
         },
       };
     },
@@ -130,4 +130,42 @@ Deno.test("stopsCoords normaliza contato ausente ou vazio para null", () => {
   const [ausente] = stopsCoords([{ stopId: "s1", address: "Rua A" }]);
   assertEquals(ausente.name, null);
   assertEquals(ausente.phone, null);
+});
+
+// Etapa 031: o upsert de paradas era o unico efeito de persistOrderCoordinates cujo erro
+// sumia num log. Em 2026 toda parada era recusada pela CHECK de pod_status e o pedido
+// seguia contando como sincronizado. O retorno agora carrega o resultado.
+Deno.test("persistOrderCoordinates devolve ok com quantas paradas gravou", async () => {
+  const { client } = fakeSupabase();
+  const r = await persistOrderCoordinates(client, "id", [
+    stop("-25.43", "-49.27", "s1"),
+    stop("-23.55", "-46.63", "s2"),
+  ]);
+  assertEquals(r, { ok: true, paradas: 2 });
+});
+
+Deno.test("persistOrderCoordinates devolve ok com 0 paradas quando nada tem coordenada", async () => {
+  const { client, upserts } = fakeSupabase();
+  const r = await persistOrderCoordinates(client, "id", [{ stopId: "s1", address: "Rua A" }]);
+  assertEquals(r, { ok: true, paradas: 0 });
+  assertEquals(upserts.length, 0);
+});
+
+Deno.test("persistOrderCoordinates devolve ok com 0 sem parada nenhuma", async () => {
+  const { client } = fakeSupabase();
+  assertEquals(await persistOrderCoordinates(client, "id", undefined), { ok: true, paradas: 0 });
+});
+
+// Reproduz a mensagem real do Postgres: era exatamente esta que ficava so no log.
+Deno.test("falha do upsert de paradas NAO se perde: volta em ok:false com a causa", async () => {
+  const erro = {
+    message: 'new row for relation "lalamove_stops" violates check constraint "lalamove_stops_pod_status_valid"',
+  };
+  const { client } = fakeSupabase(erro);
+  const r = await persistOrderCoordinates(client, "id", [stop("-25.43", "-49.27", "s1")]);
+  assertEquals(r.ok, false);
+  if (!r.ok) {
+    assertEquals(r.erro, "lalamove_stops");
+    assertEquals(r.mensagem, erro.message);
+  }
 });
