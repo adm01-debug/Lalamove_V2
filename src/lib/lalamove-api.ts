@@ -192,6 +192,4 @@ export const lalamove = {
   // Credentials
   updateUapiToken: (accessToken: string, refreshToken: string) =>
     setUapiSessionToken(accessToken, refreshToken),
-  updateV3Keys: (apiKey: string, apiSecret: string) =>
-    api('update_v3_keys', { api_key: apiKey, api_secret: apiSecret }),
 };
