@@ -100,6 +100,7 @@ Deno.test("[HMAC v3] path alternativo na lista tambem valida", async () => {
   assertEquals(r.valid, true);
 });
 
+<<<<<<< HEAD
 // ── Frescor obrigatorio sobre o timestamp assinado (etapa 049) ──
 // Importado direto do handler: e a funcao que decide o 409 de replay.
 import { validateTimestampFreshness } from "./index.ts";
@@ -149,6 +150,31 @@ Deno.test("[HMAC v3] eventType trocado nao invalida a assinatura: quem defende e
     new Date((ts - 600) * 1000).toISOString(),
   );
   assertEquals(capturadoAntigo.valid, false, "a captura envelhece e passa a ser recusada");
+=======
+Deno.test("[HMAC v3] assinatura calculada no caminho do proxy llm-wh e aceita quando esse caminho entra nos candidatos", async () => {
+  // Etapa 048: a Lalamove assina o caminho da URL REGISTRADA. Se o endereco
+  // curto /functions/v1/llm-wh e o cadastrado, o corpo chega com esse caminho e
+  // o webhook so valida se ele estiver entre os candidatos.
+  const data = { eventType: "ORDER_STATUS_CHANGED", data: { orderId: "1" } };
+  const ts = 1775027436;
+  const payload = { timestamp: ts, signature: await signV3(ts, "/functions/v1/llm-wh", data, SECRET), data };
+  const soODireto = await validateLalamoveV3Signature(payload, [WEBHOOK_PATH], SECRET);
+  assertEquals(soODireto.valid, false);
+  const comOApelido = await validateLalamoveV3Signature(
+    payload, [WEBHOOK_PATH, "/functions/v1/llm-wh"], SECRET,
+  );
+  assertEquals(comOApelido.valid, true);
+});
+
+Deno.test("[HMAC v3] caminho inventado fora da allowlist continua sendo recusado", async () => {
+  // A allowlist existe para um caller nao transformar o proprio header em
+  // "caminho aceito" no texto assinado.
+  const data = { x: 1 };
+  const ts = 1775027436;
+  const payload = { timestamp: ts, signature: await signV3(ts, "/qualquer/coisa", data, SECRET), data };
+  const r = await validateLalamoveV3Signature(payload, [WEBHOOK_PATH, new URL("http://x/functions/v1/lalamove-webhook").pathname], SECRET);
+  assertEquals(r.valid, false);
+>>>>>>> f875856a (fix: llm-wh nao quebra mais a assinatura v3 da Lalamove)
 });
 
 // ── Normalizacao v3 -> contrato interno (payloads oficiais do PDF v1.5) ──

@@ -212,7 +212,16 @@ serve(async (req) => {
     const signature = req.headers.get("x-lalamove-signature") || req.headers.get("X-Lalamove-Signature");
     let preParsed: Record<string, unknown> | null = null;
     try { preParsed = JSON.parse(rawBody); } catch { preParsed = null; }
-    const webhookPaths = ['/functions/v1/lalamove-webhook', new URL(req.url).pathname];
+    // Etapa 048: o llm-wh repassa o caminho em que a Lalamove bateu. So entra se
+    // estiver na allowlist dos apelidos conhecidos — um valor arbitrario assinado
+    // pelo caller viraria "caminho aceito" no texto da assinatura.
+    const apelidosConhecidos = new Set(['/functions/v1/lalamove-webhook', '/functions/v1/llm-wh']);
+    const caminhoOriginal = req.headers.get('x-original-path') || '';
+    const webhookPaths = [
+      '/functions/v1/lalamove-webhook',
+      ...(apelidosConhecidos.has(caminhoOriginal) ? [caminhoOriginal] : []),
+      new URL(req.url).pathname,
+    ];
     const hmacResult = (preParsed && typeof preParsed === 'object' && 'signature' in preParsed)
       ? await validateLalamoveV3Signature(
           preParsed as { timestamp?: unknown; signature?: unknown; data?: unknown },
