@@ -28,23 +28,38 @@ export function meetsRole(role: string | null | undefined, required?: AppRole): 
   return roleLevel(role) >= roleHierarchy[required];
 }
 
-/** Retorna o papel de maior nível entre os roles ativos do usuário (null se nenhum). */
-export function getHighestRole(roles: { role: AppRole; is_active: boolean }[] | null | undefined): AppRole | null {
+type RoleRow = { role: AppRole; is_active: boolean; expires_at?: string | null };
+
+/**
+ * `true` se o papel ainda vale. Espelha o predicado de `public.has_role()`
+ * (migration 20260712210653:12-14): `is_active` e sem `expires_at` no passado.
+ * A consulta já filtra no banco; esta checagem cobre o que veio do cache.
+ */
+function isRoleCurrent(r: RoleRow, now: number): boolean {
+  if (!r.is_active) return false;
+  if (!r.expires_at) return true;
+  return new Date(r.expires_at).getTime() > now;
+}
+
+/** Retorna o papel de maior nível entre os roles vigentes do usuário (null se nenhum). */
+export function getHighestRole(roles: RoleRow[] | null | undefined): AppRole | null {
   if (!roles) return null;
+  const now = Date.now();
   let highest: AppRole | null = null;
   let highestLevel = 0;
   for (const r of roles) {
-    if (!r.is_active) continue;
+    if (!isRoleCurrent(r, now)) continue;
     const level = roleHierarchy[r.role] ?? 0;
     if (level > highestLevel) { highestLevel = level; highest = r.role; }
   }
   return highest;
 }
 
-/** `true` se o usuário tem o papel exato `role` ativo (ex.: `hasRole('admin')`). */
-export function hasRole(userRoles: { role: AppRole; is_active: boolean }[] | null | undefined, role: AppRole): boolean {
+/** `true` se o usuário tem o papel exato `role` vigente (ex.: `hasRole('admin')`). */
+export function hasRole(userRoles: RoleRow[] | null | undefined, role: AppRole): boolean {
   if (!userRoles) return false;
-  return userRoles.some(r => r.role === role && r.is_active);
+  const now = Date.now();
+  return userRoles.some(r => r.role === role && isRoleCurrent(r, now));
 }
 
 export function getRoleDisplayName(role: string | null | undefined) {

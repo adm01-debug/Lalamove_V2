@@ -47,8 +47,11 @@ export function usePermissions() {
         .from('user_roles')
         .select('*')
         .eq('user_id', user.id)
-        .eq('is_active', true);
-      
+        .eq('is_active', true)
+        // Mesmo predicado de `public.has_role()` (migration 20260712210653:12-14):
+        // papel temporário vencido não vale nem no banco nem na interface.
+        .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`);
+
       if (error) throw error;
       return data as UserRole[];
     },

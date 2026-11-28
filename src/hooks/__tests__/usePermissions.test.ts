@@ -5,7 +5,7 @@ import { createElement, type ReactNode } from 'react';
 
 function chainable(value: unknown): Record<string, ReturnType<typeof vi.fn>> {
   const self: Record<string, ReturnType<typeof vi.fn>> = {};
-  const methods = ['select', 'eq', 'in', 'gte', 'not', 'limit', 'order', 'update', 'delete', 'insert', 'single'];
+  const methods = ['select', 'eq', 'in', 'gte', 'not', 'or', 'limit', 'order', 'update', 'delete', 'insert', 'single'];
   for (const method of methods) {
     self[method] = vi.fn().mockReturnValue(self);
   }
@@ -83,6 +83,25 @@ describe('usePermissions', () => {
     expect(result.current.hasPermission('orders:view')).toBe(true);
     expect(result.current.canAccess('orders', 'view')).toBe(true);
     expect(result.current.isManagerOrAbove()).toBe(true);
+  });
+
+  it('empurra o prazo do papel temporário para a consulta, e não para o JavaScript', async () => {
+    const cadeia = chainable({ data: [], error: null });
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
+      if (table === 'user_roles') return cadeia;
+      return chainable({ data: [], error: null });
+    });
+    (supabase.rpc as ReturnType<typeof vi.fn>).mockResolvedValue({ data: [], error: null });
+
+    const { usePermissions } = await import('../usePermissions');
+    const { result } = renderHook(() => usePermissions(), { wrapper: createWrapper() });
+    await vi.waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    // staleTime de 10s congela o resultado: filtrar depois da busca deixaria
+    // o papel vencido valendo por minutos, então o predicado vai no banco.
+    expect(cadeia.or).toHaveBeenCalledWith(
+      expect.stringMatching(/^expires_at\.is\.null,expires_at\.gt\.\d{4}-\d{2}-\d{2}T/)
+    );
   });
 
   it('deve retornar false para permissões inexistentes', async () => {
