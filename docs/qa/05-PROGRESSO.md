@@ -50,7 +50,10 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 011 — requireAdmin da lalamove-uapi aceita papel escrito pelo proprio usuario (escalonamento) e nunca reconhece o admin de verdade — onda 1 — Crítica
 - [ ] 012 — `bitrix24-sync` action `oauth_callback` manda `BITRIX24_CLIENT_SECRET` para o domínio que vem na query — sem allowlist — onda 1 — Crítica
 - [ ] 013 — Importação em massa da UAPI rebaixa o status de pedidos existentes e sobrescreve endereço e cliente com valores de espaço reservado — onda 1 — Crítica
-- [ ] 014 — RLS de user_roles deixa qualquer usuario logado se promover a admin — onda 1 — Crítica
+- [~] 014 — RLS de user_roles deixa qualquer usuario logado se promover a admin — onda 1 — Crítica
+
+  - **Mesma correção da etapa 004 (PR #422, aguardando o dono por ser DDL).** `20261128140000_harden_user_roles_rls.sql` dropa as policies `Authenticated users can insert/update/view roles` e devolve a leitura a `auth.uid() = user_id or has_role(admin)`, com bloco final que aborta a transação se alguma policy permissiva sobreviver. Não é código novo: nada a duplicar aqui.
+
 - [ ] 015 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco — onda 1 — Crítica
 - [ ] 016 — Chave do dispatcher gravada em texto puro no comando do cron e chave publishable literal dentro de migration — contra a regra escrita do próprio repo — onda 1 — Alta
 - [ ] 017 — audit_log aberto a qualquer usuário logado: política de leitura sem papel e RPC de escrita concedida a authenticated — onda 1 — Alta
