@@ -1414,16 +1414,15 @@ LOVABLE_API_KEY=xxx
 
 ## 🚀 Deploy
 
-### Lovable Cloud (Automático)
-1. Faça push para o repositório GitHub
-2. Lovable sincroniza automaticamente
-3. Edge Functions são deployed automaticamente
-4. Frontend é built e publicado
+Cada peça tem um gatilho próprio — **não existe "auto-deploy" único**:
 
-### Publicar
-1. Clique em **Publish** no editor Lovable
-2. Configure domínio customizado se desejado
-3. App disponível em `*.lovable.app`
+| Peça | Gatilho |
+| --- | --- |
+| Frontend (SPA) | push em `main` → Vercel |
+| Edge Functions | push em `main` que toque `supabase/functions/**` ou `supabase/config.toml` → `.github/workflows/deploy-edges.yml` (publica todas as funções) |
+| Migrations | **manual**: `workflow_dispatch` de `.github/workflows/apply-migrations.yml` com a lista de arquivos |
+
+Detalhes em `docs/DEPLOYMENT.md` e `docs/agentes/deploy.md`.
 
 ---
 
