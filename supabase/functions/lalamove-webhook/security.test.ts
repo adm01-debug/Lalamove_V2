@@ -100,6 +100,57 @@ Deno.test("[HMAC v3] path alternativo na lista tambem valida", async () => {
   assertEquals(r.valid, true);
 });
 
+// ── Frescor obrigatorio sobre o timestamp assinado (etapa 049) ──
+// Importado direto do handler: e a funcao que decide o 409 de replay.
+import { validateTimestampFreshness } from "./index.ts";
+
+Deno.test("[frescor] sem timestamp e recusado (antes era pulado)", () => {
+  const r = validateTimestampFreshness(null);
+  assertEquals(r.valid, false);
+  assertEquals(r.reason, "Missing timestamp");
+});
+
+Deno.test("[frescor] corpo assinado ha 10 min e recusado: replay de captura vira 409", () => {
+  const dezMinAtras = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+  const r = validateTimestampFreshness(dezMinAtras);
+  assertEquals(r.valid, false);
+  assertEquals(r.reason?.startsWith("Timestamp too old"), true);
+});
+
+Deno.test("[frescor] timestamp epoch em SEGUNDOS do topo do corpo e aceito quando novo", () => {
+  const agoraEmSegundos = Math.floor(Date.now() / 1000);
+  const r = validateTimestampFreshness(new Date(agoraEmSegundos * 1000).toISOString());
+  assertEquals(r.valid, true);
+});
+
+Deno.test("[v3 normalize] timestamp do topo em string numerica nao vira null", () => {
+  const agora = Math.floor(Date.now() / 1000);
+  const raw = JSON.stringify({
+    apiKey: "pk_test_x", timestamp: String(agora), signature: "s",
+    eventId: "E1", eventType: "ORDER_STATUS_CHANGED", eventVersion: "v3",
+    data: { order: { orderId: "1", status: "PICKED_UP" } },
+  });
+  const out = JSON.parse(normalizeLalamoveV3Payload(JSON.parse(raw), raw));
+  assertEquals(typeof out.timestamp, "string");
+  assertEquals(out.timestamp, new Date(agora * 1000).toISOString());
+});
+
+Deno.test("[HMAC v3] eventType trocado nao invalida a assinatura: quem defende e o frescor", async () => {
+  // Documenta a superficie real: a formula oficial assina SO `data`, entao o
+  // mesmo corpo assinado continua valido com outro eventType. A defesa e o
+  // timestamp do topo (esta no texto assinado) + frescor obrigatorio.
+  const data = { order: { orderId: "1", status: "PICKED_UP" } };
+  const ts = Math.floor(Date.now() / 1000);
+  const assinaturaDePickup = await signV3(ts, WEBHOOK_PATH, data, SECRET);
+  const trocado = { timestamp: ts, signature: assinaturaDePickup, eventType: "ORDER_CANCELLED", data };
+  const r = await validateLalamoveV3Signature(trocado, [WEBHOOK_PATH], SECRET);
+  assertEquals(r.valid, true, "a assinatura continua valida - o gate nao e a HMAC");
+  const capturadoAntigo = validateTimestampFreshness(
+    new Date((ts - 600) * 1000).toISOString(),
+  );
+  assertEquals(capturadoAntigo.valid, false, "a captura envelhece e passa a ser recusada");
+});
+
 // ── Normalizacao v3 -> contrato interno (payloads oficiais do PDF v1.5) ──
 
 Deno.test("[v3 normalize] ORDER_STATUS_CHANGED (PDF p.14): event/orderId/status/timestamp", () => {
