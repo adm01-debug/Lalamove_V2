@@ -76,7 +76,8 @@ const sendNotificationV2 = sendNotificationV1.extend({
       z.object({
         channel: z.enum(["whatsapp", "email", "sms", "slack", "n8n"]),
         to: z.string().min(1),
-        role: z.enum(["pickup_contact", "delivery_contact", "internal"]).optional(),
+        role: z.enum(["pickup_contact", "delivery_contact", "internal"])
+          .optional(),
         name: z.string().optional(),
       }),
     )
@@ -99,6 +100,22 @@ const newDeviceAlertV1 = z.object({
 });
 
 const newDeviceAlertV2 = newDeviceAlertV1; // sem mudanças estruturais em v2
+
+const passkeyLoginV1 = z.discriminatedUnion("action", [
+  // 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em
+  //    webauthn_challenges: a policy exige auth.uid() = user_id).
+  z.object({ action: z.literal("challenge") }),
+  // 2) o cliente devolve a assercao assinada; a assinatura e conferida aqui.
+  z.object({
+    action: z.literal("login"),
+    credentialId: z.string().min(1, "credentialId e obrigatorio").max(1024),
+    clientDataJSON: z.string().min(1).max(8192),
+    authenticatorData: z.string().min(1).max(2048),
+    signature: z.string().min(1).max(2048),
+  }),
+]);
+
+const passkeyLoginV2 = passkeyLoginV1;
 
 // ── route-analyzer ───────────────────────────────────────────────────────────
 
@@ -141,11 +158,16 @@ const geoPoint = z.object({
   lng: z.number().min(-180).max(180),
 });
 const geoProvider = z.enum(["google", "mapbox"]).optional(); // força um provedor (admin/testes)
-const geoBias = geoPoint.extend({ radius_m: z.number().int().positive().max(200_000).optional() }).optional();
+const geoBias = geoPoint.extend({
+  radius_m: z.number().int().positive().max(200_000).optional(),
+}).optional();
 
 const geoGatewayV1 = z.discriminatedUnion("action", [
   z.object({ action: z.literal("provider-status"), provider: geoProvider }),
-  z.object({ action: z.literal("count-map-load"), provider: z.enum(["google", "mapbox"]) }),
+  z.object({
+    action: z.literal("count-map-load"),
+    provider: z.enum(["google", "mapbox"]),
+  }),
   z.object({
     action: z.literal("autocomplete"),
     input: z.string().min(1).max(256),
@@ -225,7 +247,8 @@ const geoGatewayV1 = z.discriminatedUnion("action", [
     origin: geoPoint,
     destination: geoPoint,
     waypoints: z.array(geoPoint).max(23).optional(),
-    profile: z.enum(["driving-traffic", "driving", "walking", "cycling"]).optional(),
+    profile: z.enum(["driving-traffic", "driving", "walking", "cycling"])
+      .optional(),
     traffic: z.boolean().optional(),
     alternatives: z.boolean().optional(),
     language: z.string().min(2).max(5).optional(),
@@ -235,7 +258,8 @@ const geoGatewayV1 = z.discriminatedUnion("action", [
     action: z.literal("matrix"),
     origins: z.array(geoPoint).min(1).max(25),
     destinations: z.array(geoPoint).min(1).max(25),
-    profile: z.enum(["driving-traffic", "driving", "walking", "cycling"]).optional(),
+    profile: z.enum(["driving-traffic", "driving", "walking", "cycling"])
+      .optional(),
     traffic: z.boolean().optional(),
     provider: geoProvider,
   }),
@@ -243,7 +267,12 @@ const geoGatewayV1 = z.discriminatedUnion("action", [
     action: z.literal("static"),
     width: z.number().int().min(100).max(1280).optional(),
     height: z.number().int().min(100).max(1280).optional(),
-    markers: z.array(geoPoint.extend({ color: z.string().max(7).optional(), label: z.string().max(10).optional() })).max(10).optional(),
+    markers: z.array(
+      geoPoint.extend({
+        color: z.string().max(7).optional(),
+        label: z.string().max(10).optional(),
+      }),
+    ).max(10).optional(),
     path: z.array(geoPoint).max(2000).optional(),
     center: geoPoint.optional(),
     zoom: z.number().min(1).max(20).optional(),
@@ -267,9 +296,14 @@ const geoGatewayV1 = z.discriminatedUnion("action", [
     provider: geoProvider,
   }),
   // Mapbox-only: pass-through validado só no essencial (a tela /map-tools já monta o body)
-  z.object({ action: z.literal("isochrone"), lat: z.number(), lng: z.number() }).passthrough(),
-  z.object({ action: z.literal("optimization"), coordinates: z.array(z.array(z.number()).length(2)).min(2).max(12) }).passthrough(),
-  z.object({ action: z.literal("tilequery"), lat: z.number(), lng: z.number() }).passthrough(),
+  z.object({ action: z.literal("isochrone"), lat: z.number(), lng: z.number() })
+    .passthrough(),
+  z.object({
+    action: z.literal("optimization"),
+    coordinates: z.array(z.array(z.number()).length(2)).min(2).max(12),
+  }).passthrough(),
+  z.object({ action: z.literal("tilequery"), lat: z.number(), lng: z.number() })
+    .passthrough(),
 ]);
 
 const geoGatewayV2 = geoGatewayV1;
@@ -346,7 +380,10 @@ const simulateReplayFixture = z
     name: z.string().min(1, "fixture.name é obrigatório"),
     vehicle_type: z.string().optional(),
     total_distance_m: z.number().optional(),
-    points: z.array(simulateReplayPoint).min(1, "fixture.points não pode ser vazio"),
+    points: z.array(simulateReplayPoint).min(
+      1,
+      "fixture.points não pode ser vazio",
+    ),
   })
   .passthrough();
 
@@ -398,7 +435,14 @@ const bitrix24SyncV2 = bitrix24SyncV1;
 // `table` tem allowlist no próprio handler (index.ts:29) e `get` exige `id`
 // (index.ts:74-76). `id: 0` é rejeitado porque o handler trata falsy como ausente.
 const externalCompaniesTable = z
-  .enum(["companies", "customers", "suppliers", "carriers", "contacts", "supplier_branches"])
+  .enum([
+    "companies",
+    "customers",
+    "suppliers",
+    "carriers",
+    "contacts",
+    "supplier_branches",
+  ])
   .default("companies");
 
 const externalCompaniesV1 = z.discriminatedUnion("action", [
@@ -461,7 +505,8 @@ const externalDbBridgeV1 = z.discriminatedUnion("operation", [
   z.object({
     operation: z.literal("insert"),
     table: z.string().min(1, "table é obrigatório"),
-    body: z.union([externalDbBridgeRow, z.array(externalDbBridgeRow)]).optional(),
+    body: z.union([externalDbBridgeRow, z.array(externalDbBridgeRow)])
+      .optional(),
   }),
   z.object({
     operation: z.literal("update"),
@@ -597,7 +642,11 @@ const jobWorkerPayload = z.union(
     z.null(),
   ],
   // o invalid_union do zod viraria "Invalid input" no 422; a fila precisa do motivo legível.
-  { errorMap: () => ({ message: "payload é obrigatório (qualquer valor JSON)" }) },
+  {
+    errorMap: () => ({
+      message: "payload é obrigatório (qualquer valor JSON)",
+    }),
+  },
 );
 
 const jobWorkerV1 = z
@@ -736,7 +785,10 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     search: z.array(z.string()).optional(),
     ...uapiPage,
   }),
-  z.object({ action: z.literal("exchange-coupon"), code: z.string().min(1, "code é obrigatório") }),
+  z.object({
+    action: z.literal("exchange-coupon"),
+    code: z.string().min(1, "code é obrigatório"),
+  }),
   // ── importação em massa ──
   z.object({
     action: z.literal("bulk-import"),
@@ -818,7 +870,10 @@ const lalamoveApiV1 = z
           name: z.string().optional(),
           phone: z
             .string()
-            .regex(lalamoveApiE164, "Telefone inválido em sender: esperado formato E.164 (+5511...)"),
+            .regex(
+              lalamoveApiE164,
+              "Telefone inválido em sender: esperado formato E.164 (+5511...)",
+            ),
         })
         .passthrough(),
       recipients: z
@@ -829,7 +884,10 @@ const lalamoveApiV1 = z
               name: z.string().optional(),
               phone: z
                 .string()
-                .regex(lalamoveApiE164, "Telefone inválido em recipients: esperado formato E.164 (+5511...)"),
+                .regex(
+                  lalamoveApiE164,
+                  "Telefone inválido em recipients: esperado formato E.164 (+5511...)",
+                ),
               remarks: z.string().optional(),
             })
             .passthrough(),
@@ -928,7 +986,10 @@ const lalamoveApiV1 = z
     }),
     z.object({
       action: z.literal("webhook-selftest"),
-      orderId: z.string().startsWith("E2E-SELFTEST-", "orderId deve comecar com E2E-SELFTEST-"),
+      orderId: z.string().startsWith(
+        "E2E-SELFTEST-",
+        "orderId deve comecar com E2E-SELFTEST-",
+      ),
       eventType: z.string().optional(),
       status: z.string().optional(),
     }),
@@ -936,7 +997,10 @@ const lalamoveApiV1 = z
   .superRefine((v, ctx) => {
     // "amount OU priorityFee OU fee" — verificado: zod 3.22.4 NÃO aceita
     // ZodEffects como membro de discriminatedUnion, então o refine fica no topo.
-    if (v.action === "priority-fee" && (v.amount ?? v.priorityFee ?? v.fee) == null) {
+    if (
+      v.action === "priority-fee" &&
+      (v.amount ?? v.priorityFee ?? v.fee) == null
+    ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["amount"],
@@ -953,6 +1017,7 @@ export type ContractName =
   | "evaluate-driver"
   | "send-notification"
   | "new-device-alert"
+  | "passkey-login"
   | "route-analyzer"
   | "check-external-api"
   | "test-notification"
@@ -983,12 +1048,16 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "evaluate-driver": { v1: evaluateDriverV1, v2: evaluateDriverV2 },
   "send-notification": { v1: sendNotificationV1, v2: sendNotificationV2 },
   "new-device-alert": { v1: newDeviceAlertV1, v2: newDeviceAlertV2 },
+  "passkey-login": { v1: passkeyLoginV1, v2: passkeyLoginV2 },
   "route-analyzer": { v1: routeAnalyzerV1, v2: routeAnalyzerV2 },
   "check-external-api": { v1: checkExternalApiV1, v2: checkExternalApiV2 },
   "test-notification": { v1: testNotificationV1, v2: testNotificationV2 },
   "geo-gateway": { v1: geoGatewayV1, v2: geoGatewayV2 },
   "apply-fixes": { v1: applyFixesV1, v2: applyFixesV2 },
-  "bitrix24-process-queue": { v1: bitrix24ProcessQueueV1, v2: bitrix24ProcessQueueV2 },
+  "bitrix24-process-queue": {
+    v1: bitrix24ProcessQueueV1,
+    v2: bitrix24ProcessQueueV2,
+  },
   "bitrix24-sync": { v1: bitrix24SyncV1, v2: bitrix24SyncV2 },
   "check-driver-alerts": { v1: checkDriverAlertsV1, v2: checkDriverAlertsV2 },
   "escalate-alerts": { v1: escalateAlertsV1, v2: escalateAlertsV2 },
@@ -996,12 +1065,18 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "external-db-bridge": { v1: externalDbBridgeV1, v2: externalDbBridgeV2 },
   "get-mapbox-token": { v1: getMapboxTokenV1, v2: getMapboxTokenV2 },
   "lalamove-gateway": { v1: lalamoveGatewayV1, v2: lalamoveGatewayV2 },
-  "lalamove-token-refresh": { v1: lalamoveTokenRefreshV1, v2: lalamoveTokenRefreshV2 },
+  "lalamove-token-refresh": {
+    v1: lalamoveTokenRefreshV1,
+    v2: lalamoveTokenRefreshV2,
+  },
   "llm-wh": { v1: llmWhV1, v2: llmWhV2 },
   "mcp-query": { v1: mcpQueryV1, v2: mcpQueryV2 },
   "rotate-tokens": { v1: rotateTokensV1, v2: rotateTokensV2 },
   "seed-fix-rls": { v1: seedFixRlsV1, v2: seedFixRlsV2 },
-  "simulate-driver-movement": { v1: simulateDriverMovementV1, v2: simulateDriverMovementV2 },
+  "simulate-driver-movement": {
+    v1: simulateDriverMovementV1,
+    v2: simulateDriverMovementV2,
+  },
   "job-worker": { v1: jobWorkerV1, v2: jobWorkerV2 },
   "lalamove-api": { v1: lalamoveApiV1, v2: lalamoveApiV2 },
   "lalamove-uapi": { v1: lalamoveUapiV1, v2: lalamoveUapiV2 },
