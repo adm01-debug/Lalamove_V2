@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0655de1df0bd1f952075dd16c2ac95a7cc45d602",
+  "sha": "bbdcad2518db0e14c8b82bebd226794a611471d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 23:26 UTC",
+  "generated_at": "2026-11-28 23:38 UTC",
   "files_total": 1192,
   "code_files": 1001,
   "code_lines": 171923
@@ -83432,10 +83432,22 @@
   }
  },
  "git": {
-  "sha": "0655de1df0bd1f952075dd16c2ac95a7cc45d602",
+  "sha": "bbdcad2518db0e14c8b82bebd226794a611471d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "bbdcad2",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)",
+    "files": [
+     "README.md",
+     "docs/DEPLOYMENT.md",
+     "docs/agentes/banco.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "0655de1",
     "date": "2026-11-28",
@@ -83798,23 +83810,12 @@
      "n8n/workflows/f03-rastreamento.json",
      "n8n/workflows/f04-pop-pod.json"
     ]
-   },
-   {
-    "sha": "f81f8ee",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "chore: atualiza @radix-ui/react-slot para 1.5.0 (#417)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "src/components/ui/__tests__/button-aschild.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    23
+    24
    ],
    [
     ".github/workflows/ci.yml",
@@ -83826,14 +83827,6 @@
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
-    3
-   ],
-   [
-    "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
     3
    ],
    [
@@ -83889,7 +83882,15 @@
     2
    ],
    [
-    "supabase/functions/_shared/orderStatus.test.ts",
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "README.md",
     1
    ]
   ]

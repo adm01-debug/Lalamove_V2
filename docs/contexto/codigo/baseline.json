@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0655de1df0bd1f952075dd16c2ac95a7cc45d602",
+  "commit": "bbdcad2518db0e14c8b82bebd226794a611471d7",
   "branch": "main",
-  "data_commit": "2026-11-28T20:07:39-03:00",
+  "data_commit": "2026-11-28T20:09:22-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "bbdcad2",
+    "data": "2026-11-28",
+    "assunto": "docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)"
+   },
    {
     "sha": "0655de1",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "9d0e75b",
     "data": "2026-11-28",
     "assunto": "fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)"
-   },
-   {
-    "sha": "2a2a553",
-    "data": "2026-11-28",
-    "assunto": "fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)"
    }
   ],
-  "arquivos_mudados_7d": 488,
+  "arquivos_mudados_7d": 490,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "supabase/functions/job-worker",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": ".github/workflows/ci.yml",

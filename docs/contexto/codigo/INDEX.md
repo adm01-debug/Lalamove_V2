@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `0655de1df0bd1f952075dd16c2ac95a7cc45d602` (2026-11-28T20:07:39-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `bbdcad2518db0e14c8b82bebd226794a611471d7` (2026-11-28T20:09:22-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -295,14 +295,14 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10283 nós · 21368 arestas · 734 comunidades · grafo do commit `0655de1d`
-- comunidades maiores: cn (337), client.ts (259), lucide-react (204), react (187), ref_https (116), geo-gateway/index.ts (103), ref_node_path (103), dependencies (81), AlertsPage.tsx (76), gerar.mjs (76), package.json (72), lalamove-api/index.ts (67)
+- 10280 nós · 21365 arestas · 728 comunidades · grafo do commit `bbdcad25`
+- comunidades maiores: cn (198), lucide-react (191), react (169), DashboardRedesigned.tsx (116), geo-gateway/index.ts (111), snapshot.py (106), ref_node_fs (102), 4. Componentes, hooks, libs e estado — **revisado** (92), @tanstack/react-query (91), client.ts (87), AlertsPage.tsx (85), dependencies (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- docs/qa/05-PROGRESSO.md (25)
+- docs/qa/05-PROGRESSO.md (26)
 - .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (18)
 - supabase/functions/job-worker/index.ts (15)
@@ -353,7 +353,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `AGENTS.md` — AGENTS.md — Lalamove V2 (140 linhas)
 - `CHANGELOG.md` — Changelog (486 linhas)
 - `CLAUDE.md` (2 linhas)
-- `README.md` — 🚀 Lalamove Intelligence (1462 linhas)
+- `README.md` — 🚀 Lalamove Intelligence (1461 linhas)
 - `SECURITY_CHECKLIST.md` — Security Checklist - Lalamove Guardian (77 linhas)
 - `docs/ACHADO_GATEWAY_PROXY_2026-11.md` — Achado: o `lalamove-gateway` aponta para um proxy que não existe (48 linhas)
 - `docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md` — Lalamove V2 — Análise Exaustiva e Plano de Integração Completo (709 linhas)
@@ -366,7 +366,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/CONTRIBUTING.md` — 🤝 Contributing - Lalamove Guardian (110 linhas)
 - `docs/CRON_JOBS.md` — ⏱️ Cron Jobs & Rotinas de Manutenção (130 linhas)
 - `docs/DATA_DICTIONARY.md` — 📖 Dicionário de Dados — Lalamove Intelligence (33 linhas)
-- `docs/DEPLOYMENT.md` — 🚀 Deployment - Lalamove Guardian (89 linhas)
+- `docs/DEPLOYMENT.md` — 🚀 Deployment - Lalamove Guardian (114 linhas)
 - `docs/EDGE_DEPLOY_PIPELINE.md` — Pipeline de deploy das edge functions — 2026-11 (49 linhas)
 - `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` — 📋 Levantamento Completo de Funcionalidades e Ferramentas (725 linhas)
 - `docs/GEO_CONTRACT.md` — Contrato de dados do motor geo (312 linhas)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `bbdcad2` docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)
 - 2026-11-28 `0655de1` fix: guarda de transicao de status no webhook (etapa 060) (#472)
 - 2026-11-28 `1ee8ab0` fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)
 - 2026-11-28 `d0d6d3a` fix: geo-admin exige admin, nao manager (#457)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `a9260c5` fix: pod_status aceita o proprio default e falha de paradas nao se perde (#444)
 - 2026-11-28 `7de7188` docs: P-04 e P-10 alinhados com a evidencia de banco.md (chaves nao verificadas como invalidadas) (#434)
 - 2026-11-28 `d1c8152` fix: IP do dispositivo vem da requisicao, nao do corpo (#439)
-- 2026-11-28 `8681a09` fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

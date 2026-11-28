@@ -319,7 +319,7 @@
   {
    "arquivo": "README.md",
    "titulo": "🚀 Lalamove Intelligence",
-   "linhas": 1462
+   "linhas": 1461
   },
   {
    "arquivo": "SECURITY_CHECKLIST.md",
@@ -384,7 +384,7 @@
   {
    "arquivo": "docs/DEPLOYMENT.md",
    "titulo": "🚀 Deployment - Lalamove Guardian",
-   "linhas": 89
+   "linhas": 114
   },
   {
    "arquivo": "docs/EDGE_DEPLOY_PIPELINE.md",
