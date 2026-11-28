@@ -1278,11 +1278,24 @@ serve(async (req) => {
         );
     }
 
+    // 204/205/304 sao "null body status" no padrao Fetch: o construtor Response recusa
+    // qualquer corpo. O upstream devolve 204 em cancel/change-driver, e o corpo com
+    // { success: true } e o que a UI le — por isso vira 200 aqui. O status real do
+    // upstream segue registrado em lalamove_rate_limits por `persistRateLimit`.
+    const STATUS_SEM_CORPO = [204, 205, 304];
+    const resultadoStatus = result.status || 200;
+    const httpStatus = STATUS_SEM_CORPO.includes(resultadoStatus) ? 200 : resultadoStatus;
+
     return new Response(
       JSON.stringify(result),
       { 
+<<<<<<< HEAD
         status: result.status || 200, 
         headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
+=======
+        status: httpStatus, 
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+>>>>>>> 5f52a3a4 (fix: resposta da lalamove-api nao quebra mais com HTTP 204 (etapa 066))
       }
     );
 
