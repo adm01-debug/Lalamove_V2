@@ -14,16 +14,12 @@ const allowedOrigins =
   Deno.env.get("ALLOWED_ORIGINS")?.split(",").map((o) => o.trim()).filter(
     Boolean,
   ) ?? [];
-const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigins[0] ?? "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsFor } from "../_shared/cors.ts";
 
-const json = (body: unknown, status = 200) =>
+const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsFor(req), "Content-Type": "application/json" },
   });
 
 /**
@@ -62,26 +58,26 @@ function randomChallenge(): string {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   try {
     const version = resolveContractVersion(req);
     trackContractUsage("passkey-login", version);
     const parsedBody = await parseJsonBody(req, version);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
 
     const validation = validateContract(
       getSchema("passkey-login", version),
       parsedBody.value,
       version,
     );
-    if (!validation.ok) return errorResponse(validation, corsHeaders);
+    if (!validation.ok) return errorResponse(validation, corsFor(req));
 
     const origin = expectedOrigin(req);
     const rpId = expectedRpId(origin);
     if (!origin || !rpId) {
-      return json({ error: "Origin nao identificado" }, 400);
+      return json(req, { error: "Origin nao identificado" }, 400);
     }
 
     const supabase = createClient(
@@ -104,9 +100,9 @@ serve(async (req) => {
       });
       if (error) {
         console.error("[passkey-login] challenge insert:", error.message);
-        return json({ error: "Falha ao gerar o desafio" }, 500);
+        return json(req, { error: "Falha ao gerar o desafio" }, 500);
       }
-      return json({ challenge, rpId, origin, timeout: 60000 });
+      return json(req, { challenge, rpId, origin, timeout: 60000 });
     }
 
     // O client tipado do Supabase é profundo demais para inferência contra a
@@ -117,7 +113,7 @@ serve(async (req) => {
       rpId,
       supabase as unknown as PasskeyClient,
     );
-    if (!result.ok) return json({ error: result.error }, result.status);
+    if (!result.ok) return json(req, { error: result.error }, result.status);
 
     // Só depois de a assinatura conferir: emite um token de uso único que o
     // cliente troca por sessão com `verifyOtp({ type: "magiclink" })`.
@@ -125,7 +121,7 @@ serve(async (req) => {
       .getUserById(result.userId);
     const email = userData?.user?.email;
     if (userError || !email) {
-      return json({ error: "Usuario sem e-mail para sessao" }, 409);
+      return json(req, { error: "Usuario sem e-mail para sessao" }, 409);
     }
 
     const { data: linkData, error: linkError } = await supabase.auth.admin
@@ -136,12 +132,12 @@ serve(async (req) => {
     const token = linkData?.properties?.hashed_token;
     if (linkError || !token) {
       console.error("[passkey-login] generateLink:", linkError?.message);
-      return json({ error: "Falha ao emitir a sessao" }, 500);
+      return json(req, { error: "Falha ao emitir a sessao" }, 500);
     }
 
-    return json({ token, userId: result.userId, email });
+    return json(req, { token, userId: result.userId, email });
   } catch (error) {
     console.error("[passkey-login] Error:", error);
-    return json({ error: "Internal server error" }, 500);
+    return json(req, { error: "Internal server error" }, 500);
   }
 });

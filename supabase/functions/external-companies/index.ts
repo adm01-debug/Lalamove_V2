@@ -10,10 +10,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+import { corsFor } from "../_shared/cors.ts";
 
 /**
  * Tabelas que existem no banco externo de produto (projeto doufsxqlfjyuvxuezpln)
@@ -59,7 +56,7 @@ const EXTERNAL_TABLES: Record<string, ExternalTableConfig | undefined> = {
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   const authCheck = await requireRole(req, ['admin', 'manager', 'operator']);
@@ -71,7 +68,7 @@ serve(async (req) => {
   if (!externalUrl || !externalKey) {
     return new Response(
       JSON.stringify({ error: 'Server configuration error: Missing external database credentials' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
   }
 
@@ -81,13 +78,13 @@ serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("external-companies", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
     const contract = validateContract(
       getSchema("external-companies", contractVersion),
       parsedBody.value,
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
 
     const { action, ...params } = contract.data as { action: string } & Record<string, any>;
 
@@ -102,7 +99,7 @@ serve(async (req) => {
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
           return new Response(
             JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
 
@@ -111,7 +108,7 @@ serve(async (req) => {
         // vazia em vez de 500 — a página mostra "sem registros" e o operador segue.
         if (!listConfig) {
           return new Response(JSON.stringify({ data: [], count: 0, table, unavailable: true }), {
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            headers: { ...corsFor(req), 'Content-Type': 'application/json' },
           });
         }
 
@@ -151,7 +148,7 @@ serve(async (req) => {
         }
 
         return new Response(JSON.stringify({ data: rows, count, table }), {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
         });
       }
 
@@ -161,21 +158,21 @@ serve(async (req) => {
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
           return new Response(
             JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
 
         if (!id) {
           return new Response(
             JSON.stringify({ error: 'Missing required parameter: id' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
 
         const getConfig = EXTERNAL_TABLES[table];
         if (!getConfig) {
           return new Response(JSON.stringify({ data: null, unavailable: true }), {
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            headers: { ...corsFor(req), 'Content-Type': 'application/json' },
           });
         }
 
@@ -190,7 +187,7 @@ serve(async (req) => {
         if (error) throw error;
 
         return new Response(JSON.stringify({ data }), {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
         });
       }
 
@@ -201,7 +198,7 @@ serve(async (req) => {
         
         if (!search || search.length < 2) {
           return new Response(JSON.stringify({ results: [] }), {
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            headers: { ...corsFor(req), 'Content-Type': 'application/json' },
           });
         }
 
@@ -312,7 +309,7 @@ serve(async (req) => {
         }
 
         return new Response(JSON.stringify({ results }), {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
         });
       }
 
@@ -322,13 +319,13 @@ serve(async (req) => {
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
           return new Response(
             JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
 
         if (!EXTERNAL_TABLES[table]) {
           return new Response(JSON.stringify({ columns: [], sample: [], table, unavailable: true }), {
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            headers: { ...corsFor(req), 'Content-Type': 'application/json' },
           });
         }
 
@@ -341,7 +338,7 @@ serve(async (req) => {
 
         const columns = data && data.length > 0 ? Object.keys(data[0]) : [];
         return new Response(JSON.stringify({ columns, sample: data, table }), {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
         });
       }
 
@@ -369,21 +366,21 @@ serve(async (req) => {
         }
 
         return new Response(JSON.stringify({ counts, unavailable }), {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
         });
       }
 
       default:
         return new Response(
           JSON.stringify({ error: 'Invalid action', available: ['list', 'get', 'search_address', 'schema', 'stats'] }),
-          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
         );
     }
   } catch (error) {
     console.error('External companies error:', error);
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : 'Unknown error' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
   }
 });

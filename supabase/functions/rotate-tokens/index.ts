@@ -16,12 +16,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireAdmin } from "../_shared/auth.ts";
 
-const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': allowedOrigins[0],
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+import { corsFor } from "../_shared/cors.ts";
 
 interface BitrixToken {
   id: string;
@@ -71,7 +66,7 @@ async function recordRotationFailure(
 Deno.serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   logger.log('[rotate-tokens] Starting token rotation check');
@@ -83,18 +78,18 @@ Deno.serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("rotate-tokens", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
     const contract = validateContract(
       getSchema("rotate-tokens", contractVersion),
       parsedBody.value,
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
 
     // C-011: rodava com service_role e sem checagem de papel — qualquer conta
     // logada forçava a rotação de todos os tokens Bitrix24. Chamada agendada
     // (service_role) continua passando; usuário precisa ser admin.
-    const authGate = await requireAdmin(req, corsHeaders);
+    const authGate = await requireAdmin(req, corsFor(req));
     if (authGate.error) return authGate.error;
 
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -123,7 +118,7 @@ Deno.serve(async (req) => {
           message: 'No tokens need rotation',
           rotated: 0 
         }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        { headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
       );
     }
 
@@ -211,7 +206,7 @@ Deno.serve(async (req) => {
         failed: failureCount,
         results,
       }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
 
   } catch (error) {
@@ -224,7 +219,7 @@ Deno.serve(async (req) => {
       }),
       { 
         status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+        headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
       }
     );
   }

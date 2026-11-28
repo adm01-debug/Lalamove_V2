@@ -12,20 +12,17 @@ import { requireRole } from "../_shared/auth.ts";
 
 import { requireManagerOrServiceRole } from "./gate.ts";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+import { corsFor } from "../_shared/cors.ts";
 
-const json = (body: unknown, status = 200) =>
+const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    headers: { ...corsFor(req), 'Content-Type': 'application/json' },
   });
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   try {
@@ -45,13 +42,13 @@ serve(async (req) => {
 
     // Analise de rota/desempenho e informacao de gestao: so admin/manager. Ver gate.ts.
     const gate = await requireManagerOrServiceRole(req, supabase as unknown as Parameters<typeof requireManagerOrServiceRole>[1]);
-    if (!gate.ok) return json({ error: gate.error }, gate.status);
+    if (!gate.ok) return json(req, { error: gate.error }, gate.status);
 
     const version = resolveContractVersion(req);
     trackContractUsage("route-analyzer", version);
     const parsedBody = await parseJsonBody(req, version);
     if (!parsedBody.ok) {
-      return errorResponse(parsedBody, corsHeaders);
+      return errorResponse(parsedBody, corsFor(req));
     }
 
     const validation = validateContract(
@@ -60,13 +57,13 @@ serve(async (req) => {
       version,
     );
     if (!validation.ok) {
-      return errorResponse(validation, corsHeaders);
+      return errorResponse(validation, corsFor(req));
     }
 
     // C-011: a edge usava a service_role e nunca olhava o papel do chamador —
     // qualquer conta logada puxava visão consolidada de risco de motorista.
     // Chamadas internas (service_role) continuam liberadas, como em geo-admin.
-    const authGate = await requireRole(req, ["admin", "manager", "operator"], corsHeaders);
+    const authGate = await requireRole(req, ["admin", "manager", "operator"], corsFor(req));
     if (authGate.error) return authGate.error;
 
     const { action, message, orderId } = validation.data as {
@@ -205,7 +202,7 @@ ${contextData}`;
           error: 'Rate limit exceeded. Please try again in a moment.' 
         }), {
           status: 429,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
         });
       }
       
@@ -214,7 +211,7 @@ ${contextData}`;
           error: 'AI credits exhausted. Please add more credits to continue.' 
         }), {
           status: 402,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
         });
       }
       
@@ -231,7 +228,7 @@ ${contextData}`;
       action,
       timestamp: new Date().toISOString()
     }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      headers: { ...corsFor(req), 'Content-Type': 'application/json' },
     });
 
   } catch (error) {
@@ -240,7 +237,7 @@ ${contextData}`;
       error: 'An internal error occurred during analysis' 
     }), {
       status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      headers: { ...corsFor(req), 'Content-Type': 'application/json' },
     });
   }
 });

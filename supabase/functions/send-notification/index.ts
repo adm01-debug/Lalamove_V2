@@ -48,14 +48,7 @@ import {
   shouldAttachStaticMap,
 } from "./static-map.ts";
 
-const allowedOrigins =
-  Deno.env.get("ALLOWED_ORIGINS")?.split(",").map((o) => o.trim()) || ["*"];
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigins[0],
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsFor } from "../_shared/cors.ts";
 
 // verify_jwt=true so a valid JWT is required, but that includes ordinary
 // authenticated users, not just internal service_role callers. metadata.recipients
@@ -111,7 +104,7 @@ interface NotificationRequest {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   try {
@@ -124,7 +117,7 @@ serve(async (req) => {
     trackContractUsage("send-notification", version);
     const parsedBody = await parseJsonBody(req, version);
     if (!parsedBody.ok) {
-      return errorResponse(parsedBody, corsHeaders);
+      return errorResponse(parsedBody, corsFor(req));
     }
 
     const validation = validateContract(
@@ -137,7 +130,7 @@ serve(async (req) => {
         "[Notification] Invalid request body:",
         validation.body.error.fields,
       );
-      return errorResponse(validation, corsHeaders);
+      return errorResponse(validation, corsFor(req));
     }
 
     const { alert_id, type, severity, title, message, order_id, driver_id } =
@@ -200,7 +193,7 @@ serve(async (req) => {
               dedup_key: dedupKey,
               occurrence_count: claim.occurrence_count,
             }),
-            { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+            { headers: { ...corsFor(req), "Content-Type": "application/json" } },
           );
         }
       }
@@ -260,7 +253,7 @@ serve(async (req) => {
             deferred: true,
             run_at: runAt.toISOString(),
           }),
-          { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+          { headers: { ...corsFor(req), "Content-Type": "application/json" } },
         );
       }
     }
@@ -760,7 +753,7 @@ serve(async (req) => {
           results,
           summary: { sent: successCount, failed: failCount },
         }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { headers: { ...corsFor(req), "Content-Type": "application/json" } },
       );
     }
 
@@ -1005,7 +998,7 @@ serve(async (req) => {
         results,
         summary: { sent: successCount, failed: failCount },
       }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { headers: { ...corsFor(req), "Content-Type": "application/json" } },
     );
   } catch (error: unknown) {
     logger.error("Notification Internal Error:", error);
@@ -1013,7 +1006,7 @@ serve(async (req) => {
       JSON.stringify({ error: "Internal server error" }),
       {
         status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsFor(req), "Content-Type": "application/json" },
       },
     );
   }

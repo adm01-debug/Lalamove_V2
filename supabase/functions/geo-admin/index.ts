@@ -22,18 +22,14 @@ import {
   type MapboxToken,
 } from "./rotation.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsFor } from "../_shared/cors.ts";
 
 const TOKENS_API = "https://api.mapbox.com/tokens/v2";
 
-function json(body: unknown, status = 200): Response {
+function json(req: Request, body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsFor(req), "Content-Type": "application/json" },
   });
 }
 
@@ -59,8 +55,8 @@ async function listTokens(username: string, accessToken: string): Promise<Mapbox
 }
 
 serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsFor(req) });
+  if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -70,7 +66,7 @@ serve(async (req) => {
   // operacao fica no nivel de administrador — gerente nao cunha nem apaga credencial.
   const { uid, isServiceRole } = getCaller(req);
   if (!isServiceRole) {
-    if (!uid) return json({ error: "Unauthorized" }, 401);
+    if (!uid) return json(req, { error: "Unauthorized" }, 401);
     // has_role() depende de auth.uid(), que e null com service_role; com o client
     // service_role (bypassa RLS) consultamos user_roles replicando a condicao.
     const { data: roles, error: rolesError } = await supabase
@@ -78,25 +74,25 @@ serve(async (req) => {
       .select("role, is_active, expires_at")
       .eq("user_id", uid)
       .eq("role", "admin");
-    if (rolesError) return json({ error: "Internal server error" }, 500);
+    if (rolesError) return json(req, { error: "Internal server error" }, 500);
     const now = Date.now();
     const allowed = (roles ?? []).some(
       (r) => r.is_active === true && (!r.expires_at || new Date(r.expires_at).getTime() > now),
     );
-    if (!allowed) return json({ error: "Forbidden: requires admin role" }, 403);
+    if (!allowed) return json(req, { error: "Forbidden: requires admin role" }, 403);
   }
 
   let body: { action?: string; note?: string; dry_run?: boolean; token_id?: string } = {};
   try {
     body = await req.json();
   } catch {
-    return json({ error: "Invalid JSON" }, 400);
+    return json(req, { error: "Invalid JSON" }, 400);
   }
 
   const username = Deno.env.get("MAPBOX_USERNAME");
   const adminToken = Deno.env.get("MAPBOX_TOKENS_API_TOKEN");
   if (!username || !adminToken) {
-    return json({
+    return json(req, {
       error: "MAPBOX_USERNAME e MAPBOX_TOKENS_API_TOKEN precisam estar configurados como secrets",
     }, 500);
   }
@@ -128,7 +124,7 @@ serve(async (req) => {
       const previous = serverTokens[0];
 
       if (!previous) {
-        return json({ error: "Nenhum token secreto (sk.) de servico encontrado para herdar scopes" }, 409);
+        return json(req, { error: "Nenhum token secreto (sk.) de servico encontrado para herdar scopes" }, 409);
       }
 
       const note = body.note ?? `${previous.note ?? "lalamove-v2-server"} rotated ${new Date().toISOString().slice(0, 10)}`;
@@ -139,7 +135,7 @@ serve(async (req) => {
       const revokeCandidate = pickTokenToRevoke(tokens, "", currentFingerprint);
 
       if (body.dry_run) {
-        return json({
+        return json(req, {
           dry_run: true,
           would_create: payload,
           revoke_candidate_id: revokeCandidate?.id ?? null,
@@ -148,7 +144,7 @@ serve(async (req) => {
         });
       }
       if (payload.scopes.length === 0) {
-        return json({ error: "Token atual nao tem scopes para herdar; crie o novo manualmente" }, 409);
+        return json(req, { error: "Token atual nao tem scopes para herdar; crie o novo manualmente" }, 409);
       }
 
       const createRes = await fetch(`${TOKENS_API}/${encodeURIComponent(username)}?access_token=${encodeURIComponent(adminToken)}`, {
@@ -157,11 +153,11 @@ serve(async (req) => {
         body: JSON.stringify(payload),
       });
       if (!createRes.ok) {
-        return json({ error: `Tokens API create ${createRes.status}: ${(await createRes.text()).slice(0, 200)}` }, 502);
+        return json(req, { error: `Tokens API create ${createRes.status}: ${(await createRes.text()).slice(0, 200)}` }, 502);
       }
       const created = (await createRes.json()).token as MapboxToken | undefined;
       const invalid = validateNewToken(created?.token, created?.scopes ?? payload.scopes);
-      if (invalid) return json({ error: invalid }, 502);
+      if (invalid) return json(req, { error: invalid }, 502);
 
       await audit("mapbox_token.rotate", {
         correlation_id: correlationId,
@@ -173,7 +169,7 @@ serve(async (req) => {
         revoke_after_ms: REVOKE_AFTER_MS,
       });
 
-      return json({
+      return json(req, {
         // Devolvido UMA vez, nunca persistido: e o valor que vai para o secret.
         new_token: created!.token,
         new_token_id: created!.id,
@@ -194,21 +190,21 @@ serve(async (req) => {
     }
 
     if (body.action === "revoke-mapbox-token") {
-      if (!body.token_id) return json({ error: "token_id e obrigatorio" }, 400);
+      if (!body.token_id) return json(req, { error: "token_id e obrigatorio" }, 400);
 
       // Nunca revogar o ultimo `sk.` restante: se o id passado for o do secret em
       // uso, o gateway cai na proxima requisicao e nao ha como voltar atras.
       const tokens = await listTokens(username, adminToken);
       const target = tokens.find((t) => t.id === body.token_id);
-      if (!target) return json({ error: "token_id nao encontrado na conta" }, 404);
+      if (!target) return json(req, { error: "token_id nao encontrado na conta" }, 404);
       if ((target.usage ?? "").toLowerCase() !== "sk") {
-        return json({ error: "So tokens secretos (sk.) sao revogados aqui" }, 409);
+        return json(req, { error: "So tokens secretos (sk.) sao revogados aqui" }, 409);
       }
       const otherSecrets = tokens.filter(
         (t) => t.id !== target.id && (t.usage ?? "").toLowerCase() === "sk",
       );
       if (otherSecrets.length === 0) {
-        return json({ error: "esse e o unico token secreto restante; criar o novo antes de revogar" }, 409);
+        return json(req, { error: "esse e o unico token secreto restante; criar o novo antes de revogar" }, 409);
       }
 
       const delRes = await fetch(
@@ -216,7 +212,7 @@ serve(async (req) => {
         { method: "DELETE" },
       );
       if (!delRes.ok) {
-        return json({ error: `Tokens API delete ${delRes.status}: ${(await delRes.text()).slice(0, 200)}` }, 502);
+        return json(req, { error: `Tokens API delete ${delRes.status}: ${(await delRes.text()).slice(0, 200)}` }, 502);
       }
 
       await audit("mapbox_token.revoke", {
@@ -226,12 +222,12 @@ serve(async (req) => {
         token_fingerprint: target.token ? tokenFingerprint(target.token) : null,
       });
 
-      return json({ revoked: true, token_id: target.id });
+      return json(req, { revoked: true, token_id: target.id });
     }
 
-    return json({ error: "action desconhecida (rotate-mapbox-token | revoke-mapbox-token)" }, 400);
+    return json(req, { error: "action desconhecida (rotate-mapbox-token | revoke-mapbox-token)" }, 400);
   } catch (err) {
     console.error("geo-admin:", err instanceof Error ? err.message : err);
-    return json({ error: "Internal server error" }, 500);
+    return json(req, { error: "Internal server error" }, 500);
   }
 });
