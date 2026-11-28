@@ -53,20 +53,32 @@ function isDuplicate(fingerprint: string): boolean {
 }
 
 // Use raw REST API to avoid type issues with unregistered table
-async function rpcInsertError(payload: ErrorPayload, fingerprint: string, userId: string | null): Promise<void> {
+async function rpcInsertError(
+  payload: ErrorPayload,
+  fingerprint: string,
+  userId: string | null,
+  accessToken: string,
+): Promise<void> {
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
   if (!supabaseUrl || !supabaseKey) return;
 
+  // Etapa 054 (M-016): o grant anon de `runtime_error_logs` foi revogado em
+  // 20260902 e a policy e FOR INSERT TO authenticated — mandar a chave
+  // publicavel como Bearer tornava a chamada anonima e tudo voltava 401/403 em
+  // silencio, deixando a tela de erros vazia. O token da sessao vem do
+  // `getSession()` que `sendError` ja faz.
+  const authHeaders = {
+    'apikey': supabaseKey,
+    'Authorization': `Bearer ${accessToken}`,
+  };
+
   // Check if error already exists by fingerprint
   const checkRes = await fetch(
     `${supabaseUrl}/rest/v1/runtime_error_logs?fingerprint=eq.${fingerprint}&resolved=eq.false&select=id,occurrence_count&limit=1`,
     {
-      headers: {
-        'apikey': supabaseKey,
-        'Authorization': `Bearer ${supabaseKey}`,
-      },
+      headers: authHeaders,
     }
   );
   const existing = await checkRes.json();
@@ -78,8 +90,7 @@ async function rpcInsertError(payload: ErrorPayload, fingerprint: string, userId
       {
         method: 'PATCH',
         headers: {
-          'apikey': supabaseKey,
-          'Authorization': `Bearer ${supabaseKey}`,
+          ...authHeaders,
           'Content-Type': 'application/json',
           'Prefer': 'return=minimal',
         },
@@ -98,8 +109,7 @@ async function rpcInsertError(payload: ErrorPayload, fingerprint: string, userId
       {
         method: 'POST',
         headers: {
-          'apikey': supabaseKey,
-          'Authorization': `Bearer ${supabaseKey}`,
+          ...authHeaders,
           'Content-Type': 'application/json',
           'Prefer': 'return=minimal',
         },
@@ -130,8 +140,12 @@ async function sendError(payload: ErrorPayload): Promise<void> {
 
   try {
     const { data: session } = await supabase.auth.getSession();
+    const accessToken = session?.session?.access_token;
+    // Sem sessao nao ha como gravar (a policy exige authenticated): nao tenta,
+    // e tambem nao cai para a chave publicavel, que so geraria 401.
+    if (!accessToken) return;
     const userId = session?.session?.user?.id ?? null;
-    await rpcInsertError(payload, fingerprint, userId);
+    await rpcInsertError(payload, fingerprint, userId, accessToken);
   } catch (err) {
     logger.warn('[ErrorMonitoring] Failed to send error:', err);
   }

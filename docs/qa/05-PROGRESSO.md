@@ -223,7 +223,21 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a propria lista branca de acoes — onda 1 — Média
 - [ ] 052 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador — onda 1 — Média
 - [ ] 053 — Token de acesso do Bitrix24 viaja na query string e o telefone completo vai para o log no caminho Zapp — onda 1 — Média
-- [ ] 054 — Telemetria de erro do front escreve com a chave publica sem o token da sessao, e a policy exige usuario autenticado — onda 1 — Média
+- [x] 054 — Telemetria de erro do front escreve com a chave pública sem o token da sessão, e a policy exige usuário autenticado —
+  > onda 1 — Média
+  > `errorMonitoring.ts` mandava `Authorization: Bearer <chave publicável>` nas **três** chamadas do fetch cru; com o grant
+  > anon revogado (20260902) e a policy `FOR INSERT TO authenticated`, tudo voltava 401/403 e o erro do usuário se
+  > perdia — a tela de monitoramento vazia parecia "está tudo bem".
+  > Feito na forma enxuta que o revisor pediu: `sendError` já chamava `getSession()`; passo o `access_token` de lá para
+  > `rpcInsertError` (sem segunda chamada) e todas as requisições usam `Bearer <access_token>` com `apikey` da
+  > publicável — o mesmo modelo de `useErrorLogs.ts:39-46`. Sem sessão não tenta gravar (nem cai para a chave, que só
+  > geraria 401). Não criei policy de INSERT para `anon`, como o plano manda evitar.
+  > `src/services/errorMonitoring.test.ts` **novo**, 3 casos: header é `Bearer jwt-do-usuario` (e **não**
+  > `Bearer sb_publishable_x`) nas 2 chamadas do caminho de INSERT; sem sessão nenhum `fetch`; sessão sem
+  > `access_token` também não grava. **3 passed**; `tsc --noEmit` limpo.
+  > Sobre o payload, que o plano pediu para conferir antes de ligar a gravação: `url` é `window.location.href` e
+  > `userAgent` é `navigator.userAgent` — não há token nem query de negócio neles; `stack_trace` e
+  > `component_stack` já são cortados em 4000 caracteres. Nada a sanear.
 - [ ] 055 — Bloco DO de 20260828000003 compara variável com coluna de mesmo nome e tenta abrir FOR ALL USING(true) em 13 tabelas sensíveis — onda 1 — Baixa
 - [ ] 056 — Policy pública de leitura em alert_configurations sobreviveu ao fix de 22/11 — onda 1 — Baixa
 - [ ] 057 — Arquivos de documentacao e bundle n8n na raiz expoem dado real de negocio e identificacao da conta — onda 1 — Baixa
