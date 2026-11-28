@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)",
    "fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)",
    "fix: lalamove-api exige papel minimo por acao (#426)",
    "fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)",
-   "fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)",
-   "fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)"
+   "fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

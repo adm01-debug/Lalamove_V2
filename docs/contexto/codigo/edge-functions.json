@@ -473,7 +473,7 @@
    "servico": null,
    "entrada": "supabase/functions/geo-gateway/index.ts",
    "arquivos": 9,
-   "linhas": 2201,
+   "linhas": 2206,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -510,6 +510,7 @@
     "routes.googleapis.com"
    ],
    "usa_shared": [
+    "auth.ts",
     "contract.ts",
     "cors.ts",
     "geo-precision.ts",
@@ -985,7 +986,7 @@
    "servico": "Segredos/token",
    "entrada": "supabase/functions/rotate-tokens/index.ts",
    "arquivos": 1,
-   "linhas": 224,
+   "linhas": 232,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1008,6 +1009,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "contract.ts",
     "logger.ts",
     "schemas.ts",
@@ -1024,7 +1026,7 @@
    "servico": "Lovable AI (custo por token)",
    "entrada": "supabase/functions/route-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 228,
+   "linhas": 235,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1048,6 +1050,7 @@
     "ai.gateway.lovable.dev"
    ],
    "usa_shared": [
+    "auth.ts",
     "contract.ts",
     "schemas.ts",
     "telemetry.ts"

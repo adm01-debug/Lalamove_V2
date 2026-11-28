@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a71545421730595ea17707c41d5905ccaf2b9549",
+  "sha": "da51bca5487f36a0f7b070e7f5210a80c80fac8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 19:22 UTC",
+  "generated_at": "2026-11-28 19:45 UTC",
   "files_total": 1173,
   "code_files": 982,
-  "code_lines": 168858
+  "code_lines": 168886
  },
  "version": "1.3.2",
- "facts_hash": "2ce5e0d5d0b13ade",
+ "facts_hash": "cfb4d4025b713132",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -19614,7 +19614,8 @@
      "geo_price_list",
      "geo_settings",
      "geo_usage_month",
-     "query_telemetry"
+     "query_telemetry",
+     "user_roles"
     ],
     "env": [
      "GOOGLE_MAPS_SERVER_KEY",
@@ -19948,7 +19949,8 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "alerts",
-     "bitrix24_tokens"
+     "bitrix24_tokens",
+     "user_roles"
     ],
     "env": [
      "ALLOWED_ORIGINS",
@@ -19975,7 +19977,8 @@
     "tables": [
      "alerts",
      "drivers",
-     "lalamove_orders"
+     "lalamove_orders",
+     "user_roles"
     ],
     "env": [
      "LOVABLE_API_KEY",
@@ -23395,7 +23398,7 @@
   {
    "module": "supabase/functions",
    "files": 139,
-   "lines": 31281,
+   "lines": 31309,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -75021,7 +75024,7 @@
   },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
-   "lines": 92,
+   "lines": 100,
    "exports": [
     "function requireRole",
     "function requireAdmin"
@@ -77808,7 +77811,7 @@
   },
   "supabase/functions/geo-gateway/index.ts": {
    "path": "supabase/functions/geo-gateway/index.ts",
-   "lines": 363,
+   "lines": 368,
    "exports": [
     "const DEFAULT_SETTINGS"
    ],
@@ -80086,7 +80089,7 @@
   },
   "supabase/functions/rotate-tokens/index.ts": {
    "path": "supabase/functions/rotate-tokens/index.ts",
-   "lines": 224,
+   "lines": 232,
    "tables": [
     {
      "table": "alerts",
@@ -80130,7 +80133,7 @@
   },
   "supabase/functions/route-analyzer/index.ts": {
    "path": "supabase/functions/route-analyzer/index.ts",
-   "lines": 228,
+   "lines": 235,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -82297,10 +82300,23 @@
   }
  },
  "git": {
-  "sha": "a71545421730595ea17707c41d5905ccaf2b9549",
+  "sha": "da51bca5487f36a0f7b070e7f5210a80c80fac8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "da51bca",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/auth.ts",
+     "supabase/functions/geo-gateway/index.ts",
+     "supabase/functions/rotate-tokens/index.ts",
+     "supabase/functions/route-analyzer/index.ts"
+    ]
+   },
    {
     "sha": "a715454",
     "date": "2026-11-28",
@@ -82662,16 +82678,6 @@
     "files": [
      "supabase/migrations/20261126170000_enable_delivery_alert_notifications.sql"
     ]
-   },
-   {
-    "sha": "962d1b5",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: limita \"hoje\" do dashboard ao fuso de São Paulo (#388)",
-    "files": [
-     "src/hooks/__tests__/useDashboardStats.test.ts",
-     "src/hooks/useDashboardStats.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -82681,7 +82687,7 @@
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    4
+    5
    ],
    [
     "package-lock.json",
@@ -82720,6 +82726,10 @@
     3
    ],
    [
+    "supabase/functions/_shared/auth.ts",
+    2
+   ],
+   [
     "n8n/README.md",
     2
    ],
@@ -82749,10 +82759,6 @@
    ],
    [
     "scripts/uapi-collector/README.md",
-    2
-   ],
-   [
-    "src/hooks/useLalamoveUapi.ts",
     2
    ]
   ]

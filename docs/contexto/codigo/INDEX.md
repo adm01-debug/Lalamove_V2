@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `a71545421730595ea17707c41d5905ccaf2b9549` (2026-11-28T15:58:11-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `da51bca5487f36a0f7b070e7f5210a80c80fac8c` (2026-11-28T16:37:14-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1179 |
 | arquivos_codigo | 748 |
-| linhas_codigo | 146270 |
+| linhas_codigo | 146298 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -294,8 +294,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10180 nós · 21132 arestas · 726 comunidades · grafo do commit `a7154542`
-- comunidades maiores: cn (288), lucide-react (171), App.tsx (150), RateLimitDashboardPage.tsx (129), ref_https (110), client.ts (107), ref_node_path (103), AdvancedReportsPage.tsx (102), AlertsPage.tsx (92), 4. Componentes, hooks, libs e estado — **revisado** (82), dependencies (81), gerar.mjs (76)
+- 10180 nós · 21140 arestas · 716 comunidades · grafo do commit `da51bca5`
+- comunidades maiores: cn (288), lucide-react (171), App.tsx (150), RateLimitDashboardPage.tsx (129), ref_https (113), AdvancedReportsPage.tsx (102), @tanstack/react-query (98), AlertsPage.tsx (92), 4. Componentes, hooks, libs e estado — **revisado** (82), dependencies (81), ref_node_path (79), client.ts (77)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -307,11 +307,11 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/MAPBOX.md (13)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/send-notification/index.ts (13)
+- supabase/functions/geo-gateway/index.ts (12)
 - supabase/functions/lalamove-uapi/index.ts (12)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
-- supabase/functions/geo-gateway/index.ts (11)
 - supabase/functions/lalamove-api/index.ts (11)
 - package.json (10)
 
@@ -397,6 +397,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `da51bca` fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)
 - 2026-11-28 `a715454` fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)
 - 2026-11-28 `b273422` fix: lalamove-api exige papel minimo por acao (#426)
 - 2026-11-28 `92d67ff` fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)
@@ -411,7 +412,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-26 `86c8ed9` feat: fim do extrato devolve lista vazia em vez de erro do gateway (#414)
 - 2026-11-26 `b086638` feat: extrato completo (580 paginas) com varredura profunda diaria (#404)
 - 2026-11-26 `b1774dc` feat: coletor pagina extrato e cupons dinamicamente (#403)
-- 2026-11-26 `2725ebd` feat: alerta quando a sessao UAPI nao tem renovacao automatica (#402)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
