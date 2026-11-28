@@ -1,3 +1,4 @@
+/** Cliente minimo usado por resolveN8nWebhook (leitura de uma coluna com filtro). */
 export interface WebhookLookupClient {
   from(table: string): {
     select(cols: string): {
@@ -13,6 +14,26 @@ export interface WebhookLookupClient {
             }>;
           };
         };
+      };
+    };
+  };
+}
+
+/**
+ * Cliente de leitura de `alert_configurations` por `alert_type`, usado pelo
+ * allowlist de destinatarios (etapa 032). Separado do formato acima porque este
+ * nao filtra por `not null` — a configuracao existe mesmo com destino vazio.
+ */
+export interface AlertConfigLookupClient {
+  from(table: string): {
+    select(cols: string): {
+      eq(col: string, value: string): {
+        limit(n: number): PromiseLike<{
+          data: Array<Record<string, unknown>> | null;
+          error: unknown;
+        }>;
+        // Cadeia completa de resolveN8nWebhook (eq -> not -> order -> limit).
+        not?(col: string, op: string, value: unknown): unknown;
       };
     };
   };

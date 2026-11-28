@@ -9,7 +9,12 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { whatsAppTestSender, WHATSAPP_TEST_MISSING_CONFIG } from "../_shared/channels/whatsapp-test.ts";
 import { requireRole } from "../_shared/auth.ts";
-import { resolveN8nWebhook, type WebhookLookupClient } from "./webhook.ts";
+import {
+  resolveN8nWebhook,
+  type AlertConfigLookupClient,
+  type WebhookLookupClient,
+} from "./webhook.ts";
+import { filtrarDestinatariosPermitidos } from "./recipients.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -23,13 +28,13 @@ interface TestRequest {
   webhookUrl?: string;
 }
 
-async function serviceClient(): Promise<WebhookLookupClient> {
+async function serviceClient(): Promise<AlertConfigLookupClient> {
   const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.39.3");
   return createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     { auth: { persistSession: false, autoRefreshToken: false } },
-  ) as unknown as WebhookLookupClient;
+  ) as unknown as AlertConfigLookupClient;
 }
 
 serve(async (req) => {
@@ -60,7 +65,45 @@ serve(async (req) => {
 
     const supabase = await serviceClient();
 
-    const { channel, alertType, recipients, webhookUrl } = validation.data as TestRequest;
+    const pedido = validation.data as TestRequest;
+    const { channel, alertType, webhookUrl } = pedido;
+
+    // Etapa 032: o destino nao vem do corpo. WhatsApp/e-mail so vao para o que
+    // esta salvo em alert_configurations para este alertType — sem isso a function
+    // mandava mensagem da empresa para qualquer numero/endereco escolhido pelo caller.
+    const campoConfig = channel === "whatsapp"
+      ? "whatsapp_numbers"
+      : channel === "email"
+        ? "email_addresses"
+        : null;
+    let recipients = pedido.recipients;
+    if (campoConfig) {
+      const { data: configs, error: configError } = await supabase
+        .from("alert_configurations")
+        .select(campoConfig)
+        .eq("alert_type", alertType)
+        .limit(1);
+      if (configError) {
+        console.error(`[Test] Falha ao ler alert_configurations para ${alertType}:`, configError);
+        return new Response(
+          JSON.stringify({ success: false, message: "Falha ao ler a configuração do alerta" }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+      const salvo = (configs?.[0] as Record<string, unknown> | undefined)?.[campoConfig];
+      const filtro = filtrarDestinatariosPermitidos(
+        channel,
+        recipients,
+        Array.isArray(salvo) ? salvo as string[] : null,
+      );
+      if (!filtro.ok) {
+        return new Response(
+          JSON.stringify({ success: false, message: filtro.mensagem }),
+          { status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+      recipients = filtro.recipients;
+    }
 
     console.log(`[Test] Testing ${channel} notification for ${alertType}`);
     
@@ -82,7 +125,7 @@ serve(async (req) => {
         result = await testBitrix24(testMessage, alertType);
         break;
       case 'n8n':
-        result = await testN8N(supabase, testMessage, alertType, webhookUrl);
+        result = await testN8N(supabase as unknown as WebhookLookupClient, testMessage, alertType, webhookUrl);
         break;
       default:
         result = { success: false, message: `Canal ${channel} não suportado` };
