@@ -13,14 +13,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { authorizeCaller } from "./authorize.ts";
 import { clientIpFrom } from "./client-ip.ts";
 
-const allowedOrigins =
-  Deno.env.get("ALLOWED_ORIGINS")?.split(",").map((o) => o.trim()) || ["*"];
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigins[0],
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsFor } from "../_shared/cors.ts";
 
 interface NewDeviceAlertRequest {
   userId: string;
@@ -37,7 +30,7 @@ interface NewDeviceAlertRequest {
 
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   try {
@@ -45,7 +38,7 @@ const handler = async (req: Request): Promise<Response> => {
     trackContractUsage("new-device-alert", version);
     const parsedBody = await parseJsonBody(req, version);
     if (!parsedBody.ok) {
-      return errorResponse(parsedBody, corsHeaders);
+      return errorResponse(parsedBody, corsFor(req));
     }
 
     const validation = validateContract(
@@ -54,7 +47,7 @@ const handler = async (req: Request): Promise<Response> => {
       version,
     );
     if (!validation.ok) {
-      return errorResponse(validation, corsHeaders);
+      return errorResponse(validation, corsFor(req));
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -97,7 +90,7 @@ const handler = async (req: Request): Promise<Response> => {
     if (!caller.ok) {
       return new Response(JSON.stringify({ error: caller.error }), {
         status: caller.status,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
+        headers: { "Content-Type": "application/json", ...corsFor(req) },
       });
     }
     const userId = caller.userId;
@@ -131,7 +124,7 @@ const handler = async (req: Request): Promise<Response> => {
         JSON.stringify({ message: "Device is known", isNewDevice: false }),
         {
           status: 200,
-          headers: { "Content-Type": "application/json", ...corsHeaders },
+          headers: { "Content-Type": "application/json", ...corsFor(req) },
         },
       );
     }
@@ -307,7 +300,7 @@ const handler = async (req: Request): Promise<Response> => {
       }),
       {
         status: 200,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
+        headers: { "Content-Type": "application/json", ...corsFor(req) },
       },
     );
   } catch (error: any) {
@@ -316,7 +309,7 @@ const handler = async (req: Request): Promise<Response> => {
       JSON.stringify({ error: "Internal server error" }),
       {
         status: 500,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
+        headers: { "Content-Type": "application/json", ...corsFor(req) },
       },
     );
   }

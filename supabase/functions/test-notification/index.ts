@@ -11,10 +11,7 @@ import { whatsAppTestSender, WHATSAPP_TEST_MISSING_CONFIG } from "../_shared/cha
 import { requireRole } from "../_shared/auth.ts";
 import { resolveN8nWebhook, type WebhookLookupClient } from "./webhook.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsFor } from "../_shared/cors.ts";
 
 interface TestRequest {
   channel: 'whatsapp' | 'email' | 'slack' | 'bitrix24' | 'n8n';
@@ -34,14 +31,14 @@ async function serviceClient(): Promise<WebhookLookupClient> {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
   try {
     const version = resolveContractVersion(req);
     trackContractUsage("test-notification", version);
     const parsedBody = await parseJsonBody(req, version);
     if (!parsedBody.ok) {
-      return errorResponse(parsedBody, corsHeaders);
+      return errorResponse(parsedBody, corsFor(req));
     }
 
     const validation = validateContract(
@@ -50,12 +47,12 @@ serve(async (req) => {
       version,
     );
     if (!validation.ok) {
-      return errorResponse(validation, corsHeaders);
+      return errorResponse(validation, corsFor(req));
     }
 
     // Autorização antes de qualquer efeito colateral (o teste de I/O em CI chama
     // com a anon key esperando 422, por isso a validação de contrato vem antes).
-    const auth = await requireRole(req, ["admin", "manager"], corsHeaders);
+    const auth = await requireRole(req, ["admin", "manager"], corsFor(req));
     if (auth.error) return auth.error;
 
     const supabase = await serviceClient();
@@ -92,13 +89,13 @@ serve(async (req) => {
 
     return new Response(
       JSON.stringify(result),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      { headers: { ...corsFor(req), "Content-Type": "application/json" } }
     );
   } catch (error: any) {
     console.error("[Test] Error:", error);
     return new Response(
       JSON.stringify({ success: false, message: error.message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } }
     );
   }
 });

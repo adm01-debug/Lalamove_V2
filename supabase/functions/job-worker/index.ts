@@ -1265,6 +1265,8 @@ const jobWorkerCorsHeaders: Record<string, string> = {
 // HANDLER PRINCIPAL
 // ============================================================================
 
+import { corsFor } from "../_shared/cors.ts";
+
 Deno.serve(async (req: Request) => {
   // CORS headers
   if (req.method === 'OPTIONS') {
@@ -1328,21 +1330,19 @@ Deno.serve(async (req: Request) => {
     // Processar job
     const result = await processJob(jobPayload);
     
-    const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
     return new Response(
       JSON.stringify(result),
       {
         status: result.success ? 200 : 500,
         headers: {
           'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': allowedOrigins[0]
+          ...corsFor(req),
         }
       }
     );
     
   } catch (error) {
     logger.error('Job worker error:', error);
-    const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
     return new Response(
       JSON.stringify({
         success: false,
@@ -1352,7 +1352,7 @@ Deno.serve(async (req: Request) => {
         status: 500,
         headers: {
           'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': allowedOrigins[0]
+          ...corsFor(req),
         }
       }
     );

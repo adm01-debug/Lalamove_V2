@@ -13,12 +13,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 
-const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': allowedOrigins[0],
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+import { corsFor } from "../_shared/cors.ts";
 
 const LALAMOVE_API_KEY = Deno.env.get('LALAMOVE_API_KEY');
 const LALAMOVE_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET');
@@ -662,13 +657,13 @@ async function syncActiveOrders(supabase: any): Promise<{ synced: number; errors
 // ========== Main Handler ==========
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   if (!LALAMOVE_API_KEY || !LALAMOVE_API_SECRET) {
     return new Response(
       JSON.stringify({ error: 'Lalamove API credentials not configured' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
   }
 
@@ -688,7 +683,7 @@ serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage('lalamove-api', contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
 
     const rawBody = (parsedBody.value ?? {}) as Record<string, unknown>;
     // A query tem precedência sobre o corpo, como antes desta camada.
@@ -704,7 +699,7 @@ serve(async (req) => {
       { ...rawBody, ...fromQuery },
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
 
     // `any` no corpo validado preserva os acessos encadeados que já existiam
     // (ex.: body.recipients?.[0]?.name); a FORMA já foi garantida pelo contrato.
@@ -740,7 +735,7 @@ serve(async (req) => {
     // user_roles — sem esta saída o sync de pedidos pararia.
     const chamadorServico = serviceKey.length > 0 && bearer === serviceKey;
     if (papeisAceitos && !chamadorServico) {
-      const authCheck = await requireRole(req, papeisAceitos, corsHeaders);
+      const authCheck = await requireRole(req, papeisAceitos, corsFor(req));
       if (authCheck.error) return authCheck.error;
     }
 
@@ -764,7 +759,7 @@ serve(async (req) => {
         if (!qId) {
           return new Response(
             JSON.stringify({ error: 'quotationId is required' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         result = await getQuotation(qId);
@@ -865,7 +860,7 @@ serve(async (req) => {
         if (!orderId) {
           return new Response(
             JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         result = await getOrder(orderId);
@@ -881,7 +876,7 @@ serve(async (req) => {
         if (!fetchOrderId) {
           return new Response(
             JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         result = await getOrder(fetchOrderId);
@@ -898,7 +893,7 @@ serve(async (req) => {
         if (!orderIds.length) {
           return new Response(
             JSON.stringify({ error: 'orderIds array is required' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         const results: { orderId: string; success: boolean; error?: string }[] = [];
@@ -918,12 +913,12 @@ serve(async (req) => {
       }
 
       case 'edit-order': {
-        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsHeaders); if (re) return re; }
+        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
         const editOrderId = (body.orderId as string | undefined) ?? null;
         if (!editOrderId) {
           return new Response(
             JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         // `orderId` identifica o pedido na URL do PATCH e não pode viajar
@@ -934,12 +929,12 @@ serve(async (req) => {
       }
 
       case 'cancel': {
-        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsHeaders); if (re) return re; }
+        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
         const cancelOrderId = body.orderId as string;
         if (!cancelOrderId) {
           return new Response(
             JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
 
@@ -1023,7 +1018,7 @@ serve(async (req) => {
 
       // --- Priority Fee (Doc §5) — só pode aumentar, nunca reduzir. ---
       case 'priority-fee': {
-        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsHeaders); if (re) return re; }
+        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
         const pfOrderId = body.orderId as string;
         // `fee` é o nome que a lalamove-gateway envia na query (src/lib/lalamove-api.ts:133).
         const rawAmount = body.amount ?? body.priorityFee ?? body.fee;
@@ -1032,7 +1027,7 @@ serve(async (req) => {
         if (!pfOrderId || rawAmount === undefined || rawAmount === null) {
           return new Response(
             JSON.stringify({ error: 'orderId e amount são obrigatórios' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
 
@@ -1041,7 +1036,7 @@ serve(async (req) => {
         if (!Number.isFinite(amountNum) || amountNum <= 0 || amountNum > 500) {
           return new Response(
             JSON.stringify({ error: 'Valor inválido (deve ser numérico, > 0 e ≤ 500)' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         const amountStr = amountNum.toFixed(2);
@@ -1057,7 +1052,7 @@ serve(async (req) => {
         if (previous !== null && amountNum <= previous) {
           return new Response(
             JSON.stringify({ error: `Novo valor deve ser maior que o atual (R$ ${previous.toFixed(2)})` }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
 
@@ -1107,14 +1102,14 @@ serve(async (req) => {
         if (!dOrderId || !dDriverId) {
           return new Response(
             JSON.stringify({ error: 'orderId and driverId are required' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         // ERRATA: driverId is always string, never null. Only call when !== ""
         if (dDriverId === "") {
           return new Response(
             JSON.stringify({ error: 'driverId is empty — no driver assigned yet' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         result = await getDriver(dOrderId, dDriverId);
@@ -1123,14 +1118,14 @@ serve(async (req) => {
 
       // --- Change Driver (Doc Section 6) ---
       case 'change-driver': {
-        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsHeaders); if (re) return re; }
+        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
         const cdOrderId = body.orderId as string;
         const cdDriverId = body.driverId as string;
         const cdReason = (body.reason as string) || '';
         if (!cdOrderId || !cdDriverId || !cdReason) {
           return new Response(
             JSON.stringify({ error: 'orderId, driverId and reason are required' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         if (!CHANGE_DRIVER_REASONS.includes(cdReason as typeof CHANGE_DRIVER_REASONS[number])) {
@@ -1139,7 +1134,7 @@ serve(async (req) => {
               error: 'Invalid reason',
               validReasons: CHANGE_DRIVER_REASONS,
             }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         result = await changeDriver(cdOrderId, cdDriverId, cdReason as typeof CHANGE_DRIVER_REASONS[number]);
@@ -1167,12 +1162,12 @@ serve(async (req) => {
 
       // --- Webhook ---
       case 'set-webhook': {
-        { const { error: re } = await requireRole(req, ['admin'], corsHeaders); if (re) return re; }
+        { const { error: re } = await requireRole(req, ['admin'], corsFor(req)); if (re) return re; }
         const webhookUrl = body.url;
         if (!webhookUrl) {
           return new Response(
             JSON.stringify({ error: 'url is required' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         result = await setWebhookUrl(webhookUrl);
@@ -1194,7 +1189,7 @@ serve(async (req) => {
         if (!orderId.startsWith(SELFTEST_PREFIX)) {
           return new Response(
             JSON.stringify({ error: `orderId deve comecar com ${SELFTEST_PREFIX}` }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
         const eventType = typeof body.eventType === 'string' ? body.eventType : 'ORDER_STATUS_CHANGED';
@@ -1279,7 +1274,7 @@ serve(async (req) => {
               'sync',
             ]
           }),
-          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
         );
     }
 
@@ -1287,7 +1282,7 @@ serve(async (req) => {
       JSON.stringify(result),
       { 
         status: result.status || 200, 
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+        headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
       }
     );
 
@@ -1295,7 +1290,7 @@ serve(async (req) => {
     logger.error('Lalamove API error:', error);
     return new Response(
       JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
   }
 });

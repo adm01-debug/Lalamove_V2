@@ -15,17 +15,12 @@ import { requireRole } from "../_shared/auth.ts";
 // (src/components/map/LiveMap.tsx -> useMapboxToken).
 const MAP_ROLES = ["admin", "manager", "operator"];
 
-const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': allowedOrigins[0],
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+import { corsFor } from "../_shared/cors.ts";
 
 serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   try {
@@ -35,13 +30,13 @@ serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("get-mapbox-token", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
     const contract = validateContract(
       getSchema("get-mapbox-token", contractVersion),
       parsedBody.value,
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
     const healthCheck =
       (parsedBody.value as { healthCheck?: boolean } | null)?.healthCheck === true;
 
@@ -49,14 +44,14 @@ serve(async (req) => {
     // edge responde. Antes ele recebia o token inteiro: o segredo circulava a
     // cada ciclo de monitoramento nos logs de rede do navegador.
     if (!healthCheck) {
-      const { error } = await requireRole(req, MAP_ROLES, corsHeaders);
+      const { error } = await requireRole(req, MAP_ROLES, corsFor(req));
       if (error) return error;
     }
 
     if (healthCheck) {
       return new Response(
         JSON.stringify({ ok: true }),
-        { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
       );
     }
 
@@ -66,7 +61,7 @@ serve(async (req) => {
         JSON.stringify({ error: 'Mapbox token not configured' }),
         {
           status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+          headers: { ...corsFor(req), 'Content-Type': 'application/json' }
         }
       );
     }
@@ -77,7 +72,7 @@ serve(async (req) => {
       JSON.stringify({ token: mapboxToken }),
       {
         status: 200,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        headers: { ...corsFor(req), 'Content-Type': 'application/json' }
       }
     );
   } catch (error) {
@@ -86,7 +81,7 @@ serve(async (req) => {
       JSON.stringify({ error: 'Internal server error occurred' }),
       {
         status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        headers: { ...corsFor(req), 'Content-Type': 'application/json' }
       }
     );
   }

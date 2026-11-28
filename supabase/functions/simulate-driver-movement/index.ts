@@ -10,10 +10,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+import { corsFor } from "../_shared/cors.ts";
 
 // Decodifica o JWT (verify_jwt=true já validou a assinatura) para checar role.
 // Sem isso, qualquer usuário autenticado (ex: requiredRole="viewer" na rota /map)
@@ -32,7 +29,7 @@ function getCaller(req: Request): { uid: string | null; isServiceRole: boolean }
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   try {
@@ -49,13 +46,13 @@ serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("simulate-driver-movement", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
     const contract = validateContract(
       getSchema("simulate-driver-movement", contractVersion),
       parsedBody.value,
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
     const body = contract.data as {
       replay?: boolean;
       fixture?: ReplayFixture;
@@ -69,13 +66,13 @@ serve(async (req) => {
     // aciona check-driver-alerts -> WhatsApp real ao fornecedor mesmo para admin.
     const isDev = Deno.env.get('ENVIRONMENT') === 'development' || supabaseUrl.includes('localhost');
     if (!isDev) {
-      return new Response(JSON.stringify({ error: 'Simulação disponível apenas em ambiente de desenvolvimento' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ error: 'Simulação disponível apenas em ambiente de desenvolvimento' }), { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
     }
 
     const { uid, isServiceRole } = getCaller(req);
     if (!isServiceRole) {
       if (!uid) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+        return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
       }
       // has_role() (migration 20260712210653) exige auth.uid() = _user_id, que é
       // null com o client service_role — a RPC sempre voltaria false e bloquearia
@@ -87,12 +84,12 @@ serve(async (req) => {
         .eq('user_id', uid)
         .in('role', ['admin', 'manager']);
       if (rolesError) {
-        return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+        return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
       }
       const now = Date.now();
       const hasAccess = (roles ?? []).some((r) => r.is_active === true && (!r.expires_at || new Date(r.expires_at).getTime() > now));
       if (!hasAccess) {
-        return new Response(JSON.stringify({ error: 'Forbidden: requires admin or manager role' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+        return new Response(JSON.stringify({ error: 'Forbidden: requires admin or manager role' }), { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
       }
     }
 
@@ -129,7 +126,7 @@ serve(async (req) => {
     if (body.replay && !replayFixture) {
       return new Response(
         JSON.stringify({ error: 'replay:true exige `fixture` no corpo (route_curitiba.json)' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+        { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
       );
     }
     let replayCursor = body.cursor ?? 0;
@@ -291,7 +288,7 @@ serve(async (req) => {
         ...(replayFixture ? { replay: { seq: replayStep?.seq ?? null, next_cursor: replayCursor + (replayStep ? 1 : 0), total_points: replayFixture.points.length } } : {}),
         message: `Updated ${updates.length} driver positions`
       }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
 
   } catch (error: unknown) {
@@ -299,7 +296,7 @@ serve(async (req) => {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return new Response(
       JSON.stringify({ error: errorMessage }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
   }
 });

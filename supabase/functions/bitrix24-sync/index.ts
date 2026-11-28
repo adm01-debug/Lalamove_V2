@@ -12,12 +12,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
 import { renovarTokenBitrix24, tokenExpirado } from "../_shared/bitrix24-token.ts";
 
-const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigins[0],
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsFor } from "../_shared/cors.ts";
 
 interface BitrixTokens {
   access_token: string;
@@ -28,7 +23,7 @@ interface BitrixTokens {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   try {
@@ -42,7 +37,7 @@ serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("bitrix24-sync", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
 
     const requestUrl = new URL(req.url);
     const bodyRecord = (parsedBody.value ?? {}) as Record<string, unknown>;
@@ -61,7 +56,7 @@ serve(async (req) => {
       contractInput,
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
 
     const { action, ...params } = contract.data as { action: string } & Record<string, unknown>;
 
@@ -73,7 +68,7 @@ serve(async (req) => {
         if (!dominio.ok) {
           return new Response(
             JSON.stringify({ error: dominio.motivo }),
-            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
           );
         }
         const domain = dominio.domain;
@@ -81,7 +76,7 @@ serve(async (req) => {
         if (!clientId) {
           return new Response(
             JSON.stringify({ error: "BITRIX24_CLIENT_ID not configured" }),
-            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
           );
         }
 
@@ -90,7 +85,7 @@ serve(async (req) => {
         
         return new Response(
           JSON.stringify({ auth_url: authUrl }),
-          { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
         );
       }
 
@@ -106,7 +101,7 @@ serve(async (req) => {
         if (!dominio.ok) {
           return new Response(JSON.stringify({ error: dominio.motivo }), {
             status: 400,
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
+            headers: { ...corsFor(req), "Content-Type": "application/json" },
           });
         }
         const domain = dominio.domain;
@@ -134,7 +129,7 @@ serve(async (req) => {
         if (tokens.error) {
           return new Response(JSON.stringify({ error: tokens.error }), {
             status: 400,
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
+            headers: { ...corsFor(req), "Content-Type": "application/json" },
           });
         }
 
@@ -162,7 +157,7 @@ serve(async (req) => {
         if (!tokenData) {
           return new Response(
             JSON.stringify({ error: "No tokens found" }),
-            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
           );
         }
 
@@ -170,7 +165,7 @@ serve(async (req) => {
         if (!dominioRefresh.ok) {
           return new Response(JSON.stringify({ error: dominioRefresh.motivo }), {
             status: 400,
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
+            headers: { ...corsFor(req), "Content-Type": "application/json" },
           });
         }
 
@@ -193,13 +188,13 @@ serve(async (req) => {
         if (!renovacao.ok) {
           return new Response(
             JSON.stringify({ error: renovacao.error, detail: renovacao.detalhe }),
-            { status: renovacao.status, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            { status: renovacao.status, headers: { ...corsFor(req), "Content-Type": "application/json" } }
           );
         }
 
         return new Response(
           JSON.stringify({ success: true }),
-          { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
         );
       }
 
@@ -216,7 +211,7 @@ serve(async (req) => {
         if (!tokenData) {
           return new Response(
             JSON.stringify({ error: "Bitrix24 not connected" }),
-            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
           );
         }
 
@@ -226,7 +221,7 @@ serve(async (req) => {
         if (!dominioSync.ok) {
           return new Response(
             JSON.stringify({ error: dominioSync.motivo }),
-            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
           );
         }
 
@@ -259,7 +254,7 @@ serve(async (req) => {
               }),
               {
                 status: renovacao.status >= 400 && renovacao.status < 500 ? 400 : 502,
-                headers: { ...corsHeaders, "Content-Type": "application/json" },
+                headers: { ...corsFor(req), "Content-Type": "application/json" },
               },
             );
           }
@@ -275,7 +270,7 @@ serve(async (req) => {
         if (!order) {
           return new Response(
             JSON.stringify({ error: "Order not found" }),
-            { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            { status: 404, headers: { ...corsFor(req), "Content-Type": "application/json" } }
           );
         }
 
@@ -362,7 +357,7 @@ serve(async (req) => {
             deal_updated: updateResult.result,
             activity_created: activityResult.result 
           }),
-          { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
         );
       }
 
@@ -378,7 +373,7 @@ serve(async (req) => {
             domain: tokenData?.domain,
             expires_at: tokenData?.expires_at,
           }),
-          { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
         );
       }
 
@@ -391,7 +386,7 @@ serve(async (req) => {
         if (!tokenData) {
           return new Response(
             JSON.stringify({ error: "Bitrix24 not connected" }),
-            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
           );
         }
 
@@ -399,7 +394,7 @@ serve(async (req) => {
         if (!dominioLista.ok) {
           return new Response(
             JSON.stringify({ error: dominioLista.motivo }),
-            { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
           );
         }
 
@@ -416,7 +411,7 @@ serve(async (req) => {
 
         return new Response(
           JSON.stringify({ deals: result.result || [] }),
-          { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
         );
       }
 
@@ -425,21 +420,21 @@ serve(async (req) => {
         
         return new Response(
           JSON.stringify({ success: true }),
-          { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
         );
       }
 
       default:
         return new Response(
           JSON.stringify({ error: "Unknown action" }),
-          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
         );
     }
   } catch (error: unknown) {
     logger.error("Bitrix24 sync error:", error);
     return new Response(
       JSON.stringify({ error: "Internal server error" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } }
     );
   }
 });

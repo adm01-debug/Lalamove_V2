@@ -9,11 +9,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsFor } from "../_shared/cors.ts";
 
 const SLOW_QUERY_THRESHOLD_MS = 3000;
 const VERY_SLOW_QUERY_THRESHOLD_MS = 8000;
@@ -220,7 +216,7 @@ async function executeExternalQuery(
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   try {
@@ -228,7 +224,7 @@ Deno.serve(async (req) => {
     if (!authHeader?.startsWith("Bearer ")) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { ...corsFor(req), "Content-Type": "application/json" },
       });
     }
 
@@ -238,7 +234,7 @@ Deno.serve(async (req) => {
     // nenhum admin real passava e o portão nunca era exercido. `requireRole` é
     // a fonte canônica (claim + `public.user_roles`), a mesma de
     // external-companies.
-    const authCheck = await requireRole(req, ["admin"], corsHeaders);
+    const authCheck = await requireRole(req, ["admin"], corsFor(req));
     if (authCheck.error) return authCheck.error;
 
     const supabaseLocal = createClient(
@@ -254,13 +250,13 @@ Deno.serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("external-db-bridge", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
     const contract = validateContract(
       getSchema("external-db-bridge", contractVersion),
       parsedBody.value,
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
     const payload = contract.data as QueryPayload;
 
     // Allowlist de tabelas e RPCs permitidas (defense-in-depth).
@@ -271,7 +267,7 @@ Deno.serve(async (req) => {
     if (payload.table && !ALLOWED_TABLES.has(payload.table)) {
       return new Response(
         JSON.stringify({ error: `Table '${payload.table}' not allowed` }),
-        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { status: 403, headers: { ...corsFor(req), "Content-Type": "application/json" } },
       );
     }
     // Sem EXTERNAL_DB_ALLOWED_RPCS a lista é vazia e nada é liberado: antes a
@@ -280,7 +276,7 @@ Deno.serve(async (req) => {
     if (payload.rpc_name && !ALLOWED_RPCS.has(payload.rpc_name)) {
       return new Response(
         JSON.stringify({ error: `RPC '${payload.rpc_name}' not allowed` }),
-        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { status: 403, headers: { ...corsFor(req), "Content-Type": "application/json" } },
       );
     }
 
@@ -290,7 +286,7 @@ Deno.serve(async (req) => {
     if (!externalUrl || !externalKey) {
       return new Response(
         JSON.stringify({ error: "External database not configured" }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
       );
     }
 
@@ -329,14 +325,14 @@ Deno.serve(async (req) => {
 
     return new Response(JSON.stringify(responseBody), {
       status: result.error ? 422 : 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsFor(req), "Content-Type": "application/json" },
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Internal server error";
     console.error("external-db-bridge error:", err);
     return new Response(
       JSON.stringify({ error: message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
     );
   }
 });

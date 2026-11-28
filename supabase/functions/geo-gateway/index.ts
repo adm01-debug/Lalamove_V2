@@ -5,7 +5,7 @@
 // Plano: claude/mapbox-x-lalamove-v2-plano-100-etapas-2026-11-21.md (Bloco 2) · verify_jwt=true (config.toml)
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsFor } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import {
   ERROR_CODES, buildErrorBody, errorResponse, jsonResponse, parseJsonBody, resolveContractVersion, validateContract,
@@ -208,15 +208,15 @@ async function warnBudgetOnce(provider: ProviderName, budget: BudgetRow | undefi
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsFor(req) });
 
   const version = resolveContractVersion(req);
   trackContractUsage("geo-gateway", version);
 
   const parsed = await parseJsonBody(req, version);
-  if (!parsed.ok) return errorResponse(parsed, corsHeaders);
+  if (!parsed.ok) return errorResponse(parsed, corsFor(req));
   const validation = validateContract(getSchema("geo-gateway", version), parsed.value, version);
-  if (!validation.ok) return errorResponse(validation, corsHeaders);
+  if (!validation.ok) return errorResponse(validation, corsFor(req));
 
   // deno-lint-ignore no-explicit-any
   const body = validation.data as any;
@@ -233,7 +233,7 @@ Deno.serve(async (req) => {
     if (action === "provider-status") {
       // C-011: expõe configuração e orçamento dos provedores de mapa; só o
       // painel de administração usa (src/hooks/useGeoAdmin.ts:71).
-      const authGate = await requireRole(req, ["admin", "manager"], corsHeaders);
+      const authGate = await requireRole(req, ["admin", "manager"], corsFor(req));
       if (authGate.error) return authGate.error;
       await resolver.refresh(true);
       const providers: ProviderName[] = ["mapbox", "google"];
@@ -245,18 +245,18 @@ Deno.serve(async (req) => {
       }));
       const settings = (["tiles", "autocomplete", "geocode", "reverse", "route", "matrix", "static", "snap", "validate", "isochrone", "optimization", "tilequery"] as GeoFunction[])
         .map((fn) => ({ function: fn, ...(resolver.setting(fn) ?? { provider: "off", fallback_provider: null, config: {} }) }));
-      return jsonResponse({ providers: status, settings }, 200, corsHeaders, version);
+      return jsonResponse({ providers: status, settings }, 200, corsFor(req), version);
     }
 
     const fn = ACTION_FUNCTION[action];
     if (!userAllowed(uid, fn)) {
-      return jsonResponse(buildErrorBody(ERROR_CODES.RATE_LIMITED, "Muitas requisições; aguarde 1 minuto.", [], version), 429, corsHeaders, version);
+      return jsonResponse(buildErrorBody(ERROR_CODES.RATE_LIMITED, "Muitas requisições; aguarde 1 minuto.", [], version), 429, corsFor(req), version);
     }
 
     // ── map load (sem chamada externa) ─────────────────────────────────────
     if (action === "count-map-load") {
       await meter(db, body.provider, "tiles", body.provider === "mapbox" ? "map_load" : "dynamic_maps", 1);
-      return jsonResponse({ ok: true }, 200, corsHeaders, version);
+      return jsonResponse({ ok: true }, 200, corsFor(req), version);
     }
 
     const { provider: name, reason } = await resolver.resolve(fn, body.provider);
@@ -265,7 +265,7 @@ Deno.serve(async (req) => {
     const provider = getProvider(name);
     // Etapa 75: avisa o dono antes do bloqueio duro por orçamento.
     await warnBudgetOnce(name, resolver.budgetOf(name));
-    const headers: Record<string, string> = { ...corsHeaders, "X-Geo-Provider": name, "X-Geo-Resolve": reason };
+    const headers: Record<string, string> = { ...corsFor(req), "X-Geo-Provider": name, "X-Geo-Resolve": reason };
 
     // ── cache ──────────────────────────────────────────────────────────────
     // Etapa 15/211: o TTL de código pode ser reduzido por `geo_settings.config.retention`,
@@ -326,7 +326,7 @@ Deno.serve(async (req) => {
         await recordProviderFailure(db, failedProvider, failedFn ?? action, err.code, err.status);
         await evaluateProviderErrors(db, failedProvider, failedFn ?? action);
       }
-      const h: Record<string, string> = { ...corsHeaders };
+      const h: Record<string, string> = { ...corsFor(req) };
       if (err.retryAfterMs) h["Retry-After"] = String(Math.ceil(err.retryAfterMs / 1000));
       const code = err.status === 429 ? ERROR_CODES.RATE_LIMITED : err.status < 500 ? ERROR_CODES.VALIDATION_FAILED : ERROR_CODES.INTERNAL_ERROR;
       return jsonResponse(buildErrorBody(code, err.message, [{ field: "(geo)", message: err.message, code: err.code }], version), err.status, h, version);
@@ -338,9 +338,9 @@ Deno.serve(async (req) => {
       const budget = err.status === 429;
       const code = budget ? ERROR_CODES.GEO_BUDGET_EXCEEDED : ERROR_CODES.INTERNAL_ERROR;
       const fieldCode = budget ? "GEO_BUDGET_EXCEEDED" : "GEO_UNAVAILABLE";
-      return jsonResponse(buildErrorBody(code, err.message, [{ field: "(geo)", message: err.message, code: fieldCode }], version), err.status, corsHeaders, version);
+      return jsonResponse(buildErrorBody(code, err.message, [{ field: "(geo)", message: err.message, code: fieldCode }], version), err.status, corsFor(req), version);
     }
     logger.error("[geo-gateway]", err);
-    return jsonResponse(buildErrorBody(ERROR_CODES.INTERNAL_ERROR, "Erro interno no geo-gateway", [], version), 500, corsHeaders, version);
+    return jsonResponse(buildErrorBody(ERROR_CODES.INTERNAL_ERROR, "Erro interno no geo-gateway", [], version), 500, corsFor(req), version);
   }
 });

@@ -11,16 +11,11 @@ import { getSchema } from "../_shared/schemas.ts";
 import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
-const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigins[0],
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { corsFor } from "../_shared/cors.ts";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
 
   try {
@@ -30,13 +25,13 @@ serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("bitrix24-process-queue", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
     const contract = validateContract(
       getSchema("bitrix24-process-queue", contractVersion),
       parsedBody.value,
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
@@ -58,7 +53,7 @@ serve(async (req) => {
       logger.log("No pending syncs found");
       return new Response(
         JSON.stringify({ processed: 0, message: "No pending syncs" }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        { headers: { ...corsFor(req), "Content-Type": "application/json" } }
       );
     }
 
@@ -87,7 +82,7 @@ serve(async (req) => {
       
       return new Response(
         JSON.stringify({ processed: 0, error: "Bitrix24 not connected" }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        { headers: { ...corsFor(req), "Content-Type": "application/json" } }
       );
     }
 
@@ -98,7 +93,7 @@ serve(async (req) => {
       logger.error(`Dominio Bitrix24 invalido: ${dominio.motivo}`);
       return new Response(
         JSON.stringify({ error: dominio.motivo }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
       );
     }
 
@@ -113,7 +108,7 @@ serve(async (req) => {
         logger.error("Missing Bitrix24 credentials");
         return new Response(
           JSON.stringify({ error: "Missing Bitrix24 credentials" }),
-          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
         );
       }
 
@@ -134,7 +129,7 @@ serve(async (req) => {
         logger.error("Token refresh failed:", tokens.error);
         return new Response(
           JSON.stringify({ error: "Token refresh failed" }),
-          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
         );
       }
 
@@ -279,14 +274,14 @@ serve(async (req) => {
 
     return new Response(
       JSON.stringify({ processed, errors, total: pendingSyncs.length }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      { headers: { ...corsFor(req), "Content-Type": "application/json" } }
     );
   } catch (error) {
     logger.error("Queue processing error:", error);
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
     return new Response(
       JSON.stringify({ error: "Internal server error" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } }
     );
   }
 });
