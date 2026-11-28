@@ -284,8 +284,8 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 064 — docs/DEPLOYMENT.md e README.md descrevem a producao na Lovable, e banco.md usa o DEPLOYMENT.md como fonte do fluxo de migration — onda 2 — Alta
 - [ ] 065 — mensageria.md manda o plantao olhar o ledger notification_messages e a edge zapp-callback; nenhum dos dois existe no repo — onda 2 — Alta
 - [ ] 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe — onda 2 — Alta
-- [ ] 067 — O worker horario de renovacao do token UAPI nunca renova nada: depende de um proxy que nao existe e, no caminho de sucesso, nao grava o token novo — so zera o contador de idade — onda 2 — Alta
-- [ ] 068 — Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia — onda 2 — Alta
+- [x] 067 — O worker horario de renovacao do token UAPI nunca renova nada: depende de um proxy que nao existe e, no caminho de sucesso, nao grava o token novo — so zera o contador de idade — onda 2 — Alta
+- [x] 068 — Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia — onda 2 — Alta
 - [ ] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
 - [ ] 070 — Botão "Avaliar motorista" nunca mostra o resultado: o hook lê um formato de resposta que a edge evaluate-driver não devolve — onda 2 — Alta
 - [x] 071 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo" — onda 2 — Alta
@@ -574,3 +574,31 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [~] 067 — o worker horario de renovacao do token UAPI nunca renovava nada
+  > Nao aplicavel no `main` de hoje. O worker (`lalamove-token-refresh/index.ts:317-337`) deixou de
+  > fingir que renova pelo proxy: o bloco explica que o gateway responde `ret 10010 "Gateway signature
+  > error"` fora da pagina de `web.lalamove.com` e que **quem renova e o coletor**
+  > (`scripts/uapi-collector/collect.mjs:450-475`, `_m=refresh_token` dentro da pagina). O UPDATE de
+  > sucesso so grava `access_token`/`refresh_token` quando `renewedTokens` existe (~:415-425) — o
+  > problema (b) do achado (zerar o relogio sem trocar token) nao acontece mais: sem refresh_token o
+  > worker sai em `no_refresh_token` sem tocar a linha. O proxy continua suportado, mas so entra se os
+  > dois secrets existirem (`proxyConfigured()` :39-43), e `ALLOWED_ORIGINS`/secrets confirmados em
+  > producao. O efeito do (a) — alerta critico de hora em hora — virou um `WARNING` de "sem renovacao
+  > automatica" (:268-284), que e a informacao correta.
+
+- [x] 068 — pedido concluido/cancelado pela Lalamove nao fechava o ciclo
+  > A v3 manda **tudo** como `ORDER_STATUS_CHANGED` (status em `data.order.status`), e os cases
+  > `ORDER_COMPLETED`/`ORDER_CANCELLED`/`ORDER_PICKED_UP` herdados do contrato interno nunca rodavam
+  > com trafego real: `lalamove_stops.completed_at` nunca era marcado, o contador
+  > `drivers.completed_deliveries` nunca subia (motorista ficava eternamente "alto risco" na fila de
+  > aprovacao manual) e ninguem era avisado do cancelamento.
+  > `lalamove-webhook/index.ts`: os corpos dos tres cases foram extraidos para
+  > `aplicarEfeitosDeColeta`, `aplicarEfeitosDeConclusao` e `aplicarEfeitosDeCancelamento` (no escopo do
+  > handler, ao lado de `updateOrderStatus`/`sendNotification`); o case `ORDER_STATUS_CHANGED` passou a
+  > despachar por `efeitosDoStatus(mappedStatus)` **depois** do `updateOrderStatus`, e os cases antigos
+  > chamam as mesmas funcoes — o contrato legado segue funcionando, sem logica duplicada. O
+  > cancelamento agora grava status/motivo **antes** de avisar terceiros.
+  > **Testado:** `_shared/orderStatus.ts` ganhou `efeitosDoStatus()` (puro) e
+  > `_shared/orderStatus.test.ts` +3 casos (incluindo a cadeia `mapLalamoveStatus` -> efeito) =
+  > **13 passed**. `deno check lalamove-webhook/index.ts` limpo.
+

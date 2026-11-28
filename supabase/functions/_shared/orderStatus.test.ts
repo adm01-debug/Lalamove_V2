@@ -1,5 +1,5 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { decideTransition, mapLalamoveStatus } from "./orderStatus.ts";
+import { decideTransition, efeitosDoStatus, mapLalamoveStatus } from "./orderStatus.ts";
 
 Deno.test("mapLalamoveStatus: DELIVERING vira ON_GOING (nao um terceiro nome)", () => {
   assertEquals(mapLalamoveStatus("DELIVERING"), "ON_GOING");
@@ -54,4 +54,26 @@ Deno.test("decideTransition: mesmo status e status fora do enum nao aplicam", ()
   assertEquals(decideTransition("ON_GOING", "ON_GOING").apply, false);
   const d = decideTransition("PENDING", "DELIVERING");
   assertEquals(d.apply === false && d.reason, "unknown_status");
+});
+
+
+Deno.test("efeitosDoStatus: status da v3 desdobra nos efeitos que estavam orfaos", () => {
+  assertEquals(efeitosDoStatus("PICKED_UP"), ["coleta"]);
+  assertEquals(efeitosDoStatus("COMPLETED"), ["conclusao"]);
+  assertEquals(efeitosDoStatus("CANCELLED"), ["cancelamento"]);
+});
+
+Deno.test("efeitosDoStatus: status intermediario nao dispara efeito nenhum", () => {
+  assertEquals(efeitosDoStatus("ON_GOING"), []);
+  assertEquals(efeitosDoStatus("PENDING"), []);
+  assertEquals(efeitosDoStatus("MATCHED"), []);
+});
+
+Deno.test("cadeia completa: o que a Lalamove manda vira o efeito esperado", () => {
+  // a v3 manda o status cru dentro de ORDER_STATUS_CHANGED
+  assertEquals(efeitosDoStatus(mapLalamoveStatus("COMPLETED")!), ["conclusao"]);
+  assertEquals(efeitosDoStatus(mapLalamoveStatus("CANCELED")!), ["cancelamento"]);
+  assertEquals(efeitosDoStatus(mapLalamoveStatus("CANCELLED")!), ["cancelamento"]);
+  assertEquals(efeitosDoStatus(mapLalamoveStatus("PICKED_UP")!), ["coleta"]);
+  assertEquals(efeitosDoStatus(mapLalamoveStatus("ON_GOING")!), []);
 });
