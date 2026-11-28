@@ -921,7 +921,9 @@ const lalamoveApiV1 = z
 
     z.object({
       action: z.literal("set-webhook"),
-      url: z.string().min(1, "url é obrigatório"),
+      // Antes aceitava qualquer texto: um "url" inválido virava PATCH na
+      // Lalamove e um host de terceiro recebia todos os avisos da conta.
+      url: z.string().min(1, "url é obrigatório").url("url deve ser um endereço válido"),
     }),
     z.object({
       action: z.literal("webhook-selftest"),
