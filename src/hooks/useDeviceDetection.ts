@@ -69,17 +69,11 @@ export function useDeviceDetection() {
       const userAgent = navigator.userAgent;
       const { browser, os } = parseUserAgent(userAgent);
 
-      // Get IP and location info (using a free service)
-      const ipAddress = '0.0.0.0';
+      // O IP real e resolvido pela edge, a partir da propria requisicao: o
+      // navegador nao sabe o proprio IP e um valor mandado daqui seria forjavel.
+      // Cidade/pais so com fonte confiavel — melhor vazio que inventado.
       const locationCity = '';
       const locationCountry = '';
-
-      try {
-        // Skip external IP geolocation APIs - they're unreliable and blocked by CORS
-        // Just send device info to the edge function
-      } catch {
-        // silently continue
-      }
 
       // Call edge function
       const { data, error } = await supabase.functions.invoke('new-device-alert', {
@@ -87,7 +81,6 @@ export function useDeviceDetection() {
           userId: user.id,
           userEmail: user.email,
           deviceFingerprint: fingerprint,
-          ipAddress,
           userAgent,
           browser,
           os,

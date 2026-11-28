@@ -3,27 +3,31 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { logger } from "../_shared/logger.ts";
 import {
-  resolveContractVersion,
-  parseJsonBody,
-  validateContract,
   errorResponse,
+  parseJsonBody,
+  resolveContractVersion,
+  validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { authorizeCaller } from "./authorize.ts";
+import { clientIpFrom } from "./client-ip.ts";
 
-const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
+const allowedOrigins =
+  Deno.env.get("ALLOWED_ORIGINS")?.split(",").map((o) => o.trim()) || ["*"];
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": allowedOrigins[0],
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
 interface NewDeviceAlertRequest {
   userId: string;
   userEmail: string;
   deviceFingerprint: string;
-  ipAddress: string;
+  /** Ignorado: o IP vem da requisicao (`clientIpFrom`). Mantido opcional para compatibilidade. */
+  ipAddress?: string;
   userAgent: string;
   browser?: string;
   os?: string;
@@ -65,11 +69,14 @@ const handler = async (req: Request): Promise<Response> => {
     });
     const authResult = await supabaseAuth.auth.getUser();
 
+    // O IP vem da requisicao, nunca do corpo: o navegador mandava `0.0.0.0`
+    // fixo e qualquer chamador direto podia forjar a trilha de auditoria.
+    const ipAddress = clientIpFrom(req);
+
     const {
       userId: bodyUserId,
       userEmail: bodyUserEmail,
       deviceFingerprint,
-      ipAddress,
       userAgent,
       browser,
       os,
@@ -79,7 +86,6 @@ const handler = async (req: Request): Promise<Response> => {
       userId: string;
       userEmail: string;
       deviceFingerprint: string;
-      ipAddress: string;
       userAgent: string;
       browser?: string | null;
       os?: string | null;
@@ -98,7 +104,9 @@ const handler = async (req: Request): Promise<Response> => {
     // O destino do e-mail vem do JWT, nunca do corpo.
     const userEmail = caller.email ?? bodyUserEmail;
 
-    logger.log(`Checking device for user ${userId}, fingerprint: ${deviceFingerprint}`);
+    logger.log(
+      `Checking device for user ${userId}, fingerprint: ${deviceFingerprint}`,
+    );
 
     // Check if device is known
     const { data: isKnown } = await supabase.rpc("is_known_device", {
@@ -108,20 +116,23 @@ const handler = async (req: Request): Promise<Response> => {
 
     if (isKnown) {
       logger.log("Device is known, updating last seen");
-      
+
       // Update last seen
       await supabase
         .from("user_devices")
-        .update({ 
+        .update({
           last_seen_at: new Date().toISOString(),
-          ip_address: ipAddress 
+          ip_address: ipAddress,
         })
         .eq("user_id", userId)
         .eq("device_fingerprint", deviceFingerprint);
 
       return new Response(
         JSON.stringify({ message: "Device is known", isNewDevice: false }),
-        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        },
       );
     }
 
@@ -150,27 +161,28 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Create alert record
-    const { error: alertError } = await supabase.from("new_device_alerts").insert({
-      user_id: userId,
-      device_id: newDevice.id,
-      ip_address: ipAddress,
-      user_agent: userAgent,
-      email_sent: false,
-    });
+    const { error: alertError } = await supabase.from("new_device_alerts")
+      .insert({
+        user_id: userId,
+        device_id: newDevice.id,
+        ip_address: ipAddress,
+        user_agent: userAgent,
+        email_sent: false,
+      });
 
     if (alertError) {
       logger.error("Error creating alert record:", alertError);
     }
 
     // Send email notification
-    const loginTime = new Date().toLocaleString("pt-BR", { 
+    const loginTime = new Date().toLocaleString("pt-BR", {
       timeZone: "America/Sao_Paulo",
       dateStyle: "full",
-      timeStyle: "short"
+      timeStyle: "short",
     });
 
-    const locationInfo = locationCity && locationCountry 
-      ? `${locationCity}, ${locationCountry}` 
+    const locationInfo = locationCity && locationCountry
+      ? `${locationCity}, ${locationCountry}`
       : "Localização desconhecida";
 
     const emailHtml = `
@@ -230,7 +242,7 @@ const handler = async (req: Request): Promise<Response> => {
                 </tr>
                 <tr>
                   <td>🔢 Endereço IP:</td>
-                  <td>${ipAddress}</td>
+                  <td>${ipAddress ?? "Desconhecido"}</td>
                 </tr>
               </table>
             </div>
@@ -267,7 +279,6 @@ const handler = async (req: Request): Promise<Response> => {
         .from("new_device_alerts")
         .update({ email_sent: true, sent_at: new Date().toISOString() })
         .eq("device_id", newDevice.id);
-
     } catch (emailError) {
       logger.error("Error sending email:", emailError);
     }
@@ -289,19 +300,24 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     return new Response(
-      JSON.stringify({ 
-        message: "New device registered and alert sent", 
+      JSON.stringify({
+        message: "New device registered and alert sent",
         isNewDevice: true,
-        deviceId: newDevice.id 
+        deviceId: newDevice.id,
       }),
-      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      },
     );
-
   } catch (error: any) {
     logger.error("Error in new-device-alert function:", error);
     return new Response(
       JSON.stringify({ error: "Internal server error" }),
-      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      },
     );
   }
 };
