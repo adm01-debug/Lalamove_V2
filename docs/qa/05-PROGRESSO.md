@@ -224,7 +224,19 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 052 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador — onda 1 — Média
 - [ ] 053 — Token de acesso do Bitrix24 viaja na query string e o telefone completo vai para o log no caminho Zapp — onda 1 — Média
 - [ ] 054 — Telemetria de erro do front escreve com a chave publica sem o token da sessao, e a policy exige usuario autenticado — onda 1 — Média
-- [ ] 055 — Bloco DO de 20260828000003 compara variável com coluna de mesmo nome e tenta abrir FOR ALL USING(true) em 13 tabelas sensíveis — onda 1 — Baixa
+- [x] 055 — Bloco DO de 20260828000003 compara variável com coluna de mesmo nome e tenta abrir FOR ALL USING(true) em 13 tabelas sensíveis —
+  > onda 1 — Baixa
+  > Provado no Postgres 15 descartável (`llv41`): com o comportamento padrão o bloco **aborta** (`column reference
+  > "table_name" is ambiguous`, `inline_code_block line 8 at IF`); com `plpgsql.variable_conflict = use_variable` ele
+  > rodaria e — pior — o `IF EXISTS` vira tautologia e dispara em nome **inexistente** também (NOTICE em `nao_existe`).
+  > Não consertei o bloco, como o revisor mandou: o mesmo arquivo concede 'admin' a todo usuário (`:17-27`), e fazê-lo
+  > rodar é que criaria a escalada. Arquivo original intocado (está no ledger como aplicado).
+  > Migration aditiva nova `20261129000000_guarda_authenticated_full_access.sql`: DROP dirigido por **`pg_policies`**
+  > (`policyname LIKE 'Authenticated full access%'`), não pela lista do arquivo — 6 dos 13 nomes não existem —, mais um
+  > `COMMENT ON TABLE` registrando que `webhook_events` não tem policy de acesso total.
+  > Verificado em `llv41` com 2 policies plantadas: removeu as 2, **preservou** a `leitura auditoria` (SELECT por papel) e
+  > a segunda execução removeu 0 (idempotente).
+  > Os GRANTs para `anon` de `:77-81` já foram revogados por 20260902000000 — conferido, nada a fazer.
 - [ ] 056 — Policy pública de leitura em alert_configurations sobreviveu ao fix de 22/11 — onda 1 — Baixa
 - [ ] 057 — Arquivos de documentacao e bundle n8n na raiz expoem dado real de negocio e identificacao da conta — onda 1 — Baixa
 - [ ] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
