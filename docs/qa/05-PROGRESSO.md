@@ -135,7 +135,11 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 037 — Exigir MFA nas rotas que concedem privilégio — onda 1 — Alta
 - [ ] 038 — Inverter o default do ProtectedRoute para exigir MFA, liberando explicitamente as exceções — onda 1 — Alta
 - [ ] 039 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado — onda 1 — Média
-- [ ] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
+- [x] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
+  > Caminho (a) do plano: a fila passa a ter produtor. Edge nova `password-reset-request` (pública por natureza, `verify_jwt = false` em `config.toml`) grava com service_role; `ForgotPasswordPage.tsx` invoca a edge em vez de `resetPasswordForEmail`, e a tela de sucesso passou a dizer que a liberação depende de aprovação.
+  > Requisitos do revisor atendidos: resposta idêntica (`202 {accepted:true}`) exista ou não a conta, sem ecoar o e-mail e sem gravar endereço em log; rate limit em memória antes de tocar no banco (5/IP e 2/e-mail por 15 min), em `rules.ts`, testável.
+  > Decisão de cadastro sem varrer `auth.users`: migration `20261128190000_email_cadastrado_para_reset.sql` cria `email_has_account(text)` SECURITY DEFINER, `EXECUTE` só para service_role (revogado de PUBLIC/anon/authenticated). `auth.admin.listUsers` paginaria de 50 em 50 e erraria em base maior. A policy de INSERT não foi afrouxada.
+  > Verificado: `deno test` 6 passed; `deno check` limpo; `tsc` e `eslint` limpos; `vitest run src/pages/` 22 passed; `actionlint` mantém 1 SC2129 que já existia no `main` (medido com `git stash`). Postgres 15 descartável: `email_has_account` acha com caixa e espaço diferentes, não acha inexistente, não quebra com nulo/vazio, e `has_function_privilege` confirma service_role=true, anon/authenticated/PUBLIC=false.
 - [ ] 041 — geo_blocks: tabela usada pelo front não é criada por nenhuma migration, não tem ENABLE RLS nem policy de SELECT no repo, e quebra o banco descartável — onda 1 — Média
 - [ ] 042 — job_queue: policies permissivas de 2025 nunca removidas — leitura por qualquer autenticado e INSERT validado por metadado que o próprio usuário controla — onda 1 — Média
 - [ ] 043 — refresh_cache_view executável por qualquer autenticado, sem checagem de papel — onda 1 — Média

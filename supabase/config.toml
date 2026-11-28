@@ -101,3 +101,10 @@ verify_jwt = true
 # limite de corpo (8 KB), o rate limit por IP e a ausencia de persistencia estao no codigo.
 [functions.telemetry-csp-report]
 verify_jwt = false
+
+# password-reset-request: produtor da fila password_reset_requests. Chamado por
+# /forgot-password, onde nao existe sessao — daí verify_jwt = false. A funcao
+# grava com service_role, responde sempre igual exista ou nao a conta (sem
+# enumaracao de usuarios) e limita por IP e por e-mail no proprio codigo.
+[functions.password-reset-request]
+verify_jwt = false

@@ -31,14 +31,17 @@ export default function ForgotPasswordPage() {
     setIsLoading(true);
 
     try {
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`,
+      // A edge grava o pedido na fila que o administrador aprova em
+      // /password-reset-approvals; ela responde 202 mesmo quando o e-mail não
+      // tem conta, para a tela não virar enumeração de usuários.
+      const { error: requestError } = await supabase.functions.invoke('password-reset-request', {
+        body: { email },
       });
 
-      if (resetError) throw resetError;
+      if (requestError) throw requestError;
 
       setRequestSent(true);
-      toast.success('Email de recuperação enviado com sucesso!');
+      toast.success('Solicitação enviada! Um administrador vai liberar o acesso.');
     } catch {
       toast.error('Erro ao enviar email de recuperação. Tente novamente.');
     } finally {
@@ -67,9 +70,9 @@ export default function ForgotPasswordPage() {
               >
                 <CheckCircle2 className="h-10 w-10 text-success" />
               </motion.div>
-              <CardTitle>Email Enviado</CardTitle>
+              <CardTitle>Solicitação registrada</CardTitle>
               <CardDescription>
-                Se existir uma conta para <strong>{email}</strong>, você receberá o link de recuperação em instantes.
+                Se existir uma conta para <strong>{email}</strong>, um administrador vai revisar o pedido e liberar o acesso.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -79,7 +82,8 @@ export default function ForgotPasswordPage() {
                   <strong>Próximo passo</strong>
                 </p>
                 <p>
-                  Abra seu email e clique no link para redefinir a senha. O link pode expirar após algum tempo.
+                  A troca de senha passa por aprovação: assim que o administrador liberar, você recebe o link de
+                  redefinição por email. O link pode expirar após algum tempo.
                 </p>
                 <p>
                   Não encontrou? Verifique também spam/lixo eletrônico.

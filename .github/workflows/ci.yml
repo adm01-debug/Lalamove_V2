@@ -134,6 +134,11 @@ jobs:
       # report-uri do vercel.json aponta para uma funcao que nao responde.
       - name: Run CSP report collector tests
         run: deno test supabase/functions/telemetry-csp-report/
+      # Produtor da fila de reset de senha: normalizacao/validacao de e-mail e
+      # rate limit por IP e por e-mail. Sem isso a tela esqueci-minha-senha
+      # volta a nao alimentar /password-reset-approvals.
+      - name: Run password reset request tests
+        run: deno test supabase/functions/password-reset-request/
       # geo-gateway concentra cache, orcamento e rate guard: sem estes testes no CI
       # uma regressao de custo so aparece na fatura do Mapbox.
       - name: Run geo-gateway tests (resolver, metering, polyline, provider)

@@ -1,0 +1,121 @@
+// ============================================================================
+// password-reset-request — produtor da fila de aprovação de reset de senha.
+//
+// O fluxo "Esqueci minha senha" rodava só com `auth.resetPasswordForEmail`,
+// que não grava em `password_reset_requests`. A tela /password-reset-approvals
+// lia essa tabela e sempre mostrava lista vazia: o controle de aprovação
+// existia na UI, mas nunca era acionado. A policy de INSERT da tabela exige
+// sessão (`TO authenticated` com `user_email = auth.uid()`), então o pedido
+// pré-login não tinha como entrar.
+//
+// Esta function é pública (`verify_jwt = false`) porque quem pede o reset não
+// tem sessão. Grava com service_role, mas:
+//  - responde SEMPRE a mesma coisa, exista ou não o e-mail (sem enumeração);
+//  - limita por IP e por e-mail, em memória, antes de tocar no banco;
+//  - nunca ecoa o e-mail recebido e não registra o endereço no log;
+//  - não dispara e-mail: quem envia é o admin ao aprovar
+//    (usePasswordResetActions.ts:43-47).
+// ============================================================================
+
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { corsHeaders } from "../_shared/cors.ts";
+import {
+  clientIp,
+  createLimiter,
+  MAX_EMAIL_PER_WINDOW,
+  MAX_IP_PER_WINDOW,
+  normalizeEmail,
+  WINDOW_MS,
+} from "./rules.ts";
+
+const acceptIp = createLimiter(MAX_IP_PER_WINDOW, WINDOW_MS);
+const acceptEmail = createLimiter(MAX_EMAIL_PER_WINDOW, WINDOW_MS);
+
+// Mesma resposta em todos os caminhos que já passaram do formato: o operador
+// não descobre, por tempo nem por mensagem, se o e-mail tem cadastro.
+const accepted = (): Response =>
+  new Response(JSON.stringify({ accepted: true }), {
+    status: 202,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+
+Deno.serve(async (req: Request): Promise<Response> => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method !== "POST") return new Response(null, { status: 405, headers: corsHeaders });
+
+  const ip = clientIp(req.headers);
+
+  let body: { email?: unknown };
+  try {
+    body = await req.json();
+  } catch {
+    return new Response(JSON.stringify({ error: "Corpo inválido" }), {
+      status: 400,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  const email = normalizeEmail(body.email);
+  if (!email) {
+    return new Response(JSON.stringify({ error: "E-mail inválido" }), {
+      status: 400,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  if ((ip && !acceptIp(ip)) || !acceptEmail(email)) {
+    // 429 só depois do formato válido, então também não revela cadastro.
+    return new Response(JSON.stringify({ error: "Muitas solicitações. Tente novamente mais tarde." }), {
+      status: 429,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  try {
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+
+    // E-mail sem cadastro não gera linha: a fila é para quem realmente pode
+    // ter a senha trocada, e o admin não vê pedido impossível.
+    const { data: exists, error: lookupError } = await supabase.rpc("email_has_account", {
+      p_email: email,
+    });
+    if (lookupError) {
+      console.error("[password-reset-request] falha ao checar cadastro:", lookupError.message);
+      return accepted();
+    }
+    if (!exists) return accepted();
+
+    // Um pedido pendente por e-mail: abrir a tela várias vezes não enche a
+    // fila do administrador com duplicatas.
+    const { data: pending, error: pendingError } = await supabase
+      .from("password_reset_requests")
+      .select("id")
+      .eq("user_email", email)
+      .eq("status", "pending")
+      .gt("expires_at", new Date().toISOString())
+      .limit(1);
+
+    if (pendingError) {
+      console.error("[password-reset-request] falha ao consultar pendentes:", pendingError.message);
+      return accepted();
+    }
+    if (pending && pending.length > 0) return accepted();
+
+    const { error: insertError } = await supabase.from("password_reset_requests").insert({
+      user_email: email,
+      ip_address: ip,
+      user_agent: req.headers.get("user-agent")?.slice(0, 500) ?? null,
+    });
+
+    if (insertError) {
+      console.error("[password-reset-request] falha ao inserir pedido:", insertError.message);
+    }
+  } catch (err) {
+    console.error("[password-reset-request] erro inesperado:", err instanceof Error ? err.message : err);
+  }
+
+  return accepted();
+});
