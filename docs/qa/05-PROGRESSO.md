@@ -222,7 +222,16 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 050 — O webhook grava no banco antes de qualquer autenticacao valida, com limite de requisicoes guardado so na memoria do processo e sem politica de retencao — onda 1 — Média
 - [ ] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a propria lista branca de acoes — onda 1 — Média
 - [ ] 052 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador — onda 1 — Média
-- [ ] 053 — Token de acesso do Bitrix24 viaja na query string e o telefone completo vai para o log no caminho Zapp — onda 1 — Média
+- [x] 053 — Token de acesso do Bitrix24 viaja na query string e o telefone completo vai para o log no caminho Zapp —
+  > onda 1 — Média
+  > (a) `auth=${token.access_token}` saiu da URL e virou **corpo** (`body: JSON.stringify({ auth, ...taskData })`), igual a
+  > `bitrix24-process-queue/index.ts:193-197`; `grep 'auth=' send-notification/index.ts` só acha a linha de comentário.
+  > Mantive o `logger.error("[Bitrix24] Error:", error)` como está — como o revisor explicou, a URL está dentro da
+  > `message` do TypeError de rede do Deno, então limpar a mensagem não resolveria nada; tirar o token da URL resolve.
+  > (b) ramo Zapp passou a usar `maskPhone(number) ?? "numero invalido"`, idêntico ao ramo Evolution (`:1192`).
+  > Tratado como higiene/consistência, não como vazamento ativo: `logger.log` é no-op em produção (`logger.ts:4-6`).
+  > Não mexi nos outros dois `replace(/\D/g, "")` (`:637`, `:1162`): são uso funcional do número, não vão para log.
+  > `deno check`: os mesmos 4 TS2345 em `order_id` do baseline.
 - [ ] 054 — Telemetria de erro do front escreve com a chave publica sem o token da sessao, e a policy exige usuario autenticado — onda 1 — Média
 - [ ] 055 — Bloco DO de 20260828000003 compara variável com coluna de mesmo nome e tenta abrir FOR ALL USING(true) em 13 tabelas sensíveis — onda 1 — Baixa
 - [ ] 056 — Policy pública de leitura em alert_configurations sobreviveu ao fix de 22/11 — onda 1 — Baixa
