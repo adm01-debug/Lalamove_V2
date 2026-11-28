@@ -120,7 +120,14 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 031 — A restrição de pod_status proíbe o próprio valor padrão da coluna, o que pode estar derrubando em silêncio toda a gravação de paradas do pedido — onda 1 — Alta
 - [ ] 032 — SSRF em test-notification: a edge faz POST em qualquer URL enviada pelo caller, e dispara WhatsApp/e-mail para destinatario arbitrario — onda 1 — Alta
 - [ ] 033 — Duas telas gravam alert_configurations com canais diferentes e o motor de alertas usa só o alert_type — desligar alerta pode não ter efeito — onda 1 — Alta
-- [ ] 034 — Formulários de credencial da Lalamove (token UAPI e chaves V3) nunca conseguem salvar — o gateway devolve 501 — onda 1 — Alta
+- [x] 034 — Formulários de credencial da Lalamove (token UAPI e chaves V3) nunca conseguem salvar — o gateway devolve 501 — onda 1 — Alta — Integrações
+  > **Causa (evidência):** `lalamove-gateway/route.ts:136-143` devolve `unsupported` para `update_uapi_token`/`update_token`/`update_v3_keys` e `index.ts:288` traduz em **501**; as telas seguiam oferecendo os dois formulários.
+  > **Token UAPI — já resolvido no main:** `src/lib/lalamove-api.ts:133` (`setUapiSessionToken`) chama a edge `lalamove-uapi` com `action: 'set-token'` (`lalamove-uapi/index.ts:802`, atrás de `requireRole`), insere sessão nova e desativa as anteriores; as duas telas já recebem o motivo real do corpo. Nada a fazer aqui.
+  > **Chaves V3 — opção (a) do plano:** não existe edge que grave `LALAMOVE_API_KEY`/`LALAMOVE_API_SECRET`; elas são lidas de `Deno.env` (`lalamove-api/index.ts:23-24`), ou seja, são secrets do projeto. O formulário foi substituído pelo caminho real: aviso de que a troca é em Project Settings → Edge Functions → Secrets, sem expor a string `supabase secrets set` do `reason` do gateway.
+  > **Removido o código morto:** `handleUpdateV3Keys`, `v3Key`/`v3Secret`/`showV3Secret`, `useUpdateV3Keys` (`useLalamove.ts`) e `updateV3Keys` (`lalamove-api.ts`) — nada mais referenciava esses pontos, então não há formulário que volte a prometer o que não faz.
+  > **Preservado:** o botão "Renovar Automaticamente" (`refresh_token` → edge `lalamove-uapi`, `route.ts:102`) e o formulário do token UAPI continuam intactos.
+  > **Reverter:** `git revert` do commit — a mudança é só de front, sem migration nem secret.
+  > **Verificado:** `npx tsc --noEmit` sem saída; `eslint` nos 3 arquivos → **0 errors** (os 5 warnings de `Select` em `LalamoveSettingsPage.tsx` já existem no main, medidos com `git stash`); `deno test` de `lalamove-gateway/route.test.ts` → **14 passed**; `vitest run src/pages/` → **22 passed**. NÃO VERIFICADO: clique real em produção (sem credencial nesta sessão).
 - [ ] 035 — Exportação em PDF injeta texto do banco no HTML sem escapar, em janela de mesma origem — onda 1 — Alta
 - [ ] 036 — UI concede acesso por papel já expirado (front-end ignora expires_at que o banco respeita) — onda 1 — Alta
 - [ ] 037 — Exigir MFA nas rotas que concedem privilégio — onda 1 — Alta

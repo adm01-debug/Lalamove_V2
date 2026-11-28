@@ -166,15 +166,6 @@ export function useUpdateUapiToken() {
   });
 }
 
-export function useUpdateV3Keys() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ apiKey, apiSecret }: { apiKey: string; apiSecret: string }) =>
-      lalamove.updateV3Keys(apiKey, apiSecret),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['llm'] }),
-  });
-}
-
 // ── Token Refresh ──
 
 export function useRefreshUapiToken() {

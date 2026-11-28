@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLalamoveStatus, useLalamoveUser, useWallet, useUpdateUapiToken, useUpdateV3Keys, useRefreshUapiToken, useWalletHistory, useVehicles, useServiceAreas } from '@/hooks/useLalamove';
+import { useLalamoveStatus, useLalamoveUser, useWallet, useUpdateUapiToken, useRefreshUapiToken, useWalletHistory, useVehicles, useServiceAreas } from '@/hooks/useLalamove';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
-import { Wallet, Wifi, WifiOff, User, RefreshCw, Key, Clock, Shield, Zap, CheckCircle2, XCircle, History, ChevronLeft, ChevronRight, Truck, MapPin, Eye, EyeOff } from 'lucide-react';
+import { Wallet, Wifi, WifiOff, User, RefreshCw, Key, Clock, Shield, Zap, CheckCircle2, XCircle, History, ChevronLeft, ChevronRight, Truck, MapPin } from 'lucide-react';
 import { LalamoveV3Explorer } from './lalamove/LalamoveV3Explorer';
 import { UapiSnapshotBadge } from '@/components/lalamove/UapiSnapshotBadge';
 import { QueryState } from '@/components/ui/query-state';
@@ -29,14 +29,10 @@ export default function LalamoveSettingsPage() {
   const { data: user } = useLalamoveUser();
   const { data: wallet } = useWallet();
   const updateToken = useUpdateUapiToken();
-  const updateV3 = useUpdateV3Keys();
   const refreshToken = useRefreshUapiToken();
   const [newToken, setNewToken] = useState('');
   const [newRefreshToken, setNewRefreshToken] = useState('');
-  const [v3Key, setV3Key] = useState('');
-  const [v3Secret, setV3Secret] = useState('');
   const [showNewToken, setShowNewToken] = useState(false);
-  const [showV3Secret, setShowV3Secret] = useState(false);
   const [walletPage, setWalletPage] = useState(1);
   const { data: walletHistory, isLoading: historyLoading, isError: historyError, error: historyErrorObj, refetch: refetchHistory } = useWalletHistory(walletPage);
   const { data: vehiclesData, isLoading: vehiclesLoading, isError: vehiclesError, refetch: refetchVehicles } = useVehicles();
@@ -74,22 +70,6 @@ export default function LalamoveSettingsPage() {
       }
     } catch {
       toast.error('Erro ao renovar token');
-    }
-  };
-
-  const handleUpdateV3Keys = async () => {
-    if (!v3Key.trim() || !v3Secret.trim()) return toast.error('API Key e Secret são obrigatórios');
-    try {
-      const result = await updateV3.mutateAsync({ apiKey: v3Key, apiSecret: v3Secret });
-      if (result.ok) {
-        toast.success('Credenciais V3 atualizadas!');
-        setV3Key('');
-        setV3Secret('');
-      } else {
-        toast.error('Credenciais inválidas.');
-      }
-    } catch {
-      toast.error('Erro ao atualizar credenciais V3');
     }
   };
 
@@ -278,53 +258,30 @@ export default function LalamoveSettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Update V3 Keys */}
+      {/* Credenciais V3: secret do projeto, não há escrita pela tela */}
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
             <Key className="h-4 w-4" />
-            Atualizar Credenciais API V3
+            Credenciais da API V3
           </CardTitle>
           <CardDescription>
-            API Key e Secret do Partner Portal Lalamove (HMAC). Essas credenciais não expiram.
+            API Key e Secret do Partner Portal Lalamove (HMAC). Essas credenciais não expiram e
+            não podem ser trocadas por esta tela: elas vivem como segredo do projeto no backend.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          <Input
-            placeholder="API Key (pk_...)"
-            autoComplete="off"
-            value={v3Key}
-            onChange={(e) => setV3Key(e.target.value)}
-            className="font-mono text-sm"
-          />
-          <div className="relative">
-            <Input
-              placeholder="API Secret (sk_...)"
-              type={showV3Secret ? 'text' : 'password'}
-              autoComplete="off"
-              value={v3Secret}
-              onChange={(e) => setV3Secret(e.target.value)}
-              className="font-mono text-sm pr-10"
-            />
-            <button
-              type="button"
-              onClick={() => setShowV3Secret(!showV3Secret)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              aria-label={showV3Secret ? 'Ocultar API Secret' : 'Mostrar API Secret'}
-            >
-              {showV3Secret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
-          </div>
-          <Button onClick={handleUpdateV3Keys} disabled={updateV3.isPending || !v3Key.trim() || !v3Secret.trim()}>
-            {updateV3.isPending ? (
-              <>
-                <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
-                Atualizando...
-              </>
-            ) : (
-              'Salvar Credenciais V3'
-            )}
-          </Button>
+          <p className="text-sm text-muted-foreground">
+            Para trocar a API Key ou o Secret, quem administra o projeto precisa atualizar os
+            segredos <code className="font-mono text-xs">LALAMOVE_API_KEY</code> e{' '}
+            <code className="font-mono text-xs">LALAMOVE_API_SECRET</code> no painel do Supabase
+            (Project Settings → Edge Functions → Secrets). A troca passa a valer na hora, sem
+            republicar o sistema.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Se as cotações e a criação de pedidos começarem a falhar com erro de autenticação,
+            é sinal de que a chave foi trocada no Partner Portal e o secret ainda não foi atualizado.
+          </p>
         </CardContent>
       </Card>
 
