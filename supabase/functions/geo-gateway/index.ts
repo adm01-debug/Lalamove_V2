@@ -13,6 +13,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { uidFromJwt, userAllowed } from "./rate-limit.ts";
 import { MAPBOX_RATE_LIMITS, MapboxProvider } from "./providers/mapbox.ts";
 import { GoogleProvider } from "./providers/google.ts";
 import { GeoProviderError } from "./providers/types.ts";
@@ -63,28 +64,6 @@ const GOOGLE_RATE_API: Partial<Record<GeoFunction, string>> = {
   route: "routes_compute_routes", matrix: "routes_matrix", static: "static_maps",
   validate: "address_validation",
 };
-
-// Rate limit por usuário (uid do JWT): autocomplete 60/min, demais 20/min — em memória por instância.
-const USER_LIMITS: Partial<Record<GeoFunction, number>> = { autocomplete: 60, tiles: 120 };
-const userBuckets = new Map<string, { minute: number; count: number }>();
-function userAllowed(uid: string, fn: GeoFunction): boolean {
-  const limit = USER_LIMITS[fn] ?? 20;
-  const minute = Math.floor(Date.now() / 60_000);
-  const key = `${uid}:${fn}`;
-  const b = userBuckets.get(key);
-  if (!b || b.minute !== minute) { userBuckets.set(key, { minute, count: 1 }); return true; }
-  if (b.count >= limit) return false;
-  b.count++; return true;
-}
-
-function uidFromJwt(req: Request): string {
-  // verify_jwt=true já validou a assinatura; aqui só lemos o sub para o bucket por usuário
-  try {
-    const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-    return String(payload.sub ?? payload.role ?? "anon");
-  } catch { return "anon"; }
-}
 
 // Defaults da decisão D6 — usados só se geo_settings ainda não existir (migration #118 não aplicada).
 export const DEFAULT_SETTINGS: GeoSettingRow[] = (["autocomplete", "geocode", "reverse", "route", "matrix", "static", "snap", "isochrone", "optimization", "tilequery"] as GeoFunction[])
