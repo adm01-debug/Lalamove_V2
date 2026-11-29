@@ -226,12 +226,40 @@ serve(async (req) => {
       // entao varredura externa para de poluir o painel de alertas criticos.
       const hasAnySignature = Boolean(signature)
         || Boolean(preParsed && typeof preParsed === 'object' && 'signature' in preParsed);
-      await supabase.from('webhook_events').insert({
-        event_type: classifySignatureFailure(hasAnySignature),
-        raw_payload: { body: rawBody.substring(0, 1000), signature, reason: hmacResult.reason },
-        processed: true,
-        error_message: hmacResult.reason,
-      });
+      const classificado = classifySignatureFailure(hasAnySignature);
+      // Etapa 050: uma linha AGREGADA por (IP, motivo, hora) em vez de uma por
+      // requisicao. Sem isso, qualquer pessoa na internet inflava a tabela com
+      // service_role — custo de banco e ruido que esconde evento real. O corpo
+      // cru fica em `logger.warn` (acima), que ja registra o motivo; o contador
+      // vive em rate_limit_logs, que tem purga propria.
+      const janelaHora = new Date();
+      janelaHora.setMinutes(0, 0, 0);
+      const janelaISO = janelaHora.toISOString();
+      const chaveAgregada = `agg:${clientIp}:${classificado}:${janelaISO}`;
+      const { data: existente } = await supabase
+        .from('webhook_events')
+        .select('id, raw_payload')
+        .eq('idempotency_key', chaveAgregada)
+        .maybeSingle();
+      if (existente) {
+        const anterior = (existente.raw_payload ?? {}) as Record<string, unknown>;
+        const total = Number(anterior.tentativas ?? 1) + 1;
+        await supabase
+          .from('webhook_events')
+          .update({
+            raw_payload: { tentativas: total, janela: janelaISO, ultimo_motivo: hmacResult.reason },
+            created_at: new Date().toISOString(),
+          })
+          .eq('id', existente.id);
+      } else {
+        await supabase.from('webhook_events').insert({
+          event_type: classificado,
+          idempotency_key: chaveAgregada,
+          raw_payload: { tentativas: 1, janela: janelaISO, ultimo_motivo: hmacResult.reason },
+          processed: true,
+          error_message: hmacResult.reason,
+        });
+      }
       return new Response(
         JSON.stringify({ error: 'Invalid signature' }),
         { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -293,6 +321,7 @@ serve(async (req) => {
     const freshness = validateTimestampFreshness(freshnessSource);
     if (!freshness.valid) {
       logger.warn(`[Webhook] Rejected replay: ${freshness.reason}`);
+<<<<<<< HEAD
       await supabase.from('webhook_events').insert({
         event_type: 'REPLAY_REJECTED',
         lalamove_order_id: lalamoveOrderId,
@@ -300,6 +329,37 @@ serve(async (req) => {
         processed: true,
         error_message: freshness.reason,
       });
+=======
+      // Etapa 050: mesmo motivo agregado por janela — replay sem corpo assinado
+      // nao prova nada e nao precisa de uma linha por tentativa.
+      const janelaReplay = new Date();
+      janelaReplay.setMinutes(0, 0, 0);
+      const chaveReplay = `replay:${clientIp}:${janelaReplay.toISOString()}`;
+      const { data: replayExistente } = await supabase
+        .from('webhook_events')
+        .select('id, raw_payload')
+        .eq('idempotency_key', chaveReplay)
+        .maybeSingle();
+      if (replayExistente) {
+        const anterior = (replayExistente.raw_payload ?? {}) as Record<string, unknown>;
+        await supabase
+          .from('webhook_events')
+          .update({
+            raw_payload: { tentativas: Number(anterior.tentativas ?? 1) + 1, janela: janelaReplay.toISOString(), ultimo_motivo: freshness.reason },
+            created_at: new Date().toISOString(),
+          })
+          .eq('id', replayExistente.id);
+      } else {
+        await supabase.from('webhook_events').insert({
+          event_type: 'REPLAY_REJECTED',
+          idempotency_key: chaveReplay,
+          lalamove_order_id: lalamoveOrderId,
+          raw_payload: { tentativas: 1, janela: janelaReplay.toISOString(), event: eventType, timestamp: freshnessSource ?? null, ultimo_motivo: freshness.reason },
+          processed: true,
+          error_message: freshness.reason,
+        });
+      }
+>>>>>>> 68cb37fc (fix: webhook agrega falhas por janela e tabela ganha retencao)
       return new Response(
         JSON.stringify({ error: 'Stale webhook payload', reason: freshness.reason }),
         { status: 409, headers: { ...rateLimitHeaders, "Content-Type": "application/json" } }

@@ -266,6 +266,27 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > é item maior e separado.
   > Provado em `route.test.ts` (**16 passed**, 2 casos novos): `{action:'set-webhook', key:'outra-chave', page:'2'}` →
   > `{page:'2'}`; o alias não escapa do filtro. `deno check` limpo.
+- [ ] 049 — O campo que decide o efeito colateral do webhook (eventType) fica de fora da assinatura HMAC, e a checagem de frescor e opcional — onda 1 — Média
+- [x] 050 — o webhook grava no banco antes de qualquer autenticação válida, com limite só na memória do processo e sem retenção — onda 1 — Média
+  > Cada tentativa anônima recusada virava uma linha em `webhook_events` com service_role, e a tabela nunca era limpa (não
+  > existe `DELETE FROM public.webhook_events` em nenhuma migration). Qualquer pessoa na internet inflava a tabela e o
+  > consumo de banco; o limite em memória não continha (Map vive no isolate) e a chave era um cabeçalho escolhido pelo
+  > cliente.
+  > Feito as medidas (1) e (2) do revisor: as falhas de assinatura e os replays agora gravam **uma linha agregada por
+  > (IP, motivo, hora)** — campo `raw_payload.tentativas` com o contador e `idempotency_key` `agg:`/`replay:` — em vez
+  > de uma por requisição; o corpo cru continua em `logger.warn`, como o revisor recomendou; e a migration
+  > `20261128230000_webhook_events_retencao_e_contador.sql` cria `limpar_webhook_events_antigos(30)` (só apaga
+  > `processed = true`) com cron diário às 03:17, e `registrar_tentativa_rate_limit(inet, text, int)` com upsert atômico
+  > por janela sobre a `rate_limit_logs` que já existe e já tem purga.
+  > Medida (3) do plano **não** virou limitador por IP, pelo motivo que o revisor apontou: `x-forwarded-for` é do
+  > cliente, então contador por IP é burlável — o ganho real vem de (1) e (2). O que fiz foi preparar a tabela certa
+  > (`registrar_tentativa_rate_limit`) com índice único `(ip_address, endpoint, window_start)` — **sem** `user_agent` na
+  > chave, que é trocável e geraria uma linha por request, exatamente o lixo que se quer parar.
+  > Provado em Postgres 15 descartável: 3 chamadas do contador no mesmo minuto → **1 linha com soma 3** (e um IP
+  > diferente não soma nela); retenção apagou o processado de 40 dias, preservou o processado de 2 dias e o **pendente**
+  > de 90 dias; `anon` e `authenticated` sem EXECUTE nas duas funções. `deno check` limpo; `security.test.ts` 26 passed.
+  > **PR aberta aguardando o dono (DDL).**
+- [ ] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a propria lista branca de acoes — onda 1 — Média
 - [ ] 052 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador — onda 1 — Média
 - [ ] 053 — Token de acesso do Bitrix24 viaja na query string e o telefone completo vai para o log no caminho Zapp — onda 1 — Média
 - [ ] 054 — Telemetria de erro do front escreve com a chave publica sem o token da sessao, e a policy exige usuario autenticado — onda 1 — Média
