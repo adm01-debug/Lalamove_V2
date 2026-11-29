@@ -76,7 +76,11 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 
 - [ ] 014 — RLS de user_roles deixa qualquer usuario logado se promover a admin — onda 1 — Crítica
 - [ ] 015 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco — onda 1 — Crítica
-- [ ] 016 — Chave do dispatcher gravada em texto puro no comando do cron e chave publishable literal dentro de migration — contra a regra escrita do próprio repo — onda 1 — Alta
+- [x] 016 — Chave do dispatcher em texto puro no cron e publishable literal na migration
+  > **Causa (evidência):** `20261123190000_cron_check_driver_alerts.sql:41-56` usava `format(%L, v_key)`, gravando a chave do vault DENTRO de `cron.job.command`; `20261122140000_fix_crons_dispatcher.sql:119,133` também. `get_cron_jobs_status()` (`20251226010001:126-146`) era `SECURITY DEFINER` sem checagem de papel e devolvia `cron.job` inteiro — qualquer conta logada lia a chave.
+  > **Correção:** migration `20261128150000_cron_invoke_edge_vault.sql` — cria `public.invoke_edge(p_fn, p_body)` (URL e chave resolvidas do vault em tempo de execução), reagenda `check-driver-alerts`, `escalate-unacknowledged-alerts` e `lalamove_uapi_token_refresh_hourly` só quando o comando ainda carrega `apikey`/`net.http_post`, exige admin em `get_cron_jobs_status()` e revoga PUBLIC/anon/authenticated das duas funções.
+  > **Testado em Postgres 17 real** (container `supabase_db_site-promo-brindes`, tudo em `BEGIN … ROLLBACK`): comandos finais `select public.invoke_edge('check-driver-alerts'|'escalate-alerts'|'lalamove-token-refresh')`, sem `apikey`; `has_function_privilege` → anon `f`, authenticated `f`, service_role `t`; `invoke_edge` devolve o request id (`4242`); nome com `; drop table x` rejeitado; `get_cron_jobs_status()` com uid nulo (service_role) devolve as 3 linhas; com uid de viewer (`role='viewer'`) levanta `42501 acesso restrito a administradores`.
+  > **DDL para produção — aguarda o dono.** Rotacionar a chave já exposta continua pendente (docs/agentes/banco.md).
 - [ ] 017 — audit_log aberto a qualquer usuário logado: política de leitura sem papel e RPC de escrita concedida a authenticated — onda 1 — Alta
 - [ ] 018 — geo_evaluate_tracking perdeu as atribuições de v_notify_del e v_driver_name — notificação de entrega nunca é enfileirada e o nome do motorista some das mensagens — onda 1 — Alta
 - [ ] 019 — Tokens da Unified API da Lalamove gravados em texto puro numa tabela legível pelo navegador do administrador — onda 1 — Alta
