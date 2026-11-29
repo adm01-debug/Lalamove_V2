@@ -14,7 +14,11 @@ export const OPERATION_TIME_ZONE = 'America/Sao_Paulo';
  */
 export function localDayKey(value: Date | string | null | undefined): string | null {
   if (value === null || value === undefined) return null;
-  const tzDate = TZDate.tz(OPERATION_TIME_ZONE, value);
+  // TZDate tem overloads separados para Date e string; a uniao nao casa.
+  const tzDate =
+    value instanceof Date
+      ? TZDate.tz(OPERATION_TIME_ZONE, value)
+      : TZDate.tz(OPERATION_TIME_ZONE, value);
   return format(tzDate, 'yyyy-MM-dd');
 }
 
