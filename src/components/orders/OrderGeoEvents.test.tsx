@@ -22,12 +22,12 @@ function wrapper({ children }: { children: ReactNode }) {
 }
 
 /** Cadeia de query do supabase-js: from().select().eq().order().limit() */
-function mockEvents(rows: unknown[]) {
+function mockEvents(rows: unknown[], error: unknown = null) {
   const chain = {
     select: () => chain,
     eq: () => chain,
     order: () => chain,
-    limit: () => Promise.resolve({ data: rows, error: null }),
+    limit: () => Promise.resolve({ data: rows, error }),
   };
   selectMock.mockReturnValue(chain);
 }
@@ -92,5 +92,15 @@ describe('OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio)', () => 
       type: 'DRIVER_ARRIVED_PICKUP',
     });
     expect((opts.body.metadata as Record<string, unknown>).geo_event_id).toBe('ev-1');
+  });
+
+  it('falha na leitura aparece como erro, nao como "nenhum evento"', async () => {
+    mockEvents([], new Error('permission denied for table order_geo_events'));
+    render(<OrderGeoEvents orderId="ord-1" />, { wrapper });
+
+    await waitFor(() =>
+      expect(screen.getByText(/Não foi possível carregar os eventos geográficos/i)).toBeTruthy(),
+    );
+    expect(screen.queryByText(/Nenhum evento geográfico registrado/i)).toBeNull();
   });
 });

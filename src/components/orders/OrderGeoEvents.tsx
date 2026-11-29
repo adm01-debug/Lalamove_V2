@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { DataErrorBanner } from '@/components/ui/data-error-banner';
 
 /**
  * Etapas 62/63 do plano Google (docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md).
@@ -63,7 +64,7 @@ interface OrderGeoEventsProps {
 export function OrderGeoEvents({ orderId, driverId }: OrderGeoEventsProps) {
   const queryClient = useQueryClient();
 
-  const { data: events, isLoading } = useQuery({
+  const { data: events, isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: ['order-geo-events', orderId],
     queryFn: async (): Promise<GeoEventRow[]> => {
       const { data, error } = await supabase
@@ -118,6 +119,17 @@ export function OrderGeoEvents({ orderId, driverId }: OrderGeoEventsProps) {
         <Skeleton className="h-12 w-full" />
         <Skeleton className="h-12 w-full" />
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <DataErrorBanner
+        message="Não foi possível carregar os eventos geográficos deste pedido."
+        details="A ausência de eventos aqui não significa que o rastreio não gerou nada."
+        onRetry={() => void refetch()}
+        retrying={isFetching}
+      />
     );
   }
 
