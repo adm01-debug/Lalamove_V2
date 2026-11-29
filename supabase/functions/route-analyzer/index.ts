@@ -80,7 +80,8 @@ serve(async (req) => {
       const { data: orders, error: ordersError } = await supabase
         .from('lalamove_orders')
         .select(`
-          *,
+          id, lalamove_id, status, created_at, updated_at,
+          pickup_address, delivery_address, total_cost, currency,
           drivers:driver_id (name, vehicle_type, rating, risk_score),
           active_tracking (current_latitude, current_longitude, eta_minutes, speed, is_on_route)
         `)
@@ -97,11 +98,12 @@ serve(async (req) => {
       const { data: order, error: orderError } = await supabase
         .from('lalamove_orders')
         .select(`
-          *,
+          id, lalamove_id, status, created_at, updated_at,
+          pickup_address, delivery_address, total_cost, distance_meters, service_type,
           drivers:driver_id (name, vehicle_type, rating, risk_score, completed_deliveries),
           active_tracking (current_latitude, current_longitude, eta_minutes, speed, is_on_route, is_stopped, stopped_since),
-          lalamove_stops (*),
-          lalamove_status_history (*)
+          lalamove_stops (address, stop_index, arrived_at, completed_at),
+          lalamove_status_history (status, created_at, change_reason)
         `)
         .eq('id', orderId)
         .single();
@@ -116,7 +118,8 @@ serve(async (req) => {
       const { data: drivers, error: driversError } = await supabase
         .from('drivers')
         .select(`
-          *,
+          id, name, vehicle_type, rating, risk_score, status,
+          completed_deliveries, total_deliveries, created_at,
           driver_incidents (type, severity, created_at)
         `)
         .order('risk_score', { ascending: false })
@@ -132,9 +135,9 @@ serve(async (req) => {
       const { data: alerts, error: alertsError } = await supabase
         .from('alerts')
         .select(`
-          *,
+          id, type, severity, title, message, is_read, is_dismissed, created_at,
           drivers:driver_id (name),
-          lalamove_orders:order_id (lalamove_id, customer_name)
+          lalamove_orders:order_id (lalamove_id)
         `)
         .eq('is_dismissed', false)
         .order('created_at', { ascending: false })
@@ -220,6 +223,12 @@ ${contextData}`;
 
     const data = await response.json();
     const aiResponse = data.choices?.[0]?.message?.content;
+
+    // Sem este cheque a tela mostrava analise vazia como se fosse sucesso.
+    if (typeof aiResponse !== 'string' || aiResponse.trim().length === 0) {
+      console.error('AI Gateway respondeu sem conteudo', JSON.stringify(data).slice(0, 300));
+      return json(req, { error: 'AI returned an empty response' }, 502);
+    }
 
     console.log('AI response received successfully');
 
