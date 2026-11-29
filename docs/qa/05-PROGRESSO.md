@@ -354,7 +354,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
 - [ ] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
 - [ ] 126 — A coluna lalamove_status, que os gatilhos de geo leem como status primário do pedido, nunca é escrita por ninguém — e as listas de liberação não cobrem o vocabulário real — onda 3 — Média
-- [ ] 127 — A regra de transição existe, está testada e verde, mas nenhum código de produção a chama — e o P-09 declara o problema obsoleto por causa dela — onda 3 — Média
+- [x] 127 — A regra de transição existe, está testada e verde, mas nenhum código de produção a chama — e o P-09 declara o problema obsoleto por causa dela — onda 3 — Média
 - [ ] 128 — Evento de POD repetido ou fora de ordem apaga a foto e a data de entrega já gravadas — onda 3 — Média
 - [ ] 129 — Pedido em 'ASSIGNING_DRIVER', 'DELIVERING' ou 'QUOTED' joga o negócio de volta para a etapa 'Novo' no Bitrix24 — onda 3 — Média
 - [ ] 130 — Quatro eventos que não mudam status gravam uma transição falsa para 'ON_GOING' no histórico do pedido — onda 3 — Média
@@ -769,6 +769,18 @@ px eslint src/hooks/usePredictiveAnalysis.ts 0 problema.
 - [x] `useAdvancedReports` passou a usar os tres: total, total por centro de custo e percentual saem de `sumCents`.
 - [x] Denominador unico para "custo medio": media por centro de custo e `costPerKm` agora dividem so pelos pedidos/distancia que tem custo. Antes `avg` dividia pelo total do grupo e `costPerKm` dividia o custo de alguns pedidos pela distancia de todos - os dois saiam menores que a realidade.
 - Evidencia: `src/lib/money.test.ts` -> 7 passed (inclui 1000 x 0,01 = 10,00 e 0,1 + 0,2 = 0,3); `npx tsc -b --force` -> 0 erros; ESLint nos 3 arquivos -> 0 problemas.
+
+### Etapa 127 - M-048: regra de transicao sem chamador e documentacao afirmando o contrario (concluida 01/12/2026)
+
+**Causa** - `shouldApplyStatusTransition` (`src/lib/lalamoveGuards.ts:72-79`) existe, tem teste e nunca e chamada em producao: o unico ponto que muda status (`lalamove-webhook/orderStatusUpdate.ts:72`) usa `decideTransition` (`_shared/orderStatus.ts`). A logica do guard de `src/` tambem era frouxa: `TERMINAL_ORDER_STATUSES` nao tinha `CANCELLED`, `ORDER_STATUS_RANK` nao tinha `PENDING`/`MATCHED`, e posto `undefined` devolvia `true` - um pedido `CANCELLED` voltava para `ON_GOING`. O `docs/pendencias/P-09` afirmava que a garantia vinha do codigo.
+
+**Correcao** - Tres camadas alinhadas:
+- Banco: `supabase/migrations/20261201150000_lalamove_orders_status_transition_guard.sql` - trigger `trg_guard_order_status_transition` em `lalamove_orders` (UPDATE OF status) recusa sobrescrever estado final e recusa transicao regressiva (PENDING/MATCHED=0, ON_GOING=1, PICKED_UP=2, COMPLETED=4), permitindo encerramento por decisao de qualquer estado vivo.
+- `src/lib/lalamoveGuards.ts`: normaliza `CANCELLED` -> `CANCELED` (o enum mantem a grafia oficial da v3, exigida por `lalamoveContract.test.ts`) e **nao** aplica status fora do ranking (`return false`, antes `true`).
+- `src/types/lalamove.ts`: `ORDER_STATUS_RANK` ganhou `PENDING`/`MATCHED` (posto 0).
+- `docs/pendencias/P-09`: corrigido, aponta a trava real.
+
+**Validado** - `src/lib/__tests__/lalamoveCanonical.test.ts`: 3 casos novos (`CANCELLED -> ON_GOING` bloqueado, status inventado bloqueado nos dois sentidos, `PENDING -> ON_GOING` liberado). `npx tsc -b --force` 0; `npx eslint` 0; `npx vitest run src/lib src/hooks src/components` 1065 passed (79 arquivos).
 
 ## Achados novos durante a execução
 
