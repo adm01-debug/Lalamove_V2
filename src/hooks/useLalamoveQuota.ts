@@ -1,6 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
+/**
+ * A coluna lalamove_rate_limits.usage_ratio ja foi gravada em DUAS escalas:
+ * lalamove-api em percentual (0-100) e lalamove-gateway em fracao (0-1).
+ * Normaliza tudo para percentual — leitura tolerante ao historico antigo.
+ * (A migration de normalizacao corrige as linhas antigas em definitivo.)
+ */
+export function usagePercent(raw: number | null | undefined): number {
+  if (raw === null || raw === undefined || !Number.isFinite(raw)) return 0;
+  return raw <= 1 ? raw * 100 : raw;
+}
+
 export interface RateLimitRow {
   id: string;
   endpoint: string;
@@ -106,7 +117,7 @@ export function useLalamoveQuota(): UseLalamoveQuotaResult {
           calls: list.length,
           errors: list.filter((r) => r.status >= 400).length,
           avgUsageRatio: ratios.length
-            ? Number((ratios.reduce((a, b) => a + b, 0) / ratios.length).toFixed(1))
+            ? Number((ratios.reduce((a, b) => a + usagePercent(b), 0) / ratios.length).toFixed(1))
             : 0,
           minRemaining: remainings.length ? Math.min(...remainings) : null,
           lastCall: list[0].created_at,
@@ -123,7 +134,7 @@ export function useLalamoveQuota(): UseLalamoveQuotaResult {
       bucket.setMinutes(0, 0, 0);
       const key = bucket.toISOString();
       const entry = buckets.get(key) ?? { usages: [], remainings: [] };
-      if (r.usage_ratio !== null) entry.usages.push(r.usage_ratio);
+      if (r.usage_ratio !== null) entry.usages.push(usagePercent(r.usage_ratio));
       if (r.limit_remaining !== null) entry.remainings.push(r.limit_remaining);
       buckets.set(key, entry);
     }
