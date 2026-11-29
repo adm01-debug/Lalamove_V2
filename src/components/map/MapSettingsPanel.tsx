@@ -24,28 +24,32 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
     setMarkerDensity,
     saveContextSettings,
     loadContextSettings,
-    resetToDefaults
+    resetToDefaults,
+    restoreBaseSettings
   } = useMapSettings();
   
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Auto-load settings when context changes
+  // O contexto 'default' usa o que o usuario escolheu; override so existe por contexto
   useEffect(() => {
-    if (show && activeContext) {
-      const loadData = async () => {
-        setLoading(true);
-        try {
+    if (!show || !activeContext) return;
+    const loadData = async () => {
+      setLoading(true);
+      try {
+        if (activeContext === 'default') {
+          restoreBaseSettings();
+        } else {
           await loadContextSettings(activeContext);
-        } catch (error) {
-          // Error handled in loadContextSettings (fallbacks to defaults)
-        } finally {
-          setLoading(false);
         }
-      };
-      loadData();
-    }
-  }, [activeContext, show, loadContextSettings]);
+      } catch (error) {
+        // Estado preservado; o erro ja foi registrado em loadContextSettings
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, [activeContext, show, loadContextSettings, restoreBaseSettings]);
 
   const handleSave = async () => {
     try {
@@ -66,7 +70,11 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
   const handleReload = async () => {
     try {
       setLoading(true);
-      await loadContextSettings(activeContext);
+      if (activeContext === 'default') {
+        restoreBaseSettings();
+      } else {
+        await loadContextSettings(activeContext);
+      }
       toast.success("Configurações Carregadas", {
         description: "Valores restaurados do servidor.",
       });
