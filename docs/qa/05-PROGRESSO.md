@@ -323,7 +323,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 100 — Contagens de inventario erradas e em cadeia nos docs de agentes: 153/157 migrations contra 191 reais, 4 specs e2e contra 7, 6 rotas com MFA contra 7 — onda 3 — Média
 - [x] 101 — O indice do backlog (docs/pendencias/README.md) nao lista P-14, P-15 e P-16 — inclusive o unico item ativo da fila — onda 3 — Média
 - [ ] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
-- [ ] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
+- [x] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
 - [ ] 104 — github-ci.md descreve 1 workflow e 8 jobs e afirma que os guards nao estao ligados ao CI; sao 5 workflows, 13 jobs e o guard e required check — onda 3 — Média
 - [ ] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
 - [ ] 106 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL — onda 3 — Média
@@ -537,16 +537,19 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
 - [ ] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
 
-- [x] 101 — Indice do backlog sem P-14, P-15 e P-16 (M-022)
-  > `docs/pendencias/README.md` (tabela "## Itens") ia ate P-13 ABERTO. `_ordem.md` ja registrava
-  > P-13 concluido (PR #103 / `a614869`), P-14 concluido, P-15 = codigo na `main` com apply em
-  > producao pendente (PR #119, regra 8) e P-16 concluido (PR #125 / `53b286b`). Acrescentadas as
-  > tres linhas com esse status, corrigido P-13 para CONCLUIDO e P-15 marcado PARCIAL (recorte do
-  > achado anterior, nao "PR #119 aberta"). Nada mais tocado: a hierarquia do README (linha 3) ja
-  > declara `_ordem.md` como sequencia, entao nao se criou indice novo.
-  > Verificacao: `ls docs/pendencias/P-*.md | wc -l` = 16; cada ID P-01..P-16 aparece uma vez na
-  > tabela; nenhum status do README diverge de `_ordem.md`. P-14 ficou sem repetir "branch
-  > protection" como pendencia aberta (ja resolvida, 7 required checks).
+- [x] 103 — github-ci.md nega a branch protection da `main` (M-024)
+  > Releitura real: `gh api repos/adm01-debug/Lalamove_V2/branches/main/protection` devolve os **7**
+  > contexts (`lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`,
+  > `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`), `enforce_admins.enabled=true`,
+  > `required_approving_review_count=0`, `allow_force_pushes=false`, `allow_deletions=false`;
+  > `gh api .../rulesets` = `[]`. A tabela "estado canonico" de `docs/agentes/github-ci.md` dizia
+  > "nenhuma", "Rulesets nenhum", "Required status checks nenhum". As tres linhas foram reescritas com
+  > esses valores; as frases mortas de consequencia ("Sem branch protection", "Nada bloqueia push
+  > direto") e o bloco "CI vermelho desde 2026-10-03" ja sairam na etapa 102 (mesmo arquivo, PR
+  > encadeada em cima desta). `AGENTS.md` **nao** foi tocado — ja estava certo; a branch protection
+  > em si tambem nao (regra 8).
+  > Verificacao: nenhuma linha da tabela afirma "nenhuma" para protecao/required checks; a lista de 7
+  > contexts bate item a item com a API.
 
 ---
 
