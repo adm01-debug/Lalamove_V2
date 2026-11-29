@@ -14,7 +14,7 @@ Tudo abaixo foi lido em 2026-11-08 (HEAD `924454e`) pelo MCP `Vercel` e pelo MCP
 | Proteção | `ssoProtection = all_except_custom_domains` (todo `*.vercel.app` pede login no Vercel) · sem password protection |
 | Origem dos deploys | Git (integração GitHub): `source: "git"` com `githubOrg/githubRepo = adm01-debug/Lalamove_V2`; environments `Preview` e `Production` existem no GitHub |
 | Produção servindo hoje | `dpl_5Rh9kCvk2tPjqBsf46xt1c5fxuWx` · `target: production` · `readyState: READY` · `main` no commit **`9e04fd9`** ("Merge PR #58"), de meados de setembro/2026 |
-| Builds depois disso | **falham todas**: `errorCode: module_not_found`, `Command "npm install" exited with 1`, `errorStep: buildStep` — visto em `dpl_Edp7k3SL8Xrn5Vq6RWbYWJzpPz4M` (preview do Dependabot `vite` 8.3.2, `45ef819`, 2026-10-08) e nos previews de branch de agente. O projeto está com `live: false`. **A produção está congelada em `9e04fd9`**: merge em `main` dispara build, o build quebra no `npm install` e o alias continua no deploy antigo |
+| Builds depois disso | **voltaram a construir**: o PR #496 foi mergeado em 2026-11-29T01:00Z e o Vercel ficou verde no CI. O congelamento em `9e04fd9` (builds quebrando no `npm install`/`module_not_found`, `dpl_Edp7k3SL8Xrn5Vq6RWbYWJzpPz4M`, 2026-10-08) era estado de 08/11. **O alias de producao depois desse merge e NAO VERIFICADO nesta sessao** (o token nao le `list_deployments` nem `inspect`); confirme com `npx vercel ls lalamove-v2` ou no painel |
 | `homepage` no GitHub | `https://lalamove-v2.vercel.app` — confere: é alias do deploy de produção acima |
 
 **Limite de evidência (não é configuração errada):** com o token desta sessão,
@@ -24,7 +24,10 @@ sessão também **bloqueia** `https://lalamove-v2*.vercel.app` e `https://lalamo
 (`connect_rejected`). Então: o deploy de produção e o erro de build acima vêm de `get_deployment`
 (por id e por hostname), mas **o log de build e o histórico completo de deploys ficam `NÃO VERIFICADO`** —
 a causa exata do `npm install` falhando só sai no painel do Vercel ou por `npx vercel inspect <dpl> --logs`.
-Para confirmar um deploy, use `get_deployment` com o hostname de produção.
+Para confirmar **o que foi construido**, use `github_list_workflow_runs?branch=main` (o run do merge) e
+`github_get_run_failure_summary` quando vermelho; o `deploy` do `ci.yml` so imprime uma linha e **nao implanta
+nada**. Para confirmar **o que esta no ar**, painel do Vercel ou `npx vercel ls lalamove-v2` ? `get_deployment`
+por id/hostname esta fora do escopo do token.
 
 ## Lovable
 
