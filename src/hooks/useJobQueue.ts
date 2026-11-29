@@ -312,33 +312,20 @@ export const useRetryJob = () => {
 };
 
 /**
- * Hook para deletar job
- * Nota: Por segurança, não deletamos registros reais
- */
-export const useDeleteJob = () => {
-  const deleteJob = async (jobId: string): Promise<void> => {
-    logger.warn(`Delete de job ${jobId} ignorado (jobs são registros históricos)`);
-    // Não deletamos registros de webhook_events, evaluations ou syncs
-    // Eles são registros históricos importantes
-  };
-
-  return { deleteJob };
-};
-
-/**
- * Hook para processar fila manualmente
- * Invalida caches para forçar refresh
+ * Recarrega a fila: invalida os caches das consultas.
+ *
+ * NAO processa job nenhum - quem consome job_queue e o job-worker. A versao
+ * anterior devolvia uma contagem zerada e a pagina exibia como se jobs
+ * tivessem rodado.
  */
 export const useProcessQueue = () => {
   const queryClient = useQueryClient();
 
-  const processQueue = async (): Promise<{ processed: number; errors: number }> => {
+  const processQueue = async (): Promise<void> => {
     // Invalida todos os caches relacionados
     await queryClient.invalidateQueries({ queryKey: ['job-queue'] });
     await queryClient.invalidateQueries({ queryKey: ['queue-statistics'] });
     await queryClient.invalidateQueries({ queryKey: ['webhook-events'] });
-    
-    return { processed: 0, errors: 0 };
   };
 
   return { processQueue };

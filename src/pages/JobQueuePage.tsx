@@ -2,8 +2,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { QueryState } from '@/components/ui/query-state';
-import { useQueueStatistics, useJobQueue, useRetryJob, useDeleteJob, useProcessQueue } from '@/hooks/useJobQueue';
-import { AlertCircle, CheckCircle2, Clock, Loader2, PlayCircle, RefreshCw, Trash2 } from 'lucide-react';
+import { useQueueStatistics, useJobQueue, useRetryJob, useProcessQueue } from '@/hooks/useJobQueue';
+import { AlertCircle, CheckCircle2, Clock, Loader2, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import {
@@ -20,9 +20,8 @@ export default function JobQueuePage() {
   const { data: stats, isLoading: statsLoading, isError: statsError } = useQueueStatistics();
   const { data: jobs, isLoading: jobsLoading, refetch, isError: jobsError } = useJobQueue(selectedStatus, 100);
   const { retryJob } = useRetryJob();
-  const { deleteJob } = useDeleteJob();
   const { processQueue } = useProcessQueue();
-  const [processingQueue, setProcessingQueue] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const handleRetryJob = async (jobId: string) => {
     try {
@@ -34,26 +33,17 @@ export default function JobQueuePage() {
     }
   };
 
-  const handleDeleteJob = async (jobId: string) => {
+  // O processamento de verdade e feito pelo job-worker (pg_cron). A tela nao
+  // dispara job nenhum: apenas recarrega.
+  const handleRefresh = async () => {
+    setRefreshing(true);
     try {
-      await deleteJob(jobId);
-      toast.success('Job deletado');
-      refetch();
+      await processQueue();
+      toast.success('Fila recarregada');
     } catch (error) {
-      toast.error('Erro ao deletar job');
-    }
-  };
-
-  const handleProcessQueue = async () => {
-    setProcessingQueue(true);
-    try {
-      const result = await processQueue();
-      toast.success(`${result.processed} jobs processados, ${result.errors} erros`);
-      refetch();
-    } catch (error) {
-      toast.error('Erro ao processar fila');
+      toast.error('Erro ao recarregar a fila');
     } finally {
-      setProcessingQueue(false);
+      setRefreshing(false);
     }
   };
 
@@ -130,13 +120,13 @@ export default function JobQueuePage() {
             Monitoramento e gerenciamento da fila assíncrona
           </p>
         </div>
-        <Button onClick={handleProcessQueue} disabled={processingQueue}>
-          {processingQueue ? (
+        <Button onClick={handleRefresh} disabled={refreshing} variant="outline" title="Recarrega as estatisticas e a lista do banco">
+          {refreshing ? (
             <Loader2 className="w-4 h-4 mr-2 animate-spin" />
           ) : (
-            <PlayCircle className="w-4 h-4 mr-2" />
+            <RefreshCw className="w-4 h-4 mr-2" />
           )}
-          Processar Agora
+          Atualizar
         </Button>
       </div>
 
@@ -325,14 +315,6 @@ export default function JobQueuePage() {
                               <RefreshCw className="w-4 h-4" />
                             </Button>
                           )}
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            onClick={() => handleDeleteJob(job.id)}
-                            title="Deletar"
-                          >
-                            <Trash2 className="w-4 h-4 text-destructive" />
-                          </Button>
                         </div>
                       </TableCell>
                     </TableRow>

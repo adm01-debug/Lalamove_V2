@@ -413,7 +413,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 177 — Limitar e paginar os logs de rate limit, webhook e aprovação de senha — onda 5 — Média
 - [ ] 178 — Rastreamento ao vivo refaz a consulta inteira a cada evento de GPS, além do intervalo de 5 s — onda 5 — Média
 - [ ] 179 — Falha transitória na RPC de permissões tranca o usuário em /unauthorized até recarregar a página — onda 5 — Média
-- [ ] 180 — Fila de jobs: "Deletar" e "Processar fila" não fazem nada mas confirmam sucesso, e o filtro de status ignora as avaliações — onda 5 — Média
+- [x] 180 — Fila de jobs: "Deletar" e "Processar fila" não fazem nada mas confirmam sucesso, e o filtro de status ignora as avaliações — onda 5 — Média
 - [ ] 181 — Gate de MFA abre quando a consulta de nível de autenticação falha — onda 5 — Média
 - [ ] 182 — 24 referencias de GitHub Action por tag mutavel e 2 actions fora da allowlist — onda 5 — Média
 - [ ] 183 — Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController` — onda 5 — Média
