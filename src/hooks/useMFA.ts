@@ -27,7 +27,12 @@ export function useMFA() {
   const [challengeId, setChallengeId] = useState<string | null>(null);
 
   // Buscar fatores MFA do usuário
-  const { data: factors, isLoading: loadingFactors } = useQuery({
+  const {
+    data: factors,
+    isLoading: loadingFactors,
+    isError: factorsError,
+    refetch: refetchFactors,
+  } = useQuery({
     queryKey: ['mfa-factors', user?.id],
     queryFn: async () => {
       const { data, error } = await supabase.auth.mfa.listFactors();
@@ -35,6 +40,8 @@ export function useMFA() {
       return data;
     },
     enabled: !!user?.id,
+    // Falhar aqui nao pode abrir tela que exige segundo fator (ver ProtectedRoute)
+    retry: 2,
   });
 
   // Verificar se MFA está habilitado
@@ -42,7 +49,12 @@ export function useMFA() {
     factors.totp.some(f => f.status === 'verified');
 
   // Verificar nível de autenticação atual
-  const { data: aalLevel, isLoading: loadingAAL } = useQuery({
+  const {
+    data: aalLevel,
+    isLoading: loadingAAL,
+    isError: aalError,
+    refetch: refetchAAL,
+  } = useQuery({
     queryKey: ['mfa-aal', user?.id],
     queryFn: async () => {
       const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
@@ -50,7 +62,12 @@ export function useMFA() {
       return data;
     },
     enabled: !!user?.id,
+    retry: 2,
   });
+
+  // "Nao consegui ler o nivel de garantia" precisa ser distinguivel de "nao
+  // precisa de segundo fator": os sinais abaixo colapsavam o desconhecido em false.
+  const mfaCheckFailed = Boolean(factorsError || aalError);
 
   // Precisa verificar MFA?
   const needsMFAVerification = aalLevel?.currentLevel === 'aal1' && 
@@ -204,6 +221,10 @@ export function useMFA() {
     secret,
     loadingFactors,
     loadingAAL,
+    mfaCheckFailed,
+    refetchMFA: async () => {
+      await Promise.all([refetchFactors(), refetchAAL()]);
+    },
 
     // Enrollment
     startEnrollment: enrollMutation.mutate,

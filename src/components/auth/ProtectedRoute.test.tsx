@@ -145,4 +145,113 @@ describe('ProtectedRoute', () => {
       expect(screen.getByTestId('child')).toBeTruthy();
     });
   });
+
+  // Etapa 179 (M-084): falha na leitura de papeis nao e negacao de acesso. Antes,
+  // uma oscilacao de rede mandava o operador para /unauthorized e ele ficava
+  // preso ali ate recarregar a pagina inteira, achando que perdeu o acesso.
+  describe('falha na leitura dos papeis', () => {
+    function comFalhaDeLeitura() {
+      const refetch = vi.fn().mockResolvedValue(undefined);
+      mockUsePermissions.mockReturnValue({
+        hasRole: vi.fn().mockReturnValue(false),
+        hasPermission: vi.fn().mockReturnValue(false),
+        isLoading: false,
+        rolesError: true,
+        refetch,
+      });
+      return refetch;
+    }
+
+    it('mostra falha com recuperacao em vez de mandar para /unauthorized', () => {
+      comFalhaDeLeitura();
+      renderRoute(true, { requiredRole: 'admin' });
+      expect(screen.queryByTestId('unauthorized')).toBeNull();
+      expect(screen.queryByTestId('child')).toBeNull();
+      expect(screen.getByText(/Não foi possível verificar suas permissões agora/i)).toBeTruthy();
+    });
+
+    it('continua fechado por padrao: sem papeis lidos a tela protegida nao abre', () => {
+      comFalhaDeLeitura();
+      renderRoute(true, { requiredRole: 'admin' });
+      expect(screen.queryByTestId('child')).toBeNull();
+    });
+
+    it('"Tentar novamente" chama o refetch das permissoes', () => {
+      const refetch = comFalhaDeLeitura();
+      renderRoute(true, { requiredRole: 'admin' });
+      screen.getByText('Tentar novamente').click();
+      expect(refetch).toHaveBeenCalledTimes(1);
+    });
+
+    it('sem erro de leitura a rota segue normal', () => {
+      mockUsePermissions.mockReturnValue({
+        hasRole: vi.fn().mockReturnValue(true),
+        hasPermission: vi.fn().mockReturnValue(true),
+        isLoading: false,
+        rolesError: false,
+        refetch: vi.fn(),
+      });
+      renderRoute(true, { requiredRole: 'admin' });
+      expect(screen.getByTestId('child')).toBeTruthy();
+    });
+  });
+
+  // Etapa 181 (M-086): "nao consegui ler o nivel de autenticacao" era tratado como
+  // "nao precisa de segundo fator" — as telas que exigem AAL2 abriam sem MFA.
+  describe('falha na consulta de nivel de autenticacao (MFA)', () => {
+    it('bloqueia a tela exigida quando a verificacao de MFA falha', () => {
+      mockUseMFA.mockReturnValue({
+        needsMFAVerification: false,
+        needsMFAEnrollment: false,
+        loadingFactors: false,
+        loadingAAL: false,
+        mfaCheckFailed: true,
+        refetchMFA: vi.fn(),
+      });
+      renderRoute(true);
+      expect(screen.queryByTestId('child')).toBeNull();
+      expect(screen.getByText(/Não foi possível verificar seu segundo fator/i)).toBeTruthy();
+    });
+
+    it('"Tentar novamente" refaz a consulta de MFA', () => {
+      const refetchMFA = vi.fn().mockResolvedValue(undefined);
+      mockUseMFA.mockReturnValue({
+        needsMFAVerification: false,
+        needsMFAEnrollment: false,
+        loadingFactors: false,
+        loadingAAL: false,
+        mfaCheckFailed: true,
+        refetchMFA,
+      });
+      renderRoute(true);
+      screen.getByText('Tentar novamente').click();
+      expect(refetchMFA).toHaveBeenCalledTimes(1);
+    });
+
+    it('rota sem exigencia de MFA nao e afetada pela falha da consulta', () => {
+      mockUseMFA.mockReturnValue({
+        needsMFAVerification: false,
+        needsMFAEnrollment: false,
+        loadingFactors: false,
+        loadingAAL: false,
+        mfaCheckFailed: true,
+        refetchMFA: vi.fn(),
+      });
+      renderRoute(false);
+      expect(screen.getByTestId('child')).toBeTruthy();
+    });
+
+    it('verificacao de MFA saudavel segue o fluxo normal', () => {
+      mockUseMFA.mockReturnValue({
+        needsMFAVerification: false,
+        needsMFAEnrollment: false,
+        loadingFactors: false,
+        loadingAAL: false,
+        mfaCheckFailed: false,
+        refetchMFA: vi.fn(),
+      });
+      renderRoute(true);
+      expect(screen.getByTestId('child')).toBeTruthy();
+    });
+  });
 });
