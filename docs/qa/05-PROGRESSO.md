@@ -295,7 +295,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
 - [ ] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
 - [ ] 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
-- [ ] 078 — Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta
+- [x] 078 — Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta
 - [ ] 079 — Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta
 - [ ] 080 — Salvar permissões sempre falha: a chave do pendingChanges é quebrada por split('-') em UUID — onda 2 — Alta
 - [ ] 081 — "Total de motoristas" do Analytics vem de uma consulta com limit(10) e nunca passa de 10 — onda 2 — Alta
@@ -574,3 +574,15 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 078 — Falha do token do mapa deixava spinner eterno (A-039)
+  > `useMapboxToken` tinha um `return` silencioso no ramo de erro: nem token nem
+  > mensagem. O LiveMap só mostra tela de erro quando `error` é string e o `loading`
+  > só vira false no evento `load` do Mapbox, que nunca acontece sem token — resultado,
+  > "Establishing Satellite Link..." para sempre e o operador concluía que não havia
+  > entregas em andamento. Agora o ramo de erro distingue **sessão expirada** (401/403,
+  > sem retry — repetir não resolve) de **falha transitória** (5xx/rede, até 2 retries
+  > com backoff), sempre terminando com mensagem. O LiveMap passou a ignorar o erro
+  > quando o provedor efetivo é Google (o token é dispensável ali) e ganhou botão
+  > "Tentar novamente". O teste que congelava o bug ("falha silenciosamente") foi
+  > substituído. Prova: com o hook antigo → 2 failed; com o novo → 6 passed. Área do
+  > mapa: 92 passed; `tsc` limpo.

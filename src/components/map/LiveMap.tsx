@@ -390,11 +390,19 @@ export function LiveMap({
   }, {} as Record<string, number>), [trackingData]);
 
 
-  if (error) return (
+  // Google ativo dispensa o token Mapbox: mostrar erro aqui esconderia um mapa que funciona.
+  if (error && !isGoogleActive) return (
     <div className={`relative rounded-xl overflow-hidden bg-secondary/30 flex items-center justify-center ${className}`}>
       <div className="text-center p-8">
         <p className="text-destructive font-medium mb-2">{error}</p>
         <p className="text-muted-foreground text-sm">Configure MAPBOX_ACCESS_TOKEN</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="mt-4 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold"
+        >
+          Tentar novamente
+        </button>
       </div>
     </div>
   );
