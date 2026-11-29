@@ -171,6 +171,14 @@ async function processBitrixSync(supabase: any, payload: any): Promise<any> {
   return data;
 }
 
+/** Valores de `public.alert_type` (enum do banco). Canais nao sao tipos de alerta. */
+const ALERT_TYPES: ReadonlySet<string> = new Set([
+  'DRIVER_BLOCKED', 'ROUTE_DEVIATION', 'DRIVER_STOPPED', 'LATE_DELIVERY', 'APPROVAL_REQUIRED',
+  'ORDER_CANCELLED', 'INTEGRATION_FAILURE', 'DRIVER_APPROACHING_PICKUP', 'DRIVER_ARRIVED_PICKUP',
+  'DRIVER_APPROACHING_DELIVERY', 'DRIVER_ARRIVED_DELIVERY', 'ETA_DELAY', 'SUPPLIER_DELAY_NOTICE',
+  'MISSING_POD', 'GEO_BUDGET_WARNING', 'DRIVER_ASSIGNED', 'DRIVER_NO_CONFIRMATION',
+]);
+
 async function processChannelNotification(
   supabase: any,
   channel: NotificationChannel,
@@ -178,9 +186,20 @@ async function processChannelNotification(
 ): Promise<any> {
   internalLogger('info', `Processing ${channel} notification job`, { payload });
 
+  // M-029: `type` e alert_type (enum do Postgres) em `claim_alert_notification` e em
+  // `alert_configurations`. Cair no nome do canal ('email'/'whatsapp'/'slack') quebrava
+  // as duas chamadas com erro de cast, que nao era fatal: o job terminava COMPLETED
+  // sem entregar nada. O canal ja viaja em metadata.requested_channel.
+  const alertType = typeof payload.type === 'string' ? payload.type : null;
+  if (!alertType || !ALERT_TYPES.has(alertType)) {
+    throw new Error(
+      `payload.type ausente ou invalido (${String(payload.type)}); esperado um de: ${[...ALERT_TYPES].join(', ')}`,
+    );
+  }
+
   const notificationBody = {
     alert_id: payload.alert_id ?? payload.alertId ?? crypto.randomUUID(),
-    type: payload.type ?? channel,
+    type: alertType,
     severity: payload.severity ?? 'INFO',
     title: payload.title ?? `Notificação ${channel}`,
     message: payload.message ?? payload.body ?? '',

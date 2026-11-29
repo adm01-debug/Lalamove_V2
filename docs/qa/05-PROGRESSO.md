@@ -346,7 +346,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 116 — O health check da Lalamove chama endpoint e autenticação que não existem no contrato v3 — resultado é sempre "degraded" — onda 3 — Média
 - [ ] 117 — `route-analyzer` não checa papel nem limita taxa: qualquer autenticado gasta crédito de IA e manda a base de motoristas e pedidos para fora — onda 3 — Média
 - [ ] 118 — Os dois ratchets de tipo têm baseline desatualizado: 17 erros já corrigidos continuam na lista de perdoados e podem voltar com a CI verde — onda 3 — Média
-- [ ] 119 — Toda a camada de edge functions está fora do lint e de qualquer verificação de tipo na CI: 94 arquivos .ts sem análise estática, apesar dos 7 checks obrigatórios — onda 3 — Média
+- [x] 119 — Toda a camada de edge functions está fora do lint e de qualquer verificação de tipo na CI: 94 arquivos .ts sem análise estática, apesar dos 7 checks obrigatórios — onda 3 — Média
 - [ ] 120 — A mesma faixa de risco está escrita com cortes diferentes em quatro lugares — onda 3 — Média
 - [ ] 121 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco — onda 3 — Média
 - [ ] 122 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação — onda 3 — Média
@@ -689,6 +689,15 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   traz auth_logs, blocked_ips, mfa_sessions e new_device_alerts), expectativa agora e lista vazia.
 - **Validado**: `check-test-inventory` OK (47 suites, 0 na allowlist); `node --test scripts/db-audit/*` =
   227/227; `scripts/{lib,qa,ui-audit,vercel}` = 71/71; `deno test` = 20/20 e 12/12; `actionlint` = 0 erros.
+
+- [x] 119 — Toda a camada de edge functions esta fora do lint e de qualquer verificacao de tipo na CI
+  > Medido antes de mexer: `deno check $(find supabase/functions -name index.ts | sort)` em **30** edges,
+  > **10 erros em 6 arquivos**. Todos corrigidos: `ReturnType<typeof createClient>` fazia o tipo do
+  > cliente colapsar em `never` (`rotate-tokens`, 2); `catch` com `error.message` sobre `unknown`
+  > (`apply-fixes` 2, `seed-fix-rls` 1); spread depois de `function: fn` sobrescrevia a chave em
+  > `geo-gateway` (2); `order_id` `string|null|undefined` nas assinaturas de `send-notification` (4).
+  > Depois: **0 erros**; `deno test` das 3 pastas = **131 passed**. Job `edge-typecheck` em `ci.yml`,
+  > fora de `branch_protection_main` de proposito; `actionlint` = 0.
 
 ## Achados novos durante a execução
 
