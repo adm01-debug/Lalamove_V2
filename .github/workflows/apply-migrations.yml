@@ -21,6 +21,9 @@ on:
 permissions:
   contents: read
 
+# Etapa 111 (M-032): o mesmo token do apply e usado pelo job `migrations-applied` do ci.yml,
+# que falha quando a PR adiciona migration fora do ledger.
+
 concurrency:
   group: apply-migrations
   cancel-in-progress: false

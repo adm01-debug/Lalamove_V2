@@ -96,6 +96,62 @@ jobs:
       - name: Testa o lint de mensagem de commit
         run: node --test scripts/ci/*.unit.mjs
 
+  migrations-applied:
+    name: Migrations aplicadas no ledger
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: iecgydonctmabiijadsf
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Migrations novas na PR precisam estar aplicadas
+        # Etapa 111 (M-032): codigo sobe sozinho no merge (Vercel + deploy-edges), a migration
+        # dependia de alguem digitar o nome no apply-migrations. Sem este gate, codigo novo roda
+        # contra schema antigo em producao. Consulta o ledger pela Management API com o mesmo
+        # SUPABASE_ACCESS_TOKEN do apply-migrations.
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          set -euo pipefail
+          base="origin/${{ github.base_ref }}"
+          added=$(git diff --name-only --diff-filter=A "$base"...HEAD -- 'supabase/migrations/*.sql' \
+                  | sed 's#^supabase/migrations/##' | sort)
+          if [ -z "$added" ]; then
+            echo "Nenhuma migration nova; nada a conferir."
+            exit 0
+          fi
+          if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+            echo "::error::SUPABASE_ACCESS_TOKEN ausente; nao e possivel conferir o ledger de producao."
+            exit 1
+          fi
+          ledger=$(jq -n '{query: "SELECT version FROM supabase_migrations.schema_migrations"}' \
+            | curl -sfS -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
+                -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @- \
+            | jq -r 'if type=="array" then .[].version else empty end' | sort -u)
+          if [ -z "$ledger" ]; then
+            echo "::error::ledger vazio ou inacessivel; nao da para aprovar migrations sem essa leitura."
+            exit 1
+          fi
+          faltando=""
+          for f in $added; do
+            v="${f%%_*}"
+            if ! printf '%s\n' "$ledger" | grep -qx "$v"; then
+              faltando="$faltando\n  - supabase/migrations/$f (version $v)"
+            fi
+          done
+          if [ -n "$faltando" ]; then
+            echo "::error::Migrations novas nao aplicadas em producao:"
+            printf '%b\n' "$faltando"
+            echo ""
+            echo "Rode o workflow 'Apply Migrations (manual)' com estes arquivos (na ordem) e re-execute o CI."
+            echo "Motivo: o merge publica site e edges na hora; sem o schema, a tela nova quebra em producao."
+            exit 1
+          fi
+          echo "OK: todas as ${added} migrations novas ja estao no ledger de producao."
+
   security:
     runs-on: ubuntu-24.04
     steps:

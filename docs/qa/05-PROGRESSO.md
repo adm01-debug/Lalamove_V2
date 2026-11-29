@@ -331,7 +331,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
 - [ ] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
 - [ ] 110 — Recalculo de risco no navegador sobrescreve o score da edge com outra matemática e ignora whitelist/blacklist — onda 3 — Média
-- [ ] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
+- [~] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
 - [ ] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
 - [ ] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
 - [ ] 114 — github-settings-baseline.json afirma que a main nao tem branch protection, e a API diz o contrario — varios workflows repetem a informacao errada — onda 3 — Média
@@ -571,6 +571,25 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > batem com `gh api .../branches/main/protection`.
 
 ---
+
+### 111 — migration aplicada a mao enquanto o codigo sobe sozinho no merge (M-032) — `[~]` CI/secret aguarda o dono
+
+- **Causa**: `.github/workflows/apply-migrations.yml` so roda por `workflow_dispatch` com a lista de
+  arquivos digitada, enquanto o merge publica site (Vercel) e todas as edges (`deploy-edges.yml`). Nao
+  existe gate entre "codigo novo em producao" e "schema que ele espera": esquecer o apply vira codigo
+  rodando contra schema antigo (precedente registrado em `20261123170000_indices_fk_faltantes.sql:1-4`).
+- **Correcao**: job `migrations-applied` no `ci.yml` (em PRs): pega os arquivos **adicionados** em
+  `supabase/migrations/` pelo diff com `origin/<base>`, le o ledger
+  `supabase_migrations.schema_migrations` pela Management API (mesmo `SUPABASE_ACCESS_TOKEN` do
+  `apply-migrations`) e falha listando o que falta aplicar, com a instrucao do workflow a rodar. Sem
+  migration nova, ou sem token, o comportamento e explicito (passa / falha com `::error`). Nenhum DDL
+  automatico foi introduzido — o apply continua manual, como o `AGENTS.md` exige.
+- **Validado**: `actionlint` nos dois workflows = sem avisos; logica de comparacao simulada em shell (versao
+  fora do ledger falha apontando o arquivo; versao no ledger passa); `git diff --diff-filter=A` retorna
+  vazio na branch (a PR nao adiciona migration), entao o job passa no estado atual.
+- **Pendente**: aprovar (regra 8 — workflow/secret) e, depois do merge, confirmar em uma PR de teste que o
+  job fica **required** junto dos outros 7 contexts.
+
 
 ## Achados novos durante a execução
 
