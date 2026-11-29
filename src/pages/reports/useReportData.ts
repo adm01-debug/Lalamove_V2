@@ -1,7 +1,8 @@
 import { logger } from '@/utils/logger';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
+import { startOfDay, endOfDay, subDays } from 'date-fns';
+import { averageDeliveryMinutes, deliveryDurationMinutes } from '@/lib/deliveryDuration';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -87,14 +88,7 @@ export function useReportData(period: string) {
       const completedOrders = orders?.filter(o => o.status === 'COMPLETED') || [];
       const cancelledOrders = orders?.filter(o => o.status === 'CANCELLED') || [];
 
-      let totalDeliveryTime = 0;
-      let deliveriesWithTime = 0;
-      completedOrders.forEach(order => {
-        if (order.actual_delivery && order.scheduled_at) {
-          const time = differenceInMinutes(new Date(order.actual_delivery), new Date(order.scheduled_at));
-          if (time > 0 && time < 480) { totalDeliveryTime += time; deliveriesWithTime++; }
-        }
-      });
+      const avgDeliveryMinutes = averageDeliveryMinutes(completedOrders);
 
       let onTimeCount = 0;
       completedOrders.forEach(order => {
@@ -107,7 +101,7 @@ export function useReportData(period: string) {
         totalDeliveries: orders?.length || 0,
         completedDeliveries: completedOrders.length,
         cancelledDeliveries: cancelledOrders.length,
-        avgDeliveryTime: deliveriesWithTime > 0 ? Math.round(totalDeliveryTime / deliveriesWithTime) : 0,
+        avgDeliveryTime: avgDeliveryMinutes ?? 0,
         onTimeRate: completedOrders.length > 0 ? Math.round((onTimeCount / completedOrders.length) * 100) : 0,
         totalDrivers: drivers?.length || 0,
         activeDrivers: activeDriverIds.size,
@@ -151,10 +145,8 @@ export function useReportData(period: string) {
         current.total++;
         if (order.status === 'COMPLETED') {
           current.completed++;
-          if (order.actual_delivery && order.scheduled_at) {
-            const time = differenceInMinutes(new Date(order.actual_delivery), new Date(order.scheduled_at));
-            if (time > 0 && time < 480) { current.totalTime += time; current.timeCount++; }
-          }
+          const duration = deliveryDurationMinutes(order);
+          if (duration !== null) { current.totalTime += duration; current.timeCount++; }
           if (order.actual_delivery && order.estimated_delivery && new Date(order.actual_delivery) <= new Date(order.estimated_delivery)) current.onTime++;
         }
         driverStats.set(order.driver_id, current);
