@@ -31,7 +31,7 @@ cria/apaga dado real.
 | Dashboard | https://supabase.com/dashboard/project/iecgydonctmabiijadsf |
 | MCP para SQL | **nenhum nesta sessão** — ver abaixo |
 | Ledger | `supabase_migrations.schema_migrations` (registrado por `.github/workflows/apply-migrations.yml`) |
-| Migrations no repo | 153 arquivos `.sql` (`20241231000000` … `20260902000000`), sem versão duplicada |
+| Migrations no repo | 219 arquivos `.sql` (`20241231000000` a `20261128210000`). Conte com `ls supabase/migrations/*.sql | wc -l`; a próxima migration usa timestamp maior que o da última |
 | Edge functions no repo | 27 pastas em `supabase/functions/` (+ `_shared/`) |
 
 ### Nenhum MCP desta sessão aponta para este banco

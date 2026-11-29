@@ -12,16 +12,17 @@ Ler quando mexer em papéis/MFA, aprovações, score de risco, alertas, fila de 
   `requiredRole` explícito — sem isso a tela fica aberta para qualquer sessão autenticada — e no menu
   (`src/components/layout/sidebar-config.ts`, lido por `Sidebar.tsx` e `MobileSidebar.tsx`), senão a tela
   existe e ninguém chega nela.
-- `requireMFA` hoje está em **seis** rotas (`/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`,
-  `/settings/lalamove`, `/external-data`): sem fator verificado, o `ProtectedRoute` manda para
+- `requireMFA` hoje está em **oito** rotas (`/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`,
+  `/settings/lalamove`, `/settings/maps`, `/settings/messaging`, `/external-data`) — `grep -c requireMFA src/App.tsx`;
+  sem fator verificado, o `ProtectedRoute` manda para
   `/mfa-verify`. Quem mexe em segredo, webhook ou integração externa passa por MFA — mantenha a regra ao
   criar tela equivalente.
 - `/profile` só exige sessão; `/` e `/dashboard` renderizam o mesmo `DashboardRedesigned`.
 - Autorização de dado é **RLS**, não o front (`docs/adr/001-rls-first-architecture.md`). Tela nova sem
   policy correspondente = feature pela metade.
 - O fluxo pré-login (lockout de login, reset de senha, MFA) depende de RPCs `SECURITY DEFINER` com
-  `EXECUTE` para `anon` — ver `docs/agentes/banco.md`. Os quatro specs de E2E existentes cobrem exatamente
-  esse perímetro (`e2e/login-lockout.e2e.ts`, `mfa.e2e.ts`, `password-reset.e2e.ts`, `rbac.e2e.ts`).
+  `EXECUTE` para `anon` — ver `docs/agentes/banco.md`. Os specs em `e2e/*.e2e.ts` cobrem esse perímetro
+  (`login-lockout`, `mfa`, `password-reset`, `rbac`) e também mapa e autocomplete.
 
 ## Score de risco do motorista
 

@@ -37,10 +37,10 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | `src/integrations/lovable/` | `index.ts` (auth brokerado do preview Lovable) |
 | `src/types/` | `lalamove.ts`, `driver.ts`, `index.ts` (+ `__tests__/`) |
 | `src/i18n/locales/` | `pt-BR.json`, `en.json`, `es.json` |
-| `supabase/functions/` | 27 edge functions + `_shared/` (`contract.ts`, `schemas.ts`, `cors.ts`, `logger.ts`, `telemetry.ts` e os dois `contract*.test.ts`) |
-| `supabase/migrations/` | 153 arquivos `.sql` (`20241231000000` … `20260902000000`) |
+| `supabase/functions/` | 30 edge functions + `_shared/` (`contract.ts`, `schemas.ts`, `cors.ts`, `logger.ts`, `telemetry.ts` e os dois `contract*.test.ts`) |
+| `supabase/migrations/` | 219 arquivos `.sql` (`20241231000000` a `20261128210000`) |
 | `supabase/config.toml` | `project_id` + `verify_jwt` por função — leia antes de criar edge nova |
-| `e2e/` | Playwright, specs `*.e2e.ts` (`login-lockout`, `mfa`, `password-reset`, `rbac`) + `helpers/auth.ts` |
+| `e2e/` | Playwright, 7 specs `*.e2e.ts` (`autocomplete`, `livemap-route`, `login-lockout`, `mfa`, `new-order-autocomplete`, `password-reset`, `rbac`) + `helpers/auth.ts` |
 | `scripts/` | 30 scripts soltos de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-*`, `test-*`, `backup.sh`, `deploy.sh`, `health-check.sh`, `pre-commit-secrets.sh`). **Vários têm `service_role`/PAT no código** (`docs/agentes/banco.md` > Segredos commitados) e alguns reabrem RLS permissiva — não rode por impulso e não crie novos aqui |
 | raiz | `lalamove_token_manager.py` + `lalamove_cron_setup.sh` + `lalamove_f0*.json`/`lalamove_bundle_import.json` são o servidor de token e os workflows do **n8n** (`lalamove_n8n_integration.md`), fora do build do front |
 | `Makefile` | atalhos de Supabase local (`make start/stop/db-reset/db-migrate/backup/deploy`) |
@@ -59,7 +59,7 @@ O repo usa **npm**: há `package-lock.json` e **não** há `bun.lock` — `npm c
   supabase/functions/lalamove-webhook/security.test.ts`;
 - guards do padrão de agentes: `node scripts/ci/check-agents-md-integrity.mjs`,
   `node scripts/ci/commit-msg-lint.mjs <arquivo>` e `node --test scripts/ci/*.unit.mjs`;
-- banco local: `supabase start` + `supabase db reset` (aplica as 153 migrations do zero).
+- banco local: `supabase start` + `supabase db reset` (aplica todas as migrations do zero).
 
 **Não há hook de git instalado** (sem husky no `package.json`, `.git/hooks` só com `*.sample`): o
 `.lintstagedrc` e o `scripts/pre-commit-secrets.sh` não rodam sozinhos.
