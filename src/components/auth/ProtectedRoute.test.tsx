@@ -145,4 +145,54 @@ describe('ProtectedRoute', () => {
       expect(screen.getByTestId('child')).toBeTruthy();
     });
   });
+
+  // Etapa 179 (M-084): falha na leitura de papeis nao e negacao de acesso. Antes,
+  // uma oscilacao de rede mandava o operador para /unauthorized e ele ficava
+  // preso ali ate recarregar a pagina inteira, achando que perdeu o acesso.
+  describe('falha na leitura dos papeis', () => {
+    function comFalhaDeLeitura() {
+      const refetch = vi.fn().mockResolvedValue(undefined);
+      mockUsePermissions.mockReturnValue({
+        hasRole: vi.fn().mockReturnValue(false),
+        hasPermission: vi.fn().mockReturnValue(false),
+        isLoading: false,
+        rolesError: true,
+        refetch,
+      });
+      return refetch;
+    }
+
+    it('mostra falha com recuperacao em vez de mandar para /unauthorized', () => {
+      comFalhaDeLeitura();
+      renderRoute(true, { requiredRole: 'admin' });
+      expect(screen.queryByTestId('unauthorized')).toBeNull();
+      expect(screen.queryByTestId('child')).toBeNull();
+      expect(screen.getByText(/Não foi possível verificar suas permissões agora/i)).toBeTruthy();
+    });
+
+    it('continua fechado por padrao: sem papeis lidos a tela protegida nao abre', () => {
+      comFalhaDeLeitura();
+      renderRoute(true, { requiredRole: 'admin' });
+      expect(screen.queryByTestId('child')).toBeNull();
+    });
+
+    it('"Tentar novamente" chama o refetch das permissoes', () => {
+      const refetch = comFalhaDeLeitura();
+      renderRoute(true, { requiredRole: 'admin' });
+      screen.getByText('Tentar novamente').click();
+      expect(refetch).toHaveBeenCalledTimes(1);
+    });
+
+    it('sem erro de leitura a rota segue normal', () => {
+      mockUsePermissions.mockReturnValue({
+        hasRole: vi.fn().mockReturnValue(true),
+        hasPermission: vi.fn().mockReturnValue(true),
+        isLoading: false,
+        rolesError: false,
+        refetch: vi.fn(),
+      });
+      renderRoute(true, { requiredRole: 'admin' });
+      expect(screen.getByTestId('child')).toBeTruthy();
+    });
+  });
 });

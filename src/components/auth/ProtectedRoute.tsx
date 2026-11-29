@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
-import { Loader2 } from 'lucide-react';
+import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useMFA } from '@/hooks/useMFA';
@@ -19,7 +20,13 @@ export function ProtectedRoute({
   requireMFA = false 
 }: ProtectedRouteProps) {
   const { user, loading: authLoading } = useAuth();
-  const { hasRole, hasPermission, isLoading: permissionsLoading } = usePermissions();
+  const {
+    hasRole,
+    hasPermission,
+    isLoading: permissionsLoading,
+    rolesError,
+    refetch: refetchPermissions,
+  } = usePermissions();
   const { needsMFAVerification, needsMFAEnrollment, loadingFactors, loadingAAL } = useMFA();
   const location = useLocation();
 
@@ -30,6 +37,29 @@ export function ProtectedRoute({
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-8 h-8 animate-spin text-primary" />
           <p className="text-sm text-muted-foreground">Verificando autenticação...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Nao consegui ler os papeis: fail-closed continua, mas com mensagem propria e
+  // caminho de recuperacao — senao uma oscilacao de rede manda o operador para
+  // /unauthorized e ele fica preso ali achando que perdeu o acesso.
+  if (rolesError) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <div className="flex max-w-sm flex-col items-center gap-3 text-center" role="alert">
+          <AlertCircle className="h-8 w-8 text-destructive" />
+          <p className="text-sm font-medium text-destructive">
+            Não foi possível verificar suas permissões agora.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Isto é uma falha de leitura, não a perda do seu acesso. Tente novamente.
+          </p>
+          <Button variant="outline" size="sm" className="mt-1 gap-2" onClick={() => void refetchPermissions()}>
+            <RefreshCw className="h-3.5 w-3.5" />
+            Tentar novamente
+          </Button>
         </div>
       </div>
     );
