@@ -145,21 +145,22 @@ test("jsonResponse com .message fora de 5xx NÃO é achado (2xx/4xx seguem liber
   assert.deepEqual(acharExposicoes("return jsonResponse({ error: err.message }, 400, req);"), []);
 });
 
-test("arquivo REAL do repo com a divida conhecida e acusado (apply-fixes/index.ts)", () => {
-  // Uma das 6 ocorrencias medidas em 2026-11-08: o catch devolve `error.message` num 500.
-  // Le o arquivo do disco (nao uma copia a mao) para provar que a guarda enxerga o real.
+test("arquivo REAL do repo nao expoe mais .message em 5xx (apply-fixes/index.ts)", () => {
+  // A divida medida em 2026-11-08 era 1 achado aqui; a edge foi corrigida para
+  // corpo generico, entao o arquivo real tem de estar limpo. Le do disco (nao uma
+  // copia a mao) para provar que a guarda enxerga o arquivo de verdade.
   const caminho = fileURLToPath(new URL("../../supabase/functions/apply-fixes/index.ts", import.meta.url));
   const fonte = readFileSync(caminho, "utf8");
-  const achados = acharExposicoes(fonte, "supabase/functions/apply-fixes/index.ts");
-  assert.equal(achados.length, 1, `esperava 1 achado, veio ${JSON.stringify(achados)}`);
-  assert.equal(achados[0].padrao, ".message em resposta 5xx");
+  assert.deepEqual(acharExposicoes(fonte, "supabase/functions/apply-fixes/index.ts"), []);
 
-  // E, corrigido para corpo generico, o mesmo arquivo passa a estar limpo.
-  const corrigido = fonte.replace("JSON.stringify({ error: error.message })", "JSON.stringify({ error: 'Internal server error' })");
-  assert.notEqual(corrigido, fonte, "o trecho precisa ser substituivel");
-  assert.deepEqual(acharExposicoes(corrigido, "supabase/functions/apply-fixes/index.ts"), []);
+  // E a guarda continua enxergando o padrao quando ele volta.
+  const reintroduzido = fonte.replace(
+    "JSON.stringify({ error: 'Internal server error' })",
+    "JSON.stringify({ error: error.message })"
+  );
+  assert.notEqual(reintroduzido, fonte, "o trecho precisa ser substituivel");
+  assert.equal(acharExposicoes(reintroduzido, "supabase/functions/apply-fixes/index.ts").length, 1);
 });
-
 test("resposta 500 montada à mão SEM detalhe interno não é achado", () => {
   const achados = acharExposicoes('return new Response(JSON.stringify({ error: "Internal server error" }), { status: 500 });');
   assert.deepEqual(achados, []);

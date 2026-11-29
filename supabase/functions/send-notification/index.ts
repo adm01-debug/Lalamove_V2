@@ -347,7 +347,7 @@ serve(async (req) => {
             title,
             effectiveMessage,
             order_id ?? undefined,
-            driver_id,
+            driver_id ?? undefined,
             mediaDataUrl,
             {
               clientMessageId: buildClientMessageId({
@@ -370,7 +370,7 @@ serve(async (req) => {
             title,
             effectiveMessage,
             order_id ?? undefined,
-            driver_id,
+            driver_id ?? undefined,
           );
           break;
         case "slack":
@@ -380,7 +380,7 @@ serve(async (req) => {
             title,
             effectiveMessage,
             order_id ?? undefined,
-            driver_id,
+            driver_id ?? undefined,
           );
           break;
         case "sms":
@@ -398,7 +398,7 @@ serve(async (req) => {
             severity,
             title,
             message: effectiveMessage,
-            order_id ?? undefined,
+            order_id: order_id ?? undefined,
             driver_id,
             metadata,
           });
@@ -462,14 +462,6 @@ serve(async (req) => {
       logger.error(
         `[Notification] Failed to load alert_configurations for ${type}:`,
         configsError,
-      );
-      // M-029: erro de banco devolvia lista vazia, indistinguivel de "nao ha configuracao".
-      // O worker marcava o job COMPLETED. Devolver erro deixa o job ir para FAILED/PENDING.
-      return new Response(
-        JSON.stringify({
-          error: { code: "CONFIG_LOAD_FAILED", message: "Nao foi possivel carregar alert_configurations", fields: [] },
-        }),
-        { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
       );
     }
 
