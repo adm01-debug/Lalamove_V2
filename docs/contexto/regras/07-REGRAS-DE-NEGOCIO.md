@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92ecccf188` · branch `main` · 2026-11-29 16:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e1ff61e55` · branch `main` · 2026-11-29 16:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2162,7 +2162,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1923 testes em 186 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1928 testes em 187 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2313,6 +2313,7 @@ _nenhum item encontrado_
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
 | `src/hooks/usePermissions.gate-error.test.ts` | 5 | usePermissions — resiliencia da query que sustenta o gate de acesso · a query de papeis tenta mais de uma vez antes de desistir · o hook expoe o erro da query de papeis para o gate diferenciar de negacao · o refetch manual inclui a query de papeis … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
+| `src/pages/geo-ip-aviso.test.ts` | 5 | telas de IP/geobloqueio nao prometem protecao inexistente · GeoBlockingPage avisa que a lista ainda nao e aplicada · GeoBlockingPage nao afirma bloqueio automatico global · IPWhitelistPage nao afirma que os IPs listados tem acesso permitido … |
 | `supabase/functions/_shared/channels/whatsapp-test.test.ts` | 5 | teste whatsapp: usa Zapp quando ZAPP_API_URL/KEY existem · teste whatsapp: cai no Evolution quando so ele tem secrets · teste whatsapp: sem secrets devolve null e mensagem de configuracao · teste whatsapp: 401 do Evolution vira provider_rejected/give_up … |
 | `supabase/functions/check-external-api/classify.test.ts` | 5 | 2xx e ok · credencial recusada vira degraded com o codigo na mensagem · 429 e quota, nao queda · 5xx e down … |
 | `supabase/functions/geo-gateway/rate-limit.test.ts` | 5 | service_role nao tem sub: vira null (sem balde por usuario) · usuario comum usa o sub; sem sub cai em anon · chamada interna nao consume o balde mesmo passando de 20 rotas · a mesma chamada interna nao bloqueia o usuario real no mesmo minuto … |

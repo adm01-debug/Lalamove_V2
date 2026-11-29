@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: telas de IP e pais nao prometem bloqueio que nao existe (#570)",
    "fix: falha na consulta de MFA nao abre mais tela que exige segundo fator (#569)",
    "fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)",
    "fix: painel do mapa nao zera mais os limiares de alerta (#566)",
-   "fix: painel de saude para de mostrar uptime e conexoes inventados (#565)",
-   "fix: Fila de Jobs para de confirmar acao que nao acontece (#564)"
+   "fix: painel de saude para de mostrar uptime e conexoes inventados (#565)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

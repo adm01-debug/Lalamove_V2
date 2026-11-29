@@ -2617,8 +2617,8 @@
   {
    "modulo": "pages",
    "arquivos": 57,
-   "testes": 3,
-   "linhas": 17872,
+   "testes": 4,
+   "linhas": 17873,
    "itens_menu": [
     "Dashboard Analytics",
     "Dashboard SLA",

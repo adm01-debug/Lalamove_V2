@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "92ecccf188bbe49aed5518e2b4a2b0257ea912d8",
+  "commit": "7e1ff61e556669b9c8b43e0ef4eba44d6af88d98",
   "branch": "main",
-  "data_commit": "2026-11-29T13:09:48-03:00",
+  "data_commit": "2026-11-29T13:35:35-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "7e1ff61",
+    "data": "2026-11-29",
+    "assunto": "fix: telas de IP e pais nao prometem bloqueio que nao existe (#570)"
+   },
    {
     "sha": "92ecccf",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "c201b5b",
     "data": "2026-11-29",
     "assunto": "fix(risco): cortes unicos 2,5/5/7,5 na edge e na UI (etapa 120) (#531)"
-   },
-   {
-    "sha": "44a8157",
-    "data": "2026-11-29",
-    "assunto": "fix(ci): zera baselines dos ratchets de tipo e versiona teto de bundle (#529)"
    }
   ],
-  "arquivos_mudados_7d": 438,
+  "arquivos_mudados_7d": 437,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 70
+    "mudancas": 67
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1241,
-  "arquivos_codigo": 804,
-  "linhas_codigo": 151106,
+  "arquivos_total": 1242,
+  "arquivos_codigo": 805,
+  "linhas_codigo": 151144,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 236,
+  "testes": 237,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -539,8 +539,8 @@
    "linhas": 28
   },
   "src/pages": {
-   "arquivos": 93,
-   "linhas": 21877
+   "arquivos": 94,
+   "linhas": 21915
   },
   "src/services": {
    "arquivos": 1,

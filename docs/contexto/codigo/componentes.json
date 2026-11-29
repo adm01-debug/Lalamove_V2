@@ -2739,7 +2739,7 @@
     "GeoBlockingPage"
    ],
    "export_default": "GeoBlockingPage",
-   "linhas": 450,
+   "linhas": 451,
    "dominio": "pages",
    "hooks_locais": [
     "useFuseSearchWithMatches"
