@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `863ddca5a6` · branch `main` · 2026-11-29 15:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c66c57f7a` · branch `main` · 2026-11-29 15:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1226,9 +1226,9 @@ _nenhum item encontrado_
   ```
   (typeof r.total_cost === 'number' && r.total_cost > 0 ? r.total_cost : null);
   ```
-- **calcChange(curr: number, prev: number)** — `src/hooks/useAnalyticsData.ts`
+- **calcChangePercent(curr: number, prev: number)** — `src/hooks/useAnalyticsData.ts`
   ```
-  prev === 0 ? (curr > 0 ? 100 : 0) : Math.round(((curr - prev) / prev) * 100);
+  return prev === 0 ? (curr > 0 ? 100 : 0) : Math.round(((curr - prev) / prev) * 100);
   ```
 - **invalidateAll()** — `src/hooks/useApprovalActions.ts`
   ```
@@ -2161,7 +2161,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1853 testes em 178 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1866 testes em 179 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2208,6 +2208,7 @@ _nenhum item encontrado_
 | `supabase/functions/geo-gateway/error-monitor.test.ts` | 14 | shouldAlert: taxa abaixo do limite não dispara · shouldAlert: taxa exatamente no limite não dispara (é > 5%, não >=) · shouldAlert: taxa acima do limite dispara · shouldAlert: amostra pequena não dispara mesmo com 100% de erro … |
 | `scripts/db-audit/check-realtime-subscriptions.test.mjs` | 13 | extracts direct channel and shared-hook subscriptions from TypeScript · fails closed for dynamic schemas and object spreads · resolves const event aliases and bracket/bound on calls · resolves imported wrapper aliases and namespaces … |
 | `scripts/db-audit/database-identity.test.mjs` | 13 | fingerprint versionado corresponde ao projeto oficial documentado · extrai project-ref do host direto sem depender de senha · extrai project-ref do usuario do pooler · rejeita host parecido que nao e Supabase Cloud … |
+| `src/hooks/useAnalyticsData.test.ts` | 13 | analyticsChange (A-059) · nao devolve variacao inventada: sem base de comparacao = null · pedidos subindo 25% · alertas caindo pela metade … |
 | `src/lib/ipValidation.test.ts` | 13 | isValidIpv6 · aceita o exemplo do proprio formulario e outras formas abreviadas · recusa endereco invalido · validateIpOrCidr … |
 | `supabase/functions/zapp-callback/ledger.test.ts` | 13 | status delivered atualiza a linha e grava delivered_at · status atrasado nao regride o ledger · status de mensagem desconhecida nao inventa linha · status failed grava failed_at e o codigo do erro … |
 | `supabase/functions/zapp-callback/security.test.ts` | 13 | parseSignatureHeader le t e v1 · parseSignatureHeader aceita espacos e ordem invertida · parseSignatureHeader rejeita header ausente ou malformado · timingSafeEqual compara conteudo e tamanho … |

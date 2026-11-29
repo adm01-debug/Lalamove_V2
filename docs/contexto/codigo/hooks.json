@@ -564,7 +564,7 @@
    "hooks_exportados": [
     "useAnalyticsData"
    ],
-   "linhas": 105,
+   "linhas": 134,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -582,7 +582,7 @@
    "usado_por_arquivos": [
     "src/pages/AnalyticsDashboardPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useApprovalActions.ts",

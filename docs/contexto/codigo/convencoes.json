@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: variacao percentual do dashboard de analytics passa a ser real (etapa 144) (#558)",
    "fix: KPI de auto-aprovacao deixa de travar em 0% (etapa 194) (#557)",
    "fix: orcamento de latencia do SLO deixa de travar em 0% livre (etapa 253) (#556)",
    "fix: monitoramento de cache mostra as views com falha e a verificacao real (etapa 141) (#555)",
-   "fix: graficos agrupam e rotulam pelo dia local da operacao (etapa 140) (#554)",
-   "fix: shorthand invalido no payload do canal n8n quebrava o deploy das edges (#552)"
+   "fix: graficos agrupam e rotulam pelo dia local da operacao (etapa 140) (#554)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

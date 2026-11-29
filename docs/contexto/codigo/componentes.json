@@ -2395,7 +2395,7 @@
     "AnalyticsDashboardPage"
    ],
    "export_default": "AnalyticsDashboardPage",
-   "linhas": 127,
+   "linhas": 128,
    "dominio": "pages",
    "hooks_locais": [
     "useAnalyticsData"

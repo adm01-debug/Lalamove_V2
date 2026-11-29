@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "863ddca5a6c238d7e16ada0683d3d6938d5c7208",
+  "sha": "7c66c57f7a966fd056df79b942b4706ee4cb4635",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 15:05 UTC",
-  "files_total": 1227,
-  "code_files": 1035,
-  "code_lines": 173371
+  "generated_at": "2026-11-29 15:13 UTC",
+  "files_total": 1228,
+  "code_files": 1036,
+  "code_lines": 173460
  },
  "version": "1.3.2",
- "facts_hash": "10a8408996f3387c",
+ "facts_hash": "851f25bfb65457dd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 434,
+   ".ts": 435,
    ".tsx": 247,
    ".sql": 230,
    ".mjs": 111,
@@ -22828,8 +22828,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 122,
-   "lines": 20602,
+   "files": 123,
+   "lines": 20690,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -22893,7 +22893,7 @@
     "useAlertConfigurations.ts: AlertConfiguration, useAlertConfigurations, useUpdateAlertConfiguration, useCreateAlertConfiguration, useDeleteAlertConfiguration",
     "useAlertGrouping.ts: GroupBy, SortBy, ViewMode, GroupedAlerts, alertIcons, severityConfig",
     "useAlertSettings.ts: AlertSettings, defaultAlertSettings, useAlertSettings",
-    "useAnalyticsData.ts: AnalyticsData, useAnalyticsData",
+    "useAnalyticsData.ts: AnalyticsData, calcChangePercent, analyticsChange, previousWindow, useAnalyticsData",
     "useApprovalActions.ts: useApprovalActions",
     "useApprovalActionsEnhanced.ts: useApprovalActionsWithAchievements",
     "useAuth.tsx: AuthProvider, useAuth",
@@ -22966,6 +22966,7 @@
     "src/hooks/useAlertConfigurations.ts",
     "src/hooks/useAlertGrouping.ts",
     "src/hooks/useAlertSettings.ts",
+    "src/hooks/useAnalyticsData.test.ts",
     "src/hooks/useAnalyticsData.ts",
     "src/hooks/useApprovalActions.ts",
     "src/hooks/useApprovalActionsEnhanced.ts",
@@ -23035,8 +23036,7 @@
     "src/hooks/useRole.ts",
     "src/hooks/useSLAMetrics.ts",
     "src/hooks/useSLOMetrics.test.ts",
-    "src/hooks/useSLOMetrics.ts",
-    "src/hooks/useScheduledTheme.ts"
+    "src/hooks/useSLOMetrics.ts"
    ]
   },
   {
@@ -23238,7 +23238,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 21890,
+   "lines": 21891,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -38313,9 +38313,9 @@
    },
    {
     "file": "src/hooks/useAnalyticsData.ts",
-    "name": "calcChange",
+    "name": "calcChangePercent",
     "params": "curr: number, prev: number",
-    "body": "prev === 0 ? (curr > 0 ? 100 : 0) : Math.round(((curr - prev) / prev) * 100);"
+    "body": "return prev === 0 ? (curr > 0 ? 100 : 0) : Math.round(((curr - prev) / prev) * 100);"
    },
    {
     "file": "src/hooks/useApprovalActions.ts",
@@ -40920,6 +40920,58 @@
    {
     "file": "src/components/ui/__tests__/button-aschild.test.tsx",
     "name": "preserva o aria-describedby que o filho já tinha"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "analyticsChange (A-059)"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "nao devolve variacao inventada: sem base de comparacao = null"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "pedidos subindo 25%"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "alertas caindo pela metade"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "varia direcao conforme o dado, nao por constante"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "saiu do zero = 100%"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "zerou = -100%"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "calcChangePercent"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "arredonda para inteiro"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "previousWindow (A-059 ajuste do revisor)"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "7 dias: anterior termina no instante antes da atual comecar"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "as duas janelas nao se sobrepoem na borda"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "janela anterior cobre o mesmo numero de dias"
    },
    {
     "file": "src/hooks/useCacheViews.test.ts",
@@ -67865,11 +67917,34 @@
     "useAlertSettings"
    ]
   },
+  "src/hooks/useAnalyticsData.test.ts": {
+   "path": "src/hooks/useAnalyticsData.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "analyticsChange (A-059)",
+    "nao devolve variacao inventada: sem base de comparacao = null",
+    "pedidos subindo 25%",
+    "alertas caindo pela metade",
+    "varia direcao conforme o dado, nao por constante",
+    "saiu do zero = 100%",
+    "zerou = -100%",
+    "calcChangePercent",
+    "arredonda para inteiro",
+    "previousWindow (A-059 ajuste do revisor)",
+    "7 dias: anterior termina no instante antes da atual comecar",
+    "as duas janelas nao se sobrepoem na borda",
+    "janela anterior cobre o mesmo numero de dias"
+   ]
+  },
   "src/hooks/useAnalyticsData.ts": {
    "path": "src/hooks/useAnalyticsData.ts",
-   "lines": 105,
+   "lines": 134,
    "exports": [
     "interface AnalyticsData",
+    "function calcChangePercent",
+    "function analyticsChange",
+    "function previousWindow",
     "function useAnalyticsData"
    ],
    "tables": [
@@ -67962,9 +68037,9 @@
    ],
    "calc_fns": [
     {
-     "name": "calcChange",
+     "name": "calcChangePercent",
      "params": "curr: number, prev: number",
-     "body": "prev === 0 ? (curr > 0 ? 100 : 0) : Math.round(((curr - prev) / prev) * 100);"
+     "body": "return prev === 0 ? (curr > 0 ? 100 : 0) : Math.round(((curr - prev) / prev) * 100);"
     }
    ],
    "pagination": [
@@ -74499,7 +74574,7 @@
   },
   "src/pages/AnalyticsDashboardPage.tsx": {
    "path": "src/pages/AnalyticsDashboardPage.tsx",
-   "lines": 127,
+   "lines": 128,
    "exports": [
     "function AnalyticsDashboardPage"
    ]
@@ -84784,10 +84859,22 @@
   }
  },
  "git": {
-  "sha": "863ddca5a6c238d7e16ada0683d3d6938d5c7208",
+  "sha": "7c66c57f7a966fd056df79b942b4706ee4cb4635",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "7c66c57",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: variacao percentual do dashboard de analytics passa a ser real (etapa 144) (#558)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useAnalyticsData.test.ts",
+     "src/hooks/useAnalyticsData.ts",
+     "src/pages/AnalyticsDashboardPage.tsx"
+    ]
+   },
    {
     "sha": "863ddca",
     "date": "2026-11-29",
@@ -85116,19 +85203,6 @@
      "src/hooks/__tests__/useApprovalActions.test.tsx",
      "src/hooks/useApprovalActions.ts"
     ]
-   },
-   {
-    "sha": "71006e9",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: DRIVER_ASSIGNED passa pela guarda de transicao e registra historico (#504)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/orderStatus.ts",
-     "supabase/functions/lalamove-webhook/index.ts",
-     "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
-     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -85137,12 +85211,12 @@
     19
    ],
    [
-    "docs/agentes/github-ci.md",
+    "src/hooks/useAnalyticsData.ts",
     3
    ],
    [
-    "src/hooks/useAnalyticsData.ts",
-    2
+    "docs/agentes/github-ci.md",
+    3
    ],
    [
     "supabase/functions/send-notification/index.ts",
@@ -85151,6 +85225,14 @@
    [
     "docs/agentes/regras-dominio.md",
     2
+   ],
+   [
+    "src/hooks/useAnalyticsData.test.ts",
+    1
+   ],
+   [
+    "src/pages/AnalyticsDashboardPage.tsx",
+    1
    ],
    [
     "src/hooks/useMetrics.test.ts",
@@ -85202,14 +85284,6 @@
    ],
    [
     "src/lib/deliveryDuration.test.ts",
-    1
-   ],
-   [
-    "src/lib/deliveryDuration.ts",
-    1
-   ],
-   [
-    "src/pages/reports/useReportData.ts",
     1
    ]
   ]

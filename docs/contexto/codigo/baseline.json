@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "863ddca5a6c238d7e16ada0683d3d6938d5c7208",
+  "commit": "7c66c57f7a966fd056df79b942b4706ee4cb4635",
   "branch": "main",
-  "data_commit": "2026-11-29T12:03:32-03:00",
+  "data_commit": "2026-11-29T12:13:04-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "7c66c57",
+    "data": "2026-11-29",
+    "assunto": "fix: variacao percentual do dashboard de analytics passa a ser real (etapa 144) (#558)"
+   },
    {
     "sha": "863ddca",
     "data": "2026-11-29",
@@ -126,34 +131,29 @@
     "sha": "4f34be8",
     "data": "2026-11-29",
     "assunto": "fix: troca de motorista grava historico com order_id e old_status (#517)"
-   },
-   {
-    "sha": "6f3f08b",
-    "data": "2026-11-29",
-    "assunto": "docs: github-ci.md reflete os 5 workflows e os 12 jobs reais (etapa 104) (#515)"
    }
   ],
-  "arquivos_mudados_7d": 430,
+  "arquivos_mudados_7d": 431,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
+    "mudancas": 95
    },
    {
     "pasta": "src/components/map",
     "mudancas": 71
    },
    {
-    "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 67
-   },
-   {
     "pasta": "src/components/ui",
     "mudancas": 65
    },
    {
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 61
+   },
+   {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
@@ -226,11 +226,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/index.ts",
-    "mudancas": 14
+    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
+    "mudancas": 13
    },
    {
-    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
+    "arquivo": "supabase/functions/geo-gateway/index.ts",
     "mudancas": 13
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/LiveMapPage.tsx",
     "mudancas": 7
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1233,
-  "arquivos_codigo": 796,
-  "linhas_codigo": 150344,
+  "arquivos_total": 1234,
+  "arquivos_codigo": 797,
+  "linhas_codigo": 150433,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 228,
+  "testes": 229,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -519,8 +519,8 @@
    "linhas": 30174
   },
   "src/hooks": {
-   "arquivos": 122,
-   "linhas": 20602
+   "arquivos": 123,
+   "linhas": 20690
   },
   "src/i18n": {
    "arquivos": 1,
@@ -540,7 +540,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 21890
+   "linhas": 21891
   },
   "src/services": {
    "arquivos": 1,
