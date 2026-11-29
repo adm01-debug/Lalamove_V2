@@ -32,6 +32,56 @@ export function parseExpectedRoute(value: unknown): Array<{ lat: number; lng: nu
   return points;
 }
 
+/** Subconjunto mínimo de `mapboxgl.Map` usado na limpeza de camadas de rota. */
+export interface LayerRemover {
+  getLayer(id: string): unknown;
+  removeLayer(id: string): unknown;
+  getSource(id: string): unknown;
+  removeSource(id: string): unknown;
+}
+
+/**
+ * Etapa 152 / M-070: o traçado de um pedido encerrado continuava no mapa depois de o
+ * marcador sair. A camada e a source têm o MESMO id, e o Mapbox recusa remover a source
+ * antes da camada — a ordem aqui é obrigatória. A camada vai primeiro, sempre.
+ */
+export function removeRouteLayer(map: LayerRemover | null | undefined, sourceId: string): boolean {
+  if (!map) return false;
+  try {
+    if (map.getLayer(sourceId)) map.removeLayer(sourceId);
+    if (map.getSource(sourceId)) map.removeSource(sourceId);
+    return true;
+  } catch {
+    // Estilo trocando/removido no meio do turno: a camada some junto com o estilo.
+    return false;
+  }
+}
+
+/** Remove um marcador avulso por id (pino de coleta/entrega/parado órfão). */
+export function removeMarker(
+  markers: Map<string, mapboxgl.Marker | { remove(): void }>,
+  id: string,
+): boolean {
+  const marker = markers.get(id);
+  if (!marker) return false;
+  marker.remove();
+  markers.delete(id);
+  return true;
+}
+
+/** Remove os pinos derivados de um pedido que saiu do rastreamento. */
+export function removePointMarkersFor(
+  markers: Map<string, mapboxgl.Marker | { remove(): void }>,
+  trackingId: string,
+): number {
+  let removed = 0;
+  for (const suffix of ['pickup', 'delivery'] as const) {
+    if (removeMarker(markers, `${trackingId}-${suffix}`)) removed += 1;
+  }
+  if (removeMarker(markers, `stopped-${trackingId}`)) removed += 1;
+  return removed;
+}
+
 /**
  * Um mapa recriado (StrictMode, troca de estilo, remount) pode deixar referências
  * vivas a instâncias já destruídas. `Marker.addTo()` estoura `appendChild` de
@@ -160,6 +210,9 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
         marker.remove();
         driverMarkers.current.delete(id);
         markerPositions.current.delete(id);
+        removePointMarkersFor(pointMarkers.current, id);
+        removeRouteLayer(map, `route-${id}`);
+        routeLines.current.delete(id);
       }
     });
 
@@ -321,6 +374,14 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
           pointMarkers.current.get(stoppedMarkerId)?.remove();
           pointMarkers.current.delete(stoppedMarkerId);
         }
+      }
+
+      // Pedido que deixou de ter coleta/entrega no snapshot nao pode deixar pino orfao.
+      if (!tracking.order?.pickup_latitude || !tracking.order?.pickup_longitude) {
+        removeMarker(pointMarkers.current, `${tracking.id}-pickup`);
+      }
+      if (!tracking.order?.delivery_latitude || !tracking.order?.delivery_longitude) {
+        removeMarker(pointMarkers.current, `${tracking.id}-delivery`);
       }
     });
 
