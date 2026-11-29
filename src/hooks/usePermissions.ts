@@ -39,7 +39,7 @@ export function usePermissions() {
   const queryClient = useQueryClient();
 
   // Buscar roles do usuário atual
-  const { data: userRoles, isLoading: rolesLoading } = useQuery({
+  const { data: userRoles, isLoading: rolesLoading, isError: rolesError, refetch: refetchRoles } = useQuery({
     queryKey: ['user-roles', user?.id],
     queryFn: async () => {
       if (!user?.id) return [];
@@ -56,6 +56,9 @@ export function usePermissions() {
       return data as UserRole[];
     },
     enabled: !!user?.id,
+    // Falhar aqui derruba o acesso; uma oscilacao de rede nao pode expulsar o operador
+    retry: 3,
+    retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 8000),
   });
 
   // Buscar permissões do usuário
@@ -182,8 +185,11 @@ export function usePermissions() {
     isLoading: rolesLoading || permissionsLoading,
     // Sem isso a matriz de permissoes renderiza vazia quando a leitura falha.
     isError: Boolean(allPermissionsError || rolePermissionsError),
+    // "nao consegui ler os papeis" e diferente de "nao tem permissao": o gate
+    // de ProtectedRoute usa isto para mostrar falha, nao negacao.
+    rolesError: Boolean(rolesError),
     refetch: async () => {
-      await Promise.all([refetchAllPermissions(), refetchRolePermissions()]);
+      await Promise.all([refetchRoles(), refetchAllPermissions(), refetchRolePermissions()]);
     },
     hasRole,
     hasPermission,
