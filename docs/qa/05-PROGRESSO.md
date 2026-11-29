@@ -353,10 +353,10 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 123 — Bloqueio e limite por IP no login nunca são acionados — o front sempre envia o IP como indefinido — onda 3 — Média
 - [x] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
 - [ ] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
-- [ ] 126 — A coluna lalamove_status, que os gatilhos de geo leem como status primário do pedido, nunca é escrita por ninguém — e as listas de liberação não cobrem o vocabulário real — onda 3 — Média
+- [x] 126 — A coluna lalamove_status, que os gatilhos de geo leem como status primário do pedido, nunca é escrita por ninguém — e as listas de liberação não cobrem o vocabulário real — onda 3 — Média
 - [ ] 127 — A regra de transição existe, está testada e verde, mas nenhum código de produção a chama — e o P-09 declara o problema obsoleto por causa dela — onda 3 — Média
 - [ ] 128 — Evento de POD repetido ou fora de ordem apaga a foto e a data de entrega já gravadas — onda 3 — Média
-- [ ] 129 — Pedido em 'ASSIGNING_DRIVER', 'DELIVERING' ou 'QUOTED' joga o negócio de volta para a etapa 'Novo' no Bitrix24 — onda 3 — Média
+- [x] 129 — Pedido em 'ASSIGNING_DRIVER', 'DELIVERING' ou 'QUOTED' joga o negócio de volta para a etapa 'Novo' no Bitrix24 — onda 3 — Média
 - [ ] 130 — Quatro eventos que não mudam status gravam uma transição falsa para 'ON_GOING' no histórico do pedido — onda 3 — Média
 - [ ] 131 — Troca de motorista duplica pedidos de aprovação: a fila não tem unicidade por pedido e a edge não checa se já existe um pendente — onda 3 — Média
 - [ ] 132 — check-driver-alerts alerta sobre pedidos já encerrados: não filtra nem o status do pedido nem o rastreio encerrado — onda 3 — Média
@@ -769,6 +769,20 @@ px eslint src/hooks/usePredictiveAnalysis.ts 0 problema.
 - [x] `useAdvancedReports` passou a usar os tres: total, total por centro de custo e percentual saem de `sumCents`.
 - [x] Denominador unico para "custo medio": media por centro de custo e `costPerKm` agora dividem so pelos pedidos/distancia que tem custo. Antes `avg` dividia pelo total do grupo e `costPerKm` dividia o custo de alguns pedidos pela distancia de todos - os dois saiam menores que a realidade.
 - Evidencia: `src/lib/money.test.ts` -> 7 passed (inclui 1000 x 0,01 = 10,00 e 0,1 + 0,2 = 0,3); `npx tsc -b --force` -> 0 erros; ESLint nos 3 arquivos -> 0 problemas.
+
+### Etapa 126 - M-047 + A-003: vocabulario de status dos gatilhos geo (concluida 01/12/2026)
+
+**Causa** - `geo_evaluate_tracking` (`20261122131000_geo_eta_delay.sql:81`) lia `COALESCE(o.lalamove_status, o.status_enum)`, mas **nenhum codigo escreve `lalamove_status`** - o webhook guarda o status cru so em `metadata`. As listas de liberacao misturavam os dois vocabularios e deixavam de fora `PENDING` (o que o webhook grava quando a Lalamove manda `ASSIGNING_DRIVER`) e `DELIVERING` (pedido coletado): em parte dos pedidos os avisos de aproximacao/chegada nunca eram emitidos na coleta e na entrega. Somado a isso (A-003), `v_notify_del` e `v_driver_name` eram declaradas e usadas mas **nunca atribuidas** - todo aviso de entrega saia como `skipped` e o nome do motorista vinha em branco.
+
+**Correcao** - `supabase/migrations/20261201130000_geo_tracking_status_vocabulary.sql` recria a funcao (ultima definicao vence) com: `v_status := o.status_enum` (fonte real, garantida pelo CHECK); `PENDING`/`QUOTED` nas listas de coleta, atraso e avanco de parada; `DELIVERING` na de entrega; atribuicao de `v_notify_del` e `v_driver_name`. Fonte unica do vocabulario em `supabase/functions/_shared/order-status.ts` (`GEO_PICKUP_STATUSES`, `GEO_DELIVERY_STATUSES`, `STATUS_LIVE`, `STATUS_FINISHED`, `bitrixStageFor`).
+
+### Etapa 129 - M-050: pedido em status novo voltava o negocio do CRM para "Novo" (concluida 01/12/2026)
+
+**Causa** - `bitrix24-process-queue/index.ts:169` usava `stageMap.get(order.status) || "NEW"`. `QUOTED`, `ASSIGNING_DRIVER` e `DELIVERING` foram adicionados ao enum (migration 20261122120000) mas nunca receberam linha em `bitrix24_stage_mappings`; o fallback mandava o negocio para a primeira coluna exatamente quando o pedido avancava para "Em entrega".
+
+**Correcao** - `bitrixStageFor(order.status, stageMap)` (`_shared/order-status.ts`): mapeamento cadastrado manda; sem ele, padrao do vocabulario (`DELIVERING -> EXECUTING`, `ASSIGNING_DRIVER -> PREPARATION`, `QUOTED -> NEW`); status desconhecido devolve `null` e a **etapa atual nao e tocada**.
+
+**Validado** - `_shared/order-status.test.ts`: 7 testes (pickup cobre `ASSIGNING_DRIVER`/`PENDING` e nao dispara em coletado/encerrado; entrega cobre `DELIVERING`; vivo e encerrado sem sobreposicao; mapeamento tem precedencia; status novo nao volta para `NEW`; desconhecido devolve `null`). `deno test` 7 passed; `deno check` de `bitrix24-process-queue` e do modulo: 0 erros (com `DENO_DIR` novo - o lockfile do repo tem hash desatualizado de `@supabase/supabase-js@2.49.4`, problema anterior a esta etapa).
 
 ## Achados novos durante a execução
 
