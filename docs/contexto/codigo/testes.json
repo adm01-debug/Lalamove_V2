@@ -893,12 +893,12 @@
   {
    "arquivo": "src/hooks/__tests__/useMapSettings.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 162,
+   "linhas": 274,
    "testa": [
     "src/hooks/useMapSettings.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 8
+   "casos": 13
   },
   {
    "arquivo": "src/hooks/__tests__/usePendingApprovals.test.ts",

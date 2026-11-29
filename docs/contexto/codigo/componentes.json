@@ -951,7 +951,7 @@
     "MapSettingsPanel"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 308,
    "dominio": "components/map",
    "hooks_locais": [
     "useMapSettings"

@@ -1685,7 +1685,7 @@
    "hooks_exportados": [
     "useMapSettings"
    ],
-   "linhas": 131,
+   "linhas": 155,
    "dominio": "hooks",
    "tabelas": [
     "map_settings_overrides"

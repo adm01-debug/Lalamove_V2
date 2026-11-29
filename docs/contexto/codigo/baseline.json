@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "07f37522d892cd6cf8abcddb0f3a96ad9015116f",
+  "commit": "4aa85d4bcc4362b894589fb9498742d01673a26f",
   "branch": "main",
-  "data_commit": "2026-11-29T12:44:15-03:00",
+  "data_commit": "2026-11-29T12:57:39-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4aa85d4",
+    "data": "2026-11-29",
+    "assunto": "fix: painel do mapa nao zera mais os limiares de alerta (#566)"
+   },
    {
     "sha": "07f3752",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "e50387c",
     "data": "2026-11-29",
     "assunto": "fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)"
-   },
-   {
-    "sha": "d026853",
-    "data": "2026-11-29",
-    "assunto": "fix(health): sonda da Lalamove usa a edge lalamove-api em vez de /v3/ping com Bearer (#527)"
    }
   ],
-  "arquivos_mudados_7d": 431,
+  "arquivos_mudados_7d": 433,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
@@ -153,18 +153,18 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
     "mudancas": 40
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 33
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 34
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/components/orders",
     "mudancas": 33
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1238,
   "arquivos_codigo": 801,
-  "linhas_codigo": 150599,
+  "linhas_codigo": 150743,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -516,11 +516,11 @@
   },
   "src/components": {
    "arquivos": 169,
-   "linhas": 30177
+   "linhas": 30185
   },
   "src/hooks": {
    "arquivos": 127,
-   "linhas": 20867
+   "linhas": 21003
   },
   "src/i18n": {
    "arquivos": 1,

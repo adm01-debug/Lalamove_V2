@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `07f37522d892cd6cf8abcddb0f3a96ad9015116f` (2026-11-29T12:44:15-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4aa85d4bcc4362b894589fb9498742d01673a26f` (2026-11-29T12:57:39-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1238 |
 | arquivos_codigo | 801 |
-| linhas_codigo | 150599 |
+| linhas_codigo | 150743 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -295,12 +295,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10406 nós · 21738 arestas · 747 comunidades · grafo do commit `07f37522`
+- 10406 nós · 21738 arestas · 747 comunidades · grafo do commit `4aa85d4b`
 - comunidades maiores: cn (255), lucide-react (174), client.ts (132), react (121), DashboardRedesigned.tsx (119), ref_node_path (111), ref_https (109), RolesPage.tsx (106), App.tsx (105), send-notification/index.ts (84), dependencies (81), package.json (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (55)
+- docs/qa/05-PROGRESSO.md (56)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (20)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `4aa85d4` fix: painel do mapa nao zera mais os limiares de alerta (#566)
 - 2026-11-29 `07f3752` fix: painel de saude para de mostrar uptime e conexoes inventados (#565)
 - 2026-11-29 `0a0162f` fix: Fila de Jobs para de confirmar acao que nao acontece (#564)
 - 2026-11-29 `35a9be1` fix: disponibilidade do SLO nao fica mais negativa e bate com o grafico (#563)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `8a7f79c` fix: valida raio e ETA de aproximacao no formulario e na edge (#549)
 - 2026-11-29 `05ac16c` fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)
 - 2026-11-29 `ec69978` feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)
-- 2026-11-29 `be166e9` test: testes do menu por papel importam o app; remove validacao copiada (etapa 135) (#546)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
