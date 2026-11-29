@@ -273,6 +273,19 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 056 — Policy pública de leitura em alert_configurations sobreviveu ao fix de 22/11 — onda 1 — Baixa
 - [x] 057 — Arquivos de documentacao e bundle n8n na raiz expoem dado real de negocio e identificacao da conta — onda 1 — Baixa
 - [x] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
+- [x] 056 — Policy pública de leitura em alert_configurations sobreviveu ao fix de 22/11 —
+  > onda 1 — Baixa
+  > `20260828000001_seed_fix_rls.sql:111` cria `"Public can view alert configs" ... TO anon`; o fix de 22/11 tratou só o
+  > INSERT dessa tabela e o `20261122150100` não a inclui na lista. Migration nova
+  > `20261129010000_drop_public_view_alert_configs.sql`: `DROP POLICY IF EXISTS` dessa policy + varredura dirigida por
+  > `pg_policies` de qualquer `Public can %` restante concedida a `anon`. As de leitura por papel não foram tocadas
+  > (`Admins managers can view alert configs`, `Viewers can view alert configs`).
+  > Como o revisor registrou, isto é **higiene**: a exposição já está contida pelo REVOKE de 20260902000000. Entrou numa
+  > migration própria porque a fila de DDL pendentes já é grande e juntar exigiria rebase de PR aberta.
+  > Provado em `llv41`: 4 policies antes (2 de `anon`, 2 por papel) → 2 depois (só as por papel);
+  > `count(*) FILTER (roles contendo anon)` = **0**.
+- [ ] 057 — Arquivos de documentacao e bundle n8n na raiz expoem dado real de negocio e identificacao da conta — onda 1 — Baixa
+- [ ] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
 
 ### Onda 2 — Fluxos principais quebrados
 
