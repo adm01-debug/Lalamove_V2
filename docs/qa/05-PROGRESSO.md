@@ -492,7 +492,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 250 — Busca de erros monta o filtro do PostgREST por concatenação: vírgula ou parêntese no termo quebra a consulta — onda 7 — Média
 - [ ] 251 — CSV de Relatórios traz a coluna "Tempo Médio (min)" sempre zerada — onda 7 — Média
 - [ ] 252 — Rate Limiting: "Total Requests" conta linhas de log (teto 500) ignorando request_count, e o gráfico "Últimas 24 horas" são os últimos 24 registros — onda 7 — Média
-- [ ] 253 — SLO: o "orçamento de erro" da latência não é orçamento — indicador saudável aparece com 0% livre — onda 7 — Média
+- [x] 253 — SLO: o "orçamento de erro" da latência não é orçamento — indicador saudável aparece com 0% livre — onda 7 — Média
 - [ ] 254 — Saúde geral cai para "degradado" sem incidente: sistema ocioso e ausência de canais realtime são tratados como falha — onda 7 — Média
 - [ ] 255 — Score de Performance mostra 0/100 "Ruim" quando ainda não há métricas e normaliza o resultado pelo que foi coletado — onda 7 — Média
 - [ ] 256 — Command palette lista todas as rotas de administração sem filtro de papel e fica ativa na tela pública de login — onda 7 — Média

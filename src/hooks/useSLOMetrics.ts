@@ -116,6 +116,21 @@ function classify(
   return 'breached';
 }
 
+/**
+ * Percentual do orcamento de latencia ja consumido.
+ *
+ * O alvo e "p95 <= latencyP95Ms", entao a violacao tolerada e 5% das
+ * requisicoes acima do alvo. Consumido = quanto desses 5% ja foi gasto.
+ * (Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas
+ * encostava no alvo — mesma situacao que o cartao classificava 'healthy'.)
+ */
+export function latencyBudgetConsumed(durations: number[]): number {
+  const target = SLO_TARGETS.latencyP95Ms;
+  if (target <= 0 || durations.length === 0) return 0;
+  const violationRate = (durations.filter((d) => d > target).length / durations.length) * 100;
+  return violationRate > 0 ? Math.min((violationRate / 5) * 100, 999) : 0;
+}
+
 function bucketConfig(windowMs: number): { count: number; sizeMs: number; fmt: (d: Date) => string } {
   const hour = 60 * 60 * 1000;
   if (windowMs <= hour) {
@@ -217,8 +232,7 @@ async function fetchSLOMetrics(window: SLOWindow): Promise<SLOMetrics> {
   const failBudget = SLO_TARGETS.failureRate;
   const failConsumed = failBudget > 0 ? Math.min((failureRateValue / failBudget) * 100, 999) : 0;
 
-  const latBudget = SLO_TARGETS.latencyP95Ms;
-  const latConsumed = latBudget > 0 ? Math.min((latency.p95 / latBudget) * 100, 999) : 0;
+  const latConsumed = latencyBudgetConsumed(durations);
 
   const availability: SLOIndicator = {
     value: Math.round(availabilityValue * 1000) / 1000,
