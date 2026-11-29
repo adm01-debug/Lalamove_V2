@@ -298,7 +298,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 078 — Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta
 - [ ] 079 — Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta
 - [ ] 080 — Salvar permissões sempre falha: a chave do pendingChanges é quebrada por split('-') em UUID — onda 2 — Alta
-- [ ] 081 — "Total de motoristas" do Analytics vem de uma consulta com limit(10) e nunca passa de 10 — onda 2 — Alta
+- [x] 081 — "Total de motoristas" do Analytics vem de uma consulta com limit(10) e nunca passa de 10 — onda 2 — Alta
 - [ ] 082 — Página "Fila de Jobs" não lê a tabela job_queue real; "Processando" e "Tempo Médio" são constantes — onda 2 — Alta
 - [ ] 083 — SLO: disponibilidade soma falhas que não estão no total de requisições e pode ficar negativa; o gráfico usa outra fórmula — onda 2 — Alta
 
@@ -574,3 +574,7 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 081 — "Total de motoristas" do Analytics vem de uma consulta com limit(10) e nunca passa de 10 (A-042)
+  > **Causa confirmada.** `useAnalyticsData.ts:30` servia o ranking "Top Motoristas" (`limit(10)`) e `:81` usava `drivers.length` como total da frota — o card travava em 10.
+  > **Fix:** consulta separada `from('drivers').select('*', { count: 'exact', head: true })` (mesmo padrão de `useMetrics.ts`), sem trazer linhas; `limit(10)` continua só no ranking. Se a contagem falhar, o card mostra `—` em vez de número errado. `change: 0` segue fixo — a tabela `drivers` não tem coluna segura de entrada na frota para recorte.
+  > **Teste trava:** `src/hooks/__tests__/useAnalyticsData.test.ts` — com o código antigo `3 failed | 1 passed`, com o fix `4 passed`. `tsc --noEmit` limpo; 27 arquivos / 147 testes passed.

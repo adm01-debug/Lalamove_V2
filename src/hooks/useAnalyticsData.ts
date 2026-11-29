@@ -25,9 +25,12 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
   const prevStartDate = startOfDay(subDays(new Date(), (days * 2) - 1)).toISOString();
   const prevEndDate = startOfDay(subDays(new Date(), days)).toISOString();
 
-  const [ordersRes, driversRes, approvalsRes, alertsRes, prevOrdersRes, prevApprovalsRes, prevAlertsRes] = await Promise.all([
+  const [ordersRes, driversRes, driversCountRes, approvalsRes, alertsRes, prevOrdersRes, prevApprovalsRes, prevAlertsRes] = await Promise.all([
     supabase.from('lalamove_orders').select('id, status, created_at, actual_delivery, scheduled_at, driver_id').gte('created_at', startDate).lte('created_at', endDate),
+    // Ranking: limitado a 10 por design.
     supabase.from('drivers').select('id, name, completed_deliveries, rating, success_rate, total_deliveries').order('completed_deliveries', { ascending: false }).limit(10),
+    // Total da frota: contagem sem trazer linhas (o ranking acima nunca passa de 10).
+    supabase.from('drivers').select('*', { count: 'exact', head: true }),
     supabase.from('driver_approval_queue').select('id, status, requested_at').gte('requested_at', startDate).lte('requested_at', endDate),
     supabase.from('alerts').select('id, severity, created_at').gte('created_at', startDate).lte('created_at', endDate),
     supabase.from('lalamove_orders').select('id, status').gte('created_at', prevStartDate).lte('created_at', prevEndDate),
@@ -37,6 +40,7 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
 
   const orders = ordersRes.data || [];
   const drivers = driversRes.data || [];
+  const driversCount = driversCountRes.error ? null : (driversCountRes.count ?? null);
   const approvals = approvalsRes.data || [];
   const alerts = alertsRes.data || [];
   const prevOrders = prevOrdersRes.data || [];
@@ -78,10 +82,9 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
   const performanceData = [
     { metric: 'Tempo médio de entrega', value: `${avgDeliveryMins}min`, change: avgDeliveryMins > 0 ? -5 : 0, trend: 'down' as const },
     { metric: 'Taxa de sucesso', value: `${successRate}%`, change: calcChange(parseFloat(successRate), prevSuccessRate), trend: parseFloat(successRate) >= prevSuccessRate ? 'up' as const : 'down' as const },
-    { metric: 'Total de motoristas', value: `${drivers.length}`, change: 0, trend: 'up' as const },
+    { metric: 'Total de motoristas', value: driversCount === null ? '—' : `${driversCount}`, change: 0, trend: 'up' as const },
     { metric: 'Aprovações no período', value: `${approvals.length}`, change: calcChange(approvals.length, (prevApprovalsRes.data || []).length), trend: approvals.length >= (prevApprovalsRes.data || []).length ? 'up' as const : 'down' as const },
   ];
-
   return {
     chartData,
     pieData,
