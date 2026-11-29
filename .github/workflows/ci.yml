@@ -215,30 +215,6 @@ jobs:
       - name: Run SQL geo trigger harness
         run: bash supabase/tests/run.sh
 
-  edge-integration-tests:
-    name: Deno Edge Function I/O Integration Tests
-    runs-on: ubuntu-24.04
-    # Testes de I/O reais chamam as Edge Functions IMPLANTADAS; sÃ³ rodam quando
-    # os secrets do ambiente estÃ£o disponÃ­veis (push na main).
-    if: github.ref == 'refs/heads/main'
-    needs: contract-tests
-    steps:
-      - uses: actions/checkout@v7
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: v1.x
-      - name: Write .env for integration tests
-        run: |
-          echo "VITE_SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}" >> .env
-          echo "VITE_SUPABASE_PUBLISHABLE_KEY=${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}" >> .env
-          echo "SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}" >> .env
-          # As acoes testadas exigem admin/manager, entao o teste autentica com
-          # a secret key (role service_role), entao requireRole libera.
-          echo "SUPABASE_SERVICE_ROLE_KEY=${{ secrets.SUPABASE_SECRET_KEY }}" >> .env
-      - name: Run Edge Function I/O integration tests
-        run: deno test --allow-net --allow-env --allow-read supabase/functions/_shared/contract.integration.test.ts
-
   geo-sql-tests:
     name: Geo geometry SQL tests
     runs-on: ubuntu-24.04

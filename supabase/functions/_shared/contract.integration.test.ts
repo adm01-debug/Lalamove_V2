@@ -34,6 +34,8 @@ const SUPABASE_URL = Deno.env.get("VITE_SUPABASE_URL")!;
 // As functions implantadas rodam com verify_jwt e varias acoes exigem papel
 // admin/manager (requireRole em _shared/auth.ts). A anon key nao e usuario e
 // devolvia 401 em todo teste; a chamada interna legitima usa a secret key.
+// Este job roda no deploy-edges.yml (push em main), o unico lugar onde o
+// guarda de secrets permite uma chave privilegiada.
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 assertExists(SUPABASE_URL, "VITE_SUPABASE_URL ausente no .env");
