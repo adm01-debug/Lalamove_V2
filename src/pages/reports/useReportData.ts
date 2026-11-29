@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { calcularPontualidade } from '@/lib/pontualidade';
 
 export interface DeliveryStats {
   totalDeliveries: number;
@@ -96,11 +97,6 @@ export function useReportData(period: string) {
         }
       });
 
-      let onTimeCount = 0;
-      completedOrders.forEach(order => {
-        if (order.actual_delivery && order.estimated_delivery && new Date(order.actual_delivery) <= new Date(order.estimated_delivery)) onTimeCount++;
-      });
-
       const activeDriverIds = new Set(orders?.map(o => o.driver_id).filter(Boolean));
 
       setStats({
@@ -108,7 +104,8 @@ export function useReportData(period: string) {
         completedDeliveries: completedOrders.length,
         cancelledDeliveries: cancelledOrders.length,
         avgDeliveryTime: deliveriesWithTime > 0 ? Math.round(totalDeliveryTime / deliveriesWithTime) : 0,
-        onTimeRate: completedOrders.length > 0 ? Math.round((onTimeCount / completedOrders.length) * 100) : 0,
+        // Mesma regra do painel e do SLA (src/lib/pontualidade.ts).
+        onTimeRate: calcularPontualidade(completedOrders).taxa ?? 0,
         totalDrivers: drivers?.length || 0,
         activeDrivers: activeDriverIds.size,
       });

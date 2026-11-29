@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { startOfDay, subDays } from 'date-fns';
 import { TZDate } from '@date-fns/tz';
 import { DashboardStats } from '@/types';
+import { calcularPontualidade } from '@/lib/pontualidade';
 
 export type { DashboardStats } from '@/types';
 
@@ -89,7 +90,7 @@ async function fetchDashboardStats(): Promise<DashboardStatsResult> {
   const activeDriversResult = value<{ count: number | null }>(5);
   const deliveryTimesResult = value<{ data: { scheduled_at: string | null; actual_delivery: string | null; estimated_delivery: string | null }[] | null }>(6);
 
-  // Calculate average delivery time and on-time rate (só pares completos)
+  // Calculate average delivery time (só pares completos)
   let avgDeliveryTime = 0;
   let onTimeRate = 0;
   
@@ -98,28 +99,21 @@ async function fetchDashboardStats(): Promise<DashboardStatsResult> {
       (order) => order.scheduled_at && order.actual_delivery,
     );
     let totalMinutes = 0;
-    let onTimeCount = 0;
 
     complete.forEach((order) => {
       const scheduled = new Date(order.scheduled_at!).getTime();
       const actual = new Date(order.actual_delivery!).getTime();
-      const diffMinutes = Math.round((actual - scheduled) / (1000 * 60));
-      totalMinutes += Math.max(0, diffMinutes);
-
-      // Consider on-time if delivered within estimated time or within 15 min of scheduled
-      if (order.estimated_delivery) {
-        const estimated = new Date(order.estimated_delivery).getTime();
-        if (actual <= estimated) onTimeCount++;
-      } else {
-        if (diffMinutes <= 60) onTimeCount++;
-      }
+      totalMinutes += Math.max(0, Math.round((actual - scheduled) / (1000 * 60)));
     });
 
     if (complete.length > 0) {
       avgDeliveryTime = Math.round(totalMinutes / complete.length);
-      onTimeRate = Math.round((onTimeCount / complete.length) * 100);
     }
   }
+
+  // Pontualidade: mesma regra do painel de SLA e dos relatorios
+  // (src/lib/pontualidade.ts) — pedido sem prazo registrado nao conta como pontual.
+  onTimeRate = calcularPontualidade(deliveryTimesResult?.data ?? []).taxa ?? 0;
 
   return {
     totalOrders: ordersResult?.count ?? 0,

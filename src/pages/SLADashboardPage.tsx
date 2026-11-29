@@ -153,6 +153,11 @@ export function SLADashboardPage() {
                 <p className="text-xs text-muted-foreground">Atrasadas</p>
               </div>
             </div>
+            {metrics.onTimeUnmeasurable > 0 && (
+              <p className="mt-3 text-xs text-muted-foreground">
+                {metrics.onTimeUnmeasurable} entrega(s) sem prazo registrado — fora do cálculo de pontualidade.
+              </p>
+            )}
           </div>
         </Card>
 

@@ -4,6 +4,7 @@ import { startOfDay, endOfDay, subDays, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { logger } from '@/utils/logger';
 import { useRegionResolution, coordKey, type Coord } from '@/hooks/useRegionResolver';
+import { calcularPontualidadeDecimal, pedidoNoPrazo } from '@/lib/pontualidade';
 
 /**
  * Filtros avançados aplicáveis ao histórico de entregas.
@@ -334,7 +335,6 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
       : 0;
 
     const completedRows = filtered.filter((r) => isCompleted(r.status));
-    const onTime = completedRows.filter((r) => (r.delay_minutes || 0) <= 0).length;
 
     const podRequired = filtered.filter((r) => r.requires_pod);
     const podDone = podRequired.filter((r) => r.pod_received).length;
@@ -347,7 +347,9 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
       cancellationRate: total ? round((cancelled / total) * 100, 1) : 0,
       avgDuration,
       avgDelay,
-      onTimeRate: completedRows.length ? round((onTime / completedRows.length) * 100, 1) : 0,
+      // Mesma regra do painel e do SLA (src/lib/pontualidade.ts): pedido sem
+      // prazo/atraso registrado nao conta como pontual.
+      onTimeRate: calcularPontualidadeDecimal(completedRows),
       podComplianceRate: podRequired.length ? round((podDone / podRequired.length) * 100, 1) : 0,
     };
   }, [filtered]);
@@ -403,7 +405,7 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
       }
       if (isCompleted(r.status)) {
         g.completed += 1;
-        if ((r.delay_minutes || 0) <= 0) g.onTime += 1;
+        if (pedidoNoPrazo(r) === true) g.onTime += 1;
       }
       map.set(region, g);
     });
@@ -463,7 +465,7 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
       const completed = set.filter((r) => isCompleted(r.status));
       const cancelled = set.filter((r) => isCancelled(r.status)).length;
       const totalCost = set.reduce((a, r) => a + (r.total_cost || 0), 0);
-      const onTime = completed.filter((r) => (r.delay_minutes || 0) <= 0).length;
+      const onTime = completed.filter((r) => pedidoNoPrazo(r) === true).length;
       return {
         deliveries: total,
         totalCost: round(totalCost, 2),

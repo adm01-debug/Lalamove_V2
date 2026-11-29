@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useCallback } from 'react';
 import { useSLAMetricsRealtime } from './useRealtimeSubscriptions';
 import { logger } from '@/utils/logger';
+import { calcularPontualidade, pedidoNoPrazo } from '@/lib/pontualidade';
 
 export interface SLAMetrics {
   // Delivery metrics
@@ -11,6 +12,8 @@ export interface SLAMetrics {
   lateDeliveries: number;
   atRiskDeliveries: number;
   onTimeRate: number | null;
+  /** Pedidos entregues sem prazo registrado: ficam fora do calculo de pontualidade. */
+  onTimeUnmeasurable: number;
   
   // Time metrics
   avgDeliveryTime: number;
@@ -86,16 +89,11 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
   const completedOrders = orders.filter(o => o.status === 'COMPLETED');
   const activeOrders = orders.filter(o => ['ON_GOING', 'PICKED_UP', 'MATCHED'].includes(o.status));
   
-  // On-time calculation (within estimated delivery time)
-  const onTimeOrders = completedOrders.filter(o => {
-    if (!o.estimated_delivery || !o.actual_delivery) return true;
-    return new Date(o.actual_delivery) <= new Date(o.estimated_delivery);
-  });
-  
-  const lateOrders = completedOrders.filter(o => {
-    if (!o.estimated_delivery || !o.actual_delivery) return false;
-    return new Date(o.actual_delivery) > new Date(o.estimated_delivery);
-  });
+  // Pontualidade: regra unica em src/lib/pontualidade.ts. Pedido sem prazo
+  // registrado nao conta como pontual — fica fora do denominador.
+  const pontualidade = calcularPontualidade(completedOrders);
+  const onTimeOrders = completedOrders.filter(o => pedidoNoPrazo(o) === true);
+  const lateOrders = completedOrders.filter(o => pedidoNoPrazo(o) === false);
 
   // At-risk: active orders with ETA exceeded or about to exceed
   const atRiskOrders = activeOrders.filter(o => {
@@ -169,11 +167,9 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     count
   }));
 
-  // Sem entrega concluida hoje nao existe taxa: `null` (a tela mostra "sem dados")
+  // Sem pedido mensuravel nao existe taxa: `null` (a tela mostra "sem dados")
   // em vez do 100% fabricado que escondia atraso.
-  const onTimeRate = completedOrders.length > 0
-    ? Math.round((onTimeOrders.length / completedOrders.length) * 100)
-    : null;
+  const onTimeRate = pontualidade.taxa;
 
   return {
     totalActiveDeliveries: activeOrders.length,
@@ -181,6 +177,7 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     lateDeliveries: lateOrders.length,
     atRiskDeliveries: atRiskOrders.length,
     onTimeRate,
+    onTimeUnmeasurable: pontualidade.semPrazo,
     avgDeliveryTime,
     avgPickupTime: Math.round(avgDeliveryTime * 0.3), // Estimate
     fastestDelivery,
