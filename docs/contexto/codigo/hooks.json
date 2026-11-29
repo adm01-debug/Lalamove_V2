@@ -424,9 +424,10 @@
    "arquivo": "src/hooks/useActiveAlerts.ts",
    "hooks_exportados": [
     "useActiveAlerts",
-    "useAlertActions"
+    "useAlertActions",
+    "useAlertsRealtimeSubscription"
    ],
-   "linhas": 169,
+   "linhas": 175,
    "dominio": "hooks",
    "tabelas": [
     "alerts"
@@ -451,7 +452,7 @@
     "src/pages/AlertsPage.tsx",
     "src/pages/DashboardRedesigned.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAdvancedReports.ts",

@@ -720,11 +720,12 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 381,
+   "linhas": 384,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAccessibility",
     "useActiveAlerts",
+    "useAlertsRealtimeSubscription",
     "useAnnounce",
     "useApprovalStats",
     "useAuth",

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `71380813adc1d8678cb73f357ff0390ed9daba1b` (2026-11-28T21:27:18-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `87b5e6bd45eaa342db239e5d44912479183bbc82` (2026-11-28T22:00:21-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (651), SQL (227), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
+- linguagens: TypeScript (652), SQL (227), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1199 |
-| arquivos_codigo | 766 |
-| linhas_codigo | 149241 |
+| arquivos_total | 1200 |
+| arquivos_codigo | 767 |
+| linhas_codigo | 149297 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 216 |
 | cron_jobs | 24 |
-| testes | 210 |
+| testes | 211 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 116 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (132), src/pages (88), src/hooks (3)
 - hooks: src/hooks (86), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (32), src/utils (6), src/integrations (4)
-- testes: supabase/functions/<edge> (65), co-localizado (__tests__) (62), guards em scripts/ (47)
+- testes: supabase/functions/<edge> (65), co-localizado (__tests__) (63), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -75,14 +75,14 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/auth | 0 | 0 | 9 | 5 | 2 | 5 |
 | components/dashboard | 0 | 0 | 13 | 45 | 5 | 8 |
 | components/lalamove | 0 | 0 | 6 | 8 | 1 | 0 |
-| components/layout | 0 | 0 | 6 | 172 | 15 | 37 |
+| components/layout | 0 | 0 | 6 | 173 | 15 | 37 |
 | components/map | 0 | 0 | 20 | 22 | 2 | 4 |
 | components/orders | 0 | 0 | 9 | 37 | 7 | 8 |
 | components/ui | 0 | 0 | 63 | 8 | 0 | 0 |
 | functions | 0 | 0 | 92 | 0 | 6 | 49 |
-| hooks | 0 | 0 | 87 | 232 | 16 | 54 |
+| hooks | 0 | 0 | 87 | 233 | 16 | 54 |
 | lib | 0 | 0 | 32 | 8 | 3 | 0 |
-| pages | 49 | 56 | 57 | 211 | 15 | 54 |
+| pages | 49 | 56 | 57 | 212 | 15 | 54 |
 | pages/map-tools | 0 | 0 | 7 | 9 | 1 | 0 |
 | pages/reports | 0 | 0 | 5 | 1 | 0 | 3 |
 | pages/settings | 0 | 0 | 5 | 1 | 0 | 1 |
@@ -295,13 +295,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10269 nós · 21403 arestas · 713 comunidades · grafo do commit `71380813`
-- comunidades maiores: cn (258), button.tsx (143), badge.tsx (123), geo-gateway/index.ts (122), @tanstack/react-query (109), Sidebar.tsx (108), client.ts (106), 4. Componentes, hooks, libs e estado — **revisado** (100), ref_node_path (97), AppLayout.tsx (96), AlertConfigCard.tsx (93), schemas.ts (85)
+- 10273 nós · 21417 arestas · 729 comunidades · grafo do commit `87b5e6bd`
+- comunidades maiores: cn (242), App.tsx (163), button.tsx (158), ref_https (124), ref_node_path (107), AlertConfigCard.tsx (106), send-notification/index.ts (89), schemas.ts (86), client.ts (81), dependencies (81), 🪝 Hooks Personalizados (80), lucide-react (77)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
-- docs/qa/05-PROGRESSO.md (28)
+- docs/qa/05-PROGRESSO.md (29)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (18)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `87b5e6b` fix: alertas em tempo real passam a ter um unico assinante no AppLayout (#496)
 - 2026-11-28 `7138081` fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)
 - 2026-11-28 `7b1435a` docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)
 - 2026-11-28 `bb94679` fix: CORS decidido por origem da requisicao (etapa 058) (#470)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `6e3e44b` fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)
 - 2026-11-28 `2814d75` fix: papel temporario vencido deixa de liberar acesso na interface (#449)
 - 2026-11-28 `fd1d050` fix: login por biometria verifica a assinatura no servidor (#438)
-- 2026-11-28 `32c7f3b` fix: exportacao em PDF escapa o texto do banco (#448)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

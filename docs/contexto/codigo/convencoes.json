@@ -22,7 +22,7 @@
   ],
   "testes": [
    "supabase/functions/<edge> (65)",
-   "co-localizado (__tests__) (62)",
+   "co-localizado (__tests__) (63)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: alertas em tempo real passam a ter um unico assinante no AppLayout (#496)",
    "fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)",
    "docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)",
    "fix: CORS decidido por origem da requisicao (etapa 058) (#470)",
-   "docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)",
-   "fix: guarda de transicao de status no webhook (etapa 060) (#472)"
+   "docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

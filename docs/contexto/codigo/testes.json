@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 210,
+ "total": 211,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 63,
   "guard (node --test)": 34,
-  "unit (vitest)": 95
+  "unit (vitest)": 96
  },
  "onde_ficam": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 62
+   "arquivos": 63
   },
   {
    "padrao": "guards em scripts/",
@@ -735,6 +735,15 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useActiveAlertsAssinatura.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 47,
+   "testa": [
+    "src/hooks/useActiveAlerts.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useAlertGrouping.test.ts",
@@ -1984,7 +1993,7 @@
   "src/components/ui/button.tsx": 2,
   "src/components/ui/select.tsx": 1,
   "src/components/ui/tabs.tsx": 1,
-  "src/hooks/useActiveAlerts.ts": 1,
+  "src/hooks/useActiveAlerts.ts": 2,
   "src/hooks/useAdvancedReports.ts": 1,
   "src/hooks/useAlertConfigurations.ts": 1,
   "src/hooks/useAlertGrouping.ts": 1,

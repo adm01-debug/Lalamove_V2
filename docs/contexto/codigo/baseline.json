@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "71380813adc1d8678cb73f357ff0390ed9daba1b",
+  "commit": "87b5e6bd45eaa342db239e5d44912479183bbc82",
   "branch": "main",
-  "data_commit": "2026-11-28T21:27:18-03:00",
+  "data_commit": "2026-11-28T22:00:21-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "87b5e6b",
+    "data": "2026-11-28",
+    "assunto": "fix: alertas em tempo real passam a ter um unico assinante no AppLayout (#496)"
+   },
    {
     "sha": "7138081",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "da51bca",
     "data": "2026-11-28",
     "assunto": "fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)"
-   },
-   {
-    "sha": "a715454",
-    "data": "2026-11-28",
-    "assunto": "fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)"
    }
   ],
-  "arquivos_mudados_7d": 491,
+  "arquivos_mudados_7d": 487,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,15 +161,15 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 32
+    "mudancas": 33
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 29
    },
    {
     "pasta": "supabase/functions/lalamove-api",
     "mudancas": 29
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 28
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1199,
-  "arquivos_codigo": 766,
-  "linhas_codigo": 149241,
+  "arquivos_total": 1200,
+  "arquivos_codigo": 767,
+  "linhas_codigo": 149297,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 216,
   "cron_jobs": 24,
-  "testes": 210,
+  "testes": 211,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -520,11 +520,11 @@
   },
   "src/components": {
    "arquivos": 168,
-   "linhas": 30011
+   "linhas": 30014
   },
   "src/hooks": {
-   "arquivos": 117,
-   "linhas": 20325
+   "arquivos": 118,
+   "linhas": 20378
   },
   "src/i18n": {
    "arquivos": 1,

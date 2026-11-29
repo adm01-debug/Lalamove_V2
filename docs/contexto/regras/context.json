@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "71380813adc1d8678cb73f357ff0390ed9daba1b",
+  "sha": "87b5e6bd45eaa342db239e5d44912479183bbc82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 00:38 UTC",
-  "files_total": 1193,
-  "code_files": 1002,
-  "code_lines": 171970
+  "generated_at": "2026-11-29 01:24 UTC",
+  "files_total": 1194,
+  "code_files": 1003,
+  "code_lines": 172026
  },
  "version": "1.3.2",
- "facts_hash": "d01a522d9b4785fe",
+ "facts_hash": "0490988dcef23413",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 404,
+   ".ts": 405,
    ".tsx": 247,
    ".sql": 227,
    ".mjs": 111,
@@ -21132,6 +21132,10 @@
     "file": "src/hooks/useAchievementsSystem.tsx"
    },
    {
+    "name": "useAlertsRealtimeSubscription",
+    "file": "src/hooks/useActiveAlerts.ts"
+   },
+   {
     "name": "useActiveAlerts",
     "file": "src/hooks/useActiveAlerts.ts"
    },
@@ -22625,7 +22629,7 @@
   {
    "module": "src/components",
    "files": 168,
-   "lines": 30011,
+   "lines": 30014,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22802,8 +22806,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 117,
-   "lines": 20325,
+   "files": 118,
+   "lines": 20378,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -22862,7 +22866,7 @@
     "use-mobile.tsx: useIsMobile",
     "useAccessibility.tsx: useAccessibility, useAnnounce, SkipLink, useInputMethod",
     "useAchievementsSystem.tsx: AchievementId, AchievementRarity, Achievement, ACHIEVEMENTS, RARITY_COLORS, AchievementsProvider",
-    "useActiveAlerts.ts: useActiveAlerts, useAlertActions",
+    "useActiveAlerts.ts: useAlertsRealtimeSubscription, useActiveAlerts, useAlertActions",
     "useAdvancedReports.ts: AdvancedReportFilters, DEFAULT_FILTERS, CostSummary, PerformanceSummary, GeoRow, WeightedGeoPoint",
     "useAlertConfigurations.ts: AlertConfiguration, useAlertConfigurations, useUpdateAlertConfiguration, useCreateAlertConfiguration, useDeleteAlertConfiguration",
     "useAlertGrouping.ts: GroupBy, SortBy, ViewMode, GroupedAlerts, alertIcons, severityConfig",
@@ -40879,6 +40883,18 @@
    {
     "file": "src/hooks/__tests__/useActiveAlerts.test.ts",
     "name": "deve mapear todos os tipos de alerta"
+   },
+   {
+    "file": "src/hooks/__tests__/useActiveAlertsAssinatura.test.ts",
+    "name": "useActiveAlerts — assinatura em tempo real"
+   },
+   {
+    "file": "src/hooks/__tests__/useActiveAlertsAssinatura.test.ts",
+    "name": "ler alertas nao assina o canal (senao desmontar a tela mata o tempo real das outras)"
+   },
+   {
+    "file": "src/hooks/__tests__/useActiveAlertsAssinatura.test.ts",
+    "name": "a assinatura dedicada e quem chama o canal, respeitando o enabled"
    },
    {
     "file": "src/hooks/__tests__/useAlertGrouping.test.ts",
@@ -64304,7 +64320,7 @@
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 381,
+   "lines": 384,
    "exports": [
     "function AppLayout"
    ],
@@ -66935,8 +66951,9 @@
   },
   "src/hooks/useActiveAlerts.ts": {
    "path": "src/hooks/useActiveAlerts.ts",
-   "lines": 169,
+   "lines": 175,
    "exports": [
+    "function useAlertsRealtimeSubscription",
     "function useActiveAlerts",
     "function useAlertActions"
    ],
@@ -66974,6 +66991,7 @@
     "Falha ao reconhecer alerta."
    ],
    "hooks": [
+    "useAlertsRealtimeSubscription",
     "useActiveAlerts",
     "useAlertActions"
    ],
@@ -71734,6 +71752,16 @@
     "deve propagar erro do supabase",
     "deve mapear todos os tipos de severidade",
     "deve mapear todos os tipos de alerta"
+   ]
+  },
+  "src/hooks/__tests__/useActiveAlertsAssinatura.test.ts": {
+   "path": "src/hooks/__tests__/useActiveAlertsAssinatura.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "useActiveAlerts — assinatura em tempo real",
+    "ler alertas nao assina o canal (senao desmontar a tela mata o tempo real das outras)",
+    "a assinatura dedicada e quem chama o canal, respeitando o enabled"
    ]
   },
   "src/hooks/__tests__/useAlertGrouping.test.ts": {
@@ -83452,10 +83480,22 @@
   }
  },
  "git": {
-  "sha": "71380813adc1d8678cb73f357ff0390ed9daba1b",
+  "sha": "87b5e6bd45eaa342db239e5d44912479183bbc82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "87b5e6b",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: alertas em tempo real passam a ter um unico assinante no AppLayout (#496)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/layout/AppLayout.tsx",
+     "src/hooks/__tests__/useActiveAlertsAssinatura.test.ts",
+     "src/hooks/useActiveAlerts.ts"
+    ]
+   },
    {
     "sha": "7138081",
     "date": "2026-11-28",
@@ -83829,22 +83869,12 @@
      "supabase/functions/geo-admin/rotation.test.ts",
      "supabase/migrations/20261122140000_fix_crons_dispatcher.sql"
     ]
-   },
-   {
-    "sha": "e53b214",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: TypeScript 6.0.3 com i18next 27 (TS 7 bloqueado pelo typescript-eslint) (#420)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    26
+    27
    ],
    [
     "supabase/functions/_shared/schemas.ts",
@@ -83919,7 +83949,7 @@
     2
    ],
    [
-    "src/hooks/__tests__/useSLAMetrics.test.ts",
+    "src/components/layout/AppLayout.tsx",
     1
    ]
   ]
