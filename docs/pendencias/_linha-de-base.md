@@ -14,9 +14,9 @@
 ## Inventário do sistema (estado atual, com evidência)
 
 - **Páginas**: 50+ em src/pages/; rotas em src/App.tsx:139-205 com RBAC via ProtectedRoute.
-- **Edge functions**: 27 em supabase/functions/ (excluindo _shared).
+- **Edge functions**: 30 em supabase/functions/ (excluindo _shared).
 - **Hooks**: 83 em src/hooks/.
-- **Migrations**: 157 arquivos em supabase/migrations/ (42 com CREATE TABLE; 80 CREATE TABLE total, views/RPCs inclusive).
+- **Migrations**: 219 arquivos em supabase/migrations/ (`ls supabase/migrations/*.sql | wc -l`); 42 arquivos com CREATE TABLE.
 - **Banco real**: iecgydonctmabiijadsf (Supabase Cloud). Sem MCP desta sessão apontando para ele — consultas a produção = NÃO VERIFICADO. Fonte: docs/agentes/banco.md.
 - **Tabelas reais conhecidas** (via OpenAPI PostgREST com secret key, sessões anteriores): drivers, lalamove_orders, lalamove_stops, lalamove_status_history, driver_incidents, driver_approval_queue, active_tracking, tracking_events, alerts, mcp_diagnostics_grants, query_telemetry + RPCs mcp_exec, mcp_introspect, can_run_db_diagnostics.
 

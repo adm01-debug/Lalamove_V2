@@ -320,7 +320,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 097 — Schema local divergente do de produção: CREATE TABLE IF NOT EXISTS antigo vence e as migrations de restauração viram no-op — onda 3 — Média
 - [ ] 098 — Valor de enum DRIVER_ASSIGNED pode não existir em produção, derrubando o alerta de motorista designado — onda 3 — Média
 - [ ] 099 — tracking_events perdeu chave primária e as duas chaves estrangeiras ao ser reparticionada — onda 3 — Média
-- [ ] 100 — Contagens de inventario erradas e em cadeia nos docs de agentes: 153/157 migrations contra 191 reais, 4 specs e2e contra 7, 6 rotas com MFA contra 7 — onda 3 — Média
+- [x] 100 — Contagens de inventario erradas e em cadeia nos docs de agentes: 153/157 migrations contra 191 reais, 4 specs e2e contra 7, 6 rotas com MFA contra 7 — onda 3 — Média
 - [ ] 101 — O indice do backlog (docs/pendencias/README.md) nao lista P-14, P-15 e P-16 — inclusive o unico item ativo da fila — onda 3 — Média
 - [ ] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
 - [ ] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
@@ -536,6 +536,24 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
 - [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
 - [ ] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
+
+- [x] 100 — Contagens de inventario dos docs de agentes (M-021)
+  > Numeros reais medidos em `origin/main`: **219** migrations (`20241231000000` a
+  > `20261128210000`), **30** edge functions (sem `_shared`), **8** ocorrencias de `requireMFA`
+  > em `src/App.tsx` (`/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`,
+  > `/settings/lalamove`, `/settings/maps`, `/settings/messaging`, `/external-data`) e **7** specs
+  > `e2e/*.e2e.ts` (`autocomplete`, `livemap-route`, `login-lockout`, `mfa`,
+  > `new-order-autocomplete`, `password-reset`, `rbac`). O plano citava 191 migrations / 7 rotas /
+  > 27 edges — tambem velho.
+  > `docs/agentes/banco.md:34` e `docs/agentes/mapa-repo.md:41` passam a citar o intervalo e o
+  > comando `ls supabase/migrations/*.sql | wc -l` (o timestamp que importa e o da ULTIMA migration,
+  > `20261128210000`); `mapa-repo.md` 27→30 edges e lista os 7 specs; deixa de cravar
+  > "153 migrations" no `db reset`. `docs/agentes/regras-dominio.md` lista as 8 rotas com MFA e troca
+  > "os quatro specs" por `e2e/*.e2e.ts`. `docs/pendencias/_linha-de-base.md`: 219 migrations e
+  > 30 edges. `inventario/estado/*.json` **nao foram tocados** (artefato de `scripts/inventario/`).
+  > `node scripts/ci/check-agents-md-integrity.mjs` = OK (8 secoes, 62326 bytes).
+  > Verificacao: `ls supabase/migrations/*.sql | wc -l` = 219; `grep -c requireMFA src/App.tsx` = 8;
+  > `ls e2e/*.e2e.ts | wc -l` = 7; `ls -d supabase/functions/*/ | grep -v _shared | wc -l` = 30.
 
 ---
 
