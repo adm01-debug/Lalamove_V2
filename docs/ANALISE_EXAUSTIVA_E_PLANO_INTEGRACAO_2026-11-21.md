@@ -88,7 +88,7 @@ Existem: `LALAMOVE_API_KEY`, `LALAMOVE_API_SECRET`, `LALAMOVE_BASE_URL`, `LALAMO
 
 ### 2.6 Conta Lalamove
 
-REST v3 produção: credenciais `pk_prod_d386…` / `sk_prod_v30C…` nos secrets. Sandbox: `https://rest.sandbox.lalamove.com/v3` (credenciais `55c6c42d…`/`253b997e…` no arquivo de credenciais, nunca configuradas). Conta web `11935024030` (Andressa Galvão, `user_fid qDdE35mo`, enterprise `is_ep=1`, carteira corporativa). URL de webhook registrada na Lalamove: **desconhecida** — `GET /v3/webhook` retorna 405; só o Partner Portal mostra.
+REST v3 produção: credenciais nos secrets (`LALAMOVE_API_KEY`/`LALAMOVE_SECRET`). Sandbox: `https://rest.sandbox.lalamove.com/v3` (credenciais de sandbox nunca configuradas). Conta web corporativa (`enterprise`, carteira corporativa) — telefone, nome e `user_fid` removidos na etapa 057. URL de webhook registrada na Lalamove: **desconhecida** — `GET /v3/webhook` retorna 405; só o Partner Portal mostra.
 
 ## 3. Visão macro: sistemas e fluxos
 
