@@ -2342,7 +2342,7 @@
    "hooks_exportados": [
     "useSLOMetrics"
    ],
-   "linhas": 328,
+   "linhas": 349,
    "dominio": "hooks",
    "tabelas": [
     "query_telemetry",
@@ -2359,7 +2359,7 @@
    "usado_por_arquivos": [
     "src/pages/SLODashboardPage.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useSoundSettings.ts",

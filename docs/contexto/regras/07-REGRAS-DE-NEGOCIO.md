@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8aefed98d` · branch `main` · 2026-11-29 15:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35a9be174c` · branch `main` · 2026-11-29 15:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2161,7 +2161,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1874 testes em 180 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1885 testes em 181 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2220,6 +2220,7 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/static-map.test.ts` | 12 | só as aproximações levam imagem · markers na ordem coleta → entrega → motorista, com rota quando há 2+ pontos · rota de um ponto só não vira path (path exige 2) · sem nenhum ponto não gera request (Google exige center/markers/path) … |
 | `scripts/db-audit/psql-environment.test.mjs` | 11 | separates URI parameters, preserves TLS and hides credentials in private temporary passfile · cleans the exact temporary password file on child failure · IPv6, escaped usernames/databases and empty password preserve libpq semantics · rejects URI overrides/ambiguous options: ${query.split( … |
 | `src/components/orders/AddressAutocomplete.test.tsx` | 11 | AddressAutocomplete — estados de falha (etapa 40) · 429 mostra  · erro sem status (rede) tem mensagem distinta do 429 · sem resultado e sem falha sugere incluir número ou CEP … |
+| `src/hooks/useSLOAvailability.test.ts` | 11 | availabilityPercent (A-044) · nunca fica negativo nem passa de 100, mesmo com mais falhas que requisicoes · calcula o percentual simples · sem requisicoes e 100 (nada falhou) … |
 | `src/lib/geo-gateway.test.ts` | 11 | countMapLoad · chama geo-gateway com a action count-map-load e o provider informado · nunca lança quando invoke retorna error (telemetria best-effort) · nunca lança quando invoke rejeita (ex.: rede fora) … |
 | `supabase/functions/_shared/channels/sms.test.ts` | 11 | toGsm7 remove acento para nao pagar 2 segmentos · smsSegments conta 160 no primeiro e 153 nos seguintes · composeSmsText corta no espaco e sinaliza truncamento · composeSmsText nao trunca mensagem curta … |
 | `supabase/functions/geo-admin/rotation.test.ts` | 11 | tokenKind separa segredo, publico e temporario · kindOfListedToken usa  · tokenFingerprint nao expoe o valor: prefixo, sufixo e tamanho · tokenFingerprint aguenta valor curto e vazio sem estourar … |
@@ -2557,6 +2558,7 @@ _nenhum item encontrado_
 | Falha de consulta nao pode virar "100% no prazo": quem decide o que mostrar | `src/hooks/useSLAMetrics.ts` |
 | Mesma regra dos outros paineis: src/lib/deliveryDuration.ts | `src/hooks/useSLAMetrics.ts` |
 | (Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas | `src/hooks/useSLOMetrics.ts` |
+| frontend. Agora ele aparece apenas em `failureSources`. | `src/hooks/useSLOMetrics.ts` |
 | Latência (apenas operações com duração medida) | `src/hooks/useSLOMetrics.ts` |
 | Request notification permission | `src/hooks/useSecurityPushNotifications.ts` |
 | `passkey-login`): o navegador anonimo nao tem permissao para gravar em | `src/hooks/useWebAuthn.ts` |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d8aefed98da4332f9f3c92938f34d9b36aaddc35",
+  "commit": "35a9be174c1630f8039ec716f5cd146c6544f245",
   "branch": "main",
-  "data_commit": "2026-11-29T12:13:09-03:00",
+  "data_commit": "2026-11-29T12:44:05-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "35a9be1",
+    "data": "2026-11-29",
+    "assunto": "fix: disponibilidade do SLO nao fica mais negativa e bate com o grafico (#563)"
+   },
    {
     "sha": "d8aefed",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "b39b612",
     "data": "2026-11-29",
     "assunto": "fix(deps): xlsx vem de @e965/xlsx no registro npm, nao do cdn.sheetjs.com (#526)"
-   },
-   {
-    "sha": "8ab1102",
-    "data": "2026-11-29",
-    "assunto": "docs: recompoe evidencia das etapas 105 e 107-113 no progresso (#524)"
    }
   ],
-  "arquivos_mudados_7d": 434,
+  "arquivos_mudados_7d": 429,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 61
+    "mudancas": 58
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -230,16 +230,16 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/geo-gateway/index.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1235,
-  "arquivos_codigo": 798,
-  "linhas_codigo": 150487,
+  "arquivos_total": 1236,
+  "arquivos_codigo": 799,
+  "linhas_codigo": 150560,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 230,
+  "testes": 231,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -519,8 +519,8 @@
    "linhas": 30177
   },
   "src/hooks": {
-   "arquivos": 124,
-   "linhas": 20741
+   "arquivos": 125,
+   "linhas": 20814
   },
   "src/i18n": {
    "arquivos": 1,

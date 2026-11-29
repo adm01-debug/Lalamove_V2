@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d8aefed98da4332f9f3c92938f34d9b36aaddc35",
+  "sha": "35a9be174c1630f8039ec716f5cd146c6544f245",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 15:14 UTC",
-  "files_total": 1229,
-  "code_files": 1037,
-  "code_lines": 173514
+  "generated_at": "2026-11-29 15:44 UTC",
+  "files_total": 1230,
+  "code_files": 1038,
+  "code_lines": 173587
  },
  "version": "1.3.2",
- "facts_hash": "959bcfef60f83638",
+ "facts_hash": "4c0ce5131da12509",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 436,
+   ".ts": 437,
    ".tsx": 247,
    ".sql": 230,
    ".mjs": 111,
@@ -22828,8 +22828,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 124,
-   "lines": 20741,
+   "files": 125,
+   "lines": 20814,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23038,7 +23038,7 @@
     "src/hooks/useRiskRules.ts",
     "src/hooks/useRole.ts",
     "src/hooks/useSLAMetrics.ts",
-    "src/hooks/useSLOMetrics.test.ts"
+    "src/hooks/useSLOAvailability.test.ts"
    ]
   },
   {
@@ -29153,6 +29153,10 @@
    {
     "file": "src/hooks/useSLOMetrics.ts",
     "text": "(Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.ts",
+    "text": "frontend. Agora ele aparece apenas em `failureSources`."
    },
    {
     "file": "src/hooks/useSLOMetrics.ts",
@@ -41230,6 +41234,50 @@
    {
     "file": "src/hooks/useNotificationHistory.test.ts",
     "name": "soma ledger e legado no mesmo criterio dos cards"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "availabilityPercent (A-044)"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "nunca fica negativo nem passa de 100, mesmo com mais falhas que requisicoes"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "calcula o percentual simples"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "sem requisicoes e 100 (nada falhou)"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "complementa a taxa de falha: os dois batem em 100"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "failureRatePercent"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "nunca passa de 100"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "sem requisicoes e 0"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "populacao alinhada entre numerador e denominador"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "frontendErrors fica fora de totalFailures (ele nao compoe totalRequests)"
+   },
+   {
+    "file": "src/hooks/useSLOAvailability.test.ts",
+    "name": "frontendErrors continua visivel em failureSources"
    },
    {
     "file": "src/hooks/useSLOMetrics.test.ts",
@@ -71912,6 +71960,24 @@
     "// em vez do 100% fabricado que escondia atraso."
    ]
   },
+  "src/hooks/useSLOAvailability.test.ts": {
+   "path": "src/hooks/useSLOAvailability.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "availabilityPercent (A-044)",
+    "nunca fica negativo nem passa de 100, mesmo com mais falhas que requisicoes",
+    "calcula o percentual simples",
+    "sem requisicoes e 100 (nada falhou)",
+    "complementa a taxa de falha: os dois batem em 100",
+    "failureRatePercent",
+    "nunca passa de 100",
+    "sem requisicoes e 0",
+    "populacao alinhada entre numerador e denominador",
+    "frontendErrors fica fora de totalFailures (ele nao compoe totalRequests)",
+    "frontendErrors continua visivel em failureSources"
+   ]
+  },
   "src/hooks/useSLOMetrics.test.ts": {
    "path": "src/hooks/useSLOMetrics.test.ts",
    "lines": 54,
@@ -71928,7 +71994,7 @@
   },
   "src/hooks/useSLOMetrics.ts": {
    "path": "src/hooks/useSLOMetrics.ts",
-   "lines": 328,
+   "lines": 349,
    "exports": [
     "type SLOWindow",
     "const SLO_TARGETS",
@@ -71938,6 +72004,8 @@
     "interface SLOTimePoint",
     "interface SLOMetrics",
     "function latencyBudgetConsumed",
+    "function availabilityPercent",
+    "function failureRatePercent",
     "function useSLOMetrics"
    ],
    "tables": [
@@ -71983,6 +72051,7 @@
    ],
    "rule_comments": [
     "(Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas",
+    "frontend. Agora ele aparece apenas em `failureSources`.",
     "Latência (apenas operações com duração medida)"
    ],
    "hooks": [
@@ -84920,10 +84989,21 @@
   }
  },
  "git": {
-  "sha": "d8aefed98da4332f9f3c92938f34d9b36aaddc35",
+  "sha": "35a9be174c1630f8039ec716f5cd146c6544f245",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "35a9be1",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: disponibilidade do SLO nao fica mais negativa e bate com o grafico (#563)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useSLOAvailability.test.ts",
+     "src/hooks/useSLOMetrics.ts"
+    ]
+   },
    {
     "sha": "d8aefed",
     "date": "2026-11-29",
@@ -85256,16 +85336,6 @@
      "docs/agentes/github-ci.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "6cc16e9",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)",
-    "files": [
-     "docs/pendencias/README.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -85282,12 +85352,20 @@
     3
    ],
    [
+    "src/hooks/useSLOMetrics.ts",
+    2
+   ],
+   [
     "supabase/functions/send-notification/index.ts",
     2
    ],
    [
     "docs/agentes/regras-dominio.md",
     2
+   ],
+   [
+    "src/hooks/useSLOAvailability.test.ts",
+    1
    ],
    [
     "docs/pendencias/P-16-hooks-orfaos-triagem.md",
@@ -85326,10 +85404,6 @@
     1
    ],
    [
-    "src/hooks/useSLOMetrics.ts",
-    1
-   ],
-   [
     "src/hooks/useCacheViews.test.ts",
     1
    ],
@@ -85343,10 +85417,6 @@
    ],
    [
     "src/lib/localDay.test.ts",
-    1
-   ],
-   [
-    "src/lib/localDay.ts",
     1
    ]
   ]
