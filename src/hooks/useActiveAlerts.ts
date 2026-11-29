@@ -38,12 +38,18 @@ async function fetchActiveAlerts(): Promise<Alert[]> {
   }));
 }
 
+/**
+ * Assinatura unica de alertas em tempo real. Chamada so em AppLayout (topo da
+ * arvore autenticada); demais telas usam `useActiveAlerts` sem assinar, senao
+ * o primeiro consumidor que desmonta derruba o canal dos outros.
+ */
+export function useAlertsRealtimeSubscription(enabled = true) {
+  useAlertsRealtime(enabled);
+}
+
 export function useActiveAlerts() {
   const { user } = useAuth();
   const isAuthenticated = Boolean(user);
-
-  // Use centralized realtime subscription
-  useAlertsRealtime(isAuthenticated);
 
   const query = useQuery({
     queryKey: ['active-alerts'],
