@@ -334,6 +334,13 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [~] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
 - [~] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
 - [~] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
+- [ ] 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler — onda 3 — Média
+- [ ] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
+- [ ] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
+- [x] 110 — Recalculo de risco no navegador sobrescreve o score da edge com outra matemática e ignora whitelist/blacklist — onda 3 — Média
+- [ ] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
+- [ ] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
+- [ ] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
 - [ ] 114 — github-settings-baseline.json afirma que a main nao tem branch protection, e a API diz o contrario — varios workflows repetem a informacao errada — onda 3 — Média
 - [ ] 115 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia — onda 3 — Média
 - [ ] 116 — O health check da Lalamove chama endpoint e autenticação que não existem no contrato v3 — resultado é sempre "degraded" — onda 3 — Média
@@ -585,6 +592,19 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   insert agora e capturado e logado; pedido sem registro local nao gera historico orfao (só `warn`).
 - **Validado**: `deno check` da edge = 0 erros. Schema conferido em producao
   (`information_schema.columns`) contra a nova lista de colunas.
+### 110 — recalculo de risco no navegador sobrescrevia o score da edge (M-031) — `[x]`
+
+- **Causa**: `src/hooks/useIncidents.ts:208-296` recalculava `drivers.risk_score`/`risk_level` com formula
+  propria (base 5 + experiencia + sucesso + nota + severidades) e lia so `total_deliveries`,
+  `completed_deliveries` e `rating` — desconhecia `whitelisted`/`blacklisted`/`status`. Criar, editar,
+  resolver ou apagar um incidente de um motorista na blacklist derrubava o score de 10 (CRITICAL) para o
+  valor da formula do navegador; no whitelist subia de 0. O `update` de `:290` tambem nao checava `error`.
+- **Correcao**: a funcao passou a invocar a fonte unica, `evaluate-driver` (mesmo caminho de
+  `src/hooks/useEvaluateDriver.ts`), com `triggeredBy: 'MANUAL'` (valor aceito pelo schema). A formula local
+  foi apagada. Falha da edge e logada e **nao** derruba a mutation do incidente, que ja foi gravada.
+- **`docs/agentes/regras-dominio.md`**: registrado que a edge e a unica fonte de escrita do score.
+- **Validado**: `tsc --noEmit -p tsconfig.app.json` = **0 erros**; `npx vitest run src/hooks` = **180
+  testes passando**; `check-agents-md-integrity` OK.
 
 
 ### 105 – rotate-tokens: sem autorizacao e sem agendador (M-026) – `[~]`

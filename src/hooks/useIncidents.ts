@@ -205,95 +205,23 @@ async function resolveIncident(id: string, notes: string): Promise<void> {
   }
 }
 
+// M-031: o score do motorista tem uma unica fonte, a edge `evaluate-driver` (fatores
+// ponderados, WEIGHTS em evaluate-driver/index.ts). O recalculo local usava outra
+// matematica e desconhecia whitelist/blacklist/status, entao criar, editar, resolver
+// ou apagar um incidente de um motorista na blacklist rebaixava o score de 10 para o
+// valor da formula do navegador ? e a tela mostrava risco diferente conforme a ultima
+// acao. Falha aqui nao pode derrubar a mutation do incidente, que ja foi gravada.
 async function recalculateDriverRiskScore(driverId: string): Promise<void> {
-
-  // Get unresolved incidents
-  const { data: incidents, error: incError } = await supabase
-    .from('driver_incidents')
-    .select('severity')
-    .eq('driver_id', driverId)
-    .eq('resolved', false);
-
-  if (incError) {
-    logger.error('Error fetching incidents for recalc:', incError);
-    return;
+  try {
+    const { error } = await supabase.functions.invoke('evaluate-driver', {
+      body: { driverId, triggeredBy: 'MANUAL' },
+    });
+    if (error) {
+      logger.error('Error recalculating driver risk via evaluate-driver:', error);
+    }
+  } catch (err) {
+    logger.error('Unexpected error recalculating driver risk:', err);
   }
-
-  // Calculate score impact based on severity
-  const severityScores: Record<IncidentSeverity, number> = {
-    LOW: 0.5,
-    MEDIUM: 1,
-    HIGH: 2,
-    CRITICAL: 3,
-  };
-
-  let incidentImpact = 0;
-  for (const inc of (incidents || [])) {
-    incidentImpact += severityScores[inc.severity] || 1;
-  }
-
-  // Get current driver
-  const { data: driver } = await supabase
-    .from('drivers')
-    .select('total_deliveries, completed_deliveries, rating')
-    .eq('id', driverId)
-    .single();
-
-  if (!driver) return;
-
-  // Base score calculation
-  let baseScore = 5; // Start at medium
-
-  // Adjust for experience
-  if ((driver.total_deliveries ?? 0) === 0) {
-    baseScore += 2;
-  } else if ((driver.total_deliveries ?? 0) < 10) {
-    baseScore += 1;
-  } else if ((driver.total_deliveries ?? 0) > 100) {
-    baseScore -= 1;
-  }
-
-  // Adjust for success rate
-  const successRate = (driver.total_deliveries ?? 0) > 0
-    ? ((driver.completed_deliveries ?? 0) / (driver.total_deliveries ?? 0)) * 100
-    : 100;
-  
-  if (successRate < 85) {
-    baseScore += 2;
-  } else if (successRate < 95) {
-    baseScore += 1;
-  } else if (successRate >= 99) {
-    baseScore -= 1;
-  }
-
-  // Adjust for rating
-  if ((driver.rating ?? 0) < 3) {
-    baseScore += 2;
-  } else if ((driver.rating ?? 0) < 4) {
-    baseScore += 1;
-  } else if ((driver.rating ?? 0) >= 4.8) {
-    baseScore -= 1;
-  }
-
-  // Add incident impact
-  const finalScore = Math.max(0, Math.min(10, baseScore + incidentImpact));
-
-  // Determine risk level
-  let riskLevel: string;
-  if (finalScore < 3) riskLevel = 'LOW';
-  else if (finalScore < 5) riskLevel = 'MEDIUM';
-  else if (finalScore < 8) riskLevel = 'HIGH';
-  else riskLevel = 'CRITICAL';
-
-  // Update driver
-  await supabase
-    .from('drivers')
-    .update({
-      risk_score: finalScore,
-      risk_level: riskLevel,
-      last_evaluated_at: new Date().toISOString(),
-    })
-    .eq('id', driverId);
 }
 
 // Hooks
