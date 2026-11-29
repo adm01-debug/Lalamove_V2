@@ -273,12 +273,46 @@ jobs:
   edge-integration-tests:
     name: Deno Edge Function I/O Integration Tests
     runs-on: ubuntu-24.04
-    # Testes de I/O reais chamam as Edge Functions IMPLANTADAS; sÃ³ rodam quando
-    # os secrets do ambiente estÃ£o disponÃ­veis (push na main).
-    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: read
+    # Testes de I/O reais chamam as Edge Functions IMPLANTADAS (producao).
+    # Etapa 112: no push da main o deploy-edges.yml ainda nao publicou o commit deste run
+    # (ele comeca depois do CI), entao o teste exercitava a versao anterior e ficava
+    # vermelho por atraso de deploy, nao por regressao. O passo de espera abaixo segura o
+    # job ate o deploy do MESMO commit terminar. Se o deploy falhar, este job fica vermelho,
+    # que e o sinal correto (codigo nao chegou a producao).
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: contract-tests
     steps:
       - uses: actions/checkout@v7
+      - name: Esperar o deploy das edges deste commit
+        run: |
+          set -euo pipefail
+          # deploy-edges.yml usa o concurrency group `deploy-edges`: enquanto houver run do grupo
+          # em andamento (ou o run deste commit ainda nao tiver aparecido), o codigo publicado
+          # seria o anterior. Sem token, o teste seria uma mentira silenciosa.
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::GITHUB_TOKEN ausente; nao da para confirmar que as edges deste commit estao publicadas."
+            exit 1
+          fi
+          prazo=$(( $(date +%s) + 1200 ))
+          while [ "$(date +%s)" -lt "$prazo" ]; do
+            em_curso=$(gh run list --workflow=deploy-edges.yml --limit 10 \
+              --json status -q '[.[]|select(.status!="completed")]|length')
+            deste=$(gh run list --workflow=deploy-edges.yml --limit 20 \
+              --json headSha -q --arg sha "$GITHUB_SHA" '[.[]|select(.headSha==$sha)]|length')
+            if [ "$em_curso" = "0" ] && [ "$deste" != "0" ]; then
+              echo "deploy-edges deste commit concluido; seguindo para os testes."
+              exit 0
+            fi
+            echo "aguardando deploy-edges (em andamento=$em_curso, runs deste commit=$deste)"
+            sleep 20
+          done
+          echo "::error::deploy-edges nao concluiu em 20 min; os testes exercitariam codigo antigo."
+          exit 1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Setup Deno
         uses: denoland/setup-deno@v2
         with:
