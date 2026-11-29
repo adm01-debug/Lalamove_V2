@@ -83,9 +83,11 @@ function extractRateLimits(headers: Headers): RateLimitSnapshot | null {
 
   if (Object.keys(raw).length === 0) return null;
 
+  // Escala unica da coluna lalamove_rate_limits.usage_ratio: PERCENTUAL 0-100
+  // (mesma de lalamove-api e da UI). Gravar 0-1 fazia o painel mostrar 0,9% no lugar de 90%.
   const usageRatio =
     total !== null && total > 0 && remaining !== null
-      ? Math.min(1, Math.max(0, (total - remaining) / total))
+      ? Number(Math.min(100, Math.max(0, ((total - remaining) / total) * 100)).toFixed(2))
       : null;
 
   return { limitTotal: total, limitRemaining: remaining, limitResetAt: resetAt, usageRatio, raw };

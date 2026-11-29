@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useLalamoveQuota } from '@/hooks/useLalamoveQuota';
+import { useLalamoveQuota, usagePercent } from '@/hooks/useLalamoveQuota';
 
 function StatCard({
   icon: Icon,
@@ -281,7 +281,7 @@ export default function LalamoveQuotaPage() {
                     </TableCell>
                     <TableCell className="text-right">{r.attempts}</TableCell>
                     <TableCell className="text-right">
-                      {r.usage_ratio !== null ? `${r.usage_ratio}%` : '—'}
+                      {r.usage_ratio !== null ? `${usagePercent(r.usage_ratio).toFixed(1)}%` : '—'}
                     </TableCell>
                     <TableCell
                       className={`text-right ${
