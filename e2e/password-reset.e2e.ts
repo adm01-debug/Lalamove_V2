@@ -38,8 +38,15 @@ test.describe('Fluxo de reset de senha', () => {
   });
 
   test('confirmação de envio não revela existência da conta', async ({ page }) => {
+    await page.route('**/auth/v1/recover**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
+    );
     await page.goto('/forgot-password');
 
+    // Etapa 134 (M-055): a resposta do Auth e interceptada. Sem isso a CI batia no
+    // `/auth/v1/recover` real: cada execucao consumia cota de envio de e-mail do
+    // projeto e o teste ficava vermelho por limite/instabilidade do fornecedor, nao
+    // por defeito do app. O que este teste promete e o texto generico da tela.
     await page.locator('#email').fill('usuario-inexistente@example.com');
     await page.getByRole('button', { name: /Enviar link de recuperação/i }).click();
 
@@ -62,5 +69,25 @@ test.describe('Fluxo de reset de senha', () => {
     await page.goto('/reset-password');
     await page.getByRole('button', { name: /Solicitar novo link/i }).click();
     await expect(page).toHaveURL(/\/forgot-password/);
+  });
+
+  // Etapa 134 (M-055): o outro lado do caminho. Se o envio falhar, a tela precisa
+  // avisar o usuario em vez de dizer que o e-mail saiu - antes so o caminho feliz
+  // era exercitado.
+  test('falha no envio mostra erro e nao a mensagem de sucesso', async ({ page }) => {
+    await page.route('**/auth/v1/recover**', (route) =>
+      route.fulfill({
+        status: 429,
+        contentType: 'application/json',
+        body: JSON.stringify({ code: 429, msg: 'email rate limit exceeded' }),
+      }),
+    );
+    await page.goto('/forgot-password');
+
+    await page.locator('#email').fill('usuario-inexistente@example.com');
+    await page.getByRole('button', { name: /Enviar link de recupera..o/i }).click();
+
+    await expect(page.getByText(/Erro ao enviar email de recupera..o/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/Se existir uma conta/i)).toHaveCount(0);
   });
 });
