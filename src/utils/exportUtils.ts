@@ -56,7 +56,7 @@ export async function exportToExcel(
   sheets: { name: string; rows: Record<string, unknown>[] }[],
   filenameBase: string,
 ) {
-  const XLSX = await import('xlsx');
+  const XLSX = await import('@e965/xlsx');
   const workbook = XLSX.utils.book_new();
   let added = 0;
   sheets.forEach((sheet) => {
