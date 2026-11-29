@@ -6,13 +6,16 @@ a linha daqui — a decisão fica registrada no merge/fechamento da própria PR.
 
 ## PRs abertas aguardando decisão
 
-| PR | O que faz | Por que é regra 8 |
-| --- | --- | --- |
-| [#226](https://github.com/adm01-debug/Lalamove_V2/pull/226) | Corrige `next_stop_index` que nunca avançava (motorista continuava sendo medido contra a parada de coleta mesmo após buscar o pedido), cria o alerta `ETA_DELAY` para atraso, e conserta o destinatário do aviso de coleta que chegava `to: null` quando só havia fornecedor cadastrado (sem contato próprio). 12 cenários / 30 asserções verdes em Postgres 16 descartável; CI verde (run 44981311884). | Migration `20261122131000_geo_eta_delay.sql` reescreve `geo_evaluate_tracking` em produção |
-| [#267](https://github.com/adm01-debug/Lalamove_V2/pull/267) | O aviso de "motorista chegando na coleta" hoje só sai no WhatsApp do fornecedor; a PR liga o mesmo aviso também para o canal interno (Slack) da equipe de logística. Migration é 1 UPDATE idempotente, verificado 2x sem efeito colateral e sem sobrescrever webhook já configurado pelo operador. | Migration `20261124120000_internal_alert_channels.sql` |
-| [#268](https://github.com/adm01-debug/Lalamove_V2/pull/268) | Duas migrations nasceram com o mesmo timestamp `20261123190000` (PRs #217 e #246, cada uma em sua branch — a colisão só apareceu quando as duas chegaram juntas na `main`). Renomeia um dos dois arquivos para `...190002`; zero mudança de conteúdo (`git diff --stat` confirma). Sem isso o próximo `apply-migrations` quebra com `duplicate migration version` antes de aplicar qualquer coisa. | Rename de arquivo de migration |
+Nenhuma. As três PRs que estavam nesta lista foram mergeadas na `main` (conferido em
+29/11/2026 pelo estado real de cada PR no GitHub, não pelo número):
 
-Todas as três estão com CI verde e `mergeable_state: clean` — prontas para merge assim que o dono decidir.
+| PR | O que era | Por que era regra 8 | Como ficou |
+| --- | --- | --- | --- |
+| [#226](https://github.com/adm01-debug/Lalamove_V2/pull/226) | `next_stop_index` que nunca avançava (motorista seguia medido contra a parada de coleta mesmo após buscar o pedido), alerta `ETA_DELAY` para atraso e destinatário do aviso de coleta quando só havia fornecedor cadastrado (chegava `to: null`). 12 cenários / 30 asserções em Postgres 16 descartável. | Migration `20261122131000_geo_eta_delay.sql` reescreve `geo_evaluate_tracking` em produção | **mergeada** |
+| [#267](https://github.com/adm01-debug/Lalamove_V2/pull/267) | Aviso de "motorista chegando na coleta" passou a sair também no canal interno (Slack) da logística, não só no WhatsApp do fornecedor. | Migration `20261124120000_internal_alert_channels.sql` | **mergeada** |
+| [#268](https://github.com/adm01-debug/Lalamove_V2/pull/268) | Duas migrations nasceram com o mesmo timestamp `20261123190000` (PRs #217 e #246) e quebravam o `apply-migrations` com `duplicate migration version`. Renomeia um arquivo para `...190002`, sem mudança de conteúdo. | Rename de arquivo de migration | **mergeada** — `ls supabase/migrations \| grep 1900` mostra 190000, 190001, 190002, cada um único |
+
+Não reabrir nem reaplicar nenhum dos três: qualquer repetição dessas mudanças conflita com trabalho que já está na `main`. As PRs que hoje aguardam decisão do dono estão nas PRs abertas do repositório — não duplicar aqui.
 
 ## Tabelas de migration sem correspondência em produção
 
