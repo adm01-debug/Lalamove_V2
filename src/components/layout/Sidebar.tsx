@@ -11,8 +11,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { usePrefetch } from '@/hooks/usePrefetch';
-import { menuCategories, getRoleDisplayName, getRoleColor, type MenuItem } from './sidebar-config';
-import { meetsRole, getHighestRole } from '@/lib/roles';
+import { menuCategories, getRoleDisplayName, getRoleColor, buildVisibleCategories, type MenuItem } from './sidebar-config';
+import { getHighestRole } from '@/lib/roles';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
@@ -55,9 +55,10 @@ export function Sidebar() {
   const getBadgeVariant = (badgeType?: string) => (badgeType ? badgeVariants[badgeType] ?? 'default' : 'default');
 
   const toggleCategory = (id: string) => setOpenCategories(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
-  const hasRequiredRole = (required?: 'admin' | 'manager') => meetsRole(userRole, required);
-
-  const filteredCategories = menuCategories.filter(cat => hasRequiredRole(cat.requiredRole)).map(cat => ({ ...cat, items: cat.items.filter(item => hasRequiredRole(item.requiredRole)) })).filter(cat => cat.items.length > 0);
+  // Etapa 135 (M-056): o recorte de menu por papel virou funcao pura para poder ser
+  // testada importando o app. Antes so um teste que copiava a regra para dentro
+  // dele (src/__tests__/improvements-validation.test.tsx) dizia cobrir isso.
+  const filteredCategories = buildVisibleCategories(userRole);
 
   const renderMenuItem = (item: MenuItem) => {
     const active = isActive(item.path);
