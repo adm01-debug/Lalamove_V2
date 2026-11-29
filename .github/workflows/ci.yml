@@ -197,12 +197,12 @@ jobs:
       - name: Setup Deno
         uses: denoland/setup-deno@v2
         with:
-          deno-version: v2.x
-      # `nodeModulesDir: auto` porque `esm.sh/@supabase/supabase-js` resolve
+          deno-version: v1.x
+      # `nodeModulesDir: true` porque `esm.sh/@supabase/supabase-js` resolve
       # `npm:@supabase/realtime-js` pelo node_modules (o repo nao tem deno.json).
       - name: deno check em todas as edges
         run: |
-          printf '{ "nodeModulesDir": "auto" }' > "$RUNNER_TEMP/deno.json"
+          printf '{ "nodeModulesDir": true }' > "$RUNNER_TEMP/deno.json"
           deno check --config "$RUNNER_TEMP/deno.json" $(find supabase/functions -name index.ts | sort)
 
   sql-geo-tests:

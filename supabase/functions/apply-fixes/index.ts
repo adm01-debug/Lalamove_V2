@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
           if (error) throw error
           results.push(`OK: ${sql.substring(0, 50)}`)
         } catch (err) {
-          results.push(`ERR: ${err.message}`)
+          results.push(`ERR: ${err instanceof Error ? err.message : String(err)}`)
         }
       }
 
