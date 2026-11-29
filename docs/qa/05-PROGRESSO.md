@@ -387,7 +387,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 154 — Aba Acessibilidade das preferências não aplica nem salva nada — onda 4 — Média
 - [ ] 155 — Banner 'Secrets de notificação pendentes' é fixo no código e o botão Configurar não faz nada — onda 4 — Média
 - [ ] 156 — Provedor reserva (fallback) do mapa é só exibido, nunca configurável — onda 4 — Média
-- [ ] 157 — Consulta que falha aparece como 'nenhum registro' em tres blocos do detalhe do pedido — onda 4 — Média
+- [x] 157 — Consulta que falha aparece como 'nenhum registro' em tres blocos do detalhe do pedido — onda 4 — Média
 - [ ] 158 — Importacao de CSV adota a primeira coluna como ID quando nao reconhece o cabecalho, sem limite de linhas nem como cancelar — onda 4 — Média
 - [ ] 159 — Operadores de busca documentados na propria tela de pedidos nunca funcionam — onda 4 — Média
 - [ ] 160 — Três crons de cache documentados como ativos vêm de migration que nunca rodou, e dois apontam para materialized views que não existem em lugar nenhum — onda 4 — Baixa

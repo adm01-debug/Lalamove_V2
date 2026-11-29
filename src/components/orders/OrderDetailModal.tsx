@@ -37,7 +37,7 @@ import {
   ExternalLink,
   Star,
   Ban,
-
+  RefreshCw,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Order, OrderStatus } from '@/types';
@@ -474,15 +474,17 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
     } | null>(null);
 
     // Fetch POD/POP stops data + proofs granulares (delivery code)
-    const { data: stopsData, isError: stopsError } = useQuery({
+    const { data: stopsData, isError: stopsError, refetch: refetchStops, isFetching: stopsFetching } = useQuery({
       queryKey: ['order-stops', order?.id],
       queryFn: async (): Promise<Stop[]> => {
         if (!order?.id) return [];
-        const { data } = await supabase
+        const { data, error } = await supabase
           .from('lalamove_stops')
           .select('*, lalamove_stop_proofs(*)')
           .eq('order_id', order.id)
           .order('stop_index');
+        // Sem o throw, isError nunca fica true e a falha aparece como "pedido sem paradas"
+        if (error) throw error;
         return (data ?? []) as Stop[];
       },
       enabled: !!order?.id && open,
@@ -867,11 +869,25 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
             )}
 
             {/* Delivery Codes (Lalamove v3) */}
+            {/* Paradas e POD/POP saem da mesma consulta: sem este aviso as duas secoes
+                sumiriam em silencio e o operador leria como "pedido sem prova". */}
             {stopsError && (
-              <div className="glass-card p-4 rounded-lg border-destructive/30">
+              <div className="glass-card p-4 rounded-lg border-destructive/30" role="alert">
                 <p className="text-sm text-destructive">
-                  Não foi possível carregar as paradas deste pedido.
+                  Não foi possível carregar as paradas deste pedido. Os códigos de entrega e as
+                  provas (POD/POP) abaixo podem estar ausentes por falha de leitura, não por falta
+                  de registro.
                 </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="mt-2 gap-2"
+                  onClick={() => void refetchStops()}
+                  disabled={stopsFetching}
+                >
+                  <RefreshCw className={stopsFetching ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />
+                  Tentar novamente
+                </Button>
               </div>
             )}
             {(() => {

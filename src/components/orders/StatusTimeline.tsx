@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { History, Loader2, AlertTriangle, Check, Circle, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import {
   buildOrderTimeline,
   formatDuration,
@@ -37,7 +38,7 @@ interface StatusTimelineProps {
 }
 
 export function StatusTimeline({ orderId, enabled = true }: StatusTimelineProps) {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: ['order-status-history', orderId],
     queryFn: async (): Promise<TimelineEventInput[]> => {
       const { data, error } = await supabase
@@ -76,11 +77,20 @@ export function StatusTimeline({ orderId, enabled = true }: StatusTimelineProps)
         </div>
       )}
 
-      {!isLoading && timeline.events.length === 0 && (
+      {!isLoading && isError && (
+        <DataErrorBanner
+          message="Não foi possível carregar o histórico de status deste pedido."
+          details="Isto é falha de leitura, não ausência de transições."
+          onRetry={() => void refetch()}
+          retrying={isFetching}
+        />
+      )}
+
+      {!isLoading && !isError && timeline.events.length === 0 && (
         <p className="text-xs text-muted-foreground">Sem transições registradas ainda.</p>
       )}
 
-      {timeline.events.length > 0 && (
+      {!isError && timeline.events.length > 0 && (
         <>
           {/* Trilho canônico do fluxo oficial Lalamove */}
           <ol className="flex flex-wrap items-center gap-1.5 mb-4" aria-label="Progresso oficial do pedido">
