@@ -24,6 +24,15 @@ CREATE TABLE IF NOT EXISTS public.audit_log (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Etapa 097 (M-018): num banco construido do zero o CREATE TABLE IF NOT EXISTS
+-- acima encontra a tabela de 20251226000002 e vira no-op ? inclusive a FK de
+-- user_id, que la e SEM `ON DELETE SET NULL` e impediria apagar usuario na
+-- mesma transacao. Normalizacao idempotente (mesmo padrao de
+-- 20261122120200_job_queue_system.sql).
+ALTER TABLE public.audit_log DROP CONSTRAINT IF EXISTS audit_log_user_id_fkey;
+ALTER TABLE public.audit_log ADD CONSTRAINT audit_log_user_id_fkey
+  FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL;
+
 CREATE INDEX IF NOT EXISTS audit_log_user_id_idx ON public.audit_log(user_id);
 CREATE INDEX IF NOT EXISTS audit_log_resource_idx ON public.audit_log(resource_type, resource_id);
 CREATE INDEX IF NOT EXISTS audit_log_created_at_idx ON public.audit_log(created_at DESC);

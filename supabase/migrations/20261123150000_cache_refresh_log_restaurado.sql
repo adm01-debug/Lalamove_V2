@@ -25,6 +25,23 @@ CREATE TABLE IF NOT EXISTS public.cache_refresh_log (
   triggered_by TEXT NOT NULL DEFAULT 'system'
 );
 
+-- Etapa 097 (M-018): num banco construido do zero este `CREATE TABLE IF NOT
+-- EXISTS` encontra a tabela do arquivo original (20250102000002) e vira no-op,
+-- entao a definicao acima nao vale e a `unique_running_refresh` antiga (que
+-- impedia um segundo `success` por view) seguiria viva. Normalizacao
+-- idempotente, mesmo padrao de 20261122120200_job_queue_system.sql.
+ALTER TABLE public.cache_refresh_log DROP CONSTRAINT IF EXISTS unique_running_refresh;
+-- (row_count BIGINT nao pode ser alterado aqui: a view cache_status depende da coluna)
+ALTER TABLE public.cache_refresh_log ALTER COLUMN triggered_by SET DEFAULT 'system';
+UPDATE public.cache_refresh_log SET triggered_by = 'system' WHERE triggered_by IS NULL;
+ALTER TABLE public.cache_refresh_log ALTER COLUMN triggered_by SET NOT NULL;
+UPDATE public.cache_refresh_log SET status = 'running' WHERE status IS NULL;
+ALTER TABLE public.cache_refresh_log ALTER COLUMN status SET NOT NULL;
+ALTER TABLE public.cache_refresh_log ALTER COLUMN status SET DEFAULT 'running';
+ALTER TABLE public.cache_refresh_log DROP CONSTRAINT IF EXISTS cache_refresh_log_status_check;
+ALTER TABLE public.cache_refresh_log ADD CONSTRAINT cache_refresh_log_status_check
+  CHECK (status IN ('running', 'success', 'failed'));
+
 CREATE UNIQUE INDEX IF NOT EXISTS idx_cache_refresh_log_running
   ON public.cache_refresh_log (view_name) WHERE status = 'running';
 
