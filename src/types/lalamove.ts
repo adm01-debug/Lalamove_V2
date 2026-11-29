@@ -55,8 +55,12 @@ export const ORDER_STATUSES = [
 export type LalamoveOrderStatus = (typeof ORDER_STATUSES)[number];
 
 /** Ordem de progressão do fluxo feliz — usada para ignorar eventos fora de ordem. */
-export const ORDER_STATUS_RANK: Readonly<Record<LalamoveOrderStatus, number>> = {
+export const ORDER_STATUS_RANK: Readonly<Record<LalamoveOrderStatus | 'PENDING' | 'MATCHED', number>> = {
   ASSIGNING_DRIVER: 0,
+  // Etapa 127: 'PENDING'/'MATCHED' sao gravados pelo webhook (ASSIGNING_DRIVER) e pela
+  // atribuicao de motorista; sem posto, o guard liberava qualquer transicao.
+  PENDING: 0,
+  MATCHED: 0,
   ON_GOING: 1,
   PICKED_UP: 2,
   DELIVERING: 3,

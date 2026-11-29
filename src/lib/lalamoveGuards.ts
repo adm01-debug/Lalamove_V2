@@ -69,13 +69,29 @@ export function isTerminalStatus(status: string): boolean {
  * Decide se um evento de webhook deve ser aplicado. Webhooks podem chegar
  * fora de ordem: nunca regredimos o status nem sobrescrevemos um estado final.
  */
+/**
+ * Grafias equivalentes que convivem no banco e no contrato: o enum interno usa
+ * `CANCELED` (grafia oficial da v3, garantida por `lalamoveContract.test.ts`), mas
+ * registros antigos e a UAPI usam `CANCELLED`. Sem normalizar, um pedido cancelado
+ * com a outra grafia nao era tratado como final e voltava para 'ON_GOING'.
+ */
+function canonicalStatus(status: string): string {
+  return status === 'CANCELLED' ? 'CANCELED' : status;
+}
+
 export function shouldApplyStatusTransition(current: string, incoming: string): boolean {
+  current = canonicalStatus(current);
+  incoming = canonicalStatus(incoming);
   if (current === incoming) return false;
   if (isTerminalStatus(current)) return false;
 
+  // Etapa 127: espelha `decideTransition` (_shared/orderStatus.ts) e a trava do banco
+  // (`guard_lalamove_order_status_transition`). Antes, status fora do ranking devolvia
+  // `true` e liberava qualquer transicao: 'CANCELLED' fora de TERMINAL_ORDER_STATUSES
+  // deixava um pedido cancelado voltar para 'ON_GOING'.
   const currentRank = ORDER_STATUS_RANK[current as LalamoveOrderStatus];
   const incomingRank = ORDER_STATUS_RANK[incoming as LalamoveOrderStatus];
-  if (currentRank === undefined || incomingRank === undefined) return true;
+  if (currentRank === undefined || incomingRank === undefined) return false;
   return incomingRank > currentRank;
 }
 

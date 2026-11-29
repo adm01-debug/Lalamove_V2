@@ -97,6 +97,23 @@ describe('lalamoveGuards (errata de produção)', () => {
     expect(shouldApplyStatusTransition('ON_GOING', 'CANCELED')).toBe(true);
   });
 
+  it('CANCELLED (com dois L) tambem e estado final (etapa 127)', () => {
+    // Antes: 'CANCELLED' nao estava em TERMINAL_ORDER_STATUSES nem no ranking, a funcao
+    // devolvia `true` e o pedido cancelado voltava para 'ON_GOING'.
+    expect(shouldApplyStatusTransition('CANCELLED', 'ON_GOING')).toBe(false);
+    expect(shouldApplyStatusTransition('CANCELLED', 'DELIVERING')).toBe(false);
+    expect(shouldApplyStatusTransition('ON_GOING', 'CANCELLED')).toBe(true);
+  });
+
+  it('status fora do ranking nunca e aplicado', () => {
+    expect(shouldApplyStatusTransition('STATUS_INVENTADO', 'ON_GOING')).toBe(false);
+    expect(shouldApplyStatusTransition('ON_GOING', 'STATUS_INVENTADO')).toBe(false);
+  });
+
+  it('PENDING pode avancar para ON_GOING', () => {
+    expect(shouldApplyStatusTransition('PENDING', 'ON_GOING')).toBe(true);
+  });
+
   it('aceita 204 como sucesso de cancelamento', () => {
     expect(isCancellationSuccess(204)).toBe(true);
     expect(isCancellationSuccess(200)).toBe(true);
