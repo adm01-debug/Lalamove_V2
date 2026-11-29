@@ -6,14 +6,16 @@ Vale para quem está de plantão e precisa decidir em minutos, sem ler código.
 ## O caminho de uma mensagem
 
 1. Um evento nasce no banco: trigger `geo_evaluate_tracking`, webhook da Lalamove ou job da fila.
-2. `send-notification` resolve rota e canal (`_shared/messaging/router.ts`), aplica idempotência,
-   horário de silêncio e limite por motorista, e despacha.
+2. `send-notification` resolve a rota evento × papel e o canal (`_shared/messaging/dispatch.ts`,
+   `findRoute`), aplica idempotência, horário de silêncio (exceto motorista com pedido ativo) e limite
+   por motorista, e despacha.
 3. O canal é o Zapp (WhatsApp) por padrão. SMS só entra como contingência: número inválido, contato
    bloqueado, opt-out, instância fora do ar.
-4. O que foi enviado e o que voltou fica no ledger `notification_messages` (migration
-   `20261125120000_notification_ledger.sql`). O envio só sai **depois** de a linha nascer `queued`
-   (`_shared/messaging/notify-driver.ts`): evento repetido devolve `duplicate` sem chamar o provedor.
-   `alerts_sent` é legado até a tela migrar (etapa 138).
+4. O destino final fica em `alerts_sent` (tabela em produção). O envio só sai **depois** de a linha
+   nascer `queued` (`_shared/messaging/notify-driver.ts`): evento repetido devolve `duplicate` sem
+   chamar o provedor. O ledger `notification_messages` citado no plano (migration
+   `20261125120000_notification_ledger.sql`) **não existe no repo** — a tela de histórico (etapa 138)
+   continua pendente até ele ser criado.
 5. A resposta do motorista chega pelo `zapp-callback`. O dígito do template ("1 = coletado /
    2 = problema") não casa com palavra-chave nenhuma, então `_shared/messaging/inbound-event.ts`
    traduz a opção para a frase canônica antes de classificar (`_shared/messaging/inbound.ts`). O plano
@@ -84,6 +86,30 @@ webhook. As regras ficam em `_shared/messaging/auto-notices.ts`:
 - **M6 — próxima parada (etapa 106):** só em pedido com 3+ paradas.
 
 Pedido coletado, cancelado, concluído ou sem motorista não gera nada disso.
+
+## Fallback por tempo (WhatsApp sem leitura → SMS)
+
+**Não está no ar.** O envio imediato de SMS quando o Zapp recusa (número inválido, contato
+bloqueado, instância fora do ar) funciona. Mas o **SMS de contingência depois de 10 minutos** para
+quem recebeu no WhatsApp e não leu **não existe**: nada no sistema acompanha se a mensagem foi lida.
+
+- O desenho está escrito e testado em `_shared/messaging/router.ts` (`resolveChannels`,
+  `shouldFallback`, `suppressionReason`), mas **nenhum código o chama** — só os testes. A rota que
+  roda hoje é a de `dispatch.ts` (`findRoute`); as três funções acima são a versão que enxerga o
+  resultado de cada canal e decide o fallback por tempo, e essa ninguém ligou.
+- Ligar isso exige um estado de envio que saiu e não foi confirmado. O gancho natural é o
+  `job_queue`: ao despachar por WhatsApp um evento com `fallback_after_min > 0`, enfileirar um job com
+  `dedup_key` do `clientMessageId` e `next_retry_at = agora + fallback_after_min`, cancelando-o quando
+  a confirmação de leitura chegar (o que depende do `zapp-callback` gravar o evento de leitura no
+  pedido/alerta). O molde do reenfileiramento já existe em `send-notification/index.ts` (bloco de
+  horário de silêncio, `dedup_key: deferred:<id>`).
+- Enquanto isso, motorista que não lê o WhatsApp **não recebe nada por SMS**. Se o plano de operação
+  depende disso, o caminho manual é ligar para o motorista.
+
+**Divergência a conhecer:** `applyQuietHours` (mesmo arquivo) não é código morto por acaso — ela
+carrega a regra "motorista com pedido ativo nunca espera" (`router.ts:238-245`) e o caminho vivo
+(`dispatch.ts:123`) aplica a mesma isenção. São duas implementações da mesma regra; se uma mudar,
+a outra precisa mudar junto.
 
 ## O que ainda não existe
 
