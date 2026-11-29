@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d5d572b97fae6908fdcbde222f2fc1f4127b6d06",
+  "commit": "e16bcd528f166432524a0b3568d58ecc58303e11",
   "branch": "main",
-  "data_commit": "2026-11-29T13:55:11-03:00",
+  "data_commit": "2026-11-29T14:00:49-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "e16bcd5",
+    "data": "2026-11-29",
+    "assunto": "fix: extras pagos escolhidos na tela passam a chegar na cotacao (A-057) (#575)"
+   },
    {
     "sha": "d5d572b",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "ab964af",
     "data": "2026-11-29",
     "assunto": "test: e2e de recuperacao de senha nao bate mais no Auth real e cobre a falha (etapa 134) (#545)"
-   },
-   {
-    "sha": "0a226cf",
-    "data": "2026-11-29",
-    "assunto": "test: cobre a negacao de papel e permissao do ProtectedRoute (etapa 133) (#544)"
    }
   ],
-  "arquivos_mudados_7d": 437,
+  "arquivos_mudados_7d": 438,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 95
+    "mudancas": 96
    },
    {
     "pasta": "src/components/map",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -230,12 +230,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 12
+    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1245,
-  "arquivos_codigo": 808,
-  "linhas_codigo": 151526,
+  "arquivos_total": 1247,
+  "arquivos_codigo": 810,
+  "linhas_codigo": 151657,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 239,
+  "testes": 240,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -531,8 +531,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 72,
-   "linhas": 5869
+   "arquivos": 73,
+   "linhas": 5915
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -559,8 +559,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 166,
-   "linhas": 34513
+   "arquivos": 167,
+   "linhas": 34598
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -590,7 +590,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1313
+   "linhas": 1296
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d5d572b97fae6908fdcbde222f2fc1f4127b6d06",
+  "sha": "e16bcd528f166432524a0b3568d58ecc58303e11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 16:55 UTC",
-  "files_total": 1239,
-  "code_files": 1047,
-  "code_lines": 174553
+  "generated_at": "2026-11-29 17:01 UTC",
+  "files_total": 1241,
+  "code_files": 1049,
+  "code_lines": 174684
  },
  "version": "1.3.2",
- "facts_hash": "63ca6bc49dea5f16",
+ "facts_hash": "513ddc82bc03827f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 445,
+   ".ts": 447,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -23090,8 +23090,8 @@
   },
   {
    "module": "src/lib",
-   "files": 72,
-   "lines": 5869,
+   "files": 73,
+   "lines": 5915,
    "tables": [],
    "exports": [
     "approach.ts: APPROACH_RADIUS_RANGE, APPROACH_ETA_RANGE, ApproachValidationResult, validateApproachRadius, validateApproachEta",
@@ -23160,7 +23160,8 @@
    "imports_modules": [
     "src/hooks",
     "src/integrations",
-    "src/types"
+    "src/types",
+    "supabase/functions"
    ],
    "file_list": [
     "src/lib/approach.test.ts",
@@ -23227,6 +23228,7 @@
     "src/lib/__tests__/lalamoveContract.test.ts",
     "src/lib/__tests__/lalamoveOrderEdit.test.ts",
     "src/lib/__tests__/lalamoveReasons.test.ts",
+    "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
     "src/lib/__tests__/lalamoveTimeline.test.ts",
     "src/lib/__tests__/postMessage.test.ts",
     "src/lib/__tests__/postgrest.test.ts",
@@ -23512,8 +23514,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 166,
-   "lines": 34513,
+   "files": 167,
+   "lines": 34598,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23578,6 +23580,7 @@
     "phone.ts: normalizePhone, maskPhone, isDeliverablePhone, resolveGeoRecipient",
     "risk.ts: RiskLevel, RISK_MEDIUM_FROM, RISK_HIGH_FROM, RISK_CRITICAL_FROM, riskLevelFromScore",
     "schemas.ts: ContractName, CONTRACT_REGISTRY, OPTIONAL_BODY_CONTRACTS, getSchema",
+    "specialRequests.ts: SPECIAL_REQUESTS_BY_SERVICE, SERVICE_TYPES, isKnownServiceType, SanitizedSpecialRequests, sanitizeSpecialRequests",
     "telemetry.ts: trackContractUsage",
     "template.ts: TEMPLATE_VARS, TemplateVar, TemplateVars, renderTemplate, missingTemplateVars",
     "sms.ts: TextChannelResult, DeliveryStatus, SmsSendResult, SmsInbound, SmsChannel, toGsm7",
@@ -23604,8 +23607,7 @@
     "resolver.ts: GeoSettingRow, BudgetRow, QuotaRow, ResolverDeps, PRIMARY_SKU, mergeSettings",
     "google.ts: GoogleOptions, GoogleProvider",
     "mapbox.ts: MAPBOX_RATE_LIMITS, MapboxOptions, MapboxProvider",
-    "types.ts: ProviderName, ProviderSetting, GeoFunction, GeoPoint, GeoValidation, GeoSuggestion",
-    "index.ts: geoAlertDriverEvent, processGeoBackfillOrders, DriverAvisoFn, avisarMotorista, maybeEmitEtaDelay, GEO_POSITION_MAX_AGE_MIN"
+    "types.ts: ProviderName, ProviderSetting, GeoFunction, GeoPoint, GeoValidation, GeoSuggestion"
    ],
    "docs": [
     "bitrix24-domain.ts: Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …",
@@ -23648,6 +23650,7 @@
     "supabase/functions/_shared/risk.test.ts",
     "supabase/functions/_shared/risk.ts",
     "supabase/functions/_shared/schemas.ts",
+    "supabase/functions/_shared/specialRequests.ts",
     "supabase/functions/_shared/telemetry.ts",
     "supabase/functions/_shared/template.test.ts",
     "supabase/functions/_shared/template.ts",
@@ -23703,8 +23706,7 @@
     "supabase/functions/geo-gateway/polyline.test.ts",
     "supabase/functions/geo-gateway/polyline.ts",
     "supabase/functions/geo-gateway/rate-limit.test.ts",
-    "supabase/functions/geo-gateway/rate-limit.ts",
-    "supabase/functions/geo-gateway/resolver.test.ts"
+    "supabase/functions/geo-gateway/rate-limit.ts"
    ]
   },
   {
@@ -43438,6 +43440,46 @@
    {
     "file": "src/lib/__tests__/lalamoveReasons.test.ts",
     "name": "lida com extrato vazio sem quebrar"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "matriz de special requests: tela x edge"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "cobre exatamente as serviceTypes do catálogo"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "é idêntica, código por código, em todos os veículos"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "não contém os códigos inventados da matriz antiga da edge"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "sanitizeSpecialRequests"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "preserva o extra pago escolhido na tela para CAR"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "preserva extras de VAN, UV_FIORINO e TRUCK330"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "descarta (sem derrubar a cotação) código aceito por outro veículo"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "recusa serviceType inexistente no catálogo BR"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "name": "sem extras devolve listas vazias"
    },
    {
     "file": "src/lib/__tests__/lalamoveTimeline.test.ts",
@@ -74000,7 +74042,7 @@
   },
   "src/lib/lalamoveCatalog.ts": {
    "path": "src/lib/lalamoveCatalog.ts",
-   "lines": 320,
+   "lines": 289,
    "exports": [
     "interface ServiceSpec",
     "const SERVICE_CATALOG",
@@ -75013,6 +75055,24 @@
     "mantém 0,00 quando o saldo é zero explícito",
     "ignora saldos ausentes ao totalizar",
     "lida com extrato vazio sem quebrar"
+   ]
+  },
+  "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts": {
+   "path": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+   "lines": 77,
+   "is_test": true,
+   "doc": "A matriz de special requests da edge (`_shared/specialRequests.ts`) e a do catálogo da tela precisam ser a MESMA lista. Quando divergiram, todo extra pago escolhido na tela era descartado antes da cotação em CAR, VAN, UV_FIORINO e TRUCK330 — o preço saía sem o extra.",
+   "tests": [
+    "matriz de special requests: tela x edge",
+    "cobre exatamente as serviceTypes do catálogo",
+    "é idêntica, código por código, em todos os veículos",
+    "não contém os códigos inventados da matriz antiga da edge",
+    "sanitizeSpecialRequests",
+    "preserva o extra pago escolhido na tela para CAR",
+    "preserva extras de VAN, UV_FIORINO e TRUCK330",
+    "descarta (sem derrubar a cotação) código aceito por outro veículo",
+    "recusa serviceType inexistente no catálogo BR",
+    "sem extras devolve listas vazias"
    ]
   },
   "src/lib/__tests__/lalamoveTimeline.test.ts": {
@@ -78322,6 +78382,18 @@
     "sendNotification"
    ]
   },
+  "supabase/functions/_shared/specialRequests.ts": {
+   "path": "supabase/functions/_shared/specialRequests.ts",
+   "lines": 102,
+   "exports": [
+    "const SPECIAL_REQUESTS_BY_SERVICE",
+    "const SERVICE_TYPES",
+    "function isKnownServiceType",
+    "interface SanitizedSpecialRequests",
+    "function sanitizeSpecialRequests"
+   ],
+   "doc": "============================================================================ Matriz oficial de Special Requests × serviceType (Lalamove v3 BR). FONTE ÚNICA. Antes existiam duas matrizes incompatíveis: a da tela (`src/lib/lalamoveCatalog.ts`) e uma cópia dentro de `lalamove-api` com serviceTypes inex …"
+  },
   "supabase/functions/_shared/telemetry.ts": {
    "path": "supabase/functions/_shared/telemetry.ts",
    "lines": 71,
@@ -81601,7 +81673,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1313,
+   "lines": 1296,
    "exports": [
     "const CHANGE_DRIVER_REASONS"
    ],
@@ -85516,10 +85588,23 @@
   }
  },
  "git": {
-  "sha": "d5d572b97fae6908fdcbde222f2fc1f4127b6d06",
+  "sha": "e16bcd528f166432524a0b3568d58ecc58303e11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "e16bcd5",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: extras pagos escolhidos na tela passam a chegar na cotacao (A-057) (#575)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+     "src/lib/lalamoveCatalog.ts",
+     "supabase/functions/_shared/specialRequests.ts",
+     "supabase/functions/lalamove-api/index.ts"
+    ]
+   },
    {
     "sha": "d5d572b",
     "date": "2026-11-29",
@@ -85865,19 +85950,6 @@
      "supabase/functions/_shared/risk.ts",
      "supabase/functions/evaluate-driver/index.ts"
     ]
-   },
-   {
-    "sha": "44a8157",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(ci): zera baselines dos ratchets de tipo e versiona teto de bundle (#529)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "performance-budget.json",
-     "scripts/ci/implicit-any-baseline.json",
-     "scripts/ci/implicit-any-ratchet.unit.mjs",
-     "scripts/ci/typecheck-baseline.json"
-    ]
    }
   ],
   "hot_files": [
@@ -85904,6 +85976,22 @@
    [
     "src/hooks/useSLOMetrics.ts",
     2
+   ],
+   [
+    "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    1
+   ],
+   [
+    "src/lib/lalamoveCatalog.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/specialRequests.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-api/index.ts",
+    1
    ],
    [
     "src/components/orders/ImportCSVDialog.tsx",
@@ -85943,22 +86031,6 @@
    ],
    [
     "src/pages/geo-ip-aviso.test.ts",
-    1
-   ],
-   [
-    "src/components/auth/ProtectedRoute.tsx",
-    1
-   ],
-   [
-    "src/hooks/useMFA.ts",
-    1
-   ],
-   [
-    "src/hooks/usePermissions.gate-error.test.ts",
-    1
-   ],
-   [
-    "src/hooks/usePermissions.ts",
     1
    ]
   ]

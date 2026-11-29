@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 239,
+ "total": 240,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 68,
   "guard (node --test)": 34,
-  "unit (vitest)": 119
+  "unit (vitest)": 120
  },
  "onde_ficam": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 63
+   "arquivos": 64
   },
   {
    "padrao": "guards em scripts/",
@@ -1206,6 +1206,17 @@
    "casos": 14
   },
   {
+   "arquivo": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 77,
+   "testa": [
+    "src/lib/lalamoveCatalog.ts",
+    "src/types/lalamove.ts",
+    "supabase/functions/_shared/specialRequests.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/lib/__tests__/lalamoveTimeline.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 124,
@@ -2289,7 +2300,7 @@
   "src/lib/geo-gateway.ts": 6,
   "src/lib/html.ts": 1,
   "src/lib/ipValidation.ts": 1,
-  "src/lib/lalamoveCatalog.ts": 3,
+  "src/lib/lalamoveCatalog.ts": 4,
   "src/lib/lalamoveErrors.ts": 1,
   "src/lib/lalamoveGuards.ts": 1,
   "src/lib/lalamoveOrderEdit.ts": 2,
@@ -2325,7 +2336,7 @@
   "src/pages/SystemHealthPage.tsx": 1,
   "src/pages/alert-configurations/AlertConfigCard.tsx": 1,
   "src/types/index.ts": 2,
-  "src/types/lalamove.ts": 3,
+  "src/types/lalamove.ts": 4,
   "src/utils/exportUtils.ts": 1,
   "src/utils/timeUtils.ts": 1,
   "supabase/functions/_shared/bitrix24-domain.ts": 1,
@@ -2349,6 +2360,7 @@
   "supabase/functions/_shared/phone.ts": 1,
   "supabase/functions/_shared/risk.ts": 1,
   "supabase/functions/_shared/schemas.ts": 3,
+  "supabase/functions/_shared/specialRequests.ts": 1,
   "supabase/functions/_shared/template.ts": 1,
   "supabase/functions/check-external-api/cache.ts": 1,
   "supabase/functions/check-external-api/classify.ts": 1,

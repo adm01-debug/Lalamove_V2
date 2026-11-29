@@ -1399,7 +1399,8 @@
    "src/lib/lalamoveUapiPayload.ts"
   ],
   "src/lib/lalamoveCatalog.ts": [
-   "src/types/lalamove.ts"
+   "src/types/lalamove.ts",
+   "supabase/functions/_shared/specialRequests.ts"
   ],
   "src/lib/lalamoveErrors.ts": [
    "src/types/lalamove.ts"
@@ -2558,6 +2559,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
+   "supabase/functions/_shared/specialRequests.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/lalamove-api/coordinates.ts",
    "supabase/functions/lalamove-api/geocode-fallback.ts"

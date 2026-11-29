@@ -2148,7 +2148,7 @@
     "option",
     "status"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 83
   },
   {
    "caminho": "/password-reset-approvals",
@@ -3849,7 +3849,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 296
+   "arquivos_puxados": 297
   }
  ],
  "menu": [

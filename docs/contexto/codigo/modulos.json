@@ -1454,9 +1454,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 96,
+   "arquivos": 97,
    "testes": 70,
-   "linhas": 24235,
+   "linhas": 24320,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1670,7 +1670,9 @@
      "record_messaging_usage"
     ]
    },
-   "importado_por_outros_modulos": [],
+   "importado_por_outros_modulos": [
+    "lib"
+   ],
    "depende_de_modulos": [],
    "pacotes_externos": [
     "https:",
@@ -2531,7 +2533,7 @@
    "modulo": "lib",
    "arquivos": 40,
    "testes": 17,
-   "linhas": 3475,
+   "linhas": 3444,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2601,6 +2603,7 @@
     "pages/reports"
    ],
    "depende_de_modulos": [
+    "functions",
     "hooks",
     "integrations/supabase",
     "types"

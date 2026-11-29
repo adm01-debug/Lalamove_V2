@@ -55,6 +55,7 @@
   "supabase/functions/_shared/risk.test.ts",
   "supabase/functions/_shared/risk.ts",
   "supabase/functions/_shared/schemas.ts",
+  "supabase/functions/_shared/specialRequests.ts",
   "supabase/functions/_shared/telemetry.ts",
   "supabase/functions/_shared/template.test.ts",
   "supabase/functions/_shared/template.ts"
@@ -642,7 +643,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 3,
-   "linhas": 1601,
+   "linhas": 1584,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -680,6 +681,7 @@
     "cors.ts",
     "logger.ts",
     "schemas.ts",
+    "specialRequests.ts",
     "telemetry.ts"
    ],
    "chamada_pelo_front": [

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 576,
- "arestas": 1911,
+ "nos": 577,
+ "arestas": 1913,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -133,15 +133,15 @@
    "importado_por": 12
   },
   {
+   "arquivo": "src/types/lalamove.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "src/components/ui/progress.tsx",
    "importado_por": 11
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/types/lalamove.ts",
    "importado_por": 11
   },
   {
@@ -218,7 +218,7 @@
   },
   {
    "modulo": "lib",
-   "depende_de": 3,
+   "depende_de": 4,
    "importado_por": 27
   },
   {
