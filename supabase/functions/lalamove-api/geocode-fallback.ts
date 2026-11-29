@@ -67,17 +67,22 @@ export async function geocodeAddress(
       logger.error(`[geocode-fallback] geo-gateway respondeu ${res.status}`);
       return null;
     }
-    const json = await res.json() as {
-      data?: Array<{
-        location?: { lat: number; lng: number } | null;
-        place_id?: string | null;
-        precision?: string | null;
-        provider?: string | null;
-        formatted?: string | null;
-        components?: { number?: string } | null;
-      }>;
+    type GeoHit = {
+      location?: { lat: number; lng: number } | null;
+      place_id?: string | null;
+      precision?: string | null;
+      provider?: string | null;
+      formatted?: string | null;
+      components?: { number?: string } | null;
     };
-    const hit = json.data?.[0];
+    // `geo-gateway` responde o array de resultados direto no corpo
+    // (`geo-gateway/index.ts`, `jsonResponse(result.data, ...)`), sem envelope.
+    // Ler so `json.data[0]` dava `undefined` em 100% dos casos e todo pedido sem
+    // coordenada ficava sem ponto no mapa e sem revisao de endereco. O envelope
+    // segue aceito para nao quebrar chamadores antigos.
+    const json = await res.json() as GeoHit[] | { data?: GeoHit[] };
+    const lista: GeoHit[] = Array.isArray(json) ? json : (json?.data ?? []);
+    const hit = lista[0];
     if (!hit?.location) return null;
 
     // Endereco sem numero ("Rua XV de Novembro, Curitiba") geocodifica no meio da rua e

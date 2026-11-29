@@ -9,17 +9,18 @@ const deps = (payload: unknown, status = 200) => ({
   )) as unknown as typeof fetch,
 });
 
-const hit = (over: Record<string, unknown> = {}) => ({
-  data: [{
-    location: { lat: -25.4284, lng: -49.2733 },
-    place_id: "mapbox:abc",
-    precision: "high",
-    provider: "mapbox",
-    formatted: "Rua XV de Novembro 1000, Curitiba",
-    components: { number: "1000" },
-    ...over,
-  }],
-});
+// Formato real do `geo-gateway`: array de resultados direto no corpo
+// (`jsonResponse(result.data, ...)` em geo-gateway/index.ts). O envelope
+// `{ data: [...] }` era invencao do mock e mascarava o bug do parser.
+const hit = (over: Record<string, unknown> = {}) => [{
+  location: { lat: -25.4284, lng: -49.2733 },
+  place_id: "mapbox:abc",
+  precision: "high",
+  provider: "mapbox",
+  formatted: "Rua XV de Novembro 1000, Curitiba",
+  components: { number: "1000" },
+  ...over,
+}];
 
 Deno.test("geocodeAddress devolve coordenada e place_id do gateway", async () => {
   const r = await geocodeAddress("Rua XV de Novembro 1000, Curitiba", deps(hit()));
@@ -56,7 +57,7 @@ Deno.test("geocodeAddress devolve null para endereco vazio/curto", async () => {
 });
 
 Deno.test("geocodeAddress devolve null quando o provedor nao acha nada", async () => {
-  const r = await geocodeAddress("Rua Inexistente 999", deps({ data: [] }));
+  const r = await geocodeAddress("Rua Inexistente 999", deps([]));
   assertEquals(r, null);
 });
 
@@ -104,7 +105,7 @@ Deno.test("geocodeOrderFallback nao inventa coordenada parcial", async () => {
   let call = 0;
   const fetchFn = (() => {
     call++;
-    const payload = call === 1 ? hit() : { data: [] };
+    const payload = call === 1 ? hit() : [];
     return Promise.resolve(new Response(JSON.stringify(payload), { status: 200 }));
   }) as unknown as typeof fetch;
   const patch = await geocodeOrderFallback("Rua A 1", "Rua Inexistente 999", {
@@ -112,4 +113,10 @@ Deno.test("geocodeOrderFallback nao inventa coordenada parcial", async () => {
   });
   assertEquals(patch.pickup_latitude, -25.4284);
   assert(patch.delivery_latitude === undefined, "entrega nao resolvida nao vira coluna");
+});
+
+Deno.test("geocodeAddress continua aceitando o envelope { data: [...] }", async () => {
+  const r = await geocodeAddress("Rua XV de Novembro 1000, Curitiba", deps({ data: hit() }));
+  assertEquals(r?.lat, -25.4284);
+  assertEquals(r?.place_id, "mapbox:abc");
 });
