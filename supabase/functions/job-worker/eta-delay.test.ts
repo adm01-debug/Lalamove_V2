@@ -14,12 +14,16 @@ interface OrderRow {
   lalamove_id?: string;
 }
 interface CfgRow {
-  min_interval_seconds: number | null;
+  min_interval_seconds?: number | null;
   is_enabled: boolean;
+}
+interface DefaultsRow {
+  late_tolerance_min: number | null;
 }
 function fakeSupabase(opts: {
   order: OrderRow | null;
   cfg?: CfgRow | null;
+  defaults?: DefaultsRow | null;
   rpcReturns?: unknown;
   rpcReturnsSet?: boolean;
   rpcError?: { message: string } | null;
@@ -32,6 +36,9 @@ function fakeSupabase(opts: {
       }
       if (table === "alert_configurations") {
         return { select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: opts.cfg ?? null, error: null }) }) }) }) };
+      }
+      if (table === "geo_defaults") {
+        return { select: () => ({ maybeSingle: () => Promise.resolve({ data: opts.defaults ?? null, error: null }) }) };
       }
       throw new Error(`tabela inesperada: ${table}`);
     },
@@ -101,11 +108,11 @@ Deno.test("ETA_DELAY: alert_configurations desligada impede o disparo", async ()
   assertEquals(rpcCalls.length, 0);
 });
 
-Deno.test("ETA_DELAY: tolerancia customizada em minutos muda a decisao", async () => {
+Deno.test("ETA_DELAY: tolerancia customizada em geo_defaults muda a decisao", async () => {
   // mesmo cenario do teste 2 (atraso de 5 min): com tolerancia de 4 min, dispara
   const { client, rpcCalls } = fakeSupabase({
     order: { scheduled_at: isoIn(40), status: "ON_GOING" },
-    cfg: { min_interval_seconds: 240, is_enabled: true },
+    defaults: { late_tolerance_min: 4 },
   });
   assertEquals(await maybeEmitEtaDelay(client, baseArgs), true);
   assertEquals(rpcCalls.length, 1);
@@ -117,9 +124,10 @@ Deno.test("ETA_DELAY: atraso exatamente igual a tolerancia nao dispara (comparac
   // inalcancavel e o teste falhava por milissegundos no runner da CI.
   const agora = Date.now();
   const { client, rpcCalls } = fakeSupabase({
-    order: { scheduled_at: new Date(agora + 40 * 60_000).toISOString(), status: "ON_GOING" },
-    cfg: { min_interval_seconds: 300, is_enabled: true },
+    order: { scheduled_at: new Date(agora + 30 * 60_000).toISOString(), status: "ON_GOING" },
+    defaults: { late_tolerance_min: 15 },
   });
+  // agendado para agora+30 min, ETA 45 = chegada 15 min depois do horario: igual, nao atrasa
   assertEquals(await maybeEmitEtaDelay(client, { ...baseArgs, nowMs: agora }), false);
   assertEquals(rpcCalls.length, 0);
 });
@@ -127,9 +135,10 @@ Deno.test("ETA_DELAY: atraso exatamente igual a tolerancia nao dispara (comparac
 Deno.test("ETA_DELAY: um minuto acima da tolerancia dispara (fronteira oposta)", async () => {
   const agora = Date.now();
   const { client, rpcCalls } = fakeSupabase({
-    order: { scheduled_at: new Date(agora + 40 * 60_000).toISOString(), status: "ON_GOING" },
-    cfg: { min_interval_seconds: 300, is_enabled: true },
+    order: { scheduled_at: new Date(agora + 30 * 60_000).toISOString(), status: "ON_GOING" },
+    defaults: { late_tolerance_min: 15 },
   });
+  // mesma base do teste anterior, relogio 1 min a frente: 16 min de atraso
   assertEquals(await maybeEmitEtaDelay(client, { ...baseArgs, nowMs: agora + 60_000 }), true);
   assertEquals(rpcCalls.length, 1);
 });
@@ -247,49 +256,19 @@ Deno.test("etapa 49: sem ETA conhecido a primeira medicao sai sem transito", () 
   assertEquals(wantsTraffic(null), false);
 });
 
-Deno.test("ETA_DELAY: limiar vem da linha do canal whatsapp, nao do default de 15 min", async () => {
-  // A configuracao de LATE_DELIVERY existe so no canal `whatsapp`
-  // (20261122130100_geo_foundation.sql), com min_interval_seconds=300. O worker
-  // filtrava por `channel=email`: sem linha, caia nos 900s de default. Cenario
-  // com atraso de 8 min -> com 5 min dispara, com 15 min nao.
-  const rpcCalls: Array<Record<string, unknown>> = [];
-  const client = {
-    from(table: string) {
-      if (table === "lalamove_orders") {
-        return {
-          select: () => ({
-            eq: () => ({
-              maybeSingle: () => Promise.resolve({ data: { scheduled_at: isoIn(40), status: "ON_GOING" }, error: null }),
-            }),
-          }),
-        };
-      }
-      if (table === "alert_configurations") {
-        return {
-          select: () => ({
-            eq: (_coluna: string, _valor: string) => ({
-              eq: (_coluna2: string, canal: string) => ({
-                maybeSingle: () =>
-                  Promise.resolve({
-                    data: canal === "whatsapp" ? { min_interval_seconds: 300, is_enabled: true } : null,
-                    error: null,
-                  }),
-              }),
-            }),
-          }),
-        };
-      }
-      throw new Error(`tabela inesperada: ${table}`);
-    },
-    rpc(nome: string, params: Record<string, unknown>) {
-      assertEquals(nome, "geo_emit_event");
-      rpcCalls.push(params);
-      return Promise.resolve({ data: "uuid-evento", error: null });
-    },
-  };
-  const emitted = await maybeEmitEtaDelay(client, { ...baseArgs, etaMinutes: 48 });
-  assertEquals(emitted, true);
-  assertEquals(rpcCalls.length, 1);
+Deno.test("ETA_DELAY: o canal whatsapp vale para ligar/desligar, nao para a tolerancia", async () => {
+  // A configuracao de LATE_DELIVERY existe so no canal `whatsapp`. Antes o worker
+  // lia `min_interval_seconds` (300 s) e tratava como tolerancia: 5 min, contra os
+  // 15 de geo_defaults. Aqui a linha traz 300 s e a tolerancia real e 15, entao
+  // atraso de 8 min NAO dispara.
+  const { client, rpcCalls } = fakeSupabase({
+    order: { scheduled_at: isoIn(37), status: "ON_GOING" },
+    cfg: { is_enabled: true, min_interval_seconds: 300 },
+    defaults: { late_tolerance_min: 15 },
+  });
+  const emitted = await maybeEmitEtaDelay(client, baseArgs);
+  assertEquals(emitted, false);
+  assertEquals(rpcCalls.length, 0);
 });
 
 Deno.test("ETA_DELAY: limiar do canal whatsapp respeita o desligamento pela UI", async () => {
@@ -305,12 +284,15 @@ Deno.test("ETA_DELAY: limiar do canal whatsapp respeita o desligamento pela UI",
           }),
         };
       }
+      if (table === "geo_defaults") {
+        return { select: () => ({ maybeSingle: () => Promise.resolve({ data: { late_tolerance_min: 15 }, error: null }) }) };
+      }
       if (table === "alert_configurations") {
         return {
           select: () => ({
             eq: () => ({
               eq: () => ({
-                maybeSingle: () => Promise.resolve({ data: { min_interval_seconds: 300, is_enabled: false }, error: null }),
+                maybeSingle: () => Promise.resolve({ data: { is_enabled: false }, error: null }),
               }),
             }),
           }),
@@ -323,6 +305,47 @@ Deno.test("ETA_DELAY: limiar do canal whatsapp respeita o desligamento pela UI",
       return Promise.resolve({ data: "uuid-evento", error: null });
     },
   };
+  assertEquals(await maybeEmitEtaDelay(client, baseArgs), false);
+  assertEquals(rpcCalls.length, 0);
+});
+
+Deno.test("ETA_DELAY: tolerancia vem de geo_defaults, nao de min_interval_seconds", async () => {
+  // Producao em 01/12: LATE_DELIVERY.whatsapp.min_interval_seconds = 300 e
+  // geo_defaults.late_tolerance_min = 15. O codigo antigo fazia 300/60 = 5 min,
+  // entao o aviso de atraso saia 10 minutos antes da tolerancia configurada.
+  const { client, rpcCalls } = fakeSupabase({
+    order: { scheduled_at: isoIn(40), status: "ON_GOING" },
+    cfg: { is_enabled: true, min_interval_seconds: 300 },
+    defaults: { late_tolerance_min: 15 },
+  });
+  // atraso de 5 min: dentro dos 15 -> nao alerta
+  assertEquals(await maybeEmitEtaDelay(client, baseArgs), false);
+  assertEquals(rpcCalls.length, 0);
+});
+
+Deno.test("ETA_DELAY: atraso acima da tolerancia de geo_defaults gera o alerta", async () => {
+  const { client, rpcCalls } = fakeSupabase({
+    order: { scheduled_at: isoIn(-10), status: "ON_GOING" },
+    cfg: { is_enabled: true, min_interval_seconds: 300 },
+    defaults: { late_tolerance_min: 45 },
+  });
+  // agendado 10 min atras, ETA 45 -> chegada 55 min depois do horario, tolerancia 45
+  assertEquals(await maybeEmitEtaDelay(client, baseArgs), true);
+  assertEquals(rpcCalls.length, 1);
+});
+
+Deno.test("ETA_DELAY: sem linha em geo_defaults cai em 15 min", async () => {
+  const { client, rpcCalls } = fakeSupabase({ order: { scheduled_at: isoIn(40), status: "ON_GOING" } });
+  assertEquals(await maybeEmitEtaDelay(client, baseArgs), false);
+  assertEquals(rpcCalls.length, 0);
+});
+
+Deno.test("ETA_DELAY: desligado pela UI continua nao emitindo", async () => {
+  const { client, rpcCalls } = fakeSupabase({
+    order: { scheduled_at: isoIn(-120), status: "ON_GOING" },
+    cfg: { is_enabled: false },
+    defaults: { late_tolerance_min: 15 },
+  });
   assertEquals(await maybeEmitEtaDelay(client, baseArgs), false);
   assertEquals(rpcCalls.length, 0);
 });

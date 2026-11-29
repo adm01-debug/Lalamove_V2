@@ -745,9 +745,9 @@ export async function avisarMotorista(
  * `geo_emit_event` dos avisos de aproximacao, que ja deduplica por
  * (order_id, event_type, stop_index) e respeita `alert_configurations`.
  *
- * Teto: `alert_configurations.LATE_DELIVERY.min_interval_seconds` (default 900,
- * `20261121193000:24`). O dedup do `geo_emit_event` e por pedido+parada para
- * sempre, entao o alerta sai uma vez quando o atraso e detectado.
+ * Tolerancia: `geo_defaults.late_tolerance_min` (default 15), a mesma que o
+ * trigger `geo_evaluate_tracking` usa. O dedup do `geo_emit_event` e por
+ * pedido+parada para sempre, entao o alerta sai uma vez quando o atraso e detectado.
  */
 export async function maybeEmitEtaDelay(
   supabase: any,
@@ -776,19 +776,27 @@ export async function maybeEmitEtaDelay(
   const status = String(order.status ?? '').toUpperCase();
   if (['COMPLETED', 'CANCELLED', 'CANCELED', 'REJECTED', 'EXPIRED', 'DELIVERED'].includes(status)) return false;
 
-  // Janela de tolerancia: `LATE_DELIVERY` das alert_configurations; sem linha,
-  // cai no padrao do plano (15 min) para nao ficar sem alerta por falta de seed.
+  // Janela de tolerancia: `geo_defaults.late_tolerance_min`, a MESMA fonte que o
+  // trigger `geo_evaluate_tracking` usa — regra de negocio em um lugar so.
+  // `min_interval_seconds` e o intervalo minimo entre repeticoes do alerta e nao
+  // tem nada a ver com o que conta como atraso (em producao valia 300 s = 5 min
+  // enquanto a tolerancia era 15, entao o aviso saia 10 min cedo demais).
   // A linha de LATE_DELIVERY vive no canal `whatsapp` (geo_foundation): filtrada
-  // por `email` devolvia null, ignorava o limiar configurado e nunca respeitava o
-  // desligamento feito pela UI.
+  // por `email` devolvia null, ignorava o desligamento feito pela UI.
   const { data: cfg } = await supabase
     .from('alert_configurations')
-    .select('min_interval_seconds, is_enabled')
+    .select('is_enabled')
     .eq('alert_type', 'LATE_DELIVERY')
     .eq('channel', 'whatsapp')
     .maybeSingle();
   if (cfg && cfg.is_enabled === false) return false;
-  const thresholdMin = Math.max(1, Math.round(Number(cfg?.min_interval_seconds ?? 900) / 60));
+
+  const { data: defaults } = await supabase
+    .from('geo_defaults')
+    .select('late_tolerance_min')
+    .maybeSingle();
+  // Fallback 15 = DEFAULT da coluna (`20261122131000:32`).
+  const thresholdMin = Math.max(1, Math.round(Number(defaults?.late_tolerance_min ?? 15)));
 
   const arrivalMs = (args.nowMs ?? Date.now()) + args.etaMinutes * 60_000;
   const lateMs = new Date(order.scheduled_at).getTime() + thresholdMin * 60_000;
