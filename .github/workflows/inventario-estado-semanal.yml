@@ -17,7 +17,8 @@ name: Inventário do estado real (semanal)
 #     workflow segue gerando rotas.json e edges.json — nada fica vermelho por falta de token.
 #
 # Observação: PR aberta com o GITHUB_TOKEN não dispara o ci.yml (regra do GitHub). Quem for mergear
-# reabre/fecha a PR ou roda o CI à mão; a `main` deste repo não tem required check.
+# reabre/fecha a PR ou roda o CI ? m?o: a `main` tem 10 required checks, mas eles só rodam no push — uma PR
+# reaberta continua sem CI até o merge.
 
 on:
   schedule:

@@ -4,31 +4,65 @@
     "O github-settings-guard.mjs confere a realidade contra este arquivo; divergencia = mudanca fora de PR.",
     "Mudou o perimetro de proposito? Atualize ESTE arquivo no mesmo PR."
   ],
-  "medido_em": "2026-11-08",
+  "medido_em": "2026-11-29",
   "repo": {
-    "allow_auto_merge": false,
+    "private": false,
+    "visibility": "public",
+    "default_branch": "main",
+    "archived": false,
+    "allow_squash_merge": true,
     "allow_merge_commit": true,
     "allow_rebase_merge": true,
-    "allow_squash_merge": true,
-    "allow_update_branch": false,
-    "archived": false,
-    "default_branch": "main",
+    "allow_auto_merge": false,
     "delete_branch_on_merge": false,
+    "allow_update_branch": false,
+    "web_commit_signoff_required": false,
+    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+    "squash_merge_commit_message": "COMMIT_MESSAGES",
     "has_issues": true,
     "has_wiki": true,
-    "private": true,
-    "security_and_analysis": null,
-    "squash_merge_commit_message": "COMMIT_MESSAGES",
-    "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
-    "visibility": "private",
-    "web_commit_signoff_required": false
+    "security_and_analysis": {
+      "secret_scanning": {
+        "status": "enabled"
+      },
+      "secret_scanning_push_protection": {
+        "status": "enabled"
+      },
+      "dependabot_security_updates": {
+        "status": "disabled"
+      },
+      "secret_scanning_non_provider_patterns": {
+        "status": "disabled"
+      },
+      "secret_scanning_validity_checks": {
+        "status": "disabled"
+      }
+    }
   },
   "branch_main": {
-    "protected": false
+    "protected": true
+  },
+  "branch_protection_main": {
+    "strict": false,
+    "required_status_checks": [
+      "Deno Contract Tests",
+      "E2E (Playwright)",
+      "Geo geometry SQL tests",
+      "Geo trigger SQL tests",
+      "Guarda AGENTS.md / docs/agentes",
+      "SQL Geo Trigger Tests",
+      "build",
+      "lint-and-typecheck",
+      "security",
+      "test"
+    ],
+    "enforce_admins": true,
+    "required_linear_history": false,
+    "allow_force_pushes": false
   },
   "actions": {
     "enabled": true,
-    "allowed_actions": "all",
+    "allowed_actions": "selected",
     "sha_pinning_required": false
   },
   "rulesets_count": 0,
@@ -38,6 +72,8 @@
     "copilot"
   ],
   "nao_verificavel_automaticamente": {
-    "branch_protection_main": "403 em /repos/adm01-debug/Lalamove_V2/branches/main/protection: exige administration:read, que o GITHUB_TOKEN de workflow nao tem. Medido 2026-11-08: GET /branches/main responde protected=false, ou seja, main NAO tem branch protection (coerente com o AGENTS.md: sem required check, o gate e o agente)."
+    "_comentario": "Estes itens o guarda nao consegue ler com GITHUB_TOKEN de workflow (403 ou campo omitido): ficam como ponto cego declarado, nunca como divergencia. Branch protection NAO esta aqui: o ADMIN_READ_TOKEN le e os 5 campos sao conferidos em branch_protection_main.",
+    "admin_only": "required_approving_review_count / dismiss_stale_reviews / require_code_owner_reviews vivem dentro de required_pull_request_reviews, que o guarda nao copia para o baseline de proposito (o campo nao e comparado).",
+    "org_and_secrets": "regras de organizacao, CODEOWNERS efetivo e lista de secrets nao sao lidas por este script."
   }
 }

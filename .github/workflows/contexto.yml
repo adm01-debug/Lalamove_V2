@@ -19,12 +19,13 @@ name: Contexto para agentes de IA (10 min)
 #   00-INDEX.md ← scripts/regras_negocio/indice.py (lê o manifest.json de cada pasta; diz quem é dono de cada fato)
 #
 # Cada fato tem um dono: schema real = supabase/; onde fica o código = codigo/; o que pode/não pode = regras/.
-# Onde fica: branch `contexto` (gerada, com histórico; nunca abra PR dela). A main deste repo não tem branch
-# protection, mas um commit a cada 10 min nela dispararia o ci.yml inteiro e um deploy da Vercel (projeto
-# lalamove-v2) a cada coleta. Push com GITHUB_TOKEN não dispara outros workflows (anti-loop) e o vercel.json
-# escrito na própria branch gerada impede o preview deploy.
+# Onde fica: branch `contexto` (gerada, com histórico; nunca abra PR dela). A main deste repo TEM branch
+# protection (10 required checks, enforce_admins=true — ver scripts/ci/github-settings-baseline.json), mas um
+# commit a cada 10 min nela dispararia o ci.yml inteiro e um deploy da Vercel (projeto lalamove-v2) a cada
+# coleta. Push com GITHUB_TOKEN não dispara outros workflows (anti-loop) e o vercel.json escrito na própria
+# branch gerada impede o preview deploy.
 # Como ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md, ou MCP
-# github_get_content(ref=contexto). O repo é privado: raw.githubusercontent.com exige token.
+# github_get_content(ref=contexto).
 # Custo: no agendamento, codigo/ e regras/ saem em segundos se a main não mudou; supabase/ sempre coleta.
 # São ~144 runs/dia — ver "Custo" no README de scripts/supabase_snapshot/.
 
