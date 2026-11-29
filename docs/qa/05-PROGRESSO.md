@@ -325,11 +325,11 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
 - [ ] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
 - [ ] 104 — github-ci.md descreve 1 workflow e 8 jobs e afirma que os guards nao estao ligados ao CI; sao 5 workflows, 13 jobs e o guard e required check — onda 3 — Média
-- [ ] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
-- [ ] 106 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL — onda 3 — Média
-- [ ] 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler — onda 3 — Média
-- [ ] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
-- [ ] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
+- [~] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
+- [x] 106 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL — onda 3 — Média
+- [x] 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler — onda 3 — Média
+- [x] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
+- [x] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
 - [ ] 110 — Recalculo de risco no navegador sobrescreve o score da edge com outra matemática e ignora whitelist/blacklist — onda 3 — Média
 - [ ] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
 - [ ] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
@@ -557,6 +557,50 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > arquivos.
 
 ---
+
+### 108 — jobs de email/whatsapp/slack nunca entregavam e eram marcados COMPLETED (M-029) — `[x]`
+
+- **Causa**: `processChannelNotification` (job-worker/index.ts) usava `type: payload.type ?? channel`,
+  entao `email`/`whatsapp`/`slack` viravam `alert_type` — enum do Postgres com 17 valores e nenhum deles
+  e canal. `claim_alert_notification(p_alert_type alert_type, …)` e
+  `alert_configurations.eq("alert_type", type)` falhavam no cast; as duas tratavam como nao-fatal e o job
+  ia para `mark_job_completed` sem entregar nada.
+- **Correcao**: `ALERT_TYPES` (17 valores conferidos em producao por `pg_enum`) e `throw` dentro de
+  `processChannelNotification` quando `payload.type` falta ou e invalido — o throw acontece dentro de
+  `processJob`, entao passa por `mark_job_failed` e o job fica visivel. O canal continua indo em
+  `metadata.requested_channel`. Em `send-notification`, `configsError` passou a devolver
+  `500 { error: { code: 'CONFIG_LOAD_FAILED', … } }` em vez de seguir com lista vazia (que era
+  indistinguivel de "sem configuracao").
+- **Validado**: `deno test` do gate = 2 passed / 0 failed (canal como `type` recusado, valor do enum
+  aceito); `deno check` de job-worker = 0 erros e de send-notification = 4 erros, os mesmos 4 herdados do
+  `main` (baseline medido com `git stash`).
+
+
+### 107 — cada funcao responde erro num formato diferente (M-028) — `[x]` (ja resolvido)
+
+- **Estado**: o caminho recomendado pelo revisor (o que da mais retorno com menos diff) **ja estava
+  implementado** em `src/lib/edge-error.ts:37-48` e coberto por teste em `src/lib/edge-error.test.ts:52-72`:
+  `parseEdgeError` aceita `error` do tipo string (`LEGACY_ERROR`), usando `body.message` quando existe e o
+  proprio texto do `error` quando nao. Isso cobre `lalamove-gateway`, `lalamove-uapi` e `lalamove-api` sem
+  tocar em edge nenhuma, e preserva o mapeamento de codigo UAPI do `useLalamoveUapi`.
+- **Migrar as edges para `buildErrorBody`**: descartado como churn — o front ja le os tres formatos; trocar
+  ~16 pontos de retorno de erro em producao sem ganho de comportamento e risco de quebrar o `requestId` do
+  gateway. Fica registrado como possibilidade, nao como pendencia.
+- **Validado**: `npx vitest run src/lib/edge-error.test.ts` (suite existente) cobre o caso do corpo legado.
+
+### 109 — skip_dedup e is_escalation aceitos de qualquer usuario autenticado (M-030) — `[x]`
+
+- **Causa**: em `send-notification/index.ts:155` o `is_escalation` vinha cru do corpo, e com ele verdadeiro
+  a dedup era pulada (`:171`) e, no fim, `alerts` recebia `escalated_at`/`escalation_level` (`:987-991`)
+  — qualquer conta autenticada marcava um alerta como escalonado sem ter sido, tirando-o da fila.
+- **Correcao**: `isEscalation = extra.is_escalation === true && isServiceRoleCaller(req)` (o mesmo portao
+  ja usado em `metadata.recipients`, l.577/687) com log quando o campo e ignorado. `skip_dedup` e
+  `dedup_key` **nao** foram travados de proposito: o reenvio manual de `OrderGeoEvents.tsx:95` depende de
+  `skip_dedup` e o operador precisa poder reenviar. `escalate-alerts` chama com cliente
+  `SUPABASE_SERVICE_ROLE_KEY` (l.54-56), entao continua escalonando.
+- **Validado**: `deno check` = os mesmos 4 erros herdados do `main`; `eslint` ignora `supabase/functions`
+  (config do repo), nada novo a reportar.
+
 
 ## Achados novos durante a execução
 

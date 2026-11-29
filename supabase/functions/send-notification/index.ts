@@ -152,7 +152,17 @@ serve(async (req) => {
       recipients?: unknown;
     };
     const metadata = extra.metadata;
-    const isEscalation = extra.is_escalation === true;
+    // M-030: `is_escalation` estampava `escalated_at` em alerts e furava a dedup e a janela
+    // de silencio. So o escalate-alerts (service_role) marca escalonamento; para os demais
+    // o campo e ignorado. `skip_dedup` continua valido para o reenvio manual do painel
+    // (OrderGeoEvents.tsx), que e decisao do operador.
+    const isEscalationRequested = extra.is_escalation === true;
+    const isEscalation = isEscalationRequested && isServiceRoleCaller(req);
+    if (isEscalationRequested && !isEscalation) {
+      logger.log(
+        `[Notification] is_escalation ignorado: caller nao e service_role (${type})`,
+      );
+    }
 
     logger.log(
       `[Notification] Sending ${severity} alert: ${type}${
