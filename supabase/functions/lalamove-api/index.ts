@@ -1137,6 +1137,14 @@ serve(async (req) => {
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
+        // M-027: o UUID local e o status anterior precisam ser lidos ANTES do UPDATE abaixo,
+        // que sobrescreve o status. Sem order_id o insert viola o NOT NULL e a troca de
+        // motorista ficava sem historico.
+        const { data: cdOrder } = await supabase
+          .from('lalamove_orders')
+          .select('id, status')
+          .eq('lalamove_id', cdOrderId)
+          .maybeSingle();
         result = await changeDriver(cdOrderId, cdDriverId, cdReason as typeof CHANGE_DRIVER_REASONS[number]);
         if (!result.error) {
           await supabase
@@ -1150,12 +1158,20 @@ serve(async (req) => {
               updated_at: new Date().toISOString(),
             })
             .eq('lalamove_id', cdOrderId);
-          await supabase.from('lalamove_status_history').insert({
-            lalamove_id: cdOrderId,
-            status: 'DRIVER_CHANGED',
-            metadata: { reason: cdReason, previous_driver_id: cdDriverId },
-            changed_at: new Date().toISOString(),
-          });
+          if (cdOrder?.id) {
+            const { error: cdHistoryError } = await supabase.from('lalamove_status_history').insert({
+              order_id: cdOrder.id,
+              status: 'DRIVER_CHANGED',
+              old_status: cdOrder.status ?? null,
+              change_reason: cdReason,
+              metadata: { previous_driver_id: cdDriverId },
+            });
+            if (cdHistoryError) {
+              logger.error('[lalamove-api] change-driver: historico nao gravado:', cdHistoryError.message);
+            }
+          } else {
+            logger.warn('[lalamove-api] change-driver: pedido %s nao existe localmente; historico nao gravado', cdOrderId);
+          }
         }
         break;
       }

@@ -326,7 +326,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
 - [ ] 104 — github-ci.md descreve 1 workflow e 8 jobs e afirma que os guards nao estao ligados ao CI; sao 5 workflows, 13 jobs e o guard e required check — onda 3 — Média
 - [ ] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
-- [ ] 106 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL — onda 3 — Média
+- [x] 106 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL — onda 3 — Média
 - [ ] 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler — onda 3 — Média
 - [ ] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
 - [ ] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
@@ -557,6 +557,21 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > arquivos.
 
 ---
+
+### 106 — troca de motorista nao gravava historico (M-027) — `[x]`
+
+- **Causa**: `supabase/functions/lalamove-api/index.ts` (case `change-driver`) fazia
+  `insert({ lalamove_id, status, metadata, changed_at })` em `lalamove_status_history`, tabela que tem
+  `order_id uuid NOT NULL` e nao tem `lalamove_id` nem `changed_at` (produção: `order_id` NOT NULL,
+  `old_status`/`change_reason` text, `status` text). O PostgREST recusava e o retorno nao era lido — falha
+  invisivel a cada troca de motorista.
+- **Correcao**: le o `id` e o `status` anterior em `lalamove_orders` por `lalamove_id = cdOrderId` **antes**
+  do UPDATE que sobrescreve o status, e grava no formato do webhook: `order_id`, `old_status`,
+  `change_reason`, `metadata.previous_driver_id`. `created_at` tem default, `changed_at` sai. O `error` do
+  insert agora e capturado e logado; pedido sem registro local nao gera historico orfao (só `warn`).
+- **Validado**: `deno check` da edge = 0 erros. Schema conferido em producao
+  (`information_schema.columns`) contra a nova lista de colunas.
+
 
 ## Achados novos durante a execução
 
