@@ -326,7 +326,7 @@ export default function SLODashboardPage() {
               <CardTitle className="text-base flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-destructive" /> Fontes de falha
               </CardTitle>
-              <CardDescription>Origem das falhas contabilizadas no SLO</CardDescription>
+              <CardDescription>Telemetria e webhooks entram no cálculo; erros de runtime são repetições agregadas e aparecem só aqui</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex items-center justify-between rounded-lg border border-border/50 bg-card/50 p-3">

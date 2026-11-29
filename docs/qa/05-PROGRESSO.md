@@ -300,7 +300,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 080 — Salvar permissões sempre falha: a chave do pendingChanges é quebrada por split('-') em UUID — onda 2 — Alta
 - [ ] 081 — "Total de motoristas" do Analytics vem de uma consulta com limit(10) e nunca passa de 10 — onda 2 — Alta
 - [ ] 082 — Página "Fila de Jobs" não lê a tabela job_queue real; "Processando" e "Tempo Médio" são constantes — onda 2 — Alta
-- [ ] 083 — SLO: disponibilidade soma falhas que não estão no total de requisições e pode ficar negativa; o gráfico usa outra fórmula — onda 2 — Alta
+- [x] 083 — SLO: disponibilidade soma falhas que não estão no total de requisições e pode ficar negativa; o gráfico usa outra fórmula — onda 2 — Alta
 
 ### Onda 3 — Integridade de dados e regras de negócio
 
@@ -574,3 +574,8 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 083 — SLO: disponibilidade soma falhas que não estão no total de requisições e pode ficar negativa; o gráfico usa outra fórmula (A-044)
+  > **Causa confirmada.** `useSLOMetrics.ts` somava `frontendErrors` (soma de `runtime_error_logs.occurrence_count`, `:188`) a `totalFailures` (`:192`), mas o denominador era só `telemetry.length + webhooks.length`. Os buckets da timeline (`:269-288`) nunca contaram essa parcela — card e gráfico divergiam por construção.
+  > **Fix (opção que o revisor indicou como correta):** `frontendErrors` sai do numerador e continua apenas em `failureSources` (card "Fontes de falha", `SLODashboardPage.tsx:333`). Cálculo extraído para `src/hooks/sloCalculo.ts` com `calcularDisponibilidade`/`calcularTaxaFalha` e clamp em 0–100 (`limitarPercentual`), aplicado também ao total de falhas (nunca maior que requisições). `useSLOMetrics.ts` passou a usar essa função, então card e buckets agora contam a mesma população.
+  > **Descrição do card** atualizada para dizer que erro de runtime aparece só ali, não no cálculo.
+  > **Teste:** `src/hooks/__tests__/sloCalculo.test.ts` (6 casos: 50 requisições + 400 ocorrências = 96% e 4%; mais falhas que requisições = 0% / 100%; sem requisição = 100%; frontend seguindo em `frontendErrors`). Simulando o cálculo antigo: `6 failed`; com o fix: `6 passed`. 27 arquivos / 149 testes da área passed; `tsc --noEmit` e `eslint` limpos.
