@@ -86,7 +86,7 @@ não ignora: o guarda valida a lista, mas o Playwright ainda roda os specs.
 
 | Script do Zapp | Motivo |
 |---|---|
-| `reuso-arvore.mjs` | Dispensa a CI do push quando a árvore já foi aprovada na PR. Só funciona com branch protection `strict=true` + squash — a `main` deste repo não tem branch protection nem required check, então as árvores raramente coincidem e o script (fail-open) cairia sempre em "roda tudo". Além disso precisaria de um job dentro do `ci.yml`, que está bloqueado. Zero benefício hoje. |
+| `reuso-arvore.mjs` | Dispensa a CI do push quando a árvore já foi aprovada na PR. Só funciona com branch protection `strict=true` + squash; a `main` deste repo tem 10 required checks mas com `strict=false`, então as árvores raramente coincidem e o script (fail-open) cairia sempre em "roda tudo". Além disso precisaria de um job dentro do `ci.yml`, que está bloqueado. Zero benefício hoje. |
 | `fila-merge` com `github-settings-baseline.json` | Portado, mas **sem** o baseline: não existe `required_status_checks` aqui. A regra "check vermelho segura a PR" passou a valer para todos os checks do rollup (fail-closed). |
 | `check-audit-pdf-determinism.mjs` | Verifica que `generate_audit_pdf.ts` gera PDF byte-idêntico em 3 fusos. Este repo não tem gerador de PDF — `docs/audit_report.pdf` é arquivo estático commitado. Sem o gerador, o guarda não tem o que rodar. |
 | `check-claude-md-integrity.mjs` | Já existe equivalente: `scripts/ci/check-agents-md-integrity.mjs`. |

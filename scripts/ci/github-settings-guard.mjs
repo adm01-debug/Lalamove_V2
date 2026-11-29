@@ -7,10 +7,10 @@
  * PORTADO DO ZAPP_WEB_V2, COM UMA DIFERENCA DELIBERADA: **esta versao nao escreve
  * nada**. A do Zapp restaurava ajustes via PATCH e abria/fechava uma issue
  * [settings-guard]. Aqui nao, por dois motivos:
- *   1. o perimetro do Lalamove_V2 e outro — `main` NAO tem branch protection nem
- *      required check (medido 2026-11-08), e o AGENTS.md diz que "o gate e voce";
- *      restaurar automaticamente uma politica que o repo nao adotou seria mudar a
- *      regra do dono por conta propria;
+ *   1. o perimetro do Lalamove_V2 e do dono: `main` TEM branch protection (10
+ *      required checks, enforce_admins=true, strict=false — medido na API em
+ *      2026-11-29); restaurar sozinho um ajuste apagado seria mexer na trava de
+ *      producao sem passar por PR;
  *   2. guarda que escreve em settings precisa de token com `administration:write`
  *      e de uma decisao do dono. Este script so LE.
  * Entao: ele compara, relata e sai 1. Quem decide o que fazer e o dono.
