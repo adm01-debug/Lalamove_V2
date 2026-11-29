@@ -67,7 +67,12 @@ export function CacheMonitoringPage() {
     ? Math.round((healthyViews / totalViews) * 100) 
     : 0;
 
-  const lastChecked = stats?.[0]?.last_refresh;
+  // "Última verificação" e a mais recente entre as views, nao a primeira em
+  // ordem alfabetica (que podia estar horas atras).
+  const lastChecked = stats?.reduce<string | null>(
+    (maior, s) => (s.last_refresh && (!maior || s.last_refresh > maior) ? s.last_refresh : maior),
+    null,
+  );
 
   return (
     <div className="p-6 space-y-6">

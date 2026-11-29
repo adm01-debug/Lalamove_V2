@@ -100,23 +100,37 @@ export function useCacheRefreshHistory(viewName?: string) {
 }
 
 /**
+ * Transforma o status bruto em cards de view.
+ * Views com falha e nunca atualizadas TAMBEM entram na lista: sao justamente
+ * as que o operador precisa ver e cujo card tem o botao "Atualizar".
+ * Exportada para teste.
+ */
+export function toCacheViews(stats?: CacheStats[] | null): CacheView[] {
+  return (
+    stats?.map((s) => ({
+      view_name: s.view_name,
+      last_refresh: s.last_refresh ?? '',
+      refresh_status:
+        s.status === 'failed'
+          ? ('failed' as const)
+          : s.is_stale
+            ? ('stale' as const)
+            : ('success' as const),
+      row_count: s.row_count || 0,
+      refresh_duration_ms: s.refresh_duration_ms || 0,
+    })) ?? []
+  );
+}
+
+/**
  * Hook para transformar stats em views (backward compatibility)
  * Mantém compatibilidade com código existente
  */
 export function useCacheViews() {
   const { data: stats } = useCacheStats();
   
-  // Transformar stats em formato de views
-  const views: CacheView[] = stats
-    ?.filter(s => s.status === 'success' && s.last_refresh)
-    .map(s => ({
-      view_name: s.view_name,
-      last_refresh: s.last_refresh!,
-      refresh_status: s.is_stale ? 'stale' as const : 'success' as const,
-      row_count: s.row_count || 0,
-      refresh_duration_ms: s.refresh_duration_ms || 0,
-    })) || [];
-  
+  const views: CacheView[] = toCacheViews(stats);
+
   return {
     data: views,
     isLoading: false, // Stats hook já gerencia loading

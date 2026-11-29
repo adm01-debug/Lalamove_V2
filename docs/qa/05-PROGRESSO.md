@@ -368,7 +368,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 138 — Raio e ETA de aproximacao do pedido so sao validados pelo navegador: valor negativo desliga o aviso em silencio — onda 3 — Média
 - [x] 139 — "Tempo médio de entrega" calculado com três denominadores diferentes, um deles subestimando a média — onda 3 — Média
 - [x] 140 — Gráficos diários usam o dia em UTC enquanto o rótulo é o dia local: pedidos da noite caem no dia seguinte e a tendência exibe a data errada — onda 3 — Média
-- [ ] 141 — Monitoramento de Cache esconde justamente as views com falha e mostra "última verificação" da view errada — onda 3 — Média
+- [x] 141 — Monitoramento de Cache esconde justamente as views com falha e mostra "última verificação" da view errada — onda 3 — Média
 
 ### Onda 4 — Funcionalidades incompletas
 
