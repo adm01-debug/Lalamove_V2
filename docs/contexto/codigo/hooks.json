@@ -1469,13 +1469,12 @@
    "arquivo": "src/hooks/useJobQueue.ts",
    "hooks_exportados": [
     "useAddJob",
-    "useDeleteJob",
     "useJobQueue",
     "useProcessQueue",
     "useQueueStatistics",
     "useRetryJob"
    ],
-   "linhas": 346,
+   "linhas": 333,
    "dominio": "hooks",
    "tabelas": [
     "bitrix24_sync",
@@ -2355,9 +2354,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/pages/SLODashboardPage.tsx"
+    "src/pages/SLODashboardPage.tsx",
+    "src/pages/SystemHealthPage.tsx"
    ],
    "coberto_por_testes": 3
   },
@@ -2392,7 +2392,7 @@
    "hooks_exportados": [
     "useSystemHealth"
    ],
-   "linhas": 62,
+   "linhas": 58,
    "dominio": "hooks",
    "tabelas": [
     "drivers"

@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 231,
+ "total": 233,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 68,
   "guard (node --test)": 34,
-  "unit (vitest)": 111
+  "unit (vitest)": 113
  },
  "onde_ficam": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 35
+   "arquivos": 37
   },
   {
    "padrao": "e2e/",
@@ -990,6 +990,20 @@
    "casos": 7
   },
   {
+   "arquivo": "src/hooks/jobQueueButtons.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 29,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/systemHealth.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/useAnalyticsData.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 59,
@@ -1387,7 +1401,7 @@
   {
    "arquivo": "src/pages/error-state.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 254,
+   "linhas": 256,
    "testa": [
     "src/hooks/useAdvancedReports.ts",
     "src/hooks/useSLOMetrics.ts",

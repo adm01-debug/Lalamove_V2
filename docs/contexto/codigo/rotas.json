@@ -1513,7 +1513,6 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
-    "useDeleteJob",
     "useJobQueue",
     "useProcessQueue",
     "useQuery",
@@ -1523,7 +1522,6 @@
     "useState"
    ],
    "hooks_locais": [
-    "useDeleteJob",
     "useJobQueue",
     "useProcessQueue",
     "useQueueStatistics",
@@ -3182,14 +3180,19 @@
    "hooks": [
     "useCronJobsHealth",
     "useQuery",
+    "useSLOMetrics",
     "useSystemHealth"
    ],
    "hooks_locais": [
     "useCronJobsHealth",
+    "useSLOMetrics",
     "useSystemHealth"
    ],
    "tabelas": [
-    "drivers"
+    "drivers",
+    "query_telemetry",
+    "runtime_error_logs",
+    "webhook_events"
    ],
    "rpcs": [
     "get_cron_jobs_health"
@@ -3200,7 +3203,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "caminho": "/system-health-expanded",
@@ -3435,7 +3438,6 @@
     "useDebouncedValue",
     "useDeleteAlertConfiguration",
     "useDeleteIncident",
-    "useDeleteJob",
     "useDeleteRiskRule",
     "useDeleteWebhook",
     "useDeliveryHeatmapData",
@@ -3541,6 +3543,7 @@
     "useRole",
     "useSLAMetrics",
     "useSLAMetricsRealtime",
+    "useSLOMetrics",
     "useScheduledTheme",
     "useSearchParams",
     "useSecurityPushNotifications",
@@ -3629,7 +3632,6 @@
     "useDebouncedValue",
     "useDeleteAlertConfiguration",
     "useDeleteIncident",
-    "useDeleteJob",
     "useDeleteRiskRule",
     "useDeleteWebhook",
     "useDeliveryHeatmapData",
@@ -3721,6 +3723,7 @@
     "useRole",
     "useSLAMetrics",
     "useSLAMetricsRealtime",
+    "useSLOMetrics",
     "useScheduledTheme",
     "useSecurityPushNotifications",
     "useServiceAreas",
@@ -3786,9 +3789,11 @@
     "order_geo_events",
     "password_reset_requests",
     "permissions",
+    "query_telemetry",
     "rate_limit_logs",
     "risk_rules",
     "role_permissions",
+    "runtime_error_logs",
     "tracking_events",
     "user_passkeys",
     "user_roles",
@@ -3844,7 +3849,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 294
+   "arquivos_puxados": 295
   }
  ],
  "menu": [

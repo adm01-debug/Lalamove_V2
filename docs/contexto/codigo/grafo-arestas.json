@@ -2054,6 +2054,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/query-state.tsx",
+   "src/hooks/useSLOMetrics.ts",
    "src/hooks/useSystemHealth.ts"
   ],
   "src/pages/UAPISettingsPage.tsx": [

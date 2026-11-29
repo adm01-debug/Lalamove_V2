@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "35a9be174c1630f8039ec716f5cd146c6544f245",
+  "commit": "07f37522d892cd6cf8abcddb0f3a96ad9015116f",
   "branch": "main",
-  "data_commit": "2026-11-29T12:44:05-03:00",
+  "data_commit": "2026-11-29T12:44:15-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "07f3752",
+    "data": "2026-11-29",
+    "assunto": "fix: painel de saude para de mostrar uptime e conexoes inventados (#565)"
+   },
+   {
+    "sha": "0a0162f",
+    "data": "2026-11-29",
+    "assunto": "fix: Fila de Jobs para de confirmar acao que nao acontece (#564)"
+   },
    {
     "sha": "35a9be1",
     "data": "2026-11-29",
@@ -121,19 +131,9 @@
     "sha": "d026853",
     "data": "2026-11-29",
     "assunto": "fix(health): sonda da Lalamove usa a edge lalamove-api em vez de /v3/ping com Bearer (#527)"
-   },
-   {
-    "sha": "9f40ff0",
-    "data": "2026-11-29",
-    "assunto": "fix(route-analyzer): prompt sem PII e resposta de IA vazia nao vira sucesso (#528)"
-   },
-   {
-    "sha": "b39b612",
-    "data": "2026-11-29",
-    "assunto": "fix(deps): xlsx vem de @e965/xlsx no registro npm, nao do cdn.sheetjs.com (#526)"
    }
   ],
-  "arquivos_mudados_7d": 429,
+  "arquivos_mudados_7d": 431,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 71
+    "mudancas": 69
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 55
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 55
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -230,15 +230,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/geo-gateway/index.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 12
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1236,
-  "arquivos_codigo": 799,
-  "linhas_codigo": 150560,
+  "arquivos_total": 1238,
+  "arquivos_codigo": 801,
+  "linhas_codigo": 150599,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 231,
+  "testes": 233,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -519,8 +519,8 @@
    "linhas": 30177
   },
   "src/hooks": {
-   "arquivos": 125,
-   "linhas": 20814
+   "arquivos": 127,
+   "linhas": 20867
   },
   "src/i18n": {
    "arquivos": 1,
@@ -540,7 +540,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 21891
+   "linhas": 21877
   },
   "src/services": {
    "arquivos": 1,

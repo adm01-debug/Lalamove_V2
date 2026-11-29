@@ -2874,10 +2874,9 @@
     "JobQueuePage"
    ],
    "export_default": "JobQueuePage",
-   "linhas": 355,
+   "linhas": 337,
    "dominio": "pages",
    "hooks_locais": [
-    "useDeleteJob",
     "useJobQueue",
     "useProcessQueue",
     "useQueueStatistics",
@@ -3705,9 +3704,10 @@
     "SystemHealthPage"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 91,
    "dominio": "pages",
    "hooks_locais": [
+    "useSLOMetrics",
     "useSystemHealth"
    ],
    "tabelas": [],

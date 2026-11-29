@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35a9be174c` · branch `main` · 2026-11-29 15:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07f37522d8` · branch `main` · 2026-11-29 15:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1494,6 +1494,7 @@ _nenhum item encontrado_
 | `// Sem entrega concluida hoje nao ha taxa: melhor "sem dados" do que 100% fabricado.` | `src/pages/SLADashboardPage.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/SecurityDashboardPage.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/pages/SecurityDashboardPage.tsx` |
+| `// Fonte real de disponibilidade (query_telemetry). Substitui o uptime fixo de 99,9%.` | `src/pages/SystemHealthPage.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/orders/OrderCard.tsx` |
 | `// merge do passo 4 das notas de integração, 100% desse tráfego vira 422.` | `supabase/functions/_shared/schemas.ts` |
 | `// Etapa 36: `contact_name`/`contact_phone` de `lalamove_stops` eram 100% NULL` | `supabase/functions/lalamove-api/coordinates.ts` |
@@ -2103,9 +2104,8 @@ _nenhum item encontrado_
 | Erro ao adicionar país:  | `src/pages/GeoBlockingPage.tsx` |
 | Erro ao remover país:  | `src/pages/GeoBlockingPage.tsx` |
 | Erro: ${error.message} | `src/pages/IPWhitelistPage.tsx` |
-| Erro ao deletar job | `src/pages/JobQueuePage.tsx` |
 | Erro ao fazer retry do job | `src/pages/JobQueuePage.tsx` |
-| Erro ao processar fila | `src/pages/JobQueuePage.tsx` |
+| Erro ao recarregar a fila | `src/pages/JobQueuePage.tsx` |
 | API Key e Secret são obrigatórios | `src/pages/LalamoveSettingsPage.tsx` |
 | Access token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
 | Credenciais inválidas. | `src/pages/LalamoveSettingsPage.tsx` |
@@ -2116,7 +2116,8 @@ _nenhum item encontrado_
 | Refresh token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
 | ${providerLabel(provider)}: ${result.message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar padrões: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +142 linhas — lista completa em `context.json` | |
+| Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
+| … +141 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2161,7 +2162,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1885 testes em 181 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1897 testes em 183 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2273,6 +2274,7 @@ _nenhum item encontrado_
 | `scripts/db-audit/psql-safe.test.mjs` | 7 | forwards flags/args to psql without the connection string in argv · propagates psql stdin (heredoc), stdout and stderr, and its exit code · propagates a non-zero psql exit code unchanged · derives PGHOST/PGPORT/PGUSER/PGDATABASE/PGPASSFILE from DESTINO_URL and never leaks DESTINO_URL to the child … |
 | `src/components/map/__tests__/mapA11yNames.test.tsx` | 7 | etapa 82 — aria-label dos controles de mapa vem do i18n · MapHistoryPanel: botão fechar usa map.actions.closeHistory · MapHistoryPanel: em inglês o aria-label muda de idioma · MapHUD: as três ações expõem nome acessível traduzido … |
 | `src/components/map/hooks/__tests__/useTrackingData.test.ts` | 7 | useTrackingData · faz o fetch inicial e popula trackingData/allTrackingData · filtra por tipo de veículo · filtra por status STOPPED … |
+| `src/hooks/systemHealth.test.ts` | 7 | painel de saude nao mostra numero inventado (M-067) · uptime e conexoes fixas nao existem mais · a disponibilidade exibida vem da metrica real · latencia da funcao continua sendo medicao real … |
 | `src/hooks/useSLOMetrics.test.ts` | 7 | latencyBudgetConsumed · saudavel com p95 abaixo do alvo NAO aparece com 0% livre (era o bug) · saudavel com folga real mostra orcamento livre · situacao saudavel deixa orcamento livre … |
 | `src/hooks/__tests__/useContractVersionUsageMonthly.test.ts` | 7 | aggregateMonthly — consolidação da série mensal de versões · retorna vazio para entrada vazia · soma múltiplos contratos por mês e versão · ordena os meses cronologicamente (ascendente) … |
 | `src/hooks/__tests__/usePermissions.test.ts` | 7 | usePermissions · deve carregar roles e permissões do usuário · empurra o prazo do papel temporário para a consulta, e não para o JavaScript · deve retornar false para permissões inexistentes … |
@@ -2307,6 +2309,7 @@ _nenhum item encontrado_
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
 | `src/components/orders/OrderGeoEvents.test.tsx` | 5 | OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio) · estado vazio explica o que aparece ali em vez de sumir · lista evento com rótulo em PT-BR, distância, ETA e status · status sem destinatário é sinalizado na UI (motivo do reenvio) … |
 | `src/components/ui/__tests__/button-aschild.test.tsx` | 5 | Button asChild · mantém as classes do filho junto das do Button · executa o handler do Button e o do filho · entrega o ref no elemento renderizado, não no Slot … |
+| `src/hooks/jobQueueButtons.test.ts` | 5 | Fila de Jobs nao confirma acao que nao aconteceu (M-085) · nao existe mais botao de deletar que nao apaga nada · o botao do topo recarrega, nao  · o retry real continua existindo … |
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
 | `supabase/functions/_shared/channels/whatsapp-test.test.ts` | 5 | teste whatsapp: usa Zapp quando ZAPP_API_URL/KEY existem · teste whatsapp: cai no Evolution quando so ele tem secrets · teste whatsapp: sem secrets devolve null e mensagem de configuracao · teste whatsapp: 401 do Evolution vira provider_rejected/give_up … |
@@ -2590,6 +2593,7 @@ _nenhum item encontrado_
 | * `true` quando o erro indica falha de autenticação e deve gerar alerta. */ | `src/lib/uapiErrors.ts` |
 | * `true` quando o erro é "não existe sessão UAPI" — caso em que a tela deve | `src/lib/uapiErrors.ts` |
 | Se houver apenas uma palavra, retorna as 2 primeiras letras. | `src/lib/user-display.ts` |
+| dispara job nenhum: apenas recarrega. | `src/pages/JobQueuePage.tsx` |
 | existiam apenas no backend: histórico por cursor, extrato/comprovantes, | `src/pages/LalamoveOperationsPage.tsx` |
 | * Rótulo de negócio para cada função geo (a chave é o CHECK do banco). */ | `src/pages/MapsSettingsPage.tsx` |
 | Action Required */} | `src/pages/evaluations/EvaluationDetails.tsx` |
