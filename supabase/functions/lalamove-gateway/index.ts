@@ -57,7 +57,7 @@ interface RateLimitSnapshot {
  * `ratelimits-limit-{endpoint}` / `-remaining-` / `-reset-` (Unix seconds).
  * Extraímos o primeiro grupo encontrado e devolvemos um snapshot normalizado.
  */
-function extractRateLimits(headers: Headers): RateLimitSnapshot | null {
+export function extractRateLimits(headers: Headers): RateLimitSnapshot | null {
   const raw: Record<string, string> = {};
   let total: number | null = null;
   let remaining: number | null = null;
@@ -83,9 +83,12 @@ function extractRateLimits(headers: Headers): RateLimitSnapshot | null {
 
   if (Object.keys(raw).length === 0) return null;
 
+  // Etapa 095: `lalamove_rate_limits.usage_ratio` e percentual (0-100) — e o
+  // que o painel de Quota, o eixo Y e a trigger `notify_lalamove_quota_low`
+  // esperam. Gravar fracao aqui fazia 90% aparecer como 0,9%.
   const usageRatio =
     total !== null && total > 0 && remaining !== null
-      ? Math.min(1, Math.max(0, (total - remaining) / total))
+      ? Number((Math.min(1, Math.max(0, (total - remaining) / total)) * 100).toFixed(2))
       : null;
 
   return { limitTotal: total, limitRemaining: remaining, limitResetAt: resetAt, usageRatio, raw };
