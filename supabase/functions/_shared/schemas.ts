@@ -907,8 +907,10 @@ const lalamoveApiV1 = z
           pickupGeocodePrecision: z.string().optional(),
           deliveryGeocodePrecision: z.string().optional(),
           geocodeProvider: z.string().optional(),
-          approachRadiusM: z.number().optional(),
-          approachEtaMin: z.number().optional(),
+          // O gatilho de aviso compara a distancia com o raio; valor fora da faixa
+          // tornava o aviso impossivel ou disparava para toda a cidade.
+          approachRadiusM: z.number().int().min(50).max(5000).optional(),
+          approachEtaMin: z.number().int().min(1).max(60).optional(),
           notifyDeliveryContact: z.boolean().optional(),
         })
         .passthrough()

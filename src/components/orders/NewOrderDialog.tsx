@@ -15,6 +15,8 @@ import { CepQuickFill } from './CepQuickFill';
 import { useQuotationExpiry } from '@/hooks/useQuotationExpiry';
 import { validateBrazilianPhone, maskBrazilianPhone } from '@/lib/phone';
 import { parseOrderError, type OrderErrorField } from '@/lib/orderErrors';
+import { validateApproachRadius, validateApproachEta } from '@/lib/approach';
+import { cn } from '@/lib/utils';
 import { ContactPicker } from './ContactPicker';
 import { useContacts, type Contact } from '@/hooks/useContacts';
 import {
@@ -285,6 +287,11 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
   };
 
   // Validação E.164 dos telefones (Lalamove v3 exige celular BR válido).
+  // O gatilho de aviso "motorista chegando" compara a distancia com o raio; um
+  // valor negativo torna a condicao impossivel e o aviso nunca sai.
+  const approachRadiusValidation = validateApproachRadius(form.approachRadius);
+  const approachEtaValidation = validateApproachEta(form.approachEta);
+
   const senderPhoneValidation = validateBrazilianPhone(form.senderPhone);
   const recipientPhoneValidation = validateBrazilianPhone(form.recipientPhone);
 
@@ -294,6 +301,8 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
     form.pickupAddress.trim() &&
     form.deliveryAddress.trim() &&
     scheduleValidation.valid &&
+    approachRadiusValidation.valid &&
+    approachEtaValidation.valid &&
     senderPhoneValidation.valid &&
     recipientPhoneValidation.valid,
   );
@@ -456,8 +465,10 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
             // Etapa 90: o backend grava estes em lalamove_orders; o trigger
             // geo_evaluate_tracking usa o valor do pedido e cai em geo_defaults
             // quando vem null. Vazio = herda o padrão global.
-            ...(form.approachRadius.trim() && { approachRadiusM: Number(form.approachRadius) }),
-            ...(form.approachEta.trim() && { approachEtaMin: Number(form.approachEta) }),
+            ...(approachRadiusValidation.valid && approachRadiusValidation.value !== null
+              && { approachRadiusM: approachRadiusValidation.value }),
+            ...(approachEtaValidation.valid && approachEtaValidation.value !== null
+              && { approachEtaMin: approachEtaValidation.value }),
             ...(form.notifyDeliveryContact !== 'inherit' && {
               notifyDeliveryContact: form.notifyDeliveryContact === 'yes',
             }),
@@ -999,24 +1010,32 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
                   <div className="space-y-1">
                     <Label className="text-xs">Raio de aproximação (m)</Label>
                     <Input
-                      className="h-8 text-xs"
                       type="number"
                       min={0}
                       placeholder="Padrão do sistema"
                       value={form.approachRadius}
                       onChange={e => updateField('approachRadius', e.target.value)}
+                      aria-invalid={!approachRadiusValidation.valid}
+                      className={cn('h-8 text-xs', !approachRadiusValidation.valid && 'border-destructive')}
                     />
+                    {!approachRadiusValidation.valid && (
+                      <p className="text-[11px] text-destructive" role="alert">{approachRadiusValidation.error}</p>
+                    )}
                   </div>
                   <div className="space-y-1">
                     <Label className="text-xs">ETA de aproximação (min)</Label>
                     <Input
-                      className="h-8 text-xs"
                       type="number"
                       min={0}
                       placeholder="Padrão do sistema"
                       value={form.approachEta}
                       onChange={e => updateField('approachEta', e.target.value)}
+                      aria-invalid={!approachEtaValidation.valid}
+                      className={cn('h-8 text-xs', !approachEtaValidation.valid && 'border-destructive')}
                     />
+                    {!approachEtaValidation.valid && (
+                      <p className="text-[11px] text-destructive" role="alert">{approachEtaValidation.error}</p>
+                    )}
                   </div>
                 </div>
                 <div className="space-y-1">
