@@ -21,7 +21,7 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (66)",
+   "supabase/functions/<edge> (68)",
    "co-localizado (__tests__) (64)",
    "guards em scripts/ (47)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)",
+   "fix(health): sonda da Lalamove usa a edge lalamove-api em vez de /v3/ping com Bearer (#527)",
+   "fix(route-analyzer): prompt sem PII e resposta de IA vazia nao vira sucesso (#528)",
    "fix(deps): xlsx vem de @e965/xlsx no registro npm, nao do cdn.sheetjs.com (#526)",
-   "docs: recompoe evidencia das etapas 105 e 107-113 no progresso (#524)",
-   "fix: troca de motorista grava historico com order_id e old_status (#517)",
-   "docs: github-ci.md reflete os 5 workflows e os 12 jobs reais (etapa 104) (#515)",
-   "docs: CI e deploy refletem o estado real de 29/11 (etapa 102) (#513)"
+   "docs: recompoe evidencia das etapas 105 e 107-113 no progresso (#524)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

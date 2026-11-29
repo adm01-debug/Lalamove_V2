@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b39b612f94f6531269bad968dfd8aa1ff9e88ed8",
+  "sha": "e50387c6ff37dc974c7d7921c459b42a14a4cbca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 05:53 UTC",
-  "files_total": 1200,
-  "code_files": 1009,
-  "code_lines": 172634
+  "generated_at": "2026-11-29 06:05 UTC",
+  "files_total": 1204,
+  "code_files": 1013,
+  "code_lines": 172658
  },
  "version": "1.3.2",
- "facts_hash": "f3ffe3a61edf289e",
+ "facts_hash": "e5fad1b72e707caf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 407,
+   ".ts": 411,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -18862,7 +18862,9 @@
      "driver_incidents",
      "drivers"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "evaluate-driver"
+    ],
     "rpc_transitive": [],
     "deps_count": 27
    },
@@ -19520,8 +19522,6 @@
      "EVOLUTION_API_KEY",
      "EVOLUTION_API_URL",
      "GOOGLE_MAPS_SERVER_KEY",
-     "LALAMOVE_API_KEY",
-     "LALAMOVE_API_URL",
      "MAPBOX_ACCESS_TOKEN",
      "MAPBOX_SERVER_TOKEN",
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -22844,7 +22844,7 @@
   {
    "module": "src/hooks",
    "files": 119,
-   "lines": 20503,
+   "lines": 20431,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23496,8 +23496,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 159,
-   "lines": 34319,
+   "files": 163,
+   "lines": 34415,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23574,6 +23574,8 @@
     "notify-driver.ts: MessagingClient, NotifyDriverRequest, NotifyDriverResult, NotifyDriverOptions, loadOrderVariables, notifyDriver",
     "registry.ts: ReadClient, MESSAGE_CHANNELS, MESSAGE_ROLES, QuietWindow, MessagingSettings, SAFE_SETTINGS",
     "router.ts: MessageRole, MessageChannel, IMMEDIATE_FALLBACK_REASONS, ImmediateFallbackReason, RouteRule, DEFAULT_ROUTES",
+    "cache.ts: comCache, limparCache",
+    "classify.ts: classifyLalamoveStatus",
     "index.ts: classifySeverity, buildTelemetry, emitTelemetry",
     "rotation.ts: MapboxToken, TOKEN_ADMIN_SCOPES, REVOKE_AFTER_MS, tokenFingerprint, tokenKind, kindOfListedToken",
     "error-monitor.ts: ERROR_RATE_THRESHOLD, ERROR_RATE_MIN_SAMPLES, ERROR_RATE_WINDOW_MINUTES, ERROR_ALERT_COOLDOWN_MINUTES, ErrorOutcome, recordProviderFailure",
@@ -23587,9 +23589,7 @@
     "mapbox.ts: MAPBOX_RATE_LIMITS, MapboxOptions, MapboxProvider",
     "types.ts: ProviderName, ProviderSetting, GeoFunction, GeoPoint, GeoValidation, GeoSuggestion",
     "index.ts: geoAlertDriverEvent, processGeoBackfillOrders, DriverAvisoFn, avisarMotorista, maybeEmitEtaDelay, GEO_POSITION_MAX_AGE_MIN",
-    "coordinates.ts: stopsCoords, persistOrderCoordinates",
-    "geocode-fallback.ts: GeocodeFallbackResult, GeocodeFallbackDeps, geocodeAddress, geocodeOrderFallback",
-    "index.ts: CHANGE_DRIVER_REASONS"
+    "coordinates.ts: stopsCoords, persistOrderCoordinates"
    ],
    "docs": [
     "bitrix24-domain.ts: Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …",
@@ -23658,6 +23658,10 @@
     "supabase/functions/bitrix24-process-queue/index.ts",
     "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
+    "supabase/functions/check-external-api/cache.test.ts",
+    "supabase/functions/check-external-api/cache.ts",
+    "supabase/functions/check-external-api/classify.test.ts",
+    "supabase/functions/check-external-api/classify.ts",
     "supabase/functions/check-external-api/index.ts",
     "supabase/functions/escalate-alerts/index.ts",
     "supabase/functions/evaluate-driver/index.ts",
@@ -23684,11 +23688,7 @@
     "supabase/functions/geo-gateway/resolver.test.ts",
     "supabase/functions/geo-gateway/resolver.ts",
     "supabase/functions/geo-gateway/providers/google.ts",
-    "supabase/functions/geo-gateway/providers/mapbox.ts",
-    "supabase/functions/geo-gateway/providers/types.ts",
-    "supabase/functions/get-mapbox-token/index.ts",
-    "supabase/functions/job-worker/eta-cadence.test.ts",
-    "supabase/functions/job-worker/eta-delay.test.ts"
+    "supabase/functions/geo-gateway/providers/mapbox.ts"
    ]
   },
   {
@@ -24106,7 +24106,6 @@
      "src/hooks/useDashboardStats.ts",
      "src/hooks/useDeliveryMetrics.ts",
      "src/hooks/useDrivers.ts",
-     "src/hooks/useIncidents.ts",
      "src/hooks/useMetrics.ts",
      "src/hooks/usePredictiveAnalysis.ts",
      "src/hooks/useSystemHealth.ts",
@@ -24122,7 +24121,6 @@
     "update": [
      "src/hooks/useApprovalActions.ts",
      "src/hooks/useDrivers.ts",
-     "src/hooks/useIncidents.ts",
      "supabase/functions/evaluate-driver/index.ts",
      "supabase/functions/lalamove-webhook/index.ts",
      "supabase/functions/zapp-callback/inbound-exec.ts"
@@ -24892,6 +24890,7 @@
     "blacklisted",
     "completed_deliveries",
     "count",
+    "created_at",
     "failure_rate",
     "id",
     "lalamove_id",
@@ -24971,6 +24970,7 @@
     "delivery_contact_phone",
     "delivery_latitude",
     "delivery_longitude",
+    "distance_meters",
     "driver_id",
     "driver_name",
     "driver_plate",
@@ -24988,9 +24988,11 @@
     "pod_received",
     "priority_fee",
     "scheduled_at",
+    "service_type",
     "share_link",
     "status",
     "supplier_contact",
+    "total_cost",
     "updated_at",
     "vehicle_type"
    ],
@@ -25368,7 +25370,6 @@
    "LALAMOVE_API_KEY": [
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.unit.mjs",
-    "supabase/functions/check-external-api/index.ts",
     "supabase/functions/lalamove-api/index.ts"
    ],
    "LALAMOVE_API_SECRET": [
@@ -25376,9 +25377,6 @@
     "scripts/ai-context/gerar.unit.mjs",
     "supabase/functions/lalamove-api/index.ts",
     "supabase/functions/lalamove-webhook/index.ts"
-   ],
-   "LALAMOVE_API_URL": [
-    "supabase/functions/check-external-api/index.ts"
    ],
    "LALAMOVE_BASE_URL": [
     "supabase/functions/lalamove-api/index.ts"
@@ -25856,6 +25854,7 @@
    ],
    "evaluate-driver": [
     "src/hooks/useEvaluateDriver.ts",
+    "src/hooks/useIncidents.ts",
     "supabase/functions/job-worker/index.ts"
    ],
    "external-companies": [
@@ -29022,6 +29021,10 @@
     "text": "sugestões, então o cache não pode devolver a lista do centro anterior."
    },
    {
+    "file": "src/hooks/useIncidents.ts",
+    "text": "acao. Falha aqui nao pode derrubar a mutation do incidente, que ja foi gravada."
+   },
+   {
     "file": "src/hooks/useLoginLockout.ts",
     "text": "v2: além do lockout por e-mail, considera bloqueio/rate-limit por IP."
    },
@@ -29396,6 +29399,10 @@
    {
     "file": "supabase/functions/check-driver-alerts/index.ts",
     "text": "M2 (etapa 102): vencido o prazo de resposta da cobranca, a operacao recebe"
+   },
+   {
+    "file": "supabase/functions/check-external-api/cache.ts",
+    "text": "* M-037: `/v3/cities` tem limite de 300 requisicoes por janela (docs/LALAMOVE_API_V3.md)."
    },
    {
     "file": "supabase/functions/check-external-api/index.ts",
@@ -37300,6 +37307,42 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/check-external-api/classify.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.ts",
+    "field": "status",
+    "value": "degraded",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.ts",
+    "field": "status",
+    "value": "degraded",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.ts",
+    "field": "status",
+    "value": "down",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.ts",
+    "field": "status",
+    "value": "degraded",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/check-external-api/index.ts",
     "field": "status",
     "value": "down",
@@ -37309,18 +37352,6 @@
     "file": "supabase/functions/check-external-api/index.ts",
     "field": "status",
     "value": "unknown",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/check-external-api/index.ts",
-    "field": "status",
-    "value": "ok",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/check-external-api/index.ts",
-    "field": "status",
-    "value": "degraded",
     "kind": "escreve"
    },
    {
@@ -38169,7 +38200,7 @@
     "file": "src/hooks/useIncidents.ts",
     "name": "recalculateDriverRiskScore",
     "params": "driverId: string",
-    "body": "// Get unresolved incidents const { data: incidents, error: incError } = await supabase .from('driver_incidents') .select('severity') .eq('driver_id', driverId) .eq('resolved', false); if (incError) { logger.error('Error fetching incidents for recalc:', incError); return; } // Calculate score impact based on severity const severityScores: Record<IncidentSeverity, number> = { LOW: 0.5, MEDIUM: 1, HIGH: 2, CRITICAL: 3, }; let incidentImpact = 0; for (const inc of (incidents || [])) { incidentImpac …"
+    "body": "try { const { error } = await supabase.functions.invoke('evaluate-driver', { body: { driverId, triggeredBy: 'MANUAL' }, }); if (error) { logger.error('Error recalculating driver risk via evaluate-driver:', error); } } catch (err) { logger.error('Unexpected error recalculating driver risk:', err); }"
    },
    {
     "file": "src/hooks/usePermissions.ts",
@@ -44436,6 +44467,38 @@
     "name": "etapa 94: evento de rastreio nao leva severidade na chave de dedup"
    },
    {
+    "file": "supabase/functions/check-external-api/cache.test.ts",
+    "name": "chama uma vez dentro do TTL"
+   },
+   {
+    "file": "supabase/functions/check-external-api/cache.test.ts",
+    "name": "TTL vencido volta a chamar"
+   },
+   {
+    "file": "supabase/functions/check-external-api/cache.test.ts",
+    "name": "chaves diferentes nao se misturam"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.test.ts",
+    "name": "2xx e ok"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.test.ts",
+    "name": "credencial recusada vira degraded com o codigo na mensagem"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.test.ts",
+    "name": "429 e quota, nao queda"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.test.ts",
+    "name": "5xx e down"
+   },
+   {
+    "file": "supabase/functions/check-external-api/classify.test.ts",
+    "name": "4xx inesperado nao derruba o painel"
+   },
+   {
     "file": "supabase/functions/external-db-bridge/index.test.ts",
     "name": "classifySeverity: error takes priority"
    },
@@ -46341,6 +46404,10 @@
    },
    {
     "file": "src/hooks/useGeoSearch.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useIncidents.ts",
     "call": "invoke("
    },
    {
@@ -52184,11 +52251,13 @@
       "compara:src/hooks/healthChecks.ts",
       "compara:src/pages/SystemHealthExpandedPage.tsx",
       "escreve:src/hooks/healthChecks.ts",
+      "escreve:supabase/functions/check-external-api/classify.ts",
       "escreve:supabase/functions/check-external-api/index.ts"
      ],
      "degraded": [
       "compara:src/pages/SystemHealthExpandedPage.tsx",
       "escreve:src/hooks/healthChecks.ts",
+      "escreve:supabase/functions/check-external-api/classify.ts",
       "escreve:supabase/functions/check-external-api/index.ts"
      ],
      "unknown": [
@@ -52255,6 +52324,7 @@
       "compara:src/pages/SystemHealthExpandedPage.tsx",
       "escreve:src/hooks/useGeoAdmin.ts",
       "escreve:src/hooks/useSystemHealthExpanded.ts",
+      "escreve:supabase/functions/check-external-api/classify.ts",
       "escreve:supabase/functions/check-external-api/index.ts"
      ],
      "FAILED": [
@@ -69230,7 +69300,7 @@
   },
   "src/hooks/useIncidents.ts": {
    "path": "src/hooks/useIncidents.ts",
-   "lines": 385,
+   "lines": 313,
    "exports": [
     "interface Incident",
     "interface CreateIncidentInput",
@@ -69270,39 +69340,25 @@
     {
      "table": "driver_incidents",
      "op": "select,update"
-    },
-    {
-     "table": "driver_incidents",
-     "op": "select"
-    },
-    {
-     "table": "drivers",
-     "op": "select"
-    },
-    {
-     "table": "drivers",
-     "op": "update"
     }
    ],
    "table_cols": {
     "driver_incidents": [
      "driver_id",
-     "id",
-     "resolved",
-     "severity"
-    ],
-    "drivers": [
-     "completed_deliveries",
-     "id",
-     "rating",
-     "total_deliveries"
+     "id"
     ]
    },
+   "invokes": [
+    "evaluate-driver"
+   ],
    "errors": [
     "Falha ao atualizar incidente.",
     "Falha ao excluir incidente.",
     "Falha ao registrar incidente.",
     "Falha ao resolver incidente."
+   ],
+   "rule_comments": [
+    "acao. Falha aqui nao pode derrubar a mutation do incidente, que ja foi gravada."
    ],
    "hooks": [
     "useIncidents",
@@ -69316,8 +69372,11 @@
     {
      "name": "recalculateDriverRiskScore",
      "params": "driverId: string",
-     "body": "// Get unresolved incidents const { data: incidents, error: incError } = await supabase .from('driver_incidents') .select('severity') .eq('driver_id', driverId) .eq('resolved', false); if (incError) { logger.error('Error fetching incidents for recalc:', incError); return; } // Calculate score impact based on severity const severityScores: Record<IncidentSeverity, number> = { LOW: 0.5, MEDIUM: 1, HIGH: 2, CRITICAL: 3, }; let incidentImpact = 0; for (const inc of (incidents || [])) { incidentImpac …"
+     "body": "try { const { error } = await supabase.functions.invoke('evaluate-driver', { body: { driverId, triggeredBy: 'MANUAL' }, }); if (error) { logger.error('Error recalculating driver risk via evaluate-driver:', error); } } catch (err) { logger.error('Unexpected error recalculating driver risk:', err); }"
     }
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/useJobQueue.ts": {
@@ -78136,9 +78195,83 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/check-external-api/cache.test.ts": {
+   "path": "supabase/functions/check-external-api/cache.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "chama uma vez dentro do TTL",
+    "TTL vencido volta a chamar",
+    "chaves diferentes nao se misturam"
+   ]
+  },
+  "supabase/functions/check-external-api/cache.ts": {
+   "path": "supabase/functions/check-external-api/cache.ts",
+   "lines": 21,
+   "exports": [
+    "function comCache",
+    "function limparCache"
+   ],
+   "rule_comments": [
+    "* M-037: `/v3/cities` tem limite de 300 requisicoes por janela (docs/LALAMOVE_API_V3.md)."
+   ],
+   "doc": "M-037: `/v3/cities` tem limite de 300 requisicoes por janela (docs/LALAMOVE_API_V3.md). O painel de saude consulta a sonda a cada render/retry, entao sem cache o health check consumiria a quota das cotacoes. Aqui a resposta e reaproveitada por `ttlMs`."
+  },
+  "supabase/functions/check-external-api/classify.test.ts": {
+   "path": "supabase/functions/check-external-api/classify.test.ts",
+   "lines": 26,
+   "is_test": true,
+   "tests": [
+    "2xx e ok",
+    "credencial recusada vira degraded com o codigo na mensagem",
+    "429 e quota, nao queda",
+    "5xx e down",
+    "4xx inesperado nao derruba o painel"
+   ]
+  },
+  "supabase/functions/check-external-api/classify.ts": {
+   "path": "supabase/functions/check-external-api/classify.ts",
+   "lines": 15,
+   "exports": [
+    "function classifyLalamoveStatus"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "degraded",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "degraded",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "down",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "degraded",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "M-037: classifica a resposta da sonda `lalamove-api` (action `cities`) no estado que o painel de saude mostra. Separado da edge para poder ser testado sem rede. 2xx -> ok | 401/403 -> credencial recusada | 429 -> quota | 5xx -> down Qualquer outro 4xx (404/422) -> degraded: a Lalamove respondeu, mas …"
+  },
   "supabase/functions/check-external-api/index.ts": {
    "path": "supabase/functions/check-external-api/index.ts",
-   "lines": 394,
+   "lines": 392,
    "rpc": [
     "geo_usage_increment"
    ],
@@ -78147,8 +78280,6 @@
     "EVOLUTION_API_KEY",
     "EVOLUTION_API_URL",
     "GOOGLE_MAPS_SERVER_KEY",
-    "LALAMOVE_API_KEY",
-    "LALAMOVE_API_URL",
     "MAPBOX_ACCESS_TOKEN",
     "MAPBOX_SERVER_TOKEN",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -78172,16 +78303,6 @@
     {
      "field": "status",
      "value": "unknown",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ok",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "degraded",
      "kind": "escreve"
     },
     {
@@ -81598,7 +81719,7 @@
   },
   "supabase/functions/route-analyzer/index.ts": {
    "path": "supabase/functions/route-analyzer/index.ts",
-   "lines": 244,
+   "lines": 253,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -81619,11 +81740,38 @@
    ],
    "table_cols": {
     "lalamove_orders": [
+     "created_at",
+     "currency",
+     "delivery_address",
+     "distance_meters",
      "id",
-     "status"
+     "lalamove_id",
+     "pickup_address",
+     "service_type",
+     "status",
+     "total_cost",
+     "updated_at"
+    ],
+    "drivers": [
+     "completed_deliveries",
+     "created_at",
+     "id",
+     "name",
+     "rating",
+     "risk_score",
+     "status",
+     "total_deliveries",
+     "vehicle_type"
     ],
     "alerts": [
-     "is_dismissed"
+     "created_at",
+     "id",
+     "is_dismissed",
+     "is_read",
+     "message",
+     "severity",
+     "title",
+     "type"
     ]
    },
    "external_urls": [
@@ -83820,10 +83968,44 @@
   }
  },
  "git": {
-  "sha": "b39b612f94f6531269bad968dfd8aa1ff9e88ed8",
+  "sha": "e50387c6ff37dc974c7d7921c459b42a14a4cbca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "e50387c",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)",
+    "files": [
+     "docs/agentes/regras-dominio.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useIncidents.ts"
+    ]
+   },
+   {
+    "sha": "d026853",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(health): sonda da Lalamove usa a edge lalamove-api em vez de /v3/ping com Bearer (#527)",
+    "files": [
+     "docs/LALAMOVE_API_V3.md",
+     "supabase/functions/check-external-api/cache.test.ts",
+     "supabase/functions/check-external-api/cache.ts",
+     "supabase/functions/check-external-api/classify.test.ts",
+     "supabase/functions/check-external-api/classify.ts",
+     "supabase/functions/check-external-api/index.ts"
+    ]
+   },
+   {
+    "sha": "9f40ff0",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(route-analyzer): prompt sem PII e resposta de IA vazia nao vira sucesso (#528)",
+    "files": [
+     "supabase/functions/route-analyzer/index.ts"
+    ]
+   },
    {
     "sha": "b39b612",
     "date": "2026-11-29",
@@ -84140,51 +84322,16 @@
      "supabase/functions/passkey-login/verify.test.ts",
      "supabase/functions/passkey-login/verify.ts"
     ]
-   },
-   {
-    "sha": "32c7f3b",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: exportacao em PDF escapa o texto do banco (#448)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/utils/__tests__/exportUtils.test.ts",
-     "src/utils/exportUtils.ts"
-    ]
-   },
-   {
-    "sha": "a9260c5",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: pod_status aceita o proprio default e falha de paradas nao se perde (#444)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/lalamove-api/coordinates.test.ts",
-     "supabase/functions/lalamove-api/coordinates.ts",
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/migrations/20261128120000_lalamove_stops_pod_status_default.sql"
-    ]
-   },
-   {
-    "sha": "7de7188",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs: P-04 e P-10 alinhados com a evidencia de banco.md (chaves nao verificadas como invalidadas) (#434)",
-    "files": [
-     "docs/pendencias/P-04-rotacionar-jwt-secret-painel.md",
-     "docs/pendencias/P-10-scripts-chaves-legacy.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    26
+    24
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
-    4
+    3
    ],
    [
     "docs/agentes/github-ci.md",
@@ -84195,11 +84342,11 @@
     3
    ],
    [
-    "src/utils/__tests__/exportUtils.test.ts",
+    "supabase/functions/check-external-api/index.ts",
     2
    ],
    [
-    "src/utils/exportUtils.ts",
+    "supabase/functions/route-analyzer/index.ts",
     2
    ],
    [
@@ -84223,39 +84370,39 @@
     2
    ],
    [
+    "docs/agentes/regras-dominio.md",
+    1
+   ],
+   [
+    "src/hooks/useIncidents.ts",
+    1
+   ],
+   [
+    "docs/LALAMOVE_API_V3.md",
+    1
+   ],
+   [
+    "supabase/functions/check-external-api/cache.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-external-api/cache.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-external-api/classify.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-external-api/classify.ts",
+    1
+   ],
+   [
     "package-lock.json",
     1
    ],
    [
     "package.json",
-    1
-   ],
-   [
-    "docs/agentes/deploy.md",
-    1
-   ],
-   [
-    "docs/pendencias/README.md",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useApprovalActions.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useApprovalActions.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
     1
    ]
   ]

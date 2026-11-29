@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (655)",
+   "TypeScript (659)",
    "SQL (230)",
    "JavaScript (116)",
    "Markdown (116)",
@@ -423,7 +423,7 @@
   {
    "arquivo": "docs/LALAMOVE_API_V3.md",
    "titulo": "Lalamove API v3 — Documentação Técnica Completa (Brasil)",
-   "linhas": 635
+   "linhas": 639
   },
   {
    "arquivo": "docs/LALAMOVE_FAILURE_SIMULATION.md",
@@ -606,7 +606,6 @@
    "GOOGLE_MAPS_SERVER_KEY",
    "LALAMOVE_API_KEY",
    "LALAMOVE_API_SECRET",
-   "LALAMOVE_API_URL",
    "LALAMOVE_BASE_URL",
    "LALAMOVE_TRUSTED_IPS",
    "LALAMOVE_UNIFIED_PROXY_KEY",
@@ -862,10 +861,6 @@
     "arquivos": 2
    },
    {
-    "host": "rest.lalamove.com",
-    "arquivos": 2
-   },
-   {
     "host": "routes.googleapis.com",
     "arquivos": 2
    },
@@ -998,6 +993,10 @@
     "arquivos": 1
    },
    {
+    "host": "rest.lalamove.com",
+    "arquivos": 1
+   },
+   {
     "host": "server.arcgisonline.com",
     "arquivos": 1
    },
@@ -1052,7 +1051,6 @@
    "GOOGLE_MAPS_API_KEY",
    "LALAMOVE_API_KEY",
    "LALAMOVE_API_SECRET",
-   "LALAMOVE_API_URL",
    "LALAMOVE_BASE_URL",
    "LALAMOVE_TRUSTED_IPS",
    "LALAMOVE_UNIFIED_PROXY_KEY",

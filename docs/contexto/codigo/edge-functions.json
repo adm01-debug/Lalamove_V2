@@ -232,8 +232,8 @@
    "nome": "check-external-api",
    "servico": null,
    "entrada": "supabase/functions/check-external-api/index.ts",
-   "arquivos": 1,
-   "linhas": 394,
+   "arquivos": 3,
+   "linhas": 428,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -249,18 +249,16 @@
     "EVOLUTION_API_KEY",
     "EVOLUTION_API_URL",
     "GOOGLE_MAPS_SERVER_KEY",
-    "LALAMOVE_API_KEY",
-    "LALAMOVE_API_URL",
     "MAPBOX_ACCESS_TOKEN",
     "MAPBOX_SERVER_TOKEN",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [
-    "rest.lalamove.com"
+   "chama_edges": [
+    "lalamove-api"
    ],
+   "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
     "contract.ts",
@@ -275,7 +273,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 2
   },
   {
    "nome": "escalate-alerts",
@@ -353,7 +351,8 @@
     "telemetry.ts"
    ],
    "chamada_pelo_front": [
-    "src/hooks/useEvaluateDriver.ts"
+    "src/hooks/useEvaluateDriver.ts",
+    "src/hooks/useIncidents.ts"
    ],
    "chamada_por_edges": [
     "job-worker",
@@ -685,7 +684,9 @@
     "src/components/orders/NewOrderDialog.tsx",
     "src/components/orders/OrderDetailModal.tsx"
    ],
-   "chamada_por_edges": [],
+   "chamada_por_edges": [
+    "check-external-api"
+   ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 2
@@ -1084,7 +1085,7 @@
    "servico": "Lovable AI (custo por token)",
    "entrada": "supabase/functions/route-analyzer/index.ts",
    "arquivos": 2,
-   "linhas": 359,
+   "linhas": 368,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

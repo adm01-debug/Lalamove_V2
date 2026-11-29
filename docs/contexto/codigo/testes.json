@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 213,
+ "total": 215,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 64,
+  "edge (deno)": 66,
   "guard (node --test)": 34,
   "unit (vitest)": 97
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 66
+   "arquivos": 68
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1522,6 +1522,24 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/check-external-api/cache.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 27,
+   "testa": [
+    "supabase/functions/check-external-api/cache.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/check-external-api/classify.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 26,
+   "testa": [
+    "supabase/functions/check-external-api/classify.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/external-db-bridge/index.test.ts",
    "tipo": "edge (deno)",
    "linhas": 422,
@@ -2107,6 +2125,8 @@
   "supabase/functions/_shared/phone.ts": 1,
   "supabase/functions/_shared/schemas.ts": 2,
   "supabase/functions/_shared/template.ts": 1,
+  "supabase/functions/check-external-api/cache.ts": 1,
+  "supabase/functions/check-external-api/classify.ts": 1,
   "supabase/functions/geo-admin/rotation.ts": 1,
   "supabase/functions/geo-gateway/error-monitor.ts": 1,
   "supabase/functions/geo-gateway/failover.ts": 1,
@@ -2267,7 +2287,6 @@
    "bitrix24-process-queue",
    "bitrix24-sync",
    "check-driver-alerts",
-   "check-external-api",
    "escalate-alerts",
    "evaluate-driver",
    "external-companies",

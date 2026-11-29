@@ -1429,7 +1429,9 @@
     "drivers"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "evaluate-driver"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],

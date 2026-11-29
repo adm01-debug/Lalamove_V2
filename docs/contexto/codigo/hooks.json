@@ -1443,14 +1443,15 @@
     "useResolveIncident",
     "useUpdateIncident"
    ],
-   "linhas": 385,
+   "linhas": 313,
    "dominio": "hooks",
    "tabelas": [
-    "driver_incidents",
-    "drivers"
+    "driver_incidents"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "evaluate-driver"
+   ],
    "hooks_internos": [
     "useMutation",
     "useQuery",

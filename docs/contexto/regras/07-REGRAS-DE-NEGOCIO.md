@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b39b612f94` · branch `main` · 2026-11-29 05:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e50387c6ff` · branch `main` · 2026-11-29 06:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -781,9 +781,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `at_risk` | compara | `src/pages/SLODashboardPage.tsx` |
 | `status` | `breached` | compara | `src/pages/SLODashboardPage.tsx` |
 | `status` | `completed` | compara | `src/components/ui/timeline-item.tsx` |
-| `status` | `degraded` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/pages/SystemHealthExpandedPage.tsx`<br>`supabase/functions/check-external-api/index.ts` |
+| `status` | `degraded` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/pages/SystemHealthExpandedPage.tsx`<br>`supabase/functions/check-external-api/classify.ts`<br>`supabase/functions/check-external-api/index.ts` |
 | `status` | `delivered` | compara, escreve | `src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/channels/sms.ts`<br>`supabase/functions/zapp-callback/ledger.ts` |
-| `status` | `down` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/pages/SystemHealthExpandedPage.tsx`<br>`supabase/functions/check-external-api/index.ts` |
+| `status` | `down` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/pages/SystemHealthExpandedPage.tsx`<br>`supabase/functions/check-external-api/classify.ts`<br>`supabase/functions/check-external-api/index.ts` |
 | `status` | `entregue` | compara | `supabase/functions/_shared/channels/sms.ts` |
 | `status` | `enviado` | compara | `supabase/functions/_shared/channels/sms.ts` |
 | `status` | `expired` | compara | `src/hooks/useNotificationHistory.ts` |
@@ -796,7 +796,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `invalid` | compara, escreve | `supabase/functions/_shared/messaging/notify-driver.ts`<br>`supabase/functions/job-worker/index.ts` |
 | `status` | `not_found` | compara | `supabase/functions/job-worker/index.ts` |
 | `status` | `number` | compara | `src/lib/geo-gateway.ts` |
-| `status` | `ok` | compara, escreve | `src/hooks/useGeoAdmin.ts`<br>`src/hooks/useSystemHealthExpanded.ts`<br>`src/pages/MapsSettingsPage.tsx`<br>`src/pages/SystemHealthExpandedPage.tsx`<br>`supabase/functions/check-external-api/index.ts` |
+| `status` | `ok` | compara, escreve | `src/hooks/useGeoAdmin.ts`<br>`src/hooks/useSystemHealthExpanded.ts`<br>`src/pages/MapsSettingsPage.tsx`<br>`src/pages/SystemHealthExpandedPage.tsx`<br>`supabase/functions/check-external-api/classify.ts`<br>… +1 |
 | `status` | `pending` | compara, filtra | `src/components/ui/timeline-item.tsx`<br>`src/hooks/useNotificationHistory.ts`<br>`src/hooks/usePasswordResetActions.ts`<br>`src/pages/PasswordResetApprovalsPage.tsx` |
 | `status` | `planned` | escreve | `supabase/functions/job-worker/index.ts` |
 | `status` | `queued` | compara, escreve | `src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/messaging/notify-driver.ts` |
@@ -1245,7 +1245,7 @@ _nenhum item encontrado_
   ```
 - **recalculateDriverRiskScore(driverId: string)** — `src/hooks/useIncidents.ts`
   ```
-  // Get unresolved incidents const { data: incidents, error: incError } = await supabase .from('driver_incidents') .select('severity') .eq('driver_id', driverId) .eq('resolved', false); if (incError) { logger.error('Error fetching incidents for recalc:', incError); return; } // Calculate score impact based on severity const severityScores: Record<IncidentSeverity, number> = { LOW: 0.5, MEDIUM: 1, HIGH: 2, CRITICAL: 3, }; let incidentImpact = 0; for (const inc of (incidents || [])) { incidentImpac …
+  try { const { error } = await supabase.functions.invoke('evaluate-driver', { body: { driverId, triggeredBy: 'MANUAL' }, }); if (error) { logger.error('Error recalculating driver risk via evaluate-driver:', error); } } catch (err) { logger.error('Unexpected error recalculating driver risk:', err); }
   ```
 - **canAccess(module: string, action: string)** — `src/hooks/usePermissions.ts`
   ```
@@ -2118,7 +2118,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1792 testes em 163 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1800 testes em 165 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2255,6 +2255,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/button-aschild.test.tsx` | 5 | Button asChild · mantém as classes do filho junto das do Button · executa o handler do Button e o do filho · entrega o ref no elemento renderizado, não no Slot … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
 | `supabase/functions/_shared/channels/whatsapp-test.test.ts` | 5 | teste whatsapp: usa Zapp quando ZAPP_API_URL/KEY existem · teste whatsapp: cai no Evolution quando so ele tem secrets · teste whatsapp: sem secrets devolve null e mensagem de configuracao · teste whatsapp: 401 do Evolution vira provider_rejected/give_up … |
+| `supabase/functions/check-external-api/classify.test.ts` | 5 | 2xx e ok · credencial recusada vira degraded com o codigo na mensagem · 429 e quota, nao queda · 5xx e down … |
 | `supabase/functions/geo-gateway/rate-limit.test.ts` | 5 | service_role nao tem sub: vira null (sem balde por usuario) · usuario comum usa o sub; sem sub cai em anon · chamada interna nao consume o balde mesmo passando de 20 rotas · a mesma chamada interna nao bloqueia o usuario real no mesmo minuto … |
 | `supabase/functions/job-worker/notification-bridge.test.ts` | 5 | M4: chegada na coleta avisa o motorista · M4: sem motorista nao ha aviso · M4: sem pedido nao ha aviso · M4: evento que fala com o contato da coleta nao vira aviso ao motorista … |
 | `supabase/functions/lalamove-uapi/statement-history.test.ts` | 5 | pagina anterior incompleta prova o fim do historico · pagina anterior cheia nao prova nada · sem pagina anterior no snapshot nao ha prova · pagina vazia mantem o formato da UAPI … |
@@ -2279,6 +2280,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
 | `supabase/functions/_shared/geo-precision.test.ts` | 3 | precisionFromAccuracy: mapeia o vocabulário do Geocoding v6 · precisionFromAccuracy: ausente ou fora do vocabulário nunca vira exact · ACCURACY_TO_PRECISION: cobre exatamente as 7 chaves do provedor |
+| `supabase/functions/check-external-api/cache.test.ts` | 3 | chama uma vez dentro do TTL · TTL vencido volta a chamar · chaves diferentes nao se misturam |
 | `supabase/functions/geo-gateway/budget-error.test.ts` | 3 | orçamento bloqueado sem fallback lança ResolveError 429 · o código do erro de orçamento é GEO_BUDGET_EXCEEDED, não RATE_LIMITED · job-worker trata GEO_BUDGET_EXCEEDED como skip, não como falha retentável |
 | `supabase/functions/geo-gateway/polyline.test.ts` | 3 | polyline: exemplo oficial do Google (precisão 5) · polyline6: ida e volta preserva 6 casas · simplify: remove pontos colineares, mantém extremos e curvas |
 | `supabase/functions/test-notification/webhook.test.ts` | 3 | URL sai de alert_configurations pelo alertType, nao do corpo · configuracao sem URL devolve null (edge cai no fallback do corpo) · falha de leitura e sinalizada (edge para, nao usa o corpo) |
@@ -2324,6 +2326,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useGeoAdmin.ts` |
 | `notify_delivery_contact` | `src/hooks/useGeoAdmin.ts` |
 | `invoke(` | `src/hooks/useGeoSearch.ts` |
+| `invoke(` | `src/hooks/useIncidents.ts` |
 | `invoke(` | `src/hooks/useLalamoveUapi.ts` |
 | `invoke(` | `src/hooks/useMessaging.ts` |
 | `notify` | `src/hooks/useOfflineStorage.ts` |
@@ -2474,6 +2477,7 @@ _nenhum item encontrado_
 | retrieve (regra de cobrança por sessão do Search Box, ToS etapa 8). | `src/hooks/useGeoSearch.ts` |
 | inflando o sku `searchbox_session`. Renovamos aos 170 s para nunca chegar no limite. | `src/hooks/useGeoSearch.ts` |
 | sugestões, então o cache não pode devolver a lista do centro anterior. | `src/hooks/useGeoSearch.ts` |
+| acao. Falha aqui nao pode derrubar a mutation do incidente, que ja foi gravada. | `src/hooks/useIncidents.ts` |
 | v2: além do lockout por e-mail, considera bloqueio/rate-limit por IP. | `src/hooks/useLoginLockout.ts` |
 | v2: rate-limit progressivo + detecção de atividade suspeita por IP. | `src/hooks/useLoginLockout.ts` |
 | Verificar se usuário tem uma permissão específica | `src/hooks/usePermissions.ts` |
@@ -2568,6 +2572,7 @@ _nenhum item encontrado_
 | Tracking sem atualizacao recente nao pode virar alerta: os registros | `supabase/functions/check-driver-alerts/index.ts` |
 | If order is COMPLETED but no POD received after deadline | `supabase/functions/check-driver-alerts/index.ts` |
 | M2 (etapa 102): vencido o prazo de resposta da cobranca, a operacao recebe | `supabase/functions/check-driver-alerts/index.ts` |
+| * M-037: `/v3/cities` tem limite de 300 requisicoes por janela (docs/LALAMOVE_API_V3.md). | `supabase/functions/check-external-api/cache.ts` |
 | Best-effort, igual ao gateway: a medicao nao pode derrubar o health check. | `supabase/functions/check-external-api/index.ts` |
 | Geocoda um endereço fixo e devolve latência, SKU e o saldo de rate limit do | `supabase/functions/check-external-api/index.ts` |
 | 4xx do provedor tambem e requisicao cobrada; 429 e limite local/do provedor, nao cobra. | `supabase/functions/check-external-api/index.ts` |

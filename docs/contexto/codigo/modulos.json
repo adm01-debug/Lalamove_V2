@@ -1451,9 +1451,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 93,
-   "testes": 66,
-   "linhas": 24150,
+   "arquivos": 95,
+   "testes": 68,
+   "linhas": 24193,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1465,6 +1465,7 @@
     "check-driver-alerts",
     "evaluate-driver",
     "geo-gateway",
+    "lalamove-api",
     "lalamove-webhook",
     "send-notification"
    ],
@@ -1556,7 +1557,6 @@
     "GOOGLE_MAPS_SERVER_KEY",
     "LALAMOVE_API_KEY",
     "LALAMOVE_API_SECRET",
-    "LALAMOVE_API_URL",
     "LALAMOVE_BASE_URL",
     "LALAMOVE_TRUSTED_IPS",
     "LALAMOVE_UNIFIED_PROXY_KEY",
@@ -1592,6 +1592,7 @@
      "check-driver-alerts",
      "evaluate-driver",
      "geo-gateway",
+     "lalamove-api",
      "lalamove-webhook",
      "send-notification"
     ],
@@ -1678,7 +1679,7 @@
    "modulo": "hooks",
    "arquivos": 87,
    "testes": 4,
-   "linhas": 16483,
+   "linhas": 16411,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3420,7 +3421,9 @@
     "useUpdateIncident"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "evaluate-driver"
+   ],
    "tabelas": [
     "driver_incidents",
     "drivers"
