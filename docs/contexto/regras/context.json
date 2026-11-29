@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bbdcad2518db0e14c8b82bebd226794a611471d7",
+  "sha": "bb946791a02e8b22c7ab11239e266e1d1da04c19",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 23:38 UTC",
-  "files_total": 1192,
-  "code_files": 1001,
-  "code_lines": 171923
+  "generated_at": "2026-11-28 23:58 UTC",
+  "files_total": 1193,
+  "code_files": 1002,
+  "code_lines": 171939
  },
  "version": "1.3.2",
- "facts_hash": "9196bd72bc0729b4",
+ "facts_hash": "4948822143311cc1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 403,
+   ".ts": 404,
    ".tsx": 247,
    ".sql": 227,
    ".mjs": 111,
@@ -19386,7 +19386,6 @@
      "bitrix24_tokens"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "BITRIX24_CLIENT_ID",
      "BITRIX24_CLIENT_SECRET",
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -19415,7 +19414,6 @@
      "lalamove_orders"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "BITRIX24_CLIENT_ID",
      "BITRIX24_CLIENT_SECRET",
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -19453,7 +19451,6 @@
      "notification_routes"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -19513,7 +19510,6 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [],
     "env": [
-     "ALLOWED_ORIGINS",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -19547,7 +19543,6 @@
      "user_roles"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -19686,7 +19681,6 @@
      "user_roles"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "MAPBOX_ACCESS_TOKEN"
     ],
     "external": [],
@@ -19718,7 +19712,6 @@
      "tracking_events"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -19766,7 +19759,6 @@
      "user_roles"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "LALAMOVE_API_KEY",
      "LALAMOVE_API_SECRET",
      "LALAMOVE_BASE_URL",
@@ -19852,7 +19844,6 @@
      "user_roles"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -19965,7 +19956,6 @@
      "user_devices"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "RESEND_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -20023,7 +20013,6 @@
      "user_roles"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "BITRIX24_CLIENT_ID",
      "BITRIX24_CLIENT_SECRET",
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -20114,7 +20103,6 @@
      "order_geo_events"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "EMAIL_FROM",
      "EVOLUTION_API_KEY",
      "EVOLUTION_API_URL",
@@ -23468,8 +23456,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 156,
-   "lines": 34118,
+   "files": 157,
+   "lines": 34134,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23526,7 +23514,7 @@
     "bitrix24-domain.ts: ResolucaoDominio, normalizarHost, resolverDominioBitrix24, urlPortalBitrix24",
     "bitrix24-token.ts: BitrixTokensRefreshable, RefreshResult, RefreshDeps, tokenExpirado, renovarTokenBitrix24",
     "contract.ts: ContractVersion, SUPPORTED_VERSIONS, DEFAULT_VERSION, RECOMMENDED_VERSION, DEPRECATED_VERSIONS, DEPRECATION_SCHEDULE",
-    "cors.ts: corsHeaders",
+    "cors.ts: corsOrigin, corsFor, corsHeaders",
     "geo-precision.ts: GeoPrecision, ACCURACY_TO_PRECISION, precisionFromAccuracy",
     "guardian-freshness.ts: MAX_TRACKING_AGE_MIN, POD_ALERT_LOOKBACK_HOURS, trackingAgeMinutes, isRecent, isTrackingFresh, isWithinLookbackHours",
     "logger.ts: logger",
@@ -23569,7 +23557,7 @@
     "contract.integration.test.ts: ============================================================================ Testes de INTEGRAÇÃO I/O REAIS — chamam as Edge Functions IMPLANTADAS via HTTP e validam, contra o runtime real: 1. 422 → payload sem campo obrigatório retorna o formato único de erro. 2. Tipos → payload com tipo/enum incor …",
     "contract.test.ts: ============================================================================ Testes de Contrato — Validam que payloads válidos e inválidos produzem respostas CONSISTENTES em todos os webhooks e Edge Functions. Cobertura: - Payload válido → ok:true - Campos ausentes → 422 + formato único - Tipos inco …",
     "contract.ts: ============================================================================ Contract Layer — Validação de schema + formato único de erro para todas as Edge Functions e webhooks. Objetivos (Front-End/Back-End Sênior): - Formato de erro 422 CONSISTENTE em TODOS os endpoints: { error: { code, message, …",
-    "cors.ts: Shared CORS headers for Edge Functions In production, you should ideally restrict 'Access-Control-Allow-Origin' to your specific frontend domain(s)."
+    "cors.ts: Shared CORS headers for Edge Functions (etapa 058 / B-004). Antes: `allowedOrigins[0]` devolvia sempre a PRIMEIRA origem configurada — com dois domínios (produção + preview da Vercel) o segundo quebrava por CORS sem mensagem útil — e sem `ALLOWED_ORIGINS` o header saía como `*`, deixando qualquer si …"
    ],
    "deps": [
     "https:",
@@ -23589,6 +23577,7 @@
     "supabase/functions/_shared/contract.integration.test.ts",
     "supabase/functions/_shared/contract.test.ts",
     "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/cors.test.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/geo-precision.test.ts",
     "supabase/functions/_shared/geo-precision.ts",
@@ -23659,8 +23648,7 @@
     "supabase/functions/geo-gateway/providers/types.ts",
     "supabase/functions/get-mapbox-token/index.ts",
     "supabase/functions/job-worker/eta-cadence.test.ts",
-    "supabase/functions/job-worker/eta-delay.test.ts",
-    "supabase/functions/job-worker/geo-backfill-orders.test.ts"
+    "supabase/functions/job-worker/eta-delay.test.ts"
    ]
   },
   {
@@ -25178,21 +25166,10 @@
     "scripts/regras_negocio/generate.py"
    ],
    "ALLOWED_ORIGINS": [
+    "supabase/functions/_shared/cors.test.ts",
     "supabase/functions/_shared/cors.ts",
-    "supabase/functions/bitrix24-process-queue/index.ts",
-    "supabase/functions/bitrix24-sync/index.ts",
-    "supabase/functions/check-driver-alerts/index.ts",
-    "supabase/functions/escalate-alerts/index.ts",
-    "supabase/functions/evaluate-driver/index.ts",
-    "supabase/functions/get-mapbox-token/index.ts",
-    "supabase/functions/job-worker/index.ts",
-    "supabase/functions/lalamove-api/index.ts",
-    "supabase/functions/lalamove-uapi/index.ts",
     "supabase/functions/lalamove-webhook/index.ts",
-    "supabase/functions/new-device-alert/index.ts",
-    "supabase/functions/passkey-login/index.ts",
-    "supabase/functions/rotate-tokens/index.ts",
-    "supabase/functions/send-notification/index.ts"
+    "supabase/functions/passkey-login/index.ts"
    ],
    "ANTHROPIC_API_KEY": [
     "scripts/regras_negocio/generate.py"
@@ -38606,7 +38583,7 @@
    },
    {
     "file": "supabase/functions/passkey-login/index.ts",
-    "line": "return json({ challenge, rpId, origin, timeout: 60000 });"
+    "line": "return json(req, { challenge, rpId, origin, timeout: 60000 });"
    },
    {
     "file": "supabase/migrations/20251231131206_017e19aa-c6cc-438f-a6ac-b3ec6f486172.sql",
@@ -43431,6 +43408,30 @@
    {
     "file": "supabase/functions/_shared/contract.test.ts",
     "name": "[external-companies] tabela fora do contrato continua 422"
+   },
+   {
+    "file": "supabase/functions/_shared/cors.test.ts",
+    "name": "cors: primeira origem permitida recebe eco"
+   },
+   {
+    "file": "supabase/functions/_shared/cors.test.ts",
+    "name": "cors: SEGUNDA origem permitida também recebe eco (antes quebrava)"
+   },
+   {
+    "file": "supabase/functions/_shared/cors.test.ts",
+    "name": "cors: origem desconhecida não recebe header e não cai em *"
+   },
+   {
+    "file": "supabase/functions/_shared/cors.test.ts",
+    "name": "cors: Vary: Origin entra mesmo quando a origem é recusada"
+   },
+   {
+    "file": "supabase/functions/_shared/cors.test.ts",
+    "name": "cors: chamada servidor-a-servidor (sem Origin) não ecoa nada"
+   },
+   {
+    "file": "supabase/functions/_shared/cors.test.ts",
+    "name": "cors: sem ALLOWED_ORIGINS nada é emitido (fail-closed)"
    },
    {
     "file": "supabase/functions/_shared/geo-precision.test.ts",
@@ -75967,16 +75968,34 @@
    ],
    "doc": "============================================================================ Contract Layer — Validação de schema + formato único de erro para todas as Edge Functions e webhooks. Objetivos (Front-End/Back-End Sênior): - Formato de erro 422 CONSISTENTE em TODOS os endpoints: { error: { code, message, …"
   },
+  "supabase/functions/_shared/cors.test.ts": {
+   "path": "supabase/functions/_shared/cors.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "env": [
+    "ALLOWED_ORIGINS"
+   ],
+   "tests": [
+    "cors: primeira origem permitida recebe eco",
+    "cors: SEGUNDA origem permitida também recebe eco (antes quebrava)",
+    "cors: origem desconhecida não recebe header e não cai em *",
+    "cors: Vary: Origin entra mesmo quando a origem é recusada",
+    "cors: chamada servidor-a-servidor (sem Origin) não ecoa nada",
+    "cors: sem ALLOWED_ORIGINS nada é emitido (fail-closed)"
+   ]
+  },
   "supabase/functions/_shared/cors.ts": {
    "path": "supabase/functions/_shared/cors.ts",
-   "lines": 12,
+   "lines": 58,
    "exports": [
+    "function corsOrigin",
+    "function corsFor",
     "const corsHeaders"
    ],
    "env": [
     "ALLOWED_ORIGINS"
    ],
-   "doc": "Shared CORS headers for Edge Functions In production, you should ideally restrict 'Access-Control-Allow-Origin' to your specific frontend domain(s)."
+   "doc": "Shared CORS headers for Edge Functions (etapa 058 / B-004). Antes: `allowedOrigins[0]` devolvia sempre a PRIMEIRA origem configurada — com dois domínios (produção + preview da Vercel) o segundo quebrava por CORS sem mensagem útil — e sem `ALLOWED_ORIGINS` o header saía como `*`, deixando qualquer si …"
   },
   "supabase/functions/_shared/geo-precision.test.ts": {
    "path": "supabase/functions/_shared/geo-precision.test.ts",
@@ -77479,7 +77498,7 @@
   },
   "supabase/functions/bitrix24-process-queue/index.ts": {
    "path": "supabase/functions/bitrix24-process-queue/index.ts",
-   "lines": 293,
+   "lines": 288,
    "tables": [
     {
      "table": "bitrix24_sync",
@@ -77527,7 +77546,6 @@
     ]
    },
    "env": [
-    "ALLOWED_ORIGINS",
     "BITRIX24_CLIENT_ID",
     "BITRIX24_CLIENT_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -77563,7 +77581,7 @@
   },
   "supabase/functions/bitrix24-sync/index.ts": {
    "path": "supabase/functions/bitrix24-sync/index.ts",
-   "lines": 446,
+   "lines": 441,
    "tables": [
     {
      "table": "bitrix24_tokens",
@@ -77631,7 +77649,6 @@
     "https://${domain}/oauth/token/…"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "BITRIX24_CLIENT_ID",
     "BITRIX24_CLIENT_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -77644,7 +77661,7 @@
   },
   "supabase/functions/check-driver-alerts/index.ts": {
    "path": "supabase/functions/check-driver-alerts/index.ts",
-   "lines": 358,
+   "lines": 353,
    "tables": [
     {
      "table": "alert_configurations",
@@ -77710,7 +77727,6 @@
     "send-notification"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -77940,7 +77956,7 @@
   },
   "supabase/functions/escalate-alerts/index.ts": {
    "path": "supabase/functions/escalate-alerts/index.ts",
-   "lines": 122,
+   "lines": 116,
    "rpc": [
     "get_pending_escalations"
    ],
@@ -77948,7 +77964,6 @@
     "send-notification"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -77959,7 +77974,7 @@
   },
   "supabase/functions/evaluate-driver/index.ts": {
    "path": "supabase/functions/evaluate-driver/index.ts",
-   "lines": 868,
+   "lines": 863,
    "tables": [
     {
      "table": "drivers",
@@ -78026,7 +78041,6 @@
     ]
    },
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -78106,7 +78120,7 @@
   },
   "supabase/functions/external-companies/index.ts": {
    "path": "supabase/functions/external-companies/index.ts",
-   "lines": 450,
+   "lines": 447,
    "tables": [
     {
      "table": "suppliers",
@@ -78221,7 +78235,7 @@
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 343,
+   "lines": 339,
    "exports": [
     "function classifySeverity",
     "function buildTelemetry",
@@ -78249,7 +78263,7 @@
   },
   "supabase/functions/geo-admin/index.ts": {
    "path": "supabase/functions/geo-admin/index.ts",
-   "lines": 237,
+   "lines": 233,
    "tables": [
     {
      "table": "user_roles",
@@ -78991,9 +79005,8 @@
   },
   "supabase/functions/get-mapbox-token/index.ts": {
    "path": "supabase/functions/get-mapbox-token/index.ts",
-   "lines": 93,
+   "lines": 88,
    "env": [
-    "ALLOWED_ORIGINS",
     "MAPBOX_ACCESS_TOKEN"
    ]
   },
@@ -79252,7 +79265,6 @@
     "send-notification"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -79606,7 +79618,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1302,
+   "lines": 1297,
    "exports": [
     "const CHANGE_DRIVER_REASONS"
    ],
@@ -79702,7 +79714,6 @@
     ]
    },
    "env": [
-    "ALLOWED_ORIGINS",
     "LALAMOVE_API_KEY",
     "LALAMOVE_API_SECRET",
     "LALAMOVE_BASE_URL",
@@ -80171,7 +80182,7 @@
   },
   "supabase/functions/lalamove-uapi/index.ts": {
    "path": "supabase/functions/lalamove-uapi/index.ts",
-   "lines": 1162,
+   "lines": 1157,
    "tables": [
     {
      "table": "lalamove_uapi_sessions",
@@ -80250,7 +80261,6 @@
     "get_active_uapi_token"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -80909,7 +80919,7 @@
   },
   "supabase/functions/new-device-alert/index.ts": {
    "path": "supabase/functions/new-device-alert/index.ts",
-   "lines": 326,
+   "lines": 319,
    "tables": [
     {
      "table": "user_devices",
@@ -80945,7 +80955,6 @@
     "is_known_device"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "RESEND_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -80961,7 +80970,7 @@
   },
   "supabase/functions/passkey-login/index.ts": {
    "path": "supabase/functions/passkey-login/index.ts",
-   "lines": 148,
+   "lines": 144,
    "exports": [
     "function expectedOrigin",
     "function expectedRpId"
@@ -80997,7 +81006,7 @@
    ],
    "temporal": [
     "expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),",
-    "return json({ challenge, rpId, origin, timeout: 60000 });"
+    "return json(req, { challenge, rpId, origin, timeout: 60000 });"
    ],
    "webhook_events": [
     "challenge"
@@ -81113,7 +81122,7 @@
   },
   "supabase/functions/rotate-tokens/index.ts": {
    "path": "supabase/functions/rotate-tokens/index.ts",
-   "lines": 232,
+   "lines": 227,
    "tables": [
     {
      "table": "alerts",
@@ -81136,7 +81145,6 @@
     ]
    },
    "env": [
-    "ALLOWED_ORIGINS",
     "BITRIX24_CLIENT_ID",
     "BITRIX24_CLIENT_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -81223,7 +81231,7 @@
   },
   "supabase/functions/route-analyzer/index.ts": {
    "path": "supabase/functions/route-analyzer/index.ts",
-   "lines": 247,
+   "lines": 244,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -81333,7 +81341,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1478,
+   "lines": 1471,
    "tables": [
     {
      "table": "geo_defaults",
@@ -81430,7 +81438,6 @@
     "https://api.resend.com/emails"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "EMAIL_FROM",
     "EVOLUTION_API_KEY",
     "EVOLUTION_API_URL",
@@ -81679,7 +81686,7 @@
   },
   "supabase/functions/simulate-driver-movement/index.ts": {
    "path": "supabase/functions/simulate-driver-movement/index.ts",
-   "lines": 306,
+   "lines": 303,
    "tables": [
     {
      "table": "user_roles",
@@ -81847,7 +81854,7 @@
   },
   "supabase/functions/test-notification/index.ts": {
    "path": "supabase/functions/test-notification/index.ts",
-   "lines": 301,
+   "lines": 298,
    "tables": [
     {
      "table": "bitrix24_tokens",
@@ -83432,10 +83439,41 @@
   }
  },
  "git": {
-  "sha": "bbdcad2518db0e14c8b82bebd226794a611471d7",
+  "sha": "bb946791a02e8b22c7ab11239e266e1d1da04c19",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "bb94679",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: CORS decidido por origem da requisicao (etapa 058) (#470)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/cors.test.ts",
+     "supabase/functions/_shared/cors.ts",
+     "supabase/functions/bitrix24-process-queue/index.ts",
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/functions/check-driver-alerts/index.ts",
+     "supabase/functions/escalate-alerts/index.ts",
+     "supabase/functions/evaluate-driver/index.ts",
+     "supabase/functions/external-companies/index.ts",
+     "supabase/functions/external-db-bridge/index.ts",
+     "supabase/functions/geo-admin/index.ts",
+     "supabase/functions/geo-gateway/index.ts",
+     "supabase/functions/get-mapbox-token/index.ts",
+     "supabase/functions/job-worker/index.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-uapi/index.ts",
+     "supabase/functions/new-device-alert/index.ts",
+     "supabase/functions/passkey-login/index.ts",
+     "supabase/functions/rotate-tokens/index.ts",
+     "supabase/functions/route-analyzer/index.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/simulate-driver-movement/index.ts",
+     "supabase/functions/test-notification/index.ts"
+    ]
+   },
    {
     "sha": "bbdcad2",
     "date": "2026-11-28",
@@ -83795,27 +83833,12 @@
      "supabase/functions/lalamove-uapi/statement-items.ts",
      "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql"
     ]
-   },
-   {
-    "sha": "abd4a28",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "chore: preserva no repositorio os workflows n8n da operacao (#418)",
-    "files": [
-     "n8n/README.md",
-     "n8n/workflows/bundle-import.json",
-     "n8n/workflows/f00-bootstrap.json",
-     "n8n/workflows/f01-cotacao.json",
-     "n8n/workflows/f02-pedido.json",
-     "n8n/workflows/f03-rastreamento.json",
-     "n8n/workflows/f04-pop-pod.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    24
+    25
    ],
    [
     ".github/workflows/ci.yml",
@@ -83827,71 +83850,71 @@
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
+    4
+   ],
+   [
+    "supabase/functions/bitrix24-sync/index.ts",
     3
+   ],
+   [
+    "supabase/functions/geo-gateway/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/lalamove-uapi/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/new-device-alert/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/route-analyzer/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/bitrix24-process-queue/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/evaluate-driver/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/external-db-bridge/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/geo-admin/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/get-mapbox-token/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/passkey-login/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/rotate-tokens/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/test-notification/index.ts",
+    2
    ],
    [
     "supabase/functions/lalamove-webhook/index.ts",
     2
    ],
    [
-    "supabase/functions/geo-gateway/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/new-device-alert/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/bitrix24-sync/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/route-analyzer/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-uapi/index.ts",
-    2
-   ],
-   [
-    "n8n/README.md",
-    2
-   ],
-   [
-    "n8n/workflows/bundle-import.json",
-    2
-   ],
-   [
-    "n8n/workflows/f00-bootstrap.json",
-    2
-   ],
-   [
-    "n8n/workflows/f01-cotacao.json",
-    2
-   ],
-   [
-    "n8n/workflows/f02-pedido.json",
-    2
-   ],
-   [
-    "n8n/workflows/f03-rastreamento.json",
-    2
-   ],
-   [
-    "n8n/workflows/f04-pop-pod.json",
-    2
-   ],
-   [
     "package-lock.json",
     2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
-    "README.md",
-    1
    ]
   ]
  }

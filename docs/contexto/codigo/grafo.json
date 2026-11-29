@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "nos": 563,
- "arestas": 1864,
+ "arestas": 1883,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -63,6 +63,10 @@
   {
    "arquivo": "src/types/index.ts",
    "importado_por": 25
+  },
+  {
+   "arquivo": "supabase/functions/_shared/cors.ts",
+   "importado_por": 24
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/components/map/types.ts",
-   "importado_por": 8
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 8
   }
  ],

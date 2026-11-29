@@ -24,6 +24,7 @@
   "supabase/functions/_shared/contract.integration.test.ts",
   "supabase/functions/_shared/contract.test.ts",
   "supabase/functions/_shared/contract.ts",
+  "supabase/functions/_shared/cors.test.ts",
   "supabase/functions/_shared/cors.ts",
   "supabase/functions/_shared/geo-precision.test.ts",
   "supabase/functions/_shared/geo-precision.ts",
@@ -95,7 +96,7 @@
    "servico": "Bitrix24",
    "entrada": "supabase/functions/bitrix24-process-queue/index.ts",
    "arquivos": 1,
-   "linhas": 293,
+   "linhas": 288,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -110,7 +111,6 @@
    ],
    "rpcs": [],
    "env": [
-    "ALLOWED_ORIGINS",
     "BITRIX24_CLIENT_ID",
     "BITRIX24_CLIENT_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -122,6 +122,7 @@
    "usa_shared": [
     "bitrix24-domain.ts",
     "contract.ts",
+    "cors.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -139,7 +140,7 @@
    "servico": "Bitrix24",
    "entrada": "supabase/functions/bitrix24-sync/index.ts",
    "arquivos": 1,
-   "linhas": 446,
+   "linhas": 441,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -155,7 +156,6 @@
    ],
    "rpcs": [],
    "env": [
-    "ALLOWED_ORIGINS",
     "BITRIX24_CLIENT_ID",
     "BITRIX24_CLIENT_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -168,6 +168,7 @@
     "bitrix24-domain.ts",
     "bitrix24-token.ts",
     "contract.ts",
+    "cors.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -187,7 +188,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/check-driver-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 358,
+   "linhas": 353,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -201,7 +202,6 @@
    ],
    "rpcs": [],
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -213,6 +213,7 @@
    "usa_shared": [
     "auto-notices.ts",
     "contract.ts",
+    "cors.ts",
     "guardian-freshness.ts",
     "logger.ts",
     "notify-driver.ts",
@@ -281,7 +282,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/escalate-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 122,
+   "linhas": 116,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -293,7 +294,6 @@
     "get_pending_escalations"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -304,6 +304,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract.ts",
+    "cors.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -319,7 +320,7 @@
    "servico": "Motoristas",
    "entrada": "supabase/functions/evaluate-driver/index.ts",
    "arquivos": 1,
-   "linhas": 868,
+   "linhas": 863,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -337,7 +338,6 @@
    ],
    "rpcs": [],
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -347,6 +347,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "cors.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -367,7 +368,7 @@
    "servico": "Dados externos",
    "entrada": "supabase/functions/external-companies/index.ts",
    "arquivos": 1,
-   "linhas": 450,
+   "linhas": 447,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -389,6 +390,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "cors.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -405,7 +407,7 @@
    "servico": "Dados externos",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 1,
-   "linhas": 343,
+   "linhas": 339,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -430,6 +432,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "cors.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -444,7 +447,7 @@
    "servico": null,
    "entrada": "supabase/functions/geo-admin/index.ts",
    "arquivos": 2,
-   "linhas": 346,
+   "linhas": 342,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -470,7 +473,9 @@
    "hosts_externos": [
     "api.mapbox.com"
    ],
-   "usa_shared": [],
+   "usa_shared": [
+    "cors.ts"
+   ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
@@ -546,7 +551,7 @@
    "servico": "Mapbox",
    "entrada": "supabase/functions/get-mapbox-token/index.ts",
    "arquivos": 1,
-   "linhas": 93,
+   "linhas": 88,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -556,7 +561,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "ALLOWED_ORIGINS",
     "MAPBOX_ACCESS_TOKEN"
    ],
    "buckets": [],
@@ -565,6 +569,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "cors.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -604,7 +609,6 @@
     "mark_job_failed"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -617,6 +621,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract.ts",
+    "cors.ts",
     "guardian-freshness.ts",
     "logger.ts",
     "notify-driver.ts",
@@ -634,7 +639,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 3,
-   "linhas": 1590,
+   "linhas": 1585,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -652,7 +657,6 @@
    ],
    "rpcs": [],
    "env": [
-    "ALLOWED_ORIGINS",
     "LALAMOVE_API_KEY",
     "LALAMOVE_API_SECRET",
     "LALAMOVE_BASE_URL",
@@ -670,6 +674,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "cors.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -774,7 +779,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-uapi/index.ts",
    "arquivos": 5,
-   "linhas": 1320,
+   "linhas": 1315,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -791,7 +796,6 @@
     "get_active_uapi_token"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -804,6 +808,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "cors.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -955,7 +960,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/new-device-alert/index.ts",
    "arquivos": 3,
-   "linhas": 389,
+   "linhas": 382,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -971,7 +976,6 @@
     "is_known_device"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "RESEND_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -982,6 +986,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract.ts",
+    "cors.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -999,7 +1004,7 @@
    "servico": null,
    "entrada": "supabase/functions/passkey-login/index.ts",
    "arquivos": 2,
-   "linhas": 620,
+   "linhas": 616,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1022,6 +1027,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract.ts",
+    "cors.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -1038,7 +1044,7 @@
    "servico": "Segredos/token",
    "entrada": "supabase/functions/rotate-tokens/index.ts",
    "arquivos": 1,
-   "linhas": 232,
+   "linhas": 227,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1051,7 +1057,6 @@
    ],
    "rpcs": [],
    "env": [
-    "ALLOWED_ORIGINS",
     "BITRIX24_CLIENT_ID",
     "BITRIX24_CLIENT_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -1063,6 +1068,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "cors.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -1078,7 +1084,7 @@
    "servico": "Lovable AI (custo por token)",
    "entrada": "supabase/functions/route-analyzer/index.ts",
    "arquivos": 2,
-   "linhas": 362,
+   "linhas": 359,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1105,6 +1111,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "cors.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -1157,7 +1164,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 6,
-   "linhas": 1960,
+   "linhas": 1953,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1181,7 +1188,6 @@
     "is_phone_opted_out"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "EMAIL_FROM",
     "EVOLUTION_API_KEY",
     "EVOLUTION_API_URL",
@@ -1201,6 +1207,7 @@
    "usa_shared": [
     "bitrix24-domain.ts",
     "contract.ts",
+    "cors.ts",
     "logger.ts",
     "phone.ts",
     "router.ts",
@@ -1228,7 +1235,7 @@
    "servico": "Motoristas",
    "entrada": "supabase/functions/simulate-driver-movement/index.ts",
    "arquivos": 2,
-   "linhas": 399,
+   "linhas": 396,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1253,6 +1260,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract.ts",
+    "cors.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -1295,7 +1303,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/test-notification/index.ts",
    "arquivos": 2,
-   "linhas": 346,
+   "linhas": 343,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1321,6 +1329,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "cors.ts",
     "schemas.ts",
     "telemetry.ts",
     "whatsapp-test.ts"

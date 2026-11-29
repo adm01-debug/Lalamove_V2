@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "bbdcad2518db0e14c8b82bebd226794a611471d7",
+  "commit": "bb946791a02e8b22c7ab11239e266e1d1da04c19",
   "branch": "main",
-  "data_commit": "2026-11-28T20:09:22-03:00",
+  "data_commit": "2026-11-28T20:47:33-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "bb94679",
+    "data": "2026-11-28",
+    "assunto": "fix: CORS decidido por origem da requisicao (etapa 058) (#470)"
+   },
    {
     "sha": "bbdcad2",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "92d67ff",
     "data": "2026-11-28",
     "assunto": "fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)"
-   },
-   {
-    "sha": "9d0e75b",
-    "data": "2026-11-28",
-    "assunto": "fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)"
    }
   ],
-  "arquivos_mudados_7d": 490,
+  "arquivos_mudados_7d": 491,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 91
+    "mudancas": 93
    },
    {
     "pasta": "src/components/map",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "pasta": "src/components/ui",
@@ -168,31 +168,31 @@
     "mudancas": 29
    },
    {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 27
+   },
+   {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
     "mudancas": 26
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 26
-   },
-   {
     "pasta": "supabase/functions/job-worker",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "src/components/layout",
     "mudancas": 21
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 20
+    "pasta": "supabase/functions/lalamove-uapi",
+    "mudancas": 21
    },
    {
-    "pasta": "supabase/functions/lalamove-uapi",
+    "pasta": "src/lib/__tests__",
     "mudancas": 20
    }
   ],
@@ -202,11 +202,11 @@
     "mudancas": 40
    },
    {
-    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 26
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 27
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
     "mudancas": 26
    },
    {
@@ -219,7 +219,15 @@
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 15
+    "mudancas": 16
+   },
+   {
+    "arquivo": "supabase/functions/geo-gateway/index.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/MAPBOX.md",
@@ -230,19 +238,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
+    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
     "mudancas": 12
    },
    {
@@ -254,7 +258,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
+    "arquivo": "supabase/functions/external-companies/index.ts",
     "mudancas": 11
    },
    {
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "src/pages/LiveMapPage.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/external-companies/index.ts",
     "mudancas": 10
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1198,
-  "arquivos_codigo": 765,
-  "linhas_codigo": 149194,
+  "arquivos_total": 1199,
+  "arquivos_codigo": 766,
+  "linhas_codigo": 149210,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 216,
   "cron_jobs": 24,
-  "testes": 209,
+  "testes": 210,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 156,
-   "linhas": 34118
+   "arquivos": 157,
+   "linhas": 34134
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -586,7 +586,7 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1478
+   "linhas": 1471
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1302
+   "linhas": 1297
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
@@ -602,7 +602,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-   "linhas": 1162
+   "linhas": 1157
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "supabase/functions/evaluate-driver/index.ts",
-   "linhas": 868
+   "linhas": 863
   },
   {
    "arquivo": "scripts/uapi-collector/collect.mjs",

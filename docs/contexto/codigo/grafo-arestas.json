@@ -2391,6 +2391,7 @@
   "supabase/functions/bitrix24-process-queue/index.ts": [
    "supabase/functions/_shared/bitrix24-domain.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
@@ -2399,12 +2400,14 @@
    "supabase/functions/_shared/bitrix24-domain.ts",
    "supabase/functions/_shared/bitrix24-token.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/check-driver-alerts/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/guardian-freshness.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/messaging/auto-notices.ts",
@@ -2424,6 +2427,7 @@
   ],
   "supabase/functions/escalate-alerts/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
@@ -2431,6 +2435,7 @@
   "supabase/functions/evaluate-driver/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
@@ -2438,16 +2443,19 @@
   "supabase/functions/external-companies/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/external-db-bridge/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/geo-admin/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/geo-admin/rotation.ts"
   ],
   "supabase/functions/geo-gateway/error-monitor.ts": [
@@ -2499,11 +2507,13 @@
   "supabase/functions/get-mapbox-token/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/job-worker/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/guardian-freshness.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/messaging/notify-driver.ts",
@@ -2519,6 +2529,7 @@
   "supabase/functions/lalamove-api/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
@@ -2542,6 +2553,7 @@
   "supabase/functions/lalamove-uapi/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
@@ -2581,6 +2593,7 @@
   ],
   "supabase/functions/new-device-alert/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
@@ -2589,6 +2602,7 @@
   ],
   "supabase/functions/passkey-login/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/passkey-login/verify.ts"
@@ -2596,6 +2610,7 @@
   "supabase/functions/rotate-tokens/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
@@ -2603,6 +2618,7 @@
   "supabase/functions/route-analyzer/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/route-analyzer/gate.ts"
@@ -2617,6 +2633,7 @@
    "supabase/functions/_shared/channels/sms.ts",
    "supabase/functions/_shared/channels/zapp.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/messaging/router.ts",
    "supabase/functions/_shared/phone.ts",
@@ -2637,6 +2654,7 @@
   ],
   "supabase/functions/simulate-driver-movement/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/simulate-driver-movement/replay.ts"
@@ -2648,6 +2666,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/channels/whatsapp-test.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/test-notification/webhook.ts"

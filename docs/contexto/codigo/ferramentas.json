@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (650)",
+   "TypeScript (651)",
    "SQL (227)",
    "JavaScript (116)",
    "Markdown (116)",
@@ -912,6 +912,14 @@
     "arquivos": 1
    },
    {
+    "host": "app-preview.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo.com",
+    "arquivos": 1
+   },
+   {
     "host": "app.lalamove.com",
     "arquivos": 1
    },
@@ -941,6 +949,10 @@
    },
    {
     "host": "empresa.bitrix24.com",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.invalid",
     "arquivos": 1
    },
    {
@@ -997,6 +1009,10 @@
    },
    {
     "host": "share.lalamove.com",
+    "arquivos": 1
+   },
+   {
+    "host": "site-de-teste.invalid",
     "arquivos": 1
    },
    {
