@@ -26,6 +26,7 @@ const DEFAULT_POD_DEADLINE_MINUTES = 30;
 
 interface AlertConfig {
   alert_type: string;
+  channel?: string | null;
   is_enabled: boolean;
   config: {
     warning_minutes?: number;
@@ -78,16 +79,28 @@ serve(async (req) => {
     // Fetch alert configurations from database
     const { data: configsData, error: configError } = await supabase
       .from('alert_configurations')
-      .select('alert_type, is_enabled, config');
+      .select('alert_type, channel, is_enabled, config')
+      // A mesma configuracao existe em vários canais (seed em 'email', tela em 'in_app').
+      // 'in_app' vem primeiro para que a linha editada pelo operador vença a do seed.
+      .order('channel', { ascending: true });
 
     if (configError) {
       logger.error('Error fetching alert configs:', configError);
     }
 
     // Parse configurations
+    // Ordem determinística: entre canais, a linha 'in_app' (editada em
+    // /alert-configurations) vence a do seed; 'email' só entra se não houver 'in_app'.
+    const precedenciaCanal: Record<string, number> = { in_app: 0, email: 1 };
+    const configsDataOrdenada = [...(configsData || [])].sort(
+      (a: AlertConfig, b: AlertConfig) =>
+        (precedenciaCanal[a.channel ?? ''] ?? 2) - (precedenciaCanal[b.channel ?? ''] ?? 2),
+    );
     const configs: Record<string, AlertConfig> = {};
-    (configsData || []).forEach((c: AlertConfig) => {
-      configs[c.alert_type] = c;
+    configsDataOrdenada.forEach((c: AlertConfig) => {
+      if (!configs[c.alert_type] || (precedenciaCanal[c.channel ?? ''] ?? 2) <= (precedenciaCanal[configs[c.alert_type].channel ?? ''] ?? 2)) {
+        configs[c.alert_type] = c;
+      }
     });
 
     // Get settings with defaults
@@ -169,9 +182,20 @@ serve(async (req) => {
         const stoppedSince = new Date(tracking.stopped_since);
         const stoppedMinutes = Math.floor((now.getTime() - stoppedSince.getTime()) / (1000 * 60));
         
-        // Use order-specific threshold if available, otherwise fallback to defaults
-        const warningThreshold = order.stalled_threshold_minutes || DEFAULT_STOPPED_WARNING_MINUTES;
-        const criticalThreshold = warningThreshold * 2;
+        // Precedencia: minutos ajustados em /alert-configurations vencem o padrao da
+        // tabela (15, que todo pedido herda e que nunca foi editado); o limiar do
+        // proprio pedido entra quando foi definido explicitamente (diferente do padrao).
+        const warningConfigurado = stoppedConfig.config?.warning_minutes;
+        const criticalConfigurado = stoppedConfig.config?.critical_minutes;
+        const limiarDoPedido = order.stalled_threshold_minutes;
+
+        const warningThreshold =
+          (typeof warningConfigurado === 'number' && warningConfigurado > 0 ? warningConfigurado : undefined) ??
+          (typeof limiarDoPedido === 'number' && limiarDoPedido > 0 ? limiarDoPedido : undefined) ??
+          DEFAULT_STOPPED_WARNING_MINUTES;
+        const criticalThreshold =
+          (typeof criticalConfigurado === 'number' && criticalConfigurado > 0 ? criticalConfigurado : undefined) ??
+          Math.max(DEFAULT_STOPPED_CRITICAL_MINUTES, warningThreshold * 2);
 
         if (stoppedMinutes >= warningThreshold) {
           const { data: existingAlerts } = await supabase
