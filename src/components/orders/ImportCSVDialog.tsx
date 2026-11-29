@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useMemo } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -7,6 +7,15 @@ import { Upload, FileText, Loader2, CheckCircle2, AlertTriangle, X } from 'lucid
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import Papa from 'papaparse';
+import { CSV_MAX_ROWS, extractOrderIds, detectIdColumn } from './csvImport';
+
+const BATCH_SIZE = 20;
+
+/**
+ * Lido no momento do clique (nao no render): e o que torna o botao Cancelar
+ * efetivo entre um lote e outro.
+ */
+const importAbort = { current: false };
 
 interface ImportCSVDialogProps {
   open: boolean;
@@ -27,7 +36,31 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
   const [importing, setImporting] = useState(false);
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<ImportResult | null>(null);
+  const [headers, setHeaders] = useState<string[]>([]);
+  const [rows, setRows] = useState<Record<string, string>[]>([]);
+  const [idColumn, setIdColumn] = useState<string | null>(null);
+  const [cancelled, setCancelled] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const offFormat = useMemo(
+    () => (idColumn ? extractOrderIds(rows, idColumn).offFormat : 0),
+    [rows, idColumn],
+  );
+
+  /** Ponto unico: cabecalho escolhido -> IDs unicos (previa, contagem e lote usam o mesmo). */
+  const applyColumn = (column: string | null): number => {
+    setIdColumn(column);
+    if (!column) { setOrderIds([]); return 0; }
+    const { ids, totalBeforeLimit, dropped } = extractOrderIds(rows, column);
+    setCancelled(false);
+    setOrderIds(ids);
+    if (dropped > 0) {
+      toast.warning(`Arquivo tem ${totalBeforeLimit} IDs; serao importados os primeiros ${CSV_MAX_ROWS}.`, {
+        description: 'Divida o CSV para importar o restante.',
+      });
+    }
+    return ids.length;
+  };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -40,22 +73,24 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
       header: true,
       skipEmptyLines: true,
       complete: (results) => {
-        // Look for order ID column (common names)
-        const idColumns = ['orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number'];
-        const headers = results.meta.fields || [];
-        const idCol = headers.find(h => idColumns.includes(h)) || headers[0];
+        const fields = results.meta.fields || [];
+        const parsedRows = results.data as Record<string, string>[];
+        const detected = detectIdColumn(fields);
 
-        if (!idCol) {
-          toast.error('Nenhuma coluna de ID encontrada no CSV');
+        setHeaders(fields);
+        setRows(parsedRows);
+        setIdColumn(null);
+        setOrderIds([]);
+
+        if (!detected) {
+          // Nao adivinhar: a primeira coluna pode ser nome, data ou endereco.
+          toast.error('Nenhuma coluna de ID reconhecida no CSV', {
+            description: 'Escolha abaixo qual coluna contem o numero da corrida.',
+          });
           return;
         }
-
-        const ids = (results.data as Record<string, string>[])
-          .map(row => row[idCol]?.toString().trim())
-          .filter((id): id is string => !!id && id.length > 5);
-
-        setOrderIds([...new Set(ids)]); // Remove duplicates
-        toast.info(`${ids.length} IDs encontrados`, { description: `Coluna: ${idCol}` });
+        const count = applyColumn(detected);
+        toast.info(`${count} IDs encontrados`, { description: `Coluna: ${detected}` });
       },
       error: (err) => {
         toast.error('Erro ao ler CSV', { description: err.message });
@@ -69,14 +104,17 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
     setImporting(true);
     setProgress(0);
     setResult(null);
+    setCancelled(false);
+    importAbort.current = false;
 
-    const batchSize = 20;
     let totalSuccess = 0;
     let totalFailed = 0;
+    let stopped = false;
     const errors: string[] = [];
 
-    for (let i = 0; i < orderIds.length; i += batchSize) {
-      const batch = orderIds.slice(i, i + batchSize);
+    for (let i = 0; i < orderIds.length; i += BATCH_SIZE) {
+      if (importAbort.current) { stopped = true; break; }
+      const batch = orderIds.slice(i, i + BATCH_SIZE);
 
       try {
         const { data, error } = await supabase.functions.invoke('lalamove-api', {
@@ -104,12 +142,17 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
       setProgress(Math.round(((i + batch.length) / orderIds.length) * 100));
     }
 
+    const notAttempted = stopped ? orderIds.length - (totalSuccess + totalFailed) : 0;
     setResult({
-      total: orderIds.length,
+      total: totalSuccess + totalFailed,
       success: totalSuccess,
       failed: totalFailed,
       errors: errors.slice(0, 10),
     });
+    setCancelled(stopped);
+    if (stopped) {
+      toast.info(`Importação interrompida: ${totalSuccess} importadas, ${totalFailed} falharam, ${notAttempted} não tentadas.`);
+    }
 
     if (totalSuccess > 0) {
       toast.success(`${totalSuccess} corridas importadas!`);
@@ -120,11 +163,21 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
   };
 
   const reset = () => {
+    importAbort.current = true;
     setFile(null);
     setOrderIds([]);
     setResult(null);
     setProgress(0);
+    setHeaders([]);
+    setRows([]);
+    setIdColumn(null);
+    setCancelled(false);
     if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const handleCancel = () => {
+    importAbort.current = true;
+    toast.info('Cancelando após o lote em andamento...');
   };
 
   return (
@@ -144,7 +197,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
           {/* File Upload */}
           <div 
             className="border-2 border-dashed border-border/50 rounded-xl p-6 text-center hover:border-primary/50 transition-colors cursor-pointer"
-            onClick={() => fileInputRef.current?.click()}
+            onClick={() => { if (!importing) fileInputRef.current?.click(); }}
           >
             <input
               ref={fileInputRef}
@@ -163,7 +216,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
                     {orderIds.length} IDs de corrida encontrados
                   </p>
                 </div>
-                <Button variant="ghost" size="icon" className="ml-2" onClick={(e) => { e.stopPropagation(); reset(); }}>
+                <Button variant="ghost" size="icon" className="ml-2" disabled={importing} onClick={(e) => { e.stopPropagation(); reset(); }}>
                   <X className="w-4 h-4" />
                 </Button>
               </div>
@@ -176,6 +229,34 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
               </>
             )}
           </div>
+
+          {/* Escolha da coluna quando o cabecalho nao e reconhecido */}
+          {headers.length > 0 && !idColumn && !result && (
+            <div className="space-y-2 p-3 rounded-lg border border-warning/40 bg-warning/5">
+              <p className="text-sm font-medium text-foreground">Qual coluna tem o número da corrida?</p>
+              <p className="text-xs text-muted-foreground">
+                Nenhum cabeçalho conhecido foi encontrado. Escolha a coluna certa — importar a coluna errada gasta consultas pagas sem trazer nada.
+              </p>
+              <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto">
+                {headers.map(h => (
+                  <Button key={h} size="sm" variant="outline" className="font-mono text-xs" onClick={() => { const n = applyColumn(h); toast.info(`${n} IDs encontrados`, { description: `Coluna: ${h}` }); }}>
+                    {h}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Aviso de formato: o ID costuma ser numerico e longo, mas IDs internos podem nao ser */}
+          {idColumn && offFormat > 0 && !result && (
+            <div className="flex items-start gap-2 p-3 rounded-lg border border-warning/40 bg-warning/5">
+              <AlertTriangle className="w-4 h-4 text-warning mt-0.5 shrink-0" />
+              <p className="text-xs text-muted-foreground">
+                {offFormat} de {rows.length} linhas da coluna <span className="font-mono">{idColumn}</span> não parecem número de corrida.
+                A importação segue mesmo assim — confira a prévia antes de confirmar.
+              </p>
+            </div>
+          )}
 
           {/* Preview */}
           {orderIds.length > 0 && !result && (
@@ -202,6 +283,9 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
               <div className="flex items-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-primary" />
                 <span className="text-sm text-muted-foreground">Importando corridas...</span>
+                <Button variant="outline" size="sm" className="ml-auto" onClick={handleCancel}>
+                  Cancelar
+                </Button>
               </div>
               <Progress value={progress} className="h-2" />
               <p className="text-xs text-muted-foreground text-right">{progress}%</p>
@@ -211,7 +295,9 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
           {/* Results */}
           {result && (
             <div className="space-y-3 p-4 rounded-lg border bg-secondary/30">
-              <p className="font-medium text-foreground">Resultado da importação</p>
+              <p className="font-medium text-foreground">
+                Resultado da importação{cancelled ? ' (interrompida)' : ''}
+              </p>
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="p-2 rounded-lg bg-muted/50">
                   <p className="text-lg font-bold text-foreground">{result.total}</p>
