@@ -83,7 +83,12 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > **DDL para produção — aguarda o dono.** Rotacionar a chave já exposta continua pendente (docs/agentes/banco.md).
 - [ ] 017 — audit_log aberto a qualquer usuário logado: política de leitura sem papel e RPC de escrita concedida a authenticated — onda 1 — Alta
 - [ ] 018 — geo_evaluate_tracking perdeu as atribuições de v_notify_del e v_driver_name — notificação de entrega nunca é enfileirada e o nome do motorista some das mensagens — onda 1 — Alta
-- [ ] 019 — Tokens da Unified API da Lalamove gravados em texto puro numa tabela legível pelo navegador do administrador — onda 1 — Alta
+- [x] 019 — tokens da Unified API legíveis pelo navegador do administrador
+  > **Causa (evidência):** `20260315165451_86aebbac-da62-421e-b90c-59196d72b2da.sql:3-28` cria a tabela com os tokens em texto puro, RLS ligada e a policy `FOR ALL TO authenticated USING has_role(admin)`; os grants padrão do Supabase deixam `authenticated` com SELECT e a `20260902000000_harden_revoke_anon_grants.sql` só revoga de `anon`. RLS não filtra coluna → qualquer sessão de admin faz `select access_token, refresh_token` via PostgREST. Nenhum arquivo em `src/` lê a tabela (só comentário em `src/lib/lalamove-api.ts:122` e o `types.ts` gerado); quem lê é `lalamove-uapi/index.ts:199,711,766` e `lalamove-token-refresh/index.ts:230,426` com service_role.
+  > **Correção:** migration `20261128170000_uapi_sessions_sem_leitura_cliente.sql` — `REVOKE ALL` de `anon`, `authenticated` e `PUBLIC`, `DROP POLICY "Admins can manage UAPI sessions"`, `ENABLE` + `FORCE ROW LEVEL SECURITY`, e um `DO $$` que aborta se sobrar policy ou grant de cliente, ou se `service_role` perder SELECT.
+  > **Testado em Postgres 17 real** (tabela espelho `public.s19_sessions` com a policy e os grants originais): antes `authenticated select = true`; depois `authenticated select = false | anon select = false | service_role select = true | policies = 0 | forcerls = true`. O `DO $$` não levantou exceção.
+  > **Fora de escopo (anotado):** criptografar os tokens em repouso — as edges leem as colunas em claro, mudar o formato exige migrar as duas pontas juntas.
+  > **DDL para produção — aguarda o dono.**
 - [ ] 020 — Duas migrations dão papel admin a todos os usuários existentes e uma terceira reativa papéis desativados — onda 1 — Alta
 - [x] 021 — P-04/P-10 afirmam rotação de chaves que banco.md trata como não verificada
 - [x] 022 — route-analyzer: viewer usava LLM pago sem limite e lia pedidos completos via service_role
