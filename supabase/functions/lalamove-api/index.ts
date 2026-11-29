@@ -14,6 +14,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 
 const LALAMOVE_API_KEY = Deno.env.get('LALAMOVE_API_KEY');
 const LALAMOVE_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET');
@@ -294,34 +295,6 @@ interface QuotationRequest {
     categories?: string[];
     handlingInstructions?: string[];
   };
-}
-
-// Matriz de compatibilidade Special Requests × Service Type (Lalamove v3 BR).
-// Mantida em sincronia com src/components/orders/NewOrderDialog.tsx.
-const SPECIAL_REQUESTS_BY_SERVICE: Record<string, readonly string[]> = {
-  MOTORCYCLE: ['HELP_BUY', 'TOLL_FEE', 'DOOR_TO_DOOR', 'THERMAL_BAG_1', 'PURCHASE_SERVICE_1'],
-  CAR: ['HELP_BUY', 'TOLL_FEE', 'ROUND_TRIP', 'DOOR_TO_DOOR'],
-  MPV: ['HELP_BUY', 'TOLL_FEE', 'ROUND_TRIP', 'DOOR_TO_DOOR'],
-  VAN: ['HELP_BUY', 'TOLL_FEE', 'ROUND_TRIP', 'DOOR_TO_DOOR', 'MOVING_SERVICE', 'LOADING_SERVICE'],
-  UV_FIORINO: ['HELP_BUY', 'TOLL_FEE', 'ROUND_TRIP', 'DOOR_TO_DOOR', 'MOVING_SERVICE'],
-  TRUCK175: ['TOLL_FEE', 'ROUND_TRIP', 'DOOR_TO_DOOR', 'MOVING_SERVICE', 'LOADING_SERVICE'],
-  TRUCK330: ['TOLL_FEE', 'ROUND_TRIP', 'DOOR_TO_DOOR', 'MOVING_SERVICE', 'LOADING_SERVICE'],
-};
-
-function sanitizeSpecialRequests(serviceType: string, requested?: string[]): {
-  clean: string[];
-  dropped: string[];
-} {
-  if (!requested?.length) return { clean: [], dropped: [] };
-  const allowed = SPECIAL_REQUESTS_BY_SERVICE[serviceType];
-  // Serviço desconhecido: repassa tal qual — a Lalamove valida.
-  if (!allowed) return { clean: requested, dropped: [] };
-  const clean: string[] = [];
-  const dropped: string[] = [];
-  for (const sr of requested) {
-    (allowed.includes(sr) ? clean : dropped).push(sr);
-  }
-  return { clean, dropped };
 }
 
 async function createQuotation(request: QuotationRequest) {
@@ -751,6 +724,16 @@ serve(async (req) => {
       case 'quotation':
         // body ja passou pelo contrato (_shared/schemas.ts, lalamoveApiV1); a validacao de forma
         // fica com a propria API (422 com o campo exato).
+        {
+          // serviceType fora do catalogo BR e erro de entrada: 400 antes de gastar chamada.
+          const pre = sanitizeSpecialRequests(String(body.serviceType ?? ''));
+          if (pre.error) {
+            return new Response(
+              JSON.stringify({ error: pre.error }),
+              { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+            );
+          }
+        }
         result = await createQuotation(body as unknown as QuotationRequest);
         break;
 
