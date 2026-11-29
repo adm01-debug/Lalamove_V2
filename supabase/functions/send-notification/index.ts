@@ -398,7 +398,7 @@ serve(async (req) => {
             severity,
             title,
             message: effectiveMessage,
-            order_id ?? undefined,
+            order_id: order_id ?? undefined,
             driver_id,
             metadata,
           });
