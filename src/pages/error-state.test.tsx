@@ -59,9 +59,11 @@ vi.mock('@/hooks/useBitrix24', () => ({
 }));
 
 const mockSlo = vi.fn();
+// Default { data: undefined }: o SystemHealthPage (etapa 149) tambem consome esta
+// metrica e so precisa dela opcionalmente. Os testes do SLO definem o retorno.
 vi.mock('@/hooks/useSLOMetrics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/hooks/useSLOMetrics')>()),
-  useSLOMetrics: () => mockSlo(),
+  useSLOMetrics: () => ({ data: undefined, ...mockSlo() }),
 }));
 
 import AdvancedReportsPage from './AdvancedReportsPage';

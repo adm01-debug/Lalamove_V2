@@ -379,7 +379,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 146 — pendencias-dono.md apresenta 3 PRs como abertas aguardando decisao do dono; as 3 estao mergeadas na main — onda 4 — Média
 - [ ] 147 — Fallback temporizado entre WhatsApp e SMS está escrito e testado, mas nenhum código o usa — onda 4 — Média
 - [ ] 148 — Falhas de consulta engolidas: contadores da sidebar e contagem de incidentes viram zero sem avisar — onda 4 — Média
-- [ ] 149 — Painel de saúde do sistema mostra números inventados e mina um token Mapbox a cada 30 segundos — onda 4 — Média
+- [x] 149 — Painel de saúde do sistema mostra números inventados e mina um token Mapbox a cada 30 segundos — onda 4 — Média
 - [ ] 150 — Nao existe vercel.json nem fallback de SPA no repositorio, com 58 rotas em BrowserRouter — onda 4 — Média
 - [ ] 151 — Abrir o painel de configurações do mapa zera os limiares de alerta que o operador acabou de ajustar — onda 4 — Média
 - [ ] 152 — Traçado de rota fica no mapa para sempre depois que o pedido sai do rastreamento — onda 4 — Média
