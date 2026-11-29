@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `48b93ee398` · branch `main` · 2026-11-29 16:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5d572b97f` · branch `main` · 2026-11-29 16:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -120,6 +120,7 @@
 | `VehicleFilter` (TS) | ALL \| MOTORCYCLE \| CAR \| VAN \| TRUCK |  | `src/components/map/types.ts` |
 | `StatusFilter` (TS) | ALL \| IN_TRANSIT \| STOPPED \| OFF_ROUTE |  | `src/components/map/types.ts` |
 | `EtaTrend` (TS) | improving \| worsening \| stable |  | `src/components/map/hooks/useMapAlerts.ts` |
+| `ID_COLUMNS` (TS) | 'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number', |  | `src/components/orders/csvImport.ts` |
 | `HeatmapMetric` (TS) | volume \| cost \| delay |  | `src/components/reports/GeoHeatmap.tsx` |
 | `HealthStatus` (TS) | ok \| degraded \| down \| unknown |  | `src/hooks/healthChecks.ts` |
 | `AchievementId` (TS) | first_approval \| speed_demon \| streak_5 \| streak_10 \| risk_master \| zero_alerts \| bulk_approver \| perfect_day \| early_bird \| night_owl |  | `src/hooks/useAchievementsSystem.tsx` |

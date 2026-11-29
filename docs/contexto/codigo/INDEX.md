@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `48b93ee398c73b758750573b8119ff8d5cf204bd` (2026-11-29T13:35:47-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d5d572b97fae6908fdcbde222f2fc1f4127b6d06` (2026-11-29T13:55:11-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (691), SQL (230), JavaScript (116), Markdown (116), JSON (38), Shell (11), Python (8), YAML (8)
+- linguagens: TypeScript (693), SQL (230), JavaScript (116), Markdown (116), JSON (38), Shell (11), Python (8), YAML (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1243 |
-| arquivos_codigo | 806 |
-| linhas_codigo | 151295 |
+| arquivos_total | 1245 |
+| arquivos_codigo | 808 |
+| linhas_codigo | 151526 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 219 |
 | cron_jobs | 24 |
-| testes | 238 |
+| testes | 239 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 116 |
@@ -77,7 +77,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/lalamove | 0 | 0 | 6 | 8 | 1 | 0 |
 | components/layout | 0 | 0 | 6 | 173 | 15 | 39 |
 | components/map | 0 | 0 | 20 | 22 | 2 | 4 |
-| components/orders | 0 | 0 | 9 | 37 | 7 | 8 |
+| components/orders | 0 | 0 | 10 | 37 | 7 | 8 |
 | components/ui | 0 | 0 | 63 | 8 | 0 | 0 |
 | functions | 0 | 0 | 96 | 0 | 7 | 49 |
 | hooks | 0 | 0 | 87 | 232 | 16 | 54 |
@@ -295,25 +295,25 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10429 nós · 21794 arestas · 756 comunidades · grafo do commit `48b93ee3`
-- comunidades maiores: cn (205), lucide-react (185), ref_https (148), DashboardRedesigned.tsx (111), providers/types.ts (108), react (107), geo-gateway/index.ts (104), AppLayout (97), RolesPage.tsx (93), ref_node_url (93), 4. Componentes, hooks, libs e estado — **revisado** (92), Sidebar.tsx (86)
+- 10439 nós · 21824 arestas · 718 comunidades · grafo do commit `d5d572b9`
+- comunidades maiores: cn (231), App.tsx (166), button.tsx (161), client.ts (143), geo-gateway/index.ts (137), RolesPage.tsx (109), send-notification/index.ts (106), react (100), 4. Componentes, hooks, libs e estado — **revisado** (98), lucide-react (94), AppLayout (87), ref_node_url (83)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (61)
+- docs/qa/05-PROGRESSO.md (63)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- .github/workflows/ci.yml (19)
+- .github/workflows/ci.yml (18)
 - supabase/functions/_shared/schemas.ts (17)
 - supabase/functions/job-worker/index.ts (16)
 - supabase/functions/send-notification/index.ts (15)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/lalamove-uapi/index.ts (13)
-- supabase/functions/geo-gateway/index.ts (12)
 - supabase/functions/lalamove-api/index.ts (12)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/external-companies/index.ts (11)
+- supabase/functions/geo-gateway/index.ts (11)
 - supabase/functions/check-driver-alerts/index.ts (10)
 
 ## Workflows
@@ -398,6 +398,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `d5d572b` fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)
+- 2026-11-29 `50cf2da` chore: runbook de mensageria para de prometer o que nao esta no ar (#572)
 - 2026-11-29 `48b93ee` fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)
 - 2026-11-29 `08e8416` chore: AGENTS.md aponta geo-gateway e pendencias refletem a realidade (etapas 145+146) (#571)
 - 2026-11-29 `7e1ff61` fix: telas de IP e pais nao prometem bloqueio que nao existe (#570)
@@ -411,8 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `7c66c57` fix: variacao percentual do dashboard de analytics passa a ser real (etapa 144) (#558)
 - 2026-11-29 `863ddca` fix: KPI de auto-aprovacao deixa de travar em 0% (etapa 194) (#557)
 - 2026-11-29 `1f37b38` fix: orcamento de latencia do SLO deixa de travar em 0% livre (etapa 253) (#556)
-- 2026-11-29 `40d623d` fix: monitoramento de cache mostra as views com falha e a verificacao real (etapa 141) (#555)
-- 2026-11-29 `08788e7` fix: graficos agrupam e rotulam pelo dia local da operacao (etapa 140) (#554)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

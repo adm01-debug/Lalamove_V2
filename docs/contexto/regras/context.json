@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "48b93ee398c73b758750573b8119ff8d5cf204bd",
+  "sha": "d5d572b97fae6908fdcbde222f2fc1f4127b6d06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 16:37 UTC",
-  "files_total": 1237,
-  "code_files": 1045,
-  "code_lines": 174322
+  "generated_at": "2026-11-29 16:55 UTC",
+  "files_total": 1239,
+  "code_files": 1047,
+  "code_lines": 174553
  },
  "version": "1.3.2",
- "facts_hash": "0af1ff4bde0807e8",
+ "facts_hash": "63ca6bc49dea5f16",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 443,
+   ".ts": 445,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -19085,7 +19085,7 @@
      "lalamove-api"
     ],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -21091,7 +21091,7 @@
     "file": ".github/workflows/inventario-estado-semanal.yml"
    }
   ],
-  "components_count": 173,
+  "components_count": 175,
   "hooks": [
    {
     "name": "useOrders",
@@ -22649,8 +22649,8 @@
   },
   {
    "module": "src/components",
-   "files": 172,
-   "lines": 30631,
+   "files": 174,
+   "lines": 30862,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22703,7 +22703,8 @@
     "UapiFleetPanel.tsx: UapiFleetPanel"
    ],
    "docs": [
-    "ContactPicker.tsx: Combobox de busca de contatos reutilizáveis. Exibe sugestões por nome/telefone/endereço e devolve o contato selecionado ao consumidor, que decide quais campos preencher."
+    "ContactPicker.tsx: Combobox de busca de contatos reutilizáveis. Exibe sugestões por nome/telefone/endereço e devolve o contato selecionado ao consumidor, que decide quais campos preencher.",
+    "csvImport.ts: Regras da importacao de CSV do historico (etapa 158 / M-076). Cada ID enviado vira uma chamada paga a Lalamove, entao nada aqui adivinha coluna: quando o cabecalho nao e reconhecido, o operador escolhe."
    ],
    "deps": [
     "@radix-ui/react-accordion",
@@ -26502,6 +26503,11 @@
     "values": "improving | worsening | stable"
    },
    {
+    "file": "src/components/orders/csvImport.ts",
+    "name": "ID_COLUMNS",
+    "values": "'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number',"
+   },
+   {
     "file": "src/components/reports/GeoHeatmap.tsx",
     "name": "HeatmapMetric",
     "values": "volume | cost | delay"
@@ -27542,11 +27548,15 @@
    },
    {
     "file": "src/components/orders/ImportCSVDialog.tsx",
+    "msg": "Arquivo tem ${totalBeforeLimit} IDs; serao importados os primeiros ${CSV_MAX_ROWS}."
+   },
+   {
+    "file": "src/components/orders/ImportCSVDialog.tsx",
     "msg": "Erro ao ler CSV"
    },
    {
     "file": "src/components/orders/ImportCSVDialog.tsx",
-    "msg": "Nenhuma coluna de ID encontrada no CSV"
+    "msg": "Nenhuma coluna de ID reconhecida no CSV"
    },
    {
     "file": "src/components/orders/NewOrderDialog.tsx",
@@ -28999,6 +29009,10 @@
    {
     "file": "src/components/orders/NewOrderDialog.tsx",
     "text": "Item Information (Lalamove v3) — apenas serviços que aceitam `item` */}"
+   },
+   {
+    "file": "src/components/orders/csvImport.ts",
+    "text": "* Teto por importacao — acima disso o arquivo deve ser dividido. */"
    },
    {
     "file": "src/components/reports/GeoHeatmap.tsx",
@@ -33249,9 +33263,19 @@
     "value": "15"
    },
    {
+    "file": "src/components/orders/ImportCSVDialog.tsx",
+    "name": "BATCH_SIZE",
+    "value": "20"
+   },
+   {
     "file": "src/components/orders/NewOrderDialog.tsx",
     "name": "QUOTE_SAFETY_MARGIN_MS",
     "value": "45"
+   },
+   {
+    "file": "src/components/orders/csvImport.ts",
+    "name": "CSV_MAX_ROWS",
+    "value": "500"
    },
    {
     "file": "src/components/reports/GeoHeatmap.tsx",
@@ -38326,6 +38350,12 @@
     "body": "// Remove existing overlay first (idempotente) if (map.getLayer(RASTER_LAYER_ID)) map.removeLayer(RASTER_LAYER_ID); if (map.getSource(RASTER_SOURCE_ID)) map.removeSource(RASTER_SOURCE_ID); if (!provider) return; const config = RASTER_TILES[provider]; map.addSource(RASTER_SOURCE_ID, { type: 'raster', tiles: config.tiles, tileSize: 256, maxzoom: config.maxzoom, attribution: config.attribution, }); // Insere acima do basemap mas abaixo dos overlays personalizados quando existirem. const beforeId = …"
    },
    {
+    "file": "src/components/orders/ImportCSVDialog.tsx",
+    "name": "applyColumn",
+    "params": "column: string | null",
+    "body": "setIdColumn(column); if (!column) { setOrderIds([]); return 0; } const { ids, totalBeforeLimit, dropped } = extractOrderIds(rows, column); setCancelled(false); setOrderIds(ids); if (dropped > 0) { toast.warning(`Arquivo tem ${totalBeforeLimit} IDs; serao importados os primeiros ${CSV_MAX_ROWS}.`, { description: 'Divida o CSV para importar o restante.', }); } return ids.length;"
+   },
+   {
     "file": "src/components/orders/NewOrderDialog.tsx",
     "name": "applyContact",
     "params": "which: 'sender' | 'recipient', contact: Contact",
@@ -41052,6 +41082,62 @@
    {
     "file": "src/components/orders/StatusTimeline.test.tsx",
     "name": "erro de leitura aparece como erro e nao como lista vazia"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "detectIdColumn"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "nao adivinha a primeira coluna quando nada e reconhecido"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "reconhece os cabecalhos do projeto"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "extractOrderIds"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "deduplica e ignora valores curtos"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "aplica o teto e informa quantos ficaram de fora"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "ID fora do padrao numerico avisa mas NAO e descartado"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "coluna vazia devolve lista vazia"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "looksLikeLalamoveId"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "so aceita digito longo como padrao de corrida"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "dialogo nao permite importacao sem coluna escolhida (etapa 158)"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "removido o fallback para headers[0]"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "tem escolha de coluna, teto e cancelamento"
+   },
+   {
+    "file": "src/components/orders/csvImport.test.ts",
+    "name": "o lote checa o cancelamento entre lotes"
    },
    {
     "file": "src/components/ui/__tests__/button-aschild.test.tsx",
@@ -66505,7 +66591,7 @@
   },
   "src/components/orders/ImportCSVDialog.tsx": {
    "path": "src/components/orders/ImportCSVDialog.tsx",
-   "lines": 271,
+   "lines": 357,
    "exports": [
     "function ImportCSVDialog"
    ],
@@ -66513,8 +66599,22 @@
     "lalamove-api"
    ],
    "errors": [
+    "Arquivo tem ${totalBeforeLimit} IDs; serao importados os primeiros ${CSV_MAX_ROWS}.",
     "Erro ao ler CSV",
-    "Nenhuma coluna de ID encontrada no CSV"
+    "Nenhuma coluna de ID reconhecida no CSV"
+   ],
+   "params": [
+    {
+     "name": "BATCH_SIZE",
+     "value": "20"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "applyColumn",
+     "params": "column: string | null",
+     "body": "setIdColumn(column); if (!column) { setOrderIds([]); return 0; } const { ids, totalBeforeLimit, dropped } = extractOrderIds(rows, column); setCancelled(false); setOrderIds(ids); if (dropped > 0) { toast.warning(`Arquivo tem ${totalBeforeLimit} IDs; serao importados os primeiros ${CSV_MAX_ROWS}.`, { description: 'Divida o CSV para importar o restante.', }); } return ids.length;"
+    }
    ],
    "side_effects": [
     "invoke("
@@ -66835,6 +66935,55 @@
      "kind": "compara"
     }
    ]
+  },
+  "src/components/orders/csvImport.test.ts": {
+   "path": "src/components/orders/csvImport.test.ts",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "detectIdColumn",
+    "nao adivinha a primeira coluna quando nada e reconhecido",
+    "reconhece os cabecalhos do projeto",
+    "extractOrderIds",
+    "deduplica e ignora valores curtos",
+    "aplica o teto e informa quantos ficaram de fora",
+    "ID fora do padrao numerico avisa mas NAO e descartado",
+    "coluna vazia devolve lista vazia",
+    "looksLikeLalamoveId",
+    "so aceita digito longo como padrao de corrida",
+    "dialogo nao permite importacao sem coluna escolhida (etapa 158)",
+    "removido o fallback para headers[0]",
+    "tem escolha de coluna, teto e cancelamento",
+    "o lote checa o cancelamento entre lotes"
+   ]
+  },
+  "src/components/orders/csvImport.ts": {
+   "path": "src/components/orders/csvImport.ts",
+   "lines": 64,
+   "exports": [
+    "const CSV_MAX_ROWS",
+    "const ID_COLUMNS",
+    "function looksLikeLalamoveId",
+    "function detectIdColumn",
+    "interface ExtractedIds",
+    "function extractOrderIds"
+   ],
+   "enums": [
+    {
+     "name": "ID_COLUMNS",
+     "values": "'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number',"
+    }
+   ],
+   "params": [
+    {
+     "name": "CSV_MAX_ROWS",
+     "value": "500"
+    }
+   ],
+   "rule_comments": [
+    "* Teto por importacao — acima disso o arquivo deve ser dividido. */"
+   ],
+   "doc": "Regras da importacao de CSV do historico (etapa 158 / M-076). Cada ID enviado vira uma chamada paga a Lalamove, entao nada aqui adivinha coluna: quando o cabecalho nao e reconhecido, o operador escolhe."
   },
   "src/components/pwa/OfflineIndicator.tsx": {
    "path": "src/components/pwa/OfflineIndicator.tsx",
@@ -85367,10 +85516,32 @@
   }
  },
  "git": {
-  "sha": "48b93ee398c73b758750573b8119ff8d5cf204bd",
+  "sha": "d5d572b97fae6908fdcbde222f2fc1f4127b6d06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d5d572b",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/orders/ImportCSVDialog.tsx",
+     "src/components/orders/csvImport.test.ts",
+     "src/components/orders/csvImport.ts"
+    ]
+   },
+   {
+    "sha": "50cf2da",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: runbook de mensageria para de prometer o que nao esta no ar (#572)",
+    "files": [
+     "docs/agentes/mensageria.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "48b93ee",
     "date": "2026-11-29",
@@ -85707,28 +85878,6 @@
      "scripts/ci/implicit-any-ratchet.unit.mjs",
      "scripts/ci/typecheck-baseline.json"
     ]
-   },
-   {
-    "sha": "c1d1de7",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/job-worker/index.ts",
-     "supabase/functions/send-notification/index.ts"
-    ]
-   },
-   {
-    "sha": "e50387c",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)",
-    "files": [
-     "docs/agentes/regras-dominio.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useIncidents.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -85757,12 +85906,20 @@
     2
    ],
    [
-    "supabase/functions/send-notification/index.ts",
-    2
+    "src/components/orders/ImportCSVDialog.tsx",
+    1
    ],
    [
-    "docs/agentes/regras-dominio.md",
-    2
+    "src/components/orders/csvImport.test.ts",
+    1
+   ],
+   [
+    "src/components/orders/csvImport.ts",
+    1
+   ],
+   [
+    "docs/agentes/mensageria.md",
+    1
    ],
    [
     "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
@@ -85802,14 +85959,6 @@
    ],
    [
     "src/hooks/usePermissions.ts",
-    1
-   ],
-   [
-    "src/components/orders/OrderDetailModal.stops-error.test.ts",
-    1
-   ],
-   [
-    "src/components/orders/OrderGeoEvents.test.tsx",
     1
    ]
   ]

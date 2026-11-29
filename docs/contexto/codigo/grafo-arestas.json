@@ -699,6 +699,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/components/orders/ImportCSVDialog.tsx": [
+   "src/components/orders/csvImport.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",

@@ -1062,9 +1062,9 @@
   },
   {
    "modulo": "components/orders",
-   "arquivos": 9,
-   "testes": 4,
-   "linhas": 3665,
+   "arquivos": 10,
+   "testes": 5,
+   "linhas": 3815,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

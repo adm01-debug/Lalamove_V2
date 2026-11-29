@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)",
+   "chore: runbook de mensageria para de prometer o que nao esta no ar (#572)",
    "fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)",
    "chore: AGENTS.md aponta geo-gateway e pendencias refletem a realidade (etapas 145+146) (#571)",
-   "fix: telas de IP e pais nao prometem bloqueio que nao existe (#570)",
-   "fix: falha na consulta de MFA nao abre mais tela que exige segundo fator (#569)",
-   "fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)"
+   "fix: telas de IP e pais nao prometem bloqueio que nao existe (#570)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

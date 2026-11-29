@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "48b93ee398c73b758750573b8119ff8d5cf204bd",
+  "commit": "d5d572b97fae6908fdcbde222f2fc1f4127b6d06",
   "branch": "main",
-  "data_commit": "2026-11-29T13:35:47-03:00",
+  "data_commit": "2026-11-29T13:55:11-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d5d572b",
+    "data": "2026-11-29",
+    "assunto": "fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)"
+   },
+   {
+    "sha": "50cf2da",
+    "data": "2026-11-29",
+    "assunto": "chore: runbook de mensageria para de prometer o que nao esta no ar (#572)"
+   },
    {
     "sha": "48b93ee",
     "data": "2026-11-29",
@@ -121,19 +131,9 @@
     "sha": "0a226cf",
     "data": "2026-11-29",
     "assunto": "test: cobre a negacao de papel e permissao do ProtectedRoute (etapa 133) (#544)"
-   },
-   {
-    "sha": "d7601e3",
-    "data": "2026-11-29",
-    "assunto": "docs: progresso das etapas 127, 128, 131 e 132 (#543)"
-   },
-   {
-    "sha": "7aea89b",
-    "data": "2026-11-29",
-    "assunto": "fix: relatorio de custo soma em centavos e usa um so denominador (etapa 124) (#535)"
    }
   ],
-  "arquivos_mudados_7d": 440,
+  "arquivos_mudados_7d": 437,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 69
+    "mudancas": 66
    },
    {
     "pasta": "src/components/ui",
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 63
    },
    {
     "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 58
+    "mudancas": 52
+   },
+   {
+    "pasta": "src/components/orders",
+    "mudancas": 41
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
     "mudancas": 40
-   },
-   {
-    "pasta": "src/components/orders",
-    "mudancas": 39
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 63
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -234,10 +234,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/index.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 12
    },
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "supabase/functions/external-companies/index.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/geo-gateway/index.ts",
     "mudancas": 11
    },
    {
@@ -270,10 +270,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/MAPBOX.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 8
    },
@@ -286,15 +282,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/MAPBOX.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/orders/OrderDetailModal.tsx",
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "arquivo": "src/pages/LiveMapPage.tsx",
     "mudancas": 7
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1243,
-  "arquivos_codigo": 806,
-  "linhas_codigo": 151295,
+  "arquivos_total": 1245,
+  "arquivos_codigo": 808,
+  "linhas_codigo": 151526,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 238,
+  "testes": 239,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -515,8 +515,8 @@
    "linhas": 234
   },
   "src/components": {
-   "arquivos": 172,
-   "linhas": 30631
+   "arquivos": 174,
+   "linhas": 30862
   },
   "src/hooks": {
    "arquivos": 128,

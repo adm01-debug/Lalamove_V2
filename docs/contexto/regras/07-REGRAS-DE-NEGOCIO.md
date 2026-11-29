@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `48b93ee398` · branch `main` · 2026-11-29 16:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5d572b97f` · branch `main` · 2026-11-29 16:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -871,6 +871,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | VehicleFilter | ALL \| MOTORCYCLE \| CAR \| VAN \| TRUCK | `src/components/map/types.ts` |
 | StatusFilter | ALL \| IN_TRANSIT \| STOPPED \| OFF_ROUTE | `src/components/map/types.ts` |
 | EtaTrend | improving \| worsening \| stable | `src/components/map/hooks/useMapAlerts.ts` |
+| ID_COLUMNS | 'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number', | `src/components/orders/csvImport.ts` |
 | HeatmapMetric | volume \| cost \| delay | `src/components/reports/GeoHeatmap.tsx` |
 | HealthStatus | ok \| degraded \| down \| unknown | `src/hooks/healthChecks.ts` |
 | AchievementId | first_approval \| speed_demon \| streak_5 \| streak_10 \| risk_master \| zero_alerts \| bulk_approver \| perfect_day \| early_bird \| night_owl | `src/hooks/useAchievementsSystem.tsx` |
@@ -1206,6 +1207,10 @@ _nenhum item encontrado_
   ```
   // Remove existing overlay first (idempotente) if (map.getLayer(RASTER_LAYER_ID)) map.removeLayer(RASTER_LAYER_ID); if (map.getSource(RASTER_SOURCE_ID)) map.removeSource(RASTER_SOURCE_ID); if (!provider) return; const config = RASTER_TILES[provider]; map.addSource(RASTER_SOURCE_ID, { type: 'raster', tiles: config.tiles, tileSize: 256, maxzoom: config.maxzoom, attribution: config.attribution, }); // Insere acima do basemap mas abaixo dos overlays personalizados quando existirem. const beforeId = …
   ```
+- **applyColumn(column: string | null)** — `src/components/orders/ImportCSVDialog.tsx`
+  ```
+  setIdColumn(column); if (!column) { setOrderIds([]); return 0; } const { ids, totalBeforeLimit, dropped } = extractOrderIds(rows, column); setCancelled(false); setOrderIds(ids); if (dropped > 0) { toast.warning(`Arquivo tem ${totalBeforeLimit} IDs; serao importados os primeiros ${CSV_MAX_ROWS}.`, { description: 'Divida o CSV para importar o restante.', }); } return ids.length;
+  ```
 - **applyContact(which: 'sender' | 'recipient', contact: Contact)** — `src/components/orders/NewOrderDialog.tsx`
   ```
   // Reaproveita telefone já validado (E.164) mascarado para o input BR. const localDigits = contact.phone_e164.replace(/^\+55/, ''); const maskedPhone = maskBrazilianPhone(localDigits); if (which === 'sender') { setForm(prev => ({ ...prev, senderName: contact.name, senderPhone: maskedPhone, ...(contact.address ? { pickupAddress: contact.address } : {}), })); } else { setForm(prev => ({ ...prev, recipientName: contact.name, recipientPhone: maskedPhone, ...(contact.address ? { deliveryAddress: cont …
@@ -1524,7 +1529,9 @@ _nenhum item encontrado_
 | `TRAIL_MAX_POINTS` | `60` | `src/components/map/googleLayers.ts` |
 | `POINTS_PER_ORDER` | `60` | `src/components/map/hooks/useTrackingTrails.ts` |
 | `REFRESH_MS` | `15` | `src/components/map/hooks/useTrackingTrails.ts` |
+| `BATCH_SIZE` | `20` | `src/components/orders/ImportCSVDialog.tsx` |
 | `QUOTE_SAFETY_MARGIN_MS` | `45` | `src/components/orders/NewOrderDialog.tsx` |
+| `CSV_MAX_ROWS` | `500` | `src/components/orders/csvImport.ts` |
 | `HEATMAP_LAYER` | `'deliveries-heat'` | `src/components/reports/GeoHeatmap.tsx` |
 | `CLUSTER_SOURCE` | `'deliveries-clustered'` | `src/components/reports/GeoHeatmap.tsx` |
 | `CLUSTER_LAYER` | `'deliveries-clusters'` | `src/components/reports/GeoHeatmap.tsx` |
@@ -1965,8 +1972,9 @@ _nenhum item encontrado_
 | Endereço localizado com precisão aproximada — confira o ponto no mapa antes de salvar. | `src/components/orders/AddressAutocomplete.tsx` |
 | Não foi possível buscar os detalhes deste endereço. Tente novamente. | `src/components/orders/AddressAutocomplete.tsx` |
 | Erro ao buscar corrida | `src/components/orders/FetchOrderDialog.tsx` |
+| Arquivo tem ${totalBeforeLimit} IDs; serao importados os primeiros ${CSV_MAX_ROWS}. | `src/components/orders/ImportCSVDialog.tsx` |
 | Erro ao ler CSV | `src/components/orders/ImportCSVDialog.tsx` |
-| Nenhuma coluna de ID encontrada no CSV | `src/components/orders/ImportCSVDialog.tsx` |
+| Nenhuma coluna de ID reconhecida no CSV | `src/components/orders/ImportCSVDialog.tsx` |
 | >{approachEtaValidation.error}</p>                     )}                   </div>                 </div>                 <div className= | `src/components/orders/NewOrderDialog.tsx` |
 | >{approachRadiusValidation.error}</p>                     )}                   </div>                   <div className= | `src/components/orders/NewOrderDialog.tsx` |
 | O preço da cotação mudou | `src/components/orders/NewOrderDialog.tsx` |
@@ -2116,8 +2124,7 @@ _nenhum item encontrado_
 | Erro ao renovar token | `src/pages/LalamoveSettingsPage.tsx` |
 | Não foi possível renovar. Cole um novo token manualmente. | `src/pages/LalamoveSettingsPage.tsx` |
 | Refresh token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
-| ${providerLabel(provider)}: ${result.message} | `src/pages/MapsSettingsPage.tsx` |
-| … +143 linhas — lista completa em `context.json` | |
+| … +144 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2162,7 +2169,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1939 testes em 188 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1953 testes em 189 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2206,6 +2213,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/bitrix24-token.test.ts` | 15 | tokenExpirado: data no passado expira · tokenExpirado: data no futuro vale · tokenExpirado: data vazia conta como expirada · tokenExpirado: data ilegivel conta como expirada … |
 | `supabase/functions/geo-gateway/google.test.ts` | 15 | autocomplete: Places API (New) normalizado; sessionToken passado; units=0 com sessão · autocomplete: sem session_token conta units=1 (sem sessão paga) · placeDetails: componentes mapeados (número/rua/bairro sublocality_level_1/cidade/UF/CEP), retainable=true · geocode: ROOFTOP vira precisão exact; structured monta address_line1+city+state+postal_code … |
 | `supabase/functions/geo-gateway/resolver.test.ts` | 15 | primário configurado é escolhido; Google sem chave cai para fallback Mapbox · orçamento estourado: fallback usável assume; sem fallback → 429 · off → 503 com mensagem clara; validate só existe no Google · auto: escolhe quem tem cota grátis; empate → mapbox; sem cota → o primeiro usável … |
+| `src/components/orders/csvImport.test.ts` | 14 | detectIdColumn · nao adivinha a primeira coluna quando nada e reconhecido · reconhece os cabecalhos do projeto · extractOrderIds … |
 | `src/lib/__tests__/lalamoveTimeline.test.ts` | 14 | normalizeOrderStatus · mapeia aliases legados e UAPI · retorna null para valores inválidos · buildOrderTimeline … |
 | `supabase/functions/_shared/messaging/inbound.test.ts` | 14 | etapa 113: id da opcao tem prioridade sobre qualquer palavra · etapa 113: digito escolhe a opcao oferecida no envio · etapa 113: digito sem mapa de opcoes nao vira escolha · etapa 113: variacoes de chegada caem na mesma intencao … |
 | `supabase/functions/geo-gateway/error-monitor.test.ts` | 14 | shouldAlert: taxa abaixo do limite não dispara · shouldAlert: taxa exatamente no limite não dispara (é > 5%, não >=) · shouldAlert: taxa acima do limite dispara · shouldAlert: amostra pequena não dispara mesmo com 100% de erro … |
@@ -2526,6 +2534,7 @@ _nenhum item encontrado_
 | geocodificacao no formulario, enviamos apenas o endereco — a API | `src/components/orders/NewOrderDialog.tsx` |
 | silencioso: não deve bloquear o fluxo do pedido */}); | `src/components/orders/NewOrderDialog.tsx` |
 | Item Information (Lalamove v3) — apenas serviços que aceitam `item` */} | `src/components/orders/NewOrderDialog.tsx` |
+| * Teto por importacao — acima disso o arquivo deve ser dividido. */ | `src/components/orders/csvImport.ts` |
 | 22c55e">No prazo</span>'; | `src/components/reports/GeoHeatmap.tsx` |
 | * Visible label used for aria-label and tooltip. Required for accessibility. */ | `src/components/ui/icon-button.tsx` |
 | * Accessible icon-only button with required label for aria-label and tooltip. | `src/components/ui/icon-button.tsx` |
