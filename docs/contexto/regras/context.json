@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "698a8357a2b4a53b116cb741060ff092aa230ca1",
+  "sha": "92ecccf188bbe49aed5518e2b4a2b0257ea912d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 15:59 UTC",
-  "files_total": 1234,
-  "code_files": 1042,
-  "code_lines": 173897
+  "generated_at": "2026-11-29 16:10 UTC",
+  "files_total": 1235,
+  "code_files": 1043,
+  "code_lines": 174133
  },
  "version": "1.3.2",
- "facts_hash": "e2d3ed3cf7618ff5",
+ "facts_hash": "e1196b86ab06ee75",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 440,
+   ".ts": 441,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -22650,7 +22650,7 @@
   {
    "module": "src/components",
    "files": 171,
-   "lines": 30312,
+   "lines": 30480,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22827,8 +22827,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 127,
-   "lines": 21003,
+   "files": 128,
+   "lines": 21071,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23026,6 +23026,7 @@
     "src/hooks/useOfflineStorage.ts",
     "src/hooks/usePasswordResetActions.ts",
     "src/hooks/usePendingApprovals.ts",
+    "src/hooks/usePermissions.gate-error.test.ts",
     "src/hooks/usePermissions.ts",
     "src/hooks/usePredictiveAnalysis.ts",
     "src/hooks/usePrefetch.ts",
@@ -23036,8 +23037,7 @@
     "src/hooks/useRecentOrders.ts",
     "src/hooks/useRegionResolver.ts",
     "src/hooks/useReportPresets.ts",
-    "src/hooks/useRiskRules.ts",
-    "src/hooks/useRole.ts"
+    "src/hooks/useRiskRules.ts"
    ]
   },
   {
@@ -27479,6 +27479,10 @@
     "msg": "\n                className="
    },
    {
+    "file": "src/components/auth/ProtectedRoute.tsx",
+    "msg": ">\n          <AlertCircle className="
+   },
+   {
     "file": "src/components/dashboard/BatchActionsToolbar.tsx",
     "msg": "Nenhum pedido selecionado possui contato de fornecedor/cliente."
    },
@@ -29099,8 +29103,20 @@
     "text": "v2: rate-limit progressivo + detecção de atividade suspeita por IP."
    },
    {
+    "file": "src/hooks/useMFA.ts",
+    "text": "Falhar aqui nao pode abrir tela que exige segundo fator (ver ProtectedRoute)"
+   },
+   {
+    "file": "src/hooks/usePermissions.ts",
+    "text": "Falhar aqui derruba o acesso; uma oscilacao de rede nao pode expulsar o operador"
+   },
+   {
     "file": "src/hooks/usePermissions.ts",
     "text": "Verificar se usuário tem uma permissão específica"
+   },
+   {
+    "file": "src/hooks/usePermissions.ts",
+    "text": "\"nao consegui ler os papeis\" e diferente de \"nao tem permissao\": o gate"
    },
    {
     "file": "src/hooks/usePredictiveAnalysis.ts",
@@ -40340,6 +40356,38 @@
     "name": "com a permissao exigida a tela abre"
    },
    {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "falha na leitura dos papeis"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "mostra falha com recuperacao em vez de mandar para /unauthorized"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "continua fechado por padrao: sem papeis lidos a tela protegida nao abre"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "sem erro de leitura a rota segue normal"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "falha na consulta de nivel de autenticacao (MFA)"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "bloqueia a tela exigida quando a verificacao de MFA falha"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "rota sem exigencia de MFA nao e afetada pela falha da consulta"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "verificacao de MFA saudavel segue o fluxo normal"
+   },
+   {
     "file": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
     "name": "sessão UAPI ausente não vira erro genérico"
    },
@@ -41318,6 +41366,26 @@
    {
     "file": "src/hooks/useNotificationHistory.test.ts",
     "name": "soma ledger e legado no mesmo criterio dos cards"
+   },
+   {
+    "file": "src/hooks/usePermissions.gate-error.test.ts",
+    "name": "usePermissions — resiliencia da query que sustenta o gate de acesso"
+   },
+   {
+    "file": "src/hooks/usePermissions.gate-error.test.ts",
+    "name": "a query de papeis tenta mais de uma vez antes de desistir"
+   },
+   {
+    "file": "src/hooks/usePermissions.gate-error.test.ts",
+    "name": "o hook expoe o erro da query de papeis para o gate diferenciar de negacao"
+   },
+   {
+    "file": "src/hooks/usePermissions.gate-error.test.ts",
+    "name": "o refetch manual inclui a query de papeis"
+   },
+   {
+    "file": "src/hooks/usePermissions.gate-error.test.ts",
+    "name": "o retry NAO foi movido para o cliente global de queries"
    },
    {
     "file": "src/hooks/useSLOAvailability.test.ts",
@@ -64676,7 +64744,7 @@
   },
   "src/components/auth/ProtectedRoute.test.tsx": {
    "path": "src/components/auth/ProtectedRoute.test.tsx",
-   "lines": 149,
+   "lines": 258,
    "is_test": true,
    "routes": [
     {
@@ -64725,14 +64793,25 @@
     "papel igual ao exigido libera a tela",
     "papel superior ao exigido libera a tela (hierarquia)",
     "permissoes sem a permissao exigida vao para /unauthorized",
-    "com a permissao exigida a tela abre"
+    "com a permissao exigida a tela abre",
+    "falha na leitura dos papeis",
+    "mostra falha com recuperacao em vez de mandar para /unauthorized",
+    "continua fechado por padrao: sem papeis lidos a tela protegida nao abre",
+    "sem erro de leitura a rota segue normal",
+    "falha na consulta de nivel de autenticacao (MFA)",
+    "bloqueia a tela exigida quando a verificacao de MFA falha",
+    "rota sem exigencia de MFA nao e afetada pela falha da consulta",
+    "verificacao de MFA saudavel segue o fluxo normal"
    ]
   },
   "src/components/auth/ProtectedRoute.tsx": {
    "path": "src/components/auth/ProtectedRoute.tsx",
-   "lines": 83,
+   "lines": 142,
    "exports": [
     "function ProtectedRoute"
+   ],
+   "errors": [
+    ">\n          <AlertCircle className="
    ],
    "rule_comments": [
     "MFA required but no verified factor -> must enroll first",
@@ -70551,7 +70630,7 @@
   },
   "src/hooks/useMFA.ts": {
    "path": "src/hooks/useMFA.ts",
-   "lines": 226,
+   "lines": 247,
    "exports": [
     "interface MFAFactor",
     "interface MFAChallenge",
@@ -70582,6 +70661,9 @@
      "value": "verified",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "Falhar aqui nao pode abrir tela que exige segundo fator (ver ProtectedRoute)"
    ],
    "hooks": [
     "useMFA"
@@ -71390,9 +71472,24 @@
     "50"
    ]
   },
+  "src/hooks/usePermissions.gate-error.test.ts": {
+   "path": "src/hooks/usePermissions.gate-error.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "rule_comments": [
+    "/unauthorized. O retry sobe apenas nesta query — nao no cliente global, que"
+   ],
+   "tests": [
+    "usePermissions — resiliencia da query que sustenta o gate de acesso",
+    "a query de papeis tenta mais de uma vez antes de desistir",
+    "o hook expoe o erro da query de papeis para o gate diferenciar de negacao",
+    "o refetch manual inclui a query de papeis",
+    "o retry NAO foi movido para o cliente global de queries"
+   ]
+  },
   "src/hooks/usePermissions.ts": {
    "path": "src/hooks/usePermissions.ts",
-   "lines": 197,
+   "lines": 203,
    "exports": [
     "type AppRole",
     "interface Permission",
@@ -71449,7 +71546,9 @@
     "role"
    ],
    "rule_comments": [
-    "Verificar se usuário tem uma permissão específica"
+    "Falhar aqui derruba o acesso; uma oscilacao de rede nao pode expulsar o operador",
+    "Verificar se usuário tem uma permissão específica",
+    "\"nao consegui ler os papeis\" e diferente de \"nao tem permissao\": o gate"
    ],
    "hooks": [
     "usePermissions"
@@ -85155,10 +85254,24 @@
   }
  },
  "git": {
-  "sha": "698a8357a2b4a53b116cb741060ff092aa230ca1",
+  "sha": "92ecccf188bbe49aed5518e2b4a2b0257ea912d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "92ecccf",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: falha na consulta de MFA nao abre mais tela que exige segundo fator (#569)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/auth/ProtectedRoute.test.tsx",
+     "src/components/auth/ProtectedRoute.tsx",
+     "src/hooks/useMFA.ts",
+     "src/hooks/usePermissions.gate-error.test.ts",
+     "src/hooks/usePermissions.ts"
+    ]
+   },
    {
     "sha": "698a835",
     "date": "2026-11-29",
@@ -85504,15 +85617,6 @@
      "src/utils/__tests__/exportUtils.test.ts",
      "src/utils/exportUtils.ts"
     ]
-   },
-   {
-    "sha": "8ab1102",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "docs: recompoe evidencia das etapas 105 e 107-113 no progresso (#524)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -85523,6 +85627,10 @@
    [
     "src/hooks/useAnalyticsData.ts",
     3
+   ],
+   [
+    "src/components/auth/ProtectedRoute.test.tsx",
+    2
    ],
    [
     "src/components/orders/OrderDetailModal.tsx",
@@ -85539,6 +85647,22 @@
    [
     "docs/agentes/regras-dominio.md",
     2
+   ],
+   [
+    "src/components/auth/ProtectedRoute.tsx",
+    1
+   ],
+   [
+    "src/hooks/useMFA.ts",
+    1
+   ],
+   [
+    "src/hooks/usePermissions.gate-error.test.ts",
+    1
+   ],
+   [
+    "src/hooks/usePermissions.ts",
+    1
    ],
    [
     "src/components/orders/OrderDetailModal.stops-error.test.ts",
@@ -85574,26 +85698,6 @@
    ],
    [
     "src/hooks/systemHealth.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useSystemHealth.ts",
-    1
-   ],
-   [
-    "src/pages/SystemHealthPage.tsx",
-    1
-   ],
-   [
-    "src/pages/error-state.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/jobQueueButtons.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useJobQueue.ts",
     1
    ]
   ]

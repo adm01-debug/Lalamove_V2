@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 235,
+ "total": 236,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 68,
   "guard (node --test)": 34,
-  "unit (vitest)": 115
+  "unit (vitest)": 116
  },
  "onde_ficam": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 39
+   "arquivos": 40
   },
   {
    "padrao": "e2e/",
@@ -540,12 +540,12 @@
   {
    "arquivo": "src/components/auth/ProtectedRoute.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 149,
+   "linhas": 258,
    "testa": [
     "src/components/auth/ProtectedRoute.tsx",
     "src/lib/roles.ts"
    ],
-   "casos": 10
+   "casos": 18
   },
   {
    "arquivo": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
@@ -1090,6 +1090,13 @@
     "src/hooks/useNotificationHistory.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/usePermissions.gate-error.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/useSLOAvailability.test.ts",

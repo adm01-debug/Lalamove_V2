@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "698a8357a2b4a53b116cb741060ff092aa230ca1",
+  "commit": "92ecccf188bbe49aed5518e2b4a2b0257ea912d8",
   "branch": "main",
-  "data_commit": "2026-11-29T12:57:44-03:00",
+  "data_commit": "2026-11-29T13:09:48-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "92ecccf",
+    "data": "2026-11-29",
+    "assunto": "fix: falha na consulta de MFA nao abre mais tela que exige segundo fator (#569)"
+   },
    {
     "sha": "698a835",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "44a8157",
     "data": "2026-11-29",
     "assunto": "fix(ci): zera baselines dos ratchets de tipo e versiona teto de bundle (#529)"
-   },
-   {
-    "sha": "c1d1de7",
-    "data": "2026-11-29",
-    "assunto": "fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)"
    }
   ],
   "arquivos_mudados_7d": 438,
@@ -148,12 +148,12 @@
     "mudancas": 65
    },
    {
-    "pasta": "supabase/functions/geo-gateway",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 58
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 57
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 58
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1240,
-  "arquivos_codigo": 803,
-  "linhas_codigo": 150870,
+  "arquivos_total": 1241,
+  "arquivos_codigo": 804,
+  "linhas_codigo": 151106,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 235,
+  "testes": 236,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -516,11 +516,11 @@
   },
   "src/components": {
    "arquivos": 171,
-   "linhas": 30312
+   "linhas": 30480
   },
   "src/hooks": {
-   "arquivos": 127,
-   "linhas": 21003
+   "arquivos": 128,
+   "linhas": 21071
   },
   "src/i18n": {
    "arquivos": 1,

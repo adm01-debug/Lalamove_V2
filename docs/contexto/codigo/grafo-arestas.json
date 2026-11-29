@@ -234,6 +234,7 @@
    "src/hooks/usePermissions.ts"
   ],
   "src/components/auth/ProtectedRoute.tsx": [
+   "src/components/ui/button.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useMFA.ts",
    "src/hooks/usePermissions.ts",
