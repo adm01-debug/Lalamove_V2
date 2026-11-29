@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `87b5e6bd45` · branch `main` · 2026-11-29 01:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `985cc31f53` · branch `main` · 2026-11-29 01:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -156,7 +156,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_verifications` | Users can insert own verifications | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
 | `login_attempts` | Admins can insert login attempts | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |
 | `password_reset_requests` | Users can request own password reset | INSERT | authenticated | permissive |  | `user_email = (SELECT email FROM auth.users WHERE id = auth.uid())` |
-| `lalamove_uapi_sessions` | Admins can manage UAPI sessions | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role)` |
 | `user_passkeys` | Users can view own passkeys | SELECT | authenticated | permissive | `auth.uid() = user_id` |  |
 | `mfa_sessions` | Users can manage own MFA sessions | ALL | authenticated | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
 | `user_devices` | Users can manage own devices | ALL | authenticated | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
@@ -186,7 +185,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracking_events_y2026m06` | Allow authenticated users to view tracking | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
 | `contract_version_usage` | admins read contract usage | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `contract_version_usage_monthly` | Admins can view monthly contract usage | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `user_roles` | Users can view own roles | SELECT | authenticated | permissive | `auth.uid() = user_id OR public.has_role(auth.uid(), 'admin')` |  |
 | `user_roles` | MFA admins can insert roles | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') AND public.is_aal2()` |
 | `user_roles` | MFA admins can update roles | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.is_aal2()` | `public.has_role(auth.uid(), 'admin') AND public.is_aal2()` |
 | `user_roles` | MFA admins can delete roles | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.is_aal2()` |  |
@@ -215,9 +213,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_priority_fee_history` | Admin/manager insert priority fee history | INSERT | public | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |
 | `contacts` | Users manage their own contacts | ALL | public | permissive | `auth.uid() = owner_id` | `auth.uid() = owner_id` |
 | `mcp_diagnostics_grants` | Admins manage diagnostics grants | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
-| `user_roles` | Authenticated users can view roles | SELECT | authenticated | permissive | `true` |  |
-| `user_roles` | Authenticated users can insert roles | INSERT | authenticated | permissive |  | `true` |
-| `user_roles` | Authenticated users can update roles | UPDATE | authenticated | permissive | `true` |  |
 | `user_roles` | Service role full access user_roles | ALL | service_role | permissive | `true` | `true` |
 | `query_telemetry` | System can insert telemetry | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR public.can_run_db_diagnostics(auth.uid())` |
 | `lalamove_webhook_config` | Admins manage webhook config | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role)` |
@@ -245,6 +240,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_uapi_snapshot` | service role escreve snapshot uapi | ALL | service_role | permissive | `true` | `true` |
 | `audit_log` | audit_log_insert | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
 | `audit_log` | audit_log_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)` |  |
+| `user_roles` | Users can view own roles | SELECT | authenticated | permissive | `auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -606,6 +602,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `mcp_introspect` | Parâmetro "table" obrigatório | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 | `mcp_introspect` | Parâmetros "table" e "column" obrigatórios | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 | `mcp_introspect` | Operação não permitida: % | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
+| `invoke_edge` | invoke_edge: nome de funcao invalido: % | `supabase/migrations/20261128150000_cron_invoke_edge_vault.sql` |
+| `get_cron_jobs_status` | get_cron_jobs_status: acesso restrito a administradores | `supabase/migrations/20261128150000_cron_invoke_edge_vault.sql` |
 | `refresh_cache_view` | Acesso negado: refresh de cache requer papel manager ou admin | `supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql` |
 | `assert_true` | FALHOU: % | `supabase/tests/02_scenarios.sql` |
 

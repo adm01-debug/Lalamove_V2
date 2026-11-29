@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "87b5e6bd45eaa342db239e5d44912479183bbc82",
+  "commit": "985cc31f536714b5ebdcd6a4fe4dc09089572604",
   "branch": "main",
-  "data_commit": "2026-11-28T22:00:21-03:00",
+  "data_commit": "2026-11-28T22:03:57-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "985cc31",
+    "data": "2026-11-28",
+    "assunto": "fix: tokens da UAPI deixam de ser legiveis pelo navegador (etapa 019) (#432)"
+   },
+   {
+    "sha": "dc82efa",
+    "data": "2026-11-28",
+    "assunto": "infra: tira a chave do dispatcher de cron.job.command (#430)"
+   },
+   {
+    "sha": "eb969da",
+    "data": "2026-11-28",
+    "assunto": "fix: fecha escalada de privilegio em user_roles (qualquer logado virava admin) (#422)"
+   },
    {
     "sha": "87b5e6b",
     "data": "2026-11-28",
@@ -116,24 +131,9 @@
     "sha": "cfb6513",
     "data": "2026-11-28",
     "assunto": "fix: evaluate-driver exige papel e ignora estatisticas inventadas (#425)"
-   },
-   {
-    "sha": "924cd11",
-    "data": "2026-11-28",
-    "assunto": "fix: route-analyzer exige admin/manager, limita IA por usuario e corta message em 1000 (#435)"
-   },
-   {
-    "sha": "f98e69f",
-    "data": "2026-11-28",
-    "assunto": "fix: test-notification so chama o webhook N8N gravado na configuracao do alerta (#437)"
-   },
-   {
-    "sha": "da51bca",
-    "data": "2026-11-28",
-    "assunto": "fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)"
    }
   ],
-  "arquivos_mudados_7d": 487,
+  "arquivos_mudados_7d": 482,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 29
+    "mudancas": 31
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 29
+    "mudancas": 31
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -266,10 +266,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 10
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "src/components/orders/NewOrderDialog.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/LiveMapPage.tsx",
     "mudancas": 9
    },
    {
@@ -306,7 +306,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1200,
+  "arquivos_total": 1203,
   "arquivos_codigo": 767,
   "linhas_codigo": 149297,
   "rotas": 57,
@@ -318,7 +318,7 @@
   "hooks": 102,
   "edge_functions": 30,
   "tabelas": 95,
-  "migrations": 216,
+  "migrations": 219,
   "cron_jobs": 24,
   "testes": 211,
   "workflows": 5,

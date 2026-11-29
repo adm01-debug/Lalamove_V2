@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `87b5e6bd45eaa342db239e5d44912479183bbc82` (2026-11-28T22:00:21-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `985cc31f536714b5ebdcd6a4fe4dc09089572604` (2026-11-28T22:03:57-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (652), SQL (227), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
+- linguagens: TypeScript (652), SQL (230), JavaScript (116), Markdown (116), JSON (37), Shell (11), Python (8), YAML (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,7 +35,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1200 |
+| arquivos_total | 1203 |
 | arquivos_codigo | 767 |
 | linhas_codigo | 149297 |
 | rotas | 57 |
@@ -47,7 +47,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 102 |
 | edge_functions | 30 |
 | tabelas | 95 |
-| migrations | 216 |
+| migrations | 219 |
 | cron_jobs | 24 |
 | testes | 211 |
 | workflows | 5 |
@@ -295,13 +295,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10273 nós · 21417 arestas · 729 comunidades · grafo do commit `87b5e6bd`
-- comunidades maiores: cn (242), App.tsx (163), button.tsx (158), ref_https (124), ref_node_path (107), AlertConfigCard.tsx (106), send-notification/index.ts (89), schemas.ts (86), client.ts (81), dependencies (81), 🪝 Hooks Personalizados (80), lucide-react (77)
+- 10282 nós · 21423 arestas · 736 comunidades · grafo do commit `985cc31f`
+- comunidades maiores: cn (315), client.ts (150), ref_https (128), react (116), badge.tsx (109), ref_node_path (108), send-notification/index.ts (107), MessagingSettingsPage.tsx (98), job-worker/index.ts (97), 4. Componentes, hooks, libs e estado — **revisado** (96), EvaluationsPage.tsx (93), schemas.ts (88)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
-- docs/qa/05-PROGRESSO.md (29)
+- docs/qa/05-PROGRESSO.md (31)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (18)
@@ -398,6 +398,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `985cc31` fix: tokens da UAPI deixam de ser legiveis pelo navegador (etapa 019) (#432)
+- 2026-11-28 `dc82efa` infra: tira a chave do dispatcher de cron.job.command (#430)
+- 2026-11-28 `eb969da` fix: fecha escalada de privilegio em user_roles (qualquer logado virava admin) (#422)
 - 2026-11-28 `87b5e6b` fix: alertas em tempo real passam a ter um unico assinante no AppLayout (#496)
 - 2026-11-28 `7138081` fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)
 - 2026-11-28 `7b1435a` docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)
@@ -410,9 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `de916bc` fix: webhook exige frescor sobre o timestamp assinado (#461)
 - 2026-11-28 `325cb4b` fix: geo-gateway não põe as chamadas internas no mesmo balde (etapa 046) (#458)
 - 2026-11-28 `fb6a2ae` fix: get-mapbox-token exige papel e nao devolve o token no health check (#459)
-- 2026-11-28 `6e3e44b` fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)
-- 2026-11-28 `2814d75` fix: papel temporario vencido deixa de liberar acesso na interface (#449)
-- 2026-11-28 `fd1d050` fix: login por biometria verifica a assinatura no servidor (#438)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

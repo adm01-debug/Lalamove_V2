@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 01:56 UTC
+
+- **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.is_aal2()`
+
 ## 2026-11-28 22:14 UTC
 
 - **functions** alterado (3): `public.geo_usage_increment(p_provider text, p_function text, p_sku text, p_count integer)`, `public.has_role(_user_id uuid, _role app_role)`, `public.refresh_cache_view(p_view_name text, p_triggered_by text)`

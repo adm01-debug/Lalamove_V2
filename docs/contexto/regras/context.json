@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "87b5e6bd45eaa342db239e5d44912479183bbc82",
+  "sha": "985cc31f536714b5ebdcd6a4fe4dc09089572604",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 01:24 UTC",
-  "files_total": 1194,
-  "code_files": 1003,
-  "code_lines": 172026
+  "generated_at": "2026-11-29 01:55 UTC",
+  "files_total": 1197,
+  "code_files": 1006,
+  "code_lines": 172324
  },
  "version": "1.3.2",
- "facts_hash": "0490988dcef23413",
+ "facts_hash": "e74d22265fabbb78",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -189,7 +189,7 @@
   "languages": {
    ".ts": 405,
    ".tsx": 247,
-   ".sql": 227,
+   ".sql": 230,
    ".mjs": 111,
    ".py": 8,
    ".js": 4,
@@ -10498,16 +10498,6 @@
     "src": "supabase/migrations/20260315151153_789547cf-e79d-4291-8123-61567f7973e1.sql"
    },
    {
-    "name": "Admins can manage UAPI sessions",
-    "table": "lalamove_uapi_sessions",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin'::app_role)",
-    "check": "public.has_role(auth.uid(), 'admin'::app_role)",
-    "src": "supabase/migrations/20260315165451_86aebbac-da62-421e-b90c-59196d72b2da.sql"
-   },
-   {
     "name": "Users can view own passkeys",
     "table": "user_passkeys",
     "cmd": "SELECT",
@@ -10798,16 +10788,6 @@
     "src": "supabase/migrations/20260712195355_29d8addb-637f-453a-a340-408fab3d621b.sql"
    },
    {
-    "name": "Users can view own roles",
-    "table": "user_roles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id OR public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql"
-   },
-   {
     "name": "MFA admins can insert roles",
     "table": "user_roles",
     "cmd": "INSERT",
@@ -11088,36 +11068,6 @@
     "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
    },
    {
-    "name": "Authenticated users can view roles",
-    "table": "user_roles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260828000003_comprehensive_rls_fix.sql"
-   },
-   {
-    "name": "Authenticated users can insert roles",
-    "table": "user_roles",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260828000003_comprehensive_rls_fix.sql"
-   },
-   {
-    "name": "Authenticated users can update roles",
-    "table": "user_roles",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260828000003_comprehensive_rls_fix.sql"
-   },
-   {
     "name": "Service role full access user_roles",
     "table": "user_roles",
     "cmd": "ALL",
@@ -11386,6 +11336,16 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261126190000_audit_log_policies_restritas.sql"
+   },
+   {
+    "name": "Users can view own roles",
+    "table": "user_roles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261128140000_harden_user_roles_rls.sql"
    }
   ],
   "triggers": [
@@ -12043,13 +12003,16 @@
     "args": "",
     "returns": "TABLE(\n  jobid BIGINT,\n  schedule TEXT,\n  command TEXT,\n  nodename TEXT,\n  nodeport INTEGER,\n  database TEXT,\n  username TEXT,\n  active BOOLEAN,\n  jobname TEXT\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251226010001_configure_pg_cron.sql",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "BEGIN RETURN QUERY SELECT * FROM cron.job; END;",
-    "raises": [],
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin' AND is_active = true ) THEN RAISE EXCEPTION 'get_cron_jobs_status: acesso restrito a administradores' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT * FROM cron.job; END;",
+    "raises": [
+     "get_cron_jobs_status: acesso restrito a administradores"
+    ],
     "tables": [
-     "cron"
+     "cron",
+     "user_roles"
     ]
    },
    "pause_cron_job": {
@@ -13139,6 +13102,23 @@
     "body": "SELECT regexp_replace(coalesce(e, ''), '\\(\\s*select\\s+auth\\.(uid|role)\\(\\)(\\s+AS\\s+\\w+)?\\s*\\)', '', 'gi');",
     "raises": [],
     "tables": []
+   },
+   "invoke_edge": {
+    "args": "p_fn text, p_body jsonb DEFAULT '{}'::jsonb",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_key text; v_req bigint; BEGIN IF p_fn IS NULL OR p_fn !~ '^[a-z0-9][a-z0-9-]{1,63}$' THEN RAISE EXCEPTION 'invoke_edge: nome de funcao invalido: %', p_fn; END IF; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'dispatcher_key' LIMIT 1; IF v_key IS NULL THEN RAISE WARNING 'invoke_edge(%): vault.dispatcher_key ausente', p_fn; RETURN NULL; END IF; SELECT net.http_post( url := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1/' || p_fn, headers := jsonb_build_object( 'Content-Type', 'application/json', 'apikey', v_key, 'Authorization', 'Bearer ' || v_key ), body := COALESCE(p_body, '{}'::jsonb) || jsonb_build_object('time', now()), timeout_millisecond …",
+    "raises": [
+     "invoke_edge: nome de funcao invalido: %"
+    ],
+    "tables": [
+     "v_key",
+     "v_req",
+     "vault"
+    ]
    },
    "uid": {
     "args": "",
@@ -15676,6 +15656,9 @@
    "supabase/migrations/20261126230000_revoke_authenticated_manutencao.sql",
    "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql",
    "supabase/migrations/20261128120000_lalamove_stops_pod_status_default.sql",
+   "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
+   "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
+   "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
    "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
@@ -15727,7 +15710,7 @@
    "login_attempts": "enabled",
    "cron_job_logs": "enabled",
    "runtime_error_logs": "enabled",
-   "lalamove_uapi_sessions": "enabled",
+   "lalamove_uapi_sessions": "forced",
    "query_telemetry": "enabled",
    "feature_flags": "enabled",
    "tracking_events_old": "enabled",
@@ -18322,6 +18305,54 @@
     "src": "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "invoke_edge",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "invoke_edge",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_cron_jobs_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_cron_jobs_status",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lalamove_uapi_sessions",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lalamove_uapi_sessions",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "refresh_cache_view",
@@ -18385,6 +18416,16 @@
     "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
    },
    {
+    "function": "invoke_edge",
+    "msg": "invoke_edge: nome de funcao invalido: %",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "function": "get_cron_jobs_status",
+    "msg": "get_cron_jobs_status: acesso restrito a administradores",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
     "function": "refresh_cache_view",
     "msg": "Acesso negado: refresh de cache requer papel manager ou admin",
     "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
@@ -18431,7 +18472,7 @@
    "function:mark_job_failed": "Marca job como falhado e agenda retry se possível",
    "function:cancel_job": "Cancela um job pendente ou em processamento",
    "function:get_queue_stats": "Retorna estatísticas da fila de jobs",
-   "function:get_cron_jobs_status": "Retorna status de todos os cron jobs ativos",
+   "function:get_cron_jobs_status": "Status dos cron jobs (somente service_role; nao expoe cron.job para contas comuns)",
    "function:monitor_queue_health": "Monitora saúde da fila e retorna alertas",
    "function:pause_cron_job": "Pausa um cron job específico",
    "function:resume_cron_job": "Retoma um cron job pausado",
@@ -18524,7 +18565,8 @@
    "column:lalamove_uapi_snapshot.expires_at": "Apos esta data a linha nao e servida pela edge; o painel recebe o erro do gateway.",
    "table:lalamove_uapi_statement_item": "Lançamentos do extrato UAPI deduplicados por conteúdo (item_key). Base da paginação por chave montada na edge.",
    "column:lalamove_uapi_statement_item.item_key": "Identidade do lançamento: city_id|date_time|amount|order_display_id|name|sub_name|user_fid|topup_tx_no.",
-   "column:lalamove_uapi_statement_item.occurred_at_local": "date_time do gateway (hora local da cidade, sem fuso) — usado só para ordenar."
+   "column:lalamove_uapi_statement_item.occurred_at_local": "date_time do gateway (hora local da cidade, sem fuso) — usado só para ordenar.",
+   "function:invoke_edge": "Chama uma edge function com a chave do vault em tempo de execucao, para o pg_cron nao guardar segredo em cron.job.command (etapa 016)"
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -23656,8 +23698,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 216,
-   "lines": 14745,
+   "files": 219,
+   "lines": 15043,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48005,16 +48047,6 @@
     "src": "supabase/migrations/20260315151153_789547cf-e79d-4291-8123-61567f7973e1.sql"
    },
    {
-    "name": "Admins can manage UAPI sessions",
-    "table": "lalamove_uapi_sessions",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin'::app_role)",
-    "check": "public.has_role(auth.uid(), 'admin'::app_role)",
-    "src": "supabase/migrations/20260315165451_86aebbac-da62-421e-b90c-59196d72b2da.sql"
-   },
-   {
     "name": "Users can view own passkeys",
     "table": "user_passkeys",
     "cmd": "SELECT",
@@ -48305,16 +48337,6 @@
     "src": "supabase/migrations/20260712195355_29d8addb-637f-453a-a340-408fab3d621b.sql"
    },
    {
-    "name": "Users can view own roles",
-    "table": "user_roles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id OR public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql"
-   },
-   {
     "name": "MFA admins can insert roles",
     "table": "user_roles",
     "cmd": "INSERT",
@@ -48595,36 +48617,6 @@
     "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
    },
    {
-    "name": "Authenticated users can view roles",
-    "table": "user_roles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260828000003_comprehensive_rls_fix.sql"
-   },
-   {
-    "name": "Authenticated users can insert roles",
-    "table": "user_roles",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "true",
-    "src": "supabase/migrations/20260828000003_comprehensive_rls_fix.sql"
-   },
-   {
-    "name": "Authenticated users can update roles",
-    "table": "user_roles",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260828000003_comprehensive_rls_fix.sql"
-   },
-   {
     "name": "Service role full access user_roles",
     "table": "user_roles",
     "cmd": "ALL",
@@ -48893,6 +48885,16 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261126190000_audit_log_policies_restritas.sql"
+   },
+   {
+    "name": "Users can view own roles",
+    "table": "user_roles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261128140000_harden_user_roles_rls.sql"
    }
   ],
   "db_triggers": [
@@ -49550,13 +49552,16 @@
     "args": "",
     "returns": "TABLE(\n  jobid BIGINT,\n  schedule TEXT,\n  command TEXT,\n  nodename TEXT,\n  nodeport INTEGER,\n  database TEXT,\n  username TEXT,\n  active BOOLEAN,\n  jobname TEXT\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251226010001_configure_pg_cron.sql",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "BEGIN RETURN QUERY SELECT * FROM cron.job; END;",
-    "raises": [],
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin' AND is_active = true ) THEN RAISE EXCEPTION 'get_cron_jobs_status: acesso restrito a administradores' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT * FROM cron.job; END;",
+    "raises": [
+     "get_cron_jobs_status: acesso restrito a administradores"
+    ],
     "tables": [
-     "cron"
+     "cron",
+     "user_roles"
     ]
    },
    "pause_cron_job": {
@@ -50647,6 +50652,23 @@
     "raises": [],
     "tables": []
    },
+   "invoke_edge": {
+    "args": "p_fn text, p_body jsonb DEFAULT '{}'::jsonb",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_key text; v_req bigint; BEGIN IF p_fn IS NULL OR p_fn !~ '^[a-z0-9][a-z0-9-]{1,63}$' THEN RAISE EXCEPTION 'invoke_edge: nome de funcao invalido: %', p_fn; END IF; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'dispatcher_key' LIMIT 1; IF v_key IS NULL THEN RAISE WARNING 'invoke_edge(%): vault.dispatcher_key ausente', p_fn; RETURN NULL; END IF; SELECT net.http_post( url := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1/' || p_fn, headers := jsonb_build_object( 'Content-Type', 'application/json', 'apikey', v_key, 'Authorization', 'Bearer ' || v_key ), body := COALESCE(p_body, '{}'::jsonb) || jsonb_build_object('time', now()), timeout_millisecond …",
+    "raises": [
+     "invoke_edge: nome de funcao invalido: %"
+    ],
+    "tables": [
+     "v_key",
+     "v_req",
+     "vault"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -50870,6 +50892,16 @@
     "function": "mcp_introspect",
     "msg": "Operação não permitida: %",
     "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+   },
+   {
+    "function": "invoke_edge",
+    "msg": "invoke_edge: nome de funcao invalido: %",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "function": "get_cron_jobs_status",
+    "msg": "get_cron_jobs_status: acesso restrito a administradores",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
    },
    {
     "function": "refresh_cache_view",
@@ -53044,19 +53076,11 @@
     ]
    },
    "lalamove_uapi_sessions": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
-    ],
-    "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
-    ],
-    "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
-    ],
-    "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
-    ]
+    "rls": "forced",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "lalamove_uapi_snapshot": {
     "rls": "enabled",
@@ -53616,18 +53640,15 @@
    "user_roles": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: auth.uid() = user_id OR public.has_role(auth.uid(), 'admin')",
-     "authenticated: true",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [
      "authenticated: public.has_role(auth.uid(), 'admin') AND public.is_aal2()",
-     "authenticated: true",
      "service_role: true"
     ],
     "UPDATE": [
      "authenticated: public.has_role(auth.uid(), 'admin') AND public.is_aal2()",
-     "authenticated: true",
      "service_role: true"
     ],
     "DELETE": [
@@ -53743,6 +53764,11 @@
     "files": [
      "src/hooks/useCachedStats.ts"
     ]
+   },
+   {
+    "table": "lalamove_uapi_sessions",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
    },
    {
     "table": "lalamove_uapi_statement_item",
@@ -53897,6 +53923,8 @@
    "supabase/migrations/20261126220000_revoke_anon_funcoes_definer.sql",
    "supabase/migrations/20261126230000_revoke_authenticated_manutencao.sql",
    "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql",
+   "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
+   "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
    "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
   ],
   "security_definer_fns": [
@@ -53936,6 +53964,7 @@
    "has_role",
    "increment_contract_usage",
    "invalidate_old_tokens",
+   "invoke_edge",
    "is_aal2",
    "is_ip_blocked",
    "is_ip_whitelisted",
@@ -56530,6 +56559,54 @@
     "src": "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "invoke_edge",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "invoke_edge",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_cron_jobs_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_cron_jobs_status",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lalamove_uapi_sessions",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lalamove_uapi_sessions",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "refresh_cache_view",
@@ -58499,6 +58576,11 @@
    },
    {
     "kind": "rls",
+    "msg": "`lalamove_uapi_sessions`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
+   },
+   {
+    "kind": "rls",
     "msg": "`lalamove_uapi_statement_item`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": []
    },
@@ -58635,13 +58717,6 @@
     "msg": "função `cleanup_old_system_logs` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/migrations/20251226000001_create_system_logs.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `get_cron_jobs_status` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/migrations/20251226010001_configure_pg_cron.sql"
     ]
    },
    {
@@ -83421,6 +83496,20 @@
    "path": "supabase/migrations/20261128120000_lalamove_stops_pod_status_default.sql",
    "lines": 40
   },
+  "supabase/migrations/20261128140000_harden_user_roles_rls.sql": {
+   "path": "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
+   "lines": 95
+  },
+  "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql": {
+   "path": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
+   "lines": 154,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql": {
+   "path": "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
+   "lines": 49,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql": {
    "path": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
    "lines": 101,
@@ -83480,10 +83569,39 @@
   }
  },
  "git": {
-  "sha": "87b5e6bd45eaa342db239e5d44912479183bbc82",
+  "sha": "985cc31f536714b5ebdcd6a4fe4dc09089572604",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "985cc31",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: tokens da UAPI deixam de ser legiveis pelo navegador (etapa 019) (#432)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql"
+    ]
+   },
+   {
+    "sha": "dc82efa",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "infra: tira a chave do dispatcher de cron.job.command (#430)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
+    ]
+   },
+   {
+    "sha": "eb969da",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: fecha escalada de privilegio em user_roles (qualquer logado virava admin) (#422)",
+    "files": [
+     "supabase/migrations/20261128140000_harden_user_roles_rls.sql"
+    ]
+   },
    {
     "sha": "87b5e6b",
     "date": "2026-11-28",
@@ -83822,53 +83940,6 @@
      "supabase/functions/_shared/schemas.ts",
      "supabase/functions/lalamove-api/index.ts"
     ]
-   },
-   {
-    "sha": "92d67ff",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/external-db-bridge/index.test.ts",
-     "supabase/functions/external-db-bridge/index.ts"
-    ]
-   },
-   {
-    "sha": "9d0e75b",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: bitrix24 usa dominio fixo do secret em vez do enviado na requisicao (#423)",
-    "files": [
-     "src/hooks/useBitrix24.ts",
-     "supabase/functions/_shared/bitrix24-domain.test.ts",
-     "supabase/functions/_shared/bitrix24-domain.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/bitrix24-process-queue/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/send-notification/index.ts"
-    ]
-   },
-   {
-    "sha": "2a2a553",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: tira credenciais de producao dos workflows n8n e trava reincidencia (#421)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "n8n/README.md",
-     "n8n/workflows/bundle-import.json",
-     "n8n/workflows/f00-bootstrap.json",
-     "n8n/workflows/f01-cotacao.json",
-     "n8n/workflows/f02-pedido.json",
-     "n8n/workflows/f03-rastreamento.json",
-     "n8n/workflows/f04-pop-pod.json",
-     "scripts/ci/check-repo-secrets.mjs",
-     "scripts/pre-commit-secrets.sh",
-     "supabase/functions/geo-admin/rotation.test.ts",
-     "supabase/migrations/20261122140000_fix_crons_dispatcher.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -83877,20 +83948,12 @@
     27
    ],
    [
-    "supabase/functions/_shared/schemas.ts",
-    5
-   ],
-   [
     "supabase/functions/lalamove-api/index.ts",
     4
    ],
    [
-    ".github/workflows/ci.yml",
+    "supabase/functions/_shared/schemas.ts",
     4
-   ],
-   [
-    "supabase/functions/bitrix24-sync/index.ts",
-    3
    ],
    [
     "supabase/functions/geo-gateway/index.ts",
@@ -83905,15 +83968,15 @@
     3
    ],
    [
-    "supabase/functions/bitrix24-process-queue/index.ts",
+    ".github/workflows/ci.yml",
+    3
+   ],
+   [
+    "supabase/functions/bitrix24-sync/index.ts",
     2
    ],
    [
     "supabase/functions/evaluate-driver/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/external-db-bridge/index.ts",
     2
    ],
    [
@@ -83937,16 +84000,24 @@
     2
    ],
    [
-    "supabase/functions/send-notification/index.ts",
-    2
-   ],
-   [
     "supabase/functions/test-notification/index.ts",
     2
    ],
    [
     "supabase/functions/lalamove-webhook/index.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
+    1
    ],
    [
     "src/components/layout/AppLayout.tsx",

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 216,
+ "migrations": 219,
  "seeds": [],
  "avisos": [
   "20 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -178,6 +178,7 @@
   "has_role",
   "increment_contract_usage",
   "invalidate_old_tokens",
+  "invoke_edge",
   "is_aal2",
   "is_ip_blocked",
   "is_ip_whitelisted",
@@ -7632,14 +7633,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "Admins can manage UAPI sessions",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_uapi_sessions_active",
@@ -12087,24 +12081,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Authenticated users can insert roles",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Authenticated users can update roles",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Authenticated users can view roles",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "MFA admins can delete roles",
      "comando": "delete",

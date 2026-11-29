@@ -21641,7 +21641,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 58,
+          "code_total_files": 60,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
@@ -21775,9 +21775,13 @@
             {
               "file": "supabase/migrations/20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
