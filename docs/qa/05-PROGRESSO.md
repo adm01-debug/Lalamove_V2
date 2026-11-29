@@ -291,7 +291,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 071 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo" — onda 2 — Alta
 - [ ] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
 - [ ] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
-- [ ] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
+- [x] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
 - [ ] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
 - [ ] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
 - [ ] 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
@@ -574,3 +574,13 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 074 — Sync grava o status cru no enum e trava pedido cancelado (A-036)
+  > `syncOrderToDatabase` escrevia `orderData.status` sem mapa (`CANCELED`, um L); o UPDATE
+  > morria com 22P02, o pedido seguia no status antigo (ativo) e voltava na fila de
+  > `syncActiveOrders` em toda execução, pagando chamada de API sem fim. Extraído
+  > `LALAMOVE_STATUS_MAP` único no topo (usado pelo sync e pelo upsert, que tinha cópia
+  > local) com `CANCELLED` além de `CANCELED`; status fora do mapa **não** reescreve a
+  > coluna, e o histórico guarda o valor mapeado com o original em `metadata`.
+  > Reproduzido em Postgres 15 descartável: `UPDATE ... status='CANCELED'` dá
+  > `invalid_text_representation` e a linha fica `ON_GOING`; com `CANCELLED` grava.
+  > `deno check` limpo.
