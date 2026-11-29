@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { QueryState } from '@/components/ui/query-state';
 import { useQueueStatistics, useJobQueue, useRetryJob, useDeleteJob, useProcessQueue } from '@/hooks/useJobQueue';
-import { AlertCircle, CheckCircle2, Clock, Loader2, PlayCircle, RefreshCw, Trash2 } from 'lucide-react';
+import { AlertCircle, Ban, CheckCircle2, Clock, Loader2, PlayCircle, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import {
@@ -37,19 +37,19 @@ export default function JobQueuePage() {
   const handleDeleteJob = async (jobId: string) => {
     try {
       await deleteJob(jobId);
-      toast.success('Job deletado');
+      toast.success('Job cancelado');
       refetch();
     } catch (error) {
-      toast.error('Erro ao deletar job');
+      toast.error('Erro ao cancelar job');
     }
   };
 
   const handleProcessQueue = async () => {
     setProcessingQueue(true);
     try {
-      const result = await processQueue();
-      toast.success(`${result.processed} jobs processados, ${result.errors} erros`);
-      refetch();
+      await processQueue();
+      await refetch();
+      toast.info('Fila recarregada. O processamento ocorre no worker agendado.');
     } catch (error) {
       toast.error('Erro ao processar fila');
     } finally {
@@ -67,6 +67,8 @@ export default function JobQueuePage() {
         return <Badge variant="outline" className="bg-success/10 text-success border-success"><CheckCircle2 className="w-3 h-3 mr-1" />Completo</Badge>;
       case 'FAILED':
         return <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive"><AlertCircle className="w-3 h-3 mr-1" />Falhou</Badge>;
+      case 'CANCELLED':
+        return <Badge variant="outline"><Ban className="w-3 h-3 mr-1" />Cancelado</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
@@ -325,14 +327,16 @@ export default function JobQueuePage() {
                               <RefreshCw className="w-4 h-4" />
                             </Button>
                           )}
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            onClick={() => handleDeleteJob(job.id)}
-                            title="Deletar"
-                          >
-                            <Trash2 className="w-4 h-4 text-destructive" />
-                          </Button>
+                          {(job.status === 'PENDING' || job.status === 'PROCESSING') && (
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              onClick={() => handleDeleteJob(job.id)}
+                              title="Cancelar job"
+                            >
+                              <Ban className="w-4 h-4 text-destructive" />
+                            </Button>
+                          )}
                         </div>
                       </TableCell>
                     </TableRow>

@@ -171,7 +171,7 @@ const AppContent = () => {
                       <Route path="/cache-monitoring" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><CacheMonitoringPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/performance" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><PerformanceDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/slo" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><SLODashboardPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/job-queue" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><JobQueuePage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/job-queue" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><JobQueuePage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/error-monitoring" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><ErrorMonitoringPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/telemetria" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><AdminTelemetriaPage /></SuspenseWrapper></ProtectedRoute>} />
                       {/* Existing routes */}
