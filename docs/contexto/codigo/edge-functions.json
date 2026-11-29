@@ -587,7 +587,7 @@
    "servico": "Fila de jobs",
    "entrada": "supabase/functions/job-worker/index.ts",
    "arquivos": 1,
-   "linhas": 1365,
+   "linhas": 1384,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1165,7 +1165,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 6,
-   "linhas": 1953,
+   "linhas": 1961,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

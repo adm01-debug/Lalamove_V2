@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e50387c6ff` · branch `main` · 2026-11-29 06:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1d1de72ba` · branch `main` · 2026-11-29 06:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -734,6 +734,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `sla_breach` | escreve | `src/hooks/usePredictiveAnalysis.ts` |
 | `type` | `slack` | compara | `supabase/functions/job-worker/index.ts` |
 | `type` | `spring` | escreve | `src/components/layout/MobileBottomNav.tsx`<br>`src/components/layout/MobileSidebar.tsx`<br>`src/components/layout/Sidebar.tsx`<br>`src/components/ui/contextual-hints.tsx`<br>`src/components/ui/data-refresh-indicator.tsx`<br>… +21 |
+| `type` | `string` | compara | `supabase/functions/job-worker/index.ts` |
 | `type` | `symbol` | escreve | `src/components/reports/GeoHeatmap.tsx` |
 | `type` | `sync_bitrix24` | compara, escreve | `src/hooks/useJobQueue.ts` |
 | `type` | `test` | escreve | `src/hooks/usePushNotifications.ts` |
@@ -2073,7 +2074,7 @@ _nenhum item encontrado_
 | Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha no teste: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Escolha ao menos um canal para a rota | `src/pages/MessagingSettingsPage.tsx` |
-| … +136 linhas — lista completa em `context.json` | |
+| … +137 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2294,6 +2295,7 @@ _nenhum item encontrado_
 |---|---|
 | `dismiss` | `public/sw.js` |
 | `string` | `supabase/functions/_shared/messaging/registry.ts` |
+| `string` | `supabase/functions/job-worker/index.ts` |
 | `challenge` | `supabase/functions/passkey-login/index.ts` |
 
 ## M. Efeitos colaterais (e-mail, SMS, cobrança, fila — não são idempotentes por padrão)

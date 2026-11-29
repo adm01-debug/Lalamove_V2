@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e50387c6ff37dc974c7d7921c459b42a14a4cbca",
+  "sha": "c1d1de72baa49577508c17f2db5c1d3bdde02d1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 06:05 UTC",
+  "generated_at": "2026-11-29 06:16 UTC",
   "files_total": 1204,
   "code_files": 1013,
-  "code_lines": 172658
+  "code_lines": 172685
  },
  "version": "1.3.2",
- "facts_hash": "e5fad1b72e707caf",
+ "facts_hash": "da8d356b313aa783",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -19765,8 +19765,8 @@
      "eta_refresh: pedido ${payload.orderId} não encontrado em lalamove_orders",
      "geo_backfill exige payload.addresses[] ou payload.address",
      "geo_backfill orders: ${error.message}",
-     "pod_fetch exige payload.orderId (lalamove_id ou uuid do pedido)",
-     "pod_fetch: pedido ${key} não encontrado em lalamove_orders"
+     "payload.type ausente ou invalido (${String(payload.type)}); esperado um de: ${[...ALERT_TYPES].join(",
+     "pod_fetch exige payload.orderId (lalamove_id ou uuid do pedido)"
     ],
     "side_effects": [
      "invoke(",
@@ -19774,7 +19774,9 @@
      "notifyDriver",
      "notifyDriverEvent"
     ],
-    "webhook_events": [],
+    "webhook_events": [
+     "string"
+    ],
     "idempotency": true
    },
    {
@@ -23497,7 +23499,7 @@
   {
    "module": "supabase/functions",
    "files": 163,
-   "lines": 34415,
+   "lines": 34442,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -28375,6 +28377,10 @@
    {
     "file": "supabase/functions/job-worker/index.ts",
     "msg": "geo_backfill orders: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/job-worker/index.ts",
+    "msg": "payload.type ausente ou invalido (${String(payload.type)}); esperado um de: ${[...ALERT_TYPES].join("
    },
    {
     "file": "supabase/functions/job-worker/index.ts",
@@ -37650,6 +37656,12 @@
    },
    {
     "file": "supabase/functions/job-worker/index.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/job-worker/index.ts",
     "field": "status",
     "value": "geocoded",
     "kind": "compara"
@@ -46297,6 +46309,10 @@
     "event": "string"
    },
    {
+    "file": "supabase/functions/job-worker/index.ts",
+    "event": "string"
+   },
+   {
     "file": "supabase/functions/passkey-login/index.ts",
     "event": "challenge"
    }
@@ -52055,6 +52071,9 @@
      ],
      "GEO_BUDGET_WARNING": [
       "escreve:supabase/functions/geo-gateway/index.ts"
+     ],
+     "string": [
+      "compara:supabase/functions/job-worker/index.ts"
      ],
      "bitrix_sync": [
       "compara:supabase/functions/job-worker/index.ts"
@@ -79547,7 +79566,7 @@
   },
   "supabase/functions/job-worker/index.ts": {
    "path": "supabase/functions/job-worker/index.ts",
-   "lines": 1365,
+   "lines": 1384,
    "exports": [
     "function geoAlertDriverEvent",
     "function processGeoBackfillOrders",
@@ -79710,6 +79729,7 @@
     "eta_refresh: pedido ${payload.orderId} não encontrado em lalamove_orders",
     "geo_backfill exige payload.addresses[] ou payload.address",
     "geo_backfill orders: ${error.message}",
+    "payload.type ausente ou invalido (${String(payload.type)}); esperado um de: ${[...ALERT_TYPES].join(",
     "pod_fetch exige payload.orderId (lalamove_id ou uuid do pedido)",
     "pod_fetch: pedido ${key} não encontrado em lalamove_orders",
     "pod_fetch: pedido ${key} sem lalamove_id — impossível consultar o provedor",
@@ -79815,6 +79835,11 @@
      "kind": "escreve"
     },
     {
+     "field": "type",
+     "value": "string",
+     "kind": "compara"
+    },
+    {
      "field": "status",
      "value": "geocoded",
      "kind": "compara"
@@ -79906,6 +79931,9 @@
     "Verificar autenticação (apenas service role ou autenticado)"
    ],
    "doc": "============================================================================ EDGE FUNCTION: Job Worker Descrição: Processa jobs da fila de forma assíncrona Versão: 1.0.0 Data: 2025-12-26 ============================================================================",
+   "webhook_events": [
+    "string"
+   ],
    "side_effects": [
     "invoke(",
     "notify",
@@ -81856,7 +81884,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1471,
+   "lines": 1479,
    "tables": [
     {
      "table": "geo_defaults",
@@ -83968,10 +83996,21 @@
   }
  },
  "git": {
-  "sha": "e50387c6ff37dc974c7d7921c459b42a14a4cbca",
+  "sha": "c1d1de72baa49577508c17f2db5c1d3bdde02d1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c1d1de7",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/job-worker/index.ts",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
    {
     "sha": "e50387c",
     "date": "2026-11-29",
@@ -84306,22 +84345,6 @@
      "src/lib/__tests__/roles.test.ts",
      "src/lib/roles.ts"
     ]
-   },
-   {
-    "sha": "fd1d050",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: login por biometria verifica a assinatura no servidor (#438)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useWebAuthn.ts",
-     "supabase/functions/_shared/contract.test.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/passkey-login/index.ts",
-     "supabase/functions/passkey-login/verify.test.ts",
-     "supabase/functions/passkey-login/verify.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -84340,6 +84363,14 @@
    [
     "supabase/functions/lalamove-webhook/index.ts",
     3
+   ],
+   [
+    "supabase/functions/job-worker/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    2
    ],
    [
     "supabase/functions/check-external-api/index.ts",
@@ -84363,10 +84394,6 @@
    ],
    [
     "supabase/functions/get-mapbox-token/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/passkey-login/index.ts",
     2
    ],
    [
@@ -84399,10 +84426,6 @@
    ],
    [
     "package-lock.json",
-    1
-   ],
-   [
-    "package.json",
     1
    ]
   ]

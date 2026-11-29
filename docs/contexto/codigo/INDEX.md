@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `e50387c6ff37dc974c7d7921c459b42a14a4cbca` (2026-11-29T02:53:13-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1d1de72baa49577508c17f2db5c1d3bdde02d1d` (2026-11-29T03:15:38-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1210 |
 | arquivos_codigo | 774 |
-| linhas_codigo | 149631 |
+| linhas_codigo | 149658 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -295,22 +295,22 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10314 nós · 21479 arestas · 719 comunidades · grafo do commit `e50387c6`
-- comunidades maiores: cn (247), MessagingSettingsPage.tsx (136), framer-motion (135), lucide-react (135), badge.tsx (130), ref_https (127), client.ts (116), ref_node_path (96), App.tsx (90), job-worker/index.ts (88), lalamove-api/index.ts (81), dependencies (81)
+- 10315 nós · 21480 arestas · 735 comunidades · grafo do commit `c1d1de72`
+- comunidades maiores: cn (271), lucide-react (166), badge.tsx (159), geo-gateway/index.ts (153), DashboardRedesigned.tsx (101), ref_node_path (97), 4. Componentes, hooks, libs e estado — **revisado** (95), client.ts (89), send-notification/index.ts (84), App.tsx (82), GeoBlockingPage.tsx (82), @tanstack/react-query (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
+- docs/qa/05-PROGRESSO.md (41)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
-- docs/qa/05-PROGRESSO.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (17)
-- supabase/functions/job-worker/index.ts (16)
+- supabase/functions/job-worker/index.ts (17)
 - supabase/functions/geo-gateway/index.ts (14)
+- supabase/functions/send-notification/index.ts (14)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/lalamove-api/index.ts (13)
 - supabase/functions/lalamove-uapi/index.ts (13)
-- supabase/functions/send-notification/index.ts (13)
 - docs/MAPBOX.md (12)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `c1d1de7` fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)
 - 2026-11-29 `e50387c` fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)
 - 2026-11-29 `d026853` fix(health): sonda da Lalamove usa a edge lalamove-api em vez de /v3/ping com Bearer (#527)
 - 2026-11-29 `9f40ff0` fix(route-analyzer): prompt sem PII e resposta de IA vazia nao vira sucesso (#528)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `71006e9` fix: DRIVER_ASSIGNED passa pela guarda de transicao e registra historico (#504)
 - 2026-11-28 `985cc31` fix: tokens da UAPI deixam de ser legiveis pelo navegador (etapa 019) (#432)
 - 2026-11-28 `dc82efa` infra: tira a chave do dispatcher de cron.job.command (#430)
-- 2026-11-28 `eb969da` fix: fecha escalada de privilegio em user_roles (qualquer logado virava admin) (#422)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

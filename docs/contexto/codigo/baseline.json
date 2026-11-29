@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "e50387c6ff37dc974c7d7921c459b42a14a4cbca",
+  "commit": "c1d1de72baa49577508c17f2db5c1d3bdde02d1d",
   "branch": "main",
-  "data_commit": "2026-11-29T02:53:13-03:00",
+  "data_commit": "2026-11-29T03:15:38-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c1d1de7",
+    "data": "2026-11-29",
+    "assunto": "fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)"
+   },
    {
     "sha": "e50387c",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "b4bf343",
     "data": "2026-11-28",
     "assunto": "fix: gateway nao deixa o chamador trocar a action roteada (#463)"
-   },
-   {
-    "sha": "de916bc",
-    "data": "2026-11-28",
-    "assunto": "fix: webhook exige frescor sobre o timestamp assinado (#461)"
    }
   ],
-  "arquivos_mudados_7d": 441,
+  "arquivos_mudados_7d": 438,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -152,11 +152,11 @@
     "mudancas": 65
    },
    {
-    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 40
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 41
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
     "mudancas": 40
    },
    {
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "supabase/functions/job-worker",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "src/components/layout",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 40
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 41
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
     "mudancas": 40
    },
    {
@@ -219,10 +219,14 @@
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/functions/geo-gateway/index.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 14
    },
    {
@@ -235,10 +239,6 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 13
    },
    {
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1210,
   "arquivos_codigo": 774,
-  "linhas_codigo": 149631,
+  "linhas_codigo": 149658,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 163,
-   "linhas": 34415
+   "linhas": 34442
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -586,11 +586,11 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1471
+   "linhas": 1479
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
-   "linhas": 1365
+   "linhas": 1384
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
