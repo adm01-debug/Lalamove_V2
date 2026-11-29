@@ -53,6 +53,7 @@ export default function AnalyticsDashboardPage() {
   const performanceData = data?.performanceData || [];
   const driverRanking = data?.driverRanking || [];
   const totals = data?.totals || { pedidos: 0, entregas: 0, aprovacoes: 0, alertas: 0 };
+  const changes = data?.changes || { pedidos: null, entregas: null, aprovacoes: null, alertas: null };
 
   return (
     <motion.div className="p-6 space-y-6" variants={containerVariants} initial="hidden" animate="visible">
@@ -78,13 +79,13 @@ export default function AnalyticsDashboardPage() {
       {/* Summary Cards */}
       <motion.div variants={itemVariants} className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {isLoading ? Array.from({ length: 4 }).map((_, i) => (<Card key={i} variant="glass"><CardContent className="p-6 space-y-3"><Skeleton className="h-4 w-24" /><Skeleton className="h-8 w-16" /><Skeleton className="h-4 w-32" /></CardContent></Card>)) : [
-          { label: 'Total de Pedidos', value: totals.pedidos, icon: Package, color: 'primary', change: 12 },
-          { label: 'Entregas Realizadas', value: totals.entregas, icon: CheckCircle2, color: 'success', change: 8 },
-          { label: 'Aprovações', value: totals.aprovacoes, icon: Users, color: 'accent', change: -3 },
-          { label: 'Alertas', value: totals.alertas, icon: AlertTriangle, color: 'warning', change: -15 },
+          { label: 'Total de Pedidos', value: totals.pedidos, icon: Package, color: 'primary', change: changes.pedidos },
+          { label: 'Entregas Realizadas', value: totals.entregas, icon: CheckCircle2, color: 'success', change: changes.entregas },
+          { label: 'Aprovações', value: totals.aprovacoes, icon: Users, color: 'accent', change: changes.aprovacoes },
+          { label: 'Alertas', value: totals.alertas, icon: AlertTriangle, color: 'warning', change: changes.alertas },
         ].map((stat, i) => (
           <Card key={i} variant="glass" hover="lift"><CardContent className="p-6"><div className="flex items-start justify-between"><div className="space-y-2"><p className="text-sm text-muted-foreground">{stat.label}</p><p className="text-3xl font-bold">{stat.value.toLocaleString()}</p>
-            {stat.change !== 0 && <div className={`flex items-center gap-1 text-sm ${stat.change >= 0 ? 'text-success' : 'text-destructive'}`}>{stat.change >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}<span>{Math.abs(stat.change)}% vs período anterior</span></div>}
+            {stat.change !== null && stat.change !== 0 && <div className={`flex items-center gap-1 text-sm ${stat.change >= 0 ? 'text-success' : 'text-destructive'}`}>{stat.change >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}<span>{Math.abs(stat.change)}% vs período anterior</span></div>}
           </div><div className={`w-12 h-12 rounded-xl bg-${stat.color}/10 flex items-center justify-center`}><stat.icon className={`w-6 h-6 text-${stat.color}`} /></div></div></CardContent></Card>
         ))}
       </motion.div>

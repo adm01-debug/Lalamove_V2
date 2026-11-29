@@ -19,13 +19,32 @@ export interface AnalyticsData {
   performanceData: { metric: string; value: string; change: number; trend: 'up' | 'down' }[];
   driverRanking: { name: string; entregas: number; rating: number; taxa: number }[];
   totals: { pedidos: number; entregas: number; aprovacoes: number; alertas: number };
+  /** Variação percentual vs janela anterior. `null` = não havia base de comparação. */
+  changes: { pedidos: number | null; entregas: number | null; aprovacoes: number | null; alertas: number | null };
+}
+
+/** Variação percentual entre duas janelas. 0 → 100 quando passou de zero. */
+export function calcChangePercent(curr: number, prev: number): number {
+  return prev === 0 ? (curr > 0 ? 100 : 0) : Math.round(((curr - prev) / prev) * 100);
+}
+
+/** Variação para o card: null quando não havia nada com que comparar. */
+export function analyticsChange(curr: number, prev: number): number | null {
+  return curr === 0 && prev === 0 ? null : calcChangePercent(curr, prev);
+}
+
+/** Janela anterior do mesmo tamanho, sem sobrepor o dia de corte da atual. */
+export function previousWindow(days: number, now: Date = new Date()): { prevStartDate: string; prevEndDate: string } {
+  const startDate = startOfDay(subDays(now, days - 1));
+  const prevStart = startOfDay(subDays(now, (days * 2) - 1));
+  const prevEnd = new Date(startDate.getTime() - 1);
+  return { prevStartDate: prevStart.toISOString(), prevEndDate: prevEnd.toISOString() };
 }
 
 async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
   const startDate = startOfDay(subDays(new Date(), days - 1)).toISOString();
   const endDate = endOfDay(new Date()).toISOString();
-  const prevStartDate = startOfDay(subDays(new Date(), (days * 2) - 1)).toISOString();
-  const prevEndDate = startOfDay(subDays(new Date(), days)).toISOString();
+  const { prevStartDate, prevEndDate } = previousWindow(days);
 
   const [ordersRes, driversRes, approvalsRes, alertsRes, prevOrdersRes, prevApprovalsRes, prevAlertsRes] = await Promise.all([
     supabase.from('lalamove_orders').select('id, status, created_at, actual_delivery, scheduled_at, driver_id').gte('created_at', startDate).lte('created_at', endDate),
@@ -64,7 +83,9 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
     { name: 'Pendentes', value: pending, color: 'hsl(var(--warning))' },
   ].filter(d => d.value > 0);
 
-  const calcChange = (curr: number, prev: number) => prev === 0 ? (curr > 0 ? 100 : 0) : Math.round(((curr - prev) / prev) * 100);
+  const calcChange = calcChangePercent;
+  const calcChangeOrNull = analyticsChange;
+  const prevAlertCount = (prevAlertsRes.data || []).length;
   const completedOrders = orders.filter(o => o.status === 'COMPLETED');
   const prevCompleted = prevOrders.filter(o => o.status === 'COMPLETED');
 
@@ -86,8 +107,16 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
     { metric: 'Aprovações no período', value: `${approvals.length}`, change: calcChange(approvals.length, (prevApprovalsRes.data || []).length), trend: approvals.length >= (prevApprovalsRes.data || []).length ? 'up' as const : 'down' as const },
   ];
 
+  const changes = {
+    pedidos: calcChangeOrNull(orders.length, prevOrders.length),
+    entregas: calcChangeOrNull(completedOrders.length, prevCompleted.length),
+    aprovacoes: calcChangeOrNull(approvals.length, (prevApprovalsRes.data || []).length),
+    alertas: calcChangeOrNull(alerts.length, prevAlertCount),
+  };
+
   return {
     chartData,
+    changes,
     pieData,
     performanceData,
     driverRanking: drivers.slice(0, 5).map(d => ({ name: d.name, entregas: d.completed_deliveries || 0, rating: Number(d.rating) || 0, taxa: Number(d.success_rate) || 0 })),
