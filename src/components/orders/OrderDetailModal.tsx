@@ -549,13 +549,16 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
         });
 
         setEvaluationResult({
-          riskScore: result.evaluation.riskAnalysis.score,
-          riskLevel: result.evaluation.riskAnalysis.level,
-          approved: result.evaluation.approved,
-          recommendation: result.evaluation.recommendation,
+          riskScore: result.riskScore,
+          riskLevel: result.riskLevel,
+          approved: result.approved,
+          recommendation: result.recommendation,
         });
       } catch (error) {
         logger.error('Failed to evaluate driver:', error);
+        toast.error('Erro na Avaliação', {
+          description: error instanceof Error ? error.message : 'Não foi possível avaliar o motorista.',
+        });
       }
     };
 
