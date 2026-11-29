@@ -1679,7 +1679,7 @@
    "modulo": "hooks",
    "arquivos": 87,
    "testes": 4,
-   "linhas": 16426,
+   "linhas": 16416,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2528,9 +2528,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 38,
-   "testes": 15,
-   "linhas": 3394,
+   "arquivos": 39,
+   "testes": 16,
+   "linhas": 3442,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2596,7 +2596,8 @@
     "pages/heatmap",
     "pages/lalamove",
     "pages/orders",
-    "pages/permissions"
+    "pages/permissions",
+    "pages/reports"
    ],
    "depende_de_modulos": [
     "hooks",
@@ -3734,7 +3735,7 @@
    "modulo": "pages/reports",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 594,
+   "linhas": 586,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3777,6 +3778,7 @@
    "depende_de_modulos": [
     "components/ui",
     "integrations/supabase",
+    "lib",
     "utils"
    ],
    "pacotes_externos": [

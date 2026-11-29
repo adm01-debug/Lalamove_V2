@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a7f79ca0d` · branch `main` · 2026-11-29 09:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `078e6290e9` · branch `main` · 2026-11-29 09:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1479,7 +1479,6 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.05, duration: 0.2 }}` | `src/components/ui/sparkline.tsx` |
 | `const randomDelay = Math.random() * 0.3;` | `src/hooks/useAchievementsSystem.tsx` |
 | `// em vez do 100% fabricado que escondia atraso.` | `src/hooks/useSLAMetrics.ts` |
-| `avgPickupTime: Math.round(avgDeliveryTime * 0.3), // Estimate` | `src/hooks/useSLAMetrics.ts` |
 | `* - Disponibilidade: 99.9% (razão de requisições bem-sucedidas)` | `src/hooks/useSLOMetrics.ts` |
 | `* - Taxa de falhas: 1% (proporção de requisições com erro)` | `src/hooks/useSLOMetrics.ts` |
 | `// Dentro de 0,1% do alvo ainda é "em risco"` | `src/hooks/useSLOMetrics.ts` |
@@ -1550,6 +1549,7 @@ _nenhum item encontrado_
 | `RESULT` | `'lovable-preview-auth:result'` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `TIMEOUT` | `2000` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `RETRY_DELAY` | `250` | `src/integrations/supabase/previewAuthStorage.ts` |
+| `MAX_DELIVERY_MINUTES` | `480` | `src/lib/deliveryDuration.ts` |
 | `EMPTY_ERROR` | `'Informe o IP'` | `src/lib/ipValidation.ts` |
 | `MAX_PRIORITY_FEE_BRL` | `500` | `src/lib/lalamoveOrderEdit.ts` |
 | `UAPI_TIME_ZONE` | `'America/Sao_Paulo'` | `src/lib/lalamoveUapiPayload.ts` |
@@ -2157,7 +2157,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1816 testes em 173 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1824 testes em 174 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2257,6 +2257,7 @@ _nenhum item encontrado_
 | `src/hooks/useLalamoveStatus.test.ts` | 8 | buildLalamoveStatus · marca os dois canais conectados e usa o e-mail como usuário · não inventa usuário quando a UAPI não manda e-mail · canal rejeitado aparece desconectado … |
 | `src/hooks/__tests__/useDeliveryMetrics.test.ts` | 8 | useDeliveryMetrics · deve calcular métricas de entrega corretamente · deve retornar zeros sem dados · deve propagar erro do supabase … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 8 | useLoginLockout · deve mapear checkLockout corretamente · deve retornar fallback no erro de checkLockout · deve mapear recordFailedAttempt corretamente … |
+| `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
 | `src/lib/phone.test.ts` | 8 | validateBrazilianPhone — casos válidos · aceita %s (nacional cru) · aceita 55 sem + como código do país · validateBrazilianPhone — rejeições … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
 | `scripts/db-audit/catalog-from-types.test.mjs` | 7 | catalogoDeTypes le tabelas, views, funcoes e enums do schema public · catalogoDeTypes para no export const Constants (nao reabre Enums) · catalogoDeTypes ignora campos internos (Row/Args/Returns) como objetos · catalogoDeTypes devolve a forma esperada pelo supabase-usage-guard … |
@@ -2517,6 +2518,7 @@ _nenhum item encontrado_
 | * `true` quando a proporção de `v1` já está no/abaixo do limite seguro. */ | `src/hooks/useContractV1SunsetReadiness.ts` |
 | * Limite (p.p.) usado para decidir a remoção segura. */ | `src/hooks/useContractV1SunsetReadiness.ts` |
 | * Tendência de longo prazo do uso de versões de contrato, lida da tabela | `src/hooks/useContractVersionUsageMonthly.ts` |
+| Mesma regra dos outros painies: src/lib/deliveryDuration.ts | `src/hooks/useDeliveryMetrics.ts` |
 | - =term     : Exact match (items must include "term" exactly) | `src/hooks/useFuseSearch.ts` |
 | - ^term     : Prefix match (items must start with "term") | `src/hooks/useFuseSearch.ts` |
 | - term$     : Suffix match (items must end with "term") | `src/hooks/useFuseSearch.ts` |
@@ -2543,10 +2545,13 @@ _nenhum item encontrado_
 | ignoreDuplicates: gravamos apenas inserts. Regiões são determinísticas | `src/hooks/useRegionResolver.ts` |
 | Fetch all required data in parallel | `src/hooks/useSLAMetrics.ts` |
 | Falha de consulta nao pode virar "100% no prazo": quem decide o que mostrar | `src/hooks/useSLAMetrics.ts` |
+| Mesma regra dos outros paineis: src/lib/deliveryDuration.ts | `src/hooks/useSLAMetrics.ts` |
 | Latência (apenas operações com duração medida) | `src/hooks/useSLOMetrics.ts` |
 | Request notification permission | `src/hooks/useSecurityPushNotifications.ts` |
 | `passkey-login`): o navegador anonimo nao tem permissao para gravar em | `src/hooks/useWebAuthn.ts` |
 | - Validação de formato (8 dígitos, não sequencial) | `src/lib/cep.ts` |
+| * Antes cada tela tinha a sua regra: o Analytics somava apenas pedidos com os | `src/lib/deliveryDuration.ts` |
+| apenas pelos pedidos que tem duracao mensuravel. `null` = sem dado, para a | `src/lib/deliveryDuration.ts` |
 | Silently fail - métrica de uso não pode travar o mapa | `src/lib/geo-gateway.ts` |
 | cidade de coleta nao ofereca — ex.: Curitiba aceita apenas CAR, HATCHBACK, | `src/lib/lalamoveCatalog.ts` |
 | * `true` somente quando há motorista real atribuído. */ | `src/lib/lalamoveGuards.ts` |

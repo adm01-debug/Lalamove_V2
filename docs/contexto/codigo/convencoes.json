@@ -16,7 +16,7 @@
    "scripts/ai-context (1)"
   ],
   "servicos_logica": [
-   "src/lib (38)",
+   "src/lib (39)",
    "src/utils (6)",
    "src/integrations (4)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: um so denominador e um so corte para o tempo medio de entrega (#551)",
    "fix: valida raio e ETA de aproximacao no formulario e na edge (#549)",
    "fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)",
    "feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)",
-   "test: testes do menu por papel importam o app; remove validacao copiada (etapa 135) (#546)",
-   "test: e2e de recuperacao de senha nao bate mais no Auth real e cobre a falha (etapa 134) (#545)"
+   "test: testes do menu por papel importam o app; remove validacao copiada (etapa 135) (#546)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

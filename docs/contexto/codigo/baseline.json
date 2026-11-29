@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "8a7f79ca0d410e2d8c58d0cdf8b2680e025972f1",
+  "commit": "078e6290e9a1950316bd813713125ddabc4f279a",
   "branch": "main",
-  "data_commit": "2026-11-29T06:27:41-03:00",
+  "data_commit": "2026-11-29T06:47:25-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "078e629",
+    "data": "2026-11-29",
+    "assunto": "fix: um so denominador e um so corte para o tempo medio de entrega (#551)"
+   },
    {
     "sha": "8a7f79c",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "71006e9",
     "data": "2026-11-28",
     "assunto": "fix: DRIVER_ASSIGNED passa pela guarda de transicao e registra historico (#504)"
-   },
-   {
-    "sha": "985cc31",
-    "data": "2026-11-28",
-    "assunto": "fix: tokens da UAPI deixam de ser legiveis pelo navegador (etapa 019) (#432)"
    }
   ],
-  "arquivos_mudados_7d": 458,
+  "arquivos_mudados_7d": 462,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 73
+    "mudancas": 71
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1226,
-  "arquivos_codigo": 789,
-  "linhas_codigo": 150030,
+  "arquivos_total": 1228,
+  "arquivos_codigo": 791,
+  "linhas_codigo": 150102,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 223,
+  "testes": 224,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -520,7 +520,7 @@
   },
   "src/hooks": {
    "arquivos": 119,
-   "linhas": 20446
+   "linhas": 20436
   },
   "src/i18n": {
    "arquivos": 1,
@@ -531,8 +531,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 68,
-   "linhas": 5709
+   "arquivos": 70,
+   "linhas": 5799
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -540,7 +540,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 21892
+   "linhas": 21884
   },
   "src/services": {
    "arquivos": 1,

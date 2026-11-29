@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a7f79ca0d410e2d8c58d0cdf8b2680e025972f1` (2026-11-29T06:27:41-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `078e6290e9a1950316bd813713125ddabc4f279a` (2026-11-29T06:47:25-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (674), SQL (230), JavaScript (116), Markdown (116), JSON (38), Shell (11), Python (8), YAML (8)
+- linguagens: TypeScript (676), SQL (230), JavaScript (116), Markdown (116), JSON (38), Shell (11), Python (8), YAML (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1226 |
-| arquivos_codigo | 789 |
-| linhas_codigo | 150030 |
+| arquivos_total | 1228 |
+| arquivos_codigo | 791 |
+| linhas_codigo | 150102 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 219 |
 | cron_jobs | 24 |
-| testes | 223 |
+| testes | 224 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 116 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - telas: src/pages (55)
 - componentes: src/components (132), src/pages (88), src/hooks (3)
 - hooks: src/hooks (86), src/components (13), scripts/ai-context (1)
-- servicos_logica: src/lib (38), src/utils (6), src/integrations (4)
+- servicos_logica: src/lib (39), src/utils (6), src/integrations (4)
 - testes: supabase/functions/<edge> (70), co-localizado (__tests__) (63), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
@@ -81,7 +81,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/ui | 0 | 0 | 63 | 8 | 0 | 0 |
 | functions | 0 | 0 | 96 | 0 | 7 | 49 |
 | hooks | 0 | 0 | 87 | 233 | 16 | 54 |
-| lib | 0 | 0 | 38 | 8 | 3 | 0 |
+| lib | 0 | 0 | 39 | 8 | 3 | 0 |
 | pages | 49 | 56 | 57 | 212 | 15 | 54 |
 | pages/map-tools | 0 | 0 | 7 | 9 | 1 | 0 |
 | pages/reports | 0 | 0 | 5 | 1 | 0 | 3 |
@@ -295,8 +295,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10369 nós · 21637 arestas · 735 comunidades · grafo do commit `8a7f79ca`
-- comunidades maiores: cn (227), react (166), AppLayout (165), ref_https (155), DashboardRedesigned.tsx (117), badge.tsx (114), RolesPage.tsx (109), snapshot.py (104), geo-gateway/index.ts (101), client.ts (100), 4. Componentes, hooks, libs e estado — **revisado** (94), AlertsPage.tsx (93)
+- 10377 nós · 21665 arestas · 746 comunidades · grafo do commit `078e6290`
+- comunidades maiores: cn (226), lucide-react (167), react (157), ref_https (143), button.tsx (140), ref_node_fs (124), client.ts (116), snapshot.py (106), DashboardRedesigned.tsx (100), job-worker/index.ts (97), AlertsPage.tsx (93), geo-gateway/index.ts (91)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `078e629` fix: um so denominador e um so corte para o tempo medio de entrega (#551)
 - 2026-11-29 `8a7f79c` fix: valida raio e ETA de aproximacao no formulario e na edge (#549)
 - 2026-11-29 `05ac16c` fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)
 - 2026-11-29 `ec69978` feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `c1d1de7` fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)
 - 2026-11-29 `e50387c` fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)
 - 2026-11-29 `d026853` fix(health): sonda da Lalamove usa a edge lalamove-api em vez de /v3/ping com Bearer (#527)
-- 2026-11-29 `9f40ff0` fix(route-analyzer): prompt sem PII e resposta de IA vazia nao vira sucesso (#528)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

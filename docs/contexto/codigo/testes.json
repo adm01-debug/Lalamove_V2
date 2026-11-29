@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 223,
+ "total": 224,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 68,
   "guard (node --test)": 34,
-  "unit (vitest)": 103
+  "unit (vitest)": 104
  },
  "onde_ficam": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 27
+   "arquivos": 28
   },
   {
    "padrao": "e2e/",
@@ -1185,6 +1185,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/deliveryDuration.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 42,
+   "testa": [
+    "src/lib/deliveryDuration.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/edge-error.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 91,
@@ -2144,6 +2153,7 @@
   "src/integrations/supabase/client.ts": 14,
   "src/lib/approach.ts": 1,
   "src/lib/bitrix-config.ts": 1,
+  "src/lib/deliveryDuration.ts": 1,
   "src/lib/edge-error.ts": 1,
   "src/lib/geo-gateway.ts": 6,
   "src/lib/html.ts": 1,

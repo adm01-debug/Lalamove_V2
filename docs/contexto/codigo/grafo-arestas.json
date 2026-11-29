@@ -1041,7 +1041,8 @@
    "src/utils/logger.ts"
   ],
   "src/hooks/useAnalyticsData.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/deliveryDuration.ts"
   ],
   "src/hooks/useApprovalActions.ts": [
    "src/hooks/useGlobalUndo.tsx",
@@ -1116,7 +1117,8 @@
    "src/utils/logger.ts"
   ],
   "src/hooks/useDeliveryMetrics.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/deliveryDuration.ts"
   ],
   "src/hooks/useDeviceDetection.ts": [
    "src/hooks/useAuth.tsx",
@@ -1314,6 +1316,7 @@
   "src/hooks/useSLAMetrics.ts": [
    "src/hooks/useRealtimeSubscriptions.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/deliveryDuration.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useSLOMetrics.ts": [
@@ -2296,6 +2299,7 @@
   ],
   "src/pages/reports/useReportData.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/deliveryDuration.ts",
    "src/utils/logger.ts"
   ],
   "src/pages/settings/LateDeliveryCard.tsx": [

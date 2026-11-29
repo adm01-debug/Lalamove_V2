@@ -564,7 +564,7 @@
    "hooks_exportados": [
     "useAnalyticsData"
    ],
-   "linhas": 101,
+   "linhas": 104,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -1078,7 +1078,7 @@
     "useDeliveryTrends",
     "useDriverDeliveryStats"
    ],
-   "linhas": 295,
+   "linhas": 291,
    "dominio": "hooks",
    "tabelas": [
     "drivers",
@@ -2315,7 +2315,7 @@
    "hooks_exportados": [
     "useSLAMetrics"
    ],
-   "linhas": 218,
+   "linhas": 209,
    "dominio": "hooks",
    "tabelas": [
     "active_tracking",
@@ -2640,7 +2640,7 @@
    "hooks_exportados": [
     "useReportData"
    ],
-   "linhas": 191,
+   "linhas": 183,
    "dominio": "pages/reports",
    "tabelas": [
     "driver_incidents",

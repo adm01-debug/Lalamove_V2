@@ -431,7 +431,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "caminho": "/approvals",
@@ -1027,7 +1027,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 12
   },
   {
    "caminho": "/drivers",
@@ -2483,7 +2483,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
   },
   {
    "caminho": "/reports/advanced",
@@ -3121,7 +3121,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "caminho": "/slo",
@@ -3844,7 +3844,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 292
+   "arquivos_puxados": 293
   }
  ],
  "menu": [
