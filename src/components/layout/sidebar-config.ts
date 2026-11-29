@@ -1,3 +1,4 @@
+import { meetsRole } from '@/lib/roles';
 import {
   LayoutDashboard, Package, Users, Map, Bell, Settings,
   Shield, BarChart3, Truck, Flame, Activity,
@@ -122,3 +123,15 @@ export const menuCategories: MenuCategory[] = [
 // (item 48) para não divergirem a ordem dos papéis entre camadas.
 export { roleHierarchy, getRoleDisplayName, getRoleColor } from '@/lib/roles';
 export type { AppRole } from '@/lib/roles';
+
+/**
+ * Recorte do menu para o papel informado (etapa 135): categoria sem nivel, item sem
+ * nivel e categoria vazia depois do filtro saem da lista. Mesma regra que o Sidebar
+ * usava inline; agora e funcao pura, exercitada por sidebar-config.test.ts.
+ */
+export function buildVisibleCategories(role: string | null | undefined): MenuCategory[] {
+  return menuCategories
+    .filter((cat) => meetsRole(role, cat.requiredRole))
+    .map((cat) => ({ ...cat, items: cat.items.filter((item) => meetsRole(role, item.requiredRole)) }))
+    .filter((cat) => cat.items.length > 0);
+}
