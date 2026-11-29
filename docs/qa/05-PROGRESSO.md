@@ -292,7 +292,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
 - [ ] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
 - [ ] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
-- [ ] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
+- [x] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
 - [ ] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
 - [ ] 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
 - [ ] 078 — Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta
@@ -574,3 +574,15 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 075 — Tradução única de status coberta por teste (A-037)
+  > A fonte única já existia (`_shared/orderStatus.ts`: `LALAMOVE_TO_INTERNAL`,
+  > `mapLalamoveStatus`, `RANK`, `TERMINAL`, criada na etapa 060) — o que faltava era a prova
+  > e ela **encontrou três buracos**: `RANK` não tinha `MATCHED` (gravado pelo webhook em
+  > DRIVER_ASSIGNED), `ASSIGNING_DRIVER` nem `QUOTED` (ambos gravados), então a guarda
+  > aceitava `MATCHED -> PENDING` e `ASSIGNING_DRIVER -> PENDING` como se não fossem
+  > regressão. Postos completados (`QUOTED`/`ASSIGNING_DRIVER` = 0, `MATCHED` = 1,
+  > `DELIVERING` = 2, `PICKED_UP` = 3, espelhando `ORDER_STATUS_RANK` do front).
+  > Teste novo exige posto para **todo** valor de `order_status`; outro teste antigo
+  > afirmava que `DELIVERING` estava fora do enum — premissa errada, corrigida.
+  > `deno test _shared/orderStatus.test.ts` = **13 passed**; `_shared/` = 454 passed
+  > (única falha é `contract.integration.test.ts`, que exige `.env` e já falha no `main`).
