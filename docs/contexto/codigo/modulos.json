@@ -1678,8 +1678,8 @@
   {
    "modulo": "hooks",
    "arquivos": 87,
-   "testes": 6,
-   "linhas": 16445,
+   "testes": 7,
+   "linhas": 16446,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
