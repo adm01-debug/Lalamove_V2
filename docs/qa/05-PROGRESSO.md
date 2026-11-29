@@ -426,7 +426,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 190 — Decisão de aprovação de motorista não checa o status atual: duas abas sobrescrevem uma à outra — onda 5 — Média
 - [ ] 191 — Editar configuração de alerta sobrescreve o que outra aba salvou e perde a edição se o salvamento falhar — onda 5 — Média
 - [ ] 192 — Falha ao carregar lista vira estado vazio em três telas de segurança e aprovação — onda 5 — Média
-- [ ] 193 — Botao 'Exportar' da tela de pedidos nao tem handler nenhum — onda 5 — Média
+- [x] 193 — Botao 'Exportar' da tela de pedidos nao tem handler nenhum — onda 5 — Média
 - [x] 194 — KPI "Taxa Auto-Aprovação" compara fila por pedido com total de motoristas e trava em 0% — onda 5 — Média
 - [ ] 195 — /reset-password aceita qualquer sessão ativa, não só o link de recuperação — troca de senha sem pedir a senha atual — onda 5 — Média
 - [ ] 196 — Rota 404 quebra: NotFound é lazy e é a única rota sem Suspense, caindo no ErrorBoundary — onda 5 — Média
