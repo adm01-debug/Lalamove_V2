@@ -1,0 +1,125 @@
+/**
+ * Escrita de status do pedido a partir de webhook (etapas 060 e 093).
+ *
+ * Vive fora de `index.ts` para poder ser testada sem rede: o corpo e o mesmo
+ * codigo que antes estava dentro de `index.ts`, apenas parametrizado com
+ * `supabase`, `logger` e o tipo do evento.
+ */
+import { decideTransition, TERMINAL } from '../_shared/orderStatus.ts';
+
+type OrderStatusRecord = { status: string };
+
+export type OrderStatusUpdaterDeps = {
+  supabase: any;
+  logger: { log: (msg: string) => void; error: (msg: string, ...args: unknown[]) => void };
+  eventType: string;
+};
+
+export async function applyOrderStatusUpdate(
+  deps: OrderStatusUpdaterDeps,
+  orderUuid: string,
+  newStatus: string,
+  metadata?: Record<string, unknown>,
+): Promise<void> {
+  const { supabase, logger, eventType } = deps;
+  // Etapa 093: 'MATCHED' e o unico status interno fora do vocabulario da
+  // Lalamove. `RANK` o posiciona junto de 'PENDING' para que um PENDING ->
+  // MATCHED valha como avanco, e por isso `decideTransition` o leria como
+  // REGRESSAO a partir de ON_GOING/PICKED_UP ? justamente o caso da troca de
+  // motorista (etapa 223). Enquanto o pedido nao chegou a ser coletado a
+  // atribuicao apenas troca o motorista: grava o historico e sai.
+  if (newStatus === 'MATCHED') {
+    const { data: current, error: readError } = await supabase
+      .from('lalamove_orders').select('status').eq('id', orderUuid).maybeSingle();
+    if (readError || !current) {
+      logger.error(`[Webhook] Pedido ${orderUuid} nao encontrado; atribuicao ignorada`);
+      return;
+    }
+    const atual = (current as OrderStatusRecord).status;
+    if (TERMINAL.has(atual)) {
+      logger.log(`[Webhook] Atribuicao ignorada (pedido em ${atual})`);
+      await supabase.from('lalamove_status_history').insert({
+        order_id: orderUuid, status: atual, old_status: atual,
+        change_reason: `Webhook: ${eventType} (ignorado: pedido em ${atual})`,
+        metadata: { ...(metadata || {}), ignored: true, target_status: newStatus },
+      });
+      return;
+    }
+    if (atual === 'MATCHED' || atual === 'ON_GOING' || atual === 'PICKED_UP') {
+      await supabase.from('lalamove_status_history').insert({
+        order_id: orderUuid, status: atual, old_status: atual,
+        change_reason: `Webhook: ${eventType} (motorista trocado)`,
+        metadata: { ...(metadata || {}), target_status: newStatus },
+      });
+      return;
+    }
+  }
+      const { data: currentOrder, error: currentError } = await supabase
+        .from('lalamove_orders').select('status').eq('id', orderUuid).maybeSingle();
+      // Etapa 093: pedido apagado/inexistente nao pode cair em `oldStatus = null`
+      // e ser recriado implicitamente pelo UPDATE abaixo.
+      if (currentError || !currentOrder) {
+        logger.error(`[Webhook] Pedido ${orderUuid} nao encontrado; transicao para ${newStatus} ignorada`);
+        return;
+      }
+      
+      const oldStatus = (currentOrder as OrderStatusRecord).status;
+
+      // Etapa 060 (C-016): sem guarda, um evento atrasado reabria pedido terminal
+      // (entregue/cancelado voltava a 'ON_GOING'). A regra fica em
+      // _shared/orderStatus.ts para o lalamove-api usar a mesma.
+      const previousStatus = (metadata?.previous_status ?? null) as string | null;
+      const decisao = decideTransition(oldStatus, newStatus, previousStatus);
+      if (!decisao.apply) {
+        logger.log(`[Webhook] Transicao ignorada (${decisao.reason}): ${oldStatus} -> ${newStatus}`);
+        await supabase.from('lalamove_status_history').insert({
+          order_id: orderUuid, status: oldStatus ?? newStatus, old_status: oldStatus,
+          change_reason: `Webhook: ${eventType} (ignorado: ${decisao.reason}; pedido em ${newStatus})`,
+          metadata: { ...(metadata || {}), ignored: true, target_status: newStatus },
+        });
+        return;
+      }
+
+      const updateData: Record<string, unknown> = { status: newStatus, updated_at: new Date().toISOString() };
+      if (newStatus === 'COMPLETED') updateData.actual_delivery = new Date().toISOString();
+      
+      // UPDATE condicional: duas entregas concorrentes do mesmo pedido nao se
+      // sobrescrevem (a segunda nao casa com o status que ela leu). O filtro so
+      // entra quando oldStatus existe — `.eq('status', null)` nunca casaria.
+      let updateQuery = supabase.from('lalamove_orders').update(updateData).eq('id', orderUuid);
+      if (oldStatus) updateQuery = updateQuery.eq('status', oldStatus);
+      const { data: updatedRows, error: updateError } = await updateQuery.select('id');
+      if (updateError) {
+        // 22P02 = valor fora do enum; 23P01/23505 nao se aplicam aqui. Qualquer
+        // erro aqui antes era silencioso e o historico mentia.
+        logger.error(`[Webhook] Falha ao gravar status ${oldStatus} -> ${newStatus}:`, updateError);
+        await supabase.from('webhook_events').insert({
+          event_type: 'STATUS_UPDATE_FAILED',
+          lalamove_order_id: null,
+          raw_payload: { orderUuid, from: oldStatus, to: newStatus, code: updateError.code, message: updateError.message },
+          processed: true,
+          error_message: updateError.message,
+        });
+        return;
+      }
+      if (!updatedRows || updatedRows.length === 0) {
+        logger.log(`[Webhook] Transicao perdida para concorrente: ${oldStatus} -> ${newStatus}`);
+        return;
+      }
+      await supabase.from('lalamove_status_history').insert({
+        order_id: orderUuid, status: newStatus, old_status: oldStatus,
+        change_reason: `Webhook: ${eventType}`, metadata: metadata || {},
+      });
+      // Etapa 61 do plano Google: pedido em estado final encerra o rastreio.
+      // Sem isso o job-worker continuava pedindo rota ao geo-gateway (custo
+      // Mapbox) para pedido encerrado. O trigger trg_close_tracking_on_order_end
+      // cobre o mesmo caso para quem escrever status fora do webhook.
+      if (['COMPLETED', 'CANCELLED', 'CANCELED', 'REJECTED', 'EXPIRED'].includes(newStatus)) {
+        const { error: endError } = await supabase.rpc('end_order_tracking', {
+          p_order_id: orderUuid,
+          p_reason: `webhook:${eventType}`,
+        });
+        if (endError) logger.error('[Webhook] Falha ao encerrar tracking:', endError);
+      }
+      logger.log(`[Webhook] Order ${orderUuid} status: ${oldStatus} -> ${newStatus}`);
+}
