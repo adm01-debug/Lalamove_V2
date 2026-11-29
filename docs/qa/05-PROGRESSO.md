@@ -321,7 +321,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 098 — Valor de enum DRIVER_ASSIGNED pode não existir em produção, derrubando o alerta de motorista designado — onda 3 — Média
 - [ ] 099 — tracking_events perdeu chave primária e as duas chaves estrangeiras ao ser reparticionada — onda 3 — Média
 - [ ] 100 — Contagens de inventario erradas e em cadeia nos docs de agentes: 153/157 migrations contra 191 reais, 4 specs e2e contra 7, 6 rotas com MFA contra 7 — onda 3 — Média
-- [ ] 101 — O indice do backlog (docs/pendencias/README.md) nao lista P-14, P-15 e P-16 — inclusive o unico item ativo da fila — onda 3 — Média
+- [x] 101 — O indice do backlog (docs/pendencias/README.md) nao lista P-14, P-15 e P-16 — inclusive o unico item ativo da fila — onda 3 — Média
 - [ ] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
 - [ ] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
 - [ ] 104 — github-ci.md descreve 1 workflow e 8 jobs e afirma que os guards nao estao ligados ao CI; sao 5 workflows, 13 jobs e o guard e required check — onda 3 — Média
@@ -536,6 +536,17 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
 - [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
 - [ ] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
+
+- [x] 101 — Indice do backlog sem P-14, P-15 e P-16 (M-022)
+  > `docs/pendencias/README.md` (tabela "## Itens") ia ate P-13 ABERTO. `_ordem.md` ja registrava
+  > P-13 concluido (PR #103 / `a614869`), P-14 concluido, P-15 = codigo na `main` com apply em
+  > producao pendente (PR #119, regra 8) e P-16 concluido (PR #125 / `53b286b`). Acrescentadas as
+  > tres linhas com esse status, corrigido P-13 para CONCLUIDO e P-15 marcado PARCIAL (recorte do
+  > achado anterior, nao "PR #119 aberta"). Nada mais tocado: a hierarquia do README (linha 3) ja
+  > declara `_ordem.md` como sequencia, entao nao se criou indice novo.
+  > Verificacao: `ls docs/pendencias/P-*.md | wc -l` = 16; cada ID P-01..P-16 aparece uma vez na
+  > tabela; nenhum status do README diverge de `_ordem.md`. P-14 ficou sem repetir "branch
+  > protection" como pendencia aberta (ja resolvida, 7 required checks).
 
 ---
 

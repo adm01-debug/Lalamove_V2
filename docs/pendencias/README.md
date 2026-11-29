@@ -18,7 +18,10 @@
 | P-10 | Scripts com chaves legacy hardcoded | decidido: manter |
 | P-11 | MFA/WebAuthn (auditoria 1.2) | DESCARTADO (já implementado, evidência no código) |
 | P-12 | Análise exaustiva funcionalidades planejadas vs. implementadas | CONCLUÍDO (2026-11-21 — veredito: 100% do planejado V2 implementado) |
-| P-13 | Documentar tabelas sem COMMENT ON TABLE | ABERTO (documentação de schema, não funcionalidade) |
+| P-13 | Documentar tabelas sem COMMENT ON TABLE | CONCLUÍDO (2026-11-21, PR #103, merge a614869; 55/55 tabelas no banco vivo) |
+| P-14 | Análise exaustiva plano **e** correções vs. implementado | CONCLUÍDO (2026-11-21 — 100% do planejado V2; o que restou era processo/infra: branch protection já resolvida, Sentry) |
+| P-15 | Pipeline de escalonamento de alertas | PARCIAL: código na `main`; apply em produção pendente (regra 8, PR #119) |
+| P-16 | Hooks órfãos: triagem | CONCLUÍDO (2026-11-21, PR #125, merge 53b286b — 3 wireados; triagem completa no arquivo do item) |
 
 ## Trabalho de agentes JÁ incorporado a main (não perder, não reexecutar)
 
