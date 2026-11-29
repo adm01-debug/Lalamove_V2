@@ -19,6 +19,7 @@ import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { PermissionModuleList } from './permissions/PermissionModuleList';
+import { chaveDe, lerChave } from '@/lib/permissionKey';
 
 const moduleIcons: Record<string, React.ElementType> = {
   dashboard: BarChart3, drivers: Users, orders: Package, alerts: Bell,
@@ -79,20 +80,20 @@ export default function PermissionsPage() {
   const collapseAll = () => setExpandedModules([]);
 
   const getEffectivePermission = (permissionId: string) => {
-    const key = `${selectedRole}-${permissionId}`;
+    const key = chaveDe(selectedRole, permissionId);
     return key in pendingChanges ? pendingChanges[key] : (permissionMatrix[selectedRole]?.[permissionId] || false);
   };
 
   const handleTogglePermission = (permissionId: string) => {
     if (selectedRole === 'admin') return;
-    const key = `${selectedRole}-${permissionId}`;
+    const key = chaveDe(selectedRole, permissionId);
     setPendingChanges(prev => ({ ...prev, [key]: !getEffectivePermission(permissionId) }));
   };
 
   const handleToggleModuleAll = (module: string, value: boolean) => {
     if (selectedRole === 'admin') return;
     const changes: Record<string, boolean> = {};
-    (groupedPermissions[module] || []).forEach(p => { changes[`${selectedRole}-${p.id}`] = value; });
+    (groupedPermissions[module] || []).forEach(p => { changes[chaveDe(selectedRole, p.id)] = value; });
     setPendingChanges(prev => ({ ...prev, ...changes }));
   };
 
@@ -105,23 +106,33 @@ export default function PermissionsPage() {
 
   const saveChanges = async () => {
     setSaving(true);
+    const falhas: string[] = [];
+    let aplicadas = 0;
     try {
       for (const [key, value] of Object.entries(pendingChanges)) {
-        const [role, permissionId] = key.split('-') as [AppRole, string];
+        const { role, permissionId } = lerChave(key);
         const current = permissionMatrix[role]?.[permissionId] || false;
         if (value !== current) {
-          if (value) await supabase.from('role_permissions').insert({ role, permission_id: permissionId });
-          else await supabase.from('role_permissions').delete().eq('role', role).eq('permission_id', permissionId);
+          const { error } = value
+            ? await supabase.from('role_permissions').insert({ role, permission_id: permissionId })
+            : await supabase.from('role_permissions').delete().eq('role', role).eq('permission_id', permissionId);
+          if (error) falhas.push(`${role}: ${error.message}`);
+          else aplicadas += 1;
         }
       }
-      setPendingChanges({});
-      queryClient.invalidateQueries({ queryKey: ['role-permissions'] });
-      toast.success('Permissões salvas com sucesso!');
+      if (falhas.length === 0) setPendingChanges({});
+      await queryClient.invalidateQueries({ queryKey: ['role-permissions'] });
+      if (falhas.length > 0) {
+        toast.error(`Erro ao salvar: ${falhas[0]}${falhas.length > 1 ? ` (e mais ${falhas.length - 1})` : ''}`);
+      } else if (aplicadas > 0) {
+        toast.success('Permissões salvas com sucesso!');
+      } else {
+        toast.info('Nenhuma alteração para salvar');
+      }
     } catch (error) {
       toast.error(`Erro ao salvar: ${error instanceof Error ? error.message : 'Erro desconhecido'}`);
     } finally { setSaving(false); }
   };
-
   const discardChanges = () => { setPendingChanges({}); toast.info('Alterações descartadas'); };
 
   if (isLoading) {
