@@ -4,9 +4,12 @@ import { QueryState } from '@/components/ui/query-state';
 import { Activity, Database, Zap, Wifi, Clock } from 'lucide-react';
 import { useSystemHealth } from '@/hooks/useSystemHealth';
 import { CronJobsHealthPanel } from '@/components/health/CronJobsHealthPanel';
+import { useSLOMetrics } from '@/hooks/useSLOMetrics';
 
 export const SystemHealthPage = () => {
   const { data: health, isLoading, isError, error, refetch } = useSystemHealth();
+  // Fonte real de disponibilidade (query_telemetry). Substitui o uptime fixo de 99,9%.
+  const { data: slo } = useSLOMetrics('24h');
   
   if (isError) {
     return <QueryState isError error={error} onRetry={refetch} />;
@@ -28,9 +31,11 @@ export const SystemHealthPage = () => {
           >
             {health?.frontend === 'ok' ? '✅ OK' : '❌ DOWN'}
           </Badge>
-          <p className="text-sm text-muted-foreground mt-2">
-            Uptime: {health?.frontendUptime}
-          </p>
+          {slo?.availability && (
+            <p className="text-sm text-muted-foreground mt-2">
+              Disponibilidade (24h): {slo.availability.value.toFixed(2)}%
+            </p>
+          )}
         </Card>
         
         <Card className="p-4">
@@ -42,9 +47,6 @@ export const SystemHealthPage = () => {
           >
             {health?.database === 'ok' ? '✅ OK' : '❌ DOWN'}
           </Badge>
-          <p className="text-sm text-muted-foreground mt-2">
-            Connections: {health?.dbConnections}/100
-          </p>
         </Card>
         
         <Card className="p-4">

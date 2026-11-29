@@ -6,8 +6,6 @@ interface SystemHealth {
   database: 'ok' | 'down';
   functions: 'ok' | 'down';
   realtime: 'ok' | 'down';
-  frontendUptime: string;
-  dbConnections: number;
   fnLatency: number;
   realtimeConnections: number;
 }
@@ -49,8 +47,6 @@ export const useSystemHealth = () => {
         database: databaseStatus,
         functions: functionsStatus,
         realtime: realtimeStatus,
-        frontendUptime: '99.9%',
-        dbConnections: 15,
         fnLatency,
         realtimeConnections: channels.length
       };
