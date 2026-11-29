@@ -783,16 +783,47 @@ serve(async (req) => {
     } else if (result.requiresManualApproval && orderId) {
       logger.log('[evaluate-driver] Creating MANUAL APPROVAL request');
       
-      await supabase.from('driver_approval_queue').insert({
+      // Etapa 131 (M-052): uma solicitacao pendente por motorista e pedido.
+      // Antes cada DRIVER_ASSIGNED/DRIVER_CHANGED criava mais uma linha PENDING do
+      // mesmo par e o gestor via o mesmo pedido repetido na fila. Com o indice
+      // unico parcial `uq_driver_approval_queue_pendente`, o caminho normal e o
+      // upsert; o update por (driver_id, order_id, PENDING) cobre o caso em que o
+      // indice ainda nao existe no ambiente, para nao perder o pedido de aprovacao.
+      const approvalPriority = result.riskLevel === 'HIGH' ? 'HIGH' : result.riskLevel === 'CRITICAL' ? 'CRITICAL' : 'MEDIUM';
+      const approvalRow = {
         driver_id: driverId,
         driver_name: evaluatedDriver.name,
         order_id: orderId,
         risk_score: result.riskScore,
         risk_factors: result.riskReasons,
         status: 'PENDING',
-        approval_priority: result.riskLevel === 'HIGH' ? 'HIGH' : result.riskLevel === 'CRITICAL' ? 'CRITICAL' : 'MEDIUM',
-        notes: result.recommendation
+        approval_priority: approvalPriority,
+        notes: result.recommendation,
+      };
+      const { error: queueError } = await supabase.from('driver_approval_queue').upsert(approvalRow, {
+        onConflict: 'driver_id,order_id',
+        ignoreDuplicates: false,
       });
+      if (queueError) {
+        // 42P10 = nenhuma constraint unica correspondente (ambiente sem a migration).
+        logger.warn(`[evaluate-driver] approval upsert indisponivel, usando update simples: ${queueError.message}`);
+        const { data: updated, error: updateError } = await supabase.from('driver_approval_queue')
+          .update({
+            risk_score: result.riskScore,
+            risk_factors: result.riskReasons,
+            approval_priority: approvalPriority,
+            notes: result.recommendation,
+          })
+          .eq('driver_id', driverId)
+          .eq('order_id', orderId)
+          .eq('status', 'PENDING')
+          .select('id');
+        if (updateError) logger.error(`[evaluate-driver] approval update failed: ${updateError.message}`);
+        if (!updated || updated.length === 0) {
+          const { error: insertError } = await supabase.from('driver_approval_queue').insert(approvalRow);
+          if (insertError) logger.error(`[evaluate-driver] approval insert failed: ${insertError.message}`);
+        }
+      }
 
       await supabase.from('alerts').insert({
         type: 'APPROVAL_REQUIRED',
