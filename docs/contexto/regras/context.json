@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4aa85d4bcc4362b894589fb9498742d01673a26f",
+  "sha": "698a8357a2b4a53b116cb741060ff092aa230ca1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 15:58 UTC",
-  "files_total": 1232,
-  "code_files": 1040,
-  "code_lines": 173770
+  "generated_at": "2026-11-29 15:59 UTC",
+  "files_total": 1234,
+  "code_files": 1042,
+  "code_lines": 173897
  },
  "version": "1.3.2",
- "facts_hash": "51ab4d7eb08d2e0c",
+ "facts_hash": "e2d3ed3cf7618ff5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,8 +182,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 439,
-   ".tsx": 247,
+   ".ts": 440,
+   ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
    ".py": 8,
@@ -21091,7 +21091,7 @@
     "file": ".github/workflows/inventario-estado-semanal.yml"
    }
   ],
-  "components_count": 170,
+  "components_count": 172,
   "hooks": [
    {
     "name": "useOrders",
@@ -22649,8 +22649,8 @@
   },
   {
    "module": "src/components",
-   "files": 169,
-   "lines": 30185,
+   "files": 171,
+   "lines": 30312,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -27557,6 +27557,10 @@
    {
     "file": "src/components/orders/NewOrderDialog.tsx",
     "msg": "Resposta inválida da cotação"
+   },
+   {
+    "file": "src/components/orders/OrderDetailModal.tsx",
+    "msg": ">\n                <p className="
    },
    {
     "file": "src/components/orders/OrderDetailModal.tsx",
@@ -40900,6 +40904,18 @@
     "name": "rotula cada sugestao com o provedor que respondeu"
    },
    {
+    "file": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+    "name": "OrderDetailModal — consulta de paradas propaga a falha"
+   },
+   {
+    "file": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+    "name": "a queryFn de paradas lanca o erro do supabase"
+   },
+   {
+    "file": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+    "name": "o aviso de erro cobre as secoes de codigos e de POD/POP"
+   },
+   {
     "file": "src/components/orders/OrderGeoEvents.test.tsx",
     "name": "OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio)"
    },
@@ -40918,6 +40934,22 @@
    {
     "file": "src/components/orders/OrderGeoEvents.test.tsx",
     "name": "reenvio chama send-notification com skip_dedup e geo_event_id"
+   },
+   {
+    "file": "src/components/orders/OrderGeoEvents.test.tsx",
+    "name": "falha na leitura aparece como erro, nao como "
+   },
+   {
+    "file": "src/components/orders/StatusTimeline.test.tsx",
+    "name": "StatusTimeline — falha de leitura nao vira "
+   },
+   {
+    "file": "src/components/orders/StatusTimeline.test.tsx",
+    "name": "lista vazia de verdade mostra o estado vazio"
+   },
+   {
+    "file": "src/components/orders/StatusTimeline.test.tsx",
+    "name": "erro de leitura aparece como erro e nao como lista vazia"
    },
    {
     "file": "src/components/ui/__tests__/button-aschild.test.tsx",
@@ -66424,9 +66456,19 @@
     "notifyDeliveryContact"
    ]
   },
+  "src/components/orders/OrderDetailModal.stops-error.test.ts": {
+   "path": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "OrderDetailModal — consulta de paradas propaga a falha",
+    "a queryFn de paradas lanca o erro do supabase",
+    "o aviso de erro cobre as secoes de codigos e de POD/POP"
+   ]
+  },
   "src/components/orders/OrderDetailModal.tsx": {
    "path": "src/components/orders/OrderDetailModal.tsx",
-   "lines": 1029,
+   "lines": 1045,
    "exports": [
     "const OrderDetailModal"
    ],
@@ -66467,6 +66509,7 @@
     "lalamove-api"
    ],
    "errors": [
+    ">\n                <p className=",
     "Erro ao adicionar bônus",
     "Erro ao cancelar",
     "Erro ao trocar motorista",
@@ -66507,7 +66550,7 @@
   },
   "src/components/orders/OrderGeoEvents.test.tsx": {
    "path": "src/components/orders/OrderGeoEvents.test.tsx",
-   "lines": 96,
+   "lines": 107,
    "is_test": true,
    "rule_comments": [
     "* Cadeia de query do supabase-js: from().select().eq().order().limit() */"
@@ -66517,12 +66560,13 @@
     "estado vazio explica o que aparece ali em vez de sumir",
     "lista evento com rótulo em PT-BR, distância, ETA e status",
     "status sem destinatário é sinalizado na UI (motivo do reenvio)",
-    "reenvio chama send-notification com skip_dedup e geo_event_id"
+    "reenvio chama send-notification com skip_dedup e geo_event_id",
+    "falha na leitura aparece como erro, nao como "
    ]
   },
   "src/components/orders/OrderGeoEvents.tsx": {
    "path": "src/components/orders/OrderGeoEvents.tsx",
-   "lines": 194,
+   "lines": 206,
    "exports": [
     "function OrderGeoEvents"
    ],
@@ -66565,9 +66609,19 @@
     "50"
    ]
   },
+  "src/components/orders/StatusTimeline.test.tsx": {
+   "path": "src/components/orders/StatusTimeline.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "StatusTimeline — falha de leitura nao vira ",
+    "lista vazia de verdade mostra o estado vazio",
+    "erro de leitura aparece como erro e nao como lista vazia"
+   ]
+  },
   "src/components/orders/StatusTimeline.tsx": {
    "path": "src/components/orders/StatusTimeline.tsx",
-   "lines": 176,
+   "lines": 186,
    "exports": [
     "function StatusTimeline"
    ],
@@ -85101,10 +85155,25 @@
   }
  },
  "git": {
-  "sha": "4aa85d4bcc4362b894589fb9498742d01673a26f",
+  "sha": "698a8357a2b4a53b116cb741060ff092aa230ca1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "698a835",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/orders/OrderDetailModal.stops-error.test.ts",
+     "src/components/orders/OrderDetailModal.tsx",
+     "src/components/orders/OrderGeoEvents.test.tsx",
+     "src/components/orders/OrderGeoEvents.tsx",
+     "src/components/orders/StatusTimeline.test.tsx",
+     "src/components/orders/StatusTimeline.tsx"
+    ]
+   },
    {
     "sha": "4aa85d4",
     "date": "2026-11-29",
@@ -85444,16 +85513,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "4f34be8",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: troca de motorista grava historico com order_id e old_status (#517)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/lalamove-api/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -85466,6 +85525,10 @@
     3
    ],
    [
+    "src/components/orders/OrderDetailModal.tsx",
+    2
+   ],
+   [
     "src/hooks/useSLOMetrics.ts",
     2
    ],
@@ -85476,6 +85539,26 @@
    [
     "docs/agentes/regras-dominio.md",
     2
+   ],
+   [
+    "src/components/orders/OrderDetailModal.stops-error.test.ts",
+    1
+   ],
+   [
+    "src/components/orders/OrderGeoEvents.test.tsx",
+    1
+   ],
+   [
+    "src/components/orders/OrderGeoEvents.tsx",
+    1
+   ],
+   [
+    "src/components/orders/StatusTimeline.test.tsx",
+    1
+   ],
+   [
+    "src/components/orders/StatusTimeline.tsx",
+    1
    ],
    [
     "src/components/map/MapSettingsPanel.tsx",
@@ -85511,30 +85594,6 @@
    ],
    [
     "src/hooks/useJobQueue.ts",
-    1
-   ],
-   [
-    "src/pages/JobQueuePage.tsx",
-    1
-   ],
-   [
-    "src/hooks/useSLOAvailability.test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/P-16-hooks-orfaos-triagem.md",
-    1
-   ],
-   [
-    "src/components/orders/OrderDetailModal.tsx",
-    1
-   ],
-   [
-    "src/hooks/useEvaluateDriver.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useEvaluateDriver.ts",
     1
    ]
   ]

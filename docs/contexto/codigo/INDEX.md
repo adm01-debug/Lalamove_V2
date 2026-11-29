@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4aa85d4bcc4362b894589fb9498742d01673a26f` (2026-11-29T12:57:39-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `698a8357a2b4a53b116cb741060ff092aa230ca1` (2026-11-29T12:57:44-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (686), SQL (230), JavaScript (116), Markdown (116), JSON (38), Shell (11), Python (8), YAML (8)
+- linguagens: TypeScript (688), SQL (230), JavaScript (116), Markdown (116), JSON (38), Shell (11), Python (8), YAML (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1238 |
-| arquivos_codigo | 801 |
-| linhas_codigo | 150743 |
+| arquivos_total | 1240 |
+| arquivos_codigo | 803 |
+| linhas_codigo | 150870 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 219 |
 | cron_jobs | 24 |
-| testes | 233 |
+| testes | 235 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 116 |
@@ -295,15 +295,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10406 nós · 21738 arestas · 747 comunidades · grafo do commit `4aa85d4b`
-- comunidades maiores: cn (255), lucide-react (174), client.ts (132), react (121), DashboardRedesigned.tsx (119), ref_node_path (111), ref_https (109), RolesPage.tsx (106), App.tsx (105), send-notification/index.ts (84), dependencies (81), package.json (76)
+- 10412 nós · 21756 arestas · 743 comunidades · grafo do commit `698a8357`
+- comunidades maiores: cn (214), button.tsx (153), client.ts (146), ref_node_path (113), ref_https (110), App.tsx (93), badge.tsx (88), job-worker/index.ts (85), EvaluationsPage.tsx (81), dependencies (81), react (80), RolesPage.tsx (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (56)
+- docs/qa/05-PROGRESSO.md (57)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- .github/workflows/ci.yml (20)
+- .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (17)
 - supabase/functions/job-worker/index.ts (17)
 - supabase/functions/send-notification/index.ts (15)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `698a835` fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)
 - 2026-11-29 `4aa85d4` fix: painel do mapa nao zera mais os limiares de alerta (#566)
 - 2026-11-29 `07f3752` fix: painel de saude para de mostrar uptime e conexoes inventados (#565)
 - 2026-11-29 `0a0162f` fix: Fila de Jobs para de confirmar acao que nao acontece (#564)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `078e629` fix: um so denominador e um so corte para o tempo medio de entrega (#551)
 - 2026-11-29 `8a7f79c` fix: valida raio e ETA de aproximacao no formulario e na edge (#549)
 - 2026-11-29 `05ac16c` fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)
-- 2026-11-29 `ec69978` feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

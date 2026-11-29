@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)",
    "fix: painel do mapa nao zera mais os limiares de alerta (#566)",
    "fix: painel de saude para de mostrar uptime e conexoes inventados (#565)",
    "fix: Fila de Jobs para de confirmar acao que nao acontece (#564)",
-   "fix: disponibilidade do SLO nao fica mais negativa e bate com o grafico (#563)",
-   "fix: botao \"Avaliar motorista\" volta a mostrar o resultado (etapa 070) (#559)"
+   "fix: disponibilidade do SLO nao fica mais negativa e bate com o grafico (#563)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

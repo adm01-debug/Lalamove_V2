@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4aa85d4bcc4362b894589fb9498742d01673a26f",
+  "commit": "698a8357a2b4a53b116cb741060ff092aa230ca1",
   "branch": "main",
-  "data_commit": "2026-11-29T12:57:39-03:00",
+  "data_commit": "2026-11-29T12:57:44-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "698a835",
+    "data": "2026-11-29",
+    "assunto": "fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)"
+   },
    {
     "sha": "4aa85d4",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "c1d1de7",
     "data": "2026-11-29",
     "assunto": "fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)"
-   },
-   {
-    "sha": "e50387c",
-    "data": "2026-11-29",
-    "assunto": "fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)"
    }
   ],
-  "arquivos_mudados_7d": 433,
+  "arquivos_mudados_7d": 438,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,19 +153,19 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
     "mudancas": 40
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 34
+    "pasta": "src/components/orders",
+    "mudancas": 39
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 33
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 34
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -192,14 +192,14 @@
     "mudancas": 21
    },
    {
-    "pasta": ".github/workflows/ci.yml",
+    "pasta": "src/components/dashboard",
     "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "arquivo": "src/components/orders/OrderDetailModal.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
     "mudancas": 7
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1238,
-  "arquivos_codigo": 801,
-  "linhas_codigo": 150743,
+  "arquivos_total": 1240,
+  "arquivos_codigo": 803,
+  "linhas_codigo": 150870,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 233,
+  "testes": 235,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -515,8 +515,8 @@
    "linhas": 234
   },
   "src/components": {
-   "arquivos": 169,
-   "linhas": 30185
+   "arquivos": 171,
+   "linhas": 30312
   },
   "src/hooks": {
    "arquivos": 127,
@@ -614,7 +614,7 @@
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",
-   "linhas": 1029
+   "linhas": 1045
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",

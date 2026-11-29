@@ -748,12 +748,14 @@
   "src/components/orders/OrderGeoEvents.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/data-error-banner.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
   "src/components/orders/StatusTimeline.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/data-error-banner.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/lalamoveTimeline.ts",
    "src/lib/utils.ts",

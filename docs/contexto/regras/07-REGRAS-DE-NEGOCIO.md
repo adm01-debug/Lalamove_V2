@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4aa85d4bcc` · branch `main` · 2026-11-29 15:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `698a8357a2` · branch `main` · 2026-11-29 15:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1970,6 +1970,7 @@ _nenhum item encontrado_
 | >{approachRadiusValidation.error}</p>                     )}                   </div>                   <div className= | `src/components/orders/NewOrderDialog.tsx` |
 | O preço da cotação mudou | `src/components/orders/NewOrderDialog.tsx` |
 | Resposta inválida da cotação | `src/components/orders/NewOrderDialog.tsx` |
+| >                 <p className= | `src/components/orders/OrderDetailModal.tsx` |
 | Erro ao adicionar bônus | `src/components/orders/OrderDetailModal.tsx` |
 | Erro ao cancelar | `src/components/orders/OrderDetailModal.tsx` |
 | Erro ao trocar motorista | `src/components/orders/OrderDetailModal.tsx` |
@@ -2116,8 +2117,7 @@ _nenhum item encontrado_
 | Refresh token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
 | ${providerLabel(provider)}: ${result.message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar padrões: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +141 linhas — lista completa em `context.json` | |
+| … +142 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2162,7 +2162,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1903 testes em 183 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1910 testes em 185 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2288,6 +2288,7 @@ _nenhum item encontrado_
 | `supabase/functions/simulate-driver-movement/replay.test.ts` | 7 | replay: primeiro passo pula o ponto 0 (posicao inicial) e chega ao 1 · replay: e deterministico — mesma entrada, mesma saida · replay: percorre a fixture inteira e para no ultimo ponto · replay: ETA decresce ao longo do trajeto … |
 | `src/components/lalamove/__tests__/UapiSessionRequired.test.tsx` | 6 | sessão UAPI ausente não vira erro genérico · avisa que falta configuração, com link de configuração e retry · painel do extrato mostra o caminho de configuração em vez do erro cru da edge · painel do extrato mantém o aviso de erro para falhas que não são de sessão … |
 | `src/components/map/hooks/__tests__/useMapboxToken.test.ts` | 6 | useMapboxToken · retorna o token quando a edge function responde com sucesso · falha silenciosamente (mapbox é opcional) quando a edge function retorna erro · define erro específico quando o token está ausente na resposta … |
+| `src/components/orders/OrderGeoEvents.test.tsx` | 6 | OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio) · estado vazio explica o que aparece ali em vez de sumir · lista evento com rótulo em PT-BR, distância, ETA e status · status sem destinatário é sinalizado na UI (motivo do reenvio) … |
 | `src/hooks/__tests__/useDashboardStats.test.ts` | 6 | useDashboardStats · deve retornar stats padrão quando supabase retorna zeros · deve calcular onTimeRate corretamente com dados de entrega · deve consultar 7 queries do supabase … |
 | `src/hooks/__tests__/useGeoAdmin.latency.test.ts` | 6 | aggregateGeoLatency (etapa 80) · agrupa por provedor e função e calcula p50/p95 · separa provedores e funções diferentes · descarta linhas sem duração e operações que não são do geo-gateway … |
 | `src/hooks/__tests__/useSLAMetrics.test.ts` | 6 | useSLAMetrics · deve calcular métricas SLA com pedidos completos · deve retornar onTimeRate null sem pedidos completos · deve simular 200 pedidos para stress test de statusBreakdown … |
@@ -2307,7 +2308,6 @@ _nenhum item encontrado_
 | `supabase/functions/telemetry-csp-report/report.test.ts` | 6 | formato legado: extrai diretiva, host bloqueado e caminho · Reporting API: aceita lista e ignora outros tipos de relatório · payload inválido não gera violação nem exceção · documents e blocked sem host são normalizados sem vazar URL completa … |
 | `src/components/map/__tests__/OrderTrackingMap.test.tsx` | 5 | OrderTrackingMap (etapa 58) · mostra aviso quando o token do Mapbox não está disponível · expõe a região com rótulo acessível quando há token · não quebra sem coordenadas nem rota … |
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
-| `src/components/orders/OrderGeoEvents.test.tsx` | 5 | OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio) · estado vazio explica o que aparece ali em vez de sumir · lista evento com rótulo em PT-BR, distância, ETA e status · status sem destinatário é sinalizado na UI (motivo do reenvio) … |
 | `src/components/ui/__tests__/button-aschild.test.tsx` | 5 | Button asChild · mantém as classes do filho junto das do Button · executa o handler do Button e o do filho · entrega o ref no elemento renderizado, não no Slot … |
 | `src/hooks/jobQueueButtons.test.ts` | 5 | Fila de Jobs nao confirma acao que nao aconteceu (M-085) · nao existe mais botao de deletar que nao apaga nada · o botao do topo recarrega, nao  · o retry real continua existindo … |
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
@@ -2332,6 +2332,8 @@ _nenhum item encontrado_
 | `scripts/db-audit/diff.test.mjs` | 3 | aceita estruturas identicas de bancos com identidades diferentes · retorna 1 e identifica objeto divergente · retorna 2 para manifesto invalido |
 | `src/components/map/__tests__/mapLoadBilling.test.tsx` | 3 | GoogleMapsCanvas — contagem de map load (etapa 80) · cobra o load no provedor google, não no mapbox · não cobra load quando o mapa não chega a ser instanciado |
 | `src/components/map/hooks/__tests__/parseExpectedRoute.test.ts` | 3 | parseExpectedRoute · aceita array de {lat,lng} com 2+ pontos · devolve null para valores que não são polyline válida |
+| `src/components/orders/OrderDetailModal.stops-error.test.ts` | 3 | OrderDetailModal — consulta de paradas propaga a falha · a queryFn de paradas lanca o erro do supabase · o aviso de erro cobre as secoes de codigos e de POD/POP |
+| `src/components/orders/StatusTimeline.test.tsx` | 3 | StatusTimeline — falha de leitura nao vira  · lista vazia de verdade mostra o estado vazio · erro de leitura aparece como erro e nao como lista vazia |
 | `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` | 3 | useActiveAlerts — assinatura em tempo real · ler alertas nao assina o canal (senao desmontar a tela mata o tempo real das outras) · a assinatura dedicada e quem chama o canal, respeitando o enabled |
 | `src/hooks/__tests__/useAlertGrouping.test.ts` | 3 | mapas de alerta · todo tipo do banco tem rótulo e ícone · cobre os tipos que já existem em produção |
 | `src/hooks/__tests__/useApprovalActions.test.tsx` | 3 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado |
