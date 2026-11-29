@@ -29,9 +29,9 @@ workflow falhar de forma estranha.
 | Campo | Estado canônico | Lido por |
 |---|---|---|
 | Visibilidade | **privado**; `has_issues` e `has_wiki` ligados, `has_discussions` desligado | `github_get_repo` |
-| Branch protection em `main` | **nenhuma** (`branchProtectionRules: []`) | `github_graphql` |
-| Rulesets | **nenhum** (`[]`) | `github_list_rulesets` |
-| Required status checks | **nenhum** — CI vermelha **não** impede merge | consequência dos dois acima |
+| Branch protection em `main` | **ativa**: `required_status_checks` com 7 contexts (lista na linha seguinte), `enforce_admins=true`, `required_approving_review_count=0` (merge sem aprovacao humana), `allow_force_pushes=false`, `allow_deletions=false` | `gh api repos/:owner/:repo/branches/main/protection` |
+| Rulesets | **nenhum** (`[]`) — toda a protecao vem da branch protection acima, nao de ruleset | `gh api repos/:owner/:repo/rulesets` |
+| Required status checks | **7**, todos obrigatorios: `lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`. Required vermelho = merge recusado (HTTP 405). `Deno Edge Function I/O Integration Tests` **nao** esta na lista | `gh api .../branches/main/protection` |
 | Merge | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · `allow_auto_merge=**false**` · `delete_branch_on_merge=**false**` · `allow_update_branch=false` | `github_get_repo` |
 | Squash | `squash_merge_commit_title=COMMIT_OR_PR_TITLE` · `squash_merge_commit_message=COMMIT_MESSAGES` | `github_get_repo` |
 | Environments | **3**: `copilot` · `Preview` · `Production` — todos sem protection rule e sem política de branch | `github_list_environments` |
