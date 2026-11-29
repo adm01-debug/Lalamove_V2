@@ -607,7 +607,7 @@ serve(async (req) => {
       };
 
       // Create alert
-      await supabase.from('alerts').insert({
+      const { error: blockAlertError } = await supabase.from('alerts').insert({
         type: 'DRIVER_BLOCKED',
         severity: 'CRITICAL',
         title: 'Motorista Bloqueado Detectado',
@@ -749,7 +749,7 @@ serve(async (req) => {
     const result = makeDecision(riskAnalysis, stats);
 
     // Update driver record
-    await supabase
+    const { error: driverUpdateError } = await supabase
       .from('drivers')
       .update({
         risk_score: result.riskScore,
@@ -762,8 +762,15 @@ serve(async (req) => {
       })
       .eq('id', driverId);
 
+    if (driverUpdateError) {
+      logger.error('[evaluate-driver] Falha ao gravar risco no motorista:', driverUpdateError.message);
+    }
+
     // Save evaluation to database
-    await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, stats, incidentCount);
+    const evaluationSaved = await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, stats, incidentCount);
+    if (!evaluationSaved) {
+      logger.error('[evaluate-driver] Historico de avaliacao ausente para o motorista', driverId);
+    }
 
     // Handle actions based on decision
     if (result.autoBlocked) {
@@ -774,7 +781,7 @@ serve(async (req) => {
         .update({ status: 'BLOCKED' })
         .eq('id', driverId);
 
-      await supabase.from('alerts').insert({
+      const { error: blockAlertError } = await supabase.from('alerts').insert({
         type: 'DRIVER_BLOCKED',
         severity: 'CRITICAL',
         title: 'Motorista Bloqueado Automaticamente',
@@ -783,10 +790,13 @@ serve(async (req) => {
         order_id: orderId || null,
         metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
       });
+      if (blockAlertError) {
+        logger.error('[evaluate-driver] Falha ao gravar alerta de bloqueio:', blockAlertError.message);
+      }
     } else if (result.requiresManualApproval && orderId) {
       logger.log('[evaluate-driver] Creating MANUAL APPROVAL request');
       
-      await supabase.from('driver_approval_queue').insert({
+      const { error: approvalQueueError } = await supabase.from('driver_approval_queue').insert({
         driver_id: driverId,
         driver_name: evaluatedDriver.name,
         order_id: orderId,
@@ -797,7 +807,7 @@ serve(async (req) => {
         notes: result.recommendation
       });
 
-      await supabase.from('alerts').insert({
+      const { error: approvalAlertError } = await supabase.from('alerts').insert({
         type: 'APPROVAL_REQUIRED',
         severity: 'WARNING',
         title: 'Aprovação Manual Necessária',
@@ -806,6 +816,13 @@ serve(async (req) => {
         order_id: orderId,
         metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
       });
+
+      if (approvalQueueError) {
+        logger.error('[evaluate-driver] Falha ao enfileirar aprovacao manual:', approvalQueueError.message);
+      }
+      if (approvalAlertError) {
+        logger.error('[evaluate-driver] Falha ao gravar alerta de aprovacao:', approvalAlertError.message);
+      }
     }
 
     logger.log(`[evaluate-driver] Evaluation complete: approved=${result.approved}, requiresManual=${result.requiresManualApproval}, blocked=${result.autoBlocked}`);
@@ -835,9 +852,9 @@ async function saveEvaluation(
   result: EvaluationResult,
   stats: DriverStats,
   incidentCount: number
-): Promise<void> {
+): Promise<boolean> {
   try {
-    await supabase.from('driver_evaluations').insert([{
+    const { error } = await supabase.from('driver_evaluations').insert([{
       driver_id: driverId,
       order_id: orderId || null,
       triggered_by: triggeredBy,
@@ -855,8 +872,16 @@ async function saveEvaluation(
       recommendation: result.recommendation,
       action_required: result.actionRequired || null
     }]);
+
+    if (error) {
+      logger.error('[evaluate-driver] Avaliacao NAO gravada em driver_evaluations:', error.message);
+      return false;
+    }
+
     logger.log('[evaluate-driver] Evaluation saved to database');
+    return true;
   } catch (e) {
     logger.error('[evaluate-driver] Error saving evaluation:', e);
+    return false;
   }
 }
