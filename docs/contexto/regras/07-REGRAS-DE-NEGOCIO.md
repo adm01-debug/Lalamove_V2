@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40d623d019` · branch `main` · 2026-11-29 12:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1f37b38bac` · branch `main` · 2026-11-29 15:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1479,8 +1479,11 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.05, duration: 0.2 }}` | `src/components/ui/sparkline.tsx` |
 | `const randomDelay = Math.random() * 0.3;` | `src/hooks/useAchievementsSystem.tsx` |
 | `// em vez do 100% fabricado que escondia atraso.` | `src/hooks/useSLAMetrics.ts` |
+| `* (Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas` | `src/hooks/useSLOMetrics.ts` |
 | `* - Disponibilidade: 99.9% (razão de requisições bem-sucedidas)` | `src/hooks/useSLOMetrics.ts` |
 | `* - Taxa de falhas: 1% (proporção de requisições com erro)` | `src/hooks/useSLOMetrics.ts` |
+| `* O alvo e "p95 <= latencyP95Ms", entao a violacao tolerada e 5% das` | `src/hooks/useSLOMetrics.ts` |
+| `* requisicoes acima do alvo. Consumido = quanto desses 5% ja foi gasto.` | `src/hooks/useSLOMetrics.ts` |
 | `// Dentro de 0,1% do alvo ainda é "em risco"` | `src/hooks/useSLOMetrics.ts` |
 | `const availBudget = 100 - SLO_TARGETS.availability; // ex.: 0.1%` | `src/hooks/useSLOMetrics.ts` |
 | `// Zona de escopo (fe80::1%eth0) nao e aceita pelo tipo INET do Postgres.` | `src/lib/ipValidation.ts` |
@@ -2158,7 +2161,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1838 testes em 176 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1845 testes em 177 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2266,6 +2269,7 @@ _nenhum item encontrado_
 | `scripts/db-audit/psql-safe.test.mjs` | 7 | forwards flags/args to psql without the connection string in argv · propagates psql stdin (heredoc), stdout and stderr, and its exit code · propagates a non-zero psql exit code unchanged · derives PGHOST/PGPORT/PGUSER/PGDATABASE/PGPASSFILE from DESTINO_URL and never leaks DESTINO_URL to the child … |
 | `src/components/map/__tests__/mapA11yNames.test.tsx` | 7 | etapa 82 — aria-label dos controles de mapa vem do i18n · MapHistoryPanel: botão fechar usa map.actions.closeHistory · MapHistoryPanel: em inglês o aria-label muda de idioma · MapHUD: as três ações expõem nome acessível traduzido … |
 | `src/components/map/hooks/__tests__/useTrackingData.test.ts` | 7 | useTrackingData · faz o fetch inicial e popula trackingData/allTrackingData · filtra por tipo de veículo · filtra por status STOPPED … |
+| `src/hooks/useSLOMetrics.test.ts` | 7 | latencyBudgetConsumed · saudavel com p95 abaixo do alvo NAO aparece com 0% livre (era o bug) · saudavel com folga real mostra orcamento livre · situacao saudavel deixa orcamento livre … |
 | `src/hooks/__tests__/useContractVersionUsageMonthly.test.ts` | 7 | aggregateMonthly — consolidação da série mensal de versões · retorna vazio para entrada vazia · soma múltiplos contratos por mês e versão · ordena os meses cronologicamente (ascendente) … |
 | `src/hooks/__tests__/usePermissions.test.ts` | 7 | usePermissions · deve carregar roles e permissões do usuário · empurra o prazo do papel temporário para a consulta, e não para o JavaScript · deve retornar false para permissões inexistentes … |
 | `src/hooks/__tests__/useRiskRules.test.ts` | 7 | useRiskRules · deve buscar e mapear regras de risco · deve retornar lista vazia sem regras · deve propagar erro … |
@@ -2549,6 +2553,7 @@ _nenhum item encontrado_
 | Fetch all required data in parallel | `src/hooks/useSLAMetrics.ts` |
 | Falha de consulta nao pode virar "100% no prazo": quem decide o que mostrar | `src/hooks/useSLAMetrics.ts` |
 | Mesma regra dos outros paineis: src/lib/deliveryDuration.ts | `src/hooks/useSLAMetrics.ts` |
+| (Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas | `src/hooks/useSLOMetrics.ts` |
 | Latência (apenas operações com duração medida) | `src/hooks/useSLOMetrics.ts` |
 | Request notification permission | `src/hooks/useSecurityPushNotifications.ts` |
 | `passkey-login`): o navegador anonimo nao tem permissao para gravar em | `src/hooks/useWebAuthn.ts` |

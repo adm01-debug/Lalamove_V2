@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `40d623d01952fa4891f4b4699fa6d8c36565fcbc` (2026-11-29T09:58:00-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `1f37b38baca1788eb904ff371903af71fa8a96e1` (2026-11-29T12:03:28-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (679), SQL (230), JavaScript (116), Markdown (116), JSON (38), Shell (11), Python (8), YAML (8)
+- linguagens: TypeScript (680), SQL (230), JavaScript (116), Markdown (116), JSON (38), Shell (11), Python (8), YAML (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1231 |
-| arquivos_codigo | 794 |
-| linhas_codigo | 150237 |
+| arquivos_total | 1232 |
+| arquivos_codigo | 795 |
+| linhas_codigo | 150305 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 219 |
 | cron_jobs | 24 |
-| testes | 226 |
+| testes | 227 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 116 |
@@ -295,12 +295,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10385 nós · 21687 arestas · 742 comunidades · grafo do commit `40d623d0`
-- comunidades maiores: cn (216), lucide-react (173), App.tsx (144), react (140), ref_https (113), ref_node_path (98), DashboardRedesigned.tsx (97), DriversPage.tsx (81), dependencies (81), useRealtimeSubscriptions.ts (80), @tanstack/react-query (78), gerar.mjs (76)
+- 10387 nós · 21693 arestas · 735 comunidades · grafo do commit `1f37b38b`
+- comunidades maiores: cn (185), react (179), utils.ts (139), lucide-react (132), ref_https (115), MessagingSettingsPage.tsx (113), ref_node_path (105), geo-gateway/index.ts (95), lalamove-api/index.ts (93), schemas.ts (90), framer-motion (88), AdvancedReportsPage.tsx (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (48)
+- docs/qa/05-PROGRESSO.md (49)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (20)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `1f37b38` fix: orcamento de latencia do SLO deixa de travar em 0% livre (etapa 253) (#556)
 - 2026-11-29 `40d623d` fix: monitoramento de cache mostra as views com falha e a verificacao real (etapa 141) (#555)
 - 2026-11-29 `08788e7` fix: graficos agrupam e rotulam pelo dia local da operacao (etapa 140) (#554)
 - 2026-11-29 `276937d` fix: shorthand invalido no payload do canal n8n quebrava o deploy das edges (#552)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `7aea89b` fix: relatorio de custo soma em centavos e usa um so denominador (etapa 124) (#535)
 - 2026-11-29 `b35c179` fix(preditiva): pontualidade real no lugar do percentual fixo e filtro de risco correto (#532)
 - 2026-11-29 `c201b5b` fix(risco): cortes unicos 2,5/5/7,5 na edge e na UI (etapa 120) (#531)
-- 2026-11-29 `44a8157` fix(ci): zera baselines dos ratchets de tipo e versiona teto de bundle (#529)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

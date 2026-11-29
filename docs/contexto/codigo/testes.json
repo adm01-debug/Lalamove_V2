@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 226,
+ "total": 227,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 68,
   "guard (node --test)": 34,
-  "unit (vitest)": 106
+  "unit (vitest)": 107
  },
  "onde_ficam": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 30
+   "arquivos": 31
   },
   {
    "padrao": "e2e/",
@@ -1033,6 +1033,15 @@
     "src/hooks/useNotificationHistory.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/useSLOMetrics.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 54,
+   "testa": [
+    "src/hooks/useSLOMetrics.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/__tests__/filterValidSpecialRequests.test.ts",
@@ -2165,7 +2174,7 @@
   "src/hooks/useRegionResolver.ts": 1,
   "src/hooks/useRiskRules.ts": 1,
   "src/hooks/useSLAMetrics.ts": 1,
-  "src/hooks/useSLOMetrics.ts": 1,
+  "src/hooks/useSLOMetrics.ts": 2,
   "src/hooks/useTrackingHistory.ts": 1,
   "src/hooks/useWebhookEvents.ts": 1,
   "src/i18n/index.ts": 1,

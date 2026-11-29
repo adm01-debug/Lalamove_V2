@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "40d623d01952fa4891f4b4699fa6d8c36565fcbc",
+  "sha": "1f37b38baca1788eb904ff371903af71fa8a96e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 12:58 UTC",
-  "files_total": 1225,
-  "code_files": 1033,
-  "code_lines": 173264
+  "generated_at": "2026-11-29 15:03 UTC",
+  "files_total": 1226,
+  "code_files": 1034,
+  "code_lines": 173332
  },
  "version": "1.3.2",
- "facts_hash": "95516128e52e5867",
+ "facts_hash": "ccbbaee53778d801",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 432,
+   ".ts": 433,
    ".tsx": 247,
    ".sql": 230,
    ".mjs": 111,
@@ -22828,8 +22828,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 120,
-   "lines": 20495,
+   "files": 121,
+   "lines": 20563,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23033,10 +23033,10 @@
     "src/hooks/useRiskRules.ts",
     "src/hooks/useRole.ts",
     "src/hooks/useSLAMetrics.ts",
+    "src/hooks/useSLOMetrics.test.ts",
     "src/hooks/useSLOMetrics.ts",
     "src/hooks/useScheduledTheme.ts",
-    "src/hooks/useSecurityPushNotifications.ts",
-    "src/hooks/useServiceWorker.ts"
+    "src/hooks/useSecurityPushNotifications.ts"
    ]
   },
   {
@@ -29139,6 +29139,10 @@
    {
     "file": "src/hooks/useSLAMetrics.ts",
     "text": "Mesma regra dos outros paineis: src/lib/deliveryDuration.ts"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.ts",
+    "text": "(Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas"
    },
    {
     "file": "src/hooks/useSLOMetrics.ts",
@@ -39173,11 +39177,23 @@
    },
    {
     "file": "src/hooks/useSLOMetrics.ts",
+    "line": "* (Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.ts",
     "line": "* - Disponibilidade: 99.9% (razão de requisições bem-sucedidas)"
    },
    {
     "file": "src/hooks/useSLOMetrics.ts",
     "line": "* - Taxa de falhas: 1% (proporção de requisições com erro)"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.ts",
+    "line": "* O alvo e \"p95 <= latencyP95Ms\", entao a violacao tolerada e 5% das"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.ts",
+    "line": "* requisicoes acima do alvo. Consumido = quanto desses 5% ja foi gasto."
    },
    {
     "file": "src/hooks/useSLOMetrics.ts",
@@ -41088,6 +41104,34 @@
    {
     "file": "src/hooks/useNotificationHistory.test.ts",
     "name": "soma ledger e legado no mesmo criterio dos cards"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.test.ts",
+    "name": "latencyBudgetConsumed"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.test.ts",
+    "name": "saudavel com p95 abaixo do alvo NAO aparece com 0% livre (era o bug)"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.test.ts",
+    "name": "saudavel com folga real mostra orcamento livre"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.test.ts",
+    "name": "situacao saudavel deixa orcamento livre"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.test.ts",
+    "name": "todas dentro do alvo = 0% consumido"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.test.ts",
+    "name": "sem amostras nao consome orcamento"
+   },
+   {
+    "file": "src/hooks/useSLOMetrics.test.ts",
+    "name": "acima do tolerado satura em 999 e nao fica negativo"
    },
    {
     "file": "src/hooks/__tests__/realtimeChannels.test.ts",
@@ -71685,9 +71729,23 @@
     "// em vez do 100% fabricado que escondia atraso."
    ]
   },
+  "src/hooks/useSLOMetrics.test.ts": {
+   "path": "src/hooks/useSLOMetrics.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "latencyBudgetConsumed",
+    "saudavel com p95 abaixo do alvo NAO aparece com 0% livre (era o bug)",
+    "saudavel com folga real mostra orcamento livre",
+    "situacao saudavel deixa orcamento livre",
+    "todas dentro do alvo = 0% consumido",
+    "sem amostras nao consome orcamento",
+    "acima do tolerado satura em 999 e nao fica negativo"
+   ]
+  },
   "src/hooks/useSLOMetrics.ts": {
    "path": "src/hooks/useSLOMetrics.ts",
-   "lines": 314,
+   "lines": 328,
    "exports": [
     "type SLOWindow",
     "const SLO_TARGETS",
@@ -71696,6 +71754,7 @@
     "interface SLOIndicator",
     "interface SLOTimePoint",
     "interface SLOMetrics",
+    "function latencyBudgetConsumed",
     "function useSLOMetrics"
    ],
    "tables": [
@@ -71740,6 +71799,7 @@
     }
    ],
    "rule_comments": [
+    "(Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas",
     "Latência (apenas operações com duração medida)"
    ],
    "hooks": [
@@ -71753,8 +71813,11 @@
     "const hour = 60 * 60 * 1000;"
    ],
    "percents": [
+    "* (Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas",
     "* - Disponibilidade: 99.9% (razão de requisições bem-sucedidas)",
     "* - Taxa de falhas: 1% (proporção de requisições com erro)",
+    "* O alvo e \"p95 <= latencyP95Ms\", entao a violacao tolerada e 5% das",
+    "* requisicoes acima do alvo. Consumido = quanto desses 5% ja foi gasto.",
     "// Dentro de 0,1% do alvo ainda é \"em risco\"",
     "const availBudget = 100 - SLO_TARGETS.availability; // ex.: 0.1%"
    ],
@@ -84674,10 +84737,21 @@
   }
  },
  "git": {
-  "sha": "40d623d01952fa4891f4b4699fa6d8c36565fcbc",
+  "sha": "1f37b38baca1788eb904ff371903af71fa8a96e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "1f37b38",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: orcamento de latencia do SLO deixa de travar em 0% livre (etapa 253) (#556)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useSLOMetrics.test.ts",
+     "src/hooks/useSLOMetrics.ts"
+    ]
+   },
    {
     "sha": "40d623d",
     "date": "2026-11-29",
@@ -85007,16 +85081,6 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql"
     ]
-   },
-   {
-    "sha": "dc82efa",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "infra: tira a chave do dispatcher de cron.job.command (#430)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -85039,6 +85103,14 @@
    [
     "docs/agentes/regras-dominio.md",
     2
+   ],
+   [
+    "src/hooks/useSLOMetrics.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useSLOMetrics.ts",
+    1
    ],
    [
     "src/hooks/useCacheViews.test.ts",
@@ -85090,14 +85162,6 @@
    ],
    [
     "src/components/orders/NewOrderDialog.tsx",
-    1
-   ],
-   [
-    "src/lib/approach.test.ts",
-    1
-   ],
-   [
-    "src/lib/approach.ts",
     1
    ]
   ]

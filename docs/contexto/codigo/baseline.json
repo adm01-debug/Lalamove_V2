@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "40d623d01952fa4891f4b4699fa6d8c36565fcbc",
+  "commit": "1f37b38baca1788eb904ff371903af71fa8a96e1",
   "branch": "main",
-  "data_commit": "2026-11-29T09:58:00-03:00",
+  "data_commit": "2026-11-29T12:03:28-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "1f37b38",
+    "data": "2026-11-29",
+    "assunto": "fix: orcamento de latencia do SLO deixa de travar em 0% livre (etapa 253) (#556)"
+   },
    {
     "sha": "40d623d",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "52eac68",
     "data": "2026-11-29",
     "assunto": "docs: CI e deploy refletem o estado real de 29/11 (etapa 102) (#513)"
-   },
-   {
-    "sha": "b43c8f3",
-    "data": "2026-11-29",
-    "assunto": "docs: github-ci.md registra a branch protection real da main (etapa 103) (#514)"
    }
   ],
-  "arquivos_mudados_7d": 449,
+  "arquivos_mudados_7d": 428,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,19 +153,19 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
     "mudancas": 40
    },
    {
-    "pasta": "src/components/orders",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 33
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 33
+    "pasta": "src/components/orders",
+    "mudancas": 32
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -274,11 +274,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/orders/AddressAutocomplete.tsx",
-    "mudancas": 9
+    "arquivo": "src/App.tsx",
+    "mudancas": 8
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/components/orders/AddressAutocomplete.tsx",
     "mudancas": 8
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1231,
-  "arquivos_codigo": 794,
-  "linhas_codigo": 150237,
+  "arquivos_total": 1232,
+  "arquivos_codigo": 795,
+  "linhas_codigo": 150305,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 226,
+  "testes": 227,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -519,8 +519,8 @@
    "linhas": 30174
   },
   "src/hooks": {
-   "arquivos": 120,
-   "linhas": 20495
+   "arquivos": 121,
+   "linhas": 20563
   },
   "src/i18n": {
    "arquivos": 1,
