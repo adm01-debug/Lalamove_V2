@@ -133,12 +133,12 @@ test('a publicacao vem das migrations e inclui ADD TABLE dentro de bloco DO $$',
 // nenhum evento chega. Corrigir e' decisao do dono (migration de ALTER
 // PUBLICATION ou remocao da assinatura). O teste trava o conjunto: se aparecer
 // UMA assinatura morta nova, ele falha.
-const ASSINATURAS_MORTAS_CONHECIDAS = [
-  'public.auth_logs',
-  'public.blocked_ips',
-  'public.mfa_sessions',
-  'public.new_device_alerts',
-];
+// Era a lista das 4 assinaturas mortas. Elas foram publicadas por
+// supabase/migrations/20261109004100_add_security_tables_to_realtime.sql (conferido em
+// producao: pg_publication_tables traz auth_logs, blocked_ips, mfa_sessions e
+// new_device_alerts), entao a expectativa correta e' nenhuma assinatura morta. Manter o
+// array antigo fazia o teste acusar um problema que ja tinha sido resolvido.
+const ASSINATURAS_MORTAS_CONHECIDAS = [];
 
 test('nenhuma assinatura dinamica e nenhuma assinatura morta nova no repositorio', () => {
   const publicacao = baselineDaPublicacao(path.join(RAIZ, 'supabase/migrations'));

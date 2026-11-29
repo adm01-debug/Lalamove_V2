@@ -65,8 +65,18 @@ test('resolverCaminhoPermitido recusa ".." relativo, absoluto fora e escape do r
     () => resolverCaminhoPermitido('/etc/passwd', 'entrada'),
     /fora das raizes permitidas/,
   );
+  // Escape que sai do repo mas ainda cai numa raiz permitida (no Linux o repo vive sob
+  // /home, entao `..` da raiz cai em /home). A prova de escape tem de ir para fora de
+  // TODAS as raizes; com /tmp sendo raiz legitima, `RAIZ_REPO/../fora.json` caia em /tmp
+  // e passava por acidente, independente da guarda funcionar.
+  const foraDeTudo = path.resolve(RAIZ_REPO, '..', '..', '..', 'fora-de-todas-as-raizes.json');
+  assert.equal(
+    RAIZES_PERMITIDAS.some((raiz) => estaDentro(path.resolve(raiz), foraDeTudo)),
+    false,
+    'o caminho de prova caiu numa raiz permitida; ajuste o teste e nao a guarda',
+  );
   assert.throws(
-    () => resolverCaminhoPermitido(path.join(RAIZ_REPO, '..', 'fora.json'), 'entrada'),
+    () => resolverCaminhoPermitido(foraDeTudo, 'entrada'),
     /fora das raizes permitidas/,
   );
 });

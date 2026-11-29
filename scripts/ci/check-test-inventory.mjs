@@ -191,7 +191,17 @@ export function orfaosDeno() {
   const ciYaml = read('.github/workflows/ci.yml');
   if (ciYaml.includes(CI_TS_GLOB)) return [];
   const citados = new Set([...ciYaml.matchAll(/\bsupabase\/functions\/\S+\.test\.ts\b/g)].map((m) => m[0]));
-  return noDisco.filter((f) => !citados.has(f));
+  // Etapa 113 (M-034): o ci.yml roda suites inteiras por diretorio (`deno test supabase/functions/
+  // geo-gateway/`). Sem creditar o diretorio, 21 dos 24 testes apareciam como orfaos e o script
+  // virava ruido. O README ja prometia "(ou coberto pelo glob)"; aqui vale o mesmo para diretorio.
+  const diretorios = new Set(
+    [...ciYaml.matchAll(/\bsupabase\/functions\/[A-Za-z0-9_./-]*\//g)]
+      .map((m) => m[0].replace(/^supabase\/functions\//, ''))
+      .filter((d) => d === '' || noDisco.some((f) => f.startsWith(`supabase/functions/${d}`))),
+  );
+  return noDisco.filter(
+    (f) => !citados.has(f) && ![...diretorios].some((d) => f.startsWith(`supabase/functions/${d}`)),
+  );
 }
 
 /** Roda o inventário inteiro. `[]` = tudo coberto. */

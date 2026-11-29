@@ -209,10 +209,43 @@ jobs:
       - name: Run messaging channel tests (zapp, sms)
         run: deno test supabase/functions/_shared/channels/
 
+      # Etapa 113 (M-034): estes dois arquivos existiam e nenhum passo os rodava. Codigo puro:
+      # arredondamento de coordenada (precisao do ponto no mapa) e normalizacao de telefone
+      # do motorista (numero errado = SMS perdido). O `external-db-bridge/index.test.ts` nao
+      # entra aqui: ele chama a edge IMPLANTADA e exige secrets, vai no job de integracao.
+      - name: Run shared unit tests (geo-precision, phone)
+        run: |
+          deno test supabase/functions/_shared/geo-precision.test.ts \
+            supabase/functions/_shared/phone.test.ts
+
       # Etapa 96: assinatura HMAC do callback do Zapp, janela anti-replay, maquina
       # de estados do ledger e escrita de inbound. Tudo com fetch/cliente fake.
       - name: Run zapp-callback tests
         run: deno test --allow-env supabase/functions/zapp-callback/
+
+      # Etapa 113 (M-034): route-analyzer/gate.test.ts (rate limit de IA por papel) e
+      # test-notification/webhook.test.ts (resolucao do webhook n8n) tambem existiam sem
+      # passo. E as suites de scripts/db-audit/ (drift de migration, manifesto, grants,
+      # realtime) nunca rodaram na CI: 227 testes escritos e nunca exercitados.
+      - name: Run route-analyzer and test-notification tests
+        run: |
+          deno test supabase/functions/route-analyzer/gate.test.ts \
+            supabase/functions/test-notification/webhook.test.ts
+      - name: Run db-audit suites
+        run: node --test scripts/db-audit/*.test.mjs
+      # Etapa 113 (M-034): guarda de path traversal, auditores de contraste, guardas de
+      # layout/largura e scripts do Vercel (build ignorado, alvo de release, producao).
+      # 80 testes escritos que nenhum workflow rodava.
+      - name: Run scripts suites (lib, qa, ui-audit, vercel)
+        run: |
+          node --test scripts/lib/*.test.mjs \
+            scripts/qa/*.unit.mjs \
+            scripts/ui-audit/*.unit.mjs \
+            scripts/vercel/*.unit.mjs
+      # Guarda de inventario: qualquer .test.ts ou suite .mjs nova sem passo que a rode
+      # vira CI vermelha aqui, em vez de dormir no repo como as de cima dormiam.
+      - name: Inventario de testes (todo teste tem passo que o roda)
+        run: node scripts/ci/check-test-inventory.mjs
       # job-worker, send-notification e lalamove-api tinham testes no repo que
       # nenhum workflow executava: ETA, cadencia, replay de trajeto, opt-out e
       # fallback de geocode podiam quebrar sem o CI ficar vermelho.
@@ -325,7 +358,12 @@ jobs:
           echo "SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}" >> .env
           echo "SUPABASE_SERVICE_ROLE_KEY=dummy-not-used-by-tests" >> .env
       - name: Run Edge Function I/O integration tests
-        run: deno test --allow-net --allow-env --allow-read supabase/functions/_shared/contract.integration.test.ts
+        run: |
+          # Etapa 113 (M-034): o teste do bridge existia e nenhum workflow rodava; ele fala com
+          # a edge external-db-bridge IMPLANTADA, por isso tem de ficar aqui e nao no unitario.
+          deno test --allow-net --allow-env --allow-read \
+            supabase/functions/_shared/contract.integration.test.ts \
+            supabase/functions/external-db-bridge/index.test.ts
 
   geo-sql-tests:
     name: Geo geometry SQL tests
