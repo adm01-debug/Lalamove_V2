@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { QueryState } from '@/components/ui/query-state';
 import { useDeliveryMetrics, useDriverDeliveryStats, useDeliveryTrends } from '@/hooks/useDeliveryMetrics';
+import { localDayLabel } from '@/lib/localDay';
 import { 
   PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar,
   XAxis, YAxis, Tooltip, CartesianGrid, Area, AreaChart, Legend
@@ -43,7 +44,7 @@ export function DeliveryMetricsPage() {
 
   const statusData = dm ? Object.entries(dm.byStatus).map(([s, c]) => ({ name: STATUS_LABELS[s] || s, value: c, color: STATUS_COLORS[s] || 'hsl(var(--muted))' })).filter(d => d.value > 0) : [];
   const vehicleData = dm ? Object.entries(dm.byVehicleType).map(([t, c]) => ({ name: VEHICLE_LABELS[t] || t, value: c, color: VEHICLE_COLORS[t] || 'hsl(var(--primary))' })).filter(d => d.value > 0) : [];
-  const trendData = trends?.map(t => ({ ...t, dateLabel: new Date(t.date).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit' }) })) || [];
+  const trendData = trends?.map(t => ({ ...t, dateLabel: localDayLabel(t.date) })) || [];
 
   return (
     <div className="p-6 space-y-6">

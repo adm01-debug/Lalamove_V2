@@ -360,14 +360,14 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 130 — Quatro eventos que não mudam status gravam uma transição falsa para 'ON_GOING' no histórico do pedido — onda 3 — Média
 - [x] 131 — Troca de motorista duplica pedidos de aprovação: a fila não tem unicidade por pedido e a edge não checa se já existe um pendente — onda 3 — Média
 - [x] 132 — check-driver-alerts alerta sobre pedidos já encerrados: não filtra nem o status do pedido nem o rastreio encerrado — onda 3 — Média
-- [ ] 133 — Negação de papel do ProtectedRoute (o único portão RBAC do app) não tem teste em lugar nenhum — onda 3 — Média
-- [ ] 134 — Teste e2e obrigatório bate no endpoint real de recuperação de senha, sem interceptar, e só passa no caminho feliz — onda 3 — Média
-- [ ] 135 — src/__tests__/improvements-validation.test.tsx: 40 testes que não importam uma linha do aplicativo — onda 3 — Média
-- [ ] 136 — Atribuir papel exige UUID digitado à mão e revogar não pede confirmação — onda 3 — Média
-- [ ] 137 — Validação de IP rejeita IPv6 abreviado, inclusive o exemplo do próprio formulário — onda 3 — Média
-- [ ] 138 — Raio e ETA de aproximacao do pedido so sao validados pelo navegador: valor negativo desliga o aviso em silencio — onda 3 — Média
-- [ ] 139 — "Tempo médio de entrega" calculado com três denominadores diferentes, um deles subestimando a média — onda 3 — Média
-- [ ] 140 — Gráficos diários usam o dia em UTC enquanto o rótulo é o dia local: pedidos da noite caem no dia seguinte e a tendência exibe a data errada — onda 3 — Média
+- [x] 133 — Negação de papel do ProtectedRoute (o único portão RBAC do app) não tem teste em lugar nenhum — onda 3 — Média
+- [x] 134 — Teste e2e obrigatório bate no endpoint real de recuperação de senha, sem interceptar, e só passa no caminho feliz — onda 3 — Média
+- [x] 135 — src/__tests__/improvements-validation.test.tsx: 40 testes que não importam uma linha do aplicativo — onda 3 — Média
+- [x] 136 — Atribuir papel exige UUID digitado à mão e revogar não pede confirmação — onda 3 — Média
+- [x] 137 — Validação de IP rejeita IPv6 abreviado, inclusive o exemplo do próprio formulário — onda 3 — Média
+- [x] 138 — Raio e ETA de aproximacao do pedido so sao validados pelo navegador: valor negativo desliga o aviso em silencio — onda 3 — Média
+- [x] 139 — "Tempo médio de entrega" calculado com três denominadores diferentes, um deles subestimando a média — onda 3 — Média
+- [x] 140 — Gráficos diários usam o dia em UTC enquanto o rótulo é o dia local: pedidos da noite caem no dia seguinte e a tendência exibe a data errada — onda 3 — Média
 - [ ] 141 — Monitoramento de Cache esconde justamente as views com falha e mostra "última verificação" da view errada — onda 3 — Média
 
 ### Onda 4 — Funcionalidades incompletas
