@@ -4,7 +4,7 @@
 // Rotaciona tokens Bitrix24 que estão próximos de expirar
 // Deve ser chamada periodicamente (ex: a cada hora via cron job externo)
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { logger } from '../_shared/logger.ts';
 import {
   errorResponse,
@@ -33,7 +33,7 @@ interface RefreshResponse {
 }
 
 async function recordRotationFailure(
-  supabase: ReturnType<typeof createClient>,
+  supabase: SupabaseClient,
   failures: Array<{ domain: string; error?: string }>,
 ): Promise<void> {
   if (failures.length === 0) return;

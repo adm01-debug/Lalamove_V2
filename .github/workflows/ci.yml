@@ -185,6 +185,26 @@ jobs:
       - name: Run lalamove-uapi tests (extrato, saude da sessao)
         run: deno test --allow-net --allow-env supabase/functions/lalamove-uapi/
 
+  # Etapa 119 (M-040): nenhum dos checks obrigatorios compilava as edges, e e ali que
+  # um erro significa pedido nao criado ou rastreamento parado. Deliberadamente FORA
+  # de `branch_protection_main` enquanto for novo: subir como required trava as PRs
+  # abertas ate elas serem rebaseadas. Medido em 29/11: 30 arquivos, 10 erros -> 0.
+  edge-typecheck:
+    name: Deno Check das edge functions
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      # `nodeModulesDir: auto` porque `esm.sh/@supabase/supabase-js` resolve
+      # `npm:@supabase/realtime-js` pelo node_modules (o repo nao tem deno.json).
+      - name: deno check em todas as edges
+        run: |
+          printf '{ "nodeModulesDir": "auto" }' > "$RUNNER_TEMP/deno.json"
+          deno check --config "$RUNNER_TEMP/deno.json" $(find supabase/functions -name index.ts | sort)
+
   sql-geo-tests:
     name: SQL Geo Trigger Tests
     runs-on: ubuntu-24.04
