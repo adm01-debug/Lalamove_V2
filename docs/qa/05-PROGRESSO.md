@@ -357,7 +357,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 127 — A regra de transição existe, está testada e verde, mas nenhum código de produção a chama — e o P-09 declara o problema obsoleto por causa dela — onda 3 — Média
 - [ ] 128 — Evento de POD repetido ou fora de ordem apaga a foto e a data de entrega já gravadas — onda 3 — Média
 - [ ] 129 — Pedido em 'ASSIGNING_DRIVER', 'DELIVERING' ou 'QUOTED' joga o negócio de volta para a etapa 'Novo' no Bitrix24 — onda 3 — Média
-- [ ] 130 — Quatro eventos que não mudam status gravam uma transição falsa para 'ON_GOING' no histórico do pedido — onda 3 — Média
+- [x] 130 — Quatro eventos que não mudam status gravam uma transição falsa para 'ON_GOING' no histórico do pedido — onda 3 — Média
 - [ ] 131 — Troca de motorista duplica pedidos de aprovação: a fila não tem unicidade por pedido e a edge não checa se já existe um pendente — onda 3 — Média
 - [ ] 132 — check-driver-alerts alerta sobre pedidos já encerrados: não filtra nem o status do pedido nem o rastreio encerrado — onda 3 — Média
 - [ ] 133 — Negação de papel do ProtectedRoute (o único portão RBAC do app) não tem teste em lugar nenhum — onda 3 — Média
@@ -769,6 +769,17 @@ px eslint src/hooks/usePredictiveAnalysis.ts 0 problema.
 - [x] `useAdvancedReports` passou a usar os tres: total, total por centro de custo e percentual saem de `sumCents`.
 - [x] Denominador unico para "custo medio": media por centro de custo e `costPerKm` agora dividem so pelos pedidos/distancia que tem custo. Antes `avg` dividia pelo total do grupo e `costPerKm` dividia o custo de alguns pedidos pela distancia de todos - os dois saiam menores que a realidade.
 - Evidencia: `src/lib/money.test.ts` -> 7 passed (inclui 1000 x 0,01 = 10,00 e 0,1 + 0,2 = 0,3); `npx tsc -b --force` -> 0 erros; ESLint nos 3 arquivos -> 0 problemas.
+
+### Etapa 130 - M-051: evento sem mudanca de status gravado como transicao para ON_GOING (concluida 01/12/2026)
+
+**Causa** - Seis escritas em `lalamove_status_history` preenchiam `status: 'ON_GOING'` apenas para satisfazer a coluna NOT NULL, embora o evento nao mude estado: `POD_STATUS_CHANGED` (`lalamove-webhook/index.ts:810`), `POP_STATUS_CHANGED` (`:854`), `DELIVERY_CODE_STATUS_CHANGED` (`:875`), `ORDER_REPLACED` (`:948`), `ORDER_EDITED` (`:977`) e `ORDER_AMOUNT_CHANGED` (`:1042`). A coluna virou `text` livre (migration 20261122120100:55-64), nada barrava o valor, e `buildOrderTimeline` lia cada linha como transicao - mudar o preco de um pedido aparecia no historico como "voltou para Motorista a caminho" e a tela marcava `outOfOrder` num pedido saudavel.
+
+**Correcao** - Duas frentes:
+- `supabase/migrations/20261201140000_status_history_guard.sql`: CHECK `lalamove_status_history_status_vocabulary` (NOT VALID) restringindo a coluna ao vocabulario real - valor inventado deixa de entrar.
+- Leitor: `lalamoveTimeline.ts` exporta `EVENT_ONLY_REASON_PREFIXES` e `isEventOnlyReason`; o evento desses motivos entra com `eventOnly: true` e `canonical: null`, **nao** entra no ranking de etapas e nao gera `outOfOrder`. `StatusTimeline.tsx` mostra "Evento do pedido, sem mudanca de etapa.". Vale tambem para as linhas antigas ja gravadas como `ON_GOING`.
+- Escritor: o webhook grava o **status real do pedido** (`currentOrderStatus()`) nesses seis casos; o motivo continua identificando o evento. A coluna nunca mais recebe valor falso.
+
+**Validado** - `src/lib/__tests__/lalamoveTimeline.test.ts`: 21 testes, incluindo o caso completo (4 eventos no meio de uma entrega nao produzem `outOfOrder`, `currentStatus` segue `COMPLETED`), a linha legada `ORDER_REPLACED: A -> B` lida como evento sem virar etapa, e transicao real (`DELIVERING`) seguindo transicao. `npx tsc -b --force` 0; `npx eslint` 0; `deno check` de `lalamove-webhook` 0.
 
 ## Achados novos durante a execução
 
