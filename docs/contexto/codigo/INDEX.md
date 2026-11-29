@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4f34be82eb5ae407ec738d493cf4be6dd9549929` (2026-11-29T02:13:00-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `b39b612f94f6531269bad968dfd8aa1ff9e88ed8` (2026-11-29T02:40:55-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -259,7 +259,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `weekly-cleanup-cron-logs` 0 4 * * 0 (20260109205309_5747a020-5d75-4401-a623-b5688143f754.sql)
 
 ## Integrações externas
-- SDKs: CSV (papaparse), IndexedDB (idb), Lovable Cloud, Mapbox GL, Postgres (pg, scripts), Recharts, Supabase, Web Vitals, XLSX (export), i18next, jsPDF (export), react-query, zod, zustand
+- SDKs: CSV (papaparse), IndexedDB (idb), Lovable Cloud, Mapbox GL, Postgres (pg, scripts), Recharts, Supabase, Web Vitals, i18next, jsPDF (export), react-query, zod, zustand
 - serviços por edge: Lalamove API v3 (5), Notificações/Alertas (5), Dados externos (3), Bitrix24 (2), Manutenção/DDL (2), Motoristas (2), Fila de jobs (1), Lovable AI (custo por token) (1), Mapbox (1), Segredos/token (1)
 - hosts mais citados: iecgydonctmabiijadsf.supabase.co, api.supabase.com, api.mapbox.com, www.google.com, br-uapi.lalamove.com, supabase.com, web.lalamove.com, api.resend.com, lalamove-v2.vercel.app, maps.googleapis.com, rest.lalamove.com, routes.googleapis.com, x.supabase.co, a.tile.openstreetmap.org, abc.supabase.co
 - webhooks recebidos (verify_jwt=false): lalamove-webhook, llm-wh, mcp-query, telemetry-csp-report
@@ -295,13 +295,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10299 nós · 21451 arestas · 713 comunidades · grafo do commit `4f34be82`
-- comunidades maiores: cn (192), lucide-react (165), react (153), client.ts (129), App.tsx (114), ref_https (109), ref_node_path (107), framer-motion (93), GeoBlockingPage.tsx (92), schemas.ts (86), dependencies (81), AlertsPage.tsx (77)
+- 10305 nós · 21460 arestas · 732 comunidades · grafo do commit `b39b612f`
+- comunidades maiores: button.tsx (188), cn (179), ref_https (136), App.tsx (117), badge.tsx (108), @tanstack/react-query (105), ref_node_path (103), AppLayout (90), geo-gateway/index.ts (89), schemas.ts (88), client.ts (88), providers/types.ts (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
-- docs/qa/05-PROGRESSO.md (38)
+- docs/qa/05-PROGRESSO.md (39)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (17)
@@ -398,6 +398,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `b39b612` fix(deps): xlsx vem de @e965/xlsx no registro npm, nao do cdn.sheetjs.com (#526)
+- 2026-11-29 `8ab1102` docs: recompoe evidencia das etapas 105 e 107-113 no progresso (#524)
 - 2026-11-29 `4f34be8` fix: troca de motorista grava historico com order_id e old_status (#517)
 - 2026-11-29 `6f3f08b` docs: github-ci.md reflete os 5 workflows e os 12 jobs reais (etapa 104) (#515)
 - 2026-11-29 `52eac68` docs: CI e deploy refletem o estado real de 29/11 (etapa 102) (#513)
@@ -411,8 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `87b5e6b` fix: alertas em tempo real passam a ter um unico assinante no AppLayout (#496)
 - 2026-11-28 `7138081` fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)
 - 2026-11-28 `7b1435a` docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)
-- 2026-11-28 `bb94679` fix: CORS decidido por origem da requisicao (etapa 058) (#470)
-- 2026-11-28 `bbdcad2` docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

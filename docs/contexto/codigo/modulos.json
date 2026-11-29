@@ -3962,8 +3962,8 @@
     "services"
    ],
    "pacotes_externos": [
-    "web-vitals",
-    "xlsx"
+    "@e965/xlsx",
+    "web-vitals"
    ]
   }
  ]

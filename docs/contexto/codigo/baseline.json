@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4f34be82eb5ae407ec738d493cf4be6dd9549929",
+  "commit": "b39b612f94f6531269bad968dfd8aa1ff9e88ed8",
   "branch": "main",
-  "data_commit": "2026-11-29T02:13:00-03:00",
+  "data_commit": "2026-11-29T02:40:55-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "b39b612",
+    "data": "2026-11-29",
+    "assunto": "fix(deps): xlsx vem de @e965/xlsx no registro npm, nao do cdn.sheetjs.com (#526)"
+   },
+   {
+    "sha": "8ab1102",
+    "data": "2026-11-29",
+    "assunto": "docs: recompoe evidencia das etapas 105 e 107-113 no progresso (#524)"
+   },
    {
     "sha": "4f34be8",
     "data": "2026-11-29",
@@ -121,19 +131,9 @@
     "sha": "6e3e44b",
     "data": "2026-11-28",
     "assunto": "fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)"
-   },
-   {
-    "sha": "2814d75",
-    "data": "2026-11-28",
-    "assunto": "fix: papel temporario vencido deixa de liberar acesso na interface (#449)"
-   },
-   {
-    "sha": "fd1d050",
-    "data": "2026-11-28",
-    "assunto": "fix: login por biometria verifica a assinatura no servidor (#438)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 434,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "src/components/orders",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -274,16 +274,16 @@
     "mudancas": 10
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/pages/LiveMapPage.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 8
    },
    {
     "arquivo": "src/components/orders/NewOrderDialog.tsx",
@@ -294,7 +294,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "arquivo": "package-lock.json",
     "mudancas": 7
    }
   ],

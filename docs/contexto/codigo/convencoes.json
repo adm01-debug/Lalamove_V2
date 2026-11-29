@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(deps): xlsx vem de @e965/xlsx no registro npm, nao do cdn.sheetjs.com (#526)",
+   "docs: recompoe evidencia das etapas 105 e 107-113 no progresso (#524)",
    "fix: troca de motorista grava historico com order_id e old_status (#517)",
    "docs: github-ci.md reflete os 5 workflows e os 12 jobs reais (etapa 104) (#515)",
-   "docs: CI e deploy refletem o estado real de 29/11 (etapa 102) (#513)",
-   "docs: github-ci.md registra a branch protection real da main (etapa 103) (#514)",
-   "docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)"
+   "docs: CI e deploy refletem o estado real de 29/11 (etapa 102) (#513)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

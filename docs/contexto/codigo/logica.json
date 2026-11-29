@@ -1370,7 +1370,7 @@
    "edges": [],
    "env": [],
    "externos": [
-    "xlsx"
+    "@e965/xlsx"
    ],
    "zod_schemas": 0,
    "flags": [],
