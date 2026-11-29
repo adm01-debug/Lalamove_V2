@@ -73,7 +73,10 @@ export function SLADashboardPage() {
     return { color: 'text-destructive', bg: 'bg-destructive/20', label: 'Crítico' };
   };
 
-  const slaStatus = getSLAStatus(metrics.onTimeRate);
+  // Sem entrega concluida hoje nao ha taxa: melhor "sem dados" do que 100% fabricado.
+  const slaStatus = metrics.onTimeRate === null
+    ? { color: 'text-muted-foreground', bg: 'bg-muted/40', label: 'Sem dados' }
+    : getSLAStatus(metrics.onTimeRate);
 
   return (
     <div className="p-6 space-y-6">
@@ -123,13 +126,13 @@ export function SLADashboardPage() {
                   fill="none"
                   strokeLinecap="round"
                   className={slaStatus.color}
-                  strokeDasharray={`${(metrics.onTimeRate / 100) * 502.65} 502.65`}
+                  strokeDasharray={`${((metrics.onTimeRate ?? 0) / 100) * 502.65} 502.65`}
                   style={{ transition: 'stroke-dasharray 0.5s ease' }}
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <span className={cn("text-5xl font-bold", slaStatus.color)}>
-                  {metrics.onTimeRate}%
+                  {metrics.onTimeRate === null ? '—' : `${metrics.onTimeRate}%`}
                 </span>
                 <Badge className={cn("mt-2", slaStatus.bg, slaStatus.color)}>
                   {slaStatus.label}

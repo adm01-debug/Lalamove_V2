@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useCallback } from 'react';
 import { useSLAMetricsRealtime } from './useRealtimeSubscriptions';
+import { logger } from '@/utils/logger';
 
 export interface SLAMetrics {
   // Delivery metrics
@@ -9,7 +10,7 @@ export interface SLAMetrics {
   onTimeDeliveries: number;
   lateDeliveries: number;
   atRiskDeliveries: number;
-  onTimeRate: number;
+  onTimeRate: number | null;
   
   // Time metrics
   avgDeliveryTime: number;
@@ -45,36 +46,43 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     activeTrackingResult,
     alertsResult,
     approvalsResult,
-    driversResult
   ] = await Promise.all([
     supabase
       .from('lalamove_orders')
-      .select('*')
+      .select('status, scheduled_at, estimated_delivery, actual_delivery, created_at')
       .gte('created_at', todayStart.toISOString()),
     supabase
       .from('active_tracking')
-      .select('*, driver:drivers(name, vehicle_type)')
+      .select('tracking_status, is_stopped, is_on_route, speed')
       .eq('tracking_status', 'ACTIVE'),
     supabase
       .from('alerts')
-      .select('*')
+      .select('severity')
       .eq('is_dismissed', false)
       .gte('created_at', todayStart.toISOString()),
     supabase
       .from('driver_approval_queue')
-      .select('*')
+      .select('id')
       .eq('status', 'PENDING'),
-    supabase
-      .from('drivers')
-      .select('*')
-      .in('status', ['APPROVED', 'WHITELIST'])
   ]);
+
+  // Falha de consulta nao pode virar "100% no prazo": quem decide o que mostrar
+  // e a tela, que ja tem o ramo de erro (`SLADashboardPage`, `error || !metrics`).
+  const falha = [
+    ['lalamove_orders', ordersResult.error],
+    ['active_tracking', activeTrackingResult.error],
+    ['alerts', alertsResult.error],
+    ['driver_approval_queue', approvalsResult.error],
+  ].find(([, error]) => error);
+  if (falha) {
+    logger.error(`Error fetching SLA metrics (${falha[0]}):`, falha[1]);
+    throw falha[1];
+  }
 
   const orders = ordersResult.data || [];
   const activeTracking = activeTrackingResult.data || [];
   const alerts = alertsResult.data || [];
   const pendingApprovals = approvalsResult.data || [];
-  // Note: driversResult fetched for potential future use
   const completedOrders = orders.filter(o => o.status === 'COMPLETED');
   const activeOrders = orders.filter(o => ['ON_GOING', 'PICKED_UP', 'MATCHED'].includes(o.status));
   
@@ -161,14 +169,18 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     count
   }));
 
+  // Sem entrega concluida hoje nao existe taxa: `null` (a tela mostra "sem dados")
+  // em vez do 100% fabricado que escondia atraso.
+  const onTimeRate = completedOrders.length > 0
+    ? Math.round((onTimeOrders.length / completedOrders.length) * 100)
+    : null;
+
   return {
     totalActiveDeliveries: activeOrders.length,
     onTimeDeliveries: onTimeOrders.length,
     lateDeliveries: lateOrders.length,
     atRiskDeliveries: atRiskOrders.length,
-    onTimeRate: completedOrders.length > 0 
-      ? Math.round((onTimeOrders.length / completedOrders.length) * 100)
-      : 100,
+    onTimeRate,
     avgDeliveryTime,
     avgPickupTime: Math.round(avgDeliveryTime * 0.3), // Estimate
     fastestDelivery,

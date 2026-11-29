@@ -279,7 +279,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 068 — Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia — onda 2 — Alta
 - [ ] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
 - [ ] 070 — Botão "Avaliar motorista" nunca mostra o resultado: o hook lê um formato de resposta que a edge evaluate-driver não devolve — onda 2 — Alta
-- [ ] 071 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo" — onda 2 — Alta
+- [x] 071 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo" — onda 2 — Alta
 - [ ] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
 - [ ] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
 - [ ] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
@@ -549,3 +549,13 @@ de impacto, e siga a etapa em curso.
   > UPDATE condicional so quando `oldStatus` existe; erro do UPDATE vai para log +
   > `webhook_events` (`STATUS_UPDATE_FAILED`) em vez de silencio.
   > `deno test _shared/orderStatus.test.ts` = **10 passed**; `deno check` limpo.
+  > `deno test _shared/orderStatus.test.ts` = **10 passed**; `deno check` limpo.
+
+- [x] 071 — Painel de SLA sem número fabricado e sem varredura inútil (A-033)
+  > `useSLAMetrics`: sumiu a consulta a `drivers` (`select('*')` a cada ciclo, sem uso); as
+  > quatro consultas restantes passaram a selecionar só as colunas lidas; erro de qualquer uma
+  > agora é logado e **lançado** (antes tudo caía em `|| []` e a tela publicava 100% no prazo
+  > justamente quando a leitura falhava); `onTimeRate` virou `number | null` — sem entrega
+  > concluída hoje é `null`. `SLADashboardPage` mostra "Sem dados" e `—` nesse caso.
+  > `vitest run useSLAMetrics.test.ts` = **5 passed** (inclui o caso de erro propagado e a
+  > garantia de que `drivers` não é consultado); suíte completa = **1169 passed**; `tsc` limpo.
