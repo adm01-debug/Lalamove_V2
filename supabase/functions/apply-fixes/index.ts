@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
           if (error) throw error
           results.push(`OK: ${sql.substring(0, 50)}`)
         } catch (err) {
-          results.push(`ERR: ${err instanceof Error ? err.message : String(err)}`)
+          results.push(`ERR: ${err.message}`)
         }
       }
 
@@ -71,8 +71,7 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
-    return new Response(JSON.stringify({ error: message }), {
+    return new Response(JSON.stringify({ error: 'Internal server error' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
