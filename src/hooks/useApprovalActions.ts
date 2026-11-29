@@ -18,20 +18,40 @@ class ApprovalAlreadyDecidedError extends Error {
   }
 }
 
-type QueueDecision = {
-  status: 'APPROVED' | 'REJECTED';
-  reviewed_at: string;
-  decision_notes: string;
+type Decision = 'APPROVE' | 'REJECT' | 'UNDO';
+
+type DecideArgs = {
+  approvalId: string;
+  decision: Decision;
+  driverStatus?: string;
+  notes?: string;
+  driverPatch?: Record<string, unknown>;
+  expectedQueueStatus?: string;
+  expectedDriverStatus?: string;
 };
 
-async function decideQueueItem(approvalId: string, patch: QueueDecision) {
-  const { data, error } = await supabase.from('driver_approval_queue')
-    .update(patch)
-    .eq('id', approvalId)
-    .eq('status', 'PENDING')
-    .select('id');
+/**
+ * Etapa 122 (M-043): fila e cadastro do motorista mudam na MESMA transacao, e
+ * 
+eviewed_by e gravado no servidor com auth.uid() (autor confiavel). A guarda
+ * da etapa 094 continua: _expected_queue_status faz a decisao valer so para a
+ * solicitacao ainda pendente e devolve ALREADY_DECIDED quando outro gestor decidiu.
+ */
+async function decideApproval(args: DecideArgs) {
+  const { data, error } = await supabase.rpc('decide_driver_approval', {
+    _approval_id: args.approvalId,
+    _decision: args.decision,
+    _driver_status: args.driverStatus ?? 'PENDING_APPROVAL',
+    _notes: args.notes ?? null,
+    _driver_patch: args.driverPatch ?? {},
+    _expected_queue_status: args.expectedQueueStatus ?? 'PENDING',
+    _expected_driver_status: args.expectedDriverStatus ?? 'PENDING_APPROVAL',
+  });
   if (error) throw error;
-  if (!data || data.length === 0) throw new ApprovalAlreadyDecidedError();
+  const result = data as { ok?: boolean; reason?: string } | null;
+  if (result && result.ok === false && result.reason === ALREADY_DECIDED) {
+    throw new ApprovalAlreadyDecidedError();
+  }
 }
 
 export function useApprovalActions() {
@@ -60,32 +80,19 @@ export function useApprovalActions() {
 
   const approveMutation = useMutation({
     mutationFn: async ({ approvalId, driverId, notes }: { approvalId: string; driverId: string; notes?: string }) => {
-      await decideQueueItem(approvalId, { status: 'APPROVED', reviewed_at: new Date().toISOString(), decision_notes: notes || 'Aprovado manualmente' });
-      // `.eq('status', 'PENDING_APPROVAL')` impede aprovar quem foi bloqueado
-      // ou posto em blacklist enquanto a solicitacao esperava na fila.
-      const { error: driverError } = await supabase.from('drivers')
-        .update({ status: 'APPROVED' })
-        .eq('id', driverId)
-        .eq('status', 'PENDING_APPROVAL');
-      if (driverError) throw driverError;
+      // O motorista so muda se estiver em PENDING_APPROVAL: impede aprovar quem
+      // foi bloqueado ou posto em blacklist enquanto esperava na fila.
+      await decideApproval({ approvalId, decision: 'APPROVE', driverStatus: 'APPROVED', notes });
       return { approvalId, driverId };
     },
     onMutate: ({ approvalId }) => optimisticRemove(approvalId),
     onSuccess: (data) => {
       invalidateAll();
       showUndoToast(`approve-${data.approvalId}`, 'Motorista aprovado com sucesso', async () => {
-        const { data: reaberta } = await supabase.from('driver_approval_queue')
-          .update({ status: 'PENDING', reviewed_at: null, decision_notes: null })
-          .eq('id', data.approvalId)
-          .eq('status', 'APPROVED')
-          .select('id');
-        // Etapa 094: o desfazer so devolve o motorista para a fila se ele ainda
-        // estiver como este fluxo o deixou; WHITELIST/BLACKLIST continuam intactos.
-        if (reaberta && reaberta.length > 0) {
-          await supabase.from('drivers')
-            .update({ status: 'PENDING_APPROVAL' })
-            .eq('id', data.driverId)
-            .eq('status', 'APPROVED');
+        try {
+          await decideApproval({ approvalId: data.approvalId, decision: 'UNDO', expectedQueueStatus: 'APPROVED', expectedDriverStatus: 'APPROVED' });
+        } catch (error) {
+          logger.error('Error undoing approval:', error);
         }
         queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
       });
@@ -103,28 +110,17 @@ export function useApprovalActions() {
 
   const rejectMutation = useMutation({
     mutationFn: async ({ approvalId, driverId, notes }: { approvalId: string; driverId: string; notes?: string }) => {
-      await decideQueueItem(approvalId, { status: 'REJECTED', reviewed_at: new Date().toISOString(), decision_notes: notes || 'Rejeitado manualmente' });
-      const { error: driverError } = await supabase.from('drivers')
-        .update({ status: 'BLOCKED' })
-        .eq('id', driverId)
-        .eq('status', 'PENDING_APPROVAL');
-      if (driverError) throw driverError;
+      await decideApproval({ approvalId, decision: 'REJECT', driverStatus: 'BLOCKED', notes: notes || 'Rejeitado manualmente' });
       return { approvalId, driverId };
     },
     onMutate: ({ approvalId }) => optimisticRemove(approvalId),
     onSuccess: (data) => {
       invalidateAll();
       showUndoToast(`reject-${data.approvalId}`, 'Motorista rejeitado', async () => {
-        const { data: reaberta } = await supabase.from('driver_approval_queue')
-          .update({ status: 'PENDING', reviewed_at: null, decision_notes: null })
-          .eq('id', data.approvalId)
-          .eq('status', 'REJECTED')
-          .select('id');
-        if (reaberta && reaberta.length > 0) {
-          await supabase.from('drivers')
-            .update({ status: 'PENDING_APPROVAL' })
-            .eq('id', data.driverId)
-            .eq('status', 'BLOCKED');
+        try {
+          await decideApproval({ approvalId: data.approvalId, decision: 'UNDO', expectedQueueStatus: 'REJECTED', expectedDriverStatus: 'BLOCKED' });
+        } catch (error) {
+          logger.error('Error undoing rejection:', error);
         }
         queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
       });
@@ -141,26 +137,22 @@ export function useApprovalActions() {
   });
 
   const whitelistMutation = useMutation({
-    mutationFn: async ({ approvalId, driverId }: { approvalId: string; driverId: string }) => {
-      await decideQueueItem(approvalId, { status: 'APPROVED', reviewed_at: new Date().toISOString(), decision_notes: 'Adicionado à whitelist' });
-      const { error: driverError } = await supabase.from('drivers')
-        .update({ status: 'WHITELIST', whitelisted: true, blacklisted: false, risk_level: 'LOW', risk_score: 0 })
-        .eq('id', driverId)
-        .eq('status', 'PENDING_APPROVAL');
-      if (driverError) throw driverError;
+    mutationFn: async ({ approvalId }: { approvalId: string; driverId: string }) => {
+      await decideApproval({
+        approvalId, decision: 'APPROVE', driverStatus: 'WHITELIST', notes: 'Adicionado a whitelist',
+        driverPatch: { whitelisted: true, blacklisted: false, risk_level: 'LOW', risk_score: 0 },
+      });
     },
     onSuccess: () => { invalidateAll(); toast.success('Motorista na Whitelist', { description: 'Aprovado automaticamente em pedidos futuros.' }); },
     onError: (error) => { logger.error('Error whitelisting:', error); toast.error('Falha ao adicionar à whitelist.'); },
   });
 
   const blacklistMutation = useMutation({
-    mutationFn: async ({ approvalId, driverId, reason }: { approvalId: string; driverId: string; reason?: string }) => {
-      await decideQueueItem(approvalId, { status: 'REJECTED', reviewed_at: new Date().toISOString(), decision_notes: reason || 'Adicionado à blacklist' });
-      const { error: driverError } = await supabase.from('drivers')
-        .update({ status: 'BLACKLIST', blacklisted: true, whitelisted: false, risk_level: 'CRITICAL', risk_score: 10, blacklist_reason: reason || 'Bloqueado manualmente' })
-        .eq('id', driverId)
-        .eq('status', 'PENDING_APPROVAL');
-      if (driverError) throw driverError;
+    mutationFn: async ({ approvalId, reason }: { approvalId: string; driverId: string; reason?: string }) => {
+      await decideApproval({
+        approvalId, decision: 'REJECT', driverStatus: 'BLACKLIST', notes: reason || 'Adicionado a blacklist',
+        driverPatch: { blacklisted: true, whitelisted: false, risk_level: 'CRITICAL', risk_score: 10, blacklist_reason: reason || 'Bloqueado manualmente' },
+      });
     },
     onSuccess: () => { invalidateAll(); toast.error('Motorista na Blacklist', { description: 'Motorista bloqueado permanentemente.' }); },
     onError: (error) => { logger.error('Error blacklisting:', error); toast.error('Falha ao adicionar à blacklist.'); },
