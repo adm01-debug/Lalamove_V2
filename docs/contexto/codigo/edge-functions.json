@@ -10,6 +10,7 @@
   "telemetry-csp-report"
  ],
  "shared": [
+  "supabase/functions/_shared/approachRange.test.ts",
   "supabase/functions/_shared/auth.ts",
   "supabase/functions/_shared/bitrix24-domain.test.ts",
   "supabase/functions/_shared/bitrix24-domain.ts",

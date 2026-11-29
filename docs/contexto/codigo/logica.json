@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 51,
+ "total": 54,
  "por_camada": {
   "i18n": 1,
   "integrations": 4,
-  "lib": 35,
+  "lib": 38,
   "services": 1,
   "types": 4,
   "utils": 6
@@ -162,6 +162,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/approach.ts",
+   "camada": "lib",
+   "exports": [
+    "APPROACH_ETA_RANGE",
+    "APPROACH_RADIUS_RANGE",
+    "ApproachValidationResult",
+    "validateApproachEta",
+    "validateApproachRadius"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/bitrix-config.ts",
    "camada": "lib",
    "exports": [
@@ -295,6 +322,35 @@
    "usado_por_modulos": [
     "components/dashboard",
     "components/map"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/ipValidation.ts",
+   "camada": "lib",
+   "exports": [
+    "IpValidationResult",
+    "ipWhitelistFormSchema",
+    "isValidIpv6",
+    "toStoredIp",
+    "validateIpOrCidr"
+   ],
+   "export_default": null,
+   "linhas": 98,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -888,6 +944,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/roleAssignment.ts",
+   "camada": "lib",
+   "exports": [
+    "isValidUserId",
+    "knownUserIds",
+    "normalizeUserId",
+    "revokeSummary",
+    "shortUserId",
+    "validateUserId"
+   ],
+   "export_default": null,
+   "linhas": 63,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/roles.ts",
    "camada": "lib",
    "exports": [
@@ -1129,7 +1213,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 118,
+   "usado_por": 119,
    "usado_por_modulos": [
     "components",
     "components/admin",

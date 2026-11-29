@@ -798,7 +798,7 @@
     "Sidebar"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 175,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -1117,7 +1117,7 @@
     "NewOrderDialog"
    ],
    "export_default": null,
-   "linhas": 1186,
+   "linhas": 1205,
    "dominio": "components/orders",
    "hooks_locais": [
     "useContacts",
@@ -1296,7 +1296,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -2855,7 +2855,7 @@
     "IPWhitelistPage"
    ],
    "export_default": "IPWhitelistPage",
-   "linhas": 212,
+   "linhas": 209,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -3530,7 +3530,7 @@
     "RolesPage"
    ],
    "export_default": "RolesPage",
-   "linhas": 403,
+   "linhas": 491,
    "dominio": "pages",
    "hooks_locais": [
     "useFuseSearchWithMatches",

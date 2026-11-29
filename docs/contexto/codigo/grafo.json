@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 570,
- "arestas": 1895,
+ "nos": 573,
+ "arestas": 1900,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 119
+   "importado_por": 120
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "importado_por": 29
+   "importado_por": 30
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -153,16 +153,16 @@
    "importado_por": 10
   },
   {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 9
+  },
+  {
    "arquivo": "src/components/ui/search-help-tooltip.tsx",
    "importado_por": 9
   },
   {
    "arquivo": "src/lib/uapiErrors.ts",
    "importado_por": 9
-  },
-  {
-   "arquivo": "src/components/map/types.ts",
-   "importado_por": 8
   }
  ],
  "ciclos": {

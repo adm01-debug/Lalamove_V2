@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a226cfae7` · branch `main` · 2026-11-29 09:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a7f79ca0d` · branch `main` · 2026-11-29 09:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -965,6 +965,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 
 ### F.1 Schemas Zod
 
+- **ipWhitelistFormSchema** (`src/lib/ipValidation.ts`, z.object, encadeia superRefine):
+  ```ts
+  { ip_address: z.string(), description: z.string().trim().min(1, 'Descri\u00e7\u00e3o obrigat\u00f3ria').max(255), cidr_range: z.string().optional(), }
+  ```
 - **loginSchema** (`src/pages/AuthPage.tsx`, z.object):
   ```ts
   { email: z.string().email('Email inválido'), password: z.string().min(1, 'Senha é obrigatória'), }
@@ -972,10 +976,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **emailSchema** (`src/pages/ForgotPasswordPage.tsx`, z.string):
   ```ts
   
-  ```
-- **ipSchema** (`src/pages/IPWhitelistPage.tsx`, z.object):
-  ```ts
-  { ip_address: z.string().min(7).max(45).regex(/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$|^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$/, 'Formato de IP inválido'), description: z.string().min(1, 'Descrição obrigatória').max(255), cidr_range: z.string().optional(), }
   ```
 - **passwordSchema** (`src/pages/ResetPasswordPage.tsx`, z.string):
   ```ts
@@ -1270,9 +1270,25 @@ _nenhum item encontrado_
   ```
   const array = new Uint8Array(32); crypto.getRandomValues(array); return bufferToBase64URL(array.buffer);
   ```
+- **validateNumberInRange(input: string, range: { min: number; max: number }, label: string, unit: string,)** — `src/lib/approach.ts`
+  ```
+  const raw = input.trim(); if (!raw) return { valid: true, value: null }; if (!/^\d+$/.test(raw)) return { valid: false, error: `${label} deve ser um numero inteiro em ${unit}` }; const value = Number(raw); if (value < range.min || value > range.max) { return { valid: false, error: `${label} deve ficar entre ${range.min} e ${range.max} ${unit}` }; } return { valid: true, value };
+  ```
+- **validateApproachRadius(input: string)** — `src/lib/approach.ts`
+  ```
+  return validateNumberInRange(input, APPROACH_RADIUS_RANGE, 'Raio de aproximacao', 'metros');
+  ```
+- **validateApproachEta(input: string)** — `src/lib/approach.ts`
+  ```
+  return validateNumberInRange(input, APPROACH_ETA_RANGE, 'ETA de aproximacao', 'minutos');
+  ```
 - **validateCep(raw: string)** — `src/lib/cep.ts`
   ```
   const digits = sanitizeCep(raw); const masked = maskCep(digits); if (digits.length === 0) { return { valid: false, digits, masked, error: 'CEP obrigatório' }; } if (!CEP_DIGITS.test(digits)) { return { valid: false, digits, masked, error: 'CEP deve conter 8 dígitos' }; } if (SEQUENTIAL_CEP.test(digits)) { return { valid: false, digits, masked, error: 'CEP inválido' }; } return { valid: true, digits, masked, error: '' };
+  ```
+- **validateIpOrCidr(raw: string)** — `src/lib/ipValidation.ts`
+  ```
+  const value = (raw ?? '').trim(); if (!value) return { ok: false, error: EMPTY_ERROR }; const slash = value.indexOf('/'); if (slash !== -1) { const address = value.slice(0, slash); const prefix = value.slice(slash + 1); if (!/^\d{1,3}$/.test(prefix)) return { ok: false, error: FORMAT_ERROR }; const prefixNumber = Number(prefix); const maxPrefix = isValidIpv4(address) ? 32 : isValidIpv6(address) ? 128 : -1; if (maxPrefix === -1 || prefixNumber > maxPrefix) return { ok: false, error: FORMAT_ERROR …
   ```
 - **validateSpecialRequest(code: string, serviceType: LalamoveServiceType, city?: LalamoveCityCode,)** — `src/lib/lalamoveCatalog.ts`
   ```
@@ -1309,6 +1325,10 @@ _nenhum item encontrado_
 - **validateBrazilianPhone(input: string)** — `src/lib/phone.ts`
   ```
   const raw = (input ?? '').trim(); if (!raw) { return { valid: false, error: 'Telefone é obrigatório', e164: null }; } // Extrai apenas dígitos, preservando o + inicial se existir. const digits = raw.replace(/\D/g, ''); if (digits.length === 0) { return { valid: false, error: 'Formato inválido — informe apenas números', e164: null }; } // Normaliza para dígitos nacionais brasileiros (sem o 55). let national = digits; if (digits.startsWith('55') && digits.length >= 12) { national = digits.slice(2) …
+  ```
+- **validateUserId(value: string, knownUserIds?: string[] | null)** — `src/lib/roleAssignment.ts`
+  ```
+  const limpo = String(value ?? '').trim(); if (!limpo) return 'Informe o ID do usuario.'; if (!isValidUserId(limpo)) return 'O ID precisa ser um UUID (8-4-4-4-12 caracteres).'; if (knownUserIds && knownUserIds.length > 0) { const alvo = limpo.toLowerCase(); const conhecido = knownUserIds.some((id) => String(id).toLowerCase() === alvo); if (!conhecido) return 'Nenhum usuario com esse ID. Escolha um da lista.'; } return null;
   ```
 - **validateLoginForm()** — `src/pages/AuthPage.tsx`
   ```
@@ -1464,6 +1484,7 @@ _nenhum item encontrado_
 | `* - Taxa de falhas: 1% (proporção de requisições com erro)` | `src/hooks/useSLOMetrics.ts` |
 | `// Dentro de 0,1% do alvo ainda é "em risco"` | `src/hooks/useSLOMetrics.ts` |
 | `const availBudget = 100 - SLO_TARGETS.availability; // ex.: 0.1%` | `src/hooks/useSLOMetrics.ts` |
+| `// Zona de escopo (fe80::1%eth0) nao e aceita pelo tipo INET do Postgres.` | `src/lib/ipValidation.ts` |
 | `80% avisa, 100% bloqueia o envio (exceto cancelamento).` | `src/pages/MessagingSettingsPage.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/MetricsPage.panels.tsx` |
 | `transition={{ delay: 0.2 + index * 0.1 }}` | `src/pages/MetricsPage.tsx` |
@@ -1529,6 +1550,7 @@ _nenhum item encontrado_
 | `RESULT` | `'lovable-preview-auth:result'` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `TIMEOUT` | `2000` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `RETRY_DELAY` | `250` | `src/integrations/supabase/previewAuthStorage.ts` |
+| `EMPTY_ERROR` | `'Informe o IP'` | `src/lib/ipValidation.ts` |
 | `MAX_PRIORITY_FEE_BRL` | `500` | `src/lib/lalamoveOrderEdit.ts` |
 | `UAPI_TIME_ZONE` | `'America/Sao_Paulo'` | `src/lib/lalamoveUapiPayload.ts` |
 | `RETRY_FLAG` | `'lazy-retry-flag'` | `src/lib/lazyWithRetry.ts` |
@@ -1939,6 +1961,8 @@ _nenhum item encontrado_
 | Erro ao buscar corrida | `src/components/orders/FetchOrderDialog.tsx` |
 | Erro ao ler CSV | `src/components/orders/ImportCSVDialog.tsx` |
 | Nenhuma coluna de ID encontrada no CSV | `src/components/orders/ImportCSVDialog.tsx` |
+| >{approachEtaValidation.error}</p>                     )}                   </div>                 </div>                 <div className= | `src/components/orders/NewOrderDialog.tsx` |
+| >{approachRadiusValidation.error}</p>                     )}                   </div>                   <div className= | `src/components/orders/NewOrderDialog.tsx` |
 | O preço da cotação mudou | `src/components/orders/NewOrderDialog.tsx` |
 | Resposta inválida da cotação | `src/components/orders/NewOrderDialog.tsx` |
 | Erro ao adicionar bônus | `src/components/orders/OrderDetailModal.tsx` |
@@ -2088,9 +2112,7 @@ _nenhum item encontrado_
 | Falha ao salvar padrões: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| Falha no teste: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| Escolha ao menos um canal para a rota | `src/pages/MessagingSettingsPage.tsx` |
-| … +137 linhas — lista completa em `context.json` | |
+| … +140 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2135,13 +2157,12 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1824 testes em 169 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1816 testes em 173 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `scripts/db-audit/check-migration-drift.test.mjs` | 76 | aceita migration com nome e SQL equivalentes no ledger · aceita registro legado sem name/statements, sem inventar evidencia · fixa arquivo legado por hash sem chamar seus bytes de conteudo historico · name-and-file-pinned falha para arquivo/nome alterado ou SQL recuperado no ledger … |
 | `supabase/functions/_shared/contract.test.ts` | 60 | formato único de erro: estrutura consistente · [${name}] payload válido é aceito (v1) · [${name}] corpo vazio é aceito (contrato de corpo opcional) · [${name}] corpo que não é objeto retorna 422 no formato único … |
-| `src/__tests__/improvements-validation.test.tsx` | 48 | App QueryClient Stability · getQueryClient pattern ensures singleton behavior · Sidebar Role Filtering Logic · admin can access all items … |
 | `src/lib/lalamoveUapiPayload.test.ts` | 34 | uapiData · desembrulha o payload cru da UAPI · continua aceitando o envelope do proxy externo legado · devolve undefined quando a UAPI recusa a chamada … |
 | `src/types/__tests__/types.test.ts` | 29 | Type Contracts - Order · deve aceitar todas as propriedades obrigatórias · deve aceitar propriedades opcionais · deve validar todos os OrderStatus … |
 | `supabase/functions/lalamove-webhook/security.test.ts` | 26 | [HMAC] FAIL-CLOSED: secret ausente rejeita mesmo com assinatura válida presente · [HMAC] assinatura correta é aceita · [HMAC] assinatura incorreta é rejeitada · [HMAC] prefixo sha256= e caixa alta são normalizados … |
@@ -2183,6 +2204,7 @@ _nenhum item encontrado_
 | `supabase/functions/geo-gateway/error-monitor.test.ts` | 14 | shouldAlert: taxa abaixo do limite não dispara · shouldAlert: taxa exatamente no limite não dispara (é > 5%, não >=) · shouldAlert: taxa acima do limite dispara · shouldAlert: amostra pequena não dispara mesmo com 100% de erro … |
 | `scripts/db-audit/check-realtime-subscriptions.test.mjs` | 13 | extracts direct channel and shared-hook subscriptions from TypeScript · fails closed for dynamic schemas and object spreads · resolves const event aliases and bracket/bound on calls · resolves imported wrapper aliases and namespaces … |
 | `scripts/db-audit/database-identity.test.mjs` | 13 | fingerprint versionado corresponde ao projeto oficial documentado · extrai project-ref do host direto sem depender de senha · extrai project-ref do usuario do pooler · rejeita host parecido que nao e Supabase Cloud … |
+| `src/lib/ipValidation.test.ts` | 13 | isValidIpv6 · aceita o exemplo do proprio formulario e outras formas abreviadas · recusa endereco invalido · validateIpOrCidr … |
 | `supabase/functions/zapp-callback/ledger.test.ts` | 13 | status delivered atualiza a linha e grava delivered_at · status atrasado nao regride o ledger · status de mensagem desconhecida nao inventa linha · status failed grava failed_at e o codigo do erro … |
 | `supabase/functions/zapp-callback/security.test.ts` | 13 | parseSignatureHeader le t e v1 · parseSignatureHeader aceita espacos e ordem invertida · parseSignatureHeader rejeita header ausente ou malformado · timingSafeEqual compara conteudo e tamanho … |
 | `src/components/auth/ProtectedRoute.test.tsx` | 12 | ProtectedRoute · não renderiza o filho enquanto o AAL está carregando (loadingAAL true) · renderiza o filho quando tudo carrega e não exige verificação MFA · redireciona para /mfa-verify quando requireMFA e needsMFAVerification … |
@@ -2198,6 +2220,7 @@ _nenhum item encontrado_
 | `supabase/functions/geo-admin/rotation.test.ts` | 11 | tokenKind separa segredo, publico e temporario · kindOfListedToken usa  · tokenFingerprint nao expoe o valor: prefixo, sufixo e tamanho · tokenFingerprint aguenta valor curto e vazio sem estourar … |
 | `scripts/db-audit/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
 | `scripts/lib/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
+| `src/components/layout/sidebar-config.test.ts` | 10 | buildVisibleCategories · admin enxerga todos os itens cadastrados · viewer nao recebe item nem categoria que exige admin ou manager · manager enxerga itens de manager e nao os de admin … |
 | `src/components/map/__tests__/mapLayers.test.ts` | 10 | setupMapLayers · adiciona sources e layers de zonas de risco, heatmap e geofence · adiciona a camada de tráfego somente quando showTraffic=true · é idempotente: não recria sources já existentes … |
 | `src/hooks/__tests__/useRegionResolver.test.ts` | 10 | coordKey · arredonda para 3 casas decimais (~110m) · agrupa coordenadas muito próximas na mesma chave · gera chaves distintas para pontos distantes … |
 | `src/lib/edge-error.test.ts` | 10 | parseEdgeError · lê o formato único de erro do body do FunctionsHttpError · retorna null para erro que não é FunctionsHttpError · retorna null quando o body não traz nem  … |
@@ -2243,6 +2266,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useContractVersionUsageMonthly.test.ts` | 7 | aggregateMonthly — consolidação da série mensal de versões · retorna vazio para entrada vazia · soma múltiplos contratos por mês e versão · ordena os meses cronologicamente (ascendente) … |
 | `src/hooks/__tests__/usePermissions.test.ts` | 7 | usePermissions · deve carregar roles e permissões do usuário · empurra o prazo do papel temporário para a consulta, e não para o JavaScript · deve retornar false para permissões inexistentes … |
 | `src/hooks/__tests__/useRiskRules.test.ts` | 7 | useRiskRules · deve buscar e mapear regras de risco · deve retornar lista vazia sem regras · deve propagar erro … |
+| `src/lib/roleAssignment.test.ts` | 7 | roleAssignment · aceita UUID canonico e recusa texto livre · explica cada motivo de recusa em PT-BR · normaliza o que foi colado … |
 | `src/lib/__tests__/html.test.ts` | 7 | escapeHtml · escapa as 5 entidades de HTML · escapa cada símbolo individualmente · não altera strings sem caracteres especiais … |
 | `supabase/functions/_shared/bitrix24-domain.test.ts` | 7 | normalizarHost aceita host puro e limpa esquema/caminho · normalizarHost rejeita esquema, porta, espaco interno e valores nao-string · secret vence o dominio gravado · dominio envenenado por sufixo e recusado quando o secret define o portal … |
 | `supabase/functions/job-worker/route-fixture-replay.test.ts` | 7 | fixture: 40 pontos com sequencia e tempo crescentes · fixture: distancia total declarada bate com a soma dos segmentos · replay: todo ponto do trajeto esta sobre a propria rota (is_on_route=true) · replay: posicao a 600 m do trajeto conta como fora da rota … |
@@ -2255,6 +2279,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useGeoAdmin.latency.test.ts` | 6 | aggregateGeoLatency (etapa 80) · agrupa por provedor e função e calcula p50/p95 · separa provedores e funções diferentes · descarta linhas sem duração e operações que não são do geo-gateway … |
 | `src/hooks/__tests__/useSLAMetrics.test.ts` | 6 | useSLAMetrics · deve calcular métricas SLA com pedidos completos · deve retornar onTimeRate null sem pedidos completos · deve simular 200 pedidos para stress test de statusBreakdown … |
 | `src/hooks/__tests__/useTrackingHistory.test.ts` | 6 | useTrackingHistory · deve buscar histórico de tracking · deve lidar com erro graciosamente · deve limpar histórico … |
+| `src/lib/approach.test.ts` | 6 | validateApproachRadius · aceita vazio como padrao do sistema · aceita valor dentro da faixa · recusa negativo, zero, fora da faixa e decimal … |
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
 | `src/lib/__tests__/postMessage.test.ts` | 6 | isTrustedBitrix24Origin · aceita a origem da própria página · aceita a origem do Supabase (callback da edge function) · rejeita origem desconhecida (XSS por postMessage) … |
 | `src/lib/__tests__/postgrest.test.ts` | 6 | escapeIlike · remove caracteres com significado no DSL do PostgREST · mantém caracteres comuns de busca · buildOrIlike … |
@@ -2286,6 +2311,7 @@ _nenhum item encontrado_
 | `src/lib/bitrix-config.test.ts` | 4 | isBitrixConfigured · libera o cadastro externo por padrão (nunca houve tela para gravar a flag) · respeita o desligamento explícito · volta a liberar quando religado |
 | `src/pages/NotificationHistoryPage.geo.test.tsx` | 4 | NotificationHistoryPage — avisos geo pendentes (etapa 73) · mostra evento deferred com rótulo em PT-BR, distância e ETA · mostra no_recipient e failed como casos que exigem ação · não renderiza o card quando não há evento pendente |
 | `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 4 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar |
+| `supabase/functions/_shared/approachRange.test.ts` | 4 | aceita raio e ETA dentro da faixa · recusa raio fora da faixa · recusa ETA fora da faixa · metadata sem os campos continua valido |
 | `supabase/functions/job-worker/geo-freshness.test.ts` | 4 | posicao dentro da janela nao bloqueia rota/ETA · posicao velha e barrada com o motivo e a idade · tracking orfao (GPS de meses atras) nunca recalcula · sem data de atualizacao tambem bloqueia |
 | `supabase/functions/lalamove-token-refresh/session-renewal.test.ts` | 4 | refresh_token no tamanho mínimo é utilizável · refresh_token abaixo do mínimo não é utilizável · refresh_token vazio, nulo ou ausente não é utilizável · espaços nas pontas não contam como tamanho |
 | `scripts/db-audit/diff.test.mjs` | 3 | aceita estruturas identicas de bancos com identidades diferentes · retorna 1 e identifica objeto divergente · retorna 2 para manifesto invalido |
@@ -2459,6 +2485,9 @@ _nenhum item encontrado_
 | MFA required but not verified | `src/components/auth/ProtectedRoute.tsx` |
 | Permission check | `src/components/auth/ProtectedRoute.tsx` |
 | Enable audio on first user interaction (required by browsers) | `src/components/layout/AppLayout.tsx` |
+| testada importando o app. Antes so um teste que copiava a regra para dentro | `src/components/layout/Sidebar.tsx` |
+| dele (src/__tests__/improvements-validation.test.tsx) dizia cobrir isso. | `src/components/layout/Sidebar.tsx` |
+| nivel e categoria vazia depois do filtro saem da lista. Mesma regra que o Sidebar | `src/components/layout/sidebar-config.ts` |
 | Densidade adaptativa: atualiza a banda de zoom apenas quando cruza o limiar, | `src/components/map/LiveMap.tsx` |
 | Estatísticas: considera apenas leituras de velocidade válidas (não-nulas), | `src/components/map/MapHistoryPanel.tsx` |
 | * Maximo de pontos de trilha por pedido: `tracking_events` cresce sem limite. */ | `src/components/map/googleLayers.ts` |

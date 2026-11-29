@@ -1492,7 +1492,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "caminho": "/job-queue",
@@ -2150,7 +2150,7 @@
     "option",
     "status"
    ],
-   "arquivos_puxados": 79
+   "arquivos_puxados": 80
   },
   {
    "caminho": "/password-reset-approvals",
@@ -2667,10 +2667,11 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "manager",
     "viewer"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "caminho": "/security",
@@ -3843,7 +3844,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 289
+   "arquivos_puxados": 292
   }
  ],
  "menu": [

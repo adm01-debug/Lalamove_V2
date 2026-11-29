@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0a226cfae7cf69093aab4f49da783d60b84ff376",
+  "sha": "8a7f79ca0d410e2d8c58d0cdf8b2680e025972f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 09:28 UTC",
-  "files_total": 1213,
-  "code_files": 1021,
-  "code_lines": 172973
+  "generated_at": "2026-11-29 09:29 UTC",
+  "files_total": 1220,
+  "code_files": 1028,
+  "code_lines": 173057
  },
  "version": "1.3.2",
- "facts_hash": "a7753c7e625d2759",
+ "facts_hash": "f5592dbd9f2dc24c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,8 +182,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 419,
-   ".tsx": 248,
+   ".ts": 427,
+   ".tsx": 247,
    ".sql": 230,
    ".mjs": 111,
    ".py": 8,
@@ -18852,7 +18852,7 @@
     "rpc_transitive": [
      "get_user_permissions"
     ],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -19211,7 +19211,7 @@
     "rpc_transitive": [
      "get_user_permissions"
     ],
-    "deps_count": 23
+    "deps_count": 25
    },
    {
     "path": "",
@@ -21088,7 +21088,7 @@
     "file": ".github/workflows/inventario-estado-semanal.yml"
    }
   ],
-  "components_count": 169,
+  "components_count": 170,
   "hooks": [
    {
     "name": "useOrders",
@@ -22376,7 +22376,7 @@
   {
    "module": "e2e",
    "files": 8,
-   "lines": 807,
+   "lines": 834,
    "tables": [],
    "exports": [
     "auth.ts: InjectedSession, getInjectedSession, restoreSession, ensureSignedOut, expectRedirectToAuth"
@@ -22649,26 +22649,9 @@
    ]
   },
   {
-   "module": "src/__tests__",
-   "files": 1,
-   "lines": 520,
-   "tables": [],
-   "exports": [],
-   "docs": [
-    "improvements-validation.test.tsx: Comprehensive validation tests for all recent improvements. Covers: QueryClient HMR, Sidebar role filtering, Dashboard dynamic data, AuthPage accessibility, useAccessibility refactor, MobileSidebar role filtering."
-   ],
-   "deps": [
-    "vitest"
-   ],
-   "imports_modules": [],
-   "file_list": [
-    "src/__tests__/improvements-validation.test.tsx"
-   ]
-  },
-  {
    "module": "src/components",
-   "files": 168,
-   "lines": 30077,
+   "files": 169,
+   "lines": 30174,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22814,6 +22797,7 @@
     "src/components/layout/MobileBottomNav.tsx",
     "src/components/layout/MobileSidebar.tsx",
     "src/components/layout/Sidebar.tsx",
+    "src/components/layout/sidebar-config.test.ts",
     "src/components/layout/sidebar-config.ts",
     "src/components/map/Google3DCanvas.tsx",
     "src/components/map/GoogleMapsCanvas.tsx",
@@ -22839,8 +22823,7 @@
     "src/components/map/hooks/useGoogleMapsLoader.ts",
     "src/components/map/hooks/useMapAlerts.ts",
     "src/components/map/hooks/useMapMarkers.ts",
-    "src/components/map/hooks/useMapboxToken.ts",
-    "src/components/map/hooks/useTrackingData.ts"
+    "src/components/map/hooks/useMapboxToken.ts"
    ]
   },
   {
@@ -23105,15 +23088,17 @@
   },
   {
    "module": "src/lib",
-   "files": 62,
-   "lines": 5354,
+   "files": 68,
+   "lines": 5709,
    "tables": [],
    "exports": [
+    "approach.ts: APPROACH_RADIUS_RANGE, APPROACH_ETA_RANGE, ApproachValidationResult, validateApproachRadius, validateApproachEta",
     "bitrix-config.ts: isBitrixConfigured, setBitrixConfigured",
     "cep.ts: CepValidation, sanitizeCep, maskCep, validateCep, ViaCepAddress, lookupCep",
     "edge-error.ts: EdgeFieldError, EdgeErrorInfo, parseEdgeError, formatEdgeError",
     "geo-gateway.ts: GeoFieldError, GeoGatewayError, callGeo, countMapLoad",
     "html.ts: escapeHtml, openExternal",
+    "ipValidation.ts: isValidIpv6, IpValidationResult, validateIpOrCidr, ipWhitelistFormSchema, toStoredIp",
     "lalamove-api.ts: LalamoveApiResponse, LalamoveStatusResponse, LalamoveWalletHistoryResponse, LalamoveGatewayError, callLalamoveGateway, QuoteParams",
     "lalamove-config.ts: isLalamoveConfigured, setLalamoveConfigured",
     "lalamoveCatalog.ts: ServiceSpec, SERVICE_CATALOG, SPECIAL_REQUESTS_BY_SERVICE, SPECIAL_REQUEST_CITY_RESTRICTIONS, ITEM_WEIGHT_RANGES, isServiceType",
@@ -23135,6 +23120,7 @@
     "queryKeys.ts: qk",
     "realtimeTopic.ts: uniqueTopic",
     "riskLevel.ts: RiskLevel, RISK_MEDIUM_FROM, RISK_HIGH_FROM, RISK_CRITICAL_FROM, riskLevelFromScore",
+    "roleAssignment.ts: isValidUserId, validateUserId, shortUserId, knownUserIds, normalizeUserId, revokeSummary",
     "roles.ts: AppRole, ROLE_ORDER, roleHierarchy, roleLevel, meetsRole, getHighestRole",
     "statusPalette.ts: StatusLevel, STATUS_PALETTE, statusColor, statusColorCss, STATUS_GLYPH, STATUS_A11Y_LABEL",
     "uapi-proxy.ts: UAPIResponse, UAPIUserData, UAPISessionStatus, uapi",
@@ -23146,12 +23132,12 @@
     "utils.ts: cn"
    ],
    "docs": [
+    "approach.ts: Faixas de raio e ETA de aproximacao aceitas pelo gatilho de aviso \"motorista chegando\". Mesmos limites de supabase/functions/_shared/schemas.ts.",
     "bitrix-config.ts: Habilita o cadastro externo (ação `external-companies` da Edge Function) e a página /external-data. O gate exigia `bitrix24_configured=true` no localStorage, mas nenhum código grava essa flag — nem existe tela para isso. Resultado: a busca de endereço do cadastro e a página de dados externos nunca l …",
     "cep.ts: Utilidades para CEP brasileiro: - Validação de formato (8 dígitos, não sequencial) - Máscara automática (00000-000) - Consulta ViaCEP com timeout e normalização de endereço",
     "html.ts: Escapa texto para interpolação segura em HTML (defesa contra dados imprevistos). Fonte de verdade única para o escape de valores de usuário (nomes, endereços, IDs) antes de interpolação em `innerHTML`/`setHTML`. Cobre as 5 entidades essenciais de HTML.",
     "lalamove-config.ts: Verifica se as credenciais Lalamove estão configuradas no backend. O marcador só existe no navegador e nenhum fluxo o gravava, então `=== 'true'` desabilitava permanentemente todas as consultas das telas Lalamove e UAPI (saldo, perfil, extrato, veículos e áreas nunca eram buscados). O padrão passa a …",
-    "lalamoveCatalog.ts: Catálogo oficial Lalamove BR (Etapa 4 do roteiro). Fonte: `docs/LALAMOVE_MASTER_ANALYSIS.md` §4 — 14 serviceTypes, 16 cidades, matriz de special requests por veículo e faixas de peso do `item`. Este catálogo é a fonte de verdade **oficial da API**. O módulo `lalamoveValidation.ts` mantém a matriz hi …",
-    "lalamoveErrors.ts: Mapa canônico de erros Lalamove (Etapa 5 do roteiro). Cobre as duas superfícies: - REST v3: envelope `{ errors: [{ id, message, detail }] }`; - UAPI: código numérico `ret`. Toda mensagem exibida ao usuário nasce aqui — nenhum componente inventa texto."
+    "lalamoveCatalog.ts: Catálogo oficial Lalamove BR (Etapa 4 do roteiro). Fonte: `docs/LALAMOVE_MASTER_ANALYSIS.md` §4 — 14 serviceTypes, 16 cidades, matriz de special requests por veículo e faixas de peso do `item`. Este catálogo é a fonte de verdade **oficial da API**. O módulo `lalamoveValidation.ts` mantém a matriz hi …"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -23162,7 +23148,8 @@
     "node:path",
     "react",
     "tailwind-merge",
-    "vitest"
+    "vitest",
+    "zod"
    ],
    "imports_modules": [
     "src/hooks",
@@ -23170,6 +23157,8 @@
     "src/types"
    ],
    "file_list": [
+    "src/lib/approach.test.ts",
+    "src/lib/approach.ts",
     "src/lib/bitrix-config.test.ts",
     "src/lib/bitrix-config.ts",
     "src/lib/cep.ts",
@@ -23178,6 +23167,8 @@
     "src/lib/geo-gateway.test.ts",
     "src/lib/geo-gateway.ts",
     "src/lib/html.ts",
+    "src/lib/ipValidation.test.ts",
+    "src/lib/ipValidation.ts",
     "src/lib/lalamove-api.ts",
     "src/lib/lalamove-config.ts",
     "src/lib/lalamoveCatalog.ts",
@@ -23206,6 +23197,8 @@
     "src/lib/realtimeTopic.ts",
     "src/lib/riskLevel.test.ts",
     "src/lib/riskLevel.ts",
+    "src/lib/roleAssignment.test.ts",
+    "src/lib/roleAssignment.ts",
     "src/lib/roles.ts",
     "src/lib/statusPalette.ts",
     "src/lib/uapi-proxy.ts",
@@ -23237,7 +23230,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 21807,
+   "lines": 21892,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23507,8 +23500,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 165,
-   "lines": 34473,
+   "files": 166,
+   "lines": 34513,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23620,6 +23613,7 @@
     "supabase/tests"
    ],
    "file_list": [
+    "supabase/functions/_shared/approachRange.test.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/bitrix24-domain.test.ts",
     "supabase/functions/_shared/bitrix24-domain.ts",
@@ -23698,8 +23692,7 @@
     "supabase/functions/geo-gateway/polyline.ts",
     "supabase/functions/geo-gateway/rate-limit.test.ts",
     "supabase/functions/geo-gateway/rate-limit.ts",
-    "supabase/functions/geo-gateway/resolver.test.ts",
-    "supabase/functions/geo-gateway/resolver.ts"
+    "supabase/functions/geo-gateway/resolver.test.ts"
    ]
   },
   {
@@ -26131,6 +26124,16 @@
  "rules": {
   "validation_schemas": [
    {
+    "file": "src/lib/ipValidation.ts",
+    "name": "ipWhitelistFormSchema",
+    "kind": "object",
+    "body": "{ ip_address: z.string(), description: z.string().trim().min(1, 'Descri\\u00e7\\u00e3o obrigat\\u00f3ria').max(255), cidr_range: z.string().optional(), }",
+    "refines": [],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
     "file": "src/pages/AuthPage.tsx",
     "name": "loginSchema",
     "kind": "object",
@@ -26143,14 +26146,6 @@
     "name": "emailSchema",
     "kind": "string",
     "body": "",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "src/pages/IPWhitelistPage.tsx",
-    "name": "ipSchema",
-    "kind": "object",
-    "body": "{ ip_address: z.string().min(7).max(45).regex(/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$|^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$/, 'Formato de IP inválido'), description: z.string().min(1, 'Descrição obrigatória').max(255), cidr_range: z.string().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -27539,6 +27534,14 @@
    },
    {
     "file": "src/components/orders/NewOrderDialog.tsx",
+    "msg": ">{approachEtaValidation.error}</p>\n                    )}\n                  </div>\n                </div>\n                <div className="
+   },
+   {
+    "file": "src/components/orders/NewOrderDialog.tsx",
+    "msg": ">{approachRadiusValidation.error}</p>\n                    )}\n                  </div>\n                  <div className="
+   },
+   {
+    "file": "src/components/orders/NewOrderDialog.tsx",
     "msg": "O preço da cotação mudou"
    },
    {
@@ -28200,6 +28203,10 @@
    {
     "file": "src/pages/RiskRulesPage.tsx",
     "msg": "Nome é obrigatório"
+   },
+   {
+    "file": "src/pages/RolesPage.tsx",
+    "msg": ">{userIdError}</p>\n                ) : (\n                  <p id="
    },
    {
     "file": "src/pages/UAPISettingsPage.tsx",
@@ -28884,6 +28891,18 @@
    {
     "file": "src/components/layout/AppLayout.tsx",
     "text": "Enable audio on first user interaction (required by browsers)"
+   },
+   {
+    "file": "src/components/layout/Sidebar.tsx",
+    "text": "testada importando o app. Antes so um teste que copiava a regra para dentro"
+   },
+   {
+    "file": "src/components/layout/Sidebar.tsx",
+    "text": "dele (src/__tests__/improvements-validation.test.tsx) dizia cobrir isso."
+   },
+   {
+    "file": "src/components/layout/sidebar-config.ts",
+    "text": "nivel e categoria vazia depois do filtro saem da lista. Mesma regra que o Sidebar"
    },
    {
     "file": "src/components/map/LiveMap.tsx",
@@ -33301,6 +33320,11 @@
     "file": "src/integrations/supabase/previewAuthStorage.ts",
     "name": "RETRY_DELAY",
     "value": "250"
+   },
+   {
+    "file": "src/lib/ipValidation.ts",
+    "name": "EMPTY_ERROR",
+    "value": "'Informe o IP'"
    },
    {
     "file": "src/lib/lalamoveOrderEdit.ts",
@@ -38316,10 +38340,34 @@
     "body": "const array = new Uint8Array(32); crypto.getRandomValues(array); return bufferToBase64URL(array.buffer);"
    },
    {
+    "file": "src/lib/approach.ts",
+    "name": "validateNumberInRange",
+    "params": "input: string, range: { min: number; max: number }, label: string, unit: string,",
+    "body": "const raw = input.trim(); if (!raw) return { valid: true, value: null }; if (!/^\\d+$/.test(raw)) return { valid: false, error: `${label} deve ser um numero inteiro em ${unit}` }; const value = Number(raw); if (value < range.min || value > range.max) { return { valid: false, error: `${label} deve ficar entre ${range.min} e ${range.max} ${unit}` }; } return { valid: true, value };"
+   },
+   {
+    "file": "src/lib/approach.ts",
+    "name": "validateApproachRadius",
+    "params": "input: string",
+    "body": "return validateNumberInRange(input, APPROACH_RADIUS_RANGE, 'Raio de aproximacao', 'metros');"
+   },
+   {
+    "file": "src/lib/approach.ts",
+    "name": "validateApproachEta",
+    "params": "input: string",
+    "body": "return validateNumberInRange(input, APPROACH_ETA_RANGE, 'ETA de aproximacao', 'minutos');"
+   },
+   {
     "file": "src/lib/cep.ts",
     "name": "validateCep",
     "params": "raw: string",
     "body": "const digits = sanitizeCep(raw); const masked = maskCep(digits); if (digits.length === 0) { return { valid: false, digits, masked, error: 'CEP obrigatório' }; } if (!CEP_DIGITS.test(digits)) { return { valid: false, digits, masked, error: 'CEP deve conter 8 dígitos' }; } if (SEQUENTIAL_CEP.test(digits)) { return { valid: false, digits, masked, error: 'CEP inválido' }; } return { valid: true, digits, masked, error: '' };"
+   },
+   {
+    "file": "src/lib/ipValidation.ts",
+    "name": "validateIpOrCidr",
+    "params": "raw: string",
+    "body": "const value = (raw ?? '').trim(); if (!value) return { ok: false, error: EMPTY_ERROR }; const slash = value.indexOf('/'); if (slash !== -1) { const address = value.slice(0, slash); const prefix = value.slice(slash + 1); if (!/^\\d{1,3}$/.test(prefix)) return { ok: false, error: FORMAT_ERROR }; const prefixNumber = Number(prefix); const maxPrefix = isValidIpv4(address) ? 32 : isValidIpv6(address) ? 128 : -1; if (maxPrefix === -1 || prefixNumber > maxPrefix) return { ok: false, error: FORMAT_ERROR …"
    },
    {
     "file": "src/lib/lalamoveCatalog.ts",
@@ -38374,6 +38422,12 @@
     "name": "validateBrazilianPhone",
     "params": "input: string",
     "body": "const raw = (input ?? '').trim(); if (!raw) { return { valid: false, error: 'Telefone é obrigatório', e164: null }; } // Extrai apenas dígitos, preservando o + inicial se existir. const digits = raw.replace(/\\D/g, ''); if (digits.length === 0) { return { valid: false, error: 'Formato inválido — informe apenas números', e164: null }; } // Normaliza para dígitos nacionais brasileiros (sem o 55). let national = digits; if (digits.startsWith('55') && digits.length >= 12) { national = digits.slice(2) …"
+   },
+   {
+    "file": "src/lib/roleAssignment.ts",
+    "name": "validateUserId",
+    "params": "value: string, knownUserIds?: string[] | null",
+    "body": "const limpo = String(value ?? '').trim(); if (!limpo) return 'Informe o ID do usuario.'; if (!isValidUserId(limpo)) return 'O ID precisa ser um UUID (8-4-4-4-12 caracteres).'; if (knownUserIds && knownUserIds.length > 0) { const alvo = limpo.toLowerCase(); const conhecido = knownUserIds.some((id) => String(id).toLowerCase() === alvo); if (!conhecido) return 'Nenhum usuario com esse ID. Escolha um da lista.'; } return null;"
    },
    {
     "file": "src/pages/AuthPage.tsx",
@@ -39102,6 +39156,10 @@
    {
     "file": "src/hooks/useSLOMetrics.ts",
     "line": "const availBudget = 100 - SLO_TARGETS.availability; // ex.: 0.1%"
+   },
+   {
+    "file": "src/lib/ipValidation.ts",
+    "line": "// Zona de escopo (fe80::1%eth0) nao e aceita pelo tipo INET do Postgres."
    },
    {
     "file": "src/pages/MessagingSettingsPage.tsx",
@@ -40002,198 +40060,6 @@
     "name": "RAIZ_REPO aponta para a raiz deste repositorio e esta entre as raizes permitidas"
    },
    {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "App QueryClient Stability"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "getQueryClient pattern ensures singleton behavior"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "Sidebar Role Filtering Logic"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "admin can access all items"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "manager can access manager items but not admin"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "operator cannot access admin or manager items"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "viewer cannot access admin or manager items"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "null role defaults to level 0"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "unknown role string defaults to level 0"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "no requiredRole always returns true"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "filters categories correctly for viewer"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "filters categories correctly for manager"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "admin sees all categories"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "Dashboard Dynamic Data Computations"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "returns [0,0,0,0,0] for empty orders"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "counts orders in correct time buckets"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "filters by status for completion sparkline"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles orders spread across all 5 buckets"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "counts high-risk drivers from approvals"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "returns 0 for empty approvals"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "counts near-SLA orders correctly"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "generates prediction text based on data"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "computes prediction confidence based on volume"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "AuthPage Accessibility"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "password toggle button should have aria-label"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "useAccessibility Route-Based Updates"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "should update aria-current based on pathname"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles root path correctly"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "Edge Cases"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles undefined orders gracefully in sparkline"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles null approvals in high-risk count"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles negative riskScore"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles future orders in sparkline"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles extremely old orders in sparkline"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles orders exactly at bucket boundary"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles order with estimatedDelivery exactly 30min from now"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles order with estimatedDelivery exactly at now"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "role hierarchy values are strictly ordered"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "Volume / Stress Tests"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles 1000 orders in sparkline without error"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles 500 approvals in risk count"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles 200 near-SLA checks"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "role filtering with 50 menu items performs correctly"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "Prediction Recommendation Logic"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "recommends more drivers when demand is high"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "recommends attention for pending approvals"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "shows stable when everything is normal"
-   },
-   {
-    "file": "src/__tests__/improvements-validation.test.tsx",
-    "name": "handles zero values"
-   },
-   {
     "file": "src/components/admin/telemetry/__tests__/AdminTelemetriaPage.test.tsx",
     "name": "AdminTelemetriaPage"
    },
@@ -40428,6 +40294,46 @@
    {
     "file": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
     "name": "card do saldo mantém o valor quando a carteira responde"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "buildVisibleCategories"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "admin enxerga todos os itens cadastrados"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "viewer nao recebe item nem categoria que exige admin ou manager"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "manager enxerga itens de manager e nao os de admin"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "categoria sem nenhum item visivel nao aparece"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "papel nulo se comporta como o menos privilegiado"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "nivel maior contem o menor (hierarquia)"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "rotulos de papel"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "todo papel conhecido tem nome de exibicao"
+   },
+   {
+    "file": "src/components/layout/sidebar-config.test.ts",
+    "name": "todo papel conhecido tem cor"
    },
    {
     "file": "src/components/map/__tests__/MapSettingsPanel.test.tsx",
@@ -41862,6 +41768,30 @@
     "name": "deve retornar vazio sem dados"
    },
    {
+    "file": "src/lib/approach.test.ts",
+    "name": "validateApproachRadius"
+   },
+   {
+    "file": "src/lib/approach.test.ts",
+    "name": "aceita vazio como padrao do sistema"
+   },
+   {
+    "file": "src/lib/approach.test.ts",
+    "name": "aceita valor dentro da faixa"
+   },
+   {
+    "file": "src/lib/approach.test.ts",
+    "name": "recusa negativo, zero, fora da faixa e decimal"
+   },
+   {
+    "file": "src/lib/approach.test.ts",
+    "name": "validateApproachEta"
+   },
+   {
+    "file": "src/lib/approach.test.ts",
+    "name": "aceita valor dentro da faixa e recusa o resto"
+   },
+   {
     "file": "src/lib/bitrix-config.test.ts",
     "name": "isBitrixConfigured"
    },
@@ -41960,6 +41890,58 @@
    {
     "file": "src/lib/geo-gateway.test.ts",
     "name": "map-matching: recompõe matchings[0] com confidence, distância, duração e geometria"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "isValidIpv6"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "aceita o exemplo do proprio formulario e outras formas abreviadas"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "recusa endereco invalido"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "validateIpOrCidr"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "aceita IPv4 e IPv6"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "aceita CIDR dentro do limite de cada familia"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "recusa CIDR fora do limite, IP invalido e vazio"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "ipWhitelistFormSchema"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "aceita o IPv6 abreviado que o proprio formulario sugere"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "aponta o erro no campo do IP quando o formato e invalido"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "continua exigindo descricao"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "toStoredIp"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "remove espacos e mantem o formato gravavel"
    },
    {
     "file": "src/lib/lalamoveUapiPayload.test.ts",
@@ -42296,6 +42278,34 @@
    {
     "file": "src/lib/riskLevel.test.ts",
     "name": "classifica a mesma nota sempre na mesma faixa"
+   },
+   {
+    "file": "src/lib/roleAssignment.test.ts",
+    "name": "roleAssignment"
+   },
+   {
+    "file": "src/lib/roleAssignment.test.ts",
+    "name": "aceita UUID canonico e recusa texto livre"
+   },
+   {
+    "file": "src/lib/roleAssignment.test.ts",
+    "name": "explica cada motivo de recusa em PT-BR"
+   },
+   {
+    "file": "src/lib/roleAssignment.test.ts",
+    "name": "normaliza o que foi colado"
+   },
+   {
+    "file": "src/lib/roleAssignment.test.ts",
+    "name": "encurta o id para exibir, mantendo curto o que ja e curto"
+   },
+   {
+    "file": "src/lib/roleAssignment.test.ts",
+    "name": "lista os ids conhecidos sem repetir"
+   },
+   {
+    "file": "src/lib/roleAssignment.test.ts",
+    "name": "resumo da revogacao diz quem perde o que"
    },
    {
     "file": "src/lib/uapiSnapshot.test.ts",
@@ -43448,6 +43458,22 @@
    {
     "file": "src/utils/__tests__/timeUtils.test.ts",
     "name": "deve formatar dias horas minutos"
+   },
+   {
+    "file": "supabase/functions/_shared/approachRange.test.ts",
+    "name": "aceita raio e ETA dentro da faixa"
+   },
+   {
+    "file": "supabase/functions/_shared/approachRange.test.ts",
+    "name": "recusa raio fora da faixa"
+   },
+   {
+    "file": "supabase/functions/_shared/approachRange.test.ts",
+    "name": "recusa ETA fora da faixa"
+   },
+   {
+    "file": "supabase/functions/_shared/approachRange.test.ts",
+    "name": "metadata sem os campos continua valido"
    },
    {
     "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
@@ -59356,15 +59382,17 @@
   },
   "e2e/password-reset.e2e.ts": {
    "path": "e2e/password-reset.e2e.ts",
-   "lines": 67,
+   "lines": 94,
    "rule_comments": [
     "- A página /reset-password NÃO deve permitir a troca de senha sem uma sessão",
     "E-mail inválido: a validação de cliente (nativa + Zod) impede o envio",
+    "projeto e o teste ficava vermelho por limite/instabilidade do fornecedor, nao",
     "Sem sessão de recuperação, o app deve mostrar o estado de link inválido...",
     "...e NÃO deve renderizar o formulário de nova senha."
    ],
    "temporal": [
     "await expect(page.getByText('Link Inválido ou Expirado')).toBeVisible({ timeout: 15_000 });",
+    "await expect(page.getByText(/Erro ao enviar email de recupera..o/i)).toBeVisible({ timeout: 15_000 });",
     "await expect(page.getByText(/Se existir uma conta/i)).toBeVisible({ timeout: 15_000 });"
    ]
   },
@@ -63888,77 +63916,6 @@
    "lines": 2,
    "doc": "/ <reference types=\"vite/client\" />"
   },
-  "src/__tests__/improvements-validation.test.tsx": {
-   "path": "src/__tests__/improvements-validation.test.tsx",
-   "lines": 520,
-   "is_test": true,
-   "rule_comments": [
-    "* Comprehensive validation tests for all recent improvements."
-   ],
-   "doc": "Comprehensive validation tests for all recent improvements. Covers: QueryClient HMR, Sidebar role filtering, Dashboard dynamic data, AuthPage accessibility, useAccessibility refactor, MobileSidebar role filtering.",
-   "calc_fns": [
-    {
-     "name": "computeSparkline",
-     "params": "orders: Array<{ createdAt: string; status?: string }>, filterStatus?: string",
-     "body": "const now = Date.now(); return [4, 3, 2, 1, 0].map(hoursAgo => { const from = now - (hoursAgo + 1) * 3600000; const to = now - hoursAgo * 3600000; return orders.filter(o => { const t = new Date(o.createdAt).getTime(); const inRange = t >= from && t < to; if (filterStatus) return inRange && o.status === filterStatus; return inRange; }).length; });"
-    }
-   ],
-   "temporal": [
-    "const eta = now + 30 * 60 * 1000; // exactly 30min",
-    "expect(remaining > 0 && remaining < 30 * 60 * 1000).toBe(false);",
-    "return remaining > 0 && remaining < 30 * 60 * 1000;"
-   ],
-   "tests": [
-    "App QueryClient Stability",
-    "getQueryClient pattern ensures singleton behavior",
-    "Sidebar Role Filtering Logic",
-    "admin can access all items",
-    "manager can access manager items but not admin",
-    "operator cannot access admin or manager items",
-    "viewer cannot access admin or manager items",
-    "null role defaults to level 0",
-    "unknown role string defaults to level 0",
-    "no requiredRole always returns true",
-    "filters categories correctly for viewer",
-    "filters categories correctly for manager",
-    "admin sees all categories",
-    "Dashboard Dynamic Data Computations",
-    "returns [0,0,0,0,0] for empty orders",
-    "counts orders in correct time buckets",
-    "filters by status for completion sparkline",
-    "handles orders spread across all 5 buckets",
-    "counts high-risk drivers from approvals",
-    "returns 0 for empty approvals",
-    "counts near-SLA orders correctly",
-    "generates prediction text based on data",
-    "computes prediction confidence based on volume",
-    "AuthPage Accessibility",
-    "password toggle button should have aria-label",
-    "useAccessibility Route-Based Updates",
-    "should update aria-current based on pathname",
-    "handles root path correctly",
-    "Edge Cases",
-    "handles undefined orders gracefully in sparkline",
-    "handles null approvals in high-risk count",
-    "handles negative riskScore",
-    "handles future orders in sparkline",
-    "handles extremely old orders in sparkline",
-    "handles orders exactly at bucket boundary",
-    "handles order with estimatedDelivery exactly 30min from now",
-    "handles order with estimatedDelivery exactly at now",
-    "role hierarchy values are strictly ordered",
-    "Volume / Stress Tests",
-    "handles 1000 orders in sparkline without error",
-    "handles 500 approvals in risk count",
-    "handles 200 near-SLA checks",
-    "role filtering with 50 menu items performs correctly",
-    "Prediction Recommendation Logic",
-    "recommends more drivers when demand is high",
-    "recommends attention for pending approvals",
-    "shows stable when everything is normal",
-    "handles zero values"
-   ]
-  },
   "src/components/CommandPaletteEnhanced.tsx": {
    "path": "src/components/CommandPaletteEnhanced.tsx",
    "lines": 203,
@@ -64858,7 +64815,7 @@
   },
   "src/components/layout/Sidebar.tsx": {
    "path": "src/components/layout/Sidebar.tsx",
-   "lines": 174,
+   "lines": 175,
    "exports": [
     "function Sidebar"
    ],
@@ -64872,15 +64829,43 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "testada importando o app. Antes so um teste que copiava a regra para dentro",
+    "dele (src/__tests__/improvements-validation.test.tsx) dizia cobrir isso."
+   ]
+  },
+  "src/components/layout/sidebar-config.test.ts": {
+   "path": "src/components/layout/sidebar-config.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "rule_comments": [
+    "(`src/__tests__/improvements-validation.test.tsx`) recriava a regra dentro do"
+   ],
+   "tests": [
+    "buildVisibleCategories",
+    "admin enxerga todos os itens cadastrados",
+    "viewer nao recebe item nem categoria que exige admin ou manager",
+    "manager enxerga itens de manager e nao os de admin",
+    "categoria sem nenhum item visivel nao aparece",
+    "papel nulo se comporta como o menos privilegiado",
+    "nivel maior contem o menor (hierarquia)",
+    "rotulos de papel",
+    "todo papel conhecido tem nome de exibicao",
+    "todo papel conhecido tem cor"
    ]
   },
   "src/components/layout/sidebar-config.ts": {
    "path": "src/components/layout/sidebar-config.ts",
-   "lines": 125,
+   "lines": 138,
    "exports": [
     "interface MenuItem",
     "interface MenuCategory",
-    "const menuCategories"
+    "const menuCategories",
+    "function buildVisibleCategories"
+   ],
+   "rule_comments": [
+    "nivel e categoria vazia depois do filtro saem da lista. Mesma regra que o Sidebar"
    ]
   },
   "src/components/map/Google3DCanvas.tsx": {
@@ -65913,7 +65898,7 @@
   },
   "src/components/orders/NewOrderDialog.tsx": {
    "path": "src/components/orders/NewOrderDialog.tsx",
-   "lines": 1186,
+   "lines": 1205,
    "exports": [
     "function NewOrderDialog"
    ],
@@ -65921,6 +65906,8 @@
     "lalamove-api"
    ],
    "errors": [
+    ">{approachEtaValidation.error}</p>\n                    )}\n                  </div>\n                </div>\n                <div className=",
+    ">{approachRadiusValidation.error}</p>\n                    )}\n                  </div>\n                  <div className=",
     "O preço da cotação mudou",
     "Resposta inválida da cotação"
    ],
@@ -72746,6 +72733,48 @@
     "notify_whatsapp"
    ]
   },
+  "src/lib/approach.test.ts": {
+   "path": "src/lib/approach.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "validateApproachRadius",
+    "aceita vazio como padrao do sistema",
+    "aceita valor dentro da faixa",
+    "recusa negativo, zero, fora da faixa e decimal",
+    "validateApproachEta",
+    "aceita valor dentro da faixa e recusa o resto"
+   ]
+  },
+  "src/lib/approach.ts": {
+   "path": "src/lib/approach.ts",
+   "lines": 34,
+   "exports": [
+    "const APPROACH_RADIUS_RANGE",
+    "const APPROACH_ETA_RANGE",
+    "type ApproachValidationResult",
+    "function validateApproachRadius",
+    "function validateApproachEta"
+   ],
+   "doc": "Faixas de raio e ETA de aproximacao aceitas pelo gatilho de aviso \"motorista chegando\". Mesmos limites de supabase/functions/_shared/schemas.ts.",
+   "calc_fns": [
+    {
+     "name": "validateNumberInRange",
+     "params": "input: string, range: { min: number; max: number }, label: string, unit: string,",
+     "body": "const raw = input.trim(); if (!raw) return { valid: true, value: null }; if (!/^\\d+$/.test(raw)) return { valid: false, error: `${label} deve ser um numero inteiro em ${unit}` }; const value = Number(raw); if (value < range.min || value > range.max) { return { valid: false, error: `${label} deve ficar entre ${range.min} e ${range.max} ${unit}` }; } return { valid: true, value };"
+    },
+    {
+     "name": "validateApproachRadius",
+     "params": "input: string",
+     "body": "return validateNumberInRange(input, APPROACH_RADIUS_RANGE, 'Raio de aproximacao', 'metros');"
+    },
+    {
+     "name": "validateApproachEta",
+     "params": "input: string",
+     "body": "return validateNumberInRange(input, APPROACH_ETA_RANGE, 'ETA de aproximacao', 'minutos');"
+    }
+   ]
+  },
   "src/lib/bitrix-config.test.ts": {
    "path": "src/lib/bitrix-config.test.ts",
    "lines": 23,
@@ -72882,6 +72911,64 @@
     "function openExternal"
    ],
    "doc": "Escapa texto para interpolação segura em HTML (defesa contra dados imprevistos). Fonte de verdade única para o escape de valores de usuário (nomes, endereços, IDs) antes de interpolação em `innerHTML`/`setHTML`. Cobre as 5 entidades essenciais de HTML."
+  },
+  "src/lib/ipValidation.test.ts": {
+   "path": "src/lib/ipValidation.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "isValidIpv6",
+    "aceita o exemplo do proprio formulario e outras formas abreviadas",
+    "recusa endereco invalido",
+    "validateIpOrCidr",
+    "aceita IPv4 e IPv6",
+    "aceita CIDR dentro do limite de cada familia",
+    "recusa CIDR fora do limite, IP invalido e vazio",
+    "ipWhitelistFormSchema",
+    "aceita o IPv6 abreviado que o proprio formulario sugere",
+    "aponta o erro no campo do IP quando o formato e invalido",
+    "continua exigindo descricao",
+    "toStoredIp",
+    "remove espacos e mantem o formato gravavel"
+   ]
+  },
+  "src/lib/ipValidation.ts": {
+   "path": "src/lib/ipValidation.ts",
+   "lines": 98,
+   "exports": [
+    "function isValidIpv6",
+    "type IpValidationResult",
+    "function validateIpOrCidr",
+    "const ipWhitelistFormSchema",
+    "function toStoredIp"
+   ],
+   "zod": [
+    {
+     "name": "ipWhitelistFormSchema",
+     "kind": "object",
+     "body": "{ ip_address: z.string(), description: z.string().trim().min(1, 'Descri\\u00e7\\u00e3o obrigat\\u00f3ria').max(255), cidr_range: z.string().optional(), }",
+     "refines": [],
+     "chain": [
+      "superRefine"
+     ]
+    }
+   ],
+   "params": [
+    {
+     "name": "EMPTY_ERROR",
+     "value": "'Informe o IP'"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "validateIpOrCidr",
+     "params": "raw: string",
+     "body": "const value = (raw ?? '').trim(); if (!value) return { ok: false, error: EMPTY_ERROR }; const slash = value.indexOf('/'); if (slash !== -1) { const address = value.slice(0, slash); const prefix = value.slice(slash + 1); if (!/^\\d{1,3}$/.test(prefix)) return { ok: false, error: FORMAT_ERROR }; const prefixNumber = Number(prefix); const maxPrefix = isValidIpv4(address) ? 32 : isValidIpv6(address) ? 128 : -1; if (maxPrefix === -1 || prefixNumber > maxPrefix) return { ok: false, error: FORMAT_ERROR …"
+    }
+   ],
+   "percents": [
+    "// Zona de escopo (fe80::1%eth0) nao e aceita pelo tipo INET do Postgres."
+   ]
   },
   "src/lib/lalamove-api.ts": {
    "path": "src/lib/lalamove-api.ts",
@@ -73473,6 +73560,50 @@
     }
    ],
    "doc": "Cortes unicos da faixa de risco mostrada na UI (docs/agentes/regras-dominio.md). Espelho de supabase/functions/_shared/risk.ts: a edge roda em Deno e nao compartilha modulo com o front. `riskLevel.test.ts` dos dois lados trava os valores."
+  },
+  "src/lib/roleAssignment.test.ts": {
+   "path": "src/lib/roleAssignment.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ID_A",
+     "value": "'8f1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d'"
+    },
+    {
+     "name": "ID_B",
+     "value": "'11111111-2222-3333-4444-555555555555'"
+    }
+   ],
+   "tests": [
+    "roleAssignment",
+    "aceita UUID canonico e recusa texto livre",
+    "explica cada motivo de recusa em PT-BR",
+    "normaliza o que foi colado",
+    "encurta o id para exibir, mantendo curto o que ja e curto",
+    "lista os ids conhecidos sem repetir",
+    "resumo da revogacao diz quem perde o que"
+   ]
+  },
+  "src/lib/roleAssignment.ts": {
+   "path": "src/lib/roleAssignment.ts",
+   "lines": 63,
+   "exports": [
+    "function isValidUserId",
+    "function validateUserId",
+    "function shortUserId",
+    "function knownUserIds",
+    "function normalizeUserId",
+    "function revokeSummary"
+   ],
+   "doc": "Etapa 136 (M-057): apoio a atribuicao de papel. Antes o dialogo aceitava qualquer texto como identificador de usuario (so bloqueava vazio) e a lista mostrava 8 caracteres do UUID - nao havia como conferir quem era quem, e um papel de administrador podia ir para a pessoa errada.",
+   "calc_fns": [
+    {
+     "name": "validateUserId",
+     "params": "value: string, knownUserIds?: string[] | null",
+     "body": "const limpo = String(value ?? '').trim(); if (!limpo) return 'Informe o ID do usuario.'; if (!isValidUserId(limpo)) return 'O ID precisa ser um UUID (8-4-4-4-12 caracteres).'; if (knownUserIds && knownUserIds.length > 0) { const alvo = limpo.toLowerCase(); const conhecido = knownUserIds.some((id) => String(id).toLowerCase() === alvo); if (!conhecido) return 'Nenhum usuario com esse ID. Escolha um da lista.'; } return null;"
+    }
+   ]
   },
   "src/lib/roles.ts": {
    "path": "src/lib/roles.ts",
@@ -74533,7 +74664,7 @@
   },
   "src/pages/IPWhitelistPage.tsx": {
    "path": "src/pages/IPWhitelistPage.tsx",
-   "lines": 212,
+   "lines": 209,
    "exports": [
     "function IPWhitelistPage"
    ],
@@ -74562,15 +74693,6 @@
    },
    "errors": [
     "Erro: ${error.message}"
-   ],
-   "zod": [
-    {
-     "name": "ipSchema",
-     "kind": "object",
-     "body": "{ ip_address: z.string().min(7).max(45).regex(/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$|^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$/, 'Formato de IP inválido'), description: z.string().min(1, 'Descrição obrigatória').max(255), cidr_range: z.string().optional(), }",
-     "refines": [],
-     "chain": []
-    }
    ]
   },
   "src/pages/IncidentsPage.tsx": {
@@ -75137,9 +75259,12 @@
   },
   "src/pages/RolesPage.tsx": {
    "path": "src/pages/RolesPage.tsx",
-   "lines": 403,
+   "lines": 491,
    "exports": [
     "function RolesPage"
+   ],
+   "errors": [
+    ">{userIdError}</p>\n                ) : (\n                  <p id="
    ],
    "status_values": [
     {
@@ -76374,6 +76499,17 @@
     "deve formatar dias horas minutos"
    ]
   },
+  "supabase/functions/_shared/approachRange.test.ts": {
+   "path": "supabase/functions/_shared/approachRange.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "aceita raio e ETA dentro da faixa",
+    "recusa raio fora da faixa",
+    "recusa ETA fora da faixa",
+    "metadata sem os campos continua valido"
+   ]
+  },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
    "lines": 100,
@@ -76884,7 +77020,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1113,
+   "lines": 1115,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -84337,10 +84473,67 @@
   }
  },
  "git": {
-  "sha": "0a226cfae7cf69093aab4f49da783d60b84ff376",
+  "sha": "8a7f79ca0d410e2d8c58d0cdf8b2680e025972f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "8a7f79c",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: valida raio e ETA de aproximacao no formulario e na edge (#549)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "src/components/orders/NewOrderDialog.tsx",
+     "src/lib/approach.test.ts",
+     "src/lib/approach.ts",
+     "supabase/functions/_shared/approachRange.test.ts",
+     "supabase/functions/_shared/schemas.ts"
+    ]
+   },
+   {
+    "sha": "05ac16c",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)",
+    "files": [
+     "src/lib/ipValidation.test.ts",
+     "src/lib/ipValidation.ts",
+     "src/pages/IPWhitelistPage.tsx"
+    ]
+   },
+   {
+    "sha": "ec69978",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)",
+    "files": [
+     "src/lib/roleAssignment.test.ts",
+     "src/lib/roleAssignment.ts",
+     "src/pages/RolesPage.tsx"
+    ]
+   },
+   {
+    "sha": "be166e9",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "test: testes do menu por papel importam o app; remove validacao copiada (etapa 135) (#546)",
+    "files": [
+     "src/__tests__/improvements-validation.test.tsx",
+     "src/components/layout/Sidebar.tsx",
+     "src/components/layout/sidebar-config.test.ts",
+     "src/components/layout/sidebar-config.ts"
+    ]
+   },
+   {
+    "sha": "ab964af",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "test: e2e de recuperacao de senha nao bate mais no Auth real e cobre a falha (etapa 134) (#545)",
+    "files": [
+     "e2e/password-reset.e2e.ts"
+    ]
+   },
    {
     "sha": "0a226cf",
     "date": "2026-11-29",
@@ -84615,90 +84808,12 @@
     "author": "adm01-debug",
     "subject": "docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)",
     "files": []
-   },
-   {
-    "sha": "bb94679",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: CORS decidido por origem da requisicao (etapa 058) (#470)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/cors.test.ts",
-     "supabase/functions/_shared/cors.ts",
-     "supabase/functions/bitrix24-process-queue/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/check-driver-alerts/index.ts",
-     "supabase/functions/escalate-alerts/index.ts",
-     "supabase/functions/evaluate-driver/index.ts",
-     "supabase/functions/external-companies/index.ts",
-     "supabase/functions/external-db-bridge/index.ts",
-     "supabase/functions/geo-admin/index.ts",
-     "supabase/functions/geo-gateway/index.ts",
-     "supabase/functions/get-mapbox-token/index.ts",
-     "supabase/functions/job-worker/index.ts",
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/lalamove-uapi/index.ts",
-     "supabase/functions/new-device-alert/index.ts",
-     "supabase/functions/passkey-login/index.ts",
-     "supabase/functions/rotate-tokens/index.ts",
-     "supabase/functions/route-analyzer/index.ts",
-     "supabase/functions/send-notification/index.ts",
-     "supabase/functions/simulate-driver-movement/index.ts",
-     "supabase/functions/test-notification/index.ts"
-    ]
-   },
-   {
-    "sha": "bbdcad2",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)",
-    "files": [
-     "README.md",
-     "docs/DEPLOYMENT.md",
-     "docs/agentes/banco.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "0655de1",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: guarda de transicao de status no webhook (etapa 060) (#472)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/orderStatus.test.ts",
-     "supabase/functions/_shared/orderStatus.ts",
-     "supabase/functions/lalamove-webhook/index.ts"
-    ]
-   },
-   {
-    "sha": "1ee8ab0",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/lalamove-api/index.ts"
-    ]
-   },
-   {
-    "sha": "d0d6d3a",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: geo-admin exige admin, nao manager (#457)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    24
-   ],
-   [
-    "supabase/functions/lalamove-api/index.ts",
-    3
+    19
    ],
    [
     "docs/agentes/github-ci.md",
@@ -84709,67 +84824,71 @@
     2
    ],
    [
-    "supabase/functions/evaluate-driver/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/job-worker/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/route-analyzer/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/orderStatus.ts",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-webhook/index.ts",
-    2
-   ],
-   [
-    "src/components/auth/ProtectedRoute.test.tsx",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "src/hooks/useAdvancedReports.ts",
+    "src/components/orders/NewOrderDialog.tsx",
     1
    ],
    [
-    "src/lib/money.test.ts",
+    "src/lib/approach.test.ts",
     1
    ],
    [
-    "src/lib/money.ts",
+    "src/lib/approach.ts",
     1
    ],
    [
-    "src/hooks/usePredictiveAnalysis.ts",
+    "supabase/functions/_shared/approachRange.test.ts",
     1
    ],
    [
-    "src/lib/onTimeRate.test.ts",
+    "supabase/functions/_shared/schemas.ts",
     1
    ],
    [
-    "src/lib/onTimeRate.ts",
+    "src/lib/ipValidation.test.ts",
     1
    ],
    [
-    "src/components/approvals/SwipeableApprovalCard.tsx",
+    "src/lib/ipValidation.ts",
     1
    ],
    [
-    "src/components/dashboard/ApprovalQueue.tsx",
+    "src/pages/IPWhitelistPage.tsx",
     1
    ],
    [
-    "src/components/dashboard/RiskScoreGauge.tsx",
+    "src/lib/roleAssignment.test.ts",
+    1
+   ],
+   [
+    "src/lib/roleAssignment.ts",
+    1
+   ],
+   [
+    "src/pages/RolesPage.tsx",
+    1
+   ],
+   [
+    "src/__tests__/improvements-validation.test.tsx",
+    1
+   ],
+   [
+    "src/components/layout/Sidebar.tsx",
+    1
+   ],
+   [
+    "src/components/layout/sidebar-config.test.ts",
+    1
+   ],
+   [
+    "src/components/layout/sidebar-config.ts",
+    1
+   ],
+   [
+    "e2e/password-reset.e2e.ts",
     1
    ]
   ]

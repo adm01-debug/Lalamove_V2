@@ -14,22 +14,22 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 219,
+ "total": 223,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 67,
+  "edge (deno)": 68,
   "guard (node --test)": 34,
-  "unit (vitest)": 100
+  "unit (vitest)": 103
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 69
+   "arquivos": 70
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 64
+   "arquivos": 63
   },
   {
    "padrao": "guards em scripts/",
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 23
+   "arquivos": 27
   },
   {
    "padrao": "e2e/",
@@ -98,9 +98,9 @@
   {
    "arquivo": "e2e/password-reset.e2e.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 67,
+   "linhas": 94,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "e2e/rbac.e2e.ts",
@@ -520,13 +520,6 @@
    "casos": 11
   },
   {
-   "arquivo": "src/__tests__/improvements-validation.test.tsx",
-   "tipo": "unit (vitest)",
-   "linhas": 520,
-   "testa": [],
-   "casos": 40
-  },
-  {
    "arquivo": "src/components/admin/telemetry/__tests__/AdminTelemetriaPage.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 266,
@@ -565,6 +558,15 @@
     "src/lib/uapiErrors.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/layout/sidebar-config.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 64,
+   "testa": [
+    "src/components/layout/sidebar-config.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/components/map/__tests__/googleLayers.test.ts",
@@ -1165,6 +1167,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/lib/approach.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 33,
+   "testa": [
+    "src/lib/approach.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/bitrix-config.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 23,
@@ -1189,6 +1200,15 @@
    "testa": [
     "src/hooks/useMapbox.ts",
     "src/lib/geo-gateway.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/lib/ipValidation.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 73,
+   "testa": [
+    "src/lib/ipValidation.ts"
    ],
    "casos": 9
   },
@@ -1254,6 +1274,15 @@
     "src/lib/riskLevel.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/lib/roleAssignment.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 54,
+   "testa": [
+    "src/lib/roleAssignment.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/uapiSnapshot.test.ts",
@@ -1353,6 +1382,15 @@
     "src/utils/timeUtils.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/_shared/approachRange.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 38,
+   "testa": [
+    "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/bitrix24-domain.test.ts",
@@ -2047,6 +2085,7 @@
   "src/components/dashboard/UAPIStatusCards.tsx": 1,
   "src/components/lalamove/UapiSessionRequired.tsx": 1,
   "src/components/lalamove/UapiStatementPanel.tsx": 1,
+  "src/components/layout/sidebar-config.ts": 1,
   "src/components/map/GoogleMapsCanvas.tsx": 1,
   "src/components/map/MapHUD.tsx": 1,
   "src/components/map/MapHistoryPanel.tsx": 1,
@@ -2103,10 +2142,12 @@
   "src/hooks/useWebhookEvents.ts": 1,
   "src/i18n/index.ts": 1,
   "src/integrations/supabase/client.ts": 14,
+  "src/lib/approach.ts": 1,
   "src/lib/bitrix-config.ts": 1,
   "src/lib/edge-error.ts": 1,
   "src/lib/geo-gateway.ts": 6,
   "src/lib/html.ts": 1,
+  "src/lib/ipValidation.ts": 1,
   "src/lib/lalamoveCatalog.ts": 3,
   "src/lib/lalamoveErrors.ts": 1,
   "src/lib/lalamoveGuards.ts": 1,
@@ -2123,6 +2164,7 @@
   "src/lib/postgrest.ts": 1,
   "src/lib/realtimeTopic.ts": 1,
   "src/lib/riskLevel.ts": 1,
+  "src/lib/roleAssignment.ts": 1,
   "src/lib/roles.ts": 2,
   "src/lib/statusPalette.ts": 1,
   "src/lib/uapiErrors.ts": 3,
@@ -2164,7 +2206,7 @@
   "supabase/functions/_shared/orderStatus.ts": 1,
   "supabase/functions/_shared/phone.ts": 1,
   "supabase/functions/_shared/risk.ts": 1,
-  "supabase/functions/_shared/schemas.ts": 2,
+  "supabase/functions/_shared/schemas.ts": 3,
   "supabase/functions/_shared/template.ts": 1,
   "supabase/functions/check-external-api/cache.ts": 1,
   "supabase/functions/check-external-api/classify.ts": 1,

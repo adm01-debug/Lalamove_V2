@@ -606,8 +606,8 @@
   {
    "modulo": "components/layout",
    "arquivos": 6,
-   "testes": 0,
-   "linhas": 1757,
+   "testes": 1,
+   "linhas": 1771,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1061,7 +1061,7 @@
    "modulo": "components/orders",
    "arquivos": 9,
    "testes": 2,
-   "linhas": 3605,
+   "linhas": 3624,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1452,8 +1452,8 @@
   {
    "modulo": "functions",
    "arquivos": 96,
-   "testes": 69,
-   "linhas": 24233,
+   "testes": 70,
+   "linhas": 24235,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2528,9 +2528,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 35,
-   "testes": 12,
-   "linhas": 3199,
+   "arquivos": 38,
+   "testes": 15,
+   "linhas": 3394,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2606,14 +2606,15 @@
    "pacotes_externos": [
     "@supabase/supabase-js",
     "clsx",
-    "tailwind-merge"
+    "tailwind-merge",
+    "zod"
    ]
   },
   {
    "modulo": "pages",
    "arquivos": 57,
    "testes": 3,
-   "linhas": 17796,
+   "linhas": 17881,
    "itens_menu": [
     "Dashboard Analytics",
     "Dashboard SLA",

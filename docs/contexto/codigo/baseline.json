@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0a226cfae7cf69093aab4f49da783d60b84ff376",
+  "commit": "8a7f79ca0d410e2d8c58d0cdf8b2680e025972f1",
   "branch": "main",
-  "data_commit": "2026-11-29T06:27:17-03:00",
+  "data_commit": "2026-11-29T06:27:41-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a7f79c",
+    "data": "2026-11-29",
+    "assunto": "fix: valida raio e ETA de aproximacao no formulario e na edge (#549)"
+   },
+   {
+    "sha": "05ac16c",
+    "data": "2026-11-29",
+    "assunto": "fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)"
+   },
+   {
+    "sha": "ec69978",
+    "data": "2026-11-29",
+    "assunto": "feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)"
+   },
+   {
+    "sha": "be166e9",
+    "data": "2026-11-29",
+    "assunto": "test: testes do menu por papel importam o app; remove validacao copiada (etapa 135) (#546)"
+   },
+   {
+    "sha": "ab964af",
+    "data": "2026-11-29",
+    "assunto": "test: e2e de recuperacao de senha nao bate mais no Auth real e cobre a falha (etapa 134) (#545)"
+   },
    {
     "sha": "0a226cf",
     "data": "2026-11-29",
@@ -106,38 +131,13 @@
     "sha": "985cc31",
     "data": "2026-11-28",
     "assunto": "fix: tokens da UAPI deixam de ser legiveis pelo navegador (etapa 019) (#432)"
-   },
-   {
-    "sha": "dc82efa",
-    "data": "2026-11-28",
-    "assunto": "infra: tira a chave do dispatcher de cron.job.command (#430)"
-   },
-   {
-    "sha": "eb969da",
-    "data": "2026-11-28",
-    "assunto": "fix: fecha escalada de privilegio em user_roles (qualquer logado virava admin) (#422)"
-   },
-   {
-    "sha": "87b5e6b",
-    "data": "2026-11-28",
-    "assunto": "fix: alertas em tempo real passam a ter um unico assinante no AppLayout (#496)"
-   },
-   {
-    "sha": "7138081",
-    "data": "2026-11-28",
-    "assunto": "fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)"
-   },
-   {
-    "sha": "7b1435a",
-    "data": "2026-11-28",
-    "assunto": "docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 458,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 94
+    "mudancas": 96
    },
    {
     "pasta": "src/components/map",
@@ -160,11 +160,11 @@
     "mudancas": 40
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/components/orders",
     "mudancas": 34
    },
    {
-    "pasta": "src/components/orders",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 33
    },
    {
@@ -180,19 +180,19 @@
     "mudancas": 26
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 24
+    "pasta": "src/components/layout",
+    "mudancas": 25
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 22
+    "pasta": "supabase/functions/send-notification",
+    "mudancas": 24
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
     "mudancas": 21
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": ".github/workflows/ci.yml",
     "mudancas": 20
    }
   ],
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
@@ -242,10 +242,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/MAPBOX.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
     "mudancas": 11
    },
@@ -256,6 +252,10 @@
    {
     "arquivo": "supabase/functions/external-companies/index.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": "docs/MAPBOX.md",
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/check-driver-alerts/index.ts",
@@ -282,8 +282,12 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/orders/NewOrderDialog.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/LiveMapPage.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/orders/NewOrderDialog.tsx",
     "mudancas": 7
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1219,
-  "arquivos_codigo": 782,
-  "linhas_codigo": 149946,
+  "arquivos_total": 1226,
+  "arquivos_codigo": 789,
+  "linhas_codigo": 150030,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 219,
+  "testes": 223,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -352,7 +352,7 @@
   },
   "e2e/password-reset.e2e.ts": {
    "arquivos": 1,
-   "linhas": 67
+   "linhas": 94
   },
   "e2e/rbac.e2e.ts": {
    "arquivos": 1,
@@ -514,13 +514,9 @@
    "arquivos": 1,
    "linhas": 234
   },
-  "src/__tests__": {
-   "arquivos": 1,
-   "linhas": 520
-  },
   "src/components": {
-   "arquivos": 168,
-   "linhas": 30077
+   "arquivos": 169,
+   "linhas": 30174
   },
   "src/hooks": {
    "arquivos": 119,
@@ -535,8 +531,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 62,
-   "linhas": 5354
+   "arquivos": 68,
+   "linhas": 5709
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -544,7 +540,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 21807
+   "linhas": 21892
   },
   "src/services": {
    "arquivos": 1,
@@ -563,8 +559,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 165,
-   "linhas": 34473
+   "arquivos": 166,
+   "linhas": 34513
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -598,7 +594,7 @@
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
-   "linhas": 1186
+   "linhas": 1205
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
@@ -610,7 +606,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1113
+   "linhas": 1115
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
@@ -682,7 +678,7 @@
   }
  ],
  "qualidade": {
-  "any": 153,
+  "any": 152,
   "console_log": 433,
   "ts_ignore": 0,
   "eslint_disable": 1,

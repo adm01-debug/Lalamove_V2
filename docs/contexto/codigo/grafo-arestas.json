@@ -719,10 +719,12 @@
    "src/hooks/useGeoSearch.ts",
    "src/hooks/useQuotationExpiry.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/approach.ts",
    "src/lib/lalamoveCatalog.ts",
    "src/lib/lalamoveLabels.ts",
    "src/lib/orderErrors.ts",
    "src/lib/phone.ts",
+   "src/lib/utils.ts",
    "src/types/lalamove.ts"
   ],
   "src/components/orders/OrderDetailModal.tsx": [
@@ -1698,6 +1700,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/ipValidation.ts",
    "src/lib/utils.ts",
    "src/pages/ip-whitelist/IPWhitelistDialogs.tsx"
   ],
@@ -1971,6 +1974,7 @@
   ],
   "src/pages/RolesPage.tsx": [
    "src/components/auth/PermissionGate.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1985,7 +1989,8 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/hooks/usePermissions.ts",
-   "src/hooks/useRole.ts"
+   "src/hooks/useRole.ts",
+   "src/lib/roleAssignment.ts"
   ],
   "src/pages/SLADashboardPage.tsx": [
    "src/components/ui/badge.tsx",
