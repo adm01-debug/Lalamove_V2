@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e16bcd528f` · branch `main` · 2026-11-29 17:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c9562abee` · branch `main` · 2026-11-29 17:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -906,6 +906,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | CANCEL_ORDER_REASONS | 'USER_REQUESTED', 'INCORRECT_ORDER_DETAILS', 'WRONG_ADDRESS', 'MISTAKEN_ORDER', 'PRICE_TOO_HIGH', 'DELIVERY_ETA_TOO_LONG', 'DRIVER_UNRESPONSIVE', 'DRIVER_LATE', 'DRIVER_ASKED_CANCEL', 'DRIVER_ASKED_FOR_MORE_MONEY', 'NO_CAPACITY', 'OTHER', | `src/lib/lalamoveReasons.ts` |
 | StageState | done \| current \| pending \| skipped \| aborted | `src/lib/lalamoveTimeline.ts` |
 | OrderErrorField | senderPhone \| recipientPhone \| schedule \| address | `src/lib/orderErrors.ts` |
+| UNSUPPORTED_OPERATORS | '=', '^', '$', '!', "'", '\|', '~' | `src/lib/orderSearch.ts` |
 | RiskLevel | LOW \| MEDIUM \| HIGH \| CRITICAL | `src/lib/riskLevel.ts` |
 | AppRole | admin \| manager \| operator \| viewer | `src/lib/roles.ts` |
 | StatusLevel | operational \| attention \| critical \| info | `src/lib/statusPalette.ts` |
@@ -2169,7 +2170,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1963 testes em 190 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1978 testes em 191 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2210,6 +2211,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useContractVersionUsage.trend.test.ts` | 15 | detectTrend — alerta de reversão de uso v1 · marca amostra insuficiente com menos de 4 pontos válidos · não alerta quando a proporção está descendo · não alerta quando a proporção é estável em zero … |
 | `src/hooks/__tests__/useMapSettings.test.ts` | 15 | useMapSettings Persistence · should load default values initially · should update state when setters are called · should load settings from supabase for a specific context (driver/delivery) … |
 | `src/lib/utils.test.ts` | 15 | deve combinar classes simples · deve lidar com valores undefined · deve lidar com valores null · deve lidar com condicionais … |
+| `src/lib/__tests__/orderSearch.test.ts` | 15 | escapeFilterValue · escapa os caracteres que reescrevem o filtro do PostgREST · mantém texto comum intacto · buildOrdersFilter … |
 | `supabase/functions/_shared/bitrix24-token.test.ts` | 15 | tokenExpirado: data no passado expira · tokenExpirado: data no futuro vale · tokenExpirado: data vazia conta como expirada · tokenExpirado: data ilegivel conta como expirada … |
 | `supabase/functions/geo-gateway/google.test.ts` | 15 | autocomplete: Places API (New) normalizado; sessionToken passado; units=0 com sessão · autocomplete: sem session_token conta units=1 (sem sessão paga) · placeDetails: componentes mapeados (número/rua/bairro sublocality_level_1/cidade/UF/CEP), retainable=true · geocode: ROOFTOP vira precisão exact; structured monta address_line1+city+state+postal_code … |
 | `supabase/functions/geo-gateway/resolver.test.ts` | 15 | primário configurado é escolhido; Google sem chave cai para fallback Mapbox · orçamento estourado: fallback usável assume; sem fallback → 429 · off → 503 com mensagem clara; validate só existe no Google · auto: escolhe quem tem cota grátis; empate → mapbox; sem cota → o primeiro usável … |
@@ -2601,6 +2603,9 @@ _nenhum item encontrado_
 | * Percentual de entregas concluidas dentro do prazo. | `src/lib/onTimeRate.ts` |
 | Pedido sem previsao ou sem horario real conta como no prazo (mesma regra ja | `src/lib/onTimeRate.ts` |
 | usada em useSLAMetrics), por isso nao pode ser comparado com zero numerico. | `src/lib/onTimeRate.ts` |
+| busca NÃO pode ser local (Fuse) — filtrar só o que já está na página faz o | `src/lib/orderSearch.ts` |
+| * Também não pode ser a sintaxe estendida do Fuse (`^x`, `x$`, `=x`, `!x`): | `src/lib/orderSearch.ts` |
+| * Regra: o termo vai para o banco como ilike em três colunas, com escape do | `src/lib/orderSearch.ts` |
 | * Validação e normalização de telefones no padrão E.164 (Lalamove v3). | `src/lib/phone.ts` |
 | - `phone` deve estar em E.164 (`+` seguido de 8–15 dígitos). | `src/lib/phone.ts` |
 | Extrai apenas dígitos, preservando o + inicial se existir. | `src/lib/phone.ts` |

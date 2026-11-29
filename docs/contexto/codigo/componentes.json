@@ -1357,7 +1357,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 107,
+   "usado_por": 106,
    "orfao": false
   },
   {
@@ -1697,7 +1697,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "orfao": false
   },
   {
@@ -1945,7 +1945,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -3271,10 +3271,9 @@
     "OrdersPage"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 279,
    "dominio": "pages",
    "hooks_locais": [
-    "useFuseSearchWithMatches",
     "useRecentOrders"
    ],
    "tabelas": [],

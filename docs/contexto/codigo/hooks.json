@@ -1299,7 +1299,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 15,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/map/MapSearchPanel.tsx",
     "src/components/ui/keyboard-shortcuts-help.tsx",
@@ -1310,7 +1310,6 @@
     "src/pages/GeoBlockingPage.tsx",
     "src/pages/IPWhitelistPage.tsx",
     "src/pages/IncidentsPage.tsx",
-    "src/pages/OrdersPage.tsx",
     "src/pages/PasswordResetApprovalsPage.tsx",
     "src/pages/PermissionsPage.tsx",
     "src/pages/RateLimitDashboardPage.tsx",
@@ -2096,7 +2095,7 @@
    "hooks_exportados": [
     "useRecentOrders"
    ],
-   "linhas": 93,
+   "linhas": 95,
    "dominio": "hooks",
    "tabelas": [
     "lalamove_orders"

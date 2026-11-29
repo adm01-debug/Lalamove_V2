@@ -229,7 +229,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 107
   },
   {
    "caminho": "/*",
@@ -987,7 +987,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 107
   },
   {
    "caminho": "/delivery-metrics",
@@ -2038,7 +2038,6 @@
     "useFleetSearch",
     "useFrequentAddresses",
     "useFuseSearch",
-    "useFuseSearchWithMatches",
     "useGoogleMapsLoader",
     "useId",
     "useMapMarkers",
@@ -2068,7 +2067,6 @@
     "useTilesProvider",
     "useTrackingData",
     "useTransform",
-    "useTranslation",
     "useUapiCoupons",
     "useUapiFleet",
     "useUapiOrderHistory",
@@ -2094,7 +2092,6 @@
     "useFleetSearch",
     "useFrequentAddresses",
     "useFuseSearch",
-    "useFuseSearchWithMatches",
     "useGoogleMapsLoader",
     "useMapMarkers",
     "useMapSettings",
@@ -3849,7 +3846,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 297
+   "arquivos_puxados": 298
   }
  ],
  "menu": [

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 56,
+ "total": 57,
  "por_camada": {
   "i18n": 1,
   "integrations": 4,
-  "lib": 40,
+  "lib": 41,
   "services": 1,
   "types": 4,
   "utils": 6
@@ -843,6 +843,34 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/orders"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/orderSearch.ts",
+   "camada": "lib",
+   "exports": [
+    "UNSUPPORTED_OPERATORS",
+    "buildOrdersFilter",
+    "escapeFilterValue",
+    "splitSearchTerms",
+    "usesUnsupportedOperator"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false

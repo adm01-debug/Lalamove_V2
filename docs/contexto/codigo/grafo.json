@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 577,
+ "nos": 578,
  "arestas": 1913,
  "hubs": [
   {
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 107
+   "importado_por": 106
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -89,15 +89,15 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/hooks/useFuseSearch.ts",
-   "importado_por": 15
-  },
-  {
    "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 14
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 14
+  },
+  {
+   "arquivo": "src/hooks/useFuseSearch.ts",
    "importado_por": 14
   },
   {
@@ -157,12 +157,12 @@
    "importado_por": 9
   },
   {
-   "arquivo": "src/components/ui/search-help-tooltip.tsx",
+   "arquivo": "src/lib/uapiErrors.ts",
    "importado_por": 9
   },
   {
-   "arquivo": "src/lib/uapiErrors.ts",
-   "importado_por": 9
+   "arquivo": "src/components/map/types.ts",
+   "importado_por": 8
   }
  ],
  "ciclos": {

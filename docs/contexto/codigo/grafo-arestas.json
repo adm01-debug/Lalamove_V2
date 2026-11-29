@@ -1297,6 +1297,7 @@
   ],
   "src/hooks/useRecentOrders.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/orderSearch.ts",
    "src/types/index.ts",
    "src/utils/logger.ts"
   ],
@@ -1857,16 +1858,15 @@
    "src/components/orders/ImportCSVDialog.tsx",
    "src/components/orders/NewOrderDialog.tsx",
    "src/components/orders/OrderDetailModal.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/data-refresh-indicator.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/input.tsx",
    "src/components/ui/pull-to-refresh.tsx",
-   "src/components/ui/search-help-tooltip.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useFuseSearch.ts",
    "src/hooks/useRecentOrders.ts",
+   "src/lib/orderSearch.ts",
    "src/lib/utils.ts",
    "src/pages/orders/OrderCard.tsx",
    "src/types/index.ts"

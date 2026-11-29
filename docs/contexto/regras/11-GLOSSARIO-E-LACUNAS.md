@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e16bcd528f` · branch `main` · 2026-11-29 17:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c9562abee` · branch `main` · 2026-11-29 17:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -155,6 +155,7 @@
 | `CANCEL_ORDER_REASONS` (TS) | 'USER_REQUESTED', 'INCORRECT_ORDER_DETAILS', 'WRONG_ADDRESS', 'MISTAKEN_ORDER', 'PRICE_TOO_HIGH', 'DELIVERY_ETA_TOO_LONG', 'DRIVER_UNRESPONSIVE', 'DRIVER_LATE', 'DRIVER_ASKED_CANCEL', 'DRIVER_ASKED_FOR_MORE_MONEY', 'NO_CAPACITY', 'OTHER', |  | `src/lib/lalamoveReasons.ts` |
 | `StageState` (TS) | done \| current \| pending \| skipped \| aborted |  | `src/lib/lalamoveTimeline.ts` |
 | `OrderErrorField` (TS) | senderPhone \| recipientPhone \| schedule \| address |  | `src/lib/orderErrors.ts` |
+| `UNSUPPORTED_OPERATORS` (TS) | '=', '^', '$', '!', "'", '\|', '~' |  | `src/lib/orderSearch.ts` |
 | `RiskLevel` (TS) | LOW \| MEDIUM \| HIGH \| CRITICAL |  | `src/lib/riskLevel.ts` |
 | `AppRole` (TS) | admin \| manager \| operator \| viewer |  | `src/lib/roles.ts` |
 | `StatusLevel` (TS) | operational \| attention \| critical \| info |  | `src/lib/statusPalette.ts` |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "e16bcd528f166432524a0b3568d58ecc58303e11",
+  "commit": "3c9562abee2f31117f1ef003716cb6fac0c1e4fa",
   "branch": "main",
-  "data_commit": "2026-11-29T14:00:49-03:00",
+  "data_commit": "2026-11-29T14:10:09-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "3c9562a",
+    "data": "2026-11-29",
+    "assunto": "fix: busca de pedidos deixa de prometer operadores que nao funcionam (M-077) (#576)"
+   },
    {
     "sha": "e16bcd5",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "be166e9",
     "data": "2026-11-29",
     "assunto": "test: testes do menu por papel importam o app; remove validacao copiada (etapa 135) (#546)"
-   },
-   {
-    "sha": "ab964af",
-    "data": "2026-11-29",
-    "assunto": "test: e2e de recuperacao de senha nao bate mais no Auth real e cobre a falha (etapa 134) (#545)"
    }
   ],
-  "arquivos_mudados_7d": 438,
+  "arquivos_mudados_7d": 440,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -144,12 +144,12 @@
     "mudancas": 66
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 65
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 64
+    "pasta": "src/components/ui",
+    "mudancas": 65
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -180,26 +180,26 @@
     "mudancas": 25
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 25
-   },
-   {
     "pasta": "src/components/layout",
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/lalamove-uapi",
+    "pasta": "supabase/functions/send-notification",
+    "mudancas": 24
+   },
+   {
+    "pasta": "src/lib/__tests__",
     "mudancas": 21
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 20
+    "pasta": "supabase/functions/lalamove-uapi",
+    "mudancas": 21
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1247,
-  "arquivos_codigo": 810,
-  "linhas_codigo": 151657,
+  "arquivos_total": 1249,
+  "arquivos_codigo": 812,
+  "linhas_codigo": 151808,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 240,
+  "testes": 241,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -520,7 +520,7 @@
   },
   "src/hooks": {
    "arquivos": 128,
-   "linhas": 21071
+   "linhas": 21073
   },
   "src/i18n": {
    "arquivos": 1,
@@ -531,8 +531,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 73,
-   "linhas": 5915
+   "arquivos": 75,
+   "linhas": 6061
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -540,7 +540,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 21915
+   "linhas": 21918
   },
   "src/services": {
    "arquivos": 1,
