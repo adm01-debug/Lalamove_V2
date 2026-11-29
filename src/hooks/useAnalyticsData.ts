@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { format, subDays, eachDayOfInterval, startOfDay, endOfDay } from 'date-fns';
 import { averageDeliveryMinutes } from '@/lib/deliveryDuration';
+import { localDayKey } from '@/lib/localDay';
 
 interface DailyChartData {
   date: string;
@@ -44,10 +45,10 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
 
   const dateRange = eachDayOfInterval({ start: subDays(new Date(), days - 1), end: new Date() });
   const chartData: DailyChartData[] = dateRange.map(date => {
-    const dateStr = format(date, 'yyyy-MM-dd');
-    const dayOrders = orders.filter(o => o.created_at?.startsWith(dateStr));
-    const dayApprovals = approvals.filter(a => a.requested_at?.startsWith(dateStr));
-    const dayAlerts = alerts.filter(a => a.created_at?.startsWith(dateStr));
+    const dateStr = localDayKey(date) ?? format(date, 'yyyy-MM-dd');
+    const dayOrders = orders.filter(o => localDayKey(o.created_at) === dateStr);
+    const dayApprovals = approvals.filter(a => localDayKey(a.requested_at) === dateStr);
+    const dayAlerts = alerts.filter(a => localDayKey(a.created_at) === dateStr);
     return { date: format(date, 'dd/MM'), dateRaw: dateStr, pedidos: dayOrders.length, entregas: dayOrders.filter(o => o.status === 'COMPLETED').length, aprovacoes: dayApprovals.length, alertas: dayAlerts.length };
   });
 
