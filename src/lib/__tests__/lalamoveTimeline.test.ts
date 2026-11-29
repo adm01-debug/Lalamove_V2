@@ -4,6 +4,7 @@ import {
   normalizeOrderStatus,
   formatDuration,
   CANONICAL_STAGES,
+  isEventOnlyReason,
 } from '@/lib/lalamoveTimeline';
 
 const t = (h: number) => new Date(Date.UTC(2026, 6, 26, h, 0, 0)).toISOString();
@@ -119,5 +120,50 @@ describe('formatDuration', () => {
     [90_000_000, '1d 1h'],
   ])('formata %s', (input, expected) => {
     expect(formatDuration(input as number | null)).toBe(expected);
+  });
+});
+
+describe('eventos que nao mudam status (etapa 130)', () => {
+  it('reconhece os motivos de evento e ignora motivo de transicao', () => {
+    expect(isEventOnlyReason('ORDER_EDITED')).toBe(true);
+    expect(isEventOnlyReason('DELIVERY_CODE_STATUS_CHANGED: OK')).toBe(true);
+    expect(isEventOnlyReason('webhook')).toBe(false);
+    expect(isEventOnlyReason(null)).toBe(false);
+  });
+
+  const evento = (id: string, status: string, reason: string, hora: number) => ({
+    id,
+    status,
+    change_reason: reason,
+    created_at: t(hora),
+  });
+
+  it('motivo de evento nao vira transicao nem marca fora de ordem', () => {
+    const timeline = buildOrderTimeline([
+      { id: 'a', status: 'ASSIGNING_DRIVER', created_at: t(8) },
+      { id: 'b', status: 'PICKED_UP', created_at: t(9) },
+      evento('c', 'ON_GOING', 'ORDER_EDITED', 10),
+      evento('d', 'PICKED_UP', 'POD_STATUS_CHANGED: DELIVERED', 11),
+      evento('e', 'ON_GOING', 'ORDER_AMOUNT_CHANGED (priorityFee=5)', 12),
+      { id: 'f', status: 'COMPLETED', created_at: t(13) },
+    ]);
+
+    expect(timeline.events.map((e) => e.eventOnly)).toEqual([false, false, true, true, true, false]);
+    expect(timeline.events.filter((e) => e.outOfOrder)).toHaveLength(0);
+    expect(timeline.currentStatus).toBe('COMPLETED');
+    expect(timeline.isTerminal).toBe(true);
+  });
+
+  it('linha antiga gravada como ON_GOING continua sendo lida como evento, sem regressao', () => {
+    const timeline = buildOrderTimeline([evento('x', 'ON_GOING', 'ORDER_REPLACED: A -> B', 8)]);
+    expect(timeline.events[0].eventOnly).toBe(true);
+    expect(timeline.events[0].canonical).toBeNull();
+    expect(timeline.currentStatus).toBeNull();
+  });
+
+  it('transicao real continua sendo transicao', () => {
+    const timeline = buildOrderTimeline([{ id: 'y', status: 'DELIVERING', change_reason: 'webhook', created_at: t(8) }]);
+    expect(timeline.events[0].eventOnly).toBe(false);
+    expect(timeline.events[0].canonical).toBe('DELIVERING');
   });
 });

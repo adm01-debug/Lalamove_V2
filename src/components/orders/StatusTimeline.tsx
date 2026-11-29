@@ -155,6 +155,9 @@ export function StatusTimeline({ orderId, enabled = true }: StatusTimelineProps)
                         Origem: <span className="font-medium text-foreground/80">{entry.changed_by}</span>
                       </span>
                     )}
+                    {entry.eventOnly && (
+                      <p className="mt-1 text-xs text-muted-foreground">Evento do pedido, sem mudanca de etapa.</p>
+                    )}
                     {entry.change_reason && (
                       <span>
                         Motivo: <span className="text-foreground/80">{entry.change_reason}</span>

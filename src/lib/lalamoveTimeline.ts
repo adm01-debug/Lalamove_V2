@@ -80,6 +80,8 @@ export interface TimelineEventInput {
 
 export interface TimelineEvent extends TimelineEventInput {
   canonical: LalamoveOrderStatus | null;
+  /** Nao foi mudanca de status: evento operacional (POD, edicao, valor). */
+  eventOnly: boolean;
   label: string;
   /** Duração desde o evento anterior, em milissegundos (`null` no primeiro). */
   durationMsFromPrevious: number | null;
@@ -97,6 +99,28 @@ export interface OrderTimeline {
   totalDurationMs: number | null;
 }
 
+/**
+ * Motivos gravados no historico que NAO sao mudanca de status: POD recebido,
+ * codigo de entrega conferido, pedido substituido, pedido editado, valor
+ * alterado. Antes da etapa 130 esses registros vinham com `status = 'ON_GOING'`
+ * preenchido so para satisfazer a coluna, e a tela lia como se o pedido
+ * tivesse voltado para "Motorista a caminho".
+ */
+export const EVENT_ONLY_REASON_PREFIXES: readonly string[] = [
+  'POD_STATUS_CHANGED',
+  'POP_STATUS_CHANGED',
+  'DELIVERY_CODE_STATUS_CHANGED',
+  'ORDER_REPLACED',
+  'ORDER_EDITED',
+  'ORDER_AMOUNT_CHANGED',
+];
+
+/** O registro e um evento operacional sem mudanca de estado? */
+export function isEventOnlyReason(changeReason: string | null | undefined): boolean {
+  if (!changeReason) return false;
+  return EVENT_ONLY_REASON_PREFIXES.some((prefix) => changeReason.startsWith(prefix));
+}
+
 function rankOf(status: LalamoveOrderStatus | null): number {
   return status === null ? -1 : ORDER_STATUS_RANK[status];
 }
@@ -110,7 +134,9 @@ export function buildOrderTimeline(entries: readonly TimelineEventInput[]): Orde
   let currentStatus: LalamoveOrderStatus | null = null;
 
   const events: TimelineEvent[] = sorted.map((entry, index) => {
-    const canonical = normalizeOrderStatus(entry.status);
+    // Registro de evento (nao de status) nao entra no ranking de etapas.
+    const eventOnly = isEventOnlyReason(entry.change_reason);
+    const canonical = eventOnly ? null : normalizeOrderStatus(entry.status);
     const previous = index > 0 ? sorted[index - 1] : null;
     const prevTime = previous ? Date.parse(previous.created_at) : NaN;
     const time = Date.parse(entry.created_at);
@@ -130,7 +156,8 @@ export function buildOrderTimeline(entries: readonly TimelineEventInput[]): Orde
     return {
       ...entry,
       canonical,
-      label: canonical ? STATUS_LABEL_PT[canonical] : entry.status,
+      eventOnly,
+      label: canonical ? STATUS_LABEL_PT[canonical] : eventOnly ? (entry.change_reason ?? entry.status) : entry.status,
       durationMsFromPrevious:
         Number.isFinite(prevTime) && Number.isFinite(time) ? time - prevTime : null,
       outOfOrder,
