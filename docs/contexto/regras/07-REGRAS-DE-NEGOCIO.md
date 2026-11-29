@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `276937dad9` · branch `main` · 2026-11-29 09:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `08788e7cb9` · branch `main` · 2026-11-29 10:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1554,6 +1554,7 @@ _nenhum item encontrado_
 | `MAX_PRIORITY_FEE_BRL` | `500` | `src/lib/lalamoveOrderEdit.ts` |
 | `UAPI_TIME_ZONE` | `'America/Sao_Paulo'` | `src/lib/lalamoveUapiPayload.ts` |
 | `RETRY_FLAG` | `'lazy-retry-flag'` | `src/lib/lazyWithRetry.ts` |
+| `OPERATION_TIME_ZONE` | `'America/Sao_Paulo'` | `src/lib/localDay.ts` |
 | `BITRIX24_CONNECTED` | `"bitrix24_connected"` | `src/lib/postMessage.ts` |
 | `RISK_MEDIUM_FROM` | `2.5` | `src/lib/riskLevel.ts` |
 | `RISK_HIGH_FROM` | `5` | `src/lib/riskLevel.ts` |
@@ -2157,7 +2158,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1824 testes em 174 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1833 testes em 175 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2242,6 +2243,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePendingApprovals.test.ts` | 9 | usePendingApprovals · deve buscar e mapear aprovações pendentes · deve lidar com driver e order null · deve propagar erro do supabase … |
 | `src/hooks/__tests__/useRecentOrders.test.ts` | 9 | useRecentOrders · deve buscar e mapear pedidos corretamente · deve calcular paginação corretamente · deve lidar com driver null … |
 | `src/hooks/__tests__/useWebhookEvents.test.ts` | 9 | useWebhookEvents · deve buscar eventos sem filtros · deve retornar lista vazia · deve propagar erro … |
+| `src/lib/localDay.test.ts` | 9 | localDayKey · agrupa um pedido da noite no dia local, nao no dia UTC · mantem o mesmo dia quando o horario UTC e o de Sao Paulo coincidem · aceita Date e trata o valor como instante real … |
 | `src/lib/money.test.ts` | 9 | sumCents · soma valores sem perder centavo · acumula 1000 parcelas de 0,01 exatamente em 10,00 · ignora nulos e negativos ja tratados pelo chamador … |
 | `src/lib/orderErrors.test.ts` | 9 | parseOrderError · identifica telefone do remetente (guard server) · identifica telefone do destinatário e captura o índice · mapeia INVALID_PHONE_NUMBER da API Lalamove … |
 | `src/lib/uapiSnapshot.test.ts` | 9 | describeSnapshotAge · marca leitura direta como ao vivo · mostra a idade da coleta em minutos · usa singular na primeira unidade … |

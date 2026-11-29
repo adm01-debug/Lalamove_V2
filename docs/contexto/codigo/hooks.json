@@ -564,7 +564,7 @@
    "hooks_exportados": [
     "useAnalyticsData"
    ],
-   "linhas": 104,
+   "linhas": 105,
    "dominio": "hooks",
    "tabelas": [
     "alerts",

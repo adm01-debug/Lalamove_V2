@@ -1679,7 +1679,7 @@
    "modulo": "hooks",
    "arquivos": 87,
    "testes": 4,
-   "linhas": 16416,
+   "linhas": 16417,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2528,9 +2528,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 39,
-   "testes": 16,
-   "linhas": 3442,
+   "arquivos": 40,
+   "testes": 17,
+   "linhas": 3475,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2605,8 +2605,10 @@
     "types"
    ],
    "pacotes_externos": [
+    "@date-fns/tz",
     "@supabase/supabase-js",
     "clsx",
+    "date-fns",
     "tailwind-merge",
     "zod"
    ]
@@ -2615,7 +2617,7 @@
    "modulo": "pages",
    "arquivos": 57,
    "testes": 3,
-   "linhas": 17881,
+   "linhas": 17882,
    "itens_menu": [
     "Dashboard Analytics",
     "Dashboard SLA",

@@ -2573,7 +2573,7 @@
     "DeliveryMetricsPage"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 135,
    "dominio": "pages",
    "hooks_locais": [
     "useDeliveryMetrics",

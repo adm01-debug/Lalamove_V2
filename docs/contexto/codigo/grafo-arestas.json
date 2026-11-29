@@ -1042,7 +1042,8 @@
   ],
   "src/hooks/useAnalyticsData.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/deliveryDuration.ts"
+   "src/lib/deliveryDuration.ts",
+   "src/lib/localDay.ts"
   ],
   "src/hooks/useApprovalActions.ts": [
    "src/hooks/useGlobalUndo.tsx",
@@ -1599,7 +1600,8 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/query-state.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useDeliveryMetrics.ts"
+   "src/hooks/useDeliveryMetrics.ts",
+   "src/lib/localDay.ts"
   ],
   "src/pages/DriversPage.tsx": [
    "src/components/drivers/AdvancedFilters.tsx",

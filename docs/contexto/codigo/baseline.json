@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "276937dad93992eeb822a1fceb0ecebc76f6813f",
+  "commit": "08788e7cb95e6d70e2813829d85c78e730f52a70",
   "branch": "main",
-  "data_commit": "2026-11-29T06:50:49-03:00",
+  "data_commit": "2026-11-29T07:35:31-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "08788e7",
+    "data": "2026-11-29",
+    "assunto": "fix: graficos agrupam e rotulam pelo dia local da operacao (etapa 140) (#554)"
+   },
    {
     "sha": "276937d",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "6cc16e9",
     "data": "2026-11-28",
     "assunto": "docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)"
-   },
-   {
-    "sha": "9f9292d",
-    "data": "2026-11-28",
-    "assunto": "fix: decisao da fila de aprovacao exige estado pendente e o desfazer respeita blacklist (#505)"
    }
   ],
-  "arquivos_mudados_7d": 462,
+  "arquivos_mudados_7d": 464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -180,12 +180,12 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/layout",
+    "pasta": "supabase/functions/send-notification",
     "mudancas": 25
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 25
+    "pasta": "src/components/layout",
+    "mudancas": 24
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -274,12 +274,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/components/orders/AddressAutocomplete.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/orders/AddressAutocomplete.tsx",
-    "mudancas": 9
+    "arquivo": "src/App.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/orders/NewOrderDialog.tsx",
@@ -294,7 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/layout/sidebar-config.ts",
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
     "mudancas": 7
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1228,
-  "arquivos_codigo": 791,
-  "linhas_codigo": 150102,
+  "arquivos_total": 1230,
+  "arquivos_codigo": 793,
+  "linhas_codigo": 150174,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 224,
+  "testes": 225,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -520,7 +520,7 @@
   },
   "src/hooks": {
    "arquivos": 119,
-   "linhas": 20436
+   "linhas": 20437
   },
   "src/i18n": {
    "arquivos": 1,
@@ -531,8 +531,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 70,
-   "linhas": 5799
+   "arquivos": 72,
+   "linhas": 5869
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -540,7 +540,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 21884
+   "linhas": 21885
   },
   "src/services": {
    "arquivos": 1,

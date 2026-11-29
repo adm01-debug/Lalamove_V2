@@ -16,7 +16,7 @@
    "scripts/ai-context (1)"
   ],
   "servicos_logica": [
-   "src/lib (39)",
+   "src/lib (40)",
    "src/utils (6)",
    "src/integrations (4)"
   ],
@@ -48,7 +48,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (71%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (87%)",
+  "servicos": "camelCase (88%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (95%)"
  },
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: graficos agrupam e rotulam pelo dia local da operacao (etapa 140) (#554)",
    "fix: shorthand invalido no payload do canal n8n quebrava o deploy das edges (#552)",
    "fix: um so denominador e um so corte para o tempo medio de entrega (#551)",
    "fix: valida raio e ETA de aproximacao no formulario e na edge (#549)",
-   "fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)",
-   "feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)"
+   "fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
