@@ -28,25 +28,6 @@ import {
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
-const FIELD_OPTIONS = [
-  { value: 'total_deliveries', label: 'Total de Entregas' },
-  { value: 'rating', label: 'Avaliação' },
-  { value: 'completion_rate', label: 'Taxa de Conclusão (%)' },
-  { value: 'incident_count', label: 'Número de Incidentes' },
-  { value: 'days_since_registration', label: 'Dias desde Cadastro' },
-  { value: 'external_rating', label: 'Avaliação Externa' },
-  { value: 'external_total_deliveries', label: 'Entregas Externas' },
-  { value: 'external_success_rate', label: 'Taxa de Sucesso Externa (%)' },
-];
-
-const OPERATOR_OPTIONS = [
-  { value: '<', label: 'Menor que', icon: TrendingDown },
-  { value: '<=', label: 'Menor ou igual', icon: TrendingDown },
-  { value: '=', label: 'Igual a', icon: Equal },
-  { value: '>=', label: 'Maior ou igual', icon: TrendingUp },
-  { value: '>', label: 'Maior que', icon: TrendingUp },
-];
-
 const defaultFormData: RiskRuleInput = {
   name: '',
   description: '',
@@ -140,12 +121,6 @@ export function RiskRulesPage() {
       toast.error('Falha ao atualizar regra');
     }
   };
-
-  const getFieldLabel = (field: string) => 
-    FIELD_OPTIONS.find(f => f.value === field)?.label || field;
-
-  const getOperatorLabel = (operator: string) => 
-    OPERATOR_OPTIONS.find(o => o.value === operator)?.label || operator;
 
   if (isLoading) {
     return (

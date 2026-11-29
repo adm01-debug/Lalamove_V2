@@ -39,6 +39,10 @@ interface Driver {
   success_rate: number;
   failure_rate: number;
   avg_delay_minutes: number;
+  created_at?: string | null;
+  external_rating?: number | null;
+  external_total_deliveries?: number | null;
+  external_success_rate?: number | null;
 }
 
 interface DriverStats {
@@ -448,6 +452,36 @@ function evaluateCondition(driver: Driver, incidentCount: number, rule: RiskRule
       break;
     case 'incident_count':
       fieldValue = incidentCount;
+      break;
+    // Campos que a UI oferecia sem o avaliador conhecer: a regra era salva como
+    // Ativa e caia no default abaixo, nunca disparando. As colunas ja existiam
+    // em drivers (external_* desde 20251224181640, created_at desde o baseline).
+    case 'completion_rate':
+    case 'success_rate':
+      // Mesma grandeza: o seed da migration usa completion_rate.
+      fieldValue = driver.success_rate
+        ?? (driver.total_deliveries > 0
+          ? ((driver.completed_deliveries || 0) / driver.total_deliveries) * 100
+          : 0);
+      break;
+    case 'days_since_registration': {
+      const criado = driver.created_at ? new Date(driver.created_at).getTime() : NaN;
+      if (Number.isNaN(criado)) return false;
+      fieldValue = Math.floor((Date.now() - criado) / 86_400_000);
+      break;
+    }
+    case 'external_rating':
+      // Sem nota externa informada nao ha o que comparar: nao acusa o motorista.
+      if (driver.external_rating == null) return false;
+      fieldValue = Number(driver.external_rating);
+      break;
+    case 'external_total_deliveries':
+      if (driver.external_total_deliveries == null) return false;
+      fieldValue = Number(driver.external_total_deliveries);
+      break;
+    case 'external_success_rate':
+      if (driver.external_success_rate == null) return false;
+      fieldValue = Number(driver.external_success_rate);
       break;
     default:
       return false;
