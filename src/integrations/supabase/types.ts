@@ -4847,6 +4847,7 @@ export type Database = {
         Returns: undefined
       }
       is_aal2: { Args: never; Returns: boolean }
+      log_mfa_session: { Args: never; Returns: undefined }
       is_country_blocked: { Args: { _country_code: string }; Returns: boolean }
       is_ip_blocked: { Args: { p_ip_address: unknown }; Returns: boolean }
       is_ip_whitelisted: { Args: { _ip_address: unknown }; Returns: boolean }

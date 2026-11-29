@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
+import { logger } from '@/utils/logger';
 
 export interface MFAFactor {
   id: string;
@@ -152,6 +153,14 @@ export function useMFA() {
       });
       
       if (error) throw error;
+      
+      // Etapa 096: trilha de auditoria do MFA. `mfa_sessions` alimentava o aviso
+      // "Nova Sessao MFA" via realtime, mas nada escrevia nela; a RPC grava o
+      // usuario autenticado, o fator verificado e a validade da sessao.
+      const { error: auditError } = await supabase.rpc('log_mfa_session');
+      if (auditError) {
+        logger.error('Falha ao registrar sessao MFA na auditoria:', auditError.message);
+      }
       
       setChallengeId(null);
       setFactorId(null);
