@@ -57,6 +57,10 @@ describe('useMapSettings Persistence', () => {
       context_key: contextKey,
     };
 
+    mockedGetUser.mockResolvedValue({
+      data: { user: { id: 'user-123' } },
+      error: null,
+    } as Awaited<ReturnType<typeof supabase.auth.getUser>>);
     mockedFrom.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
@@ -106,7 +110,11 @@ describe('useMapSettings Persistence', () => {
     });
   });
 
-  it('should handle missing data by falling back to defaults during load', async () => {
+  it('should keep the user values when the context has no override', async () => {
+    mockedGetUser.mockResolvedValue({
+      data: { user: { id: 'user-123' } },
+      error: null,
+    } as Awaited<ReturnType<typeof supabase.auth.getUser>>);
     mockedFrom.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
@@ -117,7 +125,7 @@ describe('useMapSettings Persistence', () => {
 
     await useMapSettings.getState().loadContextSettings('empty-context');
 
-    expect(useMapSettings.getState().offRouteThreshold).toBe(500);
+    expect(useMapSettings.getState().offRouteThreshold).toBe(1000);
   });
 
   it('should reset to defaults when resetToDefaults is called', () => {
@@ -143,7 +151,11 @@ describe('useMapSettings Persistence', () => {
     ).rejects.toThrow('DB Error');
   });
 
-  it('should fallback to defaults and throw when supabase fails to load', async () => {
+  it('should preserve state and throw when supabase fails to load', async () => {
+    mockedGetUser.mockResolvedValue({
+      data: { user: { id: 'user-123' } },
+      error: null,
+    } as Awaited<ReturnType<typeof supabase.auth.getUser>>);
     mockedFrom.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
@@ -156,6 +168,106 @@ describe('useMapSettings Persistence', () => {
       useMapSettings.getState().loadContextSettings('error-context')
     ).rejects.toThrow('Read Error');
 
-    expect(useMapSettings.getState().offRouteThreshold).toBe(500);
+    expect(useMapSettings.getState().offRouteThreshold).toBe(1200);
+  });
+});
+
+describe('useMapSettings - nao perde o ajuste do operador ao abrir e sair de um contexto', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    useMapSettings.getState().resetToDefaults();
+    mockedGetUser.mockResolvedValue({
+      data: { user: { id: 'user-123' } },
+      error: null,
+    } as Awaited<ReturnType<typeof supabase.auth.getUser>>);
+  });
+
+  const semOverride = () =>
+    mockedFrom.mockReturnValue({
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+    } as unknown as ReturnType<typeof supabase.from>);
+
+  it('abrir e reabrir o painel no contexto default mantem o que o operador ajustou', async () => {
+    useMapSettings.getState().setOffRouteThreshold(900);
+    useMapSettings.getState().setStoppedThreshold(25);
+    semOverride();
+
+    await useMapSettings.getState().loadContextSettings('default');
+    expect(useMapSettings.getState().offRouteThreshold).toBe(900);
+
+    await useMapSettings.getState().loadContextSettings('default');
+    const estado = useMapSettings.getState();
+    expect(estado.offRouteThreshold).toBe(900);
+    expect(estado.stoppedThreshold).toBe(25);
+    expect(estado.geofenceRadius).toBe(300);
+  });
+
+  it('sair de um contexto com override volta ao ajuste do operador, nao aos defaults', async () => {
+    useMapSettings.getState().setOffRouteThreshold(900);
+
+    mockedFrom.mockReturnValue({
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      maybeSingle: vi.fn().mockResolvedValue({
+        data: { off_route_threshold: 1500, stopped_threshold: 40, geofence_radius: 700 },
+        error: null,
+      }),
+    } as unknown as ReturnType<typeof supabase.from>);
+
+    await useMapSettings.getState().loadContextSettings('region:sul');
+    expect(useMapSettings.getState().offRouteThreshold).toBe(1500);
+
+    semOverride();
+    useMapSettings.getState().restoreBaseSettings();
+
+    const estado = useMapSettings.getState();
+    expect(estado.offRouteThreshold).toBe(900);
+    expect(estado.stoppedThreshold).toBe(15);
+    expect(estado.geofenceRadius).toBe(300);
+  });
+
+  it('salvar no contexto default tambem atualiza o ajuste base do operador', async () => {
+    mockedFrom.mockReturnValue({
+      upsert: vi.fn().mockResolvedValue({ error: null }),
+    } as unknown as ReturnType<typeof supabase.from>);
+
+    useMapSettings.getState().setOffRouteThreshold(1100);
+    await useMapSettings.getState().saveContextSettings('default');
+    expect(useMapSettings.getState().baseSettings.offRouteThreshold).toBe(1100);
+
+    useMapSettings.getState().setOffRouteThreshold(1500);
+    expect(useMapSettings.getState().offRouteThreshold).toBe(1500);
+    expect(useMapSettings.getState().baseSettings.offRouteThreshold).toBe(1500);
+  });
+
+  it('a leitura do override e filtrada pelo usuario da sessao', async () => {
+    const eqMock = vi.fn().mockReturnThis();
+    mockedFrom.mockReturnValue({
+      select: vi.fn().mockReturnThis(),
+      eq: eqMock,
+      maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+    } as unknown as ReturnType<typeof supabase.from>);
+
+    await useMapSettings.getState().loadContextSettings('region:sul');
+
+    expect(eqMock).toHaveBeenCalledWith('context_key', 'region:sul');
+    expect(eqMock).toHaveBeenCalledWith('user_id', 'user-123');
+  });
+
+  it('sem usuario autenticado nao dispara consulta nem mexe nos valores', async () => {
+    mockedGetUser.mockResolvedValue({
+      data: { user: null },
+      error: null,
+    } as unknown as Awaited<ReturnType<typeof supabase.auth.getUser>>);
+    const fromMock = vi.fn();
+    mockedFrom.mockImplementation(fromMock as unknown as typeof supabase.from);
+
+    useMapSettings.getState().setOffRouteThreshold(950);
+    await useMapSettings.getState().loadContextSettings('default');
+
+    expect(fromMock).not.toHaveBeenCalled();
+    expect(useMapSettings.getState().offRouteThreshold).toBe(950);
   });
 });

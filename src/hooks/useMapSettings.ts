@@ -20,7 +20,9 @@ interface MapSettingsState {
   geofenceRadius: number; // meters
   markerDensity: MarkerDensity; // visual density of driver markers
   preferredProvider: MapProvider;
-  
+  // Valores do usuario sem override de contexto (restaurados ao sair de um contexto)
+  baseSettings: { offRouteThreshold: number; stoppedThreshold: number; geofenceRadius: number };
+
   
   // Persistence by context (region/type)
   contextSettings: Record<string, {
@@ -39,6 +41,8 @@ interface MapSettingsState {
   saveContextSettings: (contextKey: string) => Promise<void>;
   loadContextSettings: (contextKey: string) => Promise<void>;
   resetToDefaults: () => void;
+  /** Restaura o que o usuario escolheu, sem override de contexto aplicado. */
+  restoreBaseSettings: () => void;
 }
 
 export const useMapSettings = create<MapSettingsState>()(
@@ -49,11 +53,21 @@ export const useMapSettings = create<MapSettingsState>()(
       geofenceRadius: 300,
       markerDensity: 'comfortable',
       preferredProvider: 'mapbox-dark',
+      baseSettings: { offRouteThreshold: 500, stoppedThreshold: 15, geofenceRadius: 300 },
       contextSettings: {},
 
-      setOffRouteThreshold: (value: number) => set({ offRouteThreshold: value }),
-      setStoppedThreshold: (value: number) => set({ stoppedThreshold: value }),
-      setGeofenceRadius: (value: number) => set({ geofenceRadius: value }),
+      setOffRouteThreshold: (value: number) => set(state => ({
+        offRouteThreshold: value,
+        baseSettings: { ...state.baseSettings, offRouteThreshold: value },
+      })),
+      setStoppedThreshold: (value: number) => set(state => ({
+        stoppedThreshold: value,
+        baseSettings: { ...state.baseSettings, stoppedThreshold: value },
+      })),
+      setGeofenceRadius: (value: number) => set(state => ({
+        geofenceRadius: value,
+        baseSettings: { ...state.baseSettings, geofenceRadius: value },
+      })),
       setMarkerDensity: (value: MarkerDensity) => set({ markerDensity: value }),
       setPreferredProvider: (value: MapProvider) => set({ preferredProvider: value }),
 
@@ -81,7 +95,10 @@ export const useMapSettings = create<MapSettingsState>()(
             contextSettings: {
               ...state.contextSettings,
               [contextKey]: { offRouteThreshold, stoppedThreshold, geofenceRadius }
-            }
+            },
+            baseSettings: contextKey === 'default'
+              ? { offRouteThreshold, stoppedThreshold, geofenceRadius }
+              : state.baseSettings,
           }));
         } catch (error) {
           logger.error('Error saving context settings:', error instanceof Error ? error : undefined);
@@ -91,10 +108,17 @@ export const useMapSettings = create<MapSettingsState>()(
 
       loadContextSettings: async (contextKey: string) => {
         try {
+          const { data: { user } } = await supabase.auth.getUser();
+          if (!user) {
+            logger.error('Error loading context settings: user not authenticated');
+            return;
+          }
+
           const { data, error } = await supabase
             .from('map_settings_overrides')
             .select('*')
             .eq('context_key', contextKey)
+            .eq('user_id', user.id)
             .maybeSingle();
 
           if (error) throw error;
@@ -106,13 +130,10 @@ export const useMapSettings = create<MapSettingsState>()(
               geofenceRadius: data.geofence_radius ?? 300,
             });
           } else {
-            // Fallback to defaults if no specific context found
-            get().resetToDefaults();
+            get().restoreBaseSettings();
           }
         } catch (error) {
           logger.error('Error loading context settings:', error instanceof Error ? error : undefined);
-          // Fallback on error
-          get().resetToDefaults();
           throw error;
         }
       },
@@ -121,7 +142,10 @@ export const useMapSettings = create<MapSettingsState>()(
         offRouteThreshold: 500,
         stoppedThreshold: 15,
         geofenceRadius: 300,
+        baseSettings: { offRouteThreshold: 500, stoppedThreshold: 15, geofenceRadius: 300 },
       }),
+
+      restoreBaseSettings: () => set(state => ({ ...state.baseSettings })),
     }),
     {
       name: 'map-settings-storage',
