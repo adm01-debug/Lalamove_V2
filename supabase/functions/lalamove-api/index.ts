@@ -1070,7 +1070,37 @@ serve(async (req) => {
         result = await addPriorityFee(pfOrderId, amountStr);
 
         // Persistência local (fire-and-forget não é aceitável aqui: precisa auditar).
-        if (current?.id) {
+        // Só grava quando a Lalamove ACEITOU: sem esta guarda a tela mostrava uma
+        // gorjeta que nunca foi cobrada e, como `priority_fee` é a base da regra
+        // monotônica abaixo, o valor fantasma passava a bloquear aumentos
+        // legítimos. Mesmo padrão dos cases `cancel` e `change-driver`.
+        if (result.error) {
+          logger.warn('[priority-fee] Lalamove recusou o aumento; nada foi gravado', {
+            orderId: pfOrderId,
+            amount: amountStr,
+            error: result.error,
+            status: result.status,
+          });
+          // A tentativa recusada fica registrada em `alerts`: o histórico só aceita
+          // `new_fee > 0` diferente do atual, então não serve para falha. O tipo é o
+          // existente do enum `alert_type` (criar um novo exigiria DDL) e
+          // `metadata.event` identifica o caso.
+          await adminDb.from('alerts').insert({
+            type: 'APPROVAL_REQUIRED',
+            severity: 'WARNING',
+            title: 'Aumento de prioridade recusado pela Lalamove',
+            message: `Pedido ${pfOrderId}: o aumento para R$ ${amountStr} foi recusado (${result.error}).`,
+            metadata: {
+              event: 'PRIORITY_FEE_REJECTED',
+              lalamove_id: pfOrderId,
+              amount: amountNum,
+              previous_fee: previous,
+              reason,
+              changed_by: changedBy,
+              api_status: result.status ?? null,
+            },
+          });
+        } else if (current?.id) {
           await adminDb
             .from('lalamove_orders')
             .update({
