@@ -5,6 +5,7 @@ import { Switch } from '@/components/ui/switch';
 import { Shield, ChevronDown, ChevronRight, Lock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Permission, AppRole } from '@/hooks/usePermissions';
+import { chaveDe } from '@/lib/permissionKey';
 
 interface ModuleListProps {
   filteredModules: string[];
@@ -83,7 +84,7 @@ export function PermissionModuleList({
                 <div className="border-t bg-muted/30 divide-y divide-border/50">
                   {filteredPermissions.map(permission => {
                     const isEnabled = getEffectivePermission(permission.id);
-                    const hasChanged = pendingChanges[`${selectedRole}-${permission.id}`] !== undefined;
+                    const hasChanged = pendingChanges[chaveDe(selectedRole, permission.id)] !== undefined;
 
                     return (
                       <div key={permission.id} className={cn("flex items-center justify-between p-3 pl-12 transition-colors", hasChanged && "bg-warning/10")}>
