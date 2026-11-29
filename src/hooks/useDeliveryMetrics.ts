@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { TZDate } from '@date-fns/tz';
 import { format, subDays } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
+import { deliveryDurationMinutes } from '@/lib/deliveryDuration';
 
 export interface DeliveryMetrics {
   totalOrders: number;
@@ -97,15 +98,10 @@ async function fetchDeliveryMetrics(daysBack: number = 90): Promise<DeliveryMetr
     if (order.status === 'COMPLETED') {
       completedCount++;
       
-      // Calculate delivery time if we have actual and scheduled times
-      if (order.actual_delivery && order.scheduled_at) {
-        const actualTime = new Date(order.actual_delivery).getTime();
-        const scheduledTime = new Date(order.scheduled_at).getTime();
-        const deliveryTime = (actualTime - scheduledTime) / 60000; // minutes
-        if (deliveryTime > 0 && deliveryTime < 1440) { // Less than 24 hours
-          totalDeliveryTime += deliveryTime;
-          deliveriesWithTime++;
-        }
+      // Mesma regra dos outros painies: src/lib/deliveryDuration.ts
+      if (deliveryDurationMinutes(order) !== null) {
+        totalDeliveryTime += deliveryDurationMinutes(order) as number;
+        deliveriesWithTime++;
       }
     } else if (order.status === 'CANCELLED' || order.status === 'REJECTED') {
       cancelledCount++;

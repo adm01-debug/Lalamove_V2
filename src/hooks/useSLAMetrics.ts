@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useCallback } from 'react';
 import { useSLAMetricsRealtime } from './useRealtimeSubscriptions';
 import { logger } from '@/utils/logger';
+import { averageDeliveryMinutes, deliveryDurationMinutes } from '@/lib/deliveryDuration';
 
 export interface SLAMetrics {
   // Delivery metrics
@@ -14,7 +15,6 @@ export interface SLAMetrics {
   
   // Time metrics
   avgDeliveryTime: number;
-  avgPickupTime: number;
   fastestDelivery: number;
   slowestDelivery: number;
   
@@ -105,19 +105,11 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     return eta.getTime() - buffer <= now.getTime();
   });
 
-  // Calculate time metrics
+  // Mesma regra dos outros paineis: src/lib/deliveryDuration.ts
   const deliveryTimes = completedOrders
-    .filter(o => o.actual_delivery && o.scheduled_at)
-    .map(o => {
-      const start = new Date(o.scheduled_at!).getTime();
-      const end = new Date(o.actual_delivery!).getTime();
-      return (end - start) / (1000 * 60); // in minutes
-    })
-    .filter(t => t > 0 && t < 480); // filter outliers
-
-  const avgDeliveryTime = deliveryTimes.length > 0 
-    ? Math.round(deliveryTimes.reduce((a, b) => a + b, 0) / deliveryTimes.length)
-    : 0;
+    .map(order => deliveryDurationMinutes(order))
+    .filter((minutes): minutes is number => minutes !== null);
+  const avgDeliveryTime = averageDeliveryMinutes(completedOrders) ?? 0;
   const fastestDelivery = deliveryTimes.length > 0 ? Math.round(Math.min(...deliveryTimes)) : 0;
   const slowestDelivery = deliveryTimes.length > 0 ? Math.round(Math.max(...deliveryTimes)) : 0;
 
@@ -182,7 +174,6 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     atRiskDeliveries: atRiskOrders.length,
     onTimeRate,
     avgDeliveryTime,
-    avgPickupTime: Math.round(avgDeliveryTime * 0.3), // Estimate
     fastestDelivery,
     slowestDelivery,
     activeDrivers: activeTracking.length,
