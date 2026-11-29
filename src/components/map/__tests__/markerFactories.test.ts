@@ -12,20 +12,43 @@ import type { TrackingData } from '../hooks/useTrackingData';
 
 // mapbox-gl acessa APIs de browser (Worker, URL, canvas) que jsdom não implementa.
 // Stub minimal antes do import indireto via markerFactories.
+/** Conteudo entregue ao ultimo Popup criado (o stub abaixo guarda aqui). */
+const popupsCriados: { conteudo?: HTMLElement }[] = [];
+
 vi.mock('mapbox-gl', () => ({
+  // O ciclo real (mapbox-gl-dev.js:114947 e :114829): `_container` so existe
+  // DEPOIS de addTo(map); antes disso getElement() devolve undefined. O mock
+  // antigo devolvia o elemento sempre e por isso o bug dos botoes passava.
   default: {
-    Popup: class {
-      el = document.createElement('div');
-      setHTML(html: string) { this.el.innerHTML = html; return this; }
-      getElement() { return this.el; }
+    Popup: class FakePopup {
+      _container?: HTMLElement;
+      _content?: HTMLElement;
+      conteudo?: HTMLElement;
+      setHTML(html: string) { this._content = document.createElement('div'); this._content.innerHTML = html; this.conteudo = this._content; return this; }
+      setDOMContent(node: HTMLElement) { this._content = document.createElement('div'); this._content.appendChild(node); this.conteudo = this._content; return this; }
+      getElement() { return this._container; }
+      addTo() { this._container = this._content; return this; }
+      constructor() { popupsCriados.push(this); }
     },
   },
-  Popup: class {
-    el = document.createElement('div');
-    setHTML(html: string) { this.el.innerHTML = html; return this; }
-    getElement() { return this.el; }
+  Popup: class FakePopup {
+    _container?: HTMLElement;
+    _content?: HTMLElement;
+    conteudo?: HTMLElement;
+    setHTML(html: string) { this._content = document.createElement('div'); this._content.innerHTML = html; this.conteudo = this._content; return this; }
+    setDOMContent(node: HTMLElement) { this._content = document.createElement('div'); this._content.appendChild(node); this.conteudo = this._content; return this; }
+    getElement() { return this._container; }
+    addTo() { this._container = this._content; return this; }
+    constructor() { popupsCriados.push(this); }
   },
 }));
+
+/** No entregue ao popup (o container real so nasce em addTo). */
+function conteudoDoUltimoPopup(): HTMLElement {
+  const conteudo = popupsCriados[popupsCriados.length - 1]?.conteudo;
+  if (!conteudo) throw new Error('popup sem conteudo');
+  return conteudo;
+}
 
 const baseTracking: TrackingData = {
   id: 't1',
@@ -169,14 +192,14 @@ describe('markerFactories', () => {
 
     it('não cria elemento <img> a partir do nome do motorista no popup', () => {
       const popup = createDriverPopup(malicious);
-      const el = popup.getElement()!;
+      const el = conteudoDoUltimoPopup();
       expect(el.querySelector('img')).toBeNull();
       expect(el.textContent).toContain('<img src=x onerror=alert(1)>');
     });
 
     it('não cria elemento <script>/<b> a partir de cliente e endereços no popup', () => {
       const popup = createDriverPopup(malicious);
-      const el = popup.getElement()!;
+      const el = conteudoDoUltimoPopup();
       expect(el.querySelector('script')).toBeNull();
       expect(el.querySelector('b')).toBeNull();
     });
@@ -199,8 +222,12 @@ describe('markerFactories', () => {
     });
 
     it('dispara show-driver-history sem onclick inline (dados via atributos, string pura)', () => {
+      // ANTES de entrar no mapa o popup nao tem container (mapbox-gl:114947).
+      // Era aqui que os listeners eram perdidos: getElement() devolvia undefined
+      // e os botoes 'Trajeto'/'Google' nao faziam nada em producao.
       const popup = createDriverPopup(malicious);
-      const btn = popup.getElement()!.querySelector<HTMLButtonElement>('[data-action="show-driver-history"]');
+      const btn = conteudoDoUltimoPopup()
+        .querySelector<HTMLButtonElement>('[data-action="show-driver-history"]');
       expect(btn).not.toBeNull();
       expect(btn!.hasAttribute('onclick')).toBe(false);
       // O valor guardado no atributo é a string crua; ao disparar o evento vai como dado, não como HTML.
@@ -211,6 +238,25 @@ describe('markerFactories', () => {
       expect(evt.type).toBe('show-driver-history');
       expect(evt.detail.driverName).toBe('<img src=x onerror=alert(1)>');
       dispatch.mockRestore();
+    });
+
+    it('o listener do popup sobrevive ao popup entrar no mapa', () => {
+      const popup = createDriverPopup(malicious);
+      popup.addTo({} as never); // so agora existe container
+      const btn = popup.getElement()!.querySelector<HTMLButtonElement>('[data-action="show-driver-history"]');
+      expect(btn).not.toBeNull();
+
+      const dispatch = vi.spyOn(window, 'dispatchEvent');
+      btn!.click();
+      expect(dispatch.mock.calls[0]?.[0]).toMatchObject({ type: 'show-driver-history' });
+      dispatch.mockRestore();
+    });
+
+    it('o popup chega ao mapa ja com conteudo ligado (setDOMContent)', () => {
+      createDriverPopup(malicious);
+      const conteudo = conteudoDoUltimoPopup();
+      // Os dois botoes existem no no entregue ao popup.
+      expect(conteudo.querySelectorAll('button[data-action]').length).toBe(2);
     });
   });
 });

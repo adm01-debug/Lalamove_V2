@@ -284,7 +284,12 @@ export function createDriverPopup(tracking: TrackingData): mapboxgl.Popup {
   else if (!tracking.is_on_route) { statusText = 'Fora da rota'; statusColor = statusHsl('critical'); }
 
   const popup = new mapboxgl.Popup({ offset: 30, closeButton: true, className: 'custom-popup' });
-  popup.setHTML(`
+  // Cria o no aqui (e nao com setHTML) porque getElement() so existe depois de
+  // addTo(map): antes disso `_container` e undefined e os listeners eram
+  // descartados — 'Trajeto' e 'Google' nunca funcionaram. Com setDOMContent o
+  // no ja entra ligado, sem acumular listener a cada abertura do popup.
+  const conteudo = document.createElement('div');
+  conteudo.innerHTML = `
     <div style="background:linear-gradient(145deg,#1a1a2e,#16162a);color:white;padding:16px;border-radius:12px;min-width:280px;font-family:system-ui;box-shadow:0 8px 32px rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.1);">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1);">
         <div style="width:44px;height:44px;background:${vehicleColors[vehicleType] || '#00d9ff'};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;">${vehicleIcons[vehicleType] || '🚗'}</div>
@@ -318,24 +323,23 @@ export function createDriverPopup(tracking: TrackingData): mapboxgl.Popup {
       </div>
 
     </div>
-  `);
+  `;
 
   // Substitui o antigo `onclick` inline (que interpolava `driverName` numa string JS,
   // permitindo injeção de código) por listeners que leem os dados de atributos `data-*`.
-  const root = popup.getElement();
-  if (!root) return popup;
-  const historyBtn = root.querySelector<HTMLButtonElement>('[data-action="show-driver-history"]');
+  const historyBtn = conteudo.querySelector<HTMLButtonElement>('[data-action="show-driver-history"]');
   historyBtn?.addEventListener('click', () => {
     const { driverId, orderId, driverName: name } = historyBtn.dataset;
     window.dispatchEvent(new CustomEvent('show-driver-history', {
       detail: { driverId, orderId, driverName: name },
     }));
   });
-  const mapsBtn = root.querySelector<HTMLButtonElement>('[data-action="open-google-maps"]');
+  const mapsBtn = conteudo.querySelector<HTMLButtonElement>('[data-action="open-google-maps"]');
   mapsBtn?.addEventListener('click', () => {
     const { lat, lng } = mapsBtn.dataset;
     openExternal(`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`);
   });
 
+  popup.setDOMContent(conteudo);
   return popup;
 }
