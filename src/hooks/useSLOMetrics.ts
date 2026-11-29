@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { calcularDisponibilidade } from './sloCalculo';
 
 /**
  * SLO (Service Level Objective) metrics para o sistema de entregas.
@@ -189,7 +190,10 @@ async function fetchSLOMetrics(window: SLOWindow): Promise<SLOMetrics> {
   const webhookErrors = webhooks.filter((w) => w.processed === false || w.error_message != null).length;
 
   const totalRequests = telemetry.length + webhooks.length;
-  const totalFailures = databaseErrors + webhookErrors + frontendErrors;
+  // Erro de frontend é repetição agregada de um erro, não uma requisição: fica fora
+  // do numerador para card e gráfico usarem a mesma população (etapa 083).
+  const { totalFailures, availability: availabilityValue, failureRate: failureRateValue } =
+    calcularDisponibilidade({ requests: totalRequests, databaseErrors, webhookErrors, frontendErrors });
 
   // Latência (apenas operações com duração medida)
   const durations = telemetry
@@ -205,10 +209,6 @@ async function fetchSLOMetrics(window: SLOWindow): Promise<SLOMetrics> {
     avg: durations.length ? Math.round(durations.reduce((s, d) => s + d, 0) / durations.length) : 0,
     max: durations.length ? durations[durations.length - 1] : 0,
   };
-
-  const availabilityValue =
-    totalRequests > 0 ? ((totalRequests - totalFailures) / totalRequests) * 100 : 100;
-  const failureRateValue = totalRequests > 0 ? (totalFailures / totalRequests) * 100 : 0;
 
   // Orçamento de erro: quanto do "budget" (1 - target) já foi consumido.
   const availBudget = 100 - SLO_TARGETS.availability; // ex.: 0.1%
