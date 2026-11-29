@@ -284,24 +284,25 @@ export function GeoBlockingPage() {
           <CardContent>
             <div className="text-2xl font-bold">Whitelist</div>
             <p className="text-xs text-muted-foreground">
-              Apenas países listados têm acesso
+              Lista de países considerados permitidos
             </p>
           </CardContent>
         </Card>
       </div>
 
       {/* Info Banner */}
-      <Card className="border-primary/20 bg-primary/5">
+      <Card className="border-warning/30 bg-warning/5">
         <CardContent className="flex items-start gap-4 pt-6">
-          <div className="rounded-full bg-primary/10 p-3">
-            <Shield className="h-6 w-6 text-primary" />
+          <div className="rounded-full bg-warning/10 p-3">
+            <AlertTriangle className="h-6 w-6 text-warning" />
           </div>
           <div>
-            <h3 className="font-semibold">Modo Whitelist Ativo</h3>
+            <h3 className="font-semibold">Lista ainda não é aplicada no acesso</h3>
             <p className="text-sm text-muted-foreground mt-1">
-              Apenas usuários de países na whitelist podem acessar o sistema. 
-              Todos os outros países são automaticamente bloqueados. 
-              Esta configuração é aplicada globalmente a todos os usuários.
+              Esta tela guarda a lista de países que devem ser permitidos, mas hoje nenhum
+              ponto do sistema consulta essa lista: usuários de qualquer país continuam
+              entrando normalmente. O bloqueio efetivo precisa ser configurado na borda
+              (WAF da Vercel ou do Supabase). Não conte com esta lista como proteção ativa.
             </p>
           </div>
         </CardContent>
@@ -314,7 +315,7 @@ export function GeoBlockingPage() {
             <div>
               <CardTitle>Países Permitidos</CardTitle>
               <CardDescription>
-                Lista de países com acesso permitido ao sistema
+                Países que devem ser permitidos (lista ainda não aplicada)
               </CardDescription>
             </div>
             <div className="w-full md:w-64">

@@ -133,7 +133,7 @@ export default function IPWhitelistPage() {
               <div className="p-2 rounded-xl bg-success/10 border border-success/20"><Shield className="h-6 w-6 text-success" /></div>
               IP Whitelist
             </h2>
-            <p className="text-muted-foreground mt-1">Gerencie IPs permitidos para acesso ao sistema</p>
+            <p className="text-muted-foreground mt-1">Gerencie a lista de IPs de operação (ainda não aplicada no acesso)</p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => refetch()}><RefreshCw className="h-4 w-4 mr-2" />Atualizar</Button>
@@ -164,7 +164,7 @@ export default function IPWhitelistPage() {
         <Card><CardContent className="pt-6"><SearchInputWithHelp value={searchTerm} onChange={setSearchTerm} placeholder="Buscar por IP ou descrição..." /></CardContent></Card>
 
         <Card>
-          <CardHeader><CardTitle>IPs na Whitelist</CardTitle><CardDescription>IPs listados aqui têm acesso permitido ao sistema</CardDescription></CardHeader>
+          <CardHeader><CardTitle>IPs na Whitelist</CardTitle><CardDescription>IPs de operação cadastrados; esta lista ainda não é consultada pelo sistema para liberar ou negar acesso</CardDescription></CardHeader>
           <CardContent>
             <div className="space-y-3">
               <AnimatePresence mode="popLayout">
