@@ -325,15 +325,15 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
 - [ ] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
 - [x] 104 — github-ci.md descreve 1 workflow e 8 jobs e afirma que os guards nao estao ligados ao CI; sao 5 workflows, 13 jobs e o guard e required check — onda 3 — Média
-- [ ] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
+- [~] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
 - [x] 106 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL — onda 3 — Média
-- [ ] 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler — onda 3 — Média
-- [ ] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
-- [ ] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
-- [ ] 110 — Recalculo de risco no navegador sobrescreve o score da edge com outra matemática e ignora whitelist/blacklist — onda 3 — Média
-- [ ] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
-- [ ] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
-- [ ] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
+- [x] 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler — onda 3 — Média
+- [x] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
+- [x] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
+- [x] 110 — Recalculo de risco no navegador sobrescreve o score da edge com outra matemática e ignora whitelist/blacklist — onda 3 — Média
+- [~] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
+- [~] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
+- [~] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
 - [ ] 114 — github-settings-baseline.json afirma que a main nao tem branch protection, e a API diz o contrario — varios workflows repetem a informacao errada — onda 3 — Média
 - [ ] 115 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia — onda 3 — Média
 - [ ] 116 — O health check da Lalamove chama endpoint e autenticação que não existem no contrato v3 — resultado é sempre "degraded" — onda 3 — Média
@@ -586,6 +586,89 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - **Validado**: `deno check` da edge = 0 erros. Schema conferido em producao
   (`information_schema.columns`) contra a nova lista de colunas.
 
+
+### 105 – rotate-tokens: sem autorizacao e sem agendador (M-026) – `[~]`
+
+- **Causa**: `requireAdmin` aceitava qualquer admin. O refresh token OAuth do Bitrix24 e de **uso unico**:
+  uma chamada manual de um admin consumia o token e a rotacao automatica seguinte falhava, derrubando a
+  integracao. Nao havia `cron.schedule` para a funcao: ela so rodava por clique.
+- **Correcao**: gate por `getCaller` exigindo `service_role` (index.ts:65-73, `requireAdmin` fora do
+  import). A funcao deixa de ecoar o erro cru do Bitrix: `errorText` -> `HTTP <status>` e
+  `updateError.message` -> `DB_UPDATE FAILED`. Migration nova
+  `20261201000000_rotate_tokens_cron.sql` agenda `rotate-bitrix24-tokens` (`41 * * * *`) via
+  `public.invoke_edge('rotate-tokens','{}')`, sem segredo no `cron.job.command`.
+- **Validado**: `deno test` do gate 4/4; `deno check` ficou em 2 erros, os dois herdados (`never[]` sem
+  `types` gerados, medidos com `git stash`). Migration rodada em producao com `BEGIN; … ROLLBACK;`
+  devolveu o job criado.
+
+### 107 – formatos de erro divergentes entre edges (M-028) – `[x]`
+
+- **Causa**: cada edge respondia `{ error }`, `{ message }` ou texto puro; o front so lia um deles e
+  mostrava "erro inesperado".
+- **Resultado**: `src/lib/edge-error.ts:37-48` ja aceita `error` string (`LEGACY_ERROR`) e
+  `src/lib/edge-error.test.ts:52-72` cobre. Nao migrei as cinco edges para `buildErrorBody`: churn em
+  funcoes de producao sem ganho, o leitor ja normaliza. Nada a fazer.
+
+### 109 – `is_escalation` aceito de qualquer autenticado (M-030) – `[x]`
+
+- **Causa**: `send-notification` aceitava `extra.is_escalation: true` de qualquer portador de JWT, entao
+  um usuario comum furava deduplicacao chamando a edge direto.
+- **Correcao**: `isEscalation = extra.is_escalation === true && isServiceRoleCaller(req)`
+  (send-notification/index.ts:160). `skip_dedup` **nao** foi travado: o botao de reenvio de
+  `OrderGeoEvents.tsx:95` depende dele. `escalate-alerts` continua funcionando (usa a service role key,
+  l.54-56).
+- **Validado**: `deno check` de send-notification mantem os 4 erros herdados (baseline via `git stash`).
+
+### 111 – migration aplicada a mao enquanto o codigo sobe sozinho (M-032) – `[~]`
+
+- **Causa**: o merge publica site e edges na hora; se a tela nova depende de uma migration que ninguem
+  aplicou, ela quebra em producao. O workflow manual nao provava que foi rodado.
+- **Correcao**: job novo `migrations-applied` no `ci.yml` (so em `pull_request`): pega as migrations
+  **adicionadas** (`git diff --diff-filter=A origin/<base>...HEAD`), le
+  `supabase_migrations.schema_migrations` pela Management API com `SUPABASE_ACCESS_TOKEN` e falha listando
+  o que falta. Comentario no `apply-migrations.yml` aponta o novo consumidor do token.
+- **Validado**: `actionlint` limpo nos dois arquivos; logica simulada em shell (fora do ledger falha,
+  dentro passa); `--diff-filter=A` vazio nesta PR.
+
+### 112 – jobs de SQL fora dos required checks e teste de integracao testando codigo antigo (M-033) – `[~]`
+
+- **Causa 1**: a protecao da main tinha 7 contextos; `SQL Geo Trigger Tests`, `Geo geometry SQL tests` e
+  `Geo trigger SQL tests` foram criados depois e nunca entraram na lista — podiam ficar vermelhos e o merge
+  acontecia.
+- **Causa 2**: `Deno Edge Function I/O Integration Tests` bate nas edges **de producao**, mas roda no CI do
+  push da main, que acontece **antes** do `deploy-edges.yml`. O run 46224829274 falhou com 8x
+  `esperado 422, recebido 401` porque a correcao do `evaluate-driver` ainda nao estava publicada — vermelho
+  por atraso de deploy, nao por regressao.
+- **Correcao 1**: os 3 contexts de SQL entraram via API, com `strict:false` preservado (medido: 10
+  contexts, `strict:false`; #517, #518, #520, #522 e #523 seguiram `MERGEABLE/CLEAN`).
+- **Correcao 2**: passo novo "Esperar o deploy das edges deste commit" consulta
+  `gh run list --workflow=deploy-edges.yml` e aguarda ate 20 min o run do mesmo SHA terminar e o
+  concurrency group `deploy-edges` ficar vazio; `permissions: actions: read` no job. Sem token o passo
+  falha explicito em vez de testar codigo velho.
+- **Validado**: `actionlint` = 0 erros; logica simulada com `gh` mockado: deploy deste commit concluido ->
+  sai 0; deploy em andamento -> espera; run deste commit ausente -> espera; sem token -> falha com
+  mensagem explicita.
+
+### 113 – suites Deno sem job que as execute (M-034) – `[~]`
+
+- **Causa**: o `ci.yml` lista alvos de teste um a um; arquivo novo fora dessas linhas nunca roda. Ficaram
+  orfaos `route-analyzer/gate.test.ts`, `test-notification/webhook.test.ts`,
+  `_shared/geo-precision.test.ts`, `_shared/phone.test.ts` e 10 suites Node (`scripts/db-audit`,
+  `scripts/lib`, `scripts/qa`, `scripts/ui-audit`, `scripts/vercel`). O guarda
+  `scripts/ci/check-test-inventory.mjs` tambem nao rodava e acusava 21 falsos positivos por nao creditar
+  `deno test <diretorio>/`.
+- **Correcao**: passos novos no job `Deno Contract Tests` para os 4 arquivos Deno, `node --test
+  scripts/db-audit/*.test.mjs`, as suites de `scripts/{lib,qa,ui-audit,vercel}` e o proprio
+  `check-test-inventory`. `external-db-bridge/index.test.ts` foi para o job de integracao (chama a edge
+  implantada). `check-test-inventory.mjs` passou a creditar cobertura por diretorio.
+- **Duas suites estavam obsoletas** e falharam na primeira execucao: (a) o caso de escape de
+  `seguranca-processo.test.mjs` (em `scripts/lib` e `scripts/db-audit`) usava `RAIZ_REPO/../fora.json`, que
+  no Linux cai em `/tmp` — raiz **permitida**; agora prova escape para fora de todas as raizes; (b)
+  `check-realtime-subscriptions.test.mjs` esperava 4 assinaturas mortas ja publicadas por
+  `20261109004100_add_security_tables_to_realtime.sql` (conferido em producao: `pg_publication_tables`
+  traz auth_logs, blocked_ips, mfa_sessions e new_device_alerts), expectativa agora e lista vazia.
+- **Validado**: `check-test-inventory` OK (47 suites, 0 na allowlist); `node --test scripts/db-audit/*` =
+  227/227; `scripts/{lib,qa,ui-audit,vercel}` = 71/71; `deno test` = 20/20 e 12/12; `actionlint` = 0 erros.
 
 ## Achados novos durante a execução
 
