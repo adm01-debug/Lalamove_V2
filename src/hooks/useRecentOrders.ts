@@ -2,6 +2,7 @@ import { logger } from '@/utils/logger';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Order, OrderStatus } from '@/types';
+import { buildOrdersFilter } from '@/lib/orderSearch';
 
 type OrderStatusFilter = OrderStatus | 'ALL';
 
@@ -33,8 +34,9 @@ async function fetchOrders(page: number, status?: OrderStatusFilter, query?: str
     supabaseQuery = supabaseQuery.eq('status', status);
   }
 
-  if (query && query.trim()) {
-    supabaseQuery = supabaseQuery.or(`lalamove_id.ilike.%${query}%,customer_name.ilike.%${query}%,internal_order_id.ilike.%${query}%`);
+  const searchFilter = buildOrdersFilter(query ?? '');
+  if (searchFilter) {
+    supabaseQuery = supabaseQuery.or(searchFilter);
   }
 
   const { data, error, count } = await supabaseQuery

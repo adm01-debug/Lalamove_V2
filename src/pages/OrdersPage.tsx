@@ -1,7 +1,6 @@
 import { useState, useCallback, useMemo, useEffect, lazy, Suspense } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
@@ -24,8 +23,8 @@ const NewOrderDialog = lazy(() =>
 import { FetchOrderDialog } from '@/components/orders/FetchOrderDialog';
 import { ImportCSVDialog } from '@/components/orders/ImportCSVDialog';
 import { useQueryClient } from '@tanstack/react-query';
-import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
-import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
+import { Input } from '@/components/ui/input';
+import { usesUnsupportedOperator } from '@/lib/orderSearch';
 import { OrderCard, statusConfig } from './orders/OrderCard';
 
 export function OrdersPage() {
@@ -90,20 +89,9 @@ export function OrdersPage() {
     setLastUpdated(new Date());
   }, [queryClient]);
 
-  const searchKeys = useMemo(() => ['lalamoveId', 'customerName', 'internalOrderId'], []);
-  const searchResults = useFuseSearchWithMatches(orders || [], searchKeys, searchQuery);
-
-  const filteredOrders = useMemo(() => {
-    if (!orders) return [];
-    
-    // If we have a search query, we still use Fuse for local highlighting and refinement if needed,
-    // but the primary filtering is now done at the database level.
-    if (searchQuery.trim()) {
-      return searchResults.map(r => ({ ...r.item, _matches: r.matches }));
-    }
-    
-    return orders;
-  }, [orders, searchResults, searchQuery]);
+  // A busca é feita no banco (useRecentOrders), que pagina de 20 em 20: filtrar
+  // de novo aqui esconderia pedidos de outras páginas.
+  const filteredOrders = orders;
 
   const stats = useMemo(() => ({
     total: totalCount,
@@ -215,7 +203,22 @@ export function OrdersPage() {
         <Card variant="glass" className="animate-fade-up" style={{ animationDelay: '150ms' }}>
           <CardContent className="p-3 sm:p-4">
             <div className="flex flex-col gap-3 sm:gap-4">
-              <SearchInputWithHelp value={searchQuery} onChange={setSearchQuery} placeholder="Buscar por ID, cliente... (? para ajuda)" className="flex-1" inputClassName="bg-secondary/50 border-border/50 h-10" />
+              <div className="flex-1">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Buscar por ID, cliente..."
+                    className="pl-9 bg-secondary/50 border-border/50 h-10"
+                  />
+                </div>
+                {usesUnsupportedOperator(searchQuery) && (
+                  <p className="mt-1.5 text-xs text-warning">
+                    Procure pelo texto exato. Os operadores de busca avançada não valem nesta tela.
+                  </p>
+                )}
+              </div>
               <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-none">
                 {['ALL', 'PENDING', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED'].map((status) => (
                   <Button key={status} variant={statusFilter === status ? 'gradient' : 'outline'} size="sm"
