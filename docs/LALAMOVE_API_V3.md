@@ -185,6 +185,10 @@ def build_headers(method, path, body=None):
 
 **Endpoint:** `GET /v3/cities` · **Rate limit:** 300 req/janela
 
+> **Sonda de saude (M-037):** nao existe `/v3/ping` na v3, e a autenticacao e `hmac`, nao `Bearer`.
+> O health check do painel usa esta rota via edge `lalamove-api` (action `cities`) com cache
+> de 5 min, para nao consumir a quota de 300 req/janela.
+
 > ❌ **CORREÇÃO:** O campo se chama `"services"` — **não** `"serviceTypes"`. `city['serviceTypes']` lança `KeyError`.
 
 ### 16 cidades cobertas (confirmado em produção)

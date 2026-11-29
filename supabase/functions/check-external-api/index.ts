@@ -10,6 +10,8 @@ import {
   errorResponse,
 } from '../_shared/contract.ts';
 import { getSchema } from '../_shared/schemas.ts';
+import { classifyLalamoveStatus } from './classify.ts';
+import { comCache } from './cache.ts';
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from '../_shared/auth.ts';
 import { MapboxProvider } from '../geo-gateway/providers/mapbox.ts';
@@ -158,37 +160,33 @@ Deno.serve(async (req) => {
 
 async function checkLalamove(): Promise<{ status: string; message: string }> {
   try {
-    const LALAMOVE_API = Deno.env.get('LALAMOVE_API_URL') || 'https://rest.lalamove.com';
-    const LALAMOVE_TOKEN = Deno.env.get('LALAMOVE_API_KEY');
-
-    if (!LALAMOVE_TOKEN) {
-      return {
-        status: 'unknown',
-        message: 'API key not configured',
-      };
+    const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
+    const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    if (!SUPABASE_URL || !SERVICE_KEY) {
+      return { status: 'unknown', message: 'Edge lalamove-api nao alcancavel' };
     }
 
-    // Ping endpoint (ou endpoint de health se existir)
-    const response = await fetch(`${LALAMOVE_API}/v3/ping`, {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${LALAMOVE_TOKEN}`,
-        'Content-Type': 'application/json',
-      },
-      signal: AbortSignal.timeout(5000), // 5s timeout
-    });
+    // M-037: a sonda era GET /v3/ping com `Bearer <key>`. Nenhum dos dois existe no
+    // contrato v3 ? nao há /v3/ping e a autenticação é `hmac key:ts:assinatura`.
+    // Resultado: 4xx permanente, então o painel mostrava "degraded" com a Lalamove no ar.
+    // Aqui a sonda é a edge `lalamove-api` com action `cities` (a mesma que o gateway usa
+    // para `status`/`test`): a assinatura HMAC continua existindo só lá.
+    // `/v3/cities` tem teto de 300 req/janela: 5 min de cache mantem o painel util
+    // (ele atualiza a cada 30s) sem competir com a quota das cotacoes.
+    const response = await comCache('lalamove:cities', 5 * 60_000, () =>
+      fetch(`${SUPABASE_URL}/functions/v1/lalamove-api`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${SERVICE_KEY}`,
+          apikey: SERVICE_KEY,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ action: 'cities' }),
+        signal: AbortSignal.timeout(5000),
+      }),
+    );
 
-    if (response.ok) {
-      return {
-        status: 'ok',
-        message: 'API responding',
-      };
-    } else {
-      return {
-        status: 'degraded',
-        message: `API returned ${response.status}`,
-      };
-    }
+    return classifyLalamoveStatus(response.status);
   } catch (error) {
     return {
       status: 'down',
