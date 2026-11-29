@@ -293,7 +293,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
 - [ ] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
 - [ ] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
-- [ ] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
+- [x] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
 - [ ] 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
 - [ ] 078 — Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta
 - [ ] 079 — Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta
@@ -574,3 +574,16 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 076 — Escrita de status usa a tradução única (A-037)
+  > Quatro vocabulários conviviam. `lalamove-api` tinha mapa local (fallback fixo
+  > `|| 'PENDING'`, que ressuscitava pedido concluído sem status) e o INSERT pós-criação
+  > gravava `orderData.status` **cru** (`ASSIGNING_DRIVER`), recusado pelo enum.
+  > `lalamove-uapi/import-status.ts` tinha o terceiro mapa, com `3: 'CANCELED'` — grafia
+  > da API v3 ausente do enum `order_status` (que só tem `CANCELLED`, dois L): importar
+  > pedido cancelado pela UAPI dava `invalid input value for enum order_status` (22P02).
+  > Provado em Postgres 15 descartável: `UPDATE ... status='CANCELED'` recusado, mesma
+  > linha aceita `'CANCELLED'`. Agora `UAPI_TO_INTERNAL` e `statusPodeAvancar` vivem em
+  > `_shared/orderStatus.ts` (usando `RANK`), `import-status.ts` só reexporta e o
+  > `lalamove-api` usa `mapLalamoveStatus`. `deno check` limpo; 19 testes em
+  > `_shared/orderStatus.test.ts` + `lalamove-uapi/`; 75 testes em api/uapi/webhook.
+  > `lalamove-uapi/index.ts` não precisou de mudança: importa os helpers, não os reimplementa.
