@@ -5,7 +5,7 @@ const mockBookNew = vi.fn(() => ({}));
 const mockBookAppendSheet = vi.fn();
 const mockWriteFile = vi.fn();
 
-vi.mock('xlsx', () => ({
+vi.mock('@e965/xlsx', () => ({
   utils: {
     json_to_sheet: (...args: unknown[]) => mockJsonToSheet(...(args as [])),
     book_new: (...args: unknown[]) => mockBookNew(...(args as [])),
