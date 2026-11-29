@@ -40,6 +40,17 @@ import { useRole } from '@/hooks/useRole';
 import { usePermissions, type AppRole } from '@/hooks/usePermissions';
 import { PermissionGate } from '@/components/auth/PermissionGate';
 import { QueryState } from '@/components/ui/query-state';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { knownUserIds, normalizeUserId, revokeSummary, shortUserId, validateUserId } from '@/lib/roleAssignment';
 
 const roleConfig: Record<AppRole, { icon: React.ElementType; color: string; label: string; description: string }> = {
   admin: {
@@ -69,29 +80,46 @@ const roleConfig: Record<AppRole, { icon: React.ElementType; color: string; labe
 };
 
 export default function RolesPage() {
-  const { rolesSummary, roleStats, updateUserRole, isUpdating, isLoading, isError, error, refetch } = useRole();
+  const { rolesSummary, roleStats, allUserRoles, updateUserRole, isUpdating, isLoading, isError, error, refetch } = useRole();
   const { allPermissions } = usePermissions();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRole, setSelectedRole] = useState<AppRole>('admin');
   const [showAddUserDialog, setShowAddUserDialog] = useState(false);
   const [newUserData, setNewUserData] = useState({ userId: '', role: 'viewer' as AppRole, notes: '' });
+  // Etapa 136 (M-057): o campo mostra o erro assim que a pessoa digita, e a
+  // confirmacao guarda os dados para exibir o resumo antes de revogar.
+  const [userIdError, setUserIdError] = useState<string | null>(null);
+  const [pendingRevoke, setPendingRevoke] = useState<{ userId: string; role: AppRole; roleLabel: string } | null>(null);
 
   const handleAssignRole = () => {
-    if (!newUserData.userId) return;
-    
+    const idsConhecidos = knownUserIds(allUserRoles as Array<{ user_id?: string | null }> | undefined);
+    const erro = validateUserId(newUserData.userId, idsConhecidos);
+    if (erro) {
+      setUserIdError(erro);
+      return;
+    }
+    const userId = normalizeUserId(newUserData.userId);
+
     updateUserRole({
-      userId: newUserData.userId,
+      userId,
       role: newUserData.role,
       action: 'assign',
       notes: newUserData.notes || undefined,
     });
     
     setShowAddUserDialog(false);
+    setUserIdError(null);
     setNewUserData({ userId: '', role: 'viewer', notes: '' });
   };
 
-  const handleRevokeRole = (userId: string, role: AppRole) => {
-    updateUserRole({ userId, role, action: 'revoke' });
+  const handleRevokeRole = (userId: string, role: AppRole, roleLabel: string) => {
+    setPendingRevoke({ userId, role, roleLabel });
+  };
+
+  const confirmRevokeRole = () => {
+    if (!pendingRevoke) return;
+    updateUserRole({ userId: pendingRevoke.userId, role: pendingRevoke.role, action: 'revoke' });
+    setPendingRevoke(null);
   };
 
   const currentRoleData = rolesSummary.find(r => r.role === selectedRole);
@@ -103,6 +131,11 @@ export default function RolesPage() {
     ? userSearchResults.map(r => ({ ...r.item, _matches: r.matches }))
     : (currentRoleData?.users || []);
   
+  const identificadoresConhecidos = useMemo(
+    () => knownUserIds(allUserRoles as Array<{ user_id?: string | null }> | undefined),
+    [allUserRoles],
+  );
+
   const config = roleConfig[selectedRole];
   const Icon = config.icon;
 
@@ -229,7 +262,7 @@ export default function RolesPage() {
                                 <Users className="h-5 w-5 text-primary" />
                               </div>
                               <div>
-                                <p className="font-medium text-sm">{userRole.user_id.slice(0, 8)}...</p>
+                                <p className="font-medium text-sm" title={userRole.user_id}>{shortUserId(userRole.user_id)}</p>
                                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                                   <Clock className="h-3 w-3" />
                                   {formatDistanceToNow(new Date(userRole.assigned_at), {
@@ -252,7 +285,7 @@ export default function RolesPage() {
                                 <DropdownMenuContent align="end">
                                   <DropdownMenuItem
                                     className="text-destructive"
-                                    onClick={() => handleRevokeRole(userRole.user_id, selectedRole)}
+                                    onClick={() => handleRevokeRole(userRole.user_id, selectedRole, roleConfig[selectedRole].label)}
                                   >
                                     <Trash2 className="mr-2 h-4 w-4" />
                                     Revogar Role
@@ -343,12 +376,46 @@ export default function RolesPage() {
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label>ID do Usuário</Label>
+                <Label htmlFor="novo-usuario-id">ID do Usuario</Label>
                 <Input
-                  placeholder="UUID do usuário"
+                  id="novo-usuario-id"
+                  placeholder="Cole o UUID do usuario (8-4-4-4-12)"
                   value={newUserData.userId}
-                  onChange={(e) => setNewUserData({ ...newUserData, userId: e.target.value })}
+                  aria-invalid={Boolean(userIdError)}
+                  aria-describedby="novo-usuario-erro"
+                  onChange={(e) => {
+                    const valor = e.target.value;
+                    setNewUserData({ ...newUserData, userId: valor });
+                    setUserIdError(valor.trim() ? validateUserId(valor, knownUserIds(allUserRoles as Array<{ user_id?: string | null }> | undefined)) : null);
+                  }}
                 />
+                {userIdError ? (
+                  <p id="novo-usuario-erro" className="text-xs text-destructive" role="alert">{userIdError}</p>
+                ) : (
+                  <p id="novo-usuario-erro" className="text-xs text-muted-foreground">
+                    O ID e o codigo unico da pessoa. Copie de "Usuarios" para nao dar acesso a pessoa errada.
+                  </p>
+                )}
+                {identificadoresConhecidos.length > 0 && (
+                  <div className="flex flex-wrap gap-1 pt-1">
+                    {identificadoresConhecidos.slice(0, 8).map((id) => (
+                      <Button
+                        key={id}
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-6 px-2 text-xs font-mono"
+                        title={id}
+                        onClick={() => {
+                          setNewUserData({ ...newUserData, userId: id });
+                          setUserIdError(null);
+                        }}
+                      >
+                        {shortUserId(id, 8)}
+                      </Button>
+                    ))}
+                  </div>
+                )}
               </div>
               <div className="space-y-2">
                 <Label>Role</Label>
@@ -385,7 +452,7 @@ export default function RolesPage() {
                 <X className="mr-2 h-4 w-4" />
                 Cancelar
               </Button>
-              <Button onClick={handleAssignRole} disabled={!newUserData.userId || isUpdating}>
+              <Button onClick={handleAssignRole} disabled={!newUserData.userId.trim() || Boolean(userIdError) || isUpdating}>
                 {isUpdating ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : (
@@ -396,6 +463,27 @@ export default function RolesPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        {/* Etapa 136 (M-057): revogar nao acontece mais no primeiro clique. */}
+        <AlertDialog open={Boolean(pendingRevoke)} onOpenChange={(open) => { if (!open) setPendingRevoke(null); }}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Revogar role</AlertDialogTitle>
+              <AlertDialogDescription>
+                {pendingRevoke ? revokeSummary(pendingRevoke.userId, pendingRevoke.roleLabel) : ''}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <AlertDialogAction
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                onClick={confirmRevokeRole}
+              >
+                Revogar
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     </PermissionGate>
   );
