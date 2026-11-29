@@ -11,29 +11,46 @@ import { supabase } from '@/integrations/supabase/client';
 
 const STALE_TIME_MS = 30_000;
 
-async function countUnreadAlerts() {
-  const { count } = await supabase
+/**
+ * Etapa 148 (M-066): traduz o resultado de uma consulta de contagem em badge.
+ * `null` = não há número confiável (consulta falhou ou o banco não informou),
+ * diferente de 0, que é uma contagem real de zero pendências.
+ */
+export function badgeCount(
+  result: { data: number | null | undefined; isError: boolean },
+): number | null {
+  if (result.isError) return null;
+  return result.data ?? null;
+}
+
+// Etapa 148 (M-066): `count` indefinido significa "a consulta falhou", não "zero".
+// Devolvendo null o badge desaparece em vez de afirmar que não há trabalho pendente.
+async function countUnreadAlerts(): Promise<number | null> {
+  const { count, error } = await supabase
     .from('alerts')
     .select('*', { count: 'exact', head: true })
     .eq('is_read', false)
     .eq('is_dismissed', false);
-  return count ?? 0;
+  if (error) throw error;
+  return count ?? null;
 }
 
-async function countPendingApprovals() {
-  const { count } = await supabase
+async function countPendingApprovals(): Promise<number | null> {
+  const { count, error } = await supabase
     .from('driver_approval_queue')
     .select('*', { count: 'exact', head: true })
     .eq('status', 'PENDING');
-  return count ?? 0;
+  if (error) throw error;
+  return count ?? null;
 }
 
-async function countOpenIncidents() {
-  const { count } = await supabase
+async function countOpenIncidents(): Promise<number | null> {
+  const { count, error } = await supabase
     .from('driver_incidents')
     .select('*', { count: 'exact', head: true })
     .eq('resolved', false);
-  return count ?? 0;
+  if (error) throw error;
+  return count ?? null;
 }
 
 export function useSidebarCounts() {
@@ -50,9 +67,11 @@ export function useSidebarCounts() {
   }, [results]);
 
   return {
-    unreadAlerts: results[0].data ?? 0,
-    pendingApprovals: results[1].data ?? 0,
-    openIncidents: results[2].data ?? 0,
+    // null quando a contagem não é confiável — a sidebar então não exibe badge.
+    unreadAlerts: badgeCount(results[0]),
+    pendingApprovals: badgeCount(results[1]),
+    openIncidents: badgeCount(results[2]),
+    countsUnavailable: results.some((r) => r.isError),
     refetchCounts,
   };
 }

@@ -78,7 +78,9 @@ export function DriversPage() {
       const matchesMinDeliveries = driver.totalDeliveries >= advancedFilters.minDeliveries;
       const matchesMaxDeliveries = advancedFilters.maxDeliveries === null || driver.totalDeliveries <= advancedFilters.maxDeliveries;
       const matchesVehicle = advancedFilters.vehicleTypes.length === 0 || advancedFilters.vehicleTypes.includes(driver.vehicleType);
-      const matchesIncidents = advancedFilters.hasIncidents === null || (advancedFilters.hasIncidents ? driver.incidentCount > 0 : driver.incidentCount === 0);
+      // Etapa 148 (M-066): incidentCount null (consulta falhou) nunca casa com "com" nem "sem" incidentes.
+      const matchesIncidents = advancedFilters.hasIncidents === null
+        || (driver.incidentCount !== null && (advancedFilters.hasIncidents ? driver.incidentCount > 0 : driver.incidentCount === 0));
       const matchesWhitelist = advancedFilters.isWhitelisted === null || advancedFilters.isWhitelisted === driver.whitelisted;
       const matchesBlacklist = advancedFilters.isBlacklisted === null || advancedFilters.isBlacklisted === driver.blacklisted;
       return matchesStatus && matchesRiskScore && matchesRating && matchesMinDeliveries && matchesMaxDeliveries && matchesVehicle && matchesIncidents && matchesWhitelist && matchesBlacklist;
