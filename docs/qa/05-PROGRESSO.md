@@ -733,6 +733,24 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > largest-chunk 485.2 KB, total 1864.4 KB gzip) e versionado pelo proprio `--update-budget`;
   > `bundle-budget.mjs` agora rc=0.
 
+- [x] 120 ? Cortes de risco unificados em 2,5/5/7,5
+
+  **Antes:** quatro faixas divergentes ? edge `3/5/8`, `ApprovalCard.tsx:24` e
+  `SwipeableApprovalCard.tsx:87,438` `5/7`, `ApprovalQueue.tsx:17-30` e
+  `RiskScoreGauge.tsx:11-14` `4/6/8`, e `docs/agentes/regras-dominio.md:29` dizia
+  `2,5/5/7,5`. O mesmo score aparecia como n?vel diferente conforme a tela.
+
+  **Corre??o:** `supabase/functions/_shared/risk.ts` e `src/lib/riskLevel.ts`
+  (espelho, porque Deno n?o importa de `src/`) exp?em `riskLevelFromScore()` com
+  `RISK_MEDIUM_FROM=2.5`, `RISK_HIGH_FROM=5`, `RISK_CRITICAL_FROM=7.5`.
+  `evaluate-driver` passou a usar a fun??o (`EvaluationResult.riskLevel` tipado
+  `RiskLevel`), e os quatro componentes derivam a cor do n?vel.
+
+  **Verificado:** `src/lib/riskLevel.test.ts` (Vitest, 2 passed) e
+  `supabase/functions/_shared/risk.test.ts` (Deno, 2 passed) travam os tr?s
+  cortes e a classifica??o de 7,6?CRITICAL / 5,2?HIGH; `npx tsc -b --force` 0 erro;
+  ESLint dos 6 arquivos 0 erro; `deno check evaluate-driver` 0 erro.
+
 ## Achados novos durante a execução
 
 Problema encontrado no caminho **não é corrigido na hora**. Anote aqui, com `arquivo:linha` e uma linha
