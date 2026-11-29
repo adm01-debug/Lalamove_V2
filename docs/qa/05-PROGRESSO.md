@@ -325,7 +325,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
 - [ ] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
 - [ ] 104 — github-ci.md descreve 1 workflow e 8 jobs e afirma que os guards nao estao ligados ao CI; sao 5 workflows, 13 jobs e o guard e required check — onda 3 — Média
-- [ ] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
+- [~] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
 - [ ] 106 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL — onda 3 — Média
 - [ ] 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler — onda 3 — Média
 - [ ] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
@@ -557,6 +557,27 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > arquivos.
 
 ---
+
+### 105 — `rotate-tokens` sem agendador e aceitando usuario (M-026) — `[~]` DDL aguarda o dono
+
+- **Causa**: `supabase/functions/rotate-tokens/index.ts` foi escrita para renovar os tokens OAuth2 do
+  Bitrix24 na janela de 2 h (`expirationThreshold`, l.100-102), mas nenhum `cron.job` a chamava — o
+  token so era renovado quando `bitrix24-sync` chegava com ele ja vencido. A autorizacao ja existia
+  (`requireAdmin`, achado C-011), porem aceitava qualquer admin do painel: o refresh token OAuth2 do
+  Bitrix24 e de **uso unico**, entao uma rotacao manual invalidava o par e derrubava a integracao.
+- **Correcao**: gate trocado para `service_role` (`getCaller`, l.65-73) — so o agendador passa, JWT de
+  usuario/anonimo recebe 403; e os erros devolvidos ao caller deixaram de ecoar o corpo cru do Bitrix
+  (`errorText`, agora `HTTP <status>`) e a mensagem do Postgres (`DB_UPDATE FAILED`), que iam no JSON
+  `results[]` (l.151 e l.175). Log estruturado continua com o texto completo.
+- **Agendamento**: `supabase/migrations/20261201000000_rotate_tokens_cron.sql` cria
+  `rotate-bitrix24-tokens` (`41 * * * *`) via `public.invoke_edge` (etapa 016), sem segredo em
+  `cron.job.command`.
+- **Validado**: `deno test` do gate = 4 passed / 0 failed (service_role passa, `authenticated` e `anon`
+  recusados, sem header recusado); `deno check` reduz de 3 para 2 erros herdados (nenhum novo, os dois
+  restantes sao tipagem `never[]` de `deno check` sem `types` gerados). Migration rodada em producao com
+  `BEGIN; … ROLLBACK;` devolveu `rotate-bitrix24-tokens | 41 * * * * | select public.invoke_edge(...)`.
+- **Pendente**: aplicar a migration (regra 8) — sem ela o cron nao existe.
+
 
 ## Achados novos durante a execução
 

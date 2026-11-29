@@ -14,7 +14,6 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
-import { requireAdmin } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 
@@ -63,6 +62,16 @@ async function recordRotationFailure(
   }
 }
 
+function getCaller(req: Request): { uid: string | null; isServiceRole: boolean } {
+  try {
+    const token = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
+    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (payload.role === 'service_role') return { uid: null, isServiceRole: true };
+    return { uid: payload.sub ?? null, isServiceRole: false };
+  } catch {
+    return { uid: null, isServiceRole: false };
+  }
+}
 Deno.serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
@@ -86,11 +95,17 @@ Deno.serve(async (req) => {
     );
     if (!contract.ok) return errorResponse(contract, corsFor(req));
 
-    // C-011: rodava com service_role e sem checagem de papel — qualquer conta
-    // logada forçava a rotação de todos os tokens Bitrix24. Chamada agendada
-    // (service_role) continua passando; usuário precisa ser admin.
-    const authGate = await requireAdmin(req, corsFor(req));
-    if (authGate.error) return authGate.error;
+    // C-011/M-026: worker de cron. O refresh token OAuth2 do Bitrix24 e de uso unico, entao
+    // uma rotacao forcada por usuario invalida o par e derruba a integracao. So o agendador
+    // (service_role) fala com esta funcao; JWT de usuario e anonimo recebem 403.
+    const caller = getCaller(req);
+    if (!caller.isServiceRole) {
+      logger.warn('[rotate-tokens] Chamada recusada: %s', caller.uid ? 'usuario autenticado' : 'anonimo');
+      return new Response(
+        JSON.stringify({ error: 'Forbidden', message: 'Esta funcao so aceita chamada do agendador (service_role)' }),
+        { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+      );
+    }
 
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     
@@ -148,7 +163,7 @@ Deno.serve(async (req) => {
         if (!refreshResponse.ok) {
           const errorText = await refreshResponse.text();
           logger.error(`[rotate-tokens] Refresh failed for ${token.domain}:`, errorText);
-          results.push({ domain: token.domain, success: false, error: errorText });
+          results.push({ domain: token.domain, success: false, error: `HTTP ${refreshResponse.status}` });
           continue;
         }
 
@@ -172,7 +187,7 @@ Deno.serve(async (req) => {
 
         if (updateError) {
           logger.error(`[rotate-tokens] Update failed for ${token.domain}:`, updateError);
-          results.push({ domain: token.domain, success: false, error: updateError.message });
+          results.push({ domain: token.domain, success: false, error: 'DB_UPDATE FAILED' });
           continue;
         }
 
