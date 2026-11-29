@@ -6,6 +6,7 @@
 import { logger } from '@/utils/logger';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 
 interface QueueStatistics {
   totalPending: number;
@@ -39,6 +40,12 @@ type JobPayload = {
   message?: string;
   [key: string]: unknown;
 };
+
+/** `job_queue.payload` e do tipo `Json` gerado pelo Supabase; o payload do job e
+ *  serializavel por definicao, entao a conversao existe so para o tipo. */
+function comoJson(payload: JobPayload): Json {
+  return payload as unknown as Json;
+}
 
 type JobType = 'webhook' | 'notification' | 'evaluation' | 'bitrix_sync' | 'email' | 'whatsapp' | 'slack' | 'lalamove_sync' | 'pod_fetch';
 
@@ -146,7 +153,7 @@ export const useAddJob = () => {
     }): Promise<string> => {
       const { data, error } = await supabase
         .from('job_queue')
-        .insert({ type, payload, priority, max_attempts: maxAttempts })
+        .insert({ type, payload: comoJson(payload), priority, max_attempts: maxAttempts })
         .select('id')
         .single();
       if (error) throw error;
