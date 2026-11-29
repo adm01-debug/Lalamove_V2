@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.",
  "relatorio": null,
- "commit_do_grafo": "6cc16e93ee636db59c7b1628e3dc4e46acf7fe57",
+ "commit_do_grafo": "b43c8f38bed5ff0aeee2ffe5ba84d56ca3cd9114",
  "grafo_atual": true,
  "nos": 10298,
- "arestas": 21449,
- "comunidades_total": 738,
+ "arestas": 21451,
+ "comunidades_total": 737,
  "relacoes": {
   "calls": 2772,
   "case_of": 41,
@@ -26,12 +26,12 @@
   "rationale_for": 34,
   "re_exports": 59,
   "reads_from": 94,
-  "references": 1494,
+  "references": 1496,
   "triggers": 33
  },
  "origem": {
   "EXTRACTED": 20140,
-  "INFERRED": 1309
+  "INFERRED": 1311
  },
  "comunidades": [
   {
@@ -407,6 +407,23 @@
   },
   {
    "id": 23,
+   "nome": "ProtectedRoute",
+   "nos": 55,
+   "callables": 12,
+   "arquivos": 16,
+   "exemplos_arquivos": [
+    "docs/agentes/regras-dominio.md",
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
+    "docs/qa/01-INVENTARIO.md",
+    "inventario/estado/README.md",
+    "scripts/ai-context/README.md",
+    "scripts/inventario/README.md",
+    "src/components/auth/ProtectedRoute.test.tsx"
+   ]
+  },
+  {
+   "id": 24,
    "nome": "providers/types.ts",
    "nos": 54,
    "callables": 37,
@@ -423,7 +440,7 @@
    ]
   },
   {
-   "id": 24,
+   "id": 25,
    "nome": "types/index.ts",
    "nos": 53,
    "callables": 40,
@@ -437,23 +454,6 @@
     "src/components/dashboard/DashboardHeroSection.tsx",
     "src/components/dashboard/OrdersTable.tsx",
     "src/components/orders/OrderDetailModal.tsx"
-   ]
-  },
-  {
-   "id": 25,
-   "nome": "ProtectedRoute",
-   "nos": 52,
-   "callables": 9,
-   "arquivos": 16,
-   "exemplos_arquivos": [
-    "docs/agentes/regras-dominio.md",
-    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
-    "docs/qa/01-INVENTARIO.md",
-    "inventario/estado/README.md",
-    "scripts/ai-context/README.md",
-    "scripts/inventario/README.md",
-    "src/components/auth/ProtectedRoute.test.tsx"
    ]
   },
   {
@@ -489,23 +489,6 @@
   },
   {
    "id": 28,
-   "nome": "4. Componentes, hooks, libs e estado — **revisado**",
-   "nos": 50,
-   "callables": 29,
-   "arquivos": 36,
-   "exemplos_arquivos": [
-    "CHANGELOG.md",
-    "README.md",
-    "docs/ARCHITECTURE.md",
-    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
-    "docs/agentes/mapa-repo.md",
-    "docs/pendencias/P-16-hooks-orfaos-triagem.md",
-    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md"
-   ]
-  },
-  {
-   "id": 29,
    "nome": "collect.mjs",
    "nos": 49,
    "callables": 25,
@@ -520,7 +503,7 @@
    ]
   },
   {
-   "id": 30,
+   "id": 29,
    "nome": "motion.tsx",
    "nos": 49,
    "callables": 15,
@@ -534,7 +517,41 @@
    ]
   },
   {
+   "id": 30,
+   "nome": "AppLayout",
+   "nos": 48,
+   "callables": 10,
+   "arquivos": 10,
+   "exemplos_arquivos": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
+    "docs/qa/04-PLANO.md",
+    "src/components/approvals/SwipeableApprovalCard.tsx",
+    "src/components/layout/AppLayout.tsx",
+    "src/components/layout/Header.tsx"
+   ]
+  },
+  {
    "id": 31,
+   "nome": "4. Componentes, hooks, libs e estado — **revisado**",
+   "nos": 48,
+   "callables": 29,
+   "arquivos": 35,
+   "exemplos_arquivos": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+    "docs/pendencias/P-16-hooks-orfaos-triagem.md",
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
+    "docs/qa/01-INVENTARIO.md"
+   ]
+  },
+  {
+   "id": 32,
    "nome": "actions-kpi.mjs",
    "nos": 48,
    "callables": 29,
@@ -548,7 +565,7 @@
    ]
   },
   {
-   "id": 32,
+   "id": 33,
    "nome": "Onda 1 — Segurança e risco de perda de dado",
    "nos": 48,
    "callables": 1,
@@ -559,7 +576,7 @@
    ]
   },
   {
-   "id": 33,
+   "id": 34,
    "nome": "Onda 3 — Integridade de dados e regras de negócio",
    "nos": 48,
    "callables": 0,
@@ -569,7 +586,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 35,
    "nome": "generate.py",
    "nos": 47,
    "callables": 39,
@@ -579,7 +596,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 36,
    "nome": "check-screen-permission-db-guards.mjs",
    "nos": 47,
    "callables": 20,
@@ -592,7 +609,7 @@
    ]
   },
   {
-   "id": 36,
+   "id": 37,
    "nome": "snapshot.py",
    "nos": 46,
    "callables": 34,
@@ -602,7 +619,21 @@
    ]
   },
   {
-   "id": 37,
+   "id": 38,
+   "nome": "Bloco 4 — Consistência: um cabeçalho, um padrão (79–96)",
+   "nos": 46,
+   "callables": 3,
+   "arquivos": 5,
+   "exemplos_arquivos": [
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
+    "src/components/layout/MobileBottomNav.tsx",
+    "src/components/ui/back-button.tsx",
+    "src/components/ui/keyboard-shortcuts-modal.tsx"
+   ]
+  },
+  {
+   "id": 39,
    "nome": "useGeo.ts",
    "nos": 46,
    "callables": 37,
@@ -616,7 +647,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 40,
    "nome": "🔍 Sistema de Screening - Lalamove Guardian",
    "nos": 46,
    "callables": 0,
@@ -626,7 +657,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 41,
    "nome": "useMapMarkers.ts",
    "nos": 45,
    "callables": 24,
@@ -643,24 +674,7 @@
    ]
   },
   {
-   "id": 40,
-   "nome": "AppLayout",
-   "nos": 44,
-   "callables": 10,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "CHANGELOG.md",
-    "README.md",
-    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
-    "src/components/approvals/SwipeableApprovalCard.tsx",
-    "src/components/layout/AppLayout.tsx",
-    "src/components/layout/Header.tsx",
-    "src/hooks/useAccessibility.tsx"
-   ]
-  },
-  {
-   "id": 41,
+   "id": 42,
    "nome": "🏗️ Arquitetura - Lalamove Guardian",
    "nos": 44,
    "callables": 0,
@@ -670,7 +684,24 @@
    ]
   },
   {
-   "id": 42,
+   "id": 43,
+   "nome": "useAuth",
+   "nos": 43,
+   "callables": 24,
+   "arquivos": 19,
+   "exemplos_arquivos": [
+    "docs/agentes/mapa-repo.md",
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
+    "docs/qa/04-PLANO.md",
+    "src/components/auth/DeviceDetector.tsx",
+    "src/hooks/useAuth.tsx",
+    "src/hooks/useAuthLogs.ts",
+    "src/hooks/useContextualHints.ts"
+   ]
+  },
+  {
+   "id": 44,
    "nome": "NewOrderDialog.tsx",
    "nos": 42,
    "callables": 20,
@@ -687,7 +718,7 @@
    ]
   },
   {
-   "id": 43,
+   "id": 45,
    "nome": "AlertConfigCard.tsx",
    "nos": 42,
    "callables": 12,
@@ -704,7 +735,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 46,
    "nome": "📘 API Reference - Lalamove Guardian",
    "nos": 41,
    "callables": 0,
@@ -714,7 +745,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 47,
    "nome": "📦 Sistema de Filas Assíncronas - Job Queue",
    "nos": 41,
    "callables": 0,
@@ -724,19 +755,7 @@
    ]
   },
   {
-   "id": 46,
-   "nome": "Bloco 4 — Consistência: um cabeçalho, um padrão (79–96)",
-   "nos": 41,
-   "callables": 2,
-   "arquivos": 3,
-   "exemplos_arquivos": [
-    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
-    "src/components/ui/back-button.tsx",
-    "src/components/ui/keyboard-shortcuts-modal.tsx"
-   ]
-  },
-  {
-   "id": 47,
+   "id": 48,
    "nome": "registry.ts",
    "nos": 40,
    "callables": 24,
@@ -753,7 +772,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 49,
    "nome": "sms.ts",
    "nos": 40,
    "callables": 23,
@@ -768,7 +787,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 50,
    "nome": "Onda 7 — Experiência de uso e consistência",
    "nos": 40,
    "callables": 14,
@@ -779,7 +798,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 51,
    "nome": "lalamove-token-refresh/index.ts",
    "nos": 40,
    "callables": 26,
@@ -795,7 +814,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 52,
    "nome": "lalamove.ts",
    "nos": 40,
    "callables": 22,
@@ -806,7 +825,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 53,
    "nome": "test_snapshot.py",
    "nos": 39,
    "callables": 17,
@@ -818,7 +837,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 54,
    "nome": "check-migration-drift.mjs",
    "nos": 39,
    "callables": 29,
@@ -828,23 +847,6 @@
     "scripts/db-audit/psql-environment.mjs",
     "scripts/db-audit/psql-safe.mjs",
     "scripts/db-audit/sql-lexer.mjs"
-   ]
-  },
-  {
-   "id": 54,
-   "nome": "Onda 1 — Segurança e risco de perda de dado",
-   "nos": 38,
-   "callables": 17,
-   "arquivos": 10,
-   "exemplos_arquivos": [
-    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "docs/qa/04-PLANO.md",
-    "docs/qa/05-PROGRESSO.md",
-    "src/components/auth/ProtectedRoute.tsx",
-    "src/components/layout/sidebar-config.ts",
-    "src/hooks/usePendingApprovals.ts",
-    "src/lib/__tests__/roles.test.ts",
-    "src/lib/roles.ts"
    ]
   },
   {
@@ -895,6 +897,23 @@
   },
   {
    "id": 58,
+   "nome": "Onda 1 — Segurança e risco de perda de dado",
+   "nos": 37,
+   "callables": 20,
+   "arquivos": 15,
+   "exemplos_arquivos": [
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
+    "docs/qa/03-ACHADOS.md",
+    "docs/qa/04-PLANO.md",
+    "docs/qa/05-PROGRESSO.md",
+    "src/components/auth/ProtectedRoute.tsx",
+    "src/components/layout/MobileSidebar.tsx",
+    "src/components/layout/Sidebar.tsx"
+   ]
+  },
+  {
+   "id": 59,
    "nome": "🔄 Sistema de Filas Assíncronas",
    "nos": 37,
    "callables": 0,
@@ -904,7 +923,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "nome": "workflow-invariants.unit.mjs",
    "nos": 37,
    "callables": 21,
@@ -917,7 +936,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 61,
    "nome": ".metadata",
    "nos": 37,
    "callables": 36,
@@ -927,7 +946,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 62,
    "nome": "📝 Logger Aprimorado",
    "nos": 36,
    "callables": 0,
@@ -937,7 +956,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 63,
    "nome": "metering.ts",
    "nos": 36,
    "callables": 10,
@@ -950,23 +969,6 @@
     "supabase/functions/geo-gateway/index.ts",
     "supabase/functions/geo-gateway/metering.test.ts",
     "supabase/functions/geo-gateway/metering.ts"
-   ]
-  },
-  {
-   "id": 63,
-   "nome": "useAuth",
-   "nos": 35,
-   "callables": 23,
-   "arquivos": 17,
-   "exemplos_arquivos": [
-    "docs/pendencias/P-16-hooks-orfaos-triagem.md",
-    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
-    "docs/qa/04-PLANO.md",
-    "src/components/auth/DeviceDetector.tsx",
-    "src/hooks/useAuth.tsx",
-    "src/hooks/useAuthLogs.ts",
-    "src/hooks/useDeviceDetection.ts"
    ]
   },
   {
@@ -2069,10 +2071,10 @@
   "docs/agentes/deploy.md": "Deploy (Vercel + Lovable) — referência para agentes",
   "docs/agentes/github-ci.md": "GitHub (perímetro, CI, workflows) — referência para agentes",
   "docs/agentes/lalamove-api.md": "API Lalamove (v3 + UAPI) — referência para agentes",
-  "docs/agentes/mapa-repo.md": "4. Componentes, hooks, libs e estado — **revisado**",
+  "docs/agentes/mapa-repo.md": "useAuth",
   "docs/agentes/mensageria.md": "ref_https",
   "docs/agentes/pendencias-dono.md": "Pendências do dono — Lalamove V2",
-  "docs/agentes/regras-dominio.md": "types/index.ts",
+  "docs/agentes/regras-dominio.md": "ProtectedRoute",
   "docs/audit_report.md": "🏆 Relatório de Auditoria Enterprise - Lalamove Guardian",
   "docs/auditorias/AUDITORIA_LEDGER_MIGRATIONS_2026-11.md": "Auditoria: ledger de migrations × schema real (2026-11-22)",
   "docs/backups/plano-pim-promo-supply-v2-auditoria-261121.md": "Auditoria de validação — 21/11/2026",
@@ -2105,12 +2107,12 @@
   "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md": "Plano Google Maps Platform × Lalamove V2 — 100 etapas com checklists (21/11/2026)",
   "docs/planos/PLANO_MAPBOX_100_ETAPAS.md": "AddressAutocomplete",
   "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md": "inbound.ts",
-  "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md": "usePermissions",
-  "docs/planos/README.md": "usePermissions",
+  "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md": "Bloco 7 — Integração: URL como estado, modais endereçáveis e multi-aba (145–164)",
+  "docs/planos/README.md": "Bloco 0 — Fonte única de verdade das rotas (1–20)",
   "docs/qa/00-RESUMO.md": "00 — Resumo para o dono",
   "docs/qa/01-INVENTARIO.md": "ProtectedRoute",
   "docs/qa/02-CENARIOS.md": "lalamove-webhook/index.ts",
-  "docs/qa/03-ACHADOS.md": "usePermissions",
+  "docs/qa/03-ACHADOS.md": "useMapProviderPolicy.ts",
   "docs/qa/04-PLANO.md": "client.ts",
   "docs/qa/05-PROGRESSO.md": "utils/logger.ts",
   "e2e/autocomplete.e2e.ts": "helpers/auth.ts",
@@ -2377,7 +2379,7 @@
   "src/components/layout/Header.tsx": "cn",
   "src/components/layout/MobileBottomNav.tsx": "cn",
   "src/components/layout/MobileSidebar.tsx": "AlertsPage.tsx",
-  "src/components/layout/Sidebar.tsx": "usePermissions",
+  "src/components/layout/Sidebar.tsx": "Onda 1 — Segurança e risco de perda de dado",
   "src/components/layout/sidebar-config.ts": "Onda 1 — Segurança e risco de perda de dado",
   "src/components/map/Google3DCanvas.tsx": "useTrackingData.ts",
   "src/components/map/GoogleMapsCanvas.tsx": "useTrackingData.ts",
@@ -2541,7 +2543,7 @@
   "src/hooks/useCachedStats.ts": "Onda 7 — Experiência de uso e consistência",
   "src/hooks/useCommandPaletteSearch.ts": "CommandPaletteEnhanced.tsx",
   "src/hooks/useContacts.ts": "CommandPaletteEnhanced.tsx",
-  "src/hooks/useContextualHints.ts": "usePermissions",
+  "src/hooks/useContextualHints.ts": "useAuth",
   "src/hooks/useContractV1SunsetReadiness.ts": "client.ts",
   "src/hooks/useContractVersionUsage.ts": "useContractVersionUsage.ts",
   "src/hooks/useContractVersionUsageMonthly.ts": "useContractVersionUsageMonthly.ts",
@@ -2553,7 +2555,7 @@
   "src/hooks/useDeliveryMetrics.ts": "useDeliveryMetrics.ts",
   "src/hooks/useDeviceDetection.ts": "useAuth",
   "src/hooks/useDriverEvaluations.ts": "useDriverEvaluations.ts",
-  "src/hooks/useDrivers.ts": "badge.tsx",
+  "src/hooks/useDrivers.ts": "useDrivers.ts",
   "src/hooks/useErrorLogs.ts": "useErrorLogs.ts",
   "src/hooks/useEvaluateDriver.ts": "client.ts",
   "src/hooks/useExternalData.ts": "useExternalData.ts",
@@ -2585,7 +2587,7 @@
   "src/hooks/usePendingApprovals.ts": "types/index.ts",
   "src/hooks/usePermissions.ts": "client.ts",
   "src/hooks/usePredictiveAnalysis.ts": "client.ts",
-  "src/hooks/usePrefetch.ts": "usePermissions",
+  "src/hooks/usePrefetch.ts": "Bloco 0 — Fonte única de verdade das rotas (1–20)",
   "src/hooks/usePushNotifications.ts": "utils/logger.ts",
   "src/hooks/useQuotationExpiry.ts": "useQuotationExpiry",
   "src/hooks/useRateLimiting.ts": "client.ts",
@@ -2600,7 +2602,7 @@
   "src/hooks/useScheduledTheme.ts": "Bloco 3 — Feedback visual da transição (59–78)",
   "src/hooks/useSecurityPushNotifications.ts": "utils/logger.ts",
   "src/hooks/useServiceWorker.ts": "App.tsx",
-  "src/hooks/useSidebarCounts.ts": "usePermissions",
+  "src/hooks/useSidebarCounts.ts": "ProtectedRoute",
   "src/hooks/useSoundSettings.ts": "button.tsx",
   "src/hooks/useSystemHealth.ts": "client.ts",
   "src/hooks/useSystemHealthExpanded.ts": "healthChecks.ts",

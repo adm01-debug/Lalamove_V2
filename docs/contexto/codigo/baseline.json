@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "6cc16e93ee636db59c7b1628e3dc4e46acf7fe57",
+  "commit": "b43c8f38bed5ff0aeee2ffe5ba84d56ca3cd9114",
   "branch": "main",
-  "data_commit": "2026-11-28T23:55:46-03:00",
+  "data_commit": "2026-11-29T00:41:53-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "b43c8f3",
+    "data": "2026-11-29",
+    "assunto": "docs: github-ci.md registra a branch protection real da main (etapa 103) (#514)"
+   },
    {
     "sha": "6cc16e9",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "7de7188",
     "data": "2026-11-28",
     "assunto": "docs: P-04 e P-10 alinhados com a evidencia de banco.md (chaves nao verificadas como invalidadas) (#434)"
-   },
-   {
-    "sha": "d1c8152",
-    "data": "2026-11-28",
-    "assunto": "fix: IP do dispositivo vem da requisicao, nao do corpo (#439)"
    }
   ],
-  "arquivos_mudados_7d": 460,
+  "arquivos_mudados_7d": 454,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -156,12 +156,12 @@
     "mudancas": 40
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 36
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 35
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 34
+    "pasta": "src/components/orders",
+    "mudancas": 35
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -192,7 +192,7 @@
     "mudancas": 21
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 20
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -278,15 +278,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/orders/NewOrderDialog.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/LiveMapPage.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "package.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/orders/NewOrderDialog.tsx",
     "mudancas": 8
    },
    {

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `6cc16e93ee636db59c7b1628e3dc4e46acf7fe57` (2026-11-28T23:55:46-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `b43c8f38bed5ff0aeee2ffe5ba84d56ca3cd9114` (2026-11-29T00:41:53-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -295,13 +295,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10298 nós · 21449 arestas · 738 comunidades · grafo do commit `6cc16e93`
+- 10298 nós · 21451 arestas · 737 comunidades · grafo do commit `b43c8f38`
 - comunidades maiores: cn (284), button.tsx (169), ref_https (127), react (100), App.tsx (99), DriversPage.tsx (97), schemas.ts (88), @tanstack/react-query (83), ref_node_assert (82), dependencies (81), client.ts (79), AlertsPage.tsx (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
-- docs/qa/05-PROGRESSO.md (34)
+- docs/qa/05-PROGRESSO.md (35)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (17)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `b43c8f3` docs: github-ci.md registra a branch protection real da main (etapa 103) (#514)
 - 2026-11-28 `6cc16e9` docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)
 - 2026-11-28 `9f9292d` fix: decisao da fila de aprovacao exige estado pendente e o desfazer respeita blacklist (#505)
 - 2026-11-28 `71006e9` fix: DRIVER_ASSIGNED passa pela guarda de transicao e registra historico (#504)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `0655de1` fix: guarda de transicao de status no webhook (etapa 060) (#472)
 - 2026-11-28 `1ee8ab0` fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)
 - 2026-11-28 `d0d6d3a` fix: geo-admin exige admin, nao manager (#457)
-- 2026-11-28 `b4bf343` fix: gateway nao deixa o chamador trocar a action roteada (#463)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

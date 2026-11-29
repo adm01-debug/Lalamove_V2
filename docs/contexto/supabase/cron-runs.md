@@ -22,25 +22,25 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 03:45:00 | succeeded | 0.04 | 1 row |
 | 2026-11-28 03:45:00 | succeeded | 0.05 | 1 row |
 | 2026-11-27 03:45:00 | succeeded | 0.05 | 1 row |
-| 2026-11-26 03:45:00 | succeeded | 0.06 | 1 row |
 
 
 ## 5 · cleanup-old-cron-logs
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-22 04:15:00 | succeeded | 0.01 | 1 row |
+| 2026-11-29 04:15:00 | succeeded | 0.02 | 1 row |
 
 
 ## 6 · cleanup-old-region-cache
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 03:50:00 | succeeded | 0.01 | 1 row |
 | 2026-11-28 03:50:00 | succeeded | 0.02 | 1 row |
 | 2026-11-27 03:50:00 | succeeded | 0.01 | 1 row |
-| 2026-11-26 03:50:00 | succeeded | 0.02 | 1 row |
 
 
 ## 7 · cleanup_observability_logs_daily
@@ -56,9 +56,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 03:45:00 | succeeded | 0.04 | 1 row |
 | 2026-11-28 03:45:00 | succeeded | 0.04 | 1 row |
 | 2026-11-27 03:45:00 | succeeded | 0.05 | 1 row |
-| 2026-11-26 03:45:00 | succeeded | 0.06 | 1 row |
 
 
 ## 17 · geo-cache-prune
@@ -74,9 +74,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-29 03:15:00 | succeeded | 0.02 | 1 row |
-| 2026-11-29 03:10:00 | succeeded | 0.03 | 1 row |
-| 2026-11-29 03:05:00 | succeeded | 0.03 | 1 row |
+| 2026-11-29 04:15:00 | succeeded | 0.01 | 1 row |
+| 2026-11-29 04:10:00 | succeeded | 0.04 | 1 row |
+| 2026-11-29 04:05:00 | succeeded | 0.01 | 1 row |
 
 
 ## 19 · lalamove_uapi_token_refresh_hourly
@@ -92,36 +92,36 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-29 03:17:00 | succeeded | 0.03 | 1 row |
-| 2026-11-29 03:16:00 | succeeded | 0.03 | 1 row |
-| 2026-11-29 03:15:00 | succeeded | 0.03 | 1 row |
+| 2026-11-29 04:16:00 | succeeded | 0.05 | 1 row |
+| 2026-11-29 04:15:00 | succeeded | 0.02 | 1 row |
+| 2026-11-29 04:14:00 | succeeded | 0.03 | 1 row |
 
 
 ## 25 · geo-jobs-refresh
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-29 03:16:00 | succeeded | 0.02 | 1 row |
-| 2026-11-29 03:11:00 | succeeded | 0.01 | 1 row |
-| 2026-11-29 03:06:00 | succeeded | 0.03 | 1 row |
+| 2026-11-29 04:16:00 | succeeded | 0.04 | 1 row |
+| 2026-11-29 04:11:00 | succeeded | 0.02 | 1 row |
+| 2026-11-29 04:06:00 | succeeded | 0.03 | 1 row |
 
 
 ## 26 · refresh-cache-views
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 04:03:00 | succeeded | 0.23 | 3 rows |
 | 2026-11-29 03:03:00 | succeeded | 0.22 | 3 rows |
 | 2026-11-29 02:03:00 | succeeded | 0.14 | 3 rows |
-| 2026-11-29 01:03:00 | succeeded | 0.17 | 3 rows |
 
 
 ## 29 · check-driver-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-29 03:16:00 | succeeded | 0.01 | 1 row |
-| 2026-11-29 03:14:00 | succeeded | 0.02 | 1 row |
-| 2026-11-29 03:12:00 | succeeded | 0.02 | 1 row |
+| 2026-11-29 04:16:00 | succeeded | 0.05 | 1 row |
+| 2026-11-29 04:14:00 | succeeded | 0.02 | 1 row |
+| 2026-11-29 04:12:00 | succeeded | 0.02 | 1 row |
 
 
 ## 30 · notification_messages_scrub_bodies
