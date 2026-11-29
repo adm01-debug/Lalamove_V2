@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c66c57f7a` · branch `main` · 2026-11-29 15:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d8aefed98d` · branch `main` · 2026-11-29 15:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1972,6 +1972,7 @@ _nenhum item encontrado_
 | Erro ao adicionar bônus | `src/components/orders/OrderDetailModal.tsx` |
 | Erro ao cancelar | `src/components/orders/OrderDetailModal.tsx` |
 | Erro ao trocar motorista | `src/components/orders/OrderDetailModal.tsx` |
+| Erro na Avaliação | `src/components/orders/OrderDetailModal.tsx` |
 | Não foi possível copiar | `src/components/orders/OrderDetailModal.tsx` |
 | Não foi possível copiar o link | `src/components/orders/OrderDetailModal.tsx` |
 | Erro ao reenviar aviso | `src/components/orders/OrderGeoEvents.tsx` |
@@ -2016,6 +2017,7 @@ _nenhum item encontrado_
 | Aprovação Manual Necessária | `src/hooks/useEvaluateDriver.ts` |
 | Erro na Avaliação | `src/hooks/useEvaluateDriver.ts` |
 | Motorista Bloqueado | `src/hooks/useEvaluateDriver.ts` |
+| Resposta inesperada do avaliador de motoristas — avalie novamente ou verifique o status do motorista. | `src/hooks/useEvaluateDriver.ts` |
 | Erro ao desfazer ação | `src/hooks/useGlobalUndo.tsx` |
 | Falha ao atualizar incidente. | `src/hooks/useIncidents.ts` |
 | Falha ao excluir incidente. | `src/hooks/useIncidents.ts` |
@@ -2114,9 +2116,7 @@ _nenhum item encontrado_
 | Refresh token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
 | ${providerLabel(provider)}: ${result.message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar padrões: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +140 linhas — lista completa em `context.json` | |
+| … +142 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2161,7 +2161,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1866 testes em 179 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1874 testes em 180 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2260,6 +2260,7 @@ _nenhum item encontrado_
 | `supabase/functions/zapp-callback/inbound-exec.test.ts` | 9 | etapa 114: coleta carimba o pedido e grava evento de rastreio · etapa 114: carimbo nao sobrescreve o que ja aconteceu · etapa 114: problema vira incidente do motorista · etapa 114: sem posicao conhecida nao inventa evento de rastreio … |
 | `src/components/map/hooks/__tests__/useGoogleMapsLoader.test.ts` | 8 | useGoogleMapsLoader · reporta não configurado quando falta a chave do conector · respeita a chave injetada via env do conector · resolve imediatamente quando window.google já existe … |
 | `src/components/map/hooks/__tests__/useMapMarkers.test.ts` | 8 | useMapMarkers · cria um marker por veículo quando o mapa está vivo · não cria markers enquanto o loading do mapa é true · não toca em mapa destruído (regressão do appendChild no StrictMode) … |
+| `src/hooks/useEvaluateDriver.test.ts` | 8 | assertEvaluation (A-032) · aceita o payload plano que a edge devolve · aceita o atalho de blacklist (riskScore 10, autoBlocked true) · recusa o envelope antigo inventado em vez de estourar TypeError … |
 | `src/hooks/useLalamoveStatus.test.ts` | 8 | buildLalamoveStatus · marca os dois canais conectados e usa o e-mail como usuário · não inventa usuário quando a UAPI não manda e-mail · canal rejeitado aparece desconectado … |
 | `src/hooks/useMetrics.test.ts` | 8 | autoApprovalRate (M-099) · nao fica negativa quando a fila tem mais linhas que motoristas · conta motorista distinto, nao linha da fila · fila vazia = 100% de auto-aprovacao … |
 | `src/hooks/__tests__/useDeliveryMetrics.test.ts` | 8 | useDeliveryMetrics · deve calcular métricas de entrega corretamente · deve retornar zeros sem dados · deve propagar erro do supabase … |

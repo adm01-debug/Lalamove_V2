@@ -1136,7 +1136,7 @@
     "OrderDetailModal"
    ],
    "export_default": null,
-   "linhas": 1026,
+   "linhas": 1029,
    "dominio": "components/orders",
    "hooks_locais": [
     "useEvaluateDriver",
