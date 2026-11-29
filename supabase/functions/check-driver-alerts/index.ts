@@ -161,6 +161,16 @@ serve(async (req) => {
       
       if (!driver || !order) continue;
 
+      // Etapa 132 (M-053): pedido encerrado nao gera alerta. `end_order_tracking()`
+      // marca o tracking como 'ended', mas uma linha que escapou (ou um evento
+      // posterior do webhook) deixava o pedido concluido/cancelado recebendo
+      // "motorista parado", "desvio de rota" e ate WhatsApp ao fornecedor sobre
+      // uma entrega que ja acabou. Mesmo vocabulario usado no job-worker.
+      const orderStatus = String(order.status ?? '').toUpperCase();
+      if (['COMPLETED', 'CANCELLED', 'CANCELED', 'REJECTED', 'EXPIRED', 'DELIVERED'].includes(orderStatus)) {
+        continue;
+      }
+
       const driverName = driver.name || 'Motorista desconhecido';
       const orderIdDisplay = order.internal_order_id || order.lalamove_id || tracking.order_id;
 
