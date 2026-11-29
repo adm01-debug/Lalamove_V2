@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { startOfDay, endOfDay, subDays, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { logger } from '@/utils/logger';
+import { dominantCurrency, sumCents } from '@/lib/money';
 import { useRegionResolution, coordKey, type Coord } from '@/hooks/useRegionResolver';
 
 /**
@@ -285,34 +286,47 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
   const prevFiltered = useMemo(() => prevRows.filter(predicate), [prevRows, predicate]);
 
   const cost = useMemo<CostSummary>(() => {
-    const withCost = filtered.filter((r) => typeof r.total_cost === 'number' && r.total_cost! > 0);
-    const totalCost = withCost.reduce((acc, r) => acc + (r.total_cost || 0), 0);
-    const totalKm = filtered.reduce((acc, r) => acc + (r.distance_meters || 0), 0) / 1000;
-    const currency = withCost.find((r) => r.currency)?.currency || 'BRL';
+    const valorDe = (r: OrderRow) => (typeof r.total_cost === 'number' && r.total_cost > 0 ? r.total_cost : null);
+    const totalCost = sumCents(filtered.map(valorDe));
+    const currency = dominantCurrency(filtered.map((r) => ({ currency: r.currency, cost: valorDe(r) })));
 
-    const groups = new Map<string, { count: number; total: number }>();
+    // Mesma denominacao para todo "custo medio": pedidos COM custo. Antes a
+    // media por centro de custo dividia pelo total do grupo e o custo/km dividia
+    // o custo de alguns pedidos pela distancia de todos (M-045).
+    const groups = new Map<string, { count: number; costCount: number; values: number[] }>();
     filtered.forEach((r) => {
       const key = r.department || r.cost_center || 'Sem centro de custo';
-      const g = groups.get(key) || { count: 0, total: 0 };
+      const g = groups.get(key) || { count: 0, costCount: 0, values: [] };
       g.count += 1;
-      g.total += r.total_cost || 0;
+      const v = valorDe(r);
+      if (v !== null) g.costCount += 1;
+      g.values.push(v ?? 0);
       groups.set(key, g);
     });
 
     const byGroup = Array.from(groups.entries())
-      .map(([label, g]) => ({
-        label,
-        count: g.count,
-        total: round(g.total, 2),
-        avg: g.count ? round(g.total / g.count, 2) : 0,
-        percentage: totalCost ? round((g.total / totalCost) * 100, 1) : 0,
-      }))
+      .map(([label, g]) => {
+        const total = sumCents(g.values);
+        return {
+          label,
+          count: g.count,
+          total: round(total, 2),
+          avg: g.costCount ? round(total / g.costCount, 2) : 0,
+          percentage: totalCost ? round((total / totalCost) * 100, 1) : 0,
+        };
+      })
       .sort((a, b) => b.total - a.total);
+
+    const costCount = filtered.filter((r) => valorDe(r) !== null).length;
+    const kmComCusto = filtered.reduce(
+      (acc, r) => acc + (valorDe(r) !== null ? (r.distance_meters || 0) : 0),
+      0,
+    ) / 1000;
 
     return {
       totalCost: round(totalCost, 2),
-      avgCost: withCost.length ? round(totalCost / withCost.length, 2) : 0,
-      costPerKm: totalKm > 0 ? round(totalCost / totalKm, 2) : 0,
+      avgCost: costCount ? round(totalCost / costCount, 2) : 0,
+      costPerKm: kmComCusto > 0 ? round(totalCost / kmComCusto, 2) : 0,
       currency,
       byGroup,
     };

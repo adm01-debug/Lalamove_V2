@@ -351,7 +351,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 121 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco — onda 3 — Média
 - [ ] 122 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação — onda 3 — Média
 - [ ] 123 — Bloqueio e limite por IP no login nunca são acionados — o front sempre envia o IP como indefinido — onda 3 — Média
-- [ ] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
+- [x] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
 - [ ] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
 - [ ] 126 — A coluna lalamove_status, que os gatilhos de geo leem como status primário do pedido, nunca é escrita por ninguém — e as listas de liberação não cobrem o vocabulário real — onda 3 — Média
 - [ ] 127 — A regra de transição existe, está testada e verde, mas nenhum código de produção a chama — e o P-09 declara o problema obsoleto por causa dela — onda 3 — Média
@@ -763,6 +763,13 @@ ull, e vgDeliveryTime virou vgDelay, que ? o que ele de fato era. O filtro de 
 ull; 2 de 3 no prazo ? 67; atrasada ? 0); 
 px tsc -b --force 0 erro; 
 px eslint src/hooks/usePredictiveAnalysis.ts 0 problema.
+### Etapa 124 - Dinheiro somado em ponto flutuante e medias com denominadores diferentes (M-045)
+
+- [x] `src/lib/money.ts` (novo): `sumCents` soma em centavos inteiros, `dominantCurrency` escolhe a moeda do grupo de maior valor (nao a do primeiro pedido) e `cents` centraliza a conversao.
+- [x] `useAdvancedReports` passou a usar os tres: total, total por centro de custo e percentual saem de `sumCents`.
+- [x] Denominador unico para "custo medio": media por centro de custo e `costPerKm` agora dividem so pelos pedidos/distancia que tem custo. Antes `avg` dividia pelo total do grupo e `costPerKm` dividia o custo de alguns pedidos pela distancia de todos - os dois saiam menores que a realidade.
+- Evidencia: `src/lib/money.test.ts` -> 7 passed (inclui 1000 x 0,01 = 10,00 e 0,1 + 0,2 = 0,3); `npx tsc -b --force` -> 0 erros; ESLint nos 3 arquivos -> 0 problemas.
+
 ## Achados novos durante a execução
 
 Problema encontrado no caminho **não é corrigido na hora**. Anote aqui, com `arquivo:linha` e uma linha
