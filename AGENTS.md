@@ -72,9 +72,11 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência; o template é
   `.github/PULL_REQUEST_TEMPLATE.md`.
 - Mergeie sem aprovação (squash, apague a branch à mão — `delete_branch_on_merge` está desligado) PR sua
-  pronta: CI verde, sem conflito, escopo comum (front, edge, config, docs). **Atenção:** o `ERESOLVE` do `npm ci` foi resolvido e a CI
-  da `main` está verde desde 21/11/2026 (runs #466+); qualquer vermelho agora é regressão real e bloqueia
-  o merge. **Deixe aberta e chame o dono**:
+  pronta: CI verde, sem conflito, escopo comum (front, edge, config, docs). **Nao confie em estado
+  congelado neste arquivo:** confira os runs atuais da `main` em Actions
+  (`gh run list --branch main --workflow "CI/CD" --limit 3`) antes de mergear; o job
+  `Deno Edge Function I/O Integration Tests` testa as edges publicadas e **nao** e required check, entao um
+  run vermelho dele nao bloqueia merge — leia a falha antes de seguir. **Deixe aberta e chame o dono**:
   DDL/migration em produção; CI/workflows, segredos, Dockerfile; deleção de dado, arquitetura ou custo;
   conflito com PR de outro agente. **A `main` tem branch protection com 7 required checks**
   (`lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`,
