@@ -127,7 +127,7 @@
     "SwipeableApprovalCard"
    ],
    "export_default": null,
-   "linhas": 501,
+   "linhas": 504,
    "dominio": "components/approvals",
    "hooks_locais": [
     "useIsMobile"
@@ -366,7 +366,7 @@
     "ApprovalQueue"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 244,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useIsMobile"
@@ -485,7 +485,7 @@
     "RiskScoreGauge"
    ],
    "export_default": null,
-   "linhas": 76,
+   "linhas": 78,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -2412,7 +2412,7 @@
     "HistoryCard"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 146,
    "dominio": "pages/approvals",
    "hooks_locais": [],
    "tabelas": [],

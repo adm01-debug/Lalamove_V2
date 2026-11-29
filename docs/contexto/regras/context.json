@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c1d1de72baa49577508c17f2db5c1d3bdde02d1d",
+  "sha": "c201b5b3bf7ffbc37431ce190d45e4fbbb439071",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 06:16 UTC",
-  "files_total": 1204,
-  "code_files": 1013,
-  "code_lines": 172685
+  "generated_at": "2026-11-29 07:10 UTC",
+  "files_total": 1209,
+  "code_files": 1017,
+  "code_lines": 172765
  },
  "version": "1.3.2",
- "facts_hash": "da8d356b313aa783",
+ "facts_hash": "22f52e60d398ed1c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 411,
+   ".ts": 415,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -18647,7 +18647,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -18752,7 +18752,7 @@
      "acknowledge_alert",
      "get_user_permissions"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -18776,7 +18776,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -22415,7 +22415,7 @@
   {
    "module": "scripts",
    "files": 148,
-   "lines": 33764,
+   "lines": 33766,
    "tables": [
     "a",
     "active_tracking",
@@ -22668,7 +22668,7 @@
   {
    "module": "src/components",
    "files": 168,
-   "lines": 30014,
+   "lines": 30022,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -23105,8 +23105,8 @@
   },
   {
    "module": "src/lib",
-   "files": 56,
-   "lines": 5179,
+   "files": 58,
+   "lines": 5216,
    "tables": [],
    "exports": [
     "bitrix-config.ts: isBitrixConfigured, setBitrixConfigured",
@@ -23132,6 +23132,7 @@
     "postgrest.ts: escapeIlike, buildOrIlike",
     "queryKeys.ts: qk",
     "realtimeTopic.ts: uniqueTopic",
+    "riskLevel.ts: RiskLevel, RISK_MEDIUM_FROM, RISK_HIGH_FROM, RISK_CRITICAL_FROM, riskLevelFromScore",
     "roles.ts: AppRole, ROLE_ORDER, roleHierarchy, roleLevel, meetsRole, getHighestRole",
     "statusPalette.ts: StatusLevel, STATUS_PALETTE, statusColor, statusColorCss, STATUS_GLYPH, STATUS_A11Y_LABEL",
     "uapi-proxy.ts: UAPIResponse, UAPIUserData, UAPISessionStatus, uapi",
@@ -23197,6 +23198,8 @@
     "src/lib/postgrest.ts",
     "src/lib/queryKeys.ts",
     "src/lib/realtimeTopic.ts",
+    "src/lib/riskLevel.test.ts",
+    "src/lib/riskLevel.ts",
     "src/lib/roles.ts",
     "src/lib/statusPalette.ts",
     "src/lib/uapi-proxy.ts",
@@ -23228,7 +23231,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 21805,
+   "lines": 21807,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23498,8 +23501,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 163,
-   "lines": 34442,
+   "files": 165,
+   "lines": 34473,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23562,6 +23565,7 @@
     "logger.ts: logger",
     "orderStatus.ts: RANK, TERMINAL, LALAMOVE_TO_INTERNAL, mapLalamoveStatus, TransitionDecision, decideTransition",
     "phone.ts: normalizePhone, maskPhone, isDeliverablePhone, resolveGeoRecipient",
+    "risk.ts: RiskLevel, RISK_MEDIUM_FROM, RISK_HIGH_FROM, RISK_CRITICAL_FROM, riskLevelFromScore",
     "schemas.ts: ContractName, CONTRACT_REGISTRY, OPTIONAL_BODY_CONTRACTS, getSchema",
     "telemetry.ts: trackContractUsage",
     "template.ts: TEMPLATE_VARS, TemplateVar, TemplateVars, renderTemplate, missingTemplateVars",
@@ -23590,8 +23594,7 @@
     "google.ts: GoogleOptions, GoogleProvider",
     "mapbox.ts: MAPBOX_RATE_LIMITS, MapboxOptions, MapboxProvider",
     "types.ts: ProviderName, ProviderSetting, GeoFunction, GeoPoint, GeoValidation, GeoSuggestion",
-    "index.ts: geoAlertDriverEvent, processGeoBackfillOrders, DriverAvisoFn, avisarMotorista, maybeEmitEtaDelay, GEO_POSITION_MAX_AGE_MIN",
-    "coordinates.ts: stopsCoords, persistOrderCoordinates"
+    "index.ts: geoAlertDriverEvent, processGeoBackfillOrders, DriverAvisoFn, avisarMotorista, maybeEmitEtaDelay, GEO_POSITION_MAX_AGE_MIN"
    ],
    "docs": [
     "bitrix24-domain.ts: Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …",
@@ -23630,6 +23633,8 @@
     "supabase/functions/_shared/orderStatus.ts",
     "supabase/functions/_shared/phone.test.ts",
     "supabase/functions/_shared/phone.ts",
+    "supabase/functions/_shared/risk.test.ts",
+    "supabase/functions/_shared/risk.ts",
     "supabase/functions/_shared/schemas.ts",
     "supabase/functions/_shared/telemetry.ts",
     "supabase/functions/_shared/template.test.ts",
@@ -23688,9 +23693,7 @@
     "supabase/functions/geo-gateway/rate-limit.test.ts",
     "supabase/functions/geo-gateway/rate-limit.ts",
     "supabase/functions/geo-gateway/resolver.test.ts",
-    "supabase/functions/geo-gateway/resolver.ts",
-    "supabase/functions/geo-gateway/providers/google.ts",
-    "supabase/functions/geo-gateway/providers/mapbox.ts"
+    "supabase/functions/geo-gateway/resolver.ts"
    ]
   },
   {
@@ -26656,6 +26659,11 @@
     "values": "senderPhone | recipientPhone | schedule | address"
    },
    {
+    "file": "src/lib/riskLevel.ts",
+    "name": "RiskLevel",
+    "values": "LOW | MEDIUM | HIGH | CRITICAL"
+   },
+   {
     "file": "src/lib/roles.ts",
     "name": "AppRole",
     "values": "admin | manager | operator | viewer"
@@ -26789,6 +26797,11 @@
     "file": "supabase/functions/_shared/geo-precision.ts",
     "name": "GeoPrecision",
     "values": "exact | high | medium | low | unknown"
+   },
+   {
+    "file": "supabase/functions/_shared/risk.ts",
+    "name": "RiskLevel",
+    "values": "LOW | MEDIUM | HIGH | CRITICAL"
    },
    {
     "file": "supabase/functions/_shared/schemas.ts",
@@ -33288,6 +33301,21 @@
     "value": "\"bitrix24_connected\""
    },
    {
+    "file": "src/lib/riskLevel.ts",
+    "name": "RISK_MEDIUM_FROM",
+    "value": "2.5"
+   },
+   {
+    "file": "src/lib/riskLevel.ts",
+    "name": "RISK_HIGH_FROM",
+    "value": "5"
+   },
+   {
+    "file": "src/lib/riskLevel.ts",
+    "name": "RISK_CRITICAL_FROM",
+    "value": "7.5"
+   },
+   {
     "file": "src/lib/uapiErrors.ts",
     "name": "UAPI_SESSION_MISSING_MESSAGE",
     "value": "'Sessão UAPI não configurada.'"
@@ -33331,6 +33359,21 @@
     "file": "supabase/functions/_shared/guardian-freshness.ts",
     "name": "POD_ALERT_LOOKBACK_HOURS",
     "value": "24"
+   },
+   {
+    "file": "supabase/functions/_shared/risk.ts",
+    "name": "RISK_MEDIUM_FROM",
+    "value": "2.5"
+   },
+   {
+    "file": "supabase/functions/_shared/risk.ts",
+    "name": "RISK_HIGH_FROM",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/_shared/risk.ts",
+    "name": "RISK_CRITICAL_FROM",
+    "value": "7.5"
    },
    {
     "file": "supabase/functions/_shared/channels/sms.ts",
@@ -42127,6 +42170,18 @@
     "name": "mascara %s -> %s"
    },
    {
+    "file": "src/lib/riskLevel.test.ts",
+    "name": "riskLevelFromScore"
+   },
+   {
+    "file": "src/lib/riskLevel.test.ts",
+    "name": "usa os cortes do documento de regras: 2,5 / 5 / 7,5"
+   },
+   {
+    "file": "src/lib/riskLevel.test.ts",
+    "name": "classifica a mesma nota sempre na mesma faixa"
+   },
+   {
     "file": "src/lib/uapiSnapshot.test.ts",
     "name": "describeSnapshotAge"
    },
@@ -43813,6 +43868,14 @@
    {
     "file": "supabase/functions/_shared/phone.test.ts",
     "name": "etapa 142: mascara nao deixa vazar o numero completo"
+   },
+   {
+    "file": "supabase/functions/_shared/risk.test.ts",
+    "name": "cortes de risco batem com docs/agentes/regras-dominio.md"
+   },
+   {
+    "file": "supabase/functions/_shared/risk.test.ts",
+    "name": "riskLevelFromScore classifica cada faixa"
    },
    {
     "file": "supabase/functions/_shared/template.test.ts",
@@ -61158,7 +61221,7 @@
   },
   "scripts/ci/implicit-any-ratchet.unit.mjs": {
    "path": "scripts/ci/implicit-any-ratchet.unit.mjs",
-   "lines": 308,
+   "lines": 310,
    "params": [
     {
      "name": "MAX_BUFFER",
@@ -63964,7 +64027,7 @@
   },
   "src/components/approvals/SwipeableApprovalCard.tsx": {
    "path": "src/components/approvals/SwipeableApprovalCard.tsx",
-   "lines": 501,
+   "lines": 504,
    "exports": [
     "function SwipeableApprovalCard",
     "function CompactApprovalCard"
@@ -64235,7 +64298,7 @@
   },
   "src/components/dashboard/ApprovalQueue.tsx": {
    "path": "src/components/dashboard/ApprovalQueue.tsx",
-   "lines": 241,
+   "lines": 244,
    "exports": [
     "function ApprovalQueue"
    ],
@@ -64369,7 +64432,7 @@
   },
   "src/components/dashboard/RiskScoreGauge.tsx": {
    "path": "src/components/dashboard/RiskScoreGauge.tsx",
-   "lines": 76,
+   "lines": 78,
    "exports": [
     "function RiskScoreGauge"
    ]
@@ -73174,6 +73237,48 @@
     "function uniqueTopic"
    ]
   },
+  "src/lib/riskLevel.test.ts": {
+   "path": "src/lib/riskLevel.test.ts",
+   "lines": 21,
+   "is_test": true,
+   "tests": [
+    "riskLevelFromScore",
+    "usa os cortes do documento de regras: 2,5 / 5 / 7,5",
+    "classifica a mesma nota sempre na mesma faixa"
+   ]
+  },
+  "src/lib/riskLevel.ts": {
+   "path": "src/lib/riskLevel.ts",
+   "lines": 16,
+   "exports": [
+    "type RiskLevel",
+    "const RISK_MEDIUM_FROM",
+    "const RISK_HIGH_FROM",
+    "const RISK_CRITICAL_FROM",
+    "function riskLevelFromScore"
+   ],
+   "enums": [
+    {
+     "name": "RiskLevel",
+     "values": "LOW | MEDIUM | HIGH | CRITICAL"
+    }
+   ],
+   "params": [
+    {
+     "name": "RISK_MEDIUM_FROM",
+     "value": "2.5"
+    },
+    {
+     "name": "RISK_HIGH_FROM",
+     "value": "5"
+    },
+    {
+     "name": "RISK_CRITICAL_FROM",
+     "value": "7.5"
+    }
+   ],
+   "doc": "Cortes unicos da faixa de risco mostrada na UI (docs/agentes/regras-dominio.md). Espelho de supabase/functions/_shared/risk.ts: a edge roda em Deno e nao compartilha modulo com o front. `riskLevel.test.ts` dos dois lados trava os valores."
+  },
   "src/lib/roles.ts": {
    "path": "src/lib/roles.ts",
    "lines": 83,
@@ -75056,7 +75161,7 @@
   },
   "src/pages/approvals/ApprovalCard.tsx": {
    "path": "src/pages/approvals/ApprovalCard.tsx",
-   "lines": 144,
+   "lines": 146,
    "exports": [
     "function ApprovalCard",
     "function HistoryCard"
@@ -76540,6 +76645,47 @@
     "function isDeliverablePhone",
     "function resolveGeoRecipient"
    ]
+  },
+  "supabase/functions/_shared/risk.test.ts": {
+   "path": "supabase/functions/_shared/risk.test.ts",
+   "lines": 18,
+   "is_test": true,
+   "tests": [
+    "cortes de risco batem com docs/agentes/regras-dominio.md",
+    "riskLevelFromScore classifica cada faixa"
+   ]
+  },
+  "supabase/functions/_shared/risk.ts": {
+   "path": "supabase/functions/_shared/risk.ts",
+   "lines": 16,
+   "exports": [
+    "type RiskLevel",
+    "const RISK_MEDIUM_FROM",
+    "const RISK_HIGH_FROM",
+    "const RISK_CRITICAL_FROM",
+    "function riskLevelFromScore"
+   ],
+   "enums": [
+    {
+     "name": "RiskLevel",
+     "values": "LOW | MEDIUM | HIGH | CRITICAL"
+    }
+   ],
+   "params": [
+    {
+     "name": "RISK_MEDIUM_FROM",
+     "value": "2.5"
+    },
+    {
+     "name": "RISK_HIGH_FROM",
+     "value": "5"
+    },
+    {
+     "name": "RISK_CRITICAL_FROM",
+     "value": "7.5"
+    }
+   ],
+   "doc": "Cortes unicos da faixa de risco do motorista (docs/agentes/regras-dominio.md). O front duplica os MESMOS numeros em src/lib/riskLevel.ts: a edge roda em Deno e nao importa de src/. `riskLevel.test.ts` dos dois lados trava os valores."
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
@@ -78428,7 +78574,7 @@
   },
   "supabase/functions/evaluate-driver/index.ts": {
    "path": "supabase/functions/evaluate-driver/index.ts",
-   "lines": 863,
+   "lines": 860,
    "tables": [
     {
      "table": "drivers",
@@ -83996,10 +84142,42 @@
   }
  },
  "git": {
-  "sha": "c1d1de72baa49577508c17f2db5c1d3bdde02d1d",
+  "sha": "c201b5b3bf7ffbc37431ce190d45e4fbbb439071",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c201b5b",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(risco): cortes unicos 2,5/5/7,5 na edge e na UI (etapa 120) (#531)",
+    "files": [
+     "docs/agentes/regras-dominio.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/approvals/SwipeableApprovalCard.tsx",
+     "src/components/dashboard/ApprovalQueue.tsx",
+     "src/components/dashboard/RiskScoreGauge.tsx",
+     "src/lib/riskLevel.test.ts",
+     "src/lib/riskLevel.ts",
+     "src/pages/approvals/ApprovalCard.tsx",
+     "supabase/functions/_shared/risk.test.ts",
+     "supabase/functions/_shared/risk.ts",
+     "supabase/functions/evaluate-driver/index.ts"
+    ]
+   },
+   {
+    "sha": "44a8157",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(ci): zera baselines dos ratchets de tipo e versiona teto de bundle (#529)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "performance-budget.json",
+     "scripts/ci/implicit-any-baseline.json",
+     "scripts/ci/implicit-any-ratchet.unit.mjs",
+     "scripts/ci/typecheck-baseline.json"
+    ]
+   },
    {
     "sha": "c1d1de7",
     "date": "2026-11-29",
@@ -84321,30 +84499,6 @@
      "src/hooks/useSystemHealth.ts",
      "supabase/functions/get-mapbox-token/index.ts"
     ]
-   },
-   {
-    "sha": "6e3e44b",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: check-external-api exige papel e mede o gasto geo (etapa 044) (#456)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/check-external-api/index.ts",
-     "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
-    ]
-   },
-   {
-    "sha": "2814d75",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: papel temporario vencido deixa de liberar acesso na interface (#449)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/usePermissions.test.ts",
-     "src/hooks/usePermissions.ts",
-     "src/lib/__tests__/roles.test.ts",
-     "src/lib/roles.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -84365,15 +84519,19 @@
     3
    ],
    [
+    "docs/agentes/regras-dominio.md",
+    2
+   ],
+   [
+    "supabase/functions/evaluate-driver/index.ts",
+    2
+   ],
+   [
     "supabase/functions/job-worker/index.ts",
     2
    ],
    [
     "supabase/functions/send-notification/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/check-external-api/index.ts",
     2
    ],
    [
@@ -84397,35 +84555,31 @@
     2
    ],
    [
-    "docs/agentes/regras-dominio.md",
+    "src/components/approvals/SwipeableApprovalCard.tsx",
     1
    ],
    [
-    "src/hooks/useIncidents.ts",
+    "src/components/dashboard/ApprovalQueue.tsx",
     1
    ],
    [
-    "docs/LALAMOVE_API_V3.md",
+    "src/components/dashboard/RiskScoreGauge.tsx",
     1
    ],
    [
-    "supabase/functions/check-external-api/cache.test.ts",
+    "src/lib/riskLevel.test.ts",
     1
    ],
    [
-    "supabase/functions/check-external-api/cache.ts",
+    "src/lib/riskLevel.ts",
     1
    ],
    [
-    "supabase/functions/check-external-api/classify.test.ts",
+    "src/pages/approvals/ApprovalCard.tsx",
     1
    ],
    [
-    "supabase/functions/check-external-api/classify.ts",
-    1
-   ],
-   [
-    "package-lock.json",
+    "supabase/functions/_shared/risk.test.ts",
     1
    ]
   ]

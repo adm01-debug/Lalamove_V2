@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c1d1de72baa49577508c17f2db5c1d3bdde02d1d",
+  "commit": "c201b5b3bf7ffbc37431ce190d45e4fbbb439071",
   "branch": "main",
-  "data_commit": "2026-11-29T03:15:38-03:00",
+  "data_commit": "2026-11-29T04:08:26-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c201b5b",
+    "data": "2026-11-29",
+    "assunto": "fix(risco): cortes unicos 2,5/5/7,5 na edge e na UI (etapa 120) (#531)"
+   },
+   {
+    "sha": "44a8157",
+    "data": "2026-11-29",
+    "assunto": "fix(ci): zera baselines dos ratchets de tipo e versiona teto de bundle (#529)"
+   },
    {
     "sha": "c1d1de7",
     "data": "2026-11-29",
@@ -121,23 +131,13 @@
     "sha": "1ee8ab0",
     "data": "2026-11-28",
     "assunto": "fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)"
-   },
-   {
-    "sha": "d0d6d3a",
-    "data": "2026-11-28",
-    "assunto": "fix: geo-admin exige admin, nao manager (#457)"
-   },
-   {
-    "sha": "b4bf343",
-    "data": "2026-11-28",
-    "assunto": "fix: gateway nao deixa o chamador trocar a action roteada (#463)"
    }
   ],
-  "arquivos_mudados_7d": 438,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 92
+    "mudancas": 94
    },
    {
     "pasta": "src/components/map",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 43
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -192,14 +192,14 @@
     "mudancas": 21
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
+    "pasta": "src/components/dashboard",
     "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 43
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -258,10 +258,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/orders/AddressAutocomplete.tsx",
     "mudancas": 10
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1210,
-  "arquivos_codigo": 774,
-  "linhas_codigo": 149658,
+  "arquivos_total": 1215,
+  "arquivos_codigo": 778,
+  "linhas_codigo": 149738,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 215,
+  "testes": 217,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -416,7 +416,7 @@
   },
   "scripts/ci": {
    "arquivos": 57,
-   "linhas": 11542
+   "linhas": 11544
   },
   "scripts/db-audit": {
    "arquivos": 29,
@@ -520,7 +520,7 @@
   },
   "src/components": {
    "arquivos": 168,
-   "linhas": 30014
+   "linhas": 30022
   },
   "src/hooks": {
    "arquivos": 119,
@@ -535,8 +535,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 56,
-   "linhas": 5179
+   "arquivos": 58,
+   "linhas": 5216
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 21805
+   "linhas": 21807
   },
   "src/services": {
    "arquivos": 1,
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 163,
-   "linhas": 34442
+   "arquivos": 165,
+   "linhas": 34473
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "supabase/functions/evaluate-driver/index.ts",
-   "linhas": 863
+   "linhas": 860
   },
   {
    "arquivo": "scripts/uapi-collector/collect.mjs",

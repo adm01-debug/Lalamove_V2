@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1d1de72ba` · branch `main` · 2026-11-29 06:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c201b5b3bf` · branch `main` · 2026-11-29 07:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -905,6 +905,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | CANCEL_ORDER_REASONS | 'USER_REQUESTED', 'INCORRECT_ORDER_DETAILS', 'WRONG_ADDRESS', 'MISTAKEN_ORDER', 'PRICE_TOO_HIGH', 'DELIVERY_ETA_TOO_LONG', 'DRIVER_UNRESPONSIVE', 'DRIVER_LATE', 'DRIVER_ASKED_CANCEL', 'DRIVER_ASKED_FOR_MORE_MONEY', 'NO_CAPACITY', 'OTHER', | `src/lib/lalamoveReasons.ts` |
 | StageState | done \| current \| pending \| skipped \| aborted | `src/lib/lalamoveTimeline.ts` |
 | OrderErrorField | senderPhone \| recipientPhone \| schedule \| address | `src/lib/orderErrors.ts` |
+| RiskLevel | LOW \| MEDIUM \| HIGH \| CRITICAL | `src/lib/riskLevel.ts` |
 | AppRole | admin \| manager \| operator \| viewer | `src/lib/roles.ts` |
 | StatusLevel | operational \| attention \| critical \| info | `src/lib/statusPalette.ts` |
 | SnapshotTone | live \| fresh \| stale | `src/lib/uapiSnapshot.ts` |
@@ -932,6 +933,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | UAPI_POD_STATUS | 'PENDING', 'SIGNED', 'DELIVERED', 'FAILED', 'NOT_APPLICABLE' | `src/types/lalamove.ts` |
 | ContractVersion | v1 \| v2 | `supabase/functions/_shared/contract.ts` |
 | GeoPrecision | exact \| high \| medium \| low \| unknown | `supabase/functions/_shared/geo-precision.ts` |
+| RiskLevel | LOW \| MEDIUM \| HIGH \| CRITICAL | `supabase/functions/_shared/risk.ts` |
 | ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| apply-fixes \| bitrix24-process-queue \| bitrix24-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| seed-fix-rls \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi | `supabase/functions/_shared/schemas.ts` |
 | TEMPLATE_VARS | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", | `supabase/functions/_shared/template.ts` |
 | DeliveryStatus | sent \| delivered \| failed \| unknown | `supabase/functions/_shared/channels/sms.ts` |
@@ -1523,6 +1525,9 @@ _nenhum item encontrado_
 | `UAPI_TIME_ZONE` | `'America/Sao_Paulo'` | `src/lib/lalamoveUapiPayload.ts` |
 | `RETRY_FLAG` | `'lazy-retry-flag'` | `src/lib/lazyWithRetry.ts` |
 | `BITRIX24_CONNECTED` | `"bitrix24_connected"` | `src/lib/postMessage.ts` |
+| `RISK_MEDIUM_FROM` | `2.5` | `src/lib/riskLevel.ts` |
+| `RISK_HIGH_FROM` | `5` | `src/lib/riskLevel.ts` |
+| `RISK_CRITICAL_FROM` | `7.5` | `src/lib/riskLevel.ts` |
 | `UAPI_SESSION_MISSING_MESSAGE` | `'Sessão UAPI não configurada.'` | `src/lib/uapiErrors.ts` |
 | `SNAPSHOT_STALE_MINUTES` | `60` | `src/lib/uapiSnapshot.ts` |
 | `PAGE_SIZE` | `25` | `src/pages/ExternalDataPage.tsx` |
@@ -1532,6 +1537,9 @@ _nenhum item encontrado_
 | `RECOMMENDED_VERSION` | `"v2"` | `supabase/functions/_shared/contract.ts` |
 | `MAX_TRACKING_AGE_MIN` | `15` | `supabase/functions/_shared/guardian-freshness.ts` |
 | `POD_ALERT_LOOKBACK_HOURS` | `24` | `supabase/functions/_shared/guardian-freshness.ts` |
+| `RISK_MEDIUM_FROM` | `2.5` | `supabase/functions/_shared/risk.ts` |
+| `RISK_HIGH_FROM` | `5` | `supabase/functions/_shared/risk.ts` |
+| `RISK_CRITICAL_FROM` | `7.5` | `supabase/functions/_shared/risk.ts` |
 | `DEFAULT_TIMEOUT_MS` | `10` | `supabase/functions/_shared/channels/sms.ts` |
 | `DEFAULT_TIMEOUT_MS` | `15` | `supabase/functions/_shared/channels/zapp.ts` |
 | `DEFAULT_TTL_MINUTES` | `30` | `supabase/functions/_shared/channels/zapp.ts` |
@@ -2119,7 +2127,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1800 testes em 165 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1805 testes em 167 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2279,6 +2287,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useApprovalActions.test.tsx` | 3 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado |
 | `src/hooks/__tests__/useCronJobsHealth.test.ts` | 3 | useCronJobsHealth · deve retornar a saúde dos jobs de cron · deve propagar erro quando a RPC falha (ex.: sem permissão de admin) |
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
+| `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
 | `supabase/functions/_shared/geo-precision.test.ts` | 3 | precisionFromAccuracy: mapeia o vocabulário do Geocoding v6 · precisionFromAccuracy: ausente ou fora do vocabulário nunca vira exact · ACCURACY_TO_PRECISION: cobre exatamente as 7 chaves do provedor |
 | `supabase/functions/check-external-api/cache.test.ts` | 3 | chama uma vez dentro do TTL · TTL vencido volta a chamar · chaves diferentes nao se misturam |
@@ -2287,6 +2296,7 @@ _nenhum item encontrado_
 | `supabase/functions/test-notification/webhook.test.ts` | 3 | URL sai de alert_configurations pelo alertType, nao do corpo · configuracao sem URL devolve null (edge cai no fallback do corpo) · falha de leitura e sinalizada (edge para, nao usa o corpo) |
 | `src/hooks/__tests__/realtimeChannels.test.ts` | 2 | canais realtime · dois consumidores do mesmo hook nao reutilizam o canal ja subscrito |
 | `src/lib/__tests__/realtimeTopic.test.ts` | 2 | uniqueTopic · nao repete o topic entre duas montagens |
+| `supabase/functions/_shared/risk.test.ts` | 2 | cortes de risco batem com docs/agentes/regras-dominio.md · riskLevelFromScore classifica cada faixa |
 | `supabase/functions/lalamove-uapi/statement-items.test.ts` | 2 | faixa da página segue a regra do range · página montada mantém o formato da UAPI |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

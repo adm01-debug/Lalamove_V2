@@ -178,6 +178,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/use-mobile.tsx",
+   "src/lib/riskLevel.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
   ],
@@ -266,6 +267,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/swipeable-list.tsx",
    "src/hooks/use-mobile.tsx",
+   "src/lib/riskLevel.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
   ],
@@ -317,6 +319,7 @@
    "src/types/index.ts"
   ],
   "src/components/dashboard/RiskScoreGauge.tsx": [
+   "src/lib/riskLevel.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/UAPIStatusCards.tsx": [
@@ -2107,6 +2110,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/textarea.tsx",
+   "src/lib/riskLevel.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
   ],
@@ -2440,6 +2444,7 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
+   "supabase/functions/_shared/risk.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
   ],
