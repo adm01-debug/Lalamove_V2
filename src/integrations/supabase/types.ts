@@ -4605,6 +4605,13 @@ export type Database = {
         }
         Returns: string
       }
+      alertas_email_sem_chave: {
+        Args: Record<string, never>
+        Returns: {
+          chave: string
+          configurada: boolean
+        }[]
+      }
       cache_view_count: { Args: { p_view: string }; Returns: number }
       can_run_db_diagnostics: { Args: { _user_id: string }; Returns: boolean }
       cancel_job: { Args: { p_job_id: string }; Returns: boolean }
