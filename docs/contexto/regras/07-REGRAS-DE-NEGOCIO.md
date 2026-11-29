@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b35c1793a8` · branch `main` · 2026-11-29 07:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7aea89baaa` · branch `main` · 2026-11-29 07:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1222,6 +1222,10 @@ _nenhum item encontrado_
   ```
   const f = 10 ** d; return Math.round(n * f) / f;
   ```
+- **valorDe(r: OrderRow)** — `src/hooks/useAdvancedReports.ts`
+  ```
+  (typeof r.total_cost === 'number' && r.total_cost > 0 ? r.total_cost : null);
+  ```
 - **calcChange(curr: number, prev: number)** — `src/hooks/useAnalyticsData.ts`
   ```
   prev === 0 ? (curr > 0 ? 100 : 0) : Math.round(((curr - prev) / prev) * 100);
@@ -2131,7 +2135,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1808 testes em 168 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1817 testes em 169 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2214,6 +2218,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePendingApprovals.test.ts` | 9 | usePendingApprovals · deve buscar e mapear aprovações pendentes · deve lidar com driver e order null · deve propagar erro do supabase … |
 | `src/hooks/__tests__/useRecentOrders.test.ts` | 9 | useRecentOrders · deve buscar e mapear pedidos corretamente · deve calcular paginação corretamente · deve lidar com driver null … |
 | `src/hooks/__tests__/useWebhookEvents.test.ts` | 9 | useWebhookEvents · deve buscar eventos sem filtros · deve retornar lista vazia · deve propagar erro … |
+| `src/lib/money.test.ts` | 9 | sumCents · soma valores sem perder centavo · acumula 1000 parcelas de 0,01 exatamente em 10,00 · ignora nulos e negativos ja tratados pelo chamador … |
 | `src/lib/orderErrors.test.ts` | 9 | parseOrderError · identifica telefone do remetente (guard server) · identifica telefone do destinatário e captura o índice · mapeia INVALID_PHONE_NUMBER da API Lalamove … |
 | `src/lib/uapiSnapshot.test.ts` | 9 | describeSnapshotAge · marca leitura direta como ao vivo · mostra a idade da coleta em minutos · usa singular na primeira unidade … |
 | `src/lib/__tests__/lalamoveContract.test.ts` | 9 | contrato Lalamove — fixtures reais · parseia a resposta de cotação preservando o TTL de 5 minutos · trata driverId vazio na criação como  · normaliza o status do webhook para o enum canônico … |
@@ -2522,6 +2527,7 @@ _nenhum item encontrado_
 | ação quando ela é legítima — o erro remoto vira apenas rede de segurança. | `src/lib/lalamoveOrderEdit.ts` |
 | - `edit`: apenas após atribuição do motorista e antes da coleta. Durante | `src/lib/lalamoveOrderEdit.ts` |
 | 24 * 60) return { valid: false, iso: '', error: 'Agendamento máximo: 30 dias' }; | `src/lib/lalamoveValidation.ts` |
+| Um pedido em USD nao deve rotular um total dominado por BRL. | `src/lib/money.ts` |
 | * Percentual de entregas concluidas dentro do prazo. | `src/lib/onTimeRate.ts` |
 | Pedido sem previsao ou sem horario real conta como no prazo (mesma regra ja | `src/lib/onTimeRate.ts` |
 | usada em useSLAMetrics), por isso nao pode ser comparado com zero numerico. | `src/lib/onTimeRate.ts` |

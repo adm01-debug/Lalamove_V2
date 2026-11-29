@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b35c1793a85ac71c40e1b0381ed2ae679f79f0bf",
+  "sha": "7aea89baaabcc3cc6d6dd781b98a2dfc4f353bb2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 07:21 UTC",
-  "files_total": 1211,
-  "code_files": 1019,
-  "code_lines": 172819
+  "generated_at": "2026-11-29 07:43 UTC",
+  "files_total": 1213,
+  "code_files": 1021,
+  "code_lines": 172918
  },
  "version": "1.3.2",
- "facts_hash": "355fedff93ceb594",
+ "facts_hash": "6ccd6227490b7b2a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 417,
+   ".ts": 419,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -18595,7 +18595,7 @@
      "get-mapbox-token"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -19377,7 +19377,7 @@
      "get_cron_jobs_health",
      "get_user_permissions"
     ],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "*",
@@ -22846,7 +22846,7 @@
   {
    "module": "src/hooks",
    "files": 119,
-   "lines": 20432,
+   "lines": 20446,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23105,8 +23105,8 @@
   },
   {
    "module": "src/lib",
-   "files": 60,
-   "lines": 5269,
+   "files": 62,
+   "lines": 5354,
    "tables": [],
    "exports": [
     "bitrix-config.ts: isBitrixConfigured, setBitrixConfigured",
@@ -23126,6 +23126,7 @@
     "lalamoveUapiPayload.ts: LalamoveRawResponse, uapiData, formatBRLFromFen, WalletSummary, parseWallet, UapiSnapshotMeta",
     "lalamoveValidation.ts: ScheduleAtValidation, validateScheduleAt, SPECIAL_REQUESTS_BY_VEHICLE, SpecialRequestValidation, validateSpecialRequests",
     "lazyWithRetry.ts: lazyWithRetry",
+    "money.ts: cents, sumCents, dominantCurrency",
     "onTimeRate.ts: OnTimeOrderLike, computeOnTimeRate",
     "orderErrors.ts: OrderErrorField, ParsedOrderError, parseOrderError",
     "phone.ts: PhoneValidationResult, validateBrazilianPhone, maskBrazilianPhone, toWhatsAppUrl",
@@ -23191,6 +23192,8 @@
     "src/lib/lalamoveValidation.test.ts",
     "src/lib/lalamoveValidation.ts",
     "src/lib/lazyWithRetry.ts",
+    "src/lib/money.test.ts",
+    "src/lib/money.ts",
     "src/lib/onTimeRate.test.ts",
     "src/lib/onTimeRate.ts",
     "src/lib/orderErrors.test.ts",
@@ -29153,6 +29156,10 @@
    {
     "file": "src/lib/lalamoveValidation.ts",
     "text": "24 * 60) return { valid: false, iso: '', error: 'Agendamento máximo: 30 dias' };"
+   },
+   {
+    "file": "src/lib/money.ts",
+    "text": "Um pedido em USD nao deve rotular um total dominado por BRL."
    },
    {
     "file": "src/lib/onTimeRate.ts",
@@ -38237,6 +38244,12 @@
     "body": "const f = 10 ** d; return Math.round(n * f) / f;"
    },
    {
+    "file": "src/hooks/useAdvancedReports.ts",
+    "name": "valorDe",
+    "params": "r: OrderRow",
+    "body": "(typeof r.total_cost === 'number' && r.total_cost > 0 ? r.total_cost : null);"
+   },
+   {
     "file": "src/hooks/useAnalyticsData.ts",
     "name": "calcChange",
     "params": "curr: number, prev: number",
@@ -42127,6 +42140,42 @@
    {
     "file": "src/lib/lalamoveValidation.test.ts",
     "name": "TRUCK175/TRUCK330 não aceitam HELP_BUY, THERMAL_BAG_1 ou PURCHASE_SERVICE_1"
+   },
+   {
+    "file": "src/lib/money.test.ts",
+    "name": "sumCents"
+   },
+   {
+    "file": "src/lib/money.test.ts",
+    "name": "soma valores sem perder centavo"
+   },
+   {
+    "file": "src/lib/money.test.ts",
+    "name": "acumula 1000 parcelas de 0,01 exatamente em 10,00"
+   },
+   {
+    "file": "src/lib/money.test.ts",
+    "name": "ignora nulos e negativos ja tratados pelo chamador"
+   },
+   {
+    "file": "src/lib/money.test.ts",
+    "name": "cents converte com arredondamento bancario do valor exato em centavos"
+   },
+   {
+    "file": "src/lib/money.test.ts",
+    "name": "dominantCurrency"
+   },
+   {
+    "file": "src/lib/money.test.ts",
+    "name": "devolve a moeda do maior valor, nao a do primeiro pedido"
+   },
+   {
+    "file": "src/lib/money.test.ts",
+    "name": "ignora custo nulo ao escolher"
+   },
+   {
+    "file": "src/lib/money.test.ts",
+    "name": "cai no padrao quando nao ha custo com moeda"
    },
    {
     "file": "src/lib/onTimeRate.test.ts",
@@ -67402,7 +67451,7 @@
   },
   "src/hooks/useAdvancedReports.ts": {
    "path": "src/hooks/useAdvancedReports.ts",
-   "lines": 543,
+   "lines": 557,
    "exports": [
     "interface AdvancedReportFilters",
     "const DEFAULT_FILTERS",
@@ -67456,6 +67505,11 @@
      "name": "round",
      "params": "n: number, d = 0",
      "body": "const f = 10 ** d; return Math.round(n * f) / f;"
+    },
+    {
+     "name": "valorDe",
+     "params": "r: OrderRow",
+     "body": "(typeof r.total_cost === 'number' && r.total_cost > 0 ? r.total_cost : null);"
     }
    ],
    "temporal": [
@@ -73167,6 +73221,35 @@
      "value": "'lazy-retry-flag'"
     }
    ]
+  },
+  "src/lib/money.test.ts": {
+   "path": "src/lib/money.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "sumCents",
+    "soma valores sem perder centavo",
+    "acumula 1000 parcelas de 0,01 exatamente em 10,00",
+    "ignora nulos e negativos ja tratados pelo chamador",
+    "cents converte com arredondamento bancario do valor exato em centavos",
+    "dominantCurrency",
+    "devolve a moeda do maior valor, nao a do primeiro pedido",
+    "ignora custo nulo ao escolher",
+    "cai no padrao quando nao ha custo com moeda"
+   ]
+  },
+  "src/lib/money.ts": {
+   "path": "src/lib/money.ts",
+   "lines": 44,
+   "exports": [
+    "function cents",
+    "function sumCents",
+    "function dominantCurrency"
+   ],
+   "rule_comments": [
+    "Um pedido em USD nao deve rotular um total dominado por BRL."
+   ],
+   "doc": "Soma de dinheiro em centavos inteiros (etapa 124 / M-045). Somar `number` binario acumula erro: cem parcelas de 0,01 nao dao 1,00. Converter cada parcela para centavos, somar inteiros e voltar resolve o acumulo na origem - o relatorio financeiro passa a fechar com o extrato."
   },
   "src/lib/onTimeRate.test.ts": {
    "path": "src/lib/onTimeRate.test.ts",
@@ -84219,10 +84302,22 @@
   }
  },
  "git": {
-  "sha": "b35c1793a85ac71c40e1b0381ed2ae679f79f0bf",
+  "sha": "7aea89baaabcc3cc6d6dd781b98a2dfc4f353bb2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "7aea89b",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: relatorio de custo soma em centavos e usa um so denominador (etapa 124) (#535)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useAdvancedReports.ts",
+     "src/lib/money.test.ts",
+     "src/lib/money.ts"
+    ]
+   },
    {
     "sha": "b35c179",
     "date": "2026-11-29",
@@ -84565,24 +84660,12 @@
      "supabase/functions/lalamove-webhook/normalize.ts",
      "supabase/functions/lalamove-webhook/security.test.ts"
     ]
-   },
-   {
-    "sha": "325cb4b",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: geo-gateway não põe as chamadas internas no mesmo balde (etapa 046) (#458)",
-    "files": [
-     "supabase/functions/geo-admin/index.ts",
-     "supabase/functions/geo-gateway/index.ts",
-     "supabase/functions/geo-gateway/rate-limit.test.ts",
-     "supabase/functions/geo-gateway/rate-limit.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    24
+    25
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -84621,12 +84704,16 @@
     2
    ],
    [
-    "supabase/functions/geo-admin/index.ts",
-    2
+    "src/hooks/useAdvancedReports.ts",
+    1
    ],
    [
-    "supabase/functions/geo-gateway/index.ts",
-    2
+    "src/lib/money.test.ts",
+    1
+   ],
+   [
+    "src/lib/money.ts",
+    1
    ],
    [
     "src/hooks/usePredictiveAnalysis.ts",
@@ -84654,10 +84741,6 @@
    ],
    [
     "src/lib/riskLevel.test.ts",
-    1
-   ],
-   [
-    "src/lib/riskLevel.ts",
     1
    ]
   ]

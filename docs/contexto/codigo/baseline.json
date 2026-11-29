@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "b35c1793a85ac71c40e1b0381ed2ae679f79f0bf",
+  "commit": "7aea89baaabcc3cc6d6dd781b98a2dfc4f353bb2",
   "branch": "main",
-  "data_commit": "2026-11-29T04:21:19-03:00",
+  "data_commit": "2026-11-29T04:42:59-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "7aea89b",
+    "data": "2026-11-29",
+    "assunto": "fix: relatorio de custo soma em centavos e usa um so denominador (etapa 124) (#535)"
+   },
    {
     "sha": "b35c179",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "bbdcad2",
     "data": "2026-11-28",
     "assunto": "docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)"
-   },
-   {
-    "sha": "0655de1",
-    "data": "2026-11-28",
-    "assunto": "fix: guarda de transicao de status no webhook (etapa 060) (#472)"
    }
   ],
-  "arquivos_mudados_7d": 446,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -286,15 +286,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/orders/NewOrderDialog.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
     "mudancas": 8
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/orders/NewOrderDialog.tsx",
     "mudancas": 7
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1217,
-  "arquivos_codigo": 780,
-  "linhas_codigo": 149792,
+  "arquivos_total": 1219,
+  "arquivos_codigo": 782,
+  "linhas_codigo": 149891,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 218,
+  "testes": 219,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -524,7 +524,7 @@
   },
   "src/hooks": {
    "arquivos": 119,
-   "linhas": 20432
+   "linhas": 20446
   },
   "src/i18n": {
    "arquivos": 1,
@@ -535,8 +535,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 60,
-   "linhas": 5269
+   "arquivos": 62,
+   "linhas": 5354
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -657,12 +657,12 @@
    "linhas": 619
   },
   {
-   "arquivo": "src/pages/AdminTelemetriaPage.tsx",
-   "linhas": 547
+   "arquivo": "src/hooks/useAdvancedReports.ts",
+   "linhas": 557
   },
   {
-   "arquivo": "src/hooks/useAdvancedReports.ts",
-   "linhas": 543
+   "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+   "linhas": 547
   },
   {
    "arquivo": "scripts/seed-database.ts",
