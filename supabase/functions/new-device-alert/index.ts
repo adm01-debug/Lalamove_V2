@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { logger } from "../_shared/logger.ts";
 import {
@@ -28,6 +28,19 @@ interface NewDeviceAlertRequest {
   locationCountry?: string;
 }
 
+/**
+ * A chave do Resend tambem pode morar em `edge_secrets` (cofre com RLS, lido por
+ * SECURITY DEFINER): ela nao existia nos secrets do projeto e o alerta nunca saia.
+ */
+async function chaveResend(supabase: SupabaseClient): Promise<string | undefined> {
+  const { data, error } = await supabase.rpc("edge_secret", { p_name: "RESEND_API_KEY" });
+  if (error) {
+    logger.error("Falha ao ler RESEND_API_KEY de edge_secrets:", error);
+    return undefined;
+  }
+  return typeof data === "string" && data.trim() !== "" ? data : undefined;
+}
+
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
@@ -53,7 +66,15 @@ const handler = async (req: Request): Promise<Response> => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
-    const resend = new Resend(Deno.env.get("RESEND_API_KEY")!);
+
+    // O cliente do Resend e criado depois da validacao do contrato: antes, uma chave
+    // ausente lancava no construtor e TODA requisicao caia no catch generico (500),
+    // inclusive as invalidas, que deviam responder 422.
+    const resendApiKey = Deno.env.get("RESEND_API_KEY") ?? (await chaveResend(supabase));
+    if (!resendApiKey) {
+      logger.error("RESEND_API_KEY ausente: alerta de novo dispositivo nao sera enviado");
+    }
+    const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
     // userId/userEmail do corpo so valem se forem do dono do JWT (ver authorize.ts).
     const authHeader = req.headers.get("Authorization") ?? "";
@@ -258,6 +279,7 @@ const handler = async (req: Request): Promise<Response> => {
     `;
 
     try {
+      if (!resend) throw new Error("RESEND_API_KEY ausente: email de alerta nao enviado");
       const emailResponse = await resend.emails.send({
         from: "Lalamove Guardian <onboarding@resend.dev>",
         to: [userEmail],

@@ -17,6 +17,7 @@ import { useWebAuthn } from '@/hooks/useWebAuthn';
 import { MFASettings } from '@/components/auth/MFASettings';
 import { PushNotificationSettings } from '@/components/notifications/PushNotificationSettings';
 import { PasskeySettings } from '@/components/auth/PasskeySettings';
+import { useEstadoChaveEmail } from '@/hooks/useEstadoChaveEmail';
 
 export default function SecurityDashboardPage() {
   const { userRoles, isAdmin } = usePermissions();
@@ -25,6 +26,8 @@ export default function SecurityDashboardPage() {
   const { isMFAEnabled, factors } = useMFA();
   const { stats: authStats, authLogs } = useAuthLogs({ limit: 10 });
   const { hasPasskeys } = useWebAuthn();
+  const { data: estadoChaveEmail } = useEstadoChaveEmail();
+  const emailSemChave = (estadoChaveEmail ?? []).some((c) => !c.configurada);
 
   // Calcular score de segurança
   const calculateSecurityScore = () => {
@@ -130,6 +133,19 @@ export default function SecurityDashboardPage() {
 
         {/* Security Settings */}
         <div className="md:col-span-2 space-y-6">
+          {emailSemChave && (
+            <Card className="border-warning/50 bg-warning/5">
+              <CardHeader>
+                <CardTitle className="text-base flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-warning" /> Alerta de novo dispositivo sem envio de e-mail
+                </CardTitle>
+                <CardDescription>
+                  O acesso de um dispositivo desconhecido é registrado, mas ninguém é avisado: falta a chave
+                  <code className="mx-1">RESEND_API_KEY</code> em <code>edge_secrets</code>.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          )}
           <PasskeySettings />
           <MFASettings />
           <PushNotificationSettings />
