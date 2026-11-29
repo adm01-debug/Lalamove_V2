@@ -42,13 +42,15 @@ workflow falhar de forma estranha.
 
 Consequências práticas, não teóricas:
 
-- **Sem branch protection e sem auto-merge, quem segura merge ruim é o agente.** Antes de mergear: CI verde
+- **Branch protection ativa na `main`**: 7 required checks (`lint-and-typecheck`, `test`, `build`, `security`,
+  `Deno Contract Tests`, `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`) e `enforce_admins` ligado —
+  merge com required vermelho e recusado. Auto-merge nao esta habilitado (`gh pr merge --auto` recusado).
   no commit da PR (`github_list_check_runs` / `github_get_run_failure_summary`), sem conflito, escopo comum.
   Dúvida → PR aberta e chame o dono.
 - **`delete_branch_on_merge=false`:** depois do squash, apague a branch (`github_delete_branch`).
 - **`merge_commit` e `rebase` continuam habilitados**: não use — padrão é squash, para a `main` ficar legível.
-- **Nada bloqueia push direto em `main`.** A regra "nunca commite em `main`" é só disciplina; não há rede
-  de proteção.
+- **Push direto em `main` e bloqueado pela branch protection** (7 required checks + `enforce_admins`);
+  a regra "nunca commite em `main`" continua valendo.
 - O token desta sessão **tem** permissão administrativa de leitura (`permissions.admin=true` em
   `github_get_repo`), então os campos acima são leitura real — não "não verificável".
 
@@ -68,19 +70,20 @@ Dependency Graph, Copilot). Gatilhos: `push` em `main` e `develop`; `pull_reques
 | `security` | `npm audit --audit-level=high` | — |
 | `deploy` | só `echo "Deploy automático via Lovable"` — **não implanta nada** | `build` |
 
-**O CI está vermelho na `main` desde 2026-10-03, no primeiro passo.** `npm ci` aborta com `ERESOLVE`
-(conflito de peer dependency), então `lint-and-typecheck` e `security` falham e `test`, `e2e`, `build`,
-`edge-integration-tests` e `deploy` ficam `skipped`; só `Deno Contract Tests` passa, porque não usa npm.
-Evidência: run `37129323702` na `main` (`924454e`) com `conclusion: failure`; run `37834522487`
-(`dependabot/.../vite-8.3.2`, `45ef819`) com o passo falho `Run npm ci` nos dois jobs. É a **mesma** causa
-que derruba o build do Vercel (`docs/agentes/deploy.md`). Consequências para você:
+**Estado do CI na `main` (medido em 2026-11-30): verde no que a branch protection exige.** O ultimo merge
+(PR #496, 2026-11-29T01:00Z) passou por 7 required checks. O unico job que ainda falha e
+`Deno Edge Function I/O Integration Tests` (`16 passed | 8 failed`, todos em preflight/validacao de
+`evaluate-driver` contra as edges **implantadas**, nao contra o codigo do PR) — ele **nao** esta na lista de
+required checks. Consequencias para voce:
 
-- **"CI verde" não existe neste repo hoje** — não espere por isso para mergear uma PR fora do perímetro de
-  dependência; compare o estado da sua PR com o da `main` (`gh api .../actions/runs?branch=main`) e diga na
-  PR que a falha é herdada, com o número do run.
-- Qualquer PR que **mexa em dependência ou lockfile** é a exceção: ali o `npm ci` é o alvo, e verde passa a
-  ser obrigatório.
-- Enquanto isso valer, o que de fato roda é `Deno Contract Tests` — rode o resto localmente antes da PR.
+- **"CI verde" passou a existir**: a branch protection recusa merge com check requerido vermelho (`405`).
+  Nao mergeie check requerido vermelho alegando "falha herdada" — nao e mais verdade.
+- O `edge-integration-tests` vermelho e **herdado e esperado** ate as edges estarem de fato deployadas com a
+  correcao; cite o numero do run na PR, nao trate como bloqueio.
+- Qualquer PR que mexa em dependencia ou lockfile continua obrigada a `npm ci` verde localmente (`npm ci` e
+  o primeiro passo de `lint-and-typecheck` e `security`).
+- O historico de CI quebrado desde 2026-10-03 (`ERESOLVE` no `npm ci`, run `37129323702`) foi resolvido antes
+  deste registro; nao use aquele bloco como justificativa.
 
 Armadilhas deste CI:
 

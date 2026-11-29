@@ -321,9 +321,9 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 098 — Valor de enum DRIVER_ASSIGNED pode não existir em produção, derrubando o alerta de motorista designado — onda 3 — Média
 - [ ] 099 — tracking_events perdeu chave primária e as duas chaves estrangeiras ao ser reparticionada — onda 3 — Média
 - [ ] 100 — Contagens de inventario erradas e em cadeia nos docs de agentes: 153/157 migrations contra 191 reais, 4 specs e2e contra 7, 6 rotas com MFA contra 7 — onda 3 — Média
-- [x] 101 — O indice do backlog (docs/pendencias/README.md) nao lista P-14, P-15 e P-16 — inclusive o unico item ativo da fila — onda 3 — Média
-- [ ] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
-- [x] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
+- [ ] 101 — O indice do backlog (docs/pendencias/README.md) nao lista P-14, P-15 e P-16 — inclusive o unico item ativo da fila — onda 3 — Média
+- [x] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
+- [ ] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
 - [ ] 104 — github-ci.md descreve 1 workflow e 8 jobs e afirma que os guards nao estao ligados ao CI; sao 5 workflows, 13 jobs e o guard e required check — onda 3 — Média
 - [ ] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
 - [ ] 106 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL — onda 3 — Média
@@ -537,19 +537,24 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
 - [ ] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
 
-- [x] 103 — github-ci.md nega a branch protection da `main` (M-024)
-  > Releitura real: `gh api repos/adm01-debug/Lalamove_V2/branches/main/protection` devolve os **7**
-  > contexts (`lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`,
-  > `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`), `enforce_admins.enabled=true`,
-  > `required_approving_review_count=0`, `allow_force_pushes=false`, `allow_deletions=false`;
-  > `gh api .../rulesets` = `[]`. A tabela "estado canonico" de `docs/agentes/github-ci.md` dizia
-  > "nenhuma", "Rulesets nenhum", "Required status checks nenhum". As tres linhas foram reescritas com
-  > esses valores; as frases mortas de consequencia ("Sem branch protection", "Nada bloqueia push
-  > direto") e o bloco "CI vermelho desde 2026-10-03" ja sairam na etapa 102 (mesmo arquivo, PR
-  > encadeada em cima desta). `AGENTS.md` **nao** foi tocado — ja estava certo; a branch protection
-  > em si tambem nao (regra 8).
-  > Verificacao: nenhuma linha da tabela afirma "nenhuma" para protecao/required checks; a lista de 7
-  > contexts bate item a item com a API.
+- [x] 102 — deploy.md e github-ci.md congelados em 08/11 (M-023)
+  > Verdade medida antes de reescrever: `gh run list --branch main --workflow ci.yml` mostra os runs de
+  > 2026-11-29 com **todos os jobs verdes menos** `Deno Edge Function I/O Integration Tests`
+  > (`16 passed | 8 failed`, so preflight/validacao contra as edges implantadas); o ultimo merge
+  > (PR #496, `2026-11-29T01:00Z`) passou pela protecao, e o Vercel ficou verde nas PRs desta sessao.
+  > Ou seja: o bloco "CI vermelho desde 2026-10-03" (`ERESOLVE` no `npm ci`) e o "builds falham todas /
+  > producao congelada em `9e04fd9`" eram estado de 08/11 e sairam.
+  > `docs/agentes/github-ci.md`: bloco do CI vermelho trocado pelo estado medido, com a ressalva de que
+  > `edge-integration-tests` nao e required check; removida a frase "Sem branch protection" e o
+  > "Nada bloqueia push direto" (ha 7 required checks + `enforce_admins`); linha 32 da tabela
+  > (`branch protection = []`) corrigida. `docs/agentes/deploy.md`: "Builds depois disso" reescrito com o
+  > merge de 29/11 e o alias de producao marcado **NAO VERIFICADO** (o token nao le `list_deployments`
+  > nem `inspect`); procedimento de confirmacao trocado por `github_list_workflow_runs` +
+  > `get_run_failure_summary` (o job `deploy` do `ci.yml` so imprime uma linha) e painel/`npx vercel ls`
+  > para o que esta no ar. `AGENTS.md` nao precisou mudar — ja estava correto.
+  > `node scripts/ci/check-agents-md-integrity.mjs` = OK (62753 bytes). Verificacao da etapa: nenhuma
+  > ocorrencia de "CI vermelho desde 2026-10-03", "CI verde nao existe" ou "produ??o congelada" nos dois
+  > arquivos.
 
 ---
 
