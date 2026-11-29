@@ -313,7 +313,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 090 — Regra de risco configurada como "+N pontos" só aplica metade — onda 3 — Alta
 - [x] 089 — Pontualidade é calculada com três fórmulas diferentes e uma delas conta pedido sem prazo como "no prazo" — onda 3 — Alta
 - [x] 090 — Regra de risco configurada como "+N pontos" só aplica metade — onda 3 — Alta
-- [ ] 091 — Score de risco do motorista: fórmula e faixas divergem do que está documentado, e mais fatores de risco podem BAIXAR o score — onda 3 — Alta
+- [x] 091 — Score de risco do motorista: fórmula e faixas divergem do que está documentado, e mais fatores de risco podem BAIXAR o score — onda 3 — Alta
 - [ ] 092 — Tolerância de atraso do ETA tem duas fontes diferentes; a do job-worker usa o campo de intervalo entre alertas como se fosse regra de negócio — onda 3 — Alta
 - [ ] 093 — DRIVER_ASSIGNED força status 'MATCHED' sem guarda e sem registrar nada no histórico — onda 3 — Alta
 - [ ] 094 — Fila de aprovação aceita decisão em cima de decisão: dois gestores simultâneos, e o desfazer devolve motorista bloqueado para 'aguardando aprovação' — onda 3 — Alta
@@ -589,3 +589,10 @@ de impacto, e siga a etapa em curso.
   > **Risco medido antes de aplicar:** a soma integral antecipa o limiar de bloqueio automático (score ≥ 8 → CRITICAL → `autoBlocked`). Consultei produção (`risk_rules`): **0 linhas, 0 ativas, soma 0** — nenhuma regra cadastrada, então nada passa a bloquear em massa com esta mudança.
   > **Evidência:** `supabase/functions/evaluate-driver/score.test.ts` (4 casos) verde; revertendo para `base + ruleBonus / 2` → **3 dos 4 falham**. `deno check` limpo.
   > **Validação:** `deno test --no-lock supabase/functions/evaluate-driver/` ok; `tsc -p tsconfig.app.json` limpo; `eslint` nos dois arquivos de UI sem erro novo.
+
+- [x] 091 — Score de risco ponderado como o documento manda
+  > **O que mudou:** `supabase/functions/evaluate-driver/risk.ts` (novo) implementa a regra de `docs/agentes/regras-dominio.md:28-30` e do README: seis sub-scores normalizados 0–10 com **pesos fixos** (falha 25%, incidentes 20%, atraso 15%, avaliação 15%, recência 15%, volume 10%) e **divisor constante** — antes o total era dividido por `factors.length`, então acrescentar um fator de risco podia **baixar** o score. Faixas passam a 2,5 / 5 / 7,5 (eram 3 / 5 / 8) nos dois pontos onde apareciam; recência sai de `lalamove_orders.actual_delivery` (a edge já carregava os 50 pedidos recentes); o fator `CANCELLATIONS`, que o documento não prevê, foi removido — cancelamento não é falha do motorista.
+  > **Evidência:** `supabase/functions/evaluate-driver/risk.test.ts` (6 casos, 10 testes no diretório) verde; reconstruindo a fórmula antiga (multiplicadores ÷ número de fatores) **3 testes falham**, inclusive "motorista com MAIS problemas nunca tem score menor".
+  > **Simulação com os 20 motoristas de produção:** nenhum sobe de faixa e nenhum é bloqueado pelo novo cálculo (todos LOW, 0,5–0,8) — não há bloqueio em massa. **Limite desta evidência:** os dados de avaliação são de agosto/2026 (nenhuma entrega nos últimos 90 dias), então a simulação não prova a distribuição em operação normal; por isso a PR fica aberta para o dono conferir a curva de recência (180 dias, quadrática: 90 dias pesam 2,5).
+  > **Validação:** `deno test --no-lock supabase/functions/evaluate-driver/` ok; `deno check index.ts` limpo; `deno lint --config /dev/null` limpo.
+  > **Reverter:** `git revert` do commit desta PR — sem migration, sem dado alterado; o score é recalculado a cada avaliação.

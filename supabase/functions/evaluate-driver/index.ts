@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
 import { applyRuleBonus } from "./score.ts";
+import { calculateRisk, riskLevel, type RiskAnalysis, type RiskFactor } from "./risk.ts";
 import { resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
@@ -51,20 +52,8 @@ interface DriverStats {
   failureRate: number;
   incidentCount: number;
   avgDelayMinutes: number;
-}
-
-interface RiskFactor {
-  factor: string;
-  score: number;
-  weight: number;
-  description: string;
-}
-
-interface RiskAnalysis {
-  score: number;
-  level: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-  factors: RiskFactor[];
-  reasons: string[];
+  /** Data da ultima entrega concluida; `null` quando nao ha nenhuma. */
+  lastDeliveryAt?: Date | null;
 }
 
 interface EvaluationResult {
@@ -80,212 +69,21 @@ interface EvaluationResult {
 }
 
 // ============= RISK CALCULATOR =============
-
-const WEIGHTS = {
-  LOW_DELIVERIES: 2.0,
-  HIGH_FAILURE_RATE: 3.0,
-  RECENT_INCIDENTS: 2.5,
-  CRITICAL_INCIDENTS: 4.0,
-  DELAYS: 1.5,
-  FIRST_DELIVERY: 1.0,
-  LOW_RATING: 2.0,
-  CANCELLATIONS: 1.5
-};
+// Regra unica em ./risk.ts (soma ponderada, pesos e faixas do README).
 
 function calculateRiskAnalysis(
-  stats: DriverStats, 
-  incidentCount: number, 
+  stats: DriverStats,
+  incidentCount: number,
   hasCriticalIncidents: boolean,
   driverRating: number
 ): RiskAnalysis {
-  const factors: RiskFactor[] = [];
-  let totalScore = 0;
-
-  // Factor 1: Experiência (entregas totais)
-  if (stats.totalDeliveries === 0) {
-    factors.push({
-      factor: 'FIRST_DELIVERY',
-      score: 5.0,
-      weight: WEIGHTS.FIRST_DELIVERY,
-      description: 'Primeira entrega com este motorista'
-    });
-    totalScore += 5.0 * WEIGHTS.FIRST_DELIVERY;
-  } else if (stats.totalDeliveries < 10) {
-    const score = 3.0;
-    factors.push({
-      factor: 'LOW_DELIVERIES',
-      score,
-      weight: WEIGHTS.LOW_DELIVERIES,
-      description: `Apenas ${stats.totalDeliveries} entregas registradas`
-    });
-    totalScore += score * WEIGHTS.LOW_DELIVERIES;
-  } else if (stats.totalDeliveries < 30) {
-    const score = 1.5;
-    factors.push({
-      factor: 'LOW_DELIVERIES',
-      score,
-      weight: WEIGHTS.LOW_DELIVERIES,
-      description: 'Motorista com experiência limitada'
-    });
-    totalScore += score * WEIGHTS.LOW_DELIVERIES;
-  }
-
-  // Factor 2: Taxa de falha
-  if (stats.failureRate > 20) {
-    const score = 8.0;
-    factors.push({
-      factor: 'HIGH_FAILURE_RATE',
-      score,
-      weight: WEIGHTS.HIGH_FAILURE_RATE,
-      description: `Taxa de falha muito alta: ${stats.failureRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.HIGH_FAILURE_RATE;
-  } else if (stats.failureRate > 15) {
-    const score = 6.0;
-    factors.push({
-      factor: 'HIGH_FAILURE_RATE',
-      score,
-      weight: WEIGHTS.HIGH_FAILURE_RATE,
-      description: `Taxa de falha alta: ${stats.failureRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.HIGH_FAILURE_RATE;
-  } else if (stats.failureRate > 10) {
-    const score = 3.0;
-    factors.push({
-      factor: 'HIGH_FAILURE_RATE',
-      score,
-      weight: WEIGHTS.HIGH_FAILURE_RATE,
-      description: `Taxa de falha preocupante: ${stats.failureRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.HIGH_FAILURE_RATE;
-  }
-
-  // Factor 3: Incidentes
-  if (hasCriticalIncidents) {
-    const score = 9.0;
-    factors.push({
-      factor: 'CRITICAL_INCIDENTS',
-      score,
-      weight: WEIGHTS.CRITICAL_INCIDENTS,
-      description: 'Histórico de incidentes críticos'
-    });
-    totalScore += score * WEIGHTS.CRITICAL_INCIDENTS;
-  } else if (incidentCount > 5) {
-    const score = 6.0;
-    factors.push({
-      factor: 'RECENT_INCIDENTS',
-      score,
-      weight: WEIGHTS.RECENT_INCIDENTS,
-      description: `${incidentCount} incidentes registrados`
-    });
-    totalScore += score * WEIGHTS.RECENT_INCIDENTS;
-  } else if (incidentCount > 2) {
-    const score = 3.0;
-    factors.push({
-      factor: 'RECENT_INCIDENTS',
-      score,
-      weight: WEIGHTS.RECENT_INCIDENTS,
-      description: `${incidentCount} incidentes no histórico`
-    });
-    totalScore += score * WEIGHTS.RECENT_INCIDENTS;
-  }
-
-  // Factor 4: Atrasos
-  if (stats.avgDelayMinutes > 30) {
-    const score = 4.0;
-    factors.push({
-      factor: 'DELAYS',
-      score,
-      weight: WEIGHTS.DELAYS,
-      description: `Média de ${stats.avgDelayMinutes.toFixed(0)} minutos de atraso`
-    });
-    totalScore += score * WEIGHTS.DELAYS;
-  } else if (stats.avgDelayMinutes > 15) {
-    const score = 2.0;
-    factors.push({
-      factor: 'DELAYS',
-      score,
-      weight: WEIGHTS.DELAYS,
-      description: 'Histórico de atrasos frequentes'
-    });
-    totalScore += score * WEIGHTS.DELAYS;
-  }
-
-  // Factor 5: Rating baixo
-  if (driverRating < 3) {
-    const score = 5.0;
-    factors.push({
-      factor: 'LOW_RATING',
-      score,
-      weight: WEIGHTS.LOW_RATING,
-      description: `Avaliação muito baixa: ${driverRating.toFixed(1)}`
-    });
-    totalScore += score * WEIGHTS.LOW_RATING;
-  } else if (driverRating < 4) {
-    const score = 2.5;
-    factors.push({
-      factor: 'LOW_RATING',
-      score,
-      weight: WEIGHTS.LOW_RATING,
-      description: `Avaliação abaixo da média: ${driverRating.toFixed(1)}`
-    });
-    totalScore += score * WEIGHTS.LOW_RATING;
-  }
-
-  // Factor 6: Cancelamentos
-  const cancellationRate = stats.totalDeliveries > 0 
-    ? (stats.cancelledDeliveries / stats.totalDeliveries) * 100 
-    : 0;
-  
-  if (cancellationRate > 15) {
-    const score = 4.0;
-    factors.push({
-      factor: 'CANCELLATIONS',
-      score,
-      weight: WEIGHTS.CANCELLATIONS,
-      description: `Taxa de cancelamento alta: ${cancellationRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.CANCELLATIONS;
-  } else if (cancellationRate > 10) {
-    const score = 2.0;
-    factors.push({
-      factor: 'CANCELLATIONS',
-      score,
-      weight: WEIGHTS.CANCELLATIONS,
-      description: `Taxa de cancelamento preocupante: ${cancellationRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.CANCELLATIONS;
-  }
-
-  // Normalizar score (0-10)
-  const normalizedScore = factors.length > 0 
-    ? Math.min(10, totalScore / factors.length) 
-    : 0;
-
-  // Determinar risk level
-  let level: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-  if (normalizedScore >= 8) level = 'CRITICAL';
-  else if (normalizedScore >= 5) level = 'HIGH';
-  else if (normalizedScore >= 3) level = 'MEDIUM';
-  else level = 'LOW';
-
-  // Gerar razões
-  const reasons: string[] = [];
-  if (level === 'CRITICAL') {
-    reasons.push('BLOQUEIO RECOMENDADO: Risco crítico identificado');
-  } else if (level === 'HIGH') {
-    reasons.push('APROVAÇÃO MANUAL OBRIGATÓRIA: Alto risco');
-  } else if (level === 'MEDIUM') {
-    reasons.push('ATENÇÃO: Monitoramento recomendado');
-  }
-  factors.forEach(f => reasons.push(f.description));
-
-  return {
-    score: Math.round(normalizedScore * 10) / 10,
-    level,
-    factors,
-    reasons
-  };
+  return calculateRisk({
+    stats,
+    incidentCount,
+    hasCriticalIncidents,
+    rating: driverRating,
+    lastDeliveryAt: stats.lastDeliveryAt ?? null,
+  });
 }
 
 // ============= DECISION MAKER =============
@@ -382,6 +180,11 @@ function calculateStatsFromOrders(orders: any[]): DriverStats {
     ? delays.reduce((a: number, b: number) => a + b, 0) / delays.length 
     : 0;
 
+  const datasDeEntrega = orders
+    .filter((o: any) => o.outcome === 'SUCCESS' && o.actual_delivery)
+    .map((o: any) => new Date(o.actual_delivery as string).getTime())
+    .filter((ms: number) => !Number.isNaN(ms));
+
   return {
     totalDeliveries: total,
     completedDeliveries: completed,
@@ -390,7 +193,10 @@ function calculateStatsFromOrders(orders: any[]): DriverStats {
     successRate: total > 0 ? (completed / total) * 100 : 0,
     failureRate: total > 0 ? (failed / total) * 100 : 0,
     incidentCount: 0,
-    avgDelayMinutes: avgDelay
+    avgDelayMinutes: avgDelay,
+    lastDeliveryAt: datasDeEntrega.length > 0
+      ? new Date(Math.max(...datasDeEntrega))
+      : null
   };
 }
 
@@ -697,6 +503,11 @@ serve(async (req) => {
       stats = calculateStatsFromDriver(evaluatedDriver);
     }
     stats.incidentCount = incidentCount;
+    // Recencia e volume sempre vem do historico real: o corpo so traz numeros,
+    // nao a data da ultima entrega concluida (`actual_delivery`).
+    if (orders && orders.length > 0 && !stats.lastDeliveryAt) {
+      stats.lastDeliveryAt = calculateStatsFromOrders(orders).lastDeliveryAt ?? null;
+    }
 
     logger.log(`[evaluate-driver] Stats: deliveries=${stats.totalDeliveries}, completed=${stats.completedDeliveries}, failed=${stats.failedDeliveries}, failureRate=${stats.failureRate.toFixed(1)}%`);
 
@@ -733,11 +544,8 @@ serve(async (req) => {
     // integralmente: e o que a UI e o texto da justificativa anunciam.
     riskAnalysis.score = applyRuleBonus(riskAnalysis.score, ruleBonus);
 
-    // Recalculate level with final score
-    if (riskAnalysis.score >= 8) riskAnalysis.level = 'CRITICAL';
-    else if (riskAnalysis.score >= 5) riskAnalysis.level = 'HIGH';
-    else if (riskAnalysis.score >= 3) riskAnalysis.level = 'MEDIUM';
-    else riskAnalysis.level = 'LOW';
+    // Recalculate level with final score — faixas unicas em ./risk.ts
+    riskAnalysis.level = riskLevel(riskAnalysis.score);
 
     // Add rule factors to reasons
     if (ruleFactors.length > 0) {
