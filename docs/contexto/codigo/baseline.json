@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "078e6290e9a1950316bd813713125ddabc4f279a",
+  "commit": "276937dad93992eeb822a1fceb0ecebc76f6813f",
   "branch": "main",
-  "data_commit": "2026-11-29T06:47:25-03:00",
+  "data_commit": "2026-11-29T06:50:49-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "276937d",
+    "data": "2026-11-29",
+    "assunto": "fix: shorthand invalido no payload do canal n8n quebrava o deploy das edges (#552)"
+   },
    {
     "sha": "078e629",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "9f9292d",
     "data": "2026-11-28",
     "assunto": "fix: decisao da fila de aprovacao exige estado pendente e o desfazer respeita blacklist (#505)"
-   },
-   {
-    "sha": "71006e9",
-    "data": "2026-11-28",
-    "assunto": "fix: DRIVER_ASSIGNED passa pela guarda de transicao e registra historico (#504)"
    }
   ],
   "arquivos_mudados_7d": 462,
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
@@ -222,11 +222,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/index.ts",
-    "mudancas": 14
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 15
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
+    "arquivo": "supabase/functions/geo-gateway/index.ts",
     "mudancas": 14
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
     "mudancas": 8
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/layout/sidebar-config.ts",
     "mudancas": 7
    }
   ],

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `078e6290e9a1950316bd813713125ddabc4f279a` (2026-11-29T06:47:25-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `276937dad93992eeb822a1fceb0ecebc76f6813f` (2026-11-29T06:50:49-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -295,7 +295,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10377 nós · 21665 arestas · 746 comunidades · grafo do commit `078e6290`
+- 10377 nós · 21665 arestas · 746 comunidades · grafo do commit `276937da`
 - comunidades maiores: cn (226), lucide-react (167), react (157), ref_https (143), button.tsx (140), ref_node_fs (124), client.ts (116), snapshot.py (106), DashboardRedesigned.tsx (100), job-worker/index.ts (97), AlertsPage.tsx (93), geo-gateway/index.ts (91)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
@@ -306,8 +306,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - .github/workflows/ci.yml (20)
 - supabase/functions/_shared/schemas.ts (18)
 - supabase/functions/job-worker/index.ts (17)
+- supabase/functions/send-notification/index.ts (15)
 - supabase/functions/geo-gateway/index.ts (14)
-- supabase/functions/send-notification/index.ts (14)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/lalamove-api/index.ts (13)
 - supabase/functions/lalamove-uapi/index.ts (13)
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `276937d` fix: shorthand invalido no payload do canal n8n quebrava o deploy das edges (#552)
 - 2026-11-29 `078e629` fix: um so denominador e um so corte para o tempo medio de entrega (#551)
 - 2026-11-29 `8a7f79c` fix: valida raio e ETA de aproximacao no formulario e na edge (#549)
 - 2026-11-29 `05ac16c` fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `44a8157` fix(ci): zera baselines dos ratchets de tipo e versiona teto de bundle (#529)
 - 2026-11-29 `c1d1de7` fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)
 - 2026-11-29 `e50387c` fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)
-- 2026-11-29 `d026853` fix(health): sonda da Lalamove usa a edge lalamove-api em vez de /v3/ping com Bearer (#527)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

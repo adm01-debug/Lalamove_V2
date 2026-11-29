@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "078e6290e9a1950316bd813713125ddabc4f279a",
+  "sha": "276937dad93992eeb822a1fceb0ecebc76f6813f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 09:47 UTC",
+  "generated_at": "2026-11-29 09:51 UTC",
   "files_total": 1222,
   "code_files": 1030,
   "code_lines": 173129
@@ -84564,10 +84564,19 @@
   }
  },
  "git": {
-  "sha": "078e6290e9a1950316bd813713125ddabc4f279a",
+  "sha": "276937dad93992eeb822a1fceb0ecebc76f6813f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "276937d",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: shorthand invalido no payload do canal n8n quebrava o deploy das edges (#552)",
+    "files": [
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
    {
     "sha": "078e629",
     "date": "2026-11-29",
@@ -84894,31 +84903,19 @@
      "src/hooks/__tests__/useActiveAlertsAssinatura.test.ts",
      "src/hooks/useActiveAlerts.ts"
     ]
-   },
-   {
-    "sha": "7138081",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useSLAMetrics.test.ts",
-     "src/hooks/useSLAMetrics.ts",
-     "src/pages/SLADashboardPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    18
    ],
    [
     "docs/agentes/github-ci.md",
     3
    ],
    [
-    "src/hooks/useSLAMetrics.ts",
+    "supabase/functions/send-notification/index.ts",
     2
    ],
    [
@@ -84931,6 +84928,10 @@
    ],
    [
     "src/hooks/useDeliveryMetrics.ts",
+    1
+   ],
+   [
+    "src/hooks/useSLAMetrics.ts",
     1
    ],
    [
@@ -84983,10 +84984,6 @@
    ],
    [
     "src/lib/roleAssignment.test.ts",
-    1
-   ],
-   [
-    "src/lib/roleAssignment.ts",
     1
    ]
   ]
