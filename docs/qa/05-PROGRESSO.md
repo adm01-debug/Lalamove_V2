@@ -348,7 +348,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 118 — Os dois ratchets de tipo têm baseline desatualizado: 17 erros já corrigidos continuam na lista de perdoados e podem voltar com a CI verde — onda 3 — Média
 - [x] 119 — Toda a camada de edge functions está fora do lint e de qualquer verificação de tipo na CI: 94 arquivos .ts sem análise estática, apesar dos 7 checks obrigatórios — onda 3 — Média
 - [ ] 120 — A mesma faixa de risco está escrita com cortes diferentes em quatro lugares — onda 3 — Média
-- [ ] 121 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco — onda 3 — Média
+- [x] 121 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco — onda 3 — Média
 - [ ] 122 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação — onda 3 — Média
 - [ ] 123 — Bloqueio e limite por IP no login nunca são acionados — o front sempre envia o IP como indefinido — onda 3 — Média
 - [ ] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
@@ -751,6 +751,18 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   cortes e a classifica??o de 7,6?CRITICAL / 5,2?HIGH; `npx tsc -b --force` 0 erro;
   ESLint dos 6 arquivos 0 erro; `deno check evaluate-driver` 0 erro.
 
+- [x] 121 ? An?lise preditiva sem percentual inventado e achando motorista de risco
+
+  **Antes:** usePredictiveAnalysis.ts:32 filtrava .or("risk_level.eq.high,risk_level.eq.critical") ? min?sculo contra o enum gravado em caixa alta (evaluate-driver:269-273) ?, com 8 motoristas HIGH no banco, o card "Alto Risco de Problemas com Motoristas" dizia 0 e n?o aparecia. E :68 fazia slaCompliance: avgDelay < 15 ? 95 : avgDelay < 30 ? 85 : 70, um n?mero que n?o vinha de entrega nenhuma; em pedidos em andamento o atraso m?dio ? 0, ent?o o painel exibia 95% de cumprimento sempre.
+
+  **Corre??o:** src/lib/onTimeRate.ts (novo) com computeOnTimeRate() ? pontualidade real sobre entregas conclu?das que t?m previs?o e hor?rio de conclus?o, devolvendo 
+ull quando n?o h? base medida. O hook passa a usar esse valor (onTimeRate: number | null), mostra "sem dados" em vez de percentual quando for 
+ull, e vgDeliveryTime virou vgDelay, que ? o que ele de fato era. O filtro de risco virou .in("risk_level", ["HIGH", "CRITICAL"]).
+
+  **Verificado:** src/lib/onTimeRate.test.ts 2 passed (sem entrega conclu?da/sem hora real ? 
+ull; 2 de 3 no prazo ? 67; atrasada ? 0); 
+px tsc -b --force 0 erro; 
+px eslint src/hooks/usePredictiveAnalysis.ts 0 problema.
 ## Achados novos durante a execução
 
 Problema encontrado no caminho **não é corrigido na hora**. Anote aqui, com `arquivo:linha` e uma linha

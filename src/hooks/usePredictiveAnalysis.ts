@@ -1,6 +1,7 @@
 import { logger } from '@/utils/logger';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { computeOnTimeRate } from '@/lib/onTimeRate';
 
 export interface PredictiveAlert {
   id: string;
@@ -21,15 +22,15 @@ interface AnalysisData {
   pendingApprovals: number;
   activeDeliveries: number;
   recentIncidents: number;
-  avgDeliveryTime: number;
-  slaCompliance: number;
+  avgDelay: number;
+  onTimeRate: number | null;
   stalledDrivers: Array<{ id: string; minutes: number; orderId: string; lalamoveId: string }>;
   offRouteDrivers: Array<{ id: string; deviation: number; orderId: string; lalamoveId: string }>;
 }
 
 async function fetchAnalysisData(): Promise<AnalysisData> {
   const [driversResult, approvalsResult, ordersResult, incidentsResult] = await Promise.all([
-    supabase.from("drivers").select("id, risk_score, risk_level, failure_rate").or("risk_level.eq.high,risk_level.eq.critical").limit(50),
+    supabase.from("drivers").select("id, risk_score, risk_level, failure_rate").in("risk_level", ["HIGH", "CRITICAL"]).limit(50),
     supabase.from("driver_approval_queue").select("id, risk_score").eq("status", "PENDING").limit(50),
     supabase.from("lalamove_orders").select("*").in("status", ["ON_GOING", "PICKED_UP", "MATCHED"]).limit(100),
     supabase.from("driver_incidents").select("id, severity, created_at").eq("resolved", false).gte("created_at", new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()).limit(50),
@@ -64,8 +65,8 @@ async function fetchAnalysisData(): Promise<AnalysisData> {
     pendingApprovals: (approvalsResult.data || []).length,
     activeDeliveries: orders.length,
     recentIncidents: (incidentsResult.data || []).length,
-    avgDeliveryTime: avgDelay,
-    slaCompliance: avgDelay < 15 ? 95 : avgDelay < 30 ? 85 : 70,
+    avgDelay: avgDelay,
+    onTimeRate: computeOnTimeRate(orders),
     stalledDrivers,
     offRouteDrivers
   };
@@ -88,16 +89,16 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
     });
   }
 
-  if (data.slaCompliance < 90) {
+  if (data.onTimeRate !== null && data.onTimeRate < 90) {
     alerts.push({
       id: "pred-sla-breach", type: "sla_breach",
       title: "Risco de Violação de SLA",
-      description: `Compliance atual em ${data.slaCompliance}%. Tendência de atrasos pode resultar em violações.`,
-      probability: Math.min(100 - data.slaCompliance + 10, 90),
-      impact: data.slaCompliance < 80 ? "critical" : "high",
+      description: `Pontualidade atual em ${data.onTimeRate}%. Tendência de atrasos pode resultar em violações.`,
+      probability: Math.min(100 - data.onTimeRate + 10, 90),
+      impact: data.onTimeRate < 80 ? "critical" : "high",
       timeframe: "Próximas 4h",
       recommendation: "Priorize entregas atrasadas e aloque motoristas adicionais.",
-      dataPoints: [{ label: "Compliance atual", value: `${data.slaCompliance}%` }, { label: "Atraso médio", value: `${Math.round(data.avgDeliveryTime)}min` }],
+      dataPoints: [{ label: "Pontualidade atual", value: `${data.onTimeRate}%` }, { label: "Atraso médio", value: `${Math.round(data.avgDelay)}min` }],
     });
   }
 
@@ -114,15 +115,15 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
     });
   }
 
-  if (data.avgDeliveryTime > 20) {
+  if (data.avgDelay > 20) {
     alerts.push({
       id: "pred-delay", type: "delivery_delay",
       title: "Padrão de Atrasos Detectado",
-      description: `Atraso médio de ${Math.round(data.avgDeliveryTime)} minutos está acima do normal.`,
-      probability: 75, impact: data.avgDeliveryTime > 30 ? "high" : "medium",
+      description: `Atraso médio de ${Math.round(data.avgDelay)} minutos está acima do normal.`,
+      probability: 75, impact: data.avgDelay > 30 ? "high" : "medium",
       timeframe: "Em andamento",
       recommendation: "Verifique condições de tráfego e redistribua entregas.",
-      dataPoints: [{ label: "Atraso médio", value: `${Math.round(data.avgDeliveryTime)}min` }, { label: "Entregas ativas", value: data.activeDeliveries }],
+      dataPoints: [{ label: "Atraso médio", value: `${Math.round(data.avgDelay)}min` }, { label: "Entregas ativas", value: data.activeDeliveries }],
     });
   }
 
@@ -182,7 +183,7 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
       description: "Nenhum risco significativo detectado.",
       probability: 5, impact: "low", timeframe: "Atual",
       recommendation: "Mantenha as práticas atuais.",
-      dataPoints: [{ label: "Compliance", value: `${data.slaCompliance}%` }, { label: "Entregas ativas", value: data.activeDeliveries }],
+      dataPoints: [{ label: "Pontualidade", value: `data.onTimeRate === null ? "sem dados" : ${data.onTimeRate}%` }, { label: "Entregas ativas", value: data.activeDeliveries }],
     });
   }
 
