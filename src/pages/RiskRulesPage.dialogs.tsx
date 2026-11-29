@@ -79,7 +79,7 @@ export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, 
             </p>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="score_impact">Impacto no Score (pontos)</Label>
+            <Label htmlFor="score_impact">Impacto no Score (pontos somados ao score)</Label>
             <Input id="score_impact" type="number" value={formData.score_impact} onChange={(e) => setFormData({ ...formData, score_impact: Number(e.target.value) })} placeholder="2.0" min={0} max={10} step={0.5} />
             <p className="text-xs text-muted-foreground">Quanto maior o valor, maior o impacto no risco do motorista (0-10)</p>
           </div>

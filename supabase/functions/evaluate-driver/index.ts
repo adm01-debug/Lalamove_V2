@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
+import { applyRuleBonus } from "./score.ts";
 import { resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
@@ -728,9 +729,9 @@ serve(async (req) => {
       (chamadorConfiavel ? parseResult.data.rating : null) ?? evaluatedDriver.rating ?? 5
     );
 
-    // Add rule bonus to score
-    const finalScore = Math.min(10, riskAnalysis.score + (ruleBonus / 2));
-    riskAnalysis.score = Math.round(finalScore * 10) / 10;
+    // Add rule bonus to score. O valor configurado em /risk-rules e somado
+    // integralmente: e o que a UI e o texto da justificativa anunciam.
+    riskAnalysis.score = applyRuleBonus(riskAnalysis.score, ruleBonus);
 
     // Recalculate level with final score
     if (riskAnalysis.score >= 8) riskAnalysis.level = 'CRITICAL';

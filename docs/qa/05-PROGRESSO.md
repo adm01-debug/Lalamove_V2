@@ -302,6 +302,8 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 088 — Minutos de aviso e de crítico configurados em /alert-configurations não têm efeito nenhum no alerta de motorista parado — onda 3 — Alta
 - [ ] 089 — Pontualidade é calculada com três fórmulas diferentes e uma delas conta pedido sem prazo como "no prazo" — onda 3 — Alta
 - [ ] 090 — Regra de risco configurada como "+N pontos" só aplica metade — onda 3 — Alta
+- [x] 089 — Pontualidade é calculada com três fórmulas diferentes e uma delas conta pedido sem prazo como "no prazo" — onda 3 — Alta
+- [x] 090 — Regra de risco configurada como "+N pontos" só aplica metade — onda 3 — Alta
 - [ ] 091 — Score de risco do motorista: fórmula e faixas divergem do que está documentado, e mais fatores de risco podem BAIXAR o score — onda 3 — Alta
 - [ ] 092 — Tolerância de atraso do ETA tem duas fontes diferentes; a do job-worker usa o campo de intervalo entre alertas como se fosse regra de negócio — onda 3 — Alta
 - [ ] 093 — DRIVER_ASSIGNED força status 'MATCHED' sem guarda e sem registrar nada no histórico — onda 3 — Alta
@@ -565,3 +567,16 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+  > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 089 — Pontualidade com uma única fórmula
+  > **O que mudou:** criado `src/lib/pontualidade.ts` (`pedidoNoPrazo`, `calcularPontualidade`, `calcularPontualidadeDecimal`): o prazo contratual é `estimated_delivery`, `delay_minutes` só serve de fallback, e pedido sem prazo ou sem entrega registrada é **não mensurável** — fica fora do denominador.
+  > **Consumidores trocados:** `useSLAMetrics` (passa `onTimeRate = null` quando nada é mensurável, antes devolvia 100), `useDashboardStats` (removida a regra "sem `estimated_delivery` → até 60 min conta como pontual"), `useAdvancedReports` (performance, comparação, geografia e pontos do mapa) e `useReportData`.
+  > **Interface:** `SLADashboardPage` avisa "N entrega(s) sem prazo registrado — fora do cálculo de pontualidade" quando `onTimeUnmeasurable > 0`.
+  > **Evidência:** `src/lib/__tests__/pontualidade.test.ts` (4 casos) passa; revertendo a lib para a regra antiga (sem prazo = pontual) **2 dos 4 falham**, com o cenário do enunciado devolvendo 80% em vez de 67%.
+  > **Validação:** `tsc -p tsconfig.app.json` limpo; `vitest run src/hooks/__tests__ src/pages src/lib` → 55 arquivos / 881 testes verdes; `eslint` sem erro (só warnings pré-existentes: `XCircle`, `BarChart`, `Bar` no SLA e `exhaustive-deps` em `useReportData`).
+
+- [x] 090 — Regra de risco soma o valor configurado
+  > **O que mudou:** `supabase/functions/evaluate-driver/score.ts` (novo) concentra `applyRuleBonus(base, bonus)` — soma integral, teto em 10, arredondamento em uma casa; `index.ts` deixou de dividir o bônus por 2 e passou a usar a função. A tela `/risk-rules` agora diz o que acontece: badge "+N pontos no score" e rótulo "Impacto no Score (pontos somados ao score)".
+  > **Risco medido antes de aplicar:** a soma integral antecipa o limiar de bloqueio automático (score ≥ 8 → CRITICAL → `autoBlocked`). Consultei produção (`risk_rules`): **0 linhas, 0 ativas, soma 0** — nenhuma regra cadastrada, então nada passa a bloquear em massa com esta mudança.
+  > **Evidência:** `supabase/functions/evaluate-driver/score.test.ts` (4 casos) verde; revertendo para `base + ruleBonus / 2` → **3 dos 4 falham**. `deno check` limpo.
+  > **Validação:** `deno test --no-lock supabase/functions/evaluate-driver/` ok; `tsc -p tsconfig.app.json` limpo; `eslint` nos dois arquivos de UI sem erro novo.
