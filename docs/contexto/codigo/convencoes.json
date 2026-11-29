@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: monitoramento de cache mostra as views com falha e a verificacao real (etapa 141) (#555)",
    "fix: graficos agrupam e rotulam pelo dia local da operacao (etapa 140) (#554)",
    "fix: shorthand invalido no payload do canal n8n quebrava o deploy das edges (#552)",
    "fix: um so denominador e um so corte para o tempo medio de entrega (#551)",
-   "fix: valida raio e ETA de aproximacao no formulario e na edge (#549)",
-   "fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)"
+   "fix: valida raio e ETA de aproximacao no formulario e na edge (#549)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

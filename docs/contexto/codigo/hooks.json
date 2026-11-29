@@ -782,7 +782,7 @@
     "useCacheViews",
     "useRefreshCache"
    ],
-   "linhas": 247,
+   "linhas": 261,
    "dominio": "hooks",
    "tabelas": [
     "cache_status"
@@ -803,7 +803,7 @@
     "src/pages/CacheMonitoringPage.tsx",
     "src/pages/CacheStatusPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCommandPaletteSearch.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "08788e7cb95e6d70e2813829d85c78e730f52a70",
+  "commit": "40d623d01952fa4891f4b4699fa6d8c36565fcbc",
   "branch": "main",
-  "data_commit": "2026-11-29T07:35:31-03:00",
+  "data_commit": "2026-11-29T09:58:00-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "40d623d",
+    "data": "2026-11-29",
+    "assunto": "fix: monitoramento de cache mostra as views com falha e a verificacao real (etapa 141) (#555)"
+   },
    {
     "sha": "08788e7",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "b43c8f3",
     "data": "2026-11-29",
     "assunto": "docs: github-ci.md registra a branch protection real da main (etapa 103) (#514)"
-   },
-   {
-    "sha": "6cc16e9",
-    "data": "2026-11-28",
-    "assunto": "docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)"
    }
   ],
-  "arquivos_mudados_7d": 464,
+  "arquivos_mudados_7d": 449,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1230,
-  "arquivos_codigo": 793,
-  "linhas_codigo": 150174,
+  "arquivos_total": 1231,
+  "arquivos_codigo": 794,
+  "linhas_codigo": 150237,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 225,
+  "testes": 226,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -519,8 +519,8 @@
    "linhas": 30174
   },
   "src/hooks": {
-   "arquivos": 119,
-   "linhas": 20437
+   "arquivos": 120,
+   "linhas": 20495
   },
   "src/i18n": {
    "arquivos": 1,
@@ -540,7 +540,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 21885
+   "linhas": 21890
   },
   "src/services": {
    "arquivos": 1,

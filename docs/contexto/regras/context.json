@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "08788e7cb95e6d70e2813829d85c78e730f52a70",
+  "sha": "40d623d01952fa4891f4b4699fa6d8c36565fcbc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 10:36 UTC",
-  "files_total": 1224,
-  "code_files": 1032,
-  "code_lines": 173201
+  "generated_at": "2026-11-29 12:58 UTC",
+  "files_total": 1225,
+  "code_files": 1033,
+  "code_lines": 173264
  },
  "version": "1.3.2",
- "facts_hash": "28b793d35d14af17",
+ "facts_hash": "95516128e52e5867",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 431,
+   ".ts": 432,
    ".tsx": 247,
    ".sql": 230,
    ".mjs": 111,
@@ -22828,8 +22828,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 119,
-   "lines": 20437,
+   "files": 120,
+   "lines": 20495,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -22899,7 +22899,7 @@
     "useAuth.tsx: AuthProvider, useAuth",
     "useAuthLogs.ts: AuthLog, useAuthLogs",
     "useBitrix24.ts: useBitrix24",
-    "useCacheViews.ts: CacheStats, CacheView, RefreshResult, useCacheStats, useCacheRefreshHistory, useCacheViews",
+    "useCacheViews.ts: CacheStats, CacheView, RefreshResult, useCacheStats, useCacheRefreshHistory, toCacheViews",
     "useCachedStats.ts: DriverStatsCached, DeliveryMetricsCached, HourlyMetricsCached, TopDriver, useCachedStats, useDriverStatsCache",
     "useCommandPaletteSearch.ts: SearchResult, RecentSearch, NavigationItem, QuickAction, getRecentSearches, saveRecentSearch",
     "useContacts.ts: Contact, ContactKind, useContacts",
@@ -22973,6 +22973,7 @@
     "src/hooks/useAuth.tsx",
     "src/hooks/useAuthLogs.ts",
     "src/hooks/useBitrix24.ts",
+    "src/hooks/useCacheViews.test.ts",
     "src/hooks/useCacheViews.ts",
     "src/hooks/useCachedStats.ts",
     "src/hooks/useCommandPaletteSearch.ts",
@@ -23035,8 +23036,7 @@
     "src/hooks/useSLOMetrics.ts",
     "src/hooks/useScheduledTheme.ts",
     "src/hooks/useSecurityPushNotifications.ts",
-    "src/hooks/useServiceWorker.ts",
-    "src/hooks/useSidebarCounts.ts"
+    "src/hooks/useServiceWorker.ts"
    ]
   },
   {
@@ -23238,7 +23238,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 21885,
+   "lines": 21890,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -35284,7 +35284,7 @@
    {
     "file": "src/hooks/useCacheViews.ts",
     "field": "status",
-    "value": "success",
+    "value": "failed",
     "kind": "compara"
    },
    {
@@ -40904,6 +40904,26 @@
    {
     "file": "src/components/ui/__tests__/button-aschild.test.tsx",
     "name": "preserva o aria-describedby que o filho já tinha"
+   },
+   {
+    "file": "src/hooks/useCacheViews.test.ts",
+    "name": "toCacheViews"
+   },
+   {
+    "file": "src/hooks/useCacheViews.test.ts",
+    "name": "mantem as views com falha na lista, para o operador ver e poder atualizar"
+   },
+   {
+    "file": "src/hooks/useCacheViews.test.ts",
+    "name": "mantem a view que nunca foi atualizada"
+   },
+   {
+    "file": "src/hooks/useCacheViews.test.ts",
+    "name": "marca desatualizada quando is_stale, mesmo com status success"
+   },
+   {
+    "file": "src/hooks/useCacheViews.test.ts",
+    "name": "devolve lista vazia sem stats"
    },
    {
     "file": "src/hooks/useGeoSearch.test.tsx",
@@ -68202,15 +68222,28 @@
     "50"
    ]
   },
+  "src/hooks/useCacheViews.test.ts": {
+   "path": "src/hooks/useCacheViews.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "toCacheViews",
+    "mantem as views com falha na lista, para o operador ver e poder atualizar",
+    "mantem a view que nunca foi atualizada",
+    "marca desatualizada quando is_stale, mesmo com status success",
+    "devolve lista vazia sem stats"
+   ]
+  },
   "src/hooks/useCacheViews.ts": {
    "path": "src/hooks/useCacheViews.ts",
-   "lines": 247,
+   "lines": 261,
    "exports": [
     "interface CacheStats",
     "interface CacheView",
     "interface RefreshResult",
     "function useCacheStats",
     "function useCacheRefreshHistory",
+    "function toCacheViews",
     "function useCacheViews",
     "function useRefreshCache",
     "function useCacheNeedsRefresh",
@@ -68262,7 +68295,7 @@
     },
     {
      "field": "status",
-     "value": "success",
+     "value": "failed",
      "kind": "compara"
     },
     {
@@ -74447,7 +74480,7 @@
   },
   "src/pages/CacheMonitoringPage.tsx": {
    "path": "src/pages/CacheMonitoringPage.tsx",
-   "lines": 218,
+   "lines": 223,
    "exports": [
     "function CacheMonitoringPage"
    ],
@@ -84641,10 +84674,22 @@
   }
  },
  "git": {
-  "sha": "08788e7cb95e6d70e2813829d85c78e730f52a70",
+  "sha": "40d623d01952fa4891f4b4699fa6d8c36565fcbc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "40d623d",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: monitoramento de cache mostra as views com falha e a verificacao real (etapa 141) (#555)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useCacheViews.test.ts",
+     "src/hooks/useCacheViews.ts",
+     "src/pages/CacheMonitoringPage.tsx"
+    ]
+   },
    {
     "sha": "08788e7",
     "date": "2026-11-29",
@@ -84972,21 +85017,12 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql"
     ]
-   },
-   {
-    "sha": "eb969da",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: fecha escalada de privilegio em user_roles (qualquer logado virava admin) (#422)",
-    "files": [
-     "supabase/migrations/20261128140000_harden_user_roles_rls.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    18
+    19
    ],
    [
     "docs/agentes/github-ci.md",
@@ -85003,6 +85039,18 @@
    [
     "docs/agentes/regras-dominio.md",
     2
+   ],
+   [
+    "src/hooks/useCacheViews.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useCacheViews.ts",
+    1
+   ],
+   [
+    "src/pages/CacheMonitoringPage.tsx",
+    1
    ],
    [
     "src/lib/localDay.test.ts",
@@ -85050,18 +85098,6 @@
    ],
    [
     "src/lib/approach.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/approachRange.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/schemas.ts",
-    1
-   ],
-   [
-    "src/lib/ipValidation.test.ts",
     1
    ]
   ]

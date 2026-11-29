@@ -2496,7 +2496,7 @@
     "CacheMonitoringPage"
    ],
    "export_default": "CacheMonitoringPage",
-   "linhas": 218,
+   "linhas": 223,
    "dominio": "pages",
    "hooks_locais": [
     "useCacheStats",

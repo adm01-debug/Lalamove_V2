@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 225,
+ "total": 226,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 68,
   "guard (node --test)": 34,
-  "unit (vitest)": 105
+  "unit (vitest)": 106
  },
  "onde_ficam": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 29
+   "arquivos": 30
   },
   {
    "padrao": "e2e/",
@@ -988,6 +988,15 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/useCacheViews.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 44,
+   "testa": [
+    "src/hooks/useCacheViews.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/useGeoSearch.test.tsx",
@@ -2128,6 +2137,7 @@
   "src/hooks/useAlertConfigurations.ts": 1,
   "src/hooks/useAlertGrouping.ts": 1,
   "src/hooks/useApprovalActions.ts": 1,
+  "src/hooks/useCacheViews.ts": 1,
   "src/hooks/useContractVersionUsage.ts": 1,
   "src/hooks/useContractVersionUsageMonthly.ts": 1,
   "src/hooks/useCronJobsHealth.ts": 1,
@@ -2342,7 +2352,6 @@
    "src/hooks/useAuthLogs.ts",
    "src/hooks/useBitrix24.ts",
    "src/hooks/useCachedStats.ts",
-   "src/hooks/useCacheViews.ts",
    "src/hooks/useCommandPaletteSearch.ts",
    "src/hooks/useContacts.ts",
    "src/hooks/useContextualHints.ts",
