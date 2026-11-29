@@ -145,6 +145,27 @@ function bucketConfig(windowMs: number): { count: number; sizeMs: number; fmt: (
   return { count: 30, sizeMs: 24 * hour, fmt: (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) };
 }
 
+/**
+ * Disponibilidade e taxa de falha sobre a MESMA populacao.
+ *
+ * `frontendErrors` soma `occurrence_count` de runtime_error_logs - repeticoes do
+ * mesmo erro ao longo do tempo, nao um evento de requisicao. Ele nao compoe
+ * `totalRequests`, entao incluir no numerador derrubava a disponibilidade abaixo
+ * de zero (e a taxa de falha acima de 100%) quando havia um pico de erro de
+ * frontend. Agora ele aparece apenas em `failureSources`.
+ */
+export function availabilityPercent(totalRequests: number, totalFailures: number): number {
+  if (totalRequests <= 0) return 100;
+  const failed = Math.min(totalFailures, totalRequests);
+  return Math.round(((totalRequests - failed) / totalRequests) * 100 * 1000) / 1000;
+}
+
+export function failureRatePercent(totalRequests: number, totalFailures: number): number {
+  if (totalRequests <= 0) return 0;
+  const failed = Math.min(totalFailures, totalRequests);
+  return Math.round((failed / totalRequests) * 100 * 1000) / 1000;
+}
+
 interface TelemetryRow {
   duration_ms: number | null;
   severity: string | null;
@@ -204,7 +225,8 @@ async function fetchSLOMetrics(window: SLOWindow): Promise<SLOMetrics> {
   const webhookErrors = webhooks.filter((w) => w.processed === false || w.error_message != null).length;
 
   const totalRequests = telemetry.length + webhooks.length;
-  const totalFailures = databaseErrors + webhookErrors + frontendErrors;
+  // frontendErrors fica FORA do numerador: populacao diferente do denominador.
+  const totalFailures = databaseErrors + webhookErrors;
 
   // Latência (apenas operações com duração medida)
   const durations = telemetry
@@ -221,9 +243,8 @@ async function fetchSLOMetrics(window: SLOWindow): Promise<SLOMetrics> {
     max: durations.length ? durations[durations.length - 1] : 0,
   };
 
-  const availabilityValue =
-    totalRequests > 0 ? ((totalRequests - totalFailures) / totalRequests) * 100 : 100;
-  const failureRateValue = totalRequests > 0 ? (totalFailures / totalRequests) * 100 : 0;
+  const availabilityValue = availabilityPercent(totalRequests, totalFailures);
+  const failureRateValue = failureRatePercent(totalRequests, totalFailures);
 
   // Orçamento de erro: quanto do "budget" (1 - target) já foi consumido.
   const availBudget = 100 - SLO_TARGETS.availability; // ex.: 0.1%
