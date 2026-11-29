@@ -37,6 +37,21 @@ const roleConfig: Record<AppRole, { icon: React.ElementType; color: string; labe
 
 interface RolePermissionMatrix { [role: string]: { [permissionId: string]: boolean }; }
 
+/** Chave composta do pendingChanges. NÃO usar '-' como separador: permission_id é UUID e contém '-'. */
+const KEY_SEP = '|';
+
+export function permissionKey(role: string, permissionId: string): string {
+  return `${role}${KEY_SEP}${permissionId}`;
+}
+
+export function parsePermissionKey(key: string): { role: AppRole; permissionId: string } | null {
+  const idx = key.indexOf(KEY_SEP);
+  if (idx <= 0) return null;
+  const role = key.slice(0, idx) as AppRole;
+  const permissionId = key.slice(idx + 1);
+  return permissionId ? { role, permissionId } : null;
+}
+
 export default function PermissionsPage() {
   const { allPermissions, rolePermissions, isLoading, isError, refetch } = usePermissions();
   const [selectedRole, setSelectedRole] = useState<AppRole>('admin');
@@ -79,20 +94,20 @@ export default function PermissionsPage() {
   const collapseAll = () => setExpandedModules([]);
 
   const getEffectivePermission = (permissionId: string) => {
-    const key = `${selectedRole}-${permissionId}`;
+    const key = permissionKey(selectedRole, permissionId);
     return key in pendingChanges ? pendingChanges[key] : (permissionMatrix[selectedRole]?.[permissionId] || false);
   };
 
   const handleTogglePermission = (permissionId: string) => {
     if (selectedRole === 'admin') return;
-    const key = `${selectedRole}-${permissionId}`;
+    const key = permissionKey(selectedRole, permissionId);
     setPendingChanges(prev => ({ ...prev, [key]: !getEffectivePermission(permissionId) }));
   };
 
   const handleToggleModuleAll = (module: string, value: boolean) => {
     if (selectedRole === 'admin') return;
     const changes: Record<string, boolean> = {};
-    (groupedPermissions[module] || []).forEach(p => { changes[`${selectedRole}-${p.id}`] = value; });
+    (groupedPermissions[module] || []).forEach(p => { changes[permissionKey(selectedRole, p.id)] = value; });
     setPendingChanges(prev => ({ ...prev, ...changes }));
   };
 
@@ -105,18 +120,34 @@ export default function PermissionsPage() {
 
   const saveChanges = async () => {
     setSaving(true);
+    const failed: string[] = [];
+    let applied = 0;
     try {
       for (const [key, value] of Object.entries(pendingChanges)) {
-        const [role, permissionId] = key.split('-') as [AppRole, string];
+        const parsed = parsePermissionKey(key);
+        if (!parsed) { failed.push(key); continue; }
+        const { role, permissionId } = parsed;
         const current = permissionMatrix[role]?.[permissionId] || false;
-        if (value !== current) {
-          if (value) await supabase.from('role_permissions').insert({ role, permission_id: permissionId });
-          else await supabase.from('role_permissions').delete().eq('role', role).eq('permission_id', permissionId);
-        }
+        if (value === current) continue;
+
+        const { error } = value
+          ? await supabase.from('role_permissions').insert({ role, permission_id: permissionId })
+          : await supabase.from('role_permissions').delete().eq('role', role).eq('permission_id', permissionId);
+
+        // sem conferir o `error` o catch abaixo nunca era alcançado e o usuário via "salvo"
+        if (error) failed.push(`${role}: ${error.message}`);
+        else applied++;
       }
-      setPendingChanges({});
+
+      if (failed.length > 0) {
+        toast.error('Algumas permissões não foram salvas', {
+          description: `${applied} aplicada(s), ${failed.length} com erro. ${failed[0]}`,
+        });
+      } else {
+        setPendingChanges({});
+        toast.success('Permissões salvas com sucesso!');
+      }
       queryClient.invalidateQueries({ queryKey: ['role-permissions'] });
-      toast.success('Permissões salvas com sucesso!');
     } catch (error) {
       toast.error(`Erro ao salvar: ${error instanceof Error ? error.message : 'Erro desconhecido'}`);
     } finally { setSaving(false); }
