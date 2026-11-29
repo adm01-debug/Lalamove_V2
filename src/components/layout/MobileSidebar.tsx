@@ -175,10 +175,12 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
   }, [location.pathname]);
 
   const getBadgeCount = (badgeType?: string) => {
-    if (badgeType === 'alerts') return unreadAlerts;
-    if (badgeType === 'approvals') return pendingApprovals;
-    if (badgeType === 'incidents') return openIncidents;
-    return 0;
+    // Etapa 148 (M-066): null = contagem indisponível (consulta falhou), não zero.
+    const value = badgeType === 'alerts' ? unreadAlerts
+      : badgeType === 'approvals' ? pendingApprovals
+      : badgeType === 'incidents' ? openIncidents
+      : null;
+    return typeof value === 'number' && value > 0 ? value : 0;
   };
 
   const isActive = (path: string) => {

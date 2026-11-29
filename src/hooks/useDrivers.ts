@@ -29,7 +29,7 @@ export interface DriverWithIncidents {
   lastActiveAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
-  incidentCount: number;
+  incidentCount: number | null;
 }
 
 async function fetchDrivers(): Promise<DriverWithIncidents[]> {
@@ -82,7 +82,8 @@ async function fetchDrivers(): Promise<DriverWithIncidents[]> {
     lastActiveAt: driver.last_active_at ? new Date(driver.last_active_at) : null,
     createdAt: new Date(driver.created_at),
     updatedAt: new Date(driver.updated_at),
-    incidentCount: incidentMap.get(driver.id) || 0,
+    // Etapa 148 (M-066): falha ao ler incidentes não pode virar "frota sem ocorrência".
+    incidentCount: incidentError ? null : (incidentMap.get(driver.id) ?? 0),
   }));
 }
 
@@ -100,7 +101,7 @@ async function fetchDriverById(id: string): Promise<DriverWithIncidents | null> 
 
   if (!driver) return null;
 
-  const { data: incidents } = await supabase
+  const { data: incidents, error: incidentsError } = await supabase
     .from('driver_incidents')
     .select('id')
     .eq('driver_id', id)
@@ -127,7 +128,7 @@ async function fetchDriverById(id: string): Promise<DriverWithIncidents | null> 
     lastActiveAt: driver.last_active_at ? new Date(driver.last_active_at) : null,
     createdAt: new Date(driver.created_at),
     updatedAt: new Date(driver.updated_at),
-    incidentCount: incidents?.length || 0,
+    incidentCount: incidentsError ? null : incidents?.length || 0,
   };
 }
 

@@ -133,11 +133,20 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
               </div>
             </div>
             <AnimatePresence>
-              {driver.incidentCount > 0 && (
+              {/* Etapa 148 (M-066): incidentCount null = a consulta falhou; mostrar "—" em vez de zero. */}
+              {driver.incidentCount === null && (
+                <motion.div className="mt-3 p-3 rounded-xl bg-warning/10 border border-warning/20" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+                  <div className="flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 text-warning" />
+                    <span className="text-sm font-medium text-warning">Incidentes indisponíveis</span>
+                  </div>
+                </motion.div>
+              )}
+              {(driver.incidentCount ?? 0) > 0 && (
                 <motion.div className="mt-3 p-3 rounded-xl bg-destructive/10 border border-destructive/20" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-destructive" />
-                    <span className="text-sm font-medium text-destructive">{driver.incidentCount} incidente{driver.incidentCount > 1 ? 's' : ''} não resolvido{driver.incidentCount > 1 ? 's' : ''}</span>
+                    <span className="text-sm font-medium text-destructive">{driver.incidentCount} incidente{(driver.incidentCount ?? 0) > 1 ? 's' : ''} não resolvido{(driver.incidentCount ?? 0) > 1 ? 's' : ''}</span>
                   </div>
                 </motion.div>
               )}

@@ -72,7 +72,25 @@ export function OverviewTab({ driver, completionRate, failureRate, performanceDa
       </Card>
 
       <AnimatePresence>
-        {driver.incidentCount > 0 && (
+        {/* Etapa 148 (M-066): incidentCount null = falha na consulta, não "sem incidentes". */}
+        {driver.incidentCount === null && (
+          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+            <Card variant="glass" className="border-warning/30 bg-warning/5">
+              <CardContent className="p-4">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-warning/10 flex items-center justify-center flex-shrink-0">
+                    <AlertTriangle className="w-6 h-6 text-warning" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-warning mb-1">Incidentes indisponíveis</h4>
+                    <p className="text-sm text-muted-foreground">Não foi possível carregar os incidentes deste motorista agora.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
+        {(driver.incidentCount ?? 0) > 0 && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
             <Card variant="glass" className="border-destructive/30 bg-destructive/5">
               <CardContent className="p-4">
@@ -82,7 +100,7 @@ export function OverviewTab({ driver, completionRate, failureRate, performanceDa
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-destructive mb-1">
-                      {driver.incidentCount} Incidente{driver.incidentCount > 1 ? 's' : ''} Não Resolvido{driver.incidentCount > 1 ? 's' : ''}
+                      {driver.incidentCount} Incidente{(driver.incidentCount ?? 0) > 1 ? 's' : ''} Não Resolvido{(driver.incidentCount ?? 0) > 1 ? 's' : ''}
                     </h4>
                     <p className="text-sm text-muted-foreground">Este motorista possui incidentes pendentes.</p>
                   </div>

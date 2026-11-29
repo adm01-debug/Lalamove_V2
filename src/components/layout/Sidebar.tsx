@@ -41,7 +41,8 @@ export function Sidebar() {
   }, [location.pathname]);
 
   // Mapas de configuração — evitam ternários aninhados
-  const badgeCounts: Record<string, number> = {
+  // Etapa 148 (M-066): null = contagem indisponível (consulta falhou), não zero.
+  const badgeCounts: Record<string, number | null> = {
     alerts: unreadAlerts,
     approvals: pendingApprovals,
     incidents: openIncidents,
@@ -51,7 +52,11 @@ export function Sidebar() {
     approvals: 'warning',
     incidents: 'default',
   };
-  const getBadgeCount = (badgeType?: string) => (badgeType ? badgeCounts[badgeType] ?? 0 : 0);
+  // Badge só aparece com contagem confiável e maior que zero.
+  const badgeCountFor = (badgeType?: string) => {
+    const value = badgeType ? badgeCounts[badgeType] : null;
+    return typeof value === 'number' && value > 0 ? value : 0;
+  };
   const getBadgeVariant = (badgeType?: string) => (badgeType ? badgeVariants[badgeType] ?? 'default' : 'default');
 
   const toggleCategory = (id: string) => setOpenCategories(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
@@ -62,7 +67,7 @@ export function Sidebar() {
 
   const renderMenuItem = (item: MenuItem) => {
     const active = isActive(item.path);
-    const badgeCount = getBadgeCount(item.badgeType);
+    const badgeCount = badgeCountFor(item.badgeType);
     const prefetchProps = getPrefetchProps(item.path);
     const link = (
       <Link key={item.id} to={item.path} {...prefetchProps} aria-current={active ? 'page' : undefined} aria-label={collapsed ? `${item.label}${badgeCount > 0 ? ` (${badgeCount})` : ''}` : undefined} className={cn("flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 group relative", active ? "bg-primary/15 text-primary" : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground")}>
