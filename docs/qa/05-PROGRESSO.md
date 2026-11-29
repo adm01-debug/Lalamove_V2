@@ -350,7 +350,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 120 — A mesma faixa de risco está escrita com cortes diferentes em quatro lugares — onda 3 — Média
 - [x] 121 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco — onda 3 — Média
 - [ ] 122 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação — onda 3 — Média
-- [ ] 123 — Bloqueio e limite por IP no login nunca são acionados — o front sempre envia o IP como indefinido — onda 3 — Média
+- [x] 123 — Bloqueio e limite por IP no login nunca são acionados — o front sempre envia o IP como indefinido — onda 3 — Média
 - [x] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
 - [ ] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
 - [ ] 126 — A coluna lalamove_status, que os gatilhos de geo leem como status primário do pedido, nunca é escrita por ninguém — e as listas de liberação não cobrem o vocabulário real — onda 3 — Média
@@ -769,6 +769,14 @@ px eslint src/hooks/usePredictiveAnalysis.ts 0 problema.
 - [x] `useAdvancedReports` passou a usar os tres: total, total por centro de custo e percentual saem de `sumCents`.
 - [x] Denominador unico para "custo medio": media por centro de custo e `costPerKm` agora dividem so pelos pedidos/distancia que tem custo. Antes `avg` dividia pelo total do grupo e `costPerKm` dividia o custo de alguns pedidos pela distancia de todos - os dois saiam menores que a realidade.
 - Evidencia: `src/lib/money.test.ts` -> 7 passed (inclui 1000 x 0,01 = 10,00 e 0,1 + 0,2 = 0,3); `npx tsc -b --force` -> 0 erros; ESLint nos 3 arquivos -> 0 problemas.
+
+### Etapa 123 - Bloqueio e limite por IP no login (M-044)
+
+- [x] Edge `auth-lockout` le o IP real da requisicao (`_shared/client-ip.ts`) e chama `check_login_lockout_v2` / `record_failed_login_v2` / `clear_login_attempts`. `useLoginLockout` passou a chamar a edge via `src/lib/authLockout.ts` - o bloco por IP (`blocked_ips`, 20 tentativas/hora) e o user-agent voltam a ser registrados.
+- [x] `client-ip.ts` e `client-ip.test.ts` movidos de `new-device-alert/` para `_shared/` (uma fonte so; `new-device-alert` importa de `../_shared/client-ip.ts`); o `ci.yml` aponta o novo caminho.
+- [x] Corpo da edge nao aceita IP: quem chama direto so registra o proprio endereco. `action`/`email` validados.
+- Evidencia: `deno check` (v1.46.3) nas edges `auth-lockout` e `new-device-alert` -> OK; `deno test _shared/client-ip.test.ts` -> 9 passed; `vitest run src/hooks/__tests__/useLoginLockout.test.ts` -> 7 passed; `npx tsc -b --force` -> 0 erros; ESLint -> 0 problemas; `actionlint .github/workflows/ci.yml` -> limpo (unica mudanca: caminho do teste de client-ip).
+- Ressalva: a edge precisa de deploy (`supabase functions deploy auth-lockout`) para valer em producao.
 
 ## Achados novos durante a execução
 

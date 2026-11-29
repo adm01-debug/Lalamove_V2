@@ -13,9 +13,9 @@ import { ensureSignedOut } from './helpers/auth';
  *    `is_locked = false` e o formulário é reabilitado (o app faz re-check via
  *    `check_login_lockout_v2` ao fim da contagem).
  *
- * Determinismo: interceptamos as chamadas de rede para as RPCs
- * `check_login_lockout_v2` / `record_failed_login_v2` e o endpoint de token do
- * Auth, simulando o backend. Assim o teste roda de forma estável em qualquer
+ * Determinismo: interceptamos a edge `auth-lockout` (que envolve as RPCs
+ * `check_login_lockout_v2` / `record_failed_login_v2`, pois so o servidor
+ * conhece o IP do chamador) e o endpoint de token do Auth, simulando o backend. Assim o teste roda de forma estável em qualquer
  * ambiente, sem depender do estado real do banco.
  */
 
@@ -62,39 +62,34 @@ async function installLockoutBackend(page: Page): Promise<LockoutState> {
       body: JSON.stringify(body),
     });
 
-  // check_login_lockout_v2 → status atual do bloqueio.
-  await page.route('**/rest/v1/rpc/check_login_lockout_v2', (route) =>
-    jsonRoute(route, [
-      {
-        is_locked: state.locked && remainingSeconds() > 0,
-        remaining_seconds: remainingSeconds(),
-        attempt_count: state.attempts,
-      },
-    ]),
-  );
+  // auth-lockout: a edge le o IP no servidor e chama as RPCs v2 (etapa 123).
+  // O hook manda action = check | record | clear neste unico endpoint.
+  await page.route('**/functions/v1/auth-lockout', (route) => {
+    const body = route.request().postDataJSON() as { action?: string } | null;
+    const action = body?.action ?? 'check';
 
-  // record_failed_login_v2 → incrementa e bloqueia ao atingir o limite.
-  await page.route('**/rest/v1/rpc/record_failed_login_v2', (route) => {
-    state.attempts += 1;
-    if (state.attempts >= MAX_ATTEMPTS) {
-      state.locked = true;
-      state.lockedUntil = Date.now() + LOCKOUT_SECONDS * 1000;
+    if (action === 'clear') {
+      state.attempts = 0;
+      state.locked = false;
+      state.lockedUntil = 0;
+      return jsonRoute(route, { is_locked: false, remaining_seconds: 0, attempt_count: 0 });
     }
-    return jsonRoute(route, [
-      {
-        is_locked: state.locked,
-        lockout_seconds: state.locked ? remainingSeconds() : 0,
-        attempt_count: state.attempts,
-      },
-    ]);
-  });
 
-  // clear_login_attempts → reset (login bem-sucedido).
-  await page.route('**/rest/v1/rpc/clear_login_attempts', (route) => {
-    state.attempts = 0;
-    state.locked = false;
-    state.lockedUntil = 0;
-    return jsonRoute(route, null);
+    if (action === 'record') {
+      state.attempts += 1;
+      if (state.attempts >= MAX_ATTEMPTS) {
+        state.locked = true;
+        state.lockedUntil = Date.now() + LOCKOUT_SECONDS * 1000;
+      }
+    }
+
+    return jsonRoute(route, {
+      is_locked: state.locked && remainingSeconds() > 0,
+      remaining_seconds: state.locked ? remainingSeconds() : 0,
+      attempt_count: state.attempts,
+      is_ip_blocked: false,
+      block_reason: null,
+    });
   });
 
   // Auth token: sempre falha (credenciais inválidas) para acionar o lockout.

@@ -2,24 +2,24 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
 
+// A camada auth-lockout le o IP no servidor; o hook so fala com ela.
+// Etapa 123 / M-044: antes o hook chamava supabase.rpc com p_ip_address undefined.
+const invoke = vi.fn();
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: {
-    rpc: vi.fn(),
-  },
+  supabase: { functions: { invoke: (...args: unknown[]) => invoke(...args) } },
 }));
-
-import { supabase } from '@/integrations/supabase/client';
+vi.mock('@/utils/logger', () => ({ logger: { error: vi.fn() } }));
 import { useLoginLockout } from '../useLoginLockout';
 
 describe('useLoginLockout', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    invoke.mockReset();
   });
 
   it('deve mapear checkLockout corretamente', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-    rpcMock.mockResolvedValue({
-      data: [{ is_locked: true, remaining_seconds: 90, attempt_count: 4 }],
+    invoke.mockResolvedValue({
+      data: { is_locked: true, remaining_seconds: 90, attempt_count: 4, is_ip_blocked: false, block_reason: null },
       error: null,
     });
 
@@ -35,8 +35,7 @@ describe('useLoginLockout', () => {
   });
 
   it('deve retornar fallback no erro de checkLockout', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-    rpcMock.mockResolvedValue({ data: null, error: { message: 'db_error' } });
+    invoke.mockResolvedValue({ data: null, error: { message: 'db_error' } });
 
     const { result } = renderHook(() => useLoginLockout());
 
@@ -49,9 +48,8 @@ describe('useLoginLockout', () => {
   });
 
   it('deve mapear recordFailedAttempt corretamente', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-    rpcMock.mockResolvedValue({
-      data: [{ is_locked: true, lockout_seconds: 300, attempt_count: 5 }],
+    invoke.mockResolvedValue({
+      data: { is_locked: true, remaining_seconds: 300, attempt_count: 5, is_ip_blocked: false, block_reason: null },
       error: null,
     });
 
@@ -67,13 +65,15 @@ describe('useLoginLockout', () => {
   });
 
   it('deve limpar tentativas e resetar estado', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-    rpcMock
+    invoke
       .mockResolvedValueOnce({
-        data: [{ is_locked: false, lockout_seconds: 0, attempt_count: 3 }],
+        data: { is_locked: false, remaining_seconds: 0, attempt_count: 3, is_ip_blocked: false, block_reason: null },
         error: null,
       })
-      .mockResolvedValueOnce({ data: null, error: null });
+      .mockResolvedValueOnce({
+        data: { is_locked: false, remaining_seconds: 0, attempt_count: 0, is_ip_blocked: false, block_reason: null },
+        error: null,
+      });
 
     const { result } = renderHook(() => useLoginLockout());
 
@@ -111,16 +111,19 @@ describe('useLoginLockout', () => {
   });
 
   it('deve simular 150 respostas progressivas de brute force', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-
-    rpcMock.mockImplementation((_fn: string, params: { p_email: string }) => {
-      const suffix = Number(params.p_email.split('+').pop() ?? '1');
+    invoke.mockImplementation((_fn: string, opts: { body: { action: string; email: string } }) => {
+      if (opts.body.action === 'clear') {
+        return Promise.resolve({ data: { is_locked: false, remaining_seconds: 0, attempt_count: 0 }, error: null });
+      }
+      const suffix = Number(opts.body.email.split('+').pop() ?? '1');
       return Promise.resolve({
-        data: [{
+        data: {
           is_locked: suffix >= 5,
-          lockout_seconds: suffix >= 5 ? 300 : 0,
+          remaining_seconds: suffix >= 5 ? 300 : 0,
           attempt_count: suffix,
-        }],
+          is_ip_blocked: false,
+          block_reason: null,
+        },
         error: null,
       });
     });
