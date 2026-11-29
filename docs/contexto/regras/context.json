@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b43c8f38bed5ff0aeee2ffe5ba84d56ca3cd9114",
+  "sha": "4f34be82eb5ae407ec738d493cf4be6dd9549929",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 04:15 UTC",
+  "generated_at": "2026-11-29 05:13 UTC",
   "files_total": 1200,
   "code_files": 1009,
-  "code_lines": 172618
+  "code_lines": 172634
  },
  "version": "1.3.2",
- "facts_hash": "6f281a641c51c8ed",
+ "facts_hash": "072761ab6a38b704",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23502,7 +23502,7 @@
   {
    "module": "supabase/functions",
    "files": 159,
-   "lines": 34303,
+   "lines": 34319,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -79937,7 +79937,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1297,
+   "lines": 1313,
    "exports": [
     "const CHANGE_DRIVER_REASONS"
    ],
@@ -80009,6 +80009,10 @@
     {
      "table": "lalamove_priority_fee_history",
      "op": "insert"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "select"
     },
     {
      "table": "lalamove_orders",
@@ -83821,10 +83825,41 @@
   }
  },
  "git": {
-  "sha": "b43c8f38bed5ff0aeee2ffe5ba84d56ca3cd9114",
+  "sha": "4f34be82eb5ae407ec738d493cf4be6dd9549929",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4f34be8",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: troca de motorista grava historico com order_id e old_status (#517)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/lalamove-api/index.ts"
+    ]
+   },
+   {
+    "sha": "6f3f08b",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs: github-ci.md reflete os 5 workflows e os 12 jobs reais (etapa 104) (#515)",
+    "files": [
+     "docs/agentes/github-ci.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "52eac68",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs: CI e deploy refletem o estado real de 29/11 (etapa 102) (#513)",
+    "files": [
+     "docs/agentes/deploy.md",
+     "docs/agentes/github-ci.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "b43c8f3",
     "date": "2026-11-29",
@@ -84152,42 +84187,6 @@
      "supabase/functions/_shared/bitrix24-token.ts",
      "supabase/functions/bitrix24-sync/index.ts"
     ]
-   },
-   {
-    "sha": "01040ba",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: new-device-alert so aceita userId/userEmail do proprio JWT (#436)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/new-device-alert/authorize.test.ts",
-     "supabase/functions/new-device-alert/authorize.ts",
-     "supabase/functions/new-device-alert/index.ts"
-    ]
-   },
-   {
-    "sha": "cfb6513",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: evaluate-driver exige papel e ignora estatisticas inventadas (#425)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/evaluate-driver/index.ts"
-    ]
-   },
-   {
-    "sha": "924cd11",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: route-analyzer exige admin/manager, limita IA por usuario e corta message em 1000 (#435)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/dashboard/AIRouteChatbot.tsx",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/route-analyzer/gate.test.ts",
-     "supabase/functions/route-analyzer/gate.ts",
-     "supabase/functions/route-analyzer/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -84196,23 +84195,19 @@
     27
    ],
    [
+    "supabase/functions/lalamove-api/index.ts",
+    4
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    3
+   ],
+   [
     "supabase/functions/lalamove-webhook/index.ts",
     3
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/new-device-alert/index.ts",
-    3
-   ],
-   [
     ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    "supabase/functions/_shared/schemas.ts",
     3
    ],
    [
@@ -84221,10 +84216,6 @@
    ],
    [
     "supabase/functions/bitrix24-sync/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/evaluate-driver/index.ts",
     2
    ],
    [
@@ -84240,15 +84231,19 @@
     2
    ],
    [
+    "supabase/functions/new-device-alert/index.ts",
+    2
+   ],
+   [
     "supabase/functions/passkey-login/index.ts",
     2
    ],
    [
-    "supabase/functions/route-analyzer/index.ts",
+    "supabase/functions/_shared/schemas.ts",
     2
    ],
    [
-    "docs/agentes/github-ci.md",
+    "docs/agentes/deploy.md",
     1
    ],
    [
@@ -84269,6 +84264,10 @@
    ],
    [
     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
     1
    ]
   ]

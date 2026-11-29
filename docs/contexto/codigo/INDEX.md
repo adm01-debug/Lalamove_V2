@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `b43c8f38bed5ff0aeee2ffe5ba84d56ca3cd9114` (2026-11-29T00:41:53-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4f34be82eb5ae407ec738d493cf4be6dd9549929` (2026-11-29T02:13:00-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1206 |
 | arquivos_codigo | 770 |
-| linhas_codigo | 149591 |
+| linhas_codigo | 149607 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -295,26 +295,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10298 nós · 21451 arestas · 737 comunidades · grafo do commit `b43c8f38`
-- comunidades maiores: cn (284), button.tsx (169), ref_https (127), react (100), App.tsx (99), DriversPage.tsx (97), schemas.ts (88), @tanstack/react-query (83), ref_node_assert (82), dependencies (81), client.ts (79), AlertsPage.tsx (76)
+- 10299 nós · 21451 arestas · 713 comunidades · grafo do commit `4f34be82`
+- comunidades maiores: cn (192), lucide-react (165), react (153), client.ts (129), App.tsx (114), ref_https (109), ref_node_path (107), framer-motion (93), GeoBlockingPage.tsx (92), schemas.ts (86), dependencies (81), AlertsPage.tsx (77)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
-- docs/qa/05-PROGRESSO.md (35)
+- docs/qa/05-PROGRESSO.md (38)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (17)
 - supabase/functions/job-worker/index.ts (16)
 - supabase/functions/geo-gateway/index.ts (14)
-- supabase/functions/send-notification/index.ts (14)
+- supabase/functions/lalamove-api/index.ts (14)
 - docs/MAPBOX.md (13)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
-- supabase/functions/lalamove-api/index.ts (13)
 - supabase/functions/lalamove-uapi/index.ts (13)
-- supabase/functions/check-driver-alerts/index.ts (12)
+- supabase/functions/send-notification/index.ts (13)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
+- supabase/functions/check-driver-alerts/index.ts (11)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -398,6 +398,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `4f34be8` fix: troca de motorista grava historico com order_id e old_status (#517)
+- 2026-11-29 `6f3f08b` docs: github-ci.md reflete os 5 workflows e os 12 jobs reais (etapa 104) (#515)
+- 2026-11-29 `52eac68` docs: CI e deploy refletem o estado real de 29/11 (etapa 102) (#513)
 - 2026-11-29 `b43c8f3` docs: github-ci.md registra a branch protection real da main (etapa 103) (#514)
 - 2026-11-28 `6cc16e9` docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)
 - 2026-11-28 `9f9292d` fix: decisao da fila de aprovacao exige estado pendente e o desfazer respeita blacklist (#505)
@@ -410,9 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `7b1435a` docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)
 - 2026-11-28 `bb94679` fix: CORS decidido por origem da requisicao (etapa 058) (#470)
 - 2026-11-28 `bbdcad2` docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)
-- 2026-11-28 `0655de1` fix: guarda de transicao de status no webhook (etapa 060) (#472)
-- 2026-11-28 `1ee8ab0` fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)
-- 2026-11-28 `d0d6d3a` fix: geo-admin exige admin, nao manager (#457)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

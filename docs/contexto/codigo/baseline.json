@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "b43c8f38bed5ff0aeee2ffe5ba84d56ca3cd9114",
+  "commit": "4f34be82eb5ae407ec738d493cf4be6dd9549929",
   "branch": "main",
-  "data_commit": "2026-11-29T00:41:53-03:00",
+  "data_commit": "2026-11-29T02:13:00-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4f34be8",
+    "data": "2026-11-29",
+    "assunto": "fix: troca de motorista grava historico com order_id e old_status (#517)"
+   },
+   {
+    "sha": "6f3f08b",
+    "data": "2026-11-29",
+    "assunto": "docs: github-ci.md reflete os 5 workflows e os 12 jobs reais (etapa 104) (#515)"
+   },
+   {
+    "sha": "52eac68",
+    "data": "2026-11-29",
+    "assunto": "docs: CI e deploy refletem o estado real de 29/11 (etapa 102) (#513)"
+   },
    {
     "sha": "b43c8f3",
     "data": "2026-11-29",
@@ -116,24 +131,9 @@
     "sha": "fd1d050",
     "data": "2026-11-28",
     "assunto": "fix: login por biometria verifica a assinatura no servidor (#438)"
-   },
-   {
-    "sha": "32c7f3b",
-    "data": "2026-11-28",
-    "assunto": "fix: exportacao em PDF escapa o texto do banco (#448)"
-   },
-   {
-    "sha": "a9260c5",
-    "data": "2026-11-28",
-    "assunto": "fix: pod_status aceita o proprio default e falha de paradas nao se perde (#444)"
-   },
-   {
-    "sha": "7de7188",
-    "data": "2026-11-28",
-    "assunto": "docs: P-04 e P-10 alinhados com a evidencia de banco.md (chaves nao verificadas como invalidadas) (#434)"
    }
   ],
-  "arquivos_mudados_7d": 454,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 35
+    "mudancas": 38
    },
    {
     "pasta": "src/components/orders",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "pasta": "src/components/layout",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 35
+    "mudancas": 38
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -226,7 +226,7 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 14
    },
    {
@@ -238,16 +238,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
-    "mudancas": 12
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "scripts/uapi-collector/collect.mjs",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
     "mudancas": 11
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/map/LiveMap.tsx",
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
     "mudancas": 7
    }
   ],
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1206,
   "arquivos_codigo": 770,
-  "linhas_codigo": 149591,
+  "linhas_codigo": 149607,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 159,
-   "linhas": 34303
+   "linhas": 34319
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1297
+   "linhas": 1313
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
