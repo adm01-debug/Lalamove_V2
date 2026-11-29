@@ -10,6 +10,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { bitrixStageFor } from "../_shared/order-status.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 
@@ -172,8 +173,12 @@ serve(async (req) => {
 
         logger.log(`Processing sync for order ${order.lalamove_id}, deal ${sync.deal_id}`);
 
+        const stageId = bitrixStageFor(order.status, stageMap);
         const dealFields: Record<string, unknown> = {
-          STAGE_ID: stageMap.get(order.status) || "NEW",
+          // Etapa 129 (M-050): o `|| "NEW"` jogava o negocio de volta para a primeira
+          // coluna em todo status sem linha em bitrix24_stage_mappings (QUOTED,
+          // ASSIGNING_DRIVER, DELIVERING). Sem mapeamento, a etapa atual nao e tocada.
+          ...(stageId ? { STAGE_ID: stageId } : {}),
           TITLE: `Pedido ${order.lalamove_id} - ${order.customer_name}`,
           UF_CRM_LALAMOVE_ID: order.lalamove_id,
           UF_CRM_PICKUP_ADDRESS: order.pickup_address,
