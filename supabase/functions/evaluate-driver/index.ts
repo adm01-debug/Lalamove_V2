@@ -78,6 +78,43 @@ interface EvaluationResult {
   actionRequired?: string;
 }
 
+/**
+ * Envelope da resposta. O front (`src/hooks/useEvaluateDriver.ts`) mostra
+ * score, nivel e bloqueio ao operador e para isso precisa do motorista — antes
+ * a funcao devolvia so o `EvaluationResult` achatado, o hook lia
+ * `data.evaluation`/`data.driver` e estourava TypeError sem toast nenhum.
+ * O formato antigo (campos de `EvaluationResult` na raiz) segue presente para
+ * nao quebrar chamadores que leem `approved`/`riskScore` direto.
+ */
+function comMotorista(
+  result: EvaluationResult,
+  driver: { id: string; name: string; status: string; risk_score?: number; risk_level?: string },
+) {
+  return {
+    ...result,
+    evaluation: {
+      approved: result.approved,
+      requiresManualApproval: result.requiresManualApproval,
+      autoBlocked: result.autoBlocked,
+      recommendation: result.recommendation,
+      actionRequired: result.actionRequired,
+      riskAnalysis: {
+        score: result.riskScore,
+        level: result.riskLevel,
+        factors: result.riskFactors,
+        reasons: result.riskReasons,
+      },
+    },
+    driver: {
+      id: driver.id,
+      name: driver.name,
+      status: driver.status,
+      riskScore: driver.risk_score ?? result.riskScore,
+      riskLevel: driver.risk_level ?? result.riskLevel,
+    },
+  };
+}
+
 // ============= RISK CALCULATOR =============
 
 const WEIGHTS = {
@@ -620,8 +657,13 @@ serve(async (req) => {
       await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, { totalDeliveries: 0, completedDeliveries: 0, failedDeliveries: 0, cancelledDeliveries: 0, successRate: 0, failureRate: 0, incidentCount: 0, avgDelayMinutes: 0 }, 0);
 
       return new Response(
+<<<<<<< HEAD
         JSON.stringify(result),
         { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+=======
+        JSON.stringify(comMotorista(result, evaluatedDriver)),
+        { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+>>>>>>> 9b5d2cfa (fix: avaliacao de motorista passa a mostrar score, bloqueio e aprovacao manual)
       );
     }
 
@@ -644,8 +686,13 @@ serve(async (req) => {
       await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, calculateStatsFromDriver(evaluatedDriver), 0);
 
       return new Response(
+<<<<<<< HEAD
         JSON.stringify(result),
         { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+=======
+        JSON.stringify(comMotorista(result, evaluatedDriver)),
+        { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+>>>>>>> 9b5d2cfa (fix: avaliacao de motorista passa a mostrar score, bloqueio e aprovacao manual)
       );
     }
 
@@ -811,8 +858,13 @@ serve(async (req) => {
     logger.log(`[evaluate-driver] Evaluation complete: approved=${result.approved}, requiresManual=${result.requiresManualApproval}, blocked=${result.autoBlocked}`);
 
     return new Response(
+<<<<<<< HEAD
       JSON.stringify(result),
       { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+=======
+      JSON.stringify(comMotorista(result, evaluatedDriver)),
+      { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+>>>>>>> 9b5d2cfa (fix: avaliacao de motorista passa a mostrar score, bloqueio e aprovacao manual)
     );
 
   } catch (error: unknown) {

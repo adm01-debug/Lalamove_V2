@@ -50,6 +50,63 @@ interface EvaluationResult {
   alertId?: string;
 }
 
+/** Formato devolvido por instalacoes com a edge `evaluate-driver` anterior. */
+interface FlatEvaluationResponse {
+  approved?: boolean;
+  requiresManualApproval?: boolean;
+  autoBlocked?: boolean;
+  riskScore?: number;
+  riskLevel?: string;
+  riskFactors?: RiskFactor[];
+  riskReasons?: string[];
+  recommendation?: string;
+  actionRequired?: string;
+}
+
+/**
+ * `evaluate-driver` devolve o envelope `{ evaluation, driver }` desde a etapa
+ * 070 do plano de QA. Instalacoes ainda com a versao antiga da edge respondem
+ * o `EvaluationResult` achatado, sem `evaluation` nem `driver` — sem esta
+ * traducao o hook estourava TypeError em `evaluation.autoBlocked` e o operador
+ * nao via score, bloqueio nem aviso de aprovacao manual.
+ */
+export function normalizeEvaluationResponse(
+  data: EvaluationResult | FlatEvaluationResponse | null | undefined,
+  input: EvaluateDriverInput,
+): EvaluationResult {
+  if (data && typeof data === 'object' && 'evaluation' in data && data.evaluation) {
+    return data as EvaluationResult;
+  }
+
+  const flat = (data ?? {}) as FlatEvaluationResponse;
+  const score = flat.riskScore ?? 0;
+  const level = flat.riskLevel ?? 'UNKNOWN';
+
+  return {
+    success: true,
+    evaluation: {
+      approved: Boolean(flat.approved),
+      requiresManualApproval: Boolean(flat.requiresManualApproval),
+      autoBlocked: Boolean(flat.autoBlocked),
+      riskAnalysis: {
+        score,
+        level,
+        factors: flat.riskFactors ?? [],
+        reasons: flat.riskReasons ?? [],
+      },
+      recommendation: flat.recommendation ?? '',
+      actionRequired: flat.actionRequired,
+    },
+    driver: {
+      id: input.driverId,
+      name: input.driverName ?? 'Motorista',
+      status: flat.autoBlocked ? 'BLACKLIST' : 'ACTIVE',
+      riskScore: score,
+      riskLevel: level,
+    },
+  };
+}
+
 export function useEvaluateDriver() {
   const queryClient = useQueryClient();
 
@@ -63,7 +120,7 @@ export function useEvaluateDriver() {
         throw new Error(error.message || 'Erro ao avaliar motorista');
       }
 
-      return data;
+      return normalizeEvaluationResponse(data, input);
     },
     onSuccess: (data) => {
       const { evaluation, driver } = data;
