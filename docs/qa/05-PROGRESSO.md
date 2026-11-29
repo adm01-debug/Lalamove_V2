@@ -342,10 +342,10 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
 - [ ] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
 - [ ] 114 — github-settings-baseline.json afirma que a main nao tem branch protection, e a API diz o contrario — varios workflows repetem a informacao errada — onda 3 — Média
-- [ ] 115 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia — onda 3 — Média
-- [ ] 116 — O health check da Lalamove chama endpoint e autenticação que não existem no contrato v3 — resultado é sempre "degraded" — onda 3 — Média
-- [ ] 117 — `route-analyzer` não checa papel nem limita taxa: qualquer autenticado gasta crédito de IA e manda a base de motoristas e pedidos para fora — onda 3 — Média
-- [ ] 118 — Os dois ratchets de tipo têm baseline desatualizado: 17 erros já corrigidos continuam na lista de perdoados e podem voltar com a CI verde — onda 3 — Média
+- [x] 115 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia — onda 3 — Média
+- [x] 116 — O health check da Lalamove chama endpoint e autenticação que não existem no contrato v3 — resultado é sempre "degraded" — onda 3 — Média
+- [x] 117 — `route-analyzer` não checa papel nem limita taxa: qualquer autenticado gasta crédito de IA e manda a base de motoristas e pedidos para fora — onda 3 — Média
+- [x] 118 — Os dois ratchets de tipo têm baseline desatualizado: 17 erros já corrigidos continuam na lista de perdoados e podem voltar com a CI verde — onda 3 — Média
 - [x] 119 — Toda a camada de edge functions está fora do lint e de qualquer verificação de tipo na CI: 94 arquivos .ts sem análise estática, apesar dos 7 checks obrigatórios — onda 3 — Média
 - [ ] 120 — A mesma faixa de risco está escrita com cortes diferentes em quatro lugares — onda 3 — Média
 - [ ] 121 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco — onda 3 — Média
@@ -698,6 +698,40 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > `geo-gateway` (2); `order_id` `string|null|undefined` nas assinaturas de `send-notification` (4).
   > Depois: **0 erros**; `deno test` das 3 pastas = **131 passed**. Job `edge-typecheck` em `ci.yml`,
   > fora de `branch_protection_main` de proposito; `actionlint` = 0.
+
+- [x] 115 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia — onda 3 — Media
+  > `npm view @e965/xlsx@0.20.3` confirma o fork registry-hosted do SheetJS 0.20.3 com a mesma API
+  > (`read`, `utils.sheet_to_json`, `write`). Trocado o import dinamico em `src/utils/exportUtils.ts`
+  > e o `vi.mock` em `exportUtils.test.ts`. `grep -c cdn.sheetjs.com package-lock.json` = **0**.
+  > `tsc` rc=0; `vitest run` = **1173 passed**. O `npm audit` e o Dependabot passam a enxergar a
+  > dependencia sem mexer em `dependabot.yml`.
+
+- [x] 116 — O health check da Lalamove chama endpoint e autenticacao que nao existem no contrato v3 — resultado sempre "degraded" — onda 3 — Media
+  > Nao existe `/v3/ping` e a v3 autentica por `Authorization: hmac key:ts:assinatura` — a sonda
+  > mandava `Bearer <key>` e por isso era **sempre degraded**. Agora invoca a edge `lalamove-api`
+  > com `action:'cities'` e service_role, mantendo o segredo HMAC numa unica edge.
+  > `classify.ts` (2xx ok / 401,403 degraded credencial / 429 degraded quota / 5xx down / outro 4xx
+  > degraded), `cache.ts` (TTL 5 min, porque `/v3/cities` tem teto de 300 req/janela) e os dois
+  > `.test.ts`: **8/8 passed**; `deno check` limpo. Nota em `docs/LALAMOVE_API_V3.md:188`.
+
+- [x] 117 — route-analyzer nao checa papel nem limita taxa: qualquer autenticado gasta credito de IA e manda a base de motoristas e pedidos para fora — onda 3 — Media
+  > O gate **ja existia**: `gate.ts` com `requireManagerOrServiceRole` (papel ativo) e bucket
+  > `AI_REQUESTS_PER_MINUTE=10`, aplicado em `index.ts:44` com 9 testes — nao refeito. O que
+  > faltava: os 4 selects usavam `*` (service_role ignora RLS) e mandavam nome/telefone de cliente
+  > para o gateway de IA; trocados por colunas explicitas (43 colunas conferidas em producao via
+  > `information_schema.columns`). `choices[0].message.content` vazio agora devolve **502**
+  > `AI returned an empty response` em vez de 200 sem `response`.
+
+- [x] 118 — Os dois ratchets de tipo tem baseline desatualizado: 17 erros ja corrigidos continuam na lista de perdoados e podem voltar com a CI verde — onda 3 — Media
+  > `node scripts/ci/typecheck-ratchet.mjs` -> `baseline=17, atual=0, removidas=17, novas=0`;
+  > `implicit-any-ratchet.mjs` -> `0 errors (baseline: 2)`. Como so **erro novo** falha, 17 erros ja
+  > corrigidos (inclusive validacao de senha e login em `AuthPage`/`ResetPasswordPage`) seguiam
+  > perdoados e voltariam verdes. `typecheck-baseline.json` agora tem `issues: []` (schemaVersion 2 e
+  > command preservados) e `implicit-any-baseline.json` tem `baseline: 0`; os dois saem **rc=0**.
+  > `bundle-budget.mjs` saia **EXIT=2** porque `performance-budget.json` nunca existiu (fail-closed
+  > sem teto). Medido com `npm run build` real (initial-js 850.1 KB, initial-css 19.7 KB,
+  > largest-chunk 485.2 KB, total 1864.4 KB gzip) e versionado pelo proprio `--update-budget`;
+  > `bundle-budget.mjs` agora rc=0.
 
 ## Achados novos durante a execução
 
