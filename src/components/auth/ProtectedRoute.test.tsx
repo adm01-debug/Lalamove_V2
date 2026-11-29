@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
+import type { AppRole } from '@/lib/roles';
 
 const mockUseAuth = vi.fn();
 const mockUsePermissions = vi.fn();
@@ -17,14 +18,14 @@ vi.mock('@/hooks/useMFA', () => ({
   useMFA: () => mockUseMFA(),
 }));
 
-function renderRoute(requireMFA = true) {
+function renderRoute(requireMFA = true, guards: { requiredRole?: AppRole; requiredPermission?: string } = {}) {
   return render(
     <MemoryRouter initialEntries={['/protected']}>
       <Routes>
         <Route
           path="/protected"
           element={
-            <ProtectedRoute requireMFA={requireMFA}>
+            <ProtectedRoute requireMFA={requireMFA} {...guards}>
               <div data-testid="child">conteudo protegido</div>
             </ProtectedRoute>
           }
@@ -89,5 +90,59 @@ describe('ProtectedRoute', () => {
     });
     renderRoute();
     expect(screen.getByTestId('mfa-enroll')).toBeTruthy();
+  });
+
+  // Etapa 133 (M-054): os dois ramos de negacao nunca eram executados - o helper nao
+  // aceitava `requiredRole`/`requiredPermission` e `hasRole`/`hasPermission` eram
+  // sempre true. Sem estes casos, quebrar o portao RBAC deixava a CI verde.
+  describe('negacao de papel e permissao', () => {
+    function comPapeis(papeis: AppRole[]) {
+      mockUsePermissions.mockReturnValue({
+        hasRole: (role: AppRole) => papeis.includes(role),
+        hasPermission: vi.fn().mockReturnValue(true),
+        isLoading: false,
+      });
+    }
+
+    it('viewer nao abre tela que exige admin', () => {
+      comPapeis(['viewer']);
+      renderRoute(true, { requiredRole: 'admin' });
+      expect(screen.getByTestId('unauthorized')).toBeTruthy();
+      expect(screen.queryByTestId('child')).toBeNull();
+    });
+
+    it('usuario sem papel nenhum nao abre tela que exige operator', () => {
+      comPapeis([]);
+      renderRoute(true, { requiredRole: 'operator' });
+      expect(screen.getByTestId('unauthorized')).toBeTruthy();
+    });
+
+    it('papel igual ao exigido libera a tela', () => {
+      comPapeis(['operator']);
+      renderRoute(true, { requiredRole: 'operator' });
+      expect(screen.getByTestId('child')).toBeTruthy();
+    });
+
+    it('papel superior ao exigido libera a tela (hierarquia)', () => {
+      comPapeis(['admin']);
+      renderRoute(true, { requiredRole: 'viewer' });
+      expect(screen.getByTestId('child')).toBeTruthy();
+    });
+
+    it('permissoes sem a permissao exigida vao para /unauthorized', () => {
+      mockUsePermissions.mockReturnValue({
+        hasRole: vi.fn().mockReturnValue(true),
+        hasPermission: vi.fn().mockReturnValue(false),
+        isLoading: false,
+      });
+      renderRoute(true, { requiredPermission: 'users.manage' });
+      expect(screen.getByTestId('unauthorized')).toBeTruthy();
+      expect(screen.queryByTestId('child')).toBeNull();
+    });
+
+    it('com a permissao exigida a tela abre', () => {
+      renderRoute(true, { requiredPermission: 'users.manage' });
+      expect(screen.getByTestId('child')).toBeTruthy();
+    });
   });
 });
