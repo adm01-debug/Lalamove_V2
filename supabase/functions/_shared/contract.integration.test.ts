@@ -31,10 +31,15 @@ import { ERROR_CODES } from "./contract.ts";
 import type { ContractName } from "./schemas.ts";
 
 const SUPABASE_URL = Deno.env.get("VITE_SUPABASE_URL")!;
-const ANON_KEY = Deno.env.get("VITE_SUPABASE_PUBLISHABLE_KEY")!;
+// As functions implantadas rodam com verify_jwt e varias acoes exigem papel
+// admin/manager (requireRole em _shared/auth.ts). A anon key nao e usuario e
+// devolvia 401 em todo teste; a chamada interna legitima usa a secret key.
+// Este job roda no deploy-edges.yml (push em main), o unico lugar onde o
+// guarda de secrets permite uma chave privilegiada.
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 assertExists(SUPABASE_URL, "VITE_SUPABASE_URL ausente no .env");
-assertExists(ANON_KEY, "VITE_SUPABASE_PUBLISHABLE_KEY ausente no .env");
+assertExists(SERVICE_KEY, "SUPABASE_SERVICE_ROLE_KEY ausente no .env");
 
 // ── Cliente HTTP ──────────────────────────────────────────────────────────────
 
@@ -50,8 +55,8 @@ async function invoke(
 ): Promise<InvokeResult> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${ANON_KEY}`,
-    apikey: ANON_KEY,
+    Authorization: `Bearer ${SERVICE_KEY}`,
+    apikey: SERVICE_KEY,
     ...opts.headers,
   };
   if (opts.version) headers["x-contract-version"] = opts.version;
@@ -245,8 +250,8 @@ Deno.test("[I/O][lalamove-webhook] gate de IP rejeita origem não confiável (40
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${ANON_KEY}`,
-      apikey: ANON_KEY,
+      Authorization: `Bearer ${SERVICE_KEY}`,
+      apikey: SERVICE_KEY,
       "x-forwarded-for": "203.0.113.7", // IP público não presente na allowlist
     },
     body: JSON.stringify({}),

@@ -28,7 +28,9 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       PROJECT_REF: iecgydonctmabiijadsf
       SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-      ANON_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # provider-status exige admin/manager e a anon key nao e usuario:
+      # a chamada interna legitima usa a secret key (role service_role).
+      SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -57,8 +59,8 @@ jobs:
         run: |
           set -euo pipefail
           resp=$(curl -sS -w '\n%{http_code}' -X POST "$SUPABASE_URL/functions/v1/geo-gateway" \
-            -H "Authorization: Bearer $ANON_KEY" \
-            -H "apikey: $ANON_KEY" \
+            -H "Authorization: Bearer $SECRET_KEY" \
+            -H "apikey: $SECRET_KEY" \
             -H "Content-Type: application/json" \
             -d '{"action":"provider-status"}')
           code=$(printf '%s' "$resp" | tail -n1)
@@ -77,3 +79,28 @@ jobs:
               sys.exit("nenhum provedor configurado: o gateway nao tem token e toda chamada vai falhar")
           print("provedores configurados:", ", ".join(p["provider"] for p in ok))
           '
+
+  # Testes de I/O reais contra as functions RECEM-IMPLANTADAS.
+  # Vivem aqui (e nao no ci.yml) porque o guarda de secrets
+  # (scripts/ci/check-pr-workflow-secrets.mjs) proibe chave privilegiada em
+  # workflow com pull_request, e estas acoes exigem admin/manager.
+  edge-integration-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: deploy
+    env:
+      SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v1.x
+      - name: Write .env for integration tests
+        run: |
+          echo "VITE_SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}" >> .env
+          echo "VITE_SUPABASE_PUBLISHABLE_KEY=${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}" >> .env
+          echo "SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}" >> .env
+          echo "SUPABASE_SERVICE_ROLE_KEY=${{ secrets.SUPABASE_SECRET_KEY }}" >> .env
+      - name: Run Edge Function I/O integration tests
+        run: deno test --allow-net --allow-env --allow-read supabase/functions/_shared/contract.integration.test.ts
