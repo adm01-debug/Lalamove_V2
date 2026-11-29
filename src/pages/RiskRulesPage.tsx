@@ -292,7 +292,7 @@ export function RiskRulesPage() {
                               : "bg-info/20 text-info"
                         )}
                       >
-                        +{rule.score_impact.toFixed(1)} pontos
+                        +{rule.score_impact.toFixed(1)} pontos no score
                       </Badge>
                     </div>
                   </div>
