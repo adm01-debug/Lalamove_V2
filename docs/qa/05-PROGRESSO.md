@@ -303,7 +303,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 089 — Pontualidade é calculada com três fórmulas diferentes e uma delas conta pedido sem prazo como "no prazo" — onda 3 — Alta
 - [ ] 090 — Regra de risco configurada como "+N pontos" só aplica metade — onda 3 — Alta
 - [ ] 091 — Score de risco do motorista: fórmula e faixas divergem do que está documentado, e mais fatores de risco podem BAIXAR o score — onda 3 — Alta
-- [ ] 092 — Tolerância de atraso do ETA tem duas fontes diferentes; a do job-worker usa o campo de intervalo entre alertas como se fosse regra de negócio — onda 3 — Alta
+- [x] 092 — Tolerância de atraso do ETA tem duas fontes diferentes; a do job-worker usa o campo de intervalo entre alertas como se fosse regra de negócio — onda 3 — Alta
 - [ ] 093 — DRIVER_ASSIGNED força status 'MATCHED' sem guarda e sem registrar nada no histórico — onda 3 — Alta
 - [ ] 094 — Fila de aprovação aceita decisão em cima de decisão: dois gestores simultâneos, e o desfazer devolve motorista bloqueado para 'aguardando aprovação' — onda 3 — Alta
 - [ ] 095 — usage_ratio é gravado em duas escalas diferentes pelas edges; o painel de Quota mostra 0,9% no lugar de 90% e o alerta crítico dispara errado — onda 3 — Alta
@@ -559,3 +559,21 @@ de impacto, e siga a etapa em curso.
   > concluída hoje é `null`. `SLADashboardPage` mostra "Sem dados" e `—` nesse caso.
   > `vitest run useSLAMetrics.test.ts` = **5 passed** (inclui o caso de erro propagado e a
   > garantia de que `drivers` não é consultado); suíte completa = **1169 passed**; `tsc` limpo.
+- [x] 092 — Tolerância de atraso do ETA numa fonte só (A-053)
+  > `maybeEmitEtaDelay` lia `alert_configurations.min_interval_seconds` (300 s em produção)
+  > e tratava como tolerância: 5 min em vez dos 15 de `geo_defaults.late_tolerance_min`. A linha
+  > do canal segue valendo para ligar/desligar (o filtro deixou de pedir `channel=email`, que
+  > devolvia null e ignorava o desligamento feito na tela). Prova: devolvendo a leitura antiga,
+  > 2 dos 24 testes de `eta-delay.test.ts` falham; com o fix, 24/24 e os 61 da pasta
+  > `job-worker/` verdes, `deno check` limpo.
+- [x] 090 — Regra de risco configurada como "+N pontos" soma o valor inteiro (A-051)
+  > `evaluate-driver` dividia o bônus por 2 na hora de somar: regra de +3 pontos mexia 1,5 no
+  > score. A soma virou integral (teto 10, uma casa) em `score.ts`; a tela diz "N pontos no
+  > score". Produção: `risk_rules` sem linha ativa hoje, então não há bloqueio em massa.
+  > Prova: voltando a dividir por 2, 3 dos 4 testes de `score.test.ts` falham.
+
+- [x] 091 — Score de risco com a fórmula e as faixas do documento (A-052)
+  > `risk.ts` concentra pesos, faixas (2,5 / 5 / 7,5) e sub-scores; o fator `CANCELLATIONS` saiu
+  > (não existe no documento) e a recência passou a PESAR (180 dias, quadrática) em vez de
+  > melhorar o score de quem nunca entregou. Prova: com a fórmula antiga reconstruída, 3 dos
+  > 9 testes de `risk.test.ts` falham. PR #502 pede aval da curva de recência.
