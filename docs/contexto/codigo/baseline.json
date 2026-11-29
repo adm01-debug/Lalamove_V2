@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "7aea89baaabcc3cc6d6dd781b98a2dfc4f353bb2",
+  "commit": "0a226cfae7cf69093aab4f49da783d60b84ff376",
   "branch": "main",
-  "data_commit": "2026-11-29T04:42:59-03:00",
+  "data_commit": "2026-11-29T06:27:17-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0a226cf",
+    "data": "2026-11-29",
+    "assunto": "test: cobre a negacao de papel e permissao do ProtectedRoute (etapa 133) (#544)"
+   },
+   {
+    "sha": "d7601e3",
+    "data": "2026-11-29",
+    "assunto": "docs: progresso das etapas 127, 128, 131 e 132 (#543)"
+   },
    {
     "sha": "7aea89b",
     "data": "2026-11-29",
@@ -121,16 +131,6 @@
     "sha": "7b1435a",
     "data": "2026-11-28",
     "assunto": "docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)"
-   },
-   {
-    "sha": "bb94679",
-    "data": "2026-11-28",
-    "assunto": "fix: CORS decidido por origem da requisicao (etapa 058) (#470)"
-   },
-   {
-    "sha": "bbdcad2",
-    "data": "2026-11-28",
-    "assunto": "docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)"
    }
   ],
   "arquivos_mudados_7d": 448,
@@ -153,19 +153,19 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
     "mudancas": 40
    },
    {
-    "pasta": "src/components/orders",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 34
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 34
+    "pasta": "src/components/orders",
+    "mudancas": 33
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "docs/MAPBOX.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
@@ -256,10 +256,6 @@
    {
     "arquivo": "supabase/functions/external-companies/index.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/orders/AddressAutocomplete.tsx",
-    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/check-driver-alerts/index.ts",
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/orders/AddressAutocomplete.tsx",
     "mudancas": 9
    },
    {
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1219,
   "arquivos_codigo": 782,
-  "linhas_codigo": 149891,
+  "linhas_codigo": 149946,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -520,7 +520,7 @@
   },
   "src/components": {
    "arquivos": 168,
-   "linhas": 30022
+   "linhas": 30077
   },
   "src/hooks": {
    "arquivos": 119,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7aea89baaabcc3cc6d6dd781b98a2dfc4f353bb2",
+  "sha": "0a226cfae7cf69093aab4f49da783d60b84ff376",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 07:43 UTC",
+  "generated_at": "2026-11-29 09:28 UTC",
   "files_total": 1213,
   "code_files": 1021,
-  "code_lines": 172918
+  "code_lines": 172973
  },
  "version": "1.3.2",
- "facts_hash": "6ccd6227490b7b2a",
+ "facts_hash": "a7753c7e625d2759",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22668,7 +22668,7 @@
   {
    "module": "src/components",
    "files": 168,
-   "lines": 30022,
+   "lines": 30077,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -40376,6 +40376,34 @@
    {
     "file": "src/components/auth/ProtectedRoute.test.tsx",
     "name": "redireciona para /mfa-enroll quando requireMFA e sem fator verificado"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "negacao de papel e permissao"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "viewer nao abre tela que exige admin"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "usuario sem papel nenhum nao abre tela que exige operator"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "papel igual ao exigido libera a tela"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "papel superior ao exigido libera a tela (hierarquia)"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "permissoes sem a permissao exigida vao para /unauthorized"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "com a permissao exigida a tela abre"
    },
    {
     "file": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
@@ -64247,7 +64275,7 @@
   },
   "src/components/auth/ProtectedRoute.test.tsx": {
    "path": "src/components/auth/ProtectedRoute.test.tsx",
-   "lines": 94,
+   "lines": 149,
    "is_test": true,
    "routes": [
     {
@@ -64289,7 +64317,14 @@
     "não renderiza o filho enquanto o AAL está carregando (loadingAAL true)",
     "renderiza o filho quando tudo carrega e não exige verificação MFA",
     "redireciona para /mfa-verify quando requireMFA e needsMFAVerification",
-    "redireciona para /mfa-enroll quando requireMFA e sem fator verificado"
+    "redireciona para /mfa-enroll quando requireMFA e sem fator verificado",
+    "negacao de papel e permissao",
+    "viewer nao abre tela que exige admin",
+    "usuario sem papel nenhum nao abre tela que exige operator",
+    "papel igual ao exigido libera a tela",
+    "papel superior ao exigido libera a tela (hierarquia)",
+    "permissoes sem a permissao exigida vao para /unauthorized",
+    "com a permissao exigida a tela abre"
    ]
   },
   "src/components/auth/ProtectedRoute.tsx": {
@@ -84302,10 +84337,28 @@
   }
  },
  "git": {
-  "sha": "7aea89baaabcc3cc6d6dd781b98a2dfc4f353bb2",
+  "sha": "0a226cfae7cf69093aab4f49da783d60b84ff376",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0a226cf",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "test: cobre a negacao de papel e permissao do ProtectedRoute (etapa 133) (#544)",
+    "files": [
+     "src/components/auth/ProtectedRoute.test.tsx"
+    ]
+   },
+   {
+    "sha": "d7601e3",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs: progresso das etapas 127, 128, 131 e 132 (#543)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "7aea89b",
     "date": "2026-11-29",
@@ -84636,36 +84689,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "b4bf343",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: gateway nao deixa o chamador trocar a action roteada (#463)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/lalamove-gateway/index.ts",
-     "supabase/functions/lalamove-gateway/route.test.ts",
-     "supabase/functions/lalamove-gateway/route.ts"
-    ]
-   },
-   {
-    "sha": "de916bc",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: webhook exige frescor sobre o timestamp assinado (#461)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/lalamove-webhook/index.ts",
-     "supabase/functions/lalamove-webhook/normalize.ts",
-     "supabase/functions/lalamove-webhook/security.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    25
+    24
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -84673,10 +84702,6 @@
    ],
    [
     "docs/agentes/github-ci.md",
-    3
-   ],
-   [
-    "supabase/functions/lalamove-webhook/index.ts",
     3
    ],
    [
@@ -84702,6 +84727,14 @@
    [
     "supabase/functions/_shared/orderStatus.ts",
     2
+   ],
+   [
+    "supabase/functions/lalamove-webhook/index.ts",
+    2
+   ],
+   [
+    "src/components/auth/ProtectedRoute.test.tsx",
+    1
    ],
    [
     "src/hooks/useAdvancedReports.ts",
@@ -84737,10 +84770,6 @@
    ],
    [
     "src/components/dashboard/RiskScoreGauge.tsx",
-    1
-   ],
-   [
-    "src/lib/riskLevel.test.ts",
     1
    ]
   ]

@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "test: cobre a negacao de papel e permissao do ProtectedRoute (etapa 133) (#544)",
+   "docs: progresso das etapas 127, 128, 131 e 132 (#543)",
    "fix: relatorio de custo soma em centavos e usa um so denominador (etapa 124) (#535)",
    "fix(preditiva): pontualidade real no lugar do percentual fixo e filtro de risco correto (#532)",
-   "fix(risco): cortes unicos 2,5/5/7,5 na edge e na UI (etapa 120) (#531)",
-   "fix(ci): zera baselines dos ratchets de tipo e versiona teto de bundle (#529)",
-   "fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)"
+   "fix(risco): cortes unicos 2,5/5/7,5 na edge e na UI (etapa 120) (#531)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `7aea89baaabcc3cc6d6dd781b98a2dfc4f353bb2` (2026-11-29T04:42:59-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `0a226cfae7cf69093aab4f49da783d60b84ff376` (2026-11-29T06:27:17-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1219 |
 | arquivos_codigo | 782 |
-| linhas_codigo | 149891 |
+| linhas_codigo | 149946 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -295,12 +295,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10340 nós · 21542 arestas · 727 comunidades · grafo do commit `7aea89ba`
-- comunidades maiores: cn (205), card.tsx (144), geo-gateway/index.ts (125), badge.tsx (117), button.tsx (102), client.ts (100), lucide-react (100), @tanstack/react-query (94), job-worker/index.ts (88), AlertsPage.tsx (86), App.tsx (84), dependencies (81)
+- 10341 nós · 21546 arestas · 730 comunidades · grafo do commit `0a226cfa`
+- comunidades maiores: cn (249), react (137), card.tsx (130), ref_node_path (117), client.ts (116), App.tsx (116), lucide-react (92), ref_https (91), schemas.ts (86), send-notification/index.ts (84), dependencies (81), DashboardRedesigned.tsx (80)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (45)
+- docs/qa/05-PROGRESSO.md (46)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (19)
@@ -311,7 +311,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/lalamove-api/index.ts (13)
 - supabase/functions/lalamove-uapi/index.ts (13)
-- docs/MAPBOX.md (12)
+- docs/MAPBOX.md (11)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/external-companies/index.ts (11)
@@ -398,6 +398,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-29 `0a226cf` test: cobre a negacao de papel e permissao do ProtectedRoute (etapa 133) (#544)
+- 2026-11-29 `d7601e3` docs: progresso das etapas 127, 128, 131 e 132 (#543)
 - 2026-11-29 `7aea89b` fix: relatorio de custo soma em centavos e usa um so denominador (etapa 124) (#535)
 - 2026-11-29 `b35c179` fix(preditiva): pontualidade real no lugar do percentual fixo e filtro de risco correto (#532)
 - 2026-11-29 `c201b5b` fix(risco): cortes unicos 2,5/5/7,5 na edge e na UI (etapa 120) (#531)
@@ -411,8 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `4f34be8` fix: troca de motorista grava historico com order_id e old_status (#517)
 - 2026-11-29 `6f3f08b` docs: github-ci.md reflete os 5 workflows e os 12 jobs reais (etapa 104) (#515)
 - 2026-11-29 `52eac68` docs: CI e deploy refletem o estado real de 29/11 (etapa 102) (#513)
-- 2026-11-29 `b43c8f3` docs: github-ci.md registra a branch protection real da main (etapa 103) (#514)
-- 2026-11-28 `6cc16e9` docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

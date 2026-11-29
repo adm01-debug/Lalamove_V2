@@ -547,11 +547,12 @@
   {
    "arquivo": "src/components/auth/ProtectedRoute.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 94,
+   "linhas": 149,
    "testa": [
-    "src/components/auth/ProtectedRoute.tsx"
+    "src/components/auth/ProtectedRoute.tsx",
+    "src/lib/roles.ts"
    ],
-   "casos": 4
+   "casos": 10
   },
   {
    "arquivo": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
@@ -2122,7 +2123,7 @@
   "src/lib/postgrest.ts": 1,
   "src/lib/realtimeTopic.ts": 1,
   "src/lib/riskLevel.ts": 1,
-  "src/lib/roles.ts": 1,
+  "src/lib/roles.ts": 2,
   "src/lib/statusPalette.ts": 1,
   "src/lib/uapiErrors.ts": 3,
   "src/lib/uapiSnapshot.ts": 1,
