@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "985cc31f536714b5ebdcd6a4fe4dc09089572604",
+  "sha": "71006e9197b25bb1cefe15d364e6e26a77ec165d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 01:55 UTC",
-  "files_total": 1197,
-  "code_files": 1006,
-  "code_lines": 172324
+  "generated_at": "2026-11-29 02:25 UTC",
+  "files_total": 1199,
+  "code_files": 1008,
+  "code_lines": 172493
  },
  "version": "1.3.2",
- "facts_hash": "e74d22265fabbb78",
+ "facts_hash": "fa0af1e665f4acc1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -187,7 +187,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 405,
+   ".ts": 407,
    ".tsx": 247,
    ".sql": 230,
    ".mjs": 111,
@@ -23501,8 +23501,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 157,
-   "lines": 34134,
+   "files": 159,
+   "lines": 34303,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24295,6 +24295,7 @@
      "supabase/functions/lalamove-api/index.ts",
      "supabase/functions/lalamove-uapi/index.ts",
      "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
      "supabase/functions/route-analyzer/index.ts",
      "supabase/functions/send-notification/index.ts",
      "supabase/functions/zapp-callback/inbound-exec.ts"
@@ -24306,6 +24307,7 @@
      "supabase/functions/lalamove-api/index.ts",
      "supabase/functions/lalamove-uapi/index.ts",
      "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
      "supabase/functions/zapp-callback/inbound-exec.ts"
     ],
     "ref": [
@@ -24333,7 +24335,8 @@
     "insert": [
      "scripts/seed-database.ts",
      "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/lalamove-webhook/index.ts"
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
     ],
     "select": [
      "scripts/seed-database.ts",
@@ -24719,7 +24722,8 @@
     "insert": [
      "scripts/ai-context/cenarios.mjs",
      "scripts/ai-context/gerar.unit.mjs",
-     "supabase/functions/lalamove-webhook/index.ts"
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
     ],
     "select": [
      "src/components/webhooks/WebhookSecurityPanel.tsx",
@@ -25746,7 +25750,7 @@
     "scripts/supabase_snapshot/test_snapshot.py"
    ],
    "end_order_tracking": [
-    "supabase/functions/lalamove-webhook/index.ts"
+    "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
    ],
    "exec": [
     "supabase/functions/apply-fixes/index.ts",
@@ -29719,11 +29723,27 @@
    },
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
-    "text": "(entregue/cancelado voltava a 'ON_GOING'). A regra fica em"
+    "text": "entao nao pode rodar depois do patch."
    },
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
     "text": "Atualiza lalamove_id somente se ainda estiver no ID antigo (evita sobrescrever migrações posteriores)."
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "text": "codigo que antes estava dentro de `index.ts`, apenas parametrizado com"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "text": "atribuicao apenas troca o motorista: grava o historico e sai."
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "text": "Etapa 093: pedido apagado/inexistente nao pode cair em `oldStatus = null`"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "text": "(entregue/cancelado voltava a 'ON_GOING'). A regra fica em"
    },
    {
     "file": "supabase/functions/lalamove-webhook/security.ts",
@@ -37702,12 +37722,6 @@
    },
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
-    "field": "status",
-    "value": "MATCHED",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/lalamove-webhook/index.ts",
     "field": "role",
     "value": "supplier",
     "kind": "escreve"
@@ -38295,6 +38309,12 @@
     "name": "computeIdempotencyKey",
     "params": "body: string",
     "body": "const hash = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "name": "applyOrderStatusUpdate",
+    "params": "deps: OrderStatusUpdaterDeps, orderUuid: string, newStatus: string, metadata?: Record<string, unknown>,",
+    "body": "const { supabase, logger, eventType } = deps; // Etapa 093: 'MATCHED' e o unico status interno fora do vocabulario da // Lalamove. `RANK` o posiciona junto de 'PENDING' para que um PENDING -> // MATCHED valha como avanco, e por isso `decideTransition` o leria como // REGRESSAO a partir de ON_GOING/PICKED_UP ? justamente o caso da troca de // motorista (etapa 223). Enquanto o pedido nao chegou a ser coletado a // atribuicao apenas troca o motorista: grava o historico e sai. if (newStatus === 'MAT …"
    },
    {
     "file": "supabase/functions/lalamove-webhook/security.ts",
@@ -45403,6 +45423,26 @@
     "name": "página montada mantém o formato da UAPI"
    },
    {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "etapa 093: pedido inexistente nao vira escrita fantasma"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "etapa 093: o caso DRIVER_ASSIGNED nao escreve status por fora do helper"
+   },
+   {
     "file": "supabase/functions/lalamove-webhook/security.test.ts",
     "name": "[HMAC] FAIL-CLOSED: secret ausente rejeita mesmo com assinatura válida presente"
    },
@@ -52251,9 +52291,6 @@
      "string": [
       "compara:supabase/functions/lalamove-api/index.ts",
       "compara:supabase/functions/zapp-callback/ledger.ts"
-     ],
-     "MATCHED": [
-      "escreve:supabase/functions/lalamove-webhook/index.ts"
      ],
      "DELETED": [
       "compara:supabase/migrations/20251226020000_create_materialized_views_cache.sql"
@@ -76217,7 +76254,7 @@
   },
   "supabase/functions/_shared/orderStatus.ts": {
    "path": "supabase/functions/_shared/orderStatus.ts",
-   "lines": 99,
+   "lines": 100,
    "exports": [
     "const RANK",
     "const TERMINAL",
@@ -80525,7 +80562,7 @@
   },
   "supabase/functions/lalamove-webhook/index.ts": {
    "path": "supabase/functions/lalamove-webhook/index.ts",
-   "lines": 1144,
+   "lines": 1095,
    "exports": [
     "function validateTimestampFreshness"
    ],
@@ -80553,26 +80590,6 @@
     {
      "table": "lalamove_orders",
      "op": "select"
-    },
-    {
-     "table": "lalamove_orders",
-     "op": "select"
-    },
-    {
-     "table": "lalamove_status_history",
-     "op": "insert"
-    },
-    {
-     "table": "lalamove_orders",
-     "op": "update"
-    },
-    {
-     "table": "webhook_events",
-     "op": "insert"
-    },
-    {
-     "table": "lalamove_status_history",
-     "op": "insert"
     },
     {
      "table": "alerts",
@@ -80729,7 +80746,6 @@
      "internal_order_id",
      "lalamove_id",
      "pickup_address",
-     "status",
      "supplier_contact"
     ],
     "alerts": [
@@ -80755,9 +80771,6 @@
      "id"
     ]
    },
-   "rpc": [
-    "end_order_tracking"
-   ],
    "env": [
     "ALLOWED_ORIGINS",
     "LALAMOVE_API_SECRET",
@@ -80787,11 +80800,6 @@
     {
      "field": "status",
      "value": "PENDING_APPROVAL",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "MATCHED",
      "kind": "escreve"
     },
     {
@@ -80838,7 +80846,7 @@
    "rule_comments": [
     "regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING').",
     "HMAC validation.",
-    "(entregue/cancelado voltava a 'ON_GOING'). A regra fica em",
+    "entao nao pode rodar depois do patch.",
     "Atualiza lalamove_id somente se ainda estiver no ID antigo (evita sobrescrever migrações posteriores)."
    ],
    "calc_fns": [
@@ -80873,6 +80881,84 @@
     "function normalizeLalamoveV3Payload"
    ],
    "doc": "Normalizacao do payload v3 da Lalamove para o contrato interno do webhook. A Lalamove v3 envia: { apiKey, timestamp (epoch em SEGUNDOS), signature, eventId, eventType, eventVersion, data: { order?, driver?, location?, balance?, updatedAt } } Exemplos oficiais: v3_Webhook_v1.5.pdf p.14 (ORDER_STATUS_ …"
+  },
+  "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts": {
+   "path": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "doc": "Etapa 093 (A-054): a atribuicao de motorista precisa passar pelo helper de status — com guarda de estado terminal e linha no historico — e nao por um UPDATE cru que rebaixava pedido concluido para 'MATCHED'.",
+   "tests": [
+    "etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico",
+    "etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status",
+    "etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido",
+    "etapa 093: pedido inexistente nao vira escrita fantasma",
+    "etapa 093: o caso DRIVER_ASSIGNED nao escreve status por fora do helper"
+   ]
+  },
+  "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": {
+   "path": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+   "lines": 126,
+   "exports": [
+    "type OrderStatusUpdaterDeps",
+    "function applyOrderStatusUpdate"
+   ],
+   "tables": [
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    },
+    {
+     "table": "lalamove_status_history",
+     "op": "insert"
+    },
+    {
+     "table": "lalamove_status_history",
+     "op": "insert"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    },
+    {
+     "table": "lalamove_status_history",
+     "op": "insert"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "update"
+    },
+    {
+     "table": "webhook_events",
+     "op": "insert"
+    },
+    {
+     "table": "lalamove_status_history",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "lalamove_orders": [
+     "id",
+     "status"
+    ]
+   },
+   "rpc": [
+    "end_order_tracking"
+   ],
+   "rule_comments": [
+    "codigo que antes estava dentro de `index.ts`, apenas parametrizado com",
+    "atribuicao apenas troca o motorista: grava o historico e sai.",
+    "Etapa 093: pedido apagado/inexistente nao pode cair em `oldStatus = null`",
+    "(entregue/cancelado voltava a 'ON_GOING'). A regra fica em"
+   ],
+   "doc": "Escrita de status do pedido a partir de webhook (etapas 060 e 093). Vive fora de `index.ts` para poder ser testada sem rede: o corpo e o mesmo codigo que antes estava dentro de `index.ts`, apenas parametrizado com `supabase`, `logger` e o tipo do evento.",
+   "calc_fns": [
+    {
+     "name": "applyOrderStatusUpdate",
+     "params": "deps: OrderStatusUpdaterDeps, orderUuid: string, newStatus: string, metadata?: Record<string, unknown>,",
+     "body": "const { supabase, logger, eventType } = deps; // Etapa 093: 'MATCHED' e o unico status interno fora do vocabulario da // Lalamove. `RANK` o posiciona junto de 'PENDING' para que um PENDING -> // MATCHED valha como avanco, e por isso `decideTransition` o leria como // REGRESSAO a partir de ON_GOING/PICKED_UP ? justamente o caso da troca de // motorista (etapa 223). Enquanto o pedido nao chegou a ser coletado a // atribuicao apenas troca o motorista: grava o historico e sai. if (newStatus === 'MAT …"
+    }
+   ]
   },
   "supabase/functions/lalamove-webhook/security.test.ts": {
    "path": "supabase/functions/lalamove-webhook/security.test.ts",
@@ -83569,10 +83655,23 @@
   }
  },
  "git": {
-  "sha": "985cc31f536714b5ebdcd6a4fe4dc09089572604",
+  "sha": "71006e9197b25bb1cefe15d364e6e26a77ec165d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "71006e9",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: DRIVER_ASSIGNED passa pela guarda de transicao e registra historico (#504)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/orderStatus.ts",
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
+    ]
+   },
    {
     "sha": "985cc31",
     "date": "2026-11-28",
@@ -83929,17 +84028,6 @@
      "supabase/functions/lalamove-uapi/import-status.ts",
      "supabase/functions/lalamove-uapi/index.ts"
     ]
-   },
-   {
-    "sha": "b273422",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: lalamove-api exige papel minimo por acao (#426)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/lalamove-api/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -83948,15 +84036,15 @@
     27
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
-    4
-   ],
-   [
-    "supabase/functions/_shared/schemas.ts",
-    4
+    "supabase/functions/lalamove-webhook/index.ts",
+    3
    ],
    [
     "supabase/functions/geo-gateway/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/lalamove-api/index.ts",
     3
    ],
    [
@@ -83970,6 +84058,14 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
+    3
+   ],
+   [
+    "supabase/functions/_shared/orderStatus.ts",
+    2
    ],
    [
     "supabase/functions/bitrix24-sync/index.ts",
@@ -84004,23 +84100,15 @@
     2
    ],
    [
-    "supabase/functions/lalamove-webhook/index.ts",
-    2
+    "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    1
    ],
    [
     "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
-    1
-   ],
-   [
-    "src/components/layout/AppLayout.tsx",
     1
    ]
   ]

@@ -826,8 +826,8 @@
    "nome": "lalamove-webhook",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
-   "arquivos": 3,
-   "linhas": 1331,
+   "arquivos": 4,
+   "linhas": 1408,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -880,7 +880,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "llm-wh",

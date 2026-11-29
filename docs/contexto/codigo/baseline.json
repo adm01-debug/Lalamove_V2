@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "985cc31f536714b5ebdcd6a4fe4dc09089572604",
+  "commit": "71006e9197b25bb1cefe15d364e6e26a77ec165d",
   "branch": "main",
-  "data_commit": "2026-11-28T22:03:57-03:00",
+  "data_commit": "2026-11-28T23:18:15-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "71006e9",
+    "data": "2026-11-28",
+    "assunto": "fix: DRIVER_ASSIGNED passa pela guarda de transicao e registra historico (#504)"
+   },
    {
     "sha": "985cc31",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "01040ba",
     "data": "2026-11-28",
     "assunto": "fix: new-device-alert so aceita userId/userEmail do proprio JWT (#436)"
-   },
-   {
-    "sha": "cfb6513",
-    "data": "2026-11-28",
-    "assunto": "fix: evaluate-driver exige papel e ignora estatisticas inventadas (#425)"
    }
   ],
-  "arquivos_mudados_7d": 482,
+  "arquivos_mudados_7d": 480,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 93
+    "mudancas": 92
    },
    {
     "pasta": "src/components/map",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
@@ -262,15 +262,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/orders/AddressAutocomplete.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
    },
    {
@@ -290,12 +290,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/_shared/contract.test.ts",
+    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
-    "mudancas": 8
+    "arquivo": "src/components/map/LiveMap.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1203,
-  "arquivos_codigo": 767,
-  "linhas_codigo": 149297,
+  "arquivos_total": 1205,
+  "arquivos_codigo": 769,
+  "linhas_codigo": 149466,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 211,
+  "testes": 212,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 157,
-   "linhas": 34134
+   "arquivos": 159,
+   "linhas": 34303
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -605,16 +605,16 @@
    "linhas": 1157
   },
   {
-   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1144
-  },
-  {
    "arquivo": "src/pages/MessagingSettingsPage.tsx",
    "linhas": 1130
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
    "linhas": 1113
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+   "linhas": 1095
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",
@@ -682,7 +682,7 @@
   }
  ],
  "qualidade": {
-  "any": 152,
+  "any": 153,
   "console_log": 433,
   "ts_ignore": 0,
   "eslint_disable": 1,

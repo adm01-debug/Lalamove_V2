@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `985cc31f53` · branch `main` · 2026-11-29 01:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71006e9197` · branch `main` · 2026-11-29 02:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -764,7 +764,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `Disponível` | compara | `src/components/ui/hover-preview.tsx` |
 | `status` | `Entregue` | compara | `src/components/ui/hover-preview.tsx` |
 | `status` | `FAILED` | compara | `src/hooks/useJobQueue.ts`<br>`src/pages/JobQueuePage.tsx` |
-| `status` | `MATCHED` | escreve | `supabase/functions/lalamove-webhook/index.ts` |
 | `status` | `OK` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
 | `status` | `ON_GOING` | compara, escreve, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/components/orders/OrderDetailModal.tsx`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/usePredictiveAnalysis.ts`<br>`src/pages/orders/OrderCard.tsx`<br>… +3 |
 | `status` | `OPEN` | compara | `src/pages/IncidentsPage.tsx` |
@@ -1391,6 +1390,10 @@ _nenhum item encontrado_
 - **computeIdempotencyKey(body: string)** — `supabase/functions/lalamove-webhook/index.ts`
   ```
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));
+  ```
+- **applyOrderStatusUpdate(deps: OrderStatusUpdaterDeps, orderUuid: string, newStatus: string, metadata?: Record<string, unknown>,)** — `supabase/functions/lalamove-webhook/orderStatusUpdate.ts`
+  ```
+  const { supabase, logger, eventType } = deps; // Etapa 093: 'MATCHED' e o unico status interno fora do vocabulario da // Lalamove. `RANK` o posiciona junto de 'PENDING' para que um PENDING -> // MATCHED valha como avanco, e por isso `decideTransition` o leria como // REGRESSAO a partir de ON_GOING/PICKED_UP ? justamente o caso da troca de // motorista (etapa 223). Enquanto o pedido nao chegou a ser coletado a // atribuicao apenas troca o motorista: grava o historico e sai. if (newStatus === 'MAT …
   ```
 - **validateHmacSignature(body: string, signature: string | null, secret: string)** — `supabase/functions/lalamove-webhook/security.ts`
   ```
@@ -2114,7 +2117,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1784 testes em 161 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1789 testes em 162 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2254,6 +2257,7 @@ _nenhum item encontrado_
 | `supabase/functions/geo-gateway/rate-limit.test.ts` | 5 | service_role nao tem sub: vira null (sem balde por usuario) · usuario comum usa o sub; sem sub cai em anon · chamada interna nao consume o balde mesmo passando de 20 rotas · a mesma chamada interna nao bloqueia o usuario real no mesmo minuto … |
 | `supabase/functions/job-worker/notification-bridge.test.ts` | 5 | M4: chegada na coleta avisa o motorista · M4: sem motorista nao ha aviso · M4: sem pedido nao ha aviso · M4: evento que fala com o contato da coleta nao vira aviso ao motorista … |
 | `supabase/functions/lalamove-uapi/statement-history.test.ts` | 5 | pagina anterior incompleta prova o fim do historico · pagina anterior cheia nao prova nada · sem pagina anterior no snapshot nao ha prova · pagina vazia mantem o formato da UAPI … |
+| `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 5 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `src/hooks/useNotificationHistory.test.ts` | 4 | historico de notificacoes lendo o ledger (etapa 138) · mapeia a linha de notification_messages para a timeline · linha sem telefone, alerta ou tentativa continua renderizavel · soma ledger e legado no mesmo criterio dos cards |
 | `src/hooks/__tests__/useFeatureFlags.test.ts` | 4 | useFeatureFlag · expõe isEnabled=true quando a flag existe e está habilitada · expõe isEnabled=false quando a flag existe mas está desligada · cai para false quando a flag não existe (kill-switch seguro) |
 | `src/hooks/__tests__/useIncidents.test.ts` | 4 | useIncidents · deve buscar e mapear incidentes corretamente · deve lidar com erro na busca · deve retornar lista vazia quando sem dados |
@@ -2643,8 +2647,12 @@ _nenhum item encontrado_
 | * Faixa de linhas da página (mesma regra do `range` do PostgREST). */ | `supabase/functions/lalamove-uapi/statement-items.ts` |
 | regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING'). | `supabase/functions/lalamove-webhook/index.ts` |
 | HMAC validation. | `supabase/functions/lalamove-webhook/index.ts` |
-| (entregue/cancelado voltava a 'ON_GOING'). A regra fica em | `supabase/functions/lalamove-webhook/index.ts` |
+| entao nao pode rodar depois do patch. | `supabase/functions/lalamove-webhook/index.ts` |
 | Atualiza lalamove_id somente se ainda estiver no ID antigo (evita sobrescrever migrações posteriores). | `supabase/functions/lalamove-webhook/index.ts` |
+| codigo que antes estava dentro de `index.ts`, apenas parametrizado com | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
+| atribuicao apenas troca o motorista: grava o historico e sai. | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
+| Etapa 093: pedido apagado/inexistente nao pode cair em `oldStatus = null` | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
+| (entregue/cancelado voltava a 'ON_GOING'). A regra fica em | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
 | ── HMAC Validation (FAIL-CLOSED) ── | `supabase/functions/lalamove-webhook/security.ts` |
 | nao pode gerar alerta CRITICAL de integracao. Assinatura presente e invalida | `supabase/functions/lalamove-webhook/security.ts` |
 | ── Lalamove v3 body-signature validation ── | `supabase/functions/lalamove-webhook/security.ts` |

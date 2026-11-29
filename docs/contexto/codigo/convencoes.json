@@ -21,7 +21,7 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (65)",
+   "supabase/functions/<edge> (66)",
    "co-localizado (__tests__) (63)",
    "guards em scripts/ (47)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: DRIVER_ASSIGNED passa pela guarda de transicao e registra historico (#504)",
    "fix: tokens da UAPI deixam de ser legiveis pelo navegador (etapa 019) (#432)",
    "infra: tira a chave do dispatcher de cron.job.command (#430)",
    "fix: fecha escalada de privilegio em user_roles (qualquer logado virava admin) (#422)",
-   "fix: alertas em tempo real passam a ter um unico assinante no AppLayout (#496)",
-   "fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)"
+   "fix: alertas em tempo real passam a ter um unico assinante no AppLayout (#496)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

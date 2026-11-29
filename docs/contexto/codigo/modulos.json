@@ -1451,9 +1451,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 92,
-   "testes": 65,
-   "linhas": 24056,
+   "arquivos": 93,
+   "testes": 66,
+   "linhas": 24134,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
