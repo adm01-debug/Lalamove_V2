@@ -29,7 +29,10 @@ Seis entradas com peso fixo (`README.md` > Cálculo do Score de Risco): taxa de 
 incidentes **20%**, atraso médio **15%**, avaliação **15%**, recência da última entrega **15%**, volume de
 entregas **10%** → score 0–10 e faixa `LOW 0–2,5 · MEDIUM 2,5–5 · HIGH 5–7,5 · CRITICAL 7,5–10`.
 Mudar peso ou faixa = mudar o cálculo (edge `evaluate-driver`), o que a UI mostra e o que as regras de
-`/risk-rules` disparam: os três juntos, no mesmo PR, ou o número da tela deixa de bater com o alerta.
+`/risk-rules` disparam: os três juntos, no mesmo PR, ou o número da tela deixa de bater com o alerta. Uma unica fonte escreve `drivers.risk_score`/`risk_level`: a edge `evaluate-driver`.
+As mutations de incidente (`src/hooks/useIncidents.ts`) e as acoes de whitelist/blacklist chamam essa
+edge; nao reintroduza formula no navegador ? ela desconhece whitelist/blacklist e revertia o score 10 da
+blacklist a cada incidente editado.
 
 ## Fila de aprovações
 
