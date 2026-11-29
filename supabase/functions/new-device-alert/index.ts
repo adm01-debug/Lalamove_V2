@@ -11,7 +11,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { authorizeCaller } from "./authorize.ts";
-import { clientIpFrom } from "./client-ip.ts";
+import { clientIpFrom } from "../_shared/client-ip.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 
