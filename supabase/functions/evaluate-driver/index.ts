@@ -8,6 +8,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { riskLevelFromScore, type RiskLevel } from "../_shared/risk.ts";
 
 // ============= TYPES =============
 
@@ -71,7 +72,7 @@ interface EvaluationResult {
   requiresManualApproval: boolean;
   autoBlocked: boolean;
   riskScore: number;
-  riskLevel: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  riskLevel: RiskLevel;
   riskFactors: RiskFactor[];
   riskReasons: string[];
   recommendation: string;
@@ -261,12 +262,8 @@ function calculateRiskAnalysis(
     ? Math.min(10, totalScore / factors.length) 
     : 0;
 
-  // Determinar risk level
-  let level: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-  if (normalizedScore >= 8) level = 'CRITICAL';
-  else if (normalizedScore >= 5) level = 'HIGH';
-  else if (normalizedScore >= 3) level = 'MEDIUM';
-  else level = 'LOW';
+  // Determinar risk level (cortes unicos em _shared/risk.ts, iguais aos da UI)
+  const level: RiskLevel = riskLevelFromScore(normalizedScore);
 
   // Gerar razões
   const reasons: string[] = [];

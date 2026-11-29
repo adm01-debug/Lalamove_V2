@@ -19,6 +19,7 @@ import { RiskScoreGauge } from '@/components/dashboard/RiskScoreGauge';
 import { UrgencyIndicator, PriorityBadge, UrgencyRing } from './UrgencyIndicator';
 import { DriverApproval } from '@/types';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { riskLevelFromScore } from '@/lib/riskLevel';
 
 interface SwipeableApprovalCardProps {
   approval: DriverApproval;
@@ -84,7 +85,8 @@ export function SwipeableApprovalCard({
     setSwipeState('idle');
   }, [approval, onApprove, onReject, x]);
 
-  const riskLevel = approval.riskScore >= 7 ? 'critical' : approval.riskScore >= 5 ? 'warning' : 'info';
+  const risk = riskLevelFromScore(approval.riskScore);
+  const riskLevel = risk === 'CRITICAL' ? 'critical' : risk === 'HIGH' || risk === 'MEDIUM' ? 'warning' : 'info';
   const riskColors = {
     critical: 'border-destructive/40',
     warning: 'border-warning/40',
@@ -435,7 +437,8 @@ export function CompactApprovalCard({
   onClick,
   isProcessing = false,
 }: CompactApprovalCardProps) {
-  const riskLevel = approval.riskScore >= 7 ? 'critical' : approval.riskScore >= 5 ? 'warning' : 'info';
+  const risk = riskLevelFromScore(approval.riskScore);
+  const riskLevel = risk === 'CRITICAL' ? 'critical' : risk === 'HIGH' || risk === 'MEDIUM' ? 'warning' : 'info';
 
   return (
     <motion.div

@@ -11,6 +11,7 @@ import { DriverApproval } from '@/types';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
+import { riskLevelFromScore } from '@/lib/riskLevel';
 
 export function ApprovalCard({ approval, onApprove, onReject, onWhitelist, onBlacklist, isProcessing }: {
   approval: DriverApproval;
@@ -21,7 +22,8 @@ export function ApprovalCard({ approval, onApprove, onReject, onWhitelist, onBla
   isProcessing: boolean;
 }) {
   const [notes, setNotes] = useState('');
-  const riskLevel = approval.riskScore >= 7 ? 'critical' : approval.riskScore >= 5 ? 'warning' : 'info';
+  const risk = riskLevelFromScore(approval.riskScore);
+  const riskLevel = risk === 'CRITICAL' ? 'critical' : risk === 'HIGH' || risk === 'MEDIUM' ? 'warning' : 'info';
   const riskColors = {
     critical: { bg: 'from-destructive/20 via-destructive/10', border: 'border-destructive/30' },
     warning: { bg: 'from-warning/20 via-warning/10', border: 'border-warning/30' },
