@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "9f9292d0fe397ca0e682da9466d8a6717d779008",
+  "commit": "6cc16e93ee636db59c7b1628e3dc4e46acf7fe57",
   "branch": "main",
-  "data_commit": "2026-11-28T23:27:46-03:00",
+  "data_commit": "2026-11-28T23:55:46-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "6cc16e9",
+    "data": "2026-11-28",
+    "assunto": "docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)"
+   },
    {
     "sha": "9f9292d",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "d1c8152",
     "data": "2026-11-28",
     "assunto": "fix: IP do dispositivo vem da requisicao, nao do corpo (#439)"
-   },
-   {
-    "sha": "8681a09",
-    "data": "2026-11-28",
-    "assunto": "fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)"
    }
   ],
-  "arquivos_mudados_7d": 470,
+  "arquivos_mudados_7d": 460,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -160,12 +160,12 @@
     "mudancas": 36
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 34
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 33
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 34
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",

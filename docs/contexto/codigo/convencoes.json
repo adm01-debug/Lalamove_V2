@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)",
    "fix: decisao da fila de aprovacao exige estado pendente e o desfazer respeita blacklist (#505)",
    "fix: DRIVER_ASSIGNED passa pela guarda de transicao e registra historico (#504)",
    "fix: tokens da UAPI deixam de ser legiveis pelo navegador (etapa 019) (#432)",
-   "infra: tira a chave do dispatcher de cron.job.command (#430)",
-   "fix: fecha escalada de privilegio em user_roles (qualquer logado virava admin) (#422)"
+   "infra: tira a chave do dispatcher de cron.job.command (#430)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 03:17 UTC
+
+- **functions** alterado (1): `public.end_order_tracking(p_order_id uuid, p_reason text)`
+
 ## 2026-11-29 01:56 UTC
 
 - **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.is_aal2()`

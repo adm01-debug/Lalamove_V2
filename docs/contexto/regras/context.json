@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9f9292d0fe397ca0e682da9466d8a6717d779008",
+  "sha": "6cc16e93ee636db59c7b1628e3dc4e46acf7fe57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 02:33 UTC",
+  "generated_at": "2026-11-29 03:16 UTC",
   "files_total": 1200,
   "code_files": 1009,
   "code_lines": 172618
@@ -83821,10 +83821,20 @@
   }
  },
  "git": {
-  "sha": "9f9292d0fe397ca0e682da9466d8a6717d779008",
+  "sha": "6cc16e93ee636db59c7b1628e3dc4e46acf7fe57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "6cc16e9",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs: indexa P-14, P-15 e P-16 no backlog e conclui P-13 (etapa 101) (#512)",
+    "files": [
+     "docs/pendencias/README.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "9f9292d",
     "date": "2026-11-28",
@@ -84180,19 +84190,6 @@
      "supabase/functions/test-notification/webhook.test.ts",
      "supabase/functions/test-notification/webhook.ts"
     ]
-   },
-   {
-    "sha": "da51bca",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: papel minimo em route-analyzer, rotate-tokens e provider-status (#427)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/auth.ts",
-     "supabase/functions/geo-gateway/index.ts",
-     "supabase/functions/rotate-tokens/index.ts",
-     "supabase/functions/route-analyzer/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -84205,19 +84202,11 @@
     3
    ],
    [
-    "supabase/functions/geo-gateway/index.ts",
-    3
-   ],
-   [
     "supabase/functions/lalamove-api/index.ts",
     3
    ],
    [
     "supabase/functions/new-device-alert/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/route-analyzer/index.ts",
     3
    ],
    [
@@ -84245,6 +84234,10 @@
     2
    ],
    [
+    "supabase/functions/geo-gateway/index.ts",
+    2
+   ],
+   [
     "supabase/functions/get-mapbox-token/index.ts",
     2
    ],
@@ -84253,12 +84246,16 @@
     2
    ],
    [
-    "supabase/functions/rotate-tokens/index.ts",
+    "supabase/functions/route-analyzer/index.ts",
     2
    ],
    [
     "supabase/functions/test-notification/index.ts",
     2
+   ],
+   [
+    "docs/pendencias/README.md",
+    1
    ],
    [
     "src/hooks/__tests__/useApprovalActions.test.tsx",
