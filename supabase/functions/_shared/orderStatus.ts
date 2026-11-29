@@ -96,3 +96,28 @@ export function decideTransition(
 
   return { apply: true };
 }
+
+/** Efeitos colaterais que um status desdobrado precisa disparar. */
+export type StatusEffect = 'coleta' | 'conclusao' | 'cancelamento';
+
+/**
+ * A v3 manda tudo como `ORDER_STATUS_CHANGED` com o status dentro de
+ * `data.order.status`. Os handlers por evento (ORDER_COMPLETED,
+ * ORDER_CANCELLED, ORDER_PICKED_UP) herdados do contrato interno nunca
+ * recebiam trafego real, entao o status desdobrado e quem decide quais efeitos
+ * rodar. Sem isso o contador de entregas do motorista fica em zero e ninguem e
+ * avisado do cancelamento.
+ */
+export function efeitosDoStatus(internalStatus: string): StatusEffect[] {
+  switch (internalStatus) {
+    case 'PICKED_UP':
+      return ['coleta'];
+    case 'COMPLETED':
+      return ['conclusao'];
+    case 'CANCELLED':
+      return ['cancelamento'];
+    default:
+      return [];
+  }
+}
+
