@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "7e1ff61e556669b9c8b43e0ef4eba44d6af88d98",
+  "commit": "48b93ee398c73b758750573b8119ff8d5cf204bd",
   "branch": "main",
-  "data_commit": "2026-11-29T13:35:35-03:00",
+  "data_commit": "2026-11-29T13:35:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "48b93ee",
+    "data": "2026-11-29",
+    "assunto": "fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)"
+   },
+   {
+    "sha": "08e8416",
+    "data": "2026-11-29",
+    "assunto": "chore: AGENTS.md aponta geo-gateway e pendencias refletem a realidade (etapas 145+146) (#571)"
+   },
    {
     "sha": "7e1ff61",
     "data": "2026-11-29",
@@ -121,19 +131,9 @@
     "sha": "7aea89b",
     "data": "2026-11-29",
     "assunto": "fix: relatorio de custo soma em centavos e usa um so denominador (etapa 124) (#535)"
-   },
-   {
-    "sha": "b35c179",
-    "data": "2026-11-29",
-    "assunto": "fix(preditiva): pontualidade real no lugar do percentual fixo e filtro de risco correto (#532)"
-   },
-   {
-    "sha": "c201b5b",
-    "data": "2026-11-29",
-    "assunto": "fix(risco): cortes unicos 2,5/5/7,5 na edge e na UI (etapa 120) (#531)"
    }
   ],
-  "arquivos_mudados_7d": 437,
+  "arquivos_mudados_7d": 440,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 67
+    "mudancas": 69
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 61
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/functions/job-worker",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "supabase/functions/send-notification",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 61
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1242,
-  "arquivos_codigo": 805,
-  "linhas_codigo": 151144,
+  "arquivos_total": 1243,
+  "arquivos_codigo": 806,
+  "linhas_codigo": 151295,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 237,
+  "testes": 238,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -515,8 +515,8 @@
    "linhas": 234
   },
   "src/components": {
-   "arquivos": 171,
-   "linhas": 30480
+   "arquivos": 172,
+   "linhas": 30631
   },
   "src/hooks": {
    "arquivos": 128,

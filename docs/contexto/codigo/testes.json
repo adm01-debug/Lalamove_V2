@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 237,
+ "total": 238,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 68,
   "guard (node --test)": 34,
-  "unit (vitest)": 117
+  "unit (vitest)": 118
  },
  "onde_ficam": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 41
+   "arquivos": 42
   },
   {
    "padrao": "e2e/",
@@ -692,6 +692,15 @@
     "src/components/map/hooks/useTrackingData.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 90,
+   "testa": [
+    "src/components/map/hooks/useMapMarkers.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/components/orders/AddressAutocomplete.test.tsx",
@@ -2211,7 +2220,7 @@
   "src/components/map/googleLayers.ts": 1,
   "src/components/map/hooks/useGoogleMapsLoader.ts": 1,
   "src/components/map/hooks/useMapAlerts.ts": 1,
-  "src/components/map/hooks/useMapMarkers.ts": 2,
+  "src/components/map/hooks/useMapMarkers.ts": 3,
   "src/components/map/hooks/useMapboxToken.ts": 1,
   "src/components/map/hooks/useTrackingData.ts": 4,
   "src/components/map/mapLayers.ts": 1,

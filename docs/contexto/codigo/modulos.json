@@ -912,8 +912,8 @@
   {
    "modulo": "components/map",
    "arquivos": 20,
-   "testes": 13,
-   "linhas": 4459,
+   "testes": 14,
+   "linhas": 4520,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e1ff61e55` · branch `main` · 2026-11-29 16:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `48b93ee398` · branch `main` · 2026-11-29 16:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2162,7 +2162,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1928 testes em 187 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1939 testes em 188 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2221,6 +2221,7 @@ _nenhum item encontrado_
 | `supabase/functions/passkey-login/verify.test.ts` | 12 | assercao valida autentica o dono da credencial e consome o challenge · assinatura adulterada e 401 e nada e consumido · credencial de outra chave nao autentica (assinatura de terceiro) · origin diferente e 401 (cerimonia de outro site) … |
 | `supabase/functions/send-notification/static-map.test.ts` | 12 | só as aproximações levam imagem · markers na ordem coleta → entrega → motorista, com rota quando há 2+ pontos · rota de um ponto só não vira path (path exige 2) · sem nenhum ponto não gera request (Google exige center/markers/path) … |
 | `scripts/db-audit/psql-environment.test.mjs` | 11 | separates URI parameters, preserves TLS and hides credentials in private temporary passfile · cleans the exact temporary password file on child failure · IPv6, escaped usernames/databases and empty password preserve libpq semantics · rejects URI overrides/ambiguous options: ${query.split( … |
+| `src/components/map/hooks/useMapMarkers.route-cleanup.test.ts` | 11 | removeRouteLayer · remove a camada ANTES da source (o Mapbox recusa a ordem inversa) · nao explode quando o estilo ja trocou e nada existe · engole o erro quando o estilo esta no meio de uma troca … |
 | `src/components/orders/AddressAutocomplete.test.tsx` | 11 | AddressAutocomplete — estados de falha (etapa 40) · 429 mostra  · erro sem status (rede) tem mensagem distinta do 429 · sem resultado e sem falha sugere incluir número ou CEP … |
 | `src/hooks/useSLOAvailability.test.ts` | 11 | availabilityPercent (A-044) · nunca fica negativo nem passa de 100, mesmo com mais falhas que requisicoes · calcula o percentual simples · sem requisicoes e 100 (nada falhou) … |
 | `src/lib/geo-gateway.test.ts` | 11 | countMapLoad · chama geo-gateway com a action count-map-load e o provider informado · nunca lança quando invoke retorna error (telemetria best-effort) · nunca lança quando invoke rejeita (ex.: rede fora) … |
@@ -2513,7 +2514,9 @@ _nenhum item encontrado_
 | * `expected_route` chega como `jsonb` do banco. Delega a validacao para | `src/components/map/googleLayers.ts` |
 | * Deve ser chamada dentro do handler `style.load` do Mapbox, pois camadas só | `src/components/map/mapLayers.ts` |
 | Lista completa de veículos no tooltip (sem limite de 3). | `src/components/map/markerFactories.ts` |
+| * Subconjunto mínimo de `mapboxgl.Map` usado na limpeza de camadas de rota. */ | `src/components/map/hooks/useMapMarkers.ts` |
 | * Destroi todos os markers e limpa refs internas. Deve ser invocada no | `src/components/map/hooks/useMapMarkers.ts` |
+| Pedido que deixou de ter coleta/entrega no snapshot nao pode deixar pino orfao. | `src/components/map/hooks/useMapMarkers.ts` |
 | Auto-fit apenas quando não há seleção ativa. | `src/components/map/hooks/useMapMarkers.ts` |
 | * Etapa 40: separa "acabou o orçamento / limite do provedor" (429) de "caiu a rede" | `src/components/orders/AddressAutocomplete.tsx` |
 | não pode descobrir na cotação que ficou sem busca de endereço. | `src/components/orders/AddressAutocomplete.tsx` |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7e1ff61e556669b9c8b43e0ef4eba44d6af88d98",
+  "sha": "48b93ee398c73b758750573b8119ff8d5cf204bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 16:36 UTC",
-  "files_total": 1236,
-  "code_files": 1044,
-  "code_lines": 174171
+  "generated_at": "2026-11-29 16:37 UTC",
+  "files_total": 1237,
+  "code_files": 1045,
+  "code_lines": 174322
  },
  "version": "1.3.2",
- "facts_hash": "1abd540edaefc3e1",
+ "facts_hash": "0af1ff4bde0807e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 442,
+   ".ts": 443,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -21091,7 +21091,7 @@
     "file": ".github/workflows/inventario-estado-semanal.yml"
    }
   ],
-  "components_count": 172,
+  "components_count": 173,
   "hooks": [
    {
     "name": "useOrders",
@@ -22649,8 +22649,8 @@
   },
   {
    "module": "src/components",
-   "files": 171,
-   "lines": 30480,
+   "files": 172,
+   "lines": 30631,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22821,8 +22821,8 @@
     "src/components/map/__tests__/markerFactories.test.ts",
     "src/components/map/hooks/useGoogleMapsLoader.ts",
     "src/components/map/hooks/useMapAlerts.ts",
-    "src/components/map/hooks/useMapMarkers.ts",
-    "src/components/map/hooks/useMapboxToken.ts"
+    "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "src/components/map/hooks/useMapMarkers.ts"
    ]
   },
   {
@@ -28954,7 +28954,15 @@
    },
    {
     "file": "src/components/map/hooks/useMapMarkers.ts",
+    "text": "* Subconjunto mínimo de `mapboxgl.Map` usado na limpeza de camadas de rota. */"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.ts",
     "text": "* Destroi todos os markers e limpa refs internas. Deve ser invocada no"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.ts",
+    "text": "Pedido que deixou de ter coleta/entrega no snapshot nao pode deixar pino orfao."
    },
    {
     "file": "src/components/map/hooks/useMapMarkers.ts",
@@ -40760,6 +40768,50 @@
    {
     "file": "src/components/map/__tests__/markerFactories.test.ts",
     "name": "dispara show-driver-history sem onclick inline (dados via atributos, string pura)"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "removeRouteLayer"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "remove a camada ANTES da source (o Mapbox recusa a ordem inversa)"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "nao explode quando o estilo ja trocou e nada existe"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "engole o erro quando o estilo esta no meio de uma troca"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "sem mapa nao faz nada"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "pinos orfaos de pedido encerrado"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "remove pickup, delivery e stopped do pedido que saiu"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "pedido sem pinos nao quebra"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "ligacao no hook (etapa 152)"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "o laco de reconciliacao limpa rota e pinos do id que saiu"
+   },
+   {
+    "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    "name": "resetMarkers esvazia o Set de rotas (sem deixar id preso)"
    },
    {
     "file": "src/components/map/hooks/__tests__/parseExpectedRoute.test.ts",
@@ -66062,11 +66114,36 @@
     "useMapAlerts"
    ]
   },
+  "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts": {
+   "path": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+   "lines": 90,
+   "is_test": true,
+   "errors": [
+    "Style is not done loading"
+   ],
+   "tests": [
+    "removeRouteLayer",
+    "remove a camada ANTES da source (o Mapbox recusa a ordem inversa)",
+    "nao explode quando o estilo ja trocou e nada existe",
+    "engole o erro quando o estilo esta no meio de uma troca",
+    "sem mapa nao faz nada",
+    "pinos orfaos de pedido encerrado",
+    "remove pickup, delivery e stopped do pedido que saiu",
+    "pedido sem pinos nao quebra",
+    "ligacao no hook (etapa 152)",
+    "o laco de reconciliacao limpa rota e pinos do id que saiu",
+    "resetMarkers esvazia o Set de rotas (sem deixar id preso)"
+   ]
+  },
   "src/components/map/hooks/useMapMarkers.ts": {
    "path": "src/components/map/hooks/useMapMarkers.ts",
-   "lines": 429,
+   "lines": 490,
    "exports": [
     "function parseExpectedRoute",
+    "interface LayerRemover",
+    "function removeRouteLayer",
+    "function removeMarker",
+    "function removePointMarkersFor",
     "function useMapMarkers"
    ],
    "status_values": [
@@ -66102,7 +66179,9 @@
     }
    ],
    "rule_comments": [
+    "* Subconjunto mínimo de `mapboxgl.Map` usado na limpeza de camadas de rota. */",
     "* Destroi todos os markers e limpa refs internas. Deve ser invocada no",
+    "Pedido que deixou de ter coleta/entrega no snapshot nao pode deixar pino orfao.",
     "Auto-fit apenas quando não há seleção ativa."
    ],
    "hooks": [
@@ -85288,10 +85367,32 @@
   }
  },
  "git": {
-  "sha": "7e1ff61e556669b9c8b43e0ef4eba44d6af88d98",
+  "sha": "48b93ee398c73b758750573b8119ff8d5cf204bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "48b93ee",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+     "src/components/map/hooks/useMapMarkers.ts"
+    ]
+   },
+   {
+    "sha": "08e8416",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: AGENTS.md aponta geo-gateway e pendencias refletem a realidade (etapas 145+146) (#571)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/pendencias-dono.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "7e1ff61",
     "date": "2026-11-29",
@@ -85628,35 +85729,12 @@
      "docs/qa/05-PROGRESSO.md",
      "src/hooks/useIncidents.ts"
     ]
-   },
-   {
-    "sha": "d026853",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(health): sonda da Lalamove usa a edge lalamove-api em vez de /v3/ping com Bearer (#527)",
-    "files": [
-     "docs/LALAMOVE_API_V3.md",
-     "supabase/functions/check-external-api/cache.test.ts",
-     "supabase/functions/check-external-api/cache.ts",
-     "supabase/functions/check-external-api/classify.test.ts",
-     "supabase/functions/check-external-api/classify.ts",
-     "supabase/functions/check-external-api/index.ts"
-    ]
-   },
-   {
-    "sha": "9f40ff0",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(route-analyzer): prompt sem PII e resposta de IA vazia nao vira sucesso (#528)",
-    "files": [
-     "supabase/functions/route-analyzer/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    22
    ],
    [
     "src/hooks/useAnalyticsData.ts",
@@ -85685,6 +85763,22 @@
    [
     "docs/agentes/regras-dominio.md",
     2
+   ],
+   [
+    "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+    1
+   ],
+   [
+    "src/components/map/hooks/useMapMarkers.ts",
+    1
+   ],
+   [
+    "AGENTS.md",
+    1
+   ],
+   [
+    "docs/agentes/pendencias-dono.md",
+    1
    ],
    [
     "src/pages/GeoBlockingPage.tsx",
@@ -85716,22 +85810,6 @@
    ],
    [
     "src/components/orders/OrderGeoEvents.test.tsx",
-    1
-   ],
-   [
-    "src/components/orders/OrderGeoEvents.tsx",
-    1
-   ],
-   [
-    "src/components/orders/StatusTimeline.test.tsx",
-    1
-   ],
-   [
-    "src/components/orders/StatusTimeline.tsx",
-    1
-   ],
-   [
-    "src/components/map/MapSettingsPanel.tsx",
     1
    ]
   ]

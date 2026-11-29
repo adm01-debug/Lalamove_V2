@@ -144,7 +144,7 @@
    "hooks_exportados": [
     "useMapMarkers"
    ],
-   "linhas": 429,
+   "linhas": 490,
    "dominio": "components/map",
    "tabelas": [],
    "rpcs": [],
@@ -160,7 +160,7 @@
     "src/components/map/OrderTrackingMap.tsx",
     "src/components/map/googleLayers.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/components/map/hooks/useTrackingData.ts",
