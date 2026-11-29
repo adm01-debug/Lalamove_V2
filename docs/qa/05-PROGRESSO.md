@@ -372,7 +372,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 
 ### Onda 4 — Funcionalidades incompletas
 
-- [ ] 142 — A matriz de special requests da edge divergiu do catálogo oficial: todo extra pago escolhido na tela é descartado em silêncio antes da cotação — onda 4 — Alta
+- [x] 142 — A matriz de special requests da edge divergiu do catálogo oficial: todo extra pago escolhido na tela é descartado em silêncio antes da cotação — onda 4 — Alta
 - [x] 143 — IP Whitelist e Bloqueio Geográfico são telas de segurança que nenhum código aplica — onda 4 — Alta
 - [x] 144 — Dashboard de Analytics mostra variação percentual inventada (+12%, +8%, -3%, -15%) como "vs período anterior" — onda 4 — Alta
 - [x] 145 — AGENTS.md indica a edge mapbox-proxy como o proxy do Mapbox; ela foi removida do repo na etapa 61 — onda 4 — Média
