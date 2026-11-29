@@ -28,14 +28,22 @@ function perimetroDoBaseline() {
   return JSON.parse(JSON.stringify(perimetro));
 }
 
-test('baseline versionado: campos que o repo realmente tem hoje (medido 2026-11-08)', () => {
-  assert.equal(BASELINE.repo.private, true, 'Lalamove_V2 e privado');
+test('baseline versionado: campos que o repo realmente tem hoje (medido 2026-11-29)', () => {
   assert.equal(BASELINE.repo.default_branch, 'main');
-  assert.equal(BASELINE.branch_main.protected, false, 'main NAO tem branch protection (AGENTS.md: o gate e o agente)');
-  assert.equal(BASELINE.rulesets_count, 0);
+  assert.equal(BASELINE.branch_main.protected, true, 'main TEM branch protection');
+  assert.ok(BASELINE.branch_protection_main, 'a protecao e conferida, nao mais ponto cego');
   assert.ok(
-    BASELINE.nao_verificavel_automaticamente.branch_protection_main,
-    'o detalhe da branch protection e ponto cego declarado (exige administration:read)',
+    Array.isArray(BASELINE.branch_protection_main.required_status_checks) &&
+      BASELINE.branch_protection_main.required_status_checks.length > 0,
+    'os required checks sao conferidos',
+  );
+  assert.equal(BASELINE.branch_protection_main.enforce_admins, true);
+  assert.equal(BASELINE.branch_protection_main.allow_force_pushes, false);
+  assert.equal(BASELINE.rulesets_count, 0);
+  assert.equal(
+    BASELINE.branch_protection_main.required_approving_review_count,
+    undefined,
+    'campo que o guarda nao le fica FORA do baseline (viraria alarme de ponto cego)',
   );
 });
 
@@ -161,11 +169,11 @@ test('main --entrada: OK no perimetro medido, 1 com divergencia, 2 em argumento 
   const diferente = path.join(dir, 'diferente.json');
   writeFileSync(igual, JSON.stringify({ perimetro: perimetroDoBaseline(), pontosCegos: [] }));
   const divergente = perimetroDoBaseline();
-  divergente.repo.private = false;
+  divergente.branch_protection_main.strict = true;
   writeFileSync(diferente, JSON.stringify({ perimetro: divergente, pontosCegos: [] }));
 
   assert.equal(await main(['--entrada', igual]), 0);
-  assert.equal(await main(['--entrada', diferente]), 1, 'repo virar publico e divergencia');
+  assert.equal(await main(['--entrada', diferente]), 1, 'strict virar true e divergencia');
   assert.equal(await main(['--argumento-que-nao-existe']), 2);
 });
 
