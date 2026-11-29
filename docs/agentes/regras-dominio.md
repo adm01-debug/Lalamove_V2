@@ -34,6 +34,10 @@ As mutations de incidente (`src/hooks/useIncidents.ts`) e as acoes de whitelist/
 edge; nao reintroduza formula no navegador ? ela desconhece whitelist/blacklist e revertia o score 10 da
 blacklist a cada incidente editado.
 
+Os cortes vivem em **um só lugar de cada lado**: `supabase/functions/_shared/risk.ts` (edge) e
+`src/lib/riskLevel.ts` (front) — o front não importa de `supabase/`, então os valores são
+duplicados de propósito e travados por `risk.test.ts` nos dois lados: mude os dois, ou o teste cai.
+
 ## Fila de aprovações
 
 - A fila (`driver_approval_queue`) tem **contador de espera** com urgência progressiva — limites de

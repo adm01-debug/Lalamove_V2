@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Check, X, AlertTriangle, User, Hand } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { riskLevelFromScore } from '@/lib/riskLevel';
 import { UrgencyIndicator, PriorityBadge, UrgencyRing } from '@/components/approvals/UrgencyIndicator';
 import { SwipeableListItem, createSwipeAction } from '@/components/ui/swipeable-list';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -15,16 +16,18 @@ interface ApprovalQueueProps {
 }
 
 function getRiskColor(score: number): string {
-  if (score >= 8) return 'text-destructive';
-  if (score >= 6) return 'text-warning';
-  if (score >= 4) return 'text-muted-foreground';
+  const level = riskLevelFromScore(score);
+  if (level === 'CRITICAL') return 'text-destructive';
+  if (level === 'HIGH') return 'text-warning';
+  if (level === 'MEDIUM') return 'text-muted-foreground';
   return 'text-success';
 }
 
 function getRiskBg(score: number): string {
-  if (score >= 8) return 'bg-destructive/20';
-  if (score >= 6) return 'bg-warning/20';
-  if (score >= 4) return 'bg-muted';
+  const level = riskLevelFromScore(score);
+  if (level === 'CRITICAL') return 'bg-destructive/20';
+  if (level === 'HIGH') return 'bg-warning/20';
+  if (level === 'MEDIUM') return 'bg-muted';
   return 'bg-success/20';
 }
 

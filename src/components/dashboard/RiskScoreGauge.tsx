@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { riskLevelFromScore } from '@/lib/riskLevel';
 
 interface RiskScoreGaugeProps {
   score: number;
@@ -8,9 +9,10 @@ interface RiskScoreGaugeProps {
 }
 
 function getRiskLevel(score: number): { label: string; color: string } {
-  if (score >= 8) return { label: 'Crítico', color: 'text-destructive' };
-  if (score >= 6) return { label: 'Alto', color: 'text-warning' };
-  if (score >= 4) return { label: 'Médio', color: 'text-muted-foreground' };
+  const level = riskLevelFromScore(score);
+  if (level === 'CRITICAL') return { label: 'Crítico', color: 'text-destructive' };
+  if (level === 'HIGH') return { label: 'Alto', color: 'text-warning' };
+  if (level === 'MEDIUM') return { label: 'Médio', color: 'text-muted-foreground' };
   return { label: 'Baixo', color: 'text-success' };
 }
 
