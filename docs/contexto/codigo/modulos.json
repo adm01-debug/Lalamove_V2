@@ -1677,7 +1677,7 @@
    "modulo": "hooks",
    "arquivos": 87,
    "testes": 4,
-   "linhas": 16402,
+   "linhas": 16414,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2609,7 +2609,7 @@
    "modulo": "pages",
    "arquivos": 57,
    "testes": 3,
-   "linhas": 17793,
+   "linhas": 17796,
    "itens_menu": [
     "Dashboard Analytics",
     "Dashboard SLA",

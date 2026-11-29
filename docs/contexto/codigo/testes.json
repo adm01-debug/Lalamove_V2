@@ -941,12 +941,12 @@
   {
    "arquivo": "src/hooks/__tests__/useSLAMetrics.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 140,
+   "linhas": 156,
    "testa": [
     "src/hooks/useSLAMetrics.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useTrackingHistory.test.ts",

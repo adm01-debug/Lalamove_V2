@@ -1306,7 +1306,8 @@
   ],
   "src/hooks/useSLAMetrics.ts": [
    "src/hooks/useRealtimeSubscriptions.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/utils/logger.ts"
   ],
   "src/hooks/useSLOMetrics.ts": [
    "src/integrations/supabase/client.ts"

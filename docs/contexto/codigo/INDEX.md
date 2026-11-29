@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `bb946791a02e8b22c7ab11239e266e1d1da04c19` (2026-11-28T20:47:33-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `71380813adc1d8678cb73f357ff0390ed9daba1b` (2026-11-28T21:27:18-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1199 |
 | arquivos_codigo | 766 |
-| linhas_codigo | 149210 |
+| linhas_codigo | 149241 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -295,13 +295,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10269 nós · 21399 arestas · 716 comunidades · grafo do commit `bb946791`
-- comunidades maiores: cn (258), button.tsx (143), AppLayout.tsx (142), ref_https (126), badge.tsx (123), Sidebar.tsx (108), @tanstack/react-query (106), 4. Componentes, hooks, libs e estado — **revisado** (100), client.ts (98), ref_node_path (97), AlertConfigCard.tsx (93), types/index.ts (81)
+- 10269 nós · 21403 arestas · 713 comunidades · grafo do commit `71380813`
+- comunidades maiores: cn (258), button.tsx (143), badge.tsx (123), geo-gateway/index.ts (122), @tanstack/react-query (109), Sidebar.tsx (108), client.ts (106), 4. Componentes, hooks, libs e estado — **revisado** (100), ref_node_path (97), AppLayout.tsx (96), AlertConfigCard.tsx (93), schemas.ts (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), useFuseSearchWithMatches() (src/hooks/useFuseSearch.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
-- docs/qa/05-PROGRESSO.md (27)
+- docs/qa/05-PROGRESSO.md (28)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (19)
 - supabase/functions/_shared/schemas.ts (18)
@@ -398,6 +398,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-11-28 `7138081` fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)
+- 2026-11-28 `7b1435a` docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)
 - 2026-11-28 `bb94679` fix: CORS decidido por origem da requisicao (etapa 058) (#470)
 - 2026-11-28 `bbdcad2` docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)
 - 2026-11-28 `0655de1` fix: guarda de transicao de status no webhook (etapa 060) (#472)
@@ -411,8 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-28 `2814d75` fix: papel temporario vencido deixa de liberar acesso na interface (#449)
 - 2026-11-28 `fd1d050` fix: login por biometria verifica a assinatura no servidor (#438)
 - 2026-11-28 `32c7f3b` fix: exportacao em PDF escapa o texto do banco (#448)
-- 2026-11-28 `a9260c5` fix: pod_status aceita o proprio default e falha de paradas nao se perde (#444)
-- 2026-11-28 `7de7188` docs: P-04 e P-10 alinhados com a evidencia de banco.md (chaves nao verificadas como invalidadas) (#434)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

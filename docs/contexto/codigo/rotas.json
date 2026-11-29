@@ -3105,7 +3105,6 @@
     "active_tracking",
     "alerts",
     "driver_approval_queue",
-    "drivers",
     "lalamove_orders"
    ],
    "rpcs": [],

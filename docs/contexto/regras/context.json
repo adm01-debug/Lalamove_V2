@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bb946791a02e8b22c7ab11239e266e1d1da04c19",
+  "sha": "71380813adc1d8678cb73f357ff0390ed9daba1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-28 23:58 UTC",
+  "generated_at": "2026-11-29 00:38 UTC",
   "files_total": 1193,
   "code_files": 1002,
-  "code_lines": 171939
+  "code_lines": 171970
  },
  "version": "1.3.2",
- "facts_hash": "4948822143311cc1",
+ "facts_hash": "d01a522d9b4785fe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -19182,7 +19182,6 @@
      "active_tracking",
      "alerts",
      "driver_approval_queue",
-     "drivers",
      "lalamove_orders"
     ],
     "invokes_transitive": [],
@@ -22804,7 +22803,7 @@
   {
    "module": "src/hooks",
    "files": 117,
-   "lines": 20297,
+   "lines": 20325,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23186,7 +23185,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 21802,
+   "lines": 21805,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -24068,7 +24067,6 @@
      "src/hooks/useIncidents.ts",
      "src/hooks/useMetrics.ts",
      "src/hooks/usePredictiveAnalysis.ts",
-     "src/hooks/useSLAMetrics.ts",
      "src/hooks/useSystemHealth.ts",
      "src/pages/EvaluationsPage.tsx",
      "src/pages/reports/useReportData.ts",
@@ -24712,10 +24710,13 @@
     "eta_updated_at",
     "expected_route",
     "id",
+    "is_on_route",
+    "is_stopped",
     "last_updated",
     "next_stop_index",
     "order_id",
     "route_provider",
+    "speed",
     "tracking_ended_at",
     "tracking_status"
    ],
@@ -29021,6 +29022,10 @@
    {
     "file": "src/hooks/useSLAMetrics.ts",
     "text": "Fetch all required data in parallel"
+   },
+   {
+    "file": "src/hooks/useSLAMetrics.ts",
+    "text": "Falha de consulta nao pode virar \"100% no prazo\": quem decide o que mostrar"
    },
    {
     "file": "src/hooks/useSLOMetrics.ts",
@@ -35868,12 +35873,6 @@
     "kind": "filtra"
    },
    {
-    "file": "src/hooks/useSLAMetrics.ts",
-    "field": "status",
-    "value": "APPROVED",
-    "kind": "filtra"
-   },
-   {
     "file": "src/hooks/useSecurityPushNotifications.ts",
     "field": "type",
     "value": "new_device",
@@ -38813,6 +38812,10 @@
    },
    {
     "file": "src/hooks/useSLAMetrics.ts",
+    "line": "// em vez do 100% fabricado que escondia atraso."
+   },
+   {
+    "file": "src/hooks/useSLAMetrics.ts",
     "line": "avgPickupTime: Math.round(avgDeliveryTime * 0.3), // Estimate"
    },
    {
@@ -38846,6 +38849,10 @@
    {
     "file": "src/pages/RolesPage.tsx",
     "line": "transition={{ delay: index * 0.1 }}"
+   },
+   {
+    "file": "src/pages/SLADashboardPage.tsx",
+    "line": "// Sem entrega concluida hoje nao ha taxa: melhor \"sem dados\" do que 100% fabricado."
    },
    {
     "file": "src/pages/SecurityDashboardPage.tsx",
@@ -41459,7 +41466,7 @@
    },
    {
     "file": "src/hooks/__tests__/useSLAMetrics.test.ts",
-    "name": "deve retornar onTimeRate 100 sem pedidos completos"
+    "name": "deve retornar onTimeRate null sem pedidos completos"
    },
    {
     "file": "src/hooks/__tests__/useSLAMetrics.test.ts",
@@ -41468,6 +41475,10 @@
    {
     "file": "src/hooks/__tests__/useSLAMetrics.test.ts",
     "name": "deve filtrar outliers de tempo > 480 min"
+   },
+   {
+    "file": "src/hooks/__tests__/useSLAMetrics.test.ts",
+    "name": "deve propagar erro de consulta em vez de publicar pontualidade fabricada"
    },
    {
     "file": "src/hooks/__tests__/useTrackingHistory.test.ts",
@@ -51933,8 +51944,7 @@
       "compara:src/pages/drivers/DriverCard.tsx",
       "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts",
-      "filtra:src/hooks/usePendingApprovals.ts",
-      "filtra:src/hooks/useSLAMetrics.ts"
+      "filtra:src/hooks/usePendingApprovals.ts"
      ],
      "PENDING_APPROVAL": [
       "compara:src/components/drivers/DriverProfileModal.tsx",
@@ -70924,7 +70934,7 @@
   },
   "src/hooks/useSLAMetrics.ts": {
    "path": "src/hooks/useSLAMetrics.ts",
-   "lines": 206,
+   "lines": 218,
    "exports": [
     "interface SLAMetrics",
     "function useSLAMetrics"
@@ -70945,27 +70955,29 @@
     {
      "table": "driver_approval_queue",
      "op": "select"
-    },
-    {
-     "table": "drivers",
-     "op": "select"
     }
    ],
    "table_cols": {
     "lalamove_orders": [
-     "created_at"
+     "actual_delivery",
+     "created_at",
+     "estimated_delivery",
+     "scheduled_at",
+     "status"
     ],
     "active_tracking": [
+     "is_on_route",
+     "is_stopped",
+     "speed",
      "tracking_status"
     ],
     "alerts": [
      "created_at",
-     "is_dismissed"
+     "is_dismissed",
+     "severity"
     ],
     "driver_approval_queue": [
-     "status"
-    ],
-    "drivers": [
+     "id",
      "status"
     ]
    },
@@ -70984,15 +70996,11 @@
      "field": "status",
      "value": "PENDING",
      "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "APPROVED",
-     "kind": "filtra"
     }
    ],
    "rule_comments": [
-    "Fetch all required data in parallel"
+    "Fetch all required data in parallel",
+    "Falha de consulta nao pode virar \"100% no prazo\": quem decide o que mostrar"
    ],
    "hooks": [
     "useSLAMetrics"
@@ -71001,6 +71009,7 @@
     "const buffer = 10 * 60 * 1000; // 10 minutes"
    ],
    "percents": [
+    "// em vez do 100% fabricado que escondia atraso.",
     "avgPickupTime: Math.round(avgDeliveryTime * 0.3), // Estimate"
    ]
   },
@@ -72042,14 +72051,15 @@
   },
   "src/hooks/__tests__/useSLAMetrics.test.ts": {
    "path": "src/hooks/__tests__/useSLAMetrics.test.ts",
-   "lines": 140,
+   "lines": 156,
    "is_test": true,
    "tests": [
     "useSLAMetrics",
     "deve calcular métricas SLA com pedidos completos",
-    "deve retornar onTimeRate 100 sem pedidos completos",
+    "deve retornar onTimeRate null sem pedidos completos",
     "deve simular 200 pedidos para stress test de statusBreakdown",
-    "deve filtrar outliers de tempo > 480 min"
+    "deve filtrar outliers de tempo > 480 min",
+    "deve propagar erro de consulta em vez de publicar pontualidade fabricada"
    ]
   },
   "src/hooks/__tests__/useTrackingHistory.test.ts": {
@@ -74473,9 +74483,12 @@
   },
   "src/pages/SLADashboardPage.tsx": {
    "path": "src/pages/SLADashboardPage.tsx",
-   "lines": 415,
+   "lines": 418,
    "exports": [
     "function SLADashboardPage"
+   ],
+   "percents": [
+    "// Sem entrega concluida hoje nao ha taxa: melhor \"sem dados\" do que 100% fabricado."
    ]
   },
   "src/pages/SLODashboardPage.tsx": {
@@ -83439,10 +83452,29 @@
   }
  },
  "git": {
-  "sha": "bb946791a02e8b22c7ab11239e266e1d1da04c19",
+  "sha": "71380813adc1d8678cb73f357ff0390ed9daba1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "7138081",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useSLAMetrics.test.ts",
+     "src/hooks/useSLAMetrics.ts",
+     "src/pages/SLADashboardPage.tsx"
+    ]
+   },
+   {
+    "sha": "7b1435a",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)",
+    "files": []
+   },
    {
     "sha": "bb94679",
     "date": "2026-11-28",
@@ -83807,42 +83839,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "3b9de85",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: sobe React para 19.3.1 com os types e o react-dom (#419)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "src/hooks/useAccessibility.tsx"
-    ]
-   },
-   {
-    "sha": "db76ad8",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: extrato paginado pela identidade do lancamento (#416)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "scripts/uapi-collector/README.md",
-     "scripts/uapi-collector/collect.mjs",
-     "supabase/functions/lalamove-uapi/index.ts",
-     "supabase/functions/lalamove-uapi/statement-items.test.ts",
-     "supabase/functions/lalamove-uapi/statement-items.ts",
-     "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    25
-   ],
-   [
-    ".github/workflows/ci.yml",
-    5
+    26
    ],
    [
     "supabase/functions/_shared/schemas.ts",
@@ -83853,15 +83855,15 @@
     4
    ],
    [
+    ".github/workflows/ci.yml",
+    4
+   ],
+   [
     "supabase/functions/bitrix24-sync/index.ts",
     3
    ],
    [
     "supabase/functions/geo-gateway/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/lalamove-uapi/index.ts",
     3
    ],
    [
@@ -83893,6 +83895,10 @@
     2
    ],
    [
+    "supabase/functions/lalamove-uapi/index.ts",
+    2
+   ],
+   [
     "supabase/functions/passkey-login/index.ts",
     2
    ],
@@ -83913,8 +83919,8 @@
     2
    ],
    [
-    "package-lock.json",
-    2
+    "src/hooks/__tests__/useSLAMetrics.test.ts",
+    1
    ]
   ]
  }

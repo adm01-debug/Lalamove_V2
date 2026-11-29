@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)",
+   "docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)",
    "fix: CORS decidido por origem da requisicao (etapa 058) (#470)",
    "docs: DEPLOYMENT.md e README descrevem os gatilhos reais de deploy (etapa 064) (#476)",
-   "fix: guarda de transicao de status no webhook (etapa 060) (#472)",
-   "fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)",
-   "fix: geo-admin exige admin, nao manager (#457)"
+   "fix: guarda de transicao de status no webhook (etapa 060) (#472)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

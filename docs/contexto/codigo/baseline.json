@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "bb946791a02e8b22c7ab11239e266e1d1da04c19",
+  "commit": "71380813adc1d8678cb73f357ff0390ed9daba1b",
   "branch": "main",
-  "data_commit": "2026-11-28T20:47:33-03:00",
+  "data_commit": "2026-11-28T21:27:18-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "7138081",
+    "data": "2026-11-28",
+    "assunto": "fix: painel SLA nao exibe 100% no prazo quando a consulta falha e para de varrer drivers (#482)"
+   },
+   {
+    "sha": "7b1435a",
+    "data": "2026-11-28",
+    "assunto": "docs: banco.md descreve o apply real por workflow_dispatch (etapa 062) (#474)"
+   },
    {
     "sha": "bb94679",
     "data": "2026-11-28",
@@ -121,16 +131,6 @@
     "sha": "a715454",
     "data": "2026-11-28",
     "assunto": "fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)"
-   },
-   {
-    "sha": "b273422",
-    "data": "2026-11-28",
-    "assunto": "fix: lalamove-api exige papel minimo por acao (#426)"
-   },
-   {
-    "sha": "92d67ff",
-    "data": "2026-11-28",
-    "assunto": "fix: external-db-bridge exige papel admin e deixa de aceitar qualquer RPC (#424)"
    }
   ],
   "arquivos_mudados_7d": 491,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1199,
   "arquivos_codigo": 766,
-  "linhas_codigo": 149210,
+  "linhas_codigo": 149241,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -524,7 +524,7 @@
   },
   "src/hooks": {
    "arquivos": 117,
-   "linhas": 20297
+   "linhas": 20325
   },
   "src/i18n": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 21802
+   "linhas": 21805
   },
   "src/services": {
    "arquivos": 1,

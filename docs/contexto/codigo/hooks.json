@@ -2313,13 +2313,12 @@
    "hooks_exportados": [
     "useSLAMetrics"
    ],
-   "linhas": 206,
+   "linhas": 218,
    "dominio": "hooks",
    "tabelas": [
     "active_tracking",
     "alerts",
     "driver_approval_queue",
-    "drivers",
     "lalamove_orders"
    ],
    "rpcs": [],
