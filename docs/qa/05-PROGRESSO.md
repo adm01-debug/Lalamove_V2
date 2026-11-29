@@ -324,7 +324,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 101 — O indice do backlog (docs/pendencias/README.md) nao lista P-14, P-15 e P-16 — inclusive o unico item ativo da fila — onda 3 — Média
 - [x] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
 - [ ] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
-- [ ] 104 — github-ci.md descreve 1 workflow e 8 jobs e afirma que os guards nao estao ligados ao CI; sao 5 workflows, 13 jobs e o guard e required check — onda 3 — Média
+- [x] 104 — github-ci.md descreve 1 workflow e 8 jobs e afirma que os guards nao estao ligados ao CI; sao 5 workflows, 13 jobs e o guard e required check — onda 3 — Média
 - [ ] 105 — rotate-tokens: sem autorização e sem agendador — qualquer caller força a rotação dos tokens OAuth do Bitrix24 e pode derrubar a integração — onda 3 — Média
 - [ ] 106 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL — onda 3 — Média
 - [ ] 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler — onda 3 — Média
@@ -555,6 +555,20 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > `node scripts/ci/check-agents-md-integrity.mjs` = OK (62753 bytes). Verificacao da etapa: nenhuma
   > ocorrencia de "CI vermelho desde 2026-10-03", "CI verde nao existe" ou "produ??o congelada" nos dois
   > arquivos.
+
+- [x] 104 — github-ci.md descreve 1 workflow e 8 jobs; sao 5 e 12 (M-025)
+  > Contado do proprio repo, nao da memoria: `ls .github/workflows/` = 5 (`ci.yml`, `deploy-edges.yml`,
+  > `contexto.yml`, `inventario-estado-semanal.yml`, `apply-migrations.yml`) e
+  > `grep -nE '^  [a-z0-9_-]+:|^    name:' .github/workflows/ci.yml` = **12 jobs**. Secao "Workflows"
+  > ganhou a tabela dos 5 arquivos com `name:` e gatilho de cada um; a tabela de jobs virou 5 colunas
+  > (id, `name:` real, o que roda, `needs:` lido do yml, required) e marca como required so os 7 contexts
+  > da branch protection — `SQL Geo Trigger Tests`, `Geo geometry SQL tests`, `Geo trigger SQL tests` e
+  > `Deno Edge Function I/O Integration Tests` **nao** sao required. `npm audit` corrigido de `high` para
+  > `critical` (ci.yml:108); "9 casos" dos guards trocado pelo comando; a frase final ("nenhum dos dois
+  > guards esta ligado ao CI, liga-los mexe em workflow") trocada pelo fato: `guard-agents-md` roda em todo
+  > PR e e required check. Nenhum `.github/workflows/` foi editado (regra 8).
+  > Verificacao: os 5 `name:` da tabela batem com `grep -n '^name:' .github/workflows/*.yml`; os 7 required
+  > batem com `gh api .../branches/main/protection`.
 
 ---
 

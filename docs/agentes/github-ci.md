@@ -56,19 +56,34 @@ Consequências práticas, não teóricas:
 
 ## Workflows
 
-Há **1** arquivo: `.github/workflows/ci.yml` (`name: CI/CD`) — mais os dinâmicos do GitHub (Dependabot,
-Dependency Graph, Copilot). Gatilhos: `push` em `main` e `develop`; `pull_request` para `main`.
+Há **5** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
+Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 
-| Job | O que roda | Depende de |
+| Workflow | `name:` | Gatilho |
 |---|---|---|
-| `lint-and-typecheck` | `npm ci`, `npm run lint`, `npx tsc --noEmit` | — |
-| `test` | `npx vitest run --reporter=verbose` | `lint-and-typecheck` |
-| `e2e` | Playwright chromium com `VITE_SUPABASE_*` dos secrets; sobe artifact `playwright-report` | `lint-and-typecheck` |
-| `contract-tests` | `deno test` em `_shared/contract.test.ts` + `lalamove-webhook/security.test.ts` | — |
-| `edge-integration-tests` | `deno test` de I/O **contra as edges implantadas**, só em `refs/heads/main` | `contract-tests` |
-| `build` | `npm run build` | `test`, `contract-tests` |
-| `security` | `npm audit --audit-level=high` | — |
-| `deploy` | só `echo "Deploy automático via Lovable"` — **não implanta nada** | `build` |
+| `ci.yml` | `CI/CD` | `push` em `main`/`develop`, `pull_request` para `main` |
+| `deploy-edges.yml` | `Deploy Edge Functions` | `push` em `main` quando muda `supabase/functions/**` + `workflow_dispatch` |
+| `contexto.yml` | `Contexto para agentes de IA (10 min)` | `push` em `main` (paths de contexto), `schedule` e `workflow_dispatch` |
+| `inventario-estado-semanal.yml` | `Inventário do estado real (semanal)` | `schedule` + `workflow_dispatch` (abre PR com `inventario/estado/*.json`) |
+| `apply-migrations.yml` | `Apply Migrations (manual)` | só `workflow_dispatch` (inputs: `files`) |
+
+| Job | `name:` | O que roda | Depende de | Required |
+|---|---|---|---|---|
+| `lint-and-typecheck` | (id) | `npm ci`, `npm run lint`, `npx tsc --noEmit` | — | sim |
+| `test` | (id) | `npx vitest run --reporter=verbose` | `lint-and-typecheck` | sim |
+| `e2e` | `E2E (Playwright)` | Playwright chromium com `VITE_SUPABASE_*` dos secrets; sobe artifact `playwright-report` | `lint-and-typecheck` | sim |
+| `guard-agents-md` | `Guarda AGENTS.md / docs/agentes` | `node scripts/ci/check-agents-md-integrity.mjs` | — | sim |
+| `contract-tests` | `Deno Contract Tests` | `deno test` em `_shared/contract.test.ts` + `lalamove-webhook/security.test.ts` | — | sim |
+| `sql-geo-tests` | `SQL Geo Trigger Tests` | testes SQL de trigger geo contra o banco | — | não |
+| `geo-sql-tests` | `Geo geometry SQL tests` | testes SQL de geometria geo | `lint-and-typecheck` | não |
+| `geo-trigger-sql-tests` | `Geo trigger SQL tests` | testes SQL de trigger geo | `lint-and-typecheck` | não |
+| `edge-integration-tests` | `Deno Edge Function I/O Integration Tests` | `deno test` de I/O **contra as edges implantadas**, só em `refs/heads/main` | `contract-tests` | não |
+| `build` | (id) | `npm run build` | `test`, `contract-tests` | sim |
+| `security` | (id) | `npm audit --audit-level=critical` | — | sim |
+| `deploy` | (id) | só `echo "Deploy automático via Lovable"` — **não implanta nada** | `build` | não |
+
+**12 jobs** (conte com `grep -cE '^  [a-z0-9_-]+:$' .github/workflows/ci.yml`, descontando `on`/`concurrency`).
+Os 7 marcados como required são exatamente os contexts da branch protection (ver tabela acima).
 
 **Estado do CI na `main` (medido em 2026-11-30): verde no que a branch protection exige.** O ultimo merge
 (PR #496, 2026-11-29T01:00Z) passou por 7 required checks. O unico job que ainda falha e
@@ -109,10 +124,9 @@ Armadilhas deste CI:
   conjunto `AGENTS.md` + `CLAUDE.md` + `docs/agentes/*.md` encolher mais de 30% (ou qualquer arquivo
   vigiado encolher mais de 50%) em relação à base. Base por variável: `CLAUDE_MD_BASE=origin/main`.
 - `node scripts/ci/commit-msg-lint.mjs <arquivo-de-mensagem>` — Conventional Commits do repo.
-- `node --test scripts/ci/*.unit.mjs` — teste dos próprios guards (9 casos: tipos aceitos, assunto curto,
-  ponto final, escopo maiúsculo, mensagens que o git gera e o canal real do CLI).
+- `node --test scripts/ci/*.unit.mjs` — teste dos próprios guards (o número de casos muda; quem conta é o próprio comando).
 - `npx tsc --noEmit -p tsconfig.app.json`, `npx eslint <arquivos>`, `npx vitest run <caminho>` — o que o
   job `lint-and-typecheck`/`test` vai rodar de novo no CI.
 
-Nenhum dos dois guards está ligado ao CI hoje: ligá-los mexe em `.github/workflows/` → **PR aberta e chame
-o dono** (regra do `AGENTS.md`).
+Os dois guards ligados ao CI: `check-agents-md-integrity.mjs` já roda em **todo PR** no job
+`guard-agents-md` e é **required check** (barra o merge); `commit-msg-lint.mjs` só roda local/hook.
