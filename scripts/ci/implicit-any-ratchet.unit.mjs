@@ -297,11 +297,13 @@ test("o tsconfig.app.json do repositorio reprova 'any' implicito (TS7006) no com
   }
 });
 
-test("o baseline versionado do repo e o numero medido (2 em 2026-11-08)", () => {
+test("o baseline versionado do repo e o numero medido (0 em 2026-11-29)", () => {
   // Teto medido com `tsc -p tsconfig.app.json --noEmit --noImplicitAny` nas versoes
-  // do package-lock.json (TypeScript 5.8.3): TS7006 em IPWhitelistPage.tsx:90 e
-  // ResetPasswordPage.tsx:55. Se cair, baixe o teto; se subir, e divida nova.
+  // do package-lock.json (TypeScript 5.8.3). Era 2 (TS7006 em IPWhitelistPage.tsx:90
+  // e ResetPasswordPage.tsx:55) e os dois foram corrigidos na etapa 118: o teto
+  // desce junto, senao o ratchet perdoa a reincidencia. Se cair, baixe; se subir, e
+  // divida nova.
   const versionado = JSON.parse(readFileSync(BASELINE, "utf8"));
   assert.equal(typeof versionado.baseline, "number");
-  assert.equal(versionado.baseline, 2);
+  assert.equal(versionado.baseline, 0);
 });
