@@ -130,6 +130,7 @@ jobs:
             supabase/functions/_shared/contract.test.ts \
             supabase/functions/_shared/template.test.ts \
             supabase/functions/lalamove-webhook/security.test.ts \
+            supabase/functions/lalamove-webhook/podPreserve.test.ts \
             supabase/functions/lalamove-gateway/route.test.ts \
             supabase/functions/_shared/bitrix24-token.test.ts \
             supabase/functions/new-device-alert/client-ip.test.ts \
