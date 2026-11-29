@@ -68,6 +68,13 @@ serve(async (req) => {
       forwardHeaders['x-forwarded-for'] = clientIp;
     }
 
+    // Etapa 048: a assinatura v3 da Lalamove cobre o caminho da URL registrada
+    // (`${ts}\r\nPOST\r\n${path}\r\n\r\n${body}`). Se o endereco curto e o
+    // cadastrado, o destino recebe a requisicao em OUTRO caminho e a assinatura
+    // nao fecha. Dizer o caminho original permite ao destino incluir esse valor
+    // entre os candidatos (com allowlist fixa la, para ninguem injetar caminho).
+    forwardHeaders['x-original-path'] = new URL(req.url).pathname;
+
     console.log(`[Webhook Proxy] Forwarding ${req.method} to lalamove-webhook`);
 
     const response = await fetch(

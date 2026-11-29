@@ -250,6 +250,21 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   > `Timestamp too old` (vira 409 `REPLAY_REJECTED`); epoch em segundos do topo → aceito; timestamp string numérica não
   > vira `null`; e um teste que **documenta a superfície real** — trocar `eventType` mantém a assinatura válida (por isso o
   > gate é o frescor, não a HMAC) e a captura envelhecida é recusada. `deno check` limpo.
+- [ ] 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição, por fora do controle de custo do geo-gateway — onda 1 — Média
+- [x] 048 — llm-wh quebra a assinatura v3 da Lalamove: todo evento repassado por ele é recusado com 401 — onda 1 — Média
+  > A assinatura v3 cobre o caminho da URL registrada (`${ts}\r\nPOST\r\n${path}\r\n\r\n${body}`,
+  > `security.ts:56-59`). O llm-wh repassa o corpo para `/functions/v1/lalamove-webhook` e lá só eram testados esse
+  > caminho e o `pathname` da requisição já repassada — nenhum deles é `/functions/v1/llm-wh`. O laço esgotava os
+  > candidatos, o webhook devolvia 401 e gravava `SIGNATURE_INVALID`.
+  > Feito na forma que o revisor pediu (não a constante): o llm-wh envia `x-original-path` e o webhook só aceita esse
+  > valor se estiver numa **allowlist fixa** dos dois apelidos conhecidos — cravar o apelido resolveria hoje e voltaria a
+  > quebrar no próximo; aceitar o header cru deixaria o caller injetar caminho no texto assinado.
+  > Provado em `security.test.ts` (2 casos novos, **23 passed**): assinatura no caminho do proxy é recusada com só o
+  > caminho direto e aceita quando o apelido entra nos candidatos; caminho fora da allowlist segue recusado.
+  > NÃO VERIFICADO: qual URL está registrada hoje na Lalamove e se há fila real de `SIGNATURE_INVALID` — exige o
+  > painel Lalamove e query em produção, fora do meu alcance nesta sessão. A correção não depende disso: cobre os dois
+  > cenários e não afrouxa a validação em nenhum deles.
+- [ ] 049 — O campo que decide o efeito colateral do webhook (eventType) fica de fora da assinatura HMAC, e a checagem de frescor e opcional — onda 1 — Média
 - [ ] 050 — O webhook grava no banco antes de qualquer autenticacao valida, com limite de requisicoes guardado so na memoria do processo e sem politica de retencao — onda 1 — Média
 - [x] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a própria lista branca —
   > onda 1 — Média
