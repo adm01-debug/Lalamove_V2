@@ -4594,6 +4594,18 @@ export type Database = {
     }
     Functions: {
       acknowledge_alert: { Args: { p_alert_id: string }; Returns: boolean }
+      decide_driver_approval: {
+        Args: {
+          _approval_id: string
+          _decision: string
+          _driver_status: string
+          _notes?: string | null
+          _driver_patch?: Record<string, unknown>
+          _expected_queue_status?: string
+          _expected_driver_status?: string
+        }
+        Returns: Record<string, unknown>
+      }
       add_job: {
         Args: {
           p_dedup_key?: string
