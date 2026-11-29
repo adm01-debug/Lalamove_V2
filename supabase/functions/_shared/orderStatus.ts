@@ -13,6 +13,7 @@
 /** Status internos, na ordem do fluxo feliz. Vale o que `order_status` aceita. */
 export const RANK: Readonly<Record<string, number>> = {
   PENDING: 0,
+  MATCHED: 0,
   ON_GOING: 1,
   PICKED_UP: 2,
   COMPLETED: 4,

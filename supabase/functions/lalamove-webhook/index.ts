@@ -10,6 +10,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFailure } from "./security.ts";
 import { normalizeLalamoveV3Payload } from "./normalize.ts";
+import { applyOrderStatusUpdate } from "./orderStatusUpdate.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { shouldSendNextStop } from "../_shared/messaging/auto-notices.ts";
@@ -351,71 +352,10 @@ serve(async (req) => {
       return data ? (data as OrderIdRecord).id : null;
     }
     
-    async function updateOrderStatus(orderUuid: string, newStatus: string, metadata?: Record<string, unknown>) {
-      const { data: currentOrder } = await supabase
-        .from('lalamove_orders').select('status').eq('id', orderUuid).single();
-      
-      const oldStatus = currentOrder ? (currentOrder as OrderStatusRecord).status : null;
+    /** Etapa 093: corpo em `orderStatusUpdate.ts`, onde tem teste sem rede. */
+    const updateOrderStatus = (orderUuid: string, newStatus: string, metadata?: Record<string, unknown>) =>
+      applyOrderStatusUpdate({ supabase, logger, eventType }, orderUuid, newStatus, metadata);
 
-      // Etapa 060 (C-016): sem guarda, um evento atrasado reabria pedido terminal
-      // (entregue/cancelado voltava a 'ON_GOING'). A regra fica em
-      // _shared/orderStatus.ts para o lalamove-api usar a mesma.
-      const previousStatus = (metadata?.previous_status ?? null) as string | null;
-      const decisao = decideTransition(oldStatus, newStatus, previousStatus);
-      if (!decisao.apply) {
-        logger.log(`[Webhook] Transicao ignorada (${decisao.reason}): ${oldStatus} -> ${newStatus}`);
-        await supabase.from('lalamove_status_history').insert({
-          order_id: orderUuid, status: oldStatus ?? newStatus, old_status: oldStatus,
-          change_reason: `Webhook: ${eventType} (ignorado: ${decisao.reason}; pedido em ${newStatus})`,
-          metadata: { ...(metadata || {}), ignored: true, target_status: newStatus },
-        });
-        return;
-      }
-
-      const updateData: Record<string, unknown> = { status: newStatus, updated_at: new Date().toISOString() };
-      if (newStatus === 'COMPLETED') updateData.actual_delivery = new Date().toISOString();
-      
-      // UPDATE condicional: duas entregas concorrentes do mesmo pedido nao se
-      // sobrescrevem (a segunda nao casa com o status que ela leu). O filtro so
-      // entra quando oldStatus existe — `.eq('status', null)` nunca casaria.
-      let updateQuery = supabase.from('lalamove_orders').update(updateData).eq('id', orderUuid);
-      if (oldStatus) updateQuery = updateQuery.eq('status', oldStatus);
-      const { data: updatedRows, error: updateError } = await updateQuery.select('id');
-      if (updateError) {
-        // 22P02 = valor fora do enum; 23P01/23505 nao se aplicam aqui. Qualquer
-        // erro aqui antes era silencioso e o historico mentia.
-        logger.error(`[Webhook] Falha ao gravar status ${oldStatus} -> ${newStatus}:`, updateError);
-        await supabase.from('webhook_events').insert({
-          event_type: 'STATUS_UPDATE_FAILED',
-          lalamove_order_id: null,
-          raw_payload: { orderUuid, from: oldStatus, to: newStatus, code: updateError.code, message: updateError.message },
-          processed: true,
-          error_message: updateError.message,
-        });
-        return;
-      }
-      if (!updatedRows || updatedRows.length === 0) {
-        logger.log(`[Webhook] Transicao perdida para concorrente: ${oldStatus} -> ${newStatus}`);
-        return;
-      }
-      await supabase.from('lalamove_status_history').insert({
-        order_id: orderUuid, status: newStatus, old_status: oldStatus,
-        change_reason: `Webhook: ${eventType}`, metadata: metadata || {},
-      });
-      // Etapa 61 do plano Google: pedido em estado final encerra o rastreio.
-      // Sem isso o job-worker continuava pedindo rota ao geo-gateway (custo
-      // Mapbox) para pedido encerrado. O trigger trg_close_tracking_on_order_end
-      // cobre o mesmo caso para quem escrever status fora do webhook.
-      if (['COMPLETED', 'CANCELLED', 'CANCELED', 'REJECTED', 'EXPIRED'].includes(newStatus)) {
-        const { error: endError } = await supabase.rpc('end_order_tracking', {
-          p_order_id: orderUuid,
-          p_reason: `webhook:${eventType}`,
-        });
-        if (endError) logger.error('[Webhook] Falha ao encerrar tracking:', endError);
-      }
-      logger.log(`[Webhook] Order ${orderUuid} status: ${oldStatus} -> ${newStatus}`);
-    }
-    
     /**
      * Etapa 96 do plano de mensageria: aviso ao motorista pelo motor do Bloco 7.
      * `notifyDriver` devolve resultado em vez de lancar; o try/catch cobre o
@@ -544,7 +484,18 @@ serve(async (req) => {
             // Etapa 99: o telefone do motorista vive tambem no pedido
             // (`lalamove_orders.driver_phone`) — e de la que as telas e o
             // motor de mensageria leem quando ha troca de motorista.
-            const orderPatch: Record<string, unknown> = { driver_id: driverId, status: 'MATCHED' };
+            // Etapa 093: a atribuicao de motorista era um UPDATE cru de status,
+            // sem guarda e sem historico ? um DRIVER_ASSIGNED atrasado devolvia
+            // pedido concluido para 'MATCHED'. O status passa pelo helper (que
+            // registra old_status e recusa rebaixar estado terminal) ANTES do
+            // UPDATE do motorista: o helper le o status atual para o old_status,
+            // entao nao pode rodar depois do patch.
+            await updateOrderStatus(orderUuid, 'MATCHED', {
+              driver_id: driverId,
+              driver_name: driverData.driverName ?? null,
+            });
+
+            const orderPatch: Record<string, unknown> = { driver_id: driverId };
             if (normalizedDriverPhone) orderPatch.driver_phone = normalizedDriverPhone;
             const { data: orderData } = await supabase
               .from('lalamove_orders')
