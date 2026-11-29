@@ -589,7 +589,7 @@
    "hooks_exportados": [
     "useApprovalActions"
    ],
-   "linhas": 108,
+   "linhas": 171,
    "dominio": "hooks",
    "tabelas": [
     "driver_approval_queue",
@@ -606,7 +606,7 @@
    "usado_por_arquivos": [
     "src/hooks/usePendingApprovals.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useApprovalActionsEnhanced.ts",

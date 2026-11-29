@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "71006e9197b25bb1cefe15d364e6e26a77ec165d",
+  "commit": "9f9292d0fe397ca0e682da9466d8a6717d779008",
   "branch": "main",
-  "data_commit": "2026-11-28T23:18:15-03:00",
+  "data_commit": "2026-11-28T23:27:46-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "9f9292d",
+    "data": "2026-11-28",
+    "assunto": "fix: decisao da fila de aprovacao exige estado pendente e o desfazer respeita blacklist (#505)"
+   },
    {
     "sha": "71006e9",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "8681a09",
     "data": "2026-11-28",
     "assunto": "fix: renovacao do token Bitrix24 volta a funcionar e reporta a recusa do provedor (#441)"
-   },
-   {
-    "sha": "01040ba",
-    "data": "2026-11-28",
-    "assunto": "fix: new-device-alert so aceita userId/userEmail do proprio JWT (#436)"
    }
   ],
-  "arquivos_mudados_7d": 480,
+  "arquivos_mudados_7d": 470,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1205,
-  "arquivos_codigo": 769,
-  "linhas_codigo": 149466,
+  "arquivos_total": 1206,
+  "arquivos_codigo": 770,
+  "linhas_codigo": 149591,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 212,
+  "testes": 213,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -523,8 +523,8 @@
    "linhas": 30014
   },
   "src/hooks": {
-   "arquivos": 118,
-   "linhas": 20378
+   "arquivos": 119,
+   "linhas": 20503
   },
   "src/i18n": {
    "arquivos": 1,

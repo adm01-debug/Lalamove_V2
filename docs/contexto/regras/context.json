@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "71006e9197b25bb1cefe15d364e6e26a77ec165d",
+  "sha": "9f9292d0fe397ca0e682da9466d8a6717d779008",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 02:25 UTC",
-  "files_total": 1199,
-  "code_files": 1008,
-  "code_lines": 172493
+  "generated_at": "2026-11-29 02:33 UTC",
+  "files_total": 1200,
+  "code_files": 1009,
+  "code_lines": 172618
  },
  "version": "1.3.2",
- "facts_hash": "fa0af1e665f4acc1",
+ "facts_hash": "6f281a641c51c8ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -188,7 +188,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 407,
-   ".tsx": 247,
+   ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
    ".py": 8,
@@ -22848,8 +22848,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 118,
-   "lines": 20378,
+   "files": 119,
+   "lines": 20503,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24035,6 +24035,7 @@
     "select": [
      "scripts/seed-database.ts",
      "src/hooks/useAnalyticsData.ts",
+     "src/hooks/useApprovalActions.ts",
      "src/hooks/useCommandPaletteSearch.ts",
      "src/hooks/useDashboardStats.ts",
      "src/hooks/useMetrics.ts",
@@ -27620,6 +27621,10 @@
    {
     "file": "src/hooks/useAlertSettings.ts",
     "msg": "Erro ao salvar configurações"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "msg": "Esta solicitacao ja foi decidida por outro usuario."
    },
    {
     "file": "src/hooks/useApprovalActions.ts",
@@ -33150,6 +33155,11 @@
     "value": "768"
    },
    {
+    "file": "src/hooks/useApprovalActions.ts",
+    "name": "ALREADY_DECIDED",
+    "value": "'ALREADY_DECIDED'"
+   },
+   {
     "file": "src/hooks/useCommandPaletteSearch.ts",
     "name": "MAX_RECENT_SEARCHES",
     "value": "5"
@@ -34987,6 +34997,12 @@
    {
     "file": "src/hooks/useApprovalActions.ts",
     "field": "status",
+    "value": "APPROVED",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
     "value": "PENDING",
     "kind": "escreve"
    },
@@ -35043,6 +35059,72 @@
     "field": "status",
     "value": "BLACKLIST",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING_APPROVAL",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING_APPROVAL",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "APPROVED",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "APPROVED",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING_APPROVAL",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "REJECTED",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "BLOCKED",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING_APPROVAL",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING_APPROVAL",
+    "kind": "filtra"
    },
    {
     "file": "src/hooks/useBitrix24.ts",
@@ -40969,6 +41051,18 @@
    {
     "file": "src/hooks/__tests__/useAlertGrouping.test.ts",
     "name": "cobre os tipos que já existem em produção"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
+    "name": "etapa 094: decisao da fila de aprovacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
+    "name": "aprovar so afeta a solicitacao ainda pendente"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
+    "name": "segunda decisao nao sobrescreve: fila ja decidida vira erro tratado"
    },
    {
     "file": "src/hooks/__tests__/useContractVersionUsage.trend.test.ts",
@@ -52032,6 +52126,7 @@
       "compara:src/pages/drivers/DriverCard.tsx",
       "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts",
+      "filtra:src/hooks/useApprovalActions.ts",
       "filtra:src/hooks/usePendingApprovals.ts"
      ],
      "PENDING_APPROVAL": [
@@ -52042,7 +52137,8 @@
       "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts",
       "escreve:supabase/functions/evaluate-driver/index.ts",
-      "escreve:supabase/functions/lalamove-webhook/index.ts"
+      "escreve:supabase/functions/lalamove-webhook/index.ts",
+      "filtra:src/hooks/useApprovalActions.ts"
      ],
      "BLOCKED": [
       "compara:src/components/drivers/DriverProfileModal.tsx",
@@ -52052,7 +52148,8 @@
       "compara:src/pages/drivers/DriverCard.tsx",
       "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts",
-      "escreve:supabase/functions/evaluate-driver/index.ts"
+      "escreve:supabase/functions/evaluate-driver/index.ts",
+      "filtra:src/hooks/useApprovalActions.ts"
      ],
      "synced": [
       "escreve:src/components/ui/data-refresh-indicator.tsx"
@@ -52120,6 +52217,7 @@
       "escreve:src/hooks/usePendingApprovals.ts",
       "escreve:src/types/index.ts",
       "escreve:supabase/functions/evaluate-driver/index.ts",
+      "filtra:src/hooks/useApprovalActions.ts",
       "filtra:src/hooks/useCommandPaletteSearch.ts",
       "filtra:src/hooks/useDashboardStats.ts",
       "filtra:src/hooks/usePendingApprovals.ts",
@@ -52132,6 +52230,7 @@
       "compara:src/hooks/useMetrics.ts",
       "compara:src/hooks/useRealtimeSubscriptions.ts",
       "escreve:src/hooks/useApprovalActions.ts",
+      "filtra:src/hooks/useApprovalActions.ts",
       "filtra:src/hooks/usePendingApprovals.ts"
      ],
      "success": [
@@ -67417,13 +67516,25 @@
   },
   "src/hooks/useApprovalActions.ts": {
    "path": "src/hooks/useApprovalActions.ts",
-   "lines": 108,
+   "lines": 171,
    "exports": [
     "function useApprovalActions"
    ],
    "tables": [
     {
      "table": "driver_approval_queue",
+     "op": "select,update"
+    },
+    {
+     "table": "drivers",
+     "op": "update"
+    },
+    {
+     "table": "driver_approval_queue",
+     "op": "select,update"
+    },
+    {
+     "table": "drivers",
      "op": "update"
     },
     {
@@ -67432,38 +67543,14 @@
     },
     {
      "table": "driver_approval_queue",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "drivers",
      "op": "update"
     },
     {
-     "table": "driver_approval_queue",
-     "op": "update"
-    },
-    {
      "table": "drivers",
-     "op": "update"
-    },
-    {
-     "table": "driver_approval_queue",
-     "op": "update"
-    },
-    {
-     "table": "drivers",
-     "op": "update"
-    },
-    {
-     "table": "driver_approval_queue",
-     "op": "update"
-    },
-    {
-     "table": "drivers",
-     "op": "update"
-    },
-    {
-     "table": "driver_approval_queue",
      "op": "update"
     },
     {
@@ -67473,18 +67560,32 @@
    ],
    "table_cols": {
     "driver_approval_queue": [
-     "id"
+     "id",
+     "status"
     ],
     "drivers": [
-     "id"
+     "id",
+     "status"
     ]
    },
    "errors": [
+    "Esta solicitacao ja foi decidida por outro usuario.",
     "Falha ao adicionar à blacklist.",
     "Falha ao adicionar à whitelist.",
     "Motorista na Blacklist"
    ],
+   "params": [
+    {
+     "name": "ALREADY_DECIDED",
+     "value": "'ALREADY_DECIDED'"
+    }
+   ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "APPROVED",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "APPROVED",
@@ -67544,6 +67645,61 @@
      "field": "status",
      "value": "BLACKLIST",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "PENDING",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "PENDING",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "PENDING_APPROVAL",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "PENDING_APPROVAL",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "APPROVED",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "APPROVED",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "PENDING_APPROVAL",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "REJECTED",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "BLOCKED",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "PENDING_APPROVAL",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "PENDING_APPROVAL",
+     "kind": "filtra"
     }
    ],
    "hooks": [
@@ -71884,6 +72040,16 @@
     "mapas de alerta",
     "todo tipo do banco tem rótulo e ícone",
     "cobre os tipos que já existem em produção"
+   ]
+  },
+  "src/hooks/__tests__/useApprovalActions.test.tsx": {
+   "path": "src/hooks/__tests__/useApprovalActions.test.tsx",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "etapa 094: decisao da fila de aprovacao",
+    "aprovar so afeta a solicitacao ainda pendente",
+    "segunda decisao nao sobrescreve: fila ja decidida vira erro tratado"
    ]
   },
   "src/hooks/__tests__/useContractVersionUsage.trend.test.ts": {
@@ -83655,10 +83821,21 @@
   }
  },
  "git": {
-  "sha": "71006e9197b25bb1cefe15d364e6e26a77ec165d",
+  "sha": "9f9292d0fe397ca0e682da9466d8a6717d779008",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "9f9292d",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: decisao da fila de aprovacao exige estado pendente e o desfazer respeita blacklist (#505)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useApprovalActions.test.tsx",
+     "src/hooks/useApprovalActions.ts"
+    ]
+   },
    {
     "sha": "71006e9",
     "date": "2026-11-28",
@@ -84016,18 +84193,6 @@
      "supabase/functions/rotate-tokens/index.ts",
      "supabase/functions/route-analyzer/index.ts"
     ]
-   },
-   {
-    "sha": "a715454",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: importacao em massa da UAPI nao rebaixa status nem apaga endereco (#428)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/lalamove-uapi/import-status.test.ts",
-     "supabase/functions/lalamove-uapi/import-status.ts",
-     "supabase/functions/lalamove-uapi/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -84084,10 +84249,6 @@
     2
    ],
    [
-    "supabase/functions/lalamove-uapi/index.ts",
-    2
-   ],
-   [
     "supabase/functions/passkey-login/index.ts",
     2
    ],
@@ -84100,15 +84261,19 @@
     2
    ],
    [
+    "src/hooks/__tests__/useApprovalActions.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useApprovalActions.ts",
+    1
+   ],
+   [
     "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
     1
    ],
    [
     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
     1
    ]
   ]
