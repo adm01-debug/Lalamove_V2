@@ -296,7 +296,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
 - [ ] 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
 - [ ] 078 — Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta
-- [ ] 079 — Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta
+- [x] 079 — Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta
 - [ ] 080 — Salvar permissões sempre falha: a chave do pendingChanges é quebrada por split('-') em UUID — onda 2 — Alta
 - [ ] 081 — "Total de motoristas" do Analytics vem de uma consulta com limit(10) e nunca passa de 10 — onda 2 — Alta
 - [ ] 082 — Página "Fila de Jobs" não lê a tabela job_queue real; "Processando" e "Tempo Médio" são constantes — onda 2 — Alta
@@ -574,3 +574,19 @@ de impacto, e siga a etapa em curso.
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.
+- [x] 079 — Regras de risco: campos oferecidos pela tela sem avaliador (A-040)
+  > A UI oferecia 8 campos e o `evaluateCondition` da edge atendia 3: os outros
+  > (`completion_rate`, `days_since_registration`, `external_rating`,
+  > `external_total_deliveries`, `external_success_rate`) caíam em `default: return false`.
+  > Regra salva como **Ativa**, toast de sucesso, e nunca disparava — inclusive duas
+  > regras **semeadas** pela migration `20251224181603` ('Motorista novo' e 'Taxa de
+  > conclusão baixa'). Optei por **implementar no avaliador** (não remover da tela):
+  > as colunas e o dado existem (`external_*` desde `20251224181640`, `created_at` no
+  > baseline, `success_rate` em `20251225194242`), e o `drivers` é lido com
+  > `select('*')`. `completion_rate` e `success_rate` apontam para a mesma grandeza
+  > (o seed usa `completion_rate`, então renomear quebraria as regras já gravadas).
+  > Campo externo nulo **não** acusa o motorista. `RiskRulesPage.tsx` redeclarava as
+  > constantes sombreando o import; agora importa a lista única. Teste novo lê o
+  > `switch` da edge e falha se a tela oferecer campo sem case: com o avaliador
+  > antigo → **2 failed**; com o novo → 2 passed. Suíte: **83 arquivos / 1170 testes**;
+  > `tsc` e `deno check` limpos.

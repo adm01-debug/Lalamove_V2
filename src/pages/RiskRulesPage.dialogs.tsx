@@ -9,12 +9,23 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Loader2 } from 'lucide-react';
 import type { RiskRule, RiskRuleInput } from '@/hooks/useRiskRules';
 
+/**
+ * Unica lista de campos de regra de risco da aplicacao. Todo item daqui precisa
+ * ter um `case` no `evaluateCondition` de supabase/functions/evaluate-driver:
+ * campo sem case fazia a regra ser salva como Ativa e nunca disparar (A-040).
+ * O teste src/pages/__tests__/riskRuleFields.test.ts confere o alinhamento.
+ */
 export const FIELD_OPTIONS = [
   { value: 'total_deliveries', label: 'Total de Entregas' },
-  { value: 'rating', label: 'Avaliação' },
+  { value: 'completed_deliveries', label: 'Entregas Concluídas' },
+  { value: 'failed_deliveries', label: 'Entregas Falhadas' },
+  { value: 'cancelled_deliveries', label: 'Entregas Canceladas' },
   { value: 'completion_rate', label: 'Taxa de Conclusão (%)' },
+  { value: 'rating', label: 'Avaliação' },
+  { value: 'risk_score', label: 'Score de Risco' },
   { value: 'incident_count', label: 'Número de Incidentes' },
   { value: 'days_since_registration', label: 'Dias desde Cadastro' },
+  { value: 'avg_delay_minutes', label: 'Atraso Médio (min)' },
   { value: 'external_rating', label: 'Avaliação Externa' },
   { value: 'external_total_deliveries', label: 'Entregas Externas' },
   { value: 'external_success_rate', label: 'Taxa de Sucesso Externa (%)' },
