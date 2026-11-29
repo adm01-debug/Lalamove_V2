@@ -91,7 +91,7 @@ async function fetchDriverMetrics(): Promise<DriverMetrics> {
 async function fetchApprovalMetrics(): Promise<ApprovalMetrics> {
   const { data: approvals, error } = await supabase
     .from('driver_approval_queue')
-    .select('status, requested_at, reviewed_at');
+    .select('driver_id, status, requested_at, reviewed_at');
 
   if (error) throw error;
 
@@ -122,25 +122,18 @@ async function fetchApprovalMetrics(): Promise<ApprovalMetrics> {
     }
   }
 
-  // Estimate auto-approval rate (drivers that never went to queue / total)
   const { count: totalDrivers } = await supabase
     .from('drivers')
     .select('*', { count: 'exact', head: true });
 
-  const { count: driversInQueue } = await supabase
-    .from('driver_approval_queue')
-    .select('driver_id', { count: 'exact', head: true });
-
-  const autoApprovalRate = totalDrivers && driversInQueue !== null
-    ? ((totalDrivers - driversInQueue) / totalDrivers) * 100
-    : 0;
+  const rate = autoApprovalRate(totalDrivers || 0, (approvals || []).map((a) => a.driver_id));
 
   return {
     totalApprovals: approvals?.length || 0,
     pending,
     approved,
     rejected,
-    autoApprovalRate: Math.max(0, autoApprovalRate),
+    autoApprovalRate: rate,
     avgResponseTimeMinutes: reviewedCount > 0 ? totalResponseTime / reviewedCount : 0,
     todayApprovals,
     todayRejections,
@@ -210,4 +203,12 @@ export function useIncidentMetrics() {
     queryFn: fetchIncidentMetrics,
     staleTime: 60000,
   });
+}
+
+/** Taxa de auto-aprovação: motoristas que nunca passaram por aprovação / total.
+ *  Exportada para teste — a fila tem uma linha por PEDIDO, não por motorista. */
+export function autoApprovalRate(totalDrivers: number, queueDriverIds: (string | null | undefined)[]): number {
+  if (!totalDrivers || totalDrivers <= 0) return 0;
+  const queued = new Set(queueDriverIds.filter(Boolean)).size;
+  return ((totalDrivers - Math.min(queued, totalDrivers)) / totalDrivers) * 100;
 }
