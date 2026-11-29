@@ -23,6 +23,10 @@ export interface Order {
   auto_notify_supplier?: boolean;
   stalled_threshold_minutes?: number;
   route_deviation_threshold_minutes?: number;
+  /** Atraso acumulado observado, em minutos (fonte do "Motorista Parado"). */
+  delay_minutes?: number;
+  /** Ultimo rastreio: `false` quando o motorista saiu da rota planejada. */
+  is_on_route?: boolean | null;
   pod_required?: boolean;
   pod_url?: string;
   shareLink?: string;

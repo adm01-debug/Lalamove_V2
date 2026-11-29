@@ -17,6 +17,7 @@ import {
   MessageSquare
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { guardianAlert } from '@/lib/guardianSignals';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { HoverPreview } from '@/components/ui/hover-preview';
 import { BatchActionsToolbar } from './BatchActionsToolbar';
@@ -40,15 +41,17 @@ const statusConfig: Record<string, { label: string; variant: BadgeVariant }> = {
   EXPIRED: { label: 'Expirado', variant: 'muted' },
 };
 
-// Guardian: Check for stalled drivers (> 15 min), route deviation (> 15 min delay), or missing PODs
+// Guardian: parado/desvio vem do que foi MEDIDO (delay_minutes e o ultimo
+// is_on_route), nunca do limiar configurado no pedido (etapa 125 / M-046).
 const getGuardianAlert = (order: Order) => {
-  if (order.status === 'ON_GOING' || order.status === 'PICKED_UP') {
-    if (order.stalled_threshold_minutes && order.stalled_threshold_minutes > 15) {
-      return { label: 'Motorista Parado', variant: 'glow-destructive' as BadgeVariant };
-    }
-    if (order.route_deviation_threshold_minutes && order.route_deviation_threshold_minutes > 15) {
-      return { label: 'Desvio de Rota', variant: 'glow-destructive' as BadgeVariant };
-    }
+  const guard = guardianAlert({
+    status: order.status,
+    delay_minutes: order.delay_minutes,
+    stalled_threshold_minutes: order.stalled_threshold_minutes,
+    is_on_route: order.is_on_route,
+  });
+  if (guard) {
+    return { label: guard.label, variant: 'glow-destructive' as BadgeVariant };
   }
   if (order.status === 'COMPLETED' && order.pod_required && !order.pod_url) {
     return { label: 'Falta POD', variant: 'glow-warning' as BadgeVariant };

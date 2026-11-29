@@ -352,7 +352,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [ ] 122 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação — onda 3 — Média
 - [ ] 123 — Bloqueio e limite por IP no login nunca são acionados — o front sempre envia o IP como indefinido — onda 3 — Média
 - [x] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
-- [ ] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
+- [x] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
 - [ ] 126 — A coluna lalamove_status, que os gatilhos de geo leem como status primário do pedido, nunca é escrita por ninguém — e as listas de liberação não cobrem o vocabulário real — onda 3 — Média
 - [ ] 127 — A regra de transição existe, está testada e verde, mas nenhum código de produção a chama — e o P-09 declara o problema obsoleto por causa dela — onda 3 — Média
 - [ ] 128 — Evento de POD repetido ou fora de ordem apaga a foto e a data de entrega já gravadas — onda 3 — Média
@@ -769,6 +769,19 @@ px eslint src/hooks/usePredictiveAnalysis.ts 0 problema.
 - [x] `useAdvancedReports` passou a usar os tres: total, total por centro de custo e percentual saem de `sumCents`.
 - [x] Denominador unico para "custo medio": media por centro de custo e `costPerKm` agora dividem so pelos pedidos/distancia que tem custo. Antes `avg` dividia pelo total do grupo e `costPerKm` dividia o custo de alguns pedidos pela distancia de todos - os dois saiam menores que a realidade.
 - Evidencia: `src/lib/money.test.ts` -> 7 passed (inclui 1000 x 0,01 = 10,00 e 0,1 + 0,2 = 0,3); `npx tsc -b --force` -> 0 erros; ESLint nos 3 arquivos -> 0 problemas.
+
+### Etapa 125 - M-046: limiar configurado tratado como desvio medido (concluida 01/12/2026)
+
+**Causa** - `OrdersTable.tsx` `getGuardianAlert` marcava "Motorista Parado" e "Desvio de Rota" quando `stalled_threshold_minutes > 15` / `route_deviation_threshold_minutes > 15`. Esses campos sao a **tolerancia cadastrada no pedido**, nao minutos parado nem desvio observado: todo pedido com tolerancia maior que 15 min exibia o alerta para sempre. `usePredictiveAnalysis.ts` `offRouteDrivers` filtrava pelo mesmo limiar e usava o limiar como `deviation`.
+
+**Correcao** - Novo modulo `src/lib/guardianSignals.ts` como fonte unica dos sinais:
+- `isStalled` = `delay_minutes` (medido) contra `stalled_threshold_minutes` (tolerancia, padrao 15), so em pedido em andamento - mesma regra de `supabase/functions/check-driver-alerts/index.ts:167-176`.
+- `isOffRoute` = ultimo ponto de `active_tracking.is_on_route === false` (a coluna que a edge usa em `:234`), nao mais o limiar.
+- `stalledMinutes` nunca reporta atraso negativo; `guardianAlert` da precedencia a "parado".
+
+**Ligacoes** - `OrdersTable.tsx` usa `guardianAlert`; `usePredictiveAnalysis.ts` usa `isStalled` e le `active_tracking` (ultimo `last_updated` por pedido) para `offRouteDrivers`. `Order` (`src/types/index.ts`) ganhou `delay_minutes` e `is_on_route`, que ja vinham da consulta.
+
+**Validado** - `src/lib/guardianSignals.test.ts`: 7 testes, incluindo tolerancia 30 min sem atraso **nao** gerando marca; tolerancia 10 min com 12 min de atraso gerando; pedido encerrado nunca marcado; `is_on_route: null` sem desvio. `npx tsc -b --force` 0 erros; `npx eslint` 0 erros; `npx vitest run src/lib` 729 passed.
 
 ## Achados novos durante a execução
 

@@ -2,6 +2,7 @@ import { logger } from '@/utils/logger';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { computeOnTimeRate } from '@/lib/onTimeRate';
+import { isOffRoute, isStalled } from '@/lib/guardianSignals';
 
 export interface PredictiveAlert {
   id: string;
@@ -39,10 +40,9 @@ async function fetchAnalysisData(): Promise<AnalysisData> {
   const orders = ordersResult.data || [];
   const avgDelay = orders.length > 0 ? orders.reduce((acc, o) => acc + (o.delay_minutes || 0), 0) / orders.length : 0;
 
-  // Analisar motoristas parados (usando os novos campos do sistema Guardian)
-  const stalledThreshold = 15; // 15 minutos parado
+  // Analisar motoristas parados: atraso medido contra a tolerancia do pedido
   const stalledDrivers = orders
-    .filter(o => o.status === 'ON_GOING' && (o.delay_minutes || 0) >= stalledThreshold)
+    .filter(o => isStalled({ status: o.status, delay_minutes: o.delay_minutes, stalled_threshold_minutes: o.stalled_threshold_minutes }))
     .map(o => ({
       id: (o.driver_id as string) || 'unknown',
       minutes: o.delay_minutes || 0,
@@ -50,12 +50,25 @@ async function fetchAnalysisData(): Promise<AnalysisData> {
       lalamoveId: (o.lalamove_id as string) || o.id
     }));
 
-  // Analisar desvios de rota (Guardian: Desvio de rota > 15 min de atraso acumulado ou flag no sistema)
+  // Desvio de rota: ultimo ponto de rastreio do pedido (is_on_route === false).
+  // O limiar configurado no pedido nao mede desvio (M-046).
+  const { data: trackingPoints } = await supabase
+    .from('active_tracking')
+    .select('order_id, is_on_route, last_updated')
+    .in('order_id', orders.map(o => o.id))
+    .order('last_updated', { ascending: false })
+    .limit(500);
+  const lastPointByOrder = new Map<string, boolean | null>();
+  for (const point of trackingPoints || []) {
+    if (point.order_id && !lastPointByOrder.has(point.order_id)) {
+      lastPointByOrder.set(point.order_id, point.is_on_route);
+    }
+  }
   const offRouteDrivers = orders
-    .filter(o => o.status === 'ON_GOING' && o.route_deviation_threshold_minutes && o.route_deviation_threshold_minutes > 15)
+    .filter(o => isOffRoute({ status: o.status }, lastPointByOrder.get(o.id)))
     .map(o => ({
       id: (o.driver_id as string) || 'unknown',
-      deviation: o.route_deviation_threshold_minutes || 0,
+      deviation: 0,
       orderId: o.id,
       lalamoveId: (o.lalamove_id as string) || o.id
     }));
