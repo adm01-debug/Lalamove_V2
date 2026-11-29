@@ -15,13 +15,10 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
 import { z } from 'zod';
+import { ipWhitelistFormSchema, toStoredIp } from '@/lib/ipValidation';
 import { AddEditIPDialog, DeleteIPDialog } from './ip-whitelist/IPWhitelistDialogs';
 
-const ipSchema = z.object({
-  ip_address: z.string().min(7).max(45).regex(/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$|^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$/, 'Formato de IP inválido'),
-  description: z.string().min(1, 'Descrição obrigatória').max(255),
-  cidr_range: z.string().optional(),
-});
+const ipSchema = ipWhitelistFormSchema;
 
 interface IPWhitelistEntry {
   id: string; ip_address: string; description: string; cidr_range: string | null;
@@ -49,7 +46,7 @@ export default function IPWhitelistPage() {
 
   const addMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
-      const { error } = await supabase.from('ip_whitelist').insert({ ip_address: data.ip_address, description: data.description, cidr_range: data.cidr_range || null, added_by: user?.id, is_active: true });
+      const { error } = await supabase.from('ip_whitelist').insert({ ip_address: toStoredIp(data.ip_address), description: data.description, cidr_range: data.cidr_range || null, added_by: user?.id, is_active: true });
       if (error) throw error;
     },
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] }); toast.success('IP adicionado à whitelist'); setShowAddDialog(false); resetForm(); },
@@ -81,7 +78,7 @@ export default function IPWhitelistPage() {
       ipSchema.parse(formData);
       setErrors({});
       if (selectedEntry) {
-        updateMutation.mutate({ id: selectedEntry.id, data: { ip_address: formData.ip_address, description: formData.description, cidr_range: formData.cidr_range || null } });
+        updateMutation.mutate({ id: selectedEntry.id, data: { ip_address: toStoredIp(formData.ip_address), description: formData.description, cidr_range: formData.cidr_range || null } });
         setShowAddDialog(false); resetForm();
       } else { addMutation.mutate(formData); }
     } catch (error) {
