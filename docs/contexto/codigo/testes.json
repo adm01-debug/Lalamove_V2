@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 217,
+ "total": 218,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 67,
   "guard (node --test)": 34,
-  "unit (vitest)": 98
+  "unit (vitest)": 99
  },
  "onde_ficam": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 21
+   "arquivos": 22
   },
   {
    "padrao": "e2e/",
@@ -1210,6 +1210,15 @@
    "casos": 16
   },
   {
+   "arquivo": "src/lib/onTimeRate.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 30,
+   "testa": [
+    "src/lib/onTimeRate.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/lib/orderErrors.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 48,
@@ -2096,6 +2105,7 @@
   "src/lib/lalamoveTimeline.ts": 2,
   "src/lib/lalamoveUapiPayload.ts": 1,
   "src/lib/lalamoveValidation.ts": 1,
+  "src/lib/onTimeRate.ts": 1,
   "src/lib/orderErrors.ts": 1,
   "src/lib/phone.ts": 1,
   "src/lib/postMessage.ts": 1,

@@ -16,7 +16,7 @@
    "scripts/ai-context (1)"
   ],
   "servicos_logica": [
-   "src/lib (33)",
+   "src/lib (34)",
    "src/utils (6)",
    "src/integrations (4)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(preditiva): pontualidade real no lugar do percentual fixo e filtro de risco correto (#532)",
    "fix(risco): cortes unicos 2,5/5/7,5 na edge e na UI (etapa 120) (#531)",
    "fix(ci): zera baselines dos ratchets de tipo e versiona teto de bundle (#529)",
    "fix: job de canal exige payload.type valido e nao conclui sem entregar (#518)",
-   "fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)",
-   "fix(health): sonda da Lalamove usa a edge lalamove-api em vez de /v3/ping com Bearer (#527)"
+   "fix: recalculo de risco de incidente usa a edge evaluate-driver (#520)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

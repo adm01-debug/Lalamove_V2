@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c201b5b3bf` · branch `main` · 2026-11-29 07:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b35c1793a8` · branch `main` · 2026-11-29 07:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -758,7 +758,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `BLACKLIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/components/drivers/DriverProfileTabs.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +3 |
 | `status` | `BLOCKED` | compara, escreve, filtra | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +3 |
 | `status` | `CANCELLED` | compara, escreve | `src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/pages/reports/useReportData.ts`<br>`supabase/functions/evaluate-driver/index.ts`<br>`supabase/functions/lalamove-api/index.ts` |
-| `status` | `COMPLETED` | compara, escreve, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/hooks/useAnalyticsData.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useDeliveryHeatmapData.ts`<br>… +8 |
+| `status` | `COMPLETED` | compara, escreve, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/hooks/useAnalyticsData.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useDeliveryHeatmapData.ts`<br>… +9 |
 | `status` | `DELETED` | compara | `supabase/migrations/20251226020000_create_materialized_views_cache.sql` |
 | `status` | `DELIVERING` | compara | `src/lib/lalamoveOrderEdit.ts` |
 | `status` | `DRIVER_CHANGED` | escreve | `supabase/functions/lalamove-api/index.ts` |
@@ -1297,6 +1297,10 @@ _nenhum item encontrado_
 - **validateSpecialRequests(vehicleType: string, requests: readonly string[],)** — `src/lib/lalamoveValidation.ts`
   ```
   const allowed = SPECIAL_REQUESTS_BY_VEHICLE[vehicleType]; if (!allowed) { return { valid: false, allowed: [], invalid: [...requests], duplicates: [], error: `Tipo de veículo desconhecido: ${vehicleType}`, }; } const seen = new Set<string>(); const duplicates: string[] = []; const invalid: string[] = []; for (const r of requests) { if (seen.has(r)) { duplicates.push(r); continue; } seen.add(r); if (!allowed.includes(r)) invalid.push(r); } if (invalid.length > 0) { return { valid: false, allowed, …
+  ```
+- **computeOnTimeRate(orders: OnTimeOrderLike[])** — `src/lib/onTimeRate.ts`
+  ```
+  const completed = orders.filter((o) => o.status === "COMPLETED"); const measurable = completed.filter((o) => o.estimated_delivery && o.actual_delivery); if (completed.length === 0 || measurable.length === 0) return null; const onTime = measurable.filter( (o) => new Date(o.actual_delivery as string) <= new Date(o.estimated_delivery as string) ).length; return Math.round((onTime / measurable.length) * 100);
   ```
 - **validateBrazilianPhone(input: string)** — `src/lib/phone.ts`
   ```
@@ -2127,7 +2131,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1805 testes em 167 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1808 testes em 168 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2287,6 +2291,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useApprovalActions.test.tsx` | 3 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado |
 | `src/hooks/__tests__/useCronJobsHealth.test.ts` | 3 | useCronJobsHealth · deve retornar a saúde dos jobs de cron · deve propagar erro quando a RPC falha (ex.: sem permissão de admin) |
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
+| `src/lib/onTimeRate.test.ts` | 3 | computeOnTimeRate · devolve null sem entrega concluida ou sem hora real · calcula sobre as entregas mensuraveis |
 | `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
 | `supabase/functions/_shared/geo-precision.test.ts` | 3 | precisionFromAccuracy: mapeia o vocabulário do Geocoding v6 · precisionFromAccuracy: ausente ou fora do vocabulário nunca vira exact · ACCURACY_TO_PRECISION: cobre exatamente as 7 chaves do provedor |
@@ -2517,6 +2522,9 @@ _nenhum item encontrado_
 | ação quando ela é legítima — o erro remoto vira apenas rede de segurança. | `src/lib/lalamoveOrderEdit.ts` |
 | - `edit`: apenas após atribuição do motorista e antes da coleta. Durante | `src/lib/lalamoveOrderEdit.ts` |
 | 24 * 60) return { valid: false, iso: '', error: 'Agendamento máximo: 30 dias' }; | `src/lib/lalamoveValidation.ts` |
+| * Percentual de entregas concluidas dentro do prazo. | `src/lib/onTimeRate.ts` |
+| Pedido sem previsao ou sem horario real conta como no prazo (mesma regra ja | `src/lib/onTimeRate.ts` |
+| usada em useSLAMetrics), por isso nao pode ser comparado com zero numerico. | `src/lib/onTimeRate.ts` |
 | * Validação e normalização de telefones no padrão E.164 (Lalamove v3). | `src/lib/phone.ts` |
 | - `phone` deve estar em E.164 (`+` seguido de 8–15 dígitos). | `src/lib/phone.ts` |
 | Extrai apenas dígitos, preservando o + inicial se existir. | `src/lib/phone.ts` |

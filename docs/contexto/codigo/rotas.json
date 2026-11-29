@@ -229,7 +229,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "caminho": "/*",
@@ -987,7 +987,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "caminho": "/delivery-metrics",
@@ -3843,7 +3843,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 288
+   "arquivos_puxados": 289
   }
  ],
  "menu": [

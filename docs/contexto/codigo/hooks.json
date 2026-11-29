@@ -1946,7 +1946,7 @@
    "hooks_exportados": [
     "usePredictiveAnalysis"
    ],
-   "linhas": 226,
+   "linhas": 227,
    "dominio": "hooks",
    "tabelas": [
     "driver_approval_queue",

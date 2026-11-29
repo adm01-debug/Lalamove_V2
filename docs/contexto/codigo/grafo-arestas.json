@@ -1231,6 +1231,7 @@
   ],
   "src/hooks/usePredictiveAnalysis.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/onTimeRate.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/usePrefetch.ts": [

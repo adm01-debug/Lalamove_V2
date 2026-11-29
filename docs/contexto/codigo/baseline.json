@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c201b5b3bf7ffbc37431ce190d45e4fbbb439071",
+  "commit": "b35c1793a85ac71c40e1b0381ed2ae679f79f0bf",
   "branch": "main",
-  "data_commit": "2026-11-29T04:08:26-03:00",
+  "data_commit": "2026-11-29T04:21:19-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "b35c179",
+    "data": "2026-11-29",
+    "assunto": "fix(preditiva): pontualidade real no lugar do percentual fixo e filtro de risco correto (#532)"
+   },
    {
     "sha": "c201b5b",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "0655de1",
     "data": "2026-11-28",
     "assunto": "fix: guarda de transicao de status no webhook (etapa 060) (#472)"
-   },
-   {
-    "sha": "1ee8ab0",
-    "data": "2026-11-28",
-    "assunto": "fix: cancelamento manual grava CANCELLED e propaga falha do banco (#471)"
    }
   ],
-  "arquivos_mudados_7d": 443,
+  "arquivos_mudados_7d": 446,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1215,
-  "arquivos_codigo": 778,
-  "linhas_codigo": 149738,
+  "arquivos_total": 1217,
+  "arquivos_codigo": 780,
+  "linhas_codigo": 149792,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 217,
+  "testes": 218,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -524,7 +524,7 @@
   },
   "src/hooks": {
    "arquivos": 119,
-   "linhas": 20431
+   "linhas": 20432
   },
   "src/i18n": {
    "arquivos": 1,
@@ -535,8 +535,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 58,
-   "linhas": 5216
+   "arquivos": 60,
+   "linhas": 5269
   },
   "src/main.tsx": {
    "arquivos": 1,
