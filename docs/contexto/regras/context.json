@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3c9562abee2f31117f1ef003716cb6fac0c1e4fa",
+  "sha": "5ddf6976b8a169a6992d540fac9f79db13bdee6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-29 17:10 UTC",
+  "generated_at": "2026-11-30 14:15 UTC",
   "files_total": 1243,
   "code_files": 1051,
   "code_lines": 174835
@@ -85711,10 +85711,19 @@
   }
  },
  "git": {
-  "sha": "3c9562abee2f31117f1ef003716cb6fac0c1e4fa",
+  "sha": "5ddf6976b8a169a6992d540fac9f79db13bdee6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "5ddf697",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "3c9562a",
     "date": "2026-11-29",
@@ -86055,28 +86064,20 @@
      "src/lib/money.test.ts",
      "src/lib/money.ts"
     ]
-   },
-   {
-    "sha": "b35c179",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(preditiva): pontualidade real no lugar do percentual fixo e filtro de risco correto (#532)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/usePredictiveAnalysis.ts",
-     "src/lib/onTimeRate.test.ts",
-     "src/lib/onTimeRate.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    22
+    21
    ],
    [
     "src/hooks/useAnalyticsData.ts",
     3
+   ],
+   [
+    "AGENTS.md",
+    2
    ],
    [
     "src/pages/IPWhitelistPage.tsx",
@@ -86144,10 +86145,6 @@
    ],
    [
     "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
-    1
-   ],
-   [
-    "src/components/map/hooks/useMapMarkers.ts",
     1
    ]
   ]

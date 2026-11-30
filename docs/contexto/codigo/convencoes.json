@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)",
    "fix: busca de pedidos deixa de prometer operadores que nao funcionam (M-077) (#576)",
    "fix: extras pagos escolhidos na tela passam a chegar na cotacao (A-057) (#575)",
    "fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)",
-   "chore: runbook de mensageria para de prometer o que nao esta no ar (#572)",
-   "fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)"
+   "chore: runbook de mensageria para de prometer o que nao esta no ar (#572)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

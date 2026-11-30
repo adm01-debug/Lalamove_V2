@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "3c9562abee2f31117f1ef003716cb6fac0c1e4fa",
+  "commit": "5ddf6976b8a169a6992d540fac9f79db13bdee6e",
   "branch": "main",
-  "data_commit": "2026-11-29T14:10:09-03:00",
+  "data_commit": "2026-11-30T10:29:02-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "5ddf697",
+    "data": "2026-11-30",
+    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)"
+   },
    {
     "sha": "3c9562a",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "ec69978",
     "data": "2026-11-29",
     "assunto": "feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)"
-   },
-   {
-    "sha": "be166e9",
-    "data": "2026-11-29",
-    "assunto": "test: testes do menu por papel importam o app; remove validacao copiada (etapa 135) (#546)"
    }
   ],
-  "arquivos_mudados_7d": 440,
+  "arquivos_mudados_7d": 388,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
+    "mudancas": 94
    },
    {
     "pasta": "src/components/map",
@@ -156,11 +156,11 @@
     "mudancas": 52
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 41
+    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "mudancas": 40
    },
    {
-    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "pasta": "src/components/orders",
     "mudancas": 40
    },
    {
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
@@ -274,19 +274,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/orders/AddressAutocomplete.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/orders/NewOrderDialog.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "docs/MAPBOX.md",
+    "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "src/components/orders/AddressAutocomplete.tsx",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/LiveMapPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/UAPISettingsPage.tsx",
     "mudancas": 7
    }
   ],
