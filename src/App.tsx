@@ -212,7 +212,7 @@ const AppContent = () => {
 
                     </Route>
                     
-                    <Route path="*" element={<NotFound />} />
+                    <Route path="*" element={<SuspenseWrapper><NotFound /></SuspenseWrapper>} />
                   </Routes>
               </HintProvider>
             </TooltipProvider>
