@@ -4,6 +4,18 @@ Regras do dono para qualquer agente de IA; vencem `docs/` (histórico) e o `READ
 `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
 Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do project-guard).
 
+## Onde fica o código nesta máquina (regra do dono)
+
+- Clone oficial: `~/projetos/Lalamove_V2`. **Não trabalhe nele**: pode ser espelho da `main`, sobrescrito por rotina automática.
+- Trabalho local: **worktree em `~/projetos/_worktrees/Lalamove_V2/<nome-curto>`**:
+  `git -C ~/projetos/Lalamove_V2 worktree add ~/projetos/_worktrees/Lalamove_V2/<nome> -b <branch> origin/main`
+- **Proibido** criar clone ou worktree em `/tmp` (some no reboot), `~/` solto, `~/work`, `~/tmp`,
+  `~/hermes-workspaces`, `C:\`, `C:\Temp`, `D:\` ou dentro de pastas de app (`.copilot`, `.codex`).
+  Pasta fora do lugar se perde ou faz outro agente refazer o trabalho. No Claude Code um hook recusa
+  esses comandos; um vigia diário resgata para o repo oficial o que ficar fora do lugar.
+- Ao terminar: push da branch, PR e `git worktree remove <pasta>`. Não deixe commit só local.
+- Sessão de nuvem (cada sessão com o próprio clone) não usa esta máquina: branch nova basta.
+
 ## Postura
 - O dono não é dev: decide negócio; o agente executa a engenharia inteira via MCP. Nunca passo manual do
   dono nem pedir que ele revise diff.
@@ -62,7 +74,7 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
 - PR aberta nos mesmos arquivos → pare e avise o dono (liste via `github_graphql`).
 - Branch de `main` atualizado: `claude/<fix|feat|chore|infra>-<slug>-<AAMMDD-HHMM>`.
 - Vários agentes no mesmo repo: o Hermes exige worktree isolado em vez de `git checkout -b` no clone
-  compartilhado (`git worktree add "$HOME/hermes-workspaces/chat-<id>" -b <branch>`, cleanup com
+  compartilhado (`git worktree add "$HOME/projetos/_worktrees/Lalamove_V2/<nome>" -b <branch> origin/main`, cleanup com
   `git worktree remove --force` + `git worktree prune`). Em sessão de nuvem, cada sessão já tem o seu
   clone — branch nova basta.
 - Commit PT-BR, 1 atômico, `<tipo>(<escopo>): <assunto ≥10 chars, sem ponto>`; tipos aceitos por
