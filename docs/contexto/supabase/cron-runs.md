@@ -74,54 +74,54 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 20:15:00 | succeeded | 0.01 | 1 row |
-| 2026-11-30 20:10:00 | succeeded | 0.01 | 1 row |
-| 2026-11-30 20:05:00 | succeeded | 0.01 | 1 row |
+| 2026-11-30 22:15:00 | succeeded | 0.01 | 1 row |
+| 2026-11-30 22:10:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 22:05:00 | succeeded | 0.01 | 1 row |
 
 
 ## 19 · lalamove_uapi_token_refresh_hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-30 21:17:00 | succeeded | 0.00 | 1 row |
+| 2026-11-30 20:17:00 | succeeded | 0.00 | 1 row |
 | 2026-11-30 19:17:00 | succeeded | 0.01 | 1 row |
-| 2026-11-30 18:17:00 | succeeded | 0.01 | 1 row |
-| 2026-11-30 17:17:00 | succeeded | 0.02 | 1 row |
 
 
 ## 20 · process-job-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 20:15:00 | succeeded | 0.02 | 1 row |
-| 2026-11-30 20:14:00 | succeeded | 0.06 | 1 row |
-| 2026-11-30 20:13:00 | succeeded | 0.01 | 1 row |
+| 2026-11-30 22:15:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 22:14:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 22:13:00 | succeeded | 0.04 | 1 row |
 
 
 ## 25 · geo-jobs-refresh
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 20:11:00 | succeeded | 0.01 | 1 row |
-| 2026-11-30 20:06:00 | succeeded | 0.02 | 1 row |
-| 2026-11-30 20:01:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 22:11:00 | succeeded | 0.01 | 1 row |
+| 2026-11-30 22:06:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 22:01:00 | succeeded | 0.01 | 1 row |
 
 
 ## 26 · refresh-cache-views
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-30 22:03:00 | succeeded | 0.22 | 3 rows |
+| 2026-11-30 21:03:00 | succeeded | 0.57 | 3 rows |
 | 2026-11-30 20:03:00 | succeeded | 0.27 | 3 rows |
-| 2026-11-30 19:03:00 | succeeded | 0.25 | 3 rows |
-| 2026-11-30 18:03:00 | succeeded | 0.23 | 3 rows |
 
 
 ## 29 · check-driver-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 20:14:00 | succeeded | 0.03 | 1 row |
-| 2026-11-30 20:12:00 | succeeded | 0.02 | 1 row |
-| 2026-11-30 20:10:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 22:14:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 22:12:00 | succeeded | 0.01 | 1 row |
+| 2026-11-30 22:10:00 | succeeded | 0.01 | 1 row |
 
 
 ## 30 · notification_messages_scrub_bodies
