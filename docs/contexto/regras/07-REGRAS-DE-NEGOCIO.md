@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ddf6976b8` · branch `main` · 2026-11-30 14:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94677ad3e6` · branch `main` · 2026-11-30 18:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2170,7 +2170,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1978 testes em 191 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1981 testes em 192 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2344,6 +2344,7 @@ _nenhum item encontrado_
 | `supabase/functions/job-worker/geo-freshness.test.ts` | 4 | posicao dentro da janela nao bloqueia rota/ETA · posicao velha e barrada com o motivo e a idade · tracking orfao (GPS de meses atras) nunca recalcula · sem data de atualizacao tambem bloqueia |
 | `supabase/functions/lalamove-token-refresh/session-renewal.test.ts` | 4 | refresh_token no tamanho mínimo é utilizável · refresh_token abaixo do mínimo não é utilizável · refresh_token vazio, nulo ou ausente não é utilizável · espaços nas pontas não contam como tamanho |
 | `scripts/db-audit/diff.test.mjs` | 3 | aceita estruturas identicas de bancos com identidades diferentes · retorna 1 e identifica objeto divergente · retorna 2 para manifesto invalido |
+| `src/__tests__/appRoutesSuspense.test.ts` | 3 | App.tsx — toda rota lazy tem Suspense (M-101) · a rota catch-all envolve NotFound no SuspenseWrapper · nenhuma rota do arquivo monta um componente lazy sem SuspenseWrapper |
 | `src/components/map/__tests__/mapLoadBilling.test.tsx` | 3 | GoogleMapsCanvas — contagem de map load (etapa 80) · cobra o load no provedor google, não no mapbox · não cobra load quando o mapa não chega a ser instanciado |
 | `src/components/map/hooks/__tests__/parseExpectedRoute.test.ts` | 3 | parseExpectedRoute · aceita array de {lat,lng} com 2+ pontos · devolve null para valores que não são polyline válida |
 | `src/components/orders/OrderDetailModal.stops-error.test.ts` | 3 | OrderDetailModal — consulta de paradas propaga a falha · a queryFn de paradas lanca o erro do supabase · o aviso de erro cobre as secoes de codigos e de POD/POP |

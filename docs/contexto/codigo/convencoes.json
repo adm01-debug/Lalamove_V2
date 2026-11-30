@@ -22,7 +22,7 @@
   ],
   "testes": [
    "supabase/functions/<edge> (70)",
-   "co-localizado (__tests__) (65)",
+   "co-localizado (__tests__) (66)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)",
    "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)",
    "fix: busca de pedidos deixa de prometer operadores que nao funcionam (M-077) (#576)",
    "fix: extras pagos escolhidos na tela passam a chegar na cotacao (A-057) (#575)",
-   "fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)",
-   "chore: runbook de mensageria para de prometer o que nao esta no ar (#572)"
+   "fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

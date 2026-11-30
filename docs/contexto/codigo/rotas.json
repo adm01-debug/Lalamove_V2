@@ -240,7 +240,9 @@
    "papel_requerido": null,
    "requer_mfa": false,
    "permissao_requerida": null,
-   "wrappers": [],
+   "wrappers": [
+    "SuspenseWrapper"
+   ],
    "pai": null,
    "indice": false,
    "lazy": true,

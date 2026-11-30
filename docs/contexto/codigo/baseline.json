@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "5ddf6976b8a169a6992d540fac9f79db13bdee6e",
+  "commit": "94677ad3e6bc297f8bbc0d102181317de1694ffa",
   "branch": "main",
-  "data_commit": "2026-11-30T10:29:02-03:00",
+  "data_commit": "2026-11-30T15:22:11-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "94677ad",
+    "data": "2026-11-30",
+    "assunto": "fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)"
+   },
    {
     "sha": "5ddf697",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "05ac16c",
     "data": "2026-11-29",
     "assunto": "fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)"
-   },
-   {
-    "sha": "ec69978",
-    "data": "2026-11-29",
-    "assunto": "feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)"
    }
   ],
-  "arquivos_mudados_7d": 388,
+  "arquivos_mudados_7d": 378,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "pasta": "src/lib/__tests__",
@@ -222,10 +222,6 @@
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
     "mudancas": 13
    },
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 13
    },
    {
@@ -271,7 +271,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/orders/NewOrderDialog.tsx",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1249,
-  "arquivos_codigo": 812,
-  "linhas_codigo": 151808,
+  "arquivos_total": 1250,
+  "arquivos_codigo": 813,
+  "linhas_codigo": 151839,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 241,
+  "testes": 242,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 116
@@ -513,6 +513,10 @@
   "src/App.tsx": {
    "arquivos": 1,
    "linhas": 234
+  },
+  "src/__tests__": {
+   "arquivos": 1,
+   "linhas": 31
   },
   "src/components": {
    "arquivos": 174,
