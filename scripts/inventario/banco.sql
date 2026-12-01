@@ -268,10 +268,18 @@ SELECT jsonb_build_object(
                'hard_stop', b.hard_stop,
                'alerta_em_pct', b.alert_at_pct,
                'avisado_em', to_char(b.warned_month, 'YYYY-MM-DD'),
-               'gasto_usd', st.spent_usd,
-               'pct', st.pct,
-               'bloqueado', st.blocked) ORDER BY b.provider), '[]'::jsonb)
-        FROM geo_budget b LEFT JOIN geo_budget_status() st ON st.provider = b.provider
+               'gasto_usd', g.gasto::numeric(12,4),
+               'pct', CASE WHEN b.monthly_limit_usd > 0
+                           THEN round(g.gasto / b.monthly_limit_usd * 100, 1)
+                           ELSE CASE WHEN g.gasto > 0 THEN 100 ELSE 0 END END,
+               'bloqueado', (b.hard_stop AND g.gasto >= b.monthly_limit_usd AND g.gasto > 0))
+               ORDER BY b.provider), '[]'::jsonb)
+        -- Mesma conta de public.geo_budget_status(), feita aqui: o papel do endpoint
+        -- read-only nao tem EXECUTE nela (revogada de PUBLIC em
+        -- 20261123190001_revoke_anon_geo_rpcs.sql) e a consulta inteira caia com HTTP 400.
+        FROM geo_budget b
+        CROSS JOIN LATERAL (SELECT coalesce(sum(u.est_cost_usd), 0) AS gasto
+                              FROM geo_usage_month u WHERE u.provider = b.provider) g
     ),
     'precos', (
       SELECT coalesce(jsonb_agg(jsonb_build_object(
