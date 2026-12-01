@@ -977,7 +977,7 @@
    "arquivo": "scripts/inventario/banco.sql",
    "pasta": "scripts/inventario",
    "descricao": null,
-   "linhas": 295,
+   "linhas": 303,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

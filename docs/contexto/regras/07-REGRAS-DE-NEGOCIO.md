@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fba573891f` · branch `main` · 2026-12-01 11:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c123df706` · branch `main` · 2026-12-01 12:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2170,7 +2170,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1981 testes em 192 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1982 testes em 192 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2294,6 +2294,7 @@ _nenhum item encontrado_
 | `src/lib/roleAssignment.test.ts` | 7 | roleAssignment · aceita UUID canonico e recusa texto livre · explica cada motivo de recusa em PT-BR · normaliza o que foi colado … |
 | `src/lib/__tests__/html.test.ts` | 7 | escapeHtml · escapa as 5 entidades de HTML · escapa cada símbolo individualmente · não altera strings sem caracteres especiais … |
 | `supabase/functions/_shared/bitrix24-domain.test.ts` | 7 | normalizarHost aceita host puro e limpa esquema/caminho · normalizarHost rejeita esquema, porta, espaco interno e valores nao-string · secret vence o dominio gravado · dominio envenenado por sufixo e recusado quando o secret define o portal … |
+| `supabase/functions/_shared/contract.integration.test.ts` | 7 | [I/O][${c.fn}] campo ausente → 422 formato único · [I/O][${c.fn}] tipo incorreto → 422 no campo ${c.wrongTypeField} · [I/O][${c.fn}] compat: v1 e v2 rejeitam o inválido identicamente · [I/O][${c.fn}] compat: payload v1 válido é aceito sob header v2 (não-422) … |
 | `supabase/functions/job-worker/route-fixture-replay.test.ts` | 7 | fixture: 40 pontos com sequencia e tempo crescentes · fixture: distancia total declarada bate com a soma dos segmentos · replay: todo ponto do trajeto esta sobre a propria rota (is_on_route=true) · replay: posicao a 600 m do trajeto conta como fora da rota … |
 | `supabase/functions/lalamove-uapi/import-status.test.ts` | 7 | [bulk-import] pedido novo (sem status) aceita o status mapeado da UAPI · [bulk-import] PICKED_UP não regride para ON_GOING vindo da UAPI · [bulk-import] DELIVERING não regride para ASSIGNING_DRIVER · [bulk-import] COMPLETED é terminal: não é sobrescrito … |
 | `supabase/functions/send-notification/recipients.test.ts` | 7 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
@@ -2309,7 +2310,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
 | `src/lib/__tests__/postMessage.test.ts` | 6 | isTrustedBitrix24Origin · aceita a origem da própria página · aceita a origem do Supabase (callback da edge function) · rejeita origem desconhecida (XSS por postMessage) … |
 | `src/lib/__tests__/postgrest.test.ts` | 6 | escapeIlike · remove caracteres com significado no DSL do PostgREST · mantém caracteres comuns de busca · buildOrIlike … |
-| `supabase/functions/_shared/contract.integration.test.ts` | 6 | [I/O][${c.fn}] campo ausente → 422 formato único · [I/O][${c.fn}] tipo incorreto → 422 no campo ${c.wrongTypeField} · [I/O][${c.fn}] compat: v1 e v2 rejeitam o inválido identicamente · [I/O][${c.fn}] compat: payload v1 válido é aceito sob header v2 (não-422) … |
 | `supabase/functions/_shared/cors.test.ts` | 6 | cors: primeira origem permitida recebe eco · cors: SEGUNDA origem permitida também recebe eco (antes quebrava) · cors: origem desconhecida não recebe header e não cai em * · cors: Vary: Origin entra mesmo quando a origem é recusada … |
 | `supabase/functions/geo-gateway/failover.test.ts` | 6 | primário OK: nenhum fallback é consultado e o provedor é o primário · primário 5xx → fallback responde em UMA chamada e o header aponta o fallback · primário 5xx sem alternativo usável → erro ORIGINAL sobe · entrada inválida NÃO troca de provedor (a falha se repetiria no outro) … |
 | `supabase/functions/geo-gateway/metering.test.ts` | 6 | resolveTtl sem config usa o TTL de codigo · geocode Mapbox temporario nunca cacheia (termos Mapbox) · config.retention reduz o TTL de codigo · config.retention nao aumenta o TTL acima do padrao … |

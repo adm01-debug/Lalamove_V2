@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `fba573891f4d879800082557782dfd1eb29b4f14` (2026-12-01T08:02:33-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4c123df70686ced88b154b47eecca50595287bce` (2026-12-01T09:27:42-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1250 |
 | arquivos_codigo | 813 |
-| linhas_codigo | 151839 |
+| linhas_codigo | 151861 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -261,7 +261,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Integrações externas
 - SDKs: CSV (papaparse), IndexedDB (idb), Lovable Cloud, Mapbox GL, Postgres (pg, scripts), Recharts, Supabase, Web Vitals, i18next, jsPDF (export), react-query, zod, zustand
 - serviços por edge: Lalamove API v3 (5), Notificações/Alertas (5), Dados externos (3), Bitrix24 (2), Manutenção/DDL (2), Motoristas (2), Fila de jobs (1), Lovable AI (custo por token) (1), Mapbox (1), Segredos/token (1)
-- hosts mais citados: iecgydonctmabiijadsf.supabase.co, api.supabase.com, api.mapbox.com, www.google.com, br-uapi.lalamove.com, supabase.com, web.lalamove.com, api.resend.com, lalamove-v2.vercel.app, maps.googleapis.com, routes.googleapis.com, x.supabase.co, a.tile.openstreetmap.org, abc.supabase.co, addressvalidation.googleapis.com
+- hosts mais citados: iecgydonctmabiijadsf.supabase.co, api.supabase.com, api.mapbox.com, www.google.com, br-uapi.lalamove.com, lalamove-v2.vercel.app, supabase.com, web.lalamove.com, api.resend.com, maps.googleapis.com, routes.googleapis.com, x.supabase.co, a.tile.openstreetmap.org, abc.supabase.co, addressvalidation.googleapis.com
 - webhooks recebidos (verify_jwt=false): lalamove-webhook, llm-wh, mcp-query, telemetry-csp-report
 - env de integração (só NOMES, nunca valores): BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BITRIX24_WEBHOOK_URL, EVOLUTION_API_KEY, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY, EXTERNAL_SUPABASE_URL, GOOGLE_MAPS_API_KEY, LALAMOVE_API_KEY, LALAMOVE_API_SECRET, LALAMOVE_BASE_URL, LALAMOVE_TRUSTED_IPS, LALAMOVE_UNIFIED_PROXY_KEY, LALAMOVE_UNIFIED_PROXY_URL, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, MAPBOX_SERVER_TOKEN, MAPBOX_TOKENS_API_TOKEN, MAPBOX_USERNAME, RESEND_API_KEY, SLACK_WEBHOOK_URL, SUPABASE_ANON_KEY, SUPABASE_PROJECT_REF, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_URL, ZAPP_CALLBACK_SECRET
 
@@ -295,7 +295,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10454 nós · 21862 arestas · 741 comunidades · grafo do commit `fba57389`
+- 10454 nós · 21862 arestas · 741 comunidades · grafo do commit `4c123df7`
 - comunidades maiores: cn (250), ref_https (162), lucide-react (142), RolesPage.tsx (140), react (137), App.tsx (129), ref_node_fs (118), client.ts (103), geo-gateway/index.ts (93), providers/types.ts (87), useLalamoveUapi.ts (83), dependencies (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (18)
-- supabase/functions/_shared/schemas.ts (16)
-- supabase/functions/job-worker/index.ts (16)
+- supabase/functions/_shared/schemas.ts (15)
+- supabase/functions/job-worker/index.ts (15)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/lalamove-api/index.ts (13)
 - supabase/functions/lalamove-uapi/index.ts (13)
@@ -313,8 +313,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/external-companies/index.ts (11)
-- supabase/functions/geo-gateway/index.ts (11)
 - supabase/functions/check-driver-alerts/index.ts (10)
+- supabase/functions/geo-gateway/index.ts (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -398,6 +398,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-01 `4c123df` test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)
+- 2026-12-01 `d33072e` fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)
 - 2026-12-01 `fba5738` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)
 - 2026-11-30 `94677ad` fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)
 - 2026-11-30 `5ddf697` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)
@@ -411,8 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `92ecccf` fix: falha na consulta de MFA nao abre mais tela que exige segundo fator (#569)
 - 2026-11-29 `698a835` fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)
 - 2026-11-29 `4aa85d4` fix: painel do mapa nao zera mais os limiares de alerta (#566)
-- 2026-11-29 `07f3752` fix: painel de saude para de mostrar uptime e conexoes inventados (#565)
-- 2026-11-29 `0a0162f` fix: Fila de Jobs para de confirmar acao que nao acontece (#564)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

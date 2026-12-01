@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "fba573891f4d879800082557782dfd1eb29b4f14",
+  "commit": "4c123df70686ced88b154b47eecca50595287bce",
   "branch": "main",
-  "data_commit": "2026-12-01T08:02:33-03:00",
+  "data_commit": "2026-12-01T09:27:42-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4c123df",
+    "data": "2026-12-01",
+    "assunto": "test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)"
+   },
+   {
+    "sha": "d33072e",
+    "data": "2026-12-01",
+    "assunto": "fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)"
+   },
    {
     "sha": "fba5738",
     "data": "2026-12-01",
@@ -121,19 +131,9 @@
     "sha": "276937d",
     "data": "2026-11-29",
     "assunto": "fix: shorthand invalido no payload do canal n8n quebrava o deploy das edges (#552)"
-   },
-   {
-    "sha": "078e629",
-    "data": "2026-11-29",
-    "assunto": "fix: um so denominador e um so corte para o tempo medio de entrega (#551)"
-   },
-   {
-    "sha": "8a7f79c",
-    "data": "2026-11-29",
-    "assunto": "fix: valida raio e ETA de aproximacao no formulario e na edge (#549)"
    }
   ],
-  "arquivos_mudados_7d": 317,
+  "arquivos_mudados_7d": 319,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 52
+    "mudancas": 46
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -176,11 +176,11 @@
     "mudancas": 26
    },
    {
-    "pasta": "supabase/functions/job-worker",
-    "mudancas": 25
+    "pasta": "src/components/layout",
+    "mudancas": 24
    },
    {
-    "pasta": "src/components/layout",
+    "pasta": "supabase/functions/job-worker",
     "mudancas": 24
    },
    {
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
@@ -250,11 +250,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/index.ts",
-    "mudancas": 11
+    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
+    "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
+    "arquivo": "supabase/functions/geo-gateway/index.ts",
     "mudancas": 10
    },
    {
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1250,
   "arquivos_codigo": 813,
-  "linhas_codigo": 151839,
+  "linhas_codigo": 151861,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 167,
-   "linhas": 34598
+   "linhas": 34620
   },
   "tailwind.config.ts": {
    "arquivos": 1,

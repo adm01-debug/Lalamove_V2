@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)",
+   "fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)",
    "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)",
    "fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)",
-   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)",
-   "fix: busca de pedidos deixa de prometer operadores que nao funcionam (M-077) (#576)",
-   "fix: extras pagos escolhidos na tela passam a chegar na cotacao (A-057) (#575)"
+   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

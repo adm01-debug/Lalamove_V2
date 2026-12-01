@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fba573891f4d879800082557782dfd1eb29b4f14",
+  "sha": "4c123df70686ced88b154b47eecca50595287bce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-01 11:18 UTC",
+  "generated_at": "2026-12-01 12:30 UTC",
   "files_total": 1244,
   "code_files": 1052,
-  "code_lines": 174866
+  "code_lines": 174896
  },
  "version": "1.3.2",
- "facts_hash": "b9096c9b30ce4283",
+ "facts_hash": "a887d8f025d307ab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22428,7 +22428,7 @@
   {
    "module": "scripts",
    "files": 148,
-   "lines": 33766,
+   "lines": 33774,
    "tables": [
     "a",
     "active_tracking",
@@ -23548,7 +23548,7 @@
   {
    "module": "supabase/functions",
    "files": 167,
-   "lines": 34598,
+   "lines": 34620,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -25306,6 +25306,9 @@
    ],
    "CODE_SCAN_DIRS": [
     "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "CORS_ALLOWED_ORIGIN": [
+    "supabase/functions/_shared/contract.integration.test.ts"
    ],
    "DATABASE_IDENTITY_PATH": [
     "scripts/db-audit/register-migration.mjs"
@@ -44424,6 +44427,10 @@
     "name": "[I/O][${c.fn}] preflight OPTIONS responde com CORS"
    },
    {
+    "file": "supabase/functions/_shared/contract.integration.test.ts",
+    "name": "[I/O][${c.fn}] preflight de origem fora da lista não é liberado"
+   },
+   {
     "file": "supabase/functions/_shared/contract.test.ts",
     "name": "formato único de erro: estrutura consistente"
    },
@@ -63378,7 +63385,7 @@
   },
   "scripts/inventario/banco.sql": {
    "path": "scripts/inventario/banco.sql",
-   "lines": 295,
+   "lines": 303,
    "temporal": [
     "'mais_de_7_dias', (SELECT count(*) FROM cron.job_run_details WHERE start_time <= now() - interval '7 days'),",
     "WHERE d.start_time > now() - interval '7 days'",
@@ -77919,15 +77926,22 @@
   },
   "supabase/functions/_shared/contract.integration.test.ts": {
    "path": "supabase/functions/_shared/contract.integration.test.ts",
-   "lines": 271,
+   "lines": 293,
    "is_test": true,
    "env": [
+    "CORS_ALLOWED_ORIGIN",
     "LOVABLE_API_KEY",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "errors": [
     ",\n    missing: {},\n    wrongType: {\n      userId: "
+   ],
+   "params": [
+    {
+     "name": "ORIGEM_DE_FORA",
+     "value": "\"https://origem-nao-permitida.example\""
+    }
    ],
    "rule_comments": [
     "afrouxa validação); e, para funções sem efeitos colaterais, um payload",
@@ -77946,7 +77960,8 @@
     "[I/O][${c.fn}] compat: v1 e v2 rejeitam o inválido identicamente",
     "[I/O][${c.fn}] compat: payload v1 válido é aceito sob header v2 (não-422)",
     "[I/O][lalamove-webhook] gate de IP rejeita origem não confiável (403)",
-    "[I/O][${c.fn}] preflight OPTIONS responde com CORS"
+    "[I/O][${c.fn}] preflight OPTIONS responde com CORS",
+    "[I/O][${c.fn}] preflight de origem fora da lista não é liberado"
    ],
    "side_effects": [
     "invoke("
@@ -85778,10 +85793,28 @@
   }
  },
  "git": {
-  "sha": "fba573891f4d879800082557782dfd1eb29b4f14",
+  "sha": "4c123df70686ced88b154b47eecca50595287bce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4c123df",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)",
+    "files": [
+     "supabase/functions/_shared/contract.integration.test.ts"
+    ]
+   },
+   {
+    "sha": "d33072e",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)",
+    "files": [
+     "scripts/inventario/banco.sql"
+    ]
+   },
    {
     "sha": "fba5738",
     "date": "2026-12-01",
@@ -86111,24 +86144,6 @@
      "src/components/layout/sidebar-config.test.ts",
      "src/components/layout/sidebar-config.ts"
     ]
-   },
-   {
-    "sha": "ab964af",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "test: e2e de recuperacao de senha nao bate mais no Auth real e cobre a falha (etapa 134) (#545)",
-    "files": [
-     "e2e/password-reset.e2e.ts"
-    ]
-   },
-   {
-    "sha": "0a226cf",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "test: cobre a negacao de papel e permissao do ProtectedRoute (etapa 133) (#544)",
-    "files": [
-     "src/components/auth/ProtectedRoute.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -86149,16 +86164,20 @@
     2
    ],
    [
-    "src/components/auth/ProtectedRoute.test.tsx",
-    2
-   ],
-   [
     "src/components/orders/OrderDetailModal.tsx",
     2
    ],
    [
     "src/hooks/useSLOMetrics.ts",
     2
+   ],
+   [
+    "supabase/functions/_shared/contract.integration.test.ts",
+    1
+   ],
+   [
+    "scripts/inventario/banco.sql",
+    1
    ],
    [
     "package-lock.json",
@@ -86206,10 +86225,6 @@
    ],
    [
     "src/components/orders/ImportCSVDialog.tsx",
-    1
-   ],
-   [
-    "src/components/orders/csvImport.test.ts",
     1
    ]
   ]

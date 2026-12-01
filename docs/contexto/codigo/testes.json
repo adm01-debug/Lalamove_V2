@@ -1601,12 +1601,12 @@
   {
    "arquivo": "supabase/functions/_shared/contract.integration.test.ts",
    "tipo": "contrato (deno)",
-   "linhas": 271,
+   "linhas": 293,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/schemas.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/contract.test.ts",

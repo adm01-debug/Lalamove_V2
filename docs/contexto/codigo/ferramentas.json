@@ -595,6 +595,7 @@
    "BITRIX24_CLIENT_ID",
    "BITRIX24_CLIENT_SECRET",
    "BITRIX24_WEBHOOK_URL",
+   "CORS_ALLOWED_ORIGIN",
    "EMAIL_FROM",
    "ENVIRONMENT",
    "EVOLUTION_API_KEY",
@@ -841,6 +842,10 @@
     "arquivos": 4
    },
    {
+    "host": "lalamove-v2.vercel.app",
+    "arquivos": 3
+   },
+   {
     "host": "supabase.com",
     "arquivos": 3
    },
@@ -850,10 +855,6 @@
    },
    {
     "host": "api.resend.com",
-    "arquivos": 2
-   },
-   {
-    "host": "lalamove-v2.vercel.app",
     "arquivos": 2
    },
    {
@@ -978,6 +979,10 @@
    },
    {
     "host": "n8n.interno",
+    "arquivos": 1
+   },
+   {
+    "host": "origem-nao-permitida.example",
     "arquivos": 1
    },
    {
