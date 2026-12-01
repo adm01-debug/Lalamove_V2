@@ -1,4 +1,4 @@
-# Graph Report - Lalamove_V2  (2026-11-30)
+# Graph Report - Lalamove_V2  (2026-12-01)
 
 ## Corpus Check
 - 1217 files · ~1,221,487 words
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `94677ad3`
+- Built from commit: `fba57389`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

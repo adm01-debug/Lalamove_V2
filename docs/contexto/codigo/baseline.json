@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "94677ad3e6bc297f8bbc0d102181317de1694ffa",
+  "commit": "fba573891f4d879800082557782dfd1eb29b4f14",
   "branch": "main",
-  "data_commit": "2026-11-30T15:22:11-03:00",
+  "data_commit": "2026-12-01T08:02:33-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "fba5738",
+    "data": "2026-12-01",
+    "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)"
+   },
    {
     "sha": "94677ad",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "8a7f79c",
     "data": "2026-11-29",
     "assunto": "fix: valida raio e ETA de aproximacao no formulario e na edge (#549)"
-   },
-   {
-    "sha": "05ac16c",
-    "data": "2026-11-29",
-    "assunto": "fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)"
    }
   ],
-  "arquivos_mudados_7d": 378,
+  "arquivos_mudados_7d": 317,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -274,12 +274,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/orders/NewOrderDialog.tsx",
+    "arquivo": "package-lock.json",
     "mudancas": 8
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 7
+    "arquivo": "src/components/orders/NewOrderDialog.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/orders/AddressAutocomplete.tsx",

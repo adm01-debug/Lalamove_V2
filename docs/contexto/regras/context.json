@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "94677ad3e6bc297f8bbc0d102181317de1694ffa",
+  "sha": "fba573891f4d879800082557782dfd1eb29b4f14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-11-30 18:22 UTC",
+  "generated_at": "2026-12-01 11:18 UTC",
   "files_total": 1244,
   "code_files": 1052,
   "code_lines": 174866
@@ -85778,10 +85778,19 @@
   }
  },
  "git": {
-  "sha": "94677ad3e6bc297f8bbc0d102181317de1694ffa",
+  "sha": "fba573891f4d879800082557782dfd1eb29b4f14",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "fba5738",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "94677ad",
     "date": "2026-11-30",
@@ -86120,21 +86129,12 @@
     "files": [
      "src/components/auth/ProtectedRoute.test.tsx"
     ]
-   },
-   {
-    "sha": "d7601e3",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "docs: progresso das etapas 127, 128, 131 e 132 (#543)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    19
    ],
    [
     "src/hooks/useAnalyticsData.ts",
@@ -86159,6 +86159,10 @@
    [
     "src/hooks/useSLOMetrics.ts",
     2
+   ],
+   [
+    "package-lock.json",
+    1
    ],
    [
     "src/App.tsx",
@@ -86206,10 +86210,6 @@
    ],
    [
     "src/components/orders/csvImport.test.ts",
-    1
-   ],
-   [
-    "src/components/orders/csvImport.ts",
     1
    ]
   ]

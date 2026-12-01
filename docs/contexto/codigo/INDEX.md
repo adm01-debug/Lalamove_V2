@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `94677ad3e6bc297f8bbc0d102181317de1694ffa` (2026-11-30T15:22:11-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `fba573891f4d879800082557782dfd1eb29b4f14` (2026-12-01T08:02:33-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -295,7 +295,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10454 nós · 21862 arestas · 741 comunidades · grafo do commit `94677ad3`
+- 10454 nós · 21862 arestas · 741 comunidades · grafo do commit `fba57389`
 - comunidades maiores: cn (250), ref_https (162), lucide-react (142), RolesPage.tsx (140), react (137), App.tsx (129), ref_node_fs (118), client.ts (103), geo-gateway/index.ts (93), providers/types.ts (87), useLalamoveUapi.ts (83), dependencies (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
@@ -398,6 +398,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-01 `fba5738` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)
 - 2026-11-30 `94677ad` fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)
 - 2026-11-30 `5ddf697` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)
 - 2026-11-29 `3c9562a` fix: busca de pedidos deixa de prometer operadores que nao funcionam (M-077) (#576)
@@ -412,7 +413,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `4aa85d4` fix: painel do mapa nao zera mais os limiares de alerta (#566)
 - 2026-11-29 `07f3752` fix: painel de saude para de mostrar uptime e conexoes inventados (#565)
 - 2026-11-29 `0a0162f` fix: Fila de Jobs para de confirmar acao que nao acontece (#564)
-- 2026-11-29 `35a9be1` fix: disponibilidade do SLO nao fica mais negativa e bate com o grafico (#563)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
