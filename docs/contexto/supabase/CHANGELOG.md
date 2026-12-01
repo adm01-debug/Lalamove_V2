@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 00:49 UTC
+
+- **colunas** adicionado (10): `public.tracking_events_y2027m02.created_at`, `public.tracking_events_y2027m02.driver_id`, `public.tracking_events_y2027m02.event_type`, `public.tracking_events_y2027m02.heading`, `public.tracking_events_y2027m02.id`, `public.tracking_events_y2027m02.latitude`, `public.tracking_events_y2027m02.longitude`, `public.tracking_events_y2027m02.metadata`, `public.tracking_events_y2027m02.order_id`, `public.tracking_events_y2027m02.speed`
+- **constraints** adicionado (5): `public.tracking_events_y2027m02.tracking_events_heading_check`, `public.tracking_events_y2027m02.tracking_events_latitude_check`, `public.tracking_events_y2027m02.tracking_events_longitude_check`, `public.tracking_events_y2027m02.tracking_events_speed_check`, `public.tracking_events_y2027m02.tracking_events_y2027m02_pkey`
+- **grants** adicionado (2): `public.tracking_events_y2027m02:authenticated`, `public.tracking_events_y2027m02:service_role`
+- **indexes** adicionado (5): `public.tracking_events_y2027m02_created_at_idx`, `public.tracking_events_y2027m02_created_brin`, `public.tracking_events_y2027m02_driver_id_created_at_idx`, `public.tracking_events_y2027m02_order_id_created_at_idx`, `public.tracking_events_y2027m02_pkey`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.tracking_events_y2027m02.Operational roles can view tracking`
+- **policies (RLS)** adicionado (1): `public.tracking_events_y2027m02.Operational roles can view tracking`
+- **tabelas** adicionado (1): `public.tracking_events_y2027m02`
+
 ## 2026-11-29 03:17 UTC
 
 - **functions** alterado (1): `public.end_order_tracking(p_order_id uuid, p_reason text)`

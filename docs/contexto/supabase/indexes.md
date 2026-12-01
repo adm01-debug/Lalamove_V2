@@ -309,6 +309,11 @@ Uso e tamanho em `stats.md`.
 | public.tracking_events_y2027m01 | tracking_events_y2027m01_driver_id_created_at_idx | btree | driver_id, created_at | não | sim |  |
 | public.tracking_events_y2027m01 | tracking_events_y2027m01_order_id_created_at_idx | btree | order_id, created_at | não | sim |  |
 | public.tracking_events_y2027m01 | tracking_events_y2027m01_pkey | btree | id, created_at | sim | sim |  |
+| public.tracking_events_y2027m02 | tracking_events_y2027m02_created_at_idx | brin | created_at | não | sim |  |
+| public.tracking_events_y2027m02 | tracking_events_y2027m02_created_brin | brin | created_at | não | sim |  |
+| public.tracking_events_y2027m02 | tracking_events_y2027m02_driver_id_created_at_idx | btree | driver_id, created_at | não | sim |  |
+| public.tracking_events_y2027m02 | tracking_events_y2027m02_order_id_created_at_idx | btree | order_id, created_at | não | sim |  |
+| public.tracking_events_y2027m02 | tracking_events_y2027m02_pkey | btree | id, created_at | sim | sim |  |
 | public.user_devices | idx_user_devices_last_seen | btree | last_seen_at | não | sim |  |
 | public.user_devices | user_devices_pkey | btree | id | sim | sim |  |
 | public.user_devices | user_devices_user_id_device_fingerprint_key | btree | user_id, device_fingerprint | sim | sim |  |

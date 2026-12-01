@@ -84,6 +84,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tracking_events_y2026m11](tables/public/tracking_events_y2026m11.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.tracking_events_y2026m12](tables/public/tracking_events_y2026m12.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.tracking_events_y2027m01](tables/public/tracking_events_y2027m01.md) | table (partição) | sim | 1 | 10 | não |  |
+| [public.tracking_events_y2027m02](tables/public/tracking_events_y2027m02.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.user_devices](tables/public/user_devices.md) | table | sim | 5 | 14 | não | Dispositivos registrados dos usuarios para deteccao de novo login. |
 | [public.user_passkeys](tables/public/user_passkeys.md) | table | sim | 4 | 11 | não | Chaves WebAuthn/passkeys registradas por usuario. |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 4 | 10 | não | Roles atribuidas a cada usuario (RBAC). |
