@@ -259,12 +259,34 @@ Deno.test("[I/O][lalamove-webhook] gate de IP rejeita origem não confiável (40
 });
 
 // ── 5. CORS preflight responde em todas as funções ────────────────────────────
+//        Desde a etapa 058 (_shared/cors.ts, #470) o Access-Control-Allow-Origin
+//        só sai quando o `Origin` da requisição está em ALLOWED_ORIGINS: o
+//        preflight precisa mandar uma origem permitida, como o navegador faz.
+
+const ORIGEM_PERMITIDA = Deno.env.get("CORS_ALLOWED_ORIGIN") ?? "https://lalamove-v2.vercel.app";
+const ORIGEM_DE_FORA = "https://origem-nao-permitida.example";
 
 for (const c of CASES) {
   Deno.test(`[I/O][${c.fn}] preflight OPTIONS responde com CORS`, async () => {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/${c.fn}`, { method: "OPTIONS" });
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/${c.fn}`, {
+      method: "OPTIONS",
+      headers: { Origin: ORIGEM_PERMITIDA },
+    });
     await res.text();
     assert(res.status >= 200 && res.status < 300, `preflight status ${res.status}`);
-    assertExists(res.headers.get("access-control-allow-origin"));
+    assertEquals(res.headers.get("access-control-allow-origin"), ORIGEM_PERMITIDA);
+  });
+
+  Deno.test(`[I/O][${c.fn}] preflight de origem fora da lista não é liberado`, async () => {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/${c.fn}`, {
+      method: "OPTIONS",
+      headers: { Origin: ORIGEM_DE_FORA },
+    });
+    await res.text();
+    const liberada = res.headers.get("access-control-allow-origin");
+    assert(
+      liberada !== ORIGEM_DE_FORA && liberada !== "*",
+      `origem de fora não pode ser liberada (Access-Control-Allow-Origin: ${liberada})`,
+    );
   });
 }
