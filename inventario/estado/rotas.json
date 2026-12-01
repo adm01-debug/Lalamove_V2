@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
   "resumo": {
-    "rotas": 54,
-    "rotas_protegidas": 46,
-    "rotas_com_mfa": 6,
-    "itens_de_menu": 35,
-    "hooks_distintos": 138,
-    "problemas": 20
+    "rotas": 57,
+    "rotas_protegidas": 49,
+    "rotas_com_mfa": 8,
+    "itens_de_menu": 50,
+    "hooks_distintos": 170,
+    "problemas": 0
   },
   "rotas": [
     {
@@ -20,12 +20,14 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 5,
       "hooks": [],
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "runtime_error_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -33,8 +35,8 @@
       "componente": "DashboardRedesigned",
       "arquivo": "src/pages/DashboardRedesigned.tsx",
       "layout": "AppLayout",
-      "protegida": false,
-      "papel": null,
+      "protegida": true,
+      "papel": "viewer",
       "requer_mfa": false,
       "redireciona": null,
       "menu": {
@@ -47,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 56,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -78,6 +80,14 @@
           "arquivo": "src/hooks/useDashboardStats.ts"
         },
         {
+          "nome": "useEffectiveMapProvider",
+          "arquivo": "src/hooks/useMapProviderPolicy.ts"
+        },
+        {
+          "nome": "useFeatureFlag",
+          "arquivo": "src/hooks/useFeatureFlags.ts"
+        },
+        {
           "nome": "useIsMobile",
           "arquivo": "src/hooks/use-mobile.tsx"
         },
@@ -104,6 +114,10 @@
         {
           "nome": "usePendingApprovals",
           "arquivo": "src/hooks/usePendingApprovals.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePredictiveAnalysis",
@@ -136,20 +150,29 @@
       ],
       "buckets": [],
       "edges": [
+        "geo-gateway",
         "lalamove-gateway",
+        "lalamove-uapi",
         "route-analyzer"
       ],
       "rpcs": [
-        "acknowledge_alert"
+        "acknowledge_alert",
+        "get_user_permissions"
       ],
       "tabelas": [
         "alerts",
         "driver_approval_queue",
         "driver_incidents",
         "drivers",
+        "feature_flags",
+        "geo_settings",
         "lalamove_orders",
         "map_settings_overrides",
-        "tracking_events"
+        "permissions",
+        "role_permissions",
+        "runtime_error_logs",
+        "tracking_events",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -167,15 +190,23 @@
         "rotulo": "Config. Alertas",
         "categoria": "notifications",
         "categoria_rotulo": "Notificações",
-        "papel": null,
+        "papel": "manager",
         "papel_categoria": null,
-        "papel_efetivo": null,
+        "papel_efetivo": "manager",
         "badge": null
       },
       "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
+          "arquivo": "src/hooks/useAlertConfigurations.ts"
+        },
+        {
+          "nome": "useCreateAlertConfiguration",
+          "arquivo": "src/hooks/useAlertConfigurations.ts"
+        },
+        {
+          "nome": "useDeleteAlertConfiguration",
           "arquivo": "src/hooks/useAlertConfigurations.ts"
         },
         {
@@ -216,7 +247,7 @@
         "papel_efetivo": null,
         "badge": "alerts"
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -261,7 +292,8 @@
         "acknowledge_alert"
       ],
       "tabelas": [
-        "alerts"
+        "alerts",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -274,8 +306,17 @@
       "papel": "viewer",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 5,
+      "menu": {
+        "id": "analytics",
+        "rotulo": "Dashboard Analytics",
+        "categoria": "analytics",
+        "categoria_rotulo": "Analytics",
+        "papel": null,
+        "papel_categoria": null,
+        "papel_efetivo": null,
+        "badge": null
+      },
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useAnalyticsData",
@@ -307,12 +348,12 @@
         "rotulo": "Aprovações",
         "categoria": "operations",
         "categoria_rotulo": "Operações",
-        "papel": null,
+        "papel": "manager",
         "papel_categoria": null,
-        "papel_efetivo": null,
+        "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useApprovalActions",
@@ -348,7 +389,8 @@
       "rpcs": [],
       "tabelas": [
         "driver_approval_queue",
-        "drivers"
+        "drivers",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -362,7 +404,7 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useAuth",
@@ -378,14 +420,16 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "passkey-login"
+      ],
       "rpcs": [
         "check_login_lockout_v2",
         "clear_login_attempts",
         "record_failed_login_v2"
       ],
       "tabelas": [
-        "auth_logs",
+        "runtime_error_logs",
         "user_passkeys",
         "webauthn_challenges"
       ],
@@ -405,12 +449,12 @@
         "rotulo": "Bitrix24",
         "categoria": "integrations",
         "categoria_rotulo": "Integrações",
-        "papel": null,
+        "papel": "manager",
         "papel_categoria": null,
-        "papel_efetivo": null,
+        "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useBitrix24",
@@ -449,7 +493,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useCacheStats",
@@ -466,8 +510,13 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
-      "tabelas": [],
+      "rpcs": [
+        "refresh_cache_view"
+      ],
+      "tabelas": [
+        "cache_status",
+        "runtime_error_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -479,8 +528,17 @@
       "papel": "manager",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 6,
+      "menu": {
+        "id": "cache-status",
+        "rotulo": "Status do Cache",
+        "categoria": "system",
+        "categoria_rotulo": "Sistema",
+        "papel": "manager",
+        "papel_categoria": "manager",
+        "papel_efetivo": "manager",
+        "badge": null
+      },
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useCachedStats",
@@ -501,10 +559,15 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "refresh_cache_view"
+      ],
       "tabelas": [
-        "drivers",
-        "lalamove_orders"
+        "cache_status",
+        "delivery_metrics_cache",
+        "driver_stats_cache",
+        "hourly_metrics_cache",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -547,12 +610,21 @@
       "componente": "DashboardRedesigned",
       "arquivo": "src/pages/DashboardRedesigned.tsx",
       "layout": "AppLayout",
-      "protegida": false,
-      "papel": null,
+      "protegida": true,
+      "papel": "viewer",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 42,
+      "menu": {
+        "id": "dashboard-alias",
+        "rotulo": "Dashboard (alias)",
+        "categoria": "main",
+        "categoria_rotulo": "Principal",
+        "papel": null,
+        "papel_categoria": null,
+        "papel_efetivo": null,
+        "badge": null
+      },
+      "arquivos_lidos": 56,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -583,6 +655,14 @@
           "arquivo": "src/hooks/useDashboardStats.ts"
         },
         {
+          "nome": "useEffectiveMapProvider",
+          "arquivo": "src/hooks/useMapProviderPolicy.ts"
+        },
+        {
+          "nome": "useFeatureFlag",
+          "arquivo": "src/hooks/useFeatureFlags.ts"
+        },
+        {
           "nome": "useIsMobile",
           "arquivo": "src/hooks/use-mobile.tsx"
         },
@@ -609,6 +689,10 @@
         {
           "nome": "usePendingApprovals",
           "arquivo": "src/hooks/usePendingApprovals.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePredictiveAnalysis",
@@ -641,20 +725,29 @@
       ],
       "buckets": [],
       "edges": [
+        "geo-gateway",
         "lalamove-gateway",
+        "lalamove-uapi",
         "route-analyzer"
       ],
       "rpcs": [
-        "acknowledge_alert"
+        "acknowledge_alert",
+        "get_user_permissions"
       ],
       "tabelas": [
         "alerts",
         "driver_approval_queue",
         "driver_incidents",
         "drivers",
+        "feature_flags",
+        "geo_settings",
         "lalamove_orders",
         "map_settings_overrides",
-        "tracking_events"
+        "permissions",
+        "role_permissions",
+        "runtime_error_logs",
+        "tracking_events",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -677,7 +770,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useDeliveryMetrics",
@@ -720,7 +813,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -764,7 +857,8 @@
       "rpcs": [],
       "tabelas": [
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -787,7 +881,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 5,
       "hooks": [
         {
           "nome": "useErrorLogs",
@@ -857,12 +951,12 @@
         "rotulo": "Base CRM",
         "categoria": "integrations",
         "categoria_rotulo": "Integrações",
-        "papel": null,
+        "papel": "manager",
         "papel_categoria": null,
-        "papel_efetivo": null,
+        "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useDebouncedValue",
@@ -956,20 +1050,26 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useDeliveryHeatmapData",
           "arquivo": "src/hooks/useDeliveryHeatmapData.ts"
+        },
+        {
+          "nome": "useMapboxToken",
+          "arquivo": "src/components/map/hooks/useMapboxToken.ts"
         }
       ],
       "buckets": [],
       "edges": [
+        "geo-gateway",
         "get-mapbox-token"
       ],
       "rpcs": [],
       "tabelas": [
-        "lalamove_orders"
+        "lalamove_orders",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -992,7 +1092,7 @@
         "papel_efetivo": null,
         "badge": "incidents"
       },
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1020,11 +1120,14 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "evaluate-driver"
+      ],
       "rpcs": [],
       "tabelas": [
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -1047,7 +1150,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1071,6 +1174,7 @@
         "ip_whitelist",
         "permissions",
         "role_permissions",
+        "runtime_error_logs",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -1084,13 +1188,18 @@
       "papel": "manager",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 5,
+      "menu": {
+        "id": "job-queue",
+        "rotulo": "Fila de Jobs",
+        "categoria": "system",
+        "categoria_rotulo": "Sistema",
+        "papel": "manager",
+        "papel_categoria": "manager",
+        "papel_efetivo": "manager",
+        "badge": null
+      },
+      "arquivos_lidos": 6,
       "hooks": [
-        {
-          "nome": "useDeleteJob",
-          "arquivo": "src/hooks/useJobQueue.ts"
-        },
         {
           "nome": "useJobQueue",
           "arquivo": "src/hooks/useJobQueue.ts"
@@ -1114,6 +1223,7 @@
       "tabelas": [
         "bitrix24_sync",
         "driver_evaluations",
+        "runtime_error_logs",
         "webhook_events"
       ],
       "imports_quebrados": []
@@ -1137,7 +1247,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useDownloadReceipt",
@@ -1189,7 +1299,16 @@
       "papel": "admin",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
+      "menu": {
+        "id": "lalamove-quota",
+        "rotulo": "Cota Lalamove",
+        "categoria": "system",
+        "categoria_rotulo": "Sistema",
+        "papel": "admin",
+        "papel_categoria": "manager",
+        "papel_efetivo": "admin",
+        "badge": null
+      },
       "arquivos_lidos": 4,
       "hooks": [
         {
@@ -1214,9 +1333,26 @@
       "papel": "viewer",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 25,
+      "menu": {
+        "id": "live-map",
+        "rotulo": "Mapa ao Vivo",
+        "categoria": "operations",
+        "categoria_rotulo": "Operações",
+        "papel": null,
+        "papel_categoria": null,
+        "papel_efetivo": null,
+        "badge": null
+      },
+      "arquivos_lidos": 32,
       "hooks": [
+        {
+          "nome": "useEffectiveMapProvider",
+          "arquivo": "src/hooks/useMapProviderPolicy.ts"
+        },
+        {
+          "nome": "useFeatureFlag",
+          "arquivo": "src/hooks/useFeatureFlags.ts"
+        },
         {
           "nome": "useFuseSearchWithMatches",
           "arquivo": "src/hooks/useFuseSearch.ts"
@@ -1248,31 +1384,38 @@
         {
           "nome": "useTrackingHistory",
           "arquivo": "src/hooks/useTrackingHistory.ts"
+        },
+        {
+          "nome": "useTrackingTrails",
+          "arquivo": "src/components/map/hooks/useTrackingTrails.ts"
         }
       ],
       "buckets": [],
       "edges": [
+        "geo-gateway",
         "get-mapbox-token",
-        "mapbox-proxy",
         "simulate-driver-movement"
       ],
       "rpcs": [],
       "tabelas": [
         "active_tracking",
+        "feature_flags",
+        "geo_settings",
         "map_settings_overrides",
+        "runtime_error_logs",
         "tracking_events"
       ],
       "imports_quebrados": []
     },
     {
       "caminho": "/map",
-      "componente": "LiveMapPage",
-      "arquivo": "src/pages/LiveMapPage.tsx",
+      "componente": null,
+      "arquivo": null,
       "layout": "AppLayout",
-      "protegida": true,
-      "papel": "viewer",
+      "protegida": false,
+      "papel": null,
       "requer_mfa": false,
-      "redireciona": null,
+      "redireciona": "/live-map",
       "menu": {
         "id": "map",
         "rotulo": "Mapa ao Vivo",
@@ -1283,53 +1426,12 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 25,
-      "hooks": [
-        {
-          "nome": "useFuseSearchWithMatches",
-          "arquivo": "src/hooks/useFuseSearch.ts"
-        },
-        {
-          "nome": "useGoogleMapsLoader",
-          "arquivo": "src/components/map/hooks/useGoogleMapsLoader.ts"
-        },
-        {
-          "nome": "useMapAlerts",
-          "arquivo": "src/components/map/hooks/useMapAlerts.ts"
-        },
-        {
-          "nome": "useMapboxToken",
-          "arquivo": "src/components/map/hooks/useMapboxToken.ts"
-        },
-        {
-          "nome": "useMapMarkers",
-          "arquivo": "src/components/map/hooks/useMapMarkers.ts"
-        },
-        {
-          "nome": "useMapSettings",
-          "arquivo": "src/hooks/useMapSettings.ts"
-        },
-        {
-          "nome": "useTrackingData",
-          "arquivo": "src/components/map/hooks/useTrackingData.ts"
-        },
-        {
-          "nome": "useTrackingHistory",
-          "arquivo": "src/hooks/useTrackingHistory.ts"
-        }
-      ],
+      "arquivos_lidos": 0,
+      "hooks": [],
       "buckets": [],
-      "edges": [
-        "get-mapbox-token",
-        "mapbox-proxy",
-        "simulate-driver-movement"
-      ],
+      "edges": [],
       "rpcs": [],
-      "tabelas": [
-        "active_tracking",
-        "map_settings_overrides",
-        "tracking_events"
-      ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -1346,12 +1448,12 @@
         "rotulo": "Ferramentas Mapa",
         "categoria": "analytics",
         "categoria_rotulo": "Analytics",
-        "papel": null,
+        "papel": "manager",
         "papel_categoria": null,
-        "papel_efetivo": null,
+        "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useMapboxDirections",
@@ -1384,7 +1486,7 @@
       ],
       "buckets": [],
       "edges": [
-        "mapbox-proxy"
+        "geo-gateway"
       ],
       "rpcs": [],
       "tabelas": [],
@@ -1435,16 +1537,16 @@
       "imports_quebrados": []
     },
     {
-      "caminho": "/mfa-verify",
-      "componente": "MFAVerifyPage",
-      "arquivo": "src/pages/MFAVerifyPage.tsx",
+      "caminho": "/mfa-enroll",
+      "componente": "MFAEnrollPage",
+      "arquivo": "src/pages/MFAEnrollPage.tsx",
       "layout": null,
       "protegida": false,
       "papel": null,
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1458,7 +1560,38 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "runtime_error_logs"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/mfa-verify",
+      "componente": "MFAVerifyPage",
+      "arquivo": "src/pages/MFAVerifyPage.tsx",
+      "layout": null,
+      "protegida": false,
+      "papel": null,
+      "requer_mfa": false,
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 8,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useMFA",
+          "arquivo": "src/hooks/useMFA.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [
+        "runtime_error_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -1480,7 +1613,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useNotificationHistory",
@@ -1489,13 +1622,19 @@
         {
           "nome": "useNotificationStats",
           "arquivo": "src/hooks/useNotificationHistory.ts"
+        },
+        {
+          "nome": "usePendingGeoEvents",
+          "arquivo": "src/hooks/useNotificationHistory.ts"
         }
       ],
       "buckets": [],
       "edges": [],
       "rpcs": [],
       "tabelas": [
-        "alerts_sent"
+        "alerts_sent",
+        "notification_messages",
+        "order_geo_events"
       ],
       "imports_quebrados": []
     },
@@ -1518,15 +1657,23 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 47,
       "hooks": [
         {
           "nome": "useAddressSearch",
           "arquivo": "src/hooks/useExternalData.ts"
         },
         {
+          "nome": "useAddressSearchBox",
+          "arquivo": "src/hooks/useGeoSearch.ts"
+        },
+        {
           "nome": "useContacts",
           "arquivo": "src/hooks/useContacts.ts"
+        },
+        {
+          "nome": "useCustomerSearchBias",
+          "arquivo": "src/hooks/useGeoSearch.ts"
         },
         {
           "nome": "useDebouncedValue",
@@ -1541,12 +1688,16 @@
           "arquivo": "src/hooks/useLalamoveUapi.ts"
         },
         {
-          "nome": "useFuseSearchWithMatches",
-          "arquivo": "src/hooks/useFuseSearch.ts"
+          "nome": "useFrequentAddresses",
+          "arquivo": "src/hooks/useGeoSearch.ts"
         },
         {
-          "nome": "useMapboxGeocode",
-          "arquivo": "src/hooks/useMapbox.ts"
+          "nome": "useMapboxToken",
+          "arquivo": "src/components/map/hooks/useMapboxToken.ts"
+        },
+        {
+          "nome": "useMapSettings",
+          "arquivo": "src/hooks/useMapSettings.ts"
         },
         {
           "nome": "useQuotationExpiry",
@@ -1555,22 +1706,32 @@
         {
           "nome": "useRecentOrders",
           "arquivo": "src/hooks/useRecentOrders.ts"
+        },
+        {
+          "nome": "useTilesProvider",
+          "arquivo": "src/hooks/useMapProviderPolicy.ts"
         }
       ],
       "buckets": [],
       "edges": [
         "evaluate-driver",
         "external-companies",
+        "geo-gateway",
         "lalamove-api",
         "lalamove-uapi",
-        "mapbox-proxy"
+        "send-notification"
       ],
       "rpcs": [],
       "tabelas": [
+        "active_tracking",
         "contacts",
+        "geo_settings",
         "lalamove_orders",
         "lalamove_status_history",
-        "lalamove_stops"
+        "lalamove_stops",
+        "map_settings_overrides",
+        "order_geo_events",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -1593,7 +1754,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useFuseSearchWithMatches",
@@ -1631,7 +1792,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useWebVitals",
@@ -1641,7 +1802,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "runtime_error_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -1663,7 +1826,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1686,6 +1849,7 @@
       "tabelas": [
         "permissions",
         "role_permissions",
+        "runtime_error_logs",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -1699,8 +1863,17 @@
       "papel": "viewer",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 5,
+      "menu": {
+        "id": "preferences",
+        "rotulo": "Preferências",
+        "categoria": "more",
+        "categoria_rotulo": "Mais",
+        "papel": null,
+        "papel_categoria": null,
+        "papel_efetivo": null,
+        "badge": null
+      },
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "usePushNotifications",
@@ -1718,7 +1891,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "runtime_error_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -1727,21 +1902,51 @@
       "arquivo": "src/pages/ProfilePage.tsx",
       "layout": "AppLayout",
       "protegida": true,
-      "papel": null,
+      "papel": "viewer",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 6,
+      "menu": {
+        "id": "profile",
+        "rotulo": "Perfil",
+        "categoria": "more",
+        "categoria_rotulo": "Mais",
+        "papel": null,
+        "papel_categoria": null,
+        "papel_efetivo": null,
+        "badge": null
+      },
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useAuthLogs",
+          "arquivo": "src/hooks/useAuthLogs.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
+          "nome": "useUserDevices",
+          "arquivo": "src/hooks/useUserDevices.ts"
         }
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
-      "tabelas": [],
+      "rpcs": [
+        "get_user_permissions"
+      ],
+      "tabelas": [
+        "auth_logs",
+        "permissions",
+        "role_permissions",
+        "runtime_error_logs",
+        "user_devices",
+        "user_roles"
+      ],
       "imports_quebrados": []
     },
     {
@@ -1753,8 +1958,17 @@
       "papel": "admin",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 10,
+      "menu": {
+        "id": "rate-limiting",
+        "rotulo": "Rate Limiting",
+        "categoria": "system",
+        "categoria_rotulo": "Sistema",
+        "papel": "admin",
+        "papel_categoria": "manager",
+        "papel_efetivo": "admin",
+        "badge": null
+      },
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1784,6 +1998,7 @@
         "permissions",
         "rate_limit_logs",
         "role_permissions",
+        "runtime_error_logs",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -1797,8 +2012,17 @@
       "papel": "viewer",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 10,
+      "menu": {
+        "id": "reports",
+        "rotulo": "Relatórios",
+        "categoria": "analytics",
+        "categoria_rotulo": "Analytics",
+        "papel": null,
+        "papel_categoria": null,
+        "papel_efetivo": null,
+        "badge": null
+      },
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useReportData",
@@ -1811,7 +2035,8 @@
       "tabelas": [
         "driver_incidents",
         "drivers",
-        "lalamove_orders"
+        "lalamove_orders",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -1834,7 +2059,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -1855,14 +2080,15 @@
       ],
       "buckets": [],
       "edges": [
-        "get-mapbox-token",
-        "mapbox-proxy"
+        "geo-gateway",
+        "get-mapbox-token"
       ],
       "rpcs": [],
       "tabelas": [
         "lalamove_orders",
         "region_cache",
-        "report_presets"
+        "report_presets",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -1949,7 +2175,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1976,6 +2202,7 @@
       "tabelas": [
         "permissions",
         "role_permissions",
+        "runtime_error_logs",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -1999,7 +2226,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2035,7 +2262,9 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "passkey-login"
+      ],
       "rpcs": [
         "get_user_permissions"
       ],
@@ -2046,6 +2275,7 @@
         "permissions",
         "rate_limit_logs",
         "role_permissions",
+        "runtime_error_logs",
         "user_passkeys",
         "user_roles",
         "webauthn_challenges"
@@ -2071,7 +2301,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useAlertSettings",
@@ -2090,7 +2320,8 @@
       "edges": [],
       "rpcs": [],
       "tabelas": [
-        "alert_configurations"
+        "alert_configurations",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -2108,12 +2339,12 @@
         "rotulo": "Lalamove API",
         "categoria": "integrations",
         "categoria_rotulo": "Integrações",
-        "papel": null,
+        "papel": "manager",
         "papel_categoria": null,
-        "papel_efetivo": null,
+        "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useLalamoveStatus",
@@ -2158,10 +2389,195 @@
       ],
       "buckets": [],
       "edges": [
-        "lalamove-gateway"
+        "lalamove-gateway",
+        "lalamove-uapi"
       ],
       "rpcs": [],
       "tabelas": [],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/settings/maps",
+      "componente": "MapsSettingsPage",
+      "arquivo": "src/pages/MapsSettingsPage.tsx",
+      "layout": "AppLayout",
+      "protegida": true,
+      "papel": "manager",
+      "requer_mfa": true,
+      "redireciona": null,
+      "menu": {
+        "id": "maps-providers",
+        "rotulo": "Provedores de Mapa",
+        "categoria": "integrations",
+        "categoria_rotulo": "Integrações",
+        "papel": "manager",
+        "papel_categoria": null,
+        "papel_efetivo": "manager",
+        "badge": null
+      },
+      "arquivos_lidos": 8,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useGeoBudgets",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useGeoBudgetStatus",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useGeoDefaults",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useGeoLatency",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useGeoPriceList",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useGeoProviderHealth",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useGeoProviderStatus",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useGeoUsageMonth",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
+          "nome": "useUpdateGeoBudget",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useUpdateGeoDefaults",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useUpdateGeoSetting",
+          "arquivo": "src/hooks/useGeoAdmin.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "check-external-api",
+        "geo-gateway"
+      ],
+      "rpcs": [
+        "geo_budget_status",
+        "get_user_permissions"
+      ],
+      "tabelas": [
+        "geo_budget",
+        "geo_defaults",
+        "geo_price_list",
+        "geo_settings",
+        "geo_usage_month",
+        "permissions",
+        "query_telemetry",
+        "role_permissions",
+        "runtime_error_logs",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/settings/messaging",
+      "componente": "MessagingSettingsPage",
+      "arquivo": "src/pages/MessagingSettingsPage.tsx",
+      "layout": "AppLayout",
+      "protegida": true,
+      "papel": "admin",
+      "requer_mfa": true,
+      "redireciona": null,
+      "menu": {
+        "id": "messaging",
+        "rotulo": "Mensageria",
+        "categoria": "integrations",
+        "categoria_rotulo": "Integrações",
+        "papel": "admin",
+        "papel_categoria": null,
+        "papel_efetivo": "admin",
+        "badge": null
+      },
+      "arquivos_lidos": 5,
+      "hooks": [
+        {
+          "nome": "useAddNotificationOptout",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useMessageTemplates",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useMessagingSettings",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useMessagingUsage",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useNotificationLedger",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useNotificationOptouts",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useNotificationRoutes",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useRemoveNotificationOptout",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useSaveTemplateVersion",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useSendTestWhatsApp",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useUpdateMessagingSettings",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useUpdateNotificationRoute",
+          "arquivo": "src/hooks/useMessaging.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "test-notification"
+      ],
+      "rpcs": [
+        "messaging_month_cost_cents"
+      ],
+      "tabelas": [
+        "message_templates",
+        "messaging_settings",
+        "messaging_usage",
+        "notification_messages",
+        "notification_optouts",
+        "notification_routes"
+      ],
       "imports_quebrados": []
     },
     {
@@ -2173,8 +2589,17 @@
       "papel": "manager",
       "requer_mfa": true,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 6,
+      "menu": {
+        "id": "uapi",
+        "rotulo": "UAPI Settings",
+        "categoria": "integrations",
+        "categoria_rotulo": "Integrações",
+        "papel": "manager",
+        "papel_categoria": null,
+        "papel_efetivo": "manager",
+        "badge": null
+      },
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useUAPIStatus",
@@ -2195,7 +2620,8 @@
       ],
       "buckets": [],
       "edges": [
-        "lalamove-gateway"
+        "lalamove-gateway",
+        "lalamove-uapi"
       ],
       "rpcs": [],
       "tabelas": [],
@@ -2220,7 +2646,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "usePushNotifications",
@@ -2246,8 +2672,8 @@
         "active_tracking",
         "alerts",
         "driver_approval_queue",
-        "drivers",
-        "lalamove_orders"
+        "lalamove_orders",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -2296,12 +2722,25 @@
       "papel": "manager",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 7,
+      "menu": {
+        "id": "system-health",
+        "rotulo": "Saúde do Sistema",
+        "categoria": "system",
+        "categoria_rotulo": "Sistema",
+        "papel": "manager",
+        "papel_categoria": "manager",
+        "papel_efetivo": "manager",
+        "badge": null
+      },
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useCronJobsHealth",
           "arquivo": "src/hooks/useCronJobsHealth.ts"
+        },
+        {
+          "nome": "useSLOMetrics",
+          "arquivo": "src/hooks/useSLOMetrics.ts"
         },
         {
           "nome": "useSystemHealth",
@@ -2316,7 +2755,10 @@
         "get_cron_jobs_health"
       ],
       "tabelas": [
-        "drivers"
+        "drivers",
+        "query_telemetry",
+        "runtime_error_logs",
+        "webhook_events"
       ],
       "imports_quebrados": []
     },
@@ -2329,8 +2771,17 @@
       "papel": "manager",
       "requer_mfa": false,
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 6,
+      "menu": {
+        "id": "system-health-expanded",
+        "rotulo": "Saúde Expandida",
+        "categoria": "system",
+        "categoria_rotulo": "Sistema",
+        "papel": "manager",
+        "papel_categoria": "manager",
+        "papel_efetivo": "manager",
+        "badge": null
+      },
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useSystemHealthExpanded",
@@ -2347,6 +2798,7 @@
         "bitrix24_sync",
         "drivers",
         "lalamove_orders",
+        "runtime_error_logs",
         "webhook_events"
       ],
       "imports_quebrados": []
@@ -2370,7 +2822,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useContractV1SunsetReadiness",
@@ -2393,7 +2845,8 @@
       "tabelas": [
         "contract_version_usage",
         "contract_version_usage_monthly",
-        "query_telemetry"
+        "query_telemetry",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -2407,7 +2860,7 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 1,
+      "arquivos_lidos": 2,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -2429,9 +2882,9 @@
         "rotulo": "Webhooks",
         "categoria": "integrations",
         "categoria_rotulo": "Integrações",
-        "papel": null,
+        "papel": "manager",
         "papel_categoria": null,
-        "papel_efetivo": null,
+        "papel_efetivo": "manager",
         "badge": null
       },
       "arquivos_lidos": 8,
@@ -2479,6 +2932,12 @@
         "/dashboard"
       ]
     },
+    "useAddNotificationOptout": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
     "useAddToBlacklist": {
       "arquivo": "src/hooks/useDrivers.ts",
       "rotas": [
@@ -2493,6 +2952,12 @@
     },
     "useAddressSearch": {
       "arquivo": "src/hooks/useExternalData.ts",
+      "rotas": [
+        "/orders"
+      ]
+    },
+    "useAddressSearchBox": {
+      "arquivo": "src/hooks/useGeoSearch.ts",
       "rotas": [
         "/orders"
       ]
@@ -2602,17 +3067,20 @@
         "/auth",
         "/dashboard",
         "/ip-whitelist",
+        "/mfa-enroll",
         "/mfa-verify",
         "/permissions",
         "/profile",
         "/rate-limiting",
         "/roles",
-        "/security"
+        "/security",
+        "/settings/maps"
       ]
     },
     "useAuthLogs": {
       "arquivo": "src/hooks/useAuthLogs.ts",
       "rotas": [
+        "/profile",
         "/security"
       ]
     },
@@ -2672,6 +3140,12 @@
         "/telemetria"
       ]
     },
+    "useCreateAlertConfiguration": {
+      "arquivo": "src/hooks/useAlertConfigurations.ts",
+      "rotas": [
+        "/alert-configurations"
+      ]
+    },
     "useCreateIncident": {
       "arquivo": "src/hooks/useIncidents.ts",
       "rotas": [
@@ -2688,6 +3162,12 @@
       "arquivo": "src/hooks/useCronJobsHealth.ts",
       "rotas": [
         "/system-health"
+      ]
+    },
+    "useCustomerSearchBias": {
+      "arquivo": "src/hooks/useGeoSearch.ts",
+      "rotas": [
+        "/orders"
       ]
     },
     "useDashboardStats": {
@@ -2710,16 +3190,16 @@
         "/orders"
       ]
     },
+    "useDeleteAlertConfiguration": {
+      "arquivo": "src/hooks/useAlertConfigurations.ts",
+      "rotas": [
+        "/alert-configurations"
+      ]
+    },
     "useDeleteIncident": {
       "arquivo": "src/hooks/useIncidents.ts",
       "rotas": [
         "/incidents"
-      ]
-    },
-    "useDeleteJob": {
-      "arquivo": "src/hooks/useJobQueue.ts",
-      "rotas": [
-        "/job-queue"
       ]
     },
     "useDeleteRiskRule": {
@@ -2777,6 +3257,14 @@
         "/incidents"
       ]
     },
+    "useEffectiveMapProvider": {
+      "arquivo": "src/hooks/useMapProviderPolicy.ts",
+      "rotas": [
+        "/",
+        "/dashboard",
+        "/live-map"
+      ]
+    },
     "useErrorLogs": {
       "arquivo": "src/hooks/useErrorLogs.ts",
       "rotas": [
@@ -2819,6 +3307,14 @@
         "/external-data"
       ]
     },
+    "useFeatureFlag": {
+      "arquivo": "src/hooks/useFeatureFlags.ts",
+      "rotas": [
+        "/",
+        "/dashboard",
+        "/live-map"
+      ]
+    },
     "useFleetMutation": {
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
@@ -2832,6 +3328,12 @@
         "/lalamove-operacoes"
       ]
     },
+    "useFrequentAddresses": {
+      "arquivo": "src/hooks/useGeoSearch.ts",
+      "rotas": [
+        "/orders"
+      ]
+    },
     "useFuseSearchWithMatches": {
       "arquivo": "src/hooks/useFuseSearch.ts",
       "rotas": [
@@ -2841,19 +3343,64 @@
         "/incidents",
         "/ip-whitelist",
         "/live-map",
-        "/map",
-        "/orders",
         "/password-reset-approvals",
         "/permissions",
         "/rate-limiting",
         "/roles"
       ]
     },
+    "useGeoBudgetStatus": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useGeoBudgets": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useGeoDefaults": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useGeoLatency": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useGeoPriceList": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useGeoProviderHealth": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useGeoProviderStatus": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useGeoUsageMonth": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
     "useGoogleMapsLoader": {
       "arquivo": "src/components/map/hooks/useGoogleMapsLoader.ts",
       "rotas": [
-        "/live-map",
-        "/map"
+        "/live-map"
       ]
     },
     "useIncidentMetrics": {
@@ -2910,6 +3457,7 @@
     "useMFA": {
       "arquivo": "src/hooks/useMFA.ts",
       "rotas": [
+        "/mfa-enroll",
         "/mfa-verify",
         "/security"
       ]
@@ -2919,8 +3467,7 @@
       "rotas": [
         "/",
         "/dashboard",
-        "/live-map",
-        "/map"
+        "/live-map"
       ]
     },
     "useMapMarkers": {
@@ -2928,8 +3475,7 @@
       "rotas": [
         "/",
         "/dashboard",
-        "/live-map",
-        "/map"
+        "/live-map"
       ]
     },
     "useMapSettings": {
@@ -2938,19 +3484,13 @@
         "/",
         "/dashboard",
         "/live-map",
-        "/map"
+        "/orders"
       ]
     },
     "useMapboxDirections": {
       "arquivo": "src/hooks/useMapbox.ts",
       "rotas": [
         "/map-tools"
-      ]
-    },
-    "useMapboxGeocode": {
-      "arquivo": "src/hooks/useMapbox.ts",
-      "rotas": [
-        "/orders"
       ]
     },
     "useMapboxIsochrone": {
@@ -2994,8 +3534,9 @@
       "rotas": [
         "/",
         "/dashboard",
+        "/heatmap",
         "/live-map",
-        "/map",
+        "/orders",
         "/reports/advanced"
       ]
     },
@@ -3005,10 +3546,46 @@
         "/webhooks"
       ]
     },
+    "useMessageTemplates": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
+    "useMessagingSettings": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
+    "useMessagingUsage": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
     "useNotificationHistory": {
       "arquivo": "src/hooks/useNotificationHistory.ts",
       "rotas": [
         "/notification-history"
+      ]
+    },
+    "useNotificationLedger": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
+    "useNotificationOptouts": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
+    "useNotificationRoutes": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
       ]
     },
     "useNotificationStats": {
@@ -3031,14 +3608,24 @@
         "/dashboard"
       ]
     },
+    "usePendingGeoEvents": {
+      "arquivo": "src/hooks/useNotificationHistory.ts",
+      "rotas": [
+        "/notification-history"
+      ]
+    },
     "usePermissions": {
       "arquivo": "src/hooks/usePermissions.ts",
       "rotas": [
+        "/",
+        "/dashboard",
         "/ip-whitelist",
         "/permissions",
+        "/profile",
         "/rate-limiting",
         "/roles",
-        "/security"
+        "/security",
+        "/settings/maps"
       ]
     },
     "usePredictiveAnalysis": {
@@ -3124,6 +3711,12 @@
         "/drivers"
       ]
     },
+    "useRemoveNotificationOptout": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
     "useReportData": {
       "arquivo": "src/pages/reports/useReportData.ts",
       "rotas": [
@@ -3188,7 +3781,14 @@
     "useSLOMetrics": {
       "arquivo": "src/hooks/useSLOMetrics.ts",
       "rotas": [
-        "/slo"
+        "/slo",
+        "/system-health"
+      ]
+    },
+    "useSaveTemplateVersion": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
       ]
     },
     "useScheduledTheme": {
@@ -3201,6 +3801,12 @@
       "arquivo": "src/hooks/useSecurityPushNotifications.ts",
       "rotas": [
         "/security"
+      ]
+    },
+    "useSendTestWhatsApp": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
       ]
     },
     "useServiceAreas": {
@@ -3239,13 +3845,18 @@
         "/alert-configurations"
       ]
     },
+    "useTilesProvider": {
+      "arquivo": "src/hooks/useMapProviderPolicy.ts",
+      "rotas": [
+        "/orders"
+      ]
+    },
     "useTrackingData": {
       "arquivo": "src/components/map/hooks/useTrackingData.ts",
       "rotas": [
         "/",
         "/dashboard",
-        "/live-map",
-        "/map"
+        "/live-map"
       ]
     },
     "useTrackingHistory": {
@@ -3253,8 +3864,13 @@
       "rotas": [
         "/",
         "/dashboard",
-        "/live-map",
-        "/map"
+        "/live-map"
+      ]
+    },
+    "useTrackingTrails": {
+      "arquivo": "src/components/map/hooks/useTrackingTrails.ts",
+      "rotas": [
+        "/live-map"
       ]
     },
     "useUAPIStatus": {
@@ -3306,6 +3922,36 @@
         "/alert-configurations"
       ]
     },
+    "useUpdateGeoBudget": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useUpdateGeoDefaults": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useUpdateGeoSetting": {
+      "arquivo": "src/hooks/useGeoAdmin.ts",
+      "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useUpdateMessagingSettings": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
+    "useUpdateNotificationRoute": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
     "useUpdateRiskRule": {
       "arquivo": "src/hooks/useRiskRules.ts",
       "rotas": [
@@ -3328,6 +3974,12 @@
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
         "/settings/lalamove"
+      ]
+    },
+    "useUserDevices": {
+      "arquivo": "src/hooks/useUserDevices.ts",
+      "rotas": [
+        "/profile"
       ]
     },
     "useV3CallMutation": {
@@ -3388,106 +4040,5 @@
       ]
     }
   },
-  "problemas": [
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/analytics",
-      "detalhe": "AnalyticsDashboardPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/cache-status",
-      "detalhe": "CacheStatusPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/dashboard",
-      "detalhe": "DashboardRedesigned so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/job-queue",
-      "detalhe": "JobQueuePage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/lalamove-quota",
-      "detalhe": "LalamoveQuotaPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/live-map",
-      "detalhe": "LiveMapPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/preferences",
-      "detalhe": "UserPreferencesPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/profile",
-      "detalhe": "ProfilePage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/rate-limiting",
-      "detalhe": "RateLimitDashboardPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/reports",
-      "detalhe": "ReportsPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/settings/uapi",
-      "detalhe": "UAPISettingsPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/system-health",
-      "detalhe": "SystemHealthPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/system-health-expanded",
-      "detalhe": "SystemHealthExpandedPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
-    },
-    {
-      "tipo": "menu_mais_permissivo_que_rota",
-      "id": "/alert-configurations",
-      "detalhe": "menu \"Config. Alertas\" visivel para qualquer usuario logado, mas a rota exige manager (ProtectedRoute manda para /unauthorized)"
-    },
-    {
-      "tipo": "menu_mais_permissivo_que_rota",
-      "id": "/approvals",
-      "detalhe": "menu \"Aprovações\" visivel para qualquer usuario logado, mas a rota exige manager (ProtectedRoute manda para /unauthorized)"
-    },
-    {
-      "tipo": "menu_mais_permissivo_que_rota",
-      "id": "/bitrix24",
-      "detalhe": "menu \"Bitrix24\" visivel para qualquer usuario logado, mas a rota exige manager + MFA (ProtectedRoute manda para /unauthorized)"
-    },
-    {
-      "tipo": "menu_mais_permissivo_que_rota",
-      "id": "/external-data",
-      "detalhe": "menu \"Base CRM\" visivel para qualquer usuario logado, mas a rota exige manager + MFA (ProtectedRoute manda para /unauthorized)"
-    },
-    {
-      "tipo": "menu_mais_permissivo_que_rota",
-      "id": "/map-tools",
-      "detalhe": "menu \"Ferramentas Mapa\" visivel para qualquer usuario logado, mas a rota exige manager (ProtectedRoute manda para /unauthorized)"
-    },
-    {
-      "tipo": "menu_mais_permissivo_que_rota",
-      "id": "/settings/lalamove",
-      "detalhe": "menu \"Lalamove API\" visivel para qualquer usuario logado, mas a rota exige manager + MFA (ProtectedRoute manda para /unauthorized)"
-    },
-    {
-      "tipo": "menu_mais_permissivo_que_rota",
-      "id": "/webhooks",
-      "detalhe": "menu \"Webhooks\" visivel para qualquer usuario logado, mas a rota exige manager + MFA (ProtectedRoute manda para /unauthorized)"
-    }
-  ]
+  "problemas": []
 }

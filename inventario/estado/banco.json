@@ -1,0 +1,2089 @@
+{
+  "alertas": [
+    {
+      "detalhe": [
+        "geo_cache",
+        "lalamove_uapi_statement_item"
+      ],
+      "tipo": "rls_sem_policy"
+    },
+    {
+      "detalhe": [
+        "tracking_events sem evento novo ha mais de 24 h"
+      ],
+      "tipo": "rastreamento_parado"
+    },
+    {
+      "detalhe": [
+        "job_queue com mais de 100 jobs FAILED"
+      ],
+      "tipo": "fila_de_jobs_com_falhas"
+    }
+  ],
+  "cron": {
+    "config": {
+      "cron.max_running_jobs": "32",
+      "cron.use_background_workers": "off",
+      "max_worker_processes": "6"
+    },
+    "historico": {
+      "bytes": 31105024,
+      "linhas": 55803,
+      "mais_antigo": "2026-08-21T12:55:00Z",
+      "mais_de_7_dias": 36243
+    },
+    "horas_paradas_7d": [],
+    "jobs": [
+      {
+        "agenda": "*/2 * * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 720,
+        "execucoes_7d": 5040,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "check-driver-alerts",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "45 3 * * *",
+        "ativo": true,
+        "chama": [
+          "public.cleanup_old_audit_logs"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 7,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "cleanup_audit_logs_daily",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "15 3 * * *",
+        "ativo": true,
+        "chama": [
+          "public.cleanup_old_observability_logs"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 7,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "cleanup_observability_logs_daily",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "15 4 * * 0",
+        "ativo": true,
+        "chama": [
+          "public.cleanup_old_cron_logs"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 0,
+        "execucoes_7d": 1,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "cleanup-old-cron-logs",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "50 3 * * *",
+        "ativo": true,
+        "chama": [
+          "public.cleanup_old_region_cache"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 7,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "cleanup-old-region-cache",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "45 3 * * *",
+        "ativo": true,
+        "chama": [
+          "public.run_daily_cleanup_with_logging"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 7,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "daily-cleanup-with-logging",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "*/5 * * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 288,
+        "execucoes_7d": 2016,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "escalate-unacknowledged-alerts",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "0 */6 * * *",
+        "ativo": true,
+        "chama": [
+          "public.geo_budget_notify_if_needed"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 4,
+        "execucoes_7d": 28,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "geo-budget-notify",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "15 3 * * *",
+        "ativo": true,
+        "chama": [],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 7,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "geo-cache-prune",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "1-59/5 * * * *",
+        "ativo": true,
+        "chama": [
+          "public.refresh_geo_jobs"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 288,
+        "execucoes_7d": 2016,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "geo-jobs-refresh",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "17 * * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 24,
+        "execucoes_7d": 168,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "lalamove_uapi_token_refresh_hourly",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "25 4 * * *",
+        "ativo": true,
+        "chama": [
+          "public.notification_messages_scrub_bodies"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 7,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "notification_messages_scrub_bodies",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "* * * * *",
+        "ativo": true,
+        "chama": [
+          "public.process_job_queue"
+        ],
+        "duracao_max_s_7d": 2,
+        "execucoes_24h": 1440,
+        "execucoes_7d": 10080,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "process-job-queue",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "5 0 1 * *",
+        "ativo": true,
+        "chama": [
+          "public.provision_tracking_partitions"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "provision-tracking-partitions",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "20 0 2 * *",
+        "ativo": true,
+        "chama": [
+          "public.prune_tracking_events_partitions"
+        ],
+        "duracao_max_s_7d": null,
+        "execucoes_24h": 0,
+        "execucoes_7d": 0,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "prune-tracking-partitions",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "3 * * * *",
+        "ativo": true,
+        "chama": [
+          "public.refresh_cache_view"
+        ],
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 24,
+        "execucoes_7d": 168,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "refresh-cache-views",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "30 0 3 * *",
+        "ativo": true,
+        "chama": [
+          "public.rollup_contract_version_usage"
+        ],
+        "duracao_max_s_7d": null,
+        "execucoes_24h": 0,
+        "execucoes_7d": 0,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "rollup-contract-version-usage",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      }
+    ]
+  },
+  "edge_functions": {
+    "no_repo": 30,
+    "no_repo_sem_deploy": [],
+    "publicadas": [
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "apply-fixes",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 41
+      },
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "bitrix24-process-queue",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 49
+      },
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "bitrix24-sync",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 108
+      },
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "check-driver-alerts",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 55
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "check-external-api",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 37
+      },
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "escalate-alerts",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 46
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "evaluate-driver",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 35
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "external-companies",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 87
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "external-db-bridge",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 28
+      },
+      {
+        "atualizada_em": "2026-11-29T06:16Z",
+        "slug": "geo-admin",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 84
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "geo-gateway",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 106
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "get-mapbox-token",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 86
+      },
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "job-worker",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 124
+      },
+      {
+        "atualizada_em": "2026-11-29T17:01Z",
+        "slug": "lalamove-api",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 122
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "lalamove-gateway",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 129
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "lalamove-token-refresh",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 126
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "lalamove-uapi",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 100
+      },
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "lalamove-webhook",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 121
+      },
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "llm-wh",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 81
+      },
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "mcp-query",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 83
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "new-device-alert",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 90
+      },
+      {
+        "atualizada_em": "2026-11-29T09:28Z",
+        "slug": "passkey-login",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 4
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "rotate-tokens",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 51
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "route-analyzer",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 112
+      },
+      {
+        "atualizada_em": "2026-11-29T09:29Z",
+        "slug": "seed-fix-rls",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 41
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "send-notification",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 116
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "simulate-driver-movement",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 106
+      },
+      {
+        "atualizada_em": "2026-11-29T02:21Z",
+        "slug": "telemetry-csp-report",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 47
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "test-notification",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 59
+      },
+      {
+        "atualizada_em": "2026-11-29T09:52Z",
+        "slug": "zapp-callback",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 21
+      }
+    ],
+    "publicadas_sem_codigo_no_repo": []
+  },
+  "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
+  "format_version": 1,
+  "geo": {
+    "orcamento": [
+      {
+        "alerta_em_pct": 80,
+        "avisado_em": null,
+        "bloqueado": false,
+        "gasto_usd": 0,
+        "hard_stop": true,
+        "limite_usd_mes": 50,
+        "pct": 0,
+        "provedor": "google"
+      },
+      {
+        "alerta_em_pct": 80,
+        "avisado_em": null,
+        "bloqueado": false,
+        "gasto_usd": 0,
+        "hard_stop": true,
+        "limite_usd_mes": 50,
+        "pct": 0,
+        "provedor": "mapbox"
+      }
+    ],
+    "precos": [
+      {
+        "cota_gratis_mes": 5000,
+        "provedor": "google",
+        "sku": "address_validation",
+        "usd_por_1000": 17
+      },
+      {
+        "cota_gratis_mes": 10000,
+        "provedor": "google",
+        "sku": "dynamic_maps",
+        "usd_por_1000": 7
+      },
+      {
+        "cota_gratis_mes": 10000,
+        "provedor": "google",
+        "sku": "geocoding",
+        "usd_por_1000": 5
+      },
+      {
+        "cota_gratis_mes": 10000,
+        "provedor": "google",
+        "sku": "place_details_essentials",
+        "usd_por_1000": 5
+      },
+      {
+        "cota_gratis_mes": 0,
+        "provedor": "google",
+        "sku": "place_details_ids_only",
+        "usd_por_1000": 0
+      },
+      {
+        "cota_gratis_mes": 10000,
+        "provedor": "google",
+        "sku": "places_autocomplete_request",
+        "usd_por_1000": 2.83
+      },
+      {
+        "cota_gratis_mes": 0,
+        "provedor": "google",
+        "sku": "places_autocomplete_session",
+        "usd_por_1000": 0
+      },
+      {
+        "cota_gratis_mes": 5000,
+        "provedor": "google",
+        "sku": "roads_nearest_road",
+        "usd_por_1000": 10
+      },
+      {
+        "cota_gratis_mes": 10000,
+        "provedor": "google",
+        "sku": "routes_compute_routes",
+        "usd_por_1000": 5
+      },
+      {
+        "cota_gratis_mes": 1000,
+        "provedor": "google",
+        "sku": "routes_compute_routes_ent",
+        "usd_por_1000": 15
+      },
+      {
+        "cota_gratis_mes": 5000,
+        "provedor": "google",
+        "sku": "routes_compute_routes_pro",
+        "usd_por_1000": 10
+      },
+      {
+        "cota_gratis_mes": 10000,
+        "provedor": "google",
+        "sku": "routes_matrix",
+        "usd_por_1000": 5
+      },
+      {
+        "cota_gratis_mes": 5000,
+        "provedor": "google",
+        "sku": "routes_matrix_pro",
+        "usd_por_1000": 10
+      },
+      {
+        "cota_gratis_mes": 10000,
+        "provedor": "google",
+        "sku": "static_maps",
+        "usd_por_1000": 2
+      },
+      {
+        "cota_gratis_mes": 100000,
+        "provedor": "mapbox",
+        "sku": "directions",
+        "usd_por_1000": 2
+      },
+      {
+        "cota_gratis_mes": 0,
+        "provedor": "mapbox",
+        "sku": "geocoding_permanent",
+        "usd_por_1000": 5
+      },
+      {
+        "cota_gratis_mes": 100000,
+        "provedor": "mapbox",
+        "sku": "geocoding_temporary",
+        "usd_por_1000": 0.75
+      },
+      {
+        "cota_gratis_mes": 0,
+        "provedor": "mapbox",
+        "sku": "isochrone",
+        "usd_por_1000": 2
+      },
+      {
+        "cota_gratis_mes": 50000,
+        "provedor": "mapbox",
+        "sku": "map_load",
+        "usd_por_1000": 5
+      },
+      {
+        "cota_gratis_mes": 100000,
+        "provedor": "mapbox",
+        "sku": "map_matching",
+        "usd_por_1000": 2
+      },
+      {
+        "cota_gratis_mes": 100000,
+        "provedor": "mapbox",
+        "sku": "matrix",
+        "usd_por_1000": 2
+      },
+      {
+        "cota_gratis_mes": 100000,
+        "provedor": "mapbox",
+        "sku": "optimization",
+        "usd_por_1000": 2
+      },
+      {
+        "cota_gratis_mes": 2500,
+        "provedor": "mapbox",
+        "sku": "searchbox_session",
+        "usd_por_1000": 11.5
+      },
+      {
+        "cota_gratis_mes": 50000,
+        "provedor": "mapbox",
+        "sku": "static_image",
+        "usd_por_1000": 1
+      },
+      {
+        "cota_gratis_mes": 0,
+        "provedor": "mapbox",
+        "sku": "tilequery",
+        "usd_por_1000": 2
+      }
+    ],
+    "settings": [
+      {
+        "config": {
+          "bias": {
+            "lat": -25.4284,
+            "lng": -49.2733,
+            "radius_m": 60000
+          },
+          "region": "br"
+        },
+        "fallback": "mapbox",
+        "funcao": "autocomplete",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {
+          "region": "br"
+        },
+        "fallback": "mapbox",
+        "funcao": "geocode",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {},
+        "fallback": null,
+        "funcao": "isochrone",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {
+          "refresh_moved_m": 300,
+          "refresh_seconds": 60,
+          "traffic_when_eta_le_min": 15
+        },
+        "fallback": "mapbox",
+        "funcao": "matrix",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {},
+        "fallback": null,
+        "funcao": "optimization",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {},
+        "fallback": "mapbox",
+        "funcao": "reverse",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {
+          "travel_mode": "DRIVE"
+        },
+        "fallback": "mapbox",
+        "funcao": "route",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {},
+        "fallback": "mapbox",
+        "funcao": "snap",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {},
+        "fallback": "mapbox",
+        "funcao": "static",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {},
+        "fallback": null,
+        "funcao": "tilequery",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {},
+        "fallback": "google",
+        "funcao": "tiles",
+        "provedor": "mapbox"
+      },
+      {
+        "config": {},
+        "fallback": null,
+        "funcao": "validate",
+        "provedor": "off"
+      }
+    ],
+    "uso_mes": []
+  },
+  "lalamove": {
+    "frescor": {
+      "alerta_mais_novo": "2026-11-30T19:17:01Z",
+      "evento_rastreamento_mais_novo": "2026-08-31T16:11:55Z",
+      "job_mais_novo": "2026-11-24T14:36:00Z",
+      "pedido_mais_novo": "2026-08-27T19:03:49Z",
+      "posicao_motorista_mais_nova": null,
+      "sessao_uapi_mais_nova": "2026-11-24T17:40:37Z",
+      "webhook_mais_novo": null
+    },
+    "grupos": {
+      "aprovacoes_por_status": {},
+      "fila_de_jobs_por_status": {
+        "COMPLETED": 2301,
+        "FAILED": 678
+      },
+      "fila_de_jobs_por_tipo": {
+        "eta_refresh": 3,
+        "geo_backfill": 1,
+        "notification": 1,
+        "route_plan": 2974
+      },
+      "incidentes_por_status": null,
+      "motoristas_por_status": {
+        "APPROVED": 8,
+        "BLOCKED": 6,
+        "PENDING_APPROVAL": 6
+      },
+      "pedidos_por_status": {
+        "CANCELLED": 5,
+        "COMPLETED": 8,
+        "MATCHED": 5,
+        "ON_GOING": 13,
+        "PENDING": 11,
+        "PICKED_UP": 8
+      },
+      "pedidos_por_veiculo": {
+        "CAR": 18,
+        "MOTORCYCLE": 18,
+        "TRUCK": 6,
+        "VAN": 8
+      },
+      "webhooks_por_status": null
+    }
+  },
+  "medido_em": "2026-12-01T12:29:45Z",
+  "particoes": {
+    "tracking_events": {
+      "cobre_agora": true,
+      "cobre_proximo_mes": true,
+      "linhas_no_default": 0,
+      "nomes": [
+        "tracking_events_default",
+        "tracking_events_y2026m05",
+        "tracking_events_y2026m06",
+        "tracking_events_y2026m07",
+        "tracking_events_y2026m08",
+        "tracking_events_y2026m09",
+        "tracking_events_y2026m10",
+        "tracking_events_y2026m11",
+        "tracking_events_y2026m12",
+        "tracking_events_y2027m01",
+        "tracking_events_y2027m02"
+      ],
+      "primeira_de": "2026-05-01",
+      "tem_default": true,
+      "total": 11,
+      "ultima_ate": "2027-03-01"
+    }
+  },
+  "resumo": {
+    "cron_ativos": 17,
+    "cron_jobs": 17,
+    "funcoes_public": 81,
+    "ledger_registros": 216,
+    "ledger_versao_max": "20261128210000",
+    "max_connections": 60,
+    "particoes_public": 11,
+    "policies": 233,
+    "postgres": "17.6",
+    "tabelas_public": 75,
+    "tabelas_sem_rls": 0,
+    "tamanho_bytes": 75361427,
+    "triggers_public": 33,
+    "views_public": 8
+  },
+  "tabelas": [
+    {
+      "bytes": 434176,
+      "citada_no_banco": true,
+      "linhas": 20,
+      "linhas_exatas": true,
+      "nome": "active_tracking",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": true,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 10,
+        "src": 4
+      }
+    },
+    {
+      "bytes": 98304,
+      "citada_no_banco": true,
+      "linhas": 16,
+      "linhas_exatas": true,
+      "nome": "alert_configurations",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 4,
+        "src": 8
+      }
+    },
+    {
+      "bytes": 114688,
+      "citada_no_banco": true,
+      "linhas": 15,
+      "linhas_exatas": true,
+      "nome": "alert_dedup",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 1736704,
+      "citada_no_banco": true,
+      "linhas": 1481,
+      "linhas_exatas": true,
+      "nome": "alerts",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 26,
+        "src": 10
+      }
+    },
+    {
+      "bytes": 73728,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "alerts_sent",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 114688,
+      "citada_no_banco": true,
+      "linhas": 19,
+      "linhas_exatas": true,
+      "nome": "audit_log",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 90112,
+      "citada_no_banco": true,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "auth_logs",
+      "particionada": false,
+      "policies": 3,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "bitrix24_activities",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "bitrix24_spa_sync",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "bitrix24_stage_mappings",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "bitrix24_sync",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 6,
+        "src": 9
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "bitrix24_tokens",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 14,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "blocked_ips",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 3
+      }
+    },
+    {
+      "bytes": 344064,
+      "citada_no_banco": true,
+      "linhas": 684,
+      "linhas_exatas": true,
+      "nome": "cache_refresh_log",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 147456,
+      "citada_no_banco": false,
+      "linhas": 30,
+      "linhas_exatas": true,
+      "nome": "contacts",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 6
+      }
+    },
+    {
+      "bytes": 278528,
+      "citada_no_banco": true,
+      "linhas": 213,
+      "linhas_exatas": true,
+      "nome": "contract_version_usage",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 40960,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "contract_version_usage_monthly",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 73728,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "cron_job_logs",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 147456,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "driver_approval_queue",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 17
+      }
+    },
+    {
+      "bytes": 114688,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "driver_evaluations",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 6
+      }
+    },
+    {
+      "bytes": 98304,
+      "citada_no_banco": false,
+      "linhas": 15,
+      "linhas_exatas": true,
+      "nome": "driver_incidents",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 13
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "driver_locations",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 114688,
+      "citada_no_banco": true,
+      "linhas": 20,
+      "linhas_exatas": true,
+      "nome": "drivers",
+      "particionada": false,
+      "policies": 6,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 18,
+        "src": 27
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "email_verifications",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": false,
+      "linhas": 3,
+      "linhas_exatas": true,
+      "nome": "feature_flags",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 40960,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "geo_blocks",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 5
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "geo_budget",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 2,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 557056,
+      "citada_no_banco": false,
+      "linhas": 7,
+      "linhas_exatas": true,
+      "nome": "geo_cache",
+      "particionada": false,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 7,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
+      "linhas": 1,
+      "linhas_exatas": true,
+      "nome": "geo_defaults",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 2,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 25,
+      "linhas_exatas": true,
+      "nome": "geo_price_list",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": false,
+      "linhas": 12,
+      "linhas_exatas": true,
+      "nome": "geo_settings",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 2,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 81920,
+      "citada_no_banco": true,
+      "linhas": 36,
+      "linhas_exatas": true,
+      "nome": "geo_usage",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "ip_whitelist",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 8
+      }
+    },
+    {
+      "bytes": 2351104,
+      "citada_no_banco": true,
+      "linhas": 2979,
+      "linhas_exatas": true,
+      "nome": "job_queue",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 2916352,
+      "citada_no_banco": true,
+      "linhas": 13588,
+      "linhas_exatas": true,
+      "nome": "job_queue_processing_log",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "lalamove_order_replacements",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 294912,
+      "citada_no_banco": true,
+      "linhas": 50,
+      "linhas_exatas": true,
+      "nome": "lalamove_orders",
+      "particionada": false,
+      "policies": 6,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 3,
+      "uso_no_codigo": {
+        "edges": 47,
+        "src": 25
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "lalamove_priority_fee_history",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 163840,
+      "citada_no_banco": false,
+      "linhas": 129,
+      "linhas_exatas": true,
+      "nome": "lalamove_rate_limits",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 90112,
+      "citada_no_banco": false,
+      "linhas": 128,
+      "linhas_exatas": true,
+      "nome": "lalamove_status_history",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 12,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 57344,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "lalamove_stop_proofs",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 40960,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "lalamove_stops",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 11,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
+      "linhas": 1,
+      "linhas_exatas": true,
+      "nome": "lalamove_uapi_sessions",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 7,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 1441792,
+      "citada_no_banco": false,
+      "linhas": 603,
+      "linhas_exatas": true,
+      "nome": "lalamove_uapi_snapshot",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 3,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 9207808,
+      "citada_no_banco": false,
+      "linhas": 11599,
+      "linhas_exatas": true,
+      "nome": "lalamove_uapi_statement_item",
+      "particionada": false,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 65536,
+      "citada_no_banco": false,
+      "linhas": 1,
+      "linhas_exatas": true,
+      "nome": "lalamove_webhook_config",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "login_attempts",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "map_settings_overrides",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
+      "linhas": 1,
+      "linhas_exatas": true,
+      "nome": "mcp_diagnostics_grants",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 98304,
+      "citada_no_banco": false,
+      "linhas": 24,
+      "linhas_exatas": true,
+      "nome": "message_templates",
+      "particionada": false,
+      "policies": 3,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 4
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": false,
+      "linhas": 1,
+      "linhas_exatas": true,
+      "nome": "messaging_settings",
+      "particionada": false,
+      "policies": 3,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "messaging_usage",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "mfa_sessions",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 65536,
+      "citada_no_banco": false,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "new_device_alerts",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 81920,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "notification_messages",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 18,
+        "src": 3
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "notification_optouts",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 3
+      }
+    },
+    {
+      "bytes": 65536,
+      "citada_no_banco": false,
+      "linhas": 14,
+      "linhas_exatas": true,
+      "nome": "notification_routes",
+      "particionada": false,
+      "policies": 3,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 81920,
+      "citada_no_banco": true,
+      "linhas": 1,
+      "linhas_exatas": true,
+      "nome": "order_geo_events",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "password_reset_requests",
+      "particionada": false,
+      "policies": 3,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 3
+      }
+    },
+    {
+      "bytes": 40960,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "password_reset_tokens",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 2,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
+      "linhas": 30,
+      "linhas_exatas": true,
+      "nome": "permissions",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 1261568,
+      "citada_no_banco": true,
+      "linhas": 2392,
+      "linhas_exatas": true,
+      "nome": "query_telemetry",
+      "particionada": false,
+      "policies": 3,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 6,
+        "src": 4
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "rate_limit_logs",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "region_cache",
+      "particionada": false,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "report_presets",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 3
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "risk_rules",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 4
+      }
+    },
+    {
+      "bytes": 57344,
+      "citada_no_banco": true,
+      "linhas": 58,
+      "linhas_exatas": true,
+      "nome": "role_permissions",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 3
+      }
+    },
+    {
+      "bytes": 65536,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "runtime_error_logs",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 4
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "security_test_logs",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 0,
+      "citada_no_banco": true,
+      "linhas": 216,
+      "linhas_exatas": true,
+      "nome": "tracking_events",
+      "particionada": true,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": true,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 4,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 98304,
+      "citada_no_banco": true,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "user_devices",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 4
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "user_passkeys",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 4
+      }
+    },
+    {
+      "bytes": 81920,
+      "citada_no_banco": true,
+      "linhas": 3,
+      "linhas_exatas": true,
+      "nome": "user_roles",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 5,
+        "src": 8
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "webauthn_challenges",
+      "particionada": false,
+      "policies": 5,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 3,
+        "src": 2
+      }
+    },
+    {
+      "bytes": 270336,
+      "citada_no_banco": false,
+      "linhas": 359,
+      "linhas_exatas": true,
+      "nome": "webhook_events",
+      "particionada": false,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 8,
+        "src": 16
+      }
+    }
+  ],
+  "tabelas_orfas": {
+    "criterio": "0 linhas + nao citada em funcao/view do banco + nenhum .from() em src/ ou supabase/functions/",
+    "lista": [
+      "bitrix24_spa_sync",
+      "email_verifications"
+    ]
+  }
+}
