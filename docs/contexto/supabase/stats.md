@@ -6,7 +6,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 71.6 MB |
+| tamanho | 71.7 MB |
 | schema public | 24.7 MB |
 
 
@@ -15,34 +15,34 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
 | public.lalamove_uapi_statement_item | ~11.6k | 8.8 MB | 5.5 MB | 3.2 MB | ~1.3k | 3 | ~42.8k | 2026-11-28 |
-| public.job_queue_processing_log | ~12.7k | 2.7 MB | 1.6 MB | 1.1 MB | 0 | 5 | 6 | 2026-11-28 |
-| public.job_queue | ~3k | 2.2 MB | 1.7 MB | 544.0 KB | ~40 | ~130 | ~39.4k | 2026-11-24 |
-| public.alerts | ~1.5k | 1.7 MB | 1.0 MB | 608.0 KB | ~70 | ~3.1k | ~53.6k | 2026-11-24 |
+| public.job_queue_processing_log | ~13.4k | 2.8 MB | 1.6 MB | 1.1 MB | 0 | 5 | 6 | 2026-12-01 |
+| public.job_queue | ~3k | 2.2 MB | 1.7 MB | 544.0 KB | ~40 | ~130 | ~39.6k | 2026-11-24 |
+| public.alerts | ~1.5k | 1.7 MB | 1.0 MB | 608.0 KB | ~80 | ~3.1k | ~53.6k | 2026-11-24 |
 | public.lalamove_uapi_snapshot | ~600 | 1.4 MB | 1000.0 KB | 160.0 KB | ~150 | ~340 | ~11.6k | 2026-11-29 |
 | public.query_telemetry | ~2.2k | 1.2 MB | 288.0 KB | 904.0 KB | 0 | ~110 | ~40 | 2026-11-23 |
 | public.geo_cache | ~20 | 544.0 KB | 136.0 KB | 232.0 KB | ~10 | ~20 | ~4.7k | 2026-11-25 |
-| public.active_tracking | ~20 | 424.0 KB | 112.0 KB | 64.0 KB | ~20 | ~5.2k | ~13.4k | 2026-11-23 |
-| public.cache_refresh_log | ~630 | 336.0 KB | 104.0 KB | 192.0 KB | ~170 | ~50 | ~650 | 2026-11-28 |
-| public.lalamove_orders | ~50 | 288.0 KB | 24.0 KB | 232.0 KB | 8 | ~6.5k | ~52.6k |  |
-| public.contract_version_usage | ~200 | 264.0 KB | 104.0 KB | 120.0 KB | ~40 | ~20 | ~22.4k | 2026-12-01 |
+| public.active_tracking | ~20 | 424.0 KB | 112.0 KB | 64.0 KB | ~20 | ~5.2k | ~13.5k | 2026-11-23 |
+| public.cache_refresh_log | ~680 | 336.0 KB | 104.0 KB | 192.0 KB | 0 | ~50 | ~650 | 2026-12-01 |
+| public.lalamove_orders | ~50 | 288.0 KB | 24.0 KB | 232.0 KB | 8 | ~6.6k | ~52.6k |  |
+| public.contract_version_usage | ~200 | 264.0 KB | 104.0 KB | 120.0 KB | ~30 | ~20 | ~22.5k | 2026-12-01 |
 | public.webhook_events | ~300 | 264.0 KB | 72.0 KB | 160.0 KB | 5 | ~50 | ~30 |  |
 | public.tracking_events_y2026m08 | ~220 | 184.0 KB | 40.0 KB | 112.0 KB | 0 | ~50 | 2 |  |
 | public.lalamove_rate_limits | ~130 | 160.0 KB | 56.0 KB | 72.0 KB | 0 | ~20 | 4 |  |
 | public.contacts | ~30 | 144.0 KB | 8.0 KB | 128.0 KB | 2 | ~110 | ~70 |  |
 | public.driver_approval_queue | 0 | 144.0 KB | 8.0 KB | 128.0 KB | ~10 | ~390 | ~3.7k |  |
 | public.tracking_events_y2027m02 | 0 | 128.0 KB | 0 B | 120.0 KB | 0 | 5 | 0 |  |
-| public.alert_dedup | ~20 | 112.0 KB | 8.0 KB | 64.0 KB | ~30 | ~5.3k | ~110 | 2026-12-01 |
+| public.alert_dedup | ~20 | 112.0 KB | 8.0 KB | 64.0 KB | ~40 | ~5.4k | ~110 | 2026-12-01 |
 | public.audit_log | 0 | 112.0 KB | 16.0 KB | 64.0 KB | 5 | ~10 | ~20 |  |
 | public.driver_evaluations | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 2 | ~30 | 1 |  |
 | public.drivers | ~20 | 112.0 KB | 8.0 KB | 96.0 KB | 2 | ~20.2k | ~19.3k |  |
-| public.alert_configurations | ~20 | 96.0 KB | 16.0 KB | 40.0 KB | 0 | ~32.6k | ~25.8k | 2026-11-25 |
+| public.alert_configurations | ~20 | 96.0 KB | 16.0 KB | 40.0 KB | 0 | ~32.6k | ~25.9k | 2026-11-25 |
 | public.driver_incidents | ~20 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~640 | ~110 |  |
 | public.message_templates | ~20 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~30 | ~30 |  |
 | public.user_devices | 2 | 96.0 KB | 8.0 KB | 48.0 KB | ~10 | ~60 | ~100 | 2026-11-21 |
 | public.auth_logs | 1 | 88.0 KB | 8.0 KB | 72.0 KB | 0 | ~110 | ~20 |  |
 | public.lalamove_status_history | ~130 | 88.0 KB | 32.0 KB | 48.0 KB | 1 | ~30 | ~10 |  |
 | public.geo_usage | ~40 | 80.0 KB | 8.0 KB | 32.0 KB | ~10 | ~5.7k | ~4.3k | 2026-11-24 |
-| public.notification_messages | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~40 | ~9.9k |  |
+| public.notification_messages | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~40 | ~10k |  |
 | public.order_geo_events | 1 | 80.0 KB | 8.0 KB | 64.0 KB | 2 | ~60 | 3 |  |
 | public.tracking_events_default | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~70 | 2 |  |
 | public.tracking_events_y2026m05 | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~50 | 2 |  |
@@ -135,20 +135,20 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~240 | ~13.1M | 55039.52 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
-| postgres | ~31.8k | ~374.1k | 11.78 | `select net.http_post( url:=$1, headers:=$2::jsonb, body:=concat($3, now(), $4)::jsonb ) as request_id` |
-| postgres | ~13.8k | ~371.9k | 26.97 | `select public.process_job_queue($1)` |
-| postgres | ~240 | ~349k | 1466.38 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| service_role | ~29k | ~259.4k | 8.95 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM "public"."get_pending_escalations"() pgrst_call) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, coalesce(json_agg(_postgrest_t), $4) ` |
+| postgres | ~240 | ~13.2M | 55156.53 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
+| postgres | ~13.9k | ~374.4k | 26.93 | `select public.process_job_queue($1)` |
+| postgres | ~31.8k | ~374.4k | 11.78 | `select net.http_post( url:=$1, headers:=$2::jsonb, body:=concat($3, now(), $4)::jsonb ) as request_id` |
+| postgres | ~240 | ~352.7k | 1469.63 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| service_role | ~29k | ~259.7k | 8.96 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM "public"."get_pending_escalations"() pgrst_call) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, coalesce(json_agg(_postgrest_t), $4) ` |
 | authenticator | ~180 | ~135.7k | 737.56 | `SELECT name FROM pg_timezone_names` |
 | postgres | ~220 | ~123k | 558.93 | `SELECT e.name, n.nspname AS schema, e.default_version, x.extversion AS installed_version, e.comment, ev.schema AS default_version_schema FROM pg_available_extensions e LEFT JOIN pg_extension x ON e.name = x.extname LEFT ` |
-| postgres | ~6.3k | ~101.6k | 16.06 | `select net.http_post( url := $1, headers := jsonb_build_object( $2,$3, $4, $5, $6,$7 \|\| $8 ), body := jsonb_build_object($9, now()), timeout_milliseconds := $10 ) as request_id` |
-| postgres | ~93.6k | ~101.5k | 1.08 | `WITH rows AS ( SELECT ctid FROM net._http_response WHERE created < now() - $1 ORDER BY created LIMIT $2 ) DELETE FROM net._http_response r USING rows WHERE r.ctid = rows.ctid` |
-| postgres | ~93.6k | ~93.6k | 1.00 | `WITH rows AS ( SELECT id FROM net.http_request_queue ORDER BY id LIMIT $1 ) DELETE FROM net.http_request_queue q USING rows WHERE q.id = rows.id RETURNING q.id, q.method, q.url, timeout_milliseconds, array(select key \|\| ` |
-| postgres | ~240 | ~80.5k | 338.26 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| service_role | ~21.9k | ~69.4k | 3.17 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_contract_name", "p_contract_version", "p_deprecated" FROM json_to_record(pgrst_payload.json_data) AS _(` |
-| postgres | ~2.8k | ~66.1k | 24.03 | `SELECT public.refresh_geo_jobs()` |
-| postgres | ~220 | ~51.9k | 232.54 | `SELECT public.refresh_cache_view()` |
+| postgres | ~6.4k | ~102.4k | 16.04 | `select net.http_post( url := $1, headers := jsonb_build_object( $2,$3, $4, $5, $6,$7 \|\| $8 ), body := jsonb_build_object($9, now()), timeout_milliseconds := $10 ) as request_id` |
+| postgres | ~93.8k | ~101.6k | 1.08 | `WITH rows AS ( SELECT ctid FROM net._http_response WHERE created < now() - $1 ORDER BY created LIMIT $2 ) DELETE FROM net._http_response r USING rows WHERE r.ctid = rows.ctid` |
+| postgres | ~93.8k | ~93.7k | 1.00 | `WITH rows AS ( SELECT id FROM net.http_request_queue ORDER BY id LIMIT $1 ) DELETE FROM net.http_request_queue q USING rows WHERE q.id = rows.id RETURNING q.id, q.method, q.url, timeout_milliseconds, array(select key \|\| ` |
+| postgres | ~240 | ~81.1k | 338.12 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| service_role | ~21.9k | ~69.7k | 3.17 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_contract_name", "p_contract_version", "p_deprecated" FROM json_to_record(pgrst_payload.json_data) AS _(` |
+| postgres | ~2.8k | ~66.4k | 23.94 | `SELECT public.refresh_geo_jobs()` |
+| postgres | ~220 | ~52.3k | 232.66 | `SELECT public.refresh_cache_view()` |
 | service_role | ~1.5k | ~39.6k | 27.16 | `WITH pgrst_source AS (INSERT INTO "public"."alerts"("message", "metadata", "severity", "title", "type") SELECT "pgrst_body"."message", "pgrst_body"."metadata", "pgrst_body"."severity", "pgrst_body"."title", "pgrst_body".` |
 
 
