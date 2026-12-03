@@ -1,6 +1,6 @@
 # P-04 · Roque de JWT_SECRET no painel Supabase (rotação)
 
-**Status:** Ação do dono (sem MCP disponível para o painel)
+**Status:** Acao do dono (exige o painel Supabase; esta sessao so tem PAT de projeto, ver "Decisao pendente")
 **Origem:** sessões anteriores — JWT_SECRET legacy ainda válida assinando service_role via HS256
 
 ## Contexto
@@ -11,12 +11,15 @@
   08/11 muito provavelmente continua valida.
 - Resíduo ativo: JWT_SECRET do painel (era pré-rotação) ainda assina JWT com claim service_role — risco real enquanto válida.
 - Confirmação: assinatura HS256 com o JWT_SECRET gera token com role service_role aceito pelo PostgREST.
+- **Reconferido em 2026-12-03** (`GET /v1/projects/iecgydonctmabiijadsf/api-keys`): as chaves `anon` e `service_role` continuam existindo com `type: legacy`, e a chave `secret` `default` tambem tem `inserted_at`/`updated_at` iguais ao `created_at` do projeto (2026-08-02T11:25:56Z). Nada foi rotacionado desde a criacao do projeto ? o risco segue ABERTO, sem mudanca em relacao a 22/11.
 
 ## Impacto no negócio
 - Quem tiver o JWT_SECRET antigo (vazou em b4d7a5d no git, 2026-11) acessa o banco com privilégio total.
 
 ## Decisão pendente
-- Rotacionar JWT_SECRET no painel Supabase (ação manual do dono). Sem o novo valor, o gate 401 e o login não podem ser revalidados de ponta a ponta.
+- Rotacionar JWT_SECRET no painel Supabase (Settings -> API -> JWT Settings), acao do dono. Sem o novo valor, o gate 401 e o login nao podem ser revalidados de ponta a ponta.
+- **Por que nao foi feito por agente:** o PAT disponivel e de projeto (so `/v1/projects/...`); rotacionar o JWT exige o painel.
+- **Passo de volta:** a rotacao invalida as chaves legacy usadas pelos crons (`pg_cron`/`pg_net` com a service_role antiga) e por scripts com env antigo ? depois de rotacionar, reagendar os crons com a chave nova (sem commitar o valor) e rodar P-05.
 
 ## Relacionado
 - P-05 (revalidar mcp-query após rotação); PR #80/#81 (remover segredos do código, já no main).
