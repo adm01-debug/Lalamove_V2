@@ -35,6 +35,15 @@ create policy "Users can view own roles" on public.user_roles
 --    e esse o sinal que separa a concessao automatica de uma concessao humana.
 --    Nao apaga nada as cegas: grava a lista em audit_log antes, para o dono
 --    decidir caso algum acesso admin faca falta.
+--
+--    Correcao na aplicacao em producao (2026-12-03): o criterio
+--    `assigned_by IS NULL` marcava TAMBEM o dono, que ja tinha o papel admin
+--    desde 2026-08-31 por concessao humana. Em producao os 3 admins tem
+--    `assigned_by` nulo, e o passo 5 abortava a migration inteira — as policies
+--    permissivas continuavam no banco. Agora o alvo e so quem veio do INSERT em
+--    massa das migrations 20260828000002/20260828000003: papel criado naquela
+--    data (o segundo exato) e sem autor, nem nota. O que nao casar com o lote
+--    fica, e o dono revisa pelo audit_log se algum acesso automatico sobrar.
 do $$
 declare
   v_afetados uuid[];
@@ -42,7 +51,13 @@ begin
   select array_agg(ur.user_id) into v_afetados
     from public.user_roles ur
    where ur.role = 'admin'::public.app_role
-     and ur.assigned_by is null;
+     and ur.assigned_by is null
+     and ur.notes is null
+     -- O lote inteiro saiu do mesmo INSERT: a diferenca entre o primeiro e o
+     -- ultimo papel e de milissegundos. 60 s cobrem o lote e nao alcancam o
+     -- admin concedido a mao 3 dias depois (2026-08-31).
+     and ur.created_at >= timestamptz '2026-08-28 17:06:11+00'
+     and ur.created_at <  timestamptz '2026-08-28 17:07:11+00';
 
   if v_afetados is not null then
     begin
