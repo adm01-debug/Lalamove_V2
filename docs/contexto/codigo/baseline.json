@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "95728b0aa433307674e3248aaf4aa9a1e187f4ee",
+  "commit": "ee0b0f1403803f03914aa407a21db92c4ed7b05b",
   "branch": "main",
-  "data_commit": "2026-12-03T15:33:02-03:00",
+  "data_commit": "2026-12-03T17:49:29-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "ee0b0f1",
+    "data": "2026-12-03",
+    "assunto": "fix(lalamove): cancelar pedido deixa de responder 500 depois de cancelar de fato (etapa 029) (#597)"
+   },
    {
     "sha": "95728b0",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "7c66c57",
     "data": "2026-11-29",
     "assunto": "fix: variacao percentual do dashboard de analytics passa a ser real (etapa 144) (#558)"
-   },
-   {
-    "sha": "863ddca",
-    "data": "2026-11-29",
-    "assunto": "fix: KPI de auto-aprovacao deixa de travar em 0% (etapa 194) (#557)"
    }
   ],
   "arquivos_mudados_7d": 231,
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -218,15 +218,15 @@
     "mudancas": 15
    },
    {
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
+    "mudancas": 14
+   },
+   {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
     "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 13
    },
    {
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1245,
   "arquivos_codigo": 814,
-  "linhas_codigo": 152028,
+  "linhas_codigo": 152033,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 168,
-   "linhas": 34787
+   "linhas": 34792
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1296
+   "linhas": 1301
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",

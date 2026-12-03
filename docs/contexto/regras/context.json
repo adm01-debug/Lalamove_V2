@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95728b0aa433307674e3248aaf4aa9a1e187f4ee",
+  "sha": "ee0b0f1403803f03914aa407a21db92c4ed7b05b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-03 18:55 UTC",
+  "generated_at": "2026-12-03 20:50 UTC",
   "files_total": 1240,
   "code_files": 1052,
-  "code_lines": 174673
+  "code_lines": 174678
  },
  "version": "1.3.2",
- "facts_hash": "98f578569304f782",
+ "facts_hash": "ac47a8602c0377d1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23544,7 +23544,7 @@
   {
    "module": "supabase/functions",
    "files": 168,
-   "lines": 34787,
+   "lines": 34792,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -81876,7 +81876,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1296,
+   "lines": 1301,
    "exports": [
     "const CHANGE_DRIVER_REASONS"
    ],
@@ -85791,10 +85791,19 @@
   }
  },
  "git": {
-  "sha": "95728b0aa433307674e3248aaf4aa9a1e187f4ee",
+  "sha": "ee0b0f1403803f03914aa407a21db92c4ed7b05b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "ee0b0f1",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(lalamove): cancelar pedido deixa de responder 500 depois de cancelar de fato (etapa 029) (#597)",
+    "files": [
+     "supabase/functions/lalamove-api/index.ts"
+    ]
+   },
    {
     "sha": "95728b0",
     "date": "2026-12-03",
@@ -86132,20 +86141,6 @@
     "files": [
      "supabase/functions/send-notification/index.ts"
     ]
-   },
-   {
-    "sha": "078e629",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: um so denominador e um so corte para o tempo medio de entrega (#551)",
-    "files": [
-     "src/hooks/useAnalyticsData.ts",
-     "src/hooks/useDeliveryMetrics.ts",
-     "src/hooks/useSLAMetrics.ts",
-     "src/lib/deliveryDuration.test.ts",
-     "src/lib/deliveryDuration.ts",
-     "src/pages/reports/useReportData.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -86154,8 +86149,8 @@
     21
    ],
    [
-    "src/hooks/useAnalyticsData.ts",
-    3
+    "supabase/functions/lalamove-api/index.ts",
+    2
    ],
    [
     "AGENTS.md",
@@ -86167,6 +86162,10 @@
    ],
    [
     "src/hooks/useSLOMetrics.ts",
+    2
+   ],
+   [
+    "src/hooks/useAnalyticsData.ts",
     2
    ],
    [
@@ -86223,10 +86222,6 @@
    ],
    [
     "lalamove_setup_guide.html",
-    1
-   ],
-   [
-    "lalamove_suplemento_v2.docx",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `95728b0aa433307674e3248aaf4aa9a1e187f4ee` (2026-12-03T15:33:02-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee0b0f1403803f03914aa407a21db92c4ed7b05b` (2026-12-03T17:49:29-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1245 |
 | arquivos_codigo | 814 |
-| linhas_codigo | 152028 |
+| linhas_codigo | 152033 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -295,7 +295,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10411 nós · 21789 arestas · 741 comunidades · grafo do commit `95728b0a`
+- 10411 nós · 21789 arestas · 741 comunidades · grafo do commit `ee0b0f14`
 - comunidades maiores: cn (283), lucide-react (197), App.tsx (165), vitest (150), geo-gateway/index.ts (141), NewOrderDialog.tsx (128), AlertsPage.tsx (100), DashboardRedesigned.tsx (91), ref_node_url (89), Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144) (83), dependencies (81), send-notification/index.ts (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
@@ -305,9 +305,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (18)
 - supabase/functions/_shared/schemas.ts (15)
+- supabase/functions/lalamove-api/index.ts (14)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/job-worker/index.ts (13)
-- supabase/functions/lalamove-api/index.ts (13)
 - supabase/functions/lalamove-uapi/index.ts (13)
 - supabase/functions/send-notification/index.ts (13)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
@@ -396,6 +396,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-03 `ee0b0f1` fix(lalamove): cancelar pedido deixa de responder 500 depois de cancelar de fato (etapa 029) (#597)
 - 2026-12-03 `95728b0` fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)
 - 2026-12-03 `9587ee1` docs(pendencias): P-04 e P-10 alinhados a evidencia de 03/12 (etapa 021) (#594)
 - 2026-12-03 `f4a95cd` docs(qa): registra conclusao das etapas 017, 018 e 020 com evidencia de producao (#593)
@@ -410,7 +411,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `d5d572b` fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)
 - 2026-11-29 `50cf2da` chore: runbook de mensageria para de prometer o que nao esta no ar (#572)
 - 2026-11-29 `48b93ee` fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)
-- 2026-11-29 `08e8416` chore: AGENTS.md aponta geo-gateway e pendencias refletem a realidade (etapas 145+146) (#571)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
