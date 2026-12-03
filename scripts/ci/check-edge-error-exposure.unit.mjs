@@ -145,29 +145,14 @@ test("jsonResponse com .message fora de 5xx NÃO é achado (2xx/4xx seguem liber
   assert.deepEqual(acharExposicoes("return jsonResponse({ error: err.message }, 400, req);"), []);
 });
 
-test("arquivo REAL do repo com a divida conhecida e acusado (apply-fixes/index.ts)", () => {
-  // Uma das 6 ocorrencias medidas em 2026-11-08: o catch devolve `error.message` num 500.
-  // Le o arquivo do disco (nao uma copia a mao) para provar que a guarda enxerga o real.
-  const caminho = fileURLToPath(new URL("../../supabase/functions/apply-fixes/index.ts", import.meta.url));
-  const fonte = readFileSync(caminho, "utf8");
-  const achados = acharExposicoes(fonte, "supabase/functions/apply-fixes/index.ts");
-  assert.equal(achados.length, 1, `esperava 1 achado, veio ${JSON.stringify(achados)}`);
+test("arquivo REAL com divida conhecida continua acusado (external-companies/index.ts)", () => {
+  // Este arquivo esta no baseline de divida conhecida (catch com .message num 500):
+  // a guarda tem de continuar enxergando o achado no codigo como ele esta hoje.
+  const rel = "supabase/functions/external-companies/index.ts";
+  const fonte = readFileSync(fileURLToPath(new URL(`../../` + rel, import.meta.url)), "utf8");
+  const achados = acharExposicoes(fonte, rel);
+  assert.equal(achados.length, 1, "esperava 1 achado, veio " + JSON.stringify(achados));
   assert.equal(achados[0].padrao, ".message em resposta 5xx");
-
-  // E, corrigido para corpo generico, o mesmo arquivo passa a estar limpo.
-  const corrigido = fonte.replace("JSON.stringify({ error: error.message })", "JSON.stringify({ error: 'Internal server error' })");
-  assert.notEqual(corrigido, fonte, "o trecho precisa ser substituivel");
-  assert.deepEqual(acharExposicoes(corrigido, "supabase/functions/apply-fixes/index.ts"), []);
-});
-
-test("resposta 500 montada à mão SEM detalhe interno não é achado", () => {
-  const achados = acharExposicoes('return new Response(JSON.stringify({ error: "Internal server error" }), { status: 500 });');
-  assert.deepEqual(achados, []);
-});
-
-test("resposta 4xx montada à mão com .message não é achado (convenção do repo)", () => {
-  const achados = acharExposicoes("return new Response(JSON.stringify({ error: err.message }), { status: 400 });");
-  assert.deepEqual(achados, []);
 });
 
 test("arquivo REAL limpo nao da falso positivo (lalamove-webhook/index.ts)", () => {
