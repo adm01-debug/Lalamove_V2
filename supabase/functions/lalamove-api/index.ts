@@ -1277,10 +1277,15 @@ serve(async (req) => {
         );
     }
 
+    // 204 e "null body status" no WHATWG: `new Response(corpo, { status: 204 })`
+    // lanca TypeError. O DELETE da Lalamove (cancel, change-driver) responde 204
+    // e o pedido JA foi cancelado nesse ponto - antes o erro virava 500 e o
+    // front dizia que o cancelamento falhou. O corpo `{data:{success:true}}`
+    // existe e o lalamove-gateway/ o front esperam JSON, entao sai como 200.
     return new Response(
       JSON.stringify(result),
       { 
-        status: result.status || 200, 
+        status: result.status === 204 ? 200 : (result.status || 200), 
         headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
       }
     );
