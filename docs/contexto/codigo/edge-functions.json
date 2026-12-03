@@ -672,7 +672,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-gateway/index.ts",
    "arquivos": 2,
-   "linhas": 592,
+   "linhas": 599,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -756,7 +756,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-uapi/index.ts",
    "arquivos": 5,
-   "linhas": 1315,
+   "linhas": 1337,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -773,6 +773,8 @@
     "get_active_uapi_token"
    ],
    "env": [
+    "LALAMOVE_API_KEY",
+    "LALAMOVE_API_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],

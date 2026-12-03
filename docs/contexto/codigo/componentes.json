@@ -2939,7 +2939,7 @@
     "LalamoveSettingsPage"
    ],
    "export_default": "LalamoveSettingsPage",
-   "linhas": 490,
+   "linhas": 468,
    "dominio": "pages",
    "hooks_locais": [
     "useLalamoveStatus",
@@ -2947,7 +2947,7 @@
     "useRefreshUapiToken",
     "useServiceAreas",
     "useUpdateUapiToken",
-    "useUpdateV3Keys",
+    "useV3KeysStatus",
     "useVehicles",
     "useWallet",
     "useWalletHistory"
@@ -3720,7 +3720,7 @@
     "UAPISettingsPage"
    ],
    "export_default": "UAPISettingsPage",
-   "linhas": 219,
+   "linhas": 223,
    "dominio": "pages",
    "hooks_locais": [
     "useUAPIStatus",

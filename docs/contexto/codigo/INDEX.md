@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `29e3ece7d7c667a7525a8a0181522b2ea4115963` (2026-12-03T18:00:20-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `a2e7a0c533a75ace1dcba5d21c49cfd1da748f77` (2026-12-03T20:13:47-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1249 |
 | arquivos_codigo | 818 |
-| linhas_codigo | 152235 |
+| linhas_codigo | 152284 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -293,26 +293,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10431 nós · 21820 arestas · 734 comunidades · grafo do commit `29e3ece7`
-- comunidades maiores: cn (279), react (194), button.tsx (173), DashboardRedesigned.tsx (153), lucide-react (140), badge.tsx (122), contract.ts (109), DriversPage.tsx (96), ref_node_url (91), dependencies (81), gerar.mjs (76), generate.py (75)
+- 10433 nós · 21823 arestas · 753 comunidades · grafo do commit `a2e7a0c5`
+- comunidades maiores: cn (207), lucide-react (155), react (116), RolesPage.tsx (107), ref_node_url (104), ref_https (90), job-worker/index.ts (85), badge.tsx (84), dependencies (81), types/index.ts (79), framer-motion (79), AlertsPage.tsx (77)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (67)
+- docs/qa/05-PROGRESSO.md (68)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (18)
 - supabase/functions/_shared/schemas.ts (16)
 - supabase/functions/lalamove-api/index.ts (14)
+- supabase/functions/lalamove-uapi/index.ts (14)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/job-worker/index.ts (13)
-- supabase/functions/lalamove-uapi/index.ts (13)
 - supabase/functions/send-notification/index.ts (12)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/external-companies/index.ts (11)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (10)
-- supabase/functions/geo-gateway/index.ts (10)
+- supabase/functions/lalamove-token-refresh/index.ts (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-03 `a2e7a0c` fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)
 - 2026-12-03 `29e3ece` fix(alertas): uma regra por alerta, na linha que a tela grava (#601)
 - 2026-12-03 `a46b9ad` fix(seguranca): fecha SSRF e destinatario arbitrario no teste de alertas (etapa 032) (#599)
 - 2026-12-03 `fdbc0b2` chore(seguranca): remove as edges de DDL destrutivo apply-fixes e seed-fix-rls (etapa 030) (#598)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-30 `94677ad` fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)
 - 2026-11-30 `5ddf697` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)
 - 2026-11-29 `3c9562a` fix: busca de pedidos deixa de prometer operadores que nao funcionam (M-077) (#576)
-- 2026-11-29 `e16bcd5` fix: extras pagos escolhidos na tela passam a chegar na cotacao (A-057) (#575)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

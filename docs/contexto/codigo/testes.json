@@ -1980,7 +1980,7 @@
   {
    "arquivo": "supabase/functions/lalamove-gateway/route.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 149,
+   "linhas": 160,
    "testa": [
     "supabase/functions/lalamove-gateway/route.ts"
    ],

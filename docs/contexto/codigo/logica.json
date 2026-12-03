@@ -417,11 +417,12 @@
     "LalamoveWalletHistoryResponse",
     "QuoteParams",
     "callLalamoveGateway",
+    "fetchV3KeysStatus",
     "lalamove",
     "setUapiSessionToken"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 224,
    "tabelas": [],
    "rpcs": [],
    "edges": [

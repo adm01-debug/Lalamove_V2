@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "29e3ece7d7c667a7525a8a0181522b2ea4115963",
+  "commit": "a2e7a0c533a75ace1dcba5d21c49cfd1da748f77",
   "branch": "main",
-  "data_commit": "2026-12-03T18:00:20-03:00",
+  "data_commit": "2026-12-03T20:13:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "a2e7a0c",
+    "data": "2026-12-03",
+    "assunto": "fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)"
+   },
    {
     "sha": "29e3ece",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "07f3752",
     "data": "2026-11-29",
     "assunto": "fix: painel de saude para de mostrar uptime e conexoes inventados (#565)"
-   },
-   {
-    "sha": "0a0162f",
-    "data": "2026-11-29",
-    "assunto": "fix: Fila de Jobs para de confirmar acao que nao acontece (#564)"
    }
   ],
-  "arquivos_mudados_7d": 245,
+  "arquivos_mudados_7d": 243,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "src/components/map",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -184,22 +184,22 @@
     "mudancas": 22
    },
    {
+    "pasta": "supabase/functions/lalamove-uapi",
+    "mudancas": 22
+   },
+   {
     "pasta": "supabase/functions/send-notification",
     "mudancas": 22
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 21
-   },
-   {
-    "pasta": "supabase/functions/lalamove-uapi",
-    "mudancas": 21
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -222,15 +222,15 @@
     "mudancas": 14
    },
    {
+    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "mudancas": 14
+   },
+   {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
     "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 13
    },
    {
@@ -254,10 +254,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/index.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 10
    },
@@ -274,6 +270,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/functions/geo-gateway/index.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 8
    },
@@ -282,19 +282,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/UAPISettingsPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/hooks/useLalamove.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useLalamoveUapi.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/UAPISettingsPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/_shared/contract.test.ts",
+    "arquivo": "src/pages/LalamoveSettingsPage.tsx",
     "mudancas": 7
    }
   ],
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1249,
   "arquivos_codigo": 818,
-  "linhas_codigo": 152235,
+  "linhas_codigo": 152284,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -524,7 +524,7 @@
   },
   "src/hooks": {
    "arquivos": 128,
-   "linhas": 21081
+   "linhas": 21082
   },
   "src/i18n": {
    "arquivos": 1,
@@ -536,7 +536,7 @@
   },
   "src/lib": {
    "arquivos": 77,
-   "linhas": 6136
+   "linhas": 6162
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 21921
+   "linhas": 21903
   },
   "src/services": {
    "arquivos": 1,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 170,
-   "linhas": 34923
+   "linhas": 34963
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -602,7 +602,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-   "linhas": 1157
+   "linhas": 1179
   },
   {
    "arquivo": "src/pages/MessagingSettingsPage.tsx",

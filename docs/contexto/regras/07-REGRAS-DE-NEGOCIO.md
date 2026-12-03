@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `29e3ece7d7` · branch `main` · 2026-12-03 21:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a2e7a0c533` · branch `main` · 2026-12-03 23:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1685,6 +1685,7 @@ _nenhum item encontrado_
 | `const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);` | `src/hooks/useJobQueue.ts` |
 | `staleTime: 24 * 60 * 60_000,` | `src/hooks/useLalamove.ts` |
 | `staleTime: 24 * 60 * 60_000, // 24h` | `src/hooks/useLalamove.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useLalamove.ts` |
 | `const interval = setInterval(() => runAnalysis(true), 5 * 60 * 1000);` | `src/hooks/usePredictiveAnalysis.ts` |
 | `supabase.from("driver_incidents").select("id, severity, created_at").eq("resolved", false).gte("created_at", new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toIS …` | `src/hooks/usePredictiveAnalysis.ts` |
 | `}, { timeout: 2000 });` | `src/hooks/usePrefetch.ts` |
@@ -2115,16 +2116,16 @@ _nenhum item encontrado_
 | Erro: ${error.message} | `src/pages/IPWhitelistPage.tsx` |
 | Erro ao fazer retry do job | `src/pages/JobQueuePage.tsx` |
 | Erro ao recarregar a fila | `src/pages/JobQueuePage.tsx` |
-| API Key e Secret são obrigatórios | `src/pages/LalamoveSettingsPage.tsx` |
 | Access token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
-| Credenciais inválidas. | `src/pages/LalamoveSettingsPage.tsx` |
-| Erro ao atualizar credenciais V3 | `src/pages/LalamoveSettingsPage.tsx` |
-| Erro ao atualizar token | `src/pages/LalamoveSettingsPage.tsx` |
 | Erro ao renovar token | `src/pages/LalamoveSettingsPage.tsx` |
 | Não foi possível renovar. Cole um novo token manualmente. | `src/pages/LalamoveSettingsPage.tsx` |
 | Refresh token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
 | ${providerLabel(provider)}: ${result.message} | `src/pages/MapsSettingsPage.tsx` |
-| … +141 linhas — lista completa em `context.json` | |
+| Falha ao salvar padrões: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
+| Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
+| Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
+| Falha no teste: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
+| … +136 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2168,7 +2169,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2010 testes em 196 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2011 testes em 196 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2199,11 +2200,11 @@ _nenhum item encontrado_
 | `supabase/functions/zapp-callback/payload.test.ts` | 18 | unwrapPayload desembrulha data e aceita raiz plana · message.status valido vira escrita de status · message.status com status desconhecido e ignorado sem perder id · status em maiuscula e normalizado … |
 | `supabase/functions/_shared/phone.test.ts` | 17 | normaliza celular com máscara · normaliza celular já com DDI · normaliza celular cru e remove zero de discagem · normaliza telefone fixo de 10 dígitos … |
 | `supabase/functions/lalamove-api/coordinates.test.ts` | 17 | stopsCoords converte as coordenadas string da Lalamove em numero · stopsCoords preserva a ordem das paradas (indice = stop_index) · stopsCoords anula 0,0 — placeholder que a Lalamove rejeita · stopsCoords anula coordenada invalida em vez de gravar NaN … |
+| `supabase/functions/lalamove-gateway/route.test.ts` | 17 | nenhuma ação do cliente cai em 400 por ser desconhecida · uapi.getStatus ( · testConnection ( · uapi.getOrders ( … |
 | `scripts/db-audit/register-migration.test.mjs` | 16 | splitStatements respects dollar-quoted function bodies (does not split on internal semicolons) · splitStatements strips line comments but preserves them inside dollar-quoted bodies · buildInsertSql picks a dollar-quote tag that does not collide with the statement body · parseMigrationFile rejects a filename that does not match the version_name.sql convention … |
 | `src/lib/__tests__/lalamoveCatalogCities.test.ts` | 16 | matriz servico x cidade (conferida com a API real) · Curitiba oferece exatamente os 6 servicos que a API lista · Sao Paulo oferece os 14 servicos · LALAGOFOUR existe so em RIO e SAO (nao em BHZ/CWB) … |
 | `src/lib/__tests__/lalamoveReasons.test.ts` | 16 | motivos canônicos Lalamove · todo motivo tem rótulo PT-BR (nenhum fallback para o código) · não há códigos duplicados dentro de cada lista · as opções de UI espelham exatamente o contrato … |
 | `supabase/functions/_shared/messaging/inbound-actions.test.ts` | 16 | etapa 114: confirmacao carimba o pedido e abre evento de rastreio · etapa 114: chegada carimba driver_arrived_at · etapa 114: problema abre incidente, nao confirmacao · etapa 114: atraso sem avaria e LATE_DELIVERY e severidade MEDIUM … |
-| `supabase/functions/lalamove-gateway/route.test.ts` | 16 | nenhuma ação do cliente cai em 400 por ser desconhecida · uapi.getStatus ( · testConnection ( · uapi.getOrders ( … |
 | `scripts/db-audit/check-grants-fresh.test.mjs` | 15 | aceita baselines identicas · ignora mudanca so em metadados (generated_at/note/how_to_regenerate) · falha quando um grant novo aparece no banco (anon_execute) · falha quando um grant e removido do banco (anon_table_select) … |
 | `scripts/db-audit/check-manifest-fresh.test.mjs` | 15 | aceita manifesto identico apesar da ordem e do generated_at · detecta objeto novo na secao  · detecta alteracao de default pelo hash · detecta constraint removida do banco … |
 | `src/hooks/__tests__/useContractVersionUsage.trend.test.ts` | 15 | detectTrend — alerta de reversão de uso v1 · marca amostra insuficiente com menos de 4 pontos válidos · não alerta quando a proporção está descendo · não alerta quando a proporção é estável em zero … |

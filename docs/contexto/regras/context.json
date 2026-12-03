@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "29e3ece7d7c667a7525a8a0181522b2ea4115963",
+  "sha": "a2e7a0c533a75ace1dcba5d21c49cfd1da748f77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-03 21:00 UTC",
+  "generated_at": "2026-12-03 23:15 UTC",
   "files_total": 1244,
   "code_files": 1056,
-  "code_lines": 174880
+  "code_lines": 174929
  },
  "version": "1.3.2",
- "facts_hash": "d0680685186c026c",
+ "facts_hash": "2841225b3b5709d3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -19865,6 +19865,8 @@
      "user_roles"
     ],
     "env": [
+     "LALAMOVE_API_KEY",
+     "LALAMOVE_API_SECRET",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -21603,7 +21605,7 @@
     "file": "src/hooks/useLalamove.ts"
    },
    {
-    "name": "useUpdateV3Keys",
+    "name": "useV3KeysStatus",
     "file": "src/hooks/useLalamove.ts"
    },
    {
@@ -22811,7 +22813,7 @@
   {
    "module": "src/hooks",
    "files": 128,
-   "lines": 21081,
+   "lines": 21082,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23073,7 +23075,7 @@
   {
    "module": "src/lib",
    "files": 77,
-   "lines": 6136,
+   "lines": 6162,
    "tables": [],
    "exports": [
     "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
@@ -23228,7 +23230,7 @@
   {
    "module": "src/pages",
    "files": 94,
-   "lines": 21921,
+   "lines": 21903,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23501,7 +23503,7 @@
   {
    "module": "supabase/functions",
    "files": 170,
-   "lines": 34923,
+   "lines": 34963,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -25378,12 +25380,14 @@
    "LALAMOVE_API_KEY": [
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.unit.mjs",
-    "supabase/functions/lalamove-api/index.ts"
+    "supabase/functions/lalamove-api/index.ts",
+    "supabase/functions/lalamove-uapi/index.ts"
    ],
    "LALAMOVE_API_SECRET": [
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "supabase/functions/lalamove-api/index.ts",
+    "supabase/functions/lalamove-uapi/index.ts",
     "supabase/functions/lalamove-webhook/index.ts"
    ],
    "LALAMOVE_BASE_URL": [
@@ -28099,23 +28103,7 @@
    },
    {
     "file": "src/pages/LalamoveSettingsPage.tsx",
-    "msg": "API Key e Secret são obrigatórios"
-   },
-   {
-    "file": "src/pages/LalamoveSettingsPage.tsx",
     "msg": "Access token não pode ser vazio"
-   },
-   {
-    "file": "src/pages/LalamoveSettingsPage.tsx",
-    "msg": "Credenciais inválidas."
-   },
-   {
-    "file": "src/pages/LalamoveSettingsPage.tsx",
-    "msg": "Erro ao atualizar credenciais V3"
-   },
-   {
-    "file": "src/pages/LalamoveSettingsPage.tsx",
-    "msg": "Erro ao atualizar token"
    },
    {
     "file": "src/pages/LalamoveSettingsPage.tsx",
@@ -28216,10 +28204,6 @@
    {
     "file": "src/pages/RolesPage.tsx",
     "msg": ">{userIdError}</p>\n                ) : (\n                  <p id="
-   },
-   {
-    "file": "src/pages/UAPISettingsPage.tsx",
-    "msg": "Erro ao atualizar token. Só um perfil admin pode gravar a sessão."
    },
    {
     "file": "src/pages/UAPISettingsPage.tsx",
@@ -38885,6 +38869,10 @@
     "line": "staleTime: 24 * 60 * 60_000, // 24h"
    },
    {
+    "file": "src/hooks/useLalamove.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/hooks/usePredictiveAnalysis.ts",
     "line": "const interval = setInterval(() => runAnalysis(true), 5 * 60 * 1000);"
    },
@@ -46422,11 +46410,15 @@
    },
    {
     "file": "supabase/functions/lalamove-gateway/route.test.ts",
-    "name": "passagem genérica e escrita de credencial respondem 501 com motivo"
+    "name": "passagem generica e chaves v3 respondem 501 com motivo"
    },
    {
     "file": "supabase/functions/lalamove-gateway/route.test.ts",
-    "name": "escrita de credencial não vaza nome de secret no motivo"
+    "name": "sessao UAPI e gravavel pela rota sancionada (lalamove-uapi set-token)"
+   },
+   {
+    "file": "supabase/functions/lalamove-gateway/route.test.ts",
+    "name": "motivo do 501 nao vaza nome de secret"
    },
    {
     "file": "supabase/functions/lalamove-gateway/route.test.ts",
@@ -70882,7 +70874,7 @@
   },
   "src/hooks/useLalamove.ts": {
    "path": "src/hooks/useLalamove.ts",
-   "lines": 248,
+   "lines": 249,
    "exports": [
     "function buildLalamoveStatus",
     "function useLalamoveStatus",
@@ -70896,7 +70888,7 @@
     "function useOrderCreate",
     "function useOrderCancel",
     "function useUpdateUapiToken",
-    "function useUpdateV3Keys",
+    "function useV3KeysStatus",
     "function useRefreshUapiToken",
     "function useWalletHistory",
     "function useVehicles",
@@ -70943,7 +70935,7 @@
     "useOrderCreate",
     "useOrderCancel",
     "useUpdateUapiToken",
-    "useUpdateV3Keys",
+    "useV3KeysStatus",
     "useRefreshUapiToken",
     "useWalletHistory",
     "useVehicles",
@@ -70953,7 +70945,8 @@
    ],
    "temporal": [
     "staleTime: 24 * 60 * 60_000,",
-    "staleTime: 24 * 60 * 60_000, // 24h"
+    "staleTime: 24 * 60 * 60_000, // 24h",
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/hooks/useLalamoveQuota.ts": {
@@ -74217,7 +74210,7 @@
   },
   "src/lib/lalamove-api.ts": {
    "path": "src/lib/lalamove-api.ts",
-   "lines": 198,
+   "lines": 224,
    "exports": [
     "interface LalamoveApiResponse",
     "interface LalamoveStatusResponse",
@@ -74226,6 +74219,7 @@
     "function callLalamoveGateway",
     "interface QuoteParams",
     "function setUapiSessionToken",
+    "function fetchV3KeysStatus",
     "const lalamove"
    ],
    "invokes": [
@@ -76117,16 +76111,12 @@
   },
   "src/pages/LalamoveSettingsPage.tsx": {
    "path": "src/pages/LalamoveSettingsPage.tsx",
-   "lines": 490,
+   "lines": 468,
    "exports": [
     "function LalamoveSettingsPage"
    ],
    "errors": [
-    "API Key e Secret são obrigatórios",
     "Access token não pode ser vazio",
-    "Credenciais inválidas.",
-    "Erro ao atualizar credenciais V3",
-    "Erro ao atualizar token",
     "Erro ao renovar token",
     "Não foi possível renovar. Cole um novo token manualmente.",
     "Refresh token não pode ser vazio"
@@ -76727,12 +76717,11 @@
   },
   "src/pages/UAPISettingsPage.tsx": {
    "path": "src/pages/UAPISettingsPage.tsx",
-   "lines": 219,
+   "lines": 223,
    "exports": [
     "function UAPISettingsPage"
    ],
    "errors": [
-    "Erro ao atualizar token. Só um perfil admin pode gravar a sessão.",
     "O refresh token é obrigatório para salvar a sessão",
     "Token de acesso não pode ser vazio"
    ]
@@ -82217,9 +82206,10 @@
   },
   "supabase/functions/lalamove-gateway/route.test.ts": {
    "path": "supabase/functions/lalamove-gateway/route.test.ts",
-   "lines": 149,
+   "lines": 160,
    "is_test": true,
    "errors": [
+    "${action} deveria rotear",
     "${action} deveria ser unsupported",
     "${entrada} deveria rotear",
     "call deveria ser unsupported",
@@ -82228,7 +82218,7 @@
     "orders deveria rotear",
     "status deveria rotear",
     "test deveria rotear",
-    "update_token deveria ser unsupported"
+    "update_token deveria rotear"
    ],
    "tests": [
     "nenhuma ação do cliente cai em 400 por ser desconhecida",
@@ -82239,8 +82229,9 @@
     "uapi.updateToken (",
     "ações da API v3 vão para lalamove-api",
     "ações da UAPI vão para lalamove-uapi",
-    "passagem genérica e escrita de credencial respondem 501 com motivo",
-    "escrita de credencial não vaza nome de secret no motivo",
+    "passagem generica e chaves v3 respondem 501 com motivo",
+    "sessao UAPI e gravavel pela rota sancionada (lalamove-uapi set-token)",
+    "motivo do 501 nao vaza nome de secret",
     "ação desconhecida devolve null (vira 400, não 500)",
     "params em snake_case viram camelCase para as edges",
     "translateParams ignora valor não-string e não inventa chave",
@@ -82252,7 +82243,7 @@
   },
   "supabase/functions/lalamove-gateway/route.ts": {
    "path": "supabase/functions/lalamove-gateway/route.ts",
-   "lines": 161,
+   "lines": 168,
    "exports": [
     "type GatewayTarget",
     "interface RoutedCall",
@@ -82540,7 +82531,7 @@
   },
   "supabase/functions/lalamove-uapi/index.ts": {
    "path": "supabase/functions/lalamove-uapi/index.ts",
-   "lines": 1157,
+   "lines": 1179,
    "tables": [
     {
      "table": "lalamove_uapi_sessions",
@@ -82619,6 +82610,8 @@
     "get_active_uapi_token"
    ],
    "env": [
+    "LALAMOVE_API_KEY",
+    "LALAMOVE_API_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -85900,10 +85893,26 @@
   }
  },
  "git": {
-  "sha": "29e3ece7d7c667a7525a8a0181522b2ea4115963",
+  "sha": "a2e7a0c533a75ace1dcba5d21c49cfd1da748f77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "a2e7a0c",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useLalamove.ts",
+     "src/lib/lalamove-api.ts",
+     "src/pages/LalamoveSettingsPage.tsx",
+     "src/pages/UAPISettingsPage.tsx",
+     "supabase/functions/lalamove-gateway/route.test.ts",
+     "supabase/functions/lalamove-gateway/route.ts",
+     "supabase/functions/lalamove-uapi/index.ts"
+    ]
+   },
    {
     "sha": "29e3ece",
     "date": "2026-12-03",
@@ -86249,17 +86258,6 @@
      "src/hooks/useMetrics.test.ts",
      "src/hooks/useMetrics.ts"
     ]
-   },
-   {
-    "sha": "1f37b38",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: orcamento de latencia do SLO deixa de travar em 0% livre (etapa 253) (#556)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useSLOMetrics.test.ts",
-     "src/hooks/useSLOMetrics.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -86280,8 +86278,32 @@
     2
    ],
    [
-    "src/hooks/useSLOMetrics.ts",
-    2
+    "src/hooks/useLalamove.ts",
+    1
+   ],
+   [
+    "src/lib/lalamove-api.ts",
+    1
+   ],
+   [
+    "src/pages/LalamoveSettingsPage.tsx",
+    1
+   ],
+   [
+    "src/pages/UAPISettingsPage.tsx",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-gateway/route.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-gateway/route.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-uapi/index.ts",
+    1
    ],
    [
     "src/hooks/useAlertSettings.ts",
@@ -86317,30 +86339,6 @@
    ],
    [
     "supabase/functions/test-notification/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/test-notification/resolveDestino.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/test-notification/resolveDestino.ts",
-    1
-   ],
-   [
-    "supabase/functions/test-notification/webhook.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/test-notification/webhook.ts",
-    1
-   ],
-   [
-    "scripts/ci/check-edge-error-exposure-baseline.json",
-    1
-   ],
-   [
-    "scripts/ci/check-edge-error-exposure.unit.mjs",
     1
    ]
   ]
