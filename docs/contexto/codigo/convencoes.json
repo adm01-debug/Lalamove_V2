@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(db): migration de user_roles preserva o dono e nao apaga admin legitimo (#590)",
    "feat(mfa): exigir segundo fator nas rotas de privilegio (#612)",
    "fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)",
    "fix(alertas): uma regra por alerta, na linha que a tela grava (#601)",
-   "fix(seguranca): fecha SSRF e destinatario arbitrario no teste de alertas (etapa 032) (#599)",
-   "chore(seguranca): remove as edges de DDL destrutivo apply-fixes e seed-fix-rls (etapa 030) (#598)"
+   "fix(seguranca): fecha SSRF e destinatario arbitrario no teste de alertas (etapa 032) (#599)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

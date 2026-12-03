@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f788285f69b81c6f7334dececa529d2c38113c79",
+  "commit": "c556e2ccbffa02575d6bc06da833e3053076473a",
   "branch": "main",
-  "data_commit": "2026-12-03T20:14:36-03:00",
+  "data_commit": "2026-12-03T20:30:44-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c556e2c",
+    "data": "2026-12-03",
+    "assunto": "fix(db): migration de user_roles preserva o dono e nao apaga admin legitimo (#590)"
+   },
    {
     "sha": "f788285",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "698a835",
     "data": "2026-11-29",
     "assunto": "fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)"
-   },
-   {
-    "sha": "4aa85d4",
-    "data": "2026-11-29",
-    "assunto": "fix: painel do mapa nao zera mais os limiares de alerta (#566)"
    }
   ],
   "arquivos_mudados_7d": 244,
@@ -250,10 +250,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 10
    },
@@ -264,6 +260,10 @@
    {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
+    "mudancas": 9
    },
    {
     "arquivo": "package.json",

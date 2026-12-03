@@ -4,7 +4,7 @@
  "presente": true,
  "como_gerar": "npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.",
  "relatorio": null,
- "commit_do_grafo": "f788285f69b81c6f7334dececa529d2c38113c79",
+ "commit_do_grafo": "c556e2ccbffa02575d6bc06da833e3053076473a",
  "grafo_atual": true,
  "nos": 10433,
  "arestas": 21826,

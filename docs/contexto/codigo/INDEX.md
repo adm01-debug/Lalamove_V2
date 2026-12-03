@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f788285f69b81c6f7334dececa529d2c38113c79` (2026-12-03T20:14:36-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `c556e2ccbffa02575d6bc06da833e3053076473a` (2026-12-03T20:30:44-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -293,7 +293,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10433 nós · 21826 arestas · 734 comunidades · grafo do commit `f788285f`
+- 10433 nós · 21826 arestas · 734 comunidades · grafo do commit `c556e2cc`
 - comunidades maiores: cn (189), lucide-react (185), RolesPage.tsx (138), DashboardRedesigned.tsx (122), contract.ts (119), AppLayout (111), snapshot.py (106), utils.ts (106), react (97), client.ts (89), job-worker/index.ts (85), ref_node_url (84)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
@@ -311,8 +311,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/external-companies/index.ts (11)
-- docs/planos/PLANO_MAPBOX_100_ETAPAS.md (10)
 - src/App.tsx (10)
+- supabase/functions/lalamove-token-refresh/index.ts (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-03 `c556e2c` fix(db): migration de user_roles preserva o dono e nao apaga admin legitimo (#590)
 - 2026-12-03 `f788285` feat(mfa): exigir segundo fator nas rotas de privilegio (#612)
 - 2026-12-03 `a2e7a0c` fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)
 - 2026-12-03 `29e3ece` fix(alertas): uma regra por alerta, na linha que a tela grava (#601)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-01 `d33072e` fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)
 - 2026-12-01 `fba5738` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)
 - 2026-11-30 `94677ad` fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)
-- 2026-11-30 `5ddf697` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

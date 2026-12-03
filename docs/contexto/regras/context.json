@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f788285f69b81c6f7334dececa529d2c38113c79",
+  "sha": "c556e2ccbffa02575d6bc06da833e3053076473a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-03 23:17 UTC",
+  "generated_at": "2026-12-03 23:31 UTC",
   "files_total": 1244,
   "code_files": 1056,
-  "code_lines": 175009
+  "code_lines": 175024
  },
  "version": "1.3.2",
- "facts_hash": "d4338c553f3912f5",
+ "facts_hash": "3338b15183eca26c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23707,7 +23707,7 @@
   {
    "module": "supabase/migrations",
    "files": 219,
-   "lines": 15043,
+   "lines": 15058,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -85852,7 +85852,7 @@
   },
   "supabase/migrations/20261128140000_harden_user_roles_rls.sql": {
    "path": "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
-   "lines": 95
+   "lines": 110
   },
   "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql": {
    "path": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
@@ -85923,10 +85923,19 @@
   }
  },
  "git": {
-  "sha": "f788285f69b81c6f7334dececa529d2c38113c79",
+  "sha": "c556e2ccbffa02575d6bc06da833e3053076473a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c556e2c",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(db): migration de user_roles preserva o dono e nao apaga admin legitimo (#590)",
+    "files": [
+     "supabase/migrations/20261128140000_harden_user_roles_rls.sql"
+    ]
+   },
    {
     "sha": "f788285",
     "date": "2026-12-03",
@@ -86278,24 +86287,12 @@
      "src/hooks/useEvaluateDriver.test.ts",
      "src/hooks/useEvaluateDriver.ts"
     ]
-   },
-   {
-    "sha": "7c66c57",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: variacao percentual do dashboard de analytics passa a ser real (etapa 144) (#558)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useAnalyticsData.test.ts",
-     "src/hooks/useAnalyticsData.ts",
-     "src/pages/AnalyticsDashboardPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    18
    ],
    [
     "src/App.tsx",
@@ -86320,6 +86317,10 @@
    [
     "src/components/orders/OrderDetailModal.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
+    1
    ],
    [
     "src/pages/MFAEnrollPage.tsx",
@@ -86367,10 +86368,6 @@
    ],
    [
     "src/pages/AlertConfigurationsPage.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/alert-rule.test.ts",
     1
    ]
   ]
