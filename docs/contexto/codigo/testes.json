@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 242,
+ "total": 243,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 68,
+  "edge (deno)": 69,
   "guard (node --test)": 34,
   "unit (vitest)": 122
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 70
+   "arquivos": 71
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1554,6 +1554,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/_shared/auth.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 112,
+   "testa": [
+    "supabase/functions/_shared/auth.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/bitrix24-domain.test.ts",
    "tipo": "edge (deno)",
    "linhas": 51,
@@ -2356,6 +2365,7 @@
   "src/types/lalamove.ts": 4,
   "src/utils/exportUtils.ts": 1,
   "src/utils/timeUtils.ts": 1,
+  "supabase/functions/_shared/auth.ts": 1,
   "supabase/functions/_shared/bitrix24-domain.ts": 1,
   "supabase/functions/_shared/bitrix24-token.ts": 1,
   "supabase/functions/_shared/channels/sms.ts": 2,

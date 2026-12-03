@@ -21,7 +21,7 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (70)",
+   "supabase/functions/<edge> (71)",
    "co-localizado (__tests__) (66)",
    "guards em scripts/ (47)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)",
+   "docs(pendencias): P-04 e P-10 alinhados a evidencia de 03/12 (etapa 021) (#594)",
+   "docs(qa): registra conclusao das etapas 017, 018 e 020 com evidencia de producao (#593)",
    "fix(seguranca): raiz do repo deixa de expor dados de negocio e identificacao da conta (etapa 057) (#588)",
-   "test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)",
-   "fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)",
-   "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)",
-   "fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)"
+   "test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

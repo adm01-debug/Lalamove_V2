@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0eb36c3e721d4941723b7f2a7736523e54b51df3",
+  "sha": "95728b0aa433307674e3248aaf4aa9a1e187f4ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-03 17:04 UTC",
-  "files_total": 1239,
-  "code_files": 1051,
-  "code_lines": 174506
+  "generated_at": "2026-12-03 18:55 UTC",
+  "files_total": 1240,
+  "code_files": 1052,
+  "code_lines": 174673
  },
  "version": "1.3.2",
- "facts_hash": "5d81c9efe3f4ce8b",
+ "facts_hash": "98f578569304f782",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 450,
+   ".ts": 451,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -23543,8 +23543,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 167,
-   "lines": 34620,
+   "files": 168,
+   "lines": 34787,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23597,7 +23597,7 @@
     "webhook_events"
    ],
    "exports": [
-    "auth.ts: requireRole, requireAdmin",
+    "auth.ts: requireRole, fetchRoleResolution",
     "bitrix24-domain.ts: ResolucaoDominio, normalizarHost, resolverDominioBitrix24, urlPortalBitrix24",
     "bitrix24-token.ts: BitrixTokensRefreshable, RefreshResult, RefreshDeps, tokenExpirado, renovarTokenBitrix24",
     "contract.ts: ContractVersion, SUPPORTED_VERSIONS, DEFAULT_VERSION, RECOMMENDED_VERSION, DEPRECATED_VERSIONS, DEPRECATION_SCHEDULE",
@@ -23657,6 +23657,7 @@
    ],
    "file_list": [
     "supabase/functions/_shared/approachRange.test.ts",
+    "supabase/functions/_shared/auth.test.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/bitrix24-domain.test.ts",
     "supabase/functions/_shared/bitrix24-domain.ts",
@@ -23734,8 +23735,7 @@
     "supabase/functions/geo-gateway/metering.ts",
     "supabase/functions/geo-gateway/polyline.test.ts",
     "supabase/functions/geo-gateway/polyline.ts",
-    "supabase/functions/geo-gateway/rate-limit.test.ts",
-    "supabase/functions/geo-gateway/rate-limit.ts"
+    "supabase/functions/geo-gateway/rate-limit.test.ts"
    ]
   },
   {
@@ -44293,6 +44293,26 @@
     "name": "metadata sem os campos continua valido"
    },
    {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "user_metadata.role nao promove ninguem (escalonamento por updateUser)"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "admin reconhecido por user_roles mesmo sem claim de papel"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "app_metadata.role so decide quando vem da Auth API"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "getUser falhando nao derruba o admin: getClaims resolve o sub"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "token sem sub valido e jwt invalido -> 401"
+   },
+   {
     "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
     "name": "normalizarHost aceita host puro e limpa esquema/caminho"
    },
@@ -55059,6 +55079,7 @@
    "scripts/test-user-permissions.ts",
    "scripts/uapi-collector/collect.mjs",
    "src/lib/bitrix-config.ts",
+   "supabase/functions/_shared/auth.test.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/apply-fixes/index.ts",
@@ -77760,12 +77781,39 @@
     "metadata sem os campos continua valido"
    ]
   },
+  "supabase/functions/_shared/auth.test.ts": {
+   "path": "supabase/functions/_shared/auth.test.ts",
+   "lines": 112,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ANON",
+     "value": "\"anon-key\""
+    },
+    {
+     "name": "SERVICE",
+     "value": "\"service-role-key\""
+    },
+    {
+     "name": "BEARER",
+     "value": "\"Bearer jwt-do-usuario\""
+    }
+   ],
+   "tests": [
+    "user_metadata.role nao promove ninguem (escalonamento por updateUser)",
+    "admin reconhecido por user_roles mesmo sem claim de papel",
+    "app_metadata.role so decide quando vem da Auth API",
+    "getUser falhando nao derruba o admin: getClaims resolve o sub",
+    "token sem sub valido e jwt invalido -> 401"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
-   "lines": 100,
+   "lines": 155,
    "exports": [
     "function requireRole",
-    "function requireAdmin"
+    "function fetchRoleResolution"
    ],
    "tables": [
     {
@@ -85743,10 +85791,39 @@
   }
  },
  "git": {
-  "sha": "0eb36c3e721d4941723b7f2a7736523e54b51df3",
+  "sha": "95728b0aa433307674e3248aaf4aa9a1e187f4ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "95728b0",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)",
+    "files": [
+     "supabase/functions/_shared/auth.test.ts",
+     "supabase/functions/_shared/auth.ts"
+    ]
+   },
+   {
+    "sha": "9587ee1",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): P-04 e P-10 alinhados a evidencia de 03/12 (etapa 021) (#594)",
+    "files": [
+     "docs/pendencias/P-04-rotacionar-jwt-secret-painel.md",
+     "docs/pendencias/P-10-scripts-chaves-legacy.md"
+    ]
+   },
+   {
+    "sha": "f4a95cd",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "docs(qa): registra conclusao das etapas 017, 018 e 020 com evidencia de producao (#593)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "0eb36c3",
     "date": "2026-12-03",
@@ -86069,48 +86146,12 @@
      "src/lib/deliveryDuration.ts",
      "src/pages/reports/useReportData.ts"
     ]
-   },
-   {
-    "sha": "8a7f79c",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: valida raio e ETA de aproximacao no formulario e na edge (#549)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "src/components/orders/NewOrderDialog.tsx",
-     "src/lib/approach.test.ts",
-     "src/lib/approach.ts",
-     "supabase/functions/_shared/approachRange.test.ts",
-     "supabase/functions/_shared/schemas.ts"
-    ]
-   },
-   {
-    "sha": "05ac16c",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: aceita IPv6 abreviado na lista de IPs permitidos (#548)",
-    "files": [
-     "src/lib/ipValidation.test.ts",
-     "src/lib/ipValidation.ts",
-     "src/pages/IPWhitelistPage.tsx"
-    ]
-   },
-   {
-    "sha": "ec69978",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: atribuicao de papel valida o UUID e revogacao pede confirmacao (etapa 136) (#547)",
-    "files": [
-     "src/lib/roleAssignment.test.ts",
-     "src/lib/roleAssignment.ts",
-     "src/pages/RolesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    21
    ],
    [
     "src/hooks/useAnalyticsData.ts",
@@ -86121,16 +86162,28 @@
     2
    ],
    [
-    "src/pages/IPWhitelistPage.tsx",
-    2
-   ],
-   [
     "src/components/orders/OrderDetailModal.tsx",
     2
    ],
    [
     "src/hooks/useSLOMetrics.ts",
     2
+   ],
+   [
+    "supabase/functions/_shared/auth.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/auth.ts",
+    1
+   ],
+   [
+    "docs/pendencias/P-04-rotacionar-jwt-secret-painel.md",
+    1
+   ],
+   [
+    "docs/pendencias/P-10-scripts-chaves-legacy.md",
+    1
    ],
    [
     "docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md",
@@ -86174,18 +86227,6 @@
    ],
    [
     "lalamove_suplemento_v2.docx",
-    1
-   ],
-   [
-    "lalamove_token_manager.py",
-    1
-   ],
-   [
-    "n8n/README.md",
-    1
-   ],
-   [
-    "src/lib/lalamoveUapiPayload.test.ts",
     1
    ]
   ]

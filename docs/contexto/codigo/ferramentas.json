@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (698)",
+   "TypeScript (699)",
    "SQL (230)",
    "JavaScript (116)",
    "Markdown (115)",
@@ -989,6 +989,10 @@
    },
    {
     "host": "places.googleapis.com",
+    "arquivos": 1
+   },
+   {
+    "host": "projeto.supabase.co",
     "arquivos": 1
    },
    {

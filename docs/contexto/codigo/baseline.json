@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0eb36c3e721d4941723b7f2a7736523e54b51df3",
+  "commit": "95728b0aa433307674e3248aaf4aa9a1e187f4ee",
   "branch": "main",
-  "data_commit": "2026-12-03T14:02:42-03:00",
+  "data_commit": "2026-12-03T15:33:02-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "95728b0",
+    "data": "2026-12-03",
+    "assunto": "fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)"
+   },
+   {
+    "sha": "9587ee1",
+    "data": "2026-12-03",
+    "assunto": "docs(pendencias): P-04 e P-10 alinhados a evidencia de 03/12 (etapa 021) (#594)"
+   },
+   {
+    "sha": "f4a95cd",
+    "data": "2026-12-03",
+    "assunto": "docs(qa): registra conclusao das etapas 017, 018 e 020 com evidencia de producao (#593)"
+   },
    {
     "sha": "0eb36c3",
     "data": "2026-12-03",
@@ -116,32 +131,17 @@
     "sha": "863ddca",
     "data": "2026-11-29",
     "assunto": "fix: KPI de auto-aprovacao deixa de travar em 0% (etapa 194) (#557)"
-   },
-   {
-    "sha": "1f37b38",
-    "data": "2026-11-29",
-    "assunto": "fix: orcamento de latencia do SLO deixa de travar em 0% livre (etapa 253) (#556)"
-   },
-   {
-    "sha": "40d623d",
-    "data": "2026-11-29",
-    "assunto": "fix: monitoramento de cache mostra as views com falha e a verificacao real (etapa 141) (#555)"
-   },
-   {
-    "sha": "08788e7",
-    "data": "2026-11-29",
-    "assunto": "fix: graficos agrupam e rotulam pelo dia local da operacao (etapa 140) (#554)"
    }
   ],
-  "arquivos_mudados_7d": 234,
+  "arquivos_mudados_7d": 231,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 94
+    "mudancas": 96
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "pasta": "src/components/map",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -180,12 +180,12 @@
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/job-worker",
-    "mudancas": 24
-   },
-   {
     "pasta": "supabase/functions/send-notification",
     "mudancas": 23
+   },
+   {
+    "pasta": "supabase/functions/job-worker",
+    "mudancas": 22
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -218,11 +218,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 15
+    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
+    "mudancas": 13
    },
    {
-    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
+    "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 13
    },
    {
@@ -282,10 +282,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/orders/AddressAutocomplete.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useLalamoveUapi.ts",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-api/coordinates.ts",
     "mudancas": 7
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1244,
-  "arquivos_codigo": 813,
-  "linhas_codigo": 151861,
+  "arquivos_total": 1245,
+  "arquivos_codigo": 814,
+  "linhas_codigo": 152028,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 242,
+  "testes": 243,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 167,
-   "linhas": 34620
+   "arquivos": 168,
+   "linhas": 34787
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `0eb36c3e721d4941723b7f2a7736523e54b51df3` (2026-12-03T14:02:42-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `95728b0aa433307674e3248aaf4aa9a1e187f4ee` (2026-12-03T15:33:02-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (698), SQL (230), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (699), SQL (230), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1244 |
-| arquivos_codigo | 813 |
-| linhas_codigo | 151861 |
+| arquivos_total | 1245 |
+| arquivos_codigo | 814 |
+| linhas_codigo | 152028 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 219 |
 | cron_jobs | 24 |
-| testes | 242 |
+| testes | 243 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 115 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (132), src/pages (88), src/hooks (3)
 - hooks: src/hooks (86), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (41), src/utils (6), src/integrations (4)
-- testes: supabase/functions/<edge> (70), co-localizado (__tests__) (66), guards em scripts/ (47)
+- testes: supabase/functions/<edge> (71), co-localizado (__tests__) (66), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -295,18 +295,18 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10403 nós · 21794 arestas · 738 comunidades · grafo do commit `0eb36c3e`
-- comunidades maiores: cn (261), button.tsx (146), App.tsx (141), ref_https (122), client.ts (115), job-worker/index.ts (96), DriversPage.tsx (96), schemas.ts (89), lucide-react (89), ref_node_assert (85), 4. Componentes, hooks, libs e estado — **revisado** (83), lalamove-api/index.ts (83)
+- 10411 nós · 21789 arestas · 741 comunidades · grafo do commit `95728b0a`
+- comunidades maiores: cn (283), lucide-react (197), App.tsx (165), vitest (150), geo-gateway/index.ts (141), NewOrderDialog.tsx (128), AlertsPage.tsx (100), DashboardRedesigned.tsx (91), ref_node_url (89), Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144) (83), dependencies (81), send-notification/index.ts (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (66)
+- docs/qa/05-PROGRESSO.md (67)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (18)
 - supabase/functions/_shared/schemas.ts (15)
-- supabase/functions/job-worker/index.ts (15)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
+- supabase/functions/job-worker/index.ts (13)
 - supabase/functions/lalamove-api/index.ts (13)
 - supabase/functions/lalamove-uapi/index.ts (13)
 - supabase/functions/send-notification/index.ts (13)
@@ -396,6 +396,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-03 `95728b0` fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)
+- 2026-12-03 `9587ee1` docs(pendencias): P-04 e P-10 alinhados a evidencia de 03/12 (etapa 021) (#594)
+- 2026-12-03 `f4a95cd` docs(qa): registra conclusao das etapas 017, 018 e 020 com evidencia de producao (#593)
 - 2026-12-03 `0eb36c3` fix(seguranca): raiz do repo deixa de expor dados de negocio e identificacao da conta (etapa 057) (#588)
 - 2026-12-01 `4c123df` test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)
 - 2026-12-01 `d33072e` fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)
@@ -408,9 +411,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `50cf2da` chore: runbook de mensageria para de prometer o que nao esta no ar (#572)
 - 2026-11-29 `48b93ee` fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)
 - 2026-11-29 `08e8416` chore: AGENTS.md aponta geo-gateway e pendencias refletem a realidade (etapas 145+146) (#571)
-- 2026-11-29 `7e1ff61` fix: telas de IP e pais nao prometem bloqueio que nao existe (#570)
-- 2026-11-29 `92ecccf` fix: falha na consulta de MFA nao abre mais tela que exige segundo fator (#569)
-- 2026-11-29 `698a835` fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -137,15 +137,15 @@
    "importado_por": 12
   },
   {
+   "arquivo": "supabase/functions/_shared/auth.ts",
+   "importado_por": 12
+  },
+  {
    "arquivo": "src/components/ui/progress.tsx",
    "importado_por": 11
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "supabase/functions/_shared/auth.ts",
    "importado_por": 11
   },
   {
