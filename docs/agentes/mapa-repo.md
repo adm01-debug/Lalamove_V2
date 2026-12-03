@@ -42,7 +42,7 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | `supabase/config.toml` | `project_id` + `verify_jwt` por função — leia antes de criar edge nova |
 | `e2e/` | Playwright, specs `*.e2e.ts` (`login-lockout`, `mfa`, `password-reset`, `rbac`) + `helpers/auth.ts` |
 | `scripts/` | 30 scripts soltos de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-*`, `test-*`, `backup.sh`, `deploy.sh`, `health-check.sh`, `pre-commit-secrets.sh`). **Vários têm `service_role`/PAT no código** (`docs/agentes/banco.md` > Segredos commitados) e alguns reabrem RLS permissiva — não rode por impulso e não crie novos aqui |
-| raiz | `lalamove_token_manager.py` + `lalamove_cron_setup.sh` + `lalamove_f0*.json`/`lalamove_bundle_import.json` são o servidor de token e os workflows do **n8n** (`lalamove_n8n_integration.md`), fora do build do front |
+| raiz | só código e config do app; entregáveis de análise e dados de negócio saíram da raiz na etapa 057 (`docs/integracoes/README.md`). Workflows do **n8n** ficam em `n8n/workflows/`, fora do build do front |
 | `Makefile` | atalhos de Supabase local (`make start/stop/db-reset/db-migrate/backup/deploy`) |
 
 ## Comandos

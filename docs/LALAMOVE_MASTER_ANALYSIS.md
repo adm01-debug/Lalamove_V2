@@ -3,7 +3,6 @@
 **Versão:** 1.0 · **Gerado em:** 26/07/2026
 **Fontes consolidadas:**
 - `lalamove_api_docs_v3.md` — REST API v3 BR auditada em produção (03/03/2026)
-- `lalamove_documentacao_completa.md` — Auditoria mestra v3 + UAPI interna (08/03/2026)
 - `LALAMOVE_UNIFIED_PROXY_INTEGRATION.md` — Contrato do proxy unificado
 - Código-fonte do Intelligence Hub (`src/`, `supabase/functions/`)
 
