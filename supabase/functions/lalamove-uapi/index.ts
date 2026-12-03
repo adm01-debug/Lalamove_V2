@@ -35,6 +35,10 @@ const APP_REVISION = '53700';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+// Chaves da API v3 (Partner Portal) — secrets do projeto, lidos também por
+// `lalamove-api`. Aqui só para a tela informar se estão configuradas.
+const LALAMOVE_V3_API_KEY = Deno.env.get('LALAMOVE_API_KEY') ?? '';
+const LALAMOVE_V3_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET') ?? '';
 
 // Anti-WAF headers required for UAPI
 const UAPI_HEADERS: HeadersInit = {
@@ -870,6 +874,24 @@ serve(async (req) => {
       );
     }
 
+    // As chaves da API v3 são secrets do projeto, lidos no cold start de
+    // `lalamove-api`: nenhuma escrita em banco as usaria. A tela só mostra se
+    // estão configuradas; a troca é feita nos secrets do projeto.
+    if (action === 'v3-keys-status') {
+      const adminCheck = await requireRole(req, ['admin'], corsFor(req));
+      if (adminCheck.error) return adminCheck.error;
+
+      return new Response(
+        JSON.stringify({
+          configured: Boolean(LALAMOVE_V3_API_KEY && LALAMOVE_V3_API_SECRET),
+          apiKeyPreview: LALAMOVE_V3_API_KEY
+            ? `${LALAMOVE_V3_API_KEY.slice(0, 6)}…${LALAMOVE_V3_API_KEY.slice(-4)}`
+            : null,
+        }),
+        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+      );
+    }
+
     // All other actions need an active token
     const tokenData = await getActiveToken(supabase);
     if (!tokenData) {
@@ -1074,7 +1096,7 @@ serve(async (req) => {
           JSON.stringify({
             error: 'Invalid action',
             availableActions: [
-              'set-token', 'token-status', 'refresh-token',
+              'set-token', 'token-status', 'refresh-token', 'v3-keys-status',
               'list-orders', 'order-detail', 'order-status', 'search-orders',
               'cancel-order', 'cancel-eligibility', 'last-order',
               'wallet-balance', 'wallet-transactions',

@@ -166,12 +166,13 @@ export function useUpdateUapiToken() {
   });
 }
 
-export function useUpdateV3Keys() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ apiKey, apiSecret }: { apiKey: string; apiSecret: string }) =>
-      lalamove.updateV3Keys(apiKey, apiSecret),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['llm'] }),
+export function useV3KeysStatus() {
+  return useQuery({
+    queryKey: ['llm', 'v3-keys-status'],
+    queryFn: () => lalamove.v3KeysStatus(),
+    // Só existe um estado por deploy: as chaves vêm dos secrets do projeto.
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
   });
 }
 

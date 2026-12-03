@@ -130,30 +130,57 @@ export async function setUapiSessionToken(
   accessToken: string,
   refreshToken: string,
 ): Promise<{ ok: boolean; message?: string }> {
-  const { data, error } = await supabase.functions.invoke('lalamove-uapi', {
-    body: {
-      action: 'set-token',
-      access_token: accessToken,
-      refresh_token: refreshToken,
-    },
+  return invokeAdminAction('lalamove-uapi', {
+    action: 'set-token',
+    access_token: accessToken,
+    refresh_token: refreshToken,
   });
-  // Respostas 4xx/5xx chegam em `error`; o corpo traz o motivo real
-  // (401 sem sessão, 403 sem papel admin, 400 token faltando).
+}
+
+/**
+ * Invoca uma edge cujo veredito vem do corpo, inclusive em 4xx/5xx.
+ * `functions.invoke` só devolve `data` em 2xx; a tela precisa do motivo real
+ * (`403 mfa_required`, `403` sem papel admin, `400` token faltando).
+ */
+async function invokeAdminAction(
+  fn: string,
+  payload: Record<string, unknown>,
+): Promise<{ ok: boolean; message?: string }> {
+  const { data, error } = await supabase.functions.invoke(fn, { body: payload });
   if (error) {
     let message: string | undefined;
     const context = (error as unknown as { context?: Response }).context;
     if (context && typeof context.json === 'function') {
       try {
-        const payload = (await context.json()) as { error?: string };
-        message = payload?.error;
+        const body2 = (await context.json()) as { error?: string; message?: string };
+        message = body2?.message ?? body2?.error;
       } catch {
         // corpo não-JSON: cai na mensagem padrão abaixo
       }
     }
     return { ok: false, message: message ?? error.message };
   }
-  const payload = (data ?? {}) as { success?: boolean; message?: string; error?: string };
-  return { ok: payload.success === true, message: payload.message ?? payload.error };
+  const body = (data ?? {}) as { success?: boolean; message?: string; error?: string };
+  return { ok: body.success === true, message: body.message ?? body.error };
+}
+
+/** Diz se as chaves da API v3 estão nos secrets do projeto (nunca devolve o segredo). */
+export async function fetchV3KeysStatus(): Promise<{
+  ok: boolean;
+  configured: boolean;
+  apiKeyPreview: string | null;
+  message?: string;
+}> {
+  const { data, error } = await supabase.functions.invoke('lalamove-uapi', {
+    body: { action: 'v3-keys-status' },
+  });
+  if (error) return { ok: false, configured: false, apiKeyPreview: null, message: error.message };
+  const body = (data ?? {}) as { configured?: boolean; apiKeyPreview?: string | null };
+  return {
+    ok: true,
+    configured: body.configured === true,
+    apiKeyPreview: body.apiKeyPreview ?? null,
+  };
 }
 
 export const lalamove = {
@@ -192,6 +219,5 @@ export const lalamove = {
   // Credentials
   updateUapiToken: (accessToken: string, refreshToken: string) =>
     setUapiSessionToken(accessToken, refreshToken),
-  updateV3Keys: (apiKey: string, apiSecret: string) =>
-    api('update_v3_keys', { api_key: apiKey, api_secret: apiSecret }),
+  v3KeysStatus: () => fetchV3KeysStatus(),
 };

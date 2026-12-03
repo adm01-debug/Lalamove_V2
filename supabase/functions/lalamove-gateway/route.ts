@@ -143,15 +143,22 @@ export function routeAction(target: GatewayTarget, action: string): RouteResult 
           'ou chame a edge lalamove-uapi direto.',
       };
 
-    // ── escrita de credencial: nunca pelo gateway ───────────────────────
+    // ── escrita de credencial: nunca pelo gateway ──────────────────────
+    // A sessão UAPI (access + refresh) é gravável pela tela: vai para a edge
+    // `lalamove-uapi` (ação `set-token`, exige admin + MFA). As chaves da API
+    // v3 são secrets do projeto, lidos no cold start de `lalamove-api` — trocar
+    // em requisição não teria efeito. Nomear a rota sancionada evita que a tela
+    // fique presa num 501 sem explicação.
     case 'update_uapi_token':
     case 'update_token':
+      return { fn: 'lalamove-uapi', action: 'set-token', passBody: true };
     case 'update_v3_keys':
       return {
         unsupported: true,
         reason:
-          'Credenciais não são gravadas por requisição. Defina os secrets no projeto ' +
-          '(supabase secrets set) ou no painel do Supabase.',
+          'As chaves da API v3 são secrets do projeto e valem no próximo deploy. ' +
+          'A tela mostra se estão configuradas (ação v3-keys-status); a troca é ' +
+          'feita pelos secrets do projeto.',
       };
 
     default:

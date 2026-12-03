@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLalamoveStatus, useLalamoveUser, useWallet, useUpdateUapiToken, useUpdateV3Keys, useRefreshUapiToken, useWalletHistory, useVehicles, useServiceAreas } from '@/hooks/useLalamove';
+import { useLalamoveStatus, useLalamoveUser, useWallet, useUpdateUapiToken, useV3KeysStatus, useRefreshUapiToken, useWalletHistory, useVehicles, useServiceAreas } from '@/hooks/useLalamove';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -29,14 +29,11 @@ export default function LalamoveSettingsPage() {
   const { data: user } = useLalamoveUser();
   const { data: wallet } = useWallet();
   const updateToken = useUpdateUapiToken();
-  const updateV3 = useUpdateV3Keys();
+  const v3Keys = useV3KeysStatus();
   const refreshToken = useRefreshUapiToken();
   const [newToken, setNewToken] = useState('');
   const [newRefreshToken, setNewRefreshToken] = useState('');
-  const [v3Key, setV3Key] = useState('');
-  const [v3Secret, setV3Secret] = useState('');
   const [showNewToken, setShowNewToken] = useState(false);
-  const [showV3Secret, setShowV3Secret] = useState(false);
   const [walletPage, setWalletPage] = useState(1);
   const { data: walletHistory, isLoading: historyLoading, isError: historyError, error: historyErrorObj, refetch: refetchHistory } = useWalletHistory(walletPage);
   const { data: vehiclesData, isLoading: vehiclesLoading, isError: vehiclesError, refetch: refetchVehicles } = useVehicles();
@@ -59,8 +56,12 @@ export default function LalamoveSettingsPage() {
       } else {
         toast.error(result.message || 'Token inválido ou expirado.');
       }
-    } catch {
-      toast.error('Erro ao atualizar token');
+    } catch (error) {
+      toast.error(
+        error instanceof Error && error.message
+          ? `Erro ao atualizar token: ${error.message}`
+          : 'Erro ao atualizar token.',
+      );
     }
   };
 
@@ -74,22 +75,6 @@ export default function LalamoveSettingsPage() {
       }
     } catch {
       toast.error('Erro ao renovar token');
-    }
-  };
-
-  const handleUpdateV3Keys = async () => {
-    if (!v3Key.trim() || !v3Secret.trim()) return toast.error('API Key e Secret são obrigatórios');
-    try {
-      const result = await updateV3.mutateAsync({ apiKey: v3Key, apiSecret: v3Secret });
-      if (result.ok) {
-        toast.success('Credenciais V3 atualizadas!');
-        setV3Key('');
-        setV3Secret('');
-      } else {
-        toast.error('Credenciais inválidas.');
-      }
-    } catch {
-      toast.error('Erro ao atualizar credenciais V3');
     }
   };
 
@@ -278,53 +263,46 @@ export default function LalamoveSettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Update V3 Keys */}
+      {/* Chaves da API v3 — secrets do projeto, não graváveis pela tela */}
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
             <Key className="h-4 w-4" />
-            Atualizar Credenciais API V3
+            Credenciais API V3
           </CardTitle>
           <CardDescription>
-            API Key e Secret do Partner Portal Lalamove (HMAC). Essas credenciais não expiram.
+            API Key e Secret do Partner Portal Lalamove (HMAC). São lidas direto das variáveis do
+            projeto, portanto não são gravadas por esta tela.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          <Input
-            placeholder="API Key (pk_...)"
-            autoComplete="off"
-            value={v3Key}
-            onChange={(e) => setV3Key(e.target.value)}
-            className="font-mono text-sm"
-          />
-          <div className="relative">
-            <Input
-              placeholder="API Secret (sk_...)"
-              type={showV3Secret ? 'text' : 'password'}
-              autoComplete="off"
-              value={v3Secret}
-              onChange={(e) => setV3Secret(e.target.value)}
-              className="font-mono text-sm pr-10"
-            />
-            <button
-              type="button"
-              onClick={() => setShowV3Secret(!showV3Secret)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              aria-label={showV3Secret ? 'Ocultar API Secret' : 'Mostrar API Secret'}
-            >
-              {showV3Secret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
-          </div>
-          <Button onClick={handleUpdateV3Keys} disabled={updateV3.isPending || !v3Key.trim() || !v3Secret.trim()}>
-            {updateV3.isPending ? (
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            {v3Keys.isLoading ? (
+              <span className="text-muted-foreground">Verificando...</span>
+            ) : v3Keys.data?.configured ? (
               <>
-                <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
-                Atualizando...
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <span className="text-foreground">Configuradas</span>
+                {v3Keys.data.apiKeyPreview && (
+                  <code className="text-xs bg-muted px-1.5 py-0.5 rounded">
+                    {v3Keys.data.apiKeyPreview}
+                  </code>
+                )}
               </>
             ) : (
-              'Salvar Credenciais V3'
+              <>
+                <XCircle className="h-4 w-4 text-destructive" />
+                <span className="text-destructive">
+                  Não configuradas — cotação e pedido v3 não funcionam
+                </span>
+              </>
             )}
-          </Button>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Quando a Lalamove emitir um par novo, a troca é feita pelos secrets do projeto e passa a
+            valer no próximo deploy. Peça ao responsável técnico para atualizar o secret
+            correspondente (esta tela nunca recebe o segredo).
+          </p>
         </CardContent>
       </Card>
 
