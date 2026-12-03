@@ -4,8 +4,8 @@ Exports JSON dos workflows n8n que operam a integração Lalamove ↔ Bitrix24 (
 rastreamento e POD). Ficam versionados aqui porque são parte da operação e não existiam em
 nenhum outro lugar do repositório — só na instância n8n e em branches de trabalho já encerradas.
 
-Ver `lalamove_n8n_integration.md` (arquitetura) e `lalamove_token_manager.py` (emissão de
-assinatura HMAC usada pelo n8n) na raiz do repositório.
+Ver `docs/integracoes/README.md` (visão geral) e
+`supabase/functions/_shared/security.ts` (assinatura HMAC usada pelo n8n).
 
 ## Conteúdo
 

@@ -32,9 +32,9 @@ const walletFlow = {
         amount: -5092,
         city_id: 1,
         sub_name: '',
-        user_fid: 'qDdE35mo',
+        user_fid: 'fake_fid01',
         date_time: '2026-04-01 16:05:27',
-        user_name: 'Andressa',
+        user_name: 'Maria Teste',
         amount_desc: '-R$50,92',
       },
       {
@@ -43,9 +43,9 @@ const walletFlow = {
         city_id: 21001,
         sub_name: '',
         timezone: 'America/Sao_Paulo',
-        user_fid: 'qDdE35mo',
+        user_fid: 'fake_fid01',
         date_time: '2026-03-09 16:03:16',
-        user_name: 'Andressa',
+        user_name: 'Maria Teste',
       },
     ],
   },
@@ -112,7 +112,7 @@ describe('parseWalletFlow', () => {
     expect(flow.items).toHaveLength(2);
     expect(flow.items[0]).toMatchObject({
       description: 'Pedidos',
-      remark: 'Andressa',
+      remark: 'Maria Teste',
       created_at: '2026-04-01 16:05:27',
       amount_fen: -5092,
     });
