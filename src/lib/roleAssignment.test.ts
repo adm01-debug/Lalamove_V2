@@ -6,6 +6,8 @@ import {
   knownUserIds,
   normalizeUserId,
   revokeSummary,
+  isEmail,
+  validateUserIdentifier,
 } from './roleAssignment';
 
 const ID_A = '8f1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d';
@@ -49,5 +51,23 @@ describe('roleAssignment', () => {
     expect(texto).toContain('8f1b2c3d...');
     expect(texto).toContain('Administrador');
     expect(texto).toContain('imediatamente');
+  });
+});
+
+describe('identificador por UUID ou e-mail', () => {
+  it('reconhece e-mail e recusa texto que nao e e-mail', () => {
+    expect(isEmail('adm01@promobrindes.com.br')).toBe(true);
+    expect(isEmail(' adm01@promobrindes.com.br ')).toBe(true);
+    expect(isEmail('adm01@promobrindes')).toBe(false);
+    expect(isEmail(ID_A)).toBe(false);
+    expect(isEmail('')).toBe(false);
+  });
+
+  it('aceita e-mail ou UUID e repete o motivo das recusas', () => {
+    expect(validateUserIdentifier('adm01@promobrindes.com.br')).toBeNull();
+    expect(validateUserIdentifier(ID_A)).toBeNull();
+    expect(validateUserIdentifier('')).toMatch(/Informe/);
+    expect(validateUserIdentifier('joao')).toMatch(/UUID/);
+    expect(validateUserIdentifier(ID_A, [ID_B])).toMatch(/Nenhum usuario/);
   });
 });

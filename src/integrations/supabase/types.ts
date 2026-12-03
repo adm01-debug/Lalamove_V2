@@ -4593,6 +4593,37 @@ export type Database = {
       }
     }
     Functions: {
+      admin_assign_user_role: {
+        Args: {
+          p_user_id: string | null
+          p_role: Database["public"]["Enums"]["app_role"]
+          p_notes?: string | null
+          p_expires_at?: string | null
+          p_email?: string | null
+        }
+        Returns: Database["public"]["Tables"]["user_roles"]["Row"]
+      }
+      admin_list_user_roles: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          user_id: string
+          role: Database["public"]["Enums"]["app_role"]
+          is_active: boolean
+          notes: string | null
+          expires_at: string | null
+          assigned_by: string | null
+          created_at: string
+          email: string | null
+        }[]
+      }
+      admin_revoke_user_role: {
+        Args: {
+          p_user_id: string
+          p_role: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: Database["public"]["Tables"]["user_roles"]["Row"]
+      }
       acknowledge_alert: { Args: { p_alert_id: string }; Returns: boolean }
       add_job: {
         Args: {

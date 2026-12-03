@@ -50,7 +50,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { knownUserIds, normalizeUserId, revokeSummary, shortUserId, validateUserId } from '@/lib/roleAssignment';
+import { knownUserIds, normalizeUserId, revokeSummary, shortUserId, validateUserIdentifier } from '@/lib/roleAssignment';
 
 const roleConfig: Record<AppRole, { icon: React.ElementType; color: string; label: string; description: string }> = {
   admin: {
@@ -93,7 +93,7 @@ export default function RolesPage() {
 
   const handleAssignRole = () => {
     const idsConhecidos = knownUserIds(allUserRoles as Array<{ user_id?: string | null }> | undefined);
-    const erro = validateUserId(newUserData.userId, idsConhecidos);
+    const erro = validateUserIdentifier(newUserData.userId, idsConhecidos);
     if (erro) {
       setUserIdError(erro);
       return;
@@ -376,17 +376,17 @@ export default function RolesPage() {
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="novo-usuario-id">ID do Usuario</Label>
+                <Label htmlFor="novo-usuario-id">ID ou e-mail do usuario</Label>
                 <Input
                   id="novo-usuario-id"
-                  placeholder="Cole o UUID do usuario (8-4-4-4-12)"
+                  placeholder="UUID ou e-mail cadastrado"
                   value={newUserData.userId}
                   aria-invalid={Boolean(userIdError)}
                   aria-describedby="novo-usuario-erro"
                   onChange={(e) => {
                     const valor = e.target.value;
                     setNewUserData({ ...newUserData, userId: valor });
-                    setUserIdError(valor.trim() ? validateUserId(valor, knownUserIds(allUserRoles as Array<{ user_id?: string | null }> | undefined)) : null);
+                    setUserIdError(valor.trim() ? validateUserIdentifier(valor, knownUserIds(allUserRoles as Array<{ user_id?: string | null }> | undefined)) : null);
                   }}
                 />
                 {userIdError ? (
