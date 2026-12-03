@@ -547,12 +547,12 @@
   {
    "arquivo": "src/components/auth/ProtectedRoute.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 258,
+   "linhas": 301,
    "testa": [
     "src/components/auth/ProtectedRoute.tsx",
     "src/lib/roles.ts"
    ],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",

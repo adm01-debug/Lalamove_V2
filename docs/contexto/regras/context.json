@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a2e7a0c533a75ace1dcba5d21c49cfd1da748f77",
+  "sha": "f788285f69b81c6f7334dececa529d2c38113c79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-03 23:15 UTC",
+  "generated_at": "2026-12-03 23:17 UTC",
   "files_total": 1244,
   "code_files": 1056,
-  "code_lines": 174929
+  "code_lines": 175009
  },
  "version": "1.3.2",
- "facts_hash": "2841225b3b5709d3",
+ "facts_hash": "d4338c553f3912f5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -18939,7 +18939,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "",
@@ -20480,6 +20480,13 @@
      "viewer"
     ],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/dashboard",
+    "component": "div",
+    "guard": "",
+    "roles": [],
+    "file": "src/components/auth/ProtectedRoute.test.tsx"
    },
    {
     "path": "/delivery-metrics",
@@ -22634,7 +22641,7 @@
   {
    "module": "src/components",
    "files": 174,
-   "lines": 30862,
+   "lines": 30934,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -23230,7 +23237,7 @@
   {
    "module": "src/pages",
    "files": 94,
-   "lines": 21903,
+   "lines": 21911,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -40359,6 +40366,14 @@
    {
     "file": "src/components/auth/ProtectedRoute.test.tsx",
     "name": "redireciona para /mfa-enroll quando requireMFA e sem fator verificado"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "admin sem fator ve a oferta de ativar em vez de ser preso no enroll"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.test.tsx",
+    "name": "admin sem fator pode adiar e segue para o dashboard"
    },
    {
     "file": "src/components/auth/ProtectedRoute.test.tsx",
@@ -65110,7 +65125,7 @@
   },
   "src/components/auth/ProtectedRoute.test.tsx": {
    "path": "src/components/auth/ProtectedRoute.test.tsx",
-   "lines": 258,
+   "lines": 301,
    "is_test": true,
    "routes": [
     {
@@ -65132,6 +65147,12 @@
      "roles": []
     },
     {
+     "path": "/dashboard",
+     "component": "div",
+     "guard": "",
+     "roles": []
+    },
+    {
      "path": "/auth",
      "component": "div",
      "guard": "",
@@ -65144,6 +65165,9 @@
      "roles": []
     }
    ],
+   "role_checks": [
+    "admin"
+   ],
    "guards": [
     "ProtectedRoute"
    ],
@@ -65153,6 +65177,8 @@
     "renderiza o filho quando tudo carrega e não exige verificação MFA",
     "redireciona para /mfa-verify quando requireMFA e needsMFAVerification",
     "redireciona para /mfa-enroll quando requireMFA e sem fator verificado",
+    "admin sem fator ve a oferta de ativar em vez de ser preso no enroll",
+    "admin sem fator pode adiar e segue para o dashboard",
     "negacao de papel e permissao",
     "viewer nao abre tela que exige admin",
     "usuario sem papel nenhum nao abre tela que exige operator",
@@ -65172,9 +65198,13 @@
   },
   "src/components/auth/ProtectedRoute.tsx": {
    "path": "src/components/auth/ProtectedRoute.tsx",
-   "lines": 142,
+   "lines": 171,
    "exports": [
     "function ProtectedRoute"
+   ],
+   "navigates": [
+    "/dashboard",
+    "/mfa-enroll"
    ],
    "errors": [
     ">\n          <AlertCircle className="
@@ -76155,7 +76185,7 @@
   },
   "src/pages/MFAEnrollPage.tsx": {
    "path": "src/pages/MFAEnrollPage.tsx",
-   "lines": 24,
+   "lines": 32,
    "exports": [
     "function MFAEnrollPage"
    ],
@@ -85893,10 +85923,23 @@
   }
  },
  "git": {
-  "sha": "a2e7a0c533a75ace1dcba5d21c49cfd1da748f77",
+  "sha": "f788285f69b81c6f7334dececa529d2c38113c79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "f788285",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat(mfa): exigir segundo fator nas rotas de privilegio (#612)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/App.tsx",
+     "src/components/auth/ProtectedRoute.test.tsx",
+     "src/components/auth/ProtectedRoute.tsx",
+     "src/pages/MFAEnrollPage.tsx"
+    ]
+   },
    {
     "sha": "a2e7a0c",
     "date": "2026-12-03",
@@ -86247,23 +86290,24 @@
      "src/hooks/useAnalyticsData.ts",
      "src/pages/AnalyticsDashboardPage.tsx"
     ]
-   },
-   {
-    "sha": "863ddca",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: KPI de auto-aprovacao deixa de travar em 0% (etapa 194) (#557)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useMetrics.test.ts",
-     "src/hooks/useMetrics.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     19
+   ],
+   [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/components/auth/ProtectedRoute.test.tsx",
+    2
+   ],
+   [
+    "src/components/auth/ProtectedRoute.tsx",
+    2
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -86276,6 +86320,10 @@
    [
     "src/components/orders/OrderDetailModal.tsx",
     2
+   ],
+   [
+    "src/pages/MFAEnrollPage.tsx",
+    1
    ],
    [
     "src/hooks/useLalamove.ts",
@@ -86323,22 +86371,6 @@
    ],
    [
     "supabase/functions/_shared/alert-rule.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/alert-rule.ts",
-    1
-   ],
-   [
-    "supabase/functions/check-driver-alerts/index.ts",
-    1
-   ],
-   [
-    "src/components/map/markerFactories.ts",
-    1
-   ],
-   [
-    "supabase/functions/test-notification/index.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "a2e7a0c533a75ace1dcba5d21c49cfd1da748f77",
+  "commit": "f788285f69b81c6f7334dececa529d2c38113c79",
   "branch": "main",
-  "data_commit": "2026-12-03T20:13:47-03:00",
+  "data_commit": "2026-12-03T20:14:36-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "f788285",
+    "data": "2026-12-03",
+    "assunto": "feat(mfa): exigir segundo fator nas rotas de privilegio (#612)"
+   },
    {
     "sha": "a2e7a0c",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "4aa85d4",
     "data": "2026-11-29",
     "assunto": "fix: painel do mapa nao zera mais os limiares de alerta (#566)"
-   },
-   {
-    "sha": "07f3752",
-    "data": "2026-11-29",
-    "assunto": "fix: painel de saude para de mostrar uptime e conexoes inventados (#565)"
    }
   ],
-  "arquivos_mudados_7d": 243,
+  "arquivos_mudados_7d": 244,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "pasta": "src/components/map",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -254,6 +254,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 10
    },
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/auth/ProtectedRoute.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useLalamove.ts",
     "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useLalamoveUapi.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/LalamoveSettingsPage.tsx",
     "mudancas": 7
    }
   ],
@@ -308,10 +308,10 @@
  "contagens": {
   "arquivos_total": 1249,
   "arquivos_codigo": 818,
-  "linhas_codigo": 152284,
+  "linhas_codigo": 152364,
   "rotas": 57,
   "rotas_protegidas": 49,
-  "rotas_com_mfa": 8,
+  "rotas_com_mfa": 17,
   "itens_menu": 51,
   "modulos": 43,
   "componentes": 224,
@@ -520,7 +520,7 @@
   },
   "src/components": {
    "arquivos": 174,
-   "linhas": 30862
+   "linhas": 30934
   },
   "src/hooks": {
    "arquivos": 128,
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 21903
+   "linhas": 21911
   },
   "src/services": {
    "arquivos": 1,

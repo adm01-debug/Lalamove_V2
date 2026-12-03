@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `a2e7a0c533a75ace1dcba5d21c49cfd1da748f77` (2026-12-03T20:13:47-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f788285f69b81c6f7334dececa529d2c38113c79` (2026-12-03T20:14:36-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,10 +37,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1249 |
 | arquivos_codigo | 818 |
-| linhas_codigo | 152284 |
+| linhas_codigo | 152364 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
-| rotas_com_mfa | 8 |
+| rotas_com_mfa | 17 |
 | itens_menu | 51 |
 | modulos | 43 |
 | componentes | 224 |
@@ -107,13 +107,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `/evaluations` [tela] → src/pages/EvaluationsPage.tsx · papel operator
 - `/external-data` [tela] → src/pages/ExternalDataPage.tsx · papel manager · MFA
 - `/forgot-password` [tela] → src/pages/ForgotPasswordPage.tsx · **público**
-- `/geo-blocking` [tela] → src/pages/GeoBlockingPage.tsx · papel admin
+- `/geo-blocking` [tela] → src/pages/GeoBlockingPage.tsx · papel admin · MFA
 - `/heatmap` [tela] → src/pages/HeatmapPage.tsx · papel viewer
 - `/incidents` [tela] → src/pages/IncidentsPage.tsx · papel operator
-- `/ip-whitelist` [tela] → src/pages/IPWhitelistPage.tsx · papel admin
+- `/ip-whitelist` [tela] → src/pages/IPWhitelistPage.tsx · papel admin · MFA
 - `/job-queue` [tela] → src/pages/JobQueuePage.tsx · papel manager
 - `/lalamove-operacoes` [tela] → src/pages/LalamoveOperationsPage.tsx · papel operator
-- `/lalamove-quota` [tela] → src/pages/LalamoveQuotaPage.tsx · papel admin
+- `/lalamove-quota` [tela] → src/pages/LalamoveQuotaPage.tsx · papel admin · MFA
 - `/live-map` [tela] → src/pages/LiveMapPage.tsx · papel viewer
 - `/map` [redirect] → **ARQUIVO NÃO RESOLVIDO** · **público**
 - `/map-tools` [tela] → src/pages/MapToolsPage.tsx · papel manager
@@ -122,18 +122,18 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `/mfa-verify` [tela] → src/pages/MFAVerifyPage.tsx · **público**
 - `/notification-history` [tela] → src/pages/NotificationHistoryPage.tsx · papel viewer
 - `/orders` [tela] → src/pages/OrdersPage.tsx · papel operator
-- `/password-reset-approvals` [tela] → src/pages/PasswordResetApprovalsPage.tsx · papel admin
+- `/password-reset-approvals` [tela] → src/pages/PasswordResetApprovalsPage.tsx · papel admin · MFA
 - `/performance` [tela] → src/pages/PerformanceDashboardPage.tsx · papel manager
-- `/permissions` [tela] → src/pages/PermissionsPage.tsx · papel admin
+- `/permissions` [tela] → src/pages/PermissionsPage.tsx · papel admin · MFA
 - `/preferences` [tela] → src/pages/UserPreferencesPage.tsx · papel viewer
 - `/profile` [tela] → src/pages/ProfilePage.tsx · papel viewer
-- `/rate-limiting` [tela] → src/pages/RateLimitDashboardPage.tsx · papel admin
+- `/rate-limiting` [tela] → src/pages/RateLimitDashboardPage.tsx · papel admin · MFA
 - `/reports` [tela] → src/pages/ReportsPage.tsx · papel viewer
 - `/reports/advanced` [tela] → src/pages/AdvancedReportsPage.tsx · papel viewer
 - `/reset-password` [tela] → src/pages/ResetPasswordPage.tsx · **público**
 - `/risk-rules` [tela] → src/pages/RiskRulesPage.tsx · papel manager · MFA
-- `/roles` [tela] → src/pages/RolesPage.tsx · papel admin
-- `/security` [tela] → src/pages/SecurityDashboardPage.tsx · papel admin
+- `/roles` [tela] → src/pages/RolesPage.tsx · papel admin · MFA
+- `/security` [tela] → src/pages/SecurityDashboardPage.tsx · papel admin · MFA
 - `/settings` [tela] → src/pages/SettingsPage.tsx · papel manager
 - `/settings/lalamove` [tela] → src/pages/LalamoveSettingsPage.tsx · papel manager · MFA
 - `/settings/maps` [tela] → src/pages/MapsSettingsPage.tsx · papel manager · MFA
@@ -143,7 +143,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `/slo` [tela] → src/pages/SLODashboardPage.tsx · papel manager
 - `/system-health` [tela] → src/pages/SystemHealthPage.tsx · papel manager
 - `/system-health-expanded` [tela] → src/pages/SystemHealthExpandedPage.tsx · papel manager
-- `/telemetria` [tela] → src/pages/AdminTelemetriaPage.tsx · papel admin
+- `/telemetria` [tela] → src/pages/AdminTelemetriaPage.tsx · papel admin · MFA
 - `/unauthorized` [tela] → src/pages/UnauthorizedPage.tsx · **público**
 - `/webhooks` [tela] → src/pages/WebhooksPage.tsx · papel manager · MFA
 
@@ -266,7 +266,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## RBAC
 - hierarquia: viewer=1 < operator=2 < manager=3 < admin=4
 - rotas por papel: (público) (7), admin (10), manager (19), operator (7), viewer (13)
-- rotas com MFA: /bitrix24, /external-data, /risk-rules, /settings/lalamove, /settings/maps, /settings/messaging, /settings/uapi, /webhooks
+- rotas com MFA: /bitrix24, /external-data, /geo-blocking, /ip-whitelist, /lalamove-quota, /password-reset-approvals, /permissions, /rate-limiting, /risk-rules, /roles, /security, /settings/lalamove, /settings/maps, /settings/messaging, /settings/uapi, /telemetria, /webhooks
 - guards: src/components/auth/ProtectedRoute.tsx
 - enums de papel no banco: app_role: admin|manager|operator|viewer
 - feature flags: realtime_map_updates, ai_route_optimization, driver_auto_evaluation, flag_inexistente
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10433 nós · 21823 arestas · 753 comunidades · grafo do commit `a2e7a0c5`
-- comunidades maiores: cn (207), lucide-react (155), react (116), RolesPage.tsx (107), ref_node_url (104), ref_https (90), job-worker/index.ts (85), badge.tsx (84), dependencies (81), types/index.ts (79), framer-motion (79), AlertsPage.tsx (77)
+- 10433 nós · 21826 arestas · 734 comunidades · grafo do commit `f788285f`
+- comunidades maiores: cn (189), lucide-react (185), RolesPage.tsx (138), DashboardRedesigned.tsx (122), contract.ts (119), AppLayout (111), snapshot.py (106), utils.ts (106), react (97), client.ts (89), job-worker/index.ts (85), ref_node_url (84)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (68)
+- docs/qa/05-PROGRESSO.md (69)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (18)
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/external-companies/index.ts (11)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (10)
-- supabase/functions/lalamove-token-refresh/index.ts (10)
+- src/App.tsx (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-03 `f788285` feat(mfa): exigir segundo fator nas rotas de privilegio (#612)
 - 2026-12-03 `a2e7a0c` fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)
 - 2026-12-03 `29e3ece` fix(alertas): uma regra por alerta, na linha que a tela grava (#601)
 - 2026-12-03 `a46b9ad` fix(seguranca): fecha SSRF e destinatario arbitrario no teste de alertas (etapa 032) (#599)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-01 `fba5738` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)
 - 2026-11-30 `94677ad` fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)
 - 2026-11-30 `5ddf697` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)
-- 2026-11-29 `3c9562a` fix: busca de pedidos deixa de prometer operadores que nao funcionam (M-077) (#576)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -283,7 +283,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 171,
    "dominio": "components/auth",
    "hooks_locais": [
     "useAuth",
@@ -3197,9 +3197,11 @@
     "MFAEnrollPage"
    ],
    "export_default": "MFAEnrollPage",
-   "linhas": 24,
+   "linhas": 32,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useMFA"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

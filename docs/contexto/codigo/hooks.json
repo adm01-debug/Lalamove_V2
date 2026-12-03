@@ -1789,12 +1789,13 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/auth/MFAEnroll.tsx",
     "src/components/auth/MFASettings.tsx",
     "src/components/auth/MFAVerify.tsx",
     "src/components/auth/ProtectedRoute.tsx",
+    "src/pages/MFAEnrollPage.tsx",
     "src/pages/SecurityDashboardPage.tsx"
    ],
    "coberto_por_testes": 0

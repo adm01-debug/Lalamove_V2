@@ -1776,7 +1776,8 @@
    "src/lib/realtimeTopic.ts"
   ],
   "src/pages/MFAEnrollPage.tsx": [
-   "src/components/auth/MFAEnroll.tsx"
+   "src/components/auth/MFAEnroll.tsx",
+   "src/hooks/useMFA.ts"
   ],
   "src/pages/MFAVerifyPage.tsx": [
    "src/components/auth/MFAVerify.tsx"

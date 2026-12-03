@@ -212,7 +212,7 @@
    "modulo": "components/auth",
    "arquivos": 9,
    "testes": 1,
-   "linhas": 1355,
+   "linhas": 1384,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2619,7 +2619,7 @@
    "modulo": "pages",
    "arquivos": 57,
    "testes": 4,
-   "linhas": 17861,
+   "linhas": 17869,
    "itens_menu": [
     "Dashboard Analytics",
     "Dashboard SLA",

@@ -82,11 +82,20 @@
  "rotas_com_mfa": [
   "/bitrix24",
   "/external-data",
+  "/geo-blocking",
+  "/ip-whitelist",
+  "/lalamove-quota",
+  "/password-reset-approvals",
+  "/permissions",
+  "/rate-limiting",
   "/risk-rules",
+  "/roles",
+  "/security",
   "/settings/lalamove",
   "/settings/maps",
   "/settings/messaging",
   "/settings/uapi",
+  "/telemetria",
   "/webhooks"
  ],
  "rotas_com_permissao": [],
@@ -477,7 +486,7 @@
    "papel_na_rota": "admin",
    "rota_existe": true,
    "rota_protegida": true,
-   "rota_requer_mfa": false,
+   "rota_requer_mfa": true,
    "arquivo": "src/pages/GeoBlockingPage.tsx"
   },
   {
@@ -488,7 +497,7 @@
    "papel_na_rota": "admin",
    "rota_existe": true,
    "rota_protegida": true,
-   "rota_requer_mfa": false,
+   "rota_requer_mfa": true,
    "arquivo": "src/pages/SecurityDashboardPage.tsx"
   },
   {
@@ -499,7 +508,7 @@
    "papel_na_rota": "admin",
    "rota_existe": true,
    "rota_protegida": true,
-   "rota_requer_mfa": false,
+   "rota_requer_mfa": true,
    "arquivo": "src/pages/IPWhitelistPage.tsx"
   },
   {
@@ -510,7 +519,7 @@
    "papel_na_rota": "admin",
    "rota_existe": true,
    "rota_protegida": true,
-   "rota_requer_mfa": false,
+   "rota_requer_mfa": true,
    "arquivo": "src/pages/PermissionsPage.tsx"
   },
   {
@@ -521,7 +530,7 @@
    "papel_na_rota": "admin",
    "rota_existe": true,
    "rota_protegida": true,
-   "rota_requer_mfa": false,
+   "rota_requer_mfa": true,
    "arquivo": "src/pages/PasswordResetApprovalsPage.tsx"
   },
   {
@@ -532,7 +541,7 @@
    "papel_na_rota": "admin",
    "rota_existe": true,
    "rota_protegida": true,
-   "rota_requer_mfa": false,
+   "rota_requer_mfa": true,
    "arquivo": "src/pages/RolesPage.tsx"
   },
   {
@@ -565,7 +574,7 @@
    "papel_na_rota": "admin",
    "rota_existe": true,
    "rota_protegida": true,
-   "rota_requer_mfa": false,
+   "rota_requer_mfa": true,
    "arquivo": "src/pages/LalamoveQuotaPage.tsx"
   },
   {
@@ -620,7 +629,7 @@
    "papel_na_rota": "admin",
    "rota_existe": true,
    "rota_protegida": true,
-   "rota_requer_mfa": false,
+   "rota_requer_mfa": true,
    "arquivo": "src/pages/RateLimitDashboardPage.tsx"
   },
   {
@@ -675,7 +684,7 @@
    "papel_na_rota": "admin",
    "rota_existe": true,
    "rota_protegida": true,
-   "rota_requer_mfa": false,
+   "rota_requer_mfa": true,
    "arquivo": "src/pages/AdminTelemetriaPage.tsx"
   }
  ],
