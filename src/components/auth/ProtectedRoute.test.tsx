@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import type { AppRole } from '@/lib/roles';
@@ -32,6 +32,7 @@ function renderRoute(requireMFA = true, guards: { requiredRole?: AppRole; requir
         />
         <Route path="/mfa-verify" element={<div data-testid="mfa-verify">mfa verify</div>} />
         <Route path="/mfa-enroll" element={<div data-testid="mfa-enroll">mfa enroll</div>} />
+        <Route path="/dashboard" element={<div data-testid="dashboard">dashboard</div>} />
         <Route path="/auth" element={<div data-testid="auth">auth</div>} />
         <Route path="/unauthorized" element={<div data-testid="unauthorized">unauthorized</div>} />
       </Routes>
@@ -90,6 +91,48 @@ describe('ProtectedRoute', () => {
     });
     renderRoute();
     expect(screen.getByTestId('mfa-enroll')).toBeTruthy();
+  });
+
+  // Etapa 037: as telas de privilegio passam a exigir o segundo fator. Nenhum
+  // admin tem fator cadastrado hoje, e um redirect seco para /mfa-enroll
+  // prenderia a conta (inclusive para desligar o que quebrou), entao o admin
+  // ve a oferta de ativar com saida para o dashboard.
+  it('admin sem fator ve a oferta de ativar em vez de ser preso no enroll', () => {
+    mockUsePermissions.mockReturnValue({
+      hasRole: (role: AppRole) => role === 'admin',
+      hasPermission: vi.fn().mockReturnValue(true),
+      isLoading: false,
+    });
+    mockUseMFA.mockReturnValue({
+      needsMFAVerification: false,
+      needsMFAEnrollment: true,
+      loadingFactors: false,
+      loadingAAL: false,
+    });
+    renderRoute(true, { requiredRole: 'admin' });
+    expect(screen.queryByTestId('mfa-enroll')).toBeNull();
+    expect(screen.getByText(/exige a autenticação em duas etapas/i)).toBeTruthy();
+    expect(screen.getByText('Ativar duas etapas')).toBeTruthy();
+  });
+
+  it('admin sem fator pode adiar e segue para o dashboard', async () => {
+    mockUsePermissions.mockReturnValue({
+      hasRole: (role: AppRole) => role === 'admin',
+      hasPermission: vi.fn().mockReturnValue(true),
+      isLoading: false,
+    });
+    mockUseMFA.mockReturnValue({
+      needsMFAVerification: false,
+      needsMFAEnrollment: true,
+      loadingFactors: false,
+      loadingAAL: false,
+    });
+    renderRoute(true, { requiredRole: 'admin' });
+    await act(async () => {
+      screen.getByText('Agora não').click();
+    });
+    expect(screen.getByTestId('dashboard')).toBeTruthy();
+    expect(screen.queryByTestId('child')).toBeNull();
   });
 
   // Etapa 133 (M-054): os dois ramos de negacao nunca eram executados - o helper nao

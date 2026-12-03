@@ -156,13 +156,13 @@ const AppContent = () => {
                       <Route path="/dashboard" element={<ProtectedRoute requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
                       
                       {/* Security routes - Admin only */}
-                      <Route path="/security" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><SecurityDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/roles" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><RolesPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/permissions" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><PermissionsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/ip-whitelist" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><IPWhitelistPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/rate-limiting" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><RateLimitDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/geo-blocking" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><GeoBlockingPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/password-reset-approvals" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><PasswordResetApprovalsPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/security" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><SecurityDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/roles" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><RolesPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/permissions" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><PermissionsPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/ip-whitelist" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><IPWhitelistPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/rate-limiting" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><RateLimitDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/geo-blocking" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><GeoBlockingPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/password-reset-approvals" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><PasswordResetApprovalsPage /></SuspenseWrapper></ProtectedRoute>} />
                       
                       {/* Admin pages - Manager+ */}
                       <Route path="/system-health" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><SystemHealthPage /></SuspenseWrapper></ProtectedRoute>} />
@@ -173,7 +173,7 @@ const AppContent = () => {
                       <Route path="/slo" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><SLODashboardPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/job-queue" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><JobQueuePage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/error-monitoring" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><ErrorMonitoringPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/telemetria" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><AdminTelemetriaPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/telemetria" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><AdminTelemetriaPage /></SuspenseWrapper></ProtectedRoute>} />
                       {/* Existing routes */}
                       <Route path="/orders" element={<ProtectedRoute requiredRole="operator"><SuspenseWrapper><OrdersPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/contacts" element={<ProtectedRoute requiredRole="operator"><SuspenseWrapper><ContactsPage /></SuspenseWrapper></ProtectedRoute>} />
@@ -207,7 +207,7 @@ const AppContent = () => {
                       <Route path="/analytics" element={<ProtectedRoute requiredRole="viewer"><SuspenseWrapper><AnalyticsDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/external-data" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><ExternalDataPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/map-tools" element={<ProtectedRoute requiredRole="manager"><SuspenseWrapper><MapToolsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/lalamove-quota" element={<ProtectedRoute requiredRole="admin"><SuspenseWrapper><LalamoveQuotaPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/lalamove-quota" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><LalamoveQuotaPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/lalamove-operacoes" element={<ProtectedRoute requiredRole="operator"><SuspenseWrapper><LalamoveOperationsPage /></SuspenseWrapper></ProtectedRoute>} />
 
                     </Route>
