@@ -10,6 +10,8 @@
   "telemetry-csp-report"
  ],
  "shared": [
+  "supabase/functions/_shared/alert-rule.test.ts",
+  "supabase/functions/_shared/alert-rule.ts",
   "supabase/functions/_shared/approachRange.test.ts",
   "supabase/functions/_shared/auth.test.ts",
   "supabase/functions/_shared/auth.ts",
@@ -159,7 +161,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/check-driver-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 353,
+   "linhas": 358,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -182,6 +184,7 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
+    "alert-rule.ts",
     "auto-notices.ts",
     "contract.ts",
     "cors.ts",

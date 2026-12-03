@@ -16,12 +16,12 @@
    "scripts/ai-context (1)"
   ],
   "servicos_logica": [
-   "src/lib (41)",
+   "src/lib (42)",
    "src/utils (6)",
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (72)",
+   "supabase/functions/<edge> (73)",
    "co-localizado (__tests__) (66)",
    "guards em scripts/ (47)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(alertas): uma regra por alerta, na linha que a tela grava (#601)",
    "fix(seguranca): fecha SSRF e destinatario arbitrario no teste de alertas (etapa 032) (#599)",
    "chore(seguranca): remove as edges de DDL destrutivo apply-fixes e seed-fix-rls (etapa 030) (#598)",
    "fix(lalamove): cancelar pedido deixa de responder 500 depois de cancelar de fato (etapa 029) (#597)",
-   "fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)",
-   "docs(pendencias): P-04 e P-10 alinhados a evidencia de 03/12 (etapa 021) (#594)"
+   "fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

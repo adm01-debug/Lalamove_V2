@@ -538,7 +538,7 @@
    "hooks_exportados": [
     "useAlertSettings"
    ],
-   "linhas": 154,
+   "linhas": 162,
    "dominio": "hooks",
    "tabelas": [
     "alert_configurations"

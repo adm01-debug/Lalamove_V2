@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 244,
+ "total": 246,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 70,
+  "edge (deno)": 71,
   "guard (node --test)": 34,
-  "unit (vitest)": 122
+  "unit (vitest)": 123
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 72
+   "arquivos": 73
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 43
+   "arquivos": 44
   },
   {
    "padrao": "e2e/",
@@ -1303,6 +1303,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/lib/alertRuleChannel.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [
+    "src/lib/alertRuleChannel.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/approach.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 33,
@@ -1543,6 +1552,15 @@
     "src/utils/timeUtils.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/_shared/alert-rule.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 45,
+   "testa": [
+    "supabase/functions/_shared/alert-rule.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/approachRange.test.ts",
@@ -2328,6 +2346,7 @@
   "src/hooks/useWebhookEvents.ts": 1,
   "src/i18n/index.ts": 1,
   "src/integrations/supabase/client.ts": 14,
+  "src/lib/alertRuleChannel.ts": 1,
   "src/lib/approach.ts": 1,
   "src/lib/bitrix-config.ts": 1,
   "src/lib/deliveryDuration.ts": 1,
@@ -2375,6 +2394,7 @@
   "src/types/lalamove.ts": 4,
   "src/utils/exportUtils.ts": 1,
   "src/utils/timeUtils.ts": 1,
+  "supabase/functions/_shared/alert-rule.ts": 1,
   "supabase/functions/_shared/auth.ts": 1,
   "supabase/functions/_shared/bitrix24-domain.ts": 1,
   "supabase/functions/_shared/bitrix24-token.ts": 1,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "a46b9ad08bb4de388930510f9bc7b838db7cdb31",
+  "commit": "29e3ece7d7c667a7525a8a0181522b2ea4115963",
   "branch": "main",
-  "data_commit": "2026-12-03T17:53:55-03:00",
+  "data_commit": "2026-12-03T18:00:20-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "29e3ece",
+    "data": "2026-12-03",
+    "assunto": "fix(alertas): uma regra por alerta, na linha que a tela grava (#601)"
+   },
    {
     "sha": "a46b9ad",
     "data": "2026-12-03",
@@ -126,18 +131,13 @@
     "sha": "0a0162f",
     "data": "2026-11-29",
     "assunto": "fix: Fila de Jobs para de confirmar acao que nao acontece (#564)"
-   },
-   {
-    "sha": "35a9be1",
-    "data": "2026-11-29",
-    "assunto": "fix: disponibilidade do SLO nao fica mais negativa e bate com o grafico (#563)"
    }
   ],
-  "arquivos_mudados_7d": 239,
+  "arquivos_mudados_7d": 245,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 98
+    "mudancas": 100
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -238,11 +238,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
+    "arquivo": "scripts/uapi-collector/collect.mjs",
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/uapi-collector/collect.mjs",
+    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
     "mudancas": 11
    },
    {
@@ -250,7 +250,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
+    "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
     "mudancas": 10
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1245,
-  "arquivos_codigo": 814,
-  "linhas_codigo": 152063,
+  "arquivos_total": 1249,
+  "arquivos_codigo": 818,
+  "linhas_codigo": 152235,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 244,
+  "testes": 246,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -524,7 +524,7 @@
   },
   "src/hooks": {
    "arquivos": 128,
-   "linhas": 21073
+   "linhas": 21081
   },
   "src/i18n": {
    "arquivos": 1,
@@ -535,8 +535,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 75,
-   "linhas": 6061
+   "arquivos": 77,
+   "linhas": 6136
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 21918
+   "linhas": 21921
   },
   "src/services": {
    "arquivos": 1,
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 168,
-   "linhas": 34837
+   "arquivos": 170,
+   "linhas": 34923
   },
   "tailwind.config.ts": {
    "arquivos": 1,

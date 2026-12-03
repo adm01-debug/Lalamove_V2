@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a46b9ad08bb4de388930510f9bc7b838db7cdb31",
+  "sha": "29e3ece7d7c667a7525a8a0181522b2ea4115963",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-03 20:54 UTC",
-  "files_total": 1240,
-  "code_files": 1052,
-  "code_lines": 174708
+  "generated_at": "2026-12-03 21:00 UTC",
+  "files_total": 1244,
+  "code_files": 1056,
+  "code_lines": 174880
  },
  "version": "1.3.2",
- "facts_hash": "b24ea023ee7f1e04",
+ "facts_hash": "d0680685186c026c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 451,
+   ".ts": 455,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -19272,7 +19272,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -22811,7 +22811,7 @@
   {
    "module": "src/hooks",
    "files": 128,
-   "lines": 21073,
+   "lines": 21081,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23072,10 +23072,11 @@
   },
   {
    "module": "src/lib",
-   "files": 75,
-   "lines": 6061,
+   "files": 77,
+   "lines": 6136,
    "tables": [],
    "exports": [
+    "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
     "approach.ts: APPROACH_RADIUS_RANGE, APPROACH_ETA_RANGE, ApproachValidationResult, validateApproachRadius, validateApproachEta",
     "bitrix-config.ts: isBitrixConfigured, setBitrixConfigured",
     "cep.ts: CepValidation, sanitizeCep, maskCep, validateCep, ViaCepAddress, lookupCep",
@@ -23114,16 +23115,15 @@
     "uapiErrors.ts: UapiErrorInfo, UAPI_ERROR_MAP, resolveUapiError, isUapiAuthFailure, UAPI_SESSION_MISSING_MESSAGE, UAPI_SESSION_MISSING_HINT",
     "uapiFormat.ts: formatFen, formatUapiTime",
     "uapiSnapshot.ts: SnapshotTone, UapiSnapshotInfo, SnapshotDescription, SNAPSHOT_STALE_MINUTES, describeSnapshotAge",
-    "uapiStatement.ts: AccountingRow, toIsoDate, fenToDecimal, toAccountingRows, summarizeAccountingRows",
-    "user-display.ts: getDisplayName, getDisplayInitials"
+    "uapiStatement.ts: AccountingRow, toIsoDate, fenToDecimal, toAccountingRows, summarizeAccountingRows"
    ],
    "docs": [
+    "alertRuleChannel.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
     "approach.ts: Faixas de raio e ETA de aproximacao aceitas pelo gatilho de aviso \"motorista chegando\". Mesmos limites de supabase/functions/_shared/schemas.ts.",
     "bitrix-config.ts: Habilita o cadastro externo (ação `external-companies` da Edge Function) e a página /external-data. O gate exigia `bitrix24_configured=true` no localStorage, mas nenhum código grava essa flag — nem existe tela para isso. Resultado: a busca de endereço do cadastro e a página de dados externos nunca l …",
     "cep.ts: Utilidades para CEP brasileiro: - Validação de formato (8 dígitos, não sequencial) - Máscara automática (00000-000) - Consulta ViaCEP com timeout e normalização de endereço",
     "deliveryDuration.ts: Duracao de entrega em minutos, fonte unica dos quatro paineis que mostram \"tempo medio de entrega\" (Analytics, Relatorios, SLA e Metricas). Antes cada tela tinha a sua regra: o Analytics somava apenas pedidos com os dois horarios mas dividia por TODOS os concluidos (media puxada para baixo) e usava …",
-    "html.ts: Escapa texto para interpolação segura em HTML (defesa contra dados imprevistos). Fonte de verdade única para o escape de valores de usuário (nomes, endereços, IDs) antes de interpolação em `innerHTML`/`setHTML`. Cobre as 5 entidades essenciais de HTML.",
-    "lalamove-config.ts: Verifica se as credenciais Lalamove estão configuradas no backend. O marcador só existe no navegador e nenhum fluxo o gravava, então `=== 'true'` desabilitava permanentemente todas as consultas das telas Lalamove e UAPI (saldo, perfil, extrato, veículos e áreas nunca eram buscados). O padrão passa a …"
+    "html.ts: Escapa texto para interpolação segura em HTML (defesa contra dados imprevistos). Fonte de verdade única para o escape de valores de usuário (nomes, endereços, IDs) antes de interpolação em `innerHTML`/`setHTML`. Cobre as 5 entidades essenciais de HTML."
    ],
    "deps": [
     "@date-fns/tz",
@@ -23146,6 +23146,8 @@
     "supabase/functions"
    ],
    "file_list": [
+    "src/lib/alertRuleChannel.test.ts",
+    "src/lib/alertRuleChannel.ts",
     "src/lib/approach.test.ts",
     "src/lib/approach.ts",
     "src/lib/bitrix-config.test.ts",
@@ -23226,7 +23228,7 @@
   {
    "module": "src/pages",
    "files": 94,
-   "lines": 21918,
+   "lines": 21921,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23498,8 +23500,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 168,
-   "lines": 34837,
+   "files": 170,
+   "lines": 34923,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23552,6 +23554,7 @@
     "webhook_events"
    ],
    "exports": [
+    "alert-rule.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
     "auth.ts: requireRole, fetchRoleResolution",
     "bitrix24-domain.ts: ResolucaoDominio, normalizarHost, resolverDominioBitrix24, urlPortalBitrix24",
     "bitrix24-token.ts: BitrixTokensRefreshable, RefreshResult, RefreshDeps, tokenExpirado, renovarTokenBitrix24",
@@ -23590,16 +23593,15 @@
     "rate-limit.ts: userAllowed, uidFromJwt",
     "resolver.ts: GeoSettingRow, BudgetRow, QuotaRow, ResolverDeps, PRIMARY_SKU, mergeSettings",
     "google.ts: GoogleOptions, GoogleProvider",
-    "mapbox.ts: MAPBOX_RATE_LIMITS, MapboxOptions, MapboxProvider",
-    "types.ts: ProviderName, ProviderSetting, GeoFunction, GeoPoint, GeoValidation, GeoSuggestion"
+    "mapbox.ts: MAPBOX_RATE_LIMITS, MapboxOptions, MapboxProvider"
    ],
    "docs": [
+    "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
     "bitrix24-domain.ts: Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …",
     "bitrix24-token.ts: Renovacao do token OAuth do Bitrix24. Extraido do `bitrix24-sync` para poder ser chamado direto (sem HTTP contra a propria edge, que exige JWT e devolvia 401). Duas licoes que este modulo carrega, ambas observadas no defeito original: 1. o token renovado PRECISA voltar para quem chamou -- renovar e …",
     "contract.integration.test.ts: ============================================================================ Testes de INTEGRAÇÃO I/O REAIS — chamam as Edge Functions IMPLANTADAS via HTTP e validam, contra o runtime real: 1. 422 → payload sem campo obrigatório retorna o formato único de erro. 2. Tipos → payload com tipo/enum incor …",
     "contract.test.ts: ============================================================================ Testes de Contrato — Validam que payloads válidos e inválidos produzem respostas CONSISTENTES em todos os webhooks e Edge Functions. Cobertura: - Payload válido → ok:true - Campos ausentes → 422 + formato único - Tipos inco …",
-    "contract.ts: ============================================================================ Contract Layer — Validação de schema + formato único de erro para todas as Edge Functions e webhooks. Objetivos (Front-End/Back-End Sênior): - Formato de erro 422 CONSISTENTE em TODOS os endpoints: { error: { code, message, …",
-    "cors.ts: Shared CORS headers for Edge Functions (etapa 058 / B-004). Antes: `allowedOrigins[0]` devolvia sempre a PRIMEIRA origem configurada — com dois domínios (produção + preview da Vercel) o segundo quebrava por CORS sem mensagem útil — e sem `ALLOWED_ORIGINS` o header saía como `*`, deixando qualquer si …"
+    "contract.ts: ============================================================================ Contract Layer — Validação de schema + formato único de erro para todas as Edge Functions e webhooks. Objetivos (Front-End/Back-End Sênior): - Formato de erro 422 CONSISTENTE em TODOS os endpoints: { error: { code, message, …"
    ],
    "deps": [
     "https:",
@@ -23611,6 +23613,8 @@
     "supabase/tests"
    ],
    "file_list": [
+    "supabase/functions/_shared/alert-rule.test.ts",
+    "supabase/functions/_shared/alert-rule.ts",
     "supabase/functions/_shared/approachRange.test.ts",
     "supabase/functions/_shared/auth.test.ts",
     "supabase/functions/_shared/auth.ts",
@@ -23688,9 +23692,7 @@
     "supabase/functions/geo-gateway/metering.test.ts",
     "supabase/functions/geo-gateway/metering.ts",
     "supabase/functions/geo-gateway/polyline.test.ts",
-    "supabase/functions/geo-gateway/polyline.ts",
-    "supabase/functions/geo-gateway/rate-limit.test.ts",
-    "supabase/functions/geo-gateway/rate-limit.ts"
+    "supabase/functions/geo-gateway/polyline.ts"
    ]
   },
   {
@@ -29000,6 +29002,14 @@
     "text": "Falha na janela anterior não deve quebrar o relatório principal."
    },
    {
+    "file": "src/hooks/useAlertSettings.ts",
+    "text": "O liga/desliga e os minutos vivem na linha do canal da regra"
+   },
+   {
+    "file": "src/hooks/useAlertSettings.ts",
+    "text": "Falha de leitura nao pode virar INSERT as cegas: com a chave unica"
+   },
+   {
     "file": "src/hooks/useCacheViews.ts",
     "text": "sem argumento refresca as 3 views; com argumento, apenas a informada."
    },
@@ -29172,6 +29182,14 @@
     "text": "`passkey-login`): o navegador anonimo nao tem permissao para gravar em"
    },
    {
+    "file": "src/lib/alertRuleChannel.ts",
+    "text": "pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga"
+   },
+   {
+    "file": "src/lib/alertRuleChannel.ts",
+    "text": "* Uma linha por alert_type, de forma deterministica: a do canal da regra vence"
+   },
+   {
     "file": "src/lib/cep.ts",
     "text": "- Validação de formato (8 dígitos, não sequencial)"
    },
@@ -29330,6 +29348,14 @@
    {
     "file": "src/utils/alertSounds.ts",
     "text": "Check if user has interacted with the page (required for audio)"
+   },
+   {
+    "file": "supabase/functions/_shared/alert-rule.ts",
+    "text": "pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga"
+   },
+   {
+    "file": "supabase/functions/_shared/alert-rule.ts",
+    "text": "* Uma linha por alert_type, de forma deterministica: a do canal da regra vence"
    },
    {
     "file": "supabase/functions/_shared/auth.ts",
@@ -29506,6 +29532,10 @@
    {
     "file": "supabase/functions/_shared/messaging/router.ts",
     "text": "* Evento que nunca e bloqueado pelo limite (M8 = motorista chegou). */"
+   },
+   {
+    "file": "supabase/functions/check-driver-alerts/index.ts",
+    "text": "Parse configurations: a linha do canal da regra vence; sem ela, a"
    },
    {
     "file": "supabase/functions/check-driver-alerts/index.ts",
@@ -33391,6 +33421,11 @@
     "value": "250"
    },
    {
+    "file": "src/lib/alertRuleChannel.ts",
+    "name": "ALERT_RULE_CHANNEL",
+    "value": "'in_app'"
+   },
+   {
     "file": "src/lib/deliveryDuration.ts",
     "name": "MAX_DELIVERY_MINUTES",
     "value": "480"
@@ -33464,6 +33499,11 @@
     "file": "src/services/errorMonitoring.ts",
     "name": "DEDUP_WINDOW_MS",
     "value": "30"
+   },
+   {
+    "file": "supabase/functions/_shared/alert-rule.ts",
+    "name": "ALERT_RULE_CHANNEL",
+    "value": "\"in_app\""
    },
    {
     "file": "supabase/functions/_shared/contract.ts",
@@ -42317,6 +42357,26 @@
     "name": "deve retornar vazio sem dados"
    },
    {
+    "file": "src/lib/alertRuleChannel.test.ts",
+    "name": "pickAlertRuleRows"
+   },
+   {
+    "file": "src/lib/alertRuleChannel.test.ts",
+    "name": "devolve uma linha por tipo"
+   },
+   {
+    "file": "src/lib/alertRuleChannel.test.ts",
+    "name": "a linha do canal da regra vence as outras, na ordem que vierem"
+   },
+   {
+    "file": "src/lib/alertRuleChannel.test.ts",
+    "name": "sem linha do canal da regra, a primeira em ordem de canal representa o tipo"
+   },
+   {
+    "file": "src/lib/alertRuleChannel.test.ts",
+    "name": "lista vazia continua vazia"
+   },
+   {
     "file": "src/lib/approach.test.ts",
     "name": "validateApproachRadius"
    },
@@ -44195,6 +44255,18 @@
    {
     "file": "src/utils/__tests__/timeUtils.test.ts",
     "name": "deve formatar dias horas minutos"
+   },
+   {
+    "file": "supabase/functions/_shared/alert-rule.test.ts",
+    "name": "uma linha por tipo"
+   },
+   {
+    "file": "supabase/functions/_shared/alert-rule.test.ts",
+    "name": "a linha do canal da regra vence, em qualquer ordem"
+   },
+   {
+    "file": "supabase/functions/_shared/alert-rule.test.ts",
+    "name": "sem a linha da regra, a primeira em ordem de canal representa o tipo"
    },
    {
     "file": "supabase/functions/_shared/approachRange.test.ts",
@@ -68596,7 +68668,7 @@
   },
   "src/hooks/useAlertSettings.ts": {
    "path": "src/hooks/useAlertSettings.ts",
-   "lines": 154,
+   "lines": 162,
    "exports": [
     "interface AlertSettings",
     "const defaultAlertSettings",
@@ -68630,6 +68702,10 @@
    "errors": [
     "Erro ao carregar configurações",
     "Erro ao salvar configurações"
+   ],
+   "rule_comments": [
+    "O liga/desliga e os minutos vivem na linha do canal da regra",
+    "Falha de leitura nao pode virar INSERT as cegas: com a chave unica"
    ],
    "hooks": [
     "useAlertSettings"
@@ -73834,6 +73910,38 @@
     "notify_whatsapp"
    ]
   },
+  "src/lib/alertRuleChannel.test.ts": {
+   "path": "src/lib/alertRuleChannel.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "pickAlertRuleRows",
+    "devolve uma linha por tipo",
+    "a linha do canal da regra vence as outras, na ordem que vierem",
+    "sem linha do canal da regra, a primeira em ordem de canal representa o tipo",
+    "lista vazia continua vazia"
+   ]
+  },
+  "src/lib/alertRuleChannel.ts": {
+   "path": "src/lib/alertRuleChannel.ts",
+   "lines": 34,
+   "exports": [
+    "const ALERT_RULE_CHANNEL",
+    "interface AlertRowForRule",
+    "function pickAlertRuleRows"
+   ],
+   "params": [
+    {
+     "name": "ALERT_RULE_CHANNEL",
+     "value": "'in_app'"
+    }
+   ],
+   "rule_comments": [
+    "pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga",
+    "* Uma linha por alert_type, de forma deterministica: a do canal da regra vence"
+   ],
+   "doc": "alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava."
+  },
   "src/lib/approach.test.ts": {
    "path": "src/lib/approach.test.ts",
    "lines": 33,
@@ -75394,7 +75502,7 @@
   },
   "src/pages/AlertConfigurationsPage.tsx": {
    "path": "src/pages/AlertConfigurationsPage.tsx",
-   "lines": 179,
+   "lines": 182,
    "exports": [
     "function AlertConfigurationsPage"
    ],
@@ -77746,6 +77854,36 @@
     "deve formatar dias horas minutos"
    ]
   },
+  "supabase/functions/_shared/alert-rule.test.ts": {
+   "path": "supabase/functions/_shared/alert-rule.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "uma linha por tipo",
+    "a linha do canal da regra vence, em qualquer ordem",
+    "sem a linha da regra, a primeira em ordem de canal representa o tipo"
+   ]
+  },
+  "supabase/functions/_shared/alert-rule.ts": {
+   "path": "supabase/functions/_shared/alert-rule.ts",
+   "lines": 36,
+   "exports": [
+    "const ALERT_RULE_CHANNEL",
+    "interface AlertRowForRule",
+    "function pickAlertRuleRows"
+   ],
+   "params": [
+    {
+     "name": "ALERT_RULE_CHANNEL",
+     "value": "\"in_app\""
+    }
+   ],
+   "rule_comments": [
+    "pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga",
+    "* Uma linha por alert_type, de forma deterministica: a do canal da regra vence"
+   ],
+   "doc": "alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava."
+  },
   "supabase/functions/_shared/approachRange.test.ts": {
    "path": "supabase/functions/_shared/approachRange.test.ts",
    "lines": 38,
@@ -79804,7 +79942,7 @@
   },
   "supabase/functions/check-driver-alerts/index.ts": {
    "path": "supabase/functions/check-driver-alerts/index.ts",
-   "lines": 353,
+   "lines": 358,
    "tables": [
     {
      "table": "alert_configurations",
@@ -79850,6 +79988,7 @@
    "table_cols": {
     "alert_configurations": [
      "alert_type",
+     "channel",
      "config",
      "is_enabled"
     ],
@@ -79950,6 +80089,7 @@
     }
    ],
    "rule_comments": [
+    "Parse configurations: a linha do canal da regra vence; sem ela, a",
     "Tracking sem atualizacao recente nao pode virar alerta: os registros",
     "If order is COMPLETED but no POD received after deadline",
     "M2 (etapa 102): vencido o prazo de resposta da cobranca, a operacao recebe"
@@ -85760,10 +85900,25 @@
   }
  },
  "git": {
-  "sha": "a46b9ad08bb4de388930510f9bc7b838db7cdb31",
+  "sha": "29e3ece7d7c667a7525a8a0181522b2ea4115963",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "29e3ece",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): uma regra por alerta, na linha que a tela grava (#601)",
+    "files": [
+     "src/hooks/useAlertSettings.ts",
+     "src/lib/alertRuleChannel.test.ts",
+     "src/lib/alertRuleChannel.ts",
+     "src/pages/AlertConfigurationsPage.tsx",
+     "supabase/functions/_shared/alert-rule.test.ts",
+     "supabase/functions/_shared/alert-rule.ts",
+     "supabase/functions/check-driver-alerts/index.ts"
+    ]
+   },
    {
     "sha": "a46b9ad",
     "date": "2026-12-03",
@@ -86105,24 +86260,12 @@
      "src/hooks/useSLOMetrics.test.ts",
      "src/hooks/useSLOMetrics.ts"
     ]
-   },
-   {
-    "sha": "40d623d",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: monitoramento de cache mostra as views com falha e a verificacao real (etapa 141) (#555)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useCacheViews.test.ts",
-     "src/hooks/useCacheViews.ts",
-     "src/pages/CacheMonitoringPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    19
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -86139,6 +86282,34 @@
    [
     "src/hooks/useSLOMetrics.ts",
     2
+   ],
+   [
+    "src/hooks/useAlertSettings.ts",
+    1
+   ],
+   [
+    "src/lib/alertRuleChannel.test.ts",
+    1
+   ],
+   [
+    "src/lib/alertRuleChannel.ts",
+    1
+   ],
+   [
+    "src/pages/AlertConfigurationsPage.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/alert-rule.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/alert-rule.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-driver-alerts/index.ts",
+    1
    ],
    [
     "src/components/map/markerFactories.ts",
@@ -86170,34 +86341,6 @@
    ],
    [
     "scripts/ci/check-edge-error-exposure.unit.mjs",
-    1
-   ],
-   [
-    "scripts/db-audit/known-violations.json",
-    1
-   ],
-   [
-    "supabase/functions/_shared/contract.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/schemas.ts",
-    1
-   ],
-   [
-    "supabase/functions/apply-fixes/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/seed-fix-rls/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/auth.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/auth.ts",
     1
    ]
   ]

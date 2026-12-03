@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 57,
+ "total": 58,
  "por_camada": {
   "i18n": 1,
   "integrations": 4,
-  "lib": 41,
+  "lib": 42,
   "services": 1,
   "types": 4,
   "utils": 6
@@ -159,6 +159,31 @@
     "types"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/alertRuleChannel.ts",
+   "camada": "lib",
+   "exports": [
+    "ALERT_RULE_CHANNEL",
+    "AlertRowForRule",
+    "pickAlertRuleRows"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

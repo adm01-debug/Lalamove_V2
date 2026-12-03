@@ -2359,7 +2359,7 @@
     "AlertConfigurationsPage"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 182,
    "dominio": "pages",
    "hooks_locais": [
     "useAlertConfigurations",

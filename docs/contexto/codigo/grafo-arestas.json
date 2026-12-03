@@ -1042,6 +1042,7 @@
   "src/hooks/useAlertSettings.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/alertRuleChannel.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useAnalyticsData.ts": [
@@ -2425,6 +2426,7 @@
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/check-driver-alerts/index.ts": [
+   "supabase/functions/_shared/alert-rule.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/guardian-freshness.ts",

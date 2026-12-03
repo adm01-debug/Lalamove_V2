@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a46b9ad08b` · branch `main` · 2026-12-03 20:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `29e3ece7d7` · branch `main` · 2026-12-03 21:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1558,6 +1558,7 @@ _nenhum item encontrado_
 | `RESULT` | `'lovable-preview-auth:result'` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `TIMEOUT` | `2000` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `RETRY_DELAY` | `250` | `src/integrations/supabase/previewAuthStorage.ts` |
+| `ALERT_RULE_CHANNEL` | `'in_app'` | `src/lib/alertRuleChannel.ts` |
 | `MAX_DELIVERY_MINUTES` | `480` | `src/lib/deliveryDuration.ts` |
 | `EMPTY_ERROR` | `'Informe o IP'` | `src/lib/ipValidation.ts` |
 | `MAX_PRIORITY_FEE_BRL` | `500` | `src/lib/lalamoveOrderEdit.ts` |
@@ -1573,6 +1574,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `25` | `src/pages/ExternalDataPage.tsx` |
 | `OPTIMIZATION_THRESHOLD_PCT` | `5` | `src/pages/map-tools/OptimizationTab.tsx` |
 | `DEDUP_WINDOW_MS` | `30` | `src/services/errorMonitoring.ts` |
+| `ALERT_RULE_CHANNEL` | `"in_app"` | `supabase/functions/_shared/alert-rule.ts` |
 | `DEFAULT_VERSION` | `"v1"` | `supabase/functions/_shared/contract.ts` |
 | `RECOMMENDED_VERSION` | `"v2"` | `supabase/functions/_shared/contract.ts` |
 | `MAX_TRACKING_AGE_MIN` | `15` | `supabase/functions/_shared/guardian-freshness.ts` |
@@ -2166,7 +2168,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2002 testes em 194 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2010 testes em 196 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2322,6 +2324,7 @@ _nenhum item encontrado_
 | `src/hooks/jobQueueButtons.test.ts` | 5 | Fila de Jobs nao confirma acao que nao aconteceu (M-085) · nao existe mais botao de deletar que nao apaga nada · o botao do topo recarrega, nao  · o retry real continua existindo … |
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
 | `src/hooks/usePermissions.gate-error.test.ts` | 5 | usePermissions — resiliencia da query que sustenta o gate de acesso · a query de papeis tenta mais de uma vez antes de desistir · o hook expoe o erro da query de papeis para o gate diferenciar de negacao · o refetch manual inclui a query de papeis … |
+| `src/lib/alertRuleChannel.test.ts` | 5 | pickAlertRuleRows · devolve uma linha por tipo · a linha do canal da regra vence as outras, na ordem que vierem · sem linha do canal da regra, a primeira em ordem de canal representa o tipo … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
 | `src/pages/geo-ip-aviso.test.ts` | 5 | telas de IP/geobloqueio nao prometem protecao inexistente · GeoBlockingPage avisa que a lista ainda nao e aplicada · GeoBlockingPage nao afirma bloqueio automatico global · IPWhitelistPage nao afirma que os IPs listados tem acesso permitido … |
 | `supabase/functions/_shared/auth.test.ts` | 5 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · admin reconhecido por user_roles mesmo sem claim de papel · app_metadata.role so decide quando vem da Auth API · getUser falhando nao derruba o admin: getClaims resolve o sub … |
@@ -2356,6 +2359,7 @@ _nenhum item encontrado_
 | `src/lib/onTimeRate.test.ts` | 3 | computeOnTimeRate · devolve null sem entrega concluida ou sem hora real · calcula sobre as entregas mensuraveis |
 | `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
+| `supabase/functions/_shared/alert-rule.test.ts` | 3 | uma linha por tipo · a linha do canal da regra vence, em qualquer ordem · sem a linha da regra, a primeira em ordem de canal representa o tipo |
 | `supabase/functions/_shared/geo-precision.test.ts` | 3 | precisionFromAccuracy: mapeia o vocabulário do Geocoding v6 · precisionFromAccuracy: ausente ou fora do vocabulário nunca vira exact · ACCURACY_TO_PRECISION: cobre exatamente as 7 chaves do provedor |
 | `supabase/functions/check-external-api/cache.test.ts` | 3 | chama uma vez dentro do TTL · TTL vencido volta a chamar · chaves diferentes nao se misturam |
 | `supabase/functions/geo-gateway/budget-error.test.ts` | 3 | orçamento bloqueado sem fallback lança ResolveError 429 · o código do erro de orçamento é GEO_BUDGET_EXCEEDED, não RATE_LIMITED · job-worker trata GEO_BUDGET_EXCEEDED como skip, não como falha retentável |
@@ -2543,6 +2547,8 @@ _nenhum item encontrado_
 | * Custo mínimo (string vazia = sem filtro). */ | `src/hooks/useAdvancedReports.ts` |
 | * Custo máximo (string vazia = sem filtro). */ | `src/hooks/useAdvancedReports.ts` |
 | Falha na janela anterior não deve quebrar o relatório principal. | `src/hooks/useAdvancedReports.ts` |
+| O liga/desliga e os minutos vivem na linha do canal da regra | `src/hooks/useAlertSettings.ts` |
+| Falha de leitura nao pode virar INSERT as cegas: com a chave unica | `src/hooks/useAlertSettings.ts` |
 | sem argumento refresca as 3 views; com argumento, apenas a informada. | `src/hooks/useCacheViews.ts` |
 | @param limit - Quantidade de drivers (padrão: 10) | `src/hooks/useCachedStats.ts` |
 | permissões — evitando orientar o usuário para ações que ele não pode executar. | `src/hooks/useContextualHints.ts` |
@@ -2586,6 +2592,8 @@ _nenhum item encontrado_
 | Latência (apenas operações com duração medida) | `src/hooks/useSLOMetrics.ts` |
 | Request notification permission | `src/hooks/useSecurityPushNotifications.ts` |
 | `passkey-login`): o navegador anonimo nao tem permissao para gravar em | `src/hooks/useWebAuthn.ts` |
+| pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga | `src/lib/alertRuleChannel.ts` |
+| * Uma linha por alert_type, de forma deterministica: a do canal da regra vence | `src/lib/alertRuleChannel.ts` |
 | - Validação de formato (8 dígitos, não sequencial) | `src/lib/cep.ts` |
 | * Antes cada tela tinha a sua regra: o Analytics somava apenas pedidos com os | `src/lib/deliveryDuration.ts` |
 | apenas pelos pedidos que tem duracao mensuravel. `null` = sem dado, para a | `src/lib/deliveryDuration.ts` |
@@ -2626,6 +2634,8 @@ _nenhum item encontrado_
 | * JSON pointer — presente apenas em `ERR_INVALID_FIELD`. */ | `src/types/lalamove.ts` |
 | Resume audio context if suspended (required by browsers) | `src/utils/alertSounds.ts` |
 | Check if user has interacted with the page (required for audio) | `src/utils/alertSounds.ts` |
+| pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga | `supabase/functions/_shared/alert-rule.ts` |
+| * Uma linha por alert_type, de forma deterministica: a do canal da regra vence | `supabase/functions/_shared/alert-rule.ts` |
 | * Returns a 403 response when the caller lacks the required role. */ | `supabase/functions/_shared/auth.ts` |
 | * O role é resolvido em duas etapas, para não bloquear quem tem permissão: | `supabase/functions/_shared/auth.ts` |
 | // A regra aqui e igualdade com valor configurado, nunca sufixo/regex: um dominio | `supabase/functions/_shared/bitrix24-domain.ts` |
@@ -2670,6 +2680,7 @@ _nenhum item encontrado_
 | testar os casos de borda que custam dinheiro — limite por motorista, silencio | `supabase/functions/_shared/messaging/router.ts` |
 | * Etapa 90: quando o fallback temporizado deve disparar. Sem `sentAt` nao ha o | `supabase/functions/_shared/messaging/router.ts` |
 | * Evento que nunca e bloqueado pelo limite (M8 = motorista chegou). */ | `supabase/functions/_shared/messaging/router.ts` |
+| Parse configurations: a linha do canal da regra vence; sem ela, a | `supabase/functions/check-driver-alerts/index.ts` |
 | Tracking sem atualizacao recente nao pode virar alerta: os registros | `supabase/functions/check-driver-alerts/index.ts` |
 | If order is COMPLETED but no POD received after deadline | `supabase/functions/check-driver-alerts/index.ts` |
 | M2 (etapa 102): vencido o prazo de resposta da cobranca, a operacao recebe | `supabase/functions/check-driver-alerts/index.ts` |
