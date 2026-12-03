@@ -87,7 +87,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((( SELECT auth.uid() AS uid) = user_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
+| USING | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
 

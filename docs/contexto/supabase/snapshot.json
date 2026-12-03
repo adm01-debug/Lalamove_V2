@@ -12781,136 +12781,6 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "order_id",
-        "nullable": true,
-        "position": 2,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "driver_id",
-        "nullable": true,
-        "position": 3,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "latitude",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "longitude",
-        "nullable": false,
-        "position": 5,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "heading",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "speed",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "event_type",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "metadata",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 10,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
         "table": "tracking_events_y2026m06",
         "type": "uuid"
       },
@@ -18983,92 +18853,6 @@
         "ref_schema": null,
         "ref_table": null,
         "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "latitude"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (latitude >= '-90'::integer::numeric AND latitude <= 90::numeric)",
-        "name": "tracking_events_latitude_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "longitude"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (longitude >= '-180'::integer::numeric AND longitude <= 180::numeric)",
-        "name": "tracking_events_longitude_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "speed"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (speed IS NULL OR speed >= 0::numeric)",
-        "name": "tracking_events_speed_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id",
-          "created_at"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id, created_at)",
-        "name": "tracking_events_y2026m05_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "heading"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (heading IS NULL OR heading >= 0::numeric AND heading <= 360::numeric)",
-        "name": "tracking_events_heading_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
         "table": "tracking_events_y2026m06",
         "type": "CHECK",
         "validated": true
@@ -20091,24 +19875,6 @@
         },
         {
           "active": true,
-          "command": "\n  select net.http_post(\n    url:='https://iecgydonctmabiijadsf.supabase.co/functions/v1/escalate-alerts',\n    headers:='{\"Content-Type\": \"application/json\", \"apikey\": \"[REDACTED_KEY]\"}'::jsonb,\n    body:=concat('{\"time\": \"', now(), '\"}')::jsonb\n  ) as request_id;\n",
-          "database": "postgres",
-          "jobid": 18,
-          "jobname": "escalate-unacknowledged-alerts",
-          "schedule": "*/5 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "\n  select net.http_post(\n    url:='https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-token-refresh',\n    headers:='{\"Content-Type\": \"application/json\", \"apikey\": \"[REDACTED_KEY]\"}'::jsonb,\n    body:=concat('{\"time\": \"', now(), '\"}')::jsonb\n  ) as request_id;\n",
-          "database": "postgres",
-          "jobid": 19,
-          "jobname": "lalamove_uapi_token_refresh_hourly",
-          "schedule": "17 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "\n  select public.process_job_queue(10);\n",
           "database": "postgres",
           "jobid": 20,
@@ -20136,15 +19902,6 @@
         },
         {
           "active": true,
-          "command": "\n      select net.http_post(\n        url := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1/check-driver-alerts',\n        headers := jsonb_build_object(\n          'Content-Type','application/json',\n          'apikey', '[REDACTED_KEY]',\n          'Authorization','Bearer ' || '[REDACTED_KEY]'\n        ),\n        body := jsonb_build_object('time', now()),\n        timeout_milliseconds := 25000\n      ) as request_id;\n      ",
-          "database": "postgres",
-          "jobid": 29,
-          "jobname": "check-driver-alerts",
-          "schedule": "*/2 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "SELECT public.notification_messages_scrub_bodies(90)",
           "database": "postgres",
           "jobid": 30,
@@ -20159,6 +19916,33 @@
           "jobid": 31,
           "jobname": "geo-budget-notify",
           "schedule": "0 */6 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select public.invoke_edge('check-driver-alerts')",
+          "database": "postgres",
+          "jobid": 42,
+          "jobname": "check-driver-alerts",
+          "schedule": "*/2 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select public.invoke_edge('escalate-alerts')",
+          "database": "postgres",
+          "jobid": 43,
+          "jobname": "escalate-unacknowledged-alerts",
+          "schedule": "*/5 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select public.invoke_edge('lalamove-token-refresh')",
+          "database": "postgres",
+          "jobid": 44,
+          "jobname": "lalamove_uapi_token_refresh_hourly",
+          "schedule": "17 * * * *",
           "username": "postgres"
         }
       ]
@@ -21239,7 +21023,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0edce6a40c984600",
+        "definition_sha": "f2eb8b4fc7775124",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -21522,6 +21306,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Status dos cron jobs (somente service_role; nao expoe cron.job para contas comuns)",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "26e9c1acb0d7b3d2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_cron_jobs_status",
+        "owner": "postgres",
+        "returns": "TABLE(jobid bigint, schedule text, command text, nodename text, nodeport integer, database text, username text, active boolean, jobname text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_limit integer, p_types text[]",
@@ -21979,6 +21798,45 @@
         "name": "invalidate_old_tokens",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_fn text, p_body jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "42:check-driver-alerts",
+            "43:escalate-unacknowledged-alerts",
+            "44:lalamove_uapi_token_refresh_hourly"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Chama uma edge function com a chave do vault em tempo de execucao, para o pg_cron nao guardar segredo em cron.job.command (etapa 016)",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "5d880f62b0dbb1f2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "invoke_edge",
+        "owner": "postgres",
+        "returns": "bigint",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -24514,12 +24372,6 @@
           "table": "lalamove_stops"
         },
         {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "lalamove_uapi_sessions"
-        },
-        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -24878,18 +24730,6 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "tracking_events_default"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "tracking_events_y2026m05"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "tracking_events_y2026m05"
         },
         {
           "grantee": "authenticated",
@@ -29054,65 +28894,6 @@
         "columns": [
           "created_at"
         ],
-        "definition": "CREATE INDEX tracking_events_y2026m05_created_at_idx ON public.tracking_events_y2026m05 USING brin (created_at) WITH (pages_per_range='32')",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "brin",
-        "name": "tracking_events_y2026m05_created_at_idx",
-        "predicate": null,
-        "schema": "public",
-        "table": "tracking_events_y2026m05"
-      },
-      {
-        "columns": [
-          "driver_id",
-          "created_at"
-        ],
-        "definition": "CREATE INDEX tracking_events_y2026m05_driver_id_created_at_idx ON public.tracking_events_y2026m05 USING btree (driver_id, created_at)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "tracking_events_y2026m05_driver_id_created_at_idx",
-        "predicate": null,
-        "schema": "public",
-        "table": "tracking_events_y2026m05"
-      },
-      {
-        "columns": [
-          "order_id",
-          "created_at"
-        ],
-        "definition": "CREATE INDEX tracking_events_y2026m05_order_id_created_at_idx ON public.tracking_events_y2026m05 USING btree (order_id, created_at)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "tracking_events_y2026m05_order_id_created_at_idx",
-        "predicate": null,
-        "schema": "public",
-        "table": "tracking_events_y2026m05"
-      },
-      {
-        "columns": [
-          "id",
-          "created_at"
-        ],
-        "definition": "CREATE UNIQUE INDEX tracking_events_y2026m05_pkey ON public.tracking_events_y2026m05 USING btree (id, created_at)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "tracking_events_y2026m05_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "tracking_events_y2026m05"
-      },
-      {
-        "columns": [
-          "created_at"
-        ],
         "definition": "CREATE INDEX tracking_events_y2026m06_created_at_idx ON public.tracking_events_y2026m06 USING brin (created_at) WITH (pages_per_range='32')",
         "is_primary": false,
         "is_unique": false,
@@ -29940,6 +29721,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.lalamove_uapi_sessions",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.lalamove_uapi_statement_item",
         "severity": "MÉDIA"
       },
@@ -29947,6 +29734,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.tracking_events_y2027m02.Operational roles can view tracking",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.user_roles.Users can view own roles",
         "severity": "BAIXA"
       },
       {
@@ -31060,10 +30853,30 @@
         "version": "20261128120000"
       },
       {
+        "name": "harden_user_roles_rls",
+        "statements": null,
+        "version": "20261128140000"
+      },
+      {
+        "name": "cron_invoke_edge_vault",
+        "statements": null,
+        "version": "20261128150000"
+      },
+      {
+        "name": "uapi_sessions_sem_leitura_cliente",
+        "statements": null,
+        "version": "20261128170000"
+      },
+      {
         "name": "refresh_cache_view_guarda_papel",
         "statements": 4,
         "statements_sha": "887b832ba3ae1034",
         "version": "20261128210000"
+      },
+      {
+        "name": "geo_evaluate_tracking_notify_delivery",
+        "statements": [],
+        "version": "20261128230000"
       }
     ],
     "policies": [
@@ -32628,18 +32441,6 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "Admins can manage UAPI sessions",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "lalamove_uapi_sessions",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
-      },
-      {
         "cmd": "SELECT",
         "name": "equipe le snapshot uapi",
         "permissive": "PERMISSIVE",
@@ -33487,18 +33288,6 @@
           "public"
         ],
         "schema": "public",
-        "table": "tracking_events_y2026m05",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Operational roles can view tracking",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
         "table": "tracking_events_y2026m06",
         "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role))",
         "with_check": null
@@ -33752,7 +33541,7 @@
         ],
         "schema": "public",
         "table": "user_roles",
-        "using": "((( SELECT auth.uid() AS uid) = user_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "using": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))",
         "with_check": null
       },
       {
@@ -34900,7 +34689,7 @@
         "partition_key": null,
         "replica_identity": "default",
         "rls_enabled": true,
-        "rls_forced": false,
+        "rls_forced": true,
         "schema": "public"
       },
       {
@@ -35317,21 +35106,6 @@
         "owner": "postgres",
         "parent": "public.tracking_events",
         "partition_bound": "DEFAULT",
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": true,
-        "kind": "table",
-        "name": "tracking_events_y2026m05",
-        "owner": "postgres",
-        "parent": "public.tracking_events",
-        "partition_bound": "FOR VALUES FROM ('2026-05-01 00:00:00+00') TO ('2026-06-01 00:00:00+00')",
         "partition_key": null,
         "replica_identity": "default",
         "rls_enabled": true,

@@ -273,10 +273,6 @@ Uso e tamanho em `stats.md`.
 | public.tracking_events_default | tracking_events_default_driver_id_created_at_idx | btree | driver_id, created_at | não | sim |  |
 | public.tracking_events_default | tracking_events_default_order_id_created_at_idx | btree | order_id, created_at | não | sim |  |
 | public.tracking_events_default | tracking_events_default_pkey | btree | id, created_at | sim | sim |  |
-| public.tracking_events_y2026m05 | tracking_events_y2026m05_created_at_idx | brin | created_at | não | sim |  |
-| public.tracking_events_y2026m05 | tracking_events_y2026m05_driver_id_created_at_idx | btree | driver_id, created_at | não | sim |  |
-| public.tracking_events_y2026m05 | tracking_events_y2026m05_order_id_created_at_idx | btree | order_id, created_at | não | sim |  |
-| public.tracking_events_y2026m05 | tracking_events_y2026m05_pkey | btree | id, created_at | sim | sim |  |
 | public.tracking_events_y2026m06 | tracking_events_y2026m06_created_at_idx | brin | created_at | não | sim |  |
 | public.tracking_events_y2026m06 | tracking_events_y2026m06_driver_id_created_at_idx | btree | driver_id, created_at | não | sim |  |
 | public.tracking_events_y2026m06 | tracking_events_y2026m06_order_id_created_at_idx | btree | order_id, created_at | não | sim |  |

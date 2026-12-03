@@ -48,6 +48,8 @@ BEGIN
   v_eta_min    := COALESCE(o.approach_eta_min,  d.approach_eta_min);
   v_arrived_m  := d.arrived_radius_m;
   v_off_m      := d.off_route_threshold_m;
+  v_notify_del  := COALESCE(o.notify_delivery_contact, d.notify_delivery_contact);
+  v_driver_name := COALESCE(o.driver_name, 'o motorista');
 
   -- ultima parada conhecida do pedido (fallback: 1 = coleta + entrega)
   SELECT COALESCE(MAX(stop_index), 1) INTO v_last_index

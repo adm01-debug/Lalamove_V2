@@ -46,7 +46,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.lalamove_status_history](tables/public/lalamove_status_history.md) | table | sim | 5 | 9 | não | Historico de mudancas de status de cada pedido Lalamove. |
 | [public.lalamove_stop_proofs](tables/public/lalamove_stop_proofs.md) | table | sim | 5 | 14 | sim | Comprovantes (foto/assinatura) das paradas dos pedidos Lalamove. |
 | [public.lalamove_stops](tables/public/lalamove_stops.md) | table | sim | 5 | 20 | não | Paradas/stops dos pedidos Lalamove com endereco e horarios. |
-| [public.lalamove_uapi_sessions](tables/public/lalamove_uapi_sessions.md) | table | sim | 1 | 13 | não | Sessoes da Unified API da Lalamove (token e expiracao). |
+| [public.lalamove_uapi_sessions](tables/public/lalamove_uapi_sessions.md) | table | sim | 0 | 13 | não | Sessoes da Unified API da Lalamove (token e expiracao). |
 | [public.lalamove_uapi_snapshot](tables/public/lalamove_uapi_snapshot.md) | table | sim | 2 | 7 | não | Ultimo estado conhecido das respostas UAPI capturadas por navegador; fallback da edge lalamove-uapi quando o gateway assinado recusa a chamada direta (ret 10010). |
 | [public.lalamove_uapi_statement_item](tables/public/lalamove_uapi_statement_item.md) | table | sim | 0 | 6 | não | Lançamentos do extrato UAPI deduplicados por conteúdo (item_key). Base da paginação por chave montada na edge. |
 | [public.lalamove_webhook_config](tables/public/lalamove_webhook_config.md) | table | sim | 1 | 9 | não | URL de webhook registrada na Lalamove por ambiente (GET /v3/webhook retorna 405, mantemos o registro). |
@@ -75,7 +75,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.security_test_logs](tables/public/security_test_logs.md) | table | sim | 1 | 8 | não | Registro de testes de seguranca executados. |
 | [public.tracking_events](tables/public/tracking_events.md) | partitioned | sim | 1 | 10 | não | Eventos de tracking particionados por mes (particionamento). |
 | [public.tracking_events_default](tables/public/tracking_events_default.md) | table (partição) | sim | 1 | 10 | não | Particao padrao da tabela tracking_events. |
-| [public.tracking_events_y2026m05](tables/public/tracking_events_y2026m05.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.tracking_events_y2026m06](tables/public/tracking_events_y2026m06.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.tracking_events_y2026m07](tables/public/tracking_events_y2026m07.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.tracking_events_y2026m08](tables/public/tracking_events_y2026m08.md) | table (partição) | sim | 1 | 10 | não |  |

@@ -219,4 +219,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261126230000 | [revoke_authenticated_manutencao](migrations/20261126230000_revoke_authenticated_manutencao.sql) | 0 |
 | 20261127010000 | [lalamove_uapi_statement_item](migrations/20261127010000_lalamove_uapi_statement_item.sql) | 8 |
 | 20261128120000 | [lalamove_stops_pod_status_default](migrations/20261128120000_lalamove_stops_pod_status_default.sql) | 4 |
+| 20261128140000 | [harden_user_roles_rls](migrations/20261128140000_harden_user_roles_rls.sql) | 0 |
+| 20261128150000 | [cron_invoke_edge_vault](migrations/20261128150000_cron_invoke_edge_vault.sql) | 0 |
+| 20261128170000 | [uapi_sessions_sem_leitura_cliente](migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql) | 0 |
 | 20261128210000 | [refresh_cache_view_guarda_papel](migrations/20261128210000_refresh_cache_view_guarda_papel.sql) | 4 |
+| 20261128230000 | [geo_evaluate_tracking_notify_delivery](migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql) | 0 |

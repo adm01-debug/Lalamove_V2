@@ -2,6 +2,23 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-03 22:04 UTC
+
+- **colunas** removido (10): `public.tracking_events_y2026m05.created_at`, `public.tracking_events_y2026m05.driver_id`, `public.tracking_events_y2026m05.event_type`, `public.tracking_events_y2026m05.heading`, `public.tracking_events_y2026m05.id`, `public.tracking_events_y2026m05.latitude`, `public.tracking_events_y2026m05.longitude`, `public.tracking_events_y2026m05.metadata`, `public.tracking_events_y2026m05.order_id`, `public.tracking_events_y2026m05.speed`
+- **constraints** removido (5): `public.tracking_events_y2026m05.tracking_events_heading_check`, `public.tracking_events_y2026m05.tracking_events_latitude_check`, `public.tracking_events_y2026m05.tracking_events_longitude_check`, `public.tracking_events_y2026m05.tracking_events_speed_check`, `public.tracking_events_y2026m05.tracking_events_y2026m05_pkey`
+- **cron jobs** adicionado (3): `42:check-driver-alerts`, `43:escalate-unacknowledged-alerts`, `44:lalamove_uapi_token_refresh_hourly`
+- **cron jobs** removido (3): `18:escalate-unacknowledged-alerts`, `19:lalamove_uapi_token_refresh_hourly`, `29:check-driver-alerts`
+- **functions** adicionado (2): `public.get_cron_jobs_status()`, `public.invoke_edge(p_fn text, p_body jsonb)`
+- **functions** alterado (1): `public.geo_evaluate_tracking()`
+- **grants** removido (3): `public.lalamove_uapi_sessions:authenticated`, `public.tracking_events_y2026m05:authenticated`, `public.tracking_events_y2026m05:service_role`
+- **indexes** removido (4): `public.tracking_events_y2026m05_created_at_idx`, `public.tracking_events_y2026m05_driver_id_created_at_idx`, `public.tracking_events_y2026m05_order_id_created_at_idx`, `public.tracking_events_y2026m05_pkey`
+- **lints** adicionado (2): `policy_auth_fn_not_wrapped:public.user_roles.Users can view own roles`, `rls_no_policies:public.lalamove_uapi_sessions`
+- **migrations** adicionado (4): `20261128140000_harden_user_roles_rls`, `20261128150000_cron_invoke_edge_vault`, `20261128170000_uapi_sessions_sem_leitura_cliente`, `20261128230000_geo_evaluate_tracking_notify_delivery`
+- **policies (RLS)** removido (2): `public.lalamove_uapi_sessions.Admins can manage UAPI sessions`, `public.tracking_events_y2026m05.Operational roles can view tracking`
+- **policies (RLS)** alterado (1): `public.user_roles.Users can view own roles`
+- **tabelas** removido (1): `public.tracking_events_y2026m05`
+- **tabelas** alterado (1): `public.lalamove_uapi_sessions`
+
 ## 2026-12-01 00:49 UTC
 
 - **colunas** adicionado (10): `public.tracking_events_y2027m02.created_at`, `public.tracking_events_y2027m02.driver_id`, `public.tracking_events_y2027m02.event_type`, `public.tracking_events_y2027m02.heading`, `public.tracking_events_y2027m02.id`, `public.tracking_events_y2027m02.latitude`, `public.tracking_events_y2027m02.longitude`, `public.tracking_events_y2027m02.metadata`, `public.tracking_events_y2027m02.order_id`, `public.tracking_events_y2027m02.speed`

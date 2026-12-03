@@ -13,11 +13,11 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 7 | cleanup_observability_logs_daily | `15 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_observability_logs(30, 14);` |
 | 8 | cleanup_audit_logs_daily | `45 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_audit_logs();` |
 | 17 | geo-cache-prune | `15 3 * * *` | sim | postgres | postgres | `DELETE FROM public.geo_cache WHERE expires_at < now()` |
-| 18 | escalate-unacknowledged-alerts | `*/5 * * * *` | sim | postgres | postgres | `   select net.http_post(     url:='https://iecgydonctmabiijadsf.supabase.co/functions/v1/escalate-alerts',     headers:='{"Content-Type": "application/json", "apikey": "[REDACTED_KEY]"}'::jsonb,     body:=concat('{"time": "', now(), '"}')::jsonb   ) as request_id; ` |
-| 19 | lalamove_uapi_token_refresh_hourly | `17 * * * *` | sim | postgres | postgres | `   select net.http_post(     url:='https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-token-refresh',     headers:='{"Content-Type": "application/json", "apikey": "[REDACTED_KEY]"}'::jsonb,     body:=concat('{"time": "', now(), '"}')::jsonb   ) as request_id; ` |
 | 20 | process-job-queue | `* * * * *` | sim | postgres | postgres | `   select public.process_job_queue(10); ` |
 | 25 | geo-jobs-refresh | `1-59/5 * * * *` | sim | postgres | postgres | `SELECT public.refresh_geo_jobs();` |
 | 26 | refresh-cache-views | `3 * * * *` | sim | postgres | postgres | `SELECT public.refresh_cache_view();` |
-| 29 | check-driver-alerts | `*/2 * * * *` | sim | postgres | postgres | `       select net.http_post(         url := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1/check-driver-alerts',         headers := jsonb_build_object(           'Content-Type','application/json',           'apikey', '[REDACTED_KEY]',           'Authorization','Bearer ' \|\| '[REDACTED_KEY]'         ),         body := jsonb_build_object('time', now()),         timeout_milliseconds := 25000       ) as request_id;       ` |
 | 30 | notification_messages_scrub_bodies | `25 4 * * *` | sim | postgres | postgres | `SELECT public.notification_messages_scrub_bodies(90)` |
 | 31 | geo-budget-notify | `0 */6 * * *` | sim | postgres | postgres | `SELECT public.geo_budget_notify_if_needed();` |
+| 42 | check-driver-alerts | `*/2 * * * *` | sim | postgres | postgres | `select public.invoke_edge('check-driver-alerts')` |
+| 43 | escalate-unacknowledged-alerts | `*/5 * * * *` | sim | postgres | postgres | `select public.invoke_edge('escalate-alerts')` |
+| 44 | lalamove_uapi_token_refresh_hourly | `17 * * * *` | sim | postgres | postgres | `select public.invoke_edge('lalamove-token-refresh')` |
