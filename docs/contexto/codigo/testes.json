@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 243,
+ "total": 244,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 69,
+  "edge (deno)": 70,
   "guard (node --test)": 34,
   "unit (vitest)": 122
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 71
+   "arquivos": 72
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -2153,13 +2153,23 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/test-notification/resolveDestino.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 116,
+   "testa": [
+    "supabase/functions/test-notification/resolveDestino.ts",
+    "supabase/functions/test-notification/webhook.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/test-notification/webhook.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 81,
+   "linhas": 148,
    "testa": [
     "supabase/functions/test-notification/webhook.ts"
    ],
-   "casos": 3
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/zapp-callback/inbound-exec.test.ts",
@@ -2427,7 +2437,8 @@
   "supabase/functions/send-notification/static-map.ts": 1,
   "supabase/functions/simulate-driver-movement/replay.ts": 1,
   "supabase/functions/telemetry-csp-report/report.ts": 1,
-  "supabase/functions/test-notification/webhook.ts": 1,
+  "supabase/functions/test-notification/resolveDestino.ts": 1,
+  "supabase/functions/test-notification/webhook.ts": 2,
   "supabase/functions/zapp-callback/inbound-exec.ts": 1,
   "supabase/functions/zapp-callback/ledger.ts": 2,
   "supabase/functions/zapp-callback/payload.ts": 2,

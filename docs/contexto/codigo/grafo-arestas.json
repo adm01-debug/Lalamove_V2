@@ -2691,6 +2691,10 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
+   "supabase/functions/test-notification/resolveDestino.ts",
+   "supabase/functions/test-notification/webhook.ts"
+  ],
+  "supabase/functions/test-notification/resolveDestino.ts": [
    "supabase/functions/test-notification/webhook.ts"
   ],
   "supabase/functions/zapp-callback/inbound-exec.ts": [

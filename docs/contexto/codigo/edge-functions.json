@@ -1240,8 +1240,8 @@
    "nome": "test-notification",
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/test-notification/index.ts",
-   "arquivos": 2,
-   "linhas": 343,
+   "arquivos": 3,
+   "linhas": 507,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1279,7 +1279,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "zapp-callback",

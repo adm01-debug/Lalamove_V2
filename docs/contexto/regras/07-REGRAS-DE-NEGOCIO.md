@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fdbc0b29a1` · branch `main` · 2026-12-03 20:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a46b9ad08b` · branch `main` · 2026-12-03 20:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -959,6 +959,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SnapshotHealthReason | fresh \| stale \| empty | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | CRITICAL_SNAPSHOT_RESOURCES | 'wallet_balance', 'wallet_flow_list', 'coupon_list_web', 'order_list_new', 'get_fleet', | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | RecipientRole | pickup_contact \| delivery_contact \| internal | `supabase/functions/send-notification/recipients.ts` |
+| Canal | whatsapp \| email \| slack \| bitrix24 \| n8n | `supabase/functions/test-notification/resolveDestino.ts` |
 | ErrorAction | fallback \| retry \| give_up \| alert | `supabase/functions/zapp-callback/payload.ts` |
 | CALLBACK_EVENTS | "message.status", "message.inbound", "message.outbound_manual", | `supabase/functions/zapp-callback/payload.ts` |
 | PROVIDER_STATUSES | "queued", "sent", "delivered", "read", "failed", "uncertain", | `supabase/functions/zapp-callback/payload.ts` |
@@ -1811,7 +1812,9 @@ _nenhum item encontrado_
 | 20 | `supabase/functions/route-analyzer/index.ts` |
 | 1 | `supabase/functions/send-notification/index.ts` |
 | 1 | `supabase/functions/test-notification/index.ts` |
+| 50 | `supabase/functions/test-notification/resolveDestino.ts` |
 | 1 | `supabase/functions/test-notification/webhook.ts` |
+| 200 | `supabase/functions/test-notification/webhook.ts` |
 | 50 | `supabase/functions/zapp-callback/index.ts` |
 | 1 | `supabase/functions/zapp-callback/ledger.ts` |
 
@@ -2163,7 +2166,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1986 testes em 193 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2002 testes em 194 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2230,6 +2233,7 @@ _nenhum item encontrado_
 | `src/lib/geo-gateway.test.ts` | 11 | countMapLoad · chama geo-gateway com a action count-map-load e o provider informado · nunca lança quando invoke retorna error (telemetria best-effort) · nunca lança quando invoke rejeita (ex.: rede fora) … |
 | `supabase/functions/_shared/channels/sms.test.ts` | 11 | toGsm7 remove acento para nao pagar 2 segmentos · smsSegments conta 160 no primeiro e 153 nos seguintes · composeSmsText corta no espaco e sinaliza truncamento · composeSmsText nao trunca mensagem curta … |
 | `supabase/functions/geo-admin/rotation.test.ts` | 11 | tokenKind separa segredo, publico e temporario · kindOfListedToken usa  · tokenFingerprint nao expoe o valor: prefixo, sufixo e tamanho · tokenFingerprint aguenta valor curto e vazio sem estourar … |
+| `supabase/functions/test-notification/webhook.test.ts` | 11 | URL sai de alert_configurations pelo alertType, nao do corpo · configuracao sem URL devolve null (edge cai no fallback do corpo) · falha de leitura e sinalizada (edge para, nao usa o corpo) · URL configurada no alerta sempre vence o corpo … |
 | `scripts/db-audit/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
 | `scripts/lib/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
 | `src/components/layout/sidebar-config.test.ts` | 10 | buildVisibleCategories · admin enxerga todos os itens cadastrados · viewer nao recebe item nem categoria que exige admin ou manager · manager enxerga itens de manager e nao os de admin … |
@@ -2275,6 +2279,7 @@ _nenhum item encontrado_
 | `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
 | `src/lib/phone.test.ts` | 8 | validateBrazilianPhone — casos válidos · aceita %s (nacional cru) · aceita 55 sem + como código do país · validateBrazilianPhone — rejeições … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
+| `supabase/functions/test-notification/resolveDestino.test.ts` | 8 | whatsapp dentro da configuracao e aceito · whatsapp fora da configuracao e recusado · um destinatario fora ja recusa o lote inteiro · e-mail compara sem diferenciar maiusculas … |
 | `scripts/db-audit/catalog-from-types.test.mjs` | 7 | catalogoDeTypes le tabelas, views, funcoes e enums do schema public · catalogoDeTypes para no export const Constants (nao reabre Enums) · catalogoDeTypes ignora campos internos (Row/Args/Returns) como objetos · catalogoDeTypes devolve a forma esperada pelo supabase-usage-guard … |
 | `scripts/db-audit/psql-safe.test.mjs` | 7 | forwards flags/args to psql without the connection string in argv · propagates psql stdin (heredoc), stdout and stderr, and its exit code · propagates a non-zero psql exit code unchanged · derives PGHOST/PGPORT/PGUSER/PGDATABASE/PGPASSFILE from DESTINO_URL and never leaks DESTINO_URL to the child … |
 | `src/components/map/__tests__/mapA11yNames.test.tsx` | 7 | etapa 82 — aria-label dos controles de mapa vem do i18n · MapHistoryPanel: botão fechar usa map.actions.closeHistory · MapHistoryPanel: em inglês o aria-label muda de idioma · MapHUD: as três ações expõem nome acessível traduzido … |
@@ -2355,7 +2360,6 @@ _nenhum item encontrado_
 | `supabase/functions/check-external-api/cache.test.ts` | 3 | chama uma vez dentro do TTL · TTL vencido volta a chamar · chaves diferentes nao se misturam |
 | `supabase/functions/geo-gateway/budget-error.test.ts` | 3 | orçamento bloqueado sem fallback lança ResolveError 429 · o código do erro de orçamento é GEO_BUDGET_EXCEEDED, não RATE_LIMITED · job-worker trata GEO_BUDGET_EXCEEDED como skip, não como falha retentável |
 | `supabase/functions/geo-gateway/polyline.test.ts` | 3 | polyline: exemplo oficial do Google (precisão 5) · polyline6: ida e volta preserva 6 casas · simplify: remove pontos colineares, mantém extremos e curvas |
-| `supabase/functions/test-notification/webhook.test.ts` | 3 | URL sai de alert_configurations pelo alertType, nao do corpo · configuracao sem URL devolve null (edge cai no fallback do corpo) · falha de leitura e sinalizada (edge para, nao usa o corpo) |
 | `src/hooks/__tests__/realtimeChannels.test.ts` | 2 | canais realtime · dois consumidores do mesmo hook nao reutilizam o canal ja subscrito |
 | `src/lib/__tests__/realtimeTopic.test.ts` | 2 | uniqueTopic · nao repete o topic entre duas montagens |
 | `supabase/functions/_shared/risk.test.ts` | 2 | cortes de risco batem com docs/agentes/regras-dominio.md · riskLevelFromScore classifica cada faixa |

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fdbc0b29a1` · branch `main` · 2026-12-03 20:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a46b9ad08b` · branch `main` · 2026-12-03 20:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -208,6 +208,7 @@
 | `SnapshotHealthReason` (TS) | fresh \| stale \| empty |  | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | `CRITICAL_SNAPSHOT_RESOURCES` (TS) | 'wallet_balance', 'wallet_flow_list', 'coupon_list_web', 'order_list_new', 'get_fleet', |  | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | `RecipientRole` (TS) | pickup_contact \| delivery_contact \| internal |  | `supabase/functions/send-notification/recipients.ts` |
+| `Canal` (TS) | whatsapp \| email \| slack \| bitrix24 \| n8n |  | `supabase/functions/test-notification/resolveDestino.ts` |
 | `ErrorAction` (TS) | fallback \| retry \| give_up \| alert |  | `supabase/functions/zapp-callback/payload.ts` |
 | `CALLBACK_EVENTS` (TS) | "message.status", "message.inbound", "message.outbound_manual", |  | `supabase/functions/zapp-callback/payload.ts` |
 | `PROVIDER_STATUSES` (TS) | "queued", "sent", "delivered", "read", "failed", "uncertain", |  | `supabase/functions/zapp-callback/payload.ts` |

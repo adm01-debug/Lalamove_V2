@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "fdbc0b29a1a85af302014d26c9e103c5945dda39",
+  "commit": "a46b9ad08bb4de388930510f9bc7b838db7cdb31",
   "branch": "main",
-  "data_commit": "2026-12-03T17:49:48-03:00",
+  "data_commit": "2026-12-03T17:53:55-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "a46b9ad",
+    "data": "2026-12-03",
+    "assunto": "fix(seguranca): fecha SSRF e destinatario arbitrario no teste de alertas (etapa 032) (#599)"
+   },
    {
     "sha": "fdbc0b2",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "35a9be1",
     "data": "2026-11-29",
     "assunto": "fix: disponibilidade do SLO nao fica mais negativa e bate com o grafico (#563)"
-   },
-   {
-    "sha": "d8aefed",
-    "data": "2026-11-29",
-    "assunto": "fix: botao \"Avaliar motorista\" volta a mostrar o resultado (etapa 070) (#559)"
    }
   ],
-  "arquivos_mudados_7d": 236,
+  "arquivos_mudados_7d": 239,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "pasta": "src/components/ui",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1243,
-  "arquivos_codigo": 812,
-  "linhas_codigo": 151716,
+  "arquivos_total": 1245,
+  "arquivos_codigo": 814,
+  "linhas_codigo": 152063,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 243,
+  "testes": 244,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 166,
-   "linhas": 34490
+   "arquivos": 168,
+   "linhas": 34837
   },
   "tailwind.config.ts": {
    "arquivos": 1,

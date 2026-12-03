@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fdbc0b29a1a85af302014d26c9e103c5945dda39",
+  "sha": "a46b9ad08bb4de388930510f9bc7b838db7cdb31",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-03 20:51 UTC",
-  "files_total": 1238,
-  "code_files": 1050,
-  "code_lines": 174361
+  "generated_at": "2026-12-03 20:54 UTC",
+  "files_total": 1240,
+  "code_files": 1052,
+  "code_lines": 174708
  },
  "version": "1.3.2",
- "facts_hash": "992880ec637b25ee",
+ "facts_hash": "b24ea023ee7f1e04",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 449,
+   ".ts": 451,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -23498,8 +23498,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 166,
-   "lines": 34490,
+   "files": 168,
+   "lines": 34837,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23844,6 +23844,7 @@
      "supabase/functions/check-driver-alerts/index.ts",
      "supabase/functions/job-worker/index.ts",
      "supabase/functions/send-notification/index.ts",
+     "supabase/functions/test-notification/resolveDestino.ts",
      "supabase/functions/test-notification/webhook.ts"
     ],
     "update": [
@@ -26907,6 +26908,11 @@
     "file": "supabase/functions/send-notification/recipients.ts",
     "name": "RecipientRole",
     "values": "pickup_contact | delivery_contact | internal"
+   },
+   {
+    "file": "supabase/functions/test-notification/resolveDestino.ts",
+    "name": "Canal",
+    "values": "whatsapp | email | slack | bitrix24 | n8n"
    },
    {
     "file": "supabase/functions/zapp-callback/payload.ts",
@@ -47031,6 +47037,38 @@
     "name": "rate limiter bloqueia acima do teto e libera após a janela"
    },
    {
+    "file": "supabase/functions/test-notification/resolveDestino.test.ts",
+    "name": "whatsapp dentro da configuracao e aceito"
+   },
+   {
+    "file": "supabase/functions/test-notification/resolveDestino.test.ts",
+    "name": "whatsapp fora da configuracao e recusado"
+   },
+   {
+    "file": "supabase/functions/test-notification/resolveDestino.test.ts",
+    "name": "um destinatario fora ja recusa o lote inteiro"
+   },
+   {
+    "file": "supabase/functions/test-notification/resolveDestino.test.ts",
+    "name": "e-mail compara sem diferenciar maiusculas"
+   },
+   {
+    "file": "supabase/functions/test-notification/resolveDestino.test.ts",
+    "name": "sem recipients herda os da configuracao (nada e bloqueado)"
+   },
+   {
+    "file": "supabase/functions/test-notification/resolveDestino.test.ts",
+    "name": "alerta sem destinatario configurado recusa envio ad-hoc"
+   },
+   {
+    "file": "supabase/functions/test-notification/resolveDestino.test.ts",
+    "name": "canal n8n e bitrix24 nao passam pela checagem de destinatario"
+   },
+   {
+    "file": "supabase/functions/test-notification/resolveDestino.test.ts",
+    "name": "alerta com mais de uma linha por canal: uniao das linhas e aceita"
+   },
+   {
     "file": "supabase/functions/test-notification/webhook.test.ts",
     "name": "URL sai de alert_configurations pelo alertType, nao do corpo"
    },
@@ -47041,6 +47079,38 @@
    {
     "file": "supabase/functions/test-notification/webhook.test.ts",
     "name": "falha de leitura e sinalizada (edge para, nao usa o corpo)"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "URL configurada no alerta sempre vence o corpo"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "sem URL no alerta e sem corpo: nada a chamar"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "corpo http e recusado (SSRF por downgrade)"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "corpo com host desconhecido e recusado"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "corpo de host ja conhecido em https e aceito"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "corpo que nao e URL e recusado"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "listKnownWebhookHosts agrega os hosts distintos e ignora invalidos"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.test.ts",
+    "name": "listKnownWebhookHosts devolve lista vazia em erro"
    },
    {
     "file": "supabase/functions/zapp-callback/inbound-exec.test.ts",
@@ -52331,8 +52401,16 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/test-notification/resolveDestino.ts",
+    "limit": "50"
+   },
+   {
     "file": "supabase/functions/test-notification/webhook.ts",
     "limit": "1"
+   },
+   {
+    "file": "supabase/functions/test-notification/webhook.ts",
+    "limit": "200"
    },
    {
     "file": "supabase/functions/zapp-callback/index.ts",
@@ -84025,7 +84103,7 @@
   },
   "supabase/functions/test-notification/index.ts": {
    "path": "supabase/functions/test-notification/index.ts",
-   "lines": 298,
+   "lines": 324,
    "tables": [
     {
      "table": "bitrix24_tokens",
@@ -84057,24 +84135,81 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/test-notification/resolveDestino.test.ts": {
+   "path": "supabase/functions/test-notification/resolveDestino.test.ts",
+   "lines": 116,
+   "is_test": true,
+   "tests": [
+    "whatsapp dentro da configuracao e aceito",
+    "whatsapp fora da configuracao e recusado",
+    "um destinatario fora ja recusa o lote inteiro",
+    "e-mail compara sem diferenciar maiusculas",
+    "sem recipients herda os da configuracao (nada e bloqueado)",
+    "alerta sem destinatario configurado recusa envio ad-hoc",
+    "canal n8n e bitrix24 nao passam pela checagem de destinatario",
+    "alerta com mais de uma linha por canal: uniao das linhas e aceita"
+   ]
+  },
+  "supabase/functions/test-notification/resolveDestino.ts": {
+   "path": "supabase/functions/test-notification/resolveDestino.ts",
+   "lines": 91,
+   "exports": [
+    "type Canal",
+    "function resolveDestino"
+   ],
+   "tables": [
+    {
+     "table": "alert_configurations",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "alert_configurations": [
+     "alert_type"
+    ]
+   },
+   "enums": [
+    {
+     "name": "Canal",
+     "values": "whatsapp | email | slack | bitrix24 | n8n"
+    }
+   ],
+   "pagination": [
+    "50"
+   ]
+  },
   "supabase/functions/test-notification/webhook.test.ts": {
    "path": "supabase/functions/test-notification/webhook.test.ts",
-   "lines": 81,
+   "lines": 148,
    "is_test": true,
    "tests": [
     "URL sai de alert_configurations pelo alertType, nao do corpo",
     "configuracao sem URL devolve null (edge cai no fallback do corpo)",
-    "falha de leitura e sinalizada (edge para, nao usa o corpo)"
+    "falha de leitura e sinalizada (edge para, nao usa o corpo)",
+    "URL configurada no alerta sempre vence o corpo",
+    "sem URL no alerta e sem corpo: nada a chamar",
+    "corpo http e recusado (SSRF por downgrade)",
+    "corpo com host desconhecido e recusado",
+    "corpo de host ja conhecido em https e aceito",
+    "corpo que nao e URL e recusado",
+    "listKnownWebhookHosts agrega os hosts distintos e ignora invalidos",
+    "listKnownWebhookHosts devolve lista vazia em erro"
    ]
   },
   "supabase/functions/test-notification/webhook.ts": {
    "path": "supabase/functions/test-notification/webhook.ts",
-   "lines": 45,
+   "lines": 92,
    "exports": [
     "interface WebhookLookupClient",
-    "function resolveN8nWebhook"
+    "function resolveN8nWebhook",
+    "function resolveN8nTarget",
+    "function listKnownWebhookHosts"
    ],
    "tables": [
+    {
+     "table": "alert_configurations",
+     "op": "select"
+    },
     {
      "table": "alert_configurations",
      "op": "select"
@@ -84087,7 +84222,8 @@
     ]
    },
    "pagination": [
-    "1"
+    "1",
+    "200"
    ]
   },
   "supabase/functions/zapp-callback/inbound-exec.test.ts": {
@@ -85624,10 +85760,24 @@
   }
  },
  "git": {
-  "sha": "fdbc0b29a1a85af302014d26c9e103c5945dda39",
+  "sha": "a46b9ad08bb4de388930510f9bc7b838db7cdb31",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "a46b9ad",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): fecha SSRF e destinatario arbitrario no teste de alertas (etapa 032) (#599)",
+    "files": [
+     "src/components/map/markerFactories.ts",
+     "supabase/functions/test-notification/index.ts",
+     "supabase/functions/test-notification/resolveDestino.test.ts",
+     "supabase/functions/test-notification/resolveDestino.ts",
+     "supabase/functions/test-notification/webhook.test.ts",
+     "supabase/functions/test-notification/webhook.ts"
+    ]
+   },
    {
     "sha": "fdbc0b2",
     "date": "2026-12-03",
@@ -85967,25 +86117,12 @@
      "src/hooks/useCacheViews.ts",
      "src/pages/CacheMonitoringPage.tsx"
     ]
-   },
-   {
-    "sha": "08788e7",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: graficos agrupam e rotulam pelo dia local da operacao (etapa 140) (#554)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useAnalyticsData.ts",
-     "src/lib/localDay.test.ts",
-     "src/lib/localDay.ts",
-     "src/pages/DeliveryMetricsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    20
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -86004,8 +86141,28 @@
     2
    ],
    [
-    "src/hooks/useAnalyticsData.ts",
-    2
+    "src/components/map/markerFactories.ts",
+    1
+   ],
+   [
+    "supabase/functions/test-notification/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/test-notification/resolveDestino.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/test-notification/resolveDestino.ts",
+    1
+   ],
+   [
+    "supabase/functions/test-notification/webhook.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/test-notification/webhook.ts",
+    1
    ],
    [
     "scripts/ci/check-edge-error-exposure-baseline.json",
@@ -86041,26 +86198,6 @@
    ],
    [
     "supabase/functions/_shared/auth.ts",
-    1
-   ],
-   [
-    "docs/pendencias/P-04-rotacionar-jwt-secret-painel.md",
-    1
-   ],
-   [
-    "docs/pendencias/P-10-scripts-chaves-legacy.md",
-    1
-   ],
-   [
-    "docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md",
-    1
-   ],
-   [
-    "docs/LALAMOVE_MASTER_ANALYSIS.md",
-    1
-   ],
-   [
-    "docs/agentes/lalamove-api.md",
     1
    ]
   ]
