@@ -9,7 +9,13 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { whatsAppTestSender, WHATSAPP_TEST_MISSING_CONFIG } from "../_shared/channels/whatsapp-test.ts";
 import { requireRole } from "../_shared/auth.ts";
-import { resolveN8nWebhook, type WebhookLookupClient } from "./webhook.ts";
+import {
+  listKnownWebhookHosts,
+  resolveN8nTarget,
+  resolveN8nWebhook,
+  type WebhookLookupClient,
+} from "./webhook.ts";
+import { resolveDestino } from "./resolveDestino.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 
@@ -63,17 +69,30 @@ serve(async (req) => {
     
     const testMessage = `🧪 TESTE - Alerta ${alertType}\n\nEsta é uma mensagem de teste do sistema de notificações.\n\nData/Hora: ${new Date().toLocaleString('pt-BR')}\nCanal: ${channel.toUpperCase()}`;
 
+    // Destinatario ad-hoc e bloqueado: so aceita o que ja esta gravado em
+    // alert_configurations para esse alerta. Antes, qualquer admin/manager
+    // mandava WhatsApp para um numero qualquer ou e-mail para um endereco
+    // qualquer usando as credenciais da empresa.
+    const destino = await resolveDestino(supabase, alertType, channel, recipients);
+    if (!destino.ok) {
+      return new Response(
+        JSON.stringify({ success: false, message: destino.message }),
+        { status: 403, headers: { ...corsFor(req), "Content-Type": "application/json" } },
+      );
+    }
+    const destinatarios = destino.recipients;
+
     let result: { success: boolean; message: string };
 
     switch (channel) {
       case 'whatsapp':
-        result = await testWhatsApp(testMessage, recipients);
+        result = await testWhatsApp(testMessage, destinatarios);
         break;
       case 'email':
-        result = await testEmail(testMessage, alertType, recipients);
+        result = await testEmail(testMessage, alertType, destinatarios);
         break;
       case 'slack':
-        result = await testSlack(testMessage, recipients);
+        result = await testSlack(testMessage, destinatarios);
         break;
       case 'bitrix24':
         result = await testBitrix24(testMessage, alertType);
@@ -271,7 +290,14 @@ async function testN8N(
   if (error) {
     return { success: false, message: "Falha ao ler a configuração do webhook N8N" };
   }
-  const allowedUrl = url ?? webhookUrl;
+  const alvo = resolveN8nTarget(url, webhookUrl, await listKnownWebhookHosts(supabase));
+  if (alvo.error) {
+    return { success: false, message: "URL de webhook fora da allowlist do alerta" };
+  }
+  if (!alvo.url) {
+    return { success: false, message: "Nenhuma URL de webhook N8N configurada" };
+  }
+  const allowedUrl = alvo.url;
 
   try {
     const response = await fetch(allowedUrl, {

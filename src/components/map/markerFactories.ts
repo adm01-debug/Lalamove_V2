@@ -97,7 +97,7 @@ export function createClusterMarkerElement(info: ClusterInfo): HTMLDivElement {
   const el = document.createElement('div');
   el.className = 'live-map-cluster-marker';
   el.innerHTML = `
-    <div role="img" aria-label="${a11y}${vehicleA11y}" title="${a11y}${vehicleA11y}" style="position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <div role="img" aria-label="${escapeHtml(a11y + vehicleA11y)}" title="${escapeHtml(a11y + vehicleA11y)}" style="position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;">
       ${tooltipHtml}
       <div style="position:relative;display:flex;align-items:center;justify-content:center;">
         <div style="position:absolute;inset:-8px;border-radius:50%;background:${statusHsl(level, 0.22)};animation:pulse-glow 2.5s infinite;z-index:-1;"></div>
@@ -190,7 +190,7 @@ export function createDriverMarkerElement(tracking: TrackingData, isSelected: bo
       <div class="marker-pulse" style="position:absolute;inset:-10px;border-radius:50%;background:${fade(pulseColor, 0.19)};animation:${animation};z-index:-1;"></div>
       
       <!-- Main Marker Stage 7: Backdrop filter and dynamic shadows -->
-      <div class="marker-core-wrapper" style="position:relative;display:flex;flex-direction:column;align-items:center;" role="img" aria-label="${statusA11y}" title="${statusA11y}">
+      <div class="marker-core-wrapper" style="position:relative;display:flex;flex-direction:column;align-items:center;" role="img" aria-label="${escapeHtml(statusA11y)}" title="${escapeHtml(statusA11y)}">
         <div class="marker-core" style="width:${coreSize}px;height:${coreSize}px;background:linear-gradient(135deg,${statusColor},${fade(statusColor, 0.87)});border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px ${fade(statusColor, 0.5)}, 0 0 0 ${isSelected ? '6px' : '3px'} rgba(255,255,255,0.95);border:2.5px solid white;font-size:${iconFont}px;transform:${isSelected ? 'scale(1.2)' : 'scale(1)'};transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);overflow:hidden;backdrop-filter:blur(4px);">
           <div style="transform: rotate(${heading}deg); transition: transform 0.4s ease;">${icon}</div>
           ${statusLevel !== 'operational' ? `
