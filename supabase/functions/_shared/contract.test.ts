@@ -75,7 +75,6 @@ const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
   "check-external-api": { service: "lalamove" },
   "test-notification": { channel: "email", alertType: "STOP" },
   "geo-gateway": { action: "provider-status" },
-  "apply-fixes": { action: "fix_dashboard" },
   // Contratos de corpo opcional: a Edge Function não lê a entrada, então `{}`
   // é o payload mínimo válido (ver OPTIONAL_BODY_CONTRACTS em schemas.ts).
   "bitrix24-process-queue": {},
@@ -84,7 +83,6 @@ const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
   "get-mapbox-token": {},
   "lalamove-token-refresh": {},
   "rotate-tokens": {},
-  "seed-fix-rls": {},
   "simulate-driver-movement": {},
   "llm-wh": {
     eventType: "ORDER_STATUS_CHANGED",
@@ -138,7 +136,6 @@ const WRONG_TYPE: Record<ContractName, FieldCase> = {
     payload: { action: "place-details", place_id: 123 },
     field: "place_id",
   },
-  "apply-fixes": { payload: { action: 123 }, field: "action" },
   "bitrix24-process-queue": { payload: { time: 123 }, field: "time" },
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
@@ -148,7 +145,6 @@ const WRONG_TYPE: Record<ContractName, FieldCase> = {
   },
   "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
   "rotate-tokens": { payload: { source: 123 }, field: "source" },
-  "seed-fix-rls": { payload: { time: 123 }, field: "time" },
   "simulate-driver-movement": { payload: { cursor: "1" }, field: "cursor" },
   "llm-wh": { payload: { event: 123 }, field: "event" },
   "bitrix24-sync": {
@@ -205,7 +201,6 @@ const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
     payload: { action: "place-details", place_id: "" },
     field: "place_id",
   },
-  "apply-fixes": { payload: { action: "" }, field: "action" },
   // Contratos de corpo opcional não leem campo nenhum: `null` em campo tipado
   // é o único "vazio" que o contrato rejeita.
   "bitrix24-process-queue": { payload: { time: 123 }, field: "time" },
@@ -214,7 +209,6 @@ const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   "get-mapbox-token": { payload: { healthCheck: null }, field: "healthCheck" },
   "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
   "rotate-tokens": { payload: { source: 123 }, field: "source" },
-  "seed-fix-rls": { payload: { time: 123 }, field: "time" },
   "simulate-driver-movement": { payload: { steps: 0 }, field: "steps" },
   "llm-wh": { payload: { event: "" }, field: "event" },
   "bitrix24-sync": {
@@ -783,23 +777,10 @@ Deno.test("[llm-wh] envelope cru da Lalamove passa sem perder campos", () => {
   }
 });
 
-Deno.test("[apply-fixes] única ação aceita é fix_dashboard", () => {
-  assert(
-    validateContract(getSchema("apply-fixes", "v1"), {
-      action: "fix_dashboard",
-    }, "v1").ok,
-  );
-  const bad = validateContract(getSchema("apply-fixes", "v1"), {
-    action: "fix_rls",
-  }, "v1");
-  assert(!bad.ok);
-  if (!bad.ok) assert(bad.body.error.fields.some((f) => f.field === "action"));
-});
-
 Deno.test("cobertura: todas as Edge Functions com entrada estão no registro", () => {
-  // Guarda contra regressão: as 27 Edge Functions com entrada estão cobertas.
+  // Guarda contra regressão: as 25 Edge Functions com entrada estão cobertas.
   // Uma função nova sem contrato tem de falhar aqui (e nas fixtures tipadas).
-  assertEquals(Object.keys(CONTRACT_REGISTRY).length, 27);
+  assertEquals(Object.keys(CONTRACT_REGISTRY).length, 25);
 });
 
 // ── lalamove-api: o input validado é query + corpo (a query vence) ───────────
