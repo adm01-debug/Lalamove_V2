@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 578,
- "arestas": 1913,
+ "nos": 576,
+ "arestas": 1907,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -37,15 +37,11 @@
    "importado_por": 34
   },
   {
-   "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 32
-  },
-  {
    "arquivo": "src/components/ui/label.tsx",
    "importado_por": 31
   },
   {
-   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "arquivo": "supabase/functions/_shared/contract.ts",
    "importado_por": 30
   },
   {
@@ -53,8 +49,8 @@
    "importado_por": 28
   },
   {
-   "arquivo": "supabase/functions/_shared/telemetry.ts",
-   "importado_por": 27
+   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "importado_por": 28
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -62,6 +58,10 @@
   },
   {
    "arquivo": "src/types/index.ts",
+   "importado_por": 25
+  },
+  {
+   "arquivo": "supabase/functions/_shared/telemetry.ts",
    "importado_por": 25
   },
   {

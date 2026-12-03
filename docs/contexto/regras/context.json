@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ee0b0f1403803f03914aa407a21db92c4ed7b05b",
+  "sha": "fdbc0b29a1a85af302014d26c9e103c5945dda39",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-03 20:50 UTC",
-  "files_total": 1240,
-  "code_files": 1052,
-  "code_lines": 174678
+  "generated_at": "2026-12-03 20:51 UTC",
+  "files_total": 1238,
+  "code_files": 1050,
+  "code_lines": 174361
  },
  "version": "1.3.2",
- "facts_hash": "ac47a8602c0377d1",
+ "facts_hash": "992880ec637b25ee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 451,
+   ".ts": 449,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -19394,26 +19394,6 @@
   ],
   "edge_functions": [
    {
-    "name": "apply-fixes",
-    "file": "supabase/functions/apply-fixes/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [],
-    "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
     "name": "bitrix24-process-queue",
     "file": "supabase/functions/bitrix24-process-queue/index.ts",
     "methods": [
@@ -20094,31 +20074,6 @@
      "AI Gateway error: ${response.status}",
      "LOVABLE_API_KEY is not configured",
      "SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is not configured"
-    ],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
-    "name": "seed-fix-rls",
-    "file": "supabase/functions/seed-fix-rls/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [
-     "user_roles"
-    ],
-    "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [
-     "Forbidden: requires admin or manager role",
-     "Unauthorized"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -22424,7 +22379,7 @@
   {
    "module": "scripts",
    "files": 148,
-   "lines": 33774,
+   "lines": 33759,
    "tables": [
     "a",
     "active_tracking",
@@ -23543,8 +23498,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 168,
-   "lines": 34792,
+   "files": 166,
+   "lines": 34490,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23706,7 +23661,6 @@
     "supabase/functions/_shared/messaging/registry.ts",
     "supabase/functions/_shared/messaging/router.test.ts",
     "supabase/functions/_shared/messaging/router.ts",
-    "supabase/functions/apply-fixes/index.ts",
     "supabase/functions/bitrix24-process-queue/index.ts",
     "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
@@ -23735,7 +23689,8 @@
     "supabase/functions/geo-gateway/metering.ts",
     "supabase/functions/geo-gateway/polyline.test.ts",
     "supabase/functions/geo-gateway/polyline.ts",
-    "supabase/functions/geo-gateway/rate-limit.test.ts"
+    "supabase/functions/geo-gateway/rate-limit.test.ts",
+    "supabase/functions/geo-gateway/rate-limit.ts"
    ]
   },
   {
@@ -24724,7 +24679,6 @@
      "supabase/functions/_shared/auth.ts",
      "supabase/functions/geo-admin/index.ts",
      "supabase/functions/route-analyzer/gate.ts",
-     "supabase/functions/seed-fix-rls/index.ts",
      "supabase/functions/simulate-driver-movement/index.ts"
     ],
     "ref": [
@@ -25609,7 +25563,6 @@
     "scripts/uapi-collector/collect.mjs",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/telemetry.ts",
-    "supabase/functions/apply-fixes/index.ts",
     "supabase/functions/bitrix24-process-queue/index.ts",
     "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
@@ -25630,7 +25583,6 @@
     "supabase/functions/passkey-login/index.ts",
     "supabase/functions/rotate-tokens/index.ts",
     "supabase/functions/route-analyzer/index.ts",
-    "supabase/functions/seed-fix-rls/index.ts",
     "supabase/functions/send-notification/index.ts",
     "supabase/functions/simulate-driver-movement/index.ts",
     "supabase/functions/test-notification/index.ts",
@@ -25646,7 +25598,6 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/logger.ts",
     "supabase/functions/_shared/telemetry.ts",
-    "supabase/functions/apply-fixes/index.ts",
     "supabase/functions/bitrix24-process-queue/index.ts",
     "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
@@ -25668,7 +25619,6 @@
     "supabase/functions/passkey-login/index.ts",
     "supabase/functions/rotate-tokens/index.ts",
     "supabase/functions/route-analyzer/index.ts",
-    "supabase/functions/seed-fix-rls/index.ts",
     "supabase/functions/send-notification/index.ts",
     "supabase/functions/simulate-driver-movement/index.ts",
     "supabase/functions/test-notification/index.ts",
@@ -25790,10 +25740,6 @@
    ],
    "end_order_tracking": [
     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
-   ],
-   "exec": [
-    "supabase/functions/apply-fixes/index.ts",
-    "supabase/functions/seed-fix-rls/index.ts"
    ],
    "exec_sql": [
     "scripts/fix-dashboard-via-api.ts",
@@ -26293,14 +26239,6 @@
     "name": "cronWorkerBody",
     "kind": "object",
     "body": "{ time: z.string().optional().nullable(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/_shared/schemas.ts",
-    "name": "applyFixesV1",
-    "kind": "object",
-    "body": "{ action: z.literal(\"fix_dashboard\"), }",
     "refines": [],
     "chain": []
    },
@@ -26858,7 +26796,7 @@
    {
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "ContractName",
-    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | apply-fixes | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | seed-fix-rls | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
+    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
    },
    {
     "file": "supabase/functions/_shared/template.ts",
@@ -28548,14 +28486,6 @@
     "msg": "SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is not configured"
    },
    {
-    "file": "supabase/functions/seed-fix-rls/index.ts",
-    "msg": "Forbidden: requires admin or manager role"
-   },
-   {
-    "file": "supabase/functions/seed-fix-rls/index.ts",
-    "msg": "Unauthorized"
-   },
-   {
     "file": "supabase/functions/send-notification/index.ts",
     "msg": "Bitrix24 error: ${response.statusText}"
    },
@@ -28883,10 +28813,6 @@
    },
    {
     "file": "supabase/functions/route-analyzer/gate.ts",
-    "value": "service_role"
-   },
-   {
-    "file": "supabase/functions/seed-fix-rls/index.ts",
     "value": "service_role"
    },
    {
@@ -38191,18 +38117,6 @@
     "kind": "filtra"
    },
    {
-    "file": "supabase/functions/seed-fix-rls/index.ts",
-    "field": "role",
-    "value": "service_role",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/seed-fix-rls/index.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "filtra"
-   },
-   {
     "file": "supabase/functions/send-notification/index.ts",
     "field": "type",
     "value": "notification",
@@ -44599,10 +44513,6 @@
    {
     "file": "supabase/functions/_shared/contract.test.ts",
     "name": "[llm-wh] envelope cru da Lalamove passa sem perder campos"
-   },
-   {
-    "file": "supabase/functions/_shared/contract.test.ts",
-    "name": "[apply-fixes] única ação aceita é fix_dashboard"
    },
    {
     "file": "supabase/functions/_shared/contract.test.ts",
@@ -53546,7 +53456,6 @@
       "escreve:supabase/functions/_shared/auth.ts",
       "filtra:supabase/functions/geo-admin/index.ts",
       "filtra:supabase/functions/route-analyzer/gate.ts",
-      "filtra:supabase/functions/seed-fix-rls/index.ts",
       "filtra:supabase/functions/simulate-driver-movement/index.ts"
      ],
      "manager": [
@@ -53579,7 +53488,6 @@
       "compara:supabase/functions/geo-admin/index.ts",
       "compara:supabase/functions/geo-gateway/rate-limit.ts",
       "compara:supabase/functions/route-analyzer/gate.ts",
-      "compara:supabase/functions/seed-fix-rls/index.ts",
       "compara:supabase/functions/send-notification/index.ts",
       "compara:supabase/functions/simulate-driver-movement/index.ts"
      ],
@@ -55082,7 +54990,6 @@
    "supabase/functions/_shared/auth.test.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/telemetry.ts",
-   "supabase/functions/apply-fixes/index.ts",
    "supabase/functions/bitrix24-process-queue/index.ts",
    "supabase/functions/bitrix24-sync/index.ts",
    "supabase/functions/check-driver-alerts/index.ts",
@@ -55115,7 +55022,6 @@
    "supabase/functions/route-analyzer/gate.test.ts",
    "supabase/functions/route-analyzer/gate.ts",
    "supabase/functions/route-analyzer/index.ts",
-   "supabase/functions/seed-fix-rls/index.ts",
    "supabase/functions/send-notification/index.ts",
    "supabase/functions/simulate-driver-movement/index.ts",
    "supabase/functions/test-notification/index.ts",
@@ -59882,14 +59788,6 @@
    },
    {
     "kind": "rpc",
-    "msg": "RPC `exec` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/apply-fixes/index.ts",
-     "supabase/functions/seed-fix-rls/index.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
     "msg": "RPC `exec_sql` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/fix-dashboard-via-api.ts",
@@ -61736,7 +61634,7 @@
   },
   "scripts/ci/check-edge-error-exposure.unit.mjs": {
    "path": "scripts/ci/check-edge-error-exposure.unit.mjs",
-   "lines": 257,
+   "lines": 242,
    "errors": [
     "), { recursive: true });\n  mkdirSync(path.join(raiz, "
    ],
@@ -77967,7 +77865,7 @@
   },
   "supabase/functions/_shared/contract.test.ts": {
    "path": "supabase/functions/_shared/contract.test.ts",
-   "lines": 1018,
+   "lines": 999,
    "is_test": true,
    "errors": [
     ": {\n    payload: { ...VALID_PAYLOADS[",
@@ -78026,7 +77924,6 @@
     "[external-companies] tabela fora da allowlist retorna 422",
     "[external-companies] defaults do contrato (table/limit/offset) são aplicados",
     "[llm-wh] envelope cru da Lalamove passa sem perder campos",
-    "[apply-fixes] única ação aceita é fix_dashboard",
     "cobertura: todas as Edge Functions com entrada estão no registro",
     "[lalamove-api] action vinda apenas da query é aceita",
     "[lalamove-api] orderId vindo apenas da query é aceito",
@@ -78326,7 +78223,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1115,
+   "lines": 1100,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -78420,13 +78317,6 @@
      "name": "cronWorkerBody",
      "kind": "object",
      "body": "{ time: z.string().optional().nullable(), }",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "applyFixesV1",
-     "kind": "object",
-     "body": "{ action: z.literal(\"fix_dashboard\"), }",
      "refines": [],
      "chain": []
     },
@@ -78563,7 +78453,7 @@
    "enums": [
     {
      "name": "ContractName",
-     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | apply-fixes | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | seed-fix-rls | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
+     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
     }
    ],
    "rule_comments": [
@@ -79670,18 +79560,6 @@
      "body": "if (role === \"driver\" && hasActiveOrder) { return { suppressed: false, releaseAt: null }; } if (!isInQuietHours(at, quiet)) return { suppressed: false, releaseAt: null }; const hour = localHour(at, quiet.timezoneOffsetMinutes); // Quantas horas faltam para `endHour`. const hoursUntilOpen = quiet.endHour > hour ? quiet.endHour - hour : 24 - hour + quiet.endHour; const releaseAt = new Date( at.getTime() + hoursUntilOpen * 3_600_000 - (at.getTime() % 3_600_000), ); return { suppressed: true, releas …"
     }
    ]
-  },
-  "supabase/functions/apply-fixes/index.ts": {
-   "path": "supabase/functions/apply-fixes/index.ts",
-   "lines": 79,
-   "rpc": [
-    "exec"
-   ],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "uses_service_role": true
   },
   "supabase/functions/bitrix24-process-queue/index.ts": {
    "path": "supabase/functions/bitrix24-process-queue/index.ts",
@@ -83632,51 +83510,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/seed-fix-rls/index.ts": {
-   "path": "supabase/functions/seed-fix-rls/index.ts",
-   "lines": 189,
-   "tables": [
-    {
-     "table": "user_roles",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "user_roles": [
-     "expires_at",
-     "is_active",
-     "role",
-     "user_id"
-    ]
-   },
-   "rpc": [
-    "exec"
-   ],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "errors": [
-    "Forbidden: requires admin or manager role",
-    "Unauthorized"
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "service_role",
-     "kind": "compara"
-    },
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "filtra"
-    }
-   ],
-   "role_checks": [
-    "service_role"
-   ],
-   "uses_service_role": true
-  },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
    "lines": 1479,
@@ -85791,10 +85624,25 @@
   }
  },
  "git": {
-  "sha": "ee0b0f1403803f03914aa407a21db92c4ed7b05b",
+  "sha": "fdbc0b29a1a85af302014d26c9e103c5945dda39",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "fdbc0b2",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "chore(seguranca): remove as edges de DDL destrutivo apply-fixes e seed-fix-rls (etapa 030) (#598)",
+    "files": [
+     "scripts/ci/check-edge-error-exposure-baseline.json",
+     "scripts/ci/check-edge-error-exposure.unit.mjs",
+     "scripts/db-audit/known-violations.json",
+     "supabase/functions/_shared/contract.test.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/apply-fixes/index.ts",
+     "supabase/functions/seed-fix-rls/index.ts"
+    ]
+   },
    {
     "sha": "ee0b0f1",
     "date": "2026-12-03",
@@ -86132,15 +85980,6 @@
      "src/lib/localDay.ts",
      "src/pages/DeliveryMetricsPage.tsx"
     ]
-   },
-   {
-    "sha": "276937d",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: shorthand invalido no payload do canal n8n quebrava o deploy das edges (#552)",
-    "files": [
-     "supabase/functions/send-notification/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -86169,6 +86008,34 @@
     2
    ],
    [
+    "scripts/ci/check-edge-error-exposure-baseline.json",
+    1
+   ],
+   [
+    "scripts/ci/check-edge-error-exposure.unit.mjs",
+    1
+   ],
+   [
+    "scripts/db-audit/known-violations.json",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contract.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
+    1
+   ],
+   [
+    "supabase/functions/apply-fixes/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/seed-fix-rls/index.ts",
+    1
+   ],
+   [
     "supabase/functions/_shared/auth.test.ts",
     1
    ],
@@ -86194,34 +86061,6 @@
    ],
    [
     "docs/agentes/lalamove-api.md",
-    1
-   ],
-   [
-    "docs/agentes/mapa-repo.md",
-    1
-   ],
-   [
-    "docs/integracoes/README.md",
-    1
-   ],
-   [
-    "lalamove_cron_setup.sh",
-    1
-   ],
-   [
-    "lalamove_documentacao_completa.md.pdf",
-    1
-   ],
-   [
-    "lalamove_n8n_integration.md",
-    1
-   ],
-   [
-    "lalamove_order_history_full.md",
-    1
-   ],
-   [
-    "lalamove_setup_guide.html",
     1
    ]
   ]

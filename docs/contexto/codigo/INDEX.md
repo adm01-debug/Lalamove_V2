@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee0b0f1403803f03914aa407a21db92c4ed7b05b` (2026-12-03T17:49:29-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `fdbc0b29a1a85af302014d26c9e103c5945dda39` (2026-12-03T17:49:48-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (699), SQL (230), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (697), SQL (230), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1245 |
-| arquivos_codigo | 814 |
-| linhas_codigo | 152033 |
+| arquivos_total | 1243 |
+| arquivos_codigo | 812 |
+| linhas_codigo | 151716 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 8 |
@@ -45,7 +45,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | modulos | 43 |
 | componentes | 224 |
 | hooks | 102 |
-| edge_functions | 30 |
+| edge_functions | 28 |
 | tabelas | 95 |
 | migrations | 219 |
 | cron_jobs | 24 |
@@ -79,7 +79,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/map | 0 | 0 | 20 | 22 | 2 | 4 |
 | components/orders | 0 | 0 | 10 | 37 | 7 | 8 |
 | components/ui | 0 | 0 | 63 | 8 | 0 | 0 |
-| functions | 0 | 0 | 97 | 0 | 7 | 49 |
+| functions | 0 | 0 | 95 | 0 | 7 | 49 |
 | hooks | 0 | 0 | 87 | 232 | 16 | 54 |
 | lib | 0 | 0 | 41 | 8 | 3 | 0 |
 | pages | 49 | 56 | 57 | 211 | 15 | 54 |
@@ -201,7 +201,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - [Sistema] Telemetria BD → `/telemetria` (papel admin)
 
 ## Edge functions
-- `apply-fixes` [Manutenção/DDL] — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `bitrix24-process-queue` [Bitrix24] — tabelas: bitrix24_activities, bitrix24_stage_mappings, bitrix24_sync, bitrix24_tokens; chamada por 1 arquivo(s) do front
 - `bitrix24-sync` [Bitrix24] — tabelas: bitrix24_activities, bitrix24_stage_mappings, bitrix24_sync, bitrix24_tokens, lalamove_orders; chamada por 1 arquivo(s) do front
 - `check-driver-alerts` [Notificações/Alertas] — tabelas: active_tracking, alert_configurations, alerts; chamada por 0 arquivo(s) do front
@@ -225,7 +224,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `passkey-login` — tabelas: user_passkeys, webauthn_challenges; chamada por 1 arquivo(s) do front
 - `rotate-tokens` [Segredos/token] — tabelas: alerts, bitrix24_tokens; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `route-analyzer` [Lovable AI (custo por token)] — tabelas: alerts, drivers, lalamove_orders, user_roles; chamada por 1 arquivo(s) do front
-- `seed-fix-rls` [Manutenção/DDL] — tabelas: user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `send-notification` [Notificações/Alertas] — tabelas: active_tracking, alert_configurations, alerts, alerts_sent, bitrix24_tokens, drivers, geo_defaults, job_queue, lalamove_orders, order_geo_events; chamada por 1 arquivo(s) do front
 - `simulate-driver-movement` [Motoristas] — tabelas: active_tracking, tracking_events, user_roles; chamada por 1 arquivo(s) do front
 - `telemetry-csp-report` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
@@ -260,7 +258,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 
 ## Integrações externas
 - SDKs: CSV (papaparse), IndexedDB (idb), Lovable Cloud, Mapbox GL, Postgres (pg, scripts), Recharts, Supabase, Web Vitals, i18next, jsPDF (export), react-query, zod, zustand
-- serviços por edge: Lalamove API v3 (5), Notificações/Alertas (5), Dados externos (3), Bitrix24 (2), Manutenção/DDL (2), Motoristas (2), Fila de jobs (1), Lovable AI (custo por token) (1), Mapbox (1), Segredos/token (1)
+- serviços por edge: Lalamove API v3 (5), Notificações/Alertas (5), Dados externos (3), Bitrix24 (2), Motoristas (2), Fila de jobs (1), Lovable AI (custo por token) (1), Mapbox (1), Segredos/token (1)
 - hosts mais citados: iecgydonctmabiijadsf.supabase.co, api.supabase.com, api.mapbox.com, www.google.com, br-uapi.lalamove.com, lalamove-v2.vercel.app, supabase.com, web.lalamove.com, api.resend.com, maps.googleapis.com, routes.googleapis.com, x.supabase.co, a.tile.openstreetmap.org, abc.supabase.co, addressvalidation.googleapis.com
 - webhooks recebidos (verify_jwt=false): lalamove-webhook, llm-wh, mcp-query, telemetry-csp-report
 - env de integração (só NOMES, nunca valores): BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BITRIX24_WEBHOOK_URL, EVOLUTION_API_KEY, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY, EXTERNAL_SUPABASE_URL, GOOGLE_MAPS_API_KEY, LALAMOVE_API_KEY, LALAMOVE_API_SECRET, LALAMOVE_BASE_URL, LALAMOVE_TRUSTED_IPS, LALAMOVE_UNIFIED_PROXY_KEY, LALAMOVE_UNIFIED_PROXY_URL, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, MAPBOX_SERVER_TOKEN, MAPBOX_TOKENS_API_TOKEN, MAPBOX_USERNAME, RESEND_API_KEY, SLACK_WEBHOOK_URL, SUPABASE_ANON_KEY, SUPABASE_PROJECT_REF, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_URL, ZAPP_CALLBACK_SECRET
@@ -279,13 +277,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - menu_visivel_sem_acesso: 7 — ex.: Alertas -> /alerts (menu: todos; rota: operator), Avaliações -> /evaluations (menu: todos; rota: operator), Incidentes -> /incidents (menu: todos; rota: operator)
 - componentes_ambiguos: 0
 - menu_sem_destino: 0
-- edges_orfas: 6 — ex.: apply-fixes, external-db-bridge, geo-admin
+- edges_orfas: 4 — ex.: external-db-bridge, geo-admin, rotate-tokens
 - edges_chamadas_sem_pasta: 0
 - edges_sem_verify_jwt: 4 — ex.: lalamove-webhook, llm-wh, mcp-query
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 2 — ex.: supplier_branches, suppliers
 - tabelas_com_drift_migration_vs_types: 4 — ex.: geo_budget, geo_cache, message_templates
-- rpcs_sem_definicao: 1 — ex.: exec
+- rpcs_sem_definicao: 0
 - componentes_orfaos: 5 — ex.: src/components/approvals/SwipeableApprovalCard.tsx, src/components/debug/AuditReportGenerator.tsx, src/components/ui/chart.tsx
 - componentes_com_nome_duplicado: 5 — ex.: ExtendedFAB, MiniFAB, QuickActionsPanel
 - scripts_orfaos: 3 — ex.: scripts/deploy-gateway.ps1, scripts/fix_corrupted_imports.py, scripts/fix_logs.py
@@ -295,8 +293,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10411 nós · 21789 arestas · 741 comunidades · grafo do commit `ee0b0f14`
-- comunidades maiores: cn (283), lucide-react (197), App.tsx (165), vitest (150), geo-gateway/index.ts (141), NewOrderDialog.tsx (128), AlertsPage.tsx (100), DashboardRedesigned.tsx (91), ref_node_url (89), Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144) (83), dependencies (81), send-notification/index.ts (76)
+- 10405 nós · 21765 arestas · 752 comunidades · grafo do commit `fdbc0b29`
+- comunidades maiores: cn (242), lucide-react (146), react (141), NewOrderDialog.tsx (140), badge.tsx (119), AppLayout.tsx (95), send-notification/index.ts (94), ref_node_url (94), ref_https (93), dependencies (81), gerar.mjs (76), package.json (72)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -304,12 +302,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (40)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (18)
-- supabase/functions/_shared/schemas.ts (15)
+- supabase/functions/_shared/schemas.ts (16)
 - supabase/functions/lalamove-api/index.ts (14)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/job-worker/index.ts (13)
 - supabase/functions/lalamove-uapi/index.ts (13)
-- supabase/functions/send-notification/index.ts (13)
+- supabase/functions/send-notification/index.ts (12)
 - docs/planos/PLANO_MAPBOX_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/external-companies/index.ts (11)
@@ -396,6 +394,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-03 `fdbc0b2` chore(seguranca): remove as edges de DDL destrutivo apply-fixes e seed-fix-rls (etapa 030) (#598)
 - 2026-12-03 `ee0b0f1` fix(lalamove): cancelar pedido deixa de responder 500 depois de cancelar de fato (etapa 029) (#597)
 - 2026-12-03 `95728b0` fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)
 - 2026-12-03 `9587ee1` docs(pendencias): P-04 e P-10 alinhados a evidencia de 03/12 (etapa 021) (#594)
@@ -410,7 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-11-29 `e16bcd5` fix: extras pagos escolhidos na tela passam a chegar na cotacao (A-057) (#575)
 - 2026-11-29 `d5d572b` fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)
 - 2026-11-29 `50cf2da` chore: runbook de mensageria para de prometer o que nao esta no ar (#572)
-- 2026-11-29 `48b93ee` fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

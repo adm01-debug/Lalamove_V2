@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee0b0f1403` · branch `main` · 2026-12-03 20:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fdbc0b29a1` · branch `main` · 2026-12-03 20:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -116,7 +116,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 150 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 148 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -156,7 +156,6 @@
 - `supabase/functions/_shared/auth.test.ts`
 - `supabase/functions/_shared/auth.ts`
 - `supabase/functions/_shared/telemetry.ts`
-- `supabase/functions/apply-fixes/index.ts`
 - `supabase/functions/bitrix24-process-queue/index.ts`
 - `supabase/functions/bitrix24-sync/index.ts`
 - `supabase/functions/check-driver-alerts/index.ts`
@@ -189,7 +188,6 @@
 - `supabase/functions/route-analyzer/gate.test.ts`
 - `supabase/functions/route-analyzer/gate.ts`
 - `supabase/functions/route-analyzer/index.ts`
-- `supabase/functions/seed-fix-rls/index.ts`
 - `supabase/functions/send-notification/index.ts`
 - `supabase/functions/simulate-driver-movement/index.ts`
 - `supabase/functions/test-notification/index.ts`

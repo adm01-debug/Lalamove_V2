@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee0b0f1403` · branch `main` · 2026-12-03 20:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fdbc0b29a1` · branch `main` · 2026-12-03 20:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -818,7 +818,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `updated` | escreve | `supabase/functions/job-worker/index.ts` |
 | `status` | `valid` | compara | `supabase/functions/_shared/messaging/notify-driver.ts` |
 | `status` | `verified` | compara, escreve | `src/components/auth/MFASettings.tsx`<br>`src/hooks/useMFA.ts`<br>`supabase/functions/lalamove-uapi/index.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/lib/roles.ts`<br>`src/pages/PermissionsPage.tsx`<br>`src/pages/ProfilePage.tsx`<br>`supabase/functions/_shared/auth.ts`<br>`supabase/functions/geo-admin/index.ts`<br>… +3 |
+| `role` | `admin` | compara, escreve, filtra | `src/lib/roles.ts`<br>`src/pages/PermissionsPage.tsx`<br>`src/pages/ProfilePage.tsx`<br>`supabase/functions/_shared/auth.ts`<br>`supabase/functions/geo-admin/index.ts`<br>… +2 |
 | `role` | `assistant` | compara, escreve | `src/components/dashboard/AIRouteChatbot.tsx` |
 | `role` | `delivery_contact` | compara, escreve | `supabase/functions/job-worker/index.ts`<br>`supabase/functions/send-notification/index.ts` |
 | `role` | `driver` | compara, escreve | `supabase/functions/_shared/messaging/dispatch.ts`<br>`supabase/functions/_shared/messaging/router.ts`<br>`supabase/functions/zapp-callback/ledger.ts` |
@@ -826,7 +826,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `operator` | compara | `src/lib/roles.ts`<br>`src/pages/PermissionsPage.tsx` |
 | `role` | `option` | compara | `src/components/ui/accessible-card.tsx` |
 | `role` | `pickup_contact` | escreve | `supabase/functions/_shared/messaging/router.ts`<br>`supabase/functions/job-worker/index.ts` |
-| `role` | `service_role` | compara | `supabase/functions/geo-admin/index.ts`<br>`supabase/functions/geo-gateway/rate-limit.ts`<br>`supabase/functions/route-analyzer/gate.ts`<br>`supabase/functions/seed-fix-rls/index.ts`<br>`supabase/functions/send-notification/index.ts`<br>… +1 |
+| `role` | `service_role` | compara | `supabase/functions/geo-admin/index.ts`<br>`supabase/functions/geo-gateway/rate-limit.ts`<br>`supabase/functions/route-analyzer/gate.ts`<br>`supabase/functions/send-notification/index.ts`<br>`supabase/functions/simulate-driver-movement/index.ts` |
 | `role` | `string` | compara | `supabase/functions/send-notification/recipients.ts` |
 | `role` | `supplier` | escreve | `supabase/functions/check-driver-alerts/index.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
 | `role` | `system` | escreve | `supabase/functions/route-analyzer/index.ts` |
@@ -936,7 +936,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ContractVersion | v1 \| v2 | `supabase/functions/_shared/contract.ts` |
 | GeoPrecision | exact \| high \| medium \| low \| unknown | `supabase/functions/_shared/geo-precision.ts` |
 | RiskLevel | LOW \| MEDIUM \| HIGH \| CRITICAL | `supabase/functions/_shared/risk.ts` |
-| ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| apply-fixes \| bitrix24-process-queue \| bitrix24-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| seed-fix-rls \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi | `supabase/functions/_shared/schemas.ts` |
+| ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi | `supabase/functions/_shared/schemas.ts` |
 | TEMPLATE_VARS | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", | `supabase/functions/_shared/template.ts` |
 | DeliveryStatus | sent \| delivered \| failed \| unknown | `supabase/functions/_shared/channels/sms.ts` |
 | ErrorAction | fallback \| retry \| give_up \| alert | `supabase/functions/_shared/channels/zapp.ts` |
@@ -1030,10 +1030,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **cronWorkerBody** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
   { time: z.string().optional().nullable(), }
-  ```
-- **applyFixesV1** (`supabase/functions/_shared/schemas.ts`, z.object):
-  ```ts
-  { action: z.literal("fix_dashboard"), }
   ```
 - **simulateReplayPoint** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
@@ -2123,7 +2119,7 @@ _nenhum item encontrado_
 | Não foi possível renovar. Cole um novo token manualmente. | `src/pages/LalamoveSettingsPage.tsx` |
 | Refresh token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
 | ${providerLabel(provider)}: ${result.message} | `src/pages/MapsSettingsPage.tsx` |
-| … +143 linhas — lista completa em `context.json` | |
+| … +141 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2160,7 +2156,6 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/geo-gateway/rate-limit.ts` |
 | `true` | `supabase/functions/mcp-query/index.ts` |
 | `service_role` | `supabase/functions/route-analyzer/gate.ts` |
-| `service_role` | `supabase/functions/seed-fix-rls/index.ts` |
 | `delivery_contact` | `supabase/functions/send-notification/index.ts` |
 | `service_role` | `supabase/functions/send-notification/index.ts` |
 | `role` | `supabase/functions/send-notification/recipients.ts` |
@@ -2168,12 +2163,12 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (1987 testes em 193 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (1986 testes em 193 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `scripts/db-audit/check-migration-drift.test.mjs` | 76 | aceita migration com nome e SQL equivalentes no ledger · aceita registro legado sem name/statements, sem inventar evidencia · fixa arquivo legado por hash sem chamar seus bytes de conteudo historico · name-and-file-pinned falha para arquivo/nome alterado ou SQL recuperado no ledger … |
-| `supabase/functions/_shared/contract.test.ts` | 60 | formato único de erro: estrutura consistente · [${name}] payload válido é aceito (v1) · [${name}] corpo vazio é aceito (contrato de corpo opcional) · [${name}] corpo que não é objeto retorna 422 no formato único … |
+| `supabase/functions/_shared/contract.test.ts` | 59 | formato único de erro: estrutura consistente · [${name}] payload válido é aceito (v1) · [${name}] corpo vazio é aceito (contrato de corpo opcional) · [${name}] corpo que não é objeto retorna 422 no formato único … |
 | `src/lib/lalamoveUapiPayload.test.ts` | 34 | uapiData · desembrulha o payload cru da UAPI · continua aceitando o envelope do proxy externo legado · devolve undefined quando a UAPI recusa a chamada … |
 | `src/types/__tests__/types.test.ts` | 29 | Type Contracts - Order · deve aceitar todas as propriedades obrigatórias · deve aceitar propriedades opcionais · deve validar todos os OrderStatus … |
 | `supabase/functions/lalamove-webhook/security.test.ts` | 26 | [HMAC] FAIL-CLOSED: secret ausente rejeita mesmo com assinatura válida presente · [HMAC] assinatura correta é aceita · [HMAC] assinatura incorreta é rejeitada · [HMAC] prefixo sha256= e caixa alta são normalizados … |

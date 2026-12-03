@@ -12147,7 +12147,6 @@
     "_shared",
     "geo-admin",
     "route-analyzer",
-    "seed-fix-rls",
     "simulate-driver-movement"
    ],
    "triggers": [
@@ -12450,11 +12449,6 @@
    "nome": "end_order_tracking",
    "definida": true,
    "usada_em": 1
-  },
-  {
-   "nome": "exec",
-   "definida": false,
-   "usada_em": 2
   },
   {
    "nome": "geo_budget_status",

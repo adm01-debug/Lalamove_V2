@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "ee0b0f1403803f03914aa407a21db92c4ed7b05b",
+  "commit": "fdbc0b29a1a85af302014d26c9e103c5945dda39",
   "branch": "main",
-  "data_commit": "2026-12-03T17:49:29-03:00",
+  "data_commit": "2026-12-03T17:49:48-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "fdbc0b2",
+    "data": "2026-12-03",
+    "assunto": "chore(seguranca): remove as edges de DDL destrutivo apply-fixes e seed-fix-rls (etapa 030) (#598)"
+   },
    {
     "sha": "ee0b0f1",
     "data": "2026-12-03",
@@ -126,18 +131,13 @@
     "sha": "d8aefed",
     "data": "2026-11-29",
     "assunto": "fix: botao \"Avaliar motorista\" volta a mostrar o resultado (etapa 070) (#559)"
-   },
-   {
-    "sha": "7c66c57",
-    "data": "2026-11-29",
-    "assunto": "fix: variacao percentual do dashboard de analytics passa a ser real (etapa 144) (#558)"
    }
   ],
-  "arquivos_mudados_7d": 231,
+  "arquivos_mudados_7d": 236,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
+    "mudancas": 98
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -180,11 +180,11 @@
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 23
+    "pasta": "supabase/functions/job-worker",
+    "mudancas": 22
    },
    {
-    "pasta": "supabase/functions/job-worker",
+    "pasta": "supabase/functions/send-notification",
     "mudancas": 22
    },
    {
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
@@ -294,7 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/coordinates.ts",
+    "arquivo": "supabase/functions/_shared/contract.test.ts",
     "mudancas": 7
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1245,
-  "arquivos_codigo": 814,
-  "linhas_codigo": 152033,
+  "arquivos_total": 1243,
+  "arquivos_codigo": 812,
+  "linhas_codigo": 151716,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 8,
@@ -316,7 +316,7 @@
   "modulos": 43,
   "componentes": 224,
   "hooks": 102,
-  "edge_functions": 30,
+  "edge_functions": 28,
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
@@ -416,7 +416,7 @@
   },
   "scripts/ci": {
    "arquivos": 57,
-   "linhas": 11544
+   "linhas": 11529
   },
   "scripts/db-audit": {
    "arquivos": 29,
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 168,
-   "linhas": 34792
+   "arquivos": 166,
+   "linhas": 34490
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -610,7 +610,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1115
+   "linhas": 1100
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
@@ -744,11 +744,9 @@
   "componentes_ambiguos": [],
   "menu_sem_destino": [],
   "edges_orfas": [
-   "apply-fixes",
    "external-db-bridge",
    "geo-admin",
    "rotate-tokens",
-   "seed-fix-rls",
    "zapp-callback"
   ],
   "edges_chamadas_sem_pasta": [],
@@ -769,9 +767,7 @@
    "message_templates",
    "mfa_sessions"
   ],
-  "rpcs_sem_definicao": [
-   "exec"
-  ],
+  "rpcs_sem_definicao": [],
   "componentes_orfaos": [
    "src/components/approvals/SwipeableApprovalCard.tsx",
    "src/components/debug/AuditReportGenerator.tsx",

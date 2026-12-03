@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (699)",
+   "TypeScript (697)",
    "SQL (230)",
    "JavaScript (116)",
    "Markdown (115)",
@@ -766,14 +766,6 @@
     "edges": [
      "bitrix24-process-queue",
      "bitrix24-sync"
-    ],
-    "total": 2
-   },
-   {
-    "servico": "Manutenção/DDL",
-    "edges": [
-     "apply-fixes",
-     "seed-fix-rls"
     ],
     "total": 2
    },

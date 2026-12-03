@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "pasta": "supabase/functions",
- "total": 30,
+ "total": 28,
  "verify_jwt_false": [
   "lalamove-webhook",
   "llm-wh",
@@ -62,40 +62,6 @@
   "supabase/functions/_shared/template.ts"
  ],
  "edges": [
-  {
-   "nome": "apply-fixes",
-   "servico": "Manutenção/DDL",
-   "entrada": "supabase/functions/apply-fixes/index.ts",
-   "arquivos": 1,
-   "linhas": 79,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "assina_hmac": false,
-   "usa_service_role": true,
-   "tabelas": [],
-   "rpcs": [
-    "exec"
-   ],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "contract.ts",
-    "schemas.ts",
-    "telemetry.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 0
-  },
   {
    "nome": "bitrix24-process-queue",
    "servico": "Bitrix24",
@@ -1130,42 +1096,6 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 1
-  },
-  {
-   "nome": "seed-fix-rls",
-   "servico": "Manutenção/DDL",
-   "entrada": "supabase/functions/seed-fix-rls/index.ts",
-   "arquivos": 1,
-   "linhas": 189,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "assina_hmac": false,
-   "usa_service_role": true,
-   "tabelas": [
-    "user_roles"
-   ],
-   "rpcs": [
-    "exec"
-   ],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "contract.ts",
-    "schemas.ts",
-    "telemetry.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 0
   },
   {
    "nome": "send-notification",

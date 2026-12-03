@@ -184,11 +184,11 @@
   {
    "arquivo": "scripts/ci/check-edge-error-exposure.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 257,
+   "linhas": 242,
    "testa": [
     "scripts/ci/check-edge-error-exposure.mjs"
    ],
-   "casos": 24
+   "casos": 22
   },
   {
    "arquivo": "scripts/ci/check-i18n-parity.unit.mjs",
@@ -1620,12 +1620,12 @@
   {
    "arquivo": "supabase/functions/_shared/contract.test.ts",
    "tipo": "contrato (deno)",
-   "linhas": 1018,
+   "linhas": 999,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/schemas.ts"
    ],
-   "casos": 60
+   "casos": 59
   },
   {
    "arquivo": "supabase/functions/_shared/cors.test.ts",
@@ -2543,7 +2543,6 @@
    "src/utils/webVitals.ts"
   ],
   "edges": [
-   "apply-fixes",
    "bitrix24-process-queue",
    "bitrix24-sync",
    "check-driver-alerts",
@@ -2553,8 +2552,7 @@
    "get-mapbox-token",
    "llm-wh",
    "mcp-query",
-   "rotate-tokens",
-   "seed-fix-rls"
+   "rotate-tokens"
   ],
   "servicos": [
    "src/services/errorMonitoring.ts"
