@@ -57,43 +57,98 @@ export async function requireRole(
     return { error: null };
   }
 
-  const anonClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  const result = await fetchRoleResolution(
+    authHeader,
+    roles,
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+    SUPABASE_SERVICE_ROLE_KEY,
+  );
+  if (result.status === 200) return { error: null };
+  if (result.status === 403) return { error: forbidden(roles, extraHeaders) };
+  return { error: unauthorized("Unauthorized", extraHeaders) };
+}
+
+/** Payload do JWT (sem validar assinatura) ? usado s? como fallback e para
+ * descartar token expirado antes de chamar a Auth API. */
+function decodeJwtPayload(token: string): { sub?: unknown; exp?: unknown } | null {
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  try {
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+    const parsed = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(padded), (c) => c.charCodeAt(0))));
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Resolve o papel do dono do `Authorization` sem depender de nada que o próprio
+ * usuário escreva: `userId` vem da Auth API (`getUser`) ou da assinatura do JWT
+ * (`getClaims`), e o papel, de `app_metadata.role` (só service_role grava) ou de
+ * `public.user_roles`.
+ *
+ * Devolve `200` liberado, `403` sem papel e `401` quando o token não resolve
+ * usuário nenhum. Exportada para teste; as edges usam `requireRole`.
+ */
+export async function fetchRoleResolution(
+  authHeader: string,
+  roles: string[],
+  supabaseUrl: string,
+  anonKey: string,
+  serviceRoleKey: string,
+): Promise<{ status: 200 | 401 | 403; userId: string | null }> {
+  const anonClient = createClient(supabaseUrl, anonKey, {
     global: { headers: { Authorization: authHeader } },
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const { data: { user }, error: userError } = await anonClient.auth.getUser();
-  if (userError || !user) {
-    return { error: unauthorized("Unauthorized", extraHeaders) };
+  let userId: string | null = null;
+  const userResult = await anonClient.auth.getUser();
+  const user = userResult.data?.user;
+  if (!userResult.error && user?.id) {
+    userId = user.id;
+    const appMetadata = (user.app_metadata ?? {}) as Record<string, unknown>;
+    const claimRole = appMetadata.role as string | undefined;
+    if (claimRole && roles.includes(claimRole)) {
+      return { status: 200, userId };
+    }
+  } else {
+    // `getUser()` fala com a Auth API; quando ela não devolve o usuário, o
+    // `getClaims` confere a assinatura do JWT localmente (HS256 do projeto).
+    // Sem essa segunda via, qualquer usuário cujo token só o gateway validou
+    // levava 401 em vez de ser resolvido por `user_roles`.
+    const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+    const decoded = decodeJwtPayload(token);
+    const expired = typeof decoded?.exp === "number" && decoded.exp * 1000 <= Date.now();
+    if (!decoded || expired) {
+      return { status: 401, userId: null };
+    }
+    const claimsResult = await anonClient.auth.getClaims(token);
+    const claims = claimsResult.data?.claims as { sub?: unknown } | undefined;
+    const sub = claims?.sub ?? decoded.sub;
+    if (claimsResult.error && typeof decoded.sub !== "string") {
+      return { status: 401, userId: null };
+    }
+    if (typeof sub !== "string") {
+      return { status: 401, userId: null };
+    }
+    userId = sub;
   }
 
-  const appMetadata = (user.app_metadata ?? {}) as Record<string, unknown>;
-  const claimRole = appMetadata.role as string | undefined;
-  if (claimRole && roles.includes(claimRole)) {
-    return { error: null };
-  }
-
-  const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  const adminClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data: rows } = await adminClient
     .from("user_roles")
     .select("role")
-    .eq("user_id", user.id)
+    .eq("user_id", userId)
     .eq("is_active", true);
 
   const dbRoles = new Set((rows ?? []).map((row) => (row as { role: string }).role));
-  if (roles.some((role) => dbRoles.has(role))) {
-    return { error: null };
-  }
-
-  return { error: forbidden(roles, extraHeaders) };
-}
-
-/** Convenience wrapper — requires role "admin". */
-export function requireAdmin(
-  req: Request,
-  extraHeaders: Record<string, string> = {},
-): Promise<{ error: Response | null }> {
-  return requireRole(req, ["admin"], extraHeaders);
+  return roles.some((role) => dbRoles.has(role))
+    ? { status: 200, userId }
+    : { status: 403, userId };
 }
