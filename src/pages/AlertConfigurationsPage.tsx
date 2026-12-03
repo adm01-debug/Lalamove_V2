@@ -60,6 +60,9 @@ export function AlertConfigurationsPage() {
   const [newEmails, setNewEmails] = useState('');
   const [newSlack, setNewSlack] = useState('');
 
+  // Um alerta pode ter varias linhas (uma por canal). "Ja configurado" e por
+  // tipo, senao a tela oferece criar a segunda linha do mesmo tipo e o
+  // liga/desliga passa a ter dois donos.
   const availableTypes = ALL_ALERT_TYPES.filter(
     (t) => !(configs ?? []).some((c) => c.alert_type === t.value),
   );

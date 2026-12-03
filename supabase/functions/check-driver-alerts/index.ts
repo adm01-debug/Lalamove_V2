@@ -18,6 +18,7 @@ import {
 } from "../_shared/messaging/auto-notices.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { pickAlertRuleRows } from "../_shared/alert-rule.ts";
 
 // Default configuration values
 const DEFAULT_STOPPED_WARNING_MINUTES = 5;
@@ -26,6 +27,7 @@ const DEFAULT_POD_DEADLINE_MINUTES = 30;
 
 interface AlertConfig {
   alert_type: string;
+  channel?: string;
   is_enabled: boolean;
   config: {
     warning_minutes?: number;
@@ -76,19 +78,22 @@ serve(async (req) => {
     logger.log('Checking for driver alerts (Guardian System)...');
 
     // Fetch alert configurations from database
+    // alert_configurations tem UNIQUE(alert_type, channel): pode existir mais
+    // de uma linha por tipo. Sem ordenar, "a ultima do loop" era a linha que o
+    // Postgres devolveu por acaso e o liga/desliga da tela podia nao valer.
     const { data: configsData, error: configError } = await supabase
       .from('alert_configurations')
-      .select('alert_type, is_enabled, config');
+      .select('alert_type, channel, is_enabled, config')
+      .order('alert_type')
+      .order('channel');
 
     if (configError) {
       logger.error('Error fetching alert configs:', configError);
     }
 
-    // Parse configurations
-    const configs: Record<string, AlertConfig> = {};
-    (configsData || []).forEach((c: AlertConfig) => {
-      configs[c.alert_type] = c;
-    });
+    // Parse configurations: a linha do canal da regra vence; sem ela, a
+    // primeira em ordem de canal (deterministica) representa o tipo.
+    const configs = pickAlertRuleRows((configsData || []) as AlertConfig[]);
 
     // Get settings with defaults
     const stoppedConfig = configs['DRIVER_STOPPED'] || { is_enabled: true, config: {} };
