@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c123df70686ced88b154b47eecca50595287bce",
+  "sha": "0eb36c3e721d4941723b7f2a7736523e54b51df3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-01 12:30 UTC",
-  "files_total": 1244,
-  "code_files": 1052,
-  "code_lines": 174896
+  "generated_at": "2026-12-03 17:04 UTC",
+  "files_total": 1239,
+  "code_files": 1051,
+  "code_lines": 174506
  },
  "version": "1.3.2",
- "facts_hash": "a887d8f025d307ab",
+ "facts_hash": "5d81c9efe3f4ce8b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,7 +186,7 @@
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
-   ".py": 8,
+   ".py": 7,
    ".js": 4,
    ".cjs": 1
   },
@@ -22347,19 +22347,16 @@
  "modules": [
   {
    "module": "(raiz)",
-   "files": 7,
-   "lines": 782,
+   "files": 6,
+   "lines": 392,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
-    "lalamove_token_manager.py: _su, uapi_call, load_session, save_session, is_token_valid, is_session_fresh",
     "playwright.config.ts: defineConfig",
     "vite.config.ts: defineConfig",
     "vitest.config.ts: defineConfig"
    ],
-   "docs": [
-    "lalamove_token_manager.py: !/usr/bin/env python3"
-   ],
+   "docs": [],
    "deps": [
     "@eslint/js",
     "@playwright/test",
@@ -22378,7 +22375,6 @@
    "imports_modules": [],
    "file_list": [
     "eslint.config.js",
-    "lalamove_token_manager.py",
     "playwright.config.ts",
     "postcss.config.js",
     "tailwind.config.ts",
@@ -25436,12 +25432,6 @@
    "LALAMOVE_BASE_URL": [
     "supabase/functions/lalamove-api/index.ts"
    ],
-   "LALAMOVE_LOG_FILE": [
-    "lalamove_token_manager.py"
-   ],
-   "LALAMOVE_SESSION_FILE": [
-    "lalamove_token_manager.py"
-   ],
    "LALAMOVE_TRUSTED_IPS": [
     "supabase/functions/lalamove-webhook/index.ts"
    ],
@@ -26997,10 +26987,6 @@
    }
   ],
   "error_messages": [
-   {
-    "file": "lalamove_token_manager.py",
-    "msg": "Não foi possível obter um token válido"
-   },
    {
     "file": "scripts/ai-context/cenarios.mjs",
     "msg": "${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)}"
@@ -38790,14 +38776,6 @@
    }
   ],
   "temporal": [
-   {
-    "file": "lalamove_token_manager.py",
-    "line": "PLAYWRIGHT_TIMEOUT = 90 # segundos"
-   },
-   {
-    "file": "lalamove_token_manager.py",
-    "line": "REFRESH_TIMEOUT = 15 # segundos"
-   },
    {
     "file": "playwright.config.ts",
     "line": "expect: { timeout: 10_000 },"
@@ -60073,34 +60051,6 @@
    ],
    "rule_comments": [
     "failures that must never break the UI flow."
-   ]
-  },
-  "lalamove_token_manager.py": {
-   "path": "lalamove_token_manager.py",
-   "lines": 390,
-   "exports": [
-    "def _su",
-    "def uapi_call",
-    "def load_session",
-    "def save_session",
-    "def is_token_valid",
-    "def is_session_fresh",
-    "def try_refresh",
-    "def try_playwright_login",
-    "def get_valid_token",
-    "def start_server"
-   ],
-   "env": [
-    "LALAMOVE_LOG_FILE",
-    "LALAMOVE_SESSION_FILE"
-   ],
-   "errors": [
-    "Não foi possível obter um token válido"
-   ],
-   "doc": "!/usr/bin/env python3",
-   "temporal": [
-    "PLAYWRIGHT_TIMEOUT = 90 # segundos",
-    "REFRESH_TIMEOUT = 15 # segundos"
    ]
   },
   "playwright.config.ts": {
@@ -85793,10 +85743,33 @@
   }
  },
  "git": {
-  "sha": "4c123df70686ced88b154b47eecca50595287bce",
+  "sha": "0eb36c3e721d4941723b7f2a7736523e54b51df3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0eb36c3",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): raiz do repo deixa de expor dados de negocio e identificacao da conta (etapa 057) (#588)",
+    "files": [
+     "docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md",
+     "docs/LALAMOVE_MASTER_ANALYSIS.md",
+     "docs/agentes/lalamove-api.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/integracoes/README.md",
+     "docs/qa/05-PROGRESSO.md",
+     "lalamove_cron_setup.sh",
+     "lalamove_documentacao_completa.md.pdf",
+     "lalamove_n8n_integration.md",
+     "lalamove_order_history_full.md",
+     "lalamove_setup_guide.html",
+     "lalamove_suplemento_v2.docx",
+     "lalamove_token_manager.py",
+     "n8n/README.md",
+     "src/lib/lalamoveUapiPayload.test.ts"
+    ]
+   },
    {
     "sha": "4c123df",
     "date": "2026-12-01",
@@ -86132,24 +86105,12 @@
      "src/lib/roleAssignment.ts",
      "src/pages/RolesPage.tsx"
     ]
-   },
-   {
-    "sha": "be166e9",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "test: testes do menu por papel importam o app; remove validacao copiada (etapa 135) (#546)",
-    "files": [
-     "src/__tests__/improvements-validation.test.tsx",
-     "src/components/layout/Sidebar.tsx",
-     "src/components/layout/sidebar-config.test.ts",
-     "src/components/layout/sidebar-config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    20
    ],
    [
     "src/hooks/useAnalyticsData.ts",
@@ -86172,59 +86133,59 @@
     2
    ],
    [
-    "supabase/functions/_shared/contract.integration.test.ts",
+    "docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md",
     1
    ],
    [
-    "scripts/inventario/banco.sql",
+    "docs/LALAMOVE_MASTER_ANALYSIS.md",
     1
    ],
    [
-    "package-lock.json",
+    "docs/agentes/lalamove-api.md",
     1
    ],
    [
-    "src/App.tsx",
+    "docs/agentes/mapa-repo.md",
     1
    ],
    [
-    "src/__tests__/appRoutesSuspense.test.ts",
+    "docs/integracoes/README.md",
     1
    ],
    [
-    "src/hooks/useRecentOrders.ts",
+    "lalamove_cron_setup.sh",
     1
    ],
    [
-    "src/lib/__tests__/orderSearch.test.ts",
+    "lalamove_documentacao_completa.md.pdf",
     1
    ],
    [
-    "src/lib/orderSearch.ts",
+    "lalamove_n8n_integration.md",
     1
    ],
    [
-    "src/pages/OrdersPage.tsx",
+    "lalamove_order_history_full.md",
     1
    ],
    [
-    "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+    "lalamove_setup_guide.html",
     1
    ],
    [
-    "src/lib/lalamoveCatalog.ts",
+    "lalamove_suplemento_v2.docx",
     1
    ],
    [
-    "supabase/functions/_shared/specialRequests.ts",
+    "lalamove_token_manager.py",
     1
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
+    "n8n/README.md",
     1
    ],
    [
-    "src/components/orders/ImportCSVDialog.tsx",
+    "src/lib/lalamoveUapiPayload.test.ts",
     1
    ]
   ]

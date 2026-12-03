@@ -6,11 +6,11 @@
    "TypeScript (698)",
    "SQL (230)",
    "JavaScript (116)",
-   "Markdown (116)",
+   "Markdown (115)",
    "JSON (38)",
-   "Shell (11)",
-   "Python (8)",
-   "YAML (8)"
+   "Shell (10)",
+   "YAML (8)",
+   "Python (7)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -433,7 +433,7 @@
   {
    "arquivo": "docs/LALAMOVE_MASTER_ANALYSIS.md",
    "titulo": "🔬 Lalamove — Análise Mestra e Roteiro de Evolução",
-   "linhas": 477
+   "linhas": 476
   },
   {
    "arquivo": "docs/LALAMOVE_SCORECARD.md",
@@ -509,16 +509,6 @@
    "arquivo": "docs/audit_report.md",
    "titulo": "🏆 Relatório de Auditoria Enterprise - Lalamove Guardian",
    "linhas": 124
-  },
-  {
-   "arquivo": "lalamove_n8n_integration.md",
-   "titulo": "Integração n8n ↔ Lalamove Token Manager",
-   "linhas": 141
-  },
-  {
-   "arquivo": "lalamove_order_history_full.md",
-   "titulo": "Lalamove Brasil — Histórico Completo de Pedidos",
-   "linhas": 116
   }
  ],
  "docs_em_subpastas": [
@@ -556,6 +546,10 @@
   },
   {
    "pasta": "docs/ci",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/integracoes",
    "arquivos_md": 1
   }
  ],

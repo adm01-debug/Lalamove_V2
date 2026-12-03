@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c123df706` · branch `main` · 2026-12-01 12:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0eb36c3e72` · branch `main` · 2026-12-03 17:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1649,8 +1649,6 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
-| `PLAYWRIGHT_TIMEOUT = 90 # segundos` | `lalamove_token_manager.py` |
-| `REFRESH_TIMEOUT = 15 # segundos` | `lalamove_token_manager.py` |
 | `expect: { timeout: 10_000 },` | `playwright.config.ts` |
 | `timeout: 120_000,` | `playwright.config.ts` |
 | `timeout: 30_000,` | `playwright.config.ts` |
@@ -1825,7 +1823,6 @@ _nenhum item encontrado_
 
 | Mensagem | Arquivo |
 |---|---|
-| Não foi possível obter um token válido | `lalamove_token_manager.py` |
 | ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
 | Argumento desconhecido: ${arg} | `scripts/ci/a11y-button-name-ratchet.mjs` |
 | Valor ausente para ${arg}. | `scripts/ci/a11y-button-name-ratchet.mjs` |
@@ -2125,7 +2122,8 @@ _nenhum item encontrado_
 | Erro ao renovar token | `src/pages/LalamoveSettingsPage.tsx` |
 | Não foi possível renovar. Cole um novo token manualmente. | `src/pages/LalamoveSettingsPage.tsx` |
 | Refresh token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
-| … +144 linhas — lista completa em `context.json` | |
+| ${providerLabel(provider)}: ${result.message} | `src/pages/MapsSettingsPage.tsx` |
+| … +143 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
