@@ -27,15 +27,15 @@ export async function resolveDestino(
     return { ok: true, recipients: pedidos.length ? pedidos : undefined };
   }
   if (pedidos.length === 0) return { ok: true, recipients: undefined };
-  const config = await lerAlerta(supabase, alertType, channel);
-  if (!config) {
+  const linhas = await lerAlerta(supabase, alertType, channel);
+  const salvos = unicos(linhas.flatMap((l) => (Array.isArray(l) ? l : [])).map(String).map((v) => v.trim()).filter(Boolean));
+  if (salvos.length === 0) {
     return {
       ok: false,
       message:
         "Alerta sem destinatario configurado. Use os destinatarios salvos em Configuracoes de alerta.",
     };
   }
-  const salvos = config.map((v) => String(v).trim());
   const fora = pedidos.filter(
     (p) => !salvos.some((s) => s.toLowerCase() === p.toLowerCase()),
   );
@@ -53,7 +53,7 @@ async function lerAlerta(
   supabase: WebhookLookupClient,
   alertType: string,
   channel: Canal,
-): Promise<string[] | null> {
+): Promise<string[][]> {
   const coluna = channel === "whatsapp"
     ? "whatsapp_numbers"
     : channel === "email"
@@ -61,14 +61,30 @@ async function lerAlerta(
     : channel === "slack"
     ? "slack_channels"
     : null;
-  if (!coluna) return null;
+  if (!coluna) return [];
   const { data, error } = await supabase
     .from("alert_configurations")
     .select(coluna)
     .eq("alert_type", alertType)
     .order("updated_at", { ascending: false })
-    .limit(1);
-  if (error || !data || data.length === 0) return null;
-  const valor = (data[0] as unknown as Record<string, unknown>)[coluna];
-  return Array.isArray(valor) ? (valor as string[]) : null;
+    .limit(50);
+  if (error || !data) return [];
+  const saida: string[][] = [];
+  for (const linha of data) {
+    const valor = linha[coluna];
+    saida.push(Array.isArray(valor) ? (valor as string[]) : []);
+  }
+  return saida;
+}
+
+function unicos(valores: string[]): string[] {
+  const vistos = new Set<string>();
+  const saida: string[] = [];
+  for (const v of valores) {
+    const chave = v.toLowerCase();
+    if (vistos.has(chave)) continue;
+    vistos.add(chave);
+    saida.push(v);
+  }
+  return saida;
 }

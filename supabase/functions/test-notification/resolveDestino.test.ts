@@ -102,3 +102,14 @@ Deno.test("canal n8n e bitrix24 nao passam pela checagem de destinatario", async
   });
   assertEquals(calls.length, 0);
 });
+
+Deno.test("alerta com mais de uma linha por canal: uniao das linhas e aceita", async () => {
+  const { client } = fake([
+    { whatsapp_numbers: ["+5511999990000"] },
+    { whatsapp_numbers: ["+5511977770000"] },
+  ]);
+  assertEquals(
+    await resolveDestino(client, "DRIVER_STOPPED", "whatsapp", ["+5511977770000"]),
+    { ok: true, recipients: ["+5511977770000"] },
+  );
+});
