@@ -32,8 +32,12 @@ export default function UAPISettingsPage() {
       } else {
         toast.error(result.message || 'Não foi possível salvar a sessão UAPI.');
       }
-    } catch {
-      toast.error('Erro ao atualizar token. Só um perfil admin pode gravar a sessão.');
+    } catch (error) {
+      toast.error(
+        error instanceof Error && error.message
+          ? `Erro ao atualizar token: ${error.message}`
+          : 'Erro ao atualizar token. Só um perfil admin pode gravar a sessão.',
+      );
     }
   };
 

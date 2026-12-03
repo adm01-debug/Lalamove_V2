@@ -48,10 +48,11 @@ Deno.test('uapi.call ("call") responde 501 — a edge não tem passagem genéric
   assertEquals(r.reason.length > 20, true);
 });
 
-Deno.test('uapi.updateToken ("update_token") é bloqueado como escrita de credencial', () => {
+Deno.test('uapi.updateToken ("update_token") vai para a rota sancionada da sessão UAPI', () => {
   const r = routeAction('unified', 'update_token');
-  if (!isUnsupported(r)) throw new Error('update_token deveria ser unsupported');
-  assertEquals(/LALAMOVE_API_SECRET|sbp_|service_role/.test(r.reason), false);
+  if (isUnsupported(r) || r === null) throw new Error('update_token deveria rotear');
+  assertEquals(r.fn, 'lalamove-uapi');
+  assertEquals(r.action, 'set-token');
 });
 
 Deno.test('ações da API v3 vão para lalamove-api', () => {
@@ -89,16 +90,26 @@ Deno.test('ações da UAPI vão para lalamove-uapi', () => {
   }
 });
 
-Deno.test('passagem genérica e escrita de credencial respondem 501 com motivo', () => {
-  for (const action of ['v3', 'uapi', 'update_uapi_token', 'update_v3_keys']) {
+Deno.test('passagem generica e chaves v3 respondem 501 com motivo', () => {
+  for (const action of ['v3', 'uapi', 'update_v3_keys']) {
     const r = routeAction('unified', action);
     if (!isUnsupported(r)) throw new Error(`${action} deveria ser unsupported`);
     assertEquals(r.reason.length > 20, true);
   }
 });
 
-Deno.test('escrita de credencial não vaza nome de secret no motivo', () => {
-  for (const action of ['update_uapi_token', 'update_v3_keys']) {
+Deno.test('sessao UAPI e gravavel pela rota sancionada (lalamove-uapi set-token)', () => {
+  for (const action of ['update_uapi_token', 'update_token']) {
+    const r = routeAction('unified', action);
+    if (isUnsupported(r) || r === null) throw new Error(`${action} deveria rotear`);
+    assertEquals(r.fn, 'lalamove-uapi');
+    assertEquals(r.action, 'set-token');
+    assertEquals(r.passBody, true);
+  }
+});
+
+Deno.test('motivo do 501 nao vaza nome de secret', () => {
+  for (const action of ['update_v3_keys']) {
     const r = routeAction('unified', action);
     if (!isUnsupported(r)) throw new Error('deveria ser unsupported');
     assertEquals(/LALAMOVE_API_SECRET|sbp_|service_role/.test(r.reason), false);

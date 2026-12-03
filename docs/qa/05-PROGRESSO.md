@@ -172,7 +172,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > **Pendente:** a migration é DDL — PR aberta, merge a cargo do dono.
 - [ ] 032 — SSRF em test-notification: a edge faz POST em qualquer URL enviada pelo caller, e dispara WhatsApp/e-mail para destinatario arbitrario — onda 1 — Alta
 - [ ] 033 — Duas telas gravam alert_configurations com canais diferentes e o motor de alertas usa só o alert_type — desligar alerta pode não ter efeito — onda 1 — Alta
-- [ ] 034 — Formulários de credencial da Lalamove (token UAPI e chaves V3) nunca conseguem salvar — o gateway devolve 501 — onda 1 — Alta
+- [x] 034 — Formulários de credencial da Lalamove (token UAPI e chaves V3) nunca conseguem salvar — o gateway devolve 501 — onda 1 — Alta
 - [x] 036 — UI concede acesso por papel já expirado (front-end ignora expires_at que o banco respeita) — onda 1 — Alta — RBAC
   > **Causa (evidência):** `usePermissions.ts:46-50` filtrava só `is_active = true`, e `lib/roles.ts` (`hasRole`/`getHighestRole`) só olhava `is_active`. A função `public.has_role()` do banco exige `(expires_at IS NULL OR expires_at > now())` (`20260712210653:12-14`), então as duas camadas divergiam: quem tinha acesso temporário vencido continuava vendo o menu de administração e entrando nas telas, mas os dados vinham vazios porque a RLS já negava.
   > **Correção (opção 1 do revisor):** o predicado foi para a **consulta** — `.or('expires_at.is.null,expires_at.gt.<agora>')` — e não para um filtro em JS, porque o `staleTime` de 10s congela o resultado. `lib/roles.ts` ganhou `isRoleCurrent()` com o mesmo predicado e passou a receber `expires_at` em `getHighestRole`/`hasRole`, como rede de segurança para o que já está no cache.
