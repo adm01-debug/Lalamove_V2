@@ -30,6 +30,34 @@ const adminDb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 });
 
 /**
+ * Etapa 015: vehicle_type é enum de 4 valores no banco; o serviceType v3 tem 14.
+ * O valor real do serviço fica em service_type — aqui só o equivalente do enum.
+ */
+export function vehicleTypeFor(
+  serviceType: string,
+): 'MOTORCYCLE' | 'CAR' | 'VAN' | 'TRUCK' {
+  switch (serviceType) {
+    case 'CAR':
+    case 'CARFOURH':
+    case 'HATCHBACK':
+    case 'HATCHFOURH':
+    case 'UV_FIORINO':
+    case 'UV_4H':
+      return 'CAR';
+    case 'VAN':
+    case 'VANFOURH':
+      return 'VAN';
+    case 'TRUCK330':
+    case 'TRUCK3_5T':
+    case 'TRUCK_6H':
+      return 'TRUCK';
+    default:
+      // LALAGO, LALAPRO, LALAGOFOUR e serviço desconhecido: moto é o padrão da conta.
+      return 'MOTORCYCLE';
+  }
+}
+
+/**
  * Persist Lalamove rate-limit headers for proactive observability.
  * Fire-and-forget: never throws, never blocks the caller.
  * Headers follow the IETF `ratelimits-*` family (limit / remaining / reset).
@@ -763,36 +791,61 @@ serve(async (req) => {
           // aqui, então check-driver-alerts sempre lia null/default pra eles.
           const requestMetadata = (body as Record<string, unknown>).metadata as Record<string, unknown> | undefined;
 
-          const { data: insertedOrder } = await supabase.from('lalamove_orders').insert({
-            lalamove_id: orderData.orderId,
-            quotation_id: body.quotationId,
-            status: orderData.status, // ASSIGNING_DRIVER
-            pickup_address: stops?.[0]?.address || 'N/A',
-            delivery_address: stops?.[1]?.address || 'N/A',
-            customer_name: stops?.[1]?.name || body.recipients?.[0]?.name || 'N/A',
-            customer_phone: stops?.[1]?.phone || body.recipients?.[0]?.phone,
-            share_link: orderData.shareLink as string || null,
-            total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
-            distance_meters: distance ? parseInt(distance.value) : null,
-            vehicle_type: body.serviceType || 'MOTORCYCLE',
-            metadata: orderData.metadata || {},
-            internal_order_id: requestMetadata?.internalOrderId as string ?? null,
-            auto_notify_supplier: requestMetadata?.autoNotifySupplier as boolean ?? false,
-            supplier_contact: requestMetadata?.supplierContact as string ?? null,
-            stalled_threshold_minutes: requestMetadata?.stalledThresholdMinutes as number ?? 15,
-            requires_pod: requestMetadata?.requiresPod as boolean ?? true,
-            // Etapa 13/36: place_id e componentes resolvidos pelo autocomplete no
-            // formulário. Sem isso o pedido fica só com lat/lng da cotação, sem
-            // identidade do endereço nem bairro/cidade para auditar.
-            pickup_place_id: (requestMetadata?.pickupPlaceId as string) ?? null,
-            delivery_place_id: (requestMetadata?.deliveryPlaceId as string) ?? null,
-            pickup_address_components: (requestMetadata?.pickupAddressComponents as Record<string, string>) ?? null,
-            delivery_address_components: (requestMetadata?.deliveryAddressComponents as Record<string, string>) ?? null,
-            // Etapa 90: override por pedido dos padroes de geo_defaults. NULL = herda.
-            approach_radius_m: typeof requestMetadata?.approachRadiusM === 'number' ? requestMetadata.approachRadiusM as number : null,
-            approach_eta_min: typeof requestMetadata?.approachEtaMin === 'number' ? requestMetadata.approachEtaMin as number : null,
-            notify_delivery_contact: typeof requestMetadata?.notifyDeliveryContact === 'boolean' ? requestMetadata.notifyDeliveryContact as boolean : null,
-          }).select('id').single();
+          // Etapa 015: o catálogo v3 da tela (LALAGO, HATCHBACK, TRUCK330...) não
+          // existe no enum vehicle_type (4 valores). Gravar o serviceType cru nessa
+          // coluna dava 22P02 e o insert era descartado em silêncio: o pedido saía
+          // pago na Lalamove e ficava invisível no painel. O serviceType real agora
+          // vai inteiro em service_type e vehicle_type recebe o equivalente do enum.
+          const serviceType = (body.serviceType as string | undefined) || 'LALAGO';
+
+          const { data: insertedOrder, error: insertError } = await supabase
+            .from('lalamove_orders')
+              .insert({
+              lalamove_id: orderData.orderId,
+              quotation_id: body.quotationId,
+              status: orderData.status, // ASSIGNING_DRIVER
+              pickup_address: stops?.[0]?.address || 'N/A',
+              delivery_address: stops?.[1]?.address || 'N/A',
+              customer_name: stops?.[1]?.name || body.recipients?.[0]?.name || 'N/A',
+              customer_phone: stops?.[1]?.phone || body.recipients?.[0]?.phone,
+              share_link: orderData.shareLink as string || null,
+              total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
+              distance_meters: distance ? parseInt(distance.value) : null,
+              vehicle_type: vehicleTypeFor(serviceType),
+              service_type: serviceType,
+              metadata: orderData.metadata || {},
+              internal_order_id: requestMetadata?.internalOrderId as string ?? null,
+              auto_notify_supplier: requestMetadata?.autoNotifySupplier as boolean ?? false,
+              supplier_contact: requestMetadata?.supplierContact as string ?? null,
+              stalled_threshold_minutes: requestMetadata?.stalledThresholdMinutes as number ?? 15,
+              requires_pod: requestMetadata?.requiresPod as boolean ?? true,
+              // Etapa 13/36: place_id e componentes resolvidos pelo autocomplete no
+              // formulário. Sem isso o pedido fica só com lat/lng da cotação, sem
+              // identidade do endereço nem bairro/cidade para auditar.
+              pickup_place_id: (requestMetadata?.pickupPlaceId as string) ?? null,
+              delivery_place_id: (requestMetadata?.deliveryPlaceId as string) ?? null,
+              pickup_address_components: (requestMetadata?.pickupAddressComponents as Record<string, string>) ?? null,
+              delivery_address_components: (requestMetadata?.deliveryAddressComponents as Record<string, string>) ?? null,
+              // Etapa 90: override por pedido dos padroes de geo_defaults. NULL = herda.
+              approach_radius_m: typeof requestMetadata?.approachRadiusM === 'number' ? requestMetadata.approachRadiusM as number : null,
+              approach_eta_min: typeof requestMetadata?.approachEtaMin === 'number' ? requestMetadata.approachEtaMin as number : null,
+              notify_delivery_contact: typeof requestMetadata?.notifyDeliveryContact === 'boolean' ? requestMetadata.notifyDeliveryContact as boolean : null,
+            }).select('id').single();
+
+          if (insertError) {
+            // Pedido já existe na Lalamove e está pago: a falha de gravação precisa
+            // ser visível para o operador (e para o log), não silenciosa.
+            logger.error('Falha ao gravar pedido criado na Lalamove:', insertError);
+            return new Response(
+              JSON.stringify({
+                error: 'Pedido criado na Lalamove, mas não foi gravado no banco',
+                lalamove_id: orderData.orderId,
+                share_link: orderData.shareLink ?? null,
+                details: insertError.message,
+              }),
+              { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+            );
+          }
 
           // As coordenadas reais vêm da resposta da Lalamove (a cotação geocodifica).
           // Antes disto pickup_/delivery_latitude ficavam sempre NULL e o /map não
