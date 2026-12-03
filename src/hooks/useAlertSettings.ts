@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
+import { ALERT_RULE_CHANNEL, pickAlertRuleRows } from '@/lib/alertRuleChannel';
 
 export interface AlertSettings {
   stopped_alert_enabled: boolean;
@@ -31,13 +32,17 @@ export function useAlertSettings() {
   const fetchSettings = async () => {
     setLoading(true);
     try {
+      // O liga/desliga e os minutos vivem na linha do canal da regra
+      // (in_app, a que este hook grava). Sem o filtro, um alerta com mais de
+      // uma linha por canal exibia o toggle da linha errada.
       const { data, error } = await supabase
         .from('alert_configurations')
-        .select('*');
+        .select('*')
+        .eq('channel', ALERT_RULE_CHANNEL);
 
       if (error) throw error;
 
-      const configs = data || [];
+      const configs = pickAlertRuleRows(data || []);
       const newSettings = { ...defaultAlertSettings };
 
       configs.forEach((config) => {
@@ -99,12 +104,15 @@ export function useAlertSettings() {
       ];
 
       for (const config of configs) {
-        const { data: existing } = await supabase
+        const { data: existing, error: lookupError } = await supabase
           .from('alert_configurations')
           .select('id')
           .eq('alert_type', config.alert_type)
           .eq('channel', config.channel)
-          .single();
+          .maybeSingle();
+        // Falha de leitura nao pode virar INSERT as cegas: com a chave unica
+        // (alert_type, channel) isso quebra e o "salvo com sucesso" mente.
+        if (lookupError) throw lookupError;
 
         if (existing) {
           const { error } = await supabase
