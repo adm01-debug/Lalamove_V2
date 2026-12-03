@@ -179,7 +179,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > **RPC `get_user_roles` NÃO foi usada:** o revisor está certo — `20260715164406:9` faz `REVOKE ... FROM PUBLIC, anon, authenticated` e a linha 17 só devolve o GRANT a `service_role`, então o front logado receberia erro de permissão.
   > **Sem mudança nos chamadores:** `ProtectedRoute.tsx:56`, `PermissionGate.tsx:44,60`, `Sidebar.tsx:31` e `MobileSidebar.tsx:152` continuam iguais; o tipo `RoleRow` é estrutural, então quem passa `{role, is_active}` sem `expires_at` segue compilando. `queryKey` permanece por `user.id`.
   > **Verificado:** `vitest` de `roles.test.ts` + `usePermissions.test.ts` → **20 passed** (4 novos: `hasRole` ignora vencido, aceita sem prazo e no prazo, `getHighestRole` cai para o papel vigente, só-vencido devolve `null`, e o `or` do prazo chegando na consulta). Prova de que pegam o defeito: com `git stash` dos dois arquivos de produção → **4 failed | 16 passed**. `npx tsc --noEmit` sem saída; `eslint` nos 4 arquivos → sem erros. NÃO VERIFICADO: sessão real com linha vencida em `user_roles` (sem credencial nesta sessão).
-- [ ] 037 — Exigir MFA nas rotas que concedem privilégio — onda 1 — Alta
+- [x] 037 — Exigir MFA nas rotas que concedem privilégio — onda 1 — Alta
 - [ ] 038 — Inverter o default do ProtectedRoute para exigir MFA, liberando explicitamente as exceções — onda 1 — Alta
 - [x] 039 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado — onda 1 — Média
   > Os dois triggers passam a fazer `RETURNING id` + `add_job('notification', …, 9|7, …)`; corrige também a escala do `usage_ratio` (0-100, não 0-1). PR #451 (DDL, aguarda o dono).

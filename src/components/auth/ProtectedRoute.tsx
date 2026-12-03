@@ -1,5 +1,5 @@
-import { Navigate, useLocation } from 'react-router-dom';
-import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { AlertCircle, Loader2, RefreshCw, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import { usePermissions } from '@/hooks/usePermissions';
@@ -36,6 +36,7 @@ export function ProtectedRoute({
     refetchMFA,
   } = useMFA();
   const location = useLocation();
+  const navigate = useNavigate();
 
   // Loading state
   if (authLoading || permissionsLoading || loadingFactors || loadingAAL) {
@@ -101,6 +102,34 @@ export function ProtectedRoute({
 
   // MFA required but no verified factor -> must enroll first
   if (requireMFA && needsMFAEnrollment) {
+    // Conta com papel administrativo: ativar o segundo fator é obrigatório para
+    // as telas de privilégio. Sem a saída abaixo, todo admin sem fator (todos,
+    // hoje) ficaria preso em /mfa-enroll — inclusive para desligar o que
+    // quebrou. Ele pode adiar e continua com as telas operacionais.
+    if (requiredRole === 'admin') {
+      return (
+        <div className="min-h-screen bg-background flex items-center justify-center px-4">
+          <div className="flex max-w-md flex-col items-center gap-3 text-center">
+            <ShieldCheck className="h-8 w-8 text-primary" />
+            <p className="text-sm font-medium">Este acesso exige a autenticação em duas etapas</p>
+            <p className="text-xs text-muted-foreground">
+              Telas que administram usuários, permissões, bloqueios e credenciais só abrem com o
+              segundo fator. Ative agora com qualquer aplicativo autenticador (Google Authenticator,
+              Authy, 1Password).
+            </p>
+            <div className="mt-1 flex flex-col gap-2 sm:flex-row">
+              <Button className="gap-2" onClick={() => navigate('/mfa-enroll', { state: { from: location } })}>
+                <ShieldCheck className="h-4 w-4" />
+                Ativar duas etapas
+              </Button>
+              <Button variant="outline" onClick={() => navigate('/dashboard', { replace: true })}>
+                Agora não
+              </Button>
+            </div>
+          </div>
+        </div>
+      );
+    }
     return <Navigate to="/mfa-enroll" state={{ from: location }} replace />;
   }
 
