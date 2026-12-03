@@ -31,6 +31,23 @@ export function validateUserId(value: string, knownUserIds?: string[] | null): s
   return null;
 }
 
+/** `true` se o texto e um e-mail (atribuicao por e-mail no painel de papeis). */
+export function isEmail(value: string | null | undefined): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value ?? '').trim());
+}
+
+/**
+ * Etapa 014: aceita UUID ou e-mail. O painel nao tem a lista de todos os
+ * usuarios (auth.users nao e exposto), entao atribuir a quem nunca teve papel
+ * depende de identificar a pessoa pelo e-mail.
+ */
+export function validateUserIdentifier(value: string, knownUserIds?: string[] | null): string | null {
+  const limpo = String(value ?? '').trim();
+  if (!limpo) return 'Informe o ID ou o e-mail do usuario.';
+  if (isEmail(limpo)) return null;
+  return validateUserId(limpo, knownUserIds);
+}
+
 /** Identificador curto para exibir ao lado do nome; UUID longo nao cabe na lista. */
 export function shortUserId(userId: string | null | undefined, size = 8): string {
   const valor = String(userId ?? '');

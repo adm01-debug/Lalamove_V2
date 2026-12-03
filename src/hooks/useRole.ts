@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { AppRole, UserRole } from './usePermissions';
+import { isValidUserId as isUuid } from '@/lib/roleAssignment';
 
 export interface RoleWithUsers {
   role: AppRole;
@@ -16,21 +17,27 @@ export interface RoleWithUsers {
   permissionsCount: number;
 }
 
+type UserRoleRow = UserRole & { email?: string | null };
+
+/**
+ * Etapa 014: a leitura da base inteira de papeis passa pela RPC
+ * admin_list_user_roles (admin com MFA validada). A policy de SELECT de
+ * user_roles so devolve o proprio papel ou admin, o que impedia o painel de
+ * atribuir papel a quem ainda nao tem nenhum.
+ */
+async function listUserRoles(): Promise<UserRoleRow[]> {
+  const { data, error } = await supabase.rpc('admin_list_user_roles');
+  if (error) throw error;
+  return (data ?? []) as UserRoleRow[];
+}
+
 export function useRole() {
   const queryClient = useQueryClient();
 
   // Buscar todos os usuários com roles
   const { data: allUserRoles, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['all-user-roles'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('user_roles')
-        .select('*')
-        .order('role', { ascending: true });
-      
-      if (error) throw error;
-      return data as UserRole[];
-    },
+    queryFn: listUserRoles,
   });
 
   // Agrupar por role
@@ -67,30 +74,27 @@ export function useRole() {
       notes?: string;
       expiresAt?: string;
     }) => {
+      // Etapa 014: escrita passa pelas RPCs com gate admin + MFA. Elas gravam
+      // `assigned_by` (auditoria de quem concedeu) e enxergam usu?rio que ainda
+      // n?o tem papel, o que a policy restrita de user_roles n?o permitia.
       if (action === 'assign') {
-        const { data, error } = await supabase
-          .from('user_roles')
-          .upsert({
-            user_id: userId,
-            role,
-            is_active: true,
-            notes,
-            expires_at: expiresAt,
-          }, {
-            onConflict: 'user_id,role',
-          })
-          .select()
-          .single();
-        
+        const porUuid = isUuid(userId);
+        const { data, error } = await supabase.rpc('admin_assign_user_role', {
+          p_user_id: porUuid ? userId : null,
+          p_role: role,
+          p_notes: notes ?? null,
+          p_expires_at: expiresAt ?? null,
+          p_email: porUuid ? null : userId.trim(),
+        });
+
         if (error) throw error;
         return data;
       } else {
-        const { error } = await supabase
-          .from('user_roles')
-          .update({ is_active: false })
-          .eq('user_id', userId)
-          .eq('role', role);
-        
+        const { error } = await supabase.rpc('admin_revoke_user_role', {
+          p_user_id: userId,
+          p_role: role,
+        });
+
         if (error) throw error;
       }
     },
