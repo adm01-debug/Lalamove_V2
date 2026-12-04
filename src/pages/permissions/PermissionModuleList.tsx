@@ -83,7 +83,7 @@ export function PermissionModuleList({
                 <div className="border-t bg-muted/30 divide-y divide-border/50">
                   {filteredPermissions.map(permission => {
                     const isEnabled = getEffectivePermission(permission.id);
-                    const hasChanged = pendingChanges[`${selectedRole}-${permission.id}`] !== undefined;
+                    const hasChanged = pendingChanges[`${selectedRole}|${permission.id}`] !== undefined;
 
                     return (
                       <div key={permission.id} className={cn("flex items-center justify-between p-3 pl-12 transition-colors", hasChanged && "bg-warning/10")}>
