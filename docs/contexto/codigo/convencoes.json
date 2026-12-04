@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "docs(ci): cabecalho do contexto diz a verdade e todo workflow declara seu bloco docs (etapa 235) (#722)",
+   "chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)",
+   "fix(qa): remove 19 etapas duplicadas do progresso (319 linhas -> 300) (#728)",
    "perf(banco): remove tres indices redundantes (etapa 232) (#721)",
-   "fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)",
-   "chore(ci): remove o job deploy que so imprimia uma frase (etapa 238) (#725)",
-   "fix(ci): guarda de settings recusa dizer \"tudo certo\" com token invalido (etapa 270) (#724)",
-   "fix(docs): alinha documentacao com a protecao real da main (10 required checks) (#719)"
+   "fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

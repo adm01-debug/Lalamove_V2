@@ -6,7 +6,7 @@
    "TypeScript (740)",
    "SQL (242)",
    "JavaScript (119)",
-   "Markdown (115)",
+   "Markdown (116)",
    "JSON (38)",
    "Shell (10)",
    "YAML (8)",
@@ -537,15 +537,15 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/ci",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/contexto",
    "arquivos_md": 2
   },
   {
    "pasta": "docs/auditorias",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/ci",
    "arquivos_md": 1
   },
   {

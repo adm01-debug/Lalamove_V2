@@ -347,7 +347,7 @@
   {
    "arquivo": "scripts/ci/render-workflow-docs.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 84,
+   "linhas": 83,
    "testa": [
     "scripts/ci/render-workflow-docs.mjs"
    ],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b311f7eb29229cf7449e4bb9f44b13c69ad243ca",
+  "sha": "1bc4b754fe61732a28ea1314257e37524c411351",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 23:12 UTC",
-  "files_total": 1296,
+  "generated_at": "2026-12-04 23:36 UTC",
+  "files_total": 1297,
   "code_files": 1108,
-  "code_lines": 179765
+  "code_lines": 179764
  },
  "version": "1.3.2",
- "facts_hash": "5a5ed88b1cf17968",
+ "facts_hash": "1beb371160e4b6a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22480,7 +22480,7 @@
   {
    "module": "scripts",
    "files": 150,
-   "lines": 33936,
+   "lines": 33935,
    "tables": [
     "a",
     "active_tracking",
@@ -63721,7 +63721,7 @@
   },
   "scripts/ci/render-workflow-docs.unit.mjs": {
    "path": "scripts/ci/render-workflow-docs.unit.mjs",
-   "lines": 84,
+   "lines": 83,
    "percents": [
     "assert.match(conteudo, /\\| 42 \\| 12% \\|/);"
    ]
@@ -88033,10 +88033,40 @@
   }
  },
  "git": {
-  "sha": "b311f7eb29229cf7449e4bb9f44b13c69ad243ca",
+  "sha": "1bc4b754fe61732a28ea1314257e37524c411351",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "1bc4b75",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(ci): cabecalho do contexto diz a verdade e todo workflow declara seu bloco docs (etapa 235) (#722)",
+    "files": [
+     ".github/workflows/apply-migrations.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/contexto.yml",
+     ".github/workflows/deploy-edges.yml",
+     "docs/ci/README.md",
+     "scripts/ci/render-workflow-docs.unit.mjs"
+    ]
+   },
+   {
+    "sha": "faa941f",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)",
+    "files": []
+   },
+   {
+    "sha": "9998752",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(qa): remove 19 etapas duplicadas do progresso (319 linhas -> 300) (#728)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "b311f7e",
     "date": "2026-12-04",
@@ -88366,47 +88396,16 @@
      "src/components/dashboard/OrdersTable.tsx",
      "src/components/dashboard/__tests__/OrdersTable.test.tsx"
     ]
-   },
-   {
-    "sha": "735a661",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(notificacao): aviso adiado por horario de silencio mantem os destinatarios (etapa 289) (#698)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/send-notification/index.ts"
-    ]
-   },
-   {
-    "sha": "66616b4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(banco): dicionario de dados passa a bater com o schema real (etapa 287) (#699)",
-    "files": [
-     "docs/DATA_DICTIONARY.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "adbe277",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ui): aba Permissoes da tela de Roles mostra o que cada papel pode fazer (etapa 285) (#701)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/RolesPage.tsx",
-     "src/pages/__tests__/RolesPage.permissions.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    23
+    21
    ],
    [
     ".github/workflows/ci.yml",
-    5
+    6
    ],
    [
     "package-lock.json",
@@ -88417,12 +88416,16 @@
     4
    ],
    [
-    "supabase/functions/send-notification/index.ts",
+    "src/components/layout/AppLayout.tsx",
     3
    ],
    [
-    "src/components/layout/AppLayout.tsx",
-    3
+    ".github/workflows/deploy-edges.yml",
+    2
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    2
    ],
    [
     "scripts/ci/eslint-baseline.json",
@@ -88457,27 +88460,23 @@
     2
    ],
    [
+    ".github/workflows/apply-migrations.yml",
+    1
+   ],
+   [
+    ".github/workflows/contexto.yml",
+    1
+   ],
+   [
+    "docs/ci/README.md",
+    1
+   ],
+   [
+    "scripts/ci/render-workflow-docs.unit.mjs",
+    1
+   ],
+   [
     "supabase/migrations/20261206090000_remover_indices_redundantes.sql",
-    1
-   ],
-   [
-    "scripts/ci/github-settings-guard.mjs",
-    1
-   ],
-   [
-    "scripts/ci/github-settings-guard.unit.mjs",
-    1
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    "scripts/ci/github-settings-baseline.json",
-    1
-   ],
-   [
-    "scripts/ci/check-fk-autoria.unit.mjs",
     1
    ]
   ]

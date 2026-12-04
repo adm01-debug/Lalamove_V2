@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "b311f7eb29229cf7449e4bb9f44b13c69ad243ca",
+  "commit": "1bc4b754fe61732a28ea1314257e37524c411351",
   "branch": "main",
-  "data_commit": "2026-12-04T20:02:57-03:00",
+  "data_commit": "2026-12-04T20:35:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "1bc4b75",
+    "data": "2026-12-04",
+    "assunto": "docs(ci): cabecalho do contexto diz a verdade e todo workflow declara seu bloco docs (etapa 235) (#722)"
+   },
+   {
+    "sha": "faa941f",
+    "data": "2026-12-04",
+    "assunto": "chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)"
+   },
+   {
+    "sha": "9998752",
+    "data": "2026-12-04",
+    "assunto": "fix(qa): remove 19 etapas duplicadas do progresso (319 linhas -> 300) (#728)"
+   },
    {
     "sha": "b311f7e",
     "data": "2026-12-04",
@@ -116,32 +131,17 @@
     "sha": "e5bdd40",
     "data": "2026-12-04",
     "assunto": "fix(ci): smoke test do deploy usa a secret key que o gateway aceita (#589)"
-   },
-   {
-    "sha": "e2978ba",
-    "data": "2026-12-04",
-    "assunto": "chore(deps): Bump @radix-ui/react-tooltip from 1.2.16 to 1.4.1 (#606)"
-   },
-   {
-    "sha": "b40f314",
-    "data": "2026-12-04",
-    "assunto": "chore(deps): Bump @radix-ui/react-aspect-ratio from 1.1.7 to 1.2.0 (#610)"
-   },
-   {
-    "sha": "11a3673",
-    "data": "2026-12-04",
-    "assunto": "fix(quota): telemetria da Lalamove le o header com sufixo de endpoint (etapa 205) (#680)"
    }
   ],
-  "arquivos_mudados_7d": 428,
+  "arquivos_mudados_7d": 432,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 100
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 99
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 100
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -176,6 +176,10 @@
     "mudancas": 23
    },
    {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 22
+   },
+   {
     "pasta": "src/components/dashboard",
     "mudancas": 22
    },
@@ -188,10 +192,6 @@
     "mudancas": 22
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 21
-   },
-   {
     "pasta": "src/components/layout",
     "mudancas": 20
    }
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 99
+    "mudancas": 100
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "package-lock.json",
@@ -246,10 +246,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/functions/external-companies/index.ts",
     "mudancas": 9
    },
@@ -258,20 +254,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
+    "arquivo": "src/pages/LiveMapPage.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useLalamove.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useSLAMetrics.ts",
-    "mudancas": 7
+    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
@@ -286,7 +274,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/lalamove/UapiStatementPanel.tsx",
+    "arquivo": "src/App.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useLalamove.ts",
     "mudancas": 6
    },
    {
@@ -294,7 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/useSLAMetrics.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/IPWhitelistPage.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/LalamoveSettingsPage.tsx",
     "mudancas": 6
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1300,
+  "arquivos_total": 1301,
   "arquivos_codigo": 858,
-  "linhas_codigo": 156229,
+  "linhas_codigo": 156228,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -327,7 +327,7 @@
   "testes": 280,
   "workflows": 5,
   "scripts": 110,
-  "docs_md": 115
+  "docs_md": 116
  },
  "por_pasta": {
   "e2e/autocomplete.e2e.ts": {
@@ -424,7 +424,7 @@
   },
   "scripts/ci": {
    "arquivos": 59,
-   "linhas": 11696
+   "linhas": 11695
   },
   "scripts/db-audit": {
    "arquivos": 29,
