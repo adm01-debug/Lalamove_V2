@@ -188,6 +188,22 @@ export function needsImmediateFallback(
 }
 
 /**
+ * Etapa 174: decide a contingencia imediata de WhatsApp para SMS. O canal tem
+ * de estar configurado E ligado pelo operador — SMS desligado continuava sendo
+ * cobrado por este caminho, independente de `isChannelDisabled`.
+ */
+export function deveFallbackImediatoSms(args: {
+  waErrorCode: string | null | undefined;
+  smsConfigurado: boolean;
+  smsDesligado: boolean;
+}): boolean {
+  if (!needsImmediateFallback(args.waErrorCode)) return false;
+  if (!args.smsConfigurado) return false;
+  return !args.smsDesligado;
+}
+
+
+/**
  * Etapa 93: horario de silencio por papel. Motorista com pedido ativo e isento
  * (ele esta trabalhando); fornecedor e cliente seguem a janela configuravel.
  */
