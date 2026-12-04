@@ -225,7 +225,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > Provado com o handler real (`serve` e `createClient` interceptados): manager → **403** com **0 chamadas à Mapbox**;
   > admin → 200, filtro `{"user_id":"…","role":"admin"}`, 1 chamada (listagem) e `dry_run` sem `new_token`.
   > `deno check` limpo; `deno test rotation.test.ts` → 11 passed.
-- [ ] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
+- [x] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
 - [x] 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição — onda 1 — Média
   > O token de mapa é a credencial da empresa e saía inteiro para qualquer chamador com a chave públicavel (que está no
   > bundle). Feito: (1) `requireRole([admin, manager, operator])` antes de devolver o token — os perfis que abrem o mapa
@@ -244,7 +244,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > viewer -> 403 sem token; manager/admin/operator -> 200 com o token (o mapa continua carregando). `deno check` limpo
   > (precisou de cast `as { healthCheck?: boolean }`: `parsedBody.value` é `{}`); `tsc --noEmit` limpo; `vitest` de
   > `useMapboxToken` + `error-state` -> **13 passed**.
-- [ ] 048 — llm-wh: o proxy de webhook quebra a assinatura v3 da Lalamove — todo evento repassado por ele é recusado com 401 — onda 1 — Média
+- [x] 048 — llm-wh: o proxy de webhook quebra a assinatura v3 da Lalamove — todo evento repassado por ele é recusado com 401 — onda 1 — Média
 - [x] 049 — o campo que decide o efeito colateral do webhook (eventType) fica fora da assinatura HMAC, e a checagem de frescor é opcional — onda 1 — Média
   > A fórmula oficial assina só o bloco `data` (`security.ts:56-59`), mas o switch decide pelo `eventType`, que está fora
   > dele: uma chamada legítima capturada podia ser reapresentada como outro evento, e a assinatura continuava válida. O
@@ -312,7 +312,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 063 — deploy.md afirma que nao existe automacao de deploy de edge function; .github/workflows/deploy-edges.yml faz exatamente isso em push para main — onda 2 — Alta
 - [x] 064 — docs/DEPLOYMENT.md e README.md descrevem a producao na Lovable, e banco.md usa o DEPLOYMENT.md como fonte do fluxo de migration — onda 2 — Alta
 - [ ] 065 — mensageria.md manda o plantao olhar o ledger notification_messages e a edge zapp-callback; nenhum dos dois existe no repo — onda 2 — Alta
-- [ ] 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe — onda 2 — Alta
+- [x] 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe — onda 2 — Alta
 - [ ] 067 — O worker horario de renovacao do token UAPI nunca renova nada: depende de um proxy que nao existe e, no caminho de sucesso, nao grava o token novo — so zera o contador de idade — onda 2 — Alta
 - [ ] 068 — Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia — onda 2 — Alta
 - [x] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
