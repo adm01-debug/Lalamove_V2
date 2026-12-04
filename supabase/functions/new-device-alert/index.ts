@@ -4,6 +4,7 @@ import { Resend } from "https://esm.sh/resend@2.0.0";
 import { logger } from "../_shared/logger.ts";
 import {
   errorResponse,
+  jsonResponse,
   parseJsonBody,
   resolveContractVersion,
   validateContract,
@@ -53,7 +54,26 @@ const handler = async (req: Request): Promise<Response> => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
-    const resend = new Resend(Deno.env.get("RESEND_API_KEY")!);
+    // Sem a chave do Resend o cliente lancava no construtor e TODA requisicao
+    // (inclusive a invalida) virava 500 generico. A ausencia precisa ser
+    // declarada: o alerta existe justamente para avisar login desconhecido.
+    const resendKey = Deno.env.get("RESEND_API_KEY");
+    if (!resendKey) {
+      logger.error(
+        "RESEND_API_KEY ausente: alerta de novo dispositivo nao pode ser enviado por e-mail",
+      );
+      return jsonResponse(
+        {
+          error: "Servico de e-mail nao configurado",
+          code: "email_service_unavailable",
+          version,
+        },
+        503,
+        corsFor(req),
+        version,
+      );
+    }
+    const resend = new Resend(resendKey);
 
     // userId/userEmail do corpo so valem se forem do dono do JWT (ver authorize.ts).
     const authHeader = req.headers.get("Authorization") ?? "";
