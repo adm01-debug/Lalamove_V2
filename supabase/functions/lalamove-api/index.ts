@@ -1051,6 +1051,20 @@ serve(async (req) => {
 
         // Chamada à API oficial Lalamove.
         result = await addPriorityFee(pfOrderId, amountStr);
+        // So persiste se a Lalamove ACEITOU. Gravar mesmo com recusa criava um valor
+        // fantasma em `lalamove_orders.priority_fee`, e como a regra acima e monotona
+        // (novo > atual) esse fantasma bloqueava as tentativas legitimas seguintes.
+        if (result.error) {
+          logger.error('Priority fee recusada pela Lalamove; nada gravado localmente', {
+            lalamove_id: pfOrderId,
+            amount: amountStr,
+            status: result.status,
+            attempts: result.attempts,
+            error: result.error,
+          });
+          break;
+        }
+
 
         // Persistência local (fire-and-forget não é aceitável aqui: precisa auditar).
         if (current?.id) {
