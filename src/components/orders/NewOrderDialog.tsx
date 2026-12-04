@@ -476,9 +476,19 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
         },
       });
 
-      if (fnError) throw new Error(fnError.message);
-
       const response = typeof data === 'string' ? JSON.parse(data) : data;
+
+      // Etapa 015: a Lalamove pode aceitar o pedido e a gravacao local falhar. O
+      // operador NAO pode ver "sucesso" — o pedido existe, foi cobrado e nao esta
+      // na lista. O ID vai na mensagem para ele conseguir localizar o chamado.
+      if (response?.code === 'ORDER_NOT_PERSISTED') {
+        throw new Error(
+          `O pedido ${response.orderId} foi criado e cobrado na Lalamove, mas nao foi gravado aqui. ` +
+            'Avise o suporte com este ID antes de fechar a tela.'
+        );
+      }
+
+      if (fnError) throw new Error(fnError.message);
 
       if (response.error) {
         throw new Error(response.error);

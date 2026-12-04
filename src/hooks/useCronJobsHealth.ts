@@ -37,3 +37,39 @@ export const useCronJobsHealth = (runsWindow = 20, refetchInterval = 60000) => {
     retry: false,
   });
 };
+
+export interface CronHttpHealth {
+  status_code: number | null;
+  timed_out: boolean | null;
+  total: number;
+  first_seen: string | null;
+  last_seen: string | null;
+  last_error_sample: string | null;
+}
+
+/**
+ * Consome `get_http_cron_health` (restrita a administradores): o status real das
+ * chamadas HTTP disparadas por cron via pg_net. Sem isso, o pg_cron registra
+ * `succeeded` só pelo despacho, e um 500 da edge fica invisível.
+ *
+ * A janela é limitada a 6h porque o pg_net apaga `net._http_response` nesse prazo.
+ */
+export const useHttpCronHealth = (window = '6 hours', refetchInterval = 60000) => {
+  return useQuery({
+    queryKey: ['http-cron-health', window],
+    queryFn: async (): Promise<CronHttpHealth[]> => {
+      const { data, error } = await supabase.rpc('get_http_cron_health', {
+        p_window: window,
+      });
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      return (data ?? []) as CronHttpHealth[];
+    },
+    refetchInterval,
+    staleTime: refetchInterval / 2,
+    retry: false,
+  });
+};

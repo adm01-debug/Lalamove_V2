@@ -43,6 +43,17 @@ export function parseOrderError(raw: string): ParsedOrderError {
   }
 
 
+  // 0b) Etapa 015: a Lalamove aceitou (e cobrou) o pedido, mas a gravacao local
+  // falhou. O operador precisa do ID para localizar o chamado — nada de "erro
+  // genérico", e o titulo deixa claro que o pedido EXISTE.
+  if (lower.includes('foi criado e cobrado na lalamove')) {
+    return {
+      title: 'Pedido criado, mas não registrado aqui',
+      description: msg,
+      field: null,
+    };
+  }
+
   // 1) Falha do guard-rail server-side (assertE164).
   if (lower.includes('telefone inválido em sender')) {
     return {

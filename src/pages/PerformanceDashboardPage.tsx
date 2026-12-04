@@ -182,14 +182,17 @@ const MetricCard = ({
   );
 };
 
-const OverallScoreCard = ({ score }: { score: number }) => {
+const OverallScoreCard = ({ score, collected }: { score: number; collected: number }) => {
+  const awaiting = collected === 0;
   const getScoreColor = () => {
+    if (awaiting) return 'text-muted-foreground';
     if (score >= 90) return 'text-success';
     if (score >= 50) return 'text-warning';
     return 'text-destructive';
   };
   
   const getScoreLabel = () => {
+    if (awaiting) return 'Aguardando coleta';
     if (score >= 90) return 'Excelente';
     if (score >= 70) return 'Bom';
     if (score >= 50) return 'Precisa melhorar';
@@ -240,9 +243,9 @@ const OverallScoreCard = ({ score }: { score: number }) => {
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className={cn("text-4xl font-bold", getScoreColor())}>
-                {Math.round(score)}
+                {awaiting ? '—' : Math.round(score)}
               </span>
-              <span className="text-xs text-muted-foreground">/100</span>
+              <span className="text-xs text-muted-foreground">{awaiting ? '' : '/100'}</span>
             </div>
           </div>
         </div>
@@ -358,7 +361,7 @@ export const PerformanceDashboardPage = () => {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {/* Overall Score */}
         <div className="md:col-span-2 lg:col-span-1">
-          <OverallScoreCard score={score} />
+          <OverallScoreCard score={score} collected={Object.keys(metrics).length} />
         </div>
         
         {/* Core Web Vitals */}
