@@ -315,7 +315,6 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 057 — Arquivos de documentacao e bundle n8n na raiz expoem dado real de negocio e identificacao da conta — onda 1 — Baixa
 - [x] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
   - Etapa 058: PR #674 — middleware CORS unico em `_shared/cors.ts` ecoa a origem da requisicao e aceita lista; `*` so como fallback
-- [x] 057 — Arquivos de documentação e bundle n8n na raiz expõem dado real de negócio e identificação da conta —
   > onda 1 — Baixa
   > Repo tinha **7** arquivos `lalamove_*` versionados (`git ls-files`), não os 13 que o plano e o revisor listaram — os
   > `bundle_import.json` e `f0*-*.json` já tinham saído numa etapa anterior; os `.md/.html/.docx` de documentação também.
@@ -332,7 +331,6 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > Como o revisor corrigiu a premissa: **não há credencial de produção** nesses arquivos (tudo vem de `$env`) e o
   > projeto Supabase `iecgydonctmabiijadsf` é público por decisão (`supabase/config.toml:1`) — nada disso foi tratado
   > como segredo. `grep -rn 'Andressa\|536,358\|qDdE35mo'` só casa no próprio `04-PLANO.md` (a regra de verificação).
-- [x] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
 
 ### Onda 2 — Fluxos principais quebrados
 
@@ -398,13 +396,6 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [~] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
 - [~] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
 - [~] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
-- [ ] 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler — onda 3 — Média
-- [ ] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
-- [ ] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
-- [x] 110 — Recalculo de risco no navegador sobrescreve o score da edge com outra matemática e ignora whitelist/blacklist — onda 3 — Média
-- [ ] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
-- [ ] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
-- [ ] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
 - [ ] 114 — github-settings-baseline.json afirma que a main nao tem branch protection, e a API diz o contrario — varios workflows repetem a informacao errada — onda 3 — Média
 - [x] 115 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia — onda 3 — Média
 - [x] 116 — O health check da Lalamove chama endpoint e autenticação que não existem no contrato v3 — resultado é sempre "degraded" — onda 3 — Média
@@ -665,7 +656,6 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
   - Etapa 300: já resolvida na main — `grep Badge src/pages/OrdersPage.tsx` retorna zero ocorrências, nem import nem uso. Nada a fazer.
 
-- [x] 102 — deploy.md e github-ci.md congelados em 08/11 (M-023)
   > Verdade medida antes de reescrever: `gh run list --branch main --workflow ci.yml` mostra os runs de
   > 2026-11-29 com **todos os jobs verdes menos** `Deno Edge Function I/O Integration Tests`
   > (`16 passed | 8 failed`, so preflight/validacao contra as edges implantadas); o ultimo merge
@@ -684,7 +674,6 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > ocorrencia de "CI vermelho desde 2026-10-03", "CI verde nao existe" ou "produ??o congelada" nos dois
   > arquivos.
 
-- [x] 104 — github-ci.md descreve 1 workflow e 8 jobs; sao 5 e 12 (M-025)
   > Contado do proprio repo, nao da memoria: `ls .github/workflows/` = 5 (`ci.yml`, `deploy-edges.yml`,
   > `contexto.yml`, `inventario-estado-semanal.yml`, `apply-migrations.yml`) e
   > `grep -nE '^  [a-z0-9_-]+:|^    name:' .github/workflows/ci.yml` = **12 jobs**. Secao "Workflows"
@@ -811,7 +800,6 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - **Validado**: `check-test-inventory` OK (47 suites, 0 na allowlist); `node --test scripts/db-audit/*` =
   227/227; `scripts/{lib,qa,ui-audit,vercel}` = 71/71; `deno test` = 20/20 e 12/12; `actionlint` = 0 erros.
 
-- [x] 119 — Toda a camada de edge functions esta fora do lint e de qualquer verificacao de tipo na CI
   > Medido antes de mexer: `deno check $(find supabase/functions -name index.ts | sort)` em **30** edges,
   > **10 erros em 6 arquivos**. Todos corrigidos: `ReturnType<typeof createClient>` fazia o tipo do
   > cliente colapsar em `never` (`rotate-tokens`, 2); `catch` com `error.message` sobre `unknown`
@@ -820,14 +808,12 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > Depois: **0 erros**; `deno test` das 3 pastas = **131 passed**. Job `edge-typecheck` em `ci.yml`,
   > fora de `branch_protection_main` de proposito; `actionlint` = 0.
 
-- [x] 115 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia — onda 3 — Media
   > `npm view @e965/xlsx@0.20.3` confirma o fork registry-hosted do SheetJS 0.20.3 com a mesma API
   > (`read`, `utils.sheet_to_json`, `write`). Trocado o import dinamico em `src/utils/exportUtils.ts`
   > e o `vi.mock` em `exportUtils.test.ts`. `grep -c cdn.sheetjs.com package-lock.json` = **0**.
   > `tsc` rc=0; `vitest run` = **1173 passed**. O `npm audit` e o Dependabot passam a enxergar a
   > dependencia sem mexer em `dependabot.yml`.
 
-- [x] 116 — O health check da Lalamove chama endpoint e autenticacao que nao existem no contrato v3 — resultado sempre "degraded" — onda 3 — Media
   > Nao existe `/v3/ping` e a v3 autentica por `Authorization: hmac key:ts:assinatura` — a sonda
   > mandava `Bearer <key>` e por isso era **sempre degraded**. Agora invoca a edge `lalamove-api`
   > com `action:'cities'` e service_role, mantendo o segredo HMAC numa unica edge.
@@ -835,7 +821,6 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > degraded), `cache.ts` (TTL 5 min, porque `/v3/cities` tem teto de 300 req/janela) e os dois
   > `.test.ts`: **8/8 passed**; `deno check` limpo. Nota em `docs/LALAMOVE_API_V3.md:188`.
 
-- [x] 117 — route-analyzer nao checa papel nem limita taxa: qualquer autenticado gasta credito de IA e manda a base de motoristas e pedidos para fora — onda 3 — Media
   > O gate **ja existia**: `gate.ts` com `requireManagerOrServiceRole` (papel ativo) e bucket
   > `AI_REQUESTS_PER_MINUTE=10`, aplicado em `index.ts:44` com 9 testes — nao refeito. O que
   > faltava: os 4 selects usavam `*` (service_role ignora RLS) e mandavam nome/telefone de cliente
@@ -843,7 +828,6 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > `information_schema.columns`). `choices[0].message.content` vazio agora devolve **502**
   > `AI returned an empty response` em vez de 200 sem `response`.
 
-- [x] 118 — Os dois ratchets de tipo tem baseline desatualizado: 17 erros ja corrigidos continuam na lista de perdoados e podem voltar com a CI verde — onda 3 — Media
   > `node scripts/ci/typecheck-ratchet.mjs` -> `baseline=17, atual=0, removidas=17, novas=0`;
   > `implicit-any-ratchet.mjs` -> `0 errors (baseline: 2)`. Como so **erro novo** falha, 17 erros ja
   > corrigidos (inclusive validacao de senha e login em `AuthPage`/`ResetPasswordPage`) seguiam
@@ -900,7 +884,6 @@ de impacto, e siga a etapa em curso.
 |---|---|---|---|---|
 | | | | | |
 
-- [x] 060 — Guarda de transicao no webhook (C-016)
   > Novo `supabase/functions/_shared/orderStatus.ts` (`RANK`, `TERMINAL`, `mapLalamoveStatus`,
   > `decideTransition`) espelhando `src/types/lalamove.ts`. `lalamove-webhook`
   > `index.ts`: sumiu o fallback `|| 'ON_GOING'` (status desconhecido agora grava
@@ -912,7 +895,6 @@ de impacto, e siga a etapa em curso.
   > `deno test _shared/orderStatus.test.ts` = **10 passed**; `deno check` limpo.
   > `deno test _shared/orderStatus.test.ts` = **10 passed**; `deno check` limpo.
 
-- [x] 071 — Painel de SLA sem número fabricado e sem varredura inútil (A-033)
   > `useSLAMetrics`: sumiu a consulta a `drivers` (`select('*')` a cada ciclo, sem uso); as
   > quatro consultas restantes passaram a selecionar só as colunas lidas; erro de qualquer uma
   > agora é logado e **lançado** (antes tudo caía em `|| []` e a tela publicava 100% no prazo
@@ -922,7 +904,6 @@ de impacto, e siga a etapa em curso.
   > garantia de que `drivers` não é consultado); suíte completa = **1169 passed**; `tsc` limpo.
 
 
-- [x] 085 — Canal realtime de alertas compartilhado por tópico: desmontar uma tela mata o tempo real das outras (A-046)
   > **Causa confirmada:** `useRealtimeSubscriptions.ts:165` criava o canal com `uniqueTopic('alerts-consolidated')` — tópico **novo por montagem**, e o cleanup (`:272`) executava `supabase.removeChannel(channel)`. Como `useActiveAlerts` (`:46`) assinava, e ele é usado por AppLayout, Header, MobileBottomNav, AlertsPage e DashboardRedesigned, cada troca de tela derrubava **o próprio** canal; o canal que sobrou em outro componente só volta no `refetchInterval: 30000` — sem toast nem som. Além disso cada montagem abria um websocket novo.
   > **Fix (conforme AJUSTE DO REVISOR):** `useActiveAlerts` deixou de assinar; a assinatura foi exposta como `useAlertsRealtimeSubscription` (`useActiveAlerts.ts`) e é chamada **uma vez**, em `AppLayout.tsx` (topo da árvore autenticada, montado em todas as rotas). Sem nome único por montagem, sem provider novo.
   > **Teste:** `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` fixa que ler alertas não assina e que só a assinatura dedicada chama o canal. Com o `useAlertsRealtime(isAuthenticated)` de volta no `useActiveAlerts`: `1 failed | 1 passed`; com o fix: `2 passed`. Suíte de hooks: 27 arquivos / 146 testes passed. `tsc --noEmit -p tsconfig.app.json` limpo; `eslint` sem erros.- Etapa 094 (A-055) PR #505: os quatro fluxos de `useApprovalActions` nao filtravam o estado atual — dois gestores na mesma solicitacao mostravam sucesso e vencia a ultima, e o desfazer devolvia para `PENDING_APPROVAL` um motorista que tinha virado BLACKLIST/BLOQUEADO no meio. Agora a decisao da fila exige `.eq('status','PENDING')` + `.select('id')` (0 linhas = "solicitacao ja decidida", com toast e recarga) e so entao mexe no motorista, que tambem exige `.eq('status','PENDING_APPROVAL')`; o desfazer exige o estado que a propria decisao deixou (`.eq('status','APPROVED')` / `REJECTED` na fila e `APPROVED` / `BLOCKED` no motorista). Prova: `src/hooks/__tests__/useApprovalActions.test.tsx` falha 2/2 com o hook antigo e passa 2/2 com o novo. Item 3 do plano (RPC atomica) e DDL e segue com o dono.
