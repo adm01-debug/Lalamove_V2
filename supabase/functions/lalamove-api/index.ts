@@ -183,7 +183,16 @@ async function lalamoveRequest(
   // One stable Request-ID for all attempts of this logical call → idempotency.
   const requestId = crypto.randomUUID();
 
-  let lastError = '';
+  // Rotulo publico para resposta da Lalamove fora do formato documentado. O texto
+// cru fica so no log; o cliente nao precisa ver HTML de WAF nem detalhe interno.
+function errorLabelForStatus(status: number): string {
+  if (status === 429) return 'Lalamove: limite de requisicoes atingido, tente em instantes';
+  if (status >= 500) return 'Lalamove indisponivel no momento, tente novamente';
+  if (status >= 400) return `Lalamove recusou a requisicao (HTTP ${status})`;
+  return 'Falha inesperada na Lalamove';
+}
+
+let lastError = '';
   let lastStatus = 0;
   let lastRateLimits: Record<string, string> = {};
   const deadlineAt = Date.now() + DEADLINE_MS;
@@ -233,8 +242,14 @@ async function lalamoveRequest(
             errorDetail = errorJson.errors.map((e: { id: string; message: string; detail?: string }) =>
               `${e.id}: ${e.message}${e.detail ? ` (${e.detail})` : ''}`
             ).join('; ');
+          } else {
+            // Corpo fora do formato documentado (pagina de WAF, HTML, texto livre):
+            // o detalhe fica no log (:217) e o cliente recebe um rotulo por status.
+            errorDetail = errorLabelForStatus(response.status);
           }
-        } catch { /* keep raw text */ }
+        } catch {
+          errorDetail = errorLabelForStatus(response.status);
+        }
 
         lastError = errorDetail;
         lastStatus = response.status;
