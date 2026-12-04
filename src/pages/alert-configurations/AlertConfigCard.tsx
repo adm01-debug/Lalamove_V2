@@ -106,6 +106,20 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
   const testMutation = useTestNotification();
   const AlertIcon = alertTypeIcons[config.alert_type] || Bell;
 
+  // Etapa 191: o formulario nasce do config e nunca era resincronizado (a query
+  // fica 1h em cache). Reabre sempre com o que esta na tela, e guarda a versao
+  // carregada para a trava de concorrencia.
+  const [versaoCarregada, setVersaoCarregada] = useState<string | null>(config.updated_at ?? null);
+  const handleEdit = () => {
+    setEditedTemplate(config.message_template || '');
+    setEditedWhatsapp(config.whatsapp_numbers?.join(', ') || '');
+    setEditedEmails(config.email_addresses?.join(', ') || '');
+    setEditedSlack(config.slack_channels?.join(', ') || '');
+    setEditedN8nUrl(config.n8n_webhook_url || '');
+    setVersaoCarregada(config.updated_at ?? null);
+    setIsEditing(true);
+  };
+
   const handleToggleEnabled = () => { updateMutation.mutate({ id: config.id, updates: { is_enabled: !config.is_enabled } }); };
   const handleToggleChannel = (channel: string, currentValue: boolean | null) => {
     const fieldMap: Record<string, string> = { whatsapp: 'notify_whatsapp', email: 'notify_email', slack: 'notify_slack', bitrix24: 'notify_bitrix24_task', n8n: 'notify_n8n_webhook' };
@@ -129,9 +143,22 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
           : `${invalidNumbers.length} números ignorados por não serem telefones brasileiros válidos: ${invalidNumbers.join(', ')}`,
       );
     }
-    updateMutation.mutate({ id: config.id, updates: { message_template: editedTemplate, whatsapp_numbers: validNumbers.length > 0 ? validNumbers : null, email_addresses: editedEmails ? editedEmails.split(',').map(s => s.trim()) : null, slack_channels: editedSlack ? editedSlack.split(',').map(s => s.trim()) : null, n8n_webhook_url: editedN8nUrl || null } });
-    setEditedWhatsapp(validNumbers.join(', '));
-    setIsEditing(false);
+    // `.filter(Boolean)`: texto terminando em virgula gravava destinatario vazio.
+    updateMutation.mutate({
+      id: config.id,
+      updates: {
+        message_template: editedTemplate,
+        whatsapp_numbers: validNumbers.length > 0 ? validNumbers : null,
+        email_addresses: editedEmails ? editedEmails.split(',').map(s => s.trim()).filter(Boolean) : null,
+        slack_channels: editedSlack ? editedSlack.split(',').map(s => s.trim()).filter(Boolean) : null,
+        n8n_webhook_url: editedN8nUrl || null,
+      },
+      esperadoUpdatedAt: versaoCarregada,
+    }, {
+      // Etapa 191: so fecha no sucesso. Antes o dialogo fechava antes da resposta
+      // e uma falha de rede descartava o que o gestor tinha digitado.
+      onSuccess: () => { setEditedWhatsapp(validNumbers.join(', ')); setIsEditing(false); },
+    });
   };
   const handleTestChannel = (channelKey: TestNotificationChannel) => {
     let recipients: string[] | undefined; let webhookUrl: string | undefined;
@@ -164,7 +191,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
           </div>
           <div className="flex items-center gap-2">
             {config.is_enabled ? <Badge variant="glow-success" size="sm" dot pulse>Ativo</Badge> : <Badge variant="inactive" size="sm">Inativo</Badge>}
-            <Button variant="ghost" size="icon-sm" onClick={() => setIsEditing(true)} aria-label="Editar configuração" className="opacity-0 group-hover:opacity-100 transition-opacity"><Edit className="w-4 h-4" /></Button><Button variant="ghost" size="icon-sm" onClick={() => { if (window.confirm(`Excluir a configuração de ${alertTypeLabels[config.alert_type] || config.alert_type}? O alerta para de ser notificado.`)) deleteMutation.mutate(config.id); }} disabled={deleteMutation.isPending} title="Excluir configuração" className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive"><Trash2 className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon-sm" onClick={handleEdit} aria-label="Editar configuração" className="opacity-0 group-hover:opacity-100 transition-opacity"><Edit className="w-4 h-4" /></Button><Button variant="ghost" size="icon-sm" onClick={() => { if (window.confirm(`Excluir a configuração de ${alertTypeLabels[config.alert_type] || config.alert_type}? O alerta para de ser notificado.`)) deleteMutation.mutate(config.id); }} disabled={deleteMutation.isPending} title="Excluir configuração" className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive"><Trash2 className="w-4 h-4" /></Button>
             <Button variant={config.is_enabled ? "outline" : "gradient"} size="sm" onClick={handleToggleEnabled} disabled={updateMutation.isPending} className="gap-1.5">{config.is_enabled ? <><PowerOff className="w-3.5 h-3.5" />Desativar</> : <><Power className="w-3.5 h-3.5" />Ativar</>}</Button>
           </div>
         </div>

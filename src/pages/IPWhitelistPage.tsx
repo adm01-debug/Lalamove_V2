@@ -85,8 +85,12 @@ export default function IPWhitelistPage() {
       ipSchema.parse(formData);
       setErrors({});
       if (selectedEntry) {
-        updateMutation.mutate({ id: selectedEntry.id, data: { ip_address: toStoredIp(formData.ip_address), description: formData.description, cidr_range: formData.cidr_range || null } });
-        setShowAddDialog(false); resetForm();
+        // Etapa 191: o dialogo so fecha quando o update confirma; fechar antes
+        // descartava o digitado se a rede falhasse.
+        updateMutation.mutate(
+          { id: selectedEntry.id, data: { ip_address: toStoredIp(formData.ip_address), description: formData.description, cidr_range: formData.cidr_range || null } },
+          { onSuccess: () => { setShowAddDialog(false); resetForm(); } },
+        );
       } else { addMutation.mutate(formData); }
     } catch (error) {
       if (error instanceof z.ZodError) {
