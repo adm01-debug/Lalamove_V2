@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `96f7f5a7a2e9347bb646c45c88b83796b8b79aca` (2026-12-04T07:41:22-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `3e499d25b5636b54eacb612e03f7cd9b79cf514e` (2026-12-04T07:41:32-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1257 |
 | arquivos_codigo | 823 |
-| linhas_codigo | 152933 |
+| linhas_codigo | 152936 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -293,15 +293,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10481 nós · 21917 arestas · 759 comunidades · grafo do commit `96f7f5a7`
-- comunidades maiores: cn (223), lucide-react (172), react (144), ref_https (132), vitest (132), MapsSettingsPage.tsx (127), DashboardRedesigned.tsx (101), geo-gateway/index.ts (101), ref_node_url (100), job-worker/index.ts (98), AlertsPage.tsx (96), 4. Componentes, hooks, libs e estado — **revisado** (83)
+- 10483 nós · 21919 arestas · 747 comunidades · grafo do commit `3e499d25`
+- comunidades maiores: cn (251), lucide-react (148), RolesPage.tsx (138), App.tsx (130), send-notification/index.ts (116), ref_https (113), 4. Componentes, hooks, libs e estado — **revisado** (105), react (105), DashboardRedesigned.tsx (103), ref_node_url (94), schemas.ts (92), client.ts (90)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (72)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (20)
-- .github/workflows/ci.yml (17)
+- .github/workflows/ci.yml (19)
+- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (18)
 - supabase/functions/_shared/schemas.ts (14)
 - supabase/functions/lalamove-api/index.ts (14)
 - supabase/functions/lalamove-uapi/index.ts (14)
@@ -394,6 +394,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `3e499d2` ci: liga a cobertura do vitest e aplica o piso real medido (#678)
+- 2026-12-04 `2438c93` ci: adiciona timeout e concurrency em todos os jobs do ci.yml (#677)
 - 2026-12-04 `96f7f5a` fix(auth): limpa cache quando a sessão troca de usuário (#676)
 - 2026-12-04 `8125b8d` fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)
 - 2026-12-04 `17242ec` fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)
@@ -407,8 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `7ec4eb6` chore(docs): marca no progresso as 21 etapas da onda 4 concluidas (#648)
 - 2026-12-04 `8a5147c` fix(notificacoes): prazo nas chamadas de Resend, Slack, Bitrix24, n8n e Evolution (#656)
 - 2026-12-04 `367f5b8` fix(etapa-176): paginacao explicita e totais exatos em incidentes e aprovacoes (#660)
-- 2026-12-04 `1bcf067` fix(paginacao): webhooks, rate limit e aprovacoes de reset com pagina e counts exatos (#661)
-- 2026-12-04 `a42bb8b` test(seguranca): exercita o lockout de login contra a funcao real do banco (#664)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

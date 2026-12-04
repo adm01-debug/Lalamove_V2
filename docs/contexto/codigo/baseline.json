@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "96f7f5a7a2e9347bb646c45c88b83796b8b79aca",
+  "commit": "3e499d25b5636b54eacb612e03f7cd9b79cf514e",
   "branch": "main",
-  "data_commit": "2026-12-04T07:41:22-03:00",
+  "data_commit": "2026-12-04T07:41:32-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "3e499d2",
+    "data": "2026-12-04",
+    "assunto": "ci: liga a cobertura do vitest e aplica o piso real medido (#678)"
+   },
+   {
+    "sha": "2438c93",
+    "data": "2026-12-04",
+    "assunto": "ci: adiciona timeout e concurrency em todos os jobs do ci.yml (#677)"
+   },
    {
     "sha": "96f7f5a",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "561a5d1",
     "data": "2026-12-04",
     "assunto": "fix: cartoes de resumo usam classes literais em vez de interpolar cor (#647)"
-   },
-   {
-    "sha": "d3d332d",
-    "data": "2026-12-04",
-    "assunto": "chore: remove cinco componentes e hooks sem nenhum consumidor (#645)"
-   },
-   {
-    "sha": "f63f4ea",
-    "data": "2026-12-04",
-    "assunto": "refactor(format): um so formatador de moeda e data (#644)"
    }
   ],
-  "arquivos_mudados_7d": 315,
+  "arquivos_mudados_7d": 316,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -144,12 +144,12 @@
     "mudancas": 72
    },
    {
-    "pasta": "src/components/map",
-    "mudancas": 70
-   },
-   {
     "pasta": "src/components/ui",
     "mudancas": 65
+   },
+   {
+    "pasta": "src/components/map",
+    "mudancas": 63
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -206,12 +206,12 @@
     "mudancas": 26
    },
    {
-    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 20
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 19
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 17
+    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -258,16 +258,16 @@
     "mudancas": 10
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 8
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1257,
   "arquivos_codigo": 823,
-  "linhas_codigo": 152933,
+  "linhas_codigo": 152936,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -576,7 +576,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 33
+   "linhas": 36
   }
  },
  "maiores_arquivos": [

@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "ci: liga a cobertura do vitest e aplica o piso real medido (#678)",
+   "ci: adiciona timeout e concurrency em todos os jobs do ci.yml (#677)",
    "fix(auth): limpa cache quando a sessão troca de usuário (#676)",
    "fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)",
-   "fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)",
-   "fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)",
-   "fix: regra de risco soma o valor integral configurado (etapa 090) (#635)"
+   "fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
