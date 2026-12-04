@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (719)",
+   "TypeScript (725)",
    "SQL (238)",
    "JavaScript (117)",
    "Markdown (115)",
@@ -379,7 +379,7 @@
   {
    "arquivo": "docs/DATA_DICTIONARY.md",
    "titulo": "📖 Dicionário de Dados — Lalamove Intelligence",
-   "linhas": 33
+   "linhas": 77
   },
   {
    "arquivo": "docs/DEPLOYMENT.md",

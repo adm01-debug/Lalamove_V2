@@ -452,7 +452,7 @@
     "OrdersTable"
    ],
    "export_default": null,
-   "linhas": 504,
+   "linhas": 511,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useIsMobile"
@@ -690,7 +690,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 384,
+   "linhas": 404,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAccessibility",
@@ -824,7 +824,7 @@
     "LiveMap"
    ],
    "export_default": null,
-   "linhas": 709,
+   "linhas": 716,
    "dominio": "components/map",
    "hooks_locais": [
     "useEffectiveMapProvider",
@@ -3517,7 +3517,7 @@
     "RolesPage"
    ],
    "export_default": "RolesPage",
-   "linhas": 491,
+   "linhas": 520,
    "dominio": "pages",
    "hooks_locais": [
     "useFuseSearchWithMatches",

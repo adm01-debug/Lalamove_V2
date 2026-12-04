@@ -1360,7 +1360,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 118,
+   "usado_por": 119,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -1539,7 +1539,7 @@
     "pages/approvals",
     "pages/orders"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f5546675376d03dfcd45e533ea77750dd24571c6",
+  "sha": "e2978ba918716a184f51eedb71219fbe283cf677",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 15:00 UTC",
-  "files_total": 1269,
-  "code_files": 1081,
-  "code_lines": 178104
+  "generated_at": "2026-12-04 15:08 UTC",
+  "files_total": 1275,
+  "code_files": 1087,
+  "code_lines": 178517
  },
  "version": "1.3.2",
- "facts_hash": "2a7e0cfb68eb8d91",
+ "facts_hash": "5a4d1e48691f7717",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,8 +182,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 468,
-   ".tsx": 251,
+   ".ts": 472,
+   ".tsx": 253,
    ".sql": 238,
    ".mjs": 111,
    ".py": 7,
@@ -21112,7 +21112,7 @@
     "file": ".github/workflows/inventario-estado-semanal.yml"
    }
   ],
-  "components_count": 173,
+  "components_count": 174,
   "hooks": [
    {
     "name": "useOrders",
@@ -22682,8 +22682,8 @@
   },
   {
    "module": "src/components",
-   "files": 172,
-   "lines": 30975,
+   "files": 173,
+   "lines": 31085,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22811,6 +22811,7 @@
     "src/components/dashboard/OrdersTable.tsx",
     "src/components/dashboard/RiskScoreGauge.tsx",
     "src/components/dashboard/UAPIStatusCards.tsx",
+    "src/components/dashboard/__tests__/OrdersTable.test.tsx",
     "src/components/drivers/AdvancedFilters.tsx",
     "src/components/drivers/BulkActions.tsx",
     "src/components/drivers/DriverProfileModal.tsx",
@@ -22855,8 +22856,7 @@
     "src/components/map/hooks/useMapAlerts.ts",
     "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
     "src/components/map/hooks/useMapMarkers.ts",
-    "src/components/map/hooks/useMapboxToken.ts",
-    "src/components/map/hooks/useTrackingData.ts"
+    "src/components/map/hooks/useMapboxToken.ts"
    ]
   },
   {
@@ -23279,8 +23279,8 @@
   },
   {
    "module": "src/pages",
-   "files": 99,
-   "lines": 22534,
+   "files": 100,
+   "lines": 22633,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23431,6 +23431,7 @@
     "src/pages/__tests__/GeoBlockingPage.error.test.tsx",
     "src/pages/__tests__/PerformanceDashboardPage.score.test.tsx",
     "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
+    "src/pages/__tests__/RolesPage.permissions.test.tsx",
     "src/pages/__tests__/riskRuleFields.test.ts",
     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
     "src/pages/alert-configurations/AlertConfigCard.tsx",
@@ -23445,8 +23446,7 @@
     "src/pages/heatmap/HeatmapStatsPanel.tsx",
     "src/pages/incidents/IncidentDialogs.tsx",
     "src/pages/ip-whitelist/IPWhitelistDialogs.tsx",
-    "src/pages/lalamove/LalamoveV3Explorer.tsx",
-    "src/pages/map-tools/CoordinateInput.tsx"
+    "src/pages/lalamove/LalamoveV3Explorer.tsx"
    ]
   },
   {
@@ -23550,8 +23550,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 180,
-   "lines": 36151,
+   "files": 184,
+   "lines": 36355,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23614,6 +23614,7 @@
     "guardian-freshness.ts: MAX_TRACKING_AGE_MIN, POD_ALERT_LOOKBACK_HOURS, trackingAgeMinutes, isRecent, isTrackingFresh, isWithinLookbackHours",
     "http.ts: DEFAULT_TIMEOUT_MS, JsonPostResult, JsonPostOptions, timeoutError, postJson, postRaw",
     "httpTimeout.ts: TIMEOUT_CURTO_MS, TIMEOUT_MEDIO_MS, TIMEOUT_LONGO_MS, TIMEOUT_LOTE_MS, comPrazo, ehTimeout",
+    "lalamove-rate-limits.ts: LalamoveRateLimits, readLalamoveRateLimits, readLalamoveRateLimitsFromRecord",
     "logger.ts: logger",
     "orderStatus.ts: RANK, TERMINAL, LALAMOVE_TO_INTERNAL, mapLalamoveStatus, TransitionDecision, decideTransition",
     "phone.ts: normalizePhone, maskPhone, isDeliverablePhone, resolveGeoRecipient",
@@ -23642,8 +23643,7 @@
     "error-monitor.ts: ERROR_RATE_THRESHOLD, ERROR_RATE_MIN_SAMPLES, ERROR_RATE_WINDOW_MINUTES, ERROR_ALERT_COOLDOWN_MINUTES, ErrorOutcome, recordProviderFailure",
     "failover.ts: isFailoverWorthy, FailoverResolver, FailoverDeps, FailoverOutcome, callWithFailover",
     "index.ts: DEFAULT_SETTINGS",
-    "metering.ts: CACHE_TTL_S, resolveTtl, sha256, stableStringify, cacheKey, cacheGet",
-    "polyline.ts: decodePolyline, encodePolyline, simplify"
+    "metering.ts: CACHE_TTL_S, resolveTtl, sha256, stableStringify, cacheKey, cacheGet"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -23686,6 +23686,8 @@
     "supabase/functions/_shared/http.ts",
     "supabase/functions/_shared/httpTimeout.test.ts",
     "supabase/functions/_shared/httpTimeout.ts",
+    "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+    "supabase/functions/_shared/lalamove-rate-limits.ts",
     "supabase/functions/_shared/logger.ts",
     "supabase/functions/_shared/orderStatus.test.ts",
     "supabase/functions/_shared/orderStatus.ts",
@@ -23740,9 +23742,7 @@
     "supabase/functions/geo-admin/rotation.test.ts",
     "supabase/functions/geo-admin/rotation.ts",
     "supabase/functions/geo-gateway/budget-error.test.ts",
-    "supabase/functions/geo-gateway/error-monitor.test.ts",
-    "supabase/functions/geo-gateway/error-monitor.ts",
-    "supabase/functions/geo-gateway/failover.test.ts"
+    "supabase/functions/geo-gateway/error-monitor.test.ts"
    ]
   },
   {
@@ -28352,6 +28352,10 @@
     "msg": "AudioContext not supported in this browser"
    },
    {
+    "file": "supabase/functions/_shared/lalamove-rate-limits.ts",
+    "msg": " (>= 0.95 = crítico). O painel\n * ("
+   },
+   {
     "file": "supabase/functions/_shared/schemas.ts",
     "msg": ": { v1: newDeviceAlertV1, v2: newDeviceAlertV2 },\n  "
    },
@@ -29472,6 +29476,10 @@
     "text": "`evaluateCondition` da edge evaluate-driver — campo sem case vira regra"
    },
    {
+    "file": "src/pages/RolesPage.tsx",
+    "text": "concedido, inclusive o que um Visualizador não pode fazer."
+   },
+   {
     "file": "src/pages/evaluations/EvaluationDetails.tsx",
     "text": "Action Required */}"
    },
@@ -29586,6 +29594,10 @@
    {
     "file": "supabase/functions/_shared/httpTimeout.ts",
     "text": "* Diferencia prazo estourado de erro de rede — a mensagem vai para o log e para o 502. */"
+   },
+   {
+    "file": "supabase/functions/_shared/lalamove-rate-limits.ts",
+    "text": "`ratelimits-limit-{endpoint}` / `ratelimits-remaining-{endpoint}` /"
    },
    {
     "file": "supabase/functions/_shared/orderStatus.ts",
@@ -29989,7 +30001,11 @@
    },
    {
     "file": "supabase/functions/lalamove-api/index.ts",
-    "text": "Headers follow the IETF `ratelimits-*` family (limit / remaining / reset)."
+    "text": "(`ratelimits-limit-getcities`). A leitura fica em `_shared/lalamove-rate-limits.ts`"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/index.ts",
+    "text": "Fracao 0-1, igual ao gateway: a mesma coluna nao pode ter duas escalas."
    },
    {
     "file": "supabase/functions/lalamove-api/index.ts",
@@ -30038,14 +30054,6 @@
    {
     "file": "supabase/functions/lalamove-api/index.ts",
     "text": "corpo, com `action` e ids apenas na query"
-   },
-   {
-    "file": "supabase/functions/lalamove-api/index.ts",
-    "text": "da conta. Papel mínimo por ação, abaixo."
-   },
-   {
-    "file": "supabase/functions/lalamove-gateway/index.ts",
-    "text": "`ratelimits-limit-{endpoint}` / `-remaining-` / `-reset-` (Unix seconds)."
    },
    {
     "file": "supabase/functions/lalamove-gateway/index.ts",
@@ -38915,10 +38923,10 @@
     "body": "const body = { address: { addressLines: [req.address], regionCode: req.region ?? \"BR\", languageCode: req.language ?? \"pt-BR\", }, }; const json = await this.call<{ result?: { verdict?: { addressComplete?: boolean; validationGranularity?: string; hasUnconfirmedComponents?: boolean; missingComponentTypes?: string[]; }; address?: { formattedAddress?: string }; geocode?: { location?: { latitude: number; longitude: number } }; }; }>(\"POST\", ADDRESS_VALIDATION_BASE + `?key=${encodeURIComponent(this.key …"
    },
    {
-    "file": "supabase/functions/lalamove-api/index.ts",
+    "file": "supabase/functions/lalamove-api/signature.ts",
     "name": "generateSignature",
-    "params": "method: string, path: string, timestamp: string, body: string",
-    "body": "const rawSignature = `${timestamp}\\r\\n${method}\\r\\n${path}\\r\\n\\r\\n${body}`; const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( 'raw', encoder.encode(LALAMOVE_API_SECRET!), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'] ); const signatureBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(rawSignature)); return Array.from(new Uint8Array(signatureBuffer)) .map(b => b.toString(16).padStart(2, '0')) .join('');"
+    "params": "secret: string, method: string, path: string, timestamp: string | number, body: string,",
+    "body": "return hmacSha256Hex(secret, canonicalSignatureString(method, path, timestamp, body));"
    },
    {
     "file": "supabase/functions/lalamove-uapi/import-status.ts",
@@ -40725,6 +40733,30 @@
    {
     "file": "src/components/auth/ProtectedRoute.test.tsx",
     "name": "verificacao de MFA saudavel segue o fluxo normal"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "OrdersTable - rotulo de status"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "mostra "
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "mantem os rotulos que ja existiam"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "OrdersTable - icone do veiculo"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "mostra o icone de %s"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "nao deixa a celula do veiculo vazia para um tipo desconhecido"
    },
    {
     "file": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
@@ -44515,6 +44547,18 @@
     "name": "link com type=recovery no hash libera mesmo antes do evento chegar"
    },
    {
+    "file": "src/pages/__tests__/RolesPage.permissions.test.tsx",
+    "name": "RolesPage - aba Permissoes por papel (etapa 285)"
+   },
+   {
+    "file": "src/pages/__tests__/RolesPage.permissions.test.tsx",
+    "name": "Visualizador nao aparece com permissao de excluir concedida"
+   },
+   {
+    "file": "src/pages/__tests__/RolesPage.permissions.test.tsx",
+    "name": "Administrador aparece com as duas concedidas"
+   },
+   {
     "file": "src/pages/__tests__/riskRuleFields.test.ts",
     "name": "campos de regra de risco x avaliador da edge"
    },
@@ -45369,6 +45413,34 @@
    {
     "file": "supabase/functions/_shared/httpTimeout.test.ts",
     "name": "ehTimeout nao confunde erro de rede com prazo"
+   },
+   {
+    "file": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+    "name": "etapa 205: le o header com sufixo de endpoint (formato real da Lalamove)"
+   },
+   {
+    "file": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+    "name": "etapa 205: uso de 20 de 100 vira 0.94 em fracao (escala do trigger)"
+   },
+   {
+    "file": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+    "name": "etapa 205: reset em milissegundos e aceito"
+   },
+   {
+    "file": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+    "name": "etapa 205: header sem sufixo continua como fallback"
+   },
+   {
+    "file": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+    "name": "etapa 205: prefixo tem prioridade sobre a chave sem sufixo"
+   },
+   {
+    "file": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+    "name": "etapa 205: sem header de quota devolve null"
+   },
+   {
+    "file": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+    "name": "etapa 205: Headers real do Deno (forEach com chave recebida) e lido"
    },
    {
     "file": "supabase/functions/_shared/orderStatus.test.ts",
@@ -47101,6 +47173,30 @@
    {
     "file": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
     "name": "geocodeOrderFallback nao inventa coordenada parcial"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/signature.test.ts",
+    "name": "[HMAC API] string canônica tem os 4 campos e o \\\\r\\\\n\\\\r\\\\n literal"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/signature.test.ts",
+    "name": "[HMAC API] GET/DELETE vão com corpo vazio, mas o \\\\r\\\\n\\\\r\\\\n permanece"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/signature.test.ts",
+    "name": "[HMAC API] corpo é serializado igual ao que vai no fio (sem espaço)"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/signature.test.ts",
+    "name": "[HMAC API] assinatura bate com implementação de referência"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/signature.test.ts",
+    "name": "[HMAC API] muda com método, rota, timestamp, corpo ou segredo"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/signature.test.ts",
+    "name": "[HMAC API] header de autorização monta hmac key:ts:sig"
    },
    {
     "file": "supabase/functions/lalamove-gateway/route.test.ts",
@@ -66115,7 +66211,7 @@
   },
   "src/components/dashboard/OrdersTable.tsx": {
    "path": "src/components/dashboard/OrdersTable.tsx",
-   "lines": 504,
+   "lines": 511,
    "exports": [
     "const OrdersTable"
    ],
@@ -66172,6 +66268,19 @@
    ],
    "navigates": [
     "/settings/lalamove"
+   ]
+  },
+  "src/components/dashboard/__tests__/OrdersTable.test.tsx": {
+   "path": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "OrdersTable - rotulo de status",
+    "mostra ",
+    "mantem os rotulos que ja existiam",
+    "OrdersTable - icone do veiculo",
+    "mostra o icone de %s",
+    "nao deixa a celula do veiculo vazia para um tipo desconhecido"
    ]
   },
   "src/components/drivers/AdvancedFilters.tsx": {
@@ -66388,7 +66497,7 @@
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 384,
+   "lines": 404,
    "exports": [
     "function AppLayout"
    ],
@@ -66520,7 +66629,7 @@
   },
   "src/components/map/LiveMap.tsx": {
    "path": "src/components/map/LiveMap.tsx",
-   "lines": 709,
+   "lines": 716,
    "exports": [
     "function LiveMap"
    ],
@@ -77487,7 +77596,7 @@
   },
   "src/pages/RolesPage.tsx": {
    "path": "src/pages/RolesPage.tsx",
-   "lines": 491,
+   "lines": 520,
    "exports": [
     "function RolesPage"
    ],
@@ -77508,6 +77617,9 @@
    ],
    "role_checks": [
     "selectedRole"
+   ],
+   "rule_comments": [
+    "concedido, inclusive o que um Visualizador não pode fazer."
    ],
    "percents": [
     "transition={{ delay: index * 0.1 }}"
@@ -77717,6 +77829,16 @@
     "sessao comum logada NAO libera o formulario",
     "PASSWORD_RECOVERY libera o formulario",
     "link com type=recovery no hash libera mesmo antes do evento chegar"
+   ]
+  },
+  "src/pages/__tests__/RolesPage.permissions.test.tsx": {
+   "path": "src/pages/__tests__/RolesPage.permissions.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "RolesPage - aba Permissoes por papel (etapa 285)",
+    "Visualizador nao aparece com permissao de excluir concedida",
+    "Administrador aparece com as duas concedidas"
    ]
   },
   "src/pages/__tests__/riskRuleFields.test.ts": {
@@ -79335,6 +79457,35 @@
     "* Diferencia prazo estourado de erro de rede — a mensagem vai para o log e para o 502. */"
    ],
    "doc": "Etapa 183: prazo em chamada de terceiro. Sem `signal`, um provedor que aceita a conexao e nunca responde prende a invocacao ate o limite de parede da plataforma — e, onde existe retry, cada tentativa pendura de novo. Um wrapper em volta do `fetch` cobre todos os pontos de uma vez, sem repetir `Abort …"
+  },
+  "supabase/functions/_shared/lalamove-rate-limits.test.ts": {
+   "path": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "etapa 205: le o header com sufixo de endpoint (formato real da Lalamove)",
+    "etapa 205: uso de 20 de 100 vira 0.94 em fracao (escala do trigger)",
+    "etapa 205: reset em milissegundos e aceito",
+    "etapa 205: header sem sufixo continua como fallback",
+    "etapa 205: prefixo tem prioridade sobre a chave sem sufixo",
+    "etapa 205: sem header de quota devolve null",
+    "etapa 205: Headers real do Deno (forEach com chave recebida) e lido"
+   ]
+  },
+  "supabase/functions/_shared/lalamove-rate-limits.ts": {
+   "path": "supabase/functions/_shared/lalamove-rate-limits.ts",
+   "lines": 87,
+   "exports": [
+    "interface LalamoveRateLimits",
+    "function readLalamoveRateLimits",
+    "function readLalamoveRateLimitsFromRecord"
+   ],
+   "errors": [
+    " (>= 0.95 = crítico). O painel\n * ("
+   ],
+   "rule_comments": [
+    "`ratelimits-limit-{endpoint}` / `ratelimits-remaining-{endpoint}` /"
+   ]
   },
   "supabase/functions/_shared/logger.ts": {
    "path": "supabase/functions/_shared/logger.ts",
@@ -83115,7 +83266,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1386,
+   "lines": 1353,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -83293,7 +83444,8 @@
    ],
    "rule_comments": [
     "* Persist Lalamove rate-limit headers for proactive observability.",
-    "Headers follow the IETF `ratelimits-*` family (limit / remaining / reset).",
+    "(`ratelimits-limit-getcities`). A leitura fica em `_shared/lalamove-rate-limits.ts`",
+    "Fracao 0-1, igual ao gateway: a mesma coluna nao pode ter duas escalas.",
     "BODY_JSON = \"\" for GET/DELETE (but \\r\\n\\r\\n must be present)",
     "Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, um host que",
     "requisicao ate o limite da plataforma — com retry, multiplicado por 3.",
@@ -83305,15 +83457,7 @@
     "Espera maior que o prazo restante nao tem como caber: devolve o erro.",
     "Deadline global estourado: nova tentativa so repetiria a espera.",
     "Guarda server-side: mesmo com validação de UI, nunca confie no cliente.",
-    "corpo, com `action` e ids apenas na query",
-    "da conta. Papel mínimo por ação, abaixo."
-   ],
-   "calc_fns": [
-    {
-     "name": "generateSignature",
-     "params": "method: string, path: string, timestamp: string, body: string",
-     "body": "const rawSignature = `${timestamp}\\r\\n${method}\\r\\n${path}\\r\\n\\r\\n${body}`; const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( 'raw', encoder.encode(LALAMOVE_API_SECRET!), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'] ); const signatureBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(rawSignature)); return Array.from(new Uint8Array(signatureBuffer)) .map(b => b.toString(16).padStart(2, '0')) .join('');"
-    }
+    "corpo, com `action` e ids apenas na query"
    ],
    "percents": [
     "// corpo transformaria 100% desse tráfego em 422 — incluindo o cartão de"
@@ -83324,9 +83468,42 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/lalamove-api/signature.test.ts": {
+   "path": "supabase/functions/lalamove-api/signature.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "doc": "Fórmula da assinatura HMAC da API da Lalamove (Doc Section 1). Rodam in-memory (só WebCrypto local, sem rede). Executados no job contract-tests do CI (etapa 282).",
+   "tests": [
+    "[HMAC API] string canônica tem os 4 campos e o \\\\r\\\\n\\\\r\\\\n literal",
+    "[HMAC API] GET/DELETE vão com corpo vazio, mas o \\\\r\\\\n\\\\r\\\\n permanece",
+    "[HMAC API] corpo é serializado igual ao que vai no fio (sem espaço)",
+    "[HMAC API] assinatura bate com implementação de referência",
+    "[HMAC API] muda com método, rota, timestamp, corpo ou segredo",
+    "[HMAC API] header de autorização monta hmac key:ts:sig"
+   ]
+  },
+  "supabase/functions/lalamove-api/signature.ts": {
+   "path": "supabase/functions/lalamove-api/signature.ts",
+   "lines": 58,
+   "exports": [
+    "function bodyForSignature",
+    "function canonicalSignatureString",
+    "function hmacSha256Hex",
+    "function generateSignature",
+    "function authorizationHeader"
+   ],
+   "doc": "Assinatura HMAC da API da Lalamove (Doc Section 1). A fórmula `${timestamp}\\r\\n${method}\\r\\n${path}\\r\\n\\r\\n${body}` aparecia DUAS VEZES em index.ts (o cliente HTTP e o self-test do webhook), em implementações independentes e sem teste. Um `\\r\\n` a menos ou o corpo serializado de outro jeito faz a La …",
+   "calc_fns": [
+    {
+     "name": "generateSignature",
+     "params": "secret: string, method: string, path: string, timestamp: string | number, body: string,",
+     "body": "return hmacSha256Hex(secret, canonicalSignatureString(method, path, timestamp, body));"
+    }
+   ]
+  },
   "supabase/functions/lalamove-gateway/index.ts": {
    "path": "supabase/functions/lalamove-gateway/index.ts",
-   "lines": 431,
+   "lines": 390,
    "tables": [
     {
      "table": "lalamove_rate_limits",
@@ -83363,7 +83540,6 @@
     }
    ],
    "rule_comments": [
-    "`ratelimits-limit-{endpoint}` / `-remaining-` / `-reset-` (Unix seconds).",
     "* Persistência best-effort da telemetria de rate limit. Nunca deve derrubar a",
     "requisição principal — falhas são apenas logadas.",
     "Best-effort: nunca deve derrubar a requisição principal.",
@@ -84907,7 +85083,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1558,
+   "lines": 1552,
    "tables": [
     {
      "table": "geo_defaults",
@@ -87136,10 +87312,109 @@
   }
  },
  "git": {
-  "sha": "f5546675376d03dfcd45e533ea77750dd24571c6",
+  "sha": "e2978ba918716a184f51eedb71219fbe283cf677",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "e2978ba",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): Bump @radix-ui/react-tooltip from 1.2.16 to 1.4.1 (#606)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "b40f314",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): Bump @radix-ui/react-aspect-ratio from 1.1.7 to 1.2.0 (#610)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "11a3673",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(quota): telemetria da Lalamove le o header com sufixo de endpoint (etapa 205) (#680)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md",
+     "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+     "supabase/functions/_shared/lalamove-rate-limits.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-gateway/index.ts"
+    ]
+   },
+   {
+    "sha": "445b572",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(interface): replay obedece a velocidade e cabecalho mostra a tela certa (etapas 211, 213) (#686)",
+    "files": [
+     "src/components/layout/AppLayout.tsx",
+     "src/components/map/LiveMap.tsx",
+     "src/components/map/MapHistoryPanel.tsx"
+    ]
+   },
+   {
+    "sha": "39471e6",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(interface): dashboard mostra os 11 status em portugues e o icone do veiculo (etapa 295) (#691)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/dashboard/OrdersTable.tsx",
+     "src/components/dashboard/__tests__/OrdersTable.test.tsx"
+    ]
+   },
+   {
+    "sha": "735a661",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(notificacao): aviso adiado por horario de silencio mantem os destinatarios (etapa 289) (#698)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
+   {
+    "sha": "66616b4",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(banco): dicionario de dados passa a bater com o schema real (etapa 287) (#699)",
+    "files": [
+     "docs/DATA_DICTIONARY.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "adbe277",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ui): aba Permissoes da tela de Roles mostra o que cada papel pode fazer (etapa 285) (#701)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/RolesPage.tsx",
+     "src/pages/__tests__/RolesPage.permissions.test.tsx"
+    ]
+   },
+   {
+    "sha": "4113f4c",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(lalamove-api): uma formula de assinatura HMAC so, com teste (etapa 282) (#703)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-api/signature.test.ts",
+     "supabase/functions/lalamove-api/signature.ts"
+    ]
+   },
    {
     "sha": "f554667",
     "date": "2026-12-04",
@@ -87376,188 +87651,87 @@
      "src/components/dashboard/LiveMapPlaceholder.tsx",
      "src/pages/DashboardRedesigned.tsx"
     ]
-   },
-   {
-    "sha": "22092ee",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(integracoes): prazo nas chamadas a Lalamove, Mapbox, Google, Bitrix, WhatsApp e IA (#663)",
-    "files": [
-     "supabase/functions/_shared/httpTimeout.test.ts",
-     "supabase/functions/_shared/httpTimeout.ts",
-     "supabase/functions/bitrix24-process-queue/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/geo-admin/index.ts",
-     "supabase/functions/geo-gateway/providers/google.ts",
-     "supabase/functions/geo-gateway/providers/mapbox.ts",
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/lalamove-uapi/index.ts",
-     "supabase/functions/route-analyzer/index.ts",
-     "supabase/functions/send-notification/index.ts"
-    ]
-   },
-   {
-    "sha": "398e80b",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "perf(mapa): evento de GPS atualiza a linha em vez de refazer a consulta inteira (#662)",
-    "files": [
-     "src/components/map/hooks/__tests__/useTrackingData.test.ts",
-     "src/components/map/hooks/useTrackingData.ts"
-    ]
-   },
-   {
-    "sha": "7d5ce71",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(etapa-175): teto explicito e visivel nas consultas de driver_incidents (#659)",
-    "files": [
-     "src/hooks/__tests__/useDrivers.test.ts",
-     "src/hooks/useDrivers.ts",
-     "src/pages/reports/useReportData.ts"
-    ]
-   },
-   {
-    "sha": "5df4d0c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(docs): progresso marca as etapas ja resolvidas por PRs mergeadas (#684)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "ab1afef",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(risco): remove copia morta calculo de risco do front (etapa 207) (#682)",
-    "files": [
-     "src/hooks/useDriverEvaluations.ts"
-    ]
-   },
-   {
-    "sha": "a08b5f7",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(ci): coverage/ entra no .gitignore (#683)",
-    "files": [
-     ".gitignore"
-    ]
-   },
-   {
-    "sha": "4cb82be",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(contrato): geo-admin entra no registro de contratos (etapa 206) (#681)",
-    "files": [
-     "docs/API_CONTRACTS.md",
-     "supabase/functions/_shared/contract.test.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/geo-admin/index.ts"
-    ]
-   },
-   {
-    "sha": "d7910a7",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: minutos de aviso e critico configurados na tela tem efeito (etapa 088) (#634)",
-    "files": [
-     "supabase/functions/check-driver-alerts/index.ts",
-     "supabase/functions/check-driver-alerts/thresholds.test.ts"
-    ]
-   },
-   {
-    "sha": "3059fe0",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: escapa HTML nos e-mails de alerta (etapa 052) (#631)",
-    "files": [
-     "supabase/functions/_shared/template.test.ts",
-     "supabase/functions/_shared/template.ts",
-     "supabase/functions/new-device-alert/index.ts",
-     "supabase/functions/send-notification/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    7
+    9
    ],
    [
     "package.json",
-    7
+    9
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    4
-   ],
-   [
-    "src/pages/reports/useReportData.ts",
-    2
-   ],
-   [
-    "supabase/functions/geo-admin/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    2
-   ],
-   [
-    "src/hooks/__tests__/healthChecks.ociosidade.test.ts",
-    1
-   ],
-   [
-    "src/hooks/healthChecks.ts",
-    1
-   ],
-   [
-    "src/pages/PerformanceDashboardPage.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/PerformanceDashboardPage.score.test.tsx",
-    1
-   ],
-   [
-    "scripts/ci/lint-ratchet.unit.mjs",
-    1
-   ],
-   [
-    "docs/ci/MATRIZ_EDGE_TABELA.md",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useApprovalActions.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useApprovalActions.ts",
-    1
-   ],
-   [
-    "src/pages/ApprovalsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/approvals/ApprovalCard.tsx",
-    1
-   ],
-   [
-    "src/pages/approvals/PermanentDecisionDialog.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql",
-    1
+    8
    ],
    [
     ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-api/index.ts",
+    2
+   ],
+   [
+    "docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md",
     1
    ],
    [
-    "e2e/quarantine.js",
+    "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/lalamove-rate-limits.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-gateway/index.ts",
+    1
+   ],
+   [
+    "src/components/layout/AppLayout.tsx",
+    1
+   ],
+   [
+    "src/components/map/LiveMap.tsx",
+    1
+   ],
+   [
+    "src/components/map/MapHistoryPanel.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/OrdersTable.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    1
+   ],
+   [
+    "docs/DATA_DICTIONARY.md",
+    1
+   ],
+   [
+    "src/pages/RolesPage.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/RolesPage.permissions.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-api/signature.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-api/signature.ts",
     1
    ]
   ]

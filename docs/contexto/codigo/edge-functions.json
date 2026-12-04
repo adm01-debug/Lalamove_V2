@@ -39,6 +39,8 @@
   "supabase/functions/_shared/http.ts",
   "supabase/functions/_shared/httpTimeout.test.ts",
   "supabase/functions/_shared/httpTimeout.ts",
+  "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+  "supabase/functions/_shared/lalamove-rate-limits.ts",
   "supabase/functions/_shared/logger.ts",
   "supabase/functions/_shared/messaging/auto-notices.test.ts",
   "supabase/functions/_shared/messaging/auto-notices.ts",
@@ -624,8 +626,8 @@
    "nome": "lalamove-api",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
-   "arquivos": 3,
-   "linhas": 1677,
+   "arquivos": 4,
+   "linhas": 1702,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -662,6 +664,7 @@
     "contract.ts",
     "cors.ts",
     "httpTimeout.ts",
+    "lalamove-rate-limits.ts",
     "logger.ts",
     "orderStatus.ts",
     "schemas.ts",
@@ -679,14 +682,14 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "lalamove-gateway",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-gateway/index.ts",
    "arquivos": 2,
-   "linhas": 599,
+   "linhas": 558,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -711,6 +714,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract.ts",
+    "lalamove-rate-limits.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -1128,7 +1132,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 6,
-   "linhas": 2040,
+   "linhas": 2034,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

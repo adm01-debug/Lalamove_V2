@@ -21,8 +21,8 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (80)",
-   "co-localizado (__tests__) (74)",
+   "supabase/functions/<edge> (82)",
+   "co-localizado (__tests__) (76)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(health): ociosidade e canais caídos deixam de acusar degradação falsa (#704)",
-   "docs(qa): marca as etapas 209, 211, 213, 265, 266 e 300 no progresso (#690)",
-   "test(ci): cobre o bump de patch do ESLint no guarda de divida de lint (#689)",
-   "feat(aprovacoes): whitelist e blacklist pedem confirmacao, exigem motivo e tem desfazer (#667)",
-   "infra(db): agenda cleanup_processing_logs, orfa desde a criacao (#653)"
+   "chore(deps): Bump @radix-ui/react-tooltip from 1.2.16 to 1.4.1 (#606)",
+   "chore(deps): Bump @radix-ui/react-aspect-ratio from 1.1.7 to 1.2.0 (#610)",
+   "fix(quota): telemetria da Lalamove le o header com sufixo de endpoint (etapa 205) (#680)",
+   "fix(interface): replay obedece a velocidade e cabecalho mostra a tela certa (etapas 211, 213) (#686)",
+   "fix(interface): dashboard mostra os 11 status em portugues e o icone do veiculo (etapa 295) (#691)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 579,
- "arestas": 1934,
+ "nos": 581,
+ "arestas": 1939,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 119
+   "importado_por": 120
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/types/index.ts",
-   "importado_por": 23
+   "importado_por": 24
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",

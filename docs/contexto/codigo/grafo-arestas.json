@@ -434,6 +434,7 @@
    "src/components/layout/MobileBottomNav.tsx",
    "src/components/layout/MobileSidebar.tsx",
    "src/components/layout/Sidebar.tsx",
+   "src/components/layout/sidebar-config.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/floating-action-button.tsx",
    "src/components/ui/keyboard-shortcuts-modal.tsx",
@@ -1991,7 +1992,8 @@
    "src/hooks/useFuseSearch.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useRole.ts",
-   "src/lib/roleAssignment.ts"
+   "src/lib/roleAssignment.ts",
+   "src/lib/utils.ts"
   ],
   "src/pages/SLADashboardPage.tsx": [
    "src/components/ui/badge.tsx",
@@ -2564,16 +2566,19 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/httpTimeout.ts",
+   "supabase/functions/_shared/lalamove-rate-limits.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/orderStatus.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/specialRequests.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/lalamove-api/coordinates.ts",
-   "supabase/functions/lalamove-api/geocode-fallback.ts"
+   "supabase/functions/lalamove-api/geocode-fallback.ts",
+   "supabase/functions/lalamove-api/signature.ts"
   ],
   "supabase/functions/lalamove-gateway/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/lalamove-rate-limits.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/lalamove-gateway/route.ts"

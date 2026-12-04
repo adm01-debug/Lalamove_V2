@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f554667537` · branch `main` · 2026-12-04 15:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2978ba918` · branch `main` · 2026-12-04 15:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1399,9 +1399,9 @@ _nenhum item encontrado_
   ```
   const body = { address: { addressLines: [req.address], regionCode: req.region ?? "BR", languageCode: req.language ?? "pt-BR", }, }; const json = await this.call<{ result?: { verdict?: { addressComplete?: boolean; validationGranularity?: string; hasUnconfirmedComponents?: boolean; missingComponentTypes?: string[]; }; address?: { formattedAddress?: string }; geocode?: { location?: { latitude: number; longitude: number } }; }; }>("POST", ADDRESS_VALIDATION_BASE + `?key=${encodeURIComponent(this.key …
   ```
-- **generateSignature(method: string, path: string, timestamp: string, body: string)** — `supabase/functions/lalamove-api/index.ts`
+- **generateSignature(secret: string, method: string, path: string, timestamp: string | number, body: string,)** — `supabase/functions/lalamove-api/signature.ts`
   ```
-  const rawSignature = `${timestamp}\r\n${method}\r\n${path}\r\n\r\n${body}`; const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( 'raw', encoder.encode(LALAMOVE_API_SECRET!), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'] ); const signatureBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(rawSignature)); return Array.from(new Uint8Array(signatureBuffer)) .map(b => b.toString(16).padStart(2, '0')) .join('');
+  return hmacSha256Hex(secret, canonicalSignatureString(method, path, timestamp, body));
   ```
 - **statusPodeAvancar(statusAtual: string | null | undefined, codigoUapi: number | undefined,)** — `supabase/functions/lalamove-uapi/import-status.ts`
   ```
@@ -2142,7 +2142,7 @@ _nenhum item encontrado_
 | Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar reserva: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha no teste: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +137 linhas — lista completa em `context.json` | |
+| … +138 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2186,7 +2186,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2126 testes em 212 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2148 testes em 216 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2322,10 +2322,12 @@ _nenhum item encontrado_
 | `src/lib/__tests__/html.test.ts` | 7 | escapeHtml · escapa as 5 entidades de HTML · escapa cada símbolo individualmente · não altera strings sem caracteres especiais … |
 | `supabase/functions/_shared/bitrix24-domain.test.ts` | 7 | normalizarHost aceita host puro e limpa esquema/caminho · normalizarHost rejeita esquema, porta, espaco interno e valores nao-string · secret vence o dominio gravado · dominio envenenado por sufixo e recusado quando o secret define o portal … |
 | `supabase/functions/_shared/contract.integration.test.ts` | 7 | [I/O][${c.fn}] campo ausente → 422 formato único · [I/O][${c.fn}] tipo incorreto → 422 no campo ${c.wrongTypeField} · [I/O][${c.fn}] compat: v1 e v2 rejeitam o inválido identicamente · [I/O][${c.fn}] compat: payload v1 válido é aceito sob header v2 (não-422) … |
+| `supabase/functions/_shared/lalamove-rate-limits.test.ts` | 7 | etapa 205: le o header com sufixo de endpoint (formato real da Lalamove) · etapa 205: uso de 20 de 100 vira 0.94 em fracao (escala do trigger) · etapa 205: reset em milissegundos e aceito · etapa 205: header sem sufixo continua como fallback … |
 | `supabase/functions/job-worker/route-fixture-replay.test.ts` | 7 | fixture: 40 pontos com sequencia e tempo crescentes · fixture: distancia total declarada bate com a soma dos segmentos · replay: todo ponto do trajeto esta sobre a propria rota (is_on_route=true) · replay: posicao a 600 m do trajeto conta como fora da rota … |
 | `supabase/functions/lalamove-uapi/import-status.test.ts` | 7 | [bulk-import] pedido novo (sem status) aceita o status mapeado da UAPI · [bulk-import] PICKED_UP não regride para ON_GOING vindo da UAPI · [bulk-import] DELIVERING não regride para ASSIGNING_DRIVER · [bulk-import] COMPLETED é terminal: não é sobrescrito … |
 | `supabase/functions/send-notification/recipients.test.ts` | 7 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
 | `supabase/functions/simulate-driver-movement/replay.test.ts` | 7 | replay: primeiro passo pula o ponto 0 (posicao inicial) e chega ao 1 · replay: e deterministico — mesma entrada, mesma saida · replay: percorre a fixture inteira e para no ultimo ponto · replay: ETA decresce ao longo do trajeto … |
+| `src/components/dashboard/__tests__/OrdersTable.test.tsx` | 6 | OrdersTable - rotulo de status · mostra  · mantem os rotulos que ja existiam · OrdersTable - icone do veiculo … |
 | `src/components/lalamove/__tests__/UapiSessionRequired.test.tsx` | 6 | sessão UAPI ausente não vira erro genérico · avisa que falta configuração, com link de configuração e retry · painel do extrato mostra o caminho de configuração em vez do erro cru da edge · painel do extrato mantém o aviso de erro para falhas que não são de sessão … |
 | `src/components/orders/OrderGeoEvents.test.tsx` | 6 | OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio) · estado vazio explica o que aparece ali em vez de sumir · lista evento com rótulo em PT-BR, distância, ETA e status · status sem destinatário é sinalizado na UI (motivo do reenvio) … |
 | `src/hooks/__tests__/healthChecks.ociosidade.test.ts` | 6 | checkRealtime · canal aberto mas caído não conta como saudável · nenhum canal inscrito fica degradado · checkCache … |
@@ -2340,6 +2342,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/cors.test.ts` | 6 | cors: primeira origem permitida recebe eco · cors: SEGUNDA origem permitida também recebe eco (antes quebrava) · cors: origem desconhecida não recebe header e não cai em * · cors: Vary: Origin entra mesmo quando a origem é recusada … |
 | `supabase/functions/geo-gateway/failover.test.ts` | 6 | primário OK: nenhum fallback é consultado e o provedor é o primário · primário 5xx → fallback responde em UMA chamada e o header aponta o fallback · primário 5xx sem alternativo usável → erro ORIGINAL sobe · entrada inválida NÃO troca de provedor (a falha se repetiria no outro) … |
 | `supabase/functions/geo-gateway/metering.test.ts` | 6 | resolveTtl sem config usa o TTL de codigo · geocode Mapbox temporario nunca cacheia (termos Mapbox) · config.retention reduz o TTL de codigo · config.retention nao aumenta o TTL acima do padrao … |
+| `supabase/functions/lalamove-api/signature.test.ts` | 6 | [HMAC API] string canônica tem os 4 campos e o \\r\\n\\r\\n literal · [HMAC API] GET/DELETE vão com corpo vazio, mas o \\r\\n\\r\\n permanece · [HMAC API] corpo é serializado igual ao que vai no fio (sem espaço) · [HMAC API] assinatura bate com implementação de referência … |
 | `supabase/functions/lalamove-token-refresh/uapi-direct.test.ts` | 6 | [uapi-direct] URL pede refresh_token com cara de portal · [uapi-direct] corpo leva token e refresh_token em args · [uapi-direct] ret=0 devolve o novo par · [uapi-direct] sem refresh_token novo, mantem o atual … |
 | `supabase/functions/lalamove-uapi/session-health.test.ts` | 6 | token expirado mas verificado agora continua ativo · sem verificação recente fica inativo · sem last_refreshed_at cai para token_obtained_at · sessão vazia não é ativa nem renovável … |
 | `supabase/functions/new-device-alert/authorize.test.ts` | 6 | usuario do JWT igual ao do corpo passa · userId de outra pessoa e 403 (nao grava device/auditoria no nome de B) · e-mail diferente do JWT e 403 (nao manda alerta para terceiro) · comparacao de e-mail ignora maiusculas … |
@@ -2388,6 +2391,7 @@ _nenhum item encontrado_
 | `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
 | `src/pages/__tests__/PerformanceDashboardPage.score.test.tsx` | 3 | PerformanceDashboardPage — estado sem métricas · sem métricas não mostra nota zero nem  · com métricas coletadas mostra o score calculado |
+| `src/pages/__tests__/RolesPage.permissions.test.tsx` | 3 | RolesPage - aba Permissoes por papel (etapa 285) · Visualizador nao aparece com permissao de excluir concedida · Administrador aparece com as duas concedidas |
 | `supabase/functions/_shared/alert-rule.test.ts` | 3 | uma linha por tipo · a linha do canal da regra vence, em qualquer ordem · sem a linha da regra, a primeira em ordem de canal representa o tipo |
 | `supabase/functions/_shared/geo-precision.test.ts` | 3 | precisionFromAccuracy: mapeia o vocabulário do Geocoding v6 · precisionFromAccuracy: ausente ou fora do vocabulário nunca vira exact · ACCURACY_TO_PRECISION: cobre exatamente as 7 chaves do provedor |
 | `supabase/functions/check-external-api/cache.test.ts` | 3 | chama uma vez dentro do TTL · TTL vencido volta a chamar · chaves diferentes nao se misturam |
@@ -2683,6 +2687,7 @@ _nenhum item encontrado_
 | * Rótulo de negócio para cada função geo (a chave é o CHECK do banco). */ | `src/pages/MapsSettingsPage.tsx` |
 | * Fonte única dos campos de regra. Cada item aqui precisa ter um `case` no | `src/pages/RiskRulesPage.dialogs.tsx` |
 | `evaluateCondition` da edge evaluate-driver — campo sem case vira regra | `src/pages/RiskRulesPage.dialogs.tsx` |
+| concedido, inclusive o que um Visualizador não pode fazer. | `src/pages/RolesPage.tsx` |
 | Action Required */} | `src/pages/evaluations/EvaluationDetails.tsx` |
 | * Precisão de geocodificação — mesmo vocabulário de negócio do edge. */ | `src/types/geo.ts` |
 | * Presente somente quando o cliente habilita POD. */ | `src/types/lalamove.ts` |
@@ -2712,6 +2717,7 @@ _nenhum item encontrado_
 | invocacao ate o limite de parede da plataforma — e, onde existe retry, cada | `supabase/functions/_shared/httpTimeout.ts` |
 | de prazo curto nao anula o cancelamento do chamador nem vice-versa. | `supabase/functions/_shared/httpTimeout.ts` |
 | * Diferencia prazo estourado de erro de rede — a mensagem vai para o log e para o 502. */ | `supabase/functions/_shared/httpTimeout.ts` |
+| `ratelimits-limit-{endpoint}` / `ratelimits-remaining-{endpoint}` / | `supabase/functions/_shared/lalamove-rate-limits.ts` |
 | o chamador deve ignorar o evento em vez de assumir um estado (o antigo | `supabase/functions/_shared/orderStatus.ts` |
 | 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em | `supabase/functions/_shared/schemas.ts` |
 | Etapa 38: Address Validation. Google-only (o Mapbox não tem equivalente; o gateway | `supabase/functions/_shared/schemas.ts` |
@@ -2812,7 +2818,8 @@ _nenhum item encontrado_
 | * Nunca lanca: devolve `null` quando o endereco nao pode ser resolvido, para o pedido | `supabase/functions/lalamove-api/geocode-fallback.ts` |
 | nao pode acontecer e o pedido falhar por causa do geocode. | `supabase/functions/lalamove-api/geocode-fallback.ts` |
 | * Persist Lalamove rate-limit headers for proactive observability. | `supabase/functions/lalamove-api/index.ts` |
-| Headers follow the IETF `ratelimits-*` family (limit / remaining / reset). | `supabase/functions/lalamove-api/index.ts` |
+| (`ratelimits-limit-getcities`). A leitura fica em `_shared/lalamove-rate-limits.ts` | `supabase/functions/lalamove-api/index.ts` |
+| Fracao 0-1, igual ao gateway: a mesma coluna nao pode ter duas escalas. | `supabase/functions/lalamove-api/index.ts` |
 | BODY_JSON = "" for GET/DELETE (but \r\n\r\n must be present) | `supabase/functions/lalamove-api/index.ts` |
 | Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, um host que | `supabase/functions/lalamove-api/index.ts` |
 | requisicao ate o limite da plataforma — com retry, multiplicado por 3. | `supabase/functions/lalamove-api/index.ts` |
@@ -2825,8 +2832,6 @@ _nenhum item encontrado_
 | Deadline global estourado: nova tentativa so repetiria a espera. | `supabase/functions/lalamove-api/index.ts` |
 | Guarda server-side: mesmo com validação de UI, nunca confie no cliente. | `supabase/functions/lalamove-api/index.ts` |
 | corpo, com `action` e ids apenas na query | `supabase/functions/lalamove-api/index.ts` |
-| da conta. Papel mínimo por ação, abaixo. | `supabase/functions/lalamove-api/index.ts` |
-| `ratelimits-limit-{endpoint}` / `-remaining-` / `-reset-` (Unix seconds). | `supabase/functions/lalamove-gateway/index.ts` |
 | * Persistência best-effort da telemetria de rate limit. Nunca deve derrubar a | `supabase/functions/lalamove-gateway/index.ts` |
 | requisição principal — falhas são apenas logadas. | `supabase/functions/lalamove-gateway/index.ts` |
 | Best-effort: nunca deve derrubar a requisição principal. | `supabase/functions/lalamove-gateway/index.ts` |
@@ -2845,5 +2850,4 @@ _nenhum item encontrado_
 | Etapa 183: prazo na chamada ao terceiro. | `supabase/functions/lalamove-uapi/index.ts` |
 | Rate limit respect | `supabase/functions/lalamove-uapi/index.ts` |
 | UAPI nem consumir rate limit. Devolve apenas metadados — o token sai | `supabase/functions/lalamove-uapi/index.ts` |
-| * `token_expires_at` é apenas a estimativa de 24 h da última renovação e NÃO | `supabase/functions/lalamove-uapi/session-health.ts` |
-| … +49 linhas — lista completa em `context.json` | |
+| … +50 linhas — lista completa em `context.json` | |

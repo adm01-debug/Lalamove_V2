@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f5546675376d03dfcd45e533ea77750dd24571c6",
+  "commit": "e2978ba918716a184f51eedb71219fbe283cf677",
   "branch": "main",
-  "data_commit": "2026-12-04T11:53:38-03:00",
+  "data_commit": "2026-12-04T11:55:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "e2978ba",
+    "data": "2026-12-04",
+    "assunto": "chore(deps): Bump @radix-ui/react-tooltip from 1.2.16 to 1.4.1 (#606)"
+   },
+   {
+    "sha": "b40f314",
+    "data": "2026-12-04",
+    "assunto": "chore(deps): Bump @radix-ui/react-aspect-ratio from 1.1.7 to 1.2.0 (#610)"
+   },
+   {
+    "sha": "11a3673",
+    "data": "2026-12-04",
+    "assunto": "fix(quota): telemetria da Lalamove le o header com sufixo de endpoint (etapa 205) (#680)"
+   },
+   {
+    "sha": "445b572",
+    "data": "2026-12-04",
+    "assunto": "fix(interface): replay obedece a velocidade e cabecalho mostra a tela certa (etapas 211, 213) (#686)"
+   },
+   {
+    "sha": "39471e6",
+    "data": "2026-12-04",
+    "assunto": "fix(interface): dashboard mostra os 11 status em portugues e o icone do veiculo (etapa 295) (#691)"
+   },
+   {
+    "sha": "735a661",
+    "data": "2026-12-04",
+    "assunto": "fix(notificacao): aviso adiado por horario de silencio mantem os destinatarios (etapa 289) (#698)"
+   },
+   {
+    "sha": "66616b4",
+    "data": "2026-12-04",
+    "assunto": "docs(banco): dicionario de dados passa a bater com o schema real (etapa 287) (#699)"
+   },
+   {
+    "sha": "adbe277",
+    "data": "2026-12-04",
+    "assunto": "fix(ui): aba Permissoes da tela de Roles mostra o que cada papel pode fazer (etapa 285) (#701)"
+   },
+   {
+    "sha": "4113f4c",
+    "data": "2026-12-04",
+    "assunto": "test(lalamove-api): uma formula de assinatura HMAC so, com teste (etapa 282) (#703)"
+   },
    {
     "sha": "f554667",
     "data": "2026-12-04",
@@ -86,54 +131,9 @@
     "sha": "72fc466",
     "data": "2026-12-04",
     "assunto": "chore(deps): Bump @radix-ui/react-alert-dialog from 1.1.23 to 1.2.1 (#604)"
-   },
-   {
-    "sha": "dfa99cd",
-    "data": "2026-12-04",
-    "assunto": "chore(deps): Bump @radix-ui/react-label from 2.1.7 to 2.1.17 (#603)"
-   },
-   {
-    "sha": "baa8f68",
-    "data": "2026-12-04",
-    "assunto": "fix(interface): alerta critico nunca fica abaixo do aviso e bloqueio pede confirmacao (etapas 265, 266) (#687)"
-   },
-   {
-    "sha": "f5d39bb",
-    "data": "2026-12-04",
-    "assunto": "chore(ci): remove .lintstagedrc que nenhum hook lia (etapa 291) (#688)"
-   },
-   {
-    "sha": "38a5d0e",
-    "data": "2026-12-04",
-    "assunto": "fix: pontualidade com uma única fórmula em todas as telas (etapa 089) (#636)"
-   },
-   {
-    "sha": "d967914",
-    "data": "2026-12-04",
-    "assunto": "fix(dashboard): mapa hero ocupa a altura do cartao (etapa 209) (#685)"
-   },
-   {
-    "sha": "22092ee",
-    "data": "2026-12-04",
-    "assunto": "fix(integracoes): prazo nas chamadas a Lalamove, Mapbox, Google, Bitrix, WhatsApp e IA (#663)"
-   },
-   {
-    "sha": "398e80b",
-    "data": "2026-12-04",
-    "assunto": "perf(mapa): evento de GPS atualiza a linha em vez de refazer a consulta inteira (#662)"
-   },
-   {
-    "sha": "7d5ce71",
-    "data": "2026-12-04",
-    "assunto": "fix(etapa-175): teto explicito e visivel nas consultas de driver_incidents (#659)"
-   },
-   {
-    "sha": "5df4d0c",
-    "data": "2026-12-04",
-    "assunto": "chore(docs): progresso marca as etapas ja resolvidas por PRs mergeadas (#684)"
    }
   ],
-  "arquivos_mudados_7d": 379,
+  "arquivos_mudados_7d": 387,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 76
-   },
-   {
-    "pasta": "src/components/map",
-    "mudancas": 68
+    "mudancas": 81
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 65
+   },
+   {
+    "pasta": "src/components/map",
+    "mudancas": 63
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -160,23 +160,23 @@
     "mudancas": 28
    },
    {
-    "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 25
+    "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 26
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "supabase/functions/geo-gateway",
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/lalamove-uapi",
-    "mudancas": 24
+    "pasta": "src/components/dashboard",
+    "mudancas": 23
    },
    {
-    "pasta": "supabase/functions/lalamove-api",
+    "pasta": "supabase/functions/lalamove-uapi",
     "mudancas": 23
    },
    {
@@ -184,46 +184,46 @@
     "mudancas": 23
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 22
+    "pasta": "supabase/functions/send-notification",
+    "mudancas": 23
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 22
+    "pasta": "src/components/auth",
+    "mudancas": 20
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 21
+    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 76
-   },
-   {
-    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 25
+    "mudancas": 81
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 18
+    "mudancas": 19
+   },
+   {
+    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "mudancas": 19
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 16
+    "mudancas": 18
    },
    {
     "arquivo": "package.json",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-    "mudancas": 16
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 14
+    "mudancas": 15
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
@@ -231,7 +231,11 @@
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 13
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/uapi-collector/collect.mjs",
@@ -246,10 +250,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 10
    },
@@ -259,14 +259,14 @@
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 9
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 8
    },
    {
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 9
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 1273,
-  "arquivos_codigo": 835,
-  "linhas_codigo": 154701,
+  "arquivos_total": 1279,
+  "arquivos_codigo": 841,
+  "linhas_codigo": 155114,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 95,
   "migrations": 227,
   "cron_jobs": 25,
-  "testes": 263,
+  "testes": 267,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -527,8 +527,8 @@
    "linhas": 31
   },
   "src/components": {
-   "arquivos": 172,
-   "linhas": 30975
+   "arquivos": 173,
+   "linhas": 31085
   },
   "src/hooks": {
    "arquivos": 130,
@@ -551,8 +551,8 @@
    "linhas": 28
   },
   "src/pages": {
-   "arquivos": 99,
-   "linhas": 22534
+   "arquivos": 100,
+   "linhas": 22633
   },
   "src/services": {
    "arquivos": 1,
@@ -571,8 +571,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 180,
-   "linhas": 36151
+   "arquivos": 184,
+   "linhas": 36355
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -594,15 +594,15 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1558
-  },
-  {
-   "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1386
+   "linhas": 1552
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
    "linhas": 1377
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/index.ts",
+   "linhas": 1353
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
@@ -654,7 +654,7 @@
   },
   {
    "arquivo": "src/components/map/LiveMap.tsx",
-   "linhas": 709
+   "linhas": 716
   },
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
@@ -685,8 +685,8 @@
    "linhas": 529
   },
   {
-   "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
-   "linhas": 511
+   "arquivo": "src/pages/RolesPage.tsx",
+   "linhas": 520
   }
  ],
  "qualidade": {
@@ -695,7 +695,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
-  "arquivos_acima_500_linhas": 26
+  "arquivos_acima_500_linhas": 27
  },
  "todos": [
   {

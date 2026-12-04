@@ -14,22 +14,22 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 263,
+ "total": 267,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 9,
-  "edge (deno)": 78,
+  "edge (deno)": 80,
   "guard (node --test)": 34,
-  "unit (vitest)": 132
+  "unit (vitest)": 134
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 80
+   "arquivos": 82
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 74
+   "arquivos": 76
   },
   {
    "padrao": "guards em scripts/",
@@ -560,6 +560,16 @@
     "src/lib/roles.ts"
    ],
    "casos": 20
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 76,
+   "testa": [
+    "src/components/dashboard/OrdersTable.tsx",
+    "src/types/index.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
@@ -1558,6 +1568,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/RolesPage.permissions.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 70,
+   "testa": [
+    "src/pages/RolesPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 141,
@@ -1788,6 +1807,15 @@
     "supabase/functions/_shared/httpTimeout.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 67,
+   "testa": [
+    "supabase/functions/_shared/lalamove-rate-limits.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/messaging/auto-notices.test.ts",
@@ -2122,6 +2150,15 @@
    "casos": 13
   },
   {
+   "arquivo": "supabase/functions/lalamove-api/signature.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 72,
+   "testa": [
+    "supabase/functions/lalamove-api/signature.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/lalamove-gateway/route.test.ts",
    "tipo": "edge (deno)",
    "linhas": 160,
@@ -2433,6 +2470,7 @@
   "scripts/vercel/verify-release-targets.mjs": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/auth/ProtectedRoute.tsx": 1,
+  "src/components/dashboard/OrdersTable.tsx": 1,
   "src/components/dashboard/UAPIStatusCards.tsx": 1,
   "src/components/lalamove/UapiSessionRequired.tsx": 1,
   "src/components/lalamove/UapiStatementPanel.tsx": 1,
@@ -2550,10 +2588,11 @@
   "src/pages/PermissionsPage.tsx": 1,
   "src/pages/ResetPasswordPage.tsx": 1,
   "src/pages/RiskRulesPage.dialogs.tsx": 1,
+  "src/pages/RolesPage.tsx": 1,
   "src/pages/SLODashboardPage.tsx": 1,
   "src/pages/SystemHealthPage.tsx": 1,
   "src/pages/alert-configurations/AlertConfigCard.tsx": 1,
-  "src/types/index.ts": 2,
+  "src/types/index.ts": 3,
   "src/types/lalamove.ts": 4,
   "src/utils/exportUtils.ts": 1,
   "src/utils/timeUtils.ts": 1,
@@ -2571,6 +2610,7 @@
   "supabase/functions/_shared/guardian-freshness.ts": 1,
   "supabase/functions/_shared/http.ts": 1,
   "supabase/functions/_shared/httpTimeout.ts": 1,
+  "supabase/functions/_shared/lalamove-rate-limits.ts": 1,
   "supabase/functions/_shared/messaging/auto-notices.ts": 1,
   "supabase/functions/_shared/messaging/dispatch.ts": 1,
   "supabase/functions/_shared/messaging/inbound-actions.ts": 2,
@@ -2603,6 +2643,7 @@
   "supabase/functions/lalamove-api/coordinates.ts": 1,
   "supabase/functions/lalamove-api/geocode-fallback.ts": 1,
   "supabase/functions/lalamove-api/index.ts": 1,
+  "supabase/functions/lalamove-api/signature.ts": 1,
   "supabase/functions/lalamove-gateway/route.ts": 1,
   "supabase/functions/lalamove-token-refresh/session-renewal.ts": 1,
   "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts": 1,
@@ -2669,7 +2710,6 @@
    "src/pages/RateLimitDashboardPage.tsx",
    "src/pages/ReportsPage.tsx",
    "src/pages/RiskRulesPage.tsx",
-   "src/pages/RolesPage.tsx",
    "src/pages/SLADashboardPage.tsx",
    "src/pages/SecurityDashboardPage.tsx",
    "src/pages/SettingsPage.tsx",
