@@ -616,7 +616,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 3,
-   "linhas": 1664,
+   "linhas": 1675,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -653,6 +653,7 @@
     "contract.ts",
     "cors.ts",
     "logger.ts",
+    "orderStatus.ts",
     "schemas.ts",
     "specialRequests.ts",
     "telemetry.ts"

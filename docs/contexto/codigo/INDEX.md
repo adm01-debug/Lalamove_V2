@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4c804b0e44423d3bcdb4f0fb768f359fdc2dd12a` (2026-12-04T07:55:06-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `2da35f2472e524d780dbd5ff46112713dbd80ed6` (2026-12-04T08:35:48-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1262 |
 | arquivos_codigo | 828 |
-| linhas_codigo | 153764 |
+| linhas_codigo | 153775 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -293,26 +293,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10508 nós · 21977 arestas · 739 comunidades · grafo do commit `4c804b0e`
-- comunidades maiores: cn (273), lucide-react (188), RolesPage.tsx (159), MessagingSettingsPage.tsx (132), ref_https (131), App.tsx (122), providers/types.ts (103), snapshot.py (100), DashboardRedesigned.tsx (95), vitest (83), dependencies (81), client.ts (79)
+- 10508 nós · 21980 arestas · 743 comunidades · grafo do commit `2da35f24`
+- comunidades maiores: cn (316), lucide-react (143), ref_https (141), App.tsx (134), vitest (130), badge.tsx (105), snapshot.py (100), button.tsx (99), geo-gateway/index.ts (94), ref_node_url (93), providers/types.ts (87), dependencies (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (72)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
 - .github/workflows/ci.yml (21)
+- supabase/functions/lalamove-api/index.ts (15)
 - supabase/functions/lalamove-uapi/index.ts (15)
-- supabase/functions/_shared/schemas.ts (14)
-- supabase/functions/lalamove-api/index.ts (14)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
-- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (12)
+- supabase/functions/_shared/schemas.ts (13)
+- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/external-companies/index.ts (11)
 - supabase/functions/lalamove-webhook/index.ts (11)
-- supabase/functions/send-notification/index.ts (11)
 - src/App.tsx (10)
 - supabase/functions/job-worker/index.ts (10)
+- supabase/functions/lalamove-token-refresh/index.ts (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `2da35f2` fix(sync): traduz o status da Lalamove antes de gravar e conta falha como erro (#620)
 - 2026-12-04 `4c804b0` fix(mapa): mini-mapa do pedido usa o mesmo provedor da tela de rastreamento (#666)
 - 2026-12-04 `faeedf4` fix(lgpd): opt-out conferido no ponto unico de saida das notificacoes (#658)
 - 2026-12-04 `cb06e6f` fix(lalamove): deadline no upstream das edges api e uapi (#655)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `17242ec` fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)
 - 2026-12-04 `b521ca1` fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)
 - 2026-12-04 `18d8af8` fix: regra de risco soma o valor integral configurado (etapa 090) (#635)
-- 2026-12-04 `54acf72` fix(mapa): falha do token sai do spinner e diz o motivo ao operador (#625)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

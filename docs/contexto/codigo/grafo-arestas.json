@@ -2545,6 +2545,7 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
+   "supabase/functions/_shared/orderStatus.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/specialRequests.ts",
    "supabase/functions/_shared/telemetry.ts",

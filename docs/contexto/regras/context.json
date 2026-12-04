@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c804b0e44423d3bcdb4f0fb768f359fdc2dd12a",
+  "sha": "2da35f2472e524d780dbd5ff46112713dbd80ed6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 11:00 UTC",
+  "generated_at": "2026-12-04 11:52 UTC",
   "files_total": 1258,
   "code_files": 1069,
-  "code_lines": 176624
+  "code_lines": 176635
  },
  "version": "1.3.2",
- "facts_hash": "e3c1c695891dfee9",
+ "facts_hash": "5692f782bd7eaec2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23518,7 +23518,7 @@
   {
    "module": "supabase/functions",
    "files": 177,
-   "lines": 35850,
+   "lines": 35861,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -82730,7 +82730,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1373,
+   "lines": 1384,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -86711,10 +86711,19 @@
   }
  },
  "git": {
-  "sha": "4c804b0e44423d3bcdb4f0fb768f359fdc2dd12a",
+  "sha": "2da35f2472e524d780dbd5ff46112713dbd80ed6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "2da35f2",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(sync): traduz o status da Lalamove antes de gravar e conta falha como erro (#620)",
+    "files": [
+     "supabase/functions/lalamove-api/index.ts"
+    ]
+   },
    {
     "sha": "4c804b0",
     "date": "2026-12-04",
@@ -87030,15 +87039,6 @@
     "files": [
      "e2e/rbac.e2e.ts"
     ]
-   },
-   {
-    "sha": "b225754",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(db): indice unico no telefone normalizado de notification_optouts (#673)",
-    "files": [
-     "supabase/migrations/20261129090000_optouts_indice_unico_normalizado.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -87047,15 +87047,15 @@
     4
    ],
    [
+    "supabase/functions/lalamove-api/index.ts",
+    3
+   ],
+   [
     "supabase/functions/evaluate-driver/index.ts",
     3
    ],
    [
     "supabase/functions/send-notification/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-api/index.ts",
     2
    ],
    [
