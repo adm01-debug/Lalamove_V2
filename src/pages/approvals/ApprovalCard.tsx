@@ -121,7 +121,10 @@ export function ApprovalCard({ approval, onApprove, onReject, onWhitelist, onBla
           </div>
           <div className="flex gap-2 sm:gap-3">
             <Button variant="outline" size="sm" className="flex-1 text-success border-success/30 hover:bg-success/10 bg-success/5 text-xs sm:text-sm h-8 sm:h-9" onClick={() => onWhitelist(approval)} disabled={isProcessing}><UserPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" /><span className="hidden xs:inline">Whitelist</span><span className="xs:hidden">WL</span></Button>
-            <Button variant="outline" size="sm" className="flex-1 text-destructive border-destructive/30 hover:bg-destructive/10 bg-destructive/5 text-xs sm:text-sm h-8 sm:h-9" onClick={() => onBlacklist(approval, notes)} disabled={isProcessing}><UserMinus className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" /><span className="hidden xs:inline">Blacklist</span><span className="xs:hidden">BL</span></Button>
+            {/* Etapa 189: `notes` nao vai junto — o motivo do bloqueio e pedido no
+                dialogo de confirmacao, senao a caixa de notas da aprovacao
+                virava o motivo sem ninguem perceber. */}
+            <Button variant="outline" size="sm" className="flex-1 text-destructive border-destructive/30 hover:bg-destructive/10 bg-destructive/5 text-xs sm:text-sm h-8 sm:h-9" onClick={() => onBlacklist(approval)} disabled={isProcessing}><UserMinus className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" /><span className="hidden xs:inline">Blacklist</span><span className="xs:hidden">BL</span></Button>
           </div>
         </div>
       </CardContent>
