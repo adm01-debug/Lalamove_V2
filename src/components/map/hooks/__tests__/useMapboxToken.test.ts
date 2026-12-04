@@ -30,16 +30,52 @@ describe('useMapboxToken', () => {
       expect(result.current.mapboxToken).toBe('pk.test.token');
     });
     expect(result.current.error).toBeNull();
+    expect(result.current.loading).toBe(false);
     expect(invokeMock).toHaveBeenCalledWith('get-mapbox-token');
   });
 
-  it('falha silenciosamente (mapbox é opcional) quando a edge function retorna erro', async () => {
+  // A-039: o silêncio deixava o LiveMap com `error === null` e `loading` para
+  // sempre — spinner eterno sem dizer ao operador o que houve.
+  it('expõe mensagem de sessão expirada quando a edge recusa com 401', async () => {
+    invokeMock.mockResolvedValue({
+      data: null,
+      error: { message: 'Unauthorized', context: { status: 401 } },
+    });
+
+    const { result } = renderHook(() => useMapboxToken());
+
+    await waitFor(() => {
+      expect(result.current.error).toBe('Sessão expirada — entre novamente para carregar o mapa');
+    });
+    expect(result.current.mapboxToken).toBeNull();
+    expect(result.current.loading).toBe(false);
+    // 401 não melhora com nova tentativa.
+    expect(invokeMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('tenta de novo (no máximo 2 vezes) quando o servidor falha com 5xx', async () => {
+    invokeMock.mockResolvedValue({
+      data: null,
+      error: { message: 'boom', context: { status: 503 } },
+    });
+
+    const { result } = renderHook(() => useMapboxToken());
+
+    await waitFor(
+      () => expect(result.current.error).toBe('Servidor do mapa indisponível'),
+      { timeout: 3000 },
+    );
+    expect(invokeMock).toHaveBeenCalledTimes(3);
+    expect(result.current.loading).toBe(false);
+  });
+
+  it('sai do estado de carregamento mesmo quando o token nunca chega', async () => {
     invokeMock.mockResolvedValue({ data: null, error: new Error('boom') });
 
     const { result } = renderHook(() => useMapboxToken());
 
-    await new Promise((r) => setTimeout(r, 10));
-    expect(result.current.error).toBeNull();
+    expect(result.current.loading).toBe(true);
+    await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.mapboxToken).toBeNull();
   });
 
