@@ -33,6 +33,12 @@ export function analyticsChange(curr: number, prev: number): number | null {
   return curr === 0 && prev === 0 ? null : calcChangePercent(curr, prev);
 }
 
+/** Total da frota: a listagem usada no ranking só traz os 10 primeiros. */
+export async function countDrivers(): Promise<number> {
+  const { count } = await supabase.from('drivers').select('id', { count: 'exact', head: true });
+  return count ?? 0;
+}
+
 /** Janela anterior do mesmo tamanho, sem sobrepor o dia de corte da atual. */
 export function previousWindow(days: number, now: Date = new Date()): { prevStartDate: string; prevEndDate: string } {
   const startDate = startOfDay(subDays(now, days - 1));
@@ -46,9 +52,10 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
   const endDate = endOfDay(new Date()).toISOString();
   const { prevStartDate, prevEndDate } = previousWindow(days);
 
-  const [ordersRes, driversRes, approvalsRes, alertsRes, prevOrdersRes, prevApprovalsRes, prevAlertsRes] = await Promise.all([
+  const [ordersRes, driversRes, driverCount, approvalsRes, alertsRes, prevOrdersRes, prevApprovalsRes, prevAlertsRes] = await Promise.all([
     supabase.from('lalamove_orders').select('id, status, created_at, actual_delivery, scheduled_at, driver_id').gte('created_at', startDate).lte('created_at', endDate),
     supabase.from('drivers').select('id, name, completed_deliveries, rating, success_rate, total_deliveries').order('completed_deliveries', { ascending: false }).limit(10),
+    countDrivers(),
     supabase.from('driver_approval_queue').select('id, status, requested_at').gte('requested_at', startDate).lte('requested_at', endDate),
     supabase.from('alerts').select('id, severity, created_at').gte('created_at', startDate).lte('created_at', endDate),
     supabase.from('lalamove_orders').select('id, status, actual_delivery, scheduled_at').gte('created_at', prevStartDate).lte('created_at', prevEndDate),
@@ -103,7 +110,7 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
       trend: 'down' as const,
     },
     { metric: 'Taxa de sucesso', value: `${successRate}%`, change: calcChange(parseFloat(successRate), prevSuccessRate), trend: parseFloat(successRate) >= prevSuccessRate ? 'up' as const : 'down' as const },
-    { metric: 'Total de motoristas', value: `${drivers.length}`, change: 0, trend: 'up' as const },
+    { metric: 'Total de motoristas', value: `${driverCount}`, change: 0, trend: 'up' as const },
     { metric: 'Aprovações no período', value: `${approvals.length}`, change: calcChange(approvals.length, (prevApprovalsRes.data || []).length), trend: approvals.length >= (prevApprovalsRes.data || []).length ? 'up' as const : 'down' as const },
   ];
 
