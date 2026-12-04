@@ -25,6 +25,9 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer';
 import { usePrefetch } from '@/hooks/usePrefetch';
+import { usePermissions } from '@/hooks/usePermissions';
+import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
+import { menuCategories } from './sidebar-config';
 
 interface NavItem {
   id: string;
@@ -33,11 +36,30 @@ interface NavItem {
   path: string;
   badge?: number;
   critical?: boolean;
+  requiredRole?: AppRole;
 }
+
+// Etapa 258 (M-134): o drawer mobile tinha a sua própria tabela de itens e
+// mostrava Aprovações, Webhooks, Regras de Risco e Configurações para todo
+// mundo. Agora `requiredRole` de cada item vem da fonte única
+// (sidebar-config), por path, e a lista só é montada depois do filtro de papel.
+const roleByPath: Record<string, AppRole | undefined> = (() => {
+  const map: Record<string, AppRole | undefined> = {};
+  for (const category of menuCategories) {
+    for (const item of category.items) {
+      if (item.requiredRole) map[item.path] = item.requiredRole;
+    }
+  }
+  return map;
+})();
+
+const requiredRoleFor = (path: string, fallback?: AppRole): AppRole | undefined =>
+  roleByPath[path] ?? fallback;
 
 interface MoreMenuItem {
   id: string;
   label: string;
+  requiredRole?: AppRole;
   icon: React.ElementType;
   path: string;
   category: string;
@@ -45,9 +67,9 @@ interface MoreMenuItem {
 
 const moreMenuItems: MoreMenuItem[] = [
   // Operações
-  { id: 'incidents', label: 'Incidentes', icon: Shield, path: '/incidents', category: 'Operações' },
-  { id: 'evaluations', label: 'Avaliações', icon: Users, path: '/evaluations', category: 'Operações' },
-  { id: 'risk-rules', label: 'Regras de Risco', icon: Shield, path: '/risk-rules', category: 'Operações' },
+  { id: 'incidents', label: 'Incidentes', icon: Shield, path: '/incidents', category: 'Operações', requiredRole: 'operator' },
+  { id: 'evaluations', label: 'Avaliações', icon: Users, path: '/evaluations', category: 'Operações', requiredRole: 'operator' },
+  { id: 'risk-rules', label: 'Regras de Risco', icon: Shield, path: '/risk-rules', category: 'Operações', requiredRole: 'manager' },
   
   // Analytics
   { id: 'metrics', label: 'Métricas', icon: LayoutDashboard, path: '/metrics', category: 'Analytics' },
@@ -57,8 +79,8 @@ const moreMenuItems: MoreMenuItem[] = [
   { id: 'reports', label: 'Relatórios', icon: Package, path: '/reports', category: 'Analytics' },
   
   // Configurações
-  { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', category: 'Sistema' },
-  { id: 'webhooks', label: 'Webhooks', icon: Package, path: '/webhooks', category: 'Sistema' },
+  { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', category: 'Sistema', requiredRole: 'manager' },
+  { id: 'webhooks', label: 'Webhooks', icon: Package, path: '/webhooks', category: 'Sistema', requiredRole: 'manager' },
   { id: 'settings', label: 'Configurações', icon: LayoutDashboard, path: '/settings', category: 'Sistema' },
 ];
 
@@ -69,9 +91,17 @@ export function MobileBottomNav() {
   // quickActionsOpen removed
   const { getPrefetchProps } = usePrefetch();
   
-  // Fetch counts
-  const { data: alerts } = useActiveAlerts();
-  const { data: approvalStats } = useApprovalStats();
+  const { userRoles } = usePermissions();
+  const userRole = getHighestRole(userRoles);
+  const can = (required?: AppRole) => meetsRole(userRole, required);
+
+  // Etapa 258: as contagens só são consultadas para quem enxerga o item —
+  // não adianta o viewer disparar query que a RLS já nega.
+  const showApprovalTab = can('manager');
+  const canSeeAlerts = can('operator');
+
+  const { data: alerts } = useActiveAlerts({ enabled: canSeeAlerts });
+  const { data: approvalStats } = useApprovalStats({ enabled: showApprovalTab });
   
   const unreadAlertsCount = alerts?.filter(a => !a.isRead).length || 0;
   const criticalAlertsCount = alerts?.filter(a => a.severity === 'CRITICAL' && !a.isRead).length || 0;
@@ -90,11 +120,14 @@ export function MobileBottomNav() {
       icon: isRoot ? LayoutDashboard : ArrowLeft, 
       path: isRoot ? '/' : '#back' 
     },
-    { id: 'orders', label: 'Pedidos', icon: Package, path: '/orders' },
-    { id: 'approvals', label: 'Aprovações', icon: Shield, path: '/approvals', badge: pendingApprovalsCount, critical: pendingApprovalsCount >= 5 },
-    { id: 'alerts', label: 'Alertas', icon: Bell, path: '/alerts', badge: unreadAlertsCount, critical: criticalAlertsCount > 0 },
+    { id: 'orders', label: 'Pedidos', icon: Package, path: '/orders', requiredRole: 'operator' },
+    { id: 'approvals', label: 'Aprovações', icon: Shield, path: '/approvals', badge: pendingApprovalsCount, critical: pendingApprovalsCount >= 5, requiredRole: 'manager' },
+    { id: 'alerts', label: 'Alertas', icon: Bell, path: '/alerts', badge: unreadAlertsCount, critical: criticalAlertsCount > 0, requiredRole: 'operator' },
     { id: 'more', label: 'Mais', icon: MoreHorizontal, path: '#more' },
-  ];
+  ]
+    .filter((item) => can(item.requiredRole))
+    // Sem "Aprovações" no meio, os botões ficam melhor distribuídos.
+    .map((item) => ({ ...item, requiredRole: item.requiredRole }));
   
   const isActive = (path: string) => {
     if (path === '/') return location.pathname === '/';
@@ -119,7 +152,11 @@ export function MobileBottomNav() {
   }, [navigate]);
 
   // Group more menu items by category
-  const groupedMenuItems = moreMenuItems.reduce((acc, item) => {
+  const visibleMoreMenuItems = moreMenuItems.filter((item) =>
+    can(requiredRoleFor(item.path, item.requiredRole)),
+  );
+
+  const groupedMenuItems = visibleMoreMenuItems.reduce((acc, item) => {
     if (!acc[item.category]) {
       acc[item.category] = [];
     }
@@ -212,17 +249,19 @@ export function MobileBottomNav() {
           <div className="overflow-y-auto px-4 py-4 space-y-6">
             {/* Quick actions */}
             <div className="flex gap-2">
-              <Button
-                variant="outline"
-                className="flex-1 h-12"
-                onClick={() => {
-                  setMoreOpen(false);
-                  navigate('/drivers');
-                }}
-              >
-                <Users className="h-4 w-4 mr-2" />
-                Motoristas
-              </Button>
+              {can('operator') && (
+                <Button
+                  variant="outline"
+                  className="flex-1 h-12"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    navigate('/drivers');
+                  }}
+                >
+                  <Users className="h-4 w-4 mr-2" />
+                  Motoristas
+                </Button>
+              )}
               <Button
                 variant="outline"
                 className="flex-1 h-12"
@@ -297,7 +336,7 @@ export function MobileBottomNav() {
 
       {/* Floating Quick Action Button */}
       <AnimatePresence>
-        {!moreOpen && (
+        {!moreOpen && can('operator') && (
           <motion.button
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}

@@ -69,10 +69,12 @@ describe('menu do sidebar × rotas do App (etapa 49)', () => {
         const effectiveRole = itemRole ?? catRole;
         const routeRole = routeRoles[menuPath];
 
-        // O menu é visível para todos. Se a rota exige manager/admin e o item
-        // (incluindo herança da categoria) não declara um papel igual ou maior,
-        // um viewer/operator veria um link que redireciona para /unauthorized.
-        if (routeRole && roleLevel(routeRole) >= ROLE_LEVEL.manager) {
+        // O menu é visível para todos. Se a rota exige qualquer papel acima de
+        // viewer e o item (incluindo herança da categoria) não declara um papel
+        // igual ou maior, um viewer/operator veria um link que redireciona para
+        // /unauthorized. Etapa 257 (M-133): antes o limite era manager, então as
+        // 7 rotas de operador passavam sem guarda.
+        if (routeRole && roleLevel(routeRole) > ROLE_LEVEL.viewer) {
           expect(
             roleLevel(effectiveRole),
             `Item de menu "${menuPath}" exige rota "${routeRole}" mas o menu declara requiredRole "${effectiveRole || '(nenhum)'}" — vazaria /unauthorized`,

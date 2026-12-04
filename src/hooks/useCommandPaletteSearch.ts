@@ -7,6 +7,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { buildOrIlike } from '@/lib/postgrest';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
+import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
+import { usePermissions } from '@/hooks/usePermissions';
 import {
   LayoutDashboard, Package, Users, Map, Bell, Settings,
   Shield, BarChart3, Truck, Flame, Activity, Scale,
@@ -39,6 +41,9 @@ export interface NavigationItem {
   shortcut?: string;
   category: 'main' | 'operations' | 'analytics' | 'security' | 'settings';
   badge?: number;
+  // Etapa 256 (M-132): a paleta era a terceira cópia estática dos destinos e
+  // não tinha filtro de papel — um viewer via (e tentava abrir) /roles.
+  requiredRole?: AppRole;
 }
 
 export interface QuickAction {
@@ -106,6 +111,8 @@ export function useCommandPaletteSearch() {
   const location = useLocation();
   const { signOut, user } = useAuth();
   const { theme, toggleTheme: themeToggle } = useTheme();
+  const { userRoles } = usePermissions();
+  const userRole = getHighestRole(userRoles);
 
   // Keyboard shortcut
   useEffect(() => {
@@ -145,33 +152,33 @@ export function useCommandPaletteSearch() {
 
   const navigationItems: NavigationItem[] = useMemo(() => [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/', keywords: ['home', 'inicio', 'principal'], shortcut: 'G D', category: 'main' },
-    { id: 'orders', label: 'Pedidos', icon: Package, path: '/orders', keywords: ['entregas', 'delivery', 'compras'], shortcut: 'G O', category: 'main' },
-    { id: 'drivers', label: 'Motoristas', icon: Users, path: '/drivers', keywords: ['entregadores', 'condutores'], shortcut: 'G M', category: 'main' },
-    { id: 'approvals', label: 'Aprovações', icon: Shield, path: '/approvals', keywords: ['pendentes', 'revisar', 'aprovar'], shortcut: 'G A', category: 'main' },
+    { id: 'orders', label: 'Pedidos', icon: Package, path: '/orders', keywords: ['entregas', 'delivery', 'compras'], shortcut: 'G O', category: 'main', requiredRole: 'operator' },
+    { id: 'drivers', label: 'Motoristas', icon: Users, path: '/drivers', keywords: ['entregadores', 'condutores'], shortcut: 'G M', category: 'main', requiredRole: 'operator' },
+    { id: 'approvals', label: 'Aprovações', icon: Shield, path: '/approvals', keywords: ['pendentes', 'revisar', 'aprovar'], shortcut: 'G A', category: 'main', requiredRole: 'manager' },
     { id: 'map', label: 'Mapa ao Vivo', icon: Map, path: '/map', keywords: ['rastreamento', 'tracking', 'localizacao', 'gps'], shortcut: 'G L', category: 'main' },
-    { id: 'incidents', label: 'Incidentes', icon: AlertTriangle, path: '/incidents', keywords: ['problemas', 'ocorrencias', 'eventos'], category: 'operations' },
-    { id: 'evaluations', label: 'Avaliações', icon: ClipboardCheck, path: '/evaluations', keywords: ['score', 'risco', 'nota'], category: 'operations' },
-    { id: 'risk-rules', label: 'Regras de Risco', icon: Scale, path: '/risk-rules', keywords: ['configuracao', 'regras'], category: 'operations' },
+    { id: 'incidents', label: 'Incidentes', icon: AlertTriangle, path: '/incidents', keywords: ['problemas', 'ocorrencias', 'eventos'], category: 'operations', requiredRole: 'operator' },
+    { id: 'evaluations', label: 'Avaliações', icon: ClipboardCheck, path: '/evaluations', keywords: ['score', 'risco', 'nota'], category: 'operations', requiredRole: 'operator' },
+    { id: 'risk-rules', label: 'Regras de Risco', icon: Scale, path: '/risk-rules', keywords: ['configuracao', 'regras'], category: 'operations', requiredRole: 'manager' },
     { id: 'metrics', label: 'Métricas', icon: BarChart3, path: '/metrics', keywords: ['graficos', 'estatisticas', 'dados'], category: 'analytics' },
     { id: 'delivery-metrics', label: 'Métricas de Entregas', icon: Truck, path: '/delivery-metrics', keywords: ['performance', 'kpi'], category: 'analytics' },
     { id: 'sla', label: 'Dashboard SLA', icon: Activity, path: '/sla', keywords: ['tempo', 'performance', 'acordo'], category: 'analytics' },
     { id: 'heatmap', label: 'Mapa de Calor', icon: Flame, path: '/heatmap', keywords: ['regioes', 'zonas', 'densidade'], category: 'analytics' },
     { id: 'reports', label: 'Relatórios', icon: FileText, path: '/reports', keywords: ['exportar', 'pdf', 'dados'], category: 'analytics' },
-    { id: 'alerts', label: 'Alertas', icon: Bell, path: '/alerts', keywords: ['notificacoes', 'avisos'], category: 'operations' },
-    { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', keywords: ['configuracao', 'regras'], category: 'operations' },
+    { id: 'alerts', label: 'Alertas', icon: Bell, path: '/alerts', keywords: ['notificacoes', 'avisos'], category: 'operations', requiredRole: 'operator' },
+    { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', keywords: ['configuracao', 'regras'], category: 'operations', requiredRole: 'manager' },
     { id: 'notification-history', label: 'Histórico Notificações', icon: History, path: '/notification-history', keywords: ['log', 'historico'], category: 'operations' },
-    { id: 'webhooks', label: 'Webhooks', icon: Webhook, path: '/webhooks', keywords: ['api', 'eventos', 'integracao'], category: 'settings' },
-    { id: 'bitrix24', label: 'Bitrix24', icon: Briefcase, path: '/bitrix24', keywords: ['crm', 'integracao'], category: 'settings' },
-    { id: 'security', label: 'Central Segurança', icon: Shield, path: '/security', keywords: ['protecao', 'auditoria'], shortcut: 'G S', category: 'security' },
-    { id: 'roles', label: 'Roles', icon: Users, path: '/roles', keywords: ['permissoes', 'usuarios', 'cargos'], category: 'security' },
-    { id: 'permissions', label: 'Permissões', icon: Shield, path: '/permissions', keywords: ['acesso', 'controle'], category: 'security' },
-    { id: 'ip-whitelist', label: 'IP Whitelist', icon: Shield, path: '/ip-whitelist', keywords: ['seguranca', 'bloqueio'], category: 'security' },
-    { id: 'geo-blocking', label: 'Bloqueio Geográfico', icon: Globe, path: '/geo-blocking', keywords: ['pais', 'regiao', 'bloqueio'], category: 'security' },
-    { id: 'password-reset', label: 'Reset de Senha', icon: KeyRound, path: '/password-reset-approvals', keywords: ['usuarios', 'senha'], category: 'security' },
-    { id: 'cache-monitoring', label: 'Cache Monitor', icon: HardDrive, path: '/cache-monitoring', keywords: ['performance', 'sistema', 'memoria'], category: 'settings' },
-    { id: 'system-health', label: 'Saúde do Sistema', icon: Activity, path: '/system-health', keywords: ['status', 'monitoramento'], category: 'settings' },
+    { id: 'webhooks', label: 'Webhooks', icon: Webhook, path: '/webhooks', keywords: ['api', 'eventos', 'integracao'], category: 'settings', requiredRole: 'manager' },
+    { id: 'bitrix24', label: 'Bitrix24', icon: Briefcase, path: '/bitrix24', keywords: ['crm', 'integracao'], category: 'settings', requiredRole: 'manager' },
+    { id: 'security', label: 'Central Segurança', icon: Shield, path: '/security', keywords: ['protecao', 'auditoria'], shortcut: 'G S', category: 'security', requiredRole: 'admin' },
+    { id: 'roles', label: 'Roles', icon: Users, path: '/roles', keywords: ['permissoes', 'usuarios', 'cargos'], category: 'security', requiredRole: 'admin' },
+    { id: 'permissions', label: 'Permissões', icon: Shield, path: '/permissions', keywords: ['acesso', 'controle'], category: 'security', requiredRole: 'admin' },
+    { id: 'ip-whitelist', label: 'IP Whitelist', icon: Shield, path: '/ip-whitelist', keywords: ['seguranca', 'bloqueio'], category: 'security', requiredRole: 'admin' },
+    { id: 'geo-blocking', label: 'Bloqueio Geográfico', icon: Globe, path: '/geo-blocking', keywords: ['pais', 'regiao', 'bloqueio'], category: 'security', requiredRole: 'admin' },
+    { id: 'password-reset', label: 'Reset de Senha', icon: KeyRound, path: '/password-reset-approvals', keywords: ['usuarios', 'senha'], category: 'security', requiredRole: 'admin' },
+    { id: 'cache-monitoring', label: 'Cache Monitor', icon: HardDrive, path: '/cache-monitoring', keywords: ['performance', 'sistema', 'memoria'], category: 'settings', requiredRole: 'manager' },
+    { id: 'system-health', label: 'Saúde do Sistema', icon: Activity, path: '/system-health', keywords: ['status', 'monitoramento'], category: 'settings', requiredRole: 'manager' },
     { id: 'settings', label: 'Configurações', icon: Settings, path: '/settings', keywords: ['preferencias', 'conta'], shortcut: 'G ,', category: 'settings' },
-  ], []);
+  ].filter((item) => meetsRole(userRole, item.requiredRole)), [userRole]);
 
   const quickActions: QuickAction[] = useMemo(() => [
     { id: 'toggle-theme', label: theme === 'dark' ? 'Modo Claro' : 'Modo Escuro', icon: theme === 'dark' ? Sun : Moon, action: handleToggleTheme, shortcut: 'T', category: 'theme', description: 'Alternar tema da interface' },
