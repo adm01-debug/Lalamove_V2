@@ -4,6 +4,17 @@ import { supabase } from '@/integrations/supabase/client';
 import type { VehicleFilter, StatusFilter } from '../types';
 import { uniqueTopic } from '@/lib/realtimeTopic';
 
+/**
+ * Etapa 178: payload enxuto do `postgres_changes`. `tracking_status` nao esta em
+ * `TrackingData` (a linha e mesclada sobre a consulta ja carregada), mas o evento
+ * a traz e ela decide se a linha sai do mapa.
+ */
+type TrackingEventPayload = {
+  eventType?: string;
+  new?: (Partial<TrackingData> & { tracking_status?: string | null }) | null;
+  old?: { id?: string } | null;
+};
+
 export interface TrackingData {
   id: string;
   order_id: string;
@@ -73,7 +84,7 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
   const [allTrackingData, setAllTrackingData] = useState<TrackingData[]>([]);
   const allDataRef = useRef<TrackingData[]>([]);
   const debounceRef = useRef<number | null>(null);
-  const filaRef = useRef<unknown[]>([]);
+  const filaRef = useRef<TrackingEventPayload[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,9 +102,9 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
      * se a linha ainda nao existe no mapa (tracking recem-criado), nao ha como
      * montar os joins aqui — o refetch do intervalo completa em ate 30 s.
      */
-    const aplicarEvento = (payload: { eventType?: string; new?: Record<string, unknown>; old?: Record<string, unknown> }) => {
-      const linha = payload.new as Partial<TrackingData> | undefined;
-      const id = (linha?.id ?? (payload.old as { id?: string } | undefined)?.id) as string | undefined;
+    const aplicarEvento = (payload: TrackingEventPayload) => {
+      const linha = payload.new ?? undefined;
+      const id = linha?.id ?? payload.old?.id;
       if (!id) return;
 
       if (payload.eventType === 'DELETE' || linha?.tracking_status === 'INACTIVE') {
@@ -140,7 +151,7 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
     const channel = supabase
       .channel(uniqueTopic('active-tracking-changes'))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'active_tracking' }, (payload) => {
-        filaRef.current.push(payload as never);
+        filaRef.current.push(payload as TrackingEventPayload);
         if (debounceRef.current !== null) return;
         // Agrupa a rajada de pings numa unica atualizacao de estado.
         debounceRef.current = window.setTimeout(() => {
