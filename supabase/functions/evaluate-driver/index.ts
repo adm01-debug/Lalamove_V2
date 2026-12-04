@@ -40,6 +40,10 @@ interface Driver {
   success_rate: number;
   failure_rate: number;
   avg_delay_minutes: number;
+  created_at?: string | null;
+  external_rating?: number | null;
+  external_total_deliveries?: number | null;
+  external_success_rate?: number | null;
 }
 
 interface DriverStats {
@@ -445,6 +449,31 @@ function evaluateCondition(driver: Driver, incidentCount: number, rule: RiskRule
       break;
     case 'incident_count':
       fieldValue = incidentCount;
+      break;
+    // A-040: estes três eram oferecidos na tela de regras e caíam no `default`,
+    // deixando a regra "Ativa" e muda. Implementados aqui, que é quem decide.
+    case 'completion_rate': {
+      const base = driver.total_deliveries || 0;
+      // Sem histórico não há taxa a acusar: regra não casa em vez de punir o novo.
+      if (base === 0) return false;
+      fieldValue = ((driver.completed_deliveries || 0) / base) * 100;
+      break;
+    }
+    case 'days_since_registration': {
+      const cadastro = driver.created_at ? new Date(driver.created_at).getTime() : NaN;
+      // Sem data de cadastro não há como afirmar que o motorista é novo: regra não casa.
+      if (!Number.isFinite(cadastro)) return false;
+      fieldValue = (Date.now() - cadastro) / 86_400_000;
+      break;
+    }
+    case 'external_rating':
+      fieldValue = driver.external_rating ?? 0;
+      break;
+    case 'external_total_deliveries':
+      fieldValue = driver.external_total_deliveries ?? 0;
+      break;
+    case 'external_success_rate':
+      fieldValue = driver.external_success_rate ?? 0;
       break;
     default:
       return false;

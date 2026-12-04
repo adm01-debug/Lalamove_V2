@@ -9,16 +9,34 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Loader2 } from 'lucide-react';
 import type { RiskRule, RiskRuleInput } from '@/hooks/useRiskRules';
 
+/**
+ * Fonte única dos campos de regra. Cada item aqui precisa ter um `case` no
+ * `evaluateCondition` da edge evaluate-driver — campo sem case vira regra
+ * "Ativa" que nunca dispara (A-040). Há teste garantindo o alinhamento.
+ */
 export const FIELD_OPTIONS = [
   { value: 'total_deliveries', label: 'Total de Entregas' },
+  { value: 'completed_deliveries', label: 'Entregas Concluídas' },
+  { value: 'failed_deliveries', label: 'Entregas Falhadas' },
+  { value: 'cancelled_deliveries', label: 'Entregas Canceladas' },
   { value: 'rating', label: 'Avaliação' },
+  { value: 'risk_score', label: 'Score de Risco' },
+  { value: 'failure_rate', label: 'Taxa de Falha (%)' },
+  { value: 'success_rate', label: 'Taxa de Sucesso (%)' },
   { value: 'completion_rate', label: 'Taxa de Conclusão (%)' },
+  { value: 'avg_delay_minutes', label: 'Atraso Médio (min)' },
   { value: 'incident_count', label: 'Número de Incidentes' },
   { value: 'days_since_registration', label: 'Dias desde Cadastro' },
   { value: 'external_rating', label: 'Avaliação Externa' },
   { value: 'external_total_deliveries', label: 'Entregas Externas' },
   { value: 'external_success_rate', label: 'Taxa de Sucesso Externa (%)' },
 ];
+
+/**
+ * Teste de contrato: mantém esta lista e o `evaluateCondition` da edge em sincronia.
+ * (A verificação cruzada com index.ts fica em __tests__/riskRuleFields.test.ts.)
+ */
+export const RISK_RULE_FIELDS = FIELD_OPTIONS.map((o) => o.value);
 
 export const OPERATOR_OPTIONS = [
   { value: '<', label: 'Menor que' },
