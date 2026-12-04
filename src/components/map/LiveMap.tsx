@@ -101,7 +101,7 @@ export function LiveMap({
   const isGoogleActive = isGoogle2D || isGoogle3D;
   const googleMapTypeId: 'roadmap' | 'hybrid' = preferredProvider === 'google-hybrid' ? 'hybrid' : 'roadmap';
 
-  const { mapboxToken, error } = useMapboxToken();
+  const { mapboxToken, error, loading: tokenLoading } = useMapboxToken();
   const { trackingData, allTrackingData } = useTrackingData(vehicleFilter, statusFilter);
   const { offRouteAlerts, stoppedAlerts, etaIndicator } = useMapAlerts(trackingData);
   const { history, loading: historyLoading, fetchHistory, clearHistory } = useTrackingHistory();
@@ -131,7 +131,13 @@ export function LiveMap({
 
   // Initialize map
   useEffect(() => {
-    if (!mapContainer.current || !mapboxToken) return;
+    if (!mapContainer.current || !mapboxToken) {
+      // Sem token o evento 'load' nunca chega: sair do spinner só quando a busca
+      // terminou e o provedor efetivo ainda é Mapbox (com Google o token é dispensável).
+      // queueMicrotask para não chamar setState de forma síncrona dentro do efeito.
+      if (!tokenLoading && !error && !isGoogleActive) queueMicrotask(() => setLoading(false));
+      return;
+    }
     // Etapa 80: com provedor Google ativo o canvas Mapbox fica escondido — instanciá-lo
     // só queimava map load do Mapbox (style + tiles) sem uso. O `GoogleMapsCanvas`/
     // `Google3DCanvas` desenham o mapa e contabilizam o próprio load.
@@ -205,7 +211,7 @@ export function LiveMap({
       // rodam no ciclo seguinte e receberiam um mapa já destruído.
       map.current = null;
     };
-  }, [mapboxToken, initialCenter, initialZoom, showControls, mapStyle, resetMarkers, isGoogleActive]);
+  }, [mapboxToken, tokenLoading, error, initialCenter, initialZoom, showControls, mapStyle, resetMarkers, isGoogleActive]);
 
   // Reactive raster overlay swap (OSM/Esri) sem reinstanciar o mapa.
   useEffect(() => {
