@@ -59,7 +59,18 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
     - `_shared/auth.ts:57-63`: `requireRole` passou a liberar o Bearer exato da `SUPABASE_SERVICE_ROLE_KEY` (padrão `isServiceRoleCaller` do repo). Sem isso, o primeiro gate numa edge chamada por cron derrubaria o job — é o risco que o plano manda evitar em `job-worker`, `escalate-alerts`, `check-driver-alerts` e `lalamove-token-refresh`.
   - Verificação: `deno check --node-modules-dir=auto` limpo em `route-analyzer` e `geo-gateway`; `rotate-tokens` mantém os **2 erros de tipo pré-existentes** (confirmado por `git stash` no `main`: `index.ts:55` e `:198`, do tipo do cliente Supabase), nenhum introduzido aqui. `deno test _shared/` → **420 passed, 1 failed**, a falha sendo `contract.integration.test.ts` (`uncaught error` por falta de `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` reais no ambiente local — o arquivo faz HTTP real).
 
-- [ ] 011 — requireAdmin da lalamove-uapi aceita papel escrito pelo proprio usuario (escalonamento) e nunca reconhece o admin de verdade — onda 1 — Crítica
+- [x] 011 — requireAdmin da lalamove-uapi aceita papel escrito pelo proprio usuario (escalonamento) e nunca reconhece o admin de verdade — onda 1 — Crítica
+
+  **Prova (etapa 011).** Já implementada antes desta sessão; faltava a marcação. `lalamove-uapi/index.ts:101-108`
+  e `external-companies/index.ts:62` passaram a usar `requireRole` de `supabase/functions/_shared/auth.ts` em
+  vez da cópia local que lia `app_metadata.role ?? user_metadata.role`. O helper (`auth.ts:96-158`) resolve o
+  papel por `app_metadata` **da Auth API** (gravável só com service_role) e, quando não há claim, por
+  `public.user_roles` com `is_active = true` consultado com service_role — **nunca** por `user_metadata`.
+  `grep user_metadata` em `supabase/functions/` não acha nenhuma leitura de papel (só comentário e fixture de
+  teste). `deno test supabase/functions/_shared/auth.test.ts` → **5 passed / 0 failed**, incluindo
+  `user_metadata.role nao promove ninguem (escalonamento por updateUser)` e
+  `admin reconhecido por user_roles mesmo sem claim de papel` — os dois efeitos que a etapa descreve (furo e
+  403 do admin legítimo) estão cobertos.
 - [~] 012 — `bitrix24-sync` action `oauth_callback` manda `BITRIX24_CLIENT_SECRET` para o domínio que vem na query — sem allowlist — onda 1 — Crítica
 
   - **Já resolvido por outro agente — não aplicável.** O `case "oauth_callback"` (`bitrix24-sync/index.ts:96-111`) não lê mais `domain` da query: chama `resolverDominioBitrix24(Deno.env, null)` e só usa o host do secret/do que já está gravado; a query de `oauth_callback` (`:53-56`) serve só para a validação de contrato. Foi o mesmo trabalho da etapa 006 (PR #423). Nada a fazer.
