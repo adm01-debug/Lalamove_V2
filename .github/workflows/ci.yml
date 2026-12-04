@@ -6,8 +6,15 @@ on:
   pull_request:
     branches: [main]
 
+# Mesma trava dos outros workflows: um push novo cancela o run anterior da
+# mesma branch, menos na main, onde o deploy roda neste mesmo arquivo.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   lint-and-typecheck:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -25,6 +32,7 @@ jobs:
       - run: npx tsc --noEmit -p tsconfig.node.json
 
   test:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
     steps:
@@ -37,6 +45,7 @@ jobs:
       - run: npx vitest run --reporter=verbose
 
   e2e:
+    timeout-minutes: 15
     name: E2E (Playwright)
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
@@ -66,6 +75,7 @@ jobs:
 
 
   build:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     needs: [test, contract-tests]
     steps:
@@ -78,6 +88,7 @@ jobs:
       - run: npm run build
 
   guard-agents-md:
+    timeout-minutes: 15
     name: Guarda AGENTS.md / docs/agentes
     runs-on: ubuntu-24.04
     steps:
@@ -97,6 +108,7 @@ jobs:
         run: node --test scripts/ci/*.unit.mjs
 
   security:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -113,6 +125,7 @@ jobs:
         run: node scripts/ci/check-repo-secrets.mjs
 
   contract-tests:
+    timeout-minutes: 30
     name: Deno Contract Tests
     runs-on: ubuntu-24.04
     steps:
@@ -187,6 +200,7 @@ jobs:
         run: deno test --allow-net --allow-env supabase/functions/lalamove-uapi/
 
   sql-geo-tests:
+    timeout-minutes: 30
     name: SQL Geo Trigger Tests
     runs-on: ubuntu-24.04
     # O trigger geo_evaluate_tracking e o codigo que decide aproximacao, chegada,
@@ -216,6 +230,7 @@ jobs:
         run: bash supabase/tests/run.sh
 
   edge-integration-tests:
+    timeout-minutes: 30
     name: Deno Edge Function I/O Integration Tests
     runs-on: ubuntu-24.04
     # Testes de I/O reais chamam as Edge Functions IMPLANTADAS; sÃ³ rodam quando
@@ -239,6 +254,7 @@ jobs:
         run: deno test --allow-net --allow-env --allow-read supabase/functions/_shared/contract.integration.test.ts
 
   geo-sql-tests:
+    timeout-minutes: 30
     name: Geo geometry SQL tests
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
@@ -271,6 +287,7 @@ jobs:
         run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_functions.test.sql
 
   geo-trigger-sql-tests:
+    timeout-minutes: 30
     name: Geo trigger SQL tests
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
@@ -309,6 +326,7 @@ jobs:
         run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_trigger.test.sql
 
   deploy:
+    timeout-minutes: 15
     needs: build
     runs-on: ubuntu-24.04
     if: github.ref == 'refs/heads/main'
