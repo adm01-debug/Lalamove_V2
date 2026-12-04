@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "44e7f274ffd2c6ef1d02cfd38c597e13413cd3cc",
+  "sha": "d812d990d31cc83e671ec8fed4b4b5006f6dd6ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 20:21 UTC",
+  "generated_at": "2026-12-04 21:25 UTC",
   "files_total": 1290,
   "code_files": 1102,
-  "code_lines": 179319
+  "code_lines": 179322
  },
  "version": "1.3.2",
- "facts_hash": "90cfd744f7c93c7b",
+ "facts_hash": "72303ce5b507b075",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22429,7 +22429,7 @@
   {
    "module": "e2e",
    "files": 9,
-   "lines": 847,
+   "lines": 850,
    "tables": [],
    "exports": [
     "quarantine.js: quarentena",
@@ -61381,7 +61381,7 @@
   },
   "e2e/new-order-autocomplete.e2e.ts": {
    "path": "e2e/new-order-autocomplete.e2e.ts",
-   "lines": 148,
+   "lines": 151,
    "params": [
     {
      "name": "PICKUP_ADDRESS",
@@ -87883,10 +87883,20 @@
   }
  },
  "git": {
-  "sha": "44e7f274ffd2c6ef1d02cfd38c597e13413cd3cc",
+  "sha": "d812d990d31cc83e671ec8fed4b4b5006f6dd6ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d812d99",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(e2e): coordenada ausente no geo-gateway passa a falhar, nao pular (etapa 298) (#694)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "e2e/new-order-autocomplete.e2e.ts"
+    ]
+   },
    {
     "sha": "44e7f27",
     "date": "2026-12-04",
@@ -88246,30 +88256,20 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "1afa84a",
-    "date": "2026-12-04",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): Bump recharts from 3.10.1 to 3.11.3 (#608)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    14
+    15
    ],
    [
     "package-lock.json",
-    5
+    4
    ],
    [
     "package.json",
-    5
+    4
    ],
    [
     ".github/workflows/ci.yml",
@@ -88312,6 +88312,10 @@
     2
    ],
    [
+    "e2e/new-order-autocomplete.e2e.ts",
+    1
+   ],
+   [
     "docs/agentes/regras-dominio.md",
     1
    ],
@@ -88333,10 +88337,6 @@
    ],
    [
     "src/lib/orderErrors.test.ts",
-    1
-   ],
-   [
-    "src/lib/orderErrors.ts",
     1
    ]
   ]

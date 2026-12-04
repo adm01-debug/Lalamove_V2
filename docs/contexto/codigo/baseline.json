@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "44e7f274ffd2c6ef1d02cfd38c597e13413cd3cc",
+  "commit": "d812d990d31cc83e671ec8fed4b4b5006f6dd6ac",
   "branch": "main",
-  "data_commit": "2026-12-04T17:16:33-03:00",
+  "data_commit": "2026-12-04T18:05:54-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d812d99",
+    "data": "2026-12-04",
+    "assunto": "test(e2e): coordenada ausente no geo-gateway passa a falhar, nao pular (etapa 298) (#694)"
+   },
    {
     "sha": "44e7f27",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "c222804",
     "data": "2026-12-04",
     "assunto": "fix(cron): painel mostra o status HTTP real das chamadas agendadas (#649)"
-   },
-   {
-    "sha": "afa1817",
-    "data": "2026-12-04",
-    "assunto": "fix: job_queue sem policies permissivas (042) e assinatura v3 do proxy llm-wh (048) (#615)"
    }
   ],
-  "arquivos_mudados_7d": 414,
+  "arquivos_mudados_7d": 415,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -234,10 +234,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "scripts/uapi-collector/collect.mjs",
     "mudancas": 11
    },
@@ -250,8 +246,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/LiveMapPage.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1294,
   "arquivos_codigo": 855,
-  "linhas_codigo": 155899,
+  "linhas_codigo": 155902,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -352,7 +352,7 @@
   },
   "e2e/new-order-autocomplete.e2e.ts": {
    "arquivos": 1,
-   "linhas": 148
+   "linhas": 151
   },
   "e2e/password-reset.e2e.ts": {
    "arquivos": 1,

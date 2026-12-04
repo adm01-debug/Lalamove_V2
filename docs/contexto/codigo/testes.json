@@ -89,11 +89,11 @@
   {
    "arquivo": "e2e/new-order-autocomplete.e2e.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 148,
+   "linhas": 151,
    "testa": [
     "src/lib/geo-gateway.ts"
    ],
-   "casos": 3
+   "casos": 2
   },
   {
    "arquivo": "e2e/password-reset.e2e.ts",

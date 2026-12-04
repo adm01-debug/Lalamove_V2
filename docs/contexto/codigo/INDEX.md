@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `44e7f274ffd2c6ef1d02cfd38c597e13413cd3cc` (2026-12-04T17:16:33-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d812d990d31cc83e671ec8fed4b4b5006f6dd6ac` (2026-12-04T18:05:54-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1294 |
 | arquivos_codigo | 855 |
-| linhas_codigo | 155899 |
+| linhas_codigo | 155902 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -294,12 +294,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10631 nós · 22331 arestas · 751 comunidades · grafo do commit `44e7f274`
+- 10631 nós · 22331 arestas · 751 comunidades · grafo do commit `d812d990`
 - comunidades maiores: cn (248), react (162), contract.ts (131), DashboardRedesigned.tsx (117), MessagingSettingsPage.tsx (116), client.ts (112), snapshot.py (106), framer-motion (106), ref_node_url (94), geo-gateway/index.ts (90), mapbox.ts (89), dependencies (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (88)
+- docs/qa/05-PROGRESSO.md (89)
 - .github/workflows/ci.yml (20)
 - package-lock.json (18)
 - package.json (18)
@@ -308,11 +308,11 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/send-notification/index.ts (13)
 - supabase/functions/_shared/schemas.ts (12)
-- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/lalamove-webhook/index.ts (11)
-- src/App.tsx (10)
+- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (10)
+- src/App.tsx (9)
 - src/pages/LiveMapPage.tsx (9)
 
 ## Workflows
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `d812d99` test(e2e): coordenada ausente no geo-gateway passa a falhar, nao pular (etapa 298) (#694)
 - 2026-12-04 `44e7f27` fix(pedido): pedido pago na Lalamove volta a ser gravado + etapas 011, 014, 015, 029, 030, 038, 262, 263, 264 (#714)
 - 2026-12-04 `020e401` chore(docs): registra 13 etapas ja entregues que nao estavam marcadas (#718)
 - 2026-12-04 `d4da57e` feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `445b572` fix(interface): replay obedece a velocidade e cabecalho mostra a tela certa (etapas 211, 213) (#686)
 - 2026-12-04 `39471e6` fix(interface): dashboard mostra os 11 status em portugues e o icone do veiculo (etapa 295) (#691)
 - 2026-12-04 `735a661` fix(notificacao): aviso adiado por horario de silencio mantem os destinatarios (etapa 289) (#698)
-- 2026-12-04 `66616b4` docs(banco): dicionario de dados passa a bater com o schema real (etapa 287) (#699)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
