@@ -219,16 +219,10 @@ serve(async (req) => {
         const runAt = nextAllowedTime(new Date(), quietHours);
         const { error: deferError } = await supabase.from("job_queue").insert({
           type: "notification",
-          payload: {
-            alert_id,
-            type,
-            severity,
-            title,
-            message,
-            order_id,
-            driver_id,
-            metadata,
-          },
+          // Repassa o corpo validado inteiro: remontar campo a campo perdia
+          // `recipients` (contrato v2), `dedup_key`, `skip_dedup` e `channels`,
+          // então o aviso reenfileirado saía só para os destinatários fixos.
+          payload: { ...validation.data, metadata },
           priority: 3,
           max_attempts: 3,
           dedup_key: `deferred:${alert_id}`,
