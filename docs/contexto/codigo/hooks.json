@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 101,
+ "total": 100,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1122,30 +1122,6 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/hooks/useDriverEvaluations.ts",
-   "hooks_exportados": [
-    "useCreateEvaluation",
-    "useDriverEvaluations",
-    "useLatestDriverEvaluation"
-   ],
-   "linhas": 289,
-   "dominio": "hooks",
-   "tabelas": [
-    "driver_evaluations"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useMutation",
-    "useQuery",
-    "useQueryClient"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/hooks/useDrivers.ts",
    "hooks_exportados": [
     "useAddToBlacklist",
@@ -1158,7 +1134,7 @@
     "useRemoveFromWhitelist",
     "useUpdateDriver"
    ],
-   "linhas": 374,
+   "linhas": 385,
    "dominio": "hooks",
    "tabelas": [
     "driver_incidents",
@@ -2623,7 +2599,7 @@
    "hooks_exportados": [
     "useReportData"
    ],
-   "linhas": 183,
+   "linhas": 187,
    "dominio": "pages/reports",
    "tabelas": [
     "driver_incidents",

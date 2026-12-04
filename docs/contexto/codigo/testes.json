@@ -868,7 +868,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDrivers.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 91,
+   "linhas": 93,
    "testa": [
     "src/hooks/useDrivers.ts"
    ],
@@ -2656,7 +2656,6 @@
    "src/hooks/useDebouncedValue.ts",
    "src/hooks/useDeliveryHeatmapData.ts",
    "src/hooks/useDeviceDetection.ts",
-   "src/hooks/useDriverEvaluations.ts",
    "src/hooks/useErrorLogs.ts",
    "src/hooks/useExternalData.ts",
    "src/hooks/useFuseSearch.ts",

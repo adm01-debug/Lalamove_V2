@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 578,
- "arestas": 1917,
+ "nos": 577,
+ "arestas": 1914,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 105
+   "importado_por": 104
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/utils/logger.ts",
-   "importado_por": 44
+   "importado_por": 43
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -190,7 +190,6 @@
   "src/components/ui/hero-metric.tsx",
   "src/components/ui/icon-button.tsx",
   "src/hooks/useAchievementsSystem.tsx",
-  "src/hooks/useDriverEvaluations.ts",
   "src/hooks/useGeo.ts",
   "src/lib/lalamoveGuards.ts",
   "src/lib/lalamoveValidation.ts",

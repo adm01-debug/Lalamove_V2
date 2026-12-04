@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4cb82be426` · branch `main` · 2026-12-04 12:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d5ce71728` · branch `main` · 2026-12-04 13:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1242,10 +1242,6 @@ _nenhum item encontrado_
   ```
   const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); if (ctx) { ctx.textBaseline = 'top'; ctx.font = '14px Arial'; ctx.fillText('fingerprint', 2, 2); } const components = [ navigator.userAgent, navigator.language, screen.width + 'x' + screen.height, screen.colorDepth, new Date().getTimezoneOffset(), navigator.hardwareConcurrency || 'unknown', canvas.toDataURL(), ]; // Simple hash function const str = components.join('|'); let hash = 0; for (let i = 0; i < str.len …
   ```
-- **calculateRiskLevel(score: number)** — `src/hooks/useDriverEvaluations.ts`
-  ```
-  if (score >= 8) return RiskLevel.CRITICAL; if (score >= 6) return RiskLevel.HIGH; if (score >= 4) return RiskLevel.MEDIUM; return RiskLevel.LOW;
-  ```
 - **recalculateDriverRiskScore(driverId: string)** — `src/hooks/useIncidents.ts`
   ```
   try { const { error } = await supabase.functions.invoke('evaluate-driver', { body: { driverId, triggeredBy: 'MANUAL' }, }); if (error) { logger.error('Error recalculating driver risk via evaluate-driver:', error); } } catch (err) { logger.error('Unexpected error recalculating driver risk:', err); }
@@ -1535,6 +1531,7 @@ _nenhum item encontrado_
 | `TREND_RISE_THRESHOLD` | `0.5` | `src/hooks/useContractVersionUsage.ts` |
 | `SUSTAINED_MIN_DAYS` | `3` | `src/hooks/useContractVersionUsage.ts` |
 | `PAGE_SIZE` | `1000` | `src/hooks/useDeliveryMetrics.ts` |
+| `INCIDENT_SCAN_LIMIT` | `5000` | `src/hooks/useDrivers.ts` |
 | `SESSION_TTL_MS` | `170` | `src/hooks/useGeoSearch.ts` |
 | `DEFAULT_BIAS_RADIUS_M` | `50` | `src/hooks/useGeoSearch.ts` |
 | `INCIDENTS_PAGE_SIZE` | `1000` | `src/hooks/useIncidents.ts` |
@@ -1573,6 +1570,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `25` | `src/pages/ExternalDataPage.tsx` |
 | `FALLBACK_NONE` | `'none'` | `src/pages/MapsSettingsPage.tsx` |
 | `OPTIMIZATION_THRESHOLD_PCT` | `5` | `src/pages/map-tools/OptimizationTab.tsx` |
+| `INCIDENT_SCAN_LIMIT` | `5000` | `src/pages/reports/useReportData.ts` |
 | `DEDUP_WINDOW_MS` | `30` | `src/services/errorMonitoring.ts` |
 | `ALERT_RULE_CHANNEL` | `"in_app"` | `supabase/functions/_shared/alert-rule.ts` |
 | `DEFAULT_VERSION` | `"v1"` | `supabase/functions/_shared/contract.ts` |
@@ -1784,8 +1782,6 @@ _nenhum item encontrado_
 | 500 | `src/hooks/useContacts.ts` |
 | 100 | `src/hooks/useDashboardStats.ts` |
 | 0 | `src/hooks/useDeliveryMetrics.ts` |
-| 1 | `src/hooks/useDriverEvaluations.ts` |
-| 100 | `src/hooks/useDriverEvaluations.ts` |
 | 10 | `src/hooks/useGeoAdmin.ts` |
 | 1 | `src/hooks/useGeoSearch.ts` |
 | 500 | `src/hooks/useGeoSearch.ts` |
@@ -2021,7 +2017,6 @@ _nenhum item encontrado_
 | Erro ao atualizar cache | `src/hooks/useCacheViews.ts` |
 | , title: alert.title, subtitle: alert.message?.substring(0, 50), badge: { label: alert.severity, variant: alert.severity ===  | `src/hooks/useCommandPaletteSearch.ts` |
 | Usuário não autenticado | `src/hooks/useContacts.ts` |
-| Falha ao registrar avaliação. | `src/hooks/useDriverEvaluations.ts` |
 | Falha ao adicionar à blacklist. | `src/hooks/useDrivers.ts` |
 | Falha ao adicionar à whitelist. | `src/hooks/useDrivers.ts` |
 | Falha ao aprovar motorista. | `src/hooks/useDrivers.ts` |
@@ -2130,7 +2125,8 @@ _nenhum item encontrado_
 | Falha ao salvar padrões: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +139 linhas — lista completa em `context.json` | |
+| Falha ao trocar reserva: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
+| … +138 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2578,6 +2574,7 @@ _nenhum item encontrado_
 | * Limite (p.p.) usado para decidir a remoção segura. */ | `src/hooks/useContractV1SunsetReadiness.ts` |
 | * Tendência de longo prazo do uso de versões de contrato, lida da tabela | `src/hooks/useContractVersionUsageMonthly.ts` |
 | Mesma regra dos outros painies: src/lib/deliveryDuration.ts | `src/hooks/useDeliveryMetrics.ts` |
+| resposta no maximo de linhas (1000) sem devolver erro. Acima disso o mapa | `src/hooks/useDrivers.ts` |
 | - =term     : Exact match (items must include "term" exactly) | `src/hooks/useFuseSearch.ts` |
 | - ^term     : Prefix match (items must start with "term") | `src/hooks/useFuseSearch.ts` |
 | - term$     : Suffix match (items must end with "term") | `src/hooks/useFuseSearch.ts` |
@@ -2825,5 +2822,4 @@ _nenhum item encontrado_
 | verify_jwt=true so a valid JWT is required, but that includes ordinary | `supabase/functions/send-notification/index.ts` |
 | lets the caller pick an arbitrary destination, so it must be restricted to | `supabase/functions/send-notification/index.ts` |
 | Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui. | `supabase/functions/send-notification/index.ts` |
-| O limite e por PESSOA, nao por pedido: um motorista com 20 entregas no | `supabase/functions/send-notification/index.ts` |
-| … +24 linhas — lista completa em `context.json` | |
+| … +25 linhas — lista completa em `context.json` | |

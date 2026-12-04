@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4cb82be42632d61683dca8fdffcc25ef86c0a917",
+  "commit": "7d5ce71728ab54fa2d32691c59f785886e9d6b1b",
   "branch": "main",
-  "data_commit": "2026-12-04T08:38:43-03:00",
+  "data_commit": "2026-12-04T09:36:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "7d5ce71",
+    "data": "2026-12-04",
+    "assunto": "fix(etapa-175): teto explicito e visivel nas consultas de driver_incidents (#659)"
+   },
+   {
+    "sha": "5df4d0c",
+    "data": "2026-12-04",
+    "assunto": "chore(docs): progresso marca as etapas ja resolvidas por PRs mergeadas (#684)"
+   },
+   {
+    "sha": "ab1afef",
+    "data": "2026-12-04",
+    "assunto": "chore(risco): remove copia morta calculo de risco do front (etapa 207) (#682)"
+   },
+   {
+    "sha": "a08b5f7",
+    "data": "2026-12-04",
+    "assunto": "chore(ci): coverage/ entra no .gitignore (#683)"
+   },
    {
     "sha": "4cb82be",
     "data": "2026-12-04",
@@ -111,29 +131,9 @@
     "sha": "b521ca1",
     "data": "2026-12-04",
     "assunto": "fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)"
-   },
-   {
-    "sha": "18d8af8",
-    "data": "2026-12-04",
-    "assunto": "fix: regra de risco soma o valor integral configurado (etapa 090) (#635)"
-   },
-   {
-    "sha": "54acf72",
-    "data": "2026-12-04",
-    "assunto": "fix(mapa): falha do token sai do spinner e diz o motivo ao operador (#625)"
-   },
-   {
-    "sha": "f432c85",
-    "data": "2026-12-04",
-    "assunto": "fix(permissoes): chave pendente deixa de quebrar o UUID e erro de gravação vira aviso (#623)"
-   },
-   {
-    "sha": "dd43cdd",
-    "data": "2026-12-04",
-    "assunto": "fix(test): casos de I/O pulam sem sessão de admin em vez de falhar (#622)"
    }
   ],
-  "arquivos_mudados_7d": 334,
+  "arquivos_mudados_7d": 337,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "pasta": "src/components/map",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "src/components/orders",
@@ -172,12 +172,12 @@
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 24
-   },
-   {
     "pasta": "supabase/functions/lalamove-uapi",
     "mudancas": 23
+   },
+   {
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 22
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -230,10 +230,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "scripts/uapi-collector/collect.mjs",
     "mudancas": 11
    },
@@ -248,6 +244,10 @@
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "mudancas": 10
    },
    {
     "arquivo": "src/App.tsx",
@@ -306,16 +306,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1263,
-  "arquivos_codigo": 829,
-  "linhas_codigo": 153871,
+  "arquivos_total": 1262,
+  "arquivos_codigo": 828,
+  "linhas_codigo": 153599,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
   "itens_menu": 51,
   "modulos": 42,
   "componentes": 222,
-  "hooks": 101,
+  "hooks": 100,
   "edge_functions": 28,
   "tabelas": 95,
   "migrations": 222,
@@ -523,8 +523,8 @@
    "linhas": 30723
   },
   "src/hooks": {
-   "arquivos": 129,
-   "linhas": 21259
+   "arquivos": 128,
+   "linhas": 20983
   },
   "src/i18n": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 97,
-   "linhas": 22335
+   "linhas": 22339
   },
   "src/services": {
    "arquivos": 1,

@@ -1117,11 +1117,6 @@
    "src/integrations/supabase/client.ts",
    "src/utils/logger.ts"
   ],
-  "src/hooks/useDriverEvaluations.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/types/driver.ts",
-   "src/utils/logger.ts"
-  ],
   "src/hooks/useDrivers.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",

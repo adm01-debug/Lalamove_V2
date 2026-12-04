@@ -11,7 +11,7 @@
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (85)",
+   "src/hooks (84)",
    "src/components (13)",
    "scripts/ai-context (1)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(contrato): geo-admin entra no registro de contratos (etapa 206) (#681)",
-   "fix: minutos de aviso e critico configurados na tela tem efeito (etapa 088) (#634)",
-   "fix: escapa HTML nos e-mails de alerta (etapa 052) (#631)",
-   "fix: telemetria de erro grava como usuario autenticado (etapa 054) (#630)",
-   "fix(fila de jobs): tela le a fila real (job_queue) em vez de tabelas-proxy (#627)"
+   "fix(etapa-175): teto explicito e visivel nas consultas de driver_incidents (#659)",
+   "chore(docs): progresso marca as etapas ja resolvidas por PRs mergeadas (#684)",
+   "chore(risco): remove copia morta calculo de risco do front (etapa 207) (#682)",
+   "chore(ci): coverage/ entra no .gitignore (#683)",
+   "fix(contrato): geo-admin entra no registro de contratos (etapa 206) (#681)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

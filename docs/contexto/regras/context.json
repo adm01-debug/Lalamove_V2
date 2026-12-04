@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4cb82be42632d61683dca8fdffcc25ef86c0a917",
+  "sha": "7d5ce71728ab54fa2d32691c59f785886e9d6b1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 12:23 UTC",
-  "files_total": 1259,
-  "code_files": 1070,
-  "code_lines": 176731
+  "generated_at": "2026-12-04 13:06 UTC",
+  "files_total": 1258,
+  "code_files": 1069,
+  "code_lines": 176459
  },
  "version": "1.3.2",
- "facts_hash": "0b557d26c46ac49e",
+ "facts_hash": "e2e72686bf6ad88c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 465,
+   ".ts": 464,
    ".tsx": 249,
    ".sql": 233,
    ".mjs": 111,
@@ -21341,18 +21341,6 @@
     "file": "src/hooks/useDeviceDetection.ts"
    },
    {
-    "name": "useDriverEvaluations",
-    "file": "src/hooks/useDriverEvaluations.ts"
-   },
-   {
-    "name": "useLatestDriverEvaluation",
-    "file": "src/hooks/useDriverEvaluations.ts"
-   },
-   {
-    "name": "useCreateEvaluation",
-    "file": "src/hooks/useDriverEvaluations.ts"
-   },
-   {
     "name": "useDrivers",
     "file": "src/hooks/useDrivers.ts"
    },
@@ -22828,8 +22816,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 129,
-   "lines": 21259,
+   "files": 128,
+   "lines": 20983,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -22845,7 +22833,6 @@
     "contract_version_usage_monthly",
     "delivery_metrics_cache",
     "driver_approval_queue",
-    "driver_evaluations",
     "driver_incidents",
     "driver_stats_cache",
     "drivers",
@@ -22915,7 +22902,6 @@
     "useDeliveryHeatmapData.ts: HeatmapPoint, useDeliveryHeatmapData",
     "useDeliveryMetrics.ts: DeliveryMetrics, DriverDeliveryStats, DeliveryTrend, useDeliveryMetrics, useDriverDeliveryStats, useDeliveryTrends",
     "useDeviceDetection.ts: useDeviceDetection",
-    "useDriverEvaluations.ts: useDriverEvaluations, useLatestDriverEvaluation, useCreateEvaluation, calculateRiskLevel, evaluateDriver",
     "useDrivers.ts: DriverWithIncidents, UpdateDriverInput, useDrivers, useDriver, useUpdateDriver, useAddToWhitelist",
     "useErrorLogs.ts: RuntimeErrorLog, useErrorLogs, useResolveError, useDeleteErrorLog, useErrorStats",
     "useEvaluateDriver.ts: EvaluateDriverResult, assertEvaluation, useEvaluateDriver, useEvaluateDriverOnAssignment",
@@ -22924,7 +22910,8 @@
     "useFuseSearch.ts: WithMatches, useFuseSearch, useFuseSearchWithMatches, FusePreset, useFuseSearchWithPreset, fuseSearch",
     "useGeo.ts: UseGeoAutocompleteOptions, UseGeoAutocompleteResult, useGeoAutocomplete, useGeoPlaceDetails, GeoPlaceDetailsVars, useGeocode",
     "useGeoAdmin.ts: GeoProviderName, GeoSettingProvider, GeoFunction, GeoSettingRow, GeoProviderStatus, GeoProviderStatusResponse",
-    "useGeoSearch.ts: GeoSuggestion, GeoAddress, resolveDeliveryPoint, SearchBias, useCustomerSearchBias, useAddressSearchBox"
+    "useGeoSearch.ts: GeoSuggestion, GeoAddress, resolveDeliveryPoint, SearchBias, useCustomerSearchBias, useAddressSearchBox",
+    "useGlobalUndo.tsx: showUndoToast, useGlobalUndo"
    ],
    "docs": [
     "useApprovalRealtime.ts: Re-export from centralized realtime subscriptions This file is kept for backward compatibility",
@@ -22994,7 +22981,6 @@
     "src/hooks/useDeliveryHeatmapData.ts",
     "src/hooks/useDeliveryMetrics.ts",
     "src/hooks/useDeviceDetection.ts",
-    "src/hooks/useDriverEvaluations.ts",
     "src/hooks/useDrivers.ts",
     "src/hooks/useErrorLogs.ts",
     "src/hooks/useEvaluateDriver.test.ts",
@@ -23038,7 +23024,8 @@
     "src/hooks/useRegionResolver.ts",
     "src/hooks/useReportPresets.ts",
     "src/hooks/useRiskRules.ts",
-    "src/hooks/useRole.ts"
+    "src/hooks/useRole.ts",
+    "src/hooks/useSLAMetrics.ts"
    ]
   },
   {
@@ -23248,7 +23235,7 @@
   {
    "module": "src/pages",
    "files": 97,
-   "lines": 22335,
+   "lines": 22339,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -24069,11 +24056,7 @@
    },
    "driver_evaluations": {
     "select": [
-     "src/hooks/useDriverEvaluations.ts",
      "src/pages/EvaluationsPage.tsx"
-    ],
-    "insert": [
-     "src/hooks/useDriverEvaluations.ts"
     ],
     "ref": [
      "supabase/functions/evaluate-driver/index.ts"
@@ -24884,9 +24867,6 @@
     "reviewed_at",
     "risk_score",
     "status"
-   ],
-   "driver_evaluations": [
-    "driver_id"
    ],
    "driver_incidents": [
     "created_at",
@@ -27757,10 +27737,6 @@
     "msg": "Usuário não autenticado"
    },
    {
-    "file": "src/hooks/useDriverEvaluations.ts",
-    "msg": "Falha ao registrar avaliação."
-   },
-   {
     "file": "src/hooks/useDrivers.ts",
     "msg": "Falha ao adicionar à blacklist."
    },
@@ -29107,6 +29083,10 @@
    {
     "file": "src/hooks/useDeliveryMetrics.ts",
     "text": "Mesma regra dos outros painies: src/lib/deliveryDuration.ts"
+   },
+   {
+    "file": "src/hooks/useDrivers.ts",
+    "text": "resposta no maximo de linhas (1000) sem devolver erro. Acima disso o mapa"
    },
    {
     "file": "src/hooks/useFuseSearch.ts",
@@ -33496,6 +33476,11 @@
     "value": "1000"
    },
    {
+    "file": "src/hooks/useDrivers.ts",
+    "name": "INCIDENT_SCAN_LIMIT",
+    "value": "5000"
+   },
+   {
     "file": "src/hooks/useGeoSearch.ts",
     "name": "SESSION_TTL_MS",
     "value": "170"
@@ -33684,6 +33669,11 @@
     "file": "src/pages/map-tools/OptimizationTab.tsx",
     "name": "OPTIMIZATION_THRESHOLD_PCT",
     "value": "5"
+   },
+   {
+    "file": "src/pages/reports/useReportData.ts",
+    "name": "INCIDENT_SCAN_LIMIT",
+    "value": "5000"
    },
    {
     "file": "src/services/errorMonitoring.ts",
@@ -38492,12 +38482,6 @@
     "name": "generateFingerprint",
     "params": "",
     "body": "const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); if (ctx) { ctx.textBaseline = 'top'; ctx.font = '14px Arial'; ctx.fillText('fingerprint', 2, 2); } const components = [ navigator.userAgent, navigator.language, screen.width + 'x' + screen.height, screen.colorDepth, new Date().getTimezoneOffset(), navigator.hardwareConcurrency || 'unknown', canvas.toDataURL(), ]; // Simple hash function const str = components.join('|'); let hash = 0; for (let i = 0; i < str.len …"
-   },
-   {
-    "file": "src/hooks/useDriverEvaluations.ts",
-    "name": "calculateRiskLevel",
-    "params": "score: number",
-    "body": "if (score >= 8) return RiskLevel.CRITICAL; if (score >= 6) return RiskLevel.HIGH; if (score >= 4) return RiskLevel.MEDIUM; return RiskLevel.LOW;"
    },
    {
     "file": "src/hooks/useIncidents.ts",
@@ -52740,14 +52724,6 @@
    {
     "file": "src/hooks/useDeliveryMetrics.ts",
     "limit": "0"
-   },
-   {
-    "file": "src/hooks/useDriverEvaluations.ts",
-    "limit": "1"
-   },
-   {
-    "file": "src/hooks/useDriverEvaluations.ts",
-    "limit": "100"
    },
    {
     "file": "src/hooks/useGeoAdmin.ts",
@@ -70397,58 +70373,9 @@
     "invoke("
    ]
   },
-  "src/hooks/useDriverEvaluations.ts": {
-   "path": "src/hooks/useDriverEvaluations.ts",
-   "lines": 289,
-   "exports": [
-    "function useDriverEvaluations",
-    "function useLatestDriverEvaluation",
-    "function useCreateEvaluation",
-    "function calculateRiskLevel",
-    "function evaluateDriver"
-   ],
-   "tables": [
-    {
-     "table": "driver_evaluations",
-     "op": "select"
-    },
-    {
-     "table": "driver_evaluations",
-     "op": "select"
-    },
-    {
-     "table": "driver_evaluations",
-     "op": "insert,select"
-    }
-   ],
-   "table_cols": {
-    "driver_evaluations": [
-     "driver_id"
-    ]
-   },
-   "errors": [
-    "Falha ao registrar avaliação."
-   ],
-   "hooks": [
-    "useDriverEvaluations",
-    "useLatestDriverEvaluation",
-    "useCreateEvaluation"
-   ],
-   "calc_fns": [
-    {
-     "name": "calculateRiskLevel",
-     "params": "score: number",
-     "body": "if (score >= 8) return RiskLevel.CRITICAL; if (score >= 6) return RiskLevel.HIGH; if (score >= 4) return RiskLevel.MEDIUM; return RiskLevel.LOW;"
-    }
-   ],
-   "pagination": [
-    "1",
-    "100"
-   ]
-  },
   "src/hooks/useDrivers.ts": {
    "path": "src/hooks/useDrivers.ts",
-   "lines": 374,
+   "lines": 385,
    "exports": [
     "interface DriverWithIncidents",
     "interface UpdateDriverInput",
@@ -70527,6 +70454,12 @@
     "Falha ao remover da blacklist.",
     "Falha ao remover da whitelist."
    ],
+   "params": [
+    {
+     "name": "INCIDENT_SCAN_LIMIT",
+     "value": "5000"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -70558,6 +70491,9 @@
      "value": "BLOCKED",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "resposta no maximo de linhas (1000) sem devolver erro. Acima disso o mapa"
    ],
    "hooks": [
     "useDrivers",
@@ -73891,7 +73827,7 @@
   },
   "src/hooks/__tests__/useDrivers.test.ts": {
    "path": "src/hooks/__tests__/useDrivers.test.ts",
-   "lines": 91,
+   "lines": 93,
    "is_test": true,
    "tests": [
     "useDrivers",
@@ -77698,7 +77634,7 @@
   },
   "src/pages/reports/useReportData.ts": {
    "path": "src/pages/reports/useReportData.ts",
-   "lines": 183,
+   "lines": 187,
    "exports": [
     "interface DeliveryStats",
     "interface DriverPerformance",
@@ -77729,6 +77665,12 @@
      "driver_id"
     ]
    },
+   "params": [
+    {
+     "name": "INCIDENT_SCAN_LIMIT",
+     "value": "5000"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -86551,10 +86493,48 @@
   }
  },
  "git": {
-  "sha": "4cb82be42632d61683dca8fdffcc25ef86c0a917",
+  "sha": "7d5ce71728ab54fa2d32691c59f785886e9d6b1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "7d5ce71",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(etapa-175): teto explicito e visivel nas consultas de driver_incidents (#659)",
+    "files": [
+     "src/hooks/__tests__/useDrivers.test.ts",
+     "src/hooks/useDrivers.ts",
+     "src/pages/reports/useReportData.ts"
+    ]
+   },
+   {
+    "sha": "5df4d0c",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(docs): progresso marca as etapas ja resolvidas por PRs mergeadas (#684)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "ab1afef",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(risco): remove copia morta calculo de risco do front (etapa 207) (#682)",
+    "files": [
+     "src/hooks/useDriverEvaluations.ts"
+    ]
+   },
+   {
+    "sha": "a08b5f7",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(ci): coverage/ entra no .gitignore (#683)",
+    "files": [
+     ".gitignore"
+    ]
+   },
    {
     "sha": "4cb82be",
     "date": "2026-12-04",
@@ -86826,61 +86806,12 @@
     "files": [
      "supabase/functions/lalamove-api/index.ts"
     ]
-   },
-   {
-    "sha": "eaf11d1",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(geo): geocode-fallback le o array puro do geo-gateway e volta a geocodificar (#618)",
-    "files": [
-     "supabase/functions/lalamove-api/geocode-fallback.test.ts",
-     "supabase/functions/lalamove-api/geocode-fallback.ts"
-    ]
-   },
-   {
-    "sha": "7ec4eb6",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(docs): marca no progresso as 21 etapas da onda 4 concluidas (#648)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "8a5147c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(notificacoes): prazo nas chamadas de Resend, Slack, Bitrix24, n8n e Evolution (#656)",
-    "files": [
-     "supabase/functions/_shared/channels/sms.ts",
-     "supabase/functions/_shared/http.test.ts",
-     "supabase/functions/_shared/http.ts",
-     "supabase/functions/send-notification/index.ts"
-    ]
-   },
-   {
-    "sha": "367f5b8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(etapa-176): paginacao explicita e totais exatos em incidentes e aprovacoes (#660)",
-    "files": [
-     "src/hooks/__tests__/useIncidents.test.ts",
-     "src/hooks/__tests__/usePendingApprovals.test.ts",
-     "src/hooks/useIncidents.ts",
-     "src/hooks/usePendingApprovals.ts",
-     "src/hooks/useUserDevices.ts",
-     "src/pages/IncidentsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     4
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    3
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -86895,8 +86826,36 @@
     2
    ],
    [
+    "supabase/functions/send-notification/index.ts",
+    2
+   ],
+   [
     "src/components/map/LiveMap.tsx",
     2
+   ],
+   [
+    "src/hooks/__tests__/useDrivers.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useDrivers.ts",
+    1
+   ],
+   [
+    "src/pages/reports/useReportData.ts",
+    1
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    1
+   ],
+   [
+    "src/hooks/useDriverEvaluations.ts",
+    1
+   ],
+   [
+    ".gitignore",
+    1
    ],
    [
     "docs/API_CONTRACTS.md",
@@ -86928,30 +86887,6 @@
    ],
    [
     "supabase/functions/_shared/template.ts",
-    1
-   ],
-   [
-    "src/services/errorMonitoring.ts",
-    1
-   ],
-   [
-    "src/hooks/useJobQueue.ts",
-    1
-   ],
-   [
-    "src/hooks/useAnalyticsData.ts",
-    1
-   ],
-   [
-    "src/components/map/__tests__/markerFactories.test.ts",
-    1
-   ],
-   [
-    "src/components/map/markerFactories.ts",
-    1
-   ],
-   [
-    "src/components/map/OrderTrackingMap.tsx",
     1
    ]
   ]
