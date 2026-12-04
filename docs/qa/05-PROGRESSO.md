@@ -586,8 +586,10 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 280 — O retorno do OAuth do Bitrix24 é impossível: a URL de redirect aponta para uma edge com `verify_jwt = true` — onda 8 — Média
 - [ ] 281 — Edge geo-admin: rotação do token do Mapbox foi construída, está deployada e nunca roda — nenhum chamador, nenhuma entrada de menu, nenhum agendamento — onda 8 — Média
 - [ ] 282 — Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
-- [ ] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
-- [ ] 284 — Suíte órfã com teste vermelho há tempo indeterminado: baseline congelada de assinaturas realtime não bate mais com o código — onda 8 — Média
+- [x] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
+  - Etapa 283: `ci.yml` job `contract-tests`: passo `deno test` com glob dos `.test.ts` + citação literal dos 2 de integração; job `guard-agents-md`: suítes Node de db-audit/qa/ui-audit/vercel + `check-test-inventory.mjs` (OK, 47 suítes, 0 órfão). `actionlint` EXIT 0.
+- [x] 284 — Suíte órfã com teste vermelho há tempo indeterminado: baseline congelada de assinaturas realtime não bate mais com o código — onda 8 — Média
+  - Etapa 284: `db-audit/check-realtime-subscriptions.test.mjs`: `ASSINHARAS_MORTAS_CONHECIDAS` vazio — a migration `20261109004100` (92a54114) publicou as 4 tabelas; novo teste prova que o guard ainda acusa tabela fora da publicação. 228 pass / 0 fail em `scripts/db-audit`.
 - [ ] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
 - [ ] 286 — Após login o usuário sempre cai no painel: AppLayout redireciona sem guardar a rota de origem — onda 8 — Média
 - [ ] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa

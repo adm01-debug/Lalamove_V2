@@ -106,6 +106,22 @@ jobs:
           CLAUDE_MD_BASE=origin/main node scripts/ci/check-agents-md-integrity.mjs
       - name: Testa o lint de mensagem de commit
         run: node --test scripts/ci/*.unit.mjs
+      # Etapa 283 (M-145): 19 suites Node (`scripts/db-audit`, `scripts/lib`,
+      # `scripts/qa`, `scripts/ui-audit`, `scripts/vercel`) existiam no disco e
+      # nenhum workflow as executava. Sao os guards de schema, grants, drift,
+      # contraste, largura e build do Vercel - justamente os que avisam antes de
+      # um deploy errado. Roda junto do inventario para que teste novo sem
+      # passo de CI ja apareca vermelho.
+      - name: Suites Node de auditoria (db-audit, qa, ui-audit, vercel)
+        run: |
+          node --test \
+            scripts/db-audit/*.test.mjs \
+            scripts/lib/*.test.mjs \
+            scripts/qa/*.unit.mjs \
+            scripts/ui-audit/*.unit.mjs \
+            scripts/vercel/*.unit.mjs
+      - name: Inventario de testes (nenhum teste orfao)
+        run: node scripts/ci/check-test-inventory.mjs
       - name: Guarda de divida de lint (so falha em issue nova)
         env:
           # Em PR compara com a branch de destino; em push na main, com o commit anterior.
@@ -211,6 +227,24 @@ jobs:
       # congelado. Nenhum destes arquivos era executado por workflow nenhum.
       - name: Run lalamove-uapi tests (extrato, saude da sessao)
         run: deno test --allow-net --allow-env supabase/functions/lalamove-uapi/
+      # Etapa 283 (M-145): o inventario acusava 48 `.test.ts` de edge function
+      # no disco que nenhum workflow executava - "CI verde" dava a impressao de
+      # que eles passavam. O glob cobre os que rodam sem ambiente externo; os
+      # dois de integracao ficam de fora aqui e sao citados onde ja rodam:
+      # contract.integration no job edge-integration-tests (so na main) e
+      # external-db-bridge no job de ambiente.
+      - name: Run external-db-bridge tests (integração com o banco externo)
+        run: |
+          deno test --allow-all --no-check \
+            supabase/functions/external-db-bridge/index.test.ts
+      - name: Run edge function unit tests (glob, etapa 283)
+        run: |
+          deno test --allow-all --no-check \
+            $(git ls-files 'supabase/functions/**/*.test.ts' \
+              | grep -v '^supabase/functions/_shared/contract.integration.test.ts$' \
+              | grep -v '^supabase/functions/external-db-bridge/index.test.ts$')
+      - name: Check test inventory (nenhum teste orfao, etapa 283)
+        run: node scripts/ci/check-test-inventory.mjs
 
   sql-geo-tests:
     timeout-minutes: 30
