@@ -160,6 +160,7 @@ jobs:
             supabase/functions/_shared/approachRange.test.ts \
             supabase/functions/bitrix24-process-queue/concurrency.test.ts \
             supabase/functions/_shared/cors.test.ts \
+            supabase/functions/_shared/lalamove-rate-limits.test.ts \
             supabase/functions/_shared/cors-edges.test.ts
       # Coletor de CSP: parser, sanitizacao e rate limit sem rede. Se quebrar, o
       # report-uri do vercel.json aponta para uma funcao que nao responde.

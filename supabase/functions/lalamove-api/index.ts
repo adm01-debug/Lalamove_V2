@@ -16,6 +16,7 @@ import { requireRole } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
+import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 
 const LALAMOVE_API_KEY = Deno.env.get('LALAMOVE_API_KEY');
 const LALAMOVE_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET');
@@ -33,7 +34,9 @@ const adminDb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 /**
  * Persist Lalamove rate-limit headers for proactive observability.
  * Fire-and-forget: never throws, never blocks the caller.
- * Headers follow the IETF `ratelimits-*` family (limit / remaining / reset).
+ * Headers follow the IETF `ratelimits-*` family, com o endpoint no sufixo
+ * (`ratelimits-limit-getcities`). A leitura fica em `_shared/lalamove-rate-limits.ts`
+ * para que `lalamove-api` e `lalamove-gateway` gravem a mesma linha na tabela.
  */
 function persistRateLimit(params: {
   method: string;
@@ -44,24 +47,9 @@ function persistRateLimit(params: {
   headers: Record<string, string>;
 }): void {
   try {
-    const { headers } = params;
-    const limitTotal = Number(headers['ratelimits-limit']);
-    const limitRemaining = Number(headers['ratelimits-remaining']);
-    const resetRaw = headers['ratelimits-reset'];
-
-    // `reset` may come as epoch seconds or delta seconds — treat >10^9 as epoch.
-    let resetAt: string | null = null;
-    if (resetRaw) {
-      const n = Number(resetRaw);
-      if (Number.isFinite(n) && n > 0) {
-        const ms = n > 1_000_000_000 ? n * 1000 : Date.now() + n * 1000;
-        resetAt = new Date(ms).toISOString();
-      }
-    }
-
-    const usageRatio = Number.isFinite(limitTotal) && limitTotal > 0 && Number.isFinite(limitRemaining)
-      ? Number((((limitTotal - limitRemaining) / limitTotal) * 100).toFixed(2))
-      : null;
+    const snapshot = readLalamoveRateLimitsFromRecord(params.headers);
+    const limitTotal = snapshot?.limitTotal ?? null;
+    const limitRemaining = snapshot?.limitRemaining ?? null;
 
     // Fire-and-forget: do not await.
     adminDb.from('lalamove_rate_limits').insert({
@@ -69,19 +57,20 @@ function persistRateLimit(params: {
       method: params.method,
       status: params.status,
       attempts: params.attempts,
-      limit_total: Number.isFinite(limitTotal) ? limitTotal : null,
-      limit_remaining: Number.isFinite(limitRemaining) ? limitRemaining : null,
-      limit_reset_at: resetAt,
-      usage_ratio: usageRatio,
+      limit_total: limitTotal,
+      limit_remaining: limitRemaining,
+      limit_reset_at: snapshot?.limitResetAt ?? null,
+      // Fracao 0-1, igual ao gateway: a mesma coluna nao pode ter duas escalas.
+      usage_ratio: snapshot?.usageRatio ?? null,
       request_id: params.requestId,
-      raw_headers: headers,
+      raw_headers: snapshot?.raw ?? params.headers,
     }).then(({ error }) => {
       if (error) logger.error('persistRateLimit insert failed:', error.message);
     });
 
     // Early warning: alert when quota is critically low.
-    if (Number.isFinite(limitRemaining) && limitRemaining <= 10) {
-      logger.error(`⚠️ Lalamove rate-limit CRITICAL: ${limitRemaining}/${limitTotal} on ${params.method} ${params.endpoint}`);
+    if (limitRemaining !== null && limitRemaining <= 10) {
+      logger.error(`⚠️ Lalamove rate-limit CRITICAL: ${limitRemaining}/${limitTotal ?? '?'} on ${params.method} ${params.endpoint}`);
     }
   } catch (err) {
     logger.error('persistRateLimit unexpected error:', err instanceof Error ? err.message : err);
