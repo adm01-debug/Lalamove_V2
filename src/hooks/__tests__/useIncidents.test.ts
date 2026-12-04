@@ -52,7 +52,7 @@ describe('useIncidents', () => {
     ];
 
     mockSelect.mockReturnValueOnce({
-      order: vi.fn().mockResolvedValue({ data: mockIncidents, error: null }),
+      order: vi.fn(() => ({ range: vi.fn().mockResolvedValue({ data: mockIncidents, error: null }) })),
     });
 
     const { useIncidents } = await import('@/hooks/useIncidents');
@@ -68,7 +68,7 @@ describe('useIncidents', () => {
 
   it('deve lidar com erro na busca', async () => {
     mockSelect.mockReturnValueOnce({
-      order: vi.fn().mockResolvedValue({ data: null, error: { message: 'Permission denied' } }),
+      order: vi.fn(() => ({ range: vi.fn().mockResolvedValue({ data: null, error: { message: 'Permission denied' } }) })),
     });
 
     const { useIncidents } = await import('@/hooks/useIncidents');
@@ -79,7 +79,7 @@ describe('useIncidents', () => {
 
   it('deve retornar lista vazia quando sem dados', async () => {
     mockSelect.mockReturnValueOnce({
-      order: vi.fn().mockResolvedValue({ data: [], error: null }),
+      order: vi.fn(() => ({ range: vi.fn().mockResolvedValue({ data: [], error: null }) })),
     });
 
     const { useIncidents } = await import('@/hooks/useIncidents');

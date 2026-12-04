@@ -108,6 +108,44 @@ async function fetchApprovalHistory(): Promise<DriverApproval[]> {
   return mapApprovalData(data || []);
 }
 
+const RISK_PAGE_SIZE = 1000;
+
+// Percorre as paginas de risco pendente somando pagina por pagina. O PostgREST
+// corta a resposta no maximo de linhas sem erro, entao nenhuma pagina pode ser
+// tomada como o conjunto completo.
+async function fetchPendingRiskValues(): Promise<{ sum: number; count: number }> {
+  // O divisor e o count exato de PENDING (mesmo numero do cartao pending), nao
+  // o total de linhas varridas: linha com risk_score nulo nao entra na media.
+  const { count: pendingCount, error: countError } = await supabase
+    .from('driver_approval_queue')
+    .select('*', { count: 'exact', head: true })
+    .eq('status', 'PENDING');
+
+  if (countError) { logger.error('Error counting pending approvals:', countError); throw countError; }
+
+  let sum = 0;
+  let count = 0;
+  for (let from = 0; ; from += RISK_PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from('driver_approval_queue')
+      .select('risk_score')
+      .eq('status', 'PENDING')
+      .order('id', { ascending: true })
+      .range(from, from + RISK_PAGE_SIZE - 1);
+
+    if (error) { logger.error('Error fetching pending risk scores:', error); throw error; }
+
+    const rows = data || [];
+    for (const row of rows) {
+      count += 1;
+      if (typeof row.risk_score === 'number') sum += row.risk_score;
+    }
+    // Pagina incompleta prova que acabou; pagina cheia pode ser o teto do
+    // PostgREST, por isso a proxima pagina e sempre tentada.
+    if (rows.length < RISK_PAGE_SIZE) return { sum, count: pendingCount ?? count };
+  }
+}
+
 async function fetchApprovalStats() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -117,12 +155,12 @@ async function fetchApprovalStats() {
     supabase.from('driver_approval_queue').select('*', { count: 'exact', head: true }).eq('status', 'PENDING'),
     supabase.from('driver_approval_queue').select('*', { count: 'exact', head: true }).eq('status', 'APPROVED').gte('reviewed_at', todayIso),
     supabase.from('driver_approval_queue').select('*', { count: 'exact', head: true }).eq('status', 'REJECTED').gte('reviewed_at', todayIso),
-    supabase.from('driver_approval_queue').select('risk_score').eq('status', 'PENDING'),
+    fetchPendingRiskValues(),
   ]);
 
-  const avgRiskScore = pendingData.data?.length
-    ? pendingData.data.reduce((acc, item) => acc + (typeof item.risk_score === 'number' ? item.risk_score : 0), 0) / pendingData.data.length
-    : 0;
+  // Etapa 176: a media vem de todas as paginas (fetchPendingRiskValues) dividida
+  // pelo count exato de PENDING, nunca do tamanho de uma pagina do PostgREST.
+  const avgRiskScore = pendingData.count > 0 ? pendingData.sum / pendingData.count : 0;
 
   return {
     pending: pending.count || 0,

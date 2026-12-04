@@ -5,7 +5,7 @@ import { createElement } from 'react';
 
 function chainable(value: unknown): Record<string, ReturnType<typeof vi.fn>> {
   const self: Record<string, ReturnType<typeof vi.fn>> = {};
-  const methods = ['select', 'eq', 'in', 'gte', 'not', 'limit', 'order', 'update', 'delete', 'insert', 'single', 'head'];
+  const methods = ['select', 'eq', 'in', 'gte', 'not', 'limit', 'order', 'update', 'delete', 'insert', 'single', 'head', 'range', 'mockReturnValueOnce'];
   for (const m of methods) {
     self[m] = vi.fn().mockReturnValue(self);
   }
@@ -182,10 +182,14 @@ describe('useApprovalStats', () => {
     let callIdx = 0;
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {
       callIdx++;
+      if (callIdx === 4) {
+        return chainable({ count: 5, error: null });
+      }
       if (callIdx <= 3) {
         return chainable({ count: callIdx === 1 ? 5 : callIdx === 2 ? 10 : 3, error: null });
       }
-      return chainable({ data: [{ risk_score: 6 }, { risk_score: 8 }], error: null });
+      // callIdx 4 = count exato de PENDING (divisor da media); callIdx 5+ = paginas de risco.
+      return chainable({ data: [{ risk_score: 6 }, { risk_score: 8 }], count: 2, error: null });
     });
 
     const { useApprovalStats } = await import('../usePendingApprovals');
@@ -196,13 +200,15 @@ describe('useApprovalStats', () => {
     expect(result.current.data?.pending).toBe(5);
     expect(result.current.data?.approvedToday).toBe(10);
     expect(result.current.data?.rejectedToday).toBe(3);
-    expect(result.current.data?.avgRiskScore).toBe(7);
+    // media = soma das notas / count exato de PENDING (5) = 14 / 5
+    expect(result.current.data?.avgRiskScore).toBe(2.8);
   });
 
   it('deve retornar avgRiskScore 0 sem dados pendentes', async () => {
     let callIdx = 0;
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {
       callIdx++;
+      if (callIdx === 4) return chainable({ count: 0, error: null });
       if (callIdx <= 3) return chainable({ count: 0, error: null });
       return chainable({ data: [], error: null });
     });
