@@ -375,13 +375,3 @@ jobs:
           PGPASSWORD: postgres
         run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_trigger.test.sql
 
-  deploy:
-    timeout-minutes: 15
-    needs: build
-    runs-on: ubuntu-24.04
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - uses: actions/checkout@v7
-      - name: Deploy Edge Functions
-        run: echo "Deploy automÃ¡tico via Lovable"
-
