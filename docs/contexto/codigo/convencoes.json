@@ -21,7 +21,7 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (75)",
+   "supabase/functions/<edge> (76)",
    "co-localizado (__tests__) (70)",
    "guards em scripts/ (47)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(bitrix24): fila nao duplica atividade e refresh de token vira condicional (#675)",
    "ci: liga a cobertura do vitest e aplica o piso real medido (#678)",
    "ci: adiciona timeout e concurrency em todos os jobs do ci.yml (#677)",
    "fix(auth): limpa cache quando a sessão troca de usuário (#676)",
-   "fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)",
-   "fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)"
+   "fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

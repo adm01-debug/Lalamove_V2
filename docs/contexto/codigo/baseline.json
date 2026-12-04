@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "3e499d25b5636b54eacb612e03f7cd9b79cf514e",
+  "commit": "908de901e0583c05ba1d836b0ccd22f90f631b54",
   "branch": "main",
-  "data_commit": "2026-12-04T07:41:32-03:00",
+  "data_commit": "2026-12-04T07:42:49-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "908de90",
+    "data": "2026-12-04",
+    "assunto": "fix(bitrix24): fila nao duplica atividade e refresh de token vira condicional (#675)"
+   },
    {
     "sha": "3e499d2",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "d69138e",
     "data": "2026-12-04",
     "assunto": "chore(ci): liga o guarda de divida de lint e para de morrer por bump de patch (#679)"
-   },
-   {
-    "sha": "561a5d1",
-    "data": "2026-12-04",
-    "assunto": "fix: cartoes de resumo usam classes literais em vez de interpolar cor (#647)"
    }
   ],
-  "arquivos_mudados_7d": 316,
+  "arquivos_mudados_7d": 318,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1257,
-  "arquivos_codigo": 823,
-  "linhas_codigo": 152936,
+  "arquivos_total": 1259,
+  "arquivos_codigo": 825,
+  "linhas_codigo": 153197,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 222,
   "cron_jobs": 24,
-  "testes": 253,
+  "testes": 254,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -563,8 +563,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 173,
-   "linhas": 35375
+   "arquivos": 175,
+   "linhas": 35636
   },
   "tailwind.config.ts": {
    "arquivos": 1,

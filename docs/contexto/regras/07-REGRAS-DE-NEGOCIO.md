@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3e499d25b5` · branch `main` · 2026-12-04 10:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `908de901e0` · branch `main` · 2026-12-04 10:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -687,6 +687,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `approval` | compara, escreve | `src/components/CommandPaletteEnhanced.tsx`<br>`src/components/ui/activity-timeline.tsx`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/usePushNotifications.ts`<br>`src/pages/DashboardRedesigned.tsx` |
 | `type` | `area_hotspot` | escreve | `src/hooks/usePredictiveAnalysis.ts` |
 | `type` | `authentication` | compara, escreve | `supabase/functions/passkey-login/index.ts`<br>`supabase/functions/passkey-login/verify.ts` |
+| `type` | `auto_status_update` | escreve | `supabase/functions/bitrix24-process-queue/concurrency.ts`<br>`supabase/functions/bitrix24-process-queue/index.ts` |
 | `type` | `beep` | escreve | `src/hooks/useSoundSettings.ts` |
 | `type` | `bitrix_sync` | compara | `supabase/functions/job-worker/index.ts` |
 | `type` | `block` | escreve | `src/components/drivers/BulkActions.tsx` |
@@ -2161,7 +2162,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2062 testes em 203 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2070 testes em 204 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2276,6 +2277,7 @@ _nenhum item encontrado_
 | `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
 | `src/lib/phone.test.ts` | 8 | validateBrazilianPhone — casos válidos · aceita %s (nacional cru) · aceita 55 sem + como código do país · validateBrazilianPhone — rejeições … |
 | `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 8 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar … |
+| `supabase/functions/bitrix24-process-queue/concurrency.test.ts` | 8 | atividade: primeira transicao cria · atividade: mesma transicao no mesmo deal NAO duplica · atividade: status diferente no mesmo deal cria · atividade: mesmo status em OUTRO deal cria (a chave e o par deal+status) … |
 | `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 8 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
 | `supabase/functions/test-notification/resolveDestino.test.ts` | 8 | whatsapp dentro da configuracao e aceito · whatsapp fora da configuracao e recusado · um destinatario fora ja recusa o lote inteiro · e-mail compara sem diferenciar maiusculas … |
@@ -2690,6 +2692,10 @@ _nenhum item encontrado_
 | testar os casos de borda que custam dinheiro — limite por motorista, silencio | `supabase/functions/_shared/messaging/router.ts` |
 | * Etapa 90: quando o fallback temporizado deve disparar. Sem `sentAt` nao ha o | `supabase/functions/_shared/messaging/router.ts` |
 | * Evento que nunca e bloqueado pelo limite (M8 = motorista chegou). */ | `supabase/functions/_shared/messaging/router.ts` |
+| criam duas atividades iguais no histórico do negócio. Antes de criar a | `supabase/functions/bitrix24-process-queue/concurrency.ts` |
+| * Decide se a atividade de mudança de status já existe no negócio. | `supabase/functions/bitrix24-process-queue/concurrency.ts` |
+| (aí o chamador deve RELER o token, e não renovar de novo). | `supabase/functions/bitrix24-process-queue/concurrency.ts` |
+| registrada para o negócio (etapa 199: duas execuções sobrepostas liam | `supabase/functions/bitrix24-process-queue/index.ts` |
 | Parse configurations: a linha do canal da regra vence; sem ela, a | `supabase/functions/check-driver-alerts/index.ts` |
 | Tracking sem atualizacao recente nao pode virar alerta: os registros | `supabase/functions/check-driver-alerts/index.ts` |
 | If order is COMPLETED but no POD received after deadline | `supabase/functions/check-driver-alerts/index.ts` |
@@ -2804,8 +2810,4 @@ _nenhum item encontrado_
 | destinos que são URLs/canais, mas a mesma regra de chave vale. | `supabase/functions/send-notification/recipients.ts` |
 | fazer quando o orçamento bloqueia — o alerta não pode morrer por causa da | `supabase/functions/send-notification/static-map.ts` |
 | imagem não deve/não pode ser enviada. Nunca lança: falhar a imagem não pode | `supabase/functions/send-notification/static-map.ts` |
-| sem `fixture` agora falha na validação, não no meio do laço. | `supabase/functions/simulate-driver-movement/index.ts` |
-| - limite por IP em memória (120/min) para não inundar o log; | `supabase/functions/telemetry-csp-report/index.ts` |
-| - o log leva apenas diretiva, disposição, host bloqueado e caminho. | `supabase/functions/telemetry-csp-report/index.ts` |
-| // Só os campos que interessam ao operador são mantidos. Documento vira apenas o | `supabase/functions/telemetry-csp-report/report.ts` |
-| … +15 linhas — lista completa em `context.json` | |
+| … +19 linhas — lista completa em `context.json` | |

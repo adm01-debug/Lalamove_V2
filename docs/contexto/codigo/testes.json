@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 253,
+ "total": 254,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 73,
+  "edge (deno)": 74,
   "guard (node --test)": 34,
   "unit (vitest)": 128
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 75
+   "arquivos": 76
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1839,6 +1839,15 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 127,
+   "testa": [
+    "supabase/functions/bitrix24-process-queue/concurrency.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/check-external-api/cache.test.ts",
    "tipo": "edge (deno)",
    "linhas": 27,
@@ -2488,6 +2497,7 @@
   "supabase/functions/_shared/schemas.ts": 3,
   "supabase/functions/_shared/specialRequests.ts": 1,
   "supabase/functions/_shared/template.ts": 1,
+  "supabase/functions/bitrix24-process-queue/concurrency.ts": 1,
   "supabase/functions/check-external-api/cache.ts": 1,
   "supabase/functions/check-external-api/classify.ts": 1,
   "supabase/functions/geo-admin/rotation.ts": 1,
@@ -2639,7 +2649,6 @@
    "src/utils/webVitals.ts"
   ],
   "edges": [
-   "bitrix24-process-queue",
    "bitrix24-sync",
    "check-driver-alerts",
    "escalate-alerts",

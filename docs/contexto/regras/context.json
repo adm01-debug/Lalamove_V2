@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3e499d25b5636b54eacb612e03f7cd9b79cf514e",
+  "sha": "908de901e0583c05ba1d836b0ccd22f90f631b54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 10:43 UTC",
-  "files_total": 1253,
-  "code_files": 1064,
-  "code_lines": 175796
+  "generated_at": "2026-12-04 10:47 UTC",
+  "files_total": 1255,
+  "code_files": 1066,
+  "code_lines": 176057
  },
  "version": "1.3.2",
- "facts_hash": "97c7f3fd4ad82064",
+ "facts_hash": "8d58fa6d0bf4f748",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 459,
+   ".ts": 461,
    ".tsx": 249,
    ".sql": 233,
    ".mjs": 111,
@@ -23518,8 +23518,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 173,
-   "lines": 35375,
+   "files": 175,
+   "lines": 35636,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23600,6 +23600,7 @@
     "notify-driver.ts: MessagingClient, NotifyDriverRequest, NotifyDriverResult, NotifyDriverOptions, loadOrderVariables, notifyDriver",
     "registry.ts: ReadClient, MESSAGE_CHANNELS, MESSAGE_ROLES, QuietWindow, MessagingSettings, SAFE_SETTINGS",
     "router.ts: MessageRole, MessageChannel, IMMEDIATE_FALLBACK_REASONS, ImmediateFallbackReason, RouteRule, DEFAULT_ROUTES",
+    "concurrency.ts: BitrixActivityRow, PlanoAtividade, subjectStatusNovo, planejarAtividade, gravarTokenSeNinguemRenovou",
     "cache.ts: comCache, limparCache",
     "classify.ts: classifyLalamoveStatus",
     "index.ts: classifySeverity, buildTelemetry, emitTelemetry",
@@ -23610,8 +23611,7 @@
     "metering.ts: CACHE_TTL_S, resolveTtl, sha256, stableStringify, cacheKey, cacheGet",
     "polyline.ts: decodePolyline, encodePolyline, simplify",
     "rate-limit.ts: userAllowed, uidFromJwt",
-    "resolver.ts: GeoSettingRow, BudgetRow, QuotaRow, ResolverDeps, PRIMARY_SKU, mergeSettings",
-    "google.ts: GoogleOptions, GoogleProvider"
+    "resolver.ts: GeoSettingRow, BudgetRow, QuotaRow, ResolverDeps, PRIMARY_SKU, mergeSettings"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -23685,6 +23685,8 @@
     "supabase/functions/_shared/messaging/registry.ts",
     "supabase/functions/_shared/messaging/router.test.ts",
     "supabase/functions/_shared/messaging/router.ts",
+    "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    "supabase/functions/bitrix24-process-queue/concurrency.ts",
     "supabase/functions/bitrix24-process-queue/index.ts",
     "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
@@ -23708,9 +23710,7 @@
     "supabase/functions/geo-gateway/failover.ts",
     "supabase/functions/geo-gateway/google.test.ts",
     "supabase/functions/geo-gateway/index.ts",
-    "supabase/functions/geo-gateway/mapbox.test.ts",
-    "supabase/functions/geo-gateway/metering.test.ts",
-    "supabase/functions/geo-gateway/metering.ts"
+    "supabase/functions/geo-gateway/mapbox.test.ts"
    ]
   },
   {
@@ -23941,6 +23941,9 @@
     ]
    },
    "bitrix24_activities": {
+    "select": [
+     "supabase/functions/bitrix24-process-queue/index.ts"
+    ],
     "insert": [
      "supabase/functions/bitrix24-process-queue/index.ts",
      "supabase/functions/bitrix24-sync/index.ts"
@@ -23979,6 +23982,7 @@
    },
    "bitrix24_tokens": {
     "select": [
+     "supabase/functions/bitrix24-process-queue/concurrency.ts",
      "supabase/functions/bitrix24-process-queue/index.ts",
      "supabase/functions/bitrix24-sync/index.ts",
      "supabase/functions/rotate-tokens/index.ts",
@@ -23986,7 +23990,7 @@
      "supabase/functions/test-notification/index.ts"
     ],
     "update": [
-     "supabase/functions/bitrix24-process-queue/index.ts",
+     "supabase/functions/bitrix24-process-queue/concurrency.ts",
      "supabase/functions/bitrix24-sync/index.ts",
      "supabase/functions/rotate-tokens/index.ts"
     ],
@@ -24813,6 +24817,11 @@
     "recipient",
     "sent_at",
     "status"
+   ],
+   "bitrix24_activities": [
+    "activity_type",
+    "deal_id",
+    "subject"
    ],
    "bitrix24_stage_mappings": [
     "lalamove_status"
@@ -29600,6 +29609,22 @@
    {
     "file": "supabase/functions/_shared/messaging/router.ts",
     "text": "* Evento que nunca e bloqueado pelo limite (M8 = motorista chegou). */"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
+    "text": "criam duas atividades iguais no histórico do negócio. Antes de criar a"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
+    "text": "* Decide se a atividade de mudança de status já existe no negócio."
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
+    "text": "(aí o chamador deve RELER o token, e não renovar de novo)."
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/index.ts",
+    "text": "registrada para o negócio (etapa 199: duas execuções sobrepostas liam"
    },
    {
     "file": "supabase/functions/check-driver-alerts/index.ts",
@@ -37528,6 +37553,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
+    "field": "type",
+    "value": "auto_status_update",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/bitrix24-process-queue/index.ts",
     "field": "sync_status",
     "value": "error",
@@ -37537,6 +37568,12 @@
     "file": "supabase/functions/bitrix24-process-queue/index.ts",
     "field": "sync_status",
     "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/index.ts",
+    "field": "type",
+    "value": "auto_status_update",
     "kind": "escreve"
    },
    {
@@ -45776,6 +45813,38 @@
     "name": "etapa 94: evento de rastreio nao leva severidade na chave de dedup"
    },
    {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    "name": "atividade: primeira transicao cria"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    "name": "atividade: mesma transicao no mesmo deal NAO duplica"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    "name": "atividade: status diferente no mesmo deal cria"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    "name": "atividade: mesmo status em OUTRO deal cria (a chave e o par deal+status)"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    "name": "atividade: atividade de outro tipo com o mesmo texto nao bloqueia"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    "name": "token: ganha a corrida quando o update condicional volta linha"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    "name": "token: perde a corrida quando ninguem renovou por este processo (0 linhas)"
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    "name": "token: erro do banco nao e confundido com derrota na corrida"
+   },
+   {
     "file": "supabase/functions/check-external-api/cache.test.ts",
     "name": "chama uma vez dentro do TTL"
    },
@@ -53429,6 +53498,10 @@
      ],
      "DAMAGE": [
       "compara:supabase/functions/_shared/messaging/inbound-actions.ts"
+     ],
+     "auto_status_update": [
+      "escreve:supabase/functions/bitrix24-process-queue/concurrency.ts",
+      "escreve:supabase/functions/bitrix24-process-queue/index.ts"
      ],
      "DRIVER_STOPPED": [
       "escreve:supabase/functions/check-driver-alerts/index.ts",
@@ -80216,9 +80289,60 @@
     }
    ]
   },
+  "supabase/functions/bitrix24-process-queue/concurrency.test.ts": {
+   "path": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+   "lines": 127,
+   "is_test": true,
+   "tests": [
+    "atividade: primeira transicao cria",
+    "atividade: mesma transicao no mesmo deal NAO duplica",
+    "atividade: status diferente no mesmo deal cria",
+    "atividade: mesmo status em OUTRO deal cria (a chave e o par deal+status)",
+    "atividade: atividade de outro tipo com o mesmo texto nao bloqueia",
+    "token: ganha a corrida quando o update condicional volta linha",
+    "token: perde a corrida quando ninguem renovou por este processo (0 linhas)",
+    "token: erro do banco nao e confundido com derrota na corrida"
+   ]
+  },
+  "supabase/functions/bitrix24-process-queue/concurrency.ts": {
+   "path": "supabase/functions/bitrix24-process-queue/concurrency.ts",
+   "lines": 91,
+   "exports": [
+    "interface BitrixActivityRow",
+    "type PlanoAtividade",
+    "function subjectStatusNovo",
+    "function planejarAtividade",
+    "function gravarTokenSeNinguemRenovou"
+   ],
+   "tables": [
+    {
+     "table": "bitrix24_tokens",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "bitrix24_tokens": [
+     "expires_at",
+     "id"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "type",
+     "value": "auto_status_update",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "criam duas atividades iguais no histórico do negócio. Antes de criar a",
+    "* Decide se a atividade de mudança de status já existe no negócio.",
+    "(aí o chamador deve RELER o token, e não renovar de novo)."
+   ],
+   "doc": "Etapa 199 (B-017): duas correções de concorrência na fila do Bitrix24. 1) Refresh de token. O Bitrix24 invalida o `refresh_token` anterior a cada troca: dois refreshes simultâneos com o mesmo valor fazem um deles ser recusado e derrubam a integração até alguém reconectar à mão. O update passa a ser …"
+  },
   "supabase/functions/bitrix24-process-queue/index.ts": {
    "path": "supabase/functions/bitrix24-process-queue/index.ts",
-   "lines": 288,
+   "lines": 331,
    "tables": [
     {
      "table": "bitrix24_sync",
@@ -80234,7 +80358,7 @@
     },
     {
      "table": "bitrix24_tokens",
-     "op": "update"
+     "op": "select"
     },
     {
      "table": "bitrix24_stage_mappings",
@@ -80243,6 +80367,10 @@
     {
      "table": "bitrix24_sync",
      "op": "update"
+    },
+    {
+     "table": "bitrix24_activities",
+     "op": "select"
     },
     {
      "table": "bitrix24_sync",
@@ -80263,6 +80391,11 @@
     ],
     "bitrix24_tokens": [
      "id"
+    ],
+    "bitrix24_activities": [
+     "activity_type",
+     "deal_id",
+     "subject"
     ]
    },
    "env": [
@@ -80283,6 +80416,11 @@
      "kind": "escreve"
     },
     {
+     "field": "type",
+     "value": "auto_status_update",
+     "kind": "escreve"
+    },
+    {
      "field": "sync_status",
      "value": "error",
      "kind": "escreve"
@@ -80292,6 +80430,9 @@
      "value": "pending",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "registrada para o negócio (etapa 199: duas execuções sobrepostas liam"
    ],
    "pagination": [
     "1",
@@ -86379,10 +86520,22 @@
   }
  },
  "git": {
-  "sha": "3e499d25b5636b54eacb612e03f7cd9b79cf514e",
+  "sha": "908de901e0583c05ba1d836b0ccd22f90f631b54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "908de90",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(bitrix24): fila nao duplica atividade e refresh de token vira condicional (#675)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+     "supabase/functions/bitrix24-process-queue/concurrency.ts",
+     "supabase/functions/bitrix24-process-queue/index.ts"
+    ]
+   },
    {
     "sha": "3e499d2",
     "date": "2026-12-04",
@@ -86698,21 +86851,12 @@
     "files": [
      "docs/CRON_JOBS.md"
     ]
-   },
-   {
-    "sha": "44caf6a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(geo): provedor reserva passa a ser configuravel pela tela (#641)",
-    "files": [
-     "src/pages/MapsSettingsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    3
+    4
    ],
    [
     "supabase/functions/evaluate-driver/index.ts",
@@ -86721,6 +86865,18 @@
    [
     "src/pages/IPWhitelistPage.tsx",
     2
+   ],
+   [
+    "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/bitrix24-process-queue/concurrency.ts",
+    1
+   ],
+   [
+    "supabase/functions/bitrix24-process-queue/index.ts",
+    1
    ],
    [
     "package-lock.json",
@@ -86776,18 +86932,6 @@
    ],
    [
     "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
-    1
-   ],
-   [
-    "src/components/map/hooks/useMapboxToken.ts",
-    1
-   ],
-   [
-    "src/pages/PermissionsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/permissions/PermissionModuleList.tsx",
     1
    ]
   ]

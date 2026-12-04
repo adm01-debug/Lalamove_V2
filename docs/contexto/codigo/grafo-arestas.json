@@ -2403,7 +2403,8 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
-   "supabase/functions/_shared/telemetry.ts"
+   "supabase/functions/_shared/telemetry.ts",
+   "supabase/functions/bitrix24-process-queue/concurrency.ts"
   ],
   "supabase/functions/bitrix24-sync/index.ts": [
    "supabase/functions/_shared/bitrix24-domain.ts",
