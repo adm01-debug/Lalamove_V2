@@ -23,6 +23,7 @@ import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
+import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 
 const LALAMOVE_API_KEY = Deno.env.get('LALAMOVE_API_KEY');
 const LALAMOVE_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET');
@@ -793,7 +794,12 @@ serve(async (req) => {
           // aqui, então check-driver-alerts sempre lia null/default pra eles.
           const requestMetadata = (body as Record<string, unknown>).metadata as Record<string, unknown> | undefined;
 
-          const { data: insertedOrder } = await supabase.from('lalamove_orders').insert({
+          // Etapa 015 (C-014): o serviceType do catalogo v3 (14 valores) nao existe
+          // no enum vehicle_type (4 valores). Gravar o cru aqui fazia o insert ser
+          // recusado com 22P02 e o erro era descartado — o pedido pago na Lalamove
+          // ficava fora do banco. Agora o tipo comercial vai para service_type e o
+          // enum recebe o equivalente valido.
+          const { data: insertedOrder, error: insertError } = await supabase.from('lalamove_orders').insert({
             lalamove_id: orderData.orderId,
             quotation_id: body.quotationId,
             status: orderData.status, // ASSIGNING_DRIVER
@@ -804,7 +810,8 @@ serve(async (req) => {
             share_link: orderData.shareLink as string || null,
             total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
             distance_meters: distance ? parseInt(distance.value) : null,
-            vehicle_type: body.serviceType || 'MOTORCYCLE',
+            service_type: toServiceTypeColumn(body.serviceType),
+            vehicle_type: toVehicleTypeEnum(body.serviceType),
             metadata: orderData.metadata || {},
             internal_order_id: requestMetadata?.internalOrderId as string ?? null,
             auto_notify_supplier: requestMetadata?.autoNotifySupplier as boolean ?? false,
@@ -823,6 +830,26 @@ serve(async (req) => {
             approach_eta_min: typeof requestMetadata?.approachEtaMin === 'number' ? requestMetadata.approachEtaMin as number : null,
             notify_delivery_contact: typeof requestMetadata?.notifyDeliveryContact === 'boolean' ? requestMetadata.notifyDeliveryContact as boolean : null,
           }).select('id').single();
+
+          // Pedido pago sem linha local = invisivel para acompanhamento, cobranca e
+          // alertas. Nao adianta engolir: o operador precisa saber que a gravacao falhou.
+          if (insertError) {
+            logger.error('Falha ao gravar o pedido da Lalamove no banco:', {
+              orderId: orderData.orderId,
+              serviceType: body.serviceType ?? null,
+              code: insertError.code,
+              message: insertError.message,
+            });
+            return new Response(
+              JSON.stringify({
+                error: 'O pedido foi criado na Lalamove, mas nao foi possivel grava-lo aqui. Registre o ID abaixo antes de fechar a tela.',
+                code: 'ORDER_NOT_PERSISTED',
+                orderId: orderData.orderId,
+                shareLink: orderData.shareLink ?? null,
+              }),
+              { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+            );
+          }
 
           // As coordenadas reais vêm da resposta da Lalamove (a cotação geocodifica).
           // Antes disto pickup_/delivery_latitude ficavam sempre NULL e o /map não
