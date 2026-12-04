@@ -4,6 +4,7 @@ import { useCallback } from 'react';
 import { useSLAMetricsRealtime } from './useRealtimeSubscriptions';
 import { logger } from '@/utils/logger';
 import { averageDeliveryMinutes, deliveryDurationMinutes } from '@/lib/deliveryDuration';
+import { isOnTime, isOnTimeMeasurable, onTimeRate } from '@/lib/onTimeRate';
 
 export interface SLAMetrics {
   // Delivery metrics
@@ -86,16 +87,13 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
   const completedOrders = orders.filter(o => o.status === 'COMPLETED');
   const activeOrders = orders.filter(o => ['ON_GOING', 'PICKED_UP', 'MATCHED'].includes(o.status));
   
-  // On-time calculation (within estimated delivery time)
-  const onTimeOrders = completedOrders.filter(o => {
-    if (!o.estimated_delivery || !o.actual_delivery) return true;
-    return new Date(o.actual_delivery) <= new Date(o.estimated_delivery);
-  });
-  
-  const lateOrders = completedOrders.filter(o => {
-    if (!o.estimated_delivery || !o.actual_delivery) return false;
-    return new Date(o.actual_delivery) > new Date(o.estimated_delivery);
-  });
+  // Pontualidade vem da fonte unica (src/lib/onTimeRate.ts): pedido sem prazo
+  // registrado nao conta como no prazo.
+  const onTimeSummary = onTimeRate(completedOrders);
+  const onTimeOrders = completedOrders.filter(isOnTime);
+  const lateOrders = completedOrders.filter(
+    (o) => isOnTimeMeasurable(o) && !isOnTime(o),
+  );
 
   // At-risk: active orders with ETA exceeded or about to exceed
   const atRiskOrders = activeOrders.filter(o => {
@@ -139,7 +137,7 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
       const hour = new Date(o.actual_delivery).getHours().toString().padStart(2, '0') + ':00';
       const stats = hourlyMap.get(hour) || { completed: 0, onTime: 0 };
       stats.completed++;
-      if (!o.estimated_delivery || new Date(o.actual_delivery) <= new Date(o.estimated_delivery)) {
+      if (!isOnTimeMeasurable(o) || isOnTime(o)) {
         stats.onTime++;
       }
       hourlyMap.set(hour, stats);
@@ -163,16 +161,14 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
 
   // Sem entrega concluida hoje nao existe taxa: `null` (a tela mostra "sem dados")
   // em vez do 100% fabricado que escondia atraso.
-  const onTimeRate = completedOrders.length > 0
-    ? Math.round((onTimeOrders.length / completedOrders.length) * 100)
-    : null;
+  const onTimeRateValue = onTimeSummary.rate;
 
   return {
     totalActiveDeliveries: activeOrders.length,
     onTimeDeliveries: onTimeOrders.length,
     lateDeliveries: lateOrders.length,
     atRiskDeliveries: atRiskOrders.length,
-    onTimeRate,
+    onTimeRate: onTimeRateValue,
     avgDeliveryTime,
     fastestDelivery,
     slowestDelivery,
