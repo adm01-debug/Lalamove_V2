@@ -2341,7 +2341,7 @@
     "AlertConfigCard"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 217,
    "dominio": "pages/alert-configurations",
    "hooks_locais": [
     "useDeleteAlertConfiguration",

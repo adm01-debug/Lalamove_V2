@@ -1455,8 +1455,8 @@
   {
    "modulo": "functions",
    "arquivos": 97,
-   "testes": 73,
-   "linhas": 24331,
+   "testes": 74,
+   "linhas": 24372,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1669,7 +1669,8 @@
     ]
    },
    "importado_por_outros_modulos": [
-    "lib"
+    "lib",
+    "pages/alert-configurations"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": [
@@ -3147,7 +3148,7 @@
    "modulo": "pages/alert-configurations",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 194,
+   "linhas": 217,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3185,11 +3186,13 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "functions",
     "hooks",
     "lib"
    ],
    "pacotes_externos": [
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {

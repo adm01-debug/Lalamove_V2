@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c556e2ccbffa02575d6bc06da833e3053076473a",
+  "sha": "eb1d19e51f7c42d28d4cd45b9bdb9fe775be07bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-03 23:31 UTC",
-  "files_total": 1244,
-  "code_files": 1056,
-  "code_lines": 175024
+  "generated_at": "2026-12-04 00:41 UTC",
+  "files_total": 1245,
+  "code_files": 1057,
+  "code_lines": 175112
  },
  "version": "1.3.2",
- "facts_hash": "3338b15183eca26c",
+ "facts_hash": "04152d5268f6dc04",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 455,
+   ".ts": 456,
    ".tsx": 248,
    ".sql": 230,
    ".mjs": 111,
@@ -18608,7 +18608,7 @@
      "test-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -23237,7 +23237,7 @@
   {
    "module": "src/pages",
    "files": 94,
-   "lines": 21911,
+   "lines": 21934,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23320,7 +23320,8 @@
     "src/integrations",
     "src/lib",
     "src/types",
-    "src/utils"
+    "src/utils",
+    "supabase/functions"
    ],
    "file_list": [
     "src/pages/AdminTelemetriaPage.tsx",
@@ -23509,8 +23510,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 170,
-   "lines": 34963,
+   "files": 171,
+   "lines": 35028,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -46930,6 +46931,18 @@
    {
     "file": "supabase/functions/send-notification/message-id.test.ts",
     "name": "etapa 86: sem pedido a correlação usa o telefone"
+   },
+   {
+    "file": "supabase/functions/send-notification/phone-normalization.test.ts",
+    "name": "telefone da configuracao ganha DDI 55 e perde a mascara"
+   },
+   {
+    "file": "supabase/functions/send-notification/phone-normalization.test.ts",
+    "name": "telefone que ja vem pontual nao e alterado"
+   },
+   {
+    "file": "supabase/functions/send-notification/phone-normalization.test.ts",
+    "name": "numero inutilizavel e rejeitado para cair no log, nao no provedor"
    },
    {
     "file": "supabase/functions/send-notification/quiet-hours.test.ts",
@@ -76841,7 +76854,7 @@
   },
   "src/pages/alert-configurations/AlertConfigCard.tsx": {
    "path": "src/pages/alert-configurations/AlertConfigCard.tsx",
-   "lines": 194,
+   "lines": 217,
    "exports": [
     "function AlertConfigCard"
    ],
@@ -83753,7 +83766,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1479,
+   "lines": 1520,
    "tables": [
     {
      "table": "geo_defaults",
@@ -83940,6 +83953,17 @@
     "interface MessageIdParts",
     "function buildClientMessageId",
     "function buildCorrelation"
+   ]
+  },
+  "supabase/functions/send-notification/phone-normalization.test.ts": {
+   "path": "supabase/functions/send-notification/phone-normalization.test.ts",
+   "lines": 24,
+   "is_test": true,
+   "doc": "Etapa 69: o telefone vindo de alert_configurations tambem tem de virar E.164. Antes so a chave de dedup e o opt-out normalizavam; o valor cru ia para o provedor e `(41) 99999-8888` chegava sem DDI.",
+   "tests": [
+    "telefone da configuracao ganha DDI 55 e perde a mascara",
+    "telefone que ja vem pontual nao e alterado",
+    "numero inutilizavel e rejeitado para cair no log, nao no provedor"
    ]
   },
   "supabase/functions/send-notification/quiet-hours.test.ts": {
@@ -85923,10 +85947,22 @@
   }
  },
  "git": {
-  "sha": "c556e2ccbffa02575d6bc06da833e3053076473a",
+  "sha": "eb1d19e51f7c42d28d4cd45b9bdb9fe775be07bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "eb1d19e",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): telefone da configuracao vira E.164 antes de enviar (#614)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/alert-configurations/AlertConfigCard.tsx",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/send-notification/phone-normalization.test.ts"
+    ]
+   },
    {
     "sha": "c556e2c",
     "date": "2026-12-03",
@@ -86274,19 +86310,6 @@
      "src/hooks/useSLOAvailability.test.ts",
      "src/hooks/useSLOMetrics.ts"
     ]
-   },
-   {
-    "sha": "d8aefed",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: botao \"Avaliar motorista\" volta a mostrar o resultado (etapa 070) (#559)",
-    "files": [
-     "docs/pendencias/P-16-hooks-orfaos-triagem.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/orders/OrderDetailModal.tsx",
-     "src/hooks/useEvaluateDriver.test.ts",
-     "src/hooks/useEvaluateDriver.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -86315,8 +86338,16 @@
     2
    ],
    [
-    "src/components/orders/OrderDetailModal.tsx",
-    2
+    "src/pages/alert-configurations/AlertConfigCard.tsx",
+    1
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-notification/phone-normalization.test.ts",
+    1
    ],
    [
     "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
@@ -86360,14 +86391,6 @@
    ],
    [
     "src/lib/alertRuleChannel.test.ts",
-    1
-   ],
-   [
-    "src/lib/alertRuleChannel.ts",
-    1
-   ],
-   [
-    "src/pages/AlertConfigurationsPage.tsx",
     1
    ]
   ]

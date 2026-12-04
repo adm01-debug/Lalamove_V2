@@ -1107,7 +1107,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 6,
-   "linhas": 1961,
+   "linhas": 2002,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1171,7 +1171,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 5
+   "testes": 6
   },
   {
    "nome": "simulate-driver-movement",

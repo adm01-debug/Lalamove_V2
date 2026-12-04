@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c556e2ccbffa02575d6bc06da833e3053076473a",
+  "commit": "eb1d19e51f7c42d28d4cd45b9bdb9fe775be07bf",
   "branch": "main",
-  "data_commit": "2026-12-03T20:30:44-03:00",
+  "data_commit": "2026-12-03T21:35:42-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb1d19e",
+    "data": "2026-12-03",
+    "assunto": "fix(alertas): telefone da configuracao vira E.164 antes de enviar (#614)"
+   },
    {
     "sha": "c556e2c",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "92ecccf",
     "data": "2026-11-29",
     "assunto": "fix: falha na consulta de MFA nao abre mais tela que exige segundo fator (#569)"
-   },
-   {
-    "sha": "698a835",
-    "data": "2026-11-29",
-    "assunto": "fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)"
    }
   ],
-  "arquivos_mudados_7d": 244,
+  "arquivos_mudados_7d": 246,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/components/map",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 43
+    "mudancas": 41
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -177,6 +177,10 @@
    },
    {
     "pasta": "src/components/layout",
+    "mudancas": 24
+   },
+   {
+    "pasta": "supabase/functions/send-notification",
     "mudancas": 24
    },
    {
@@ -188,10 +192,6 @@
     "mudancas": 22
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 22
-   },
-   {
     "pasta": "src/lib/__tests__",
     "mudancas": 21
    }
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/uapi-collector/collect.mjs",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1249,
-  "arquivos_codigo": 818,
-  "linhas_codigo": 152364,
+  "arquivos_total": 1250,
+  "arquivos_codigo": 819,
+  "linhas_codigo": 152452,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 246,
+  "testes": 247,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 21911
+   "linhas": 21934
   },
   "src/services": {
    "arquivos": 1,
@@ -563,8 +563,8 @@
    "linhas": 1133
   },
   "supabase/functions": {
-   "arquivos": 170,
-   "linhas": 34963
+   "arquivos": 171,
+   "linhas": 35028
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -586,7 +586,7 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1479
+   "linhas": 1520
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",

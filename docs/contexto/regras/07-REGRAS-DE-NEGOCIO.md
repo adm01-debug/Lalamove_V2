@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c556e2ccbf` · branch `main` · 2026-12-03 23:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb1d19e51f` · branch `main` · 2026-12-04 00:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2169,7 +2169,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2013 testes em 196 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2016 testes em 197 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2365,6 +2365,7 @@ _nenhum item encontrado_
 | `supabase/functions/check-external-api/cache.test.ts` | 3 | chama uma vez dentro do TTL · TTL vencido volta a chamar · chaves diferentes nao se misturam |
 | `supabase/functions/geo-gateway/budget-error.test.ts` | 3 | orçamento bloqueado sem fallback lança ResolveError 429 · o código do erro de orçamento é GEO_BUDGET_EXCEEDED, não RATE_LIMITED · job-worker trata GEO_BUDGET_EXCEEDED como skip, não como falha retentável |
 | `supabase/functions/geo-gateway/polyline.test.ts` | 3 | polyline: exemplo oficial do Google (precisão 5) · polyline6: ida e volta preserva 6 casas · simplify: remove pontos colineares, mantém extremos e curvas |
+| `supabase/functions/send-notification/phone-normalization.test.ts` | 3 | telefone da configuracao ganha DDI 55 e perde a mascara · telefone que ja vem pontual nao e alterado · numero inutilizavel e rejeitado para cair no log, nao no provedor |
 | `src/hooks/__tests__/realtimeChannels.test.ts` | 2 | canais realtime · dois consumidores do mesmo hook nao reutilizam o canal ja subscrito |
 | `src/lib/__tests__/realtimeTopic.test.ts` | 2 | uniqueTopic · nao repete o topic entre duas montagens |
 | `supabase/functions/_shared/risk.test.ts` | 2 | cortes de risco batem com docs/agentes/regras-dominio.md · riskLevelFromScore classifica cada faixa |

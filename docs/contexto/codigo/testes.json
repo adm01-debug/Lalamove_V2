@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 246,
+ "total": 247,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 71,
+  "edge (deno)": 72,
   "guard (node --test)": 34,
   "unit (vitest)": 123
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 73
+   "arquivos": 74
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -2115,6 +2115,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/send-notification/phone-normalization.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 24,
+   "testa": [
+    "supabase/functions/_shared/phone.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/send-notification/quiet-hours.test.ts",
    "tipo": "edge (deno)",
    "linhas": 49,
@@ -2414,7 +2423,7 @@
   "supabase/functions/_shared/messaging/registry.ts": 2,
   "supabase/functions/_shared/messaging/router.ts": 3,
   "supabase/functions/_shared/orderStatus.ts": 1,
-  "supabase/functions/_shared/phone.ts": 1,
+  "supabase/functions/_shared/phone.ts": 2,
   "supabase/functions/_shared/risk.ts": 1,
   "supabase/functions/_shared/schemas.ts": 3,
   "supabase/functions/_shared/specialRequests.ts": 1,

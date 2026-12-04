@@ -308,7 +308,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 20
   },
   {
    "caminho": "/alerts",
@@ -3848,7 +3848,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 299
+   "arquivos_puxados": 300
   }
  ],
  "menu": [

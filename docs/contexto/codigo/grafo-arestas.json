@@ -2121,7 +2121,8 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/useAlertConfigurations.ts",
    "src/hooks/useTestNotification.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "supabase/functions/_shared/phone.ts"
   ],
   "src/pages/approvals/ApprovalCard.tsx": [
    "src/components/approvals/WaitingTimeCounter.tsx",
