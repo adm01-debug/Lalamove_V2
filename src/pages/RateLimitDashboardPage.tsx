@@ -48,6 +48,10 @@ import { QueryState } from '@/components/ui/query-state';
 export default function RateLimitDashboardPage() {
   const {
     rateLimitLogs,
+    logsPage,
+    page,
+    pageSize,
+    setPage,
     blockedIPs,
     ipWhitelist,
     stats,
@@ -420,11 +424,11 @@ export default function RateLimitDashboardPage() {
             <Card className="glass-card">
               <CardHeader>
                 <CardTitle>Logs de Rate Limit</CardTitle>
-                <CardDescription>Últimos 500 registros</CardDescription>
+                <CardDescription>{logsPage ? `${logsPage.count} registros` : 'Registros de rate limit'}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-2 max-h-[400px] overflow-y-auto">
-                  {rateLimitLogs?.slice(0, 50).map((log) => (
+                  {rateLimitLogs?.map((log) => (
                     <div
                       key={log.id}
                       className={`flex items-center justify-between p-3 rounded-lg border ${
@@ -457,6 +461,15 @@ export default function RateLimitDashboardPage() {
                     </div>
                   ))}
                 </div>
+                {logsPage && logsPage.count > pageSize && (
+                  <div className="flex items-center justify-between border-t border-border/50 pt-3 mt-3 text-sm text-muted-foreground">
+                    <span>Página {page + 1} de {Math.ceil(logsPage.count / pageSize)}</span>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Anterior</Button>
+                      <Button variant="outline" size="sm" disabled={page + 1 >= Math.ceil(logsPage.count / pageSize)} onClick={() => setPage((p) => p + 1)}>Próxima</Button>
+                    </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </TabsContent>

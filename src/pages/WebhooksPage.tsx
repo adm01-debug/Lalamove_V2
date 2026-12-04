@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { 
   useWebhookEvents, 
+  useWebhookCounts,
+  WEBHOOK_PAGE_SIZE,
   useEventTypes,
   useReprocessWebhook, 
   useMarkWebhookProcessed,
@@ -44,7 +46,19 @@ export function WebhooksPage() {
   const [selectedWebhook, setSelectedWebhook] = useState<WebhookEvent | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const { data: webhooks, isLoading, error, refetch } = useWebhookEvents({
+  // Etapa 177: a listagem e paginada de verdade (antes eram as 100 mais recentes
+  // exibidas como "Total") e os cartoes usam count exato no banco.
+  const [page, setPage] = useState(0);
+
+  const { data: webhookPage, isLoading, error, refetch } = useWebhookEvents({
+    eventType: filters.eventType,
+    processed: filters.processed,
+    orderId: filters.orderId || undefined,
+  }, page);
+  const webhooks = webhookPage?.rows;
+  const totalPages = Math.max(1, Math.ceil((webhookPage?.count ?? 0) / WEBHOOK_PAGE_SIZE));
+
+  const { data: webhookCounts } = useWebhookCounts({
     eventType: filters.eventType,
     processed: filters.processed,
     orderId: filters.orderId || undefined,
@@ -109,7 +123,7 @@ export function WebhooksPage() {
     );
   };
 
-  const stats = {
+  const stats = webhookCounts ?? {
     total: webhooks?.length || 0,
     processed: webhooks?.filter(w => w.processed && !w.error_message).length || 0,
     pending: webhooks?.filter(w => !w.processed && !w.error_message).length || 0,
@@ -386,6 +400,15 @@ export function WebhooksPage() {
               )}
             </tbody>
           </table>
+          {totalPages > 1 && (
+            <div className="flex items-center justify-between border-t border-border/50 px-4 py-3 text-sm text-muted-foreground">
+              <span>Página {page + 1} de {totalPages} · {webhookPage?.count ?? 0} eventos</span>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Anterior</Button>
+                <Button variant="outline" size="sm" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => p + 1)}>Próxima</Button>
+              </div>
+            </div>
+          )}
         </div>
       </Card>
 
