@@ -29,9 +29,9 @@ workflow falhar de forma estranha.
 | Campo | Estado canônico | Lido por |
 |---|---|---|
 | Visibilidade | **privado**; `has_issues` e `has_wiki` ligados, `has_discussions` desligado | `github_get_repo` |
-| Branch protection em `main` | **ativa**: `required_status_checks` com 7 contexts (lista na linha seguinte), `enforce_admins=true`, `required_approving_review_count=0` (merge sem aprovacao humana), `allow_force_pushes=false`, `allow_deletions=false` | `gh api repos/:owner/:repo/branches/main/protection` |
+| Branch protection em `main` | **ativa**: `required_status_checks` com 10 contexts (lista na linha seguinte), `enforce_admins=true`, `required_approving_review_count=0` (merge sem aprovacao humana), `allow_force_pushes=false`, `allow_deletions=false` | `gh api repos/:owner/:repo/branches/main/protection` |
 | Rulesets | **nenhum** (`[]`) — toda a protecao vem da branch protection acima, nao de ruleset | `gh api repos/:owner/:repo/rulesets` |
-| Required status checks | **7**, todos obrigatorios: `lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`. Required vermelho = merge recusado (HTTP 405). `Deno Edge Function I/O Integration Tests` **nao** esta na lista | `gh api .../branches/main/protection` |
+| Required status checks | **10**, todos obrigatorios: `lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`, `SQL Geo Trigger Tests`, `Geo geometry SQL tests`, `Geo trigger SQL tests` (etapa 112). Required vermelho = merge recusado (HTTP 405). `Deno Edge Function I/O Integration Tests` **nao** esta na lista | `gh api .../branches/main/protection` |
 | Merge | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · `allow_auto_merge=**false**` · `delete_branch_on_merge=**false**` · `allow_update_branch=false` | `github_get_repo` |
 | Squash | `squash_merge_commit_title=COMMIT_OR_PR_TITLE` · `squash_merge_commit_message=COMMIT_MESSAGES` | `github_get_repo` |
 | Environments | **3**: `copilot` · `Preview` · `Production` — todos sem protection rule e sem política de branch | `github_list_environments` |
@@ -42,14 +42,14 @@ workflow falhar de forma estranha.
 
 Consequências práticas, não teóricas:
 
-- **Branch protection ativa na `main`**: 7 required checks (`lint-and-typecheck`, `test`, `build`, `security`,
+- **Branch protection ativa na `main`**: 10 required checks (`lint-and-typecheck`, `test`, `build`, `security`,
   `Deno Contract Tests`, `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`) e `enforce_admins` ligado —
   merge com required vermelho e recusado. Auto-merge nao esta habilitado (`gh pr merge --auto` recusado).
   no commit da PR (`github_list_check_runs` / `github_get_run_failure_summary`), sem conflito, escopo comum.
   Dúvida → PR aberta e chame o dono.
 - **`delete_branch_on_merge=false`:** depois do squash, apague a branch (`github_delete_branch`).
 - **`merge_commit` e `rebase` continuam habilitados**: não use — padrão é squash, para a `main` ficar legível.
-- **Push direto em `main` e bloqueado pela branch protection** (7 required checks + `enforce_admins`);
+- **Push direto em `main` e bloqueado pela branch protection** (10 required checks + `enforce_admins`);
   a regra "nunca commite em `main`" continua valendo.
 - O token desta sessão **tem** permissão administrativa de leitura (`permissions.admin=true` em
   `github_get_repo`), então os campos acima são leitura real — não "não verificável".
@@ -86,7 +86,7 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 Os 7 marcados como required são exatamente os contexts da branch protection (ver tabela acima).
 
 **Estado do CI na `main` (medido em 2026-11-30): verde no que a branch protection exige.** O ultimo merge
-(PR #496, 2026-11-29T01:00Z) passou por 7 required checks. O unico job que ainda falha e
+(PR #496, 2026-11-29T01:00Z) passou por 10 required checks. O unico job que ainda falha e
 `Deno Edge Function I/O Integration Tests` (`16 passed | 8 failed`, todos em preflight/validacao de
 `evaluate-driver` contra as edges **implantadas**, nao contra o codigo do PR) — ele **nao** esta na lista de
 required checks. Consequencias para voce:
