@@ -292,14 +292,35 @@ const RASTER_TILES: Record<Exclude<RasterProvider, null>, {
  * basemap Mapbox. Idempotente e seguro para reexecução em trocas de estilo.
  * A camada é inserida antes das camadas de risco/geofence para que overlays
  * customizados permaneçam visíveis por cima.
+ *
+ * Esses tiles vêm de servidores públicos sem contrato, que podem recusar por
+ * volume ou por referer. Quando a primeira requisição de tile falha, a camada é
+ * removida na hora e `onTileError` avisa a tela: o basemap Mapbox (já carregado
+ * abaixo) reaparece, em vez de ficar cinza.
  */
-export function applyRasterOverlay(map: mapboxgl.Map, provider: RasterProvider): void {
+export function applyRasterOverlay(
+  map: mapboxgl.Map,
+  provider: RasterProvider,
+  onTileError?: () => void,
+): void {
   // Remove existing overlay first (idempotente)
   if (map.getLayer(RASTER_LAYER_ID)) map.removeLayer(RASTER_LAYER_ID);
   if (map.getSource(RASTER_SOURCE_ID)) map.removeSource(RASTER_SOURCE_ID);
 
   if (!provider) return;
   const config = RASTER_TILES[provider];
+
+  let tileFailed = false;
+  const handleError = (e: unknown) => {
+    const sourceId = (e as { sourceId?: string }).sourceId;
+    if (tileFailed || sourceId !== RASTER_SOURCE_ID) return;
+    tileFailed = true;
+    map.off('error', handleError);
+    if (map.getLayer(RASTER_LAYER_ID)) map.removeLayer(RASTER_LAYER_ID);
+    if (map.getSource(RASTER_SOURCE_ID)) map.removeSource(RASTER_SOURCE_ID);
+    onTileError?.();
+  };
+  map.on('error', handleError);
 
   map.addSource(RASTER_SOURCE_ID, {
     type: 'raster',
