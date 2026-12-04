@@ -21,12 +21,15 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
  * que expira, é revogada ou é encerrada em outra aba não passa pelo botão
  * "Sair", e sem isso o próximo login herda o cache do anterior.
  */
-function encerrarEstadoDaSessao(queryClient: QueryClient) {
+function encerrarEstadoDaSessao(queryClient: QueryClient, userId: string | null) {
   queryClient.clear();
   supabase.removeAllChannels();
+  if (!userId) return;
   try {
-    localStorage.removeItem('achievements');
-    localStorage.removeItem('achievement-points');
+    // As conquistas são gravadas com o id no nome da chave
+    // (useAchievementsSystem), então só o id de quem saiu acerta as duas.
+    localStorage.removeItem(`achievements:${userId}`);
+    localStorage.removeItem(`achievement-points:${userId}`);
   } catch {
     /* localStorage pode estar indisponível */
   }
@@ -52,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Só reage a TROCA de usuário (inclusive para null). TOKEN_REFRESHED
         // dispara de hora em hora com o mesmo id e não pode zerar o cache.
         if (usuarioAnterior.current !== null && usuarioAnterior.current !== nextId) {
-          encerrarEstadoDaSessao(queryClient);
+          encerrarEstadoDaSessao(queryClient, usuarioAnterior.current);
         }
         usuarioAnterior.current = nextId;
         setSession(nextSession);
@@ -99,7 +102,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setSession(null);
       setUser(null);
-      encerrarEstadoDaSessao(queryClient);
+      encerrarEstadoDaSessao(queryClient, usuarioAnterior.current);
+      usuarioAnterior.current = null;
     }
   }, [queryClient]);
 

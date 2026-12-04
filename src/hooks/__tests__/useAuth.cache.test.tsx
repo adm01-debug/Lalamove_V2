@@ -95,4 +95,17 @@ describe("useAuth — troca de usuário limpa o cache", () => {
     expect(qc.getQueryData(["all-user-roles"])).toEqual([{ id: "admin-1" }]);
     expect(removeAllChannels).not.toHaveBeenCalled();
   });
+
+  it("apaga as conquistas do usuário que saiu, gravadas com id na chave", async () => {
+    const qc = new QueryClient();
+    localStorage.setItem("achievements:admin-1", "[]");
+    localStorage.setItem("achievement-points:admin-1", "10");
+    montar(qc);
+    await emitir("SIGNED_IN", usuario("admin-1"));
+
+    await emitir("SIGNED_OUT", null);
+
+    expect(localStorage.getItem("achievements:admin-1")).toBeNull();
+    expect(localStorage.getItem("achievement-points:admin-1")).toBeNull();
+  });
 });
