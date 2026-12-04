@@ -133,7 +133,7 @@ export function LiveMapPage() {
       // A edge devolve 403 para dois motivos diferentes: ambiente (funcao desligada
       // de proposito em producao) e papel insuficiente. O `code` desempata (B-041).
       const body = await readErrorBody(context);
-      if (body?.code === SIMULATION_ENVIRONMENT_DISABLED) {
+      if (body?.code === 'SIMULATION_DISABLED') {
         toast.error('Simulação disponível apenas em ambiente de desenvolvimento');
       } else if (status === 403) {
         toast.error('Sem permissão para simular (requer admin ou manager)');

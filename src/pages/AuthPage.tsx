@@ -12,7 +12,6 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 import { PasskeyLoginButton } from '@/components/auth/PasskeyLoginButton';
 import { lovable } from '@/integrations/lovable/index';
-import { resolveRedirectFrom } from '@/lib/authRedirect';
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -22,7 +21,7 @@ const loginSchema = z.object({
 export function AuthPage() {
   const { user, loading, signIn } = useAuth();
   const location = useLocation();
-  const from = resolveRedirectFrom(location.state);
+  const from = (location.state?.from as { pathname?: string } | null)?.pathname ?? '/';
   const { lockoutStatus, checkLockout, recordFailedAttempt, clearAttempts, formatRemainingTime } = useLoginLockout();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

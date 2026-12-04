@@ -15,13 +15,6 @@ Script PowerShell extraiu todos os `export function use*` de `src/hooks/*` e tes
 | `useAuthLogs` | `ProfilePage.tsx` (Total de Logins, falhas) | Substitui os numeros hardcoded `142` e o status fixo `Ativo`. |
 | `useUserDevices` | `ProfilePage.tsx`, nova secao Dispositivos | Fecha a feature pela metade: `user_devices` ja tinha dados e detector de dispositivo novo ativo, mas nenhuma tela de gestao. |
 
-## Triados na etapa 290 do QA (2026-02-06)
-
-| Hook | Decisao | Motivo |
-|---|---|---|
-| `useDriver` (`useDrivers.ts`) | **mantido** | Hook de detalhe do motorista, com `fetchDriverById`. Ate agora nenhuma mutation invalidava `['driver', id]`: ligar o detalhe nesse hook faria a tela mostrar dado velho depois de aprovar, bloquear ou mexer em whitelist/blacklist. As 6 mutations que recebem `id` (`useUpdateDriver`, `useAddToWhitelist`, `useRemoveFromWhitelist`, `useAddToBlacklist`, `useRemoveFromBlacklist`, `useApproveDriver`, `useBlockDriver`) passaram a invalidar `['driver', id]` junto com `['drivers']`. |
-| `useDriverIncidents` (`useIncidents.ts`) | **mantido** | A chave `['incidents','driver',id]` ja e coberta por prefixo por `invalidateQueries({ queryKey: ['incidents'] })`; nao precisou de ajuste. |
-
 ## Coberto por outra PR aberta (nao tocar)
 
 - `useCreateAlertConfiguration` / `useDeleteAlertConfiguration` / `useUpdateAlertConfiguration` — a **PR #119** ja wireia na `AlertConfigurationsPage.tsx`. Aparecem como orfaos apenas porque a main ainda nao a recebeu.

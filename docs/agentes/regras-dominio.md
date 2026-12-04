@@ -40,10 +40,11 @@ duplicados de propósito e travados por `risk.test.ts` nos dois lados: mude os d
 
 ## Fila de aprovações
 
-- A fila (`driver_approval_queue`) tem **contador de espera** com urgência progressiva — limites de
-  `WaitingTimeCounter`: < 5 min normal, 5–15 min atenção, 15–30 min urgente, > 30 min crítico
-  (`src/components/approvals/WaitingTimeCounter.tsx:37-49`; `CHANGELOG.md`, 1.5.0). Mexeu no limiar? Mexa
-  no texto e na cor junto, senão "crítico" na tela deixa de significar o mesmo que no alerta.
+- A fila (`driver_approval_queue`) tem **contador de espera** com urgência progressiva — < 5 min normal,
+  5–15 min atenção, 15–30 min urgente, > 30 min crítico (`CHANGELOG.md`, 1.5.0). A fonte única é
+  `src/lib/urgency.ts` (`getUrgencyLevel` + `URGENCY_THRESHOLDS`): `WaitingTimeCounter` e
+  `UrgencyIndicator` leem dela, então mexeu no limiar muda o texto e a cor dos dois juntos. Só existem
+  **quatro** faixas — não crie uma quinta, senão a mesma espera aparece com rótulos diferentes na tela.
 - Aprovação/rejeição tem realtime (`useApprovalRealtime`) e ações duplicadas em dois hooks
   (`useApprovalActions` e `useApprovalActionsEnhanced`) — confira **qual** a tela usa antes de corrigir
   comportamento; alterar o errado não muda nada na UI.

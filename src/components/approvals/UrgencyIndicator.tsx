@@ -5,7 +5,6 @@ import {
   AlertTriangle, 
   Flame, 
   Timer,
-  AlertOctagon,
   Zap
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -13,7 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { getElapsedTime, formatElapsedTimeCompact, type ElapsedTime } from '@/utils/timeUtils';
 
-type UrgencyLevel = 'normal' | 'attention' | 'urgent' | 'critical' | 'overdue';
+import { getUrgencyLevel, type UrgencyLevel } from '@/lib/urgency';
 
 interface UrgencyConfig {
   level: UrgencyLevel;
@@ -52,11 +51,11 @@ const URGENCY_CONFIGS: Record<UrgencyLevel, UrgencyConfig> = {
     label: 'Urgente',
     shortLabel: 'Urgente',
     icon: AlertTriangle,
-    bgClass: 'bg-accent/15',
-    textClass: 'text-accent',
-    borderClass: 'border-accent/40',
+    bgClass: 'bg-info/15',
+    textClass: 'text-info',
+    borderClass: 'border-info/40',
     pulseClass: 'animate-pulse',
-    glowClass: 'shadow-accent/20',
+    glowClass: 'shadow-info/20',
   },
   critical: {
     level: 'critical',
@@ -69,26 +68,7 @@ const URGENCY_CONFIGS: Record<UrgencyLevel, UrgencyConfig> = {
     pulseClass: 'animate-pulse',
     glowClass: 'shadow-destructive/30 shadow-lg',
   },
-  overdue: {
-    level: 'overdue',
-    label: 'Atrasado - Ação Imediata',
-    shortLabel: 'Atrasado',
-    icon: AlertOctagon,
-    bgClass: 'bg-destructive/25',
-    textClass: 'text-destructive',
-    borderClass: 'border-destructive/60',
-    pulseClass: 'animate-pulse',
-    glowClass: 'shadow-destructive/40 shadow-xl',
-  },
 };
-
-function getUrgencyLevel(totalMinutes: number): UrgencyLevel {
-  if (totalMinutes < 5) return 'normal';
-  if (totalMinutes < 15) return 'attention';
-  if (totalMinutes < 30) return 'urgent';
-  if (totalMinutes < 60) return 'critical';
-  return 'overdue';
-}
 
 interface UrgencyIndicatorProps {
   requestedAt: Date;
@@ -177,7 +157,7 @@ export function UrgencyIndicator({
           config.glowClass,
           className
         )}
-        animate={animated && (urgencyLevel === 'critical' || urgencyLevel === 'overdue') 
+        animate={animated && (urgencyLevel === 'critical') 
           ? { scale: [1, 1.02, 1] } 
           : {}
         }
@@ -223,7 +203,9 @@ export function UrgencyIndicator({
       <span>Aguardando há {formatElapsedTimeCompact(elapsed)}</span>
       {showLabel && urgencyLevel !== 'normal' && (
         <Badge 
-          variant={urgencyLevel === 'attention' ? 'warning' : 'destructive'} 
+          variant={
+            urgencyLevel === 'attention' ? 'warning' : urgencyLevel === 'urgent' ? 'info' : 'destructive'
+          } 
           className="ml-1 text-[10px] px-1.5 py-0"
         >
           {config.shortLabel}
@@ -298,9 +280,8 @@ export function UrgencyRing({ requestedAt, className }: UrgencyRingProps) {
   const ringColors = {
     normal: 'from-muted via-muted to-muted',
     attention: 'from-warning via-warning/50 to-warning',
-    urgent: 'from-accent via-accent/50 to-accent',
+    urgent: 'from-info via-info/50 to-info',
     critical: 'from-destructive via-destructive/50 to-destructive',
-    overdue: 'from-destructive via-destructive/70 to-destructive',
   };
 
   if (urgencyLevel === 'normal') return null;
