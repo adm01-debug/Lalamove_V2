@@ -4,6 +4,11 @@ import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
 import {
+  authorizationHeader,
+  bodyForSignature,
+  generateSignature,
+} from './signature.ts';
+import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -92,28 +97,6 @@ function persistRateLimit(params: {
 // ========== HMAC Authentication (Doc Section 1) ==========
 // RAW_STRING = TIMESTAMP + \r\n + METHOD + \r\n + PATH + \r\n\r\n + BODY_JSON
 // BODY_JSON = "" for GET/DELETE (but \r\n\r\n must be present)
-async function generateSignature(
-  method: string,
-  path: string,
-  timestamp: string,
-  body: string
-): Promise<string> {
-  const rawSignature = `${timestamp}\r\n${method}\r\n${path}\r\n\r\n${body}`;
-  
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(LALAMOVE_API_SECRET!),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-  const signatureBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(rawSignature));
-  return Array.from(new Uint8Array(signatureBuffer))
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
 async function getAuthHeaders(
   method: string,
   path: string,
@@ -121,11 +104,13 @@ async function getAuthHeaders(
   requestId?: string,
 ): Promise<HeadersInit> {
   const timestamp = Date.now().toString();
-  const bodyString = body ? JSON.stringify(body) : '';
-  const signature = await generateSignature(method, path, timestamp, bodyString);
+  const bodyString = bodyForSignature(body);
+  const signature = await generateSignature(
+    LALAMOVE_API_SECRET!, method, path, timestamp, bodyString,
+  );
 
   return {
-    'Authorization': `hmac ${LALAMOVE_API_KEY}:${timestamp}:${signature}`,
+    'Authorization': authorizationHeader(LALAMOVE_API_KEY!, timestamp, signature),
     'Content-Type': 'application/json',
     'Market': LALAMOVE_MARKET,
     // Stable Request-ID across retries acts as an idempotency key: Lalamove
@@ -1296,16 +1281,9 @@ serve(async (req) => {
 
         const webhookPath = '/functions/v1/lalamove-webhook';
         const timestamp = Math.floor(Date.now() / 1000);
-        const raw = `${timestamp}\r\nPOST\r\n${webhookPath}\r\n\r\n${JSON.stringify(data)}`;
-
-        const encoder = new TextEncoder();
-        const key = await crypto.subtle.importKey(
-          'raw', encoder.encode(LALAMOVE_API_SECRET!),
-          { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
+        const signature = await generateSignature(
+          LALAMOVE_API_SECRET!, 'POST', webhookPath, timestamp, bodyForSignature(data),
         );
-        const sigBuf = await crypto.subtle.sign('HMAC', key, encoder.encode(raw));
-        const signature = Array.from(new Uint8Array(sigBuf))
-          .map(b => b.toString(16).padStart(2, '0')).join('');
 
         const payload = {
           apiKey: LALAMOVE_API_KEY,
