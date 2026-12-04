@@ -593,21 +593,26 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 279 — workflow_dispatch de apply-migrations.yml interpola o input direto no bash, com o token de producao no ambiente — onda 8 — Média
 - [ ] 280 — O retorno do OAuth do Bitrix24 é impossível: a URL de redirect aponta para uma edge com `verify_jwt = true` — onda 8 — Média
 - [ ] 281 — Edge geo-admin: rotação do token do Mapbox foi construída, está deployada e nunca roda — nenhum chamador, nenhuma entrada de menu, nenhum agendamento — onda 8 — Média
-- [ ] 282 — Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
+- [x] 282 — Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
+  - Etapa 282: fórmula HMAC extraída para `lalamove-api/signature.ts` (`canonicalSignatureString`, `bodyForSignature`, `generateSignature`, `authorizationHeader`) — as 2 cópias em `index.ts` (cliente HTTP e self-test) eliminadas. 6 testes em `signature.test.ts` comparam com implementação de referência independente.
 - [ ] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
 - [ ] 284 — Suíte órfã com teste vermelho há tempo indeterminado: baseline congelada de assinaturas realtime não bate mais com o código — onda 8 — Média
-- [ ] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
+- [x] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
+  - Etapa 285: `RolesPage` cruza `permissions` com `role_permissions` do papel selecionado (`grantedPermissionIds`); a não concedida aparece apagada com `X`, e não desaparece. 2 testes em `src/pages/__tests__/RolesPage.permissions.test.tsx` — o do Visualizador falha com o filtro `() => true` antigo.
 - [ ] 286 — Após login o usuário sempre cai no painel: AppLayout redireciona sem guardar a rota de origem — onda 8 — Média
-- [ ] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
+- [x] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
+  - Etapa 287: `docs/DATA_DICTIONARY.md` reescrito contra a fonte real — `risk_score` passa de "0-100" para `DECIMAL(3,1)` escala 0-10 (`migration 20251224143803_….sql:87` + `evaluate-driver/index.ts:627`), `status` de 3 valores para os 5 de `driver_status`, `order_status` de 4 para 8, `alert_type` de 4 valores inexistentes para os 17 reais, e `tracking_events` deixa de prometer FK (`Relationships: []`). Banco NAO tocado: a escala 0-10 e a do codigo.
 - [ ] 288 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
-- [ ] 289 — Deferimento por horário de silêncio perde os destinatários do pedido — onda 8 — Baixa
+- [x] 289 — Deferimento por horário de silêncio perde os destinatários do pedido — onda 8 — Baixa
+  - Etapa 289: o insert em `job_queue` de `supabase/functions/send-notification/index.ts:225` passa a repassar `{ ...validation.data, metadata }` em vez de remontar 8 campos — `recipients` (contrato v2), `dedup_key`, `skip_dedup` e `channels` sobrevivem ao reenfileiramento por horario de silencio. `deno test supabase/functions/send-notification/` 45 passed / 0 failed; `deno check` acusa os mesmos 3 TS2345 (`driver_id` em :366/:389/:399) com e sem o patch — herdados.
 - [ ] 290 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos) — onda 8 — Baixa
 - [x] 291 — .lintstagedrc configurado sem lint-staged, husky nem prettier instalados — onda 8 — Baixa
   - Etapa 291: `.lintstagedrc` removido (opção a do plano; `.prettierrc` mantido conforme o ajuste do revisor). Prova: `package.json` sem `lint-staged`, `prettier`, `husky` nem script `prepare`; `.husky` inexistente; nenhuma referência ao arquivo fora de `docs/qa`.
 - [ ] 292 — A PR automatica do inventario semanal nasce sem CI e, com os required checks ativos, nao tem como ser mergeada — onda 8 — Baixa
 - [ ] 293 — Atualização automática de dependência vulnerável está desligada num repositório público — onda 8 — Baixa
 - [ ] 294 — Doc e teste de integração afirmam um gate de IP no webhook da Lalamove que o código só registra em log — e o teste passa por acaso — onda 8 — Baixa
-- [ ] 295 — Dashboard principal mostra o código em inglês do status e some com o ícone do veículo: o mapa de status/ícones do OrdersTable divergiu da cópia usada na página de Pedidos — onda 8 — Baixa
+- [x] 295 — Dashboard principal mostra o código em inglês do status e some com o ícone do veículo: o mapa de status/ícones do OrdersTable divergiu da cópia usada na página de Pedidos — onda 8 — Baixa
+  - Etapa 295: `OrdersTable.tsx` passa a ter os 11 status de `OrderStatus` (QUOTED, ASSIGNING_DRIVER e DELIVERING caiam no fallback em ingles) e cobre MPV/UV_FIORINO/TRUCK330/TRUCK175 com fallback 📦. `__tests__/OrdersTable.test.tsx` com 8 casos: 7 falham no codigo anterior.
 - [ ] 296 — docs/pendencias/P-10 contradiz o codigo atual e o AGENTS.md sobre chaves em scripts/ e sobre a rotacao — onda 8 — Baixa
 - [ ] 297 — Ferramental de teste declarado em `dependencies` em vez de `devDependencies` — onda 8 — Baixa
 - [ ] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
