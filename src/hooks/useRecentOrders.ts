@@ -1,7 +1,7 @@
 import { logger } from '@/utils/logger';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Order, OrderStatus } from '@/types';
+import { Order, OrderStatus, VehicleType } from '@/types';
 import { buildOrdersFilter } from '@/lib/orderSearch';
 
 type OrderStatusFilter = OrderStatus | 'ALL';
@@ -69,7 +69,7 @@ function mapOrder(order: Record<string, unknown>): Order {
     driverId: (order.driver_id as string) ?? undefined,
     driverName: drivers?.name ?? undefined,
     driverPhone: drivers?.phone ?? undefined,
-    vehicleType: order.vehicle_type as string,
+    vehicleType: order.vehicle_type as VehicleType,
     totalCost: Number(order.total_cost),
     currency: order.currency as string,
     tags: (order.tags as string[]) ?? [],
