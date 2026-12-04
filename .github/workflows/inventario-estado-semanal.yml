@@ -11,10 +11,10 @@ name: Inventário do estado real (semanal)
 # Nunca faz push direto em main — entrega via PR na branch automation/inventario-estado.
 #
 # Secrets:
-#   - SUPABASE_ACCESS_TOKEN (opcional, ainda NÃO configurado neste repo): token de uso pessoal da
-#     Management API do projeto iecgydonctmabiijadsf, só leitura aqui (POST
-#     /database/query/read-only e GET /functions). Sem ele o passo do banco é pulado com aviso e o
-#     workflow segue gerando rotas.json e edges.json — nada fica vermelho por falta de token.
+#   - SUPABASE_ACCESS_TOKEN (criado em 2026-11-21T16:05:04Z): token de uso pessoal da Management API
+#     do projeto iecgydonctmabiijadsf, só leitura aqui (POST /database/query/read-only e GET
+#     /functions). Se o secret for removido, o passo do banco é pulado com aviso e o workflow segue
+#     gerando rotas.json e edges.json — nada fica vermelho por falta de token.
 #
 # Observação: PR aberta com o GITHUB_TOKEN não dispara o ci.yml (regra do GitHub). A `main` TEM
 # required checks, então a PR do inventário nasce com os checks "Expected — Waiting for status to be

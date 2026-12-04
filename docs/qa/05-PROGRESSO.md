@@ -591,7 +591,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
 - [ ] 286 — Após login o usuário sempre cai no painel: AppLayout redireciona sem guardar a rota de origem — onda 8 — Média
 - [ ] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
-- [ ] 288 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
+- [x] 288 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
+  - Etapa 288: `.github/workflows/inventario-estado-semanal.yml:12-15` deixa de dizer "opcional, ainda NAO configurado" — `gh api .../actions/secrets` mostra `SUPABASE_ACCESS_TOKEN` criado em `2026-11-21T16:05:04Z`. Os secrets de outros projetos (`PROMO_GIFTS_*`, `SINGU_*`, criados 21/11 17:20) ficam intactos: remover e decisao do dono (atalho que o proprio plano proibe). `SUPABASE_DB_URL` intocado.
 - [ ] 289 — Deferimento por horário de silêncio perde os destinatários do pedido — onda 8 — Baixa
 - [ ] 290 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos) — onda 8 — Baixa
 - [x] 291 — .lintstagedrc configurado sem lint-staged, husky nem prettier instalados — onda 8 — Baixa
