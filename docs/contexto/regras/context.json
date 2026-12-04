@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d36033f19e4a96cb65a9da038680d30bd6700ab6",
+  "sha": "cc5fc2624a69faf49581398f5d6f435b05b31a6a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 22:29 UTC",
-  "files_total": 1293,
-  "code_files": 1105,
-  "code_lines": 179601
+  "generated_at": "2026-12-04 22:51 UTC",
+  "files_total": 1295,
+  "code_files": 1107,
+  "code_lines": 179714
  },
  "version": "1.3.2",
- "facts_hash": "10657afbe7a48ebb",
+ "facts_hash": "42c9f78d74c9ece4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,8 +184,8 @@
   "languages": {
    ".ts": 483,
    ".tsx": 257,
-   ".sql": 240,
-   ".mjs": 112,
+   ".sql": 241,
+   ".mjs": 113,
    ".py": 7,
    ".js": 5,
    ".cjs": 1
@@ -5782,7 +5782,9 @@
       "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint lalamove_webhook_config_registered_by_fkey FOREIGN KEY (registered_by) REFERENCES auth.users(id) ON DELETE SET NULL"
+    ],
     "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql",
     "comment": "URL de webhook registrada na Lalamove por ambiente (GET /v3/webhook retorna 405, mantemos o registro).",
     "origin": "migration"
@@ -5913,7 +5915,8 @@
     "constraints": [
      "constraint geo_settings_function_check CHECK (function IN ( 'tiles','autocomplete','geocode','reverse','route','matrix','static', 'snap','validate','isochrone','optimization','tilequery' ))",
      "constraint geo_settings_provider_check CHECK (provider IN ('google','mapbox','auto','off'))",
-     "constraint geo_settings_fallback_provider_check CHECK (fallback_provider IN ('google','mapbox','auto','off'))"
+     "constraint geo_settings_fallback_provider_check CHECK (fallback_provider IN ('google','mapbox','auto','off'))",
+     "constraint geo_settings_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL"
     ],
     "src": "supabase/migrations/20261122130100_geo_foundation.sql",
     "comment": "Provedor de mapas por funcao (google|mapbox|off) com fallback. Admin edita em /settings/maps.",
@@ -6181,7 +6184,9 @@
       "src": "supabase/migrations/20261123120000_geo_budget_cron.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint geo_budget_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL"
+    ],
     "src": "supabase/migrations/20261122130100_geo_foundation.sql",
     "comment": "Orcamento mensal por provedor; geo_budget_status() informa bloqueio/aviso.",
     "origin": "migration"
@@ -15658,6 +15663,7 @@
    "supabase/migrations/20261204180000_risk_rules_campos_avaliador.sql",
    "supabase/migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql",
    "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql",
+   "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql",
    "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
@@ -22472,8 +22478,8 @@
   },
   {
    "module": "scripts",
-   "files": 149,
-   "lines": 33862,
+   "files": 150,
+   "lines": 33909,
    "tables": [
     "a",
     "active_tracking",
@@ -22636,6 +22642,7 @@
     "scripts/ci/check-e2e-artifact-secrets.unit.mjs",
     "scripts/ci/check-edge-error-exposure.mjs",
     "scripts/ci/check-edge-error-exposure.unit.mjs",
+    "scripts/ci/check-fk-autoria.unit.mjs",
     "scripts/ci/check-i18n-parity.mjs",
     "scripts/ci/check-i18n-parity.unit.mjs",
     "scripts/ci/check-pr-workflow-secrets.mjs",
@@ -22669,8 +22676,7 @@
     "scripts/ci/redigir-relatorio.unit.mjs",
     "scripts/ci/render-workflow-docs.mjs",
     "scripts/ci/render-workflow-docs.unit.mjs",
-    "scripts/ci/typecheck-ratchet.mjs",
-    "scripts/ci/typecheck-ratchet.unit.mjs"
+    "scripts/ci/typecheck-ratchet.mjs"
    ]
   },
   {
@@ -23793,8 +23799,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 229,
-   "lines": 15707,
+   "files": 230,
+   "lines": 15773,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -32717,6 +32723,11 @@
     "rule": "default now()"
    },
    {
+    "table": "lalamove_webhook_config",
+    "column": "(tabela)",
+    "rule": "constraint lalamove_webhook_config_registered_by_fkey FOREIGN KEY (registered_by) REFERENCES auth.users(id) ON DELETE SET NULL"
+   },
+   {
     "table": "bitrix24_spa_sync",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -32790,6 +32801,11 @@
     "table": "geo_settings",
     "column": "(tabela)",
     "rule": "constraint geo_settings_fallback_provider_check CHECK (fallback_provider IN ('google','mapbox','auto','off'))"
+   },
+   {
+    "table": "geo_settings",
+    "column": "(tabela)",
+    "rule": "constraint geo_settings_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL"
    },
    {
     "table": "geo_defaults",
@@ -32945,6 +32961,11 @@
     "table": "geo_budget",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "geo_budget",
+    "column": "(tabela)",
+    "rule": "constraint geo_budget_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL"
    },
    {
     "table": "geo_cache",
@@ -63022,6 +63043,17 @@
     "Caso real de _shared/validation.ts: a docstring cita o bug que corrigiu."
    ]
   },
+  "scripts/ci/check-fk-autoria.unit.mjs": {
+   "path": "scripts/ci/check-fk-autoria.unit.mjs",
+   "lines": 47,
+   "params": [
+    {
+     "name": "CORRECAO",
+     "value": "'20261204210000_fk_autoria_on_delete_set_null.sql'"
+    }
+   ],
+   "doc": "Guarda da etapa 260: colunas de autoria que apontam para auth.users nao podem voltar a NO ACTION. Sem ON DELETE, a conta de quem saiu da empresa fica indeletavel (erro 23503) e a trilha de auditoria impede a exclusao."
+  },
   "scripts/ci/check-i18n-parity.mjs": {
    "path": "scripts/ci/check-i18n-parity.mjs",
    "lines": 136,
@@ -87921,6 +87953,10 @@
    "path": "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql",
    "lines": 26
   },
+  "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql": {
+   "path": "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql",
+   "lines": 66
+  },
   "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql": {
    "path": "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
    "lines": 17
@@ -87982,10 +88018,21 @@
   }
  },
  "git": {
-  "sha": "d36033f19e4a96cb65a9da038680d30bd6700ab6",
+  "sha": "cc5fc2624a69faf49581398f5d6f435b05b31a6a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "cc5fc26",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/check-fk-autoria.unit.mjs",
+     "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql"
+    ]
+   },
    {
     "sha": "d36033f",
     "date": "2026-12-04",
@@ -88338,21 +88385,12 @@
      "src/pages/approvals/ApprovalCard.tsx",
      "src/pages/approvals/PermanentDecisionDialog.tsx"
     ]
-   },
-   {
-    "sha": "7da97cf",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "infra(db): agenda cleanup_processing_logs, orfa desde a criacao (#653)",
-    "files": [
-     "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
+    21
    ],
    [
     "package-lock.json",
@@ -88407,6 +88445,14 @@
     2
    ],
    [
+    "scripts/ci/check-fk-autoria.unit.mjs",
+    1
+   ],
+   [
+    "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql",
+    1
+   ],
+   [
     ".impeccable/hook.cache.json",
     1
    ],
@@ -88420,14 +88466,6 @@
    ],
    [
     "src/pages/ip-whitelist/IPWhitelistDialogs.tsx",
-    1
-   ],
-   [
-    "docs/CRON_JOBS.md",
-    1
-   ],
-   [
-    "scripts/ci/check-crons-deduplicados.unit.mjs",
     1
    ]
   ]

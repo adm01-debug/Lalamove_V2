@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d36033f19e4a96cb65a9da038680d30bd6700ab6` (2026-12-04T19:02:37-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `cc5fc2624a69faf49581398f5d6f435b05b31a6a` (2026-12-04T19:29:32-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (740), SQL (240), JavaScript (118), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (740), SQL (241), JavaScript (119), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1297 |
-| arquivos_codigo | 857 |
-| linhas_codigo | 156155 |
+| arquivos_total | 1299 |
+| arquivos_codigo | 858 |
+| linhas_codigo | 156202 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -47,9 +47,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 100 |
 | edge_functions | 28 |
 | tabelas | 95 |
-| migrations | 229 |
+| migrations | 230 |
 | cron_jobs | 25 |
-| testes | 279 |
+| testes | 280 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 115 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (130), src/pages (89), src/hooks (3)
 - hooks: src/hooks (84), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (45), src/utils (5), src/integrations (4)
-- testes: supabase/functions/<edge> (87), co-localizado (__tests__) (80), guards em scripts/ (48)
+- testes: supabase/functions/<edge> (87), co-localizado (__tests__) (80), guards em scripts/ (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -294,23 +294,23 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10644 nós · 22365 arestas · 744 comunidades · grafo do commit `d36033f1`
-- comunidades maiores: cn (269), lucide-react (153), badge.tsx (141), NewOrderDialog.tsx (124), react (121), contract.ts (119), vitest (98), ref_node_url (87), DashboardRedesigned.tsx (84), App.tsx (84), useAuth (81), notify-driver.ts (77)
+- 10655 nós · 22383 arestas · 763 comunidades · grafo do commit `cc5fc262`
+- comunidades maiores: cn (261), geo-gateway/index.ts (152), vitest (141), button.tsx (138), card.tsx (115), send-notification/index.ts (104), ref_node_url (104), framer-motion (96), badge.tsx (94), 4. Componentes, hooks, libs e estado — **revisado** (90), dependencies (76), gerar.mjs (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (94)
-- .github/workflows/ci.yml (21)
+- docs/qa/05-PROGRESSO.md (95)
+- .github/workflows/ci.yml (20)
 - package-lock.json (19)
 - package.json (19)
 - supabase/functions/lalamove-api/index.ts (16)
 - supabase/functions/lalamove-uapi/index.ts (15)
-- supabase/functions/send-notification/index.ts (14)
-- docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
+- supabase/functions/send-notification/index.ts (13)
+- docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (12)
 - supabase/functions/_shared/schemas.ts (12)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
-- supabase/functions/lalamove-webhook/index.ts (11)
+- supabase/functions/lalamove-webhook/index.ts (10)
 - src/pages/LiveMapPage.tsx (9)
 - supabase/functions/external-companies/index.ts (9)
 - supabase/functions/job-worker/index.ts (9)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `cc5fc26` fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)
 - 2026-12-04 `d36033f` chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)
 - 2026-12-04 `3f16353` fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)
 - 2026-12-04 `ab59ab6` fix: campo CIDR da whitelist recusa faixa malformada (etapa 299) (#692)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `e99e08f` fix(mapa): botão Simular some em produção e 403 de ambiente não vira erro de permissão (etapa 261) (#708)
 - 2026-12-04 `53becb6` fix(nav): recorta paleta, sidebar e menu mobile por papel (etapas 256-258) (#705)
 - 2026-12-04 `4288792` fix(auth): volta para a tela pedida depois do login (etapa 286) (#700)
-- 2026-12-04 `d992ee9` fix(motoristas): mutations invalidam o detalhe do motorista (etapa 290) (#697)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

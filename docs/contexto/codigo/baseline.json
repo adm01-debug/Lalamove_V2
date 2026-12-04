@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d36033f19e4a96cb65a9da038680d30bd6700ab6",
+  "commit": "cc5fc2624a69faf49581398f5d6f435b05b31a6a",
   "branch": "main",
-  "data_commit": "2026-12-04T19:02:37-03:00",
+  "data_commit": "2026-12-04T19:29:32-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "cc5fc26",
+    "data": "2026-12-04",
+    "assunto": "fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)"
+   },
    {
     "sha": "d36033f",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "adbe277",
     "data": "2026-12-04",
     "assunto": "fix(ui): aba Permissoes da tela de Roles mostra o que cada papel pode fazer (etapa 285) (#701)"
-   },
-   {
-    "sha": "4113f4c",
-    "data": "2026-12-04",
-    "assunto": "test(lalamove-api): uma formula de assinatura HMAC so, com teste (etapa 282) (#703)"
    }
   ],
-  "arquivos_mudados_7d": 422,
+  "arquivos_mudados_7d": 424,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 107
+    "mudancas": 101
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 94
+    "mudancas": 95
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -173,10 +173,6 @@
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
-    "mudancas": 23
-   },
-   {
-    "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 23
    },
    {
@@ -188,8 +184,12 @@
     "mudancas": 22
    },
    {
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 22
+   },
+   {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "pasta": "src/components/layout",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 94
+    "mudancas": 95
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "package-lock.json",
@@ -223,11 +223,11 @@
    },
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/LiveMapPage.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1297,
-  "arquivos_codigo": 857,
-  "linhas_codigo": 156155,
+  "arquivos_total": 1299,
+  "arquivos_codigo": 858,
+  "linhas_codigo": 156202,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -322,9 +322,9 @@
   "hooks": 100,
   "edge_functions": 28,
   "tabelas": 95,
-  "migrations": 229,
+  "migrations": 230,
   "cron_jobs": 25,
-  "testes": 279,
+  "testes": 280,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -423,8 +423,8 @@
    "linhas": 72
   },
   "scripts/ci": {
-   "arquivos": 58,
-   "linhas": 11622
+   "arquivos": 59,
+   "linhas": 11669
   },
   "scripts/db-audit": {
    "arquivos": 29,

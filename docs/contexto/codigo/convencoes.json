@@ -23,7 +23,7 @@
   "testes": [
    "supabase/functions/<edge> (87)",
    "co-localizado (__tests__) (80)",
-   "guards em scripts/ (48)"
+   "guards em scripts/ (49)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)",
    "chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)",
    "fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)",
    "fix: campo CIDR da whitelist recusa faixa malformada (etapa 299) (#692)",
-   "fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)",
-   "fix(inventario): a main tem 10 required checks — corpo da PR passa a explicar como mergear (etapa 292) (#696)"
+   "fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
