@@ -252,3 +252,22 @@ Deno.test("[classify] assinatura errada no header permanece falha real", async (
   assertEquals(res.valid, false);
   assertEquals(classifySignatureFailure(Boolean("deadbeef")), "SIGNATURE_INVALID");
 });
+
+// Etapa 048: a assinatura v3 usa o caminho da URL registrada. O proxy llm-wh manda esse
+// caminho em `x-original-path`; o webhook so o aceita se estiver na allowlist.
+Deno.test("[HMAC v3] assinatura calculada com o caminho do proxy e aceita quando ele entra na lista", async () => {
+  const payload = { timestamp: "1700000000000", data: { eventType: "ORDER_STATUS_CHANGED", orderId: "ORD-1" } };
+  const body = JSON.stringify(payload.data);
+  const path = "/functions/v1/llm-wh";
+  const sig = await sign(`1700000000000\r\nPOST\r\n${path}\r\n\r\n${body}`, SECRET);
+  const r = await validateLalamoveV3Signature({ ...payload, signature: sig }, ["/functions/v1/lalamove-webhook", path], SECRET);
+  assertEquals(r.valid, true);
+});
+
+Deno.test("[HMAC v3] sem o caminho do proxy na lista a assinatura v3 e rejeitada", async () => {
+  const payload = { timestamp: "1700000000000", data: { orderId: "ORD-2" } };
+  const body = JSON.stringify(payload.data);
+  const sig = await sign(`1700000000000\r\nPOST\r\n/functions/v1/llm-wh\r\n\r\n${body}`, SECRET);
+  const r = await validateLalamoveV3Signature({ ...payload, signature: sig }, ["/functions/v1/lalamove-webhook"], SECRET);
+  assertEquals(r.valid, false);
+});

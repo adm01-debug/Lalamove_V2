@@ -129,6 +129,8 @@ jobs:
         run: |
           git fetch origin "$BASE_REF" --quiet || true
           node scripts/ci/lint-ratchet.mjs --base "origin/$BASE_REF"
+      - name: Confere a quarentena de E2E (prazo e forma)
+        run: node scripts/ci/check-quarantine.mjs
 
   security:
     timeout-minutes: 15
@@ -176,6 +178,7 @@ jobs:
             supabase/functions/_shared/approachRange.test.ts \
             supabase/functions/bitrix24-process-queue/concurrency.test.ts \
             supabase/functions/_shared/cors.test.ts \
+            supabase/functions/_shared/lalamove-rate-limits.test.ts \
             supabase/functions/_shared/cors-edges.test.ts
       # Coletor de CSP: parser, sanitizacao e rate limit sem rede. Se quebrar, o
       # report-uri do vercel.json aponta para uma funcao que nao responde.

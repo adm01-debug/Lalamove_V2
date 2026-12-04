@@ -38,7 +38,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
       }, playbackSpeed);
     }
     return () => clearInterval(interval);
-  }, [playbackActive, history, onPlaybackUpdate]);
+  }, [playbackActive, history, onPlaybackUpdate, playbackSpeed]);
 
   const exportToCSV = () => {
     if (!history || history.length === 0) return;

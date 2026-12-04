@@ -9,6 +9,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { readLalamoveRateLimits, type LalamoveRateLimits } from "../_shared/lalamove-rate-limits.ts";
 
 // Override CORS headers to include x-request-id and other custom headers
 const corsHeaders = {
@@ -44,52 +45,10 @@ const TARGETS: Record<Target, { urlEnv: string; keyEnv: string }> = {
 
 const TIMEOUT_MS = 25_000;
 
-interface RateLimitSnapshot {
-  limitTotal: number | null;
-  limitRemaining: number | null;
-  limitResetAt: string | null;
-  usageRatio: number | null;
-  raw: Record<string, string>;
-}
+interface RateLimitSnapshot extends LalamoveRateLimits {}
 
-/**
- * Etapa 14 — a Lalamove publica limites POR ENDPOINT, no formato
- * `ratelimits-limit-{endpoint}` / `-remaining-` / `-reset-` (Unix seconds).
- * Extraímos o primeiro grupo encontrado e devolvemos um snapshot normalizado.
- */
-function extractRateLimits(headers: Headers): RateLimitSnapshot | null {
-  const raw: Record<string, string> = {};
-  let total: number | null = null;
-  let remaining: number | null = null;
-  let resetAt: string | null = null;
-
-  headers.forEach((value, key) => {
-    const lower = key.toLowerCase();
-    if (!lower.startsWith('ratelimits-')) return;
-    raw[lower] = value;
-
-    const numeric = Number.parseInt(value, 10);
-    if (!Number.isFinite(numeric)) return;
-
-    if (lower.startsWith('ratelimits-limit-') && total === null) total = numeric;
-    else if (lower.startsWith('ratelimits-remaining-') && remaining === null) remaining = numeric;
-    else if (lower.startsWith('ratelimits-reset-') && resetAt === null) {
-      // Unix timestamp em segundos; toleramos milissegundos.
-      const ms = numeric > 1e11 ? numeric : numeric * 1000;
-      const date = new Date(ms);
-      resetAt = Number.isNaN(date.getTime()) ? null : date.toISOString();
-    }
-  });
-
-  if (Object.keys(raw).length === 0) return null;
-
-  const usageRatio =
-    total !== null && total > 0 && remaining !== null
-      ? Math.min(1, Math.max(0, (total - remaining) / total))
-      : null;
-
-  return { limitTotal: total, limitRemaining: remaining, limitResetAt: resetAt, usageRatio, raw };
-}
+// Etapa 205 — leitura unica em `_shared/lalamove-rate-limits.ts`.
+const extractRateLimits = readLalamoveRateLimits;
 
 /**
  * Persistência best-effort da telemetria de rate limit. Nunca deve derrubar a

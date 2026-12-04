@@ -207,7 +207,14 @@ serve(async (req) => {
     const signature = req.headers.get("x-lalamove-signature") || req.headers.get("X-Lalamove-Signature");
     let preParsed: Record<string, unknown> | null = null;
     try { preParsed = JSON.parse(rawBody); } catch { preParsed = null; }
-    const webhookPaths = ['/functions/v1/lalamove-webhook', new URL(req.url).pathname];
+    // Etapa 048: o proxy llm-wh repassa a requisicao, mas a assinatura v3 foi calculada
+    // com o caminho registrado na Lalamove (o do proxy). Ele manda esse caminho em
+    // `x-original-path`; so entra na lista se estiver na allowlist — assim um caller
+    // externo nao injeta path arbitrario no texto assinado.
+    const originalPath = req.headers.get('x-original-path');
+    const allowedProxyPaths = ['/functions/v1/llm-wh'];
+    const extraPaths = originalPath && allowedProxyPaths.includes(originalPath) ? [originalPath] : [];
+    const webhookPaths = ['/functions/v1/lalamove-webhook', new URL(req.url).pathname, ...extraPaths];
     const hmacResult = (preParsed && typeof preParsed === 'object' && 'signature' in preParsed)
       ? await validateLalamoveV3Signature(
           preParsed as { timestamp?: unknown; signature?: unknown; data?: unknown },

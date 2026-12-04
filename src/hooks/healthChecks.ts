@@ -60,10 +60,14 @@ export async function checkEdgeFunctions(): Promise<ComponentHealth> {
 export async function checkRealtime(): Promise<ComponentHealth> {
   try {
     const channels = supabase.getChannels();
-    const hasActiveChannels = channels.length > 0;
+    // Estar inscrito != assinatura viva: canal criado cujo socket caiu tem
+    // state 'closed'/'errored' e continua em getChannels().
+    const joinedChannels = channels.filter((channel) => channel.state === 'joined');
     return {
-      status: hasActiveChannels ? 'ok' : 'degraded',
-      message: hasActiveChannels ? `${channels.length} active channels` : 'No active channels',
+      status: joinedChannels.length > 0 ? 'ok' : 'degraded',
+      message: joinedChannels.length > 0
+        ? `${joinedChannels.length} de ${channels.length} canais conectados`
+        : `Nenhum canal conectado (${channels.length} aberto(s))`,
       lastChecked: new Date().toISOString(),
     };
   } catch (error) {
@@ -80,19 +84,25 @@ export async function checkCache(): Promise<ComponentHealth> {
     if (ordersError || driversError) {
       return { status: 'degraded', latency, message: 'Some tables unreachable', lastChecked: new Date().toISOString() };
     }
-    const { data: recentOrder } = await supabase.from('lalamove_orders').select('updated_at').order('updated_at', { ascending: false }).limit(1).maybeSingle();
-    const now = new Date();
-    const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000);
-    let status: HealthStatus = 'ok';
-    let message = `Monitorando ${(ordersCount || 0) + (driversCount || 0)} registros`;
-    if (recentOrder?.updated_at) {
-      const lastUpdate = new Date(recentOrder.updated_at);
-      if (lastUpdate < fiveMinutesAgo) {
-        status = 'degraded';
-        message = 'Dados podem estar desatualizados';
-      }
+    // Frescor do cache = idade da materialized view (view cache_status.is_stale).
+    // Ociedade não é defeito: sem pedido novo nos últimos minutos, o cache está
+    // correto, e medir por updated_at do último pedido acusava degradação falsa.
+    const { data: cacheStatus, error: cacheError } = await supabase
+      .from('cache_status')
+      .select('view_name, is_stale');
+    if (cacheError) {
+      return { status: 'degraded', latency, message: 'Status do cache indisponível', lastChecked: new Date().toISOString() };
     }
-    return { status, latency, message, lastChecked: new Date().toISOString() };
+    const views = cacheStatus || [];
+    const staleViews = views.filter((view) => view.is_stale);
+    return {
+      status: staleViews.length > 0 ? 'degraded' : 'ok',
+      latency,
+      message: staleViews.length > 0
+        ? `${staleViews.length} de ${views.length} views de cache desatualizadas`
+        : `${views.length} views de cache atualizadas · ${(ordersCount || 0) + (driversCount || 0)} registros`,
+      lastChecked: new Date().toISOString(),
+    };
   } catch (error) {
     return { status: 'down', message: error instanceof Error ? error.message : 'Unknown error', lastChecked: new Date().toISOString() };
   }

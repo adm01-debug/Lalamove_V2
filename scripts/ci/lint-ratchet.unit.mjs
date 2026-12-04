@@ -66,6 +66,15 @@ function result(root, file, source, messages = [message()]) {
   };
 }
 
+function instalaVersaoEslint(root, versao) {
+  const dir = path.join(root, "node_modules", "eslint");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(path.join(dir, "package.json"), JSON.stringify({ name: "eslint", version: versao }), "utf8");
+  // compareBaseline tambem confere o hash do config: sem o arquivo, os dois
+  // lados ficam null e o teste passaria a medir outra coisa.
+  writeFileSync(path.join(root, "eslint.config.js"), "export default [];\n", "utf8");
+}
+
 function fixture() {
   const root = mkdtempSync(path.join(tmpdir(), "lint-ratchet-"));
   return {
@@ -82,6 +91,36 @@ test("baseline e deterministico e aceita o mesmo relatorio", () => {
     const second = createBaseline(report, root);
     assert.deepEqual(first, second);
     assert.deepEqual(compareBaseline(first, report, root).added, []);
+  } finally {
+    cleanup();
+  }
+});
+
+
+
+test("aceita bump de patch do ESLint: so a serie major.minor importa", () => {
+  const { root, cleanup } = fixture();
+  try {
+    instalaVersaoEslint(root, "10.16.3");
+    const report = [result(root, "src/a.ts", "missing();\n")];
+    const baseline = createBaseline(report, root);
+    // Baseline gravado com o patch antigo: o guarda nao pode morrer por isso.
+    baseline.eslintVersion = "10.16.0";
+    assert.deepEqual(compareBaseline(baseline, report, root).added, []);
+  } finally {
+    cleanup();
+  }
+});
+
+test("rejeita mudanca de serie major.minor do ESLint", () => {
+  const { root, cleanup } = fixture();
+  try {
+    instalaVersaoEslint(root, "10.16.0");
+    const report = [result(root, "src/a.ts", "missing();\n")];
+    const baseline = createBaseline(report, root);
+    // Serie do baseline diferente da instalada: tem de morrer mesmo assim.
+    baseline.eslintVersion = "11.0.0";
+    assert.throws(() => compareBaseline(baseline, report, root), /serie major\.minor/);
   } finally {
     cleanup();
   }
