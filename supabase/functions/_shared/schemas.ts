@@ -1002,6 +1002,24 @@ const lalamoveApiV1 = z
   });
 const lalamoveApiV2 = lalamoveApiV1; // sem evolução: v2 === v1 (v1 é ZodEffects, sem .extend())
 
+// ── geo-admin ───────────────────────────────────────────────────────────────
+//
+// Etapa 206: era a unica edge com entrada validada à mão (`req.json()` + 400).
+// `dry_run` e `note` continuam opcionais: sem `note` a edge nomeia o token novo
+// com a data. `token_id` é ObjectId de 24 hex da Tokens API da Mapbox, não UUID.
+const geoAdminV1 = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("rotate-mapbox-token"),
+    note: z.string().trim().min(1).max(200).optional(),
+    dry_run: z.boolean().optional(),
+  }),
+  z.object({
+    action: z.literal("revoke-mapbox-token"),
+    token_id: z.string().regex(/^[0-9a-f]{24}$/i, "token_id deve ser um ObjectId de 24 hex"),
+  }),
+]);
+const geoAdminV2 = geoAdminV1;
+
 // ── Registro central de contratos ────────────────────────────────────────────
 
 export type ContractName =
@@ -1029,7 +1047,8 @@ export type ContractName =
   | "simulate-driver-movement"
   | "job-worker"
   | "lalamove-api"
-  | "lalamove-uapi";
+  | "lalamove-uapi"
+  | "geo-admin";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1068,6 +1087,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "job-worker": { v1: jobWorkerV1, v2: jobWorkerV2 },
   "lalamove-api": { v1: lalamoveApiV1, v2: lalamoveApiV2 },
   "lalamove-uapi": { v1: lalamoveUapiV1, v2: lalamoveUapiV2 },
+  "geo-admin": { v1: geoAdminV1, v2: geoAdminV2 },
 };
 
 /**

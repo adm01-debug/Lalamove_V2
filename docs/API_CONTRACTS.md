@@ -178,10 +178,14 @@ Efeitos colaterais são evitados: funções que disparam e-mail/IA/notificaçõe
 | job-worker                |    ✅     | valida só o envelope `{jobId,type,payload}` — ver nota abaixo     |
 | lalamove-api              |    ✅     | união por `action`; input MESCLADO (query + corpo)                |
 | lalamove-uapi             |    ✅     | união por `action` (24 ações); input mesclado (query + corpo)      |
+| geo-admin                 |    ✅     | união por `action` (2 ações); `token_id` = ObjectId de 24 hex      |
 
-**26 de 26** Edge Functions com entrada validada pela camada. `contract.test.ts` tem um teste que falha se o
-registro deixar de cobrir 26 contratos, e as fixtures são `Record<ContractName, …>`: uma função nova sem
+**27 de 27** Edge Functions com entrada validada pela camada. `contract.test.ts` tem um teste que falha se o
+registro deixar de cobrir 27 contratos, e as fixtures são `Record<ContractName, …>`: uma função nova sem
 contrato não compila o job `Deno Contract Tests`.
+
+`geo-admin` roda o gate de papel **antes** de ler o corpo (etapa 206): um chamador sem papel admin recebe
+401/403, não 422, e não descobre o formato do payload.
 
 ### Entrada mesclada: query + corpo (`lalamove-api`, `lalamove-uapi`)
 
