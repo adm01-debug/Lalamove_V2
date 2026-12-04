@@ -8,8 +8,13 @@ import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Search, Plus, Download, Upload, Package, CheckCircle2, XCircle,
-  Truck, Sparkles, RefreshCw, AlertTriangle, ChevronLeft, ChevronRight
+  Truck, Sparkles, RefreshCw, AlertTriangle, ChevronLeft, ChevronRight, Loader2
 } from 'lucide-react';
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { toast } from 'sonner';
+import { format } from 'date-fns';
 import { useRecentOrders } from '@/hooks/useRecentOrders';
 import { Order, OrderStatus } from '@/types';
 import { cn } from '@/lib/utils';
@@ -80,7 +85,7 @@ export function OrdersPage() {
 
   const queryClient = useQueryClient();
   const { data: ordersData, isLoading, error, isFetching } = useRecentOrders(currentPage, statusFilter, q);
-  const orders = ordersData?.orders || [];
+  const orders = useMemo(() => ordersData?.orders || [], [ordersData]);
   const totalPages = ordersData?.totalPages ?? 1;
   const totalCount = ordersData?.totalCount ?? 0;
 
@@ -92,6 +97,48 @@ export function OrdersPage() {
   // A busca é feita no banco (useRecentOrders), que pagina de 20 em 20: filtrar
   // de novo aqui esconderia pedidos de outras páginas.
   const filteredOrders = orders;
+
+  // Etapa 193: o botao Exportar nao tinha onClick. Exporta TODOS os pedidos do
+  // filtro atual (nao so os 20 da pagina), senao a planilha ficaria incompleta
+  // sem o usuario saber.
+  const [exporting, setExporting] = useState(false);
+  const handleExport = useCallback(async (formato: 'csv' | 'xlsx') => {
+    setExporting(true);
+    try {
+      const { fetchAllOrders } = await import('@/hooks/useRecentOrders');
+      const { exportToCSV, exportToExcel } = await import('@/utils/exportUtils');
+      const todos = await fetchAllOrders(statusFilter, q);
+      if (todos.length === 0) {
+        toast.info('Nada para exportar', { description: 'Nenhum pedido encontrado com os filtros atuais.' });
+        return;
+      }
+      const linhas = todos.map((o) => ({
+        'ID Lalamove': o.lalamoveId,
+        'Pedido interno': o.internalOrderId ?? '',
+        Status: o.status,
+        Cliente: o.customerName,
+        'Telefone cliente': o.customerPhone,
+        Coleta: o.pickupAddress,
+        Entrega: o.deliveryAddress,
+        Motorista: o.driverName ?? '',
+        'Telefone motorista': o.driverPhone ?? '',
+        'Agendado para': o.scheduledAt ? format(o.scheduledAt, 'dd/MM/yyyy HH:mm') : '',
+        'Entrega estimada': o.estimatedDelivery ? format(o.estimatedDelivery, 'dd/MM/yyyy HH:mm') : '',
+        'Entrega realizada': o.actualDelivery ? format(o.actualDelivery, 'dd/MM/yyyy HH:mm') : '',
+        'Custo': o.totalCost,
+        Moeda: o.currency,
+        Veiculo: o.vehicleType,
+      }));
+      const base = `pedidos-${format(new Date(), 'yyyyMMdd-HHmm')}`;
+      if (formato === 'csv') exportToCSV(linhas, base);
+      else await exportToExcel([{ name: 'Pedidos', rows: linhas }], base);
+      toast.success(`${linhas.length} pedido(s) exportado(s)`);
+    } catch (e) {
+      toast.error('Falha ao exportar', { description: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setExporting(false);
+    }
+  }, [statusFilter, q]);
 
   const stats = useMemo(() => ({
     total: totalCount,
@@ -149,7 +196,21 @@ export function OrdersPage() {
             <Button variant="outline" size="icon" aria-label="Atualizar pedidos" className="bg-secondary/50 hidden sm:flex h-9 w-9 sm:h-10 sm:w-10" onClick={handleRefresh} disabled={isFetching}><RefreshCw className={cn("w-4 h-4", isFetching && "animate-spin")} /></Button>
             <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setFetchDialogOpen(true)}><Search className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Buscar por ID</span></Button>
             <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setImportDialogOpen(true)}><Upload className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Importar CSV</span></Button>
-            <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4"><Download className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Exportar</span></Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" disabled={exporting} className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" title="Exporta todos os pedidos dos filtros atuais, não só os desta página">
+                  {exporting ? <Loader2 className="w-4 h-4 sm:mr-2 animate-spin" /> : <Download className="w-4 h-4 sm:mr-2" />}
+                  <span className="hidden sm:inline">{exporting ? 'Exportando...' : 'Exportar'}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-64">
+                <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
+                  Todos os pedidos dos filtros atuais ({totalCount})
+                </DropdownMenuLabel>
+                <DropdownMenuItem onClick={() => void handleExport('csv')}>CSV (.csv)</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => void handleExport('xlsx')}>Excel (.xlsx)</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button variant="gradient" size="sm" className="h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setNewOrderDialogOpen(true)}><Plus className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Novo Pedido</span></Button>
           </div>
         </div>
