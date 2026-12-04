@@ -34,6 +34,32 @@ async function decideQueueItem(approvalId: string, patch: QueueDecision) {
   if (!data || data.length === 0) throw new ApprovalAlreadyDecidedError();
 }
 
+/**
+ * Etapa 189: o que precisa voltar se o gestor desfizer uma whitelist/blacklist.
+ * Capturado ANTES do update, porque o proprio update sobrescreve esses campos
+ * (inclusive o risk score calculado pelo evaluate-driver).
+ */
+type DriverStatus = 'APPROVED' | 'PENDING_APPROVAL' | 'BLOCKED' | 'WHITELIST' | 'BLACKLIST';
+
+type RiskState = {
+  status: DriverStatus | null;
+  blacklisted: boolean | null;
+  whitelisted: boolean | null;
+  risk_level: string | null;
+  risk_score: number | null;
+  blacklist_reason: string | null;
+};
+
+async function captureRiskState(driverId: string): Promise<RiskState | null> {
+  const { data } = await supabase.from('drivers')
+    .select('status, blacklisted, whitelisted, risk_level, risk_score, blacklist_reason')
+    .eq('id', driverId)
+    .maybeSingle();
+  // Falhar aqui nao pode impedir a acao em si: o desfazer degrada para devolver
+  // o motorista para a fila (o evaluate-driver recalcula o score depois).
+  return (data as RiskState | null) ?? null;
+}
+
 export function useApprovalActions() {
   const queryClient = useQueryClient();
 
@@ -43,6 +69,41 @@ export function useApprovalActions() {
     queryClient.invalidateQueries({ queryKey: ['approval-stats'] });
     queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
     queryClient.invalidateQueries({ queryKey: ['drivers'] });
+  };
+
+  /**
+   * Desfaz uma decisao permanente. Tudo e condicional ao estado que a acao
+   * deixou: se outra pessoa (ou o evaluate-driver) ja mexeu no motorista ou na
+   * solicitacao, o desfazer nao sobrescreve nada.
+   */
+  const desfazerPermanente = async (
+    approvalId: string,
+    driverId: string,
+    anterior: RiskState | null,
+    statusDecidido: 'APPROVED' | 'REJECTED',
+    statusPermanente: 'WHITELIST' | 'BLACKLIST',
+  ) => {
+    const { data: reaberta } = await supabase.from('driver_approval_queue')
+      .update({ status: 'PENDING', reviewed_at: null, decision_notes: null })
+      .eq('id', approvalId)
+      .eq('status', statusDecidido)
+      .select('id');
+    if (reaberta && reaberta.length > 0) {
+      const patch = anterior
+        ? {
+            // status nulo no banco nao e valor valido para o update: omite o
+            // campo em vez de gravar null por cima do estado que o motorista tinha.
+            ...(anterior.status ? { status: anterior.status } : {}),
+            blacklisted: anterior.blacklisted,
+            whitelisted: anterior.whitelisted,
+            risk_level: anterior.risk_level,
+            risk_score: anterior.risk_score,
+            blacklist_reason: anterior.blacklist_reason,
+          }
+        : { status: 'PENDING_APPROVAL' as const, blacklisted: false, whitelisted: false };
+      await supabase.from('drivers').update(patch).eq('id', driverId).eq('status', statusPermanente);
+    }
+    invalidateAll();
   };
 
   const optimisticRemove = async (approvalId: string) => {
@@ -142,28 +203,64 @@ export function useApprovalActions() {
 
   const whitelistMutation = useMutation({
     mutationFn: async ({ approvalId, driverId }: { approvalId: string; driverId: string }) => {
+      const anterior = await captureRiskState(driverId);
       await decideQueueItem(approvalId, { status: 'APPROVED', reviewed_at: new Date().toISOString(), decision_notes: 'Adicionado à whitelist' });
       const { error: driverError } = await supabase.from('drivers')
         .update({ status: 'WHITELIST', whitelisted: true, blacklisted: false, risk_level: 'LOW', risk_score: 0 })
         .eq('id', driverId)
         .eq('status', 'PENDING_APPROVAL');
       if (driverError) throw driverError;
+      return { approvalId, driverId, anterior };
     },
-    onSuccess: () => { invalidateAll(); toast.success('Motorista na Whitelist', { description: 'Aprovado automaticamente em pedidos futuros.' }); },
-    onError: (error) => { logger.error('Error whitelisting:', error); toast.error('Falha ao adicionar à whitelist.'); },
+    onMutate: ({ approvalId }) => optimisticRemove(approvalId),
+    onSuccess: (data) => {
+      invalidateAll();
+      // Etapa 189: whitelist e blacklist sao permanentes, mas nao precisam ser
+      // irreversiveis — o revisor apontou que quem clica errado nao tinha volta.
+      showUndoToast(`whitelist-${data.approvalId}`, 'Motorista na Whitelist', () =>
+        desfazerPermanente(data.approvalId, data.driverId, data.anterior, 'APPROVED', 'WHITELIST'),
+      );
+    },
+    onError: (error, _, context) => {
+      rollback(context);
+      if (error instanceof ApprovalAlreadyDecidedError) {
+        toast.error('Esta solicitacao ja foi decidida por outro usuario.');
+        invalidateAll();
+        return;
+      }
+      logger.error('Error whitelisting:', error);
+      toast.error('Falha ao adicionar à whitelist.');
+    },
   });
 
   const blacklistMutation = useMutation({
     mutationFn: async ({ approvalId, driverId, reason }: { approvalId: string; driverId: string; reason?: string }) => {
+      const anterior = await captureRiskState(driverId);
       await decideQueueItem(approvalId, { status: 'REJECTED', reviewed_at: new Date().toISOString(), decision_notes: reason || 'Adicionado à blacklist' });
       const { error: driverError } = await supabase.from('drivers')
         .update({ status: 'BLACKLIST', blacklisted: true, whitelisted: false, risk_level: 'CRITICAL', risk_score: 10, blacklist_reason: reason || 'Bloqueado manualmente' })
         .eq('id', driverId)
         .eq('status', 'PENDING_APPROVAL');
       if (driverError) throw driverError;
+      return { approvalId, driverId, anterior };
     },
-    onSuccess: () => { invalidateAll(); toast.error('Motorista na Blacklist', { description: 'Motorista bloqueado permanentemente.' }); },
-    onError: (error) => { logger.error('Error blacklisting:', error); toast.error('Falha ao adicionar à blacklist.'); },
+    onMutate: ({ approvalId }) => optimisticRemove(approvalId),
+    onSuccess: (data) => {
+      invalidateAll();
+      showUndoToast(`blacklist-${data.approvalId}`, 'Motorista na Blacklist', () =>
+        desfazerPermanente(data.approvalId, data.driverId, data.anterior, 'REJECTED', 'BLACKLIST'),
+      );
+    },
+    onError: (error, _, context) => {
+      rollback(context);
+      if (error instanceof ApprovalAlreadyDecidedError) {
+        toast.error('Esta solicitacao ja foi decidida por outro usuario.');
+        invalidateAll();
+        return;
+      }
+      logger.error('Error blacklisting:', error);
+      toast.error('Falha ao adicionar à blacklist.');
+    },
   });
 
   return { approveMutation, rejectMutation, whitelistMutation, blacklistMutation };

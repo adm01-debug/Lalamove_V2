@@ -16,6 +16,8 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { usePasswordResetActions, type PasswordResetRequest } from "@/hooks/usePasswordResetActions";
 
+const PASSWORD_RESET_PAGE_SIZE = 50;
+
 export function PasswordResetApprovalsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("pending");
@@ -25,14 +27,42 @@ export function PasswordResetApprovalsPage() {
 
   const { approveMutation, rejectMutation } = usePasswordResetActions();
 
-  const { data: requests = [], isLoading, refetch, error } = useQuery({
-    queryKey: ["password-reset-requests", statusFilter],
+  // Etapa 177: a lista pedia tudo sem teto (PostgREST corta em silencio) e os
+  // cartoes liam o tamanho da fatia. Agora a listagem pagina e os cartoes vem
+  // de count exato no banco.
+  const [page, setPage] = useState(0);
+  const pageSize = PASSWORD_RESET_PAGE_SIZE;
+
+  const { data: requestsPage, isLoading, refetch, error } = useQuery({
+    queryKey: ["password-reset-requests", statusFilter, page, pageSize],
     queryFn: async () => {
-      let query = supabase.from("password_reset_requests").select("*").order("requested_at", { ascending: false });
+      const from = page * pageSize;
+      let query = supabase
+        .from("password_reset_requests")
+        .select("*", { count: "exact" })
+        .order("requested_at", { ascending: false })
+        .range(from, from + pageSize - 1);
       if (statusFilter !== "all") query = query.eq("status", statusFilter);
-      const { data, error } = await query;
+      const { data, error, count } = await query;
       if (error) throw error;
-      return data as PasswordResetRequest[];
+      return { rows: data as PasswordResetRequest[], count: count ?? 0 };
+    },
+  });
+  const requests = useMemo(() => requestsPage?.rows ?? [], [requestsPage]);
+  const totalPages = Math.max(1, Math.ceil((requestsPage?.count ?? 0) / pageSize));
+
+  const { data: requestCounts } = useQuery({
+    queryKey: ["password-reset-request-counts"],
+    queryFn: async () => {
+      const head = { count: "exact" as const, head: true };
+      const [pending, approved, rejected] = await Promise.all([
+        supabase.from("password_reset_requests").select("*", head).eq("status", "pending"),
+        supabase.from("password_reset_requests").select("*", head).eq("status", "approved"),
+        supabase.from("password_reset_requests").select("*", head).eq("status", "rejected"),
+      ]);
+      const firstError = pending.error ?? approved.error ?? rejected.error;
+      if (firstError) throw firstError;
+      return { pending: pending.count ?? 0, approved: approved.count ?? 0, rejected: rejected.count ?? 0 };
     },
   });
 
@@ -48,7 +78,7 @@ export function PasswordResetApprovalsPage() {
   const requestSearchResults = useFuseSearchWithMatches(requests, requestSearchKeys, searchTerm);
   const filteredRequests = searchTerm.trim() ? requestSearchResults.map(r => ({ ...r.item, _matches: r.matches })) : requests;
 
-  const stats = {
+  const stats = requestCounts ?? {
     pending: requests.filter((r) => r.status === "pending").length,
     approved: requests.filter((r) => r.status === "approved").length,
     rejected: requests.filter((r) => r.status === "rejected").length,
@@ -97,7 +127,7 @@ export function PasswordResetApprovalsPage() {
           { key: 'approved', label: 'Aprovadas', icon: Check, color: 'text-success', ring: 'ring-success', sub: 'Email enviado' },
           { key: 'rejected', label: 'Rejeitadas', icon: X, color: 'text-destructive', ring: 'ring-destructive', sub: 'Negadas' },
         ] as const).map(s => (
-          <Card key={s.key} className={`cursor-pointer transition-all ${statusFilter === s.key ? `ring-2 ${s.ring}` : ''}`} onClick={() => setStatusFilter(s.key)}>
+          <Card key={s.key} className={`cursor-pointer transition-all ${statusFilter === s.key ? `ring-2 ${s.ring}` : ''}`} onClick={() => { setPage(0); setStatusFilter(s.key); }}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">{s.label}</CardTitle>
               <s.icon className={`h-4 w-4 ${s.color}`} />
@@ -125,7 +155,7 @@ export function PasswordResetApprovalsPage() {
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div><CardTitle>Solicitações</CardTitle><CardDescription>{statusFilter === "all" ? "Todas" : `${statusFilter === "pending" ? "Pendentes" : statusFilter === "approved" ? "Aprovadas" : "Rejeitadas"}`}</CardDescription></div>
             <div className="flex gap-2">
-              <Button variant={statusFilter === "all" ? "default" : "outline"} size="sm" onClick={() => setStatusFilter("all")}>Todas</Button>
+              <Button variant={statusFilter === "all" ? "default" : "outline"} size="sm" onClick={() => { setPage(0); setStatusFilter("all"); }}>Todas</Button>
               <div className="w-64"><SearchInputWithHelp value={searchTerm} onChange={setSearchTerm} placeholder="Buscar por email ou IP..." /></div>
             </div>
           </div>
@@ -183,6 +213,15 @@ export function PasswordResetApprovalsPage() {
                   ))}
                 </TableBody>
               </Table>
+              {totalPages > 1 && (
+                <div className="flex items-center justify-between border-t px-4 py-3 text-sm text-muted-foreground">
+                  <span>Página {page + 1} de {totalPages} · {requestsPage?.count ?? 0} solicitações</span>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Anterior</Button>
+                    <Button variant="outline" size="sm" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => p + 1)}>Próxima</Button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </CardContent>

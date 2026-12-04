@@ -39,39 +39,83 @@ interface UseLalamoveQuotaResult {
   summary: QuotaSummary;
   endpoints: EndpointStat[];
   timeline: Array<{ time: string; usage: number; remaining: number | null }>;
+  /** true quando a janela tem mais linhas do que a amostra carregada. */
+  isSampleTruncated: boolean;
   isLoading: boolean;
   error: Error | null;
 }
 
 const HOURS_LOOKBACK = 24;
+const SAMPLE_LIMIT = 2000;
+
+interface QuotaResult {
+  counts: QuotaCounts;
+  rows: RateLimitRow[];
+}
+
+interface QuotaCounts {
+  totalCalls: number;
+  criticalCalls: number;
+  errorCalls: number;
+}
+
+/** Conta a janela inteira no banco; a amostra serve só para detalhe e timeline. */
+async function fetchCounts(since: string): Promise<QuotaCounts> {
+  const [total, critical, errors] = await Promise.all([
+    supabase
+      .from('lalamove_rate_limits')
+      .select('id', { count: 'exact', head: true })
+      .gte('created_at', since),
+    supabase
+      .from('lalamove_rate_limits')
+      .select('id', { count: 'exact', head: true })
+      .gte('created_at', since)
+      .not('limit_remaining', 'is', null)
+      .lte('limit_remaining', 10),
+    supabase
+      .from('lalamove_rate_limits')
+      .select('id', { count: 'exact', head: true })
+      .gte('created_at', since)
+      .gte('status', 400),
+  ]);
+  const failure = total.error ?? critical.error ?? errors.error;
+  if (failure) throw failure;
+  return {
+    totalCalls: total.count ?? 0,
+    criticalCalls: critical.count ?? 0,
+    errorCalls: errors.count ?? 0,
+  };
+}
 
 export function useLalamoveQuota(): UseLalamoveQuotaResult {
   const { data, isLoading, error } = useQuery({
     queryKey: ['lalamove-quota', HOURS_LOOKBACK],
-    queryFn: async (): Promise<RateLimitRow[]> => {
+    queryFn: async (): Promise<QuotaResult> => {
       const since = new Date(Date.now() - HOURS_LOOKBACK * 3600 * 1000).toISOString();
-      const { data, error } = await supabase
-        .from('lalamove_rate_limits')
-        .select('*')
-        .gte('created_at', since)
-        .order('created_at', { ascending: false })
-        .limit(2000);
-      if (error) throw error;
-      return (data ?? []) as RateLimitRow[];
+      const [counts, sample] = await Promise.all([
+        fetchCounts(since),
+        supabase
+          .from('lalamove_rate_limits')
+          .select('*')
+          .gte('created_at', since)
+          .order('created_at', { ascending: false })
+          .limit(SAMPLE_LIMIT),
+      ]);
+      if (sample.error) throw sample.error;
+      return { counts, rows: (sample.data ?? []) as RateLimitRow[] };
     },
     refetchInterval: 30_000,
     refetchIntervalInBackground: false,
     staleTime: 15_000,
   });
 
-  const rows = data ?? [];
+  const rows = data?.rows ?? [];
+  const counts = data?.counts;
 
   const summary: QuotaSummary = (() => {
-    const totalCalls = rows.length;
-    const criticalCalls = rows.filter(
-      (r) => r.limit_remaining !== null && r.limit_remaining <= 10,
-    ).length;
-    const errorCalls = rows.filter((r) => r.status >= 400).length;
+    const totalCalls = counts?.totalCalls ?? rows.length;
+    const criticalCalls = counts?.criticalCalls ?? 0;
+    const errorCalls = counts?.errorCalls ?? 0;
     const latest = rows[0];
     return {
       totalCalls,
@@ -143,6 +187,7 @@ export function useLalamoveQuota(): UseLalamoveQuotaResult {
     summary,
     endpoints,
     timeline,
+    isSampleTruncated: summary.totalCalls > rows.length,
     isLoading,
     error: (error as Error) ?? null,
   };

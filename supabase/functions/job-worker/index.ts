@@ -1273,13 +1273,6 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
   }
 }
 
-const jobWorkerCorsHeaders: Record<string, string> = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST',
-  'Access-Control-Allow-Headers':
-    'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
-
 // ============================================================================
 // HANDLER PRINCIPAL
 // ============================================================================
@@ -1291,7 +1284,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', {
       headers: {
-        ...jobWorkerCorsHeaders,
+        ...corsFor(req),
       }
     });
   }
@@ -1313,7 +1306,7 @@ Deno.serve(async (req: Request) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage('job-worker', contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, jobWorkerCorsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
     const contract = validateContract(
       getSchema('job-worker', contractVersion),
       parsedBody.value,
@@ -1336,7 +1329,7 @@ Deno.serve(async (req: Request) => {
           });
         }
       }
-      return errorResponse(contract, jobWorkerCorsHeaders);
+      return errorResponse(contract, corsFor(req));
     }
 
     const jobPayload = contract.data as JobPayload;

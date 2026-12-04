@@ -4,6 +4,7 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import { Loader2, MapPin, AlertTriangle } from 'lucide-react';
 import { useMapboxToken } from '@/components/map/hooks/useMapboxToken';
 import { countMapLoad } from '@/lib/geo-gateway';
+import { formatCurrency } from '@/lib/format';
 import type { WeightedGeoPoint } from '@/hooks/useAdvancedReports';
 
 /** Métrica usada para ponderar a densidade do heatmap. */
@@ -173,10 +174,7 @@ export function GeoHeatmap({ points, metric = 'volume', height = 360 }: GeoHeatm
 
       // Popup com detalhes da entrega ao clicar num ponto individual.
       const popup = new mapboxgl.Popup({ closeButton: true, closeOnClick: true });
-      const currencyFmt = new Intl.NumberFormat('pt-BR', {
-        style: 'currency',
-        currency: 'BRL',
-      });
+      const currencyFmt = (v: number) => formatCurrency(v);
 
       // Zoom ao clicar num cluster, expandindo-o.
       map.on('click', CLUSTER_LAYER, (e) => {
@@ -221,7 +219,7 @@ export function GeoHeatmap({ points, metric = 'volume', height = 360 }: GeoHeatm
           .setHTML(
             `<div style="font-size:12px;line-height:1.5;color:#0f172a">
                <strong>Entrega</strong><br/>
-               Custo: ${currencyFmt.format(Number.isFinite(cost) ? cost : 0)}<br/>
+               Custo: ${currencyFmt(Number.isFinite(cost) ? cost : 0)}<br/>
                ${delayLabel}
              </div>`,
           )

@@ -45,7 +45,8 @@ function StatCard({
 }
 
 export default function LalamoveQuotaPage() {
-  const { rows, summary, endpoints, timeline, isLoading, error } = useLalamoveQuota();
+  const { rows, summary, endpoints, timeline, isSampleTruncated, isLoading, error } =
+    useLalamoveQuota();
 
   useEffect(() => {
     const prev = document.title;
@@ -111,7 +112,7 @@ export default function LalamoveQuotaPage() {
           icon={Activity}
           label="Chamadas (24h)"
           value={summary.totalCalls.toLocaleString('pt-BR')}
-          hint="Total registrado em janela"
+          hint="Total registrado em janela (contado no banco)"
         />
         <StatCard
           icon={AlertTriangle}
@@ -249,7 +250,16 @@ export default function LalamoveQuotaPage() {
       <Card>
         <CardHeader>
           <CardTitle>Chamadas recentes</CardTitle>
-          <CardDescription>Últimas 50 requisições registradas.</CardDescription>
+          <CardDescription>
+            Últimas 50 requisições registradas.
+            {isSampleTruncated && (
+              <span className="text-yellow-600 dark:text-yellow-400">
+                {' '}
+                Gráficos e tabela por endpoint usam uma amostra das {rows.length.toLocaleString('pt-BR')} chamadas
+                mais recentes; os cartões acima contam a janela inteira.
+              </span>
+            )}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="max-h-96 overflow-auto">

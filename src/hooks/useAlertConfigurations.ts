@@ -7,6 +7,14 @@ type AlertType = Database['public']['Enums']['alert_type'];
 type AlertConfigInsert = Database['public']['Tables']['alert_configurations']['Insert'];
 type AlertConfigUpdate = Database['public']['Tables']['alert_configurations']['Update'];
 
+/** Etapa 191 (M-096): o formulario mandou salvar sobre uma versao que ja mudou. */
+export class AlertConfigConflictError extends Error {
+  constructor() {
+    super('ALERT_CONFIG_CONFLICT');
+    this.name = 'AlertConfigConflictError';
+  }
+}
+
 export interface AlertConfiguration {
   id: string;
   alert_type: AlertType;
@@ -50,19 +58,28 @@ async function fetchAlertConfigurations(): Promise<AlertConfiguration[]> {
 
 async function updateAlertConfiguration(
   id: string, 
-  updates: Partial<Omit<AlertConfiguration, 'id' | 'created_at' | 'alert_type'>>
+  updates: Partial<Omit<AlertConfiguration, 'id' | 'created_at' | 'alert_type'>>,
+  /** Etapa 191: `updated_at` que o formulario carregou. Se o banco tiver outro,
+   *  outra aba salvou primeiro e este update nao pode sobrescrever. */
+  esperadoUpdatedAt?: string | null,
 ): Promise<void> {
   const updateData: AlertConfigUpdate = { 
     ...updates, 
     updated_at: new Date().toISOString() 
   };
   
-  const { error } = await supabase
+  let query = supabase
     .from('alert_configurations')
     .update(updateData)
     .eq('id', id);
+  if (esperadoUpdatedAt) query = query.eq('updated_at', esperadoUpdatedAt);
+
+  // `.select('id')`: o PostgREST nao informa linhas afetadas no update direto,
+  // entao a trava so funciona conferindo o array devolvido.
+  const { data, error } = await query.select('id');
 
   if (error) throw error;
+  if (esperadoUpdatedAt && (!data || data.length === 0)) throw new AlertConfigConflictError();
 }
 
 async function createAlertConfiguration(
@@ -127,8 +144,11 @@ export function useUpdateAlertConfiguration() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, updates }: { id: string; updates: Partial<AlertConfiguration> }) =>
-      updateAlertConfiguration(id, updates),
+    mutationFn: ({ id, updates, esperadoUpdatedAt }: {
+      id: string;
+      updates: Partial<AlertConfiguration>;
+      esperadoUpdatedAt?: string | null;
+    }) => updateAlertConfiguration(id, updates, esperadoUpdatedAt),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['alert-configurations'] });
       toast.success('Configuração atualizada', {
@@ -136,6 +156,14 @@ export function useUpdateAlertConfiguration() {
       });
     },
     onError: (error) => {
+      if (error instanceof AlertConfigConflictError) {
+        // Recarrega para o gestor ver o que a outra aba salvou antes de tentar de novo.
+        queryClient.invalidateQueries({ queryKey: ['alert-configurations'] });
+        toast.error('Outra pessoa alterou esta configuração', {
+          description: 'Os dados na tela foram atualizados. Confira e salve de novo se necessário.',
+        });
+        return;
+      }
       toast.error('Erro ao atualizar', {
         description: error.message,
       });

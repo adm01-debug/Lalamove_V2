@@ -777,3 +777,53 @@
     }
   }
 }
+
+/* Preferencias de acessibilidade (/preferences > Acessibilidade).
+   reduced-motion 'on'/'off' sao escolha explicita do usuario e vencem o SO;
+   sem o atributo vale o padrao do sistema (bloco @media acima). */
+html[data-reduced-motion='on'] *,
+html[data-reduced-motion='on'] *::before,
+html[data-reduced-motion='on'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduced-motion='off'] *,
+html[data-reduced-motion='off'] *::before,
+html[data-reduced-motion='off'] *::after {
+  animation-duration: revert !important;
+  animation-iteration-count: revert !important;
+  transition-duration: revert !important;
+  scroll-behavior: revert !important;
+}
+
+html[data-larger-text='true'] {
+  font-size: 112.5%;
+}
+
+html[data-high-contrast='true'] {
+  --border: 0 0% 30%;
+  --input: 0 0% 30%;
+  --muted-foreground: 0 0% 30%;
+}
+
+html.dark[data-high-contrast='true'] {
+  --border: 0 0% 75%;
+  --input: 0 0% 75%;
+  --muted-foreground: 0 0% 80%;
+}
+
+html[data-high-contrast='true'] *,
+html[data-high-contrast='true'] *::before,
+html[data-high-contrast='true'] *::after {
+  border-color: hsl(var(--border));
+}
+
+html[data-focus-indicators='false'] :focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}

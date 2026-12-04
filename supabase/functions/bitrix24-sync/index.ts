@@ -13,6 +13,7 @@ import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-
 import { renovarTokenBitrix24, tokenExpirado } from "../_shared/bitrix24-token.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
 interface BitrixTokens {
   access_token: string;
@@ -114,6 +115,8 @@ serve(async (req) => {
         const clientSecret = Deno.env.get("BITRIX24_CLIENT_SECRET");
         
         const tokenResponse = await fetch(`https://${domain}/oauth/token/`, {
+          // Etapa 183: prazo na chamada ao Bitrix.
+          signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({
@@ -306,7 +309,8 @@ serve(async (req) => {
             auth: accessTokenAtual,
             id: dealId.toString(),
             fields: JSON.stringify(dealFields),
-          })
+          }),
+          { signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS) },
         );
 
         const updateResult = await updateResponse.json();
@@ -325,7 +329,8 @@ serve(async (req) => {
               RESPONSIBLE_ID: 1,
               COMPLETED: "Y",
             }),
-          })
+          }),
+          { signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS) },
         );
 
         const activityResult = await activityResponse.json();

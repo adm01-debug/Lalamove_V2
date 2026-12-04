@@ -12,20 +12,26 @@ import type { TrackingData } from '../hooks/useTrackingData';
 
 // mapbox-gl acessa APIs de browser (Worker, URL, canvas) que jsdom não implementa.
 // Stub minimal antes do import indireto via markerFactories.
-vi.mock('mapbox-gl', () => ({
-  default: {
-    Popup: class {
-      el = document.createElement('div');
-      setHTML(html: string) { this.el.innerHTML = html; return this; }
-      getElement() { return this.el; }
-    },
-  },
-  Popup: class {
-    el = document.createElement('div');
-    setHTML(html: string) { this.el.innerHTML = html; return this; }
-    getElement() { return this.el; }
-  },
-}));
+// Fiel ao mapbox-gl real: `getElement()` devolve `undefined` ate o popup entrar num mapa
+// (`addTo`). Com o mock antigo devolvendo elemento sempre, o bug da etapa 077 — listeners
+// anexados em `getElement()` no momento da construcao — passava despercebido.
+vi.mock('mapbox-gl', () => {
+  const PopupStub = class {
+    private _container: HTMLDivElement | null = null;
+    private _content: { html?: string; node?: Node } | null = null;
+    setHTML(html: string) { this._content = { html }; return this; }
+    setDOMContent(node: Node) { this._content = { node }; return this; }
+    getElement() { return this._container ?? undefined; }
+    addTo(map: unknown) {
+      void map;
+      this._container = document.createElement('div');
+      if (this._content?.node) this._container.appendChild(this._content.node);
+      else if (this._content?.html) this._container.innerHTML = this._content.html;
+      return this;
+    }
+  };
+  return { default: { Popup: PopupStub }, Popup: PopupStub };
+});
 
 const baseTracking: TrackingData = {
   id: 't1',
@@ -169,14 +175,14 @@ describe('markerFactories', () => {
 
     it('não cria elemento <img> a partir do nome do motorista no popup', () => {
       const popup = createDriverPopup(malicious);
-      const el = popup.getElement()!;
+      const el = popup.addTo(null as never)!.getElement()!;
       expect(el.querySelector('img')).toBeNull();
       expect(el.textContent).toContain('<img src=x onerror=alert(1)>');
     });
 
     it('não cria elemento <script>/<b> a partir de cliente e endereços no popup', () => {
       const popup = createDriverPopup(malicious);
-      const el = popup.getElement()!;
+      const el = popup.addTo(null as never)!.getElement()!;
       expect(el.querySelector('script')).toBeNull();
       expect(el.querySelector('b')).toBeNull();
     });
@@ -200,7 +206,7 @@ describe('markerFactories', () => {
 
     it('dispara show-driver-history sem onclick inline (dados via atributos, string pura)', () => {
       const popup = createDriverPopup(malicious);
-      const btn = popup.getElement()!.querySelector<HTMLButtonElement>('[data-action="show-driver-history"]');
+      const btn = popup.addTo(null as never)!.getElement()!.querySelector<HTMLButtonElement>('[data-action="show-driver-history"]');
       expect(btn).not.toBeNull();
       expect(btn!.hasAttribute('onclick')).toBe(false);
       // O valor guardado no atributo é a string crua; ao disparar o evento vai como dado, não como HTML.
@@ -211,6 +217,17 @@ describe('markerFactories', () => {
       expect(evt.type).toBe('show-driver-history');
       expect(evt.detail.driverName).toBe('<img src=x onerror=alert(1)>');
       dispatch.mockRestore();
+    });
+
+    it('botao Google do popup abre o Maps com a coordenada do motorista', () => {
+      const popup = createDriverPopup(baseTracking);
+      const btn = popup.addTo(null as never)!.getElement()!.querySelector<HTMLButtonElement>('[data-action="open-google-maps"]');
+      expect(btn).not.toBeNull();
+      const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
+      btn!.click();
+      expect(abrir).toHaveBeenCalledTimes(1);
+      expect(String(abrir.mock.calls[0][0])).toContain('google.com/maps');
+      abrir.mockRestore();
     });
   });
 });

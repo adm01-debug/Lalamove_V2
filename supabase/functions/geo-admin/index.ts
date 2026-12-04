@@ -23,6 +23,15 @@ import {
 } from "./rotation.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import {
+  errorResponse,
+  parseJsonBody,
+  resolveContractVersion,
+  validateContract,
+} from "../_shared/contract.ts";
+import { getSchema } from "../_shared/schemas.ts";
+import { trackContractUsage } from "../_shared/telemetry.ts";
+import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 
 const TOKENS_API = "https://api.mapbox.com/tokens/v2";
 
@@ -47,7 +56,10 @@ function getCaller(req: Request): { uid: string | null; isServiceRole: boolean }
 }
 
 async function listTokens(username: string, accessToken: string): Promise<MapboxToken[]> {
-  const res = await fetch(`${TOKENS_API}/${encodeURIComponent(username)}?access_token=${encodeURIComponent(accessToken)}`);
+  // Etapa 183: prazo nas chamadas a Tokens API.
+  const res = await fetch(`${TOKENS_API}/${encodeURIComponent(username)}?access_token=${encodeURIComponent(accessToken)}`, {
+    signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
+  });
   if (!res.ok) throw new Error(`Tokens API list ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = await res.json();
   // A listagem vem embrulhada em `{tokens:[...]}`; a criacao vem em `{token:{...}}`.
@@ -82,12 +94,20 @@ serve(async (req) => {
     if (!allowed) return json(req, { error: "Forbidden: requires admin role" }, 403);
   }
 
-  let body: { action?: string; note?: string; dry_run?: boolean; token_id?: string } = {};
-  try {
-    body = await req.json();
-  } catch {
-    return json(req, { error: "Invalid JSON" }, 400);
-  }
+  // Etapa 206: o gate de papel acima roda ANTES da leitura do corpo, de proposito —
+  // quem nao e admin nao descobre o formato do payload (docs/API_CONTRACTS.md).
+  const version = resolveContractVersion(req);
+  trackContractUsage("geo-admin", version);
+  const parsed = await parseJsonBody(req, version);
+  if (!parsed.ok) return errorResponse(parsed, corsFor(req));
+  const validation = validateContract(getSchema("geo-admin", version), parsed.value, version);
+  if (!validation.ok) return errorResponse(validation, corsFor(req));
+  const body = validation.data as {
+    action: "rotate-mapbox-token" | "revoke-mapbox-token";
+    note?: string;
+    dry_run?: boolean;
+    token_id?: string;
+  };
 
   const username = Deno.env.get("MAPBOX_USERNAME");
   const adminToken = Deno.env.get("MAPBOX_TOKENS_API_TOKEN");
@@ -149,6 +169,7 @@ serve(async (req) => {
 
       const createRes = await fetch(`${TOKENS_API}/${encodeURIComponent(username)}?access_token=${encodeURIComponent(adminToken)}`, {
         method: "POST",
+        signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
@@ -190,12 +211,13 @@ serve(async (req) => {
     }
 
     if (body.action === "revoke-mapbox-token") {
-      if (!body.token_id) return json(req, { error: "token_id e obrigatorio" }, 400);
+      // `token_id` obrigatorio e no formato ObjectId 24 hex: barrado pelo contrato.
+      const tokenId = body.token_id!;
 
       // Nunca revogar o ultimo `sk.` restante: se o id passado for o do secret em
       // uso, o gateway cai na proxima requisicao e nao ha como voltar atras.
       const tokens = await listTokens(username, adminToken);
-      const target = tokens.find((t) => t.id === body.token_id);
+      const target = tokens.find((t) => t.id === tokenId);
       if (!target) return json(req, { error: "token_id nao encontrado na conta" }, 404);
       if ((target.usage ?? "").toLowerCase() !== "sk") {
         return json(req, { error: "So tokens secretos (sk.) sao revogados aqui" }, 409);
@@ -209,7 +231,7 @@ serve(async (req) => {
 
       const delRes = await fetch(
         `${TOKENS_API}/${encodeURIComponent(username)}/${encodeURIComponent(target.id)}?access_token=${encodeURIComponent(adminToken)}`,
-        { method: "DELETE" },
+        { method: "DELETE", signal: AbortSignal.timeout(TIMEOUT_CURTO_MS) },
       );
       if (!delRes.ok) {
         return json(req, { error: `Tokens API delete ${delRes.status}: ${(await delRes.text()).slice(0, 200)}` }, 502);

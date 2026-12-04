@@ -67,17 +67,20 @@ export async function geocodeAddress(
       logger.error(`[geocode-fallback] geo-gateway respondeu ${res.status}`);
       return null;
     }
-    const json = await res.json() as {
-      data?: Array<{
-        location?: { lat: number; lng: number } | null;
-        place_id?: string | null;
-        precision?: string | null;
-        provider?: string | null;
-        formatted?: string | null;
-        components?: { number?: string } | null;
-      }>;
+    type GeoHit = {
+      location?: { lat: number; lng: number } | null;
+      place_id?: string | null;
+      precision?: string | null;
+      provider?: string | null;
+      formatted?: string | null;
+      components?: { number?: string } | null;
     };
-    const hit = json.data?.[0];
+    const json = await res.json() as GeoHit[] | { data?: GeoHit[] };
+    // O geo-gateway responde o array de GeoAddress puro (sem envelope), igual ao que
+    // `useGeo.ts` e `job-worker` consomem. A tolerancia ao envelope abaixo e so para
+    // proxies antigos que ainda embrulham em `{ data: [...] }`.
+    const arr = Array.isArray(json) ? json : json?.data;
+    const hit = arr?.[0];
     if (!hit?.location) return null;
 
     // Endereco sem numero ("Rua XV de Novembro, Curitiba") geocodifica no meio da rua e

@@ -414,7 +414,6 @@ export function DashboardRedesigned() {
         {/* Left Column - Map (HERO SIZE) */}
         <div className="xl:col-span-2 space-y-4 md:space-y-6">
           <LiveMapPlaceholder 
-            activeDeliveries={displayStats.activeDeliveries}
             className="h-[300px] sm:h-[400px] lg:h-[500px] xl:h-[600px]"
           />
           <OrdersTable orders={ordersData?.orders ?? []} />

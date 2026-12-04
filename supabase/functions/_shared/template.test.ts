@@ -1,5 +1,5 @@
 import { assertEquals } from "jsr:@std/assert@1";
-import { missingTemplateVars, renderTemplate } from "./template.ts";
+import { escapeHtml, missingTemplateVars, renderTemplate } from "./template.ts";
 
 Deno.test("renderTemplate: substitui as variaveis do template PT-BR de coleta", () => {
   const out = renderTemplate(
@@ -62,4 +62,21 @@ Deno.test("missingTemplateVars: lista so as variaveis sem valor", () => {
 
 Deno.test("missingTemplateVars: template completo devolve lista vazia", () => {
   assertEquals(missingTemplateVars("{{order_ref}}", { order_ref: "LM-1" }), []);
+});
+
+Deno.test("escapeHtml neutraliza markup que vem do banco", () => {
+  assertEquals(
+    escapeHtml(`<img src=x onerror="alert('x')">&`),
+    "&lt;img src=x onerror=&quot;alert(&#39;x&#39;)&quot;&gt;&amp;",
+  );
+});
+
+Deno.test("escapeHtml aceita numero, null e undefined", () => {
+  assertEquals(escapeHtml(42), "42");
+  assertEquals(escapeHtml(null), "");
+  assertEquals(escapeHtml(undefined), "");
+});
+
+Deno.test("escapeHtml nao transforma barra ou acento", () => {
+  assertEquals(escapeHtml("Av. São João / 10"), "Av. São João / 10");
 });

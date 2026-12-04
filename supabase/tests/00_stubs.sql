@@ -143,4 +143,35 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_job_queue_dedup_open
   ON public.job_queue (dedup_key)
   WHERE dedup_key IS NOT NULL AND status IN ('PENDING','PROCESSING');
 
+-- login_attempts / blocked_ips: DDL real de 20251231132341:2-11 e 20251231115949:58-70,
+-- mais as colunas que 20260109204414:6-9 acrescenta. Lidas e escritas por
+-- check_login_lockout_v2 / record_failed_login_v2 (etapa 184).
+CREATE TABLE IF NOT EXISTS public.login_attempts (
+  id uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  email text NOT NULL,
+  ip_address inet,
+  attempt_count integer NOT NULL DEFAULT 1,
+  first_attempt_at timestamp with time zone NOT NULL DEFAULT now(),
+  last_attempt_at timestamp with time zone NOT NULL DEFAULT now(),
+  locked_until timestamp with time zone,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  user_agent text,
+  is_suspicious boolean DEFAULT false,
+  block_reason text
+);
+
+CREATE TABLE IF NOT EXISTS public.blocked_ips (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  ip_address inet NOT NULL UNIQUE,
+  reason text NOT NULL,
+  blocked_by uuid,
+  blocked_at timestamp with time zone DEFAULT now(),
+  expires_at timestamp with time zone,
+  is_permanent boolean DEFAULT false,
+  attempts_count integer DEFAULT 0,
+  last_attempt_at timestamp with time zone,
+  metadata jsonb DEFAULT '{}'::jsonb,
+  created_at timestamp with time zone DEFAULT now()
+);
+
 INSERT INTO public.geo_defaults (id) VALUES (true) ON CONFLICT DO NOTHING;

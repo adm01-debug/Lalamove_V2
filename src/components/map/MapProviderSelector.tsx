@@ -9,7 +9,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useMapSettings, type MapProvider } from '@/hooks/useMapSettings';
-import { useEffectiveMapProvider } from '@/hooks/useMapProviderPolicy';
+import { useEffectiveMapProvider, google3dAvailable } from '@/hooks/useMapProviderPolicy';
+import { USING_OWN_KEY } from '@/components/map/hooks/useGoogleMapsLoader';
 import { openExternal } from '@/lib/html';
 
 interface ProviderOption {
@@ -25,9 +26,17 @@ const OPTIONS: ProviderOption[] = [
   { id: 'google-roadmap', label: 'Google Ruas', icon: MapIcon, hint: 'Google' },
   { id: 'google-hybrid', label: 'Google Satélite', icon: Satellite, hint: 'Google' },
   { id: 'google-3d', label: 'Google Earth 3D', icon: Globe, hint: 'Beta' },
-  { id: 'osm', label: 'OpenStreetMap', icon: MapIcon, hint: 'Grátis' },
-  { id: 'esri-sat', label: 'Esri Satélite', icon: Satellite, hint: 'Grátis' },
+  { id: 'osm', label: 'OpenStreetMap', icon: MapIcon, hint: 'Grátis · sem garantia' },
+  { id: 'esri-sat', label: 'Esri Satélite', icon: Satellite, hint: 'Grátis · sem garantia' },
 ];
+
+/**
+ * Etapa 187: `google-3d` depende de `maps3d`, ausente no canal `weekly` usado
+ * com a chave própria — oferecer a opção nesse modo dava retângulo vazio.
+ */
+function visibleForSelector(usingOwnKey: boolean): ProviderOption[] {
+  return OPTIONS.filter((o) => o.id !== 'google-3d' || google3dAvailable(usingOwnKey));
+}
 
 interface MapProviderSelectorProps {
   externalCoords?: { lat: number; lng: number } | null;
@@ -37,8 +46,9 @@ interface MapProviderSelectorProps {
 export function MapProviderSelector({ externalCoords, className = '' }: MapProviderSelectorProps) {
   const setProvider = useMapSettings((s) => s.setPreferredProvider);
   const { provider, allowed } = useEffectiveMapProvider();
-  const visibleOptions = OPTIONS.filter((o) => allowed.includes(o.id));
-  const current = OPTIONS.find((o) => o.id === provider) ?? OPTIONS[0];
+  const options = visibleForSelector(USING_OWN_KEY);
+  const visibleOptions = options.filter((o) => allowed.includes(o.id));
+  const current = options.find((o) => o.id === provider) ?? options[0];
   const CurrentIcon = current.icon;
 
   const lat = externalCoords?.lat;
@@ -60,8 +70,7 @@ export function MapProviderSelector({ externalCoords, className = '' }: MapProvi
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-64">
           <DropdownMenuLabel>Escolher provider</DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          {visibleOptions.map((opt) => {
+          <DropdownMenuSeparator />          {visibleOptions.map((opt) => {
             const Icon = opt.icon;
             return (
               <DropdownMenuItem
@@ -77,6 +86,11 @@ export function MapProviderSelector({ externalCoords, className = '' }: MapProvi
               </DropdownMenuItem>
             );
           })}
+          <DropdownMenuSeparator />
+          <p className="px-2 py-1.5 text-[10px] leading-tight text-muted-foreground">
+            As opções grátis usam servidores públicos (OpenStreetMap/Esri) sem contrato de
+            disponibilidade: em caso de bloqueio, o mapa volta ao estilo Mapbox.
+          </p>
         </DropdownMenuContent>
       </DropdownMenu>
 

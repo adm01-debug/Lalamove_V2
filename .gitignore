@@ -56,3 +56,6 @@ deno.lock
 
 # Artefatos locais do CLI do Supabase (link do projeto, versoes de servico)
 supabase/.temp/
+
+# Relatorio de cobertura do vitest (--coverage, job test do ci.yml)
+coverage/

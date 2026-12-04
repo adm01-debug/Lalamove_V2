@@ -1,10 +1,12 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { AlertConfigCard } from './AlertConfigCard';
 import type { AlertConfiguration } from '@/hooks/useAlertConfigurations';
 
+const { mockMutate } = vi.hoisted(() => ({ mockMutate: vi.fn() }));
+
 vi.mock('@/hooks/useAlertConfigurations', () => ({
-  useUpdateAlertConfiguration: () => ({ mutate: vi.fn(), isPending: false }),
+  useUpdateAlertConfiguration: () => ({ mutate: mockMutate, isPending: false }),
   useDeleteAlertConfiguration: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 vi.mock('@/hooks/useTestNotification', () => ({
@@ -81,5 +83,58 @@ describe('AlertConfigCard — eventos geo (etapa 72)', () => {
     fireEvent.click(screen.getByLabelText('Editar configuração'));
     const preview = document.querySelector('.whitespace-pre-wrap');
     expect(preview!.textContent).toContain('{{variavel_inexistente}}');
+  });
+});
+
+describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
+  beforeEach(() => mockMutate.mockReset());
+
+  function abrirEdicao() {
+    fireEvent.click(screen.getByLabelText('Editar configuração'));
+  }
+  function campo(placeholder: RegExp): HTMLInputElement {
+    return screen.getByPlaceholderText(placeholder) as HTMLInputElement;
+  }
+
+  it('reabre o formulário com os valores atuais, descartando o que foi digitado e não salvo', () => {
+    const config = makeConfig({ whatsapp_numbers: ['5511999999999'], email_addresses: ['a@b.com'] });
+    render(<AlertConfigCard config={config} index={0} />);
+
+    abrirEdicao();
+    fireEvent.change(campo(/^5511/), { target: { value: '5511888888888' } });
+    fireEvent.click(screen.getByText('Cancelar'));
+
+    abrirEdicao();
+    expect(campo(/^5511/).value).toBe('5511999999999');
+    expect(campo(/@/).value).toBe('a@b.com');
+  });
+
+  it('mantém o diálogo aberto enquanto salva e só fecha no sucesso', () => {
+    render(<AlertConfigCard config={makeConfig()} index={0} />);
+    abrirEdicao();
+    fireEvent.change(campo(/^5511/), { target: { value: '5511977776666' } });
+    fireEvent.click(screen.getByText('Salvar'));
+
+    expect(mockMutate).toHaveBeenCalledTimes(1);
+    expect(campo(/^5511/).value).toBe('5511977776666');
+
+    const [, opcoes] = mockMutate.mock.calls[0];
+    expect(opcoes?.onSuccess).toBeTypeOf('function');
+    act(() => opcoes.onSuccess());
+    expect(screen.queryByPlaceholderText(/^5511/)).toBeNull();
+  });
+
+  it('envia a versão carregada como trava e descarta destinatário vazio de vírgula final', () => {
+    const config = makeConfig({ updated_at: '2026-03-01T10:00:00Z' });
+    render(<AlertConfigCard config={config} index={0} />);
+    abrirEdicao();
+    fireEvent.change(campo(/@/), { target: { value: 'x@y.com, ' } });
+    fireEvent.change(campo(/^#/), { target: { value: '#alertas,' } });
+    fireEvent.click(screen.getByText('Salvar'));
+
+    const [payload] = mockMutate.mock.calls[0];
+    expect(payload.esperadoUpdatedAt).toBe('2026-03-01T10:00:00Z');
+    expect(payload.updates.email_addresses).toEqual(['x@y.com']);
+    expect(payload.updates.slack_channels).toEqual(['#alertas']);
   });
 });

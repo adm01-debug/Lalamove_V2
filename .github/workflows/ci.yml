@@ -6,8 +6,15 @@ on:
   pull_request:
     branches: [main]
 
+# Mesma trava dos outros workflows: um push novo cancela o run anterior da
+# mesma branch, menos na main, onde o deploy roda neste mesmo arquivo.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   lint-and-typecheck:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -25,6 +32,7 @@ jobs:
       - run: npx tsc --noEmit -p tsconfig.node.json
 
   test:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
     steps:
@@ -34,9 +42,10 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - run: npx vitest run --reporter=verbose
+      - run: npx vitest run --coverage --reporter=verbose
 
   e2e:
+    timeout-minutes: 15
     name: E2E (Playwright)
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
@@ -66,6 +75,7 @@ jobs:
 
 
   build:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     needs: [test, contract-tests]
     steps:
@@ -78,6 +88,7 @@ jobs:
       - run: npm run build
 
   guard-agents-md:
+    timeout-minutes: 15
     name: Guarda AGENTS.md / docs/agentes
     runs-on: ubuntu-24.04
     steps:
@@ -95,8 +106,18 @@ jobs:
           CLAUDE_MD_BASE=origin/main node scripts/ci/check-agents-md-integrity.mjs
       - name: Testa o lint de mensagem de commit
         run: node --test scripts/ci/*.unit.mjs
+      - name: Guarda de divida de lint (so falha em issue nova)
+        env:
+          # Em PR compara com a branch de destino; em push na main, com o commit anterior.
+          BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          git fetch origin "$BASE_REF" --quiet || true
+          node scripts/ci/lint-ratchet.mjs --base "origin/$BASE_REF"
+      - name: Confere a quarentena de E2E (prazo e forma)
+        run: node scripts/ci/check-quarantine.mjs
 
   security:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -113,6 +134,7 @@ jobs:
         run: node scripts/ci/check-repo-secrets.mjs
 
   contract-tests:
+    timeout-minutes: 30
     name: Deno Contract Tests
     runs-on: ubuntu-24.04
     steps:
@@ -124,9 +146,12 @@ jobs:
       # Login por biometria: verifica assinatura ECDSA real, origin, rpId,
       # expiracao e replay do contador. Se quebrar, o painel
       # volta a aceitar entrada sem conferir a assinatura do passkey.
+      # cors.test.ts e cors-edges.test.ts: o segundo le o fonte das edges para
+      # garantir que lalamove-webhook, llm-wh e job-worker usam corsFor(req) em
+      # vez de origem fixa ou curinga (etapa 198). Ficou fora do CI ate agora.
       - name: Run Edge Function contract tests (in-memory)
         run: |
-          deno test --allow-net --allow-env \
+          deno test --allow-net --allow-env --allow-read \
             supabase/functions/_shared/contract.test.ts \
             supabase/functions/_shared/template.test.ts \
             supabase/functions/lalamove-webhook/security.test.ts \
@@ -134,7 +159,12 @@ jobs:
             supabase/functions/_shared/bitrix24-token.test.ts \
             supabase/functions/new-device-alert/client-ip.test.ts \
             supabase/functions/passkey-login/verify.test.ts \
-            supabase/functions/_shared/approachRange.test.ts
+            supabase/functions/_shared/approachRange.test.ts \
+            supabase/functions/bitrix24-process-queue/concurrency.test.ts \
+            supabase/functions/_shared/cors.test.ts \
+            supabase/functions/_shared/lalamove-rate-limits.test.ts \
+            supabase/functions/_shared/cors-edges.test.ts \
+            supabase/functions/_shared/error-boundary-lalamove.test.ts
       # Coletor de CSP: parser, sanitizacao e rate limit sem rede. Se quebrar, o
       # report-uri do vercel.json aponta para uma funcao que nao responde.
       - name: Run CSP report collector tests
@@ -187,6 +217,7 @@ jobs:
         run: deno test --allow-net --allow-env supabase/functions/lalamove-uapi/
 
   sql-geo-tests:
+    timeout-minutes: 30
     name: SQL Geo Trigger Tests
     runs-on: ubuntu-24.04
     # O trigger geo_evaluate_tracking e o codigo que decide aproximacao, chegada,
@@ -216,6 +247,7 @@ jobs:
         run: bash supabase/tests/run.sh
 
   edge-integration-tests:
+    timeout-minutes: 30
     name: Deno Edge Function I/O Integration Tests
     runs-on: ubuntu-24.04
     # Testes de I/O reais chamam as Edge Functions IMPLANTADAS; sÃ³ rodam quando
@@ -239,6 +271,7 @@ jobs:
         run: deno test --allow-net --allow-env --allow-read supabase/functions/_shared/contract.integration.test.ts
 
   geo-sql-tests:
+    timeout-minutes: 30
     name: Geo geometry SQL tests
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
@@ -271,6 +304,7 @@ jobs:
         run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_functions.test.sql
 
   geo-trigger-sql-tests:
+    timeout-minutes: 30
     name: Geo trigger SQL tests
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
@@ -309,6 +343,7 @@ jobs:
         run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_trigger.test.sql
 
   deploy:
+    timeout-minutes: 15
     needs: build
     runs-on: ubuntu-24.04
     if: github.ref == 'refs/heads/main'

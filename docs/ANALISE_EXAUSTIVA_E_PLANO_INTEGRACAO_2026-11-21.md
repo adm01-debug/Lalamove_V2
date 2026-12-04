@@ -255,7 +255,7 @@ Ordenados por impacto no negócio. Linhas referem-se a `main @ 18c9d83`.
 | B20 | **Média** | `lalamove-webhook` `WEBHOOK_MAX_AGE_MS` (l.117) | anti-replay de 5 min contra `payload.timestamp` ISO; oficial é epoch e a Lalamove retenta por até 24 h | retentativas legítimas rejeitadas com 409 |
 | B21 | **Média** | `bitrix24-sync/index.ts` | integra com **deals** (`crm.deal.update`, campos `UF_CRM_LALAMOVE_ID`…) via OAuth2; a operação usa **SPA 1690** (`crm.item.*`, campos `ufCrm276_*`) via webhook de entrada; `bitrix24_stage_mappings` vazia; `BITRIX24_CLIENT_*` ausentes | integração Bitrix24 do repo não se aplica ao processo real |
 | B22 | **Média** | `src/lib/lalamove-api.ts` | contrato de ações (`quote`, `order_create`, `user`, `update_v3_keys`…) é o do proxy externo; a edge `lalamove-api` usa outro (`quotation`, `order`…) | duas APIs internas para a mesma coisa; telas que usam o gateway nunca funcionarão sem o proxy |
-| B23 | **Baixa** | `lalamove-api` `persistRateLimit` (l.39-41) | lê `ratelimits-limit` sem sufixo; a Lalamove envia `ratelimits-limit-{endpoint}` | telemetria de quota sempre nula (o gateway trata certo) |
+| B23 | **Resolvida (etapa 205)** | `lalamove-api` `persistRateLimit` | lia `ratelimits-limit` sem sufixo; a Lalamove envia `ratelimits-limit-{endpoint}`. Agora `_shared/lalamove-rate-limits.ts` faz a varredura por prefixo única, usada por `lalamove-api` e `lalamove-gateway`, com `usage_ratio` de 0 a 1 nos dois | `lalamove_rate_limits` preenchida; aviso de quota crítica deixa de ser código morto |
 | B24 | **Baixa** | `lalamove_f0*.json`, `lalamove_bundle_import.json`, `*.md/html/docx/pdf`, `docs/` | `sk_prod_*`, `pk_prod_*`, chave DistanceMatrix e senha do portal em texto puro, no repo **público** | chaves comprometidas; rotação obrigatória |
 | B25 | **Baixa** | `docs/LALAMOVE_SCORECARD.md`, `docs/pendencias/P-12` | avaliam código, não comportamento em produção | decisões tomadas sobre premissa falsa ("integração completa") |
 
@@ -337,7 +337,7 @@ Sete fases, em ordem de dependência. Cada item é uma branch/PR (`claude/<tipo>
 | 2.5 | `change-driver`: motivos oficiais (4), corrigir insert do histórico | 422 `ERR_CHANGE_DRIVER` tratado |
 | 2.6 | `get-order`/`fetch-order`/`sync`: mapa de status completo (`DELIVERING`→`DELIVERING`), persistir `stops[].POD/POP` em `lalamove_stops`/`stop_proofs`, `driverId` → `GET drivers` só quando `!== ""` | `fetch-order` de um pedido COMPLETED real popula POD/POP |
 | 2.7 | `set-webhook`: gravar em `lalamove_webhook_config` | registro local = URL ativa |
-| 2.8 | `persistRateLimit`: ler `ratelimits-*-{endpoint}` | `lalamove_rate_limits.limit_total` preenchido |
+| 2.8 | ✅ `persistRateLimit`: ler `ratelimits-*-{endpoint}` (etapa 205 — helper em `_shared/lalamove-rate-limits.ts`) | `lalamove_rate_limits.limit_total` preenchido |
 | 2.9 | `LALAMOVE_BASE_URL` por ambiente (sandbox nas PRs, produção no `main`) + secrets `LALAMOVE_SANDBOX_KEY/SECRET` | mesma edge, dois ambientes |
 | 2.10 | Testes Deno de contrato com as fixtures da Fase 0.4 (`_shared/contract.test.ts`) | CI `contract-tests` verde |
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Bell, Webhook, X, Plus, Loader2 } from 'lucide-react';
 import { useAlertConfigurations, useCreateAlertConfiguration } from '@/hooks/useAlertConfigurations';
 import type { Database } from '@/integrations/supabase/types';
@@ -58,6 +58,26 @@ export function AlertConfigurationsPage() {
   const [newType, setNewType] = useState('');
   const [newWhatsapp, setNewWhatsapp] = useState('');
   const [newEmails, setNewEmails] = useState('');
+
+  // Canal ligado em alguma configuracao mas sem nenhum destinatario cadastrado:
+  // a notificacao nao sai. E o estado real, lido dos proprios dados da tela.
+  const pendingChannels = useMemo(() => {
+    const defs = [
+      { key: 'whatsapp', label: 'WhatsApp', secret: 'EVOLUTION_API_KEY', enabled: 'notify_whatsapp' },
+      { key: 'email', label: 'E-mail', secret: 'RESEND_API_KEY', enabled: 'notify_email' },
+      { key: 'slack', label: 'Slack', secret: 'SLACK_WEBHOOK_URL', enabled: 'notify_slack' },
+    ] as const;
+    type Config = NonNullable<typeof configs>[number];
+    const comDestino = (c: Config, key: string) =>
+      key === 'slack' ? (c.slack_channels?.length ?? 0) > 0
+        : key === 'email' ? (c.email_addresses?.length ?? 0) > 0
+          : (c.whatsapp_numbers?.length ?? 0) > 0;
+    return defs
+      .filter((d) =>
+        (configs ?? []).some((c) => Boolean(c[d.enabled as keyof typeof c]) && !comDestino(c, d.key)),
+      )
+      .map((d) => ({ key: d.key, label: d.label, secret: d.secret }));
+  }, [configs]);
   const [newSlack, setNewSlack] = useState('');
 
   // Um alerta pode ter varias linhas (uma por canal). "Ja configurado" e por
@@ -118,17 +138,31 @@ export function AlertConfigurationsPage() {
         <div className="flex items-center gap-3"><Badge variant="gradient" size="lg" className="gap-1.5"><Bell className="w-4 h-4" />{configs?.filter(c => c.is_enabled).length || 0} ativos</Badge><Button variant="gradient" size="sm" className="gap-1.5" onClick={() => setIsCreating(true)} disabled={availableTypes.length === 0}><Plus className="w-4 h-4" />Nova config.</Button></div>
       </div>
 
-      <Card variant="glass" className="border-warning/40 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-warning/5 to-amber/5" />
-        <CardContent className="flex items-center gap-4 py-5 relative">
-          <div className="p-3 rounded-xl bg-gradient-to-br from-warning/20 to-amber/20 shadow-lg shadow-warning/10"><Webhook className="w-6 h-6 text-warning" /></div>
-          <div className="flex-1">
-            <p className="text-sm font-semibold text-foreground">Secrets de notificação pendentes</p>
-            <p className="text-sm text-muted-foreground mt-0.5">Configure <code className="text-xs bg-secondary px-1.5 py-0.5 rounded font-mono">EVOLUTION_API_KEY</code>, <code className="text-xs bg-secondary px-1.5 py-0.5 rounded font-mono">RESEND_API_KEY</code> e <code className="text-xs bg-secondary px-1.5 py-0.5 rounded font-mono">SLACK_WEBHOOK_URL</code> para ativar as notificações.</p>
-          </div>
-          <Button variant="warning" size="sm">Configurar</Button>
-        </CardContent>
-      </Card>
+      {/* O aviso so aparece para canais ligados sem destino cadastrado. */}
+      {pendingChannels.length > 0 && (
+        <Card variant="glass" className="border-warning/40 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-warning/5 to-amber/5" />
+          <CardContent className="flex items-center gap-4 py-5 relative">
+            <div className="p-3 rounded-xl bg-gradient-to-br from-warning/20 to-amber/20 shadow-lg shadow-warning/10"><Webhook className="w-6 h-6 text-warning" /></div>
+            <div className="flex-1">
+              <p className="text-sm font-semibold text-foreground">Canais ligados sem destino</p>
+              <p className="text-sm text-muted-foreground mt-0.5">
+                {pendingChannels.map((c, i) => (
+                  <span key={c.key}>
+                    {i > 0 ? ', ' : ''}
+                    {c.label}{' '}
+                    <code className="text-xs bg-secondary px-1.5 py-0.5 rounded font-mono">{c.secret}</code>
+                  </span>
+                ))}{' '}
+                — ligados sem nenhum destinatário. Cadastre ao menos um destino no cartão do alerta.
+              </p>
+            </div>
+            <Button variant="warning" size="sm" asChild>
+              <a href="#configuracoes">Configurar</a>
+            </Button>
+          </CardContent>
+        </Card>
+      )}
 
       {isLoading ? <LoadingSkeleton /> : error ? (
         <Card variant="glass" className="border-destructive/40"><CardContent className="py-8 text-center"><div className="p-4 rounded-full bg-destructive/10 w-fit mx-auto mb-4"><X className="w-8 h-8 text-destructive" /></div><p className="text-destructive font-medium">Erro ao carregar configurações</p><p className="text-sm text-muted-foreground mt-1">{error.message}</p><Button variant="outline" size="sm" className="mt-4" onClick={() => void refetch()}>Tentar novamente</Button></CardContent></Card>

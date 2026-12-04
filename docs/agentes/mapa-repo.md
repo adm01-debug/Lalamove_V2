@@ -18,7 +18,7 @@ Ler quando precisar saber onde fica algo antes de buscar por texto.
 | Camada de mapas (Google Maps × Mapbox): análise, planos de 100 etapas, decisões D1–D12/M1–M10 | `docs/planos/README.md`, `docs/planos/ANALISE_GOOGLE_MAPS_X_LALAMOVE_V2.md`, `docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md`, `docs/planos/PLANO_MAPBOX_100_ETAPAS.md`, `docs/MAPBOX.md` |
 | Histórico | `CHANGELOG.md`, `docs/LALAMOVE_MASTER_ANALYSIS.md`, `docs/LALAMOVE_SCORECARD.md`, os `lalamove_*.md/html/docx/pdf` da raiz — contexto, **não** fonte de verdade |
 
-Nenhum desses docs é gerado por script: todos foram escritos à mão em sessões anteriores e **podem estar
+Nenhum dos docs listados acima é gerado por script; **são gerados**: `docs/contexto/**` (workflow `contexto.yml`, publica na branch `contexto`) e `inventario/estado/*.json` (workflow `inventario-estado-semanal.yml`) — editar esses à mão se perde na próxima execução. todos foram escritos à mão em sessões anteriores e **podem estar
 desatualizados** (o `docs/DEPLOYMENT.md`, por exemplo, ainda descreve só o deploy pela Lovable). Divergência
 entre doc e código: o código ganha; corrija o doc no mesmo PR.
 
@@ -31,7 +31,7 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | `src/components/` | 131 componentes em `ui/` (shadcn) + por domínio: `dashboard/`, `orders/`, `drivers/`, `map/`, `alerts/`, `approvals/`, `notifications/`, `reports/`, `webhooks/`, `health/`, `admin/`, `auth/`, `layout/`, `pwa/`, `debug/`, `lalamove/` |
 | `src/hooks/` | 82 hooks (`useLalamove`, `useLalamoveUapi`, `useJobQueue`, `usePermissions`, `useMFA`, `useDrivers`, `useApproval*`, `useCache*`, `useMetrics`…) + `__tests__/` |
 | `src/lib/` | regra de negócio do Lalamove fora do React: `lalamove-api.ts`, `lalamoveValidation.ts`, `lalamoveGuards.ts`, `lalamoveTimeline.ts`, `lalamoveErrors.ts`, `lalamoveOrderEdit.ts`, `uapi-proxy.ts`, `cep.ts`, `phone.ts`, `bitrix-config.ts` |
-| `src/utils/` | `circuitBreaker.ts`, `logger.ts`, `exportUtils.ts`, `alertSounds.ts`, `timeUtils.ts`, `webVitals.ts` |
+| `src/utils/` | `logger.ts`, `exportUtils.ts`, `alertSounds.ts`, `timeUtils.ts`, `webVitals.ts` |
 | `src/services/` | `errorMonitoring.ts` (as classes de domínio citadas no `README` vivem em `src/lib/` e nas edges) |
 | `src/integrations/supabase/` | `client.ts`, `types.ts` (**gerado** — não editar à mão), `previewAuthStorage.ts` |
 | `src/integrations/lovable/` | `index.ts` (auth brokerado do preview Lovable) |
@@ -41,7 +41,7 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | `supabase/migrations/` | 153 arquivos `.sql` (`20241231000000` … `20260902000000`) |
 | `supabase/config.toml` | `project_id` + `verify_jwt` por função — leia antes de criar edge nova |
 | `e2e/` | Playwright, specs `*.e2e.ts` (`login-lockout`, `mfa`, `password-reset`, `rbac`) + `helpers/auth.ts` |
-| `scripts/` | 30 scripts soltos de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-*`, `test-*`, `backup.sh`, `deploy.sh`, `health-check.sh`, `pre-commit-secrets.sh`). **Vários têm `service_role`/PAT no código** (`docs/agentes/banco.md` > Segredos commitados) e alguns reabrem RLS permissiva — não rode por impulso e não crie novos aqui |
+| `scripts/` | 30 scripts soltos de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-*`, `test-*`, `backup.sh`, `deploy.sh`, `health-check.sh`, `pre-commit-secrets.sh`). Os segredos hardcoded foram removidos (PR #80 — `docs/agentes/banco.md` > Segredos commitados) e **alguns ainda reabrem RLS permissiva** (`apply-sql-via-management-api.ts` e irmãos) — não rode por impulso e não crie novos aqui. As subpastas (`scripts/ci/` = guards que o CI roda, `scripts/inventario/`, `scripts/ai-context/`, `scripts/graphify/`) são o caminho certo |
 | raiz | só código e config do app; entregáveis de análise e dados de negócio saíram da raiz na etapa 057 (`docs/integracoes/README.md`). Workflows do **n8n** ficam em `n8n/workflows/`, fora do build do front |
 | `Makefile` | atalhos de Supabase local (`make start/stop/db-reset/db-migrate/backup/deploy`) |
 

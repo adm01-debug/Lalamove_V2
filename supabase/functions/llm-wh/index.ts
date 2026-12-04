@@ -6,6 +6,7 @@ import {
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
+import { corsFor } from "../_shared/cors.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
 // This is a lightweight proxy that forwards Lalamove webhook calls
@@ -16,21 +17,15 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 
 serve(async (req) => {
-  const corsHeaders = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-lalamove-signature',
-  };
-
   if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
-
   try {
     if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
       console.error('[Webhook Proxy] Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY');
       return new Response(
         JSON.stringify({ error: 'Server configuration error' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
       );
     }
 
@@ -42,13 +37,13 @@ serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("llm-wh", contractVersion);
     const parsedBody = parseJsonText(rawBody, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
     const contract = validateContract(
       getSchema("llm-wh", contractVersion),
       parsedBody.value,
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
     
     // Forward all relevant headers
     const forwardHeaders: Record<string, string> = {
@@ -68,6 +63,11 @@ serve(async (req) => {
       forwardHeaders['x-forwarded-for'] = clientIp;
     }
 
+    // Etapa 048: a assinatura v3 inclui o caminho da URL registrada na Lalamove.
+    // Se a URL cadastrada for este proxy, a assinatura foi calculada com
+    // /functions/v1/llm-wh, que o lalamove-webhook nao tem como adivinhar.
+    forwardHeaders['x-original-path'] = new URL(req.url).pathname;
+
     console.log(`[Webhook Proxy] Forwarding ${req.method} to lalamove-webhook`);
 
     const response = await fetch(
@@ -85,7 +85,7 @@ serve(async (req) => {
     return new Response(responseBody, {
       status: response.status,
       headers: {
-        ...corsHeaders,
+        ...corsFor(req),
         'Content-Type': 'application/json',
       },
     });
@@ -93,7 +93,7 @@ serve(async (req) => {
     console.error('[Webhook Proxy] Error:', error);
     return new Response(
       JSON.stringify({ error: 'Proxy error', message: error instanceof Error ? error.message : 'Unknown' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
   }
 });

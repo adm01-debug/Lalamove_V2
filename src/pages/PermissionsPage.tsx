@@ -78,21 +78,25 @@ export default function PermissionsPage() {
   const expandAll = () => setExpandedModules(modules);
   const collapseAll = () => setExpandedModules([]);
 
+  // O permission_id é um UUID, que já contém '-': a chave pendente usa '|' como
+  // separador, senão o parse devolve só o primeiro bloco do UUID e o banco recusa.
+  const pendingKey = (role: AppRole, permissionId: string) => `${role}|${permissionId}`;
+
   const getEffectivePermission = (permissionId: string) => {
-    const key = `${selectedRole}-${permissionId}`;
+    const key = pendingKey(selectedRole, permissionId);
     return key in pendingChanges ? pendingChanges[key] : (permissionMatrix[selectedRole]?.[permissionId] || false);
   };
 
   const handleTogglePermission = (permissionId: string) => {
     if (selectedRole === 'admin') return;
-    const key = `${selectedRole}-${permissionId}`;
+    const key = pendingKey(selectedRole, permissionId);
     setPendingChanges(prev => ({ ...prev, [key]: !getEffectivePermission(permissionId) }));
   };
 
   const handleToggleModuleAll = (module: string, value: boolean) => {
     if (selectedRole === 'admin') return;
     const changes: Record<string, boolean> = {};
-    (groupedPermissions[module] || []).forEach(p => { changes[`${selectedRole}-${p.id}`] = value; });
+    (groupedPermissions[module] || []).forEach(p => { changes[pendingKey(selectedRole, p.id)] = value; });
     setPendingChanges(prev => ({ ...prev, ...changes }));
   };
 
@@ -106,13 +110,21 @@ export default function PermissionsPage() {
   const saveChanges = async () => {
     setSaving(true);
     try {
+      const falhas: string[] = [];
       for (const [key, value] of Object.entries(pendingChanges)) {
-        const [role, permissionId] = key.split('-') as [AppRole, string];
+        const [role, permissionId] = key.split('|') as [AppRole, string];
         const current = permissionMatrix[role]?.[permissionId] || false;
         if (value !== current) {
-          if (value) await supabase.from('role_permissions').insert({ role, permission_id: permissionId });
-          else await supabase.from('role_permissions').delete().eq('role', role).eq('permission_id', permissionId);
+          // O PostgREST devolve erro no corpo, não por exceção: sem checar aqui o
+          // laço seguia e o toast dizia "salvo" com nada gravado.
+          const { error } = value
+            ? await supabase.from('role_permissions').insert({ role, permission_id: permissionId })
+            : await supabase.from('role_permissions').delete().eq('role', role).eq('permission_id', permissionId);
+          if (error) falhas.push(permissionId);
         }
+      }
+      if (falhas.length > 0) {
+        throw new Error(`${falhas.length} de ${Object.keys(pendingChanges).length} alteração(ões) não foram gravadas`);
       }
       setPendingChanges({});
       queryClient.invalidateQueries({ queryKey: ['role-permissions'] });

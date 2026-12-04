@@ -7,6 +7,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -50,6 +60,7 @@ import { OrderGeoEvents } from './OrderGeoEvents';
 import { evaluateOrderOperation, validatePriorityFee } from '@/lib/lalamoveOrderEdit';
 import { changeDriverReasonOptions, cancelOrderReasonOptions } from '@/lib/lalamoveReasons';
 import { useFleetMutation, UapiError } from '@/hooks/useLalamoveUapi';
+import { formatCurrency, formatDateTime } from '@/lib/format';
 
 
 interface OrderDetailModalProps {
@@ -122,6 +133,8 @@ function OrderActions({ order, onOpenChange }: { order: Order; onOpenChange: (op
   // Frota enterprise no contexto do pedido: o `driverId` da v3 é o mesmo
   // identificador aceito pelas listas de favoritos/bloqueados da UAPI.
   const fleetMutation = useFleetMutation();
+
+  const [blockConfirmOpen, setBlockConfirmOpen] = useState(false);
 
   const handleFleetAction = async (action: 'add' | 'block') => {
     if (!order.driverId) return;
@@ -352,11 +365,37 @@ function OrderActions({ order, onOpenChange }: { order: Order; onOpenChange: (op
             size="sm"
             className="gap-2"
             disabled={fleetMutation.isPending}
-            onClick={() => handleFleetAction('block')}
+            onClick={() => setBlockConfirmOpen(true)}
           >
             <Ban className="w-4 h-4" />
             Bloquear motorista
           </Button>
+
+          {/* Etapa 266: bloqueio vale para todos os pedidos futuros da conta, e
+              ficava a um clique de distancia do 'Favoritar'. */}
+          <AlertDialog open={blockConfirmOpen} onOpenChange={setBlockConfirmOpen}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Bloquear este motorista?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  {order.driverName || 'O motorista'} deixará de ser
+                  oferecido em <strong>todos os pedidos futuros</strong> da conta corporativa,
+                  não só neste. Dá para desfazer no painel de frota.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={() => {
+                    setBlockConfirmOpen(false);
+                    void handleFleetAction('block');
+                  }}
+                >
+                  Bloquear motorista
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       )}
 
@@ -424,19 +463,6 @@ function OrderActions({ order, onOpenChange }: { order: Order; onOpenChange: (op
   );
 }
 
-function formatDate(date: Date): string {
-  return date.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
-function formatCurrency(value: number, currency: string): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);
-}
 
 // forwardRef aqui evita warnings quando este modal está dentro de animações/layout
 interface StopProof {
@@ -833,7 +859,7 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
                   <p className="text-xs text-muted-foreground uppercase tracking-wide">Agendado para</p>
                   <p className="text-sm text-foreground flex items-center gap-1 mt-1">
                     <Clock className="w-4 h-4 text-muted-foreground" />
-                    {formatDate(order.scheduledAt)}
+                    {formatDateTime(order.scheduledAt)}
                   </p>
                 </div>
                 <div>
@@ -845,13 +871,13 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
                 {order.estimatedDelivery && (
                   <div>
                     <p className="text-xs text-muted-foreground uppercase tracking-wide">Previsão de Entrega</p>
-                    <p className="text-sm text-foreground mt-1">{formatDate(order.estimatedDelivery)}</p>
+                    <p className="text-sm text-foreground mt-1">{formatDateTime(order.estimatedDelivery)}</p>
                   </div>
                 )}
                 {order.actualDelivery && (
                   <div>
                     <p className="text-xs text-muted-foreground uppercase tracking-wide">Entrega Real</p>
-                    <p className="text-sm text-foreground mt-1">{formatDate(order.actualDelivery)}</p>
+                    <p className="text-sm text-foreground mt-1">{formatDateTime(order.actualDelivery)}</p>
                   </div>
                 )}
               </div>

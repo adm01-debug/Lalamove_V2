@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { AlertTriangle, CheckCircle2, Loader2, Trash2, Sparkles, Clock, XCircle, AlertCircle, FileWarning, Filter, Plus } from 'lucide-react';
-import { useIncidents, useCreateIncident, useResolveIncident, useDeleteIncident, Incident, CreateIncidentInput } from '@/hooks/useIncidents';
+import { useIncidents, useIncidentCounts, useCreateIncident, useResolveIncident, useDeleteIncident, Incident, CreateIncidentInput } from '@/hooks/useIncidents';
 import { useDrivers } from '@/hooks/useDrivers';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
@@ -43,6 +43,7 @@ export function IncidentsPage() {
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const { data: incidents, isLoading, isError, error, refetch } = useIncidents();
+  const { data: incidentCounts } = useIncidentCounts();
   const { data: drivers } = useDrivers();
   const createMutation = useCreateIncident();
   const resolveMutation = useResolveIncident();
@@ -67,9 +68,11 @@ export function IncidentsPage() {
   const handleResolve = () => { if (!selectedIncident) return; resolveMutation.mutate({ id: selectedIncident.id, notes: resolutionNotes }, { onSuccess: () => { setResolveDialogOpen(false); setSelectedIncident(null); setResolutionNotes(''); } }); };
   const openResolveDialog = (incident: Incident) => { setSelectedIncident(incident); setResolutionNotes(''); setResolveDialogOpen(true); };
 
-  const openCount = incidents?.filter(i => !i.resolved).length || 0;
-  const resolvedCount = incidents?.filter(i => i.resolved).length || 0;
-  const criticalCount = incidents?.filter(i => !i.resolved && (i.severity === 'HIGH' || i.severity === 'CRITICAL')).length || 0;
+  // Etapa 176: os cartoes usam o count exato do banco; o filtro em memoria so
+  // serve de fallback enquanto o count nao chegou.
+  const openCount = incidentCounts?.open ?? incidents?.filter(i => !i.resolved).length ?? 0;
+  const resolvedCount = incidentCounts?.resolved ?? incidents?.filter(i => i.resolved).length ?? 0;
+  const criticalCount = incidentCounts?.critical ?? incidents?.filter(i => !i.resolved && (i.severity === 'HIGH' || i.severity === 'CRITICAL')).length ?? 0;
 
   if (isError) {
     return <QueryState isError error={error} onRetry={refetch} />;
@@ -85,7 +88,7 @@ export function IncidentsPage() {
   );
 
   const statsCards = [
-    { label: 'Total', value: incidents?.length || 0, icon: AlertTriangle, color: 'primary' },
+    { label: 'Total', value: incidentCounts?.total ?? incidents?.length ?? 0, icon: AlertTriangle, color: 'primary' },
     { label: 'Em Aberto', value: openCount, icon: Clock, color: 'warning' },
     { label: 'Críticos', value: criticalCount, icon: XCircle, color: 'destructive' },
     { label: 'Resolvidos', value: resolvedCount, icon: CheckCircle2, color: 'success' },

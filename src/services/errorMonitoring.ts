@@ -53,11 +53,20 @@ function isDuplicate(fingerprint: string): boolean {
 }
 
 // Use raw REST API to avoid type issues with unregistered table
-async function rpcInsertError(payload: ErrorPayload, fingerprint: string, userId: string | null): Promise<void> {
+async function rpcInsertError(
+  payload: ErrorPayload,
+  fingerprint: string,
+  userId: string | null,
+  accessToken: string,
+): Promise<void> {
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
   if (!supabaseUrl || !supabaseKey) return;
+
+  // As policies da tabela sao TO authenticated; com a chave publicavel sozinha
+  // o PostgREST responde 401 e o erro se perde silenciosamente.
+  const authHeader = "Bearer " + accessToken;
 
   // Check if error already exists by fingerprint
   const checkRes = await fetch(
@@ -65,7 +74,7 @@ async function rpcInsertError(payload: ErrorPayload, fingerprint: string, userId
     {
       headers: {
         'apikey': supabaseKey,
-        'Authorization': `Bearer ${supabaseKey}`,
+        'Authorization': authHeader,
       },
     }
   );
@@ -79,7 +88,7 @@ async function rpcInsertError(payload: ErrorPayload, fingerprint: string, userId
         method: 'PATCH',
         headers: {
           'apikey': supabaseKey,
-          'Authorization': `Bearer ${supabaseKey}`,
+          'Authorization': authHeader,
           'Content-Type': 'application/json',
           'Prefer': 'return=minimal',
         },
@@ -99,7 +108,7 @@ async function rpcInsertError(payload: ErrorPayload, fingerprint: string, userId
         method: 'POST',
         headers: {
           'apikey': supabaseKey,
-          'Authorization': `Bearer ${supabaseKey}`,
+          'Authorization': authHeader,
           'Content-Type': 'application/json',
           'Prefer': 'return=minimal',
         },
@@ -129,9 +138,10 @@ async function sendError(payload: ErrorPayload): Promise<void> {
   if (isDuplicate(fingerprint)) return;
 
   try {
-    const { data: session } = await supabase.auth.getSession();
-    const userId = session?.session?.user?.id ?? null;
-    await rpcInsertError(payload, fingerprint, userId);
+    const { data } = await supabase.auth.getSession();
+    const session = data?.session;
+    if (!session?.access_token) return;
+    await rpcInsertError(payload, fingerprint, session.user?.id ?? null, session.access_token);
   } catch (err) {
     logger.warn('[ErrorMonitoring] Failed to send error:', err);
   }

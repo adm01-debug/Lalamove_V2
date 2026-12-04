@@ -12,6 +12,7 @@ import { useContractVersionUsage } from "@/hooks/useContractVersionUsage";
 import { useContractV1SunsetReadiness } from "@/hooks/useContractV1SunsetReadiness";
 import { ContractVersionMonthlyTrend } from "./ContractVersionMonthlyTrend";
 import { cn } from "@/lib/utils";
+import { formatDayMonth } from "@/lib/format";
 
 const RANGE_OPTIONS = [
   { label: "7 dias", value: 7 },
@@ -21,13 +22,6 @@ const RANGE_OPTIONS = [
 
 /** Meta de proporção de v1 abaixo da qual a remoção é considerada segura. */
 const SAFE_REMOVAL_THRESHOLD = 1; // %
-
-function formatDate(iso: string): string {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-  });
-}
 
 export function ContractVersionUsagePanel() {
   const [days, setDays] = useState<number>(30);
@@ -221,7 +215,7 @@ export function ContractVersionUsagePanel() {
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                   <XAxis
                     dataKey="date"
-                    tickFormatter={formatDate}
+                    tickFormatter={(v: string) => formatDayMonth(`${v}T00:00:00`)}
                     tick={{ fontSize: 11 }}
                     className="text-muted-foreground"
                   />
@@ -233,7 +227,7 @@ export function ContractVersionUsagePanel() {
                   />
                   <Tooltip
                     formatter={(value) => [`${value as number}%`, "Proporção v1"]}
-                    labelFormatter={(label) => formatDate(String(label))}
+                    labelFormatter={(label) => formatDayMonth(`${String(label)}T00:00:00`)}
                     contentStyle={{
                       background: "hsl(var(--popover))",
                       border: "1px solid hsl(var(--border))",
