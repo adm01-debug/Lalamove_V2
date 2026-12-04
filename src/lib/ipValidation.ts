@@ -88,6 +88,20 @@ export const ipWhitelistFormSchema = z
     if (!parsed.ok) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['ip_address'], message: parsed.error });
     }
+    // O banco guarda cidr_range como TEXT e so converte em `::inet` dentro de
+    // is_ip_whitelisted. Um valor malformado gravado aqui fazia a funcao inteira
+    // lancar 22P02 e derrubar a checagem de IP para todo mundo.
+    const faixa = (data.cidr_range ?? '').trim();
+    if (faixa) {
+      const cidr = validateIpOrCidr(faixa);
+      if (!cidr.ok || cidr.value.indexOf('/') === -1) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['cidr_range'],
+          message: 'Faixa CIDR inv\u00e1lida. Use endere\u00e7o/prefixo, ex: 192.168.1.0/24',
+        });
+      }
+    }
   });
 
 /** Grava o IP no formato que a coluna INET aceita (sem espacos, CIDR preservado). */
