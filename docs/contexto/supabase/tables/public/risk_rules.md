@@ -1,6 +1,6 @@
 # public.risk_rules
 
-> Regras configuraveis para calculo de risk score dos motoristas.
+> Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador (evaluate-driver/index.ts, evaluateCondition): total_deliveries, completed_deliveries, failed_deliveries, cancelled_deliveries, rating, risk_score, failure_rate, success_rate, completion_rate, avg_delay_minutes, incident_count, days_since_registration, external_rating, external_total_deliveries, external_success_rate.
 
 | propriedade | valor |
 |---|---|

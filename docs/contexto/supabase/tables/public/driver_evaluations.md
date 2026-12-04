@@ -46,7 +46,7 @@
 | driver_evaluations_completed_deliveries_non_negative | CHECK | `CHECK (completed_deliveries IS NULL OR completed_deliveries >= 0)` |  |  | sim |
 | driver_evaluations_completed_lte_total | CHECK | `CHECK (completed_deliveries IS NULL OR total_deliveries IS NULL OR completed_deliveries <= total_deliveries)` |  |  | sim |
 | driver_evaluations_driver_id_fkey | FOREIGN KEY | `FOREIGN KEY (driver_id) REFERENCES drivers(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| driver_evaluations_failure_rate_range | CHECK | `CHECK (failure_rate IS NULL OR failure_rate >= 0::numeric AND failure_rate <= 1::numeric)` |  |  | sim |
+| driver_evaluations_failure_rate_range | CHECK | `CHECK (failure_rate IS NULL OR failure_rate >= 0::numeric AND failure_rate <= 100::numeric)` |  |  | sim |
 | driver_evaluations_incident_count_non_negative | CHECK | `CHECK (incident_count IS NULL OR incident_count >= 0)` |  |  | sim |
 | driver_evaluations_order_id_fkey | FOREIGN KEY | `FOREIGN KEY (order_id) REFERENCES lalamove_orders(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | driver_evaluations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |

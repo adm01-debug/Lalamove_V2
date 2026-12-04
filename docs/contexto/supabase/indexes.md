@@ -222,6 +222,7 @@ Uso e tamanho em `stats.md`.
 | public.notification_messages | notification_messages_recipient_created_idx | btree | recipient_phone, created_at | não | sim |  |
 | public.notification_optouts | notification_optouts_created_by_idx | btree | created_by | não | sim |  |
 | public.notification_optouts | notification_optouts_pkey | btree | phone | sim | sim |  |
+| public.notification_optouts | uq_notification_optouts_norm | btree |  | sim | sim |  |
 | public.notification_routes | notification_routes_event_idx | btree | event | não | sim | `is_enabled` |
 | public.notification_routes | notification_routes_pkey | btree | event, role | sim | sim |  |
 | public.notification_routes | notification_routes_updated_by_idx | btree | updated_by | não | sim |  |

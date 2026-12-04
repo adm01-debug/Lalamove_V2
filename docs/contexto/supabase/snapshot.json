@@ -15668,7 +15668,7 @@
           "failure_rate"
         ],
         "deferrable": false,
-        "definition": "CHECK (failure_rate IS NULL OR failure_rate >= 0::numeric AND failure_rate <= 1::numeric)",
+        "definition": "CHECK (failure_rate IS NULL OR failure_rate >= 0::numeric AND failure_rate <= 100::numeric)",
         "name": "driver_evaluations_failure_rate_range",
         "on_delete": null,
         "on_update": null,
@@ -19944,6 +19944,15 @@
           "jobname": "lalamove_uapi_token_refresh_hourly",
           "schedule": "17 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_processing_logs();",
+          "database": "postgres",
+          "jobid": 50,
+          "jobname": "cleanup_processing_logs_daily",
+          "schedule": "35 3 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -20061,13 +20070,19 @@
             {
               "file": "supabase/migrations/20261126130000_geo_jobs_freshness.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.geo_budget_notify_if_needed",
             "public.geo_emit_event",
+            "public.notify_lalamove_quota_low",
+            "public.notify_webhook_security_event",
             "public.refresh_geo_jobs"
           ],
           "triggers": [],
@@ -20301,9 +20316,13 @@
             {
               "file": "supabase/migrations/20260723173506_f797adca-6a56-4477-b962-b1a865de6238.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.notify_lalamove_quota_low",
@@ -20627,10 +20646,16 @@
             {
               "file": "supabase/migrations/20261123160000_job_queue_processing_log.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "50:cleanup_processing_logs_daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -20971,9 +20996,13 @@
             {
               "file": "supabase/migrations/20261123120000_geo_budget_cron.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.geo_evaluate_tracking"
@@ -21049,9 +21078,13 @@
             {
               "file": "supabase/migrations/20261122131000_geo_eta_delay.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.geo_evaluate_tracking",
@@ -21092,9 +21125,13 @@
             {
               "file": "supabase/migrations/20261122131000_geo_eta_delay.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.geo_evaluate_tracking"
@@ -21341,6 +21378,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_window interval",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useCronJobsHealth.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "A-060 / etapa 170: status real das chamadas disparadas por cron via pg_net. Janela maxima 6h (TTL do pg_net). Retorna vazio quando nada foi registrado.",
+        "config": [
+          "search_path=public, net"
+        ],
+        "definition": null,
+        "definition_sha": "7c6af52458118e9b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_http_cron_health",
+        "owner": "postgres",
+        "returns": "TABLE(status_code integer, timed_out boolean, total bigint, first_seen timestamp with time zone, last_seen timestamp with time zone, last_error_sample text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_limit integer, p_types text[]",
@@ -21676,7 +21748,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 60,
+          "code_total_files": 61,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
@@ -21684,6 +21756,7 @@
             "public.ensure_tracking_events_partition",
             "public.get_contract_v1_sunset_readiness",
             "public.get_cron_jobs_health",
+            "public.get_http_cron_health",
             "public.get_user_permissions",
             "public.get_user_roles",
             "public.refresh_cache_view"
@@ -22162,6 +22235,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useJobQueue.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/job-worker/index.ts",
               "hits": 2
             },
@@ -22178,7 +22255,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -22568,12 +22645,12 @@
           ],
           "views": []
         },
-        "comment": null,
+        "comment": "Grava o alerta de quota da Lalamove e enfileira o job de entrega (etapa 039).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9771bd952b124bbb",
+        "definition_sha": "21c8bb4164e7aa48",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -22605,12 +22682,12 @@
           ],
           "views": []
         },
-        "comment": null,
+        "comment": "Grava o alerta de seguranca do webhook e enfileira o job de entrega (etapa 039).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "169f64379855f4cb",
+        "definition_sha": "16290252611f032e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -28161,6 +28238,18 @@
         "table": "notification_optouts"
       },
       {
+        "columns": [],
+        "definition": "CREATE UNIQUE INDEX uq_notification_optouts_norm ON public.notification_optouts USING btree (normalize_br_phone(phone))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_notification_optouts_norm",
+        "predicate": null,
+        "schema": "public",
+        "table": "notification_optouts"
+      },
+      {
         "columns": [
           "event"
         ],
@@ -30881,6 +30970,48 @@
         "name": "geo_evaluate_tracking_notify_delivery",
         "statements": [],
         "version": "20261128230000"
+      },
+      {
+        "name": "optouts_indice_unico_normalizado",
+        "statements": 2,
+        "statements_sha": "44e7fb583164dda3",
+        "version": "20261129090000"
+      },
+      {
+        "name": "alertas_seguranca_enfileiram_entrega",
+        "statements": 4,
+        "statements_sha": "500d05a582f67d04",
+        "version": "20261203230000"
+      },
+      {
+        "name": "job_queue_remove_policies_permissivas",
+        "statements": 5,
+        "statements_sha": "41e513900389b7d9",
+        "version": "20261203235000"
+      },
+      {
+        "name": "http_cron_health",
+        "statements": 5,
+        "statements_sha": "510f8bfbd4d5ac7c",
+        "version": "20261204130000"
+      },
+      {
+        "name": "schedule_processing_log_cleanup",
+        "statements": 2,
+        "statements_sha": "a473d2475052b3f0",
+        "version": "20261204140000"
+      },
+      {
+        "name": "risk_rules_campos_avaliador",
+        "statements": 2,
+        "statements_sha": "b127cb073f1a5ac7",
+        "version": "20261204180000"
+      },
+      {
+        "name": "driver_evaluations_failure_rate_percentual",
+        "statements": 2,
+        "statements_sha": "15768acacc91f622",
+        "version": "20261204190000"
       }
     ],
     "policies": [
@@ -35027,7 +35158,7 @@
         "schema": "public"
       },
       {
-        "comment": "Regras configuraveis para calculo de risk score dos motoristas.",
+        "comment": "Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador (evaluate-driver/index.ts, evaluateCondition): total_deliveries, completed_deliveries, failed_deliveries, cancelled_deliveries, rating, risk_score, failure_rate, success_rate, completion_rate, avg_delay_minutes, incident_count, days_since_registration, external_rating, external_total_deliveries, external_success_rate.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",

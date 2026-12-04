@@ -21,3 +21,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 42 | check-driver-alerts | `*/2 * * * *` | sim | postgres | postgres | `select public.invoke_edge('check-driver-alerts')` |
 | 43 | escalate-unacknowledged-alerts | `*/5 * * * *` | sim | postgres | postgres | `select public.invoke_edge('escalate-alerts')` |
 | 44 | lalamove_uapi_token_refresh_hourly | `17 * * * *` | sim | postgres | postgres | `select public.invoke_edge('lalamove-token-refresh')` |
+| 50 | cleanup_processing_logs_daily | `35 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_processing_logs();` |

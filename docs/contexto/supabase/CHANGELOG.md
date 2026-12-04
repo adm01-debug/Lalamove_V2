@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 19:42 UTC
+
+- **constraints** alterado (1): `public.driver_evaluations.driver_evaluations_failure_rate_range`
+- **cron jobs** adicionado (1): `50:cleanup_processing_logs_daily`
+- **functions** adicionado (1): `public.get_http_cron_health(p_window interval)`
+- **functions** alterado (10): `public.add_job(p_type text, p_payload jsonb, p_priority integer, p_max_attempts integer, p_dedup_key text, p_metadata jsonb)`, `public.claim_alert_notification(p_dedup_key text, p_alert_type alert_type, p_window_seconds integer)`, `public.cleanup_processing_logs()`, `public.geo_emit_event(p_order_id uuid, p_driver_id uuid, p_event alert_type, p_stop_index integer, p_lat numeric, p_lng numeric, p_distance_m numeric, p_eta_min integer, p_title text, p_message text, p_enqueue boolean, p_metadata jsonb)`, `public.geo_haversine_m(lat1 double precision, lng1 double precision, lat2 double precision, lng2 double precision)`, `public.geo_point_to_polyline_m(plat double precision, plng double precision, polyline jsonb)`, `public.has_role(_user_id uuid, _role app_role)`, `public.mark_job_failed(p_job_id uuid, p_error_message text, p_error_stack text)`, `public.notify_lalamove_quota_low()`, `public.notify_webhook_security_event()`
+- **indexes** adicionado (1): `public.uq_notification_optouts_norm`
+- **migrations** adicionado (7): `20261129090000_optouts_indice_unico_normalizado`, `20261203230000_alertas_seguranca_enfileiram_entrega`, `20261203235000_job_queue_remove_policies_permissivas`, `20261204130000_http_cron_health`, `20261204140000_schedule_processing_log_cleanup`, `20261204180000_risk_rules_campos_avaliador`, `20261204190000_driver_evaluations_failure_rate_percentual`
+- **tabelas** alterado (1): `public.risk_rules`
+
 ## 2026-12-04 11:07 UTC
 
 - **functions** alterado (1): `public.normalize_br_phone(p_phone text)`

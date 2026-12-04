@@ -69,7 +69,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 2 | 11 | não | Log de requisicoes por endpoint para monitoramento de rate limiting. |
 | [public.region_cache](tables/public/region_cache.md) | table | sim | 2 | 4 | não | Cache por regiao para performance de consultas. |
 | [public.report_presets](tables/public/report_presets.md) | table | sim | 1 | 6 | sim | Presets de relatorios salvos pelos usuarios. |
-| [public.risk_rules](tables/public/risk_rules.md) | table | sim | 5 | 8 | não | Regras configuraveis para calculo de risk score dos motoristas. |
+| [public.risk_rules](tables/public/risk_rules.md) | table | sim | 5 | 8 | não | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador (evaluate-driver/index.ts, evaluateCondition): total_deliveries, completed_deliveries, failed_deliveries, cancelled_deliveries, rating, risk_score, failure_rate, success_rate, completion_rate, avg_delay_minutes, incident_count, days_since_registration, external_rating, external_total_deliveries, external_success_rate. |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 5 | 4 | não | Associacao entre roles e permissoes (RBAC). |
 | [public.runtime_error_logs](tables/public/runtime_error_logs.md) | table | sim | 4 | 21 | não | Logs de erros em runtime capturados pelo monitoramento. |
 | [public.security_test_logs](tables/public/security_test_logs.md) | table | sim | 1 | 8 | não | Registro de testes de seguranca executados. |

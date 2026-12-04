@@ -11,6 +11,8 @@ DECLARE
   v_title text;
   v_message text;
   v_subtype text;
+  v_alert_id uuid;
+  v_metadata jsonb;
 BEGIN
   IF NEW.event_type NOT IN ('SIGNATURE_INVALID', 'REPLAY_REJECTED') THEN
     RETURN NEW;
@@ -44,19 +46,32 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  v_metadata := jsonb_build_object(
+    'subtype', v_subtype,
+    'webhook_event_id', NEW.id,
+    'lalamove_order_id', NEW.lalamove_order_id,
+    'received_at', NEW.received_at,
+    'error_message', NEW.error_message
+  );
+
   INSERT INTO public.alerts (type, severity, title, message, metadata)
-  VALUES (
-    'INTEGRATION_FAILURE'::alert_type,
-    v_severity,
-    v_title,
-    v_message,
+  VALUES ('INTEGRATION_FAILURE'::alert_type, v_severity, v_title, v_message, v_metadata)
+  RETURNING id INTO v_alert_id;
+
+  PERFORM public.add_job(
+    'notification',
     jsonb_build_object(
-      'subtype', v_subtype,
-      'webhook_event_id', NEW.id,
-      'lalamove_order_id', NEW.lalamove_order_id,
-      'received_at', NEW.received_at,
-      'error_message', NEW.error_message
-    )
+      'alert_id', v_alert_id,
+      'type', 'INTEGRATION_FAILURE',
+      'severity', v_severity,
+      'title', v_title,
+      'message', v_message,
+      'metadata', v_metadata
+    ),
+    CASE WHEN v_severity = 'CRITICAL' THEN 9 ELSE 7 END,
+    3,
+    'webhook_security_notify:' || v_subtype || ':' || (extract(epoch from date_trunc('minute', now()))::bigint / 15)::text,
+    jsonb_build_object('source', 'webhook_security_trigger')
   );
 
   RETURN NEW;

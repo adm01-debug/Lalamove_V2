@@ -38,6 +38,7 @@
 |---|---|---|---|---|---|---|
 | notification_optouts_created_by_idx | btree | created_by | não | sim |  | `CREATE INDEX notification_optouts_created_by_idx ON public.notification_optouts USING btree (created_by)` |
 | notification_optouts_pkey | btree | phone | sim | sim |  | `CREATE UNIQUE INDEX notification_optouts_pkey ON public.notification_optouts USING btree (phone)` |
+| uq_notification_optouts_norm | btree |  | sim | sim |  | `CREATE UNIQUE INDEX uq_notification_optouts_norm ON public.notification_optouts USING btree (normalize_br_phone(phone))` |
 
 
 ## Policies (RLS)
