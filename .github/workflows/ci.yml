@@ -235,12 +235,8 @@ jobs:
       # no disco que nenhum workflow executava - "CI verde" dava a impressao de
       # que eles passavam. O glob cobre os que rodam sem ambiente externo; os
       # dois de integracao ficam de fora aqui e sao citados onde ja rodam:
-      # contract.integration no job edge-integration-tests (so na main) e
-      # external-db-bridge no job de ambiente.
-      - name: Run external-db-bridge tests (integração com o banco externo)
-        run: |
-          deno test --allow-all --no-check \
-            supabase/functions/external-db-bridge/index.test.ts
+      # contract.integration e external-db-bridge no job edge-integration-tests
+      # (so na main, porque montam o .env com os secrets do ambiente).
       - name: Run edge function unit tests (glob, etapa 283)
         run: |
           deno test --allow-all --no-check \
@@ -302,7 +298,10 @@ jobs:
           echo "SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}" >> .env
           echo "SUPABASE_SERVICE_ROLE_KEY=dummy-not-used-by-tests" >> .env
       - name: Run Edge Function I/O integration tests
-        run: deno test --allow-net --allow-env --allow-read supabase/functions/_shared/contract.integration.test.ts
+        run: |
+          deno test --allow-net --allow-env --allow-read \
+            supabase/functions/_shared/contract.integration.test.ts \
+            supabase/functions/external-db-bridge/index.test.ts
 
   geo-sql-tests:
     timeout-minutes: 30
