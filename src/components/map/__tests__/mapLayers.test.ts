@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import type mapboxgl from 'mapbox-gl';
-import { setupMapLayers, setExpectedRoute, setDriverTrail, setRiskZones } from '../mapLayers';
+import { setupMapLayers, setExpectedRoute, setDriverTrail, setRiskZones, applyRasterOverlay } from '../mapLayers';
 
 /**
  * Fábrica de mock de mapa Mapbox que rastreia sources/layers adicionados.
@@ -174,5 +174,69 @@ describe('setRiskZones', () => {
       .at(-1)!;
     const data = vi.mocked((chamada.value as { setData: (d: unknown) => void }).setData).mock.calls[0][0] as { features: unknown[] };
     expect(data.features).toHaveLength(0);
+  });
+});
+
+describe('applyRasterOverlay', () => {
+  /**
+   * Mock mínimo que expõe addSource/addLayer/off/on e permite disparar 'error'
+   * como o Mapbox faz quando um tile de OSM/Esri volta 403/429.
+   */
+  function createRasterMapMock() {
+    const sources = new Set<string>();
+    const layers = new Set<string>();
+    let errorHandler: ((e: unknown) => void) | undefined;
+
+    const map = {
+      getSource: (id: string) => (sources.has(id) ? { id } : undefined),
+      addSource: (id: string) => sources.add(id),
+      removeSource: (id: string) => sources.delete(id),
+      getLayer: (id: string) => (layers.has(id) ? { id } : undefined),
+      addLayer: (layer: { id: string }) => layers.add(layer.id),
+      removeLayer: (id: string) => layers.delete(id),
+      on: (event: string, fn: (e: unknown) => void) => {
+        if (event === 'error') errorHandler = fn;
+      },
+      off: () => {
+        errorHandler = undefined;
+      },
+    } as unknown as mapboxgl.Map;
+
+    return { map, sources, layers, fireError: (e: unknown) => errorHandler?.(e) };
+  }
+
+  it('adiciona a camada raster do provedor escolhido', () => {
+    const { map, sources, layers } = createRasterMapMock();
+    applyRasterOverlay(map, 'osm');
+
+    expect(sources.has('lovable-raster-overlay-source')).toBe(true);
+    expect(layers.has('lovable-raster-overlay')).toBe(true);
+  });
+
+  it('remove a camada e avisa quando o tile falha, sobrando o basemap', () => {
+    const { map, sources, layers, fireError } = createRasterMapMock();
+    const onTileError = vi.fn();
+    applyRasterOverlay(map, 'osm', onTileError);
+
+    fireError({ sourceId: 'lovable-raster-overlay-source' });
+
+    expect(onTileError).toHaveBeenCalledTimes(1);
+    expect(sources.has('lovable-raster-overlay-source')).toBe(false);
+    expect(layers.has('lovable-raster-overlay')).toBe(false);
+  });
+
+  it('ignora erro de outra source e nao avisa duas vezes', () => {
+    const { map, sources, fireError } = createRasterMapMock();
+    const onTileError = vi.fn();
+    applyRasterOverlay(map, 'esri-sat', onTileError);
+
+    fireError({ sourceId: 'geofence' });
+    expect(onTileError).not.toHaveBeenCalled();
+    expect(sources.has('lovable-raster-overlay-source')).toBe(true);
+
+    fireError({ sourceId: 'lovable-raster-overlay-source' });
+    fireError({ sourceId: 'lovable-raster-overlay-source' });
+    expect(onTileError).toHaveBeenCalledTimes(1);
+
   });
 });
