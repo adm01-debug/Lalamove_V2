@@ -50,8 +50,11 @@ async function fetchDrivers(): Promise<DriverWithIncidents[]> {
     .select('driver_id')
     .eq('resolved', false);
 
+  // Sem a lista de incidentes, todo motorista pareceria limpo: melhor falhar
+  // a lista inteira do que publicar risco zero por falha de consulta.
   if (incidentError) {
     logger.error('Error fetching incidents:', incidentError);
+    throw incidentError;
   }
 
   // Count incidents per driver
