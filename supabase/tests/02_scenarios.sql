@@ -501,6 +501,112 @@ BEGIN
   DELETE FROM lalamove_orders WHERE id = v_order;
 END $$;
 
+-- ===========================================================================
+-- Cenario 13 — lockout de login (etapa 184)
+-- Exercita as funcoes REAIS copiadas de 20260109204414 (check_login_lockout_v2,
+-- record_failed_login_v2) e de 20251231132341 (clear_login_attempts). Antes
+-- deste cenario a contagem de tentativas, a janela de bloqueio e a liberacao
+-- nao eram executadas por nenhum teste: o e2e intercepta as duas RPCs.
+-- ===========================================================================
+DO $$
+DECLARE
+  v_email  text := 'lockout-184@example.com';
+  v_ip     inet := '203.0.113.184';
+  v_r      record;
+  v_ok     boolean;
+BEGIN
+  DELETE FROM login_attempts WHERE email = v_email OR ip_address = v_ip;
+  DELETE FROM blocked_ips WHERE ip_address = v_ip;
+
+  -- Conta limpa nao esta bloqueada.
+  SELECT * INTO v_r FROM public.check_login_lockout_v2(v_email, v_ip);
+  PERFORM public.assert_true(v_r.is_locked = false AND v_r.attempt_count = 0,
+    'cenario 13: conta sem historico nao esta bloqueada');
+
+  -- 1a e 2a tentativas: contam, mas nao bloqueiam (limiar e 3).
+  SELECT * INTO v_r FROM public.record_failed_login_v2(v_email, v_ip, 'teste');
+  PERFORM public.assert_true(v_r.is_locked = false AND v_r.attempt_count = 1,
+    'cenario 13: 1a tentativa nao bloqueia');
+  SELECT * INTO v_r FROM public.record_failed_login_v2(v_email, v_ip, 'teste');
+  PERFORM public.assert_true(v_r.is_locked = false AND v_r.attempt_count = 2,
+    'cenario 13: 2a tentativa ainda nao bloqueia');
+  SELECT * INTO v_r FROM public.check_login_lockout_v2(v_email, v_ip);
+  PERFORM public.assert_true(v_r.is_locked = false AND v_r.attempt_count = 2,
+    'cenario 13: apos 2 tentativas o login ainda e permitido');
+
+  -- 3a tentativa: bloqueia por 1 minuto.
+  SELECT * INTO v_r FROM public.record_failed_login_v2(v_email, v_ip, 'teste');
+  PERFORM public.assert_true(v_r.is_locked = true AND v_r.attempt_count = 3,
+    'cenario 13: 3a tentativa bloqueia');
+  PERFORM public.assert_true(v_r.lockout_seconds = 60,
+    'cenario 13: 3a tentativa bloqueia por 60 s (recebido ' || v_r.lockout_seconds || ')');
+
+  -- Dentro da janela o login continua bloqueado.
+  SELECT * INTO v_r FROM public.check_login_lockout_v2(v_email, v_ip);
+  PERFORM public.assert_true(v_r.is_locked = true AND v_r.block_reason IS NOT NULL,
+    'cenario 13: dentro da janela o bloqueio continua ativo');
+
+  -- Passada a janela, volta a liberar.
+  UPDATE login_attempts SET locked_until = now() - interval '1 second' WHERE email = v_email;
+  SELECT * INTO v_r FROM public.check_login_lockout_v2(v_email, v_ip);
+  PERFORM public.assert_true(v_r.is_locked = false AND v_r.attempt_count = 3,
+    'cenario 13: passada a janela o login e liberado');
+
+  -- Escalonamento: 4a tentativa -> 5 min, 5a -> 15 min.
+  SELECT * INTO v_r FROM public.record_failed_login_v2(v_email, v_ip, 'teste');
+  PERFORM public.assert_true(v_r.lockout_seconds = 300,
+    'cenario 13: 4a tentativa bloqueia por 5 min (recebido ' || v_r.lockout_seconds || ')');
+  UPDATE login_attempts SET locked_until = now() - interval '1 second' WHERE email = v_email;
+  SELECT * INTO v_r FROM public.record_failed_login_v2(v_email, v_ip, 'teste');
+  PERFORM public.assert_true(v_r.lockout_seconds = 900,
+    'cenario 13: 5a tentativa bloqueia por 15 min (recebido ' || v_r.lockout_seconds || ')');
+
+  -- Reset de 24 h: a primeira tentativa e antiga, o historico some.
+  UPDATE login_attempts
+     SET first_attempt_at = now() - interval '25 hours',
+         last_attempt_at  = now() - interval '25 hours',
+         locked_until     = NULL
+   WHERE email = v_email;
+  SELECT * INTO v_r FROM public.check_login_lockout_v2(v_email, v_ip);
+  PERFORM public.assert_true(v_r.is_locked = false AND v_r.attempt_count = 0,
+    'cenario 13: apos 24 h o historico e descartado');
+  PERFORM public.assert_true(NOT EXISTS (SELECT 1 FROM login_attempts WHERE email = v_email),
+    'cenario 13: apos 24 h a linha de tentativas some');
+
+  -- Caminho de IP: 20 tentativas em 1 h bloqueiam o IP por 1 h.
+  DELETE FROM login_attempts WHERE ip_address = v_ip;
+  INSERT INTO login_attempts (email, ip_address, attempt_count, last_attempt_at)
+  SELECT 'atacante' || g || '@example.com', v_ip, 1, now()
+    FROM generate_series(1, 20) g;
+  SELECT * INTO v_r FROM public.check_login_lockout_v2('outra-conta@example.com', v_ip);
+  PERFORM public.assert_true(v_r.is_ip_blocked = true AND v_r.remaining_seconds = 3600,
+    'cenario 13: 20 tentativas do mesmo IP bloqueiam o IP por 1 h');
+  PERFORM public.assert_true(
+    (SELECT count(*) FROM blocked_ips WHERE ip_address = v_ip AND expires_at > now()) = 1,
+    'cenario 13: o IP bloqueado fica registrado em blocked_ips');
+
+  -- IP bloqueado permanentemente tambem barra, mesmo antes das 20 tentativas.
+  UPDATE blocked_ips SET is_permanent = true, expires_at = NULL WHERE ip_address = v_ip;
+  SELECT * INTO v_r FROM public.check_login_lockout_v2('terceira-conta@example.com', v_ip);
+  PERFORM public.assert_true(v_r.is_ip_blocked = true,
+    'cenario 13: IP bloqueado permanentemente e barrado');
+
+  -- clear_login_attempts zera o historico da conta (caminho do login com sucesso).
+  DELETE FROM login_attempts WHERE email = v_email;
+  PERFORM public.record_failed_login_v2(v_email, NULL, 'teste');
+  PERFORM public.record_failed_login_v2(v_email, NULL, 'teste');
+  PERFORM public.clear_login_attempts(v_email);
+  PERFORM public.assert_true(NOT EXISTS (SELECT 1 FROM login_attempts WHERE email = v_email),
+    'cenario 13: clear_login_attempts zera o historico da conta');
+  SELECT * INTO v_r FROM public.check_login_lockout_v2(v_email, NULL);
+  PERFORM public.assert_true(v_r.is_locked = false AND v_r.attempt_count = 0,
+    'cenario 13: apos o clear a conta volta a estar livre');
+
+  -- Limpeza.
+  DELETE FROM login_attempts WHERE email = v_email OR ip_address = v_ip;
+  DELETE FROM blocked_ips WHERE ip_address = v_ip;
+END $$;
+
 \echo ''
 \echo '================================================'
 \echo ' TUDO OK — todos os cenarios passaram'

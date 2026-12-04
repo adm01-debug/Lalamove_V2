@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Harness de validacao SQL para o trigger geo_evaluate_tracking.
 #
-# Nao existe job de CI que suba Postgres (ci.yml so roda Deno/Vitest/node --test),
-# entao este script e a unica forma de exercitar o trigger sem tocar producao.
+# O ci.yml roda este script no job que tem service container de Postgres (por isso
+# o ramo EXTERNAL_PG abaixo); sem CI, ele sobe o Postgres por docker. Em qualquer
+# um dos modos nada toca producao.
 # Sobe um postgres:16-alpine descartavel, carrega stubs + funcoes REAIS extraidas
 # das migrations + a fixture de trajeto, e roda supabase/tests/02_scenarios.sql.
 #
@@ -45,6 +46,9 @@ def block(path, name):
 FOUNDATION = '20261122130100_geo_foundation.sql'
 JOBQUEUE = '20261122120200_job_queue_system.sql'
 ETA = '20261122131000_geo_eta_delay.sql'
+# Lockout de login (etapa 184): as duas RPCs que o front chama e o reset de sucesso.
+LOCKOUT = '20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql'
+CLEAR = '20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql'
 
 parts = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
          '-- Funcoes reais copiadas das migrations, sem alteracao de logica.', '']
@@ -53,7 +57,10 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
                 ('geo_point_to_polyline_m', FOUNDATION),
                 ('geo_emit_event', FOUNDATION),
                 ('add_job', JOBQUEUE),
-                ('geo_evaluate_tracking', ETA)]:
+                ('geo_evaluate_tracking', ETA),
+                ('check_login_lockout_v2', LOCKOUT),
+                ('record_failed_login_v2', LOCKOUT),
+                ('clear_login_attempts', CLEAR)]:
     parts += [f'-- {fn} <- {src}', block(src, fn), '']
 (here / '01_functions.sql').write_text('\n'.join(parts) + '\n', encoding='utf-8')
 print('01_functions.sql regenerado a partir das migrations')
