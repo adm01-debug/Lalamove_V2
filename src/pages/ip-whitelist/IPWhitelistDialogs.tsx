@@ -77,8 +77,11 @@ export function AddEditIPDialog({
               placeholder="Ex: 192.168.1.0/24"
               value={formData.cidr_range}
               onChange={(e) => setFormData(prev => ({ ...prev, cidr_range: e.target.value }))}
+              className={errors.cidr_range ? 'border-destructive' : ''}
             />
-            <p className="text-xs text-muted-foreground">Para permitir uma faixa de IPs, use notação CIDR</p>
+            {errors.cidr_range
+              ? <p className="text-xs text-destructive">{errors.cidr_range}</p>
+              : <p className="text-xs text-muted-foreground">Para permitir uma faixa de IPs, use notação CIDR</p>}
           </div>
         </div>
 
