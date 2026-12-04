@@ -12,15 +12,9 @@ import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFa
 import { normalizeLalamoveV3Payload } from "./normalize.ts";
 import { applyOrderStatusUpdate } from "./orderStatusUpdate.ts";
 import { normalizePhone } from "../_shared/phone.ts";
+import { corsFor } from "../_shared/cors.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { shouldSendNextStop } from "../_shared/messaging/auto-notices.ts";
-
-const allowedOrigins = Deno.env.get('ALLOWED_ORIGINS')?.split(',').map(o => o.trim()) || ['*'];
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": allowedOrigins[0],
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-lalamove-signature, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
 
 // ── Types ──
 interface WebhookRecord { id: string }
@@ -158,7 +152,7 @@ async function computeIdempotencyKey(body: string): Promise<string> {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
+    return new Response(null, { headers: corsFor(req) });
   }
   
   const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
@@ -174,7 +168,7 @@ serve(async (req) => {
   cleanupRateLimitStore();
   const rateLimit = checkRateLimit(clientIp);
   const rateLimitHeaders = {
-    ...corsHeaders,
+    ...corsFor(req),
     "X-RateLimit-Limit": RATE_LIMIT_MAX_REQUESTS.toString(),
     "X-RateLimit-Remaining": rateLimit.remaining.toString(),
     "X-RateLimit-Reset": rateLimit.resetIn.toString(),
@@ -183,7 +177,7 @@ serve(async (req) => {
   if (!rateLimit.allowed) {
     return new Response(
       JSON.stringify({ error: "Rate limit exceeded" }),
-      { status: 429, headers: { ...rateLimitHeaders, "Content-Type": "application/json", "Retry-After": rateLimit.resetIn.toString() } }
+      { status: 429, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json', "Retry-After": rateLimit.resetIn.toString() } }
     );
   }
 
@@ -199,7 +193,7 @@ serve(async (req) => {
       logger.log(`[Webhook] Handshake/ping sem corpo — respondendo 200`);
       return new Response(
         JSON.stringify({ ok: true }),
-        { status: 200, headers: { ...rateLimitHeaders, "Content-Type": "application/json" } }
+        { status: 200, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
@@ -213,7 +207,14 @@ serve(async (req) => {
     const signature = req.headers.get("x-lalamove-signature") || req.headers.get("X-Lalamove-Signature");
     let preParsed: Record<string, unknown> | null = null;
     try { preParsed = JSON.parse(rawBody); } catch { preParsed = null; }
-    const webhookPaths = ['/functions/v1/lalamove-webhook', new URL(req.url).pathname];
+    // Etapa 048: o proxy llm-wh repassa a requisicao, mas a assinatura v3 foi calculada
+    // com o caminho registrado na Lalamove (o do proxy). Ele manda esse caminho em
+    // `x-original-path`; so entra na lista se estiver na allowlist — assim um caller
+    // externo nao injeta path arbitrario no texto assinado.
+    const originalPath = req.headers.get('x-original-path');
+    const allowedProxyPaths = ['/functions/v1/llm-wh'];
+    const extraPaths = originalPath && allowedProxyPaths.includes(originalPath) ? [originalPath] : [];
+    const webhookPaths = ['/functions/v1/lalamove-webhook', new URL(req.url).pathname, ...extraPaths];
     const hmacResult = (preParsed && typeof preParsed === 'object' && 'signature' in preParsed)
       ? await validateLalamoveV3Signature(
           preParsed as { timestamp?: unknown; signature?: unknown; data?: unknown },
@@ -235,7 +236,7 @@ serve(async (req) => {
       });
       return new Response(
         JSON.stringify({ error: 'Invalid signature' }),
-        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        { status: 401, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
       );
     }
     
@@ -253,14 +254,14 @@ serve(async (req) => {
     );
     if (!parsedBody.ok) {
       logger.error(`[Webhook] Invalid JSON body`);
-      return errorResponse(parsedBody, corsHeaders);
+      return errorResponse(parsedBody, corsFor(req));
     }
 
     const webhookSchema = (getSchema("lalamove-webhook", contractVersion) as z.ZodObject<z.ZodRawShape>).passthrough();
     const contract = validateContract(webhookSchema, parsedBody.value, contractVersion);
     if (!contract.ok) {
       logger.error(`[Webhook] Invalid payload:`, contract.body.error.fields);
-      return errorResponse(contract, corsHeaders);
+      return errorResponse(contract, corsFor(req));
     }
 
     const payload = contract.data as {
@@ -303,7 +304,7 @@ serve(async (req) => {
       });
       return new Response(
         JSON.stringify({ error: 'Stale webhook payload', reason: freshness.reason }),
-        { status: 409, headers: { ...rateLimitHeaders, "Content-Type": "application/json" } }
+        { status: 409, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
@@ -325,7 +326,7 @@ serve(async (req) => {
       });
       return new Response(
         JSON.stringify({ success: true, duplicate: true, webhookId: (duplicate as WebhookRecord).id }),
-        { status: 200, headers: { ...rateLimitHeaders, "Content-Type": "application/json" } }
+        { status: 200, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
@@ -1107,7 +1108,7 @@ serve(async (req) => {
     
     return new Response(
       JSON.stringify({ success: true, webhookId, eventType }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      { headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
     
   } catch (error: unknown) {
@@ -1115,7 +1116,7 @@ serve(async (req) => {
     logger.error("[Webhook] Internal Error:", errorMessage);
     return new Response(
       JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
   }
 });

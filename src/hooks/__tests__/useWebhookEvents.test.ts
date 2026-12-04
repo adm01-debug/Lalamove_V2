@@ -5,7 +5,7 @@ import { createElement } from 'react';
 
 function chainable(value: unknown): Record<string, ReturnType<typeof vi.fn>> {
   const self: Record<string, ReturnType<typeof vi.fn>> = {};
-  const methods = ['select', 'eq', 'in', 'gte', 'not', 'limit', 'order', 'ilike', 'lte', 'update', 'delete'];
+  const methods = ['select', 'eq', 'in', 'gte', 'not', 'limit', 'order', 'ilike', 'lte', 'update', 'delete', 'range', 'is'];
   for (const m of methods) {
     self[m] = vi.fn().mockReturnValue(self);
   }
@@ -53,33 +53,33 @@ describe('useWebhookEvents', () => {
     ];
 
     (supabase.from as ReturnType<typeof vi.fn>).mockReturnValue(
-      chainable({ data: mockEvents, error: null })
+      chainable({ data: mockEvents, error: null, count: mockEvents.length })
     );
 
     const { useWebhookEvents } = await import('../useWebhookEvents');
     const { result } = renderHook(() => useWebhookEvents({}), { wrapper: createWrapper() });
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data).toHaveLength(1);
-    expect(result.current.data![0].event_type).toBe('ORDER_STATUS_CHANGED');
-    expect(result.current.data![0].processed).toBe(true);
+    expect(result.current.data?.rows).toHaveLength(1);
+    expect(result.current.data!.rows[0].event_type).toBe('ORDER_STATUS_CHANGED');
+    expect(result.current.data!.rows[0].processed).toBe(true);
   });
 
   it('deve retornar lista vazia', async () => {
     (supabase.from as ReturnType<typeof vi.fn>).mockReturnValue(
-      chainable({ data: [], error: null })
+      chainable({ data: [], error: null, count: 0 })
     );
 
     const { useWebhookEvents } = await import('../useWebhookEvents');
     const { result } = renderHook(() => useWebhookEvents({}), { wrapper: createWrapper() });
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data).toHaveLength(0);
+    expect(result.current.data?.rows).toHaveLength(0);
   });
 
   it('deve propagar erro', async () => {
     (supabase.from as ReturnType<typeof vi.fn>).mockReturnValue(
-      chainable({ data: null, error: { message: 'Forbidden' } })
+      chainable({ data: null, error: { message: 'Forbidden' }, count: null })
     );
 
     const { useWebhookEvents } = await import('../useWebhookEvents');
@@ -90,14 +90,14 @@ describe('useWebhookEvents', () => {
 
   it('deve lidar com data null', async () => {
     (supabase.from as ReturnType<typeof vi.fn>).mockReturnValue(
-      chainable({ data: null, error: null })
+      chainable({ data: null, error: null, count: 0 })
     );
 
     const { useWebhookEvents } = await import('../useWebhookEvents');
     const { result } = renderHook(() => useWebhookEvents({}), { wrapper: createWrapper() });
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data).toHaveLength(0);
+    expect(result.current.data?.rows).toHaveLength(0);
   });
 
   it('deve lidar com múltiplos eventos com erros', async () => {
@@ -132,9 +132,9 @@ describe('useWebhookEvents', () => {
     const { result } = renderHook(() => useWebhookEvents({ processed: false }), { wrapper: createWrapper() });
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data).toHaveLength(2);
-    expect(result.current.data!.every(e => !e.processed)).toBe(true);
-    expect(result.current.data!.every(e => e.error_message !== null)).toBe(true);
+    expect(result.current.data?.rows).toHaveLength(2);
+    expect(result.current.data!.rows.every(e => !e.processed)).toBe(true);
+    expect(result.current.data!.rows.every(e => e.error_message !== null)).toBe(true);
   });
 });
 

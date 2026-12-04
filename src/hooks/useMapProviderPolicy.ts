@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useMapSettings, type MapProvider } from './useMapSettings';
+import { USING_OWN_KEY } from '@/components/map/hooks/useGoogleMapsLoader';
 
 /** Família comercial por opção visual do mapa. OSM/Esri são raster gratuito, fora de `geo_settings`. */
 export const PROVIDER_FAMILY: Record<MapProvider, 'mapbox' | 'google' | 'oss'> = {
@@ -37,9 +38,23 @@ export function useTilesProvider() {
   });
 }
 
+/**
+ * `google-3d` depende da biblioteca `maps3d`, que não sai no canal `weekly` —
+ * e é `weekly` que o loader usa quando há chave própria (etapa 187). Oferecer a
+ * opção nesse modo só produzia um retângulo vazio.
+ */
+export function google3dAvailable(usingOwnKey: boolean): boolean {
+  return !usingOwnKey;
+}
+
 /** Opções visíveis no seletor do usuário, restritas ao que o admin habilitou. */
-export function allowedProvidersFor(tilesProvider: TilesProvider): MapProvider[] {
-  const all = Object.keys(PROVIDER_FAMILY) as MapProvider[];
+export function allowedProvidersFor(
+  tilesProvider: TilesProvider,
+  usingOwnKey?: boolean
+): MapProvider[] {
+  const all = (Object.keys(PROVIDER_FAMILY) as MapProvider[]).filter(
+    (p) => p !== 'google-3d' || usingOwnKey === undefined || google3dAvailable(usingOwnKey)
+  );
   if (tilesProvider === 'off') return all;
   return all.filter((p) => {
     const family = PROVIDER_FAMILY[p];
@@ -51,7 +66,7 @@ export function allowedProvidersFor(tilesProvider: TilesProvider): MapProvider[]
 export function useAllowedMapProviders(): { allowed: MapProvider[]; tilesProvider: TilesProvider } {
   const { data } = useTilesProvider();
   const tilesProvider: TilesProvider = data ?? 'off';
-  return { allowed: allowedProvidersFor(tilesProvider), tilesProvider };
+  return { allowed: allowedProvidersFor(tilesProvider, USING_OWN_KEY), tilesProvider };
 }
 
 /**

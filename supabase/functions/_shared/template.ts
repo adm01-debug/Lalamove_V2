@@ -67,3 +67,20 @@ export function missingTemplateVars(template: string, vars: TemplateVars): strin
   }
   return [...missing];
 }
+
+const HTML_ENTITIES: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+/**
+ * Escapa texto que veio do banco ou do chamador antes de entrar em um template
+ * de e-mail HTML. Nao usar dentro de renderTemplate: o mesmo texto tambem vai
+ * para canais de texto puro (WhatsApp/SMS), onde as entidades apareceriam cruas.
+ */
+export function escapeHtml(value: string | number | null | undefined): string {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => HTML_ENTITIES[c]!);
+}

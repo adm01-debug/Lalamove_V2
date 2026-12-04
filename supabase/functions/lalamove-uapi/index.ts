@@ -25,6 +25,7 @@ import {
 } from "./statement-items.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
 const UAPI_BASE_URL = 'https://br-uapi.lalamove.com/index.php';
 const HCOUNTRY = '20000';
@@ -61,6 +62,22 @@ function generateDeviceId(): string {
 }
 
 // Build UAPI query string
+// Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, uma UAPI
+// lenta prende a requisicao ate o limite da plataforma e o operador nao recebe
+// nem erro nem resultado.
+const TIMEOUT_MS = 25_000;
+
+/** Fetch com AbortController e clearTimeout, como em lalamove-gateway/index.ts. */
+async function fetchComTimeout(url: string, init: RequestInit): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function buildUapiUrl(method: string, su?: string): string {
   const _su = su || generateSu();
   const _t = Math.floor(Date.now() / 1000).toString();
@@ -240,10 +257,12 @@ async function refreshUapiToken(
     const url = buildUapiUrl('refresh_token');
     const body = buildUapiBody(accessToken, { refresh_token: currentRefreshToken });
 
-    const response = await fetch(url, {
+    const response = await fetchComTimeout(url, {
       method: 'POST',
       headers: UAPI_HEADERS,
       body,
+      // Etapa 183: prazo na chamada ao terceiro.
+      signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
     });
 
     const data = await response.json();
@@ -274,10 +293,11 @@ async function uapiRequest(
 
   logger.log(`UAPI Request: ${method}`);
 
-  const response = await fetch(url, {
+  const response = await fetchComTimeout(url, {
     method: 'POST',
     headers: UAPI_HEADERS,
     body,
+    signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
   });
 
   const result = await response.json();

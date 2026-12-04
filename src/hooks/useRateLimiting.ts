@@ -1,6 +1,41 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+
+export const RATE_LIMIT_PAGE_SIZE = 100;
+
+export interface RateLimitPage {
+  rows: RateLimitLog[];
+  count: number;
+  blockedCount: number;
+}
+
+// Etapa 177: paginas explicitas. O PostgREST corta no limite do projeto sem
+// erro, entao o total e as bloqueadas vem de count exato, nunca do array.
+async function fetchRateLimitLogs(page: number, pageSize: number): Promise<RateLimitPage> {
+  const from = page * pageSize;
+  const [rowsResult, blockedResult] = await Promise.all([
+    supabase
+      .from('rate_limit_logs')
+      .select('*', { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .range(from, from + pageSize - 1),
+    supabase
+      .from('rate_limit_logs')
+      .select('*', { count: 'exact', head: true })
+      .eq('blocked', true),
+  ]);
+
+  const firstError = rowsResult.error ?? blockedResult.error;
+  if (firstError) throw firstError;
+
+  return {
+    rows: (rowsResult.data ?? []) as RateLimitLog[],
+    count: rowsResult.count ?? 0,
+    blockedCount: blockedResult.count ?? 0,
+  };
+}
 
 export interface RateLimitLog {
   id: string;
@@ -45,19 +80,16 @@ export function useRateLimiting() {
   const queryClient = useQueryClient();
 
   // Buscar logs de rate limit
-  const { data: rateLimitLogs, isLoading: logsLoading, isError: logsFailed, error: logsError, refetch: refetchLogs } = useQuery({
-    queryKey: ['rate-limit-logs'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('rate_limit_logs')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(500);
-      
-      if (error) throw error;
-      return data as RateLimitLog[];
-    },
+  // Etapa 177: rate_limit_logs recebe uma linha por requisicao. A tela mostrava
+  // os 500 mais recentes como "Total" e nao havia como chegar ao historico.
+  const [page, setPage] = useState(0);
+  const pageSize = RATE_LIMIT_PAGE_SIZE;
+
+  const { data: logsPage, isLoading: logsLoading, isError: logsFailed, error: logsError, refetch: refetchLogs } = useQuery({
+    queryKey: ['rate-limit-logs', page, pageSize],
+    queryFn: () => fetchRateLimitLogs(page, pageSize),
   });
+  const rateLimitLogs = logsPage?.rows;
 
   // Buscar IPs bloqueados
   const { data: blockedIPs, isLoading: blockedLoading, isError: blockedFailed, error: blockedError, refetch: refetchBlocked } = useQuery({
@@ -87,10 +119,11 @@ export function useRateLimiting() {
     },
   });
 
-  // Estatísticas
+  // Estatísticas: total e bloqueadas vem do count exato; IPs unicos vem da
+  // pagina mais recente (indicador, nao total).
   const stats = {
-    totalRequests: rateLimitLogs?.length || 0,
-    blockedRequests: rateLimitLogs?.filter(l => l.blocked).length || 0,
+    totalRequests: logsPage?.count ?? 0,
+    blockedRequests: logsPage?.blockedCount ?? 0,
     uniqueIPs: new Set(rateLimitLogs?.map(l => l.ip_address)).size,
     activeBlockedIPs: blockedIPs?.filter(ip => 
       ip.is_permanent || (ip.expires_at && new Date(ip.expires_at) > new Date())
@@ -223,6 +256,10 @@ export function useRateLimiting() {
   return {
     // Data
     rateLimitLogs,
+    logsPage,
+    page,
+    pageSize,
+    setPage,
     blockedIPs,
     ipWhitelist,
     stats,

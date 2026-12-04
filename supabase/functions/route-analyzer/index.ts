@@ -13,6 +13,7 @@ import { requireRole } from "../_shared/auth.ts";
 import { requireManagerOrServiceRole } from "./gate.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { TIMEOUT_LONGO_MS } from "../_shared/httpTimeout.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -185,6 +186,8 @@ ${contextData}`;
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
+      // Etapa 183: inferencia de IA demora; prazo longo, mas com prazo.
+      signal: AbortSignal.timeout(TIMEOUT_LONGO_MS),
       headers: {
         'Authorization': `Bearer ${LOVABLE_API_KEY}`,
         'Content-Type': 'application/json',

@@ -23,6 +23,24 @@ import { pickAlertRuleRows } from "../_shared/alert-rule.ts";
 // Default configuration values
 const DEFAULT_STOPPED_WARNING_MINUTES = 5;
 const DEFAULT_STOPPED_CRITICAL_MINUTES = 10;
+
+/**
+ * Precedencia do limiar de "motorista parado": ajuste do pedido > configuracao
+ * do alerta na tela (config.warning_minutes / config.critical_minutes) >
+ * constante de fabrica. O critico configurado vale como esta; sem ele, o
+ * critico e o dobro do aviso, nunca abaixo do padrao de fabrica.
+ */
+export function resolveStalledThresholds(
+  orderThresholdMinutes: number | null | undefined,
+  config: { warning_minutes?: number; critical_minutes?: number } | null | undefined,
+): { warningThreshold: number; criticalThreshold: number } {
+  const warningThreshold = orderThresholdMinutes ||
+    config?.warning_minutes ||
+    DEFAULT_STOPPED_WARNING_MINUTES;
+  const criticalThreshold = config?.critical_minutes ??
+    Math.max(DEFAULT_STOPPED_CRITICAL_MINUTES, warningThreshold * 2);
+  return { warningThreshold, criticalThreshold };
+}
 const DEFAULT_POD_DEADLINE_MINUTES = 30;
 
 interface AlertConfig {
@@ -174,9 +192,13 @@ serve(async (req) => {
         const stoppedSince = new Date(tracking.stopped_since);
         const stoppedMinutes = Math.floor((now.getTime() - stoppedSince.getTime()) / (1000 * 60));
         
-        // Use order-specific threshold if available, otherwise fallback to defaults
-        const warningThreshold = order.stalled_threshold_minutes || DEFAULT_STOPPED_WARNING_MINUTES;
-        const criticalThreshold = warningThreshold * 2;
+        // Precedencia: ajuste do pedido > configuracao do alerta na tela >
+        // constante de fabrica. Antes a tela era ignorada e o critico era
+        // sempre o dobro do aviso, mesmo com "minutos de critico" configurado.
+        const { warningThreshold, criticalThreshold } = resolveStalledThresholds(
+          order.stalled_threshold_minutes,
+          stoppedConfig.config,
+        );
 
         if (stoppedMinutes >= warningThreshold) {
           const { data: existingAlerts } = await supabase

@@ -1,8 +1,19 @@
 import { logger } from '@/utils/logger';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { VehicleFilter, StatusFilter } from '../types';
 import { uniqueTopic } from '@/lib/realtimeTopic';
+
+/**
+ * Etapa 178: payload enxuto do `postgres_changes`. `tracking_status` nao esta em
+ * `TrackingData` (a linha e mesclada sobre a consulta ja carregada), mas o evento
+ * a traz e ela decide se a linha sai do mapa.
+ */
+type TrackingEventPayload = {
+  eventType?: string;
+  new?: (Partial<TrackingData> & { tracking_status?: string | null }) | null;
+  old?: { id?: string } | null;
+};
 
 export interface TrackingData {
   id: string;
@@ -46,12 +57,69 @@ export interface TrackingData {
   };
 }
 
+/** Aplica o filtro de veiculo/status a uma linha — tambem usada na linha mesclada do evento (etapa 178). */
+function filtrar(linhas: TrackingData[], vehicleFilter: VehicleFilter, statusFilter: StatusFilter): TrackingData[] {
+  let filtradas = linhas;
+  if (vehicleFilter !== 'ALL') {
+    filtradas = filtradas.filter(t => t.driver?.vehicle_type === vehicleFilter);
+  }
+  if (statusFilter !== 'ALL') {
+    filtradas = filtradas.filter(t => {
+      if (statusFilter === 'STOPPED') return t.is_stopped === true;
+      if (statusFilter === 'OFF_ROUTE') return t.is_on_route === false;
+      if (statusFilter === 'IN_TRANSIT') return !t.is_stopped && t.is_on_route !== false;
+      return true;
+    });
+  }
+  return filtradas;
+}
+
+/** Janela de agrupamento dos eventos de GPS antes de aplicar no estado (etapa 178). */
+export const EVENT_BATCH_MS = 400;
+/** Recarga completa usada so como rede de seguranca; o caminho rapido e o evento. */
+export const REFRESH_INTERVAL_MS = 30_000;
+
 export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: StatusFilter) {
   const [trackingData, setTrackingData] = useState<TrackingData[]>([]);
   const [allTrackingData, setAllTrackingData] = useState<TrackingData[]>([]);
+  const allDataRef = useRef<TrackingData[]>([]);
+  const debounceRef = useRef<number | null>(null);
+  const filaRef = useRef<TrackingEventPayload[]>([]);
 
   useEffect(() => {
     let cancelled = false;
+
+    const aplicarDados = (linhas: TrackingData[]) => {
+      allDataRef.current = linhas;
+      setAllTrackingData(linhas);
+      setTrackingData(filtrar(linhas, vehicleFilter, statusFilter));
+    };
+
+    /**
+     * Etapa 178: aplica um update de posicao sem refazer a consulta.
+     * O payload do evento so tem as colunas de `active_tracking` (sem os joins
+     * `driver`/`order`), entao a linha mesclada preserva os nomes ja carregados;
+     * se a linha ainda nao existe no mapa (tracking recem-criado), nao ha como
+     * montar os joins aqui — o refetch do intervalo completa em ate 30 s.
+     */
+    const aplicarEvento = (payload: TrackingEventPayload) => {
+      const linha = payload.new ?? undefined;
+      const id = linha?.id ?? payload.old?.id;
+      if (!id) return;
+
+      if (payload.eventType === 'DELETE' || linha?.tracking_status === 'INACTIVE') {
+        aplicarDados(allDataRef.current.filter(t => t.id !== id));
+        return;
+      }
+      if (!linha) return;
+
+      const mesclado = allDataRef.current.map(t =>
+        t.id === id
+          ? { ...t, ...(linha as TrackingData), driver: t.driver, order: t.order }
+          : t,
+      );
+      aplicarDados(mesclado);
+    };
 
     const fetchTrackingData = async () => {
       const { data, error } = await supabase
@@ -67,7 +135,7 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
         `)
         .eq('tracking_status', 'ACTIVE');
 
-      // Descarta respostas de requisições obsoletas (troca de filtro / unmount).
+      // Descarta respostas de requisicoes obsoletas (troca de filtro / unmount).
       if (cancelled) return;
 
       if (error) {
@@ -75,36 +143,37 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
         return;
       }
 
-      setAllTrackingData(data || []);
-
-      let filteredData = data || [];
-      if (vehicleFilter !== 'ALL') {
-        filteredData = filteredData.filter(t => t.driver?.vehicle_type === vehicleFilter);
-      }
-      if (statusFilter !== 'ALL') {
-        filteredData = filteredData.filter(t => {
-          if (statusFilter === 'STOPPED') return t.is_stopped === true;
-          if (statusFilter === 'OFF_ROUTE') return t.is_on_route === false;
-          if (statusFilter === 'IN_TRANSIT') return !t.is_stopped && t.is_on_route !== false;
-          return true;
-        });
-      }
-      setTrackingData(filteredData);
+      aplicarDados(data || []);
     };
 
     fetchTrackingData();
 
     const channel = supabase
       .channel(uniqueTopic('active-tracking-changes'))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'active_tracking' }, () => {
-        fetchTrackingData();
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'active_tracking' }, (payload) => {
+        filaRef.current.push(payload as TrackingEventPayload);
+        if (debounceRef.current !== null) return;
+        // Agrupa a rajada de pings numa unica atualizacao de estado.
+        debounceRef.current = window.setTimeout(() => {
+          debounceRef.current = null;
+          const fila = filaRef.current;
+          filaRef.current = [];
+          fila.forEach(aplicarEvento);
+        }, EVENT_BATCH_MS);
       })
       .subscribe();
 
-    const interval = setInterval(fetchTrackingData, 5000);
+    // Rede de seguranca: recarrega tudo (inclusive linhas novas e joins ausentes
+    // no payload). 30 s porque o caminho rapido agora e o evento.
+    const interval = setInterval(fetchTrackingData, REFRESH_INTERVAL_MS);
 
     return () => {
       cancelled = true;
+      if (debounceRef.current !== null) {
+        clearTimeout(debounceRef.current);
+        debounceRef.current = null;
+      }
+      filaRef.current = [];
       supabase.removeChannel(channel);
       clearInterval(interval);
     };

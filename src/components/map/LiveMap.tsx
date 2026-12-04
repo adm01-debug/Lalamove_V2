@@ -91,6 +91,8 @@ export function LiveMap({
   // Clustering real: em zoom muito distante, agrega motoristas em bolhas com contagem.
   const [isVeryFarZoom, setIsVeryFarZoom] = useState(false);
   const VERY_FAR_ZOOM_THRESHOLD = 9.5;
+  // Tile do provedor raster gratis recusado: avisa na tela em vez de mapa cinza.
+  const [rasterTileFailed, setRasterTileFailed] = useState(false);
 
 
   const { offRouteThreshold, stoppedThreshold, geofenceRadius, markerDensity } = useMapSettings();
@@ -101,7 +103,7 @@ export function LiveMap({
   const isGoogleActive = isGoogle2D || isGoogle3D;
   const googleMapTypeId: 'roadmap' | 'hybrid' = preferredProvider === 'google-hybrid' ? 'hybrid' : 'roadmap';
 
-  const { mapboxToken, error } = useMapboxToken();
+  const { mapboxToken, error, loading: tokenLoading } = useMapboxToken();
   const { trackingData, allTrackingData } = useTrackingData(vehicleFilter, statusFilter);
   const { offRouteAlerts, stoppedAlerts, etaIndicator } = useMapAlerts(trackingData);
   const { history, loading: historyLoading, fetchHistory, clearHistory } = useTrackingHistory();
@@ -131,7 +133,13 @@ export function LiveMap({
 
   // Initialize map
   useEffect(() => {
-    if (!mapContainer.current || !mapboxToken) return;
+    if (!mapContainer.current || !mapboxToken) {
+      // Sem token o evento 'load' nunca chega: sair do spinner só quando a busca
+      // terminou e o provedor efetivo ainda é Mapbox (com Google o token é dispensável).
+      // queueMicrotask para não chamar setState de forma síncrona dentro do efeito.
+      if (!tokenLoading && !error && !isGoogleActive) queueMicrotask(() => setLoading(false));
+      return;
+    }
     // Etapa 80: com provedor Google ativo o canvas Mapbox fica escondido — instanciá-lo
     // só queimava map load do Mapbox (style + tiles) sem uso. O `GoogleMapsCanvas`/
     // `Google3DCanvas` desenham o mapa e contabilizam o próprio load.
@@ -169,7 +177,7 @@ export function LiveMap({
         preferredProvider === 'osm' ? 'osm'
         : preferredProvider === 'esri-sat' ? 'esri-sat'
         : null;
-      applyRasterOverlay(map.current, rasterProvider);
+      applyRasterOverlay(map.current, rasterProvider, () => setRasterTileFailed(true));
     });
 
 
@@ -205,18 +213,21 @@ export function LiveMap({
       // rodam no ciclo seguinte e receberiam um mapa já destruído.
       map.current = null;
     };
-  }, [mapboxToken, initialCenter, initialZoom, showControls, mapStyle, resetMarkers, isGoogleActive]);
+  }, [mapboxToken, tokenLoading, error, initialCenter, initialZoom, showControls, mapStyle, resetMarkers, isGoogleActive, showTraffic, preferredProvider]);
 
   // Reactive raster overlay swap (OSM/Esri) sem reinstanciar o mapa.
   useEffect(() => {
-    if (!map.current) return;
     const rasterProvider: RasterProvider =
       preferredProvider === 'osm' ? 'osm'
       : preferredProvider === 'esri-sat' ? 'esri-sat'
       : null;
     const apply = () => {
-      if (map.current) applyRasterOverlay(map.current, rasterProvider);
+      const mapInstance = map.current;
+      if (!mapInstance) return;
+      setRasterTileFailed(false);
+      applyRasterOverlay(mapInstance, rasterProvider, () => setRasterTileFailed(true));
     };
+    if (!map.current) return;
     if (map.current.isStyleLoaded()) apply();
     else map.current.once('style.load', apply);
   }, [preferredProvider]);
@@ -322,6 +333,38 @@ export function LiveMap({
   }, [selectedTracking, geofenceRadius]);
 
   // Focus on search result
+  /**
+   * Etapa 211: precisa ser estavel. O replay recria o intervalo quando a
+   * velocidade muda, e esta closure e dependencia daquele efeito; como arrow
+   * inline, cada render do LiveMap reiniciava a contagem do replay.
+   */
+  const handlePlaybackUpdate = useCallback((lat: number, lng: number, heading: number) => {
+    if (!map.current) return;
+
+    // Create or update playback marker (Requested: Trajectory Playback Mode)
+    if (!playbackMarkerRef.current) {
+      const el = document.createElement('div');
+      el.innerHTML = `
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
+          <div style="width:30px;height:30px;background:#8b5cf6;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 15px rgba(139,92,246,0.6);border:2px solid white;">
+            <span style="font-size:14px;transform:rotate(${heading}deg);">🛸</span>
+          </div>
+          <div style="background:#8b5cf6;color:white;padding:1px 6px;border-radius:4px;font-size:8px;font-weight:900;margin-top:2px;">HISTÓRICO</div>
+        </div>
+      `;
+      playbackMarkerRef.current = new mapboxgl.Marker({ element: el, anchor: 'center' })
+        .setLngLat([lng, lat])
+        .addTo(map.current);
+    } else {
+      playbackMarkerRef.current.setLngLat([lng, lat]);
+      const el = playbackMarkerRef.current.getElement();
+      const icon = el.querySelector('span');
+      if (icon) icon.style.transform = `rotate(${heading}deg)`;
+    }
+
+    map.current.easeTo({ center: [lng, lat], duration: 400, zoom: 16 });
+  }, []);
+
   const focusOnTracking = useCallback((tracking: TrackingData) => {
     if (!map.current) return;
     setSelectedId(tracking.id);
@@ -575,6 +618,29 @@ export function LiveMap({
 
       <div ref={mapContainer} className="w-full h-full" style={{ minHeight: '600px', visibility: isGoogleActive ? 'hidden' : 'visible' }} />
 
+      {/* Provedor raster gratuito recusou os tiles: o basemap Mapbox já cobre a tela. */}
+      {rasterTileFailed && !isGoogleActive && (
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-md rounded-lg glass-card border border-warning/40 px-4 py-3 text-xs">
+          <div className="flex items-start gap-2">
+            <Shield className="w-4 h-4 mt-0.5 shrink-0 text-warning" />
+            <div className="flex-1">
+              <p className="font-semibold">Provedor de mapa indisponível</p>
+              <p className="text-muted-foreground mt-0.5">
+                Os tiles do provedor grátis não carregaram e o mapa voltou ao estilo Mapbox.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="text-muted-foreground hover:text-foreground"
+              aria-label="Fechar aviso"
+              onClick={() => setRasterTileFailed(false)}
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+
       {isGoogleActive && (
         <div className="absolute inset-0 z-[5]">
           {isGoogle3D ? (
@@ -624,32 +690,7 @@ export function LiveMap({
               playbackMarkerRef.current = null;
             }
           }}
-          onPlaybackUpdate={(lat, lng, heading) => {
-            if (!map.current) return;
-            
-            // Create or update playback marker (Requested: Trajectory Playback Mode)
-            if (!playbackMarkerRef.current) {
-              const el = document.createElement('div');
-              el.innerHTML = `
-                <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
-                  <div style="width:30px;height:30px;background:#8b5cf6;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 15px rgba(139,92,246,0.6);border:2px solid white;">
-                    <span style="font-size:14px;transform:rotate(${heading}deg);">🛸</span>
-                  </div>
-                  <div style="background:#8b5cf6;color:white;padding:1px 6px;border-radius:4px;font-size:8px;font-weight:900;margin-top:2px;">HISTÓRICO</div>
-                </div>
-              `;
-              playbackMarkerRef.current = new mapboxgl.Marker({ element: el, anchor: 'center' })
-                .setLngLat([lng, lat])
-                .addTo(map.current);
-            } else {
-              playbackMarkerRef.current.setLngLat([lng, lat]);
-              const el = playbackMarkerRef.current.getElement();
-              const icon = el.querySelector('span');
-              if (icon) icon.style.transform = `rotate(${heading}deg)`;
-            }
-
-            map.current.easeTo({ center: [lng, lat], duration: 400, zoom: 16 });
-          }}
+          onPlaybackUpdate={handlePlaybackUpdate}
         />
       )}
 

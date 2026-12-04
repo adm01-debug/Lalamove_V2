@@ -256,7 +256,7 @@ export function GeoBlockingPage() {
             <ShieldCheck className="h-4 w-4 text-success" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-success">{stats.allowed}</div>
+            <div className={`text-2xl font-bold ${error ? 'text-muted-foreground' : 'text-success'}`}>{error ? '—' : stats.allowed}</div>
             <p className="text-xs text-muted-foreground">
               Na whitelist global
             </p>
@@ -269,7 +269,7 @@ export function GeoBlockingPage() {
             <ShieldX className="h-4 w-4 text-destructive" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-destructive">{stats.blocked}</div>
+            <div className={`text-2xl font-bold ${error ? 'text-muted-foreground' : 'text-destructive'}`}>{error ? '—' : stats.blocked}</div>
             <p className="text-xs text-muted-foreground">
               Sem acesso ao sistema
             </p>

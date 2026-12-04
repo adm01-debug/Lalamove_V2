@@ -41,14 +41,21 @@ export interface UpdateIncidentInput {
   resolution_notes?: string;
 }
 
-async function fetchIncidents(): Promise<Incident[]> {
+// Etapa 176: o PostgREST devolve no maximo o numero de linhas configurado no
+// projeto e nao avisa quando corta. A tela mostrava esse numero como "Total"
+// de incidentes. A listagem passa a pedir paginas explicitas e o cartao de
+// total vem de um count exato no banco.
+const INCIDENTS_PAGE_SIZE = 1000;
+
+async function fetchIncidentsPage(from: number): Promise<Incident[]> {
   const { data, error } = await supabase
     .from('driver_incidents')
     .select(`
       *,
       drivers (name)
     `)
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .range(from, from + INCIDENTS_PAGE_SIZE - 1);
 
   if (error) {
     logger.error('Error fetching incidents:', error);
@@ -72,12 +79,54 @@ async function fetchIncidents(): Promise<Incident[]> {
   }));
 }
 
+async function fetchIncidents(): Promise<Incident[]> {
+  const all: Incident[] = [];
+  for (let from = 0; ; from += INCIDENTS_PAGE_SIZE) {
+    const page = await fetchIncidentsPage(from);
+    all.push(...page);
+    if (page.length < INCIDENTS_PAGE_SIZE) return all;
+  }
+}
+
+export interface IncidentCounts {
+  total: number;
+  open: number;
+  critical: number;
+  resolved: number;
+}
+
+// Totais dos cartoes vem de count exato no banco (etapa 176); antes vinham do
+// tamanho do array devolvido, que o PostgREST pode ter cortado.
+export async function fetchIncidentCounts(): Promise<IncidentCounts> {
+  const head = { count: 'exact' as const, head: true };
+  const [total, open, critical, resolved] = await Promise.all([
+    supabase.from('driver_incidents').select('*', head),
+    supabase.from('driver_incidents').select('*', head).eq('resolved', false),
+    supabase.from('driver_incidents').select('*', head).eq('resolved', false).in('severity', ['HIGH', 'CRITICAL']),
+    supabase.from('driver_incidents').select('*', head).eq('resolved', true),
+  ]);
+
+  const firstError = total.error ?? open.error ?? critical.error ?? resolved.error;
+  if (firstError) {
+    logger.error('Error counting incidents:', firstError);
+    throw firstError;
+  }
+
+  return {
+    total: total.count ?? 0,
+    open: open.count ?? 0,
+    critical: critical.count ?? 0,
+    resolved: resolved.count ?? 0,
+  };
+}
+
 async function fetchIncidentsByDriver(driverId: string): Promise<Incident[]> {
   const { data, error } = await supabase
     .from('driver_incidents')
     .select('*')
     .eq('driver_id', driverId)
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .limit(INCIDENTS_PAGE_SIZE);
 
   if (error) {
     logger.error('Error fetching driver incidents:', error);
@@ -230,6 +279,13 @@ export function useIncidents() {
     queryKey: ['incidents'],
     queryFn: fetchIncidents,
     staleTime: 30000,
+  });
+}
+
+export function useIncidentCounts() {
+  return useQuery({
+    queryKey: ['incidents', 'counts'],
+    queryFn: fetchIncidentCounts,
   });
 }
 

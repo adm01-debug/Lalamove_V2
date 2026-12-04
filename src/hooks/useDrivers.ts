@@ -44,17 +44,28 @@ async function fetchDrivers(): Promise<DriverWithIncidents[]> {
     throw driversError;
   }
 
-  // Fetch incident counts per driver
+  // Etapa 175: `driver_incidents` cresce sem teto e o PostgREST corta a
+  // resposta no maximo de linhas (1000) sem devolver erro. Acima disso o mapa
+  // abaixo contava so a fatia e o cartao de incidentes por motorista ficava
+  // menor que o real. O teto explicito deixa o corte visivel no log em vez de
+  // silencioso; a correcao definitiva e a agregacao no banco (RPC com GROUP BY).
+  const INCIDENT_SCAN_LIMIT = 5000;
   const { data: incidentCounts, error: incidentError } = await supabase
     .from('driver_incidents')
     .select('driver_id')
-    .eq('resolved', false);
+    .eq('resolved', false)
+    .limit(INCIDENT_SCAN_LIMIT);
 
   // Sem a lista de incidentes, todo motorista pareceria limpo: melhor falhar
   // a lista inteira do que publicar risco zero por falha de consulta.
   if (incidentError) {
     logger.error('Error fetching incidents:', incidentError);
     throw incidentError;
+  }
+  if ((incidentCounts?.length ?? 0) >= INCIDENT_SCAN_LIMIT) {
+    logger.error(
+      `Incidentes nao resolvidos chegaram ao teto de ${INCIDENT_SCAN_LIMIT}: a contagem por motorista esta subestimada. Agregue no banco (etapa 175).`,
+    );
   }
 
   // Count incidents per driver

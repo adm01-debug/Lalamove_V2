@@ -19,9 +19,23 @@ vi.mock('@/lib/geo-gateway', () => ({ countMapLoad: vi.fn() }));
 
 // Etapa 58: o provider de tiles vem do banco (`geo_settings.tiles`), então precisa
 // de mock — o componente antes era Mapbox fixo.
-const tilesState = { provider: 'mapbox' as 'mapbox' | 'google' | 'off' };
+// Etapa 188: o componente passou a consultar `useEffectiveMapProvider` (a mesma
+// regra do LiveMap), então o mock devolve o provedor efetivo e mantém a família.
+const tilesState = { provider: 'off' as 'mapbox' | 'google' | 'off' };
+const effectiveState = { provider: 'mapbox-dark' as string };
 vi.mock('@/hooks/useMapProviderPolicy', () => ({
   useTilesProvider: () => ({ data: tilesState.provider }),
+  useEffectiveMapProvider: () => ({ provider: effectiveState.provider, allowed: [] }),
+  // Dentro da factory: `vi.mock` é hoisted e não vê o escopo do módulo.
+  PROVIDER_FAMILY: {
+    'mapbox-dark': 'mapbox',
+    'mapbox-sat': 'mapbox',
+    'google-roadmap': 'google',
+    'google-hybrid': 'google',
+    'google-3d': 'google',
+    osm: 'oss',
+    'esri-sat': 'oss',
+  },
 }));
 
 const loadGoogleMapsMock = vi.fn(() => Promise.resolve());
@@ -33,6 +47,8 @@ vi.mock('../hooks/useGoogleMapsLoader', () => ({
 // mapbox-gl não instancia em jsdom: stub mínimo da API usada pelo componente.
 const mapStub = {
   on: (event: string, cb: () => void) => { if (event === 'style.load') cb(); },
+  once: (event: string, cb: () => void) => { if (event === 'style.load') cb(); },
+  isStyleLoaded: () => true,
   addSource: vi.fn(),
   addLayer: vi.fn(),
   getSource: () => undefined,
@@ -67,12 +83,14 @@ Object.assign(window, {
 
 import { OrderTrackingMap } from '../OrderTrackingMap';
 import { countMapLoad } from '@/lib/geo-gateway';
+import { applyRasterOverlay } from '../mapLayers';
 
 describe('OrderTrackingMap (etapa 58)', () => {
   beforeEach(() => {
     tokenState.token = null;
     tokenState.error = null;
-    tilesState.provider = 'mapbox';
+    tilesState.provider = 'off';
+    effectiveState.provider = 'mapbox-dark';
     setExpectedRouteMock.mockClear();
     loadGoogleMapsMock.mockClear();
     MapMock.mockClear();
@@ -97,7 +115,7 @@ describe('OrderTrackingMap (etapa 58)', () => {
   });
 
   it('com geo_settings.tiles = google usa o canvas Google e não instancia o Mapbox', async () => {
-    tilesState.provider = 'google';
+    effectiveState.provider = 'google-roadmap';
     tokenState.token = 'pk.test';
     render(<OrderTrackingMap pickup={{ lat: -23.55, lng: -46.63 }} delivery={{ lat: -23.6, lng: -46.7 }} />);
 
@@ -109,5 +127,37 @@ describe('OrderTrackingMap (etapa 58)', () => {
     expect(countMapLoad).not.toHaveBeenCalledWith('mapbox');
     // A atribuição Mapbox não aparece no canvas Google.
     expect(screen.queryByText(/© Mapbox/)).toBeNull();
+  });
+
+  // Etapa 188: antes o componente olhava `tiles === 'google'` e ignorava a
+  // preferencia do usuario - o mesmo pedido saia com Mapbox aqui e Google no
+  // /live-map.
+  it('segue a preferencia do usuario, nao so geo_settings.tiles', async () => {
+    tilesState.provider = 'off';
+    effectiveState.provider = 'google-hybrid';
+    tokenState.token = 'pk.test';
+    render(<OrderTrackingMap pickup={{ lat: -23.55, lng: -46.63 }} />);
+
+    await vi.waitFor(() => expect(loadGoogleMapsMock).toHaveBeenCalled());
+    expect(MapMock).not.toHaveBeenCalled();
+    expect(screen.queryByText(/© Mapbox/)).toBeNull();
+  });
+
+  it('google-3d no mini-mapa cai no Google 2D (familia), sem canvas 3D', async () => {
+    effectiveState.provider = 'google-3d';
+    tokenState.token = 'pk.test';
+    render(<OrderTrackingMap pickup={{ lat: -23.55, lng: -46.63 }} />);
+
+    await vi.waitFor(() => expect(loadGoogleMapsMock).toHaveBeenCalled());
+    expect(MapMock).not.toHaveBeenCalled();
+  });
+
+  it('com OSM escolhido o Mapbox continua e recebe o overlay raster', () => {
+    effectiveState.provider = 'osm';
+    tokenState.token = 'pk.test';
+    render(<OrderTrackingMap pickup={{ lat: -23.55, lng: -46.63 }} />);
+
+    expect(MapMock).toHaveBeenCalled();
+    expect(applyRasterOverlay).toHaveBeenCalledWith(expect.anything(), 'osm');
   });
 });

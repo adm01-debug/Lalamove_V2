@@ -12,6 +12,8 @@ import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { gravarTokenSeNinguemRenovou, planejarAtividade } from "./concurrency.ts";
+import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -114,6 +116,8 @@ serve(async (req) => {
 
       const tokenResponse = await fetch(`${urlPortalBitrix24(dominio.domain)}/oauth/token/`, {
         method: "POST",
+        // Etapa 183: prazo na chamada ao Bitrix.
+        signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
           grant_type: "refresh_token",
@@ -134,14 +138,42 @@ serve(async (req) => {
       }
 
       const expiresAt = new Date(Date.now() + tokens.expires_in * 1000).toISOString();
-      
-      await supabase.from("bitrix24_tokens").update({
+
+      // Etapa 199: update condicional ao expires_at lido. Se nenhuma linha voltar,
+      // outra execucao renovou primeiro — reler em vez de renovar de novo (o
+      // Bitrix24 invalida o refresh_token anterior a cada troca).
+      const gravacao = await gravarTokenSeNinguemRenovou(supabase, tokenData, {
         access_token: tokens.access_token,
         refresh_token: tokens.refresh_token,
         expires_at: expiresAt,
-      }).eq("id", tokenData.id);
+      });
 
-      tokenData.access_token = tokens.access_token;
+      if (gravacao.erro) {
+        logger.error("Token refresh failed:", gravacao.erro);
+        return new Response(
+          JSON.stringify({ error: "Token refresh failed" }),
+          { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
+        );
+      }
+
+      if (!gravacao.ganhou) {
+        logger.log("Outra execucao renovou o token antes; relendo em vez de renovar");
+        const { data: relido, error: releituraErro } = await supabase
+          .from("bitrix24_tokens")
+          .select("*")
+          .eq("id", tokenData.id)
+          .maybeSingle();
+        if (releituraErro || !relido) {
+          logger.error("Token refresh failed:", releituraErro);
+          return new Response(
+            JSON.stringify({ error: "Token refresh failed" }),
+            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
+          );
+        }
+        tokenData.access_token = relido.access_token;
+      } else {
+        tokenData.access_token = tokens.access_token;
+      }
     }
 
     // Get stage mappings
@@ -196,6 +228,7 @@ serve(async (req) => {
           `${urlPortalBitrix24(dominio.domain)}/rest/crm.deal.update`,
           {
             method: "POST",
+            signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               auth: tokenData.access_token,
@@ -208,29 +241,43 @@ serve(async (req) => {
         const updateResult = await updateResponse.json();
         logger.log(`Deal update result:`, updateResult);
 
-        // Create activity for status change
-        const activityResponse = await fetch(
-          `${urlPortalBitrix24(dominio.domain)}/rest/crm.activity.add`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              auth: tokenData.access_token,
-              fields: {
-                OWNER_TYPE_ID: 2,
-                OWNER_ID: sync.deal_id,
-                TYPE_ID: 2,
-                SUBJECT: `Status atualizado: ${order.status}`,
-                DESCRIPTION: `Pedido Lalamove ${order.lalamove_id} atualizado automaticamente para status ${order.status}`,
-                RESPONSIBLE_ID: 1,
-                COMPLETED: "Y",
-              },
-            }),
-          }
-        );
+        // Create activity for status change — só se esta transição ainda não foi
+        // registrada para o negócio (etapa 199: duas execuções sobrepostas liam
+        // as mesmas linhas e criavam duas atividades iguais no histórico).
+        const { data: atividadesExistentes } = await supabase
+          .from("bitrix24_activities")
+          .select("deal_id, activity_type, subject")
+          .eq("deal_id", sync.deal_id);
 
-        const activityResult = await activityResponse.json();
-        logger.log(`Activity create result:`, activityResult);
+        const plano = planejarAtividade(sync.deal_id, order.status, atividadesExistentes ?? []);
+        let activityResult: { result?: number } = {};
+
+        if (plano.criar) {
+          const activityResponse = await fetch(
+            `${urlPortalBitrix24(dominio.domain)}/rest/crm.activity.add`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                auth: tokenData.access_token,
+                fields: {
+                  OWNER_TYPE_ID: 2,
+                  OWNER_ID: sync.deal_id,
+                  TYPE_ID: 2,
+                  SUBJECT: plano.subject,
+                  DESCRIPTION: `Pedido Lalamove ${order.lalamove_id} atualizado automaticamente para status ${order.status}`,
+                  RESPONSIBLE_ID: 1,
+                  COMPLETED: "Y",
+                },
+              }),
+            }
+          );
+
+          activityResult = await activityResponse.json();
+          logger.log(`Activity create result:`, activityResult);
+        } else {
+          logger.log(`Atividade ja registrada para o deal ${sync.deal_id}; nao duplicando`);
+        }
 
         // Update sync record
         await supabase
@@ -249,7 +296,7 @@ serve(async (req) => {
             order_id: order.id,
             deal_id: sync.deal_id,
             activity_id: activityResult.result,
-            activity_type: "auto_status_update",
+            activity_type: plano.criar ? plano.type : "auto_status_update",
             subject: `Status atualizado: ${order.status}`,
           });
         }

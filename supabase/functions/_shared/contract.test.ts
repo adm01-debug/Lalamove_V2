@@ -48,6 +48,7 @@ import {
 // ── Fixtures: payloads válidos mínimos por contrato ───────────────────────────
 
 const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
+  "geo-admin": { action: "rotate-mapbox-token", dry_run: true },
   "lalamove-webhook": { event: "ORDER_STATUS_CHANGED", orderId: "ORD-1" },
   "evaluate-driver": { driverId: "DRV-1" },
   "send-notification": {
@@ -112,6 +113,7 @@ interface FieldCase {
 
 /** TIPO INCORRETO (número onde se espera string, enum inválido, etc.). */
 const WRONG_TYPE: Record<ContractName, FieldCase> = {
+  "geo-admin": { payload: { action: "rotate-mapbox-token", note: 42 }, field: "note" },
   "lalamove-webhook": { payload: { event: 123 }, field: "event" },
   "evaluate-driver": {
     payload: { driverId: "d1", rating: "cinco" },
@@ -180,6 +182,7 @@ const WRONG_TYPE: Record<ContractName, FieldCase> = {
  * positivo). `null` quando o contrato não tem campo cujo vazio seja inválido.
  */
 const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
+  "geo-admin": { payload: { action: "revoke-mapbox-token", token_id: "" }, field: "token_id" },
   "lalamove-webhook": { payload: { event: "" }, field: "event" },
   "evaluate-driver": { payload: { driverId: "" }, field: "driverId" },
   "send-notification": {
@@ -778,9 +781,15 @@ Deno.test("[llm-wh] envelope cru da Lalamove passa sem perder campos", () => {
 });
 
 Deno.test("cobertura: todas as Edge Functions com entrada estão no registro", () => {
-  // Guarda contra regressão: as 25 Edge Functions com entrada estão cobertas.
-  // Uma função nova sem contrato tem de falhar aqui (e nas fixtures tipadas).
-  assertEquals(Object.keys(CONTRACT_REGISTRY).length, 25);
+  // As fixtures acima são `Record<ContractName, …>`, então uma função nova no
+  // registro obriga a preencher VALID_PAYLOADS/WRONG_TYPE/EMPTY_VALUE — é o
+  // TypeScript que barra o esquecimento aqui.
+  // Etapa 206: o número abaixo é constante. O step do CI que roda este arquivo
+  // nem sempre passou `--allow-read`, então derivar a contagem de
+  // `Deno.readDir('supabase/functions')` poderia quebrar por permissão em vez de
+  // por regressão. Uma função nova sem contrato continua falhando aqui. O que
+  // barra o esquecimento de verdade são as fixtures `Record<ContractName, …>`.
+  assertEquals(Object.keys(CONTRACT_REGISTRY).length, 26);
 });
 
 // ── lalamove-api: o input validado é query + corpo (a query vence) ───────────

@@ -47,6 +47,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
     favoriteItems, location, user,
   } = useCommandPaletteSearch();
 
+
   const handleRecentSearchClick = useCallback((q: string) => setQuery(q), [setQuery]);
   const handleRemoveRecentSearch = useCallback((e: React.MouseEvent, q: string) => {
     e.stopPropagation();
@@ -62,6 +63,11 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
   const showNoResults = hasSearchQuery && !isSearching && searchResults.length === 0;
   const showRecentSearches = !hasSearchQuery && recentSearches.length > 0;
   const showFavorites = !hasSearchQuery && favoriteItems.length > 0;
+  // Etapa 256 (M-132): fora de sessão a paleta não existe — nem o atalho de
+  // teclado. Antes ela ficava montada também em /auth, /forgot-password,
+  // /reset-password, /mfa-verify e /mfa-enroll, entregando o mapa do sistema
+  // a quem ainda nem entrou.
+  if (!user) return null;
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>

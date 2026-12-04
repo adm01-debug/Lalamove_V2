@@ -52,6 +52,13 @@ function fileSha256(filePath) {
   return existsSync(filePath) ? sha256(normalizeEol(readFileSync(filePath, "utf8"))) : null;
 }
 
+// "10.15.0" -> "10.15"; null continua null.
+function majorMinor(version) {
+  if (typeof version !== "string") return version;
+  const parts = version.split(".");
+  return parts.length >= 2 ? `${parts[0]}.${parts[1]}` : version;
+}
+
 function eslintVersion(root) {
   const packagePath = path.join(root, "node_modules", "eslint", "package.json");
   if (!existsSync(packagePath)) return null;
@@ -368,12 +375,17 @@ function matchPhase(baselineIssues, currentIssues, baselineMatched, currentMatch
 export function compareBaseline(baseline, report, root = process.cwd()) {
   validateBaseline(baseline);
   const current = createSnapshot(report, root);
+  // Versao exata do ESLint é ruído: package.json fixa "^10.10.0", então
+  // qualquer `npm install` sobe o patch e o guarda morria sozinho (EXIT=2 sem
+  // nada ter mudado no código). O que importa é a configuração — essa sim
+  // muda o conjunto de regras — e a série do ESLint, que pode mudar o
+  // conjunto de diagnósticos.
   if (
-    baseline.eslintVersion !== current.eslintVersion ||
+    majorMinor(baseline.eslintVersion) !== majorMinor(current.eslintVersion) ||
     baseline.eslintConfigSha256 !== current.eslintConfigSha256
   ) {
     throw new Error(
-      "O ESLint ou eslint.config.js mudou desde a geracao do baseline. Revise a mudanca e regenere o baseline.",
+      "O ESLint (serie major.minor) ou eslint.config.js mudou desde a geracao do baseline. Revise a mudanca e regenere o baseline.",
     );
   }
   const aliases = uniqueRenameAliases(baseline, current);

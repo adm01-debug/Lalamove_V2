@@ -4,6 +4,7 @@ import { startOfDay, endOfDay, subDays, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { logger } from '@/utils/logger';
 import { dominantCurrency, sumCents } from '@/lib/money';
+import { onTimeRate as onTimeRateOf } from '@/lib/onTimeRate';
 import { useRegionResolution, coordKey, type Coord } from '@/hooks/useRegionResolver';
 
 /**
@@ -348,7 +349,7 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
       : 0;
 
     const completedRows = filtered.filter((r) => isCompleted(r.status));
-    const onTime = completedRows.filter((r) => (r.delay_minutes || 0) <= 0).length;
+    const onTimeSummary = onTimeRateOf(completedRows);
 
     const podRequired = filtered.filter((r) => r.requires_pod);
     const podDone = podRequired.filter((r) => r.pod_received).length;
@@ -361,7 +362,7 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
       cancellationRate: total ? round((cancelled / total) * 100, 1) : 0,
       avgDuration,
       avgDelay,
-      onTimeRate: completedRows.length ? round((onTime / completedRows.length) * 100, 1) : 0,
+      onTimeRate: onTimeSummary.rate ?? 0,
       podComplianceRate: podRequired.length ? round((podDone / podRequired.length) * 100, 1) : 0,
     };
   }, [filtered]);

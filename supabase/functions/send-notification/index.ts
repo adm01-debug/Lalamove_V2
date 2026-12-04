@@ -11,6 +11,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
 import {
+  escapeHtml,
   missingTemplateVars,
   renderTemplate,
   type TemplateVars,
@@ -26,10 +27,12 @@ import {
   zappChannelFromEnv,
 } from "../_shared/channels/zapp.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
+import { DEFAULT_TIMEOUT_MS, postRaw } from "../_shared/http.ts";
 import { dispatchSms } from "./sms-dispatch.ts";
 import {
   DEDUP_SEVERITY_FREE_EVENTS,
   DRIVER_RATE_LIMIT,
+  deveFallbackImediatoSms,
   isRateLimited,
   needsImmediateFallback,
   RATE_LIMIT_EXEMPT_EVENTS,
@@ -49,6 +52,7 @@ import {
 } from "./static-map.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { isFallbackChannelSuportado } from "./fallback-channels.ts";
 
 // verify_jwt=true so a valid JWT is required, but that includes ordinary
 // authenticated users, not just internal service_role callers. metadata.recipients
@@ -216,16 +220,10 @@ serve(async (req) => {
         const runAt = nextAllowedTime(new Date(), quietHours);
         const { error: deferError } = await supabase.from("job_queue").insert({
           type: "notification",
-          payload: {
-            alert_id,
-            type,
-            severity,
-            title,
-            message,
-            order_id,
-            driver_id,
-            metadata,
-          },
+          // Repassa o corpo validado inteiro: remontar campo a campo perdia
+          // `recipients` (contrato v2), `dedup_key`, `skip_dedup` e `channels`,
+          // então o aviso reenfileirado saía só para os destinatários fixos.
+          payload: { ...validation.data, metadata },
           priority: 3,
           max_attempts: 3,
           dedup_key: `deferred:${alert_id}`,
@@ -315,10 +313,29 @@ serve(async (req) => {
       effectiveMessage: string = message,
       role: string = "recipient",
     ): Promise<{ success: boolean; error?: string }> => {
-      // Etapa 95: ponto unico de saida — o teto do motorista vale para o
-      // caminho ad-hoc e o caminho de `alert_configurations`, e so quando o
-      // destino e o telefone do proprio motorista.
+      // Etapa 174: o opt-out mora aqui, no ponto unico de saida — nao nos laços
+      // de destinatario. O laço de `fallback_recipients` chama `dispatch` por
+      // fora dos dois laços que ja checavam, e quem pediu para parar de receber
+      // continuava sendo avisado pelo canal de contingencia (exposicao de LGPD).
       if (channel === "whatsapp" || channel === "sms") {
+        if (await isPhoneOptedOut(recipient)) {
+          logger.log(
+            `[Notification] Destinatário em opt-out ignorado no despacho: ${channel}`,
+          );
+          const optedOut = { success: false, error: "opted_out" };
+          results.push({ channel: `${channel}:${recipient}`, ...optedOut });
+          await recordNotificationLog(
+            supabase,
+            alert_id,
+            channel,
+            recipient,
+            false,
+            "opted_out",
+          );
+          return optedOut;
+        }
+        // Etapa 95: teto do motorista — vale para o caminho ad-hoc e o de
+        // `alert_configurations`, e so quando o destino e o proprio motorista.
         if (await isDriverRateLimited(recipient)) {
           logger.log(
             `[Notification] Limite de ${DRIVER_RATE_LIMIT.maxMessages}/10min atingido para o motorista — ${channel} ignorado`,
@@ -414,7 +431,12 @@ serve(async (req) => {
       const waErrorCode = (result as { errorCode?: string }).errorCode;
       if (
         channel === "whatsapp" && !result.success &&
-        needsImmediateFallback(waErrorCode) && smsChannelFromEnv()
+        // Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui.
+        deveFallbackImediatoSms({
+          waErrorCode,
+          smsConfigurado: !!smsChannelFromEnv(),
+          smsDesligado: isChannelDisabled("sms"),
+        })
       ) {
         logger.log(
           `[WhatsApp] ${waErrorCode} — contingencia imediata por SMS (etapa 91)`,
@@ -570,7 +592,13 @@ serve(async (req) => {
     // Opt-out (etapa 60 do plano Google): notification_optouts guarda o telefone
     // de quem pediu para parar de receber. `is_phone_opted_out` respeita o prefixo
     // de nono digito e DDI, entao a comparacao nao depende da formatacao.
+    // Etapa 174: cache por requisicao. O opt-out passou a ser conferido tambem
+    // dentro de `dispatch` (o laço de `fallback_recipients` pula os laços que
+    // ja checavam), e sem o cache o mesmo telefone pagaria duas RPCs.
+    const optOutMemo = new Map<string, boolean>();
     const isPhoneOptedOut = async (to: string): Promise<boolean> => {
+      const memo = optOutMemo.get(to);
+      if (memo !== undefined) return memo;
       try {
         const { data, error } = await supabase.rpc("is_phone_opted_out", {
           p_phone: to,
@@ -582,6 +610,7 @@ serve(async (req) => {
           );
           return false;
         }
+        optOutMemo.set(to, data === true);
         return data === true;
       } catch (e) {
         logger.error("[Notification] Opt-out check threw, proceeding:", e);
@@ -973,7 +1002,25 @@ serve(async (req) => {
       const needFallback = (anyAttempted && !anySucceeded) || (!anyAttempted);
       if (needFallback && cfg.fallback_channel) {
         const fallbackRecipients = cfg.fallback_recipients ?? [];
-        if (fallbackRecipients.length > 0) {
+        // O CHECK de fallback_channel aceita 'bitrix24' (migration 20260712221144),
+        // mas o Bitrix24 precisa de bitrix24_user_ids numericos, nao de um
+        // destinatario em texto: `dispatch` cairia no default com
+        // "Unsupported channel". Recusa aqui, com motivo, e registra em alerts_sent
+        // para o alerta nao sumir sem rastro.
+        if (!isFallbackChannelSuportado(cfg.fallback_channel)) {
+          logger.error(
+            `[Notification] fallback_channel '${cfg.fallback_channel}' nao e valido como canal de contingencia ` +
+              `(use notify_bitrix24_task + bitrix24_user_ids); nenhum fallback enviado`,
+          );
+          await recordNotificationLog(
+            supabase,
+            alert_id,
+            cfg.fallback_channel,
+            (fallbackRecipients[0] ?? ""),
+            false,
+            `fallback_channel '${cfg.fallback_channel}' nao suportado como contingencia`,
+          );
+        } else if (fallbackRecipients.length > 0) {
           logger.log(
             `[Notification] Triggering fallback channel: ${cfg.fallback_channel}`,
           );
@@ -1153,6 +1200,7 @@ async function sendWhatsApp(
   driverId?: string,
   mediaDataUrl?: string | null,
   options?: SendOptions,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   const evolutionUrl = Deno.env.get("EVOLUTION_API_URL");
   const evolutionKey = Deno.env.get("EVOLUTION_API_KEY");
@@ -1208,9 +1256,10 @@ async function sendWhatsApp(
       (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
       `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
+    // Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os
+    // canais seguintes nunca sao chamados.
     const response = mediaDataUrl
-      ? await fetch(`${evolutionUrl}/message/sendMedia/${instanceName}`, {
-        method: "POST",
+      ? await postRaw(`${evolutionUrl}/message/sendMedia/${instanceName}`, {
         headers: { "Content-Type": "application/json", "apikey": evolutionKey },
         body: JSON.stringify({
           number: formattedNumber,
@@ -1219,12 +1268,11 @@ async function sendWhatsApp(
           media: mediaDataUrl.slice(mediaDataUrl.indexOf(",") + 1),
           caption: text,
         }),
-      })
-      : await fetch(`${evolutionUrl}/message/sendText/${instanceName}`, {
-        method: "POST",
+      }, DEFAULT_TIMEOUT_MS, fetchImpl)
+      : await postRaw(`${evolutionUrl}/message/sendText/${instanceName}`, {
         headers: { "Content-Type": "application/json", "apikey": evolutionKey },
         body: JSON.stringify({ number: formattedNumber, text }),
-      });
+      }, DEFAULT_TIMEOUT_MS, fetchImpl);
 
     if (!response.ok) {
       throw new Error(`Evolution API error: ${response.statusText}`);
@@ -1285,6 +1333,7 @@ async function sendEmail(
   message: string,
   orderId?: string,
   driverId?: string,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   const resendKey = Deno.env.get("RESEND_API_KEY");
 
@@ -1307,18 +1356,18 @@ async function sendEmail(
     }; color: white; padding: 20px; border-radius: 8px 8px 0 0;">
           <h1 style="margin: 0; font-size: 20px;">${
       getSeverityEmoji(severity)
-    } ${title}</h1>
+    } ${escapeHtml(title)}</h1>
         </div>
         <div style="background: #f9fafb; padding: 20px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;">
-          <p style="color: #374151; line-height: 1.6; margin: 0 0 16px 0;">${message}</p>
+          <p style="color: #374151; line-height: 1.6; margin: 0 0 16px 0;">${escapeHtml(message)}</p>
           ${
       orderId
-        ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Pedido:</strong> ${orderId}</p>`
+        ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Pedido:</strong> ${escapeHtml(orderId)}</p>`
         : ""
     }
           ${
       driverId
-        ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Motorista:</strong> ${driverId}</p>`
+        ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Motorista:</strong> ${escapeHtml(driverId)}</p>`
         : ""
     }
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
@@ -1329,8 +1378,7 @@ async function sendEmail(
       </div>
     `;
 
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
+    const response = await postRaw("https://api.resend.com/emails", {
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${resendKey}`,
@@ -1341,7 +1389,7 @@ async function sendEmail(
         subject: `[${severity}] ${title}`,
         html,
       }),
-    });
+    }, DEFAULT_TIMEOUT_MS, fetchImpl);
 
     if (!response.ok) {
       throw new Error(`Resend error: ${response.statusText}`);
@@ -1363,6 +1411,7 @@ async function sendSlack(
   message: string,
   orderId?: string,
   driverId?: string,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   let url = webhookUrl;
   if (!url.startsWith("http")) {
@@ -1400,11 +1449,10 @@ async function sendSlack(
       }],
     };
 
-    const response = await fetch(url, {
-      method: "POST",
+    const response = await postRaw(url, {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-    });
+    }, DEFAULT_TIMEOUT_MS, fetchImpl);
 
     if (!response.ok) {
       throw new Error(`Slack error: ${response.statusText}`);
@@ -1426,6 +1474,7 @@ async function sendBitrix24Task(
   title: string,
   message: string,
   orderId?: string,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const { data: tokenData } = await supabase
@@ -1465,13 +1514,14 @@ async function sendBitrix24Task(
       },
     };
 
-    const response = await fetch(
+    const response = await postRaw(
       `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add?auth=${token.access_token}`,
       {
-        method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(taskData),
       },
+      DEFAULT_TIMEOUT_MS,
+      fetchImpl,
     );
 
     if (!response.ok) {
@@ -1490,21 +1540,22 @@ async function sendBitrix24Task(
 async function sendN8NWebhook(
   webhookUrl: string,
   data: Record<string, unknown>,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   if (!webhookUrl) {
     return { success: false, error: "N8N webhook URL not configured" };
   }
 
   try {
-    const response = await fetch(webhookUrl, {
-      method: "POST",
+    // Etapa 183: o prazo vem do `timeoutMs` do postRaw (DEFAULT_TIMEOUT_MS).
+    const response = await postRaw(webhookUrl, {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...data,
         timestamp: new Date().toISOString(),
         source: "lalamove-alerts",
       }),
-    });
+    }, DEFAULT_TIMEOUT_MS, fetchImpl);
 
     if (!response.ok) {
       throw new Error(`N8N error: ${response.statusText}`);

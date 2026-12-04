@@ -40,6 +40,10 @@ interface Driver {
   success_rate: number;
   failure_rate: number;
   avg_delay_minutes: number;
+  created_at?: string | null;
+  external_rating?: number | null;
+  external_total_deliveries?: number | null;
+  external_success_rate?: number | null;
 }
 
 interface DriverStats {
@@ -446,6 +450,31 @@ function evaluateCondition(driver: Driver, incidentCount: number, rule: RiskRule
     case 'incident_count':
       fieldValue = incidentCount;
       break;
+    // A-040: estes três eram oferecidos na tela de regras e caíam no `default`,
+    // deixando a regra "Ativa" e muda. Implementados aqui, que é quem decide.
+    case 'completion_rate': {
+      const base = driver.total_deliveries || 0;
+      // Sem histórico não há taxa a acusar: regra não casa em vez de punir o novo.
+      if (base === 0) return false;
+      fieldValue = ((driver.completed_deliveries || 0) / base) * 100;
+      break;
+    }
+    case 'days_since_registration': {
+      const cadastro = driver.created_at ? new Date(driver.created_at).getTime() : NaN;
+      // Sem data de cadastro não há como afirmar que o motorista é novo: regra não casa.
+      if (!Number.isFinite(cadastro)) return false;
+      fieldValue = (Date.now() - cadastro) / 86_400_000;
+      break;
+    }
+    case 'external_rating':
+      fieldValue = driver.external_rating ?? 0;
+      break;
+    case 'external_total_deliveries':
+      fieldValue = driver.external_total_deliveries ?? 0;
+      break;
+    case 'external_success_rate':
+      fieldValue = driver.external_success_rate ?? 0;
+      break;
     default:
       return false;
   }
@@ -604,7 +633,7 @@ serve(async (req) => {
       };
 
       // Create alert
-      await supabase.from('alerts').insert({
+      const { error: blacklistAlertError } = await supabase.from('alerts').insert({
         type: 'DRIVER_BLOCKED',
         severity: 'CRITICAL',
         title: 'Motorista Bloqueado Detectado',
@@ -612,6 +641,10 @@ serve(async (req) => {
         driver_id: driverId,
         order_id: orderId || null,
       });
+
+      if (blacklistAlertError) {
+        logger.error('[evaluate-driver] Falha ao registrar alerta de blacklist:', blacklistAlertError);
+      }
 
       // Save evaluation
       await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, { totalDeliveries: 0, completedDeliveries: 0, failedDeliveries: 0, cancelledDeliveries: 0, successRate: 0, failureRate: 0, incidentCount: 0, avgDelayMinutes: 0 }, 0);
@@ -725,8 +758,9 @@ serve(async (req) => {
       (chamadorConfiavel ? parseResult.data.rating : null) ?? evaluatedDriver.rating ?? 5
     );
 
-    // Add rule bonus to score
-    const finalScore = Math.min(10, riskAnalysis.score + (ruleBonus / 2));
+    // O valor digitado na regra e o que soma: a tela e o texto de
+    // ruleFactors anunciam "+N pontos" e antes o motor aplicava metade.
+    const finalScore = Math.min(10, riskAnalysis.score + ruleBonus);
     riskAnalysis.score = Math.round(finalScore * 10) / 10;
 
     // Recalculate level with final score
@@ -746,7 +780,7 @@ serve(async (req) => {
     const result = makeDecision(riskAnalysis, stats);
 
     // Update driver record
-    await supabase
+    const { error: driverUpdateError } = await supabase
       .from('drivers')
       .update({
         risk_score: result.riskScore,
@@ -758,6 +792,10 @@ serve(async (req) => {
         avg_delay_minutes: stats.avgDelayMinutes
       })
       .eq('id', driverId);
+
+    if (driverUpdateError) {
+      throw new Error(`Falha ao gravar o risco no motorista: ${driverUpdateError.message}`);
+    }
 
     // Save evaluation to database
     await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, stats, incidentCount);
@@ -771,7 +809,7 @@ serve(async (req) => {
         .update({ status: 'BLOCKED' })
         .eq('id', driverId);
 
-      await supabase.from('alerts').insert({
+      const { error: blockedAlertError } = await supabase.from('alerts').insert({
         type: 'DRIVER_BLOCKED',
         severity: 'CRITICAL',
         title: 'Motorista Bloqueado Automaticamente',
@@ -780,10 +818,14 @@ serve(async (req) => {
         order_id: orderId || null,
         metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
       });
+
+      if (blockedAlertError) {
+        logger.error('[evaluate-driver] Falha ao registrar alerta de bloqueio:', blockedAlertError);
+      }
     } else if (result.requiresManualApproval && orderId) {
       logger.log('[evaluate-driver] Creating MANUAL APPROVAL request');
       
-      await supabase.from('driver_approval_queue').insert({
+      const { error: queueError } = await supabase.from('driver_approval_queue').insert({
         driver_id: driverId,
         driver_name: evaluatedDriver.name,
         order_id: orderId,
@@ -794,7 +836,11 @@ serve(async (req) => {
         notes: result.recommendation
       });
 
-      await supabase.from('alerts').insert({
+      if (queueError) {
+        logger.error('[evaluate-driver] Falha ao enfileirar aprovação manual:', queueError);
+      }
+
+      const { error: approvalAlertError } = await supabase.from('alerts').insert({
         type: 'APPROVAL_REQUIRED',
         severity: 'WARNING',
         title: 'Aprovação Manual Necessária',
@@ -803,6 +849,10 @@ serve(async (req) => {
         order_id: orderId,
         metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
       });
+
+      if (approvalAlertError) {
+        logger.error('[evaluate-driver] Falha ao registrar alerta de aprovação:', approvalAlertError);
+      }
     }
 
     logger.log(`[evaluate-driver] Evaluation complete: approved=${result.approved}, requiresManual=${result.requiresManualApproval}, blocked=${result.autoBlocked}`);
@@ -833,8 +883,10 @@ async function saveEvaluation(
   stats: DriverStats,
   incidentCount: number
 ): Promise<void> {
+  // O erro do PostgREST vem no corpo, nao por excecao: sem conferir `error` o
+  // INSERT violando CHECK passava como sucesso e a avaliacao nunca era gravada.
   try {
-    await supabase.from('driver_evaluations').insert([{
+    const { error } = await supabase.from('driver_evaluations').insert([{
       driver_id: driverId,
       order_id: orderId || null,
       triggered_by: triggeredBy,
@@ -852,6 +904,12 @@ async function saveEvaluation(
       recommendation: result.recommendation,
       action_required: result.actionRequired || null
     }]);
+
+    if (error) {
+      logger.error('[evaluate-driver] Falha ao gravar a avaliacao:', error);
+      return;
+    }
+
     logger.log('[evaluate-driver] Evaluation saved to database');
   } catch (e) {
     logger.error('[evaluate-driver] Error saving evaluation:', e);

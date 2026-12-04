@@ -63,7 +63,9 @@ describe('useDrivers', () => {
       order: vi.fn().mockResolvedValue({ data: mockDrivers, error: null }),
     });
     mockSelect.mockReturnValueOnce({
-      eq: vi.fn().mockResolvedValue({ data: mockIncidents, error: null }),
+      eq: vi.fn(() => ({
+        limit: vi.fn().mockResolvedValue({ data: mockIncidents, error: null }),
+      })),
     });
 
     const { useDrivers } = await import('@/hooks/useDrivers');

@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { AppRole, UserRole } from './usePermissions';
+import { useAuth } from './useAuth';
 
 export interface RoleWithUsers {
   role: AppRole;
@@ -18,10 +19,11 @@ export interface RoleWithUsers {
 
 export function useRole() {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
 
   // Buscar todos os usuários com roles
   const { data: allUserRoles, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['all-user-roles'],
+    queryKey: ['all-user-roles', user?.id],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('user_roles')

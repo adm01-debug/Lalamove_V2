@@ -27,27 +27,30 @@ export default function ResetPasswordPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
-  const [isValidSession, setIsValidSession] = useState<boolean | null>(null);
 
   const passwordStrength = calculatePasswordStrength(password);
 
-  useEffect(() => {
-    // Verificar se há uma sessão válida de recuperação
-    const checkSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      setIsValidSession(!!session);
-    };
-    checkSession();
+  // Etapa 195: o formulario so vale para a sessao criada pelo link de recuperacao.
+  // O hash e consumido e limpo pelo detectSessionInUrl assim que a sessao e
+  // detectada, por isso e lido aqui, sincrono, antes de qualquer await.
+  const [isRecoverySession, setIsRecoverySession] = useState<boolean>(
+    () => new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery',
+  );
+  // `false` = sessao comum (nao libera a tela); `null` = ainda verificando.
+  const [isCommonSession, setIsCommonSession] = useState<boolean | null>(null);
 
-    // Ouvir mudanças de auth (para quando o usuário clica no link)
+  useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') {
-        setIsValidSession(true);
+        setIsRecoverySession(true);
+        return;
       }
+      setIsCommonSession((atual) => atual ?? true);
     });
-
     return () => subscription.unsubscribe();
   }, []);
+
+  const isValidSession = isRecoverySession ? true : isCommonSession === null ? null : false;
 
   const validatePassword = (): boolean => {
     const result = passwordSchema.safeParse(password);
