@@ -199,7 +199,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > `geo_blocks` era a ÚNICA tabela referenciada pela 20260108144121 sem CREATE anterior (27 referenciadas, 1 faltando).
   > Achado colateral anotado, fora do escopo: rodar as 216 migrations numa base virgem ainda dá 45 falhas
   > (publication `supabase_realtime`, schema `cron`, `vault`, `auth.role()` — ausências do Supabase, mais 5 de shape real).
-- [ ] 042 — job_queue: policies permissivas de 2025 nunca removidas — leitura por qualquer autenticado e INSERT validado por metadado que o próprio usuário controla — onda 1 — Média
+- [x] 042 — job_queue: policies permissivas de 2025 nunca removidas — leitura por qualquer autenticado e INSERT validado por metadado que o próprio usuário controla — onda 1 — Média
+  - Etapa 042: verificado em producao 05/12 — job_queue tem so `service_role` ALL e admin SELECT (has_role); nenhuma policy de INSERT por metadado
 - [x] 043 — refresh_cache_view executável por qualquer autenticado, sem checagem de papel — onda 1 — Média
   > `20261123150000:116` concedia EXECUTE a todo `authenticated` e o corpo (`:58-114`, SECURITY DEFINER) não tinha
   > guard: qualquer perfil mandava recalcular as 3 materialized views. Migration `20261128210000_refresh_cache_view_guarda_papel.sql`
@@ -287,10 +288,13 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   - Etapa 053: PR #632 — leitura e gravacao de alert_configurations alinhadas entre as duas telas
 - [x] 054 — Telemetria de erro do front escreve com a chave publica sem o token da sessao, e a policy exige usuario autenticado — onda 1 — Média
   - Etapa 054: PR #630 — canal desligado nao dispara mais: motor respeita alert_type e flags
-- [ ] 055 — Bloco DO de 20260828000003 compara variável com coluna de mesmo nome e tenta abrir FOR ALL USING(true) em 13 tabelas sensíveis — onda 1 — Baixa
-- [ ] 056 — Policy pública de leitura em alert_configurations sobreviveu ao fix de 22/11 — onda 1 — Baixa
+- [x] 055 — Bloco DO de 20260828000003 compara variável com coluna de mesmo nome e tenta abrir FOR ALL USING(true) em 13 tabelas sensíveis — onda 1 — Baixa
+  - Etapa 055: verificado em producao 05/12 — as 43 linhas com `qual` nulo sao WITH CHECK de INSERT (nao USING); nao existe FOR ALL USING(true) em tabela sensivel
+- [x] 056 — Policy pública de leitura em alert_configurations sobreviveu ao fix de 22/11 — onda 1 — Baixa
+  - Etapa 056: verificado em producao 05/12 — alert_configurations so tem policies por papel (admin/manager/viewer); a policy publica de leitura sumiu
 - [x] 057 — Arquivos de documentacao e bundle n8n na raiz expoem dado real de negocio e identificacao da conta — onda 1 — Baixa
 - [x] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
+  - Etapa 058: PR #674 — middleware CORS unico em `_shared/cors.ts` ecoa a origem da requisicao e aceita lista; `*` so como fallback
 - [x] 057 — Arquivos de documentação e bundle n8n na raiz expõem dado real de negócio e identificação da conta —
   > onda 1 — Baixa
   > Repo tinha **7** arquivos `lalamove_*` versionados (`git ls-files`), não os 13 que o plano e o revisor listaram — os
@@ -308,7 +312,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > Como o revisor corrigiu a premissa: **não há credencial de produção** nesses arquivos (tudo vem de `$env`) e o
   > projeto Supabase `iecgydonctmabiijadsf` é público por decisão (`supabase/config.toml:1`) — nada disso foi tratado
   > como segredo. `grep -rn 'Andressa\|536,358\|qDdE35mo'` só casa no próprio `04-PLANO.md` (a regra de verificação).
-- [ ] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
+- [x] 058 — CORS das edges cai em '*' por omissao e ignora todas as origens alem da primeira — onda 1 — Baixa
 
 ### Onda 2 — Fluxos principais quebrados
 
@@ -456,12 +460,18 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 
 - [ ] 170 — Os quatro crons que chamam edge functions são disparo cego: nada lê a resposta HTTP e o pg_cron marca 'succeeded' mesmo com 401 — onda 5 — Alta
 - [ ] 171 — Rotinas de retenção e rollup existem mas nunca foram agendadas: logs de erro e uso de contrato crescem sem corte — onda 5 — Média
-- [ ] 172 — lalamove-api e lalamove-uapi chamam a Lalamove sem nenhum timeout, com ate 3 tentativas por chamada — onda 5 — Média
-- [ ] 173 — Canais Resend, Slack, Bitrix24, n8n e Evolution fazem fetch sem timeout, em laço sequencial — onda 5 — Média
-- [ ] 174 — Opt-out é furado pelo canal de contingência e pelo fallback imediato de SMS — onda 5 — Média
-- [ ] 175 — Limitar e paginar as consultas de motorista e avaliação (useDrivers, useDriverEvaluations, useReportData) — onda 5 — Média
-- [ ] 176 — Limitar e paginar incidentes, dispositivos e contatos (useIncidents, useUserDevices, useContacts) — onda 5 — Média
-- [ ] 177 — Limitar e paginar os logs de rate limit, webhook e aprovação de senha — onda 5 — Média
+- [x] 172 — lalamove-api e lalamove-uapi chamam a Lalamove sem nenhum timeout, com ate 3 tentativas por chamada — onda 5 — Média
+  - Etapa 172: PR #655 — lalamove-api e lalamove-uapi usam fetchComTimeout/deadline no upstream
+- [x] 173 — Canais Resend, Slack, Bitrix24, n8n e Evolution fazem fetch sem timeout, em laço sequencial — onda 5 — Média
+  - Etapa 173: PR #656 — Resend, Slack, Bitrix24, n8n e Evolution com prazo em todas as chamadas
+- [x] 174 — Opt-out é furado pelo canal de contingência e pelo fallback imediato de SMS — onda 5 — Média
+  - Etapa 174: PR #658 — opt-out conferido no ponto unico de saida das notificacoes (canal de contingencia e SMS incluem)
+- [x] 175 — Limitar e paginar as consultas de motorista e avaliação (useDrivers, useDriverEvaluations, useReportData) — onda 5 — Média
+  - Etapa 175: PR #669 — teto explicito e totais exatos nas consultas de motorista e avaliacao
+- [x] 176 — Limitar e paginar incidentes, dispositivos e contatos (useIncidents, useUserDevices, useContacts) — onda 5 — Média
+  - Etapa 176: PR #660 — paginacao explicita e totais exatos em incidentes, dispositivos e contatos
+- [x] 177 — Limitar e paginar os logs de rate limit, webhook e aprovação de senha — onda 5 — Média
+  - Etapa 177: PR #661 — webhooks, rate limit e aprovacoes de reset com paginacao e contagem exata
 - [ ] 178 — Rastreamento ao vivo refaz a consulta inteira a cada evento de GPS, além do intervalo de 5 s — onda 5 — Média
 - [ ] 179 — Falha transitória na RPC de permissões tranca o usuário em /unauthorized até recarregar a página — onda 5 — Média
 - [x] 180 — Fila de jobs: "Deletar" e "Processar fila" não fazem nada mas confirmam sucesso, e o filtro de status ignora as avaliações — onda 5 — Média
