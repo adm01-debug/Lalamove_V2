@@ -17,7 +17,11 @@ export function ProtectedRoute({
   children, 
   requiredRole, 
   requiredPermission,
-  requireMFA = false 
+  // Etapa 038 (A-022): o padrao passou a EXIGIR o segundo fator. Antes, uma
+  // rota nova nascia sem MFA e a sessao que parou no primeiro fator entrava
+  // normalmente; so 18 das 49 rotas tinham a flag. Quem deve ficar sem declara
+  // `requireMFA={false}` explicitamente em App.tsx.
+  requireMFA = true 
 }: ProtectedRouteProps) {
   const { user, loading: authLoading } = useAuth();
   const {
