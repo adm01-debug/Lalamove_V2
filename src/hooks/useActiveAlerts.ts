@@ -47,14 +47,14 @@ export function useAlertsRealtimeSubscription(enabled = true) {
   useAlertsRealtime(enabled);
 }
 
-export function useActiveAlerts() {
+export function useActiveAlerts(options?: { enabled?: boolean }) {
   const { user } = useAuth();
   const isAuthenticated = Boolean(user);
 
   const query = useQuery({
     queryKey: ['active-alerts'],
     queryFn: fetchActiveAlerts,
-    enabled: isAuthenticated,
+    enabled: isAuthenticated && (options?.enabled ?? true),
     refetchInterval: 30000,
     refetchIntervalInBackground: false,
     staleTime: 10000,
