@@ -49,7 +49,10 @@ test.describe('RBAC — acesso não autenticado', () => {
   test('rota inexistente exibe página 404', async ({ page }) => {
     await page.goto('/rota-que-nao-existe-xyz');
     // A NotFound é pública; não deve vazar conteúdo protegido nem quebrar.
-    await expect(page.locator('body')).toBeVisible();
+    // Etapa 196: asserção de conteúdo real — antes só checava `body` visível,
+    // então a tela de erro do ErrorBoundary passava como se fosse o 404.
+    await expect(page.getByRole('heading', { name: /404|not found|página não encontrada/i }).first()).toBeVisible();
+    await expect(page.getByText(/Ops! Algo deu errado/i)).toHaveCount(0);
     await expect(page).not.toHaveURL(/\/security|\/roles/);
   });
 });
