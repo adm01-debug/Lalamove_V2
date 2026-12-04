@@ -9,6 +9,7 @@ import type {
 } from "./types.ts";
 import { GeoProviderError } from "./types.ts";
 import { precisionFromAccuracy } from "../../_shared/geo-precision.ts";
+import { comPrazo, TIMEOUT_CURTO_MS, TIMEOUT_LOTE_MS, TIMEOUT_MEDIO_MS } from "../../_shared/httpTimeout.ts";
 
 const BASE = "https://api.mapbox.com";
 
@@ -66,11 +67,18 @@ export class MapboxProvider implements GeoProvider {
 
   private token: string;
   private fetchFn: Fetch;
+  /** Prazo por natureza da chamada. Lote de matrix/geocode recebe prazo maior em `call()`. */
+  private fetchCurto: Fetch;
+  private fetchLote: Fetch;
   private rateGuard: (api: string, consume?: number) => boolean;
 
   constructor(opts: MapboxOptions) {
     this.token = opts.token;
     this.fetchFn = opts.fetch ?? fetch;
+    // Etapa 183: um wrapper em vez de signal em cada metodo — cobre tambem o
+    // fetch do staticMap, que fica fora do `call()`.
+    this.fetchCurto = comPrazo(this.fetchFn, TIMEOUT_MEDIO_MS);
+    this.fetchLote = comPrazo(this.fetchFn, TIMEOUT_LOTE_MS);
     this.rateGuard = opts.rateGuard ?? (() => true);
   }
 
@@ -97,11 +105,13 @@ export class MapboxProvider implements GeoProvider {
     }
     const sep = url.includes("?") ? "&" : "?";
     const fullUrl = `${url}${sep}access_token=${encodeURIComponent(this.token)}`;
-    let res = await this.fetchFn(fullUrl, init);
+    // Matrix/geocode-batch legitimamente passam de 25 s: vao com prazo de lote.
+    const fetchDaChamada = consume > 1 ? this.fetchLote : this.fetchCurto;
+    let res = await fetchDaChamada(fullUrl, init);
     if (res.status === 414 && postRetry) {
       const sep2 = postRetry.url.includes("?") ? "&" : "?";
       const postUrl = `${postRetry.url}${sep2}access_token=${encodeURIComponent(this.token)}`;
-      res = await this.fetchFn(postUrl, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: postRetry.body });
+      res = await fetchDaChamada(postUrl, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: postRetry.body });
     }
     if (res.status === 429) {
       const reset = Number(res.headers.get("X-Rate-Limit-Reset") ?? 0) * 1000;
@@ -463,7 +473,8 @@ export class MapboxProvider implements GeoProvider {
     const url = `${BASE}/styles/v1/mapbox/${style}/static/${overlays.length ? overlays.join(",") + "/" : ""}${view}/${width}x${height}@2x?access_token=${encodeURIComponent(this.token)}`;
     if (url.length > 8000) throw new GeoProviderError("GEO_INVALID_INPUT", "URL da imagem estática acima de 8 KB", 414);
     if (!this.rateGuard("static")) throw new GeoProviderError("GEO_RATE_LIMITED", "Limite local Static Images", 429, 60_000);
-    const res = await this.fetchFn(url);
+    // Baixa a imagem inteira: prazo longo, mas com prazo.
+    const res = await this.fetchLote(url);
     if (!res.ok) throw new GeoProviderError("GEO_PROVIDER_ERROR", `Static Images ${res.status}`, 502);
     const buf = new Uint8Array(await res.arrayBuffer());
     let bin = "";

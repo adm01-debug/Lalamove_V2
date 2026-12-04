@@ -14,6 +14,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
 
@@ -1317,6 +1318,7 @@ serve(async (req) => {
         };
 
         const whRes = await fetch(`${SUPABASE_URL}${webhookPath}`, {
+          signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),

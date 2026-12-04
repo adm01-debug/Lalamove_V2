@@ -25,6 +25,7 @@ import {
 } from "./statement-items.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
 const UAPI_BASE_URL = 'https://br-uapi.lalamove.com/index.php';
 const HCOUNTRY = '20000';
@@ -260,6 +261,8 @@ async function refreshUapiToken(
       method: 'POST',
       headers: UAPI_HEADERS,
       body,
+      // Etapa 183: prazo na chamada ao terceiro.
+      signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
     });
 
     const data = await response.json();
@@ -294,6 +297,7 @@ async function uapiRequest(
     method: 'POST',
     headers: UAPI_HEADERS,
     body,
+    signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
   });
 
   const result = await response.json();

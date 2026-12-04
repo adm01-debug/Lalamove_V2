@@ -11,6 +11,7 @@ import type {
   ProviderResult, ReverseReq, RouteReq, StaticReq, ValidateReq,
 } from "./types.ts";
 import { GeoProviderError } from "./types.ts";
+import { comPrazo, TIMEOUT_CURTO_MS, TIMEOUT_LOTE_MS } from "../../_shared/httpTimeout.ts";
 
 const PLACES_BASE = "https://places.googleapis.com/v1";
 const GEOCODE_BASE = "https://maps.googleapis.com/maps/api/geocode/json";
@@ -64,11 +65,16 @@ export class GoogleProvider implements GeoProvider {
 
   private key: string;
   private fetchFn: Fetch;
+  /** Etapa 183: os quatro fetch desta classe herdam o prazo do wrapper. */
+  private fetchCurto: Fetch;
+  private fetchLote: Fetch;
   private rateGuard: (api: string, consume?: number) => boolean;
 
   constructor(opts: GoogleOptions) {
     this.key = opts.key;
     this.fetchFn = opts.fetch ?? fetch;
+    this.fetchCurto = comPrazo(this.fetchFn, TIMEOUT_CURTO_MS);
+    this.fetchLote = comPrazo(this.fetchFn, TIMEOUT_LOTE_MS);
     this.rateGuard = opts.rateGuard ?? (() => true);
   }
 
@@ -118,7 +124,7 @@ export class GoogleProvider implements GeoProvider {
     if (!this.rateGuard("place_details")) {
       throw new GeoProviderError("GEO_RATE_LIMITED", "Limite local da API Google Places atingido neste minuto", 429, 60_000);
     }
-    const res = await this.fetchFn(`${PLACES_BASE}/places/${encodeURIComponent(id)}?${p}`, {
+    const res = await this.fetchCurto(`${PLACES_BASE}/places/${encodeURIComponent(id)}?${p}`, {
       headers: { "X-Goog-Api-Key": this.key, "X-Goog-FieldMask": "id,location,formattedAddress,addressComponents,types" },
     });
     const json = await this.parseResponse<{
@@ -256,7 +262,7 @@ export class GoogleProvider implements GeoProvider {
     if (!this.rateGuard(api)) {
       throw new GeoProviderError("GEO_RATE_LIMITED", `Limite local da API Google ${api} atingido neste minuto`, 429, 60_000);
     }
-    const res = await this.fetchFn(`${GEOCODE_BASE}?${p}`);
+    const res = await this.fetchCurto(`${GEOCODE_BASE}?${p}`);
     const json = await this.parseResponse<{ status: string; results?: unknown[]; error_message?: string }>(res, api, true);
     if (json.status === "ZERO_RESULTS") return { status: json.status, results: [] };
     if (json.status === "OVER_QUERY_LIMIT") throw new GeoProviderError("GEO_RATE_LIMITED", "Google Geocoding: cota excedida", 429, 60_000);
@@ -325,6 +331,8 @@ export class GoogleProvider implements GeoProvider {
       "POST", `${ROUTES_BASE}/distanceMatrix/v2:computeRouteMatrix`, body, {
         "X-Goog-FieldMask": "originIndex,destinationIndex,duration,distanceMeters,condition",
       }, "routes_matrix",
+      // Etapa 183: matrix de ate 625 elementos nao cabe no prazo curto.
+      elements > 9 ? TIMEOUT_LOTE_MS : undefined,
     );
     const durations_s: (number | null)[][] = req.origins.map(() => req.destinations.map(() => null));
     const distances_m: (number | null)[][] = req.origins.map(() => req.destinations.map(() => null));
@@ -355,7 +363,8 @@ export class GoogleProvider implements GeoProvider {
     }
     const url = `${STATIC_BASE}?${p}`;
     if (!this.rateGuard("static_maps")) throw new GeoProviderError("GEO_RATE_LIMITED", "Limite local Static Maps", 429, 60_000);
-    const res = await this.fetchFn(url);
+    // Baixa a imagem inteira: prazo de lote, mas com prazo.
+    const res = await this.fetchLote(url);
     if (!res.ok) throw new GeoProviderError("GEO_PROVIDER_ERROR", `Static Maps ${res.status}`, 502);
     const buf = new Uint8Array(await res.arrayBuffer());
     let bin = "";
@@ -370,11 +379,14 @@ export class GoogleProvider implements GeoProvider {
     body: unknown,
     extraHeaders: Record<string, string>,
     rateApi?: string,
+    // Etapa 183: computeRouteMatrix com centenas de elementos passa de 10 s legitimamente.
+    timeoutMs?: number,
   ): Promise<T> {
     if (rateApi && !this.rateGuard(rateApi)) {
       throw new GeoProviderError("GEO_RATE_LIMITED", `Limite local da API Google ${rateApi} atingido neste minuto`, 429, 60_000);
     }
-    const res = await this.fetchFn(url, {
+    const fetchDaChamada = timeoutMs === TIMEOUT_LOTE_MS ? this.fetchLote : this.fetchCurto;
+    const res = await fetchDaChamada(url, {
       method,
       headers: { "Content-Type": "application/json", "X-Goog-Api-Key": this.key, ...extraHeaders },
       body: body != null ? JSON.stringify(body) : undefined,
