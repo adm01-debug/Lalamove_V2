@@ -1,11 +1,11 @@
-// Job Queue Hook - Simula fila de jobs usando dados reais das tabelas existentes
-// Usa webhook_events como proxy para jobs de webhook
-// Usa driver_evaluations como proxy para jobs de avaliação
-// Usa bitrix24_sync como proxy para jobs de sincronização
+// Job Queue Hook - le a fila real (public.job_queue), consumida pelo job-worker.
+// Nao usa mais tabelas-proxy: os numeros da tela refletem o que de fato esta
+// pendente, processando ou falhando. job_queue_processing_log guarda o historico
+// de cada rodada do worker.
 
-import { logger } from '@/utils/logger';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 
 interface QueueStatistics {
   totalPending: number;
@@ -49,62 +49,70 @@ export const useQueueStatistics = () => {
     queryKey: ['queue-statistics'],
     queryFn: async (): Promise<QueueStatistics> => {
       const now = new Date();
-      const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);
+      const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString();
 
-      // Webhook events pendentes (não processados)
-      const { count: pendingWebhooks } = await supabase
-        .from('webhook_events')
-        .select('*', { count: 'exact', head: true })
-        .eq('processed', false);
+      const contar = (status: string, desde?: string, ate?: string) => {
+        let query = supabase
+          .from('job_queue')
+          .select('id', { count: 'exact', head: true })
+          .eq('status', status);
+        if (desde && ate) query = query.gte('completed_at', desde).lt('completed_at', ate);
+        return query;
+      };
 
-      // Webhook events processados na última hora
-      const { count: completedWebhooks } = await supabase
-        .from('webhook_events')
-        .select('*', { count: 'exact', head: true })
-        .eq('processed', true)
-        .gte('processed_at', oneHourAgo.toISOString());
+      // Ultimas 24h para o tempo medio: a fila pode ficar horas sem rodar e uma
+      // janela de 1h devolveria sempre "-".
+      const vinteQuatroHorasAtras = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();
 
-      // Webhook events com erro na última hora
-      const { count: failedWebhooks } = await supabase
-        .from('webhook_events')
-        .select('*', { count: 'exact', head: true })
-        .not('error_message', 'is', null)
-        .gte('received_at', oneHourAgo.toISOString());
+      const [pending, processing, completed, failed, maisAntigo, recentes] = await Promise.all([
+        contar('PENDING'),
+        contar('PROCESSING'),
+        contar('COMPLETED', oneHourAgo, now.toISOString()),
+        contar('FAILED', oneHourAgo, now.toISOString()),
+        supabase
+          .from('job_queue')
+          .select('created_at')
+          .eq('status', 'PENDING')
+          .order('created_at', { ascending: true })
+          .limit(1)
+          .maybeSingle(),
+        supabase
+          .from('job_queue')
+          .select('started_at, completed_at')
+          .eq('status', 'COMPLETED')
+          .not('started_at', 'is', null)
+          .not('completed_at', 'is', null)
+          .gte('completed_at', vinteQuatroHorasAtras)
+          .limit(500),
+      ]);
 
-      // Bitrix sync pendentes
-      const { count: pendingSync } = await supabase
-        .from('bitrix24_sync')
-        .select('*', { count: 'exact', head: true })
-        .eq('sync_status', 'pending');
-
-      // Driver evaluations na última hora
-      const { count: completedEvaluations } = await supabase
-        .from('driver_evaluations')
-        .select('*', { count: 'exact', head: true })
-        .gte('created_at', oneHourAgo.toISOString());
-
-      // Calcular webhook mais antigo pendente
-      const { data: oldestPending } = await supabase
-        .from('webhook_events')
-        .select('received_at')
-        .eq('processed', false)
-        .order('received_at', { ascending: true })
-        .limit(1)
-        .maybeSingle();
+      const primeiroErro = pending.error || processing.error || completed.error || failed.error;
+      if (primeiroErro) throw primeiroErro;
 
       let oldestPendingMinutes = 0;
-      if (oldestPending?.received_at) {
-        const oldestTime = new Date(oldestPending.received_at);
-        oldestPendingMinutes = Math.floor((now.getTime() - oldestTime.getTime()) / 60000);
+      const criadoEm = maisAntigo.data?.created_at;
+      if (criadoEm) {
+        oldestPendingMinutes = Math.max(
+          0,
+          Math.floor((now.getTime() - new Date(criadoEm).getTime()) / 60000)
+        );
       }
 
+      const duracoes = (recentes.data ?? [])
+        .map((job) =>
+          (new Date(job.completed_at!).getTime() - new Date(job.started_at!).getTime()) / 1000
+        )
+        .filter((segundos) => Number.isFinite(segundos) && segundos >= 0);
+
       return {
-        totalPending: (pendingWebhooks || 0) + (pendingSync || 0),
-        totalProcessing: 0, // Não temos como saber o que está em processamento
-        totalCompletedLastHour: (completedWebhooks || 0) + (completedEvaluations || 0),
-        totalFailedLastHour: failedWebhooks || 0,
-        avgProcessingTimeSeconds: 2, // Estimativa
-        oldestPendingMinutes
+        totalPending: pending.count || 0,
+        totalProcessing: processing.count || 0,
+        totalCompletedLastHour: completed.count || 0,
+        totalFailedLastHour: failed.count || 0,
+        avgProcessingTimeSeconds: duracoes.length
+          ? duracoes.reduce((soma, d) => soma + d, 0) / duracoes.length
+          : 0,
+        oldestPendingMinutes,
       };
     },
     refetchInterval: 15000,
@@ -121,100 +129,31 @@ export const useJobQueue = (status?: string, limit = 50) => {
   return useQuery({
     queryKey: ['job-queue', status, limit],
     queryFn: async (): Promise<JobQueueItem[]> => {
-      const jobs: JobQueueItem[] = [];
-
-      // Buscar webhook_events
-      let webhookQuery = supabase
-        .from('webhook_events')
-        .select('*')
-        .order('received_at', { ascending: false })
-        .limit(Math.floor(limit / 3));
-
-      if (status === 'PENDING') {
-        webhookQuery = webhookQuery.eq('processed', false);
-      } else if (status === 'COMPLETED') {
-        webhookQuery = webhookQuery.eq('processed', true);
-      } else if (status === 'FAILED') {
-        webhookQuery = webhookQuery.not('error_message', 'is', null);
-      }
-
-      const { data: webhooks } = await webhookQuery;
-
-      webhooks?.forEach(webhook => {
-        jobs.push({
-          id: webhook.id,
-          type: 'webhook',
-          payload: webhook.raw_payload,
-          status: webhook.error_message ? 'FAILED' : (webhook.processed ? 'COMPLETED' : 'PENDING'),
-          attempts: 1,
-          maxAttempts: 3,
-          errorMessage: webhook.error_message || undefined,
-          priority: 5,
-          createdAt: webhook.received_at,
-          updatedAt: webhook.processed_at || webhook.received_at,
-          completedAt: webhook.processed_at || undefined,
-        });
-      });
-
-      // Buscar driver_evaluations como jobs de avaliação
-      const { data: evaluations } = await supabase
-        .from('driver_evaluations')
+      let query = supabase
+        .from('job_queue')
         .select('*')
         .order('created_at', { ascending: false })
-        .limit(Math.floor(limit / 3));
+        .limit(limit);
 
-      evaluations?.forEach(eval_ => {
-        jobs.push({
-          id: eval_.id,
-          type: 'evaluation',
-          payload: { driver_id: eval_.driver_id, order_id: eval_.order_id, risk_factors: eval_.risk_factors },
-          status: 'COMPLETED',
-          attempts: 1,
-          maxAttempts: 1,
-          priority: 3,
-          createdAt: eval_.created_at,
-          updatedAt: eval_.evaluated_at,
-          completedAt: eval_.evaluated_at,
-        });
-      });
+      if (status) query = query.eq('status', status);
 
-      // Buscar bitrix24_sync como jobs de sincronização
-      let syncQuery = supabase
-        .from('bitrix24_sync')
-        .select('*')
-        .order('updated_at', { ascending: false })
-        .limit(Math.floor(limit / 3));
+      const { data, error } = await query;
+      if (error) throw error;
 
-      if (status === 'PENDING') {
-        syncQuery = syncQuery.eq('sync_status', 'pending');
-      } else if (status === 'COMPLETED') {
-        syncQuery = syncQuery.eq('sync_status', 'synced');
-      } else if (status === 'FAILED') {
-        syncQuery = syncQuery.eq('sync_status', 'error');
-      }
-
-      const { data: syncs } = await syncQuery;
-
-      syncs?.forEach(sync => {
-        jobs.push({
-          id: sync.id,
-          type: 'sync_bitrix24',
-          payload: { deal_id: sync.deal_id, order_id: sync.order_id, synced_fields: sync.synced_fields },
-          status: sync.sync_status === 'synced' ? 'COMPLETED' : (sync.sync_status === 'error' ? 'FAILED' : 'PENDING'),
-          attempts: 1,
-          maxAttempts: 3,
-          errorMessage: sync.last_error || undefined,
-          priority: 4,
-          createdAt: sync.created_at,
-          updatedAt: sync.updated_at,
-          completedAt: sync.sync_status === 'synced' ? sync.last_synced_at : undefined,
-        });
-      });
-
-      // Ordenar por data de criação
-      jobs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-
-      return jobs.slice(0, limit);
+      return (data ?? []).map((job) => ({
+        id: job.id,
+        type: job.type,
+        payload: job.payload,
+        status: job.status,
+        attempts: job.attempts,
+        maxAttempts: job.max_attempts,
+        errorMessage: job.error_message || undefined,
+        priority: job.priority,
+        createdAt: job.created_at,
+        updatedAt: job.updated_at,
+        completedAt: job.completed_at || undefined,
+        nextRetryAt: job.next_retry_at || undefined,
+      }));
     },
     refetchInterval: 15000,
     refetchIntervalInBackground: false,
@@ -224,7 +163,7 @@ export const useJobQueue = (status?: string, limit = 50) => {
 
 /**
  * Hook para adicionar job à fila
- * Cria registros nas tabelas correspondentes
+ * Grava direto em job_queue, a fila que o job-worker consome.
  */
 export const useAddJob = () => {
   const queryClient = useQueryClient();
@@ -235,28 +174,18 @@ export const useAddJob = () => {
     priority = 5,
     maxAttempts = 3
   ): Promise<string> => {
-    if (type === 'sync_bitrix24' && payload.deal_id && payload.order_id) {
-      const { data, error } = await supabase
-        .from('bitrix24_sync')
-        .insert({
-          deal_id: payload.deal_id,
-          order_id: payload.order_id,
-          sync_status: 'pending',
-        })
-        .select('id')
-        .single();
+    const { data, error } = await supabase
+      .from('job_queue')
+      .insert({ type, payload: payload as Json, priority, max_attempts: maxAttempts })
+      .select('id')
+      .single();
 
-      if (error) throw error;
-      
-      queryClient.invalidateQueries({ queryKey: ['job-queue'] });
-      queryClient.invalidateQueries({ queryKey: ['queue-statistics'] });
-      
-      return data.id;
-    }
+    if (error) throw error;
 
-    // Para outros tipos, retornamos um ID simulado
-    logger.warn(`Job type "${type}" adicionado (simulado - sem tabela dedicada)`);
-    return `simulated-${Date.now()}`;
+    queryClient.invalidateQueries({ queryKey: ['job-queue'] });
+    queryClient.invalidateQueries({ queryKey: ['queue-statistics'] });
+
+    return data.id;
   };
 
   return { addJob };
@@ -264,48 +193,31 @@ export const useAddJob = () => {
 
 /**
  * Hook para retry manual de job falhado
+ *
+ * Nao faz UPDATE direto: a policy de escrita de job_queue e so do service_role,
+ * entao a tela falharia calada para admin/manager. mark_job_failed e a RPC que o
+ * proprio job-worker usa: incrementa a tentativa, reagenda com backoff e devolve
+ * o job para PENDING (ou o marca FAILED de vez, se esgotou as tentativas).
  */
 export const useRetryJob = () => {
   const queryClient = useQueryClient();
 
   const retryJob = async (jobId: string): Promise<void> => {
-    // Tenta em webhook_events primeiro
-    const { data: webhook } = await supabase
-      .from('webhook_events')
-      .select('id')
-      .eq('id', jobId)
-      .maybeSingle();
+    const { data, error } = await supabase.rpc('mark_job_failed', {
+      p_job_id: jobId,
+      p_error_message: 'Reenvio manual solicitado pela tela de Fila de Jobs',
+      p_error_stack: undefined,
+    });
 
-    if (webhook) {
-      await supabase
-        .from('webhook_events')
-        .update({ processed: false, error_message: null })
-        .eq('id', jobId);
-      
-      queryClient.invalidateQueries({ queryKey: ['job-queue'] });
-      queryClient.invalidateQueries({ queryKey: ['queue-statistics'] });
-      return;
+    if (error) throw error;
+    if (!data) {
+      throw new Error(
+        'Este job não está mais aguardando processamento (já foi concluído ou cancelado).'
+      );
     }
 
-    // Tenta em bitrix24_sync
-    const { data: sync } = await supabase
-      .from('bitrix24_sync')
-      .select('id')
-      .eq('id', jobId)
-      .maybeSingle();
-
-    if (sync) {
-      await supabase
-        .from('bitrix24_sync')
-        .update({ sync_status: 'pending', last_error: null })
-        .eq('id', jobId);
-      
-      queryClient.invalidateQueries({ queryKey: ['job-queue'] });
-      queryClient.invalidateQueries({ queryKey: ['queue-statistics'] });
-      return;
-    }
-
-    logger.warn(`Job ${jobId} não encontrado para retry`);
+    queryClient.invalidateQueries({ queryKey: ['job-queue'] });
+    queryClient.invalidateQueries({ queryKey: ['queue-statistics'] });
   };
 
   return { retryJob };
