@@ -1,5 +1,5 @@
 // Etapa 093 (A-054): a atribuicao de motorista precisa passar pelo helper de
-// status — com guarda de estado terminal e linha no historico — e nao por um
+// status â€” com guarda de estado terminal e linha no historico â€” e nao por um
 // UPDATE cru que rebaixava pedido concluido para 'MATCHED'.
 import { assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
 import { fromFileUrl } from "https://deno.land/std@0.190.0/path/mod.ts";
@@ -87,4 +87,23 @@ Deno.test("etapa 093: o caso DRIVER_ASSIGNED nao escreve status por fora do help
   // A regressao original era exatamente esta linha: status indo junto do patch do motorista.
   assertEquals(/driver_id: driverId, status: 'MATCHED'/.test(fonte), false);
   assertEquals(/await updateOrderStatus\(orderUuid, 'MATCHED'/.test(fonte), true);
+});
+// Etapa 068: o despacho dos efeitos colaterais (contar entrega, avisar) depende de
+// saber se a transicao realmente aplicou e qual era o status anterior.
+Deno.test("etapa 068: transicao aplicada devolve o status anterior", async () => {
+  const { client } = fakeSupabase("ON_GOING");
+  const r = await applyOrderStatusUpdate({ supabase: client, logger, eventType: "ORDER_STATUS_CHANGED" }, "o1", "COMPLETED");
+  assertEquals(r, { oldStatus: "ON_GOING", applied: true });
+});
+
+Deno.test("etapa 068: pedido ja COMPLETED devolve oldStatus COMPLETED para nao contar a entrega duas vezes", async () => {
+  const { client } = fakeSupabase("COMPLETED");
+  const r = await applyOrderStatusUpdate({ supabase: client, logger, eventType: "ORDER_STATUS_CHANGED" }, "o1", "COMPLETED");
+  assertEquals(r.oldStatus, "COMPLETED");
+});
+
+Deno.test("etapa 068: transicao ignorada devolve applied=false e nao dispara efeito", async () => {
+  const { client } = fakeSupabase("CANCELLED");
+  const r = await applyOrderStatusUpdate({ supabase: client, logger, eventType: "ORDER_STATUS_CHANGED" }, "o1", "COMPLETED");
+  assertEquals(r.applied, false);
 });

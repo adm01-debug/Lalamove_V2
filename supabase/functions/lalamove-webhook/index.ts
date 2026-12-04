@@ -352,6 +352,71 @@ serve(async (req) => {
       return data ? (data as OrderIdRecord).id : null;
     }
     
+    // Etapa 068: a v3 entrega tudo como ORDER_STATUS_CHANGED com o status dentro de
+    // data.order.status, entao os cases especificos (ORDER_PICKED_UP/COMPLETED/
+    // CANCELLED) eram codigo morto para o trafego real. Os efeitos colaterais viram
+    // funcoes locais chamadas pelos dois caminhos, sem duplicar regra.
+    async function efeitoPickedUp(orderUuid: string, payload: any) {
+      const stopIndex = payload.data?.stopIndex || 0;
+      await supabase.from('lalamove_stops').update({ completed_at: new Date().toISOString() }).eq('order_id', orderUuid).eq('stop_index', stopIndex);
+
+      // M5 (etapa 96): pos-coleta com endereco/recebedor/janela de entrega.
+      const { data: pickedOrder } = await supabase.from('lalamove_orders')
+        .select('driver_id').eq('id', orderUuid).maybeSingle();
+      const pickedDriverId = (pickedOrder as OrderDriverRecord | null)?.driver_id;
+      await notifyDriverEvent('ORDER_PICKED_UP', pickedDriverId, orderUuid);
+
+      // M6 (etapa 106): multi-parada - concluiu uma parada e sobra outra,
+      // o motorista recebe o endereco/contato da proxima. `seq` guarda o
+      // indice da parada concluida para o ledger nao tratar a segunda
+      // mensagem como repeticao da primeira.
+      if (pickedDriverId && await shouldSendNextStop(supabase, orderUuid)) {
+        await notifyDriverEvent('DRIVER_STOP_COMPLETED', pickedDriverId, orderUuid, undefined, stopIndex + 1);
+      }
+    }
+
+    // O contador do motorista so sobe na transicao real: o mesmo pedido pode
+    // receber COMPLETED mais de uma vez (eventos repetidos passam pela dedup por
+    // hash so quando o corpo e identico).
+    async function efeitoCompleted(orderUuid: string, lalamoveOrderId: string, oldStatus: string | null) {
+      const { data: order } = await supabase.from('lalamove_orders').select('driver_id').eq('id', orderUuid).single();
+      const orderData = order as OrderDriverRecord | null;
+
+      if (orderData?.driver_id && oldStatus !== 'COMPLETED') {
+        const { data: driver } = await supabase.from('drivers').select('completed_deliveries, total_deliveries').eq('id', orderData.driver_id).single();
+        const driverStats = driver as DriverStatsRecord | null;
+
+        if (driverStats) {
+          await supabase.from('drivers').update({
+            completed_deliveries: (driverStats.completed_deliveries || 0) + 1,
+            total_deliveries: (driverStats.total_deliveries || 0) + 1,
+            last_active_at: new Date().toISOString(),
+          }).eq('id', orderData.driver_id);
+        }
+      }
+      logger.log(`[Webhook] Order ${lalamoveOrderId} completed`);
+      // M12 (etapa 96): encerramento com agradecimento - fecha o ciclo do
+      // aviso automatico. Repetido nao e problema: o ledger deduplica por seq.
+      await notifyDriverEvent('ORDER_COMPLETED', orderData?.driver_id, orderUuid);
+    }
+
+    async function efeitoCancelled(orderUuid: string, lalamoveOrderId: string, payload: any) {
+      const reason = payload.data?.reason || payload.reason || 'Cancelado via Lalamove';
+
+      const { data: order } = await supabase.from('lalamove_orders').select('customer_name, driver_id').eq('id', orderUuid).single();
+      const orderData = order as OrderDriverRecord | null;
+
+      await sendNotification('ORDER_CANCELLED', 'Pedido Cancelado',
+        `Pedido ${lalamoveOrderId} para ${orderData?.customer_name || 'cliente'} cancelado. Motivo: ${reason}`,
+        'WARNING', orderData?.driver_id || undefined, orderUuid);
+
+      // M8 (etapas 96 e Z3): o aviso que impede o motorista de seguir para
+      // uma coleta cancelada. A rota do banco manda SMS primeiro.
+      await notifyDriverEvent('ORDER_CANCELLED', orderData?.driver_id, orderUuid);
+
+      logger.log(`[Webhook] Order ${lalamoveOrderId} cancelled: ${reason}`);
+    }
+
     /** Etapa 093: corpo em `orderStatusUpdate.ts`, onde tem teste sem rede. */
     const updateOrderStatus = (orderUuid: string, newStatus: string, metadata?: Record<string, unknown>) =>
       applyOrderStatusUpdate({ supabase, logger, eventType }, orderUuid, newStatus, metadata);
@@ -599,11 +664,18 @@ serve(async (req) => {
               });
               break;
             }
-            await updateOrderStatus(orderUuid, mappedStatus, {
+            const { oldStatus, applied } = await updateOrderStatus(orderUuid, mappedStatus, {
               lalamove_status: newLalamoveStatus,
               previous_status: payload.data?.previousStatus ?? null,
               timestamp: payload.timestamp,
             });
+            // Etapa 068: a v3 so manda ORDER_STATUS_CHANGED; sem este despacho os
+            // efeitos de coleta/entrega/cancelamento nunca rodavam.
+            if (applied) {
+              if (mappedStatus === 'PICKED_UP') await efeitoPickedUp(orderUuid, payload);
+              else if (mappedStatus === 'COMPLETED') await efeitoCompleted(orderUuid, lalamoveOrderId, oldStatus);
+              else if (mappedStatus === 'CANCELLED') await efeitoCancelled(orderUuid, lalamoveOrderId, payload);
+            }
           } else {
             logger.log(`[Webhook] Order ${lalamoveOrderId} not found in database`);
           }
@@ -616,22 +688,7 @@ serve(async (req) => {
           const orderUuid = await getOrderUuid(lalamoveOrderId);
           if (orderUuid) {
             await updateOrderStatus(orderUuid, 'PICKED_UP', { picked_up_at: payload.timestamp || new Date().toISOString() });
-            const stopIndex = payload.data?.stopIndex || 0;
-            await supabase.from('lalamove_stops').update({ completed_at: new Date().toISOString() }).eq('order_id', orderUuid).eq('stop_index', stopIndex);
-
-            // M5 (etapa 96): pos-coleta com endereco/recebedor/janela de entrega.
-            const { data: pickedOrder } = await supabase.from('lalamove_orders')
-              .select('driver_id').eq('id', orderUuid).maybeSingle();
-            const pickedDriverId = (pickedOrder as OrderDriverRecord | null)?.driver_id;
-            await notifyDriverEvent('ORDER_PICKED_UP', pickedDriverId, orderUuid);
-
-            // M6 (etapa 106): multi-parada — concluiu uma parada e sobra outra,
-            // o motorista recebe o endereco/contato da proxima. `seq` guarda o
-            // indice da parada concluida para o ledger nao tratar a segunda
-            // mensagem como repeticao da primeira.
-            if (pickedDriverId && await shouldSendNextStop(supabase, orderUuid)) {
-              await notifyDriverEvent('DRIVER_STOP_COMPLETED', pickedDriverId, orderUuid, undefined, stopIndex + 1);
-            }
+            await efeitoPickedUp(orderUuid, payload);
           }
         }
         break;
@@ -641,27 +698,8 @@ serve(async (req) => {
         if (lalamoveOrderId) {
           const orderUuid = await getOrderUuid(lalamoveOrderId);
           if (orderUuid) {
-            await updateOrderStatus(orderUuid, 'COMPLETED', { completed_at: payload.timestamp || new Date().toISOString() });
-            
-            const { data: order } = await supabase.from('lalamove_orders').select('driver_id').eq('id', orderUuid).single();
-            const orderData = order as OrderDriverRecord | null;
-            
-            if (orderData?.driver_id) {
-              const { data: driver } = await supabase.from('drivers').select('completed_deliveries, total_deliveries').eq('id', orderData.driver_id).single();
-              const driverStats = driver as DriverStatsRecord | null;
-              
-              if (driverStats) {
-                await supabase.from('drivers').update({
-                  completed_deliveries: (driverStats.completed_deliveries || 0) + 1,
-                  total_deliveries: (driverStats.total_deliveries || 0) + 1,
-                  last_active_at: new Date().toISOString(),
-                }).eq('id', orderData.driver_id);
-              }
-            }
-            logger.log(`[Webhook] Order ${lalamoveOrderId} completed`);
-            // M12 (etapa 96): encerramento com agradecimento — fecha o ciclo do
-            // aviso automatico.
-            await notifyDriverEvent('ORDER_COMPLETED', orderData?.driver_id, orderUuid);
+            const { oldStatus } = await updateOrderStatus(orderUuid, 'COMPLETED', { completed_at: payload.timestamp || new Date().toISOString() });
+            await efeitoCompleted(orderUuid, lalamoveOrderId, oldStatus);
           }
         }
         break;
@@ -673,20 +711,9 @@ serve(async (req) => {
           const orderUuid = await getOrderUuid(lalamoveOrderId);
           if (orderUuid) {
             const reason = payload.data?.reason || payload.reason || 'Cancelado via Lalamove';
-            await updateOrderStatus(orderUuid, 'CANCELLED', { cancel_reason: reason, cancelled_at: payload.timestamp || new Date().toISOString() });
-            
-            const { data: order } = await supabase.from('lalamove_orders').select('customer_name, driver_id').eq('id', orderUuid).single();
-            const orderData = order as OrderDriverRecord | null;
-            
-            await sendNotification('ORDER_CANCELLED', 'Pedido Cancelado',
-              `Pedido ${lalamoveOrderId} para ${orderData?.customer_name || 'cliente'} cancelado. Motivo: ${reason}`,
-              'WARNING', orderData?.driver_id || undefined, orderUuid);
-
-            // M8 (etapas 96 e Z3): o aviso que impede o motorista de seguir para
-            // uma coleta cancelada. A rota do banco manda SMS primeiro.
-            await notifyDriverEvent('ORDER_CANCELLED', orderData?.driver_id, orderUuid);
-            
-            logger.log(`[Webhook] Order ${lalamoveOrderId} cancelled: ${reason}`);
+            const { applied } = await updateOrderStatus(orderUuid, 'CANCELLED', { cancel_reason: reason, cancelled_at: payload.timestamp || new Date().toISOString() });
+            // Pedido ja cancelado nao avisa de novo.
+            if (applied) await efeitoCancelled(orderUuid, lalamoveOrderId, payload);
           }
         }
         break;

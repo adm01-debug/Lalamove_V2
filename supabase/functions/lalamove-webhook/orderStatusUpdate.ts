@@ -20,8 +20,11 @@ export async function applyOrderStatusUpdate(
   orderUuid: string,
   newStatus: string,
   metadata?: Record<string, unknown>,
-): Promise<void> {
+): Promise<{ oldStatus: string | null; applied: boolean }> {
   const { supabase, logger, eventType } = deps;
+  // Etapa 068: o chamador precisa saber o status ANTERIOR para so pagar o efeito
+  // colateral (contar entrega) na transicao real, e nao a cada evento repetido.
+  const naoAplicado = (oldStatus: string | null = null) => ({ oldStatus, applied: false });
   // Etapa 093: 'MATCHED' e o unico status interno fora do vocabulario da
   // Lalamove. `RANK` o posiciona junto de 'PENDING' para que um PENDING ->
   // MATCHED valha como avanco, e por isso `decideTransition` o leria como
@@ -33,7 +36,7 @@ export async function applyOrderStatusUpdate(
       .from('lalamove_orders').select('status').eq('id', orderUuid).maybeSingle();
     if (readError || !current) {
       logger.error(`[Webhook] Pedido ${orderUuid} nao encontrado; atribuicao ignorada`);
-      return;
+      return naoAplicado();
     }
     const atual = (current as OrderStatusRecord).status;
     if (TERMINAL.has(atual)) {
@@ -43,7 +46,7 @@ export async function applyOrderStatusUpdate(
         change_reason: `Webhook: ${eventType} (ignorado: pedido em ${atual})`,
         metadata: { ...(metadata || {}), ignored: true, target_status: newStatus },
       });
-      return;
+      return naoAplicado(atual);
     }
     if (atual === 'MATCHED' || atual === 'ON_GOING' || atual === 'PICKED_UP') {
       await supabase.from('lalamove_status_history').insert({
@@ -51,7 +54,7 @@ export async function applyOrderStatusUpdate(
         change_reason: `Webhook: ${eventType} (motorista trocado)`,
         metadata: { ...(metadata || {}), target_status: newStatus },
       });
-      return;
+      return naoAplicado(atual);
     }
   }
       const { data: currentOrder, error: currentError } = await supabase
@@ -60,7 +63,7 @@ export async function applyOrderStatusUpdate(
       // e ser recriado implicitamente pelo UPDATE abaixo.
       if (currentError || !currentOrder) {
         logger.error(`[Webhook] Pedido ${orderUuid} nao encontrado; transicao para ${newStatus} ignorada`);
-        return;
+        return naoAplicado();
       }
       
       const oldStatus = (currentOrder as OrderStatusRecord).status;
@@ -77,7 +80,7 @@ export async function applyOrderStatusUpdate(
           change_reason: `Webhook: ${eventType} (ignorado: ${decisao.reason}; pedido em ${newStatus})`,
           metadata: { ...(metadata || {}), ignored: true, target_status: newStatus },
         });
-        return;
+        return naoAplicado(oldStatus);
       }
 
       const updateData: Record<string, unknown> = { status: newStatus, updated_at: new Date().toISOString() };
@@ -85,7 +88,7 @@ export async function applyOrderStatusUpdate(
       
       // UPDATE condicional: duas entregas concorrentes do mesmo pedido nao se
       // sobrescrevem (a segunda nao casa com o status que ela leu). O filtro so
-      // entra quando oldStatus existe — `.eq('status', null)` nunca casaria.
+      // entra quando oldStatus existe â€” `.eq('status', null)` nunca casaria.
       let updateQuery = supabase.from('lalamove_orders').update(updateData).eq('id', orderUuid);
       if (oldStatus) updateQuery = updateQuery.eq('status', oldStatus);
       const { data: updatedRows, error: updateError } = await updateQuery.select('id');
@@ -100,11 +103,11 @@ export async function applyOrderStatusUpdate(
           processed: true,
           error_message: updateError.message,
         });
-        return;
+        return naoAplicado(oldStatus);
       }
       if (!updatedRows || updatedRows.length === 0) {
         logger.log(`[Webhook] Transicao perdida para concorrente: ${oldStatus} -> ${newStatus}`);
-        return;
+        return naoAplicado(oldStatus);
       }
       await supabase.from('lalamove_status_history').insert({
         order_id: orderUuid, status: newStatus, old_status: oldStatus,
@@ -122,4 +125,5 @@ export async function applyOrderStatusUpdate(
         if (endError) logger.error('[Webhook] Falha ao encerrar tracking:', endError);
       }
       logger.log(`[Webhook] Order ${orderUuid} status: ${oldStatus} -> ${newStatus}`);
+      return { oldStatus, applied: true };
 }
