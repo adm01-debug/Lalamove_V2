@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { toast } from 'sonner';
+import { normalizePhone } from '../../../supabase/functions/_shared/phone';
 import { Bell, Mail, MessageCircle, Hash, Briefcase, Webhook, Edit, Save, X, Power, PowerOff, Send, Loader2, Sparkles, Settings2, Zap, Trash2, Navigation, MapPin, Clock, FileWarning, Wallet } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useUpdateAlertConfiguration, useDeleteAlertConfiguration, AlertConfiguration } from '@/hooks/useAlertConfigurations';
@@ -109,7 +111,28 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     const fieldMap: Record<string, string> = { whatsapp: 'notify_whatsapp', email: 'notify_email', slack: 'notify_slack', bitrix24: 'notify_bitrix24_task', n8n: 'notify_n8n_webhook' };
     updateMutation.mutate({ id: config.id, updates: { [fieldMap[channel]]: !currentValue } });
   };
-  const handleSaveEdit = () => { updateMutation.mutate({ id: config.id, updates: { message_template: editedTemplate, whatsapp_numbers: editedWhatsapp ? editedWhatsapp.split(',').map(s => s.trim()) : null, email_addresses: editedEmails ? editedEmails.split(',').map(s => s.trim()) : null, slack_channels: editedSlack ? editedSlack.split(',').map(s => s.trim()) : null, n8n_webhook_url: editedN8nUrl || null } }); setIsEditing(false); };
+  const handleSaveEdit = () => {
+    // Etapa 69: o número digitado ia cru para o banco e o provedor descartava
+    // `(41) 99999-8888` (sem DDI). Normaliza no submit e avisa o que foi rejeitado.
+    const typedNumbers = editedWhatsapp ? editedWhatsapp.split(',').map(s => s.trim()).filter(Boolean) : [];
+    const validNumbers: string[] = [];
+    const invalidNumbers: string[] = [];
+    for (const typed of typedNumbers) {
+      const normalized = normalizePhone(typed);
+      if (normalized) validNumbers.push(normalized);
+      else invalidNumbers.push(typed);
+    }
+    if (invalidNumbers.length > 0) {
+      toast.warning(
+        invalidNumbers.length === 1
+          ? `Número ignorado por não ser um telefone brasileiro válido: ${invalidNumbers[0]}`
+          : `${invalidNumbers.length} números ignorados por não serem telefones brasileiros válidos: ${invalidNumbers.join(', ')}`,
+      );
+    }
+    updateMutation.mutate({ id: config.id, updates: { message_template: editedTemplate, whatsapp_numbers: validNumbers.length > 0 ? validNumbers : null, email_addresses: editedEmails ? editedEmails.split(',').map(s => s.trim()) : null, slack_channels: editedSlack ? editedSlack.split(',').map(s => s.trim()) : null, n8n_webhook_url: editedN8nUrl || null } });
+    setEditedWhatsapp(validNumbers.join(', '));
+    setIsEditing(false);
+  };
   const handleTestChannel = (channelKey: TestNotificationChannel) => {
     let recipients: string[] | undefined; let webhookUrl: string | undefined;
     if (channelKey === 'whatsapp') recipients = config.whatsapp_numbers || [];
