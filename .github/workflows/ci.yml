@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: push em main/develop e pull request para main
+#   prova: tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes e as suites SQL de geo passam; na main roda tambem o teste de I/O das edges e o deploy
+#   falha: o job fica vermelho e o required check da PR bloqueia o merge enquanto nao ficar verde
+#   avisa: o autor do push pelo PR e pelo e-mail do GitHub Actions; o dono, pelo run vermelho em main
 name: CI/CD
 
 on:

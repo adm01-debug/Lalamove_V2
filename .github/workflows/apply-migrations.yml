@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: dispatch manual, com o token do Supabase que a CI nao tem (o apply de DDL em producao e decisao do dono)
+#   prova: cada arquivo de supabase/migrations/ listado foi aplicado em requisicao propria e registrado no ledger supabase_migrations.schema_migrations
+#   falha: o apply para naquele arquivo e a etapa fica vermelha com o erro da Management API no log; os anteriores ja registrados permanecem
+#   avisa: o dono, pelo proprio run vermelho do dispatch
 name: Apply Migrations (manual)
 
 # Aplica arquivos de supabase/migrations/ na produção (iecgydonctmabiijadsf) pela Management API,
