@@ -18,4 +18,21 @@ describe('allowedProvidersFor', () => {
     expect(allowed).toEqual(expect.arrayContaining(['google-roadmap', 'google-hybrid', 'google-3d', 'osm']));
     expect(allowed).not.toContain('mapbox-dark');
   });
+
+  // Etapa 187: com a chave própria o loader usa `v=weekly`, que não serve `maps3d`.
+  it('esconde Google Earth 3D quando há chave própria', () => {
+    for (const policy of ['off', 'mapbox', 'google'] as const) {
+      expect(allowedProvidersFor(policy, true)).not.toContain('google-3d');
+    }
+  });
+
+  it('mantém Google Earth 3D no conector gerenciado e quando a chave é desconhecida', () => {
+    expect(allowedProvidersFor('google', false)).toContain('google-3d');
+    expect(allowedProvidersFor('google')).toContain('google-3d');
+  });
+
+  it('esconder o 3D não tira as outras opções do Google', () => {
+    const allowed = allowedProvidersFor('google', true);
+    expect(allowed).toEqual(expect.arrayContaining(['google-roadmap', 'google-hybrid']));
+  });
 });

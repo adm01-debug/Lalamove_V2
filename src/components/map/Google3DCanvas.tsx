@@ -34,18 +34,26 @@ export function Google3DCanvas({
   const mapElRef = useRef<HTMLElement | null>(null);
   const markersRef = useRef<Map<string, HTMLElement>>(new Map());
   const [webglOk] = useState(isWebGL2Supported);
+  const [loadError, setLoadError] = useState<Error | null>(null);
   const { ready, error, configured } = useGoogleMapsLoader();
   const { trackingData } = useTrackingData(vehicleFilter, statusFilter);
 
   useEffect(() => {
-    if (!ready || !wrapperRef.current || mapElRef.current || !webglOk) return;
+    if (!ready || !wrapperRef.current || mapElRef.current || !webglOk || loadError) return;
     let cancelled = false;
     (async () => {
       const importLib = (window.google as unknown as { maps: { importLibrary: (n: string) => Promise<unknown> } }).maps
         .importLibrary;
       try {
         await importLib('maps3d');
-      } catch {
+      } catch (err) {
+        // Etapa 187: antes este catch só retornava e a tela ficava com um
+        // retângulo vazio. Não trocamos de provider sozinhos: `onFallback`
+        // leva a `google-hybrid` e, se ele também falhar, não há segunda
+        // opção em que cair.
+        if (!cancelled) {
+          setLoadError(err instanceof Error ? err : new Error('Biblioteca maps3d indisponível'));
+        }
         return;
       }
       if (cancelled || !wrapperRef.current) return;
@@ -69,7 +77,7 @@ export function Google3DCanvas({
       mapElRef.current = null;
       markersRef.current.clear();
     };
-  }, [ready, webglOk, initialCenter]);
+  }, [ready, webglOk, initialCenter, loadError]);
 
   // Sync 3D markers
   useEffect(() => {
@@ -121,12 +129,14 @@ export function Google3DCanvas({
     );
   }
 
-  if (error) {
+  if (error || loadError) {
     return (
       <div className={`w-full h-full flex flex-col items-center justify-center bg-muted/20 gap-2 p-6 text-center ${className}`}>
         <AlertTriangle className="w-8 h-8 text-destructive" />
         <p className="text-sm font-semibold">Falha ao carregar Google Earth 3D</p>
-        <p className="text-xs text-muted-foreground">{error.message}</p>
+        <p className="text-xs text-muted-foreground">
+          {(error || loadError)?.message}. Use "Voltar ao mapa 2D" para continuar acompanhando as entregas.
+        </p>
         {onFallback && (
           <Button size="sm" variant="secondary" onClick={onFallback} className="mt-2">
             Voltar ao mapa 2D
