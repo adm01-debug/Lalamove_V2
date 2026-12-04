@@ -39,8 +39,10 @@ async function decideQueueItem(approvalId: string, patch: QueueDecision) {
  * Capturado ANTES do update, porque o proprio update sobrescreve esses campos
  * (inclusive o risk score calculado pelo evaluate-driver).
  */
+type DriverStatus = 'APPROVED' | 'PENDING_APPROVAL' | 'BLOCKED' | 'WHITELIST' | 'BLACKLIST';
+
 type RiskState = {
-  status: string | null;
+  status: DriverStatus | null;
   blacklisted: boolean | null;
   whitelisted: boolean | null;
   risk_level: string | null;
@@ -89,14 +91,16 @@ export function useApprovalActions() {
     if (reaberta && reaberta.length > 0) {
       const patch = anterior
         ? {
-            status: anterior.status,
+            // status nulo no banco nao e valor valido para o update: omite o
+            // campo em vez de gravar null por cima do estado que o motorista tinha.
+            ...(anterior.status ? { status: anterior.status } : {}),
             blacklisted: anterior.blacklisted,
             whitelisted: anterior.whitelisted,
             risk_level: anterior.risk_level,
             risk_score: anterior.risk_score,
             blacklist_reason: anterior.blacklist_reason,
           }
-        : { status: 'PENDING_APPROVAL', blacklisted: false, whitelisted: false };
+        : { status: 'PENDING_APPROVAL' as const, blacklisted: false, whitelisted: false };
       await supabase.from('drivers').update(patch).eq('id', driverId).eq('status', statusPermanente);
     }
     invalidateAll();
