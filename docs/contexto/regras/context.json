@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c0134cbdb6b3c8fc19296d7d689c173fe0b2c107",
+  "sha": "b311f7eb29229cf7449e4bb9f44b13c69ad243ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 23:07 UTC",
-  "files_total": 1295,
-  "code_files": 1107,
-  "code_lines": 179741
+  "generated_at": "2026-12-04 23:12 UTC",
+  "files_total": 1296,
+  "code_files": 1108,
+  "code_lines": 179765
  },
  "version": "1.3.2",
- "facts_hash": "a8a1f0b1c782c5c6",
+ "facts_hash": "5a5ed88b1cf17968",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -184,7 +184,7 @@
   "languages": {
    ".ts": 483,
    ".tsx": 257,
-   ".sql": 241,
+   ".sql": 242,
    ".mjs": 113,
    ".py": 7,
    ".js": 5,
@@ -15665,6 +15665,7 @@
    "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql",
    "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql",
    "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
+   "supabase/migrations/20261206090000_remover_indices_redundantes.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -23799,8 +23800,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 230,
-   "lines": 15773,
+   "files": 231,
+   "lines": 15797,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -87971,6 +87972,10 @@
    "path": "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
    "lines": 17
   },
+  "supabase/migrations/20261206090000_remover_indices_redundantes.sql": {
+   "path": "supabase/migrations/20261206090000_remover_indices_redundantes.sql",
+   "lines": 24
+  },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
    "lines": 177,
@@ -88028,10 +88033,20 @@
   }
  },
  "git": {
-  "sha": "c0134cbdb6b3c8fc19296d7d689c173fe0b2c107",
+  "sha": "b311f7eb29229cf7449e4bb9f44b13c69ad243ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "b311f7e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "perf(banco): remove tres indices redundantes (etapa 232) (#721)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261206090000_remover_indices_redundantes.sql"
+    ]
+   },
    {
     "sha": "c0134cb",
     "date": "2026-12-04",
@@ -88382,18 +88397,6 @@
      "src/pages/RolesPage.tsx",
      "src/pages/__tests__/RolesPage.permissions.test.tsx"
     ]
-   },
-   {
-    "sha": "4113f4c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(lalamove-api): uma formula de assinatura HMAC so, com teste (etapa 282) (#703)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/lalamove-api/signature.test.ts",
-     "supabase/functions/lalamove-api/signature.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -88422,10 +88425,6 @@
     3
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
-    3
-   ],
-   [
     "scripts/ci/eslint-baseline.json",
     2
    ],
@@ -88446,12 +88445,20 @@
     2
    ],
    [
+    "supabase/functions/lalamove-api/index.ts",
+    2
+   ],
+   [
     "supabase/functions/lalamove-gateway/index.ts",
     2
    ],
    [
     "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261206090000_remover_indices_redundantes.sql",
+    1
    ],
    [
     "scripts/ci/github-settings-guard.mjs",
@@ -88471,10 +88478,6 @@
    ],
    [
     "scripts/ci/check-fk-autoria.unit.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql",
     1
    ]
   ]

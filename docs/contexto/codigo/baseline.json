@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c0134cbdb6b3c8fc19296d7d689c173fe0b2c107",
+  "commit": "b311f7eb29229cf7449e4bb9f44b13c69ad243ca",
   "branch": "main",
-  "data_commit": "2026-12-04T20:02:47-03:00",
+  "data_commit": "2026-12-04T20:02:57-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "b311f7e",
+    "data": "2026-12-04",
+    "assunto": "perf(banco): remove tres indices redundantes (etapa 232) (#721)"
+   },
    {
     "sha": "c0134cb",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "11a3673",
     "data": "2026-12-04",
     "assunto": "fix(quota): telemetria da Lalamove le o header com sufixo de endpoint (etapa 205) (#680)"
-   },
-   {
-    "sha": "445b572",
-    "data": "2026-12-04",
-    "assunto": "fix(interface): replay obedece a velocidade e cabecalho mostra a tela certa (etapas 211, 213) (#686)"
    }
   ],
-  "arquivos_mudados_7d": 427,
+  "arquivos_mudados_7d": 428,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "src/components/ui",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 48
-   },
-   {
-    "pasta": "src/components/orders",
-    "mudancas": 28
+    "mudancas": 47
    },
    {
     "pasta": "supabase/functions/lalamove-api",
     "mudancas": 28
+   },
+   {
+    "pasta": "src/components/orders",
+    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/send-notification",
@@ -192,14 +192,14 @@
     "mudancas": 21
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "src/components/layout",
     "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useDashboardStats.ts",
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "arquivo": "src/pages/IPWhitelistPage.tsx",
     "mudancas": 6
    }
   ],
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1299,
+  "arquivos_total": 1300,
   "arquivos_codigo": 858,
   "linhas_codigo": 156229,
   "rotas": 57,
@@ -322,7 +322,7 @@
   "hooks": 100,
   "edge_functions": 28,
   "tabelas": 95,
-  "migrations": 230,
+  "migrations": 231,
   "cron_jobs": 25,
   "testes": 280,
   "workflows": 5,

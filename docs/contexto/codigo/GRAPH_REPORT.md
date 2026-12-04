@@ -1,17 +1,17 @@
 # Graph Report - Lalamove_V2  (2026-12-04)
 
 ## Corpus Check
-- 1271 files · ~1,253,704 words
+- 1272 files · ~1,253,864 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: .toml 5, (none) 4, .css 2)
 
 ## Summary
-- 10656 nodes · 22384 edges · 757 communities (516 shown, 241 thin omitted)
+- 10657 nodes · 22384 edges · 758 communities (516 shown, 242 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 1320 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c0134cbd`
+- Built from commit: `b311f7eb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -651,7 +651,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (757 total, 241 thin omitted)
+## Communities (758 total, 242 thin omitted)
 
 ### Community 0 - "cn"
 Cohesion: 0.02
@@ -2719,18 +2719,18 @@ Nodes (3): auth.users, public.geo_blocks, public.password_reset_requests
 
 ## Knowledge Gaps
 - **3985 isolated node(s):** `session-start.sh script`, `PATH`, `$schema`, `style`, `rsc` (+3980 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5019 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **241 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5020 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **242 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `cn()` connect `cn` to `lucide-react`, `NewOrderDialog.tsx`, `05 — Progresso`, `MessagingSettingsPage.tsx`, `chart.tsx`, `App.tsx`, `useRiskRules.ts`, `NotificationPreferences.tsx`, `layout-guard.mjs`, `DashboardRedesigned.tsx`, `4. Componentes, hooks, libs e estado — **revisado**`, `useWebhookEvents.ts`, `IncidentsPage.tsx`, `useRealtimeSubscriptions.ts`, `HeatmapPage.tsx`, `exportUtils.ts`, `react`, `AlertsPage.tsx`, `ProvidersTab`, `motion.tsx`, `types/index.ts`, `NewOrderDialog`, `AddressAutocomplete.tsx`, `smart-breadcrumbs.tsx`, `useDrivers.ts`, `ContactPicker.tsx`, `Bloco 5 — Acessibilidade da navegação (97–116)`, `MetricsPage.tsx`, `RolesPage`, `useIncidents.ts`, `BLOCO 7 — Front: mapas (etapas 75–84)`, `WaitingTimeCounter.tsx`, `useCachedStats.ts`, `useMetrics.ts`, `useCommandPaletteSearch.ts`, `AppLayout`, `Bloco 8 — Métricas, telemetria e iteração (165–182)`, `Bloco 2 — Breadcrumbs e hierarquia (41–58)`, `AppLayout.tsx`?**
-  _High betweenness centrality (0.116) - this node is a cross-community bridge._
+  _High betweenness centrality (0.108) - this node is a cross-community bridge._
 - **Why does `vitest` connect `vitest` to `useEvaluateDriver.ts`, `cn`, `lucide-react`, `uapiSnapshot.ts`, `useContractVersionUsage.ts`, `csvImport.ts`, `useAuth.cache.test.tsx`, `package.json`, `useNotificationHistory.ts`, `IncidentsPage.tsx`, `authRedirect.test.ts`, `ref_node_fs`, `useRealtimeSubscriptions.ts`, `Causa raiz: A integração foi escrita contra um contrato que a Lalamove e o Bitrix24 não têm`, `webVitals.ts`, `useReportData.ts`, `useGoogleMapsLoader.ts`, `useMapMarkers.ts`, `useMapMarkers.test.ts`, `supabase/types.ts`, `useMapbox.ts`, `lalamoveReasons.ts`, `exportUtils.ts`, `healthChecks.ts`, `LiveMap.tsx`, `AlertsPage.tsx`, `vite.config.ts`, `mapLoadBilling.test.tsx`, `OrderGeoEvents.test.tsx`, `OrderTrackingMap.tsx`, `useGeo.ts`, `useAdvancedReports.ts`, `riskLevel.ts`, `Onda 1 — Segurança e risco de perda de dado`, `GeoHeatmap.tsx`, `Simulação exaustiva de cenários de falha — Lalamove (v3 + UAPI)`, `uapiErrors.ts`, `useLalamoveUapi.ts`, `types/index.ts`, `useLalamove.ts`, `useBitrix24.ts`, `AddressAutocomplete.tsx`, `NewOrderDialog`, `useDrivers.ts`, `ContactPicker.tsx`, `useGeoAdmin.ts`, `useExternalData.ts`, `error-state.test.tsx`, `GoogleMapsCanvas.tsx`, `MapProviderSelector.tsx`, `contraste-auditores.unit.mjs`, `lalamoveOrderEdit.ts`, `lalamoveUapiPayload.ts`, `RolesPage`, `useIncidents.ts`, `BLOCO 7 — Front: mapas (etapas 75–84)`, `WaitingTimeCounter.tsx`, `useMetrics.ts`, `useCommandPaletteSearch.ts`, `approach.ts`, `ipValidation.ts`, `MessagingSettingsPage.test.tsx`, `lalamoveTimeline.ts`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+  _High betweenness centrality (0.066) - this node is a cross-community bridge._
 - **Why does `Onda 1 — Segurança e risco de perda de dado` connect `Onda 1 — Segurança e risco de perda de dado` to `.update`, `05 — Progresso`, `contract.ts`, `gate.test.ts`, `.metadata`, `DashboardRedesigned.tsx`, `persistOrderCoordinates`, `geo-gateway/index.ts`, `bitrix24-sync/index.ts`, `GeoHeatmap.tsx`, `message`, `lalamove-api/index.ts`, `lalamove-gateway/index.ts`, `lalamove-uapi/index.ts`, `8. Plano de integração completo`, `ref_https`, `lalamoveTimeline.ts`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Adicionado` and `layout-guard.mjs`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `session-start.sh script`, `PATH`, `$schema` to the rest of the system?**

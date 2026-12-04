@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 230,
+ "migrations": 231,
  "seeds": [],
  "avisos": [
   "20 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -3168,11 +3168,6 @@
    ],
    "indices": [
     {
-     "nome": "idx_contract_version_usage_monthly_month",
-     "colunas": "usage_month",
-     "unico": false
-    },
-    {
      "nome": "idx_contract_version_usage_monthly_month_cover",
      "colunas": "usage_month",
      "unico": false
@@ -5897,11 +5892,6 @@
     {
      "nome": "idx_order_replacements_order_id",
      "colunas": "order_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_order_replacements_prev_id",
-     "colunas": "previous_lalamove_id",
      "unico": false
     }
    ],
@@ -12366,11 +12356,6 @@
     {
      "nome": "idx_webhooks_received",
      "colunas": "received_at DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_webhooks_type",
-     "colunas": "event_type",
      "unico": false
     }
    ],
