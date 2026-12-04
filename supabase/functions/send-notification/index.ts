@@ -52,7 +52,6 @@ import {
 } from "./static-map.ts";
 
 import { corsFor } from "../_shared/cors.ts";
-import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 
 // verify_jwt=true so a valid JWT is required, but that includes ordinary
 // authenticated users, not just internal service_role callers. metadata.recipients
@@ -1535,9 +1534,9 @@ async function sendN8NWebhook(
   }
 
   try {
+    // Etapa 183: o prazo vem do `timeoutMs` do postRaw (DEFAULT_TIMEOUT_MS).
     const response = await postRaw(webhookUrl, {
       headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
       body: JSON.stringify({
         ...data,
         timestamp: new Date().toISOString(),
