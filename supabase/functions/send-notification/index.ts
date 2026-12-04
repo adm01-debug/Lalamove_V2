@@ -1534,6 +1534,7 @@ async function sendN8NWebhook(
   }
 
   try {
+    // Etapa 183: o prazo vem do `timeoutMs` do postRaw (DEFAULT_TIMEOUT_MS).
     const response = await postRaw(webhookUrl, {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

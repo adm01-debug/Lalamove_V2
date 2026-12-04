@@ -31,6 +31,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 
 const TOKENS_API = "https://api.mapbox.com/tokens/v2";
 
@@ -55,7 +56,10 @@ function getCaller(req: Request): { uid: string | null; isServiceRole: boolean }
 }
 
 async function listTokens(username: string, accessToken: string): Promise<MapboxToken[]> {
-  const res = await fetch(`${TOKENS_API}/${encodeURIComponent(username)}?access_token=${encodeURIComponent(accessToken)}`);
+  // Etapa 183: prazo nas chamadas a Tokens API.
+  const res = await fetch(`${TOKENS_API}/${encodeURIComponent(username)}?access_token=${encodeURIComponent(accessToken)}`, {
+    signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
+  });
   if (!res.ok) throw new Error(`Tokens API list ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = await res.json();
   // A listagem vem embrulhada em `{tokens:[...]}`; a criacao vem em `{token:{...}}`.
@@ -165,6 +169,7 @@ serve(async (req) => {
 
       const createRes = await fetch(`${TOKENS_API}/${encodeURIComponent(username)}?access_token=${encodeURIComponent(adminToken)}`, {
         method: "POST",
+        signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
@@ -226,7 +231,7 @@ serve(async (req) => {
 
       const delRes = await fetch(
         `${TOKENS_API}/${encodeURIComponent(username)}/${encodeURIComponent(target.id)}?access_token=${encodeURIComponent(adminToken)}`,
-        { method: "DELETE" },
+        { method: "DELETE", signal: AbortSignal.timeout(TIMEOUT_CURTO_MS) },
       );
       if (!delRes.ok) {
         return json(req, { error: `Tokens API delete ${delRes.status}: ${(await delRes.text()).slice(0, 200)}` }, 502);

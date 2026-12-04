@@ -13,6 +13,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { gravarTokenSeNinguemRenovou, planejarAtividade } from "./concurrency.ts";
+import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -115,6 +116,8 @@ serve(async (req) => {
 
       const tokenResponse = await fetch(`${urlPortalBitrix24(dominio.domain)}/oauth/token/`, {
         method: "POST",
+        // Etapa 183: prazo na chamada ao Bitrix.
+        signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
           grant_type: "refresh_token",
@@ -225,6 +228,7 @@ serve(async (req) => {
           `${urlPortalBitrix24(dominio.domain)}/rest/crm.deal.update`,
           {
             method: "POST",
+            signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               auth: tokenData.access_token,
