@@ -29,7 +29,9 @@ export function useUserDevices() {
         .from('user_devices')
         .select('*')
         .eq('user_id', user!.id)
-        .order('last_seen_at', { ascending: false });
+        .order('last_seen_at', { ascending: false })
+        // Etapa 176: teto explicito; sem ele o PostgREST corta em silencio.
+        .limit(200);
 
       if (error) throw error;
       return data as UserDevice[];
