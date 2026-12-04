@@ -22,7 +22,8 @@ vi.mock('mapbox-gl', () => {
     setHTML(html: string) { this._content = { html }; return this; }
     setDOMContent(node: Node) { this._content = { node }; return this; }
     getElement() { return this._container ?? undefined; }
-    addTo() {
+    addTo(map: unknown) {
+      void map;
       this._container = document.createElement('div');
       if (this._content?.node) this._container.appendChild(this._content.node);
       else if (this._content?.html) this._container.innerHTML = this._content.html;
@@ -174,14 +175,14 @@ describe('markerFactories', () => {
 
     it('não cria elemento <img> a partir do nome do motorista no popup', () => {
       const popup = createDriverPopup(malicious);
-      const el = popup.addTo()!.getElement()!;
+      const el = popup.addTo(null as never)!.getElement()!;
       expect(el.querySelector('img')).toBeNull();
       expect(el.textContent).toContain('<img src=x onerror=alert(1)>');
     });
 
     it('não cria elemento <script>/<b> a partir de cliente e endereços no popup', () => {
       const popup = createDriverPopup(malicious);
-      const el = popup.addTo()!.getElement()!;
+      const el = popup.addTo(null as never)!.getElement()!;
       expect(el.querySelector('script')).toBeNull();
       expect(el.querySelector('b')).toBeNull();
     });
@@ -205,7 +206,7 @@ describe('markerFactories', () => {
 
     it('dispara show-driver-history sem onclick inline (dados via atributos, string pura)', () => {
       const popup = createDriverPopup(malicious);
-      const btn = popup.addTo()!.getElement()!.querySelector<HTMLButtonElement>('[data-action="show-driver-history"]');
+      const btn = popup.addTo(null as never)!.getElement()!.querySelector<HTMLButtonElement>('[data-action="show-driver-history"]');
       expect(btn).not.toBeNull();
       expect(btn!.hasAttribute('onclick')).toBe(false);
       // O valor guardado no atributo é a string crua; ao disparar o evento vai como dado, não como HTML.
@@ -220,7 +221,7 @@ describe('markerFactories', () => {
 
     it('botao Google do popup abre o Maps com a coordenada do motorista', () => {
       const popup = createDriverPopup(baseTracking);
-      const btn = popup.addTo()!.getElement()!.querySelector<HTMLButtonElement>('[data-action="open-google-maps"]');
+      const btn = popup.addTo(null as never)!.getElement()!.querySelector<HTMLButtonElement>('[data-action="open-google-maps"]');
       expect(btn).not.toBeNull();
       const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
       btn!.click();
