@@ -85,6 +85,9 @@ function unsupportedReason(fn: GeoFunction, value: 'mapbox' | 'google'): string 
   return `${other} não atende "${FUNCTION_LABEL[fn].label}"`;
 }
 
+/** Opcao que representa ausencia de provedor reserva. */
+const FALLBACK_NONE = 'none';
+
 function providerLabel(value: string | null): string {
   if (!value) return '—';
   return PROVIDER_LABEL[value] ?? value;
@@ -245,6 +248,22 @@ export default function MapsSettingsPage() {
       {
         onSuccess: () => toast.success(`${FUNCTION_LABEL[fn].label}: agora usa ${providerLabel(value)}`),
         onError: (err) => toast.error(`Falha ao trocar provedor: ${(err as Error).message}`),
+      },
+    );
+  };
+
+  /** Reserva e 'Nenhum' (vira NULL); desligar o principal tambem limpa a reserva. */
+  const handleChangeFallback = (fn: GeoFunction, value: string) => {
+    const current = settingsByFunction.get(fn);
+    updateSetting.mutate(
+      {
+        function: fn,
+        provider: (current?.provider ?? 'off') as GeoSettingProvider,
+        fallback_provider: value === FALLBACK_NONE ? null : (value as GeoSettingProvider),
+      },
+      {
+        onSuccess: () => toast.success(`${FUNCTION_LABEL[fn].label}: reserva ${value === FALLBACK_NONE ? 'removida' : providerLabel(value)}`),
+        onError: (err) => toast.error(`Falha ao trocar reserva: ${(err as Error).message}`),
       },
     );
   };
@@ -706,8 +725,28 @@ export default function MapsSettingsPage() {
                           </SelectContent>
                         </Select>
                       </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
-                        {providerLabel(current?.fallback ?? null)}
+                      <TableCell>
+                        <Select
+                          value={current?.fallback ?? FALLBACK_NONE}
+                          onValueChange={(value) => handleChangeFallback(fn, value)}
+                          disabled={!canWrite || (current?.provider ?? 'off') === 'off'}
+                        >
+                          <SelectTrigger className="h-8">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value={FALLBACK_NONE}>Nenhum</SelectItem>
+                            <SelectItem value="auto" disabled={!FUNCTION_SUPPORT[fn].auto}>
+                              Automático (quem tem franquia)
+                            </SelectItem>
+                            <SelectItem value="mapbox" disabled={!FUNCTION_SUPPORT[fn].mapbox}>
+                              Mapbox{unsupportedReason(fn, 'mapbox') ? ' — não atende' : ''}
+                            </SelectItem>
+                            <SelectItem value="google" disabled={!FUNCTION_SUPPORT[fn].google || !googleImplemented}>
+                              Google Maps{!googleImplemented ? ' — em implementação' : ''}
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground">{FUNCTION_LABEL[fn].hint}</TableCell>
                     </TableRow>
