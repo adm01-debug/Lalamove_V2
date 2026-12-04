@@ -213,7 +213,7 @@ export function LiveMap({
       // rodam no ciclo seguinte e receberiam um mapa já destruído.
       map.current = null;
     };
-  }, [mapboxToken, tokenLoading, error, initialCenter, initialZoom, showControls, mapStyle, resetMarkers, isGoogleActive]);
+  }, [mapboxToken, tokenLoading, error, initialCenter, initialZoom, showControls, mapStyle, resetMarkers, isGoogleActive, showTraffic, preferredProvider]);
 
   // Reactive raster overlay swap (OSM/Esri) sem reinstanciar o mapa.
   useEffect(() => {
