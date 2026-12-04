@@ -4773,6 +4773,17 @@ export type Database = {
           schedule: string
         }[]
       }
+      get_http_cron_health: {
+        Args: { p_window?: string }
+        Returns: {
+          status_code: number
+          timed_out: boolean
+          total: number
+          first_seen: string
+          last_seen: string
+          last_error_sample: string
+        }[]
+      }
       get_next_jobs: {
         Args: { p_limit?: number; p_types?: string[] }
         Returns: {

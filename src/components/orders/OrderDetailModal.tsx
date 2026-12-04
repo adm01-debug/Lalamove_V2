@@ -7,6 +7,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -123,6 +133,8 @@ function OrderActions({ order, onOpenChange }: { order: Order; onOpenChange: (op
   // Frota enterprise no contexto do pedido: o `driverId` da v3 é o mesmo
   // identificador aceito pelas listas de favoritos/bloqueados da UAPI.
   const fleetMutation = useFleetMutation();
+
+  const [blockConfirmOpen, setBlockConfirmOpen] = useState(false);
 
   const handleFleetAction = async (action: 'add' | 'block') => {
     if (!order.driverId) return;
@@ -353,11 +365,37 @@ function OrderActions({ order, onOpenChange }: { order: Order; onOpenChange: (op
             size="sm"
             className="gap-2"
             disabled={fleetMutation.isPending}
-            onClick={() => handleFleetAction('block')}
+            onClick={() => setBlockConfirmOpen(true)}
           >
             <Ban className="w-4 h-4" />
             Bloquear motorista
           </Button>
+
+          {/* Etapa 266: bloqueio vale para todos os pedidos futuros da conta, e
+              ficava a um clique de distancia do 'Favoritar'. */}
+          <AlertDialog open={blockConfirmOpen} onOpenChange={setBlockConfirmOpen}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Bloquear este motorista?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  {order.driverName || 'O motorista'} deixará de ser
+                  oferecido em <strong>todos os pedidos futuros</strong> da conta corporativa,
+                  não só neste. Dá para desfazer no painel de frota.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={() => {
+                    setBlockConfirmOpen(false);
+                    void handleFleetAction('block');
+                  }}
+                >
+                  Bloquear motorista
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       )}
 

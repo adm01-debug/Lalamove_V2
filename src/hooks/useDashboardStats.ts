@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { startOfDay, subDays } from 'date-fns';
 import { TZDate } from '@date-fns/tz';
 import { DashboardStats } from '@/types';
+import { onTimeRate as onTimeRateOf } from '@/lib/onTimeRate';
 
 export type { DashboardStats } from '@/types';
 
@@ -98,27 +99,20 @@ async function fetchDashboardStats(): Promise<DashboardStatsResult> {
       (order) => order.scheduled_at && order.actual_delivery,
     );
     let totalMinutes = 0;
-    let onTimeCount = 0;
 
     complete.forEach((order) => {
       const scheduled = new Date(order.scheduled_at!).getTime();
       const actual = new Date(order.actual_delivery!).getTime();
       const diffMinutes = Math.round((actual - scheduled) / (1000 * 60));
       totalMinutes += Math.max(0, diffMinutes);
-
-      // Consider on-time if delivered within estimated time or within 15 min of scheduled
-      if (order.estimated_delivery) {
-        const estimated = new Date(order.estimated_delivery).getTime();
-        if (actual <= estimated) onTimeCount++;
-      } else {
-        if (diffMinutes <= 60) onTimeCount++;
-      }
     });
 
     if (complete.length > 0) {
       avgDeliveryTime = Math.round(totalMinutes / complete.length);
-      onTimeRate = Math.round((onTimeCount / complete.length) * 100);
     }
+    // Fonte unica: estimated_delivery (ou scheduled_at) e o prazo contratual;
+    // pedido sem prazo registrado fica fora da conta, nao vira "no prazo".
+    onTimeRate = onTimeRateOf(deliveryTimesResult.data).rate ?? 0;
   }
 
   return {

@@ -77,6 +77,7 @@ describe('useDashboardStats', () => {
     const now = new Date();
     const scheduled = new Date(now.getTime() - 30 * 60 * 1000);
     const estimated = new Date(now.getTime() + 10 * 60 * 1000);
+    const due = new Date(now.getTime() + 10 * 60 * 1000);
 
     let callIdx = 0;
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {
@@ -87,7 +88,7 @@ describe('useDashboardStats', () => {
       return chainable({
         data: [
           { scheduled_at: scheduled.toISOString(), actual_delivery: now.toISOString(), estimated_delivery: estimated.toISOString() },
-          { scheduled_at: scheduled.toISOString(), actual_delivery: now.toISOString(), estimated_delivery: null },
+          { scheduled_at: scheduled.toISOString(), actual_delivery: now.toISOString(), estimated_delivery: due.toISOString() },
         ],
         error: null,
       });

@@ -15,6 +15,7 @@ import { DriverApproval } from '@/types';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
+import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
 
 const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.08 } } };
 const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }, exit: { opacity: 0, x: -50, transition: { duration: 0.3 } } };
@@ -29,6 +30,7 @@ const STAT_TONES: Record<string, { gradient: string; background: string; border:
 
 export function ApprovalsPage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [permanent, setPermanent] = useState<{ kind: 'whitelist' | 'blacklist'; approval: DriverApproval } | null>(null);
   const queryClient = useQueryClient();
   const { data: pendingApprovals = [], isLoading, error, refetch, isFetching } = usePendingApprovals();
   const { data: historyApprovals = [], isLoading: historyLoading, isError: historyError, refetch: refetchHistory } = useApprovalHistory();
@@ -40,8 +42,15 @@ export function ApprovalsPage() {
   const handleRefresh = useCallback(async () => { await queryClient.invalidateQueries({ queryKey: ['pending-approvals'] }); await queryClient.invalidateQueries({ queryKey: ['approval-history'] }); setLastUpdated(new Date()); }, [queryClient]);
   const handleApprove = (approval: DriverApproval, notes?: string) => { approveMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }); };
   const handleReject = (approval: DriverApproval, notes?: string) => { rejectMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }); };
-  const handleWhitelist = (approval: DriverApproval) => { whitelistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId }); };
-  const handleBlacklist = (approval: DriverApproval, reason?: string) => { blacklistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, reason }); };
+  const handleWhitelist = (approval: DriverApproval) => { setPermanent({ kind: 'whitelist', approval }); };
+  const handleBlacklist = (approval: DriverApproval) => { setPermanent({ kind: 'blacklist', approval }); };
+  const confirmPermanent = (reason: string) => {
+    if (!permanent) return;
+    const { kind, approval } = permanent;
+    setPermanent(null);
+    if (kind === 'whitelist') whitelistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId });
+    else blacklistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, reason });
+  };
 
   const statsCards = [
     { icon: Clock, tone: 'warning', value: stats?.pending || pendingApprovals.length, label: 'Pend.', fullLabel: 'Pendentes' },
@@ -154,6 +163,13 @@ export function ApprovalsPage() {
           </Tabs>
         </motion.div>
       </motion.div>
+
+      <PermanentDecisionDialog
+        decision={permanent ? { kind: permanent.kind, driverName: permanent.approval.driver?.name ?? 'Motorista' } : null}
+        isProcessing={permanent?.kind === 'blacklist' ? blacklistMutation.isPending : whitelistMutation.isPending}
+        onCancel={() => setPermanent(null)}
+        onConfirm={confirmPermanent}
+      />
     </PullToRefresh>
   );
 }
