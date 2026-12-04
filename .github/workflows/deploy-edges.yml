@@ -33,9 +33,9 @@ jobs:
       # falha em deploy que estava no ar (run 46646362369, 2026-12-01).
       GATEWAY_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
         with:
           # Pinado: "latest" resolve via API do GitHub sem token e falha com
           # rate limit no runner (run #1). Atualizar o pin conscientemente.
