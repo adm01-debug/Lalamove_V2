@@ -5,9 +5,9 @@ import { useMapboxToken } from './hooks/useMapboxToken';
 import { getGoogleMapsMapId, loadGoogleMaps } from './hooks/useGoogleMapsLoader';
 import { parseExpectedRoute } from './hooks/useMapMarkers';
 import { toGooglePath, type LatLngLiteral } from './googleLayers';
-import { setExpectedRoute } from './mapLayers';
+import { setExpectedRoute, applyRasterOverlay, type RasterProvider } from './mapLayers';
 import { countMapLoad } from '@/lib/geo-gateway';
-import { useTilesProvider } from '@/hooks/useMapProviderPolicy';
+import { PROVIDER_FAMILY, useEffectiveMapProvider } from '@/hooks/useMapProviderPolicy';
 
 export interface OrderTrackingMapProps {
   /** Coordenadas de coleta (colunas `pickup_latitude`/`pickup_longitude` do pedido). */
@@ -40,6 +40,7 @@ interface GoogleMarkerInstance {
 }
 interface GooglePolylineInstance {
   setPath(path: LatLngLiteral[]): void;
+  setMap(map: unknown): void;
 }
 
 function pointFeature(lng: number, lat: number, color: string): GeoJSON.FeatureCollection {
@@ -72,8 +73,15 @@ export function OrderTrackingMap({ pickup, delivery, driver, expectedRoute, clas
   // Etapa 58: o mapa base segue `geo_settings.tiles` (mesma política do `LiveMap`).
   // Com Google ativo o `mapboxgl.Map` não é instanciado — sem isso cada mini-mapa
   // queimaria um map load do Mapbox sem estar visível.
-  const { data: tilesProvider } = useTilesProvider();
-  const useGoogle = tilesProvider === 'google';
+  // Etapa 188: quem decide o provedor é a mesma regra das outras telas
+  // (`useEffectiveMapProvider`), não `tiles === 'google'` — antes o detalhe do
+  // pedido podia desenhar Mapbox enquanto a tela de rastreamento desenhava Google.
+  const { provider: effectiveProvider } = useEffectiveMapProvider();
+  // `google-3d` é família 'google' e aqui cai no `g.maps.Map` 2D de propósito: o
+  // mini-mapa não tem canvas 3D.
+  const useGoogle = PROVIDER_FAMILY[effectiveProvider] === 'google';
+  const rasterProvider: RasterProvider =
+    effectiveProvider === 'osm' ? 'osm' : effectiveProvider === 'esri-sat' ? 'esri-sat' : null;
   const googleMap = useRef<GoogleMapInstance | null>(null);
   const googleRoute = useRef<GooglePolylineInstance | null>(null);
   const googleMarkers = useRef<GoogleMarkerInstance[]>([]);
@@ -190,6 +198,7 @@ export function OrderTrackingMap({ pickup, delivery, driver, expectedRoute, clas
         }, paint: { 'line-color': '#38bdf8', 'line-width': 4, 'line-opacity': 0.9 } });
       }
       ready.current = true;
+      applyRasterOverlay(m, rasterProvider);
       apply();
     });
 
@@ -199,7 +208,18 @@ export function OrderTrackingMap({ pickup, delivery, driver, expectedRoute, clas
       map.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapboxToken]);
+  }, [mapboxToken, useGoogle, effectiveProvider]);
+
+
+  // Etapa 188: overlay raster (OSM/Esri) igual ao LiveMap, para o mini-mapa
+  // mostrar o mesmo mapa base da tela de rastreamento.
+  useEffect(() => {
+    if (useGoogle || !map.current) return;
+    const m = map.current;
+    const apply = () => applyRasterOverlay(m, rasterProvider);
+    if (m.isStyleLoaded()) apply();
+    else m.once('style.load', apply);
+  }, [useGoogle, rasterProvider]);
 
 
   useEffect(() => {
@@ -211,13 +231,14 @@ export function OrderTrackingMap({ pickup, delivery, driver, expectedRoute, clas
   // então o bundle/`mapbox-gl` continua sendo o único caminho padrão.
   useEffect(() => {
     if (!useGoogle || !container.current || googleMap.current) return;
+    const el = container.current;
     let cancelled = false;
     loadGoogleMaps()
       .then(() => {
-        if (cancelled || !container.current || googleMap.current) return;
+        if (cancelled || googleMap.current) return;
         const g = window.google as unknown as { maps: GoogleMapsNamespace };
         const mapId = getGoogleMapsMapId();
-        googleMap.current = new g.maps.Map(container.current, {
+        googleMap.current = new g.maps.Map(el, {
           center: { lat: center[1], lng: center[0] },
           zoom: points.length > 1 ? 10 : 13,
           disableDefaultUI: true,
@@ -233,12 +254,22 @@ export function OrderTrackingMap({ pickup, delivery, driver, expectedRoute, clas
       });
     return () => {
       cancelled = true;
+      // Etapa 188: uma troca Google -> Mapbox antes so zerava as refs e deixava
+      // markers, polyline e o canvas do Google dentro do mesmo nó do container.
+      if (googleMap.current) {
+        googleMarkers.current.forEach((m) => m.setMap(null));
+        googleRoute.current?.setMap(null);
+        const g = window.google as unknown as { maps?: { event?: { clearInstanceListeners?: (o: unknown) => void } } };
+        g?.maps?.event?.clearInstanceListeners?.(googleMap.current);
+        el.replaceChildren();
+      }
       googleRoute.current = null;
       googleMarkers.current = [];
       googleMap.current = null;
+      setGoogleReady(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [useGoogle]);
+  }, [useGoogle, effectiveProvider]);
 
   useEffect(() => {
     if (!googleReady) return;
