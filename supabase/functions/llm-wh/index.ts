@@ -68,6 +68,11 @@ serve(async (req) => {
       forwardHeaders['x-forwarded-for'] = clientIp;
     }
 
+    // Etapa 048: a assinatura v3 inclui o caminho da URL registrada na Lalamove.
+    // Se a URL cadastrada for este proxy, a assinatura foi calculada com
+    // /functions/v1/llm-wh, que o lalamove-webhook nao tem como adivinhar.
+    forwardHeaders['x-original-path'] = new URL(req.url).pathname;
+
     console.log(`[Webhook Proxy] Forwarding ${req.method} to lalamove-webhook`);
 
     const response = await fetch(
