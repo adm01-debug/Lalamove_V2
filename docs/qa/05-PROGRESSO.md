@@ -206,7 +206,15 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   Rodando o teste contra a borda antiga (`status: result.status || 200`): **1 failed**. Com a correção:
   **5 passed / 0 failed**.
 
-- [ ] 030 — Duas edge functions de DDL destrutivo (apply-fixes, seed-fix-rls) continuam no repo e no deploy automático, sem nenhum chamador e sem checagem de papel — onda 1 — Alta
+- [x] 030 — Duas edge functions de DDL destrutivo (apply-fixes, seed-fix-rls) continuam no repo e no deploy automático, sem nenhum chamador e sem checagem de papel — onda 1 — Alta
+
+  **Prova (etapa 030).** O código saiu do repo no PR #598 (`fdbc0b29`), mas **a produção não**: a Management API
+  listava `apply-fixes` e `seed-fix-rls` como `ACTIVE`, versão 1, `verify_jwt: true` — o `deploy-edges.yml` não
+  apaga function órfã. Removidas pelo `DELETE /v1/projects/{ref}/functions/{slug}`: projeto passou de **30 para
+  28 edges** e as duas passaram a responder **HTTP 404** na URL pública (provado com a chave publicável).
+  `public.exec` não existe em produção (`pg_proc` → vazio). `grep apply-fixes|seed-fix-rls` no repo não acha
+  mais nada além do inventário histórico de 8/nov.
+
 - [x] 031 — A restrição de pod_status proíbe o próprio valor padrão da coluna, o que pode estar derrubando em silêncio toda a gravação de paradas do pedido — onda 1 — Alta
   > **Causa:** `20251224181640:19` cria `lalamove_stops.pod_status TEXT DEFAULT 'NOT_REQUIRED'`; `20260712112618:5` acrescenta uma CHECK que só aceita `pending|delivered|failed`. Todo INSERT sem a coluna cai no default proibido — e o único INSERT do repo (`lalamove-api/coordinates.ts:103-128`) nunca envia `pod_status`.
   > **Provado em Postgres descartável** (docker `postgres:15`, porta 55432), com a tabela recriada exatamente como as migrations a deixam: `ERROR: violates check constraint "lalamove_stops_pod_status_valid"`, DETAIL com `NOT_REQUIRED`, **0 linhas gravadas**.
