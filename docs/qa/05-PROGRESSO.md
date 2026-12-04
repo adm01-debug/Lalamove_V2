@@ -621,7 +621,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 
 ### Onda 8 — Higiene: código morto, CI, observabilidade
 
-- [ ] 270 — O guarda que vigia as configurações do GitHub dá "tudo certo" quando o token é recusado — onda 8 — Alta
+- [x] 270 — O guarda que vigia as configurações do GitHub dá "tudo certo" quando o token é recusado — onda 8 — Alta
 - [ ] 271 — A cadeia de migrations não roda do zero: três arquivos referenciam objetos que não existem ou que são criados depois — onda 8 — Média
 - [ ] 272 — A linha de base anti-regressao, que as regras da pasta mandam rodar antes e depois de cada fatia, esta desatualizada e se contradiz com _ordem.md — onda 8 — Média
 - [ ] 273 — P-15 e P-16 registram a PR #119 como aberta e a main sem o trabalho dela; migration e tela ja estao na main — onda 8 — Média
