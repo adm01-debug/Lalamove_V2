@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "988a9ef1819acd7db33e259439d3ae2b3ae27e49",
+  "commit": "a654658c1088fc0790b1be51f61d7e9c5fbfa4cc",
   "branch": "main",
-  "data_commit": "2026-12-04T07:52:16-03:00",
+  "data_commit": "2026-12-04T07:54:46-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "a654658",
+    "data": "2026-12-04",
+    "assunto": "fix: mapa avisa e cai para o basemap quando o tile gratuito falha (#646)"
+   },
    {
     "sha": "988a9ef",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "00963a5",
     "data": "2026-12-04",
     "assunto": "test(e2e): rota inexistente passa a exigir a pagina 404, nao so o body visivel (#672)"
-   },
-   {
-    "sha": "b225754",
-    "data": "2026-12-04",
-    "assunto": "fix(db): indice unico no telefone normalizado de notification_optouts (#673)"
    }
   ],
   "arquivos_mudados_7d": 320,
@@ -144,12 +144,12 @@
     "mudancas": 72
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 65
+    "pasta": "src/components/map",
+    "mudancas": 67
    },
    {
-    "pasta": "src/components/map",
-    "mudancas": 63
+    "pasta": "src/components/ui",
+    "mudancas": 65
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,14 +157,14 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 32
-   },
-   {
-    "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 27
+   },
+   {
+    "pasta": "supabase/functions/lalamove-api",
     "mudancas": 27
    },
    {
@@ -218,15 +218,15 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 14
    },
    {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 13
    },
    {
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1260,
   "arquivos_codigo": 826,
-  "linhas_codigo": 153232,
+  "linhas_codigo": 153349,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -520,7 +520,7 @@
   },
   "src/components": {
    "arquivos": 172,
-   "linhas": 30497
+   "linhas": 30614
   },
   "src/hooks": {
    "arquivos": 128,
@@ -646,7 +646,7 @@
   },
   {
    "arquivo": "src/components/map/LiveMap.tsx",
-   "linhas": 681
+   "linhas": 709
   },
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",

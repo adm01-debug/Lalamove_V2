@@ -823,7 +823,7 @@
     "LiveMap"
    ],
    "export_default": null,
-   "linhas": 681,
+   "linhas": 709,
    "dominio": "components/map",
    "hooks_locais": [
     "useEffectiveMapProvider",
@@ -887,7 +887,7 @@
     "MapProviderSelector"
    ],
    "export_default": null,
-   "linhas": 146,
+   "linhas": 150,
    "dominio": "components/map",
    "hooks_locais": [
     "useEffectiveMapProvider",

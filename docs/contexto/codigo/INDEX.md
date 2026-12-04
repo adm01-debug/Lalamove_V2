@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `988a9ef1819acd7db33e259439d3ae2b3ae27e49` (2026-12-04T07:52:16-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `a654658c1088fc0790b1be51f61d7e9c5fbfa4cc` (2026-12-04T07:54:46-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1260 |
 | arquivos_codigo | 826 |
-| linhas_codigo | 153232 |
+| linhas_codigo | 153349 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -293,8 +293,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10495 nós · 21941 arestas · 749 comunidades · grafo do commit `988a9ef1`
-- comunidades maiores: cn (199), button.tsx (139), lucide-react (131), RolesPage.tsx (117), DashboardRedesigned.tsx (113), contract.ts (112), framer-motion (105), ref_node_url (105), vitest (100), job-worker/index.ts (94), 4. Componentes, hooks, libs e estado — **revisado** (91), client.ts (85)
+- 10496 nós · 21943 arestas · 744 comunidades · grafo do commit `a654658c`
+- comunidades maiores: cn (190), Button (162), react (128), geo-gateway/index.ts (127), badge.tsx (121), RolesPage.tsx (97), ref_node_url (93), send-notification/index.ts (87), job-worker/index.ts (84), App.tsx (81), dependencies (81), AppLayout (78)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -303,9 +303,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - .github/workflows/ci.yml (21)
 - docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (16)
 - supabase/functions/_shared/schemas.ts (14)
-- supabase/functions/lalamove-api/index.ts (14)
 - supabase/functions/lalamove-uapi/index.ts (14)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
+- supabase/functions/lalamove-api/index.ts (13)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/external-companies/index.ts (11)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `a654658` fix: mapa avisa e cai para o basemap quando o tile gratuito falha (#646)
 - 2026-12-04 `988a9ef` fix(seguranca): CORS das edges passa a ecoar a origem da requisicao (#674)
 - 2026-12-04 `908de90` fix(bitrix24): fila nao duplica atividade e refresh de token vira condicional (#675)
 - 2026-12-04 `3e499d2` ci: liga a cobertura do vitest e aplica o piso real medido (#678)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `dd43cdd` fix(test): casos de I/O pulam sem sessão de admin em vez de falhar (#622)
 - 2026-12-04 `bd34547` fix(priority-fee): nao grava taxa fantasma quando a Lalamove recusa o aumento (#619)
 - 2026-12-04 `eaf11d1` fix(geo): geocode-fallback le o array puro do geo-gateway e volta a geocodificar (#618)
-- 2026-12-04 `7ec4eb6` chore(docs): marca no progresso as 21 etapas da onda 4 concluidas (#648)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "988a9ef1819acd7db33e259439d3ae2b3ae27e49",
+  "sha": "a654658c1088fc0790b1be51f61d7e9c5fbfa4cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 10:53 UTC",
+  "generated_at": "2026-12-04 10:55 UTC",
   "files_total": 1256,
   "code_files": 1067,
-  "code_lines": 176092
+  "code_lines": 176209
  },
  "version": "1.3.2",
- "facts_hash": "773e3c02a4f92108",
+ "facts_hash": "a3d63f723aca9404",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22650,7 +22650,7 @@
   {
    "module": "src/components",
    "files": 172,
-   "lines": 30497,
+   "lines": 30614,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -38432,7 +38432,7 @@
     "file": "src/components/map/LiveMap.tsx",
     "name": "apply",
     "params": "",
-    "body": "if (map.current) applyRasterOverlay(map.current, rasterProvider);"
+    "body": "const mapInstance = map.current; if (!mapInstance) return; setRasterTileFailed(false); applyRasterOverlay(mapInstance, rasterProvider, () => setRasterTileFailed(true));"
    },
    {
     "file": "src/components/map/LiveMap.tsx",
@@ -38467,8 +38467,8 @@
    {
     "file": "src/components/map/mapLayers.ts",
     "name": "applyRasterOverlay",
-    "params": "map: mapboxgl.Map, provider: RasterProvider",
-    "body": "// Remove existing overlay first (idempotente) if (map.getLayer(RASTER_LAYER_ID)) map.removeLayer(RASTER_LAYER_ID); if (map.getSource(RASTER_SOURCE_ID)) map.removeSource(RASTER_SOURCE_ID); if (!provider) return; const config = RASTER_TILES[provider]; map.addSource(RASTER_SOURCE_ID, { type: 'raster', tiles: config.tiles, tileSize: 256, maxzoom: config.maxzoom, attribution: config.attribution, }); // Insere acima do basemap mas abaixo dos overlays personalizados quando existirem. const beforeId = …"
+    "params": "map: mapboxgl.Map, provider: RasterProvider, onTileError?: (",
+    "body": "void,"
    },
    {
     "file": "src/components/orders/ImportCSVDialog.tsx",
@@ -40841,6 +40841,22 @@
    {
     "file": "src/components/map/__tests__/mapLayers.test.ts",
     "name": "lista vazia limpa o mapa"
+   },
+   {
+    "file": "src/components/map/__tests__/mapLayers.test.ts",
+    "name": "applyRasterOverlay"
+   },
+   {
+    "file": "src/components/map/__tests__/mapLayers.test.ts",
+    "name": "adiciona a camada raster do provedor escolhido"
+   },
+   {
+    "file": "src/components/map/__tests__/mapLayers.test.ts",
+    "name": "remove a camada e avisa quando o tile falha, sobrando o basemap"
+   },
+   {
+    "file": "src/components/map/__tests__/mapLayers.test.ts",
+    "name": "ignora erro de outra source e nao avisa duas vezes"
    },
    {
     "file": "src/components/map/__tests__/mapLoadBilling.test.tsx",
@@ -66109,7 +66125,7 @@
   },
   "src/components/map/LiveMap.tsx": {
    "path": "src/components/map/LiveMap.tsx",
-   "lines": 681,
+   "lines": 709,
    "exports": [
     "function LiveMap"
    ],
@@ -66149,7 +66165,7 @@
     {
      "name": "apply",
      "params": "",
-     "body": "if (map.current) applyRasterOverlay(map.current, rasterProvider);"
+     "body": "const mapInstance = map.current; if (!mapInstance) return; setRasterTileFailed(false); applyRasterOverlay(mapInstance, rasterProvider, () => setRasterTileFailed(true));"
     },
     {
      "name": "apply",
@@ -66214,7 +66230,7 @@
   },
   "src/components/map/MapProviderSelector.tsx": {
    "path": "src/components/map/MapProviderSelector.tsx",
-   "lines": 146,
+   "lines": 150,
    "exports": [
     "function MapProviderSelector"
    ]
@@ -66354,7 +66370,7 @@
   },
   "src/components/map/mapLayers.ts": {
    "path": "src/components/map/mapLayers.ts",
-   "lines": 327,
+   "lines": 348,
    "exports": [
     "function setupMapLayers",
     "interface RoutePoint",
@@ -66509,8 +66525,8 @@
    "calc_fns": [
     {
      "name": "applyRasterOverlay",
-     "params": "map: mapboxgl.Map, provider: RasterProvider",
-     "body": "// Remove existing overlay first (idempotente) if (map.getLayer(RASTER_LAYER_ID)) map.removeLayer(RASTER_LAYER_ID); if (map.getSource(RASTER_SOURCE_ID)) map.removeSource(RASTER_SOURCE_ID); if (!provider) return; const config = RASTER_TILES[provider]; map.addSource(RASTER_SOURCE_ID, { type: 'raster', tiles: config.tiles, tileSize: 256, maxzoom: config.maxzoom, attribution: config.attribution, }); // Insere acima do basemap mas abaixo dos overlays personalizados quando existirem. const beforeId = …"
+     "params": "map: mapboxgl.Map, provider: RasterProvider, onTileError?: (",
+     "body": "void,"
     }
    ]
   },
@@ -66633,10 +66649,11 @@
   },
   "src/components/map/__tests__/mapLayers.test.ts": {
    "path": "src/components/map/__tests__/mapLayers.test.ts",
-   "lines": 179,
+   "lines": 243,
    "is_test": true,
    "rule_comments": [
-    "* Mock mínimo que captura o `setData()` do GeoJSON source. */"
+    "* Mock mínimo que captura o `setData()` do GeoJSON source. */",
+    "* Mock mínimo que expõe addSource/addLayer/off/on e permite disparar 'error'"
    ],
    "tests": [
     "setupMapLayers",
@@ -66652,7 +66669,11 @@
     "setRiskZones",
     "a source nasce vazia: nenhum poligono de exemplo no mapa",
     "aplica as zonas recebidas e fecha o anel",
-    "lista vazia limpa o mapa"
+    "lista vazia limpa o mapa",
+    "applyRasterOverlay",
+    "adiciona a camada raster do provedor escolhido",
+    "remove a camada e avisa quando o tile falha, sobrando o basemap",
+    "ignora erro de outra source e nao avisa duas vezes"
    ]
   },
   "src/components/map/__tests__/mapLoadBilling.test.tsx": {
@@ -86534,10 +86555,22 @@
   }
  },
  "git": {
-  "sha": "988a9ef1819acd7db33e259439d3ae2b3ae27e49",
+  "sha": "a654658c1088fc0790b1be51f61d7e9c5fbfa4cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "a654658",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: mapa avisa e cai para o basemap quando o tile gratuito falha (#646)",
+    "files": [
+     "src/components/map/LiveMap.tsx",
+     "src/components/map/MapProviderSelector.tsx",
+     "src/components/map/__tests__/mapLayers.test.ts",
+     "src/components/map/mapLayers.ts"
+    ]
+   },
    {
     "sha": "988a9ef",
     "date": "2026-12-04",
@@ -86860,15 +86893,6 @@
      "src/lib/format.ts",
      "src/pages/orders/OrderCard.tsx"
     ]
-   },
-   {
-    "sha": "1f6136d",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(mapa-repo): scripts sem segredo hardcoded, docs gerados por workflow e circuitBreaker removido (#643)",
-    "files": [
-     "docs/agentes/mapa-repo.md"
-    ]
    }
   ],
   "hot_files": [
@@ -86881,8 +86905,24 @@
     3
    ],
    [
+    "src/components/map/LiveMap.tsx",
+    2
+   ],
+   [
+    "src/components/map/MapProviderSelector.tsx",
+    2
+   ],
+   [
     "src/pages/IPWhitelistPage.tsx",
     2
+   ],
+   [
+    "src/components/map/__tests__/mapLayers.test.ts",
+    1
+   ],
+   [
+    "src/components/map/mapLayers.ts",
+    1
    ],
    [
     "supabase/functions/_shared/cors-edges.test.ts",
@@ -86934,22 +86974,6 @@
    ],
    [
     "src/hooks/useRole.ts",
-    1
-   ],
-   [
-    "src/pages/RiskRulesPage.dialogs.tsx",
-    1
-   ],
-   [
-    "src/pages/RiskRulesPage.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/riskRuleFields.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261204180000_risk_rules_campos_avaliador.sql",
     1
    ]
   ]

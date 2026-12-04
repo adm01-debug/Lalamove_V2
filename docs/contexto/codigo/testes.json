@@ -599,11 +599,11 @@
   {
    "arquivo": "src/components/map/__tests__/mapLayers.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 179,
+   "linhas": 243,
    "testa": [
     "src/components/map/mapLayers.ts"
    ],
-   "casos": 11
+   "casos": 14
   },
   {
    "arquivo": "src/components/map/__tests__/mapLoadBilling.test.tsx",
