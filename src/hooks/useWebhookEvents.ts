@@ -20,12 +20,28 @@ interface WebhookFilters {
   endDate?: string;
 }
 
-async function fetchWebhookEvents(filters: WebhookFilters): Promise<WebhookEvent[]> {
+// Etapa 177: `webhook_events` cresce a cada entrega da Lalamove. A tela pedia
+// as 100 mais recentes e exibia esse tamanho como "Total", e os eventos mais
+// antigos so apareciam se o operador removesse os novos. Agora a listagem e
+// paginada de verdade e os totais vem de count exato no banco.
+export const WEBHOOK_PAGE_SIZE = 50;
+
+export interface WebhookPage {
+  rows: WebhookEvent[];
+  count: number;
+}
+
+async function fetchWebhookEvents(
+  filters: WebhookFilters,
+  page: number,
+  pageSize: number,
+): Promise<WebhookPage> {
+  const from = page * pageSize;
   let query = supabase
     .from('webhook_events')
-    .select('*')
+    .select('*', { count: 'exact' })
     .order('received_at', { ascending: false })
-    .limit(100);
+    .range(from, from + pageSize - 1);
 
   if (filters.eventType && filters.eventType !== 'ALL') {
     query = query.eq('event_type', filters.eventType);
@@ -47,10 +63,47 @@ async function fetchWebhookEvents(filters: WebhookFilters): Promise<WebhookEvent
     query = query.lte('received_at', filters.endDate);
   }
 
-  const { data, error } = await query;
+  const { data, error, count } = await query;
 
   if (error) throw error;
-  return (data || []) as WebhookEvent[];
+  return { rows: (data || []) as WebhookEvent[], count: count ?? 0 };
+}
+
+export interface WebhookCounts {
+  total: number;
+  processed: number;
+  pending: number;
+  errors: number;
+}
+
+async function fetchWebhookCounts(filters: WebhookFilters): Promise<WebhookCounts> {
+  const head = { count: 'exact' as const, head: true };
+  const base = () => {
+    let q = supabase.from('webhook_events').select('*', head);
+    if (filters.eventType && filters.eventType !== 'ALL') q = q.eq('event_type', filters.eventType);
+    if (filters.processed !== null && filters.processed !== undefined) q = q.eq('processed', filters.processed);
+    if (filters.orderId) q = q.ilike('lalamove_order_id', `%${filters.orderId}%`);
+    if (filters.startDate) q = q.gte('received_at', filters.startDate);
+    if (filters.endDate) q = q.lte('received_at', filters.endDate);
+    return q;
+  };
+
+  const [total, processed, pending, errors] = await Promise.all([
+    base(),
+    base().eq('processed', true).is('error_message', null),
+    base().eq('processed', false).is('error_message', null),
+    base().not('error_message', 'is', null),
+  ]);
+
+  const firstError = total.error ?? processed.error ?? pending.error ?? errors.error;
+  if (firstError) throw firstError;
+
+  return {
+    total: total.count ?? 0,
+    processed: processed.count ?? 0,
+    pending: pending.count ?? 0,
+    errors: errors.count ?? 0,
+  };
 }
 
 async function reprocessWebhook(id: string): Promise<void> {
@@ -100,10 +153,19 @@ async function fetchEventTypes(): Promise<string[]> {
   return types;
 }
 
-export function useWebhookEvents(filters: WebhookFilters) {
+export function useWebhookEvents(filters: WebhookFilters, page = 0, pageSize = WEBHOOK_PAGE_SIZE) {
   return useQuery({
-    queryKey: ['webhook-events', filters],
-    queryFn: () => fetchWebhookEvents(filters),
+    queryKey: ['webhook-events', filters, page, pageSize],
+    queryFn: () => fetchWebhookEvents(filters, page, pageSize),
+    refetchInterval: 30000,
+    refetchIntervalInBackground: false,
+  });
+}
+
+export function useWebhookCounts(filters: WebhookFilters) {
+  return useQuery({
+    queryKey: ['webhook-event-counts', filters],
+    queryFn: () => fetchWebhookCounts(filters),
     refetchInterval: 30000,
     refetchIntervalInBackground: false,
   });

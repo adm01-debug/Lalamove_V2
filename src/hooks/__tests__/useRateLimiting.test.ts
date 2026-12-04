@@ -5,7 +5,7 @@ import { createElement, type ReactNode } from 'react';
 
 function chainable(value: unknown): Record<string, ReturnType<typeof vi.fn>> {
   const self: Record<string, ReturnType<typeof vi.fn>> = {};
-  const methods = ['select', 'eq', 'in', 'gte', 'not', 'limit', 'order', 'update', 'delete', 'insert', 'single'];
+  const methods = ['select', 'eq', 'in', 'gte', 'not', 'limit', 'order', 'update', 'delete', 'insert', 'single', 'range'];
   for (const method of methods) {
     self[method] = vi.fn().mockReturnValue(self);
   }
@@ -66,7 +66,19 @@ describe('useRateLimiting', () => {
     ];
 
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-      if (table === 'rate_limit_logs') return chainable({ data: logs, error: null });
+      if (table === 'rate_limit_logs') {
+        // total/bloqueadas vem de count exato em duas consultas sequenciais:
+        // a 1a traz a pagina (count = total), a 2a traz so bloqueadas (count = bloqueadas).
+        const blocked = logs.filter((l) => l.blocked).length;
+        const c = chainable({ data: logs, error: null, count: logs.length });
+        c.eq = vi.fn().mockImplementation((col: string, val: unknown) => {
+          if (col === 'blocked' && val === true) {
+            return chainable({ data: null, error: null, count: blocked });
+          }
+          return c;
+        });
+        return c;
+      }
       if (table === 'blocked_ips') return chainable({ data: blockedIps, error: null });
       if (table === 'ip_whitelist') return chainable({ data: whitelist, error: null });
       return chainable({ data: [], error: null });
@@ -103,7 +115,19 @@ describe('useRateLimiting', () => {
     }));
 
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-      if (table === 'rate_limit_logs') return chainable({ data: logs, error: null });
+      if (table === 'rate_limit_logs') {
+        // total/bloqueadas vem de count exato em duas consultas sequenciais:
+        // a 1a traz a pagina (count = total), a 2a traz so bloqueadas (count = bloqueadas).
+        const blocked = logs.filter((l) => l.blocked).length;
+        const c = chainable({ data: logs, error: null, count: logs.length });
+        c.eq = vi.fn().mockImplementation((col: string, val: unknown) => {
+          if (col === 'blocked' && val === true) {
+            return chainable({ data: null, error: null, count: blocked });
+          }
+          return c;
+        });
+        return c;
+      }
       if (table === 'blocked_ips') return chainable({ data: blockedIps, error: null });
       if (table === 'ip_whitelist') return chainable({ data: whitelist, error: null });
       return chainable({ data: [], error: null });
