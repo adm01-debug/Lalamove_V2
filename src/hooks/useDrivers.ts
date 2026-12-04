@@ -271,9 +271,8 @@ export function useUpdateDriver() {
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: UpdateDriverInput }) =>
       updateDriver(id, data),
-    onSuccess: (_data, { id }) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['drivers'] });
-      queryClient.invalidateQueries({ queryKey: ['driver', id] });
       toast.success('Motorista atualizado com sucesso.');
     },
     onError: (error) => {
@@ -289,9 +288,8 @@ export function useAddToWhitelist() {
   return useMutation({
     mutationFn: ({ id, reason }: { id: string; reason?: string }) =>
       addToWhitelist(id, reason),
-    onSuccess: (_data, { id }) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['drivers'] });
-      queryClient.invalidateQueries({ queryKey: ['driver', id] });
       toast.success('Motorista adicionado à whitelist.');
     },
     onError: (error) => {
@@ -306,9 +304,8 @@ export function useRemoveFromWhitelist() {
 
   return useMutation({
     mutationFn: (id: string) => removeFromWhitelist(id),
-    onSuccess: (_data, id) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['drivers'] });
-      queryClient.invalidateQueries({ queryKey: ['driver', id] });
       toast.success('Motorista removido da whitelist.');
     },
     onError: (error) => {
@@ -324,9 +321,8 @@ export function useAddToBlacklist() {
   return useMutation({
     mutationFn: ({ id, reason }: { id: string; reason: string }) =>
       addToBlacklist(id, reason),
-    onSuccess: (_data, { id }) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['drivers'] });
-      queryClient.invalidateQueries({ queryKey: ['driver', id] });
       toast.success('Motorista adicionado à blacklist.');
     },
     onError: (error) => {
@@ -341,9 +337,8 @@ export function useRemoveFromBlacklist() {
 
   return useMutation({
     mutationFn: (id: string) => removeFromBlacklist(id),
-    onSuccess: (_data, id) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['drivers'] });
-      queryClient.invalidateQueries({ queryKey: ['driver', id] });
       toast.success('Motorista removido da blacklist.');
     },
     onError: (error) => {
@@ -358,9 +353,8 @@ export function useApproveDriver() {
 
   return useMutation({
     mutationFn: (id: string) => approveDriver(id),
-    onSuccess: (_data, id) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['drivers'] });
-      queryClient.invalidateQueries({ queryKey: ['driver', id] });
       queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
       toast.success('Motorista aprovado.');
@@ -378,9 +372,8 @@ export function useBlockDriver() {
   return useMutation({
     mutationFn: ({ id, reason }: { id: string; reason?: string }) =>
       blockDriver(id, reason),
-    onSuccess: (_data, { id }) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['drivers'] });
-      queryClient.invalidateQueries({ queryKey: ['driver', id] });
       toast.success('Motorista bloqueado.');
     },
     onError: (error) => {

@@ -160,8 +160,27 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > falhar**, porque o Bitrix rotaciona o refresh_token e seguir só com o token em memória perderia a
   > conexão. **15 testes Deno** do módulo; suíte do CI **276 passando**; `deno check` limpo;
   > `actionlint` OK.
-- [ ] 029 — `cancel` devolve HTTP 204 com corpo JSON: o pedido é cancelado na Lalamove e a tela recebe erro — onda 1 — Alta
-- [ ] 030 — Duas edge functions de DDL destrutivo (apply-fixes, seed-fix-rls) continuam no repo e no deploy automático, sem nenhum chamador e sem checagem de papel — onda 1 — Alta
+- [x] 029 — `cancel` devolve HTTP 204 com corpo JSON: o pedido é cancelado na Lalamove e a tela recebe erro — onda 1 — Alta
+
+  **Prova (etapa 029).** Corrigida no PR #597 (`ee0b0f14`) — `lalamove-api/index.ts:1382` já normaliza
+  `status: result.status === 204 ? 200 : (result.status || 200)` — mas ficou **sem teste**, por isso não foi
+  marcada. Confirmado que o runtime continua rejeitando o construtor:
+  `deno eval "new Response('{}',{status:204})"` → `REJEITA: Response with null body status cannot have body`.
+  `supabase/functions/lalamove-api/cancel-204.test.ts` (novo, 5 casos) cobre: o runtime seguindo estrito, a
+  borda convertendo 204→200 com o corpo `{data:{success:true}}` intacto (cancel e `change-driver`, que também
+  é DELETE), nenhum erro real (400/401/403/404/422/500) mascarado e o gateway entregando o JSON em vez de `{}`.
+  Rodando o teste contra a borda antiga (`status: result.status || 200`): **1 failed**. Com a correção:
+  **5 passed / 0 failed**.
+
+- [x] 030 — Duas edge functions de DDL destrutivo (apply-fixes, seed-fix-rls) continuam no repo e no deploy automático, sem nenhum chamador e sem checagem de papel — onda 1 — Alta
+
+  **Prova (etapa 030).** O código saiu do repo no PR #598 (`fdbc0b29`), mas **a produção não**: a Management API
+  listava `apply-fixes` e `seed-fix-rls` como `ACTIVE`, versão 1, `verify_jwt: true` — o `deploy-edges.yml` não
+  apaga function órfã. Removidas pelo `DELETE /v1/projects/{ref}/functions/{slug}`: projeto passou de **30 para
+  28 edges** e as duas passaram a responder **HTTP 404** na URL pública (provado com a chave publicável).
+  `public.exec` não existe em produção (`pg_proc` → vazio). `grep apply-fixes|seed-fix-rls` no repo não acha
+  mais nada além do inventário histórico de 8/nov.
+
 - [x] 031 — A restrição de pod_status proíbe o próprio valor padrão da coluna, o que pode estar derrubando em silêncio toda a gravação de paradas do pedido — onda 1 — Alta
   > **Causa:** `20251224181640:19` cria `lalamove_stops.pod_status TEXT DEFAULT 'NOT_REQUIRED'`; `20260712112618:5` acrescenta uma CHECK que só aceita `pending|delivered|failed`. Todo INSERT sem a coluna cai no default proibido — e o único INSERT do repo (`lalamove-api/coordinates.ts:103-128`) nunca envia `pod_status`.
   > **Provado em Postgres descartável** (docker `postgres:15`, porta 55432), com a tabela recriada exatamente como as migrations a deixam: `ERROR: violates check constraint "lalamove_stops_pod_status_valid"`, DETAIL com `NOT_REQUIRED`, **0 linhas gravadas**.
@@ -570,9 +589,25 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 260 — Nove chaves estrangeiras para auth.users sem ON DELETE — apagar um usuário falha — onda 7 — Baixa
 - [x] 261 — simulate-driver-movement: o botão "Simular" do mapa ao vivo sempre falha em produção e mostra mensagem de permissão errada — onda 7 — Baixa
   - **Correção:** `simulate-driver-movement/index.ts:70-74` devolve `code: 'SIMULATION_DISABLED'` junto do 403 de ambiente (o gate `isDev` continua intacto); `src/pages/LiveMapPage.tsx` lê esse `code` e troca a mensagem para "Simulação disponível apenas em ambiente de desenvolvimento", e o botão passa a ser renderizado só quando `isSimulationAvailable()` é verdadeiro (host `localhost`/`127.0.0.1`), então em produção ele não aparece mais. **Prova:** `deno test supabase/functions/simulate-driver-movement/` → 11 passed / 0 failed, incluindo o novo `gate-simulacao.test.ts` (4 casos); com `git stash` das duas correções, **3 dos 4 casos falham** (o 403 de ambiente, as mensagens distintas e o gate do botão). `npx tsc -p tsconfig.app.json` limpo e eslint 0 erros.
-- [ ] 262 — Erro cru da Lalamove e mensagem interna de excecao voltam para o cliente — onda 7 — Baixa
-- [ ] 263 — bitrix24 aceito como fallback_channel pelo banco cai no ramo 'canal não suportado' do despacho — onda 7 — Baixa
-- [ ] 264 — Contador de espera da fila: a faixa "urgente" (15–30 min) é desenhada igual à de "atenção", e o outro componente usa cinco faixas em vez de quatro — onda 7 — Baixa
+- [x] 262 — Erro cru da Lalamove e mensagem interna de excecao voltam para o cliente — onda 7 — Baixa
+  - **Correção (ajuste do revisor, diff mínimo):** `lalamove-api/index.ts` mantém o repasse quando a Lalamove responde no formato `{errors:[...]}` e, **só no fallback** (corpo fora do formato documentado: página de WAF, HTML, texto livre), troca o texto cru por `errorLabelForStatus(status)` — 429 "limite atingido", 5xx "indisponível", 4xx "recusou a requisição". O texto cru continua indo para `logger.log` (:217, truncado em 500 chars). `lalamove-gateway/index.ts` passa a responder `'Erro interno no gateway'` com o motivo só no `console.error`, e o erro de proxy não inclui mais `body: parsed`. O `requestId` permanece nas duas respostas. `rateLimits`/`attempts` **não** foram removidos (o revisor apontou que a tela de diagnóstico os consome).
+    **Prova:** `deno test supabase/functions/_shared/error-boundary-lalamove.test.ts` → 5 passed (agora listado no job de contrato do CI); com `git stash` das duas correções, **3 dos 5 falham**. `deno test lalamove-gateway/route.test.ts` → 17 passed. `actionlint` limpo no `ci.yml`.
+- [x] 263 — bitrix24 aceito como fallback_channel pelo banco cai no ramo 'canal não suportado' do despacho — onda 7 — Baixa
+  - **Correção (ajuste do revisor, sem DDL e sem inventar semântica):** `send-notification/fallback-channels.ts` passa a ser a fonte única dos canais que `dispatch` realmente conhece (`whatsapp`, `email`, `slack`, `sms`, `n8n`). O laço de `fallback_recipients` confere o canal **antes** de chamar `dispatch`: se for `bitrix24` (ou qualquer outro que o `dispatch` não saiba enviar), grava `logger.error` explicando o motivo e registra a tentativa em `alerts_sent` com o motivo — o alerta não some mais sem rastro, e o `default` deixa de ser o único caminho. O CHECK do banco **não** foi alterado (a decisão de tirar `bitrix24` do CHECK é do dono); o teste trava a premissa de que a migration ainda aceita o valor.
+    **Prova:** `deno test supabase/functions/send-notification/` → 50 passed (diretório já roda no CI, `.github/workflows/ci.yml:202`); com `git stash` da correção, o caso novo do laço **falha**. O `switch` de `dispatch` continua sendo a referência — o teste confere que a lista bate com os `case` dele.
+- [x] 264 — Contador de espera da fila: a faixa "urgente" (15–30 min) é desenhada igual à de "atenção", e o outro componente usa cinco faixas em vez de quatro — onda 7 — Baixa
+
+  **Prova (etapa 264).** `getUrgencyLevel` saiu de dentro de `UrgencyIndicator` e virou `src/lib/urgency.ts`
+  — fonte única das quatro faixas documentadas (`URGENCY_THRESHOLDS` = 5/15/30). `WaitingTimeCounter` deixou
+  de pintar 15–30 min com a classe de 5–15 (`'bg-warning/20 text-warning'` nos dois ramos) e passou a usar
+  `bg-info/20 text-info`; 30+ segue vermelho e pulsando. `UrgencyIndicator` perdeu o quinto nível `overdue`
+  ("Atrasado - Ação Imediata", 60+) e o chip do badge deixa de marcar "urgente" como vermelho — atenção
+  âmbar, urgente azul, crítico vermelho nos dois componentes.
+  Teste novo `src/lib/urgency.test.tsx` (9 casos): limiares exatos, cada faixa com o mesmo rótulo/classe nos
+  dois componentes, atenção e urgente com classes distintas e ausência do rótulo "Atrasado". Com os
+  componentes revertidos para o `HEAD` anterior, **2 dos 9 falham** (`20 min: contador e indicador concordam`
+  e `atenção e urgente têm cores diferentes`); com a correção, **9 passed**. `docs/agentes/regras-dominio.md`
+  ("Fila de aprovações") passou a apontar o módulo como fonte.
 - [x] 265 — Alerta crítico pode ser salvo com tempo menor que o de aviso — onda 7 — Baixa
   - Etapa 265: `normalizeStoppedPair` (função pura, exportada) garante crítico > aviso nas duas direções; 4 casos novos cobrem aviso subindo, aviso abaixo do crítico, crítico descendo e campo fora do par. PR #687.
 - [x] 266 — 'Bloquear motorista' executa direto no primeiro clique, sem confirmacao — onda 7 — Baixa
@@ -599,14 +634,15 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   - Etapa 282: fórmula HMAC extraída para `lalamove-api/signature.ts` (`canonicalSignatureString`, `bodyForSignature`, `generateSignature`, `authorizationHeader`) — as 2 cópias em `index.ts` (cliente HTTP e self-test) eliminadas. 6 testes em `signature.test.ts` comparam com implementação de referência independente.
 - [ ] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
 - [ ] 284 — Suíte órfã com teste vermelho há tempo indeterminado: baseline congelada de assinaturas realtime não bate mais com o código — onda 8 — Média
-- [ ] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
-- [x] 286 — Após login o usuário sempre cai no painel: AppLayout redireciona sem guardar a rota de origem — onda 8 — Média
-  - Etapa 286: `AppLayout` passa `state={{ from: location }}` para `/auth` e `resolveRedirectFrom` (`src/lib/authRedirect.ts`) devolve o caminho interno — 5 testes em `src/lib/__tests__/authRedirect.test.ts`, 2 falham sem a correção. `tsc` e eslint limpos.
-- [ ] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
+- [x] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
+  - Etapa 285: `RolesPage` cruza `permissions` com `role_permissions` do papel selecionado (`grantedPermissionIds`); a não concedida aparece apagada com `X`, e não desaparece. 2 testes em `src/pages/__tests__/RolesPage.permissions.test.tsx` — o do Visualizador falha com o filtro `() => true` antigo.
+- [ ] 286 — Após login o usuário sempre cai no painel: AppLayout redireciona sem guardar a rota de origem — onda 8 — Média
+- [x] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
+  - Etapa 287: `docs/DATA_DICTIONARY.md` reescrito contra a fonte real — `risk_score` passa de "0-100" para `DECIMAL(3,1)` escala 0-10 (`migration 20251224143803_….sql:87` + `evaluate-driver/index.ts:627`), `status` de 3 valores para os 5 de `driver_status`, `order_status` de 4 para 8, `alert_type` de 4 valores inexistentes para os 17 reais, e `tracking_events` deixa de prometer FK (`Relationships: []`). Banco NAO tocado: a escala 0-10 e a do codigo.
 - [ ] 288 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
-- [ ] 289 — Deferimento por horário de silêncio perde os destinatários do pedido — onda 8 — Baixa
-- [x] 290 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos) — onda 8 — Baixa
-  - Etapa 290: `useDriver` e `useDriverIncidents` mantidos (decisao registrada em `docs/pendencias/P-16-hooks-orfaos-triagem.md`); as 7 mutations de `src/hooks/useDrivers.ts` que recebem `id` passaram a invalidar `['driver', id]` — antes so `['drivers']`, entao o detalhe nasceria com dado velho. `useDriverIncidents` nao precisou: `['incidents']` cobre por prefixo. `tsc` EXIT 0, `lint-ratchet` EXIT 0, eslint 0 erros (1 warning `DriverRow` herdado do commit inicial).
+- [x] 289 — Deferimento por horário de silêncio perde os destinatários do pedido — onda 8 — Baixa
+  - Etapa 289: o insert em `job_queue` de `supabase/functions/send-notification/index.ts:225` passa a repassar `{ ...validation.data, metadata }` em vez de remontar 8 campos — `recipients` (contrato v2), `dedup_key`, `skip_dedup` e `channels` sobrevivem ao reenfileiramento por horario de silencio. `deno test supabase/functions/send-notification/` 45 passed / 0 failed; `deno check` acusa os mesmos 3 TS2345 (`driver_id` em :366/:389/:399) com e sem o patch — herdados.
+- [ ] 290 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos) — onda 8 — Baixa
 - [x] 291 — .lintstagedrc configurado sem lint-staged, husky nem prettier instalados — onda 8 — Baixa
   - Etapa 291: `.lintstagedrc` removido (opção a do plano; `.prettierrc` mantido conforme o ajuste do revisor). Prova: `package.json` sem `lint-staged`, `prettier`, `husky` nem script `prepare`; `.husky` inexistente; nenhuma referência ao arquivo fora de `docs/qa`.
 - [ ] 292 — A PR automatica do inventario semanal nasce sem CI e, com os required checks ativos, nao tem como ser mergeada — onda 8 — Baixa
