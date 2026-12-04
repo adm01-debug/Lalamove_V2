@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "command": "eslint . --format json",
-  "eslintVersion": "10.15.0",
+  "eslintVersion": "10.16.0",
   "eslintConfigSha256": "09102ff53c2360e783cab23aec3841f718d47023a7f5629b4c6efe17456ade2f",
   "files": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "path": "src/components/approvals/UrgencyIndicator.tsx",
-      "sha256": "d1ab06b006609c950c0c6768e01a51b6db3d452a078049aac853677831fd77aa"
+      "sha256": "6950853bd1cd27773334f5d105115812012b3e3debc8dd7414c6e90bc081575a"
     },
     {
       "path": "src/components/auth/DeviceDetector.tsx",
@@ -134,7 +134,7 @@
     },
     {
       "path": "src/components/CommandPaletteEnhanced.tsx",
-      "sha256": "7fdf150607bd4eb501ccd7dfa664ed82a7249e87ee2ed9c20dbbaaa7cf20a488"
+      "sha256": "c9d19d616f616e5ec88d5db948ea34113b55c3b3455cb038e6f3f9272d4304d7"
     },
     {
       "path": "src/components/dashboard/AlertsPanel.tsx",
@@ -150,7 +150,7 @@
     },
     {
       "path": "src/components/dashboard/LiveMapPlaceholder.tsx",
-      "sha256": "406bd93a4a6de0c51e131c61fdcf80c7d6d1a7e7facb6a8a887f9e4d17dccc9c"
+      "sha256": "fe7bd2cd4c03456eeb9ff481a2bf1053e9799850c728bab27eb837dd043300a6"
     },
     {
       "path": "src/components/dashboard/MetricCard.tsx",
@@ -158,7 +158,7 @@
     },
     {
       "path": "src/components/dashboard/OrdersTable.tsx",
-      "sha256": "a09ef013b03a81a9551b754118516d50c32381d09a691dae1ffb61f73754a1aa"
+      "sha256": "799fd6feb20f38a35f592020c16795351b95892605e8463602d9a13cd63e988d"
     },
     {
       "path": "src/components/drivers/AdvancedFilters.tsx",
@@ -178,7 +178,7 @@
     },
     {
       "path": "src/components/layout/AppLayout.tsx",
-      "sha256": "3248b53458aae091f143b06f73b747165cab223fac173bebb61dafedc23df83e"
+      "sha256": "814edf9adca42fe3d1c997e1dfe7a427784e50945dc912340837496454ff72a3"
     },
     {
       "path": "src/components/layout/Header.tsx",
@@ -186,11 +186,11 @@
     },
     {
       "path": "src/components/layout/MobileBottomNav.tsx",
-      "sha256": "7d30de3c0ee1260d2074696c5d28bbcc2a58ac9eb70e6fb0a25b61782ebf3a5e"
+      "sha256": "dc4009a8d2edb9f389d2f1391b65312568e3cbb77c5fb03149b1e05ddd4ccc17"
     },
     {
       "path": "src/components/layout/MobileSidebar.tsx",
-      "sha256": "9633e53324cb1d41405f269a85168f0bdbe43925abf7a4b72352657b81db7b85"
+      "sha256": "a217b59a88d1630097842f88c621d2baf34f0c4aba0711bedc5f67c816a95a59"
     },
     {
       "path": "src/components/layout/Sidebar.tsx",
@@ -198,7 +198,7 @@
     },
     {
       "path": "src/components/map/Google3DCanvas.tsx",
-      "sha256": "77135feec62e9391fff571b6b8e99fa1f3e126966a1ac9cad5b0bc4e3ea6a882"
+      "sha256": "632a3bada9475b8455ccda930a659b08ce1f8dece6470e45fa535ac8d54b113a"
     },
     {
       "path": "src/components/map/GoogleMapsCanvas.tsx",
@@ -206,15 +206,15 @@
     },
     {
       "path": "src/components/map/hooks/useMapboxToken.ts",
-      "sha256": "3f74fd867498dfbb01bed390b8de78958d6afdae2a87c2014dea2b1386613323"
+      "sha256": "ebd97c778be83bc2d0c5c399c3312845d5fad57d295d166b2fe53e86de3ae4d3"
     },
     {
       "path": "src/components/map/LiveMap.tsx",
-      "sha256": "c003023509ae373a80943808fd00f6b1b58b15bd8514caf423e035bfa23a5022"
+      "sha256": "e02765b8d8e094c65db1cd4f14399372ad6fa4db24d345bbf7013f9f8e5162ae"
     },
     {
       "path": "src/components/map/MapHistoryPanel.tsx",
-      "sha256": "095a41fe2a46601a8c9a671222f44ac6c5103ea1a0ac07210de20f918767c789"
+      "sha256": "9c29402cb16802e3ca96fecbc772d725e3b0c20de8345badd6c972ebd7c958a2"
     },
     {
       "path": "src/components/map/MapHUD.tsx",
@@ -246,11 +246,11 @@
     },
     {
       "path": "src/components/orders/NewOrderDialog.tsx",
-      "sha256": "683d755f39acc489e7307b85a22d6cd6e5037612e3907e23ecb9a92f8bad4e04"
+      "sha256": "ea8bbd80c76b9f8f605023fe1c4996c5966f9f4461f76b4b49e29c2cf5bcb77c"
     },
     {
       "path": "src/components/orders/OrderDetailModal.tsx",
-      "sha256": "0f4edd87bc5f7b062ae65047d91a098422869d840f2448edbd87b3c1c14029c7"
+      "sha256": "9878f670df06e3ee58b59b5848a508e4554c49cec528195b31359a095124b78b"
     },
     {
       "path": "src/components/pwa/OfflineIndicator.tsx",
@@ -334,19 +334,19 @@
     },
     {
       "path": "src/hooks/__tests__/useDashboardStats.test.ts",
-      "sha256": "45f53d94e8479ee2c466b2d2b56ecb9a9df0caa12ee535659992230f23f5c789"
+      "sha256": "70ec5a7110115e12fdc2228c1c6151ef584daa2ad76028a2cdc1a20e13e3c194"
     },
     {
       "path": "src/hooks/__tests__/useDrivers.test.ts",
-      "sha256": "0b1e8fbd4fa4971a45d338ad6c15ae6916d08865c12a1dc5b2ff41a33fa902a0"
+      "sha256": "56f0a607134f80b9be22af444aed21ee3ff71048b7f2183a67e9825df57fe795"
     },
     {
       "path": "src/hooks/__tests__/useIncidents.test.ts",
-      "sha256": "e4119bb4051db129c170d26c1e6f06963de3ffe2eb2eb5cc289404968604bb74"
+      "sha256": "425fbc4c70c90bcc21f2aba0e4092de6beb10db4f1135c228f1acca59cb5ada1"
     },
     {
       "path": "src/hooks/healthChecks.ts",
-      "sha256": "62b172100993be48f9dc866f12b9a2ca80141d9b4b976fd348bd7ec0e824cc9c"
+      "sha256": "eea11740001b502a23897b851057a2c3042af3a3a253ac1b9ae5c65ed326e1ba"
     },
     {
       "path": "src/hooks/useAccessibility.tsx",
@@ -358,11 +358,11 @@
     },
     {
       "path": "src/hooks/useActiveAlerts.ts",
-      "sha256": "28b204060a867ab029c743941239faca77f447884bc07036fecbaa721ef813f8"
+      "sha256": "567e3e2d23410c57c4f57e59edf14a1efd47c896234cfd1d614ad2eb30fed73f"
     },
     {
       "path": "src/hooks/useAuth.tsx",
-      "sha256": "decb11485298713d831af2f0b07326b64717cce32e665c950872b18f927a7ddd"
+      "sha256": "7e996b6d4c2b32444a251f2ae6f42ab01a826df98460f294c331e33343790c57"
     },
     {
       "path": "src/hooks/useDataRefresh.ts",
@@ -370,11 +370,11 @@
     },
     {
       "path": "src/hooks/useDrivers.ts",
-      "sha256": "a0b9c043013f4da251f24e54889bb9006e2100bfa5967b0f188f19fcd8c3a388"
+      "sha256": "66b940ed86855d234410043d00a166d8dfd379502ca983b43ba1002b50f58b52"
     },
     {
       "path": "src/hooks/useJobQueue.ts",
-      "sha256": "f6c2c087c35f1b681fdbaa2b0b0bbbe690b98939859e2c6d0f7426990d34820f"
+      "sha256": "17cd3e12ec3573c4ad00bc704a7bed90d3ea83c4b68fc34831b9ec7bd731ddfe"
     },
     {
       "path": "src/hooks/useSecurityPushNotifications.ts",
@@ -398,7 +398,7 @@
     },
     {
       "path": "src/pages/ApprovalsPage.tsx",
-      "sha256": "5c1cd74b4218f85172b1cee3b7afb398b9aff5cba5022c9ca283ed2e9d5d57d6"
+      "sha256": "4955a6a7e1a7d866d9aaa9f0ddca94efb33cd82445354d8243a77fd7c1583dea"
     },
     {
       "path": "src/pages/AuthPage.tsx",
@@ -410,7 +410,7 @@
     },
     {
       "path": "src/pages/DashboardRedesigned.tsx",
-      "sha256": "f6dfe5f1ba3578a88cb4da8ed1a3f7f2e90f193086864e177261ff308c1675f8"
+      "sha256": "1485d7766dfdfc3382de7ffcd6e0b2d463a3fa1127832587a9569d53763bdbf0"
     },
     {
       "path": "src/pages/DeliveryMetricsPage.tsx",
@@ -438,7 +438,7 @@
     },
     {
       "path": "src/pages/GeoBlockingPage.tsx",
-      "sha256": "6e37729dfaf4ac1fe1c6899ef54c69fe675203c8da01517f3f482a56bb463a26"
+      "sha256": "a8d9d71dd5ecff2de7e2fb661a23810f9371542a820f8ca033073322281ecdd7"
     },
     {
       "path": "src/pages/heatmap/HeatmapControls.tsx",
@@ -461,6 +461,10 @@
       "sha256": "5eba6356316a80c4d6544b0c317913b913193974fb3ce775bfdc96c33c6f6ef7"
     },
     {
+      "path": "src/pages/LiveMapPage.tsx",
+      "sha256": "756fe423d0f1b1f37fe703d142a5131e2816f57b2ac532e3458f666cf80d3e1f"
+    },
+    {
       "path": "src/pages/map-tools/CoordinateInput.tsx",
       "sha256": "bbe6d35294190cfba7bedd297a55c973ce33d479728a0e673e7129707cf5704c"
     },
@@ -478,19 +482,19 @@
     },
     {
       "path": "src/pages/PasswordResetApprovalsPage.tsx",
-      "sha256": "13c782a271ff2b3592e4b7f115f29b95e522673512810b811cc4d5c475791372"
+      "sha256": "8c19a62e2064c98bc0eac45f167069ca721c6dde93ad14204c72714c619c552e"
     },
     {
       "path": "src/pages/PerformanceDashboardPage.tsx",
-      "sha256": "c9b727153c0065b02483e5d3c3ab6891730db1943bae5e573966b08b196c2bf5"
+      "sha256": "535357fff116436b1c105f65a01b4a560e304bdcb0dd41b22d1225e6b5d0e935"
     },
     {
       "path": "src/pages/permissions/PermissionModuleList.tsx",
-      "sha256": "f3af68bf152e2a487ff15d235679adaac791ba0185fcbd46e34b4953ed8717b3"
+      "sha256": "eb0e803dcceb802baef41060d881a95fb528f97915b3e20364583ef2d2af062f"
     },
     {
       "path": "src/pages/PermissionsPage.tsx",
-      "sha256": "f02b68a392b3e80a67600f06bdfe516698f22de524dafc7add400722b553510a"
+      "sha256": "2e6d8ad42307c04941f48cda9cdfe3ce32c3067a6ba41ce8f2303a2ec67a2fec"
     },
     {
       "path": "src/pages/ProfilePage.tsx",
@@ -498,7 +502,7 @@
     },
     {
       "path": "src/pages/RateLimitDashboardPage.tsx",
-      "sha256": "cef6bca316caa0db323d7ffa261708dfc3be0af3ecce2a4dd6afa6af011f44b1"
+      "sha256": "eccd23ac0b3939ca24d27152dd715a79be9ee307f05a3ba4ce71bb86f0f2e840"
     },
     {
       "path": "src/pages/reports/ReportDistributionTab.tsx",
@@ -510,7 +514,7 @@
     },
     {
       "path": "src/pages/reports/useReportData.ts",
-      "sha256": "30525872cee0fca5211731923f30ac1ff72fbf7d3cc0e5faefd3cf671c7ea4ad"
+      "sha256": "af08808e1142da4346a76be801414fed5b9d415a8384ab71bd32783b19343cb1"
     },
     {
       "path": "src/pages/ReportsPage.tsx",
@@ -518,15 +522,15 @@
     },
     {
       "path": "src/pages/RiskRulesPage.dialogs.tsx",
-      "sha256": "62a9572877ccf05f0c7fccac07ba832813abda8d6cea184e1b3ae1d6db0b4376"
+      "sha256": "1979d26c6211b4b5fd834f85ce2f205f91891fa941952ccc78767818ed86dd73"
     },
     {
       "path": "src/pages/RiskRulesPage.tsx",
-      "sha256": "38c03486ac2b437903871dceedcd30671f85deb4875a94d1d43ae7fee559ea9f"
+      "sha256": "0a5edd09a86a0f65e33920504f5db6601c0c05fb44d7865580531b0824ed501a"
     },
     {
       "path": "src/pages/RolesPage.tsx",
-      "sha256": "cddfc6fb21b5f5ac47de19f5d86c2d0bf890d9723650af67e25de46122d8da88"
+      "sha256": "949f4030e3ae8535f816e188e68ff6fd85786fb3a63618b4a10aad9b48445ef1"
     },
     {
       "path": "src/pages/SecurityDashboardPage.tsx",
@@ -542,7 +546,7 @@
     },
     {
       "path": "src/pages/WebhooksPage.tsx",
-      "sha256": "2f8800f17262d5a6f21a849eb7b981307331466a57a6fa3520adab3713be72f5"
+      "sha256": "b8f358ea6d6845c089f566d5ef34d7a4014337df4dd59b73860868bbcb9e6a97"
     },
     {
       "path": "src/utils/__tests__/exportUtils.test.ts",
@@ -4088,9 +4092,9 @@
     },
     {
       "file": "src/components/approvals/UrgencyIndicator.tsx",
-      "line": 14,
+      "line": 13,
       "column": 57,
-      "endLine": 14,
+      "endLine": 13,
       "endColumn": 68,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -4098,7 +4102,7 @@
       "message": "'ElapsedTime' is defined but never used.",
       "spanHash": "fecdb20abdc1c943e8d5e6e22628c8c6a73bd9e0c3cc1fc491e1de98e5eab85b",
       "lineHash": "d5834e726099b89212d5d4fed8e0c6c84b6b5aee408628846f821a772b074fbd",
-      "contextHash": "516775d0c75d624b2331ac2114240137f1f2f8dfe9fff84af6cb1641a50730b9"
+      "contextHash": "864e374a0ae6c6561b203abc2941c85834378589ebf0bf5c20c9a7b41291c52e"
     },
     {
       "file": "src/components/auth/DeviceDetector.tsx",
@@ -4326,37 +4330,9 @@
     },
     {
       "file": "src/components/dashboard/LiveMapPlaceholder.tsx",
-      "line": 1,
+      "line": 2,
       "column": 10,
-      "endLine": 1,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useState' is defined but never used.",
-      "spanHash": "2d15bcb160433286d6e0a1f858bc932a0b63e5715c0b9fe595e6b33cabe088ae",
-      "lineHash": "34aeebe8414c0af971926555e4c33f2bd6273ae093fd91452a5c41625562d808",
-      "contextHash": "081490871c1795636132e725cb291703333618fcba749911ef32a051c6ecd1a2"
-    },
-    {
-      "file": "src/components/dashboard/LiveMapPlaceholder.tsx",
-      "line": 14,
-      "column": 38,
-      "endLine": 14,
-      "endColumn": 54,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'activeDeliveries' is defined but never used.",
-      "spanHash": "fbb9dde5d6417d634bd853ed4cb5d9813873ce0eb7fdb7a606fb351237b5a826",
-      "lineHash": "f1f0134a22411735ef69f9fdf2cc31747a18f7fb6286c26af87301726e085db1",
-      "contextHash": "5c1fb19fba2bbfc6d264ce31f45587e7a4b4cf03043d1b0d1c5d3a596565ec9d"
-    },
-    {
-      "file": "src/components/dashboard/LiveMapPlaceholder.tsx",
-      "line": 3,
-      "column": 10,
-      "endLine": 3,
+      "endLine": 2,
       "endColumn": 15,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -4494,9 +4470,9 @@
     },
     {
       "file": "src/components/layout/AppLayout.tsx",
-      "line": 159,
+      "line": 179,
       "column": 6,
-      "endLine": 159,
+      "endLine": 179,
       "endColumn": 48,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -4508,9 +4484,9 @@
     },
     {
       "file": "src/components/layout/AppLayout.tsx",
-      "line": 231,
+      "line": 251,
       "column": 6,
-      "endLine": 231,
+      "endLine": 251,
       "endColumn": 71,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -4522,9 +4498,9 @@
     },
     {
       "file": "src/components/layout/AppLayout.tsx",
-      "line": 348,
+      "line": 368,
       "column": 75,
-      "endLine": 348,
+      "endLine": 368,
       "endColumn": 79,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -4662,9 +4638,9 @@
     },
     {
       "file": "src/components/map/Google3DCanvas.tsx",
-      "line": 70,
+      "line": 78,
       "column": 18,
-      "endLine": 70,
+      "endLine": 78,
       "endColumn": 25,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -4760,9 +4736,9 @@
     },
     {
       "file": "src/components/map/hooks/useMapboxToken.ts",
-      "line": 24,
+      "line": 48,
       "column": 16,
-      "endLine": 24,
+      "endLine": 48,
       "endColumn": 19,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -4770,21 +4746,7 @@
       "message": "'err' is defined but never used.",
       "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
       "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
-      "contextHash": "e638408428897202153b7e48069ada956d4cc032a1194b774c27ad919de53043"
-    },
-    {
-      "file": "src/components/map/LiveMap.tsx",
-      "line": 208,
-      "column": 6,
-      "endLine": 208,
-      "endColumn": 101,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has missing dependencies: 'preferredProvider' and 'showTraffic'. Either include them or remove the dependency array.",
-      "spanHash": "1ea572c81bd6aa86380ba8582ae0887a53b7562d86f24de081bd6161f4e9e80f",
-      "lineHash": "c8e35b712f6f0b005ff936d847e85392de96448501ad7b5c296bb5dd2f7a687d",
-      "contextHash": "72c0d61c988fb477af1d8e80f46a47f08838bc1b37dbabd1ae4fe35841d66f22"
+      "contextHash": "e7d1f9ee1bcd64e4f8f97aa7a5e117655941ba4412b79f6d976c03cbd06eb493"
     },
     {
       "file": "src/components/map/LiveMap.tsx",
@@ -4995,20 +4957,6 @@
       "spanHash": "ec10c8647d1f1ba263422b1e1ffc05f9e3e67a538c325d129f8816820b60f5cc",
       "lineHash": "cd2b7a9fcd31c96504810bed63c7f1c097bae2c0b72bbb727734e4535b7c49f0",
       "contextHash": "76ff050f0aae259c968005ee6fb07ff3a3f83bf747668bd749434875da1b465d"
-    },
-    {
-      "file": "src/components/map/MapHistoryPanel.tsx",
-      "line": 41,
-      "column": 6,
-      "endLine": 41,
-      "endColumn": 49,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'playbackSpeed'. Either include it or remove the dependency array.",
-      "spanHash": "8b98ea7f3d8d00e34765cd7e1a9695d9cef97949b7d529c3968a2e5a18e30079",
-      "lineHash": "6011a9b2ebaeb1d43dd4ed8e7720bebf5a5b3d697878731ba6a06479829d43be",
-      "contextHash": "153853a6ce5d0a9a85d475f912956dcf10b82f1365863f5583aa940a9c79e3da"
     },
     {
       "file": "src/components/map/MapHUD.tsx",
@@ -6090,9 +6038,9 @@
     },
     {
       "file": "src/hooks/healthChecks.ts",
-      "line": 135,
+      "line": 145,
       "column": 12,
-      "endLine": 135,
+      "endLine": 145,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -6258,9 +6206,9 @@
     },
     {
       "file": "src/hooks/useAuth.tsx",
-      "line": 95,
+      "line": 122,
       "column": 17,
-      "endLine": 95,
+      "endLine": 122,
       "endColumn": 24,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -6300,37 +6248,9 @@
     },
     {
       "file": "src/hooks/useJobQueue.ts",
-      "line": 235,
-      "column": 5,
-      "endLine": 235,
-      "endColumn": 13,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'priority' is assigned a value but never used.",
-      "spanHash": "3092a5f0dba05ff3cadc3c2c8eeacd47940b1837f9534bc559d19d8435c8b219",
-      "lineHash": "ed8f44122153b94c47ddbae5ab1d15e5c4da455109412316c3dcbf17e421765a",
-      "contextHash": "c41b1a5167baab54696b1c937681671310a7772d8a3731fa9278b6b1328e6fba"
-    },
-    {
-      "file": "src/hooks/useJobQueue.ts",
-      "line": 236,
-      "column": 5,
-      "endLine": 236,
-      "endColumn": 16,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'maxAttempts' is assigned a value but never used.",
-      "spanHash": "225d62ae0413106467c4222cfc6de5aa276ac178ce2764b15ce769d7bc3337f4",
-      "lineHash": "329b0ba0b6a88a52a77d7834e37305a324db7e1b08e68a28349d9e8c474cf690",
-      "contextHash": "06783cccd6e24ea146be6dc3ad41be5e7c138114fd04ecd25901e1fd47fbd5b4"
-    },
-    {
-      "file": "src/hooks/useJobQueue.ts",
-      "line": 7,
+      "line": 6,
       "column": 20,
-      "endLine": 7,
+      "endLine": 6,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -6338,7 +6258,7 @@
       "message": "'useMutation' is defined but never used.",
       "spanHash": "e6789051f77c4652578146dbb9f8fe158186ae07be5020a98b9b08d8c207bc7b",
       "lineHash": "ca0ffe73f77c01bf02c8dfbec33ceb07cbdaa636a60ce47679f89beca4d3e3bd",
-      "contextHash": "0cf98c240e45d4e331712a9fbbdcb92076ac76bf95f2481215378fabf8d72f74"
+      "contextHash": "4ba830bb443c41cb2892d8d955f82a30a7e1306e1cf75f8f3bc9441e2b2f4835"
     },
     {
       "file": "src/hooks/useSecurityPushNotifications.ts",
@@ -7055,6 +6975,20 @@
       "contextHash": "73df0464204f011c8f899fdad02bb9f71e20f4c57f402bf26d8fc1e4a922897b"
     },
     {
+      "file": "src/pages/LiveMapPage.tsx",
+      "line": 13,
+      "column": 7,
+      "endLine": 13,
+      "endColumn": 38,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "messageId": "unusedVar",
+      "message": "'SIMULATION_ENVIRONMENT_DISABLED' is assigned a value but never used.",
+      "spanHash": "9a4840ac3192ba84e56b4d8c196167006bca216f7240e3e8e26bed627b4c148a",
+      "lineHash": "00df8ab4461ffe97fbd874beb71444d129154fe3fb21380df4cd336c1faa2dc8",
+      "contextHash": "30269aae794e365aedf9985ffd626bfdfbb9fbd3489a956c8ca0ae8eda0136e1"
+    },
+    {
       "file": "src/pages/map-tools/CoordinateInput.tsx",
       "line": 1,
       "column": 10,
@@ -7602,9 +7536,9 @@
     },
     {
       "file": "src/pages/RateLimitDashboardPage.tsx",
-      "line": 74,
+      "line": 78,
       "column": 69,
-      "endLine": 74,
+      "endLine": 78,
       "endColumn": 74,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -7644,9 +7578,9 @@
     },
     {
       "file": "src/pages/reports/useReportData.ts",
-      "line": 179,
+      "line": 181,
       "column": 43,
-      "endLine": 179,
+      "endLine": 181,
       "endColumn": 51,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -7728,9 +7662,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 12,
+      "line": 17,
       "column": 14,
-      "endLine": 12,
+      "endLine": 17,
       "endColumn": 27,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -7738,13 +7672,27 @@
       "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
       "spanHash": "f8820694e531a0e430d77e2bd108b64f27583fe43a8126933fcda144c0b88e86",
       "lineHash": "23d1c2ae83f0d91481ee1fb4837affe387830a2be8f257324f7b270798ee45eb",
-      "contextHash": "cdee9ad5e64f7c220407229fcdaadbe34fbe96dbea4d70671ca90dbd4074d974"
+      "contextHash": "e0b3c103fdef974eea1fa0f427d47e7f4279f97451350c4c9a0bb29c5697aa2c"
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 23,
+      "line": 39,
       "column": 14,
-      "endLine": 23,
+      "endLine": 39,
+      "endColumn": 30,
+      "severity": 1,
+      "ruleId": "react-refresh/only-export-components",
+      "messageId": "namedExport",
+      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+      "spanHash": "9bce8fe6e12a64686220e967c5cc35a4bc4e746147ba4a7fb2053398253d9a41",
+      "lineHash": "298e2a91836e3b3c871771f217716d5b1d907a349d0b17bf7c2bd7bfa7dd3f5f",
+      "contextHash": "0d8d2bdb37a26bb2d1f9c637c6cac5ce5ea5747a70cdec740927cca71babd01e"
+    },
+    {
+      "file": "src/pages/RiskRulesPage.dialogs.tsx",
+      "line": 41,
+      "column": 14,
+      "endLine": 41,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -7752,13 +7700,13 @@
       "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
       "spanHash": "bf080b8b5f11b7ce3ca3d32675abac2aa12d4dcad54e268f7e896151232849f6",
       "lineHash": "8ea27258f6a9f2880bb71b7db2fe2cd40fd3f03676e033c8ba1a73ee52bd4154",
-      "contextHash": "f47c8bbffd0f761429d1f3de6437b498e022a95d9bc699de48fce919befd74d9"
+      "contextHash": "4d7d2c32aa1e0bbd4420618c4a4fa61e79309adfee833240000eb33054fd7ba0"
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 31,
+      "line": 49,
       "column": 14,
-      "endLine": 31,
+      "endLine": 49,
       "endColumn": 27,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -7770,9 +7718,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 34,
+      "line": 52,
       "column": 14,
-      "endLine": 34,
+      "endLine": 52,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -7784,23 +7732,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.tsx",
-      "line": 112,
+      "line": 106,
       "column": 14,
-      "endLine": 112,
-      "endColumn": 17,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'err' is defined but never used.",
-      "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
-      "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
-      "contextHash": "967f734c4e722e58a8523845686f1d5f7a5701660f8f026c5b6cde8df7a801c2"
-    },
-    {
-      "file": "src/pages/RiskRulesPage.tsx",
-      "line": 125,
-      "column": 14,
-      "endLine": 125,
+      "endLine": 106,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -7812,9 +7746,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.tsx",
-      "line": 139,
+      "line": 120,
       "column": 14,
-      "endLine": 139,
+      "endLine": 120,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -7835,8 +7769,8 @@
       "messageId": "unusedVar",
       "message": "'getFieldLabel' is defined but never used.",
       "spanHash": "3c7240f93ab0ee8fc1a785ce8ac5ba3ad8df2885cb1539ff1e20b52e2f7a61df",
-      "lineHash": "80924fc285762ec927de29a7ad9d53cf153c7694d64e1829deb30f3797d3ef9d",
-      "contextHash": "f30228ccdedd8fe0e485cd06662a1d4106264dc5e6e2517a12e2dad3f9650e7e"
+      "lineHash": "cd48f3c29a80b7006361cac63e4fa55c33f6ed3bd5c87951b774a9af71e3b7fb",
+      "contextHash": "be3f1430bdf38bb9172dbbadafc05e1b4ba06a45f85824788bc427304cbb6742"
     },
     {
       "file": "src/pages/RiskRulesPage.tsx",
@@ -7849,14 +7783,28 @@
       "messageId": "unusedVar",
       "message": "'getOperatorLabel' is defined but never used.",
       "spanHash": "d2bf9d93c696fccac0e74a169f5409d0f823d182cee660b3ca9e465f34444d2e",
-      "lineHash": "80924fc285762ec927de29a7ad9d53cf153c7694d64e1829deb30f3797d3ef9d",
-      "contextHash": "f30228ccdedd8fe0e485cd06662a1d4106264dc5e6e2517a12e2dad3f9650e7e"
+      "lineHash": "cd48f3c29a80b7006361cac63e4fa55c33f6ed3bd5c87951b774a9af71e3b7fb",
+      "contextHash": "be3f1430bdf38bb9172dbbadafc05e1b4ba06a45f85824788bc427304cbb6742"
+    },
+    {
+      "file": "src/pages/RiskRulesPage.tsx",
+      "line": 93,
+      "column": 14,
+      "endLine": 93,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "messageId": "unusedVar",
+      "message": "'err' is defined but never used.",
+      "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
+      "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
+      "contextHash": "967f734c4e722e58a8523845686f1d5f7a5701660f8f026c5b6cde8df7a801c2"
     },
     {
       "file": "src/pages/RolesPage.tsx",
-      "line": 8,
+      "line": 10,
       "column": 10,
-      "endLine": 8,
+      "endLine": 10,
       "endColumn": 23,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -8064,9 +8012,9 @@
     },
     {
       "file": "src/pages/WebhooksPage.tsx",
-      "line": 62,
+      "line": 76,
       "column": 14,
-      "endLine": 62,
+      "endLine": 76,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -8078,9 +8026,9 @@
     },
     {
       "file": "src/pages/WebhooksPage.tsx",
-      "line": 71,
+      "line": 85,
       "column": 14,
-      "endLine": 71,
+      "endLine": 85,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -8092,9 +8040,9 @@
     },
     {
       "file": "src/pages/WebhooksPage.tsx",
-      "line": 82,
+      "line": 96,
       "column": 14,
-      "endLine": 82,
+      "endLine": 96,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
