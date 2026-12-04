@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "908de901e0583c05ba1d836b0ccd22f90f631b54",
+  "sha": "988a9ef1819acd7db33e259439d3ae2b3ae27e49",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 10:47 UTC",
-  "files_total": 1255,
-  "code_files": 1066,
-  "code_lines": 176057
+  "generated_at": "2026-12-04 10:53 UTC",
+  "files_total": 1256,
+  "code_files": 1067,
+  "code_lines": 176092
  },
  "version": "1.3.2",
- "facts_hash": "8d58fa6d0bf4f748",
+ "facts_hash": "773e3c02a4f92108",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 461,
+   ".ts": 462,
    ".tsx": 249,
    ".sql": 233,
    ".mjs": 111,
@@ -19915,7 +19915,6 @@
      "webhook_events"
     ],
     "env": [
-     "ALLOWED_ORIGINS",
      "LALAMOVE_API_SECRET",
      "LALAMOVE_TRUSTED_IPS",
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -23518,8 +23517,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 175,
-   "lines": 35636,
+   "files": 176,
+   "lines": 35671,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23643,6 +23642,7 @@
     "supabase/functions/_shared/contract.integration.test.ts",
     "supabase/functions/_shared/contract.test.ts",
     "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/cors-edges.test.ts",
     "supabase/functions/_shared/cors.test.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/geo-precision.test.ts",
@@ -23709,8 +23709,7 @@
     "supabase/functions/geo-gateway/failover.test.ts",
     "supabase/functions/geo-gateway/failover.ts",
     "supabase/functions/geo-gateway/google.test.ts",
-    "supabase/functions/geo-gateway/index.ts",
-    "supabase/functions/geo-gateway/mapbox.test.ts"
+    "supabase/functions/geo-gateway/index.ts"
    ]
   },
   {
@@ -25255,7 +25254,6 @@
    "ALLOWED_ORIGINS": [
     "supabase/functions/_shared/cors.test.ts",
     "supabase/functions/_shared/cors.ts",
-    "supabase/functions/lalamove-webhook/index.ts",
     "supabase/functions/passkey-login/index.ts"
    ],
    "ANTHROPIC_API_KEY": [
@@ -44935,6 +44933,14 @@
    {
     "file": "supabase/functions/_shared/contract.test.ts",
     "name": "[external-companies] tabela fora do contrato continua 422"
+   },
+   {
+    "file": "supabase/functions/_shared/cors-edges.test.ts",
+    "name": "cors "
+   },
+   {
+    "file": "supabase/functions/_shared/cors-edges.test.ts",
+    "name": "cors "
    },
    {
     "file": "supabase/functions/_shared/cors.test.ts",
@@ -78685,6 +78691,15 @@
    ],
    "doc": "============================================================================ Contract Layer — Validação de schema + formato único de erro para todas as Edge Functions e webhooks. Objetivos (Front-End/Back-End Sênior): - Formato de erro 422 CONSISTENTE em TODOS os endpoints: { error: { code, message, …"
   },
+  "supabase/functions/_shared/cors-edges.test.ts": {
+   "path": "supabase/functions/_shared/cors-edges.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "cors ",
+    "cors "
+   ]
+  },
   "supabase/functions/_shared/cors.test.ts": {
    "path": "supabase/functions/_shared/cors.test.ts",
    "lines": 54,
@@ -82043,7 +82058,7 @@
   },
   "supabase/functions/job-worker/index.ts": {
    "path": "supabase/functions/job-worker/index.ts",
-   "lines": 1384,
+   "lines": 1377,
    "exports": [
     "function geoAlertDriverEvent",
     "function processGeoBackfillOrders",
@@ -83359,7 +83374,7 @@
   },
   "supabase/functions/lalamove-webhook/index.ts": {
    "path": "supabase/functions/lalamove-webhook/index.ts",
-   "lines": 1122,
+   "lines": 1116,
    "exports": [
     "function validateTimestampFreshness"
    ],
@@ -83569,7 +83584,6 @@
     ]
    },
    "env": [
-    "ALLOWED_ORIGINS",
     "LALAMOVE_API_SECRET",
     "LALAMOVE_TRUSTED_IPS",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -83828,7 +83842,7 @@
   },
   "supabase/functions/llm-wh/index.ts": {
    "path": "supabase/functions/llm-wh/index.ts",
-   "lines": 100,
+   "lines": 95,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -86520,10 +86534,23 @@
   }
  },
  "git": {
-  "sha": "908de901e0583c05ba1d836b0ccd22f90f631b54",
+  "sha": "988a9ef1819acd7db33e259439d3ae2b3ae27e49",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "988a9ef",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): CORS das edges passa a ecoar a origem da requisicao (#674)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/cors-edges.test.ts",
+     "supabase/functions/job-worker/index.ts",
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/llm-wh/index.ts"
+    ]
+   },
    {
     "sha": "908de90",
     "date": "2026-12-04",
@@ -86842,21 +86869,12 @@
     "files": [
      "docs/agentes/mapa-repo.md"
     ]
-   },
-   {
-    "sha": "427ea5b",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(cron): tabela de cache reflete o cron.job real de producao (#642)",
-    "files": [
-     "docs/CRON_JOBS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    4
+    5
    ],
    [
     "supabase/functions/evaluate-driver/index.ts",
@@ -86865,6 +86883,22 @@
    [
     "src/pages/IPWhitelistPage.tsx",
     2
+   ],
+   [
+    "supabase/functions/_shared/cors-edges.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/job-worker/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-webhook/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/llm-wh/index.ts",
+    1
    ],
    [
     "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
@@ -86916,22 +86950,6 @@
    ],
    [
     "supabase/migrations/20261204180000_risk_rules_campos_avaliador.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql",
-    1
-   ],
-   [
-    "supabase/functions/new-device-alert/index.ts",
-    1
-   ],
-   [
-    "src/components/map/LiveMap.tsx",
-    1
-   ],
-   [
-    "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
     1
    ]
   ]

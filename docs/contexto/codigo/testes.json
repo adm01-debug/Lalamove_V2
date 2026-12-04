@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 254,
+ "total": 255,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 74,
+  "edge (deno)": 75,
   "guard (node --test)": 34,
   "unit (vitest)": 128
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 76
+   "arquivos": 77
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1689,6 +1689,13 @@
     "supabase/functions/_shared/schemas.ts"
    ],
    "casos": 59
+  },
+  {
+   "arquivo": "supabase/functions/_shared/cors-edges.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 53,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/cors.test.ts",

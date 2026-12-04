@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "908de901e0583c05ba1d836b0ccd22f90f631b54",
+  "commit": "988a9ef1819acd7db33e259439d3ae2b3ae27e49",
   "branch": "main",
-  "data_commit": "2026-12-04T07:42:49-03:00",
+  "data_commit": "2026-12-04T07:52:16-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "988a9ef",
+    "data": "2026-12-04",
+    "assunto": "fix(seguranca): CORS das edges passa a ecoar a origem da requisicao (#674)"
+   },
    {
     "sha": "908de90",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "b225754",
     "data": "2026-12-04",
     "assunto": "fix(db): indice unico no telefone normalizado de notification_optouts (#673)"
-   },
-   {
-    "sha": "d69138e",
-    "data": "2026-12-04",
-    "assunto": "chore(ci): liga o guarda de divida de lint e para de morrer por bump de patch (#679)"
    }
   ],
-  "arquivos_mudados_7d": 318,
+  "arquivos_mudados_7d": 320,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 101
+    "mudancas": 102
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -180,19 +180,19 @@
     "mudancas": 22
    },
    {
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 22
+   },
+   {
     "pasta": "supabase/functions/send-notification",
     "mudancas": 22
    },
    {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 21
+   },
+   {
     "pasta": "src/components/dashboard",
-    "mudancas": 21
-   },
-   {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 21
-   },
-   {
-    "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 21
    }
   ],
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -242,6 +242,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 11
    },
@@ -250,11 +254,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
+    "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 10
    },
    {
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 9
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1259,
-  "arquivos_codigo": 825,
-  "linhas_codigo": 153197,
+  "arquivos_total": 1260,
+  "arquivos_codigo": 826,
+  "linhas_codigo": 153232,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 222,
   "cron_jobs": 24,
-  "testes": 254,
+  "testes": 255,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -563,8 +563,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 175,
-   "linhas": 35636
+   "arquivos": 176,
+   "linhas": 35671
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -590,7 +590,7 @@
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
-   "linhas": 1384
+   "linhas": 1377
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -610,7 +610,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1122
+   "linhas": 1116
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",

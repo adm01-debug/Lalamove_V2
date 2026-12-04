@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `908de901e0` · branch `main` · 2026-12-04 10:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `988a9ef181` · branch `main` · 2026-12-04 10:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2162,7 +2162,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2070 testes em 204 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2072 testes em 205 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2368,6 +2368,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/realtimeTopic.test.ts` | 2 | uniqueTopic · nao repete o topic entre duas montagens |
 | `src/pages/__tests__/GeoBlockingPage.error.test.tsx` | 2 | GeoBlockingPage — falha de carga (etapa 192) · mostra erro e nao informa 0 permitidos / 25 bloqueados quando a consulta falha |
 | `src/pages/__tests__/riskRuleFields.test.ts` | 2 | campos de regra de risco x avaliador da edge · encontrou o avaliador e os cases |
+| `supabase/functions/_shared/cors-edges.test.ts` | 2 | cors  · cors  |
 | `supabase/functions/_shared/risk.test.ts` | 2 | cortes de risco batem com docs/agentes/regras-dominio.md · riskLevelFromScore classifica cada faixa |
 | `supabase/functions/lalamove-uapi/statement-items.test.ts` | 2 | faixa da página segue a regra do range · página montada mantém o formato da UAPI |
 

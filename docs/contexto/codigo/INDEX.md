@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `908de901e0583c05ba1d836b0ccd22f90f631b54` (2026-12-04T07:42:49-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `988a9ef1819acd7db33e259439d3ae2b3ae27e49` (2026-12-04T07:52:16-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (710), SQL (233), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (711), SQL (233), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1259 |
-| arquivos_codigo | 825 |
-| linhas_codigo | 153197 |
+| arquivos_total | 1260 |
+| arquivos_codigo | 826 |
+| linhas_codigo | 153232 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 222 |
 | cron_jobs | 24 |
-| testes | 254 |
+| testes | 255 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 115 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (130), src/pages (88), src/hooks (3)
 - hooks: src/hooks (85), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (43), src/utils (5), src/integrations (4)
-- testes: supabase/functions/<edge> (76), co-localizado (__tests__) (70), guards em scripts/ (47)
+- testes: supabase/functions/<edge> (77), co-localizado (__tests__) (70), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -293,15 +293,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10494 nós · 21936 arestas · 752 comunidades · grafo do commit `908de901`
-- comunidades maiores: cn (218), lucide-react (146), badge.tsx (129), geo-gateway/index.ts (114), ref_node_url (99), send-notification/index.ts (98), MessagingSettingsPage.tsx (91), react (84), vitest (83), dependencies (81), AlertsPage.tsx (81), App.tsx (78)
+- 10495 nós · 21941 arestas · 749 comunidades · grafo do commit `988a9ef1`
+- comunidades maiores: cn (199), button.tsx (139), lucide-react (131), RolesPage.tsx (117), DashboardRedesigned.tsx (113), contract.ts (112), framer-motion (105), ref_node_url (105), vitest (100), job-worker/index.ts (94), 4. Componentes, hooks, libs e estado — **revisado** (91), client.ts (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (72)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- .github/workflows/ci.yml (20)
-- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (17)
+- .github/workflows/ci.yml (21)
+- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (16)
 - supabase/functions/_shared/schemas.ts (14)
 - supabase/functions/lalamove-api/index.ts (14)
 - supabase/functions/lalamove-uapi/index.ts (14)
@@ -309,10 +309,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/external-companies/index.ts (11)
+- supabase/functions/lalamove-webhook/index.ts (11)
 - supabase/functions/send-notification/index.ts (11)
 - src/App.tsx (10)
-- supabase/functions/lalamove-token-refresh/index.ts (10)
-- supabase/functions/lalamove-webhook/index.ts (10)
+- supabase/functions/job-worker/index.ts (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `988a9ef` fix(seguranca): CORS das edges passa a ecoar a origem da requisicao (#674)
 - 2026-12-04 `908de90` fix(bitrix24): fila nao duplica atividade e refresh de token vira condicional (#675)
 - 2026-12-04 `3e499d2` ci: liga a cobertura do vitest e aplica o piso real medido (#678)
 - 2026-12-04 `2438c93` ci: adiciona timeout e concurrency em todos os jobs do ci.yml (#677)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `bd34547` fix(priority-fee): nao grava taxa fantasma quando a Lalamove recusa o aumento (#619)
 - 2026-12-04 `eaf11d1` fix(geo): geocode-fallback le o array puro do geo-gateway e volta a geocodificar (#618)
 - 2026-12-04 `7ec4eb6` chore(docs): marca no progresso as 21 etapas da onda 4 concluidas (#648)
-- 2026-12-04 `8a5147c` fix(notificacoes): prazo nas chamadas de Resend, Slack, Bitrix24, n8n e Evolution (#656)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

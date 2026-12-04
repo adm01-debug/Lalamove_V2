@@ -2582,6 +2582,7 @@
   ],
   "supabase/functions/lalamove-webhook/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/messaging/auto-notices.ts",
    "supabase/functions/_shared/messaging/notify-driver.ts",
@@ -2601,6 +2602,7 @@
   ],
   "supabase/functions/llm-wh/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
   ],
