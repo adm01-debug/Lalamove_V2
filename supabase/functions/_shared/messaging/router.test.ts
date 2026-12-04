@@ -14,6 +14,7 @@ import {
   DEDUP_SEVERITY_FREE_EVENTS,
   DEFAULT_QUIET_HOURS,
   DEFAULT_ROUTES,
+  deveFallbackImediatoSms,
   findRoute,
   isInQuietHours,
   isRateLimited,
@@ -204,4 +205,25 @@ Deno.test("etapa 94: evento de rastreio nao leva severidade na chave de dedup", 
     assert(DEDUP_SEVERITY_FREE_EVENTS.has(ev), ev);
   }
   assertFalse(DEDUP_SEVERITY_FREE_EVENTS.has("INTEGRATION_FAILURE"));
+});
+
+// Etapa 174: SMS desligado pelo operador continuava sendo cobrado pelo
+// fallback imediato de WhatsApp, que so olhava se o canal estava configurado.
+Deno.test("deveFallbackImediatoSms: respeita o canal SMS desligado", () => {
+  assertEquals(
+    deveFallbackImediatoSms({ waErrorCode: "invalid_number", smsConfigurado: true, smsDesligado: true }),
+    false,
+  );
+  assertEquals(
+    deveFallbackImediatoSms({ waErrorCode: "invalid_number", smsConfigurado: true, smsDesligado: false }),
+    true,
+  );
+  assertEquals(
+    deveFallbackImediatoSms({ waErrorCode: "invalid_number", smsConfigurado: false, smsDesligado: false }),
+    false,
+  );
+  assertEquals(
+    deveFallbackImediatoSms({ waErrorCode: "quota_exceeded", smsConfigurado: true, smsDesligado: false }),
+    false,
+  );
 });
