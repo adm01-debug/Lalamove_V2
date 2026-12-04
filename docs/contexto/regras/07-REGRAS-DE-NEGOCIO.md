@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8125b8d778` · branch `main` · 2026-12-04 10:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `96f7f5a7a2` · branch `main` · 2026-12-04 10:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2161,7 +2161,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2057 testes em 202 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2062 testes em 203 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2321,6 +2321,7 @@ _nenhum item encontrado_
 | `src/hooks/jobQueueButtons.test.ts` | 5 | Fila de Jobs nao confirma acao que nao aconteceu (M-085) · nao existe mais botao de deletar que nao apaga nada · o botao do topo recarrega, nao  · o retry real continua existindo … |
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
 | `src/hooks/usePermissions.gate-error.test.ts` | 5 | usePermissions — resiliencia da query que sustenta o gate de acesso · a query de papeis tenta mais de uma vez antes de desistir · o hook expoe o erro da query de papeis para o gate diferenciar de negacao · o refetch manual inclui a query de papeis … |
+| `src/hooks/__tests__/useAuth.cache.test.tsx` | 5 | useAuth — troca de usuário limpa o cache · SIGNED_OUT limpa o cache mesmo sem clicar em Sair · login de OUTRO usuário não herda o cache do anterior · TOKEN_REFRESHED do mesmo usuário NÃO zera o cache … |
 | `src/lib/alertRuleChannel.test.ts` | 5 | pickAlertRuleRows · devolve uma linha por tipo · a linha do canal da regra vence as outras, na ordem que vierem · sem linha do canal da regra, a primeira em ordem de canal representa o tipo … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
 | `src/pages/geo-ip-aviso.test.ts` | 5 | telas de IP/geobloqueio nao prometem protecao inexistente · GeoBlockingPage avisa que a lista ainda nao e aplicada · GeoBlockingPage nao afirma bloqueio automatico global · IPWhitelistPage nao afirma que os IPs listados tem acesso permitido … |
@@ -2548,6 +2549,8 @@ _nenhum item encontrado_
 | outra aba salvou primeiro e este update nao pode sobrescrever. */ | `src/hooks/useAlertConfigurations.ts` |
 | O liga/desliga e os minutos vivem na linha do canal da regra | `src/hooks/useAlertSettings.ts` |
 | Falha de leitura nao pode virar INSERT as cegas: com a chave unica | `src/hooks/useAlertSettings.ts` |
+| que expira, é revogada ou é encerrada em outra aba não passa pelo botão | `src/hooks/useAuth.tsx` |
+| dispara de hora em hora com o mesmo id e não pode zerar o cache. | `src/hooks/useAuth.tsx` |
 | sem argumento refresca as 3 views; com argumento, apenas a informada. | `src/hooks/useCacheViews.ts` |
 | @param limit - Quantidade de drivers (padrão: 10) | `src/hooks/useCachedStats.ts` |
 | permissões — evitando orientar o usuário para ações que ele não pode executar. | `src/hooks/useContextualHints.ts` |
@@ -2805,6 +2808,4 @@ _nenhum item encontrado_
 | - limite por IP em memória (120/min) para não inundar o log; | `supabase/functions/telemetry-csp-report/index.ts` |
 | - o log leva apenas diretiva, disposição, host bloqueado e caminho. | `supabase/functions/telemetry-csp-report/index.ts` |
 | // Só os campos que interessam ao operador são mantidos. Documento vira apenas o | `supabase/functions/telemetry-csp-report/report.ts` |
-| * Somente o caminho do documento — nunca query string nem origin completo. */ | `supabase/functions/telemetry-csp-report/report.ts` |
-| * Extrai no máximo `limit` violações de um corpo de relatório (string JSON). */ | `supabase/functions/telemetry-csp-report/report.ts` |
-| … +13 linhas — lista completa em `context.json` | |
+| … +15 linhas — lista completa em `context.json` | |

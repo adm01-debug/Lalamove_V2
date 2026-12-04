@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8125b8d778de3ce4c117634ef361cb1ace6a64b0",
+  "sha": "96f7f5a7a2e9347bb646c45c88b83796b8b79aca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 10:03 UTC",
-  "files_total": 1252,
-  "code_files": 1063,
-  "code_lines": 175652
+  "generated_at": "2026-12-04 10:42 UTC",
+  "files_total": 1253,
+  "code_files": 1064,
+  "code_lines": 175793
  },
  "version": "1.3.2",
- "facts_hash": "e323bec405528b32",
+ "facts_hash": "e9191f0c21404d69",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -183,7 +183,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 459,
-   ".tsx": 248,
+   ".tsx": 249,
    ".sql": 233,
    ".mjs": 111,
    ".py": 7,
@@ -22829,8 +22829,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 127,
-   "lines": 21054,
+   "files": 128,
+   "lines": 21195,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -29036,6 +29036,14 @@
    {
     "file": "src/hooks/useAlertSettings.ts",
     "text": "Falha de leitura nao pode virar INSERT as cegas: com a chave unica"
+   },
+   {
+    "file": "src/hooks/useAuth.tsx",
+    "text": "que expira, é revogada ou é encerrada em outra aba não passa pelo botão"
+   },
+   {
+    "file": "src/hooks/useAuth.tsx",
+    "text": "dispara de hora em hora com o mesmo id e não pode zerar o cache."
    },
    {
     "file": "src/hooks/useCacheViews.ts",
@@ -41794,6 +41802,26 @@
    {
     "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
     "name": "segunda decisao nao sobrescreve: fila ja decidida vira erro tratado"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.cache.test.tsx",
+    "name": "useAuth — troca de usuário limpa o cache"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.cache.test.tsx",
+    "name": "SIGNED_OUT limpa o cache mesmo sem clicar em Sair"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.cache.test.tsx",
+    "name": "login de OUTRO usuário não herda o cache do anterior"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.cache.test.tsx",
+    "name": "TOKEN_REFRESHED do mesmo usuário NÃO zera o cache"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.cache.test.tsx",
+    "name": "apaga as conquistas do usuário que saiu, gravadas com id na chave"
    },
    {
     "file": "src/hooks/__tests__/useContractVersionUsage.trend.test.ts",
@@ -69291,13 +69319,17 @@
   },
   "src/hooks/useAuth.tsx": {
    "path": "src/hooks/useAuth.tsx",
-   "lines": 102,
+   "lines": 129,
    "exports": [
     "function AuthProvider",
     "function useAuth"
    ],
    "errors": [
     "useAuth must be used within an AuthProvider"
+   ],
+   "rule_comments": [
+    "que expira, é revogada ou é encerrada em outra aba não passa pelo botão",
+    "dispara de hora em hora com o mesmo id e não pode zerar o cache."
    ],
    "hooks": [
     "useAuth"
@@ -72797,7 +72829,7 @@
   },
   "src/hooks/useRole.ts": {
    "path": "src/hooks/useRole.ts",
-   "lines": 155,
+   "lines": 157,
    "exports": [
     "interface RoleWithUsers",
     "function useRole"
@@ -73728,6 +73760,21 @@
     "etapa 094: decisao da fila de aprovacao",
     "aprovar so afeta a solicitacao ainda pendente",
     "segunda decisao nao sobrescreve: fila ja decidida vira erro tratado"
+   ]
+  },
+  "src/hooks/__tests__/useAuth.cache.test.tsx": {
+   "path": "src/hooks/__tests__/useAuth.cache.test.tsx",
+   "lines": 112,
+   "is_test": true,
+   "rule_comments": [
+    "Etapa 200 (B-018): cache de permissões e dados administrativos não pode"
+   ],
+   "tests": [
+    "useAuth — troca de usuário limpa o cache",
+    "SIGNED_OUT limpa o cache mesmo sem clicar em Sair",
+    "login de OUTRO usuário não herda o cache do anterior",
+    "TOKEN_REFRESHED do mesmo usuário NÃO zera o cache",
+    "apaga as conquistas do usuário que saiu, gravadas com id na chave"
    ]
   },
   "src/hooks/__tests__/useContractVersionUsage.trend.test.ts": {
@@ -86332,10 +86379,21 @@
   }
  },
  "git": {
-  "sha": "8125b8d778de3ce4c117634ef361cb1ace6a64b0",
+  "sha": "96f7f5a7a2e9347bb646c45c88b83796b8b79aca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "96f7f5a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(auth): limpa cache quando a sessão troca de usuário (#676)",
+    "files": [
+     "src/hooks/__tests__/useAuth.cache.test.tsx",
+     "src/hooks/useAuth.tsx",
+     "src/hooks/useRole.ts"
+    ]
+   },
    {
     "sha": "8125b8d",
     "date": "2026-12-04",
@@ -86648,16 +86706,6 @@
      "src/index.css",
      "src/pages/UserPreferencesPage.tsx"
     ]
-   },
-   {
-    "sha": "dac3aea",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(map): zonas de risco deixam de ser poligonos fixos e passam a vir de dado real (#638)",
-    "files": [
-     "src/components/map/__tests__/mapLayers.test.ts",
-     "src/components/map/mapLayers.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -86668,6 +86716,18 @@
    [
     "src/pages/IPWhitelistPage.tsx",
     2
+   ],
+   [
+    "src/hooks/__tests__/useAuth.cache.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAuth.tsx",
+    1
+   ],
+   [
+    "src/hooks/useRole.ts",
+    1
    ],
    [
     "src/pages/RiskRulesPage.dialogs.tsx",
@@ -86727,18 +86787,6 @@
    ],
    [
     "supabase/functions/lalamove-api/geocode-fallback.ts",
-    1
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/channels/sms.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/http.test.ts",
     1
    ]
   ]

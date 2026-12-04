@@ -1301,6 +1301,7 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useRole.ts": [
+   "src/hooks/useAuth.tsx",
    "src/hooks/usePermissions.ts",
    "src/integrations/supabase/client.ts"
   ],

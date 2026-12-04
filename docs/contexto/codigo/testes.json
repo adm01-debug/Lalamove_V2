@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 252,
+ "total": 253,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 73,
   "guard (node --test)": 34,
-  "unit (vitest)": 127
+  "unit (vitest)": 128
  },
  "onde_ficam": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 69
+   "arquivos": 70
   },
   {
    "padrao": "guards em scripts/",
@@ -807,6 +807,15 @@
     "src/hooks/useApprovalActions.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useAuth.cache.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 112,
+   "testa": [
+    "src/hooks/useAuth.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useContractVersionUsage.trend.test.ts",
@@ -2365,6 +2374,7 @@
   "src/hooks/useAlertGrouping.ts": 1,
   "src/hooks/useAnalyticsData.ts": 1,
   "src/hooks/useApprovalActions.ts": 1,
+  "src/hooks/useAuth.tsx": 1,
   "src/hooks/useCacheViews.ts": 1,
   "src/hooks/useContractVersionUsage.ts": 1,
   "src/hooks/useContractVersionUsageMonthly.ts": 1,
@@ -2586,7 +2596,6 @@
    "src/hooks/useAchievementsSystem.tsx",
    "src/hooks/useAlertSettings.ts",
    "src/hooks/useApprovalRealtime.ts",
-   "src/hooks/useAuth.tsx",
    "src/hooks/useAuthLogs.ts",
    "src/hooks/useBitrix24.ts",
    "src/hooks/useCachedStats.ts",

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `8125b8d778de3ce4c117634ef361cb1ace6a64b0` (2026-12-04T06:43:31-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `96f7f5a7a2e9347bb646c45c88b83796b8b79aca` (2026-12-04T07:41:22-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (707), SQL (233), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (708), SQL (233), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1256 |
-| arquivos_codigo | 822 |
-| linhas_codigo | 152792 |
+| arquivos_total | 1257 |
+| arquivos_codigo | 823 |
+| linhas_codigo | 152933 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 222 |
 | cron_jobs | 24 |
-| testes | 252 |
+| testes | 253 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 115 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (130), src/pages (88), src/hooks (3)
 - hooks: src/hooks (85), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (43), src/utils (5), src/integrations (4)
-- testes: supabase/functions/<edge> (75), co-localizado (__tests__) (69), guards em scripts/ (47)
+- testes: supabase/functions/<edge> (75), co-localizado (__tests__) (70), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -293,14 +293,14 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10471 nós · 21894 arestas · 744 comunidades · grafo do commit `8125b8d7`
-- comunidades maiores: cn (290), button.tsx (148), ref_https (123), vitest (99), send-notification/index.ts (95), UserPreferencesPage.tsx (92), MapsSettingsPage.tsx (89), dependencies (81), 4. Componentes, hooks, libs e estado — **revisado** (79), ref_node_url (79), lucide-react (77), package.json (76)
-- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
+- 10481 nós · 21917 arestas · 759 comunidades · grafo do commit `96f7f5a7`
+- comunidades maiores: cn (223), lucide-react (172), react (144), ref_https (132), vitest (132), MapsSettingsPage.tsx (127), DashboardRedesigned.tsx (101), geo-gateway/index.ts (101), ref_node_url (100), job-worker/index.ts (98), AlertsPage.tsx (96), 4. Componentes, hooks, libs e estado — **revisado** (83)
+- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (72)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (21)
+- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (20)
 - .github/workflows/ci.yml (17)
 - supabase/functions/_shared/schemas.ts (14)
 - supabase/functions/lalamove-api/index.ts (14)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `96f7f5a` fix(auth): limpa cache quando a sessão troca de usuário (#676)
 - 2026-12-04 `8125b8d` fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)
 - 2026-12-04 `17242ec` fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)
 - 2026-12-04 `b521ca1` fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `367f5b8` fix(etapa-176): paginacao explicita e totais exatos em incidentes e aprovacoes (#660)
 - 2026-12-04 `1bcf067` fix(paginacao): webhooks, rate limit e aprovacoes de reset com pagina e counts exatos (#661)
 - 2026-12-04 `a42bb8b` test(seguranca): exercita o lockout de login contra a funcao real do banco (#664)
-- 2026-12-04 `cc467d5` fix(mapa): Google Earth 3D avisa quando nao carrega e some do seletor sem a biblioteca (#665)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

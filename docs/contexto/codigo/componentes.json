@@ -2263,14 +2263,14 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 129,
    "dominio": "hooks",
    "hooks_locais": [
     "useAuth"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
