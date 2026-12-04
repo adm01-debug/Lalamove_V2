@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 219,
+ "migrations": 220,
  "seeds": [],
  "avisos": [
   "20 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -9368,6 +9368,11 @@
      "nome": "notification_optouts_created_by_idx",
      "colunas": "created_by",
      "unico": false
+    },
+    {
+     "nome": "uq_notification_optouts_norm",
+     "colunas": "public.normalize_br_phone(phone",
+     "unico": true
     }
    ],
    "fks": [

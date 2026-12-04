@@ -450,12 +450,14 @@
    "arquivo": "scripts/ci/lint-ratchet.mjs",
    "pasta": "scripts/ci",
    "descricao": "S4036/CWE-427: resolve o binario para caminho absoluto a partir do PATH do processo pai, para o filho nao fazer busca por PATH. No Zapp_Web_V2 isto vem de",
-   "linhas": 668,
+   "linhas": 680,
    "env": [
     "PATH"
    ],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },

@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(db): indice unico no telefone normalizado de notification_optouts (#673)",
+   "chore(ci): liga o guarda de divida de lint e para de morrer por bump de patch (#679)",
    "fix: cartoes de resumo usam classes literais em vez de interpolar cor (#647)",
    "chore: remove cinco componentes e hooks sem nenhum consumidor (#645)",
-   "refactor(format): um so formatador de moeda e data (#644)",
-   "docs(mapa-repo): scripts sem segredo hardcoded, docs gerados por workflow e circuitBreaker removido (#643)",
-   "docs(cron): tabela de cache reflete o cron.job real de producao (#642)"
+   "refactor(format): um so formatador de moeda e data (#644)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

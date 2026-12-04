@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (702)",
-   "SQL (230)",
+   "SQL (231)",
    "JavaScript (116)",
    "Markdown (115)",
    "JSON (38)",
@@ -170,7 +170,8 @@
    "permissoes": [],
    "scripts_usados": [
     "scripts/ci/check-agents-md-integrity.mjs",
-    "scripts/ci/check-repo-secrets.mjs"
+    "scripts/ci/check-repo-secrets.mjs",
+    "scripts/ci/lint-ratchet.mjs"
    ],
    "npm_scripts": [
     "build",

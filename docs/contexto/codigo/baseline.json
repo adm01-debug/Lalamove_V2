@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "561a5d113bad5b13e588caba203bde55c762e21b",
+  "commit": "b225754cf65bc1cf50eb401d4fc0f79f33dc1a7e",
   "branch": "main",
-  "data_commit": "2026-12-04T02:19:28-03:00",
+  "data_commit": "2026-12-04T06:30:08-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "b225754",
+    "data": "2026-12-04",
+    "assunto": "fix(db): indice unico no telefone normalizado de notification_optouts (#673)"
+   },
+   {
+    "sha": "d69138e",
+    "data": "2026-12-04",
+    "assunto": "chore(ci): liga o guarda de divida de lint e para de morrer por bump de patch (#679)"
+   },
    {
     "sha": "561a5d1",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "f4a95cd",
     "data": "2026-12-03",
     "assunto": "docs(qa): registra conclusao das etapas 017, 018 e 020 com evidencia de producao (#593)"
-   },
-   {
-    "sha": "0eb36c3",
-    "data": "2026-12-03",
-    "assunto": "fix(seguranca): raiz do repo deixa de expor dados de negocio e identificacao da conta (etapa 057) (#588)"
-   },
-   {
-    "sha": "4c123df",
-    "data": "2026-12-01",
-    "assunto": "test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)"
    }
   ],
-  "arquivos_mudados_7d": 269,
+  "arquivos_mudados_7d": 272,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 40
+    "mudancas": 38
    },
    {
     "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1248,
+  "arquivos_total": 1249,
   "arquivos_codigo": 817,
-  "linhas_codigo": 151806,
+  "linhas_codigo": 151818,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -318,7 +318,7 @@
   "hooks": 101,
   "edge_functions": 28,
   "tabelas": 95,
-  "migrations": 219,
+  "migrations": 220,
   "cron_jobs": 24,
   "testes": 248,
   "workflows": 5,
@@ -416,7 +416,7 @@
   },
   "scripts/ci": {
    "arquivos": 57,
-   "linhas": 11529
+   "linhas": 11541
   },
   "scripts/db-audit": {
    "arquivos": 29,
@@ -645,12 +645,12 @@
    "linhas": 764
   },
   {
-   "arquivo": "src/components/map/LiveMap.tsx",
-   "linhas": 675
+   "arquivo": "scripts/ci/lint-ratchet.mjs",
+   "linhas": 680
   },
   {
-   "arquivo": "scripts/ci/lint-ratchet.mjs",
-   "linhas": 668
+   "arquivo": "src/components/map/LiveMap.tsx",
+   "linhas": 675
   },
   {
    "arquivo": "src/pages/AlertsPage.tsx",

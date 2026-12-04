@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `561a5d113b` · branch `main` · 2026-12-04 06:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b225754cf6` · branch `main` · 2026-12-04 09:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1855,7 +1855,7 @@ _nenhum item encontrado_
 | ESLint nao produziu JSON valido: ${error.message} | `scripts/ci/lint-ratchet.mjs` |
 | Entrada invalida no relatorio JSON do ESLint. | `scripts/ci/lint-ratchet.mjs` |
 | Nao foi possivel ler ${description} em ${filePath}: ${error.message} | `scripts/ci/lint-ratchet.mjs` |
-| O ESLint ou eslint.config.js mudou desde a geracao do baseline. Revise a mudanca e regenere o baseline. | `scripts/ci/lint-ratchet.mjs` |
+| O ESLint (serie major.minor) ou eslint.config.js mudou desde a geracao do baseline. Revise a mudanca e regenere o baseline. | `scripts/ci/lint-ratchet.mjs` |
 | O relatorio do ESLint deve ser um array JSON. | `scripts/ci/lint-ratchet.mjs` |
 | Valor ausente para ${argument}. | `scripts/ci/lint-ratchet.mjs` |
 | comando nao encontrado no PATH: ${comando} | `scripts/ci/lint-ratchet.mjs` |
