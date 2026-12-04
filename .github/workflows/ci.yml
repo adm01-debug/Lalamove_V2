@@ -113,6 +113,8 @@ jobs:
         run: |
           git fetch origin "$BASE_REF" --quiet || true
           node scripts/ci/lint-ratchet.mjs --base "origin/$BASE_REF"
+      - name: Confere a quarentena de E2E (prazo e forma)
+        run: node scripts/ci/check-quarantine.mjs
 
   security:
     timeout-minutes: 15
