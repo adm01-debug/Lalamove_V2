@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { startOfDay, endOfDay, subDays } from 'date-fns';
 import { averageDeliveryMinutes, deliveryDurationMinutes } from '@/lib/deliveryDuration';
+import { onTimeRate } from '@/lib/onTimeRate';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -94,10 +95,7 @@ export function useReportData(period: string) {
 
       const avgDeliveryMinutes = averageDeliveryMinutes(completedOrders);
 
-      let onTimeCount = 0;
-      completedOrders.forEach(order => {
-        if (order.actual_delivery && order.estimated_delivery && new Date(order.actual_delivery) <= new Date(order.estimated_delivery)) onTimeCount++;
-      });
+      const onTimeSummary = onTimeRate(completedOrders);
 
       const activeDriverIds = new Set(orders?.map(o => o.driver_id).filter(Boolean));
 
@@ -106,7 +104,7 @@ export function useReportData(period: string) {
         completedDeliveries: completedOrders.length,
         cancelledDeliveries: cancelledOrders.length,
         avgDeliveryTime: avgDeliveryMinutes ?? 0,
-        onTimeRate: completedOrders.length > 0 ? Math.round((onTimeCount / completedOrders.length) * 100) : 0,
+        onTimeRate: onTimeSummary.rate ?? 0,
         totalDrivers: drivers?.length || 0,
         activeDrivers: activeDriverIds.size,
       });
