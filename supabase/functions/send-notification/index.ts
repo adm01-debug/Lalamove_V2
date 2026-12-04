@@ -30,6 +30,7 @@ import { dispatchSms } from "./sms-dispatch.ts";
 import {
   DEDUP_SEVERITY_FREE_EVENTS,
   DRIVER_RATE_LIMIT,
+  deveFallbackImediatoSms,
   isRateLimited,
   needsImmediateFallback,
   RATE_LIMIT_EXEMPT_EVENTS,
@@ -315,10 +316,29 @@ serve(async (req) => {
       effectiveMessage: string = message,
       role: string = "recipient",
     ): Promise<{ success: boolean; error?: string }> => {
-      // Etapa 95: ponto unico de saida — o teto do motorista vale para o
-      // caminho ad-hoc e o caminho de `alert_configurations`, e so quando o
-      // destino e o telefone do proprio motorista.
+      // Etapa 174: o opt-out mora aqui, no ponto unico de saida — nao nos laços
+      // de destinatario. O laço de `fallback_recipients` chama `dispatch` por
+      // fora dos dois laços que ja checavam, e quem pediu para parar de receber
+      // continuava sendo avisado pelo canal de contingencia (exposicao de LGPD).
       if (channel === "whatsapp" || channel === "sms") {
+        if (await isPhoneOptedOut(recipient)) {
+          logger.log(
+            `[Notification] Destinatário em opt-out ignorado no despacho: ${channel}`,
+          );
+          const optedOut = { success: false, error: "opted_out" };
+          results.push({ channel: `${channel}:${recipient}`, ...optedOut });
+          await recordNotificationLog(
+            supabase,
+            alert_id,
+            channel,
+            recipient,
+            false,
+            "opted_out",
+          );
+          return optedOut;
+        }
+        // Etapa 95: teto do motorista — vale para o caminho ad-hoc e o de
+        // `alert_configurations`, e so quando o destino e o proprio motorista.
         if (await isDriverRateLimited(recipient)) {
           logger.log(
             `[Notification] Limite de ${DRIVER_RATE_LIMIT.maxMessages}/10min atingido para o motorista — ${channel} ignorado`,
@@ -414,7 +434,12 @@ serve(async (req) => {
       const waErrorCode = (result as { errorCode?: string }).errorCode;
       if (
         channel === "whatsapp" && !result.success &&
-        needsImmediateFallback(waErrorCode) && smsChannelFromEnv()
+        // Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui.
+        deveFallbackImediatoSms({
+          waErrorCode,
+          smsConfigurado: !!smsChannelFromEnv(),
+          smsDesligado: isChannelDisabled("sms"),
+        })
       ) {
         logger.log(
           `[WhatsApp] ${waErrorCode} — contingencia imediata por SMS (etapa 91)`,
@@ -570,7 +595,13 @@ serve(async (req) => {
     // Opt-out (etapa 60 do plano Google): notification_optouts guarda o telefone
     // de quem pediu para parar de receber. `is_phone_opted_out` respeita o prefixo
     // de nono digito e DDI, entao a comparacao nao depende da formatacao.
+    // Etapa 174: cache por requisicao. O opt-out passou a ser conferido tambem
+    // dentro de `dispatch` (o laço de `fallback_recipients` pula os laços que
+    // ja checavam), e sem o cache o mesmo telefone pagaria duas RPCs.
+    const optOutMemo = new Map<string, boolean>();
     const isPhoneOptedOut = async (to: string): Promise<boolean> => {
+      const memo = optOutMemo.get(to);
+      if (memo !== undefined) return memo;
       try {
         const { data, error } = await supabase.rpc("is_phone_opted_out", {
           p_phone: to,
@@ -582,6 +613,7 @@ serve(async (req) => {
           );
           return false;
         }
+        optOutMemo.set(to, data === true);
         return data === true;
       } catch (e) {
         logger.error("[Notification] Opt-out check threw, proceeding:", e);
