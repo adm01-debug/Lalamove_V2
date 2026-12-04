@@ -725,8 +725,9 @@ serve(async (req) => {
       (chamadorConfiavel ? parseResult.data.rating : null) ?? evaluatedDriver.rating ?? 5
     );
 
-    // Add rule bonus to score
-    const finalScore = Math.min(10, riskAnalysis.score + (ruleBonus / 2));
+    // O valor digitado na regra e o que soma: a tela e o texto de
+    // ruleFactors anunciam "+N pontos" e antes o motor aplicava metade.
+    const finalScore = Math.min(10, riskAnalysis.score + ruleBonus);
     riskAnalysis.score = Math.round(finalScore * 10) / 10;
 
     // Recalculate level with final score
