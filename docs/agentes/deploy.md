@@ -35,19 +35,28 @@ O repo nasceu na Lovable e ainda carrega a dependência (`lovable-tagger` em `vi
 `@lovable.dev/cloud-auth-js` e `src/integrations/lovable/index.ts`, branches `lovable-sync-*` no remoto).
 `docs/DEPLOYMENT.md` descreve a produção como `https://lalamove-guardian.lovable.app` com auto-deploy e
 migrations aplicadas pela Lovable, e o job `deploy` do `.github/workflows/ci.yml` só imprime
-`"Deploy automático via Lovable"`. **Os dois caminhos coexistem no papel** (Lovable publicando e Vercel
-construindo a partir do GitHub) e o doc antigo nunca foi retificado. Antes de afirmar onde um merge sobe,
-confirme no painel — não repita o doc.
+O doc antigo nunca foi retificado. **Hoje quem constroi o front e a Vercel a partir do GitHub**; a Lovable
+so aparece como dependencia de build (`lovable-tagger`) e no historico de branches. Antes de afirmar onde um
+merge sobe, confirme no painel do Vercel — nao repita o doc.
 
 ## Edge functions
 
-- **Não existe automação de deploy de edge function neste repo**: o único workflow é o `ci.yml`, que roda
-  testes e um `echo` no job `deploy`. Nada chama `supabase functions deploy`.
-- Logo, o deploy das 27 funções em `supabase/functions/` é manual (CLI/painel) ou vem pela sincronização
-  da Lovable. **Merge em `main` não garante edge nova em produção** — confirme pelo painel do Supabase ou
-  por `functions_ping`/chamada inócua antes de dizer "pronto".
+- **O deploy e automatico desde que `.github/workflows/deploy-edges.yml` existe.** Em `push` para `main`
+  filtrado por `paths` (`supabase/functions/**` e `supabase/config.toml`), o workflow roda
+  `supabase functions deploy` com `supabase/setup-cli` pinado por SHA (tag `v1.7.3`) e o secret
+  `SUPABASE_ACCESS_TOKEN`. **Merge em `main` que toque `supabase/functions/**` publica em producao** —
+  nao e um passo manual.
+  - `workflow_dispatch` tambem esta habilitado, para reimplantar sem novo commit.
+  - O workflow le `supabase/config.toml`. Declarar ali uma funcao que nao existe em
+    `supabase/functions/` **derruba o deploy inteiro** — ver o aviso em `supabase/config.toml` perto do
+    fim do arquivo, antes de acrescentar entrada nova.
+- Editar `supabase/functions/**` sem querer publicar: mude o arquivo em PR; so o merge na `main` dispara.
 - O job `edge-integration-tests` (só em `refs/heads/main`) chama as funções **implantadas**: se a função
-  do repo não foi implantada, ele testa a versão antiga e passa — "verde" ali não prova deploy.
+  do repo não foi implantada, ele testa a versão antiga e passa — "verde" ali não prova deploy. A prova de
+  deploy e o run do `deploy-edges.yml` concluído para o commit, mais a resposta de `functions_ping`.
+- Migration de banco **nao** sobe junto com a edge: ela depende de `.github/workflows/apply-migrations.yml`
+  (ver secao de migrations em `banco.md`). Edge nova que le coluna nova precisa da migration aplicada
+  antes, senao falha em runtime com coluna inexistente.
 
 ## Regras de env var no Vercel
 
