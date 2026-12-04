@@ -10,6 +10,28 @@ import { toast } from 'sonner';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useFeatureFlag } from '@/hooks/useFeatureFlags';
 
+const SIMULATION_ENVIRONMENT_DISABLED = 'SIMULATION_DISABLED';
+
+// simulate-driver-movement so roda em desenvolvimento (grava rastreamento falso e
+// dispara WhatsApp real ao fornecedor). Em producao o botao nao deve existir.
+const isSimulationAvailable = (): boolean => {
+  const host = typeof window === 'undefined' ? '' : window.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1';
+};
+
+const readErrorBody = async (
+  context: { status?: number; json?: () => Promise<unknown> } | undefined,
+): Promise<{ code?: string } | null> => {
+  const parse = context?.json;
+  if (!parse) return null;
+  try {
+    const parsed = await parse();
+    return parsed && typeof parsed === 'object' ? (parsed as { code?: string }) : null;
+  } catch {
+    return null;
+  }
+};
+
 interface ActiveDelivery {
   id: string;
   order_id: string;
@@ -63,6 +85,8 @@ export function LiveMapPage() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
+  // Em producao a edge sempre responde 403 de ambiente: nao mostrar um botao que nunca funciona.
+  const simulationAvailable = isSimulationAvailable();
   const [vehicleFilter, setVehicleFilter] = useState<VehicleFilter>('ALL');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
   const [showFilters, setShowFilters] = useState(false);
@@ -104,8 +128,18 @@ export function LiveMapPage() {
       if (error) throw error;
       return true;
     } catch (err: unknown) {
-      const status = (err as { context?: { status?: number } } | null)?.context?.status;
-      toast.error(status === 403 ? 'Sem permissão para simular (requer admin ou manager)' : 'Erro ao simular movimento');
+      const context = (err as { context?: { status?: number } } | null)?.context;
+      const status = context?.status;
+      // A edge devolve 403 para dois motivos diferentes: ambiente (funcao desligada
+      // de proposito em producao) e papel insuficiente. O `code` desempata (B-041).
+      const body = await readErrorBody(context);
+      if (body?.code === 'SIMULATION_DISABLED') {
+        toast.error('Simulação disponível apenas em ambiente de desenvolvimento');
+      } else if (status === 403) {
+        toast.error('Sem permissão para simular (requer admin ou manager)');
+      } else {
+        toast.error('Erro ao simular movimento');
+      }
       return false;
     }
   };
@@ -240,24 +274,26 @@ export function LiveMapPage() {
               </Badge>
             )}
           </Button>
-          <Button
-            variant={isSimulating ? "default" : "outline"}
-            size="sm"
-            onClick={toggleSimulation}
-            className={isSimulating ? "bg-success hover:bg-success/90" : ""}
-          >
-            {isSimulating ? (
-              <>
-                <Pause className="w-4 h-4 mr-2" />
-                Pausar Simulação
-              </>
-            ) : (
-              <>
-                <Play className="w-4 h-4 mr-2" />
-                Simular Movimento
-              </>
-            )}
-          </Button>
+          {simulationAvailable && (
+            <Button
+              variant={isSimulating ? "default" : "outline"}
+              size="sm"
+              onClick={toggleSimulation}
+              className={isSimulating ? "bg-success hover:bg-success/90" : ""}
+            >
+              {isSimulating ? (
+                <>
+                  <Pause className="w-4 h-4 mr-2" />
+                  Pausar Simulação
+                </>
+              ) : (
+                <>
+                  <Play className="w-4 h-4 mr-2" />
+                  Simular Movimento
+                </>
+              )}
+            </Button>
+          )}
           <Button
             variant="outline"
             size="sm"

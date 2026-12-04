@@ -66,7 +66,9 @@ serve(async (req) => {
     // aciona check-driver-alerts -> WhatsApp real ao fornecedor mesmo para admin.
     const isDev = Deno.env.get('ENVIRONMENT') === 'development' || supabaseUrl.includes('localhost');
     if (!isDev) {
-      return new Response(JSON.stringify({ error: 'Simulação disponível apenas em ambiente de desenvolvimento' }), { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
+      // `code` separa "recurso desligado por ambiente" de "sem permissão" — os dois
+      // são 403 e o app precisa mostrar mensagens diferentes (item B-041).
+      return new Response(JSON.stringify({ error: 'Simulação disponível apenas em ambiente de desenvolvimento', code: 'SIMULATION_DISABLED' }), { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
     }
 
     const { uid, isServiceRole } = getCaller(req);

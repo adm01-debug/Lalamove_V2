@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { getUrgencyLevel, type UrgencyLevel } from '@/lib/urgency';
 import { Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getElapsedTime, formatElapsedTimeDetailed } from '@/utils/timeUtils';
@@ -33,19 +34,15 @@ export function WaitingTimeCounter({ requestedAt, className }: WaitingTimeCounte
   );
 }
 
+// Mesmas faixas do UrgencyIndicator (src/lib/urgency.ts): se a espera é
+// "urgente" no indicador, ela não pode continuar parecendo "atenção" aqui.
+const URGENCY_CLASSES: Record<UrgencyLevel, string> = {
+  normal: 'bg-muted text-muted-foreground',
+  attention: 'bg-warning/20 text-warning',
+  urgent: 'bg-info/20 text-info',
+  critical: 'bg-destructive/20 text-destructive animate-pulse',
+};
+
 function getUrgencyClass(totalMinutes: number): string {
-  // Less than 5 minutes - normal
-  if (totalMinutes < 5) {
-    return 'bg-muted text-muted-foreground';
-  }
-  // 5-15 minutes - attention
-  if (totalMinutes < 15) {
-    return 'bg-warning/20 text-warning';
-  }
-  // 15-30 minutes - urgent
-  if (totalMinutes < 30) {
-    return 'bg-warning/20 text-warning';
-  }
-  // 30+ minutes - critical (pulsing)
-  return 'bg-destructive/20 text-destructive animate-pulse';
+  return URGENCY_CLASSES[getUrgencyLevel(totalMinutes)];
 }
