@@ -496,7 +496,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 179 — Falha transitória na RPC de permissões tranca o usuário em /unauthorized até recarregar a página — onda 5 — Média
 - [x] 180 — Fila de jobs: "Deletar" e "Processar fila" não fazem nada mas confirmam sucesso, e o filtro de status ignora as avaliações — onda 5 — Média
 - [x] 181 — Gate de MFA abre quando a consulta de nível de autenticação falha — onda 5 — Média
-- [ ] 182 — 24 referencias de GitHub Action por tag mutavel e 2 actions fora da allowlist — onda 5 — Média
+- [x] 182 — 24 referencias de GitHub Action por tag mutavel e 2 actions fora da allowlist — onda 5 — Média
 - [ ] 183 — Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController` — onda 5 — Média
 - [ ] 184 — O bloqueio por tentativas de login (anti-força-bruta) não tem nenhum teste da implementação real — o e2e simula o backend inteiro — onda 5 — Média
 - [ ] 185 — O teste de RBAC autenticado passa tanto se o usuário for barrado quanto se ele entrar — onda 5 — Média
@@ -537,7 +537,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 214 — useSidebarCounts.refetchCounts muda de identidade a cada render e recria o canal realtime da sidebar sem parar — onda 6 — Alta
 - [ ] 215 — Mover os totais dos painéis para contagem no banco (count exact) em vez de somar no navegador — onda 6 — Alta
 - [ ] 216 — Mover as médias e taxas para agregação no banco (RPC) em vez de média do navegador — onda 6 — Alta
-- [ ] 217 — Fazer a exportação (CSV/PDF/XLSX) buscar o conjunto completo, não a página da tela — onda 6 — Alta
+- [x] 217 — Fazer a exportação (CSV/PDF/XLSX) buscar o conjunto completo, não a página da tela — onda 6 — Alta
 - [ ] 218 — Fila do Bitrix24: o trigger enfileira a cada mudança de status, mas nada drena — só um botão manual na tela — onda 6 — Média
 - [ ] 219 — refresh_geo_jobs enfileira 1 a 2 jobs por rastreio ativo a cada 5 min contra um dispatcher de 10 jobs por minuto — onda 6 — Média
 - [ ] 220 — Aviso automático ao fornecedor é reemitido a cada novo alerta de parada, sem teto por pedido — onda 6 — Média
@@ -555,7 +555,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 232 — Cinco índices redundantes: duplicam o prefixo de um índice único ou composto já existente — onda 6 — Baixa
 - [ ] 233 — Trigger de auditoria da configuração de mapas grava resource_id aleatório porque a coluna é uuid NOT NULL — onda 6 — Baixa
 - [ ] 234 — active_tracking.tracking_status sem CHECK e já gravado em caixas diferentes ('ACTIVE' e 'ended') — onda 6 — Baixa
-- [ ] 235 — O comentário do workflow de contexto diz "a cada 10 min"; o agendamento é horário — onda 6 — Baixa
+- [x] 235 — O comentário do workflow de contexto diz "a cada 10 min"; o agendamento é horário — onda 6 — Baixa
 - [ ] 236 — Canal de contingência dispara mesmo quando a mensagem já saiu ou foi barrada por opt-out — onda 6 — Baixa
 - [ ] 237 — escalate-alerts dispara a mesma escalação uma vez por linha de configuração do tipo, e a escalação não passa por dedup — onda 6 — Baixa
 - [ ] 238 — O job deploy do ci.yml so imprime uma frase e aparece como deploy bem-sucedido — onda 6 — Baixa
