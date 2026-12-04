@@ -20,6 +20,13 @@ import { AddEditIPDialog, DeleteIPDialog } from './ip-whitelist/IPWhitelistDialo
 
 const ipSchema = ipWhitelistFormSchema;
 
+/** Mapa de classes literais por tom — interpolação `bg-${cor}` não gera CSS no Tailwind. */
+const STAT_TONES: Record<string, { background: string; text: string }> = {
+  primary: { background: 'bg-primary/10', text: 'text-primary' },
+  success: { background: 'bg-success/10', text: 'text-success' },
+  muted: { background: 'bg-muted-foreground/10', text: 'text-muted-foreground' },
+};
+
 interface IPWhitelistEntry {
   id: string; ip_address: string; description: string; cidr_range: string | null;
   is_active: boolean; added_by: string | null; created_at: string; updated_at: string;
@@ -145,20 +152,24 @@ export default function IPWhitelistPage() {
           {[
             { icon: Network, label: 'Total de IPs', value: entries?.length || 0, color: 'primary' },
             { icon: Check, label: 'Ativos', value: activeCount, color: 'success' },
-            { icon: X, label: 'Inativos', value: inactiveCount, color: 'muted-foreground' },
-          ].map(stat => (
+            { icon: X, label: 'Inativos', value: inactiveCount, color: 'muted' },
+          ].map(stat => {
+            // Classes literais: o Tailwind não gera `bg-${cor}` montada em tempo de execução.
+            const tone = STAT_TONES[stat.color] ?? STAT_TONES.primary;
+            return (
             <Card key={stat.label}>
               <CardContent className="pt-6">
                 <div className="flex items-center gap-4">
-                  <div className={cn("p-3 rounded-xl", `bg-${stat.color}/10`)}><stat.icon className={cn("h-6 w-6", `text-${stat.color}`)} /></div>
+                  <div className={cn("p-3 rounded-xl", tone.background)}><stat.icon className={cn("h-6 w-6", tone.text)} /></div>
                   <div>
                     <p className="text-sm text-muted-foreground">{stat.label}</p>
-                    <p className={cn("text-2xl font-bold", `text-${stat.color}`)}>{stat.value}</p>
+                    <p className={cn("text-2xl font-bold", tone.text)}>{stat.value}</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-          ))}
+            );
+          })}
         </div>
 
         <Card><CardContent className="pt-6"><SearchInputWithHelp value={searchTerm} onChange={setSearchTerm} placeholder="Buscar por IP ou descrição..." /></CardContent></Card>

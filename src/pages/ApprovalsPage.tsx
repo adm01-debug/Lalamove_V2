@@ -19,6 +19,14 @@ import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
 const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.08 } } };
 const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }, exit: { opacity: 0, x: -50, transition: { duration: 0.3 } } };
 
+/** Classes literais por tom — interpolação `text-${cor}` não gera CSS no Tailwind. */
+const STAT_TONES: Record<string, { gradient: string; background: string; border: string; text: string }> = {
+  warning: { gradient: 'from-warning to-warning/50', background: 'bg-warning/10', border: 'border-warning/30', text: 'text-warning' },
+  success: { gradient: 'from-success to-success/50', background: 'bg-success/10', border: 'border-success/30', text: 'text-success' },
+  destructive: { gradient: 'from-destructive to-destructive/50', background: 'bg-destructive/10', border: 'border-destructive/30', text: 'text-destructive' },
+  accent: { gradient: 'from-accent to-accent/50', background: 'bg-accent/10', border: 'border-accent/30', text: 'text-accent' },
+};
+
 export function ApprovalsPage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const queryClient = useQueryClient();
@@ -36,10 +44,10 @@ export function ApprovalsPage() {
   const handleBlacklist = (approval: DriverApproval, reason?: string) => { blacklistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, reason }); };
 
   const statsCards = [
-    { icon: Clock, color: 'warning', value: stats?.pending || pendingApprovals.length, label: 'Pend.', fullLabel: 'Pendentes' },
-    { icon: CheckCircle2, color: 'success', value: stats?.approvedToday || 0, label: 'Aprov.', fullLabel: 'Aprovados hoje' },
-    { icon: XCircle, color: 'destructive', value: stats?.rejectedToday || 0, label: 'Rej.', fullLabel: 'Rejeitados hoje' },
-    { icon: TrendingUp, color: 'accent', value: stats?.avgRiskScore ? stats.avgRiskScore.toFixed(1) : '--', label: 'Score', fullLabel: 'Score médio' }
+    { icon: Clock, tone: 'warning', value: stats?.pending || pendingApprovals.length, label: 'Pend.', fullLabel: 'Pendentes' },
+    { icon: CheckCircle2, tone: 'success', value: stats?.approvedToday || 0, label: 'Aprov.', fullLabel: 'Aprovados hoje' },
+    { icon: XCircle, tone: 'destructive', value: stats?.rejectedToday || 0, label: 'Rej.', fullLabel: 'Rejeitados hoje' },
+    { icon: TrendingUp, tone: 'accent', value: stats?.avgRiskScore ? stats.avgRiskScore.toFixed(1) : '--', label: 'Score', fullLabel: 'Score médio' }
   ];
 
   return (
@@ -65,22 +73,25 @@ export function ApprovalsPage() {
 
         {/* Stats */}
         <motion.div className="grid grid-cols-4 gap-2 sm:gap-4" variants={containerVariants}>
-          {statsCards.map((stat, index) => (
+          {statsCards.map((stat, index) => {
+            const tone = STAT_TONES[stat.tone] ?? STAT_TONES.warning;
+            return (
             <motion.div key={stat.fullLabel} variants={itemVariants} whileHover={{ scale: 1.03, y: -2 }} transition={{ type: 'spring', stiffness: 400 }}>
               <Card variant="glass" hover="lift" className="overflow-hidden">
-                <div className={cn("h-0.5 sm:h-1 bg-gradient-to-r", `from-${stat.color} to-${stat.color}/50`)} />
+                <div className={cn("h-0.5 sm:h-1 bg-gradient-to-r", tone.gradient)} />
                 <CardContent className="p-2 sm:p-4">
                   <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-3">
-                    <div className={cn("p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border", `bg-${stat.color}/10 border-${stat.color}/30`)}><stat.icon className={cn("w-4 h-4 sm:w-5 sm:h-5", `text-${stat.color}`)} /></div>
+                    <div className={cn("p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border", tone.background, tone.border)}><stat.icon className={cn("w-4 h-4 sm:w-5 sm:h-5", tone.text)} /></div>
                     <div className="text-center sm:text-left">
-                      <motion.p className={cn("text-lg sm:text-2xl font-bold", `text-${stat.color}`)} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 + index * 0.1 }}>{stat.value}</motion.p>
+                      <motion.p className={cn("text-lg sm:text-2xl font-bold", tone.text)} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 + index * 0.1 }}>{stat.value}</motion.p>
                       <p className="text-[10px] sm:text-xs text-muted-foreground truncate"><span className="sm:hidden">{stat.label}</span><span className="hidden sm:inline">{stat.fullLabel}</span></p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
             </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
 
         {/* Tabs */}

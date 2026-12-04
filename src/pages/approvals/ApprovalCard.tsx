@@ -13,6 +13,14 @@ import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { riskLevelFromScore } from '@/lib/riskLevel';
 
+/** Classes literais por tom — interpolação `bg-${cor}` não gera CSS no Tailwind. */
+const STAT_TONES: Record<string, { background: string; border: string; text: string; fill: string }> = {
+  info: { background: 'bg-info/10', border: 'border-info/20', text: 'text-info', fill: 'fill-info' },
+  success: { background: 'bg-success/10', border: 'border-success/20', text: 'text-success', fill: 'fill-success' },
+  warning: { background: 'bg-warning/10', border: 'border-warning/20', text: 'text-warning', fill: 'fill-warning' },
+  accent: { background: 'bg-accent/10', border: 'border-accent/20', text: 'text-accent', fill: 'fill-accent' },
+};
+
 export function ApprovalCard({ approval, onApprove, onReject, onWhitelist, onBlacklist, isProcessing }: {
   approval: DriverApproval;
   onApprove: (approval: DriverApproval, notes?: string) => void;
@@ -62,15 +70,18 @@ export function ApprovalCard({ approval, onApprove, onReject, onWhitelist, onBla
             { value: approval.driver?.completedDeliveries, label: 'Feitas', fullLabel: 'Completadas', color: 'success' },
             { value: approval.driver?.rating?.toFixed(1), label: 'Nota', fullLabel: 'Avaliação', color: 'warning', icon: Star },
             { value: `${(approval.driver?.totalDeliveries ?? 0) > 0 ? (((approval.driver?.completedDeliveries ?? 0) / (approval.driver?.totalDeliveries ?? 1)) * 100).toFixed(0) : 0}%`, label: 'Taxa', fullLabel: 'Taxa sucesso', color: 'accent' }
-          ].map((stat, idx) => (
-            <motion.div key={stat.label} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: idx * 0.05 }} className={cn("text-center p-2 sm:p-3 rounded-lg sm:rounded-xl border backdrop-blur-sm", `bg-${stat.color}/10 border-${stat.color}/20`)}>
+          ].map((stat, idx) => {
+            const tone = STAT_TONES[stat.color] ?? STAT_TONES.info;
+            return (
+            <motion.div key={stat.label} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: idx * 0.05 }} className={cn("text-center p-2 sm:p-3 rounded-lg sm:rounded-xl border backdrop-blur-sm", tone.background, tone.border)}>
               <div className="flex items-center justify-center gap-0.5 sm:gap-1">
-                {stat.icon && <stat.icon className={`w-3 h-3 sm:w-4 sm:h-4 text-${stat.color} fill-${stat.color}`} />}
-                <p className={cn("text-base sm:text-xl font-bold", `text-${stat.color}`)}>{stat.value}</p>
+                {stat.icon && <stat.icon className={cn("w-3 h-3 sm:w-4 sm:h-4", tone.text, tone.fill)} />}
+                <p className={cn("text-base sm:text-xl font-bold", tone.text)}>{stat.value}</p>
               </div>
               <p className="text-[10px] sm:text-xs text-muted-foreground truncate"><span className="sm:hidden">{stat.label}</span><span className="hidden sm:inline">{stat.fullLabel}</span></p>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
 
         {approval.riskFactors.length > 0 && (
