@@ -74,7 +74,19 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   - Verificação: `deno check --node-modules-dir=auto` limpo; **7 testes novos** em `lalamove-uapi/import-status.test.ts` (não regride PICKED_UP/DELIVERING, terminal não é sobrescrito, código 99/undefined não toca a coluna, mapa só com 0..3) → **7/7**; suíte da pasta `lalamove-uapi/` → **20/20**. `deno fmt --check` do `index.ts` acusa 1 arquivo não formatado **pré-existente** (confirmado por `git stash` no `main`).
   - Pendente fora do código: dados já sobrescritos por `'N/A'`/`'Importado UAPI'` precisam de correção à parte (o plano marca como tarefa do dono; sem credencial de produção nesta sessão, não dá para medir `select count(*) from lalamove_orders where customer_name = 'Importado UAPI'`).
 
-- [ ] 014 — RLS de user_roles deixa qualquer usuario logado se promover a admin — onda 1 — Crítica
+- [x] 014 — RLS de user_roles deixa qualquer usuario logado se promover a admin — onda 1 — Crítica
+
+  **Prova (etapa 014).** Já implementada e aplicada antes desta sessão por
+  `supabase/migrations/20261128140000_harden_user_roles_rls.sql` (#422, corrigida por #590) — não havia
+  trabalho pendente, só a marcação. Medi o estado real em produção (Management API, projeto
+  `iecgydonctmabiijadsf`) em 2026-12-04: `pg_policies` de `user_roles` lista **apenas** `MFA admins can
+  delete/insert/update roles` (todas com `has_role(…, 'admin') AND is_aal2()`) e `Users can view own roles`
+  (`auth.uid() = user_id OR has_role(admin)`). Zero policies com nome `Authenticated users can …` — o INSERT
+  por viewer agora esbarra nelas e devolve 403 de RLS. O auto-admin em massa também foi revertido: 3 papéis em
+  `user_roles`, 3 distintos, 4 usuários em `auth.users`.
+  **Risco aberto para o dono:** não há **nenhum** fator MFA verificado (`auth.mfa_factors` = 0). Como as três
+  policies de escrita exigem `is_aal2()`, a tela `/roles` não salva para ninguém até o primeiro admin inscrever
+  MFA — é a etapa 195 + MFA dos admins.
 - [ ] 015 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco — onda 1 — Crítica
 - [x] 016 — Chave do dispatcher em texto puro no cron e publishable literal na migration
   > **Causa (evidência):** `20261123190000_cron_check_driver_alerts.sql:41-56` usava `format(%L, v_key)`, gravando a chave do vault DENTRO de `cron.job.command`; `20261122140000_fix_crons_dispatcher.sql:119,133` também. `get_cron_jobs_status()` (`20251226010001:126-146`) era `SECURITY DEFINER` sem checagem de papel e devolvia `cron.job` inteiro — qualquer conta logada lia a chave.
