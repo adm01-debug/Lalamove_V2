@@ -600,7 +600,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 294 — Doc e teste de integração afirmam um gate de IP no webhook da Lalamove que o código só registra em log — e o teste passa por acaso — onda 8 — Baixa
 - [ ] 295 — Dashboard principal mostra o código em inglês do status e some com o ícone do veículo: o mapa de status/ícones do OrdersTable divergiu da cópia usada na página de Pedidos — onda 8 — Baixa
 - [ ] 296 — docs/pendencias/P-10 contradiz o codigo atual e o AGENTS.md sobre chaves em scripts/ e sobre a rotacao — onda 8 — Baixa
-- [ ] 297 — Ferramental de teste declarado em `dependencies` em vez de `devDependencies` — onda 8 — Baixa
+- [x] 297 — Ferramental de teste declarado em `dependencies` em vez de `devDependencies` — onda 8 — Baixa
+  - Etapa 297: `@testing-library/dom`, `@testing-library/jest-dom`, `@testing-library/react`, `jsdom` e `vitest` saem de `dependencies` para `devDependencies`, sem troca de versao. Lock regerado com `npm install --package-lock-only` — o diff só acrescenta `"dev": true`. Check do plano imprime `[]`; 784 testes em src/lib passam e `vite build` gera `dist/index.html`.
 - [ ] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
 - [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
 - [ ] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
