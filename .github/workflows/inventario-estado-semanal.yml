@@ -11,13 +11,15 @@ name: Inventário do estado real (semanal)
 # Nunca faz push direto em main — entrega via PR na branch automation/inventario-estado.
 #
 # Secrets:
-#   - SUPABASE_ACCESS_TOKEN (opcional, ainda NÃO configurado neste repo): token de uso pessoal da
-#     Management API do projeto iecgydonctmabiijadsf, só leitura aqui (POST
-#     /database/query/read-only e GET /functions). Sem ele o passo do banco é pulado com aviso e o
-#     workflow segue gerando rotas.json e edges.json — nada fica vermelho por falta de token.
+#   - SUPABASE_ACCESS_TOKEN (criado em 2026-11-21T16:05:04Z): token de uso pessoal da Management API
+#     do projeto iecgydonctmabiijadsf, só leitura aqui (POST /database/query/read-only e GET
+#     /functions). Se o secret for removido, o passo do banco é pulado com aviso e o workflow segue
+#     gerando rotas.json e edges.json — nada fica vermelho por falta de token.
 #
-# Observação: PR aberta com o GITHUB_TOKEN não dispara o ci.yml (regra do GitHub). Quem for mergear
-# reabre/fecha a PR ou roda o CI à mão; a `main` deste repo não tem required check.
+# Observação: PR aberta com o GITHUB_TOKEN não dispara o ci.yml (regra do GitHub). A `main` TEM
+# required checks, então a PR do inventário nasce com os checks "Expected — Waiting for status to be
+# reported" e o merge fica bloqueado (inclusive para admin). O ci.yml não tem workflow_dispatch, então
+# não há como "rodar o CI à mão": a saída é fechar e reabrir a PR no GitHub. O corpo da PR avisa isso.
 
 on:
   schedule:
@@ -106,6 +108,12 @@ jobs:
             - run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
             Como ler cada arquivo: `inventario/estado/README.md`.
+
+            > **Antes de mergear:** esta PR foi aberta com o `GITHUB_TOKEN`, que por regra do GitHub
+            > não dispara workflows. Os required checks ficam "Expected — Waiting for status to be
+            > reported" e o merge fica bloqueado. **Feche e reabra a PR** (botão *Reopen*) para o
+            > `ci.yml` rodar; o `ci.yml` não tem `workflow_dispatch`, então não há como disparar
+            > o CI de outra forma. Conteúdo desta PR: só `inventario/estado/`.
           labels: inventario
           add-paths: |
             inventario/estado/banco.json

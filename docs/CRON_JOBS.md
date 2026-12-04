@@ -62,13 +62,11 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 | Job | Schedule | Frequência | O que remove |
 |-----|----------|------------|--------------|
 | `cleanup-old-jobs` | `0 3 * * *` | diário 03:00 | Jobs antigos da fila |
-| `daily-cleanup-tokens-and-attempts` | `0 3 * * *` | diário 03:00 | Tokens de reset expirados, tentativas de login antigas |
-| `daily-cleanup-with-logging` | `45 3 * * *` | diário 03:45 | Igual acima, com log em `cron_job_logs` |
+| `daily-cleanup-with-logging` | `45 3 * * *` | diário 03:45 | Tokens de reset expirados, tentativas de login antigas, com log em `cron_job_logs` |
 | `cleanup_audit_logs_daily` | `45 3 * * *` | diário 03:45 | Audit logs fora da janela de retenção |
 | `cleanup-old-region-cache` | `50 3 * * *` | diário 03:50 | Cache de região antigo |
 | `cleanup-processing-logs` | `0 4 * * *` | diário 04:00 | `job_queue_processing_log` antigo |
 | `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `cron_job_logs` com mais de 30 dias |
-| `weekly-cleanup-cron-logs` | `0 4 * * 0` | domingo 04:00 | Logs de cron antigos |
 
 ### Partições de `tracking_events`
 

@@ -49,6 +49,24 @@ describe('ipWhitelistFormSchema', () => {
     expect(result.success).toBe(true);
   });
 
+  it('recusa faixa CIDR malformada no campo cidr_range', () => {
+    // '192.168.1.0\24' era aceito e gravado; depois estourava 22P02 em is_ip_whitelisted.
+    for (const ruim of ['192.168.1.0\\24', 'nao-e-cidr', '10.0.0.0/33', '192.168.1.1']) {
+      const result = ipWhitelistFormSchema.safeParse({ ...base, ip_address: '10.0.0.1', cidr_range: ruim });
+      expect(result.success, ruim).toBe(false);
+      if (!result.success) {
+        expect(result.error.issues[0].path).toEqual(['cidr_range']);
+      }
+    }
+  });
+
+  it('aceita faixa CIDR valida ou campo vazio', () => {
+    for (const ok of ['', '   ', '192.168.1.0/24', '10.0.0.0/8']) {
+      const result = ipWhitelistFormSchema.safeParse({ ...base, ip_address: '10.0.0.1', cidr_range: ok });
+      expect(result.success, ok).toBe(true);
+    }
+  });
+
   it('aponta o erro no campo do IP quando o formato e invalido', () => {
     const result = ipWhitelistFormSchema.safeParse({ ...base, ip_address: '999.1.1.1' });
     expect(result.success).toBe(false);

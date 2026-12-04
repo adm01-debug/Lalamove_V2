@@ -477,10 +477,6 @@
       "sha256": "09e0354a074f95a5aa3319ea66599683997442ebf69b511d2682fd05f1630cd9"
     },
     {
-      "path": "src/pages/OrdersPage.tsx",
-      "sha256": "9dedcf277bb6c2595d0d539efbec66989c91ffd93d448389149c39bfb846969a"
-    },
-    {
       "path": "src/pages/PasswordResetApprovalsPage.tsx",
       "sha256": "8c19a62e2064c98bc0eac45f167069ca721c6dde93ad14204c72714c619c552e"
     },
@@ -7127,20 +7123,6 @@
       "spanHash": "ff2082aa78aea80a27cb4fb91f0350153702c16dce790a77f0bb0bfbf6899977",
       "lineHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
       "contextHash": "1389104d3d0c20cdbddbe6eae8becd4a1dc4ff78be84f082163cf58f1455893f"
-    },
-    {
-      "file": "src/pages/OrdersPage.tsx",
-      "line": 83,
-      "column": 9,
-      "endLine": 83,
-      "endColumn": 42,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'orders' logical expression could make the dependencies of useMemo Hook (at line 101) change on every render. To fix this, wrap the initialization of 'orders' in its own useMemo() Hook.",
-      "spanHash": "7d86328f9985e406cc5d69289c19dc6f40a119eb3d8a8b1207168df96b886a37",
-      "lineHash": "a5f5cdb63ca4563c5a74252c642852c2e3cf72a094aa397fbc95050452952974",
-      "contextHash": "c8ddb41e585412bc25a777575119b6894985fea91dccd952ba308c5868193aeb"
     },
     {
       "file": "src/pages/PasswordResetApprovalsPage.tsx",
