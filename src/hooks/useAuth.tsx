@@ -1,8 +1,8 @@
 import { logger } from '@/utils/logger';
-import { useState, useEffect, createContext, useContext, ReactNode, useMemo, useCallback } from 'react';
+import { useState, useEffect, createContext, useContext, ReactNode, useMemo, useCallback, useRef } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQueryClient, QueryClient } from '@tanstack/react-query';
 
 interface AuthContextType {
   user: User | null;
@@ -14,11 +14,32 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/**
+ * Encerra tudo que pertence ao usuário que está saindo: cache de queries,
+ * canais de Realtime e as preferências locais da sessão.
+ * Etapa 200: extraído do signOut para o listener de auth também usar — sessão
+ * que expira, é revogada ou é encerrada em outra aba não passa pelo botão
+ * "Sair", e sem isso o próximo login herda o cache do anterior.
+ */
+function encerrarEstadoDaSessao(queryClient: QueryClient) {
+  queryClient.clear();
+  supabase.removeAllChannels();
+  try {
+    localStorage.removeItem('achievements');
+    localStorage.removeItem('achievement-points');
+  } catch {
+    /* localStorage pode estar indisponível */
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const queryClient = useQueryClient();
+  // Último usuário visto pelo listener. `ref` e não `state` para o listener
+  // ler o valor atual sem ser recriado a cada login.
+  const usuarioAnterior = useRef<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -27,6 +48,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (_event, nextSession) => {
         if (!mounted) return;
+        const nextId = nextSession?.user?.id ?? null;
+        // Só reage a TROCA de usuário (inclusive para null). TOKEN_REFRESHED
+        // dispara de hora em hora com o mesmo id e não pode zerar o cache.
+        if (usuarioAnterior.current !== null && usuarioAnterior.current !== nextId) {
+          encerrarEstadoDaSessao(queryClient);
+        }
+        usuarioAnterior.current = nextId;
         setSession(nextSession);
         setUser(nextSession?.user ?? null);
       }
@@ -37,6 +65,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .getSession()
       .then(({ data: { session: currentSession } }) => {
         if (!mounted) return;
+        // Não sobrescreve `usuarioAnterior` aqui: esta promise resolve depois do
+        // listener e, com um usuário já logado, reescreveria a referência e o
+        // próximo evento de auth perderia a base de comparação.
         setSession(currentSession);
         setUser(currentSession?.user ?? null);
       })
@@ -52,7 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       mounted = false;
       subscription.unsubscribe();
     };
-  }, []);
+  }, [queryClient]);
 
   const signIn = useCallback(async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -68,15 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setSession(null);
       setUser(null);
-      queryClient.clear();
-      supabase.removeAllChannels();
-      // Limpa preferências locais associadas à sessão anterior.
-      try {
-        localStorage.removeItem('achievements');
-        localStorage.removeItem('achievement-points');
-      } catch {
-        /* localStorage pode estar indisponível */
-      }
+      encerrarEstadoDaSessao(queryClient);
     }
   }, [queryClient]);
 
