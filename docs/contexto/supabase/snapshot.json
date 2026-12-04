@@ -22408,9 +22408,13 @@
             {
               "file": "supabase/migrations/20261123200000_optout_and_tracking_end.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261129090000_optouts_indice_unico_normalizado.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.is_phone_opted_out"

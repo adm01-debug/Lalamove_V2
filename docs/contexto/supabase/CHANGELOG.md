@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 11:07 UTC
+
+- **functions** alterado (1): `public.normalize_br_phone(p_phone text)`
+
 ## 2026-12-03 22:04 UTC
 
 - **colunas** removido (10): `public.tracking_events_y2026m05.created_at`, `public.tracking_events_y2026m05.driver_id`, `public.tracking_events_y2026m05.event_type`, `public.tracking_events_y2026m05.heading`, `public.tracking_events_y2026m05.id`, `public.tracking_events_y2026m05.latitude`, `public.tracking_events_y2026m05.longitude`, `public.tracking_events_y2026m05.metadata`, `public.tracking_events_y2026m05.order_id`, `public.tracking_events_y2026m05.speed`
