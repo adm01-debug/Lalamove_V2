@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4da57ef21` · branch `main` · 2026-12-04 18:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44e7f274ff` · branch `main` · 2026-12-04 20:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -161,6 +161,7 @@
 | `AppRole` (TS) | admin \| manager \| operator \| viewer |  | `src/lib/roles.ts` |
 | `StatusLevel` (TS) | operational \| attention \| critical \| info |  | `src/lib/statusPalette.ts` |
 | `SnapshotTone` (TS) | live \| fresh \| stale |  | `src/lib/uapiSnapshot.ts` |
+| `UrgencyLevel` (TS) | normal \| attention \| urgent \| critical |  | `src/lib/urgency.ts` |
 | `DriverStatus` (TS) | ACTIVE = 'ACTIVE', INACTIVE = 'INACTIVE', SUSPENDED = 'SUSPENDED', BANNED = 'BANNED', // Compatibilidade com sistema atual APPROVED = 'APPROVED', PENDING_APPROVAL = 'PENDING_APPROVAL', BLOCKED = 'BLOCKED', WHITELIST = 'WHITELIST', BLACKLIST = 'BLACKLIST' |  | `src/types/driver.ts` |
 | `RiskLevel` (TS) | LOW = 'LOW', MEDIUM = 'MEDIUM', HIGH = 'HIGH', CRITICAL = 'CRITICAL' |  | `src/types/driver.ts` |
 | `DeliveryOutcome` (TS) | SUCCESS = 'SUCCESS', FAILED = 'FAILED', DAMAGED = 'DAMAGED', STOLEN = 'STOLEN', LATE = 'LATE', WRONG_ADDRESS = 'WRONG_ADDRESS', CUSTOMER_UNAVAILABLE = 'CUSTOMER_UNAVAILABLE' |  | `src/types/driver.ts` |
@@ -188,6 +189,7 @@
 | `RiskLevel` (TS) | LOW \| MEDIUM \| HIGH \| CRITICAL |  | `supabase/functions/_shared/risk.ts` |
 | `ContractName` (TS) | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin |  | `supabase/functions/_shared/schemas.ts` |
 | `TEMPLATE_VARS` (TS) | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", |  | `supabase/functions/_shared/template.ts` |
+| `VehicleTypeEnum` (TS) | MOTORCYCLE \| CAR \| VAN \| TRUCK |  | `supabase/functions/_shared/vehicleType.ts` |
 | `DeliveryStatus` (TS) | sent \| delivered \| failed \| unknown |  | `supabase/functions/_shared/channels/sms.ts` |
 | `ErrorAction` (TS) | fallback \| retry \| give_up \| alert |  | `supabase/functions/_shared/channels/zapp.ts` |
 | `PlanAction` (TS) | send \| shadow \| suppress |  | `supabase/functions/_shared/messaging/dispatch.ts` |
@@ -208,6 +210,7 @@
 | `GatewayTarget` (TS) | unified \| uapi |  | `supabase/functions/lalamove-gateway/route.ts` |
 | `SnapshotHealthReason` (TS) | fresh \| stale \| empty |  | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | `CRITICAL_SNAPSHOT_RESOURCES` (TS) | 'wallet_balance', 'wallet_flow_list', 'coupon_list_web', 'order_list_new', 'get_fleet', |  | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
+| `FALLBACK_CHANNELS` (TS) | "whatsapp", "email", "slack", "sms", "n8n" |  | `supabase/functions/send-notification/fallback-channels.ts` |
 | `RecipientRole` (TS) | pickup_contact \| delivery_contact \| internal |  | `supabase/functions/send-notification/recipients.ts` |
 | `Canal` (TS) | whatsapp \| email \| slack \| bitrix24 \| n8n |  | `supabase/functions/test-notification/resolveDestino.ts` |
 | `ErrorAction` (TS) | fallback \| retry \| give_up \| alert |  | `supabase/functions/zapp-callback/payload.ts` |

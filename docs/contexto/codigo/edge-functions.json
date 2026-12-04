@@ -31,6 +31,7 @@
   "supabase/functions/_shared/cors-edges.test.ts",
   "supabase/functions/_shared/cors.test.ts",
   "supabase/functions/_shared/cors.ts",
+  "supabase/functions/_shared/error-boundary-lalamove.test.ts",
   "supabase/functions/_shared/geo-precision.test.ts",
   "supabase/functions/_shared/geo-precision.ts",
   "supabase/functions/_shared/guardian-freshness.test.ts",
@@ -68,7 +69,9 @@
   "supabase/functions/_shared/specialRequests.ts",
   "supabase/functions/_shared/telemetry.ts",
   "supabase/functions/_shared/template.test.ts",
-  "supabase/functions/_shared/template.ts"
+  "supabase/functions/_shared/template.ts",
+  "supabase/functions/_shared/vehicleType.test.ts",
+  "supabase/functions/_shared/vehicleType.ts"
  ],
  "edges": [
   {
@@ -627,7 +630,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 4,
-   "linhas": 1702,
+   "linhas": 1744,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -669,7 +672,8 @@
     "orderStatus.ts",
     "schemas.ts",
     "specialRequests.ts",
-    "telemetry.ts"
+    "telemetry.ts",
+    "vehicleType.ts"
    ],
    "chamada_pelo_front": [
     "src/components/orders/FetchOrderDialog.tsx",
@@ -682,14 +686,14 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 4
+   "testes": 5
   },
   {
    "nome": "lalamove-gateway",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-gateway/index.ts",
    "arquivos": 2,
-   "linhas": 558,
+   "linhas": 560,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1131,8 +1135,8 @@
    "nome": "send-notification",
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
-   "arquivos": 6,
-   "linhas": 2034,
+   "arquivos": 7,
+   "linhas": 2066,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1197,7 +1201,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 6
+   "testes": 7
   },
   {
    "nome": "simulate-driver-movement",

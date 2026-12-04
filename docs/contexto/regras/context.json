@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d4da57ef210caee05a9f48f4ee804702c807bfe9",
+  "sha": "44e7f274ffd2c6ef1d02cfd38c597e13413cd3cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 18:49 UTC",
-  "files_total": 1281,
-  "code_files": 1093,
-  "code_lines": 178905
+  "generated_at": "2026-12-04 20:21 UTC",
+  "files_total": 1290,
+  "code_files": 1102,
+  "code_lines": 179319
  },
  "version": "1.3.2",
- "facts_hash": "dd24d7b33f9141a4",
+ "facts_hash": "90cfd744f7c93c7b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,9 +182,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 475,
-   ".tsx": 256,
-   ".sql": 238,
+   ".ts": 482,
+   ".tsx": 257,
+   ".sql": 239,
    ".mjs": 111,
    ".py": 7,
    ".js": 5,
@@ -15657,6 +15657,7 @@
    "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql",
    "supabase/migrations/20261204180000_risk_rules_campos_avaliador.sql",
    "supabase/migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql",
+   "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -18576,7 +18577,7 @@
    "table:lalamove_webhook_config": "URL de webhook registrada na Lalamove por ambiente (GET /v3/webhook retorna 405, mantemos o registro).",
    "table:bitrix24_spa_sync": "Sincronizacao do pedido com o SPA 1690 do Bitrix24 (crm.item.*). Substitui bitrix24_sync (modelo de deals).",
    "column:lalamove_orders.driver_lalamove_id": "ID do motorista NA Lalamove (driverId v3 numerico ou driver_fid UAPI) — nunca o UUID da tabela drivers.",
-   "column:lalamove_orders.service_type": "serviceType BR da v3 (14 valores). vehicle_type (enum de 4) passa a ser derivado deste.",
+   "column:lalamove_orders.service_type": "serviceType BR da v3 (14 valores). vehicle_type (enum de 4) passa a ser derivado deste em supabase/functions/_shared/vehicleType.ts.",
    "table:geo_settings": "Provedor de mapas por funcao (google|mapbox|off) com fallback. Admin edita em /settings/maps.",
    "table:geo_defaults": "Parametros globais de geofence/notificacao (raio, ETA, horario silencioso).",
    "table:geo_usage": "Uso diario de APIs de mapa por provedor/funcao/sku com custo estimado (USD).",
@@ -18602,7 +18603,8 @@
    "table:lalamove_uapi_statement_item": "Lançamentos do extrato UAPI deduplicados por conteúdo (item_key). Base da paginação por chave montada na edge.",
    "column:lalamove_uapi_statement_item.item_key": "Identidade do lançamento: city_id|date_time|amount|order_display_id|name|sub_name|user_fid|topup_tx_no.",
    "column:lalamove_uapi_statement_item.occurred_at_local": "date_time do gateway (hora local da cidade, sem fuso) — usado só para ordenar.",
-   "function:invoke_edge": "Chama uma edge function com a chave do vault em tempo de execucao, para o pg_cron nao guardar segredo em cron.job.command (etapa 016)"
+   "function:invoke_edge": "Chama uma edge function com a chave do vault em tempo de execucao, para o pg_cron nao guardar segredo em cron.job.command (etapa 016)",
+   "column:lalamove_orders.vehicle_type": "Categoria de veiculo do enum (4 valores), derivada do service_type por supabase/functions/_shared/vehicleType.ts. O tipo comercial real fica em service_type."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -18688,7 +18690,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -18706,7 +18708,7 @@
      "clear_login_attempts",
      "record_failed_login_v2"
     ],
-    "deps_count": 17
+    "deps_count": 16
    },
    {
     "path": "",
@@ -18793,7 +18795,7 @@
      "acknowledge_alert",
      "get_user_permissions"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -22723,7 +22725,7 @@
   {
    "module": "src/components",
    "files": 175,
-   "lines": 31281,
+   "lines": 31266,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22903,7 +22905,7 @@
   {
    "module": "src/hooks",
    "files": 131,
-   "lines": 21411,
+   "lines": 21404,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23163,8 +23165,8 @@
   },
   {
    "module": "src/lib",
-   "files": 81,
-   "lines": 6400,
+   "files": 83,
+   "lines": 6510,
    "tables": [],
    "exports": [
     "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
@@ -23231,6 +23233,7 @@
     "zod"
    ],
    "imports_modules": [
+    "src/components",
     "src/hooks",
     "src/integrations",
     "src/types",
@@ -23297,6 +23300,8 @@
     "src/lib/uapiSnapshot.test.ts",
     "src/lib/uapiSnapshot.ts",
     "src/lib/uapiStatement.ts",
+    "src/lib/urgency.test.tsx",
+    "src/lib/urgency.ts",
     "src/lib/user-display.ts",
     "src/lib/utils.test.ts",
     "src/lib/utils.ts",
@@ -23314,15 +23319,13 @@
     "src/lib/__tests__/postMessage.test.ts",
     "src/lib/__tests__/postgrest.test.ts",
     "src/lib/__tests__/realtimeTopic.test.ts",
-    "src/lib/__tests__/roles.test.ts",
-    "src/lib/__tests__/sidebarRoutes.test.ts",
-    "src/lib/__tests__/statusPalette.test.ts"
+    "src/lib/__tests__/roles.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 100,
-   "lines": 22670,
+   "lines": 22669,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23592,8 +23595,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 185,
-   "lines": 36396,
+   "files": 191,
+   "lines": 36706,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23665,6 +23668,7 @@
     "specialRequests.ts: SPECIAL_REQUESTS_BY_SERVICE, SERVICE_TYPES, isKnownServiceType, SanitizedSpecialRequests, sanitizeSpecialRequests",
     "telemetry.ts: trackContractUsage",
     "template.ts: TEMPLATE_VARS, TemplateVar, TemplateVars, renderTemplate, missingTemplateVars, escapeHtml",
+    "vehicleType.ts: VehicleTypeEnum, SERVICE_TYPES_ACEITOS, toServiceTypeColumn, toVehicleTypeEnum",
     "sms.ts: TextChannelResult, DeliveryStatus, SmsSendResult, SmsInbound, SmsChannel, toGsm7",
     "whatsapp-test.ts: WhatsAppTestSender, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender",
     "zapp.ts: ErrorAction, ERROR_CODE_ACTIONS, actionForErrorCode, SendOptions, TextChannelResult, TextChannel",
@@ -23684,8 +23688,7 @@
     "rotation.ts: MapboxToken, TOKEN_ADMIN_SCOPES, REVOKE_AFTER_MS, tokenFingerprint, tokenKind, kindOfListedToken",
     "error-monitor.ts: ERROR_RATE_THRESHOLD, ERROR_RATE_MIN_SAMPLES, ERROR_RATE_WINDOW_MINUTES, ERROR_ALERT_COOLDOWN_MINUTES, ErrorOutcome, recordProviderFailure",
     "failover.ts: isFailoverWorthy, FailoverResolver, FailoverDeps, FailoverOutcome, callWithFailover",
-    "index.ts: DEFAULT_SETTINGS",
-    "metering.ts: CACHE_TTL_S, resolveTtl, sha256, stableStringify, cacheKey, cacheGet"
+    "index.ts: DEFAULT_SETTINGS"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -23720,6 +23723,7 @@
     "supabase/functions/_shared/cors-edges.test.ts",
     "supabase/functions/_shared/cors.test.ts",
     "supabase/functions/_shared/cors.ts",
+    "supabase/functions/_shared/error-boundary-lalamove.test.ts",
     "supabase/functions/_shared/geo-precision.test.ts",
     "supabase/functions/_shared/geo-precision.ts",
     "supabase/functions/_shared/guardian-freshness.test.ts",
@@ -23742,6 +23746,8 @@
     "supabase/functions/_shared/telemetry.ts",
     "supabase/functions/_shared/template.test.ts",
     "supabase/functions/_shared/template.ts",
+    "supabase/functions/_shared/vehicleType.test.ts",
+    "supabase/functions/_shared/vehicleType.ts",
     "supabase/functions/_shared/channels/sms.test.ts",
     "supabase/functions/_shared/channels/sms.ts",
     "supabase/functions/_shared/channels/whatsapp-test.test.ts",
@@ -23781,16 +23787,13 @@
     "supabase/functions/external-db-bridge/index.test.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/geo-admin/index.ts",
-    "supabase/functions/geo-admin/rotation.test.ts",
-    "supabase/functions/geo-admin/rotation.ts",
-    "supabase/functions/geo-gateway/budget-error.test.ts",
-    "supabase/functions/geo-gateway/error-monitor.test.ts"
+    "supabase/functions/geo-admin/rotation.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 227,
-   "lines": 15664,
+   "files": 228,
+   "lines": 15681,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -26804,6 +26807,11 @@
     "values": "live | fresh | stale"
    },
    {
+    "file": "src/lib/urgency.ts",
+    "name": "UrgencyLevel",
+    "values": "normal | attention | urgent | critical"
+   },
+   {
     "file": "src/types/driver.ts",
     "name": "DriverStatus",
     "values": "ACTIVE = 'ACTIVE', INACTIVE = 'INACTIVE', SUSPENDED = 'SUSPENDED', BANNED = 'BANNED', // Compatibilidade com sistema atual APPROVED = 'APPROVED', PENDING_APPROVAL = 'PENDING_APPROVAL', BLOCKED = 'BLOCKED', WHITELIST = 'WHITELIST', BLACKLIST = 'BLACKLIST'"
@@ -26939,6 +26947,11 @@
     "values": "\"pickup_contact_name\", \"delivery_contact_name\", \"driver_name\", \"driver_plate\", \"eta_min\", \"distance_m\", \"share_link\", \"order_ref\", \"pickup_address\", \"delivery_address\", \"static_map_url\","
    },
    {
+    "file": "supabase/functions/_shared/vehicleType.ts",
+    "name": "VehicleTypeEnum",
+    "values": "MOTORCYCLE | CAR | VAN | TRUCK"
+   },
+   {
     "file": "supabase/functions/_shared/channels/sms.ts",
     "name": "DeliveryStatus",
     "values": "sent | delivered | failed | unknown"
@@ -27037,6 +27050,11 @@
     "file": "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts",
     "name": "CRITICAL_SNAPSHOT_RESOURCES",
     "values": "'wallet_balance', 'wallet_flow_list', 'coupon_list_web', 'order_list_new', 'get_fleet',"
+   },
+   {
+    "file": "supabase/functions/send-notification/fallback-channels.ts",
+    "name": "FALLBACK_CHANNELS",
+    "values": "\"whatsapp\", \"email\", \"slack\", \"sms\", \"n8n\""
    },
    {
     "file": "supabase/functions/send-notification/recipients.ts",
@@ -29006,6 +29024,10 @@
     "text": "Tendência de longo prazo (série mensal consolidada) */}"
    },
    {
+    "file": "src/components/approvals/WaitingTimeCounter.tsx",
+    "text": "\"urgente\" no indicador, ela não pode continuar parecendo \"atenção\" aqui."
+   },
+   {
     "file": "src/components/auth/PermissionGate.tsx",
     "text": "Check permission"
    },
@@ -29108,6 +29130,10 @@
    {
     "file": "src/components/orders/NewOrderDialog.tsx",
     "text": "geocodificacao no formulario, enviamos apenas o endereco — a API"
+   },
+   {
+    "file": "src/components/orders/NewOrderDialog.tsx",
+    "text": "operador NAO pode ver \"sucesso\" — o pedido existe, foi cobrado e nao esta"
    },
    {
     "file": "src/components/orders/NewOrderDialog.tsx",
@@ -29704,6 +29730,10 @@
    {
     "file": "supabase/functions/_shared/telemetry.ts",
     "text": "Ambiente sem credenciais (ex.: testes): apenas log."
+   },
+   {
+    "file": "supabase/functions/_shared/vehicleType.ts",
+    "text": "* A regra e gravar o serviceType real em `service_type` (text com CHECK dos 14"
    },
    {
     "file": "supabase/functions/_shared/channels/sms.ts",
@@ -43598,6 +43628,14 @@
     "name": "trata string vazia sem quebrar"
    },
    {
+    "file": "src/lib/orderErrors.test.ts",
+    "name": "etapa 015: pedido pago sem gravacao local"
+   },
+   {
+    "file": "src/lib/orderErrors.test.ts",
+    "name": "nao vira erro generico e preserva o ID para o operador"
+   },
+   {
     "file": "src/lib/phone.test.ts",
     "name": "validateBrazilianPhone — casos válidos"
    },
@@ -43704,6 +43742,30 @@
    {
     "file": "src/lib/uapiSnapshot.test.ts",
     "name": "não quebra com horário inválido nem com relógio adiantado"
+   },
+   {
+    "file": "src/lib/urgency.test.tsx",
+    "name": "fila de aprovações — escala de urgência única"
+   },
+   {
+    "file": "src/lib/urgency.test.tsx",
+    "name": "$minutos min → nível $nivel"
+   },
+   {
+    "file": "src/lib/urgency.test.tsx",
+    "name": "limiares são exatamente 5, 15 e 30 minutos"
+   },
+   {
+    "file": "src/lib/urgency.test.tsx",
+    "name": "$minutos min: contador e indicador concordam"
+   },
+   {
+    "file": "src/lib/urgency.test.tsx",
+    "name": "atenção e urgente têm cores diferentes no contador (bug do mesmo tom)"
+   },
+   {
+    "file": "src/lib/urgency.test.tsx",
+    "name": "40 min não cai no rótulo "
    },
    {
     "file": "src/lib/utils.test.ts",
@@ -45470,6 +45532,26 @@
     "name": "cors: sem ALLOWED_ORIGINS nada é emitido (fail-closed)"
    },
    {
+    "file": "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+    "name": "lalamove-api: corpo fora do formato documentado vira rotulo por status"
+   },
+   {
+    "file": "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+    "name": "lalamove-api: formato {errors:[...]} continua produzindo a mensagem util"
+   },
+   {
+    "file": "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+    "name": "lalamove-api: o texto cru continua indo para o log"
+   },
+   {
+    "file": "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+    "name": "gateway: excecao nao prevista nao devolve err.message"
+   },
+   {
+    "file": "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+    "name": "gateway: erro do upstream nao repassa o corpo cru"
+   },
+   {
     "file": "supabase/functions/_shared/geo-precision.test.ts",
     "name": "precisionFromAccuracy: mapeia o vocabulário do Geocoding v6"
    },
@@ -45748,6 +45830,22 @@
    {
     "file": "supabase/functions/_shared/template.test.ts",
     "name": "escapeHtml nao transforma barra ou acento"
+   },
+   {
+    "file": "supabase/functions/_shared/vehicleType.test.ts",
+    "name": "catalogo: os 14 serviceTypes do CHECK sao aceitos"
+   },
+   {
+    "file": "supabase/functions/_shared/vehicleType.test.ts",
+    "name": "todo serviceType do catalogo vira um valor valido do enum"
+   },
+   {
+    "file": "supabase/functions/_shared/vehicleType.test.ts",
+    "name": "LALAGO (padrao da tela) nao derruba mais o insert"
+   },
+   {
+    "file": "supabase/functions/_shared/vehicleType.test.ts",
+    "name": "tipo desconhecido nao vaza para o enum nem para o CHECK"
    },
    {
     "file": "supabase/functions/_shared/channels/sms.test.ts",
@@ -47194,6 +47292,26 @@
     "name": "replay: ETA local por velocidade media fica na ordem de grandeza do trajeto"
    },
    {
+    "file": "supabase/functions/lalamove-api/cancel-204.test.ts",
+    "name": "runtime: 204 com corpo lanca (a causa raiz continua valendo)"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/cancel-204.test.ts",
+    "name": "borda: 204 do upstream vira 200 com o corpo JSON intacto"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/cancel-204.test.ts",
+    "name": "borda: erro real (404/422/500) nao e mascarado"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/cancel-204.test.ts",
+    "name": "index.ts: a normalizacao do 204 continua na borda e nao foi removida"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/cancel-204.test.ts",
+    "name": "gateway: corpo vira o JSON do front, nao objeto vazio"
+   },
+   {
     "file": "supabase/functions/lalamove-api/coordinates.test.ts",
     "name": "stopsCoords converte as coordenadas string da Lalamove em numero"
    },
@@ -47864,6 +47982,26 @@
    {
     "file": "supabase/functions/route-analyzer/gate.test.ts",
     "name": "limite de ${AI_REQUESTS_PER_MINUTE}/min por usuario, renovando a cada minuto"
+   },
+   {
+    "file": "supabase/functions/send-notification/fallback.test.ts",
+    "name": "bitrix24 nao e aceito como canal de fallback"
+   },
+   {
+    "file": "supabase/functions/send-notification/fallback.test.ts",
+    "name": "canais que o dispatch conhece continuam aceitos"
+   },
+   {
+    "file": "supabase/functions/send-notification/fallback.test.ts",
+    "name": "a lista cobre exatamente os cases do switch de dispatch"
+   },
+   {
+    "file": "supabase/functions/send-notification/fallback.test.ts",
+    "name": "o laco de fallback recusa antes de chamar dispatch e registra o motivo"
+   },
+   {
+    "file": "supabase/functions/send-notification/fallback.test.ts",
+    "name": "o CHECK do banco ainda aceita bitrix24 (por isso a recusa vive no codigo)"
    },
    {
     "file": "supabase/functions/send-notification/message-id.test.ts",
@@ -48752,6 +48890,10 @@
    {
     "file": "supabase/functions/new-device-alert/index.ts",
     "call": "resend.emails.send"
+   },
+   {
+    "file": "supabase/functions/send-notification/fallback-channels.ts",
+    "call": "notify_bitrix24_task"
    },
    {
     "file": "supabase/functions/send-notification/index.ts",
@@ -66016,7 +66158,7 @@
   },
   "src/components/approvals/UrgencyIndicator.tsx": {
    "path": "src/components/approvals/UrgencyIndicator.tsx",
-   "lines": 322,
+   "lines": 303,
    "exports": [
     "function UrgencyIndicator",
     "function PriorityBadge",
@@ -66025,9 +66167,12 @@
   },
   "src/components/approvals/WaitingTimeCounter.tsx": {
    "path": "src/components/approvals/WaitingTimeCounter.tsx",
-   "lines": 52,
+   "lines": 49,
    "exports": [
     "function WaitingTimeCounter"
+   ],
+   "rule_comments": [
+    "\"urgente\" no indicador, ela não pode continuar parecendo \"atenção\" aqui."
    ]
   },
   "src/components/auth/DeviceDetector.tsx": {
@@ -66721,7 +66866,7 @@
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 407,
+   "lines": 404,
    "exports": [
     "function AppLayout"
    ],
@@ -67967,7 +68112,7 @@
   },
   "src/components/orders/NewOrderDialog.tsx": {
    "path": "src/components/orders/NewOrderDialog.tsx",
-   "lines": 1205,
+   "lines": 1215,
    "exports": [
     "function NewOrderDialog"
    ],
@@ -68057,6 +68202,7 @@
     "24 * 60) return { valid: false as const, iso: '', error: 'Agendamento máximo: 30 dias' };",
     "Validação E.164 dos telefones (Lalamove v3 exige celular BR válido).",
     "geocodificacao no formulario, enviamos apenas o endereco — a API",
+    "operador NAO pode ver \"sucesso\" — o pedido existe, foi cobrado e nao esta",
     "silencioso: não deve bloquear o fluxo do pedido */});",
     "Item Information (Lalamove v3) — apenas serviços que aceitam `item` */}"
    ],
@@ -71204,7 +71350,7 @@
   },
   "src/hooks/useDrivers.ts": {
    "path": "src/hooks/useDrivers.ts",
-   "lines": 392,
+   "lines": 385,
    "exports": [
     "interface DriverWithIncidents",
     "interface UpdateDriverInput",
@@ -75896,7 +76042,7 @@
   },
   "src/lib/orderErrors.test.ts": {
    "path": "src/lib/orderErrors.test.ts",
-   "lines": 48,
+   "lines": 60,
    "is_test": true,
    "tests": [
     "parseOrderError",
@@ -75907,12 +76053,14 @@
     "mapeia erros de agendamento",
     "mapeia erros de endereço",
     "mantém mensagem original em fallback quando não identifica",
-    "trata string vazia sem quebrar"
+    "trata string vazia sem quebrar",
+    "etapa 015: pedido pago sem gravacao local",
+    "nao vira erro generico e preserva o ID para o operador"
    ]
   },
   "src/lib/orderErrors.ts": {
    "path": "src/lib/orderErrors.ts",
-   "lines": 104,
+   "lines": 115,
    "exports": [
     "type OrderErrorField",
     "interface ParsedOrderError",
@@ -76297,6 +76445,35 @@
     "function summarizeAccountingRows"
    ],
    "doc": "Etapa 16 do scorecard — normalização contábil do extrato UAPI. A UAPI devolve valores em `fen` (centavos) e epoch em segundos. Um lançamento contábil precisa de: data ISO, natureza (crédito/débito), valor absoluto com ponto decimal e saldo — nunca de strings já formatadas em pt-BR, que quebram a imp …"
+  },
+  "src/lib/urgency.test.tsx": {
+   "path": "src/lib/urgency.test.tsx",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "fila de aprovações — escala de urgência única",
+    "$minutos min → nível $nivel",
+    "limiares são exatamente 5, 15 e 30 minutos",
+    "$minutos min: contador e indicador concordam",
+    "atenção e urgente têm cores diferentes no contador (bug do mesmo tom)",
+    "40 min não cai no rótulo "
+   ]
+  },
+  "src/lib/urgency.ts": {
+   "path": "src/lib/urgency.ts",
+   "lines": 15,
+   "exports": [
+    "type UrgencyLevel",
+    "const URGENCY_THRESHOLDS",
+    "function getUrgencyLevel"
+   ],
+   "enums": [
+    {
+     "name": "UrgencyLevel",
+     "values": "normal | attention | urgent | critical"
+    }
+   ],
+   "doc": "Fonte única da urgência da fila de aprovações (docs/agentes/regras-dominio.md, \"Fila de aprovações\"): < 5 min normal · 5–15 min atenção · 15–30 min urgente · > 30 min crítico. Mexer num limiar aqui muda o contador de espera e o indicador de urgência ao mesmo tempo — é o que impede a mesma espera de …"
   },
   "src/lib/user-display.ts": {
    "path": "src/lib/user-display.ts",
@@ -76776,7 +76953,7 @@
   },
   "src/pages/AuthPage.tsx": {
    "path": "src/pages/AuthPage.tsx",
-   "lines": 307,
+   "lines": 306,
    "exports": [
     "function AuthPage"
    ],
@@ -79572,6 +79749,19 @@
    ],
    "doc": "Shared CORS headers for Edge Functions (etapa 058 / B-004). Antes: `allowedOrigins[0]` devolvia sempre a PRIMEIRA origem configurada — com dois domínios (produção + preview da Vercel) o segundo quebrava por CORS sem mensagem útil — e sem `ALLOWED_ORIGINS` o header saía como `*`, deixando qualquer si …"
   },
+  "supabase/functions/_shared/error-boundary-lalamove.test.ts": {
+   "path": "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "doc": "B-042 / etapa 262: nenhuma das duas edges pode devolver detalhe interno ao cliente. O lalamove-api repassava o corpo cru quando a Lalamove respondia fora do formato {errors:[...]} (pagina de WAF, HTML, texto livre) e o gateway devolvia err.message de qualquer excecao nao prevista.",
+   "tests": [
+    "lalamove-api: corpo fora do formato documentado vira rotulo por status",
+    "lalamove-api: formato {errors:[...]} continua produzindo a mensagem util",
+    "lalamove-api: o texto cru continua indo para o log",
+    "gateway: excecao nao prevista nao devolve err.message",
+    "gateway: erro do upstream nao repassa o corpo cru"
+   ]
+  },
   "supabase/functions/_shared/geo-precision.test.ts": {
    "path": "supabase/functions/_shared/geo-precision.test.ts",
    "lines": 27,
@@ -80218,6 +80408,37 @@
     }
    ],
    "doc": "Renderizador dos templates de alerta (etapa 67 do plano Google). `alert_configurations.message_template` guarda textos PT-BR com variáveis `{{nome}}` editáveis pelo operador na UI de configurações. Sem este módulo o texto do template era ignorado: o trigger `geo_evaluate_tracking` montava a mensagem …"
+  },
+  "supabase/functions/_shared/vehicleType.test.ts": {
+   "path": "supabase/functions/_shared/vehicleType.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "catalogo: os 14 serviceTypes do CHECK sao aceitos",
+    "todo serviceType do catalogo vira um valor valido do enum",
+    "LALAGO (padrao da tela) nao derruba mais o insert",
+    "tipo desconhecido nao vaza para o enum nem para o CHECK"
+   ]
+  },
+  "supabase/functions/_shared/vehicleType.ts": {
+   "path": "supabase/functions/_shared/vehicleType.ts",
+   "lines": 47,
+   "exports": [
+    "type VehicleTypeEnum",
+    "const SERVICE_TYPES_ACEITOS",
+    "function toServiceTypeColumn",
+    "function toVehicleTypeEnum"
+   ],
+   "enums": [
+    {
+     "name": "VehicleTypeEnum",
+     "values": "MOTORCYCLE | CAR | VAN | TRUCK"
+    }
+   ],
+   "rule_comments": [
+    "* A regra e gravar o serviceType real em `service_type` (text com CHECK dos 14"
+   ],
+   "doc": "Etapa 015 (C-014): o catalogo BR da v3 tem 14 serviceTypes, mas o enum `public.vehicle_type` do banco so aceita MOTORCYCLE/CAR/VAN/TRUCK. A edge de pedidos gravava o serviceType cru nessa coluna, o insert era recusado com 22P02 e o erro era descartado — pedido pago na Lalamove sumia da lista. A regr …"
   },
   "supabase/functions/_shared/channels/sms.test.ts": {
    "path": "supabase/functions/_shared/channels/sms.test.ts",
@@ -83439,6 +83660,22 @@
     "replay: ETA local por velocidade media fica na ordem de grandeza do trajeto"
    ]
   },
+  "supabase/functions/lalamove-api/cancel-204.test.ts": {
+   "path": "supabase/functions/lalamove-api/cancel-204.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "rule_comments": [
+    "* Mesma regra da borda em index.ts: 204 nunca chega ao construtor como status. */"
+   ],
+   "doc": "Etapa 029 (A-014): `DELETE /v3/orders/{id}` responde 204 (null body status). Construir `new Response(corpo, {status: 204})` LANÇA, e o catch devolvia 500 \"Internal server error\" DEPOIS de o pedido já ter sido cancelado na Lalamove. O front via erro e o operador cancelava de novo / abria suporte.",
+   "tests": [
+    "runtime: 204 com corpo lanca (a causa raiz continua valendo)",
+    "borda: 204 do upstream vira 200 com o corpo JSON intacto",
+    "borda: erro real (404/422/500) nao e mascarado",
+    "index.ts: a normalizacao do 204 continua na borda e nao foi removida",
+    "gateway: corpo vira o JSON do front, nao objeto vazio"
+   ]
+  },
   "supabase/functions/lalamove-api/coordinates.test.ts": {
    "path": "supabase/functions/lalamove-api/coordinates.test.ts",
    "lines": 172,
@@ -83548,7 +83785,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1353,
+   "lines": 1395,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -83785,7 +84022,7 @@
   },
   "supabase/functions/lalamove-gateway/index.ts": {
    "path": "supabase/functions/lalamove-gateway/index.ts",
-   "lines": 390,
+   "lines": 392,
    "tables": [
     {
      "table": "lalamove_rate_limits",
@@ -85363,9 +85600,41 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/send-notification/fallback-channels.ts": {
+   "path": "supabase/functions/send-notification/fallback-channels.ts",
+   "lines": 13,
+   "exports": [
+    "const FALLBACK_CHANNELS",
+    "type FallbackChannel",
+    "function isFallbackChannelSuportado"
+   ],
+   "enums": [
+    {
+     "name": "FALLBACK_CHANNELS",
+     "values": "\"whatsapp\", \"email\", \"slack\", \"sms\", \"n8n\""
+    }
+   ],
+   "doc": "Canais que `dispatch` (index.ts) sabe enviar. O Bitrix24 fica de fora de proposito: ele precisa de bitrix24_user_ids numericos (notify_bitrix24_task), nao de um destinatario em texto — por isso nao serve como fallback_channel, embora o CHECK do banco ainda o aceite (migration 20260712221144).",
+   "side_effects": [
+    "notify_bitrix24_task"
+   ]
+  },
+  "supabase/functions/send-notification/fallback.test.ts": {
+   "path": "supabase/functions/send-notification/fallback.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "doc": "B-043 / etapa 263: o CHECK de fallback_channel aceita 'bitrix24', mas o Bitrix24 nao e despachavel pelo `dispatch` (precisa de ids numericos). Antes, o alerta caia no default com \"Unsupported channel: bitrix24\" e nao saia nada.",
+   "tests": [
+    "bitrix24 nao e aceito como canal de fallback",
+    "canais que o dispatch conhece continuam aceitos",
+    "a lista cobre exatamente os cases do switch de dispatch",
+    "o laco de fallback recusa antes de chamar dispatch e registra o motivo",
+    "o CHECK do banco ainda aceita bitrix24 (por isso a recusa vive no codigo)"
+   ]
+  },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1552,
+   "lines": 1571,
    "tables": [
     {
      "table": "geo_defaults",
@@ -85721,14 +85990,8 @@
   },
   "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts": {
    "path": "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
-   "lines": 39,
+   "lines": 35,
    "is_test": true,
-   "params": [
-    {
-     "name": "SIMULATION_ENVIRONMENT_DISABLED",
-     "value": "'SIMULATION_DISABLED'"
-    }
-   ],
    "rule_comments": [
     "app precisa dizer \"so existe em desenvolvimento\" (nao \"falta permissao\"), alem"
    ],
@@ -87559,6 +87822,10 @@
    "path": "supabase/migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql",
    "lines": 18
   },
+  "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql": {
+   "path": "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
+   "lines": 17
+  },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
    "lines": 177,
@@ -87616,10 +87883,54 @@
   }
  },
  "git": {
-  "sha": "d4da57ef210caee05a9f48f4ee804702c807bfe9",
+  "sha": "44e7f274ffd2c6ef1d02cfd38c597e13413cd3cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "44e7f27",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(pedido): pedido pago na Lalamove volta a ser gravado + etapas 011, 014, 015, 029, 030, 038, 262, 263, 264 (#714)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/agentes/regras-dominio.md",
+     "docs/pendencias/P-16-hooks-orfaos-triagem.md",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/eslint-baseline.json",
+     "src/components/approvals/UrgencyIndicator.tsx",
+     "src/components/approvals/WaitingTimeCounter.tsx",
+     "src/components/layout/AppLayout.tsx",
+     "src/components/orders/NewOrderDialog.tsx",
+     "src/hooks/useDrivers.ts",
+     "src/lib/orderErrors.test.ts",
+     "src/lib/orderErrors.ts",
+     "src/lib/urgency.test.tsx",
+     "src/lib/urgency.ts",
+     "src/pages/AuthPage.tsx",
+     "src/pages/LiveMapPage.tsx",
+     "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+     "supabase/functions/_shared/vehicleType.test.ts",
+     "supabase/functions/_shared/vehicleType.ts",
+     "supabase/functions/lalamove-api/cancel-204.test.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-gateway/index.ts",
+     "supabase/functions/send-notification/fallback-channels.ts",
+     "supabase/functions/send-notification/fallback.test.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
+     "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql"
+    ]
+   },
+   {
+    "sha": "020e401",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra 13 etapas ja entregues que nao estavam marcadas (#718)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "d4da57e",
     "date": "2026-12-04",
@@ -87945,107 +88256,87 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "c6b8f87",
-    "date": "2026-12-04",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): Bump @radix-ui/react-toast from 1.2.14 to 1.3.1 (#607)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "221b149",
-    "date": "2026-12-04",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): Bump @radix-ui/react-toggle-group from 1.1.10 to 1.2.1 (#605)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    14
    ],
    [
     "package-lock.json",
-    7
+    5
    ],
    [
     "package.json",
-    7
-   ],
-   [
-    "src/components/layout/AppLayout.tsx",
-    2
+    5
    ],
    [
     ".github/workflows/ci.yml",
-    2
+    3
+   ],
+   [
+    "src/components/layout/AppLayout.tsx",
+    3
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
+    3
+   ],
+   [
+    "docs/pendencias/P-16-hooks-orfaos-triagem.md",
     2
    ],
    [
-    "src/App.tsx",
-    1
+    "src/hooks/useDrivers.ts",
+    2
    ],
    [
-    "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
-    1
-   ],
-   [
-    "src/components/auth/ProtectedRoute.tsx",
-    1
+    "src/pages/AuthPage.tsx",
+    2
    ],
    [
     "src/pages/LiveMapPage.tsx",
-    1
+    2
+   ],
+   [
+    "supabase/functions/lalamove-gateway/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    2
    ],
    [
     "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
+    2
+   ],
+   [
+    "docs/agentes/regras-dominio.md",
     1
    ],
    [
-    "supabase/functions/simulate-driver-movement/index.ts",
+    "scripts/ci/eslint-baseline.json",
     1
    ],
    [
-    "src/components/CommandPaletteEnhanced.tsx",
+    "src/components/approvals/UrgencyIndicator.tsx",
     1
    ],
    [
-    "src/components/layout/MobileBottomNav.tsx",
+    "src/components/approvals/WaitingTimeCounter.tsx",
     1
    ],
    [
-    "src/components/layout/MobileSidebar.tsx",
+    "src/components/orders/NewOrderDialog.tsx",
     1
    ],
    [
-    "src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx",
+    "src/lib/orderErrors.test.ts",
     1
    ],
    [
-    "src/components/layout/sidebar-config.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useCommandPaletteSearch.papel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useActiveAlerts.ts",
-    1
-   ],
-   [
-    "src/hooks/useCommandPaletteSearch.ts",
+    "src/lib/orderErrors.ts",
     1
    ]
   ]

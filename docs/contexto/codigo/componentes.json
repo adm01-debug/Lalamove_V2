@@ -128,7 +128,7 @@
     "UrgencyRing"
    ],
    "export_default": null,
-   "linhas": 322,
+   "linhas": 303,
    "dominio": "components/approvals",
    "hooks_locais": [],
    "tabelas": [],
@@ -142,7 +142,7 @@
     "WaitingTimeCounter"
    ],
    "export_default": null,
-   "linhas": 52,
+   "linhas": 49,
    "dominio": "components/approvals",
    "hooks_locais": [],
    "tabelas": [],
@@ -690,7 +690,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 407,
+   "linhas": 404,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAccessibility",
@@ -1088,7 +1088,7 @@
     "NewOrderDialog"
    ],
    "export_default": null,
-   "linhas": 1205,
+   "linhas": 1215,
    "dominio": "components/orders",
    "hooks_locais": [
     "useContacts",
@@ -2432,7 +2432,7 @@
     "AuthPage"
    ],
    "export_default": null,
-   "linhas": 307,
+   "linhas": 306,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

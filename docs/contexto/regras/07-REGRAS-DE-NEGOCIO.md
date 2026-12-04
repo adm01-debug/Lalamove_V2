@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4da57ef21` · branch `main` · 2026-12-04 18:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44e7f274ff` · branch `main` · 2026-12-04 20:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -909,6 +909,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AppRole | admin \| manager \| operator \| viewer | `src/lib/roles.ts` |
 | StatusLevel | operational \| attention \| critical \| info | `src/lib/statusPalette.ts` |
 | SnapshotTone | live \| fresh \| stale | `src/lib/uapiSnapshot.ts` |
+| UrgencyLevel | normal \| attention \| urgent \| critical | `src/lib/urgency.ts` |
 | DriverStatus | ACTIVE = 'ACTIVE', INACTIVE = 'INACTIVE', SUSPENDED = 'SUSPENDED', BANNED = 'BANNED', // Compatibilidade com sistema atual APPROVED = 'APPROVED', PENDING_APPROVAL = 'PENDING_APPROVAL', BLOCKED = 'BLOCKED', WHITELIST = 'WHITELIST', BLACKLIST = 'BLACKLIST' | `src/types/driver.ts` |
 | RiskLevel | LOW = 'LOW', MEDIUM = 'MEDIUM', HIGH = 'HIGH', CRITICAL = 'CRITICAL' | `src/types/driver.ts` |
 | DeliveryOutcome | SUCCESS = 'SUCCESS', FAILED = 'FAILED', DAMAGED = 'DAMAGED', STOLEN = 'STOLEN', LATE = 'LATE', WRONG_ADDRESS = 'WRONG_ADDRESS', CUSTOMER_UNAVAILABLE = 'CUSTOMER_UNAVAILABLE' | `src/types/driver.ts` |
@@ -936,6 +937,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | RiskLevel | LOW \| MEDIUM \| HIGH \| CRITICAL | `supabase/functions/_shared/risk.ts` |
 | ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin | `supabase/functions/_shared/schemas.ts` |
 | TEMPLATE_VARS | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", | `supabase/functions/_shared/template.ts` |
+| VehicleTypeEnum | MOTORCYCLE \| CAR \| VAN \| TRUCK | `supabase/functions/_shared/vehicleType.ts` |
 | DeliveryStatus | sent \| delivered \| failed \| unknown | `supabase/functions/_shared/channels/sms.ts` |
 | ErrorAction | fallback \| retry \| give_up \| alert | `supabase/functions/_shared/channels/zapp.ts` |
 | PlanAction | send \| shadow \| suppress | `supabase/functions/_shared/messaging/dispatch.ts` |
@@ -956,6 +958,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | GatewayTarget | unified \| uapi | `supabase/functions/lalamove-gateway/route.ts` |
 | SnapshotHealthReason | fresh \| stale \| empty | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | CRITICAL_SNAPSHOT_RESOURCES | 'wallet_balance', 'wallet_flow_list', 'coupon_list_web', 'order_list_new', 'get_fleet', | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
+| FALLBACK_CHANNELS | "whatsapp", "email", "slack", "sms", "n8n" | `supabase/functions/send-notification/fallback-channels.ts` |
 | RecipientRole | pickup_contact \| delivery_contact \| internal | `supabase/functions/send-notification/recipients.ts` |
 | Canal | whatsapp \| email \| slack \| bitrix24 \| n8n | `supabase/functions/test-notification/resolveDestino.ts` |
 | ErrorAction | fallback \| retry \| give_up \| alert | `supabase/functions/zapp-callback/payload.ts` |
@@ -2187,7 +2190,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2170 testes em 221 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2197 testes em 226 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2255,6 +2258,7 @@ _nenhum item encontrado_
 | `src/hooks/useSLOAvailability.test.ts` | 11 | availabilityPercent (A-044) · nunca fica negativo nem passa de 100, mesmo com mais falhas que requisicoes · calcula o percentual simples · sem requisicoes e 100 (nada falhou) … |
 | `src/lib/format.test.ts` | 11 | formatCurrency · usa a moeda do dado, nao BRL fixo · cai para BRL quando a moeda nao vem · trata nulo e invalido como zero … |
 | `src/lib/geo-gateway.test.ts` | 11 | countMapLoad · chama geo-gateway com a action count-map-load e o provider informado · nunca lança quando invoke retorna error (telemetria best-effort) · nunca lança quando invoke rejeita (ex.: rede fora) … |
+| `src/lib/orderErrors.test.ts` | 11 | parseOrderError · identifica telefone do remetente (guard server) · identifica telefone do destinatário e captura o índice · mapeia INVALID_PHONE_NUMBER da API Lalamove … |
 | `supabase/functions/_shared/channels/sms.test.ts` | 11 | toGsm7 remove acento para nao pagar 2 segmentos · smsSegments conta 160 no primeiro e 153 nos seguintes · composeSmsText corta no espaco e sinaliza truncamento · composeSmsText nao trunca mensagem curta … |
 | `supabase/functions/geo-admin/rotation.test.ts` | 11 | tokenKind separa segredo, publico e temporario · kindOfListedToken usa  · tokenFingerprint nao expoe o valor: prefixo, sufixo e tamanho · tokenFingerprint aguenta valor curto e vazio sem estourar … |
 | `supabase/functions/test-notification/webhook.test.ts` | 11 | URL sai de alert_configurations pelo alertType, nao do corpo · configuracao sem URL devolve null (edge cai no fallback do corpo) · falha de leitura e sinalizada (edge para, nao usa o corpo) · URL configurada no alerta sempre vence o corpo … |
@@ -2284,7 +2288,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useWebhookEvents.test.ts` | 9 | useWebhookEvents · deve buscar eventos sem filtros · deve retornar lista vazia · deve propagar erro … |
 | `src/lib/localDay.test.ts` | 9 | localDayKey · agrupa um pedido da noite no dia local, nao no dia UTC · mantem o mesmo dia quando o horario UTC e o de Sao Paulo coincidem · aceita Date e trata o valor como instante real … |
 | `src/lib/money.test.ts` | 9 | sumCents · soma valores sem perder centavo · acumula 1000 parcelas de 0,01 exatamente em 10,00 · ignora nulos e negativos ja tratados pelo chamador … |
-| `src/lib/orderErrors.test.ts` | 9 | parseOrderError · identifica telefone do remetente (guard server) · identifica telefone do destinatário e captura o índice · mapeia INVALID_PHONE_NUMBER da API Lalamove … |
 | `src/lib/uapiSnapshot.test.ts` | 9 | describeSnapshotAge · marca leitura direta como ao vivo · mostra a idade da coleta em minutos · usa singular na primeira unidade … |
 | `src/lib/__tests__/lalamoveContract.test.ts` | 9 | contrato Lalamove — fixtures reais · parseia a resposta de cotação preservando o TTL de 5 minutos · trata driverId vazio na criação como  · normaliza o status do webhook para o enum canônico … |
 | `supabase/functions/job-worker/geo-backfill-orders.test.ts` | 9 | grava coordenada de coleta e entrega e marca provedor/precisão · endereço sem número liga requires_address_review · precisão low liga requires_address_review · lado que já tem coordenada não é recotado nem sobrescrito … |
@@ -2338,6 +2341,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSLAMetrics.test.ts` | 6 | useSLAMetrics · deve calcular métricas SLA com pedidos completos · deve retornar onTimeRate null sem pedidos completos · deve simular 200 pedidos para stress test de statusBreakdown … |
 | `src/hooks/__tests__/useTrackingHistory.test.ts` | 6 | useTrackingHistory · deve buscar histórico de tracking · deve lidar com erro graciosamente · deve limpar histórico … |
 | `src/lib/approach.test.ts` | 6 | validateApproachRadius · aceita vazio como padrao do sistema · aceita valor dentro da faixa · recusa negativo, zero, fora da faixa e decimal … |
+| `src/lib/urgency.test.tsx` | 6 | fila de aprovações — escala de urgência única · $minutos min → nível $nivel · limiares são exatamente 5, 15 e 30 minutos · $minutos min: contador e indicador concordam … |
 | `src/lib/__tests__/authRedirect.test.ts` | 6 | authRedirect - volta para a tela pedida depois do login (etapa 286) · devolve o pathname guardado pelo AppLayout · sem estado nenhum, cai no painel · pathname vazio ou que nao comeca com barra nao vira destino … |
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
 | `src/lib/__tests__/postMessage.test.ts` | 6 | isTrustedBitrix24Origin · aceita a origem da própria página · aceita a origem do Supabase (callback da edge function) · rejeita origem desconhecida (XSS por postMessage) … |
@@ -2362,13 +2366,16 @@ _nenhum item encontrado_
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
 | `src/pages/geo-ip-aviso.test.ts` | 5 | telas de IP/geobloqueio nao prometem protecao inexistente · GeoBlockingPage avisa que a lista ainda nao e aplicada · GeoBlockingPage nao afirma bloqueio automatico global · IPWhitelistPage nao afirma que os IPs listados tem acesso permitido … |
 | `supabase/functions/_shared/auth.test.ts` | 5 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · admin reconhecido por user_roles mesmo sem claim de papel · app_metadata.role so decide quando vem da Auth API · getUser falhando nao derruba o admin: getClaims resolve o sub … |
+| `supabase/functions/_shared/error-boundary-lalamove.test.ts` | 5 | lalamove-api: corpo fora do formato documentado vira rotulo por status · lalamove-api: formato {errors:[...]} continua produzindo a mensagem util · lalamove-api: o texto cru continua indo para o log · gateway: excecao nao prevista nao devolve err.message … |
 | `supabase/functions/_shared/http.test.ts` | 5 | http: postRaw aborta quando o provedor nao responde · http: postJson aborta quando o provedor nao responde · http: postRaw preserva headers do chamador e nao inventa Content-Type · http: postJson injeta Content-Type application/json … |
 | `supabase/functions/_shared/channels/whatsapp-test.test.ts` | 5 | teste whatsapp: usa Zapp quando ZAPP_API_URL/KEY existem · teste whatsapp: cai no Evolution quando so ele tem secrets · teste whatsapp: sem secrets devolve null e mensagem de configuracao · teste whatsapp: 401 do Evolution vira provider_rejected/give_up … |
 | `supabase/functions/check-driver-alerts/thresholds.test.ts` | 5 | sem nada configurado usa os padroes de fabrica · os minutos configurados na tela valem quando o pedido nao tem ajuste · o ajuste do pedido vence a configuracao da tela · critico configurado abaixo do aviso e respeitado (o dono mandou) … |
 | `supabase/functions/check-external-api/classify.test.ts` | 5 | 2xx e ok · credencial recusada vira degraded com o codigo na mensagem · 429 e quota, nao queda · 5xx e down … |
 | `supabase/functions/geo-gateway/rate-limit.test.ts` | 5 | service_role nao tem sub: vira null (sem balde por usuario) · usuario comum usa o sub; sem sub cai em anon · chamada interna nao consume o balde mesmo passando de 20 rotas · a mesma chamada interna nao bloqueia o usuario real no mesmo minuto … |
 | `supabase/functions/job-worker/notification-bridge.test.ts` | 5 | M4: chegada na coleta avisa o motorista · M4: sem motorista nao ha aviso · M4: sem pedido nao ha aviso · M4: evento que fala com o contato da coleta nao vira aviso ao motorista … |
+| `supabase/functions/lalamove-api/cancel-204.test.ts` | 5 | runtime: 204 com corpo lanca (a causa raiz continua valendo) · borda: 204 do upstream vira 200 com o corpo JSON intacto · borda: erro real (404/422/500) nao e mascarado · index.ts: a normalizacao do 204 continua na borda e nao foi removida … |
 | `supabase/functions/lalamove-uapi/statement-history.test.ts` | 5 | pagina anterior incompleta prova o fim do historico · pagina anterior cheia nao prova nada · sem pagina anterior no snapshot nao ha prova · pagina vazia mantem o formato da UAPI … |
+| `supabase/functions/send-notification/fallback.test.ts` | 5 | bitrix24 nao e aceito como canal de fallback · canais que o dispatch conhece continuam aceitos · a lista cobre exatamente os cases do switch de dispatch · o laco de fallback recusa antes de chamar dispatch e registra o motivo … |
 | `src/hooks/useNotificationHistory.test.ts` | 4 | historico de notificacoes lendo o ledger (etapa 138) · mapeia a linha de notification_messages para a timeline · linha sem telefone, alerta ou tentativa continua renderizavel · soma ledger e legado no mesmo criterio dos cards |
 | `src/hooks/__tests__/useFeatureFlags.test.ts` | 4 | useFeatureFlag · expõe isEnabled=true quando a flag existe e está habilitada · expõe isEnabled=false quando a flag existe mas está desligada · cai para false quando a flag não existe (kill-switch seguro) |
 | `src/hooks/__tests__/useIncidents.test.ts` | 4 | useIncidents · deve buscar e mapear incidentes corretamente · deve lidar com erro na busca · deve retornar lista vazia quando sem dados |
@@ -2378,6 +2385,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/ResetPasswordPage.gate.test.tsx` | 4 | ResetPasswordPage - gate de sessao (etapa 195) · sessao comum logada NAO libera o formulario · PASSWORD_RECOVERY libera o formulario · link com type=recovery no hash libera mesmo antes do evento chegar |
 | `supabase/functions/_shared/approachRange.test.ts` | 4 | aceita raio e ETA dentro da faixa · recusa raio fora da faixa · recusa ETA fora da faixa · metadata sem os campos continua valido |
 | `supabase/functions/_shared/httpTimeout.test.ts` | 4 | comPrazo aborta o fetch que nunca responde · comPrazo deixa passar a resposta normal · comPrazo respeita o signal do chamador · ehTimeout nao confunde erro de rede com prazo |
+| `supabase/functions/_shared/vehicleType.test.ts` | 4 | catalogo: os 14 serviceTypes do CHECK sao aceitos · todo serviceType do catalogo vira um valor valido do enum · LALAGO (padrao da tela) nao derruba mais o insert · tipo desconhecido nao vaza para o enum nem para o CHECK |
 | `supabase/functions/job-worker/geo-freshness.test.ts` | 4 | posicao dentro da janela nao bloqueia rota/ETA · posicao velha e barrada com o motivo e a idade · tracking orfao (GPS de meses atras) nunca recalcula · sem data de atualizacao tambem bloqueia |
 | `supabase/functions/lalamove-token-refresh/session-renewal.test.ts` | 4 | refresh_token no tamanho mínimo é utilizável · refresh_token abaixo do mínimo não é utilizável · refresh_token vazio, nulo ou ausente não é utilizável · espaços nas pontas não contam como tamanho |
 | `supabase/functions/simulate-driver-movement/gate-simulacao.test.ts` | 4 | edge: o 403 de ambiente traz o codigo SIMULATION_DISABLED · edge: o 403 de papel continua sem codigo (mensagem de permissao) · app: 403 de ambiente e 403 de papel dao mensagens diferentes · app: o botao Simular so aparece quando a simulacao pode funcionar |
@@ -2509,6 +2517,7 @@ _nenhum item encontrado_
 | `notify_webhook_security_event` | `supabase/functions/lalamove-webhook/index.ts` |
 | `sendNotification` | `supabase/functions/lalamove-webhook/index.ts` |
 | `resend.emails.send` | `supabase/functions/new-device-alert/index.ts` |
+| `notify_bitrix24_task` | `supabase/functions/send-notification/fallback-channels.ts` |
 | `invoke(` | `supabase/functions/send-notification/index.ts` |
 | `notifyFieldByChannel` | `supabase/functions/send-notification/index.ts` |
 | `notify_bitrix24_task` | `supabase/functions/send-notification/index.ts` |
@@ -2562,6 +2571,7 @@ _nenhum item encontrado_
 | Dashboard (item 51 — papel mínimo viewer) */} | `src/App.tsx` |
 | * Gráfico de tendência de longo prazo (série mensal agregada) da proporção de | `src/components/admin/telemetry/ContractVersionMonthlyTrend.tsx` |
 | Tendência de longo prazo (série mensal consolidada) */} | `src/components/admin/telemetry/ContractVersionUsagePanel.tsx` |
+| "urgente" no indicador, ela não pode continuar parecendo "atenção" aqui. | `src/components/approvals/WaitingTimeCounter.tsx` |
 | Check permission | `src/components/auth/PermissionGate.tsx` |
 | normalmente; so 18 das 49 rotas tinham a flag. Quem deve ficar sem declara | `src/components/auth/ProtectedRoute.tsx` |
 | MFA required but no verified factor -> must enroll first | `src/components/auth/ProtectedRoute.tsx` |
@@ -2588,6 +2598,7 @@ _nenhum item encontrado_
 | 24 * 60) return { valid: false as const, iso: '', error: 'Agendamento máximo: 30 dias' }; | `src/components/orders/NewOrderDialog.tsx` |
 | Validação E.164 dos telefones (Lalamove v3 exige celular BR válido). | `src/components/orders/NewOrderDialog.tsx` |
 | geocodificacao no formulario, enviamos apenas o endereco — a API | `src/components/orders/NewOrderDialog.tsx` |
+| operador NAO pode ver "sucesso" — o pedido existe, foi cobrado e nao esta | `src/components/orders/NewOrderDialog.tsx` |
 | silencioso: não deve bloquear o fluxo do pedido */}); | `src/components/orders/NewOrderDialog.tsx` |
 | Item Information (Lalamove v3) — apenas serviços que aceitam `item` */} | `src/components/orders/NewOrderDialog.tsx` |
 | * Teto por importacao — acima disso o arquivo deve ser dividido. */ | `src/components/orders/csvImport.ts` |
@@ -2737,6 +2748,7 @@ _nenhum item encontrado_
 | O handler DEVE remover `action`/`orderId` antes de repassar (passo 5 das notas). | `supabase/functions/_shared/schemas.ts` |
 | - Fire-and-forget: NUNCA deve quebrar ou atrasar o fluxo principal. | `supabase/functions/_shared/telemetry.ts` |
 | Ambiente sem credenciais (ex.: testes): apenas log. | `supabase/functions/_shared/telemetry.ts` |
+| * A regra e gravar o serviceType real em `service_type` (text com CHECK dos 14 | `supabase/functions/_shared/vehicleType.ts` |
 | coleta - via Avenida" com um "A" acentuado custa 2. A regra e agressiva de | `supabase/functions/_shared/channels/sms.ts` |
 | é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais. | `supabase/functions/_shared/channels/zapp.ts` |
 | Sem prazo explícito vale o TTL padrão: alerta de pedido entregue meia | `supabase/functions/_shared/channels/zapp.ts` |
@@ -2853,7 +2865,4 @@ _nenhum item encontrado_
 | `max(updated_at)`) enquanto um destes parou de ser coletado — a regra por | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | Anti-WAF headers required for UAPI | `supabase/functions/lalamove-uapi/index.ts` |
 | Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, uma UAPI | `supabase/functions/lalamove-uapi/index.ts` |
-| lenta prende a requisicao ate o limite da plataforma e o operador nao recebe | `supabase/functions/lalamove-uapi/index.ts` |
-| não pode cair na sessão nova — antes ele pegava "a linha ativa do | `supabase/functions/lalamove-uapi/index.ts` |
-| Etapa 183: prazo na chamada ao terceiro. | `supabase/functions/lalamove-uapi/index.ts` |
-| … +53 linhas — lista completa em `context.json` | |
+| … +56 linhas — lista completa em `context.json` | |

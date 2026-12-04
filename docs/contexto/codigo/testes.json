@@ -14,30 +14,30 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 272,
+ "total": 277,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 9,
-  "edge (deno)": 81,
+  "edge (deno)": 85,
   "guard (node --test)": 34,
-  "unit (vitest)": 138
+  "unit (vitest)": 139
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 83
+   "arquivos": 87
   },
   {
    "padrao": "co-localizado (__tests__)",
    "arquivos": 79
   },
   {
-   "padrao": "guards em scripts/",
+   "padrao": "co-localizado (*.test)",
    "arquivos": 47
   },
   {
-   "padrao": "co-localizado (*.test)",
-   "arquivos": 46
+   "padrao": "guards em scripts/",
+   "arquivos": 47
   },
   {
    "padrao": "e2e/",
@@ -1514,11 +1514,11 @@
   {
    "arquivo": "src/lib/orderErrors.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 48,
+   "linhas": 60,
    "testa": [
     "src/lib/orderErrors.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/lib/phone.test.ts",
@@ -1555,6 +1555,17 @@
     "src/lib/uapiSnapshot.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/lib/urgency.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 72,
+   "testa": [
+    "src/components/approvals/UrgencyIndicator.tsx",
+    "src/components/approvals/WaitingTimeCounter.tsx",
+    "src/lib/urgency.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/utils.test.ts",
@@ -1809,6 +1820,13 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 45,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/geo-precision.test.ts",
    "tipo": "edge (deno)",
    "linhas": 27,
@@ -1964,6 +1982,15 @@
     "supabase/functions/_shared/template.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/vehicleType.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 36,
+   "testa": [
+    "supabase/functions/_shared/vehicleType.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
@@ -2159,6 +2186,13 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/lalamove-api/cancel-204.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 62,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/lalamove-api/coordinates.test.ts",
    "tipo": "edge (deno)",
    "linhas": 172,
@@ -2323,6 +2357,15 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/send-notification/fallback.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 48,
+   "testa": [
+    "supabase/functions/send-notification/fallback-channels.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/send-notification/message-id.test.ts",
    "tipo": "edge (deno)",
    "linhas": 60,
@@ -2380,7 +2423,7 @@
   {
    "arquivo": "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 39,
+   "linhas": 35,
    "testa": [],
    "casos": 4
   },
@@ -2512,6 +2555,8 @@
   "scripts/ui-audit/width-check.mjs": 1,
   "scripts/vercel/verify-release-targets.mjs": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
+  "src/components/approvals/UrgencyIndicator.tsx": 1,
+  "src/components/approvals/WaitingTimeCounter.tsx": 1,
   "src/components/auth/ProtectedRoute.tsx": 2,
   "src/components/dashboard/OrdersTable.tsx": 1,
   "src/components/dashboard/UAPIStatusCards.tsx": 1,
@@ -2621,6 +2666,7 @@
   "src/lib/uapiErrors.ts": 3,
   "src/lib/uapiSnapshot.ts": 1,
   "src/lib/uapiStatement.ts": 1,
+  "src/lib/urgency.ts": 1,
   "src/lib/utils.ts": 1,
   "src/pages/AdminTelemetriaPage.tsx": 1,
   "src/pages/AdvancedReportsPage.tsx": 1,
@@ -2671,6 +2717,7 @@
   "supabase/functions/_shared/schemas.ts": 3,
   "supabase/functions/_shared/specialRequests.ts": 1,
   "supabase/functions/_shared/template.ts": 1,
+  "supabase/functions/_shared/vehicleType.ts": 1,
   "supabase/functions/bitrix24-process-queue/concurrency.ts": 1,
   "supabase/functions/check-driver-alerts/index.ts": 1,
   "supabase/functions/check-external-api/cache.ts": 1,
@@ -2706,6 +2753,7 @@
   "supabase/functions/new-device-alert/client-ip.ts": 1,
   "supabase/functions/passkey-login/verify.ts": 1,
   "supabase/functions/route-analyzer/gate.ts": 1,
+  "supabase/functions/send-notification/fallback-channels.ts": 1,
   "supabase/functions/send-notification/message-id.ts": 1,
   "supabase/functions/send-notification/quiet-hours.ts": 1,
   "supabase/functions/send-notification/recipients.ts": 1,

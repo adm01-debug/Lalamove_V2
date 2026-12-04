@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d4da57ef210caee05a9f48f4ee804702c807bfe9",
+  "commit": "44e7f274ffd2c6ef1d02cfd38c597e13413cd3cc",
   "branch": "main",
-  "data_commit": "2026-12-04T15:46:53-03:00",
+  "data_commit": "2026-12-04T17:16:33-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "44e7f27",
+    "data": "2026-12-04",
+    "assunto": "fix(pedido): pedido pago na Lalamove volta a ser gravado + etapas 011, 014, 015, 029, 030, 038, 262, 263, 264 (#714)"
+   },
+   {
+    "sha": "020e401",
+    "data": "2026-12-04",
+    "assunto": "chore(docs): registra 13 etapas ja entregues que nao estavam marcadas (#718)"
+   },
    {
     "sha": "d4da57e",
     "data": "2026-12-04",
@@ -121,27 +131,17 @@
     "sha": "afa1817",
     "data": "2026-12-04",
     "assunto": "fix: job_queue sem policies permissivas (042) e assinatura v3 do proxy llm-wh (048) (#615)"
-   },
-   {
-    "sha": "5de9eda",
-    "data": "2026-12-04",
-    "assunto": "fix(alertas): webhook e quota param de morrer em alerts (#613)"
-   },
-   {
-    "sha": "2a9aec7",
-    "data": "2026-12-04",
-    "assunto": "fix(geo): geo_evaluate_tracking volta a preencher v_notify_del e v_driver_name (#592)"
    }
   ],
-  "arquivos_mudados_7d": 401,
+  "arquivos_mudados_7d": 414,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 104
+    "mudancas": 107
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 86
+    "mudancas": 88
    },
    {
     "pasta": "src/components/ui",
@@ -157,14 +157,18 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 28
+   },
+   {
+    "pasta": "supabase/functions/send-notification",
     "mudancas": 26
    },
    {
@@ -184,26 +188,22 @@
     "mudancas": 23
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 23
-   },
-   {
     "pasta": "src/lib/__tests__",
     "mudancas": 22
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 86
+    "mudancas": 88
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "package-lock.json",
@@ -215,18 +215,18 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 15
    },
    {
-    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
     "mudancas": 13
    },
    {
-    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
+    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 13
    },
    {
@@ -234,8 +234,8 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 12
+    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "mudancas": 11
    },
    {
     "arquivo": "scripts/uapi-collector/collect.mjs",
@@ -254,6 +254,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/LiveMapPage.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/functions/external-companies/index.ts",
     "mudancas": 9
    },
@@ -262,12 +266,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
+    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
-    "mudancas": 8
+    "arquivo": "src/components/layout/AppLayout.tsx",
+    "mudancas": 7
    },
    {
     "arquivo": "src/components/layout/sidebar-config.ts",
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/hooks/useLalamove.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useLalamoveUapi.ts",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1285,
-  "arquivos_codigo": 847,
-  "linhas_codigo": 155502,
+  "arquivos_total": 1294,
+  "arquivos_codigo": 855,
+  "linhas_codigo": 155899,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -322,9 +322,9 @@
   "hooks": 100,
   "edge_functions": 28,
   "tabelas": 95,
-  "migrations": 227,
+  "migrations": 228,
   "cron_jobs": 25,
-  "testes": 272,
+  "testes": 277,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -528,11 +528,11 @@
   },
   "src/components": {
    "arquivos": 175,
-   "linhas": 31281
+   "linhas": 31266
   },
   "src/hooks": {
    "arquivos": 131,
-   "linhas": 21411
+   "linhas": 21404
   },
   "src/i18n": {
    "arquivos": 1,
@@ -543,8 +543,8 @@
    "linhas": 5390
   },
   "src/lib": {
-   "arquivos": 81,
-   "linhas": 6400
+   "arquivos": 83,
+   "linhas": 6510
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -552,7 +552,7 @@
   },
   "src/pages": {
    "arquivos": 100,
-   "linhas": 22670
+   "linhas": 22669
   },
   "src/services": {
    "arquivos": 1,
@@ -571,8 +571,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 185,
-   "linhas": 36396
+   "arquivos": 191,
+   "linhas": 36706
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -594,19 +594,19 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1552
+   "linhas": 1571
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/index.ts",
+   "linhas": 1395
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
    "linhas": 1377
   },
   {
-   "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1353
-  },
-  {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
-   "linhas": 1205
+   "linhas": 1215
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",

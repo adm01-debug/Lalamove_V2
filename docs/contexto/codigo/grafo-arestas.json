@@ -179,10 +179,12 @@
   "src/components/approvals/UrgencyIndicator.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/urgency.ts",
    "src/lib/utils.ts",
    "src/utils/timeUtils.ts"
   ],
   "src/components/approvals/WaitingTimeCounter.tsx": [
+   "src/lib/urgency.ts",
    "src/lib/utils.ts",
    "src/utils/timeUtils.ts"
   ],
@@ -1523,8 +1525,7 @@
    "src/components/ui/separator.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useLoginLockout.ts",
-   "src/integrations/lovable/index.ts",
-   "src/lib/authRedirect.ts"
+   "src/integrations/lovable/index.ts"
   ],
   "src/pages/Bitrix24Page.tsx": [
    "src/components/ui/badge.tsx",
@@ -2578,6 +2579,7 @@
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/specialRequests.ts",
    "supabase/functions/_shared/telemetry.ts",
+   "supabase/functions/_shared/vehicleType.ts",
    "supabase/functions/lalamove-api/coordinates.ts",
    "supabase/functions/lalamove-api/geocode-fallback.ts",
    "supabase/functions/lalamove-api/signature.ts"
@@ -2692,6 +2694,7 @@
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/_shared/template.ts",
+   "supabase/functions/send-notification/fallback-channels.ts",
    "supabase/functions/send-notification/message-id.ts",
    "supabase/functions/send-notification/quiet-hours.ts",
    "supabase/functions/send-notification/recipients.ts",
