@@ -584,7 +584,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 288 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
 - [ ] 289 — Deferimento por horário de silêncio perde os destinatários do pedido — onda 8 — Baixa
 - [ ] 290 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos) — onda 8 — Baixa
-- [ ] 291 — .lintstagedrc configurado sem lint-staged, husky nem prettier instalados — onda 8 — Baixa
+- [x] 291 — .lintstagedrc configurado sem lint-staged, husky nem prettier instalados — onda 8 — Baixa
+  - Etapa 291: `.lintstagedrc` removido (opção a do plano; `.prettierrc` mantido conforme o ajuste do revisor). Prova: `package.json` sem `lint-staged`, `prettier`, `husky` nem script `prepare`; `.husky` inexistente; nenhuma referência ao arquivo fora de `docs/qa`.
 - [ ] 292 — A PR automatica do inventario semanal nasce sem CI e, com os required checks ativos, nao tem como ser mergeada — onda 8 — Baixa
 - [ ] 293 — Atualização automática de dependência vulnerável está desligada num repositório público — onda 8 — Baixa
 - [ ] 294 — Doc e teste de integração afirmam um gate de IP no webhook da Lalamove que o código só registra em log — e o teste passa por acaso — onda 8 — Baixa
