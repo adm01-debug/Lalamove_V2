@@ -557,8 +557,10 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 251 — CSV de Relatórios traz a coluna "Tempo Médio (min)" sempre zerada — onda 7 — Média
 - [ ] 252 — Rate Limiting: "Total Requests" conta linhas de log (teto 500) ignorando request_count, e o gráfico "Últimas 24 horas" são os últimos 24 registros — onda 7 — Média
 - [x] 253 — SLO: o "orçamento de erro" da latência não é orçamento — indicador saudável aparece com 0% livre — onda 7 — Média
-- [ ] 254 — Saúde geral cai para "degradado" sem incidente: sistema ocioso e ausência de canais realtime são tratados como falha — onda 7 — Média
-- [ ] 255 — Score de Performance mostra 0/100 "Ruim" quando ainda não há métricas e normaliza o resultado pelo que foi coletado — onda 7 — Média
+- [x] 254 — Saúde geral cai para "degradado" sem incidente: sistema ocioso e ausência de canais realtime são tratados como falha — onda 7 — Média
+  - Etapa 254: checkCache passa a ler cache_status.is_stale (ociosidade deixa de ser degradação) e checkRealtime conta canais com state 'joined'. 4 testes em src/hooks/__tests__/healthChecks.ociosidade.test.ts; 4 falham sem a correção (prova via git stash).
+- [x] 255 — Score de Performance mostra 0/100 "Ruim" quando ainda não há métricas e normaliza o resultado pelo que foi coletado — onda 7 — Média
+  - Etapa 255: OverallScoreCard recebe `collected` e renderiza 'Aguardando coleta' com travessão quando nenhuma métrica chegou. 2 testes em src/pages/__tests__/PerformanceDashboardPage.score.test.tsx; o primeiro falha sem a correção.
 - [ ] 256 — Command palette lista todas as rotas de administração sem filtro de papel e fica ativa na tela pública de login — onda 7 — Média
 - [ ] 257 — Menu lateral não sabe expressar o papel 'operator', então o viewer vê 7 itens que a rota recusa — onda 7 — Média
 - [ ] 258 — Navegação mobile ignora o RBAC por completo: viewer vê e toca em Aprovações, Webhooks, Regras de Risco e Configurações — onda 7 — Média
