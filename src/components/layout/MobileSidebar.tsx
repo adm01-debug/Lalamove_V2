@@ -16,7 +16,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState, useEffect } from 'react';
 import { BackButton } from '@/components/ui/back-button';
-import { meetsRole, getHighestRole } from '@/lib/roles';
+import { meetsRole, getHighestRole, type AppRole } from '@/lib/roles';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
@@ -27,7 +27,7 @@ interface MenuItem {
   label: string;
   icon: React.ElementType;
   badgeType?: 'alerts' | 'approvals' | 'incidents';
-  requiredRole?: 'admin' | 'manager';
+  requiredRole?: AppRole;
 }
 
 interface MenuCategory {
@@ -36,7 +36,7 @@ interface MenuCategory {
   icon: React.ElementType;
   items: MenuItem[];
   defaultOpen?: boolean;
-  requiredRole?: 'admin' | 'manager';
+  requiredRole?: AppRole;
 }
 
 const menuCategories: MenuCategory[] = [
@@ -48,8 +48,8 @@ const menuCategories: MenuCategory[] = [
     items: [
       { id: 'dashboard', path: '/', label: 'Dashboard', icon: LayoutDashboard },
       { id: 'dashboard-alias', path: '/dashboard', label: 'Dashboard (alias)', icon: LayoutDashboard },
-      { id: 'orders', path: '/orders', label: 'Pedidos', icon: Package },
-      { id: 'drivers', path: '/drivers', label: 'Motoristas', icon: Users },
+      { id: 'orders', path: '/orders', label: 'Pedidos', icon: Package, requiredRole: 'operator' },
+      { id: 'drivers', path: '/drivers', label: 'Motoristas', icon: Users, requiredRole: 'operator' },
     ]
   },
   {
@@ -58,10 +58,10 @@ const menuCategories: MenuCategory[] = [
     icon: Gauge,
     items: [
       { id: 'approvals', path: '/approvals', label: 'Aprovações', icon: Shield, badgeType: 'approvals', requiredRole: 'manager' },
-      { id: 'incidents', path: '/incidents', label: 'Incidentes', icon: AlertTriangle, badgeType: 'incidents' },
+      { id: 'incidents', path: '/incidents', label: 'Incidentes', icon: AlertTriangle, badgeType: 'incidents', requiredRole: 'operator' },
       { id: 'map', path: '/map', label: 'Mapa ao Vivo', icon: Map },
       { id: 'live-map', path: '/live-map', label: 'Mapa ao Vivo', icon: Map },
-      { id: 'evaluations', path: '/evaluations', label: 'Avaliações', icon: ClipboardCheck },
+      { id: 'evaluations', path: '/evaluations', label: 'Avaliações', icon: ClipboardCheck, requiredRole: 'operator' },
     ]
   },
   {
@@ -154,7 +154,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
   useSidebarCountsRealtime(refetchCounts);
 
   // Role hierarchy for filtering (fonte única em @/lib/roles, item 48)
-  const hasRequiredRole = (required?: 'admin' | 'manager') => meetsRole(userRole, required);
+  const hasRequiredRole = (required?: AppRole) => meetsRole(userRole, required);
 
   const filteredCategories = menuCategories
     .filter(cat => hasRequiredRole(cat.requiredRole))
