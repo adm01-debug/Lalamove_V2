@@ -98,7 +98,18 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   **Risco aberto para o dono:** não há **nenhum** fator MFA verificado (`auth.mfa_factors` = 0). Como as três
   policies de escrita exigem `is_aal2()`, a tela `/roles` não salva para ninguém até o primeiro admin inscrever
   MFA — é a etapa 195 + MFA dos admins.
-- [ ] 015 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco — onda 1 — Crítica
+- [x] 015 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco — onda 1 — Crítica
+
+  **Prova (etapa 015).** Em produção, `select enum_range(null::public.vehicle_type)` devolve só
+  `MOTORCYCLE | CAR | VAN | TRUCK`, e `lalamove_orders` tem 50 linhas com **`service_type` 100% nulo** — a edge
+  nunca gravou o tipo comercial. Simulação do comportamento antigo: **12 dos 14 serviceTypes** do catálogo são
+  rejeitados pelo enum (inclusive `LALAGO`, o default da tela), o que explica o pedido cobrado e invisível.
+  Correção: `supabase/functions/_shared/vehicleType.ts` (fonte única) mapeia os 14 para o enum e
+  `lalamove-api/index.ts` grava `service_type` (text, CHECK dos 14 já validado em produção) + `vehicle_type`
+  derivado, agora **checando `insertError`** e devolvendo `ORDER_NOT_PERSISTED` com o `orderId` em vez de engolir.
+  O diálogo passou a mostrar "Pedido criado, mas não registrado aqui" com o ID, e não mais "sucesso".
+  `deno test _shared/vehicleType.test.ts` → 4 passed; `orderErrors.test.ts` → 9 passed; `deno check` da edge limpo.
+
 - [x] 016 — Chave do dispatcher em texto puro no cron e publishable literal na migration
   > **Causa (evidência):** `20261123190000_cron_check_driver_alerts.sql:41-56` usava `format(%L, v_key)`, gravando a chave do vault DENTRO de `cron.job.command`; `20261122140000_fix_crons_dispatcher.sql:119,133` também. `get_cron_jobs_status()` (`20251226010001:126-146`) era `SECURITY DEFINER` sem checagem de papel e devolvia `cron.job` inteiro — qualquer conta logada lia a chave.
   > **Correção:** migration `20261128150000_cron_invoke_edge_vault.sql` — cria `public.invoke_edge(p_fn, p_body)` (URL e chave resolvidas do vault em tempo de execução), reagenda `check-driver-alerts`, `escalate-unacknowledged-alerts` e `lalamove_uapi_token_refresh_hourly` só quando o comando ainda carrega `apikey`/`net.http_post`, exige admin em `get_cron_jobs_status()` e revoga PUBLIC/anon/authenticated das duas funções.
