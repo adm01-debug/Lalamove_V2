@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "command": "eslint . --format json",
-  "eslintVersion": "10.16.0",
+  "eslintVersion": "10.15.0",
   "eslintConfigSha256": "09102ff53c2360e783cab23aec3841f718d47023a7f5629b4c6efe17456ade2f",
   "files": [
     {
