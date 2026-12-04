@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (711)",
+   "TypeScript (713)",
    "SQL (233)",
    "JavaScript (116)",
    "Markdown (115)",
@@ -936,6 +936,10 @@
    },
    {
     "host": "evil.tld",
+    "arquivos": 1
+   },
+   {
+    "host": "example.invalid",
     "arquivos": 1
    },
    {

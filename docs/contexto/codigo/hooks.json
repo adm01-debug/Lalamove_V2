@@ -1544,7 +1544,7 @@
    "hooks_exportados": [
     "useLalamoveQuota"
    ],
-   "linhas": 150,
+   "linhas": 195,
    "dominio": "hooks",
    "tabelas": [
     "lalamove_rate_limits"
@@ -1559,7 +1559,7 @@
    "usado_por_arquivos": [
     "src/pages/LalamoveQuotaPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useLalamoveUapi.ts",

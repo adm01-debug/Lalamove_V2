@@ -100,7 +100,7 @@
     "pages/reports",
     "services"
    ],
-   "coberto_por_testes": 14,
+   "coberto_por_testes": 15,
    "orfao": false
   },
   {

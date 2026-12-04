@@ -21,8 +21,8 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (77)",
-   "co-localizado (__tests__) (70)",
+   "supabase/functions/<edge> (78)",
+   "co-localizado (__tests__) (71)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "fix: mapa avisa e cai para o basemap quando o tile gratuito falha (#646)",
-   "fix(seguranca): CORS das edges passa a ecoar a origem da requisicao (#674)",
-   "fix(bitrix24): fila nao duplica atividade e refresh de token vira condicional (#675)",
-   "ci: liga a cobertura do vitest e aplica o piso real medido (#678)",
-   "ci: adiciona timeout e concurrency em todos os jobs do ci.yml (#677)"
+   "fix(mapa): mini-mapa do pedido usa o mesmo provedor da tela de rastreamento (#666)",
+   "fix(lgpd): opt-out conferido no ponto unico de saida das notificacoes (#658)",
+   "fix(lalamove): deadline no upstream das edges api e uapi (#655)",
+   "fix(quota): contagem de chamadas passa a vir do banco, nao da amostra (#650)",
+   "fix: mapa avisa e cai para o basemap quando o tile gratuito falha (#646)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

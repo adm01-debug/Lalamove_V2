@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "a654658c1088fc0790b1be51f61d7e9c5fbfa4cc",
+  "commit": "4c804b0e44423d3bcdb4f0fb768f359fdc2dd12a",
   "branch": "main",
-  "data_commit": "2026-12-04T07:54:46-03:00",
+  "data_commit": "2026-12-04T07:55:06-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4c804b0",
+    "data": "2026-12-04",
+    "assunto": "fix(mapa): mini-mapa do pedido usa o mesmo provedor da tela de rastreamento (#666)"
+   },
+   {
+    "sha": "faeedf4",
+    "data": "2026-12-04",
+    "assunto": "fix(lgpd): opt-out conferido no ponto unico de saida das notificacoes (#658)"
+   },
+   {
+    "sha": "cb06e6f",
+    "data": "2026-12-04",
+    "assunto": "fix(lalamove): deadline no upstream das edges api e uapi (#655)"
+   },
+   {
+    "sha": "b3cf9e8",
+    "data": "2026-12-04",
+    "assunto": "fix(quota): contagem de chamadas passa a vir do banco, nao da amostra (#650)"
+   },
    {
     "sha": "a654658",
     "data": "2026-12-04",
@@ -111,29 +131,9 @@
     "sha": "cc467d5",
     "data": "2026-12-04",
     "assunto": "fix(mapa): Google Earth 3D avisa quando nao carrega e some do seletor sem a biblioteca (#665)"
-   },
-   {
-    "sha": "6d07c78",
-    "data": "2026-12-04",
-    "assunto": "fix(alertas): impede sobrescrita entre abas e fechamento prematuro na configuracao de alerta (#668)"
-   },
-   {
-    "sha": "fe252b5",
-    "data": "2026-12-04",
-    "assunto": "fix(geo): painel de bloqueio nao informa 0 permitidos / 25 bloqueados quando a carga falha (#669)"
-   },
-   {
-    "sha": "6b15a47",
-    "data": "2026-12-04",
-    "assunto": "fix(auth): /reset-password so aceita a sessao criada pelo link de recuperacao (#671)"
-   },
-   {
-    "sha": "00963a5",
-    "data": "2026-12-04",
-    "assunto": "test(e2e): rota inexistente passa a exigir a pagina 404, nao so o body visivel (#672)"
    }
   ],
-  "arquivos_mudados_7d": 320,
+  "arquivos_mudados_7d": 328,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 67
+    "mudancas": 66
    },
    {
     "pasta": "src/components/ui",
@@ -153,18 +153,18 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 31
-   },
-   {
-    "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 27
+    "mudancas": 30
    },
    {
     "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 29
+   },
+   {
+    "pasta": "supabase/functions/geo-gateway",
     "mudancas": 27
    },
    {
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
@@ -210,15 +210,15 @@
     "mudancas": 21
    },
    {
-    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 16
+    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 14
    },
    {
@@ -226,8 +226,8 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 13
+    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/uapi-collector/collect.mjs",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1260,
-  "arquivos_codigo": 826,
-  "linhas_codigo": 153349,
+  "arquivos_total": 1262,
+  "arquivos_codigo": 828,
+  "linhas_codigo": 153764,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 222,
   "cron_jobs": 24,
-  "testes": 255,
+  "testes": 257,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -520,11 +520,11 @@
   },
   "src/components": {
    "arquivos": 172,
-   "linhas": 30614
+   "linhas": 30695
   },
   "src/hooks": {
-   "arquivos": 128,
-   "linhas": 21195
+   "arquivos": 129,
+   "linhas": 21340
   },
   "src/i18n": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 97,
-   "linhas": 22325
+   "linhas": 22335
   },
   "src/services": {
    "arquivos": 1,
@@ -563,8 +563,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 176,
-   "linhas": 35671
+   "arquivos": 177,
+   "linhas": 35850
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -586,7 +586,7 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1524
+   "linhas": 1556
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1315
+   "linhas": 1373
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
@@ -602,7 +602,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-   "linhas": 1179
+   "linhas": 1195
   },
   {
    "arquivo": "src/pages/MessagingSettingsPage.tsx",

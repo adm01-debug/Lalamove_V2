@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a654658c10` · branch `main` · 2026-12-04 10:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c804b0e44` · branch `main` · 2026-12-04 11:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1192,6 +1192,10 @@ _nenhum item encontrado_
   ```
   const m = googleMap.current; if (!m) return; const g = window.google as unknown as { maps: GoogleMapsNamespace }; const path = toGooglePath(expectedRoute); if (googleRoute.current) { googleRoute.current.setPath(path); } else if (path.length > 1) { googleRoute.current = new g.maps.Polyline({ path, map: m, strokeColor: '#38bdf8', strokeWeight: 4, strokeOpacity: 0.9, }); } const wanted = [ { lat: pickup?.lat ?? null, lng: pickup?.lng ?? null, color: '#22c55e' }, { lat: delivery?.lat ?? null, lng: d …
   ```
+- **apply()** — `src/components/map/OrderTrackingMap.tsx`
+  ```
+  applyRasterOverlay(m, rasterProvider);
+  ```
 - **applyRasterOverlay(map: mapboxgl.Map, provider: RasterProvider, onTileError?: ()** — `src/components/map/mapLayers.ts`
   ```
   void,
@@ -1533,6 +1537,7 @@ _nenhum item encontrado_
 | `DEFAULT_BIAS_RADIUS_M` | `50` | `src/hooks/useGeoSearch.ts` |
 | `INCIDENTS_PAGE_SIZE` | `1000` | `src/hooks/useIncidents.ts` |
 | `HOURS_LOOKBACK` | `24` | `src/hooks/useLalamoveQuota.ts` |
+| `SAMPLE_LIMIT` | `2000` | `src/hooks/useLalamoveQuota.ts` |
 | `PAGE_SIZE` | `20` | `src/hooks/useLalamoveUapi.ts` |
 | `ATTRIBUTION` | `'© Mapbox © OpenStreetMap'` | `src/hooks/useMapbox.ts` |
 | `HISTORY_LIMIT` | `200` | `src/hooks/useNotificationHistory.ts` |
@@ -1606,6 +1611,9 @@ _nenhum item encontrado_
 | `ETA_MIN_MOVED_M` | `300` | `supabase/functions/job-worker/index.ts` |
 | `GEO_POSITION_MAX_AGE_MIN` | `120` | `supabase/functions/job-worker/index.ts` |
 | `LALAMOVE_MARKET` | `'BR'` | `supabase/functions/lalamove-api/index.ts` |
+| `TIMEOUT_MS` | `25` | `supabase/functions/lalamove-api/index.ts` |
+| `DEADLINE_MS` | `45` | `supabase/functions/lalamove-api/index.ts` |
+| `BULK_DEADLINE_MS` | `240` | `supabase/functions/lalamove-api/index.ts` |
 | `TIMEOUT_MS` | `25` | `supabase/functions/lalamove-gateway/index.ts` |
 | `REFRESH_AFTER_HOURS` | `20` | `supabase/functions/lalamove-token-refresh/index.ts` |
 | `EXPIRY_HOURS` | `24` | `supabase/functions/lalamove-token-refresh/index.ts` |
@@ -1621,6 +1629,7 @@ _nenhum item encontrado_
 | `HLANG` | `'pt_BR'` | `supabase/functions/lalamove-uapi/index.ts` |
 | `APP_VERSION` | `'5.37.0'` | `supabase/functions/lalamove-uapi/index.ts` |
 | `APP_REVISION` | `'53700'` | `supabase/functions/lalamove-uapi/index.ts` |
+| `TIMEOUT_MS` | `25` | `supabase/functions/lalamove-uapi/index.ts` |
 | `VERIFICATION_WINDOW_MS` | `2` | `supabase/functions/lalamove-uapi/session-health.ts` |
 | `STATEMENT_PAGE_SIZE` | `20` | `supabase/functions/lalamove-uapi/statement-history.ts` |
 | `RATE_LIMIT_WINDOW_MS` | `60000` | `supabase/functions/lalamove-webhook/index.ts` |
@@ -1778,7 +1787,6 @@ _nenhum item encontrado_
 | 1 | `src/hooks/useGeoSearch.ts` |
 | 500 | `src/hooks/useGeoSearch.ts` |
 | 1 | `src/hooks/useJobQueue.ts` |
-| 2000 | `src/hooks/useLalamoveQuota.ts` |
 | 1 | `src/hooks/useMessaging.ts` |
 | 200 | `src/hooks/useMessaging.ts` |
 | 60 | `src/hooks/useMessaging.ts` |
@@ -2162,7 +2170,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2076 testes em 205 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2084 testes em 207 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2183,10 +2191,10 @@ _nenhum item encontrado_
 | `src/lib/__tests__/roles.test.ts` | 20 | roleHierarchy · admin > manager > operator > viewer · ROLE_ORDER é a sequência crescente dos papéis · roleLevel … |
 | `src/utils/__tests__/timeUtils.test.ts` | 20 | getElapsedTime · deve calcular segundos corretamente · deve calcular minutos corretamente · deve calcular horas corretamente … |
 | `supabase/functions/_shared/messaging/dispatch.test.ts` | 20 | etapa 145: modo sombra decide o canal e nao envia nada · etapa 88: a rota do banco define a ordem (cancelamento sai por SMS) · etapa 88: whatsapp desligado no kill switch sobra o SMS · etapa 79: numero sem whatsapp nao insiste no whatsapp … |
+| `supabase/functions/_shared/messaging/router.test.ts` | 20 | etapa 88: ORDER_CANCELLED para o motorista sai por whatsapp e cai para sms · etapa 88: evento ou papel sem rota nao envia nada · etapa 88: rota desabilitada devolve lista vazia (desligado e desligado) · etapa 88: resolveChannels nao devolve a referencia interna do catalogo … |
 | `supabase/functions/job-worker/eta-delay.test.ts` | 20 | ETA_DELAY: agendado no passado e ETA de 45 min emite o alerta · ETA_DELAY: chegada dentro da tolerancia de 15 min nao gera alerta · ETA_DELAY: pedido sem scheduled_at nao tem referencia de atraso · ETA_DELAY: pedido encerrado nao atrasa … |
 | `src/components/map/__tests__/googleLayers.test.ts` | 19 | toGooglePath (etapa 77) · converte expected_route em path do Google · devolve path vazio para rota ausente ou corrompida (nunca Polyline quebrada) · buildTrailPath (etapa 77) … |
 | `supabase/functions/_shared/messaging/auto-notices.test.ts` | 19 | M6: pedido de 2 paradas nao gera aviso de proxima parada · M6: multi-parada com parada em aberto gera aviso · M6: multi-parada sem parada em aberto nao gera aviso · M11: avisa uma vez o pedido agendado dentro de 30 min … |
-| `supabase/functions/_shared/messaging/router.test.ts` | 19 | etapa 88: ORDER_CANCELLED para o motorista sai por whatsapp e cai para sms · etapa 88: evento ou papel sem rota nao envia nada · etapa 88: rota desabilitada devolve lista vazia (desligado e desligado) · etapa 88: resolveChannels nao devolve a referencia interna do catalogo … |
 | `src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx` | 18 | TelemetryCharts · renders nothing when rows are empty · renders charts when rows have data · groups by table correctly … |
 | `src/components/map/__tests__/mapLayers.test.ts` | 18 | setupMapLayers · adiciona sources e layers de zonas de risco, heatmap e geofence · adiciona a camada de tráfego somente quando showTraffic=true · é idempotente: não recria sources já existentes … |
 | `src/lib/lalamoveValidation.test.ts` | 18 | validateScheduleAt · aceita string vazia como imediato · rejeita data inválida · rejeita %s minutos à frente (< 30) … |
@@ -2266,6 +2274,7 @@ _nenhum item encontrado_
 | `supabase/functions/route-analyzer/gate.test.ts` | 9 | getCaller reconhece service_role e o sub do usuario · service_role passa sem consultar user_roles · sem JWT e 401 · viewer recebe 403 (nao gasta IA) … |
 | `supabase/functions/send-notification/message-id.test.ts` | 9 | etapa 89: mesmo evento devolve o mesmo id (idempotência) · etapa 89: telefone com máscara não muda o id · etapa 89: eventos diferentes geram ids diferentes · etapa 89: papéis diferentes no mesmo telefone geram ids diferentes … |
 | `supabase/functions/zapp-callback/inbound-exec.test.ts` | 9 | etapa 114: coleta carimba o pedido e grava evento de rastreio · etapa 114: carimbo nao sobrescreve o que ja aconteceu · etapa 114: problema vira incidente do motorista · etapa 114: sem posicao conhecida nao inventa evento de rastreio … |
+| `src/components/map/__tests__/OrderTrackingMap.test.tsx` | 8 | OrderTrackingMap (etapa 58) · mostra aviso quando o token do Mapbox não está disponível · expõe a região com rótulo acessível quando há token · não quebra sem coordenadas nem rota … |
 | `src/components/map/hooks/__tests__/useGoogleMapsLoader.test.ts` | 8 | useGoogleMapsLoader · reporta não configurado quando falta a chave do conector · respeita a chave injetada via env do conector · resolve imediatamente quando window.google já existe … |
 | `src/components/map/hooks/__tests__/useMapMarkers.test.ts` | 8 | useMapMarkers · cria um marker por veículo quando o mapa está vivo · não cria markers enquanto o loading do mapa é true · não toca em mapa destruído (regressão do appendChild no StrictMode) … |
 | `src/components/map/hooks/__tests__/useMapboxToken.test.ts` | 8 | useMapboxToken · retorna o token quando a edge function responde com sucesso · expõe mensagem de sessão expirada quando a edge recusa com 401 · tenta de novo (no máximo 2 vezes) quando o servidor falha com 5xx … |
@@ -2317,7 +2326,6 @@ _nenhum item encontrado_
 | `supabase/functions/new-device-alert/authorize.test.ts` | 6 | usuario do JWT igual ao do corpo passa · userId de outra pessoa e 403 (nao grava device/auditoria no nome de B) · e-mail diferente do JWT e 403 (nao manda alerta para terceiro) · comparacao de e-mail ignora maiusculas … |
 | `supabase/functions/send-notification/sms-dispatch.test.ts` | 6 | buildSmsBody junta titulo, mensagem e pedido sem partes vazias · sem provedor configurado devolve erro explicito e nao envia · dispatchSms repassa o texto montado e a referencia do pedido · dispatchSms propaga a falha do provedor com o texto que tentou … |
 | `supabase/functions/telemetry-csp-report/report.test.ts` | 6 | formato legado: extrai diretiva, host bloqueado e caminho · Reporting API: aceita lista e ignora outros tipos de relatório · payload inválido não gera violação nem exceção · documents e blocked sem host são normalizados sem vazar URL completa … |
-| `src/components/map/__tests__/OrderTrackingMap.test.tsx` | 5 | OrderTrackingMap (etapa 58) · mostra aviso quando o token do Mapbox não está disponível · expõe a região com rótulo acessível quando há token · não quebra sem coordenadas nem rota … |
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
 | `src/components/ui/__tests__/button-aschild.test.tsx` | 5 | Button asChild · mantém as classes do filho junto das do Button · executa o handler do Button e o do filho · entrega o ref no elemento renderizado, não no Slot … |
 | `src/hooks/jobQueueButtons.test.ts` | 5 | Fila de Jobs nao confirma acao que nao aconteceu (M-085) · nao existe mais botao de deletar que nao apaga nada · o botao do topo recarrega, nao  · o retry real continua existindo … |
@@ -2355,6 +2363,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useApprovalActions.test.tsx` | 3 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado |
 | `src/hooks/__tests__/useCronJobsHealth.test.ts` | 3 | useCronJobsHealth · deve retornar a saúde dos jobs de cron · deve propagar erro quando a RPC falha (ex.: sem permissão de admin) |
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
+| `src/hooks/__tests__/useLalamoveQuota.test.ts` | 3 | useLalamoveQuota · usa o count do banco quando a amostra de 2000 linhas é menor que a janela · não sinaliza truncamento quando a amostra cobre a janela |
 | `src/lib/onTimeRate.test.ts` | 3 | computeOnTimeRate · devolve null sem entrega concluida ou sem hora real · calcula sobre as entregas mensuraveis |
 | `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
@@ -2371,6 +2380,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/cors-edges.test.ts` | 2 | cors  · cors  |
 | `supabase/functions/_shared/risk.test.ts` | 2 | cortes de risco batem com docs/agentes/regras-dominio.md · riskLevelFromScore classifica cada faixa |
 | `supabase/functions/lalamove-uapi/statement-items.test.ts` | 2 | faixa da página segue a regra do range · página montada mantém o formato da UAPI |
+| `supabase/functions/lalamove-api/fetch-timeout.test.ts` | 1 | fetchComTimeout aborta o fetch e libera o timer |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2526,6 +2536,7 @@ _nenhum item encontrado_
 | nivel e categoria vazia depois do filtro saem da lista. Mesma regra que o Sidebar | `src/components/layout/sidebar-config.ts` |
 | Densidade adaptativa: atualiza a banda de zoom apenas quando cruza o limiar, | `src/components/map/LiveMap.tsx` |
 | Estatísticas: considera apenas leituras de velocidade válidas (não-nulas), | `src/components/map/MapHistoryPanel.tsx` |
+| Etapa 188: quem decide o provedor é a mesma regra das outras telas | `src/components/map/OrderTrackingMap.tsx` |
 | * Maximo de pontos de trilha por pedido: `tracking_events` cresce sem limite. */ | `src/components/map/googleLayers.ts` |
 | * `expected_route` chega como `jsonb` do banco. Delega a validacao para | `src/components/map/googleLayers.ts` |
 | * Deve ser chamada dentro do handler `style.load` do Mapbox, pois camadas só | `src/components/map/mapLayers.ts` |
@@ -2756,17 +2767,18 @@ _nenhum item encontrado_
 | * Persist Lalamove rate-limit headers for proactive observability. | `supabase/functions/lalamove-api/index.ts` |
 | Headers follow the IETF `ratelimits-*` family (limit / remaining / reset). | `supabase/functions/lalamove-api/index.ts` |
 | BODY_JSON = "" for GET/DELETE (but \r\n\r\n must be present) | `supabase/functions/lalamove-api/index.ts` |
+| Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, um host que | `supabase/functions/lalamove-api/index.ts` |
+| requisicao ate o limite da plataforma — com retry, multiplicado por 3. | `supabase/functions/lalamove-api/index.ts` |
+| Prazo da chamada logica inteira (todas as tentativas e esperas). Com 3 | `supabase/functions/lalamove-api/index.ts` |
+| Prazo do lote `fetch-orders-bulk`: 50 pedidos em serie com 200ms de pausa. | `supabase/functions/lalamove-api/index.ts` |
 | Other 4xx are client errors and must not be retried (would just burn quota). | `supabase/functions/lalamove-api/index.ts` |
 | Re-sign each attempt: timestamp must be fresh (Lalamove rejects stale HMAC). | `supabase/functions/lalamove-api/index.ts` |
 | Extract rate limit headers | `supabase/functions/lalamove-api/index.ts` |
+| Espera maior que o prazo restante nao tem como caber: devolve o erro. | `supabase/functions/lalamove-api/index.ts` |
+| Deadline global estourado: nova tentativa so repetiria a espera. | `supabase/functions/lalamove-api/index.ts` |
 | Guarda server-side: mesmo com validação de UI, nunca confie no cliente. | `supabase/functions/lalamove-api/index.ts` |
 | corpo, com `action` e ids apenas na query | `supabase/functions/lalamove-api/index.ts` |
 | da conta. Papel mínimo por ação, abaixo. | `supabase/functions/lalamove-api/index.ts` |
-| body ja passou pelo contrato (_shared/schemas.ts, lalamoveApiV1); a validacao de forma | `supabase/functions/lalamove-api/index.ts` |
-| não pode ser sobrescrita para 'lalamove' — sem isso o custo do geocode | `supabase/functions/lalamove-api/index.ts` |
-| `orderId` identifica o pedido na URL do PATCH e não pode viajar | `supabase/functions/lalamove-api/index.ts` |
-| Validação numérica: > 0, até 2 casas decimais, teto de segurança R$500. | `supabase/functions/lalamove-api/index.ts` |
-| fantasma em `lalamove_orders.priority_fee`, e como a regra acima e monotona | `supabase/functions/lalamove-api/index.ts` |
 | `ratelimits-limit-{endpoint}` / `-remaining-` / `-reset-` (Unix seconds). | `supabase/functions/lalamove-gateway/index.ts` |
 | * Persistência best-effort da telemetria de rate limit. Nunca deve derrubar a | `supabase/functions/lalamove-gateway/index.ts` |
 | requisição principal — falhas são apenas logadas. | `supabase/functions/lalamove-gateway/index.ts` |
@@ -2780,6 +2792,8 @@ _nenhum item encontrado_
 | * Regra do watchdog do snapshot UAPI, isolada do worker para poder ser testada | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | `max(updated_at)`) enquanto um destes parou de ser coletado — a regra por | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | Anti-WAF headers required for UAPI | `supabase/functions/lalamove-uapi/index.ts` |
+| Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, uma UAPI | `supabase/functions/lalamove-uapi/index.ts` |
+| lenta prende a requisicao ate o limite da plataforma e o operador nao recebe | `supabase/functions/lalamove-uapi/index.ts` |
 | não pode cair na sessão nova — antes ele pegava "a linha ativa do | `supabase/functions/lalamove-uapi/index.ts` |
 | Rate limit respect | `supabase/functions/lalamove-uapi/index.ts` |
 | UAPI nem consumir rate limit. Devolve apenas metadados — o token sai | `supabase/functions/lalamove-uapi/index.ts` |
@@ -2805,10 +2819,6 @@ _nenhum item encontrado_
 | Deve ser chamada periodicamente (ex: a cada hora via cron job externo) | `supabase/functions/rotate-tokens/index.ts` |
 | verify_jwt=true so a valid JWT is required, but that includes ordinary | `supabase/functions/send-notification/index.ts` |
 | lets the caller pick an arbitrary destination, so it must be restricted to | `supabase/functions/send-notification/index.ts` |
+| Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui. | `supabase/functions/send-notification/index.ts` |
 | O limite e por PESSOA, nao por pedido: um motorista com 20 entregas no | `supabase/functions/send-notification/index.ts` |
-| Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os | `supabase/functions/send-notification/index.ts` |
-| descarta o que não dá para enviar — entrada inválida nunca deve lançar, senão | `supabase/functions/send-notification/recipients.ts` |
-| destinos que são URLs/canais, mas a mesma regra de chave vale. | `supabase/functions/send-notification/recipients.ts` |
-| fazer quando o orçamento bloqueia — o alerta não pode morrer por causa da | `supabase/functions/send-notification/static-map.ts` |
-| imagem não deve/não pode ser enviada. Nunca lança: falhar a imagem não pode | `supabase/functions/send-notification/static-map.ts` |
-| … +19 linhas — lista completa em `context.json` | |
+| … +24 linhas — lista completa em `context.json` | |

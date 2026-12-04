@@ -616,7 +616,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 3,
-   "linhas": 1606,
+   "linhas": 1664,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -668,7 +668,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "lalamove-gateway",
@@ -759,7 +759,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-uapi/index.ts",
    "arquivos": 5,
-   "linhas": 1337,
+   "linhas": 1353,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1111,7 +1111,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 6,
-   "linhas": 2006,
+   "linhas": 2038,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

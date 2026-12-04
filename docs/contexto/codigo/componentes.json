@@ -937,11 +937,11 @@
     "OrderTrackingMapProps"
    ],
    "export_default": null,
-   "linhas": 279,
+   "linhas": 310,
    "dominio": "components/map",
    "hooks_locais": [
-    "useMapboxToken",
-    "useTilesProvider"
+    "useEffectiveMapProvider",
+    "useMapboxToken"
    ],
    "tabelas": [],
    "edges": [],
@@ -2893,7 +2893,7 @@
     "LalamoveQuotaPage"
    ],
    "export_default": "LalamoveQuotaPage",
-   "linhas": 310,
+   "linhas": 320,
    "dominio": "pages",
    "hooks_locais": [
     "useLalamoveQuota"

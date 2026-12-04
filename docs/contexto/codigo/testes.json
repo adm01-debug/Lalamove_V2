@@ -14,22 +14,22 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 255,
+ "total": 257,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 75,
+  "edge (deno)": 76,
   "guard (node --test)": 34,
-  "unit (vitest)": 128
+  "unit (vitest)": 129
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 77
+   "arquivos": 78
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 70
+   "arquivos": 71
   },
   {
    "padrao": "guards em scripts/",
@@ -637,12 +637,13 @@
   {
    "arquivo": "src/components/map/__tests__/OrderTrackingMap.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 114,
+   "linhas": 164,
    "testa": [
     "src/components/map/OrderTrackingMap.tsx",
+    "src/components/map/mapLayers.ts",
     "src/lib/geo-gateway.ts"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/components/map/hooks/__tests__/parseExpectedRoute.test.ts",
@@ -920,6 +921,16 @@
     "src/hooks/useIncidents.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useLalamoveQuota.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 100,
+   "testa": [
+    "src/hooks/useLalamoveQuota.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useLoginLockout.test.ts",
@@ -1803,11 +1814,11 @@
   {
    "arquivo": "supabase/functions/_shared/messaging/router.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 208,
+   "linhas": 230,
    "testa": [
     "supabase/functions/_shared/messaging/router.ts"
    ],
-   "casos": 19
+   "casos": 20
   },
   {
    "arquivo": "supabase/functions/_shared/orderStatus.test.ts",
@@ -2037,6 +2048,15 @@
     "supabase/functions/lalamove-api/coordinates.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/fetch-timeout.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 35,
+   "testa": [
+    "supabase/functions/lalamove-api/index.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
@@ -2375,7 +2395,7 @@
   "src/components/map/hooks/useMapMarkers.ts": 3,
   "src/components/map/hooks/useMapboxToken.ts": 1,
   "src/components/map/hooks/useTrackingData.ts": 4,
-  "src/components/map/mapLayers.ts": 1,
+  "src/components/map/mapLayers.ts": 2,
   "src/components/map/markerFactories.ts": 1,
   "src/components/orders/AddressAutocomplete.tsx": 1,
   "src/components/orders/OrderGeoEvents.tsx": 1,
@@ -2405,6 +2425,7 @@
   "src/hooks/useGeoSearch.ts": 1,
   "src/hooks/useIncidents.ts": 1,
   "src/hooks/useLalamove.ts": 1,
+  "src/hooks/useLalamoveQuota.ts": 1,
   "src/hooks/useLalamoveUapi.ts": 1,
   "src/hooks/useLoginLockout.ts": 1,
   "src/hooks/useMapProviderPolicy.ts": 1,
@@ -2425,7 +2446,7 @@
   "src/hooks/useTrackingHistory.ts": 1,
   "src/hooks/useWebhookEvents.ts": 1,
   "src/i18n/index.ts": 1,
-  "src/integrations/supabase/client.ts": 14,
+  "src/integrations/supabase/client.ts": 15,
   "src/lib/alertRuleChannel.ts": 1,
   "src/lib/approach.ts": 1,
   "src/lib/bitrix-config.ts": 1,
@@ -2520,6 +2541,7 @@
   "supabase/functions/job-worker/index.ts": 5,
   "supabase/functions/lalamove-api/coordinates.ts": 1,
   "supabase/functions/lalamove-api/geocode-fallback.ts": 1,
+  "supabase/functions/lalamove-api/index.ts": 1,
   "supabase/functions/lalamove-gateway/route.ts": 1,
   "supabase/functions/lalamove-token-refresh/session-renewal.ts": 1,
   "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts": 1,
@@ -2630,7 +2652,6 @@
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useGlobalUndo.tsx",
    "src/hooks/useJobQueue.ts",
-   "src/hooks/useLalamoveQuota.ts",
    "src/hooks/useMFA.ts",
    "src/hooks/usePasswordResetActions.ts",
    "src/hooks/usePredictiveAnalysis.ts",
