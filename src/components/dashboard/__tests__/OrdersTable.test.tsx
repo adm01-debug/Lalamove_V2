@@ -15,7 +15,7 @@ vi.stubGlobal('matchMedia', (query: string) => ({
   dispatchEvent: vi.fn(),
 }));
 
-function pedido(over: Partial<Order> & { status: OrderStatus; vehicleType: VehicleType }): Order {
+function pedido(over: Partial<Order> & { status: OrderStatus; vehicleType: string }): Order {
   const base: Order = {
     id: 'o1',
     lalamoveId: 'LM-1',
@@ -32,7 +32,7 @@ function pedido(over: Partial<Order> & { status: OrderStatus; vehicleType: Vehic
     createdAt: new Date('2026-01-01T09:00:00Z'),
     updatedAt: new Date('2026-01-01T09:00:00Z'),
   };
-  return { ...base, ...over };
+  return { ...base, ...over } as unknown as Order;
 }
 
 describe('OrdersTable - rotulo de status', () => {
@@ -59,8 +59,10 @@ describe('OrdersTable - icone do veiculo', () => {
     ['MPV', '🚙'],
     ['UV_FIORINO', '🚚'],
     ['TRUCK330', '🚛'],
-  ] as [VehicleType, string][])('mostra o icone de %s', (vehicleType, icone) => {
-    const { container } = render(<OrdersTable orders={[pedido({ status: 'ON_GOING', vehicleType })]} />);
+  ] as [string, string][])('mostra o icone de %s', (vehicleType: string, icone: string) => {
+    const { container } = render(
+      <OrdersTable orders={[pedido({ status: 'ON_GOING', vehicleType: vehicleType as VehicleType })]} />,
+    );
     expect(container.textContent).toContain(icone);
   });
 
