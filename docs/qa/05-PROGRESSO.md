@@ -503,11 +503,14 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 206 — `geo-admin` ficou fora do registro de contratos, mas o doc afirma "26 de 26 Edge Functions com entrada validada" — onda 5 — Baixa
 - [ ] 207 — Cálculo de risco de motorista duplicado: cópia morta no front com pesos diferentes da que roda de verdade na edge evaluate-driver — onda 5 — Baixa
 - [ ] 208 — Dois `useWalletBalance` exportados com formatos de dado diferentes; a tela de UAPI usa a versão sem trava de configuração e consulta a cada 30s mesmo sem Lalamove configurado — onda 5 — Baixa
-- [ ] 209 — O mapa "hero" do dashboard tem altura fixa de 300px dentro de um cartão de até 600px, e a prop activeDeliveries que ele recebe nunca é usada — onda 5 — Baixa
+- [x] 209 — O mapa "hero" do dashboard tem altura fixa de 300px dentro de um cartão de até 600px, e a prop activeDeliveries que ele recebe nunca é usada — onda 5 — Baixa
+  - Etapa 209: `h-[300px]` virou `h-full` (ocupa os 600px do cartão) e a prop morta `activeDeliveries` saiu junto do `useState` sem uso. PR #685.
 - [ ] 210 — Orçamento de mapas do Mapbox nasce com limite zero e parada obrigatória — bloqueia no primeiro centavo e sem aviso prévio — onda 5 — Baixa
-- [ ] 211 — Trocar a velocidade do replay de trajeto não tem efeito enquanto a reprodução está rodando — onda 5 — Baixa
+- [x] 211 — Trocar a velocidade do replay de trajeto não tem efeito enquanto a reprodução está rodando — onda 5 — Baixa
+  - Etapa 211: `playbackSpeed` entrou nas dependências do efeito do replay e `onPlaybackUpdate` virou `useCallback` estável, para o efeito não reiniciar a cada render. PR #686.
 - [ ] 212 — Download do comprovante abre a janela depois do await e falha calado quando o navegador bloqueia — onda 5 — Baixa
-- [ ] 213 — Cabeçalho mostra "Dashboard" em 25 das 49 telas internas, inclusive no Mapa ao Vivo canônico — onda 5 — Baixa
+- [x] 213 — Cabeçalho mostra "Dashboard" em 25 das 49 telas internas, inclusive no Mapa ao Vivo canônico — onda 5 — Baixa
+  - Etapa 213: `tituloDaPagina` cai no título do menu quando a rota não está em `pageConfig`, e `/map` foi alinhado ao canônico `/live-map`. Script comparando as 57 rotas de `App.tsx`: 50 telas internas com título próprio, 0 caindo em "Dashboard". PR #686.
 
 ### Onda 6 — Performance
 
@@ -554,8 +557,10 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 251 — CSV de Relatórios traz a coluna "Tempo Médio (min)" sempre zerada — onda 7 — Média
 - [ ] 252 — Rate Limiting: "Total Requests" conta linhas de log (teto 500) ignorando request_count, e o gráfico "Últimas 24 horas" são os últimos 24 registros — onda 7 — Média
 - [x] 253 — SLO: o "orçamento de erro" da latência não é orçamento — indicador saudável aparece com 0% livre — onda 7 — Média
-- [ ] 254 — Saúde geral cai para "degradado" sem incidente: sistema ocioso e ausência de canais realtime são tratados como falha — onda 7 — Média
-- [ ] 255 — Score de Performance mostra 0/100 "Ruim" quando ainda não há métricas e normaliza o resultado pelo que foi coletado — onda 7 — Média
+- [x] 254 — Saúde geral cai para "degradado" sem incidente: sistema ocioso e ausência de canais realtime são tratados como falha — onda 7 — Média
+  - Etapa 254: checkCache passa a ler cache_status.is_stale (ociosidade deixa de ser degradação) e checkRealtime conta canais com state 'joined'. 4 testes em src/hooks/__tests__/healthChecks.ociosidade.test.ts; 4 falham sem a correção (prova via git stash).
+- [x] 255 — Score de Performance mostra 0/100 "Ruim" quando ainda não há métricas e normaliza o resultado pelo que foi coletado — onda 7 — Média
+  - Etapa 255: OverallScoreCard recebe `collected` e renderiza 'Aguardando coleta' com travessão quando nenhuma métrica chegou. 2 testes em src/pages/__tests__/PerformanceDashboardPage.score.test.tsx; o primeiro falha sem a correção.
 - [ ] 256 — Command palette lista todas as rotas de administração sem filtro de papel e fica ativa na tela pública de login — onda 7 — Média
 - [ ] 257 — Menu lateral não sabe expressar o papel 'operator', então o viewer vê 7 itens que a rota recusa — onda 7 — Média
 - [ ] 258 — Navegação mobile ignora o RBAC por completo: viewer vê e toca em Aprovações, Webhooks, Regras de Risco e Configurações — onda 7 — Média
@@ -565,8 +570,10 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 262 — Erro cru da Lalamove e mensagem interna de excecao voltam para o cliente — onda 7 — Baixa
 - [ ] 263 — bitrix24 aceito como fallback_channel pelo banco cai no ramo 'canal não suportado' do despacho — onda 7 — Baixa
 - [ ] 264 — Contador de espera da fila: a faixa "urgente" (15–30 min) é desenhada igual à de "atenção", e o outro componente usa cinco faixas em vez de quatro — onda 7 — Baixa
-- [ ] 265 — Alerta crítico pode ser salvo com tempo menor que o de aviso — onda 7 — Baixa
-- [ ] 266 — 'Bloquear motorista' executa direto no primeiro clique, sem confirmacao — onda 7 — Baixa
+- [x] 265 — Alerta crítico pode ser salvo com tempo menor que o de aviso — onda 7 — Baixa
+  - Etapa 265: `normalizeStoppedPair` (função pura, exportada) garante crítico > aviso nas duas direções; 4 casos novos cobrem aviso subindo, aviso abaixo do crítico, crítico descendo e campo fora do par. PR #687.
+- [x] 266 — 'Bloquear motorista' executa direto no primeiro clique, sem confirmacao — onda 7 — Baixa
+  - Etapa 266: o botão passou a abrir `AlertDialog` citando o motorista e avisando que o bloqueio vale para toda a conta. PR #687.
 - [ ] 267 — Cupons e frota da conta Lalamove mostram so a primeira pagina, sem indicacao de que ha mais — onda 7 — Baixa
 - [ ] 268 — Parametro de pagina da URL nao e validado e vai direto para o intervalo da consulta — onda 7 — Baixa
 - [ ] 269 — Mesma nota de motorista aparece como 5,0 em uma tela e 0,0 em outra — onda 7 — Baixa
@@ -585,12 +592,15 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 279 — workflow_dispatch de apply-migrations.yml interpola o input direto no bash, com o token de producao no ambiente — onda 8 — Média
 - [ ] 280 — O retorno do OAuth do Bitrix24 é impossível: a URL de redirect aponta para uma edge com `verify_jwt = true` — onda 8 — Média
 - [ ] 281 — Edge geo-admin: rotação do token do Mapbox foi construída, está deployada e nunca roda — nenhum chamador, nenhuma entrada de menu, nenhum agendamento — onda 8 — Média
-- [ ] 282 — Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
+- [x] 282 — Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
+  - Etapa 282: fórmula HMAC extraída para `lalamove-api/signature.ts` (`canonicalSignatureString`, `bodyForSignature`, `generateSignature`, `authorizationHeader`) — as 2 cópias em `index.ts` (cliente HTTP e self-test) eliminadas. 6 testes em `signature.test.ts` comparam com implementação de referência independente.
 - [ ] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
 - [ ] 284 — Suíte órfã com teste vermelho há tempo indeterminado: baseline congelada de assinaturas realtime não bate mais com o código — onda 8 — Média
-- [ ] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
+- [x] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
+  - Etapa 285: `RolesPage` cruza `permissions` com `role_permissions` do papel selecionado (`grantedPermissionIds`); a não concedida aparece apagada com `X`, e não desaparece. 2 testes em `src/pages/__tests__/RolesPage.permissions.test.tsx` — o do Visualizador falha com o filtro `() => true` antigo.
 - [ ] 286 — Após login o usuário sempre cai no painel: AppLayout redireciona sem guardar a rota de origem — onda 8 — Média
-- [ ] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
+- [x] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
+  - Etapa 287: `docs/DATA_DICTIONARY.md` reescrito contra a fonte real — `risk_score` passa de "0-100" para `DECIMAL(3,1)` escala 0-10 (`migration 20251224143803_….sql:87` + `evaluate-driver/index.ts:627`), `status` de 3 valores para os 5 de `driver_status`, `order_status` de 4 para 8, `alert_type` de 4 valores inexistentes para os 17 reais, e `tracking_events` deixa de prometer FK (`Relationships: []`). Banco NAO tocado: a escala 0-10 e a do codigo.
 - [ ] 288 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
 - [ ] 289 — Deferimento por horário de silêncio perde os destinatários do pedido — onda 8 — Baixa
 - [x] 290 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos) — onda 8 — Baixa
@@ -600,12 +610,14 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 292 — A PR automatica do inventario semanal nasce sem CI e, com os required checks ativos, nao tem como ser mergeada — onda 8 — Baixa
 - [ ] 293 — Atualização automática de dependência vulnerável está desligada num repositório público — onda 8 — Baixa
 - [ ] 294 — Doc e teste de integração afirmam um gate de IP no webhook da Lalamove que o código só registra em log — e o teste passa por acaso — onda 8 — Baixa
-- [ ] 295 — Dashboard principal mostra o código em inglês do status e some com o ícone do veículo: o mapa de status/ícones do OrdersTable divergiu da cópia usada na página de Pedidos — onda 8 — Baixa
+- [x] 295 — Dashboard principal mostra o código em inglês do status e some com o ícone do veículo: o mapa de status/ícones do OrdersTable divergiu da cópia usada na página de Pedidos — onda 8 — Baixa
+  - Etapa 295: `OrdersTable.tsx` passa a ter os 11 status de `OrderStatus` (QUOTED, ASSIGNING_DRIVER e DELIVERING caiam no fallback em ingles) e cobre MPV/UV_FIORINO/TRUCK330/TRUCK175 com fallback 📦. `__tests__/OrdersTable.test.tsx` com 8 casos: 7 falham no codigo anterior.
 - [ ] 296 — docs/pendencias/P-10 contradiz o codigo atual e o AGENTS.md sobre chaves em scripts/ e sobre a rotacao — onda 8 — Baixa
 - [ ] 297 — Ferramental de teste declarado em `dependencies` em vez de `devDependencies` — onda 8 — Baixa
 - [ ] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
 - [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
-- [ ] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
+- [x] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
+  - Etapa 300: já resolvida na main — `grep Badge src/pages/OrdersPage.tsx` retorna zero ocorrências, nem import nem uso. Nada a fazer.
 
 - [x] 102 — deploy.md e github-ci.md congelados em 08/11 (M-023)
   > Verdade medida antes de reescrever: `gh run list --branch main --workflow ci.yml` mostra os runs de

@@ -1,4 +1,6 @@
 import { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Shield, Users, Crown, UserCog, Eye, Plus, Search, 
@@ -81,7 +83,7 @@ const roleConfig: Record<AppRole, { icon: React.ElementType; color: string; labe
 
 export default function RolesPage() {
   const { rolesSummary, roleStats, allUserRoles, updateUserRole, isUpdating, isLoading, isError, error, refetch } = useRole();
-  const { allPermissions } = usePermissions();
+  const { allPermissions, rolePermissions } = usePermissions();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRole, setSelectedRole] = useState<AppRole>('admin');
   const [showAddUserDialog, setShowAddUserDialog] = useState(false);
@@ -139,18 +141,25 @@ export default function RolesPage() {
   const config = roleConfig[selectedRole];
   const Icon = config.icon;
 
-  // Filtrar permissões por role
-  const rolePermissions = allPermissions?.filter(() => {
-    // Em uma implementação real, você filtraria baseado no role_permissions
-    return true;
-  });
+  // Etapa 285 (M-147): cruza `permissions` com `role_permissions` do papel
+  // selecionado. Antes o filtro era `() => true` e a aba mostrava tudo como
+  // concedido, inclusive o que um Visualizador não pode fazer.
+  const grantedPermissionIds = useMemo(
+    () => new Set(
+      (rolePermissions || [])
+        .filter((rp) => rp.role === selectedRole)
+        .map((rp) => rp.permission_id)
+        .filter((id): id is string => !!id),
+    ),
+    [rolePermissions, selectedRole],
+  );
 
-  // Agrupar permissões por módulo
-  const permissionsByModule = rolePermissions?.reduce((acc, perm) => {
+  // Agrupar permissões por módulo — todas aparecem; a não concedida fica apagada.
+  const permissionsByModule = allPermissions?.reduce((acc, perm) => {
     if (!acc[perm.module]) acc[perm.module] = [];
     acc[perm.module].push(perm);
     return acc;
-  }, {} as Record<string, typeof rolePermissions>);
+  }, {} as Record<string, typeof allPermissions>);
 
   if (isError) {
     return <QueryState isError error={error} onRetry={refetch} />;
@@ -301,6 +310,11 @@ export default function RolesPage() {
                 </TabsContent>
 
                 <TabsContent value="permissions" className="mt-4">
+                  <p className="text-xs text-muted-foreground mb-3">
+                    Permissões do papel <span className="font-medium">{config.label}</span> — as
+                    apagadas ainda não estão concedidas. Gerenciamento em{' '}
+                    <Link to="/permissions" className="underline">Permissões</Link>.
+                  </p>
                   <div className="space-y-4 max-h-[400px] overflow-y-auto">
                     {permissionsByModule && Object.entries(permissionsByModule).map(([module, perms]) => (
                       <div key={module} className="space-y-2">
@@ -309,15 +323,30 @@ export default function RolesPage() {
                           {module}
                         </h4>
                         <div className="grid grid-cols-2 gap-2 pl-6">
-                          {perms?.map((perm) => (
-                            <div
-                              key={perm.id}
-                              className="flex items-center gap-2 text-sm p-2 rounded bg-muted/50"
-                            >
-                              <Check className="h-4 w-4 text-success" />
-                              <span className="text-muted-foreground">{perm.description || perm.name}</span>
-                            </div>
-                          ))}
+                          {perms?.map((perm) => {
+                            const concedida = grantedPermissionIds.has(perm.id);
+                            return (
+                              <div
+                                key={perm.id}
+                                className={cn(
+                                  'flex items-center gap-2 text-sm p-2 rounded bg-muted/50',
+                                  !concedida && 'opacity-50',
+                                )}
+                                data-testid={`perm-${perm.id}`}
+                                data-concedida={concedida ? 'sim' : 'nao'}
+                                title={`${perm.description || perm.name}: ${concedida ? 'concedida' : 'não concedida'}`}
+                              >
+                                {concedida ? (
+                                  <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                                ) : (
+                                  <X className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                                )}
+                                <span className={cn('text-muted-foreground', !concedida && 'line-through decoration-muted-foreground/40')}>
+                                  {perm.description || perm.name}
+                                </span>
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     ))}
