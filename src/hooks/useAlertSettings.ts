@@ -14,6 +14,27 @@ export interface AlertSettings {
   late_delivery_minutes: number;
 }
 
+/**
+ * Etapa 265: o `min` do slider so limita a interacao — o valor em memoria podia
+ * ficar invertido (critico < aviso) e o Salvar gravava a combinacao incoerente,
+ * tirando o sentido da escalada de severidade. Manter sempre critico > aviso,
+ * restrito as duas chaves de motorista parado.
+ */
+export function normalizeStoppedPair<K extends keyof AlertSettings>(
+  prev: AlertSettings,
+  key: K,
+  value: AlertSettings[K],
+): AlertSettings {
+  const next = { ...prev, [key]: value };
+  if (key === 'stopped_alert_minutes') {
+    next.stopped_critical_minutes = Math.max(prev.stopped_critical_minutes, (value as number) + 1);
+  }
+  if (key === 'stopped_critical_minutes') {
+    next.stopped_alert_minutes = Math.min(prev.stopped_alert_minutes, (value as number) - 1);
+  }
+  return next;
+}
+
 export const defaultAlertSettings: AlertSettings = {
   stopped_alert_enabled: true,
   stopped_alert_minutes: 5,
@@ -143,7 +164,7 @@ export function useAlertSettings() {
   };
 
   const updateSetting = <K extends keyof AlertSettings>(key: K, value: AlertSettings[K]) => {
-    setSettings(prev => ({ ...prev, [key]: value }));
+    setSettings(prev => normalizeStoppedPair(prev, key, value));
     setHasChanges(true);
   };
 
