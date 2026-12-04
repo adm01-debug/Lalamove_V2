@@ -155,6 +155,31 @@ interface RequestOptions {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, um host que
+// aceita a conexao e nao responde (ou um 429 com Retry-After alto) prende a
+// requisicao ate o limite da plataforma — com retry, multiplicado por 3.
+const TIMEOUT_MS = 25_000;
+// Prazo da chamada logica inteira (todas as tentativas e esperas). Com 3
+// tentativas de 25s mais backoff, o pior caso passaria de 75s; aqui ele para.
+const DEADLINE_MS = 45_000;
+// Prazo do lote `fetch-orders-bulk`: 50 pedidos em serie com 200ms de pausa.
+const BULK_DEADLINE_MS = 240_000;
+
+/** Fetch com AbortController e clearTimeout, como em lalamove-gateway/index.ts. */
+export async function fetchComTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Whether an HTTP status is worth retrying.
  * - 429: rate-limited — retry with backoff, respect any Retry-After.
@@ -185,18 +210,25 @@ async function lalamoveRequest(
   let lastError = '';
   let lastStatus = 0;
   let lastRateLimits: Record<string, string> = {};
+  const deadlineAt = Date.now() + DEADLINE_MS;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const restante = deadlineAt - Date.now();
+    if (restante <= 0) {
+      lastError = `Lalamove API: deadline de ${DEADLINE_MS}ms esgotado apos ${attempt - 1} tentativa(s)`;
+      logger.error(lastError);
+      break;
+    }
     // Re-sign each attempt: timestamp must be fresh (Lalamove rejects stale HMAC).
     const headers = await getAuthHeaders(method, path, body, requestId);
     logger.log(`Lalamove API: ${method} ${url} (attempt ${attempt}/${maxAttempts}) rid=${requestId}`);
 
     try {
-      const response = await fetch(url, {
-        method,
-        headers,
-        body: body ? JSON.stringify(body) : undefined,
-      });
+      const response = await fetchComTimeout(
+        url,
+        { method, headers, body: body ? JSON.stringify(body) : undefined },
+        Math.min(TIMEOUT_MS, restante),
+      );
 
       // Extract rate limit headers
       const rateLimits: Record<string, string> = {};
@@ -238,6 +270,12 @@ async function lalamoveRequest(
           const backoff = Number.isFinite(retryAfter) && retryAfter > 0
             ? retryAfter * 1000
             : baseDelay * 2 ** (attempt - 1) + Math.floor(Math.random() * 250);
+          // Espera maior que o prazo restante nao tem como caber: devolve o erro.
+          if (Date.now() + backoff >= deadlineAt) {
+            logger.error(`Desistindo apos ${backoff}ms de espera: deadline de ${DEADLINE_MS}ms nao cabe`);
+            persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
+            return { error: errorDetail, status: response.status, rateLimits, attempts: attempt };
+          }
           logger.log(`Retrying after ${backoff}ms (status ${response.status})`);
           await sleep(backoff);
           continue;
@@ -252,10 +290,16 @@ async function lalamoveRequest(
       return { data, status: response.status, rateLimits, attempts: attempt };
     } catch (error) {
       // Network-level failure — always retryable if attempts remain.
-      lastError = error instanceof Error ? error.message : 'Unknown error';
+      const estourouPrazo = Date.now() >= deadlineAt;
+      lastError = estourouPrazo
+        ? `Lalamove API: deadline de ${DEADLINE_MS}ms esgotado (ultima falha: ${
+          error instanceof Error ? error.message : 'Unknown error'
+        })`
+        : error instanceof Error ? error.message : 'Unknown error';
       lastStatus = 0;
       logger.error(`Lalamove API request failed (attempt ${attempt}):`, error);
-      if (attempt < maxAttempts) {
+      // Deadline global estourado: nova tentativa so repetiria a espera.
+      if (!estourouPrazo && attempt < maxAttempts) {
         const backoff = baseDelay * 2 ** (attempt - 1) + Math.floor(Math.random() * 250);
         await sleep(backoff);
         continue;
@@ -879,8 +923,22 @@ serve(async (req) => {
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
-        const results: { orderId: string; success: boolean; error?: string }[] = [];
-        for (const oid of orderIds.slice(0, 50)) { // Max 50 per call
+        const results: { orderId: string; success: boolean; error?: string; skipped?: boolean }[] = [];
+        const ids = orderIds.slice(0, 50); // Max 50 per call
+        // 50 ids em serie ja gastam 10s so nas pausas de 200ms; sem teto
+        // agregado a requisicao inteira estoura o limite da plataforma.
+        const bulkDeadline = Date.now() + BULK_DEADLINE_MS;
+        for (const oid of ids) {
+          if (Date.now() >= bulkDeadline) {
+            // Reportado, nunca omitido: o chamador sabe o que nao foi importado.
+            results.push({
+              orderId: oid,
+              success: false,
+              skipped: true,
+              error: `deadline de ${BULK_DEADLINE_MS}ms do lote esgotado`,
+            });
+            continue;
+          }
           const r = await getOrder(oid);
           if (r.data && !r.error) {
             await upsertOrderToDatabase(supabase, r.data as Record<string, unknown>);
