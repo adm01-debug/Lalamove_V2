@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RiskRuleFormDialog, DeleteRuleConfirm, getFieldLabel, getOperatorLabel } from './RiskRulesPage.dialogs';
+import { RiskRuleFormDialog, DeleteRuleConfirm, getFieldLabel, getOperatorLabel, FIELD_OPTIONS, OPERATOR_OPTIONS } from './RiskRulesPage.dialogs';
 import { 
   useRiskRules, 
   useCreateRiskRule, 
@@ -20,32 +20,13 @@ import {
   Loader2, 
   AlertCircle,
   CheckCircle2,
-  XCircle,
-  TrendingUp,
-  TrendingDown,
-  Equal
+  XCircle
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
-const FIELD_OPTIONS = [
-  { value: 'total_deliveries', label: 'Total de Entregas' },
-  { value: 'rating', label: 'Avaliação' },
-  { value: 'completion_rate', label: 'Taxa de Conclusão (%)' },
-  { value: 'incident_count', label: 'Número de Incidentes' },
-  { value: 'days_since_registration', label: 'Dias desde Cadastro' },
-  { value: 'external_rating', label: 'Avaliação Externa' },
-  { value: 'external_total_deliveries', label: 'Entregas Externas' },
-  { value: 'external_success_rate', label: 'Taxa de Sucesso Externa (%)' },
-];
-
-const OPERATOR_OPTIONS = [
-  { value: '<', label: 'Menor que', icon: TrendingDown },
-  { value: '<=', label: 'Menor ou igual', icon: TrendingDown },
-  { value: '=', label: 'Igual a', icon: Equal },
-  { value: '>=', label: 'Maior ou igual', icon: TrendingUp },
-  { value: '>', label: 'Maior que', icon: TrendingUp },
-];
+// FIELD_OPTIONS/OPERATOR_OPTIONS vêm de RiskRulesPage.dialogs (fonte única):
+// redeclarar aqui sombreava o import e deixava a tela e o formulário divergirem.
 
 const defaultFormData: RiskRuleInput = {
   name: '',

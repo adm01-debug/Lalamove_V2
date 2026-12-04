@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { RISK_RULE_FIELDS } from '@/pages/RiskRulesPage.dialogs';
+
+/**
+ * A-040: a lista de campos da tela e o `switch` do avaliador foram escritos em
+ * lugares diferentes e divergiram — 5 campos viravam regra "Ativa" que nunca
+ * disparava (caíam no `default: return false`). Este teste trava a divergência.
+ */
+describe('campos de regra de risco x avaliador da edge', () => {
+  const fonte = readFileSync(
+    resolve(__dirname, '../../../supabase/functions/evaluate-driver/index.ts'),
+    'utf8',
+  );
+  const inicio = fonte.indexOf('function evaluateCondition(');
+  const fim = fonte.indexOf('// ============= MAIN HANDLER', inicio);
+  const avaliador = fonte.slice(inicio, fim);
+  const operadores = [
+    'less_than', 'less_than_or_equal', 'greater_than', 'greater_than_or_equal', 'equals', 'not_equals',
+  ];
+  const cases = new Set(
+    [...avaliador.matchAll(/case '([a-z_]+)':/g)]
+      .map((m) => m[1])
+      .filter((c) => !operadores.includes(c)),
+  );
+
+  it('encontrou o avaliador e os cases', () => {
+    expect(inicio).toBeGreaterThan(-1);
+    expect(cases.size).toBeGreaterThanOrEqual(10);
+  });
+
+  it.each(RISK_RULE_FIELDS)('"%s" oferecido na tela tem case no avaliador', (campo) => {
+    expect(cases.has(campo)).toBe(true);
+  });
+});
