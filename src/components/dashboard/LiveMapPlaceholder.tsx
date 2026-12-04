@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Map } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -7,11 +6,10 @@ import { LiveMap } from '@/components/map/LiveMap';
 import { useNavigate } from 'react-router-dom';
 
 interface LiveMapPlaceholderProps {
-  activeDeliveries: number;
   className?: string;
 }
 
-export function LiveMapPlaceholder({ activeDeliveries, className }: LiveMapPlaceholderProps) {
+export function LiveMapPlaceholder({ className }: LiveMapPlaceholderProps) {
   const navigate = useNavigate();
   
   return (
@@ -41,7 +39,7 @@ export function LiveMapPlaceholder({ activeDeliveries, className }: LiveMapPlace
 
       {/* Live Map */}
       <LiveMap 
-        className="h-[300px]" 
+        className="h-full" 
         showControls={false}
         initialZoom={11}
       />
