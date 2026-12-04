@@ -346,15 +346,18 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe — onda 2 — Alta
 - [ ] 067 — O worker horario de renovacao do token UAPI nunca renova nada: depende de um proxy que nao existe e, no caminho de sucesso, nao grava o token novo — so zera o contador de idade — onda 2 — Alta
 - [x] 068 — Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia — onda 2 — Alta
+Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia — onda 2 — Alta
 - [x] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
 - [x] 070 — Botão "Avaliar motorista" nunca mostra o resultado: o hook lê um formato de resposta que a edge evaluate-driver não devolve — onda 2 — Alta
 - [x] 071 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo" — onda 2 — Alta
 - [ ] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
 - [ ] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
 - [x] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
+A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
 - [ ] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
 - [ ] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
 - [x] 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
+Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
 - [x] 078 — Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta\n  - Etapa 078: PR #625 — falha do token do mapa sai do spinner; caso de teste que congelava o bug substituido por 3. 7 passed no arquivo, 99 em src/components/map.Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta
 - [x] 079 — Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta\n  - Etapa 079: PR #626 (regra 8, aguarda o dono) — risco: avaliador passou a reconhecer os 5 campos que a tela ja gravava; teste riscoRiskRuleFields trava a divergencia entre FIELD_OPTIONS e evaluateCondition.Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta
 - [x] 080 — Salvar permissões sempre falha: a chave do pendingChanges é quebrada por split('-') em UUID — onda 2 — Alta\n  - Etapa 080: PR #623 — chave pendente com separador "|" (UUID nao podia ser partido no "-") e conferencia de { error } em cada insert/delete.Salvar permissões sempre falha: a chave do pendingChanges é quebrada por split('-') em UUID — onda 2 — Alta
@@ -378,6 +381,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 091 — Score de risco do motorista: fórmula e faixas divergem do que está documentado, e mais fatores de risco podem BAIXAR o score — onda 3 — Alta
 - [ ] 092 — Tolerância de atraso do ETA tem duas fontes diferentes; a do job-worker usa o campo de intervalo entre alertas como se fosse regra de negócio — onda 3 — Alta
 - [x] 093 — DRIVER_ASSIGNED força status 'MATCHED' sem guarda e sem registrar nada no histórico — onda 3 — Alta
+DRIVER_ASSIGNED força status 'MATCHED' sem guarda e sem registrar nada no histórico — onda 3 — Alta
 - [x] 094 — Fila de aprovação aceita decisão em cima de decisão: dois gestores simultâneos, e o desfazer devolve motorista bloqueado para 'aguardando aprovação' — onda 3 — Alta — PR #505
 - [ ] 095 — usage_ratio é gravado em duas escalas diferentes pelas edges; o painel de Quota mostra 0,9% no lugar de 90% e o alerta crítico dispara errado — onda 3 — Alta
 - [ ] 096 — Auditoria de MFA nunca grava: log_mfa_session() insere na coluna aal_level, que não existe, e omite duas colunas NOT NULL — onda 3 — Média
@@ -405,6 +409,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
 - [ ] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
 - [x] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
+Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
 - [ ] 114 — github-settings-baseline.json afirma que a main nao tem branch protection, e a API diz o contrario — varios workflows repetem a informacao errada — onda 3 — Média
 - [x] 115 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia — onda 3 — Média
 - [x] 116 — O health check da Lalamove chama endpoint e autenticação que não existem no contrato v3 — resultado é sempre "degraded" — onda 3 — Média
@@ -418,6 +423,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
 - [ ] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
 - [x] 126 — A coluna lalamove_status, que os gatilhos de geo leem como status primário do pedido, nunca é escrita por ninguém — e as listas de liberação não cobrem o vocabulário real — onda 3 — Média
+A coluna lalamove_status, que os gatilhos de geo leem como status primário do pedido, nunca é escrita por ninguém — e as listas de liberação não cobrem o vocabulário real — onda 3 — Média
 - [x] 127 — A regra de transição existe, está testada e verde, mas nenhum código de produção a chama — e o P-09 declara o problema obsoleto por causa dela — onda 3 — Média
 - [x] 128 — Evento de POD repetido ou fora de ordem apaga a foto e a data de entrega já gravadas — onda 3 — Média
 - [ ] 129 — Pedido em 'ASSIGNING_DRIVER', 'DELIVERING' ou 'QUOTED' joga o negócio de volta para a etapa 'Novo' no Bitrix24 — onda 3 — Média
@@ -493,34 +499,48 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 177 — Limitar e paginar os logs de rate limit, webhook e aprovação de senha — onda 5 — Média
   - Etapa 177: PR #661 — webhooks, rate limit e aprovacoes de reset com paginacao e contagem exata
 - [x] 178 — Rastreamento ao vivo refaz a consulta inteira a cada evento de GPS, além do intervalo de 5 s — onda 5 — Média
+Rastreamento ao vivo refaz a consulta inteira a cada evento de GPS, além do intervalo de 5 s — onda 5 — Média
 - [x] 179 — Falha transitória na RPC de permissões tranca o usuário em /unauthorized até recarregar a página — onda 5 — Média
+Falha transitória na RPC de permissões tranca o usuário em /unauthorized até recarregar a página — onda 5 — Média
 - [x] 180 — Fila de jobs: "Deletar" e "Processar fila" não fazem nada mas confirmam sucesso, e o filtro de status ignora as avaliações — onda 5 — Média
 - [x] 181 — Gate de MFA abre quando a consulta de nível de autenticação falha — onda 5 — Média
 - [ ] 182 — 24 referencias de GitHub Action por tag mutavel e 2 actions fora da allowlist — onda 5 — Média
 - [x] 183 — Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController` — onda 5 — Média
+Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController` — onda 5 — Média
 - [ ] 184 — O bloqueio por tentativas de login (anti-força-bruta) não tem nenhum teste da implementação real — o e2e simula o backend inteiro — onda 5 — Média
 - [ ] 185 — O teste de RBAC autenticado passa tanto se o usuário for barrado quanto se ele entrar — onda 5 — Média
 - [ ] 186 — Webhook da Lalamove: só o HMAC é testado; mapeamento de status, replay e idempotência não têm teste e o arquivo não exporta nada — onda 5 — Média
 - [x] 187 — Google Earth 3D falha calado: biblioteca maps3d não é carregada com a chave própria e nenhuma mensagem ou fallback aparece — onda 5 — Média
+Google Earth 3D falha calado: biblioteca maps3d não é carregada com a chave própria e nenhuma mensagem ou fallback aparece — onda 5 — Média
 - [x] 188 — Provedor de mapa decidido por duas regras diferentes: mapa ao vivo segue a preferência do usuário, mini-mapa do pedido segue só a política do admin — onda 5 — Média
+Provedor de mapa decidido por duas regras diferentes: mapa ao vivo segue a preferência do usuário, mini-mapa do pedido segue só a política do admin — onda 5 — Média
 - [x] 189 — Blacklist e Whitelist de motorista executam no primeiro clique, sem confirmação e sem desfazer — onda 5 — Média
+Blacklist e Whitelist de motorista executam no primeiro clique, sem confirmação e sem desfazer — onda 5 — Média
 - [ ] 190 — Decisão de aprovação de motorista não checa o status atual: duas abas sobrescrevem uma à outra — onda 5 — Média
 - [x] 191 — Editar configuração de alerta sobrescreve o que outra aba salvou e perde a edição se o salvamento falhar — onda 5 — Média
+Editar configuração de alerta sobrescreve o que outra aba salvou e perde a edição se o salvamento falhar — onda 5 — Média
 - [x] 192 — Falha ao carregar lista vira estado vazio em três telas de segurança e aprovação — onda 5 — Média
+Falha ao carregar lista vira estado vazio em três telas de segurança e aprovação — onda 5 — Média
 - [ ] 193 — Botao 'Exportar' da tela de pedidos nao tem handler nenhum — onda 5 — Média
 - [x] 194 — KPI "Taxa Auto-Aprovação" compara fila por pedido com total de motoristas e trava em 0% — onda 5 — Média
 - [ ] 195 — /reset-password aceita qualquer sessão ativa, não só o link de recuperação — troca de senha sem pedir a senha atual — onda 5 — Média
 - [x] 196 — Rota 404 quebra: NotFound é lazy e é a única rota sem Suspense, caindo no ErrorBoundary — onda 5 — Média
+Rota 404 quebra: NotFound é lazy e é a única rota sem Suspense, caindo no ErrorBoundary — onda 5 — Média
 - [ ] 197 — notification_optouts tem chave primária no telefone cru, mas a consulta compara o telefone normalizado — onda 5 — Baixa
 - [x] 198 — CORS: a configuracao de origens so respeita a primeira da lista, e duas das cinco funcoes liberam qualquer origem de forma fixa — onda 5 — Baixa
+CORS: a configuracao de origens so respeita a primeira da lista, e duas das cinco funcoes liberam qualquer origem de forma fixa — onda 5 — Baixa
 - [x] 199 — bitrix24-process-queue processa a fila sem reservar a linha e sem serializar o refresh de token — onda 5 — Baixa
+bitrix24-process-queue processa a fila sem reservar a linha e sem serializar o refresh de token — onda 5 — Baixa
 - [x] 200 — Cache de permissões e de dados administrativos sobrevive à troca de usuário quando a sessão cai sem signOut explícito — onda 5 — Baixa
+Cache de permissões e de dados administrativos sobrevive à troca de usuário quando a sessão cai sem signOut explícito — onda 5 — Baixa
 - [ ] 201 — O logout promete limpar as preferências da sessão anterior mas apaga apenas 2 de ~8 chaves — onda 5 — Baixa
 - [ ] 202 — Nenhum job do ci.yml tem timeout nem concurrency — onda 5 — Baixa
 - [ ] 203 — Os limites de cobertura de 70% do vitest nunca sao aplicados: a CI roda vitest sem --coverage — onda 5 — Baixa
 - [ ] 204 — npm run lint nunca pode falhar: todas as regras ruidosas sao warning e o ratchet que conteria a divida esta quebrado — onda 5 — Baixa
 - [x] 205 — Telemetria de quota da Lalamove lê o header sem o sufixo de endpoint: `lalamove_rate_limits` sempre nulo e o alerta de quota crítica nunca dispara — onda 5 — Baixa
+Telemetria de quota da Lalamove lê o header sem o sufixo de endpoint: `lalamove_rate_limits` sempre nulo e o alerta de quota crítica nunca dispara — onda 5 — Baixa
 - [x] 206 — `geo-admin` ficou fora do registro de contratos, mas o doc afirma "26 de 26 Edge Functions com entrada validada" — onda 5 — Baixa
+`geo-admin` ficou fora do registro de contratos, mas o doc afirma "26 de 26 Edge Functions com entrada validada" — onda 5 — Baixa
 - [ ] 207 — Cálculo de risco de motorista duplicado: cópia morta no front com pesos diferentes da que roda de verdade na edge evaluate-driver — onda 5 — Baixa
 - [ ] 208 — Dois `useWalletBalance` exportados com formatos de dado diferentes; a tela de UAPI usa a versão sem trava de configuração e consulta a cada 30s mesmo sem Lalamove configurado — onda 5 — Baixa
 - [x] 209 — O mapa "hero" do dashboard tem altura fixa de 300px dentro de um cartão de até 600px, e a prop activeDeliveries que ele recebe nunca é usada — onda 5 — Baixa
@@ -544,6 +564,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 221 — Teto de 6 mensagens/10min por motorista lê alerts_sent sem filtro por destinatário nem limite — onda 6 — Média
 - [ ] 222 — Fila de aprovações é cortada em 50 itens sem paginação enquanto o contador mostra o total — onda 6 — Média
 - [x] 223 — useSLAMetrics recria o canal realtime a cada render (handleUpdate depende do objeto da query) — onda 6 — Média
+useSLAMetrics recria o canal realtime a cada render (handleUpdate depende do objeto da query) — onda 6 — Média
 - [ ] 224 — useTrackingHistory sem proteção contra resposta atrasada: histórico de um motorista pode sobrescrever o de outro — onda 6 — Média
 - [ ] 225 — Os jobs de SQL testam a migration por faixas de linha fixas (sed -n '277,345p') — onda 6 — Média
 - [ ] 226 — Balão de informações do motorista fecha sozinho a cada ciclo de atualização — onda 6 — Média
@@ -577,15 +598,18 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 251 — CSV de Relatórios traz a coluna "Tempo Médio (min)" sempre zerada — onda 7 — Média
 - [ ] 252 — Rate Limiting: "Total Requests" conta linhas de log (teto 500) ignorando request_count, e o gráfico "Últimas 24 horas" são os últimos 24 registros — onda 7 — Média
 - [x] 253 — SLO: o "orçamento de erro" da latência não é orçamento — indicador saudável aparece com 0% livre — onda 7 — Média
-- [ ] 254 — Saúde geral cai para "degradado" sem incidente: sistema ocioso e ausência de canais realtime são tratados como falha — onda 7 — Média
-- [ ] 255 — Score de Performance mostra 0/100 "Ruim" quando ainda não há métricas e normaliza o resultado pelo que foi coletado — onda 7 — Média
+- [x] 254 — Saúde geral cai para "degradado" sem incidente: sistema ocioso e ausência de canais realtime são tratados como falha — onda 7 — Média
+  - Etapa 254: checkCache passa a ler cache_status.is_stale (ociosidade deixa de ser degradação) e checkRealtime conta canais com state 'joined'. 4 testes em src/hooks/__tests__/healthChecks.ociosidade.test.ts; 4 falham sem a correção (prova via git stash).Saúde geral cai para "degradado" sem incidente: sistema ocioso e ausência de canais realtime são tratados como falha — onda 7 — Média
+- [x] 255 — Score de Performance mostra 0/100 "Ruim" quando ainda não há métricas e normaliza o resultado pelo que foi coletado — onda 7 — Média
+  - Etapa 255: OverallScoreCard recebe `collected` e renderiza 'Aguardando coleta' com travessão quando nenhuma métrica chegou. 2 testes em src/pages/__tests__/PerformanceDashboardPage.score.test.tsx; o primeiro falha sem a correção.Score de Performance mostra 0/100 "Ruim" quando ainda não há métricas e normaliza o resultado pelo que foi coletado — onda 7 — Média
 - [x] 256 — Command palette lista todas as rotas de administração sem filtro de papel e fica ativa na tela pública de login — onda 7 — Média
   - Etapa 256: paleta de comandos recebe `requiredRole` por item (18) e filtra por `meetsRole(userRole, ...)`; `CommandPaletteEnhanced` não renderiza sem usuário. Prova: `git stash` dos 8 arquivos → `viewer não recebe atalhos de admin na paleta` FALHA; com a correção passa.
 - [x] 257 — Menu lateral não sabe expressar o papel 'operator', então o viewer vê 7 itens que a rota recusa — onda 7 — Média
   - Etapa 257: `requiredRole` unificado em `AppRole` (sidebar-config, MobileSidebar); 7 rotas de operação marcadas `operator`. Guard `sidebarRoutes.test.ts` baixado de `>= manager` para `> viewer` — antes passava com `/orders` sem papel, agora FALHA apontando a rota.
 - [x] 258 — Navegação mobile ignora o RBAC por completo: viewer vê e toca em Aprovações, Webhooks, Regras de Risco e Configurações — onda 7 — Média
   - Etapa 258: `MobileBottomNav` deriva papéis de `menuCategories` (4ª cópia eliminada), filtra itens e botão flutuante, e os hooks de contagem só disparam com permissão. Prova: `viewer não vê Aprovações, Pedidos nem atalhos restritos` FALHA sem a correção. Suíte `src/components src/hooks src/lib src/pages`: 1319 pass / 115 arquivos; `tsc` EXIT 0; eslint 0 erros.
-- [ ] 259 — Dois pares de crons agendam a mesma rotina com nomes diferentes, e o documento descreve cada par como rotinas distintas — onda 7 — Baixa
+- [x] 259 — Dois pares de crons agendam a mesma rotina com nomes diferentes, e o documento descreve cada par como rotinas distintas — onda 7 — Baixa
+  - Etapa 259: migration `20261204200000_deduplica_crons_limpeza.sql` desagenda com guard `daily-cleanup-tokens-and-attempts` e `weekly-cleanup-cron-logs`, mantendo os nomes recentes. Prova em Postgres 16 descartavel: 4 jobs -> 2 (`daily-cleanup-with-logging` 45 3, `cleanup-old-cron-logs` 15 4 dom), re-execucao do arquivo nao altera o resultado. Guard `scripts/ci/check-crons-deduplicados.unit.mjs` (3 testes): migration nova que reagenda um dos nomes antigos FALHA nomeando o arquivo. `docs/CRON_JOBS.md` sem as linhas dos jobs removidos.Dois pares de crons agendam a mesma rotina com nomes diferentes, e o documento descreve cada par como rotinas distintas — onda 7 — Baixa
 - [ ] 260 — Nove chaves estrangeiras para auth.users sem ON DELETE — apagar um usuário falha — onda 7 — Baixa
 - [x] 261 — simulate-driver-movement: o botão "Simular" do mapa ao vivo sempre falha em produção e mostra mensagem de permissão errada — onda 7 — Baixa
   - **Correção:** `simulate-driver-movement/index.ts:70-74` devolve `code: 'SIMULATION_DISABLED'` junto do 403 de ambiente (o gate `isDev` continua intacto); `src/pages/LiveMapPage.tsx` lê esse `code` e troca a mensagem para "Simulação disponível apenas em ambiente de desenvolvimento", e o botão passa a ser renderizado só quando `isSimulationAvailable()` é verdadeiro (host `localhost`/`127.0.0.1`), então em produção ele não aparece mais. **Prova:** `deno test supabase/functions/simulate-driver-movement/` → 11 passed / 0 failed, incluindo o novo `gate-simulacao.test.ts` (4 casos); com `git stash` das duas correções, **3 dos 4 casos falham** (o 403 de ambiente, as mensagens distintas e o gate do botão). `npx tsc -p tsconfig.app.json` limpo e eslint 0 erros.
@@ -631,21 +655,26 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 280 — O retorno do OAuth do Bitrix24 é impossível: a URL de redirect aponta para uma edge com `verify_jwt = true` — onda 8 — Média
 - [ ] 281 — Edge geo-admin: rotação do token do Mapbox foi construída, está deployada e nunca roda — nenhum chamador, nenhuma entrada de menu, nenhum agendamento — onda 8 — Média
 - [x] 282 — Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
-  - Etapa 282: fórmula HMAC extraída para `lalamove-api/signature.ts` (`canonicalSignatureString`, `bodyForSignature`, `generateSignature`, `authorizationHeader`) — as 2 cópias em `index.ts` (cliente HTTP e self-test) eliminadas. 6 testes em `signature.test.ts` comparam com implementação de referência independente.
-- [ ] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
-- [ ] 284 — Suíte órfã com teste vermelho há tempo indeterminado: baseline congelada de assinaturas realtime não bate mais com o código — onda 8 — Média
+  - Etapa 282: fórmula HMAC extraída para `lalamove-api/signature.ts` (`canonicalSignatureString`, `bodyForSignature`, `generateSignature`, `authorizationHeader`) — as 2 cópias em `index.ts` (cliente HTTP e self-test) eliminadas. 6 testes em `signature.test.ts` comparam com implementação de referência independente.Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
+- [x] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
+  - Etapa 283: `ci.yml` job `contract-tests`: passo `deno test` com glob dos `.test.ts` + citação literal dos 2 de integração; job `guard-agents-md`: suítes Node de db-audit/qa/ui-audit/vercel + `check-test-inventory.mjs` (OK, 47 suítes, 0 órfão). `actionlint` EXIT 0.
+- [x] 284 — Suíte órfã com teste vermelho há tempo indeterminado: baseline congelada de assinaturas realtime não bate mais com o código — onda 8 — Média
+  - Etapa 284: `db-audit/check-realtime-subscriptions.test.mjs`: `ASSINHARAS_MORTAS_CONHECIDAS` vazio — a migration `20261109004100` (92a54114) publicou as 4 tabelas; novo teste prova que o guard ainda acusa tabela fora da publicação. 228 pass / 0 fail em `scripts/db-audit`.
 - [x] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
-  - Etapa 285: `RolesPage` cruza `permissions` com `role_permissions` do papel selecionado (`grantedPermissionIds`); a não concedida aparece apagada com `X`, e não desaparece. 2 testes em `src/pages/__tests__/RolesPage.permissions.test.tsx` — o do Visualizador falha com o filtro `() => true` antigo.
+  - Etapa 285: `RolesPage` cruza `permissions` com `role_permissions` do papel selecionado (`grantedPermissionIds`); a não concedida aparece apagada com `X`, e não desaparece. 2 testes em `src/pages/__tests__/RolesPage.permissions.test.tsx` — o do Visualizador falha com o filtro `() => true` antigo.Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
 - [x] 286 — Após login o usuário sempre cai no painel: AppLayout redireciona sem guardar a rota de origem — onda 8 — Média
+Após login o usuário sempre cai no painel: AppLayout redireciona sem guardar a rota de origem — onda 8 — Média
 - [x] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
   - Etapa 287: `docs/DATA_DICTIONARY.md` reescrito contra a fonte real — `risk_score` passa de "0-100" para `DECIMAL(3,1)` escala 0-10 (`migration 20251224143803_….sql:87` + `evaluate-driver/index.ts:627`), `status` de 3 valores para os 5 de `driver_status`, `order_status` de 4 para 8, `alert_type` de 4 valores inexistentes para os 17 reais, e `tracking_events` deixa de prometer FK (`Relationships: []`). Banco NAO tocado: a escala 0-10 e a do codigo.
-- [ ] 288 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
+- [x] 288 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
+  - Etapa 288: `.github/workflows/inventario-estado-semanal.yml:12-15` deixa de dizer "opcional, ainda NAO configurado" — `gh api .../actions/secrets` mostra `SUPABASE_ACCESS_TOKEN` criado em `2026-11-21T16:05:04Z`. Os secrets de outros projetos (`PROMO_GIFTS_*`, `SINGU_*`, criados 21/11 17:20) ficam intactos: remover e decisao do dono (atalho que o proprio plano proibe). `SUPABASE_DB_URL` intocado.`SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
 - [x] 289 — Deferimento por horário de silêncio perde os destinatários do pedido — onda 8 — Baixa
   - Etapa 289: o insert em `job_queue` de `supabase/functions/send-notification/index.ts:225` passa a repassar `{ ...validation.data, metadata }` em vez de remontar 8 campos — `recipients` (contrato v2), `dedup_key`, `skip_dedup` e `channels` sobrevivem ao reenfileiramento por horario de silencio. `deno test supabase/functions/send-notification/` 45 passed / 0 failed; `deno check` acusa os mesmos 3 TS2345 (`driver_id` em :366/:389/:399) com e sem o patch — herdados.
 - [ ] 290 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos) — onda 8 — Baixa
 - [x] 291 — .lintstagedrc configurado sem lint-staged, husky nem prettier instalados — onda 8 — Baixa
   - Etapa 291: `.lintstagedrc` removido (opção a do plano; `.prettierrc` mantido conforme o ajuste do revisor). Prova: `package.json` sem `lint-staged`, `prettier`, `husky` nem script `prepare`; `.husky` inexistente; nenhuma referência ao arquivo fora de `docs/qa`.
-- [ ] 292 — A PR automatica do inventario semanal nasce sem CI e, com os required checks ativos, nao tem como ser mergeada — onda 8 — Baixa
+- [x] 292 — A PR automatica do inventario semanal nasce sem CI e, com os required checks ativos, nao tem como ser mergeada — onda 8 — Baixa
+  - Etapa 292: `.github/workflows/inventario-estado-semanal.yml:19-23` deixa de afirmar que a main nao tem required check (API: 10 contexts + `enforce_admins=true`) e passa a explicar fechar-e-reabrir, unica saida porque `ci.yml:3-6` so tem `push`/`pull_request`; corpo da PR (:100-112) ganhou o aviso antes de mergear. Opcao (a) do auditor (PAT novo) nao aplicada: secret + workflow = regra 8. `actionlint` EXIT 0, YAML parseia.A PR automatica do inventario semanal nasce sem CI e, com os required checks ativos, nao tem como ser mergeada — onda 8 — Baixa
 - [ ] 293 — Atualização automática de dependência vulnerável está desligada num repositório público — onda 8 — Baixa
 - [ ] 294 — Doc e teste de integração afirmam um gate de IP no webhook da Lalamove que o código só registra em log — e o teste passa por acaso — onda 8 — Baixa
 - [x] 295 — Dashboard principal mostra o código em inglês do status e some com o ícone do veículo: o mapa de status/ícones do OrdersTable divergiu da cópia usada na página de Pedidos — onda 8 — Baixa
@@ -654,7 +683,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 297 — Ferramental de teste declarado em `dependencies` em vez de `devDependencies` — onda 8 — Baixa
 - [x] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
   - Etapa 298: `new-order-autocomplete.e2e.ts:73` troca `test.skip(!pickup || !delivery)` por dois `expect(...).not.toBeNull()` com mensagem por endereço. O skip de sessão (`:64`) fica, por ser outro achado. eslint no arquivo: limpo.
-- [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
+- [x] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
+  - Etapa 299: `ipWhitelistFormSchema` valida `cidr_range` (campo vazio passa; faixa usa o `validateIpOrCidr` existente e exige `/prefixo`). `IPWhitelistDialogs.tsx` mostra o erro no campo. 2 casos novos em `ipValidation.test.ts`; o de CIDR malformado falha no codigo anterior. Producao: `select count(*) from ip_whitelist` = 0 linhas, nada a limpar.Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — BaixaCampo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
 - [x] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
   - Etapa 300: já resolvida na main — `grep Badge src/pages/OrdersPage.tsx` retorna zero ocorrências, nem import nem uso. Nada a fazer.
 

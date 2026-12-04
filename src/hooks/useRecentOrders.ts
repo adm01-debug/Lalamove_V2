@@ -1,7 +1,7 @@
 import { logger } from '@/utils/logger';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Order, OrderStatus } from '@/types';
+import { Order, OrderStatus, VehicleType } from '@/types';
 import { buildOrdersFilter } from '@/lib/orderSearch';
 
 type OrderStatusFilter = OrderStatus | 'ALL';
@@ -48,30 +48,40 @@ async function fetchOrders(page: number, status?: OrderStatusFilter, query?: str
     throw error;
   }
 
-  const totalCount = count ?? 0;
-  const orders = (data || []).map((order): Order => ({
-    id: order.id,
-    lalamoveId: order.lalamove_id,
-    internalOrderId: order.internal_order_id ?? undefined,
-    status: order.status,
-    pickupAddress: order.pickup_address,
-    deliveryAddress: order.delivery_address,
-    customerName: order.customer_name,
-    customerPhone: order.customer_phone ?? '',
-    scheduledAt: order.scheduled_at ? new Date(order.scheduled_at) : new Date(),
-    estimatedDelivery: order.estimated_delivery ? new Date(order.estimated_delivery) : undefined,
-    actualDelivery: order.actual_delivery ? new Date(order.actual_delivery) : undefined,
-    driverId: order.driver_id ?? undefined,
-    driverName: order.drivers?.name ?? undefined,
-    driverPhone: order.drivers?.phone ?? undefined,
-    vehicleType: order.vehicle_type,
+  return buildResult(data, count, page);
+}
+
+function mapOrder(order: Record<string, unknown>): Order {
+  const drivers = order.drivers as { name?: string; phone?: string } | null | undefined;
+  const data = (v: unknown) => (v ? new Date(v as string) : undefined);
+  return {
+    id: order.id as string,
+    lalamoveId: order.lalamove_id as string,
+    internalOrderId: (order.internal_order_id as string) ?? undefined,
+    status: order.status as Order['status'],
+    pickupAddress: order.pickup_address as string,
+    deliveryAddress: order.delivery_address as string,
+    customerName: order.customer_name as string,
+    customerPhone: (order.customer_phone as string) ?? '',
+    scheduledAt: data(order.scheduled_at) ?? new Date(),
+    estimatedDelivery: data(order.estimated_delivery),
+    actualDelivery: data(order.actual_delivery),
+    driverId: (order.driver_id as string) ?? undefined,
+    driverName: drivers?.name ?? undefined,
+    driverPhone: drivers?.phone ?? undefined,
+    vehicleType: order.vehicle_type as VehicleType,
     totalCost: Number(order.total_cost),
-    currency: order.currency,
-    tags: order.tags ?? [],
-    shareLink: order.share_link ?? undefined,
-    createdAt: new Date(order.created_at),
-    updatedAt: new Date(order.updated_at),
-  }));
+    currency: order.currency as string,
+    tags: (order.tags as string[]) ?? [],
+    shareLink: (order.share_link as string) ?? undefined,
+    createdAt: new Date(order.created_at as string),
+    updatedAt: new Date(order.updated_at as string),
+  };
+}
+
+function buildResult(data: unknown[] | null, count: number | null, page: number): OrdersResult {
+  const totalCount = count ?? 0;
+  const orders = (data || []).map((order) => mapOrder(order as Record<string, unknown>));
 
   return {
     orders,
@@ -80,6 +90,37 @@ async function fetchOrders(page: number, status?: OrderStatusFilter, query?: str
     pageSize: PAGE_SIZE,
     totalPages: Math.ceil(totalCount / PAGE_SIZE),
   };
+}
+
+const EXPORT_PAGE_SIZE = 1000;
+
+/**
+ * Etapa 193: pedidos do filtro atual sem `.range()` de tela, para exportacao.
+ * Pagina de 1000 em 1000 (limite padrao do PostgREST) ate o setimo lote, para
+ * nao travar a aba num volume absurdo.
+ */
+export async function fetchAllOrders(status?: OrderStatusFilter, query?: string): Promise<Order[]> {
+  const searchFilter = buildOrdersFilter(query ?? '');
+  const todos: Order[] = [];
+  for (let pagina = 0; pagina < 7; pagina++) {
+    const from = pagina * EXPORT_PAGE_SIZE;
+    let q = supabase
+      .from('lalamove_orders')
+      .select(`*, drivers:driver_id (name, phone)`);
+    if (status && status !== 'ALL') q = q.eq('status', status);
+    if (searchFilter) q = q.or(searchFilter);
+    const { data, error } = await q
+      .order('created_at', { ascending: false })
+      .range(from, from + EXPORT_PAGE_SIZE - 1);
+    if (error) {
+      logger.error('Error fetching orders for export:', error);
+      throw error;
+    }
+    const lote = (data || []).map((order) => mapOrder(order as Record<string, unknown>));
+    todos.push(...lote);
+    if (lote.length < EXPORT_PAGE_SIZE) break;
+  }
+  return todos;
 }
 
 export function useRecentOrders(page = 1, status?: OrderStatusFilter, query?: string) {
