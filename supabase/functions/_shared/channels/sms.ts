@@ -1,3 +1,5 @@
+import { postJson } from "../http.ts";
+
 /**
  * Etapas 119, 120 e 124 do plano de mensageria: canal SMS de contingencia.
  *
@@ -106,29 +108,6 @@ function timeoutError(ms: number): string {
   return `SMS API timeout apos ${ms} ms`;
 }
 
-async function postJson(
-  url: string,
-  headers: Record<string, string>,
-  body: unknown,
-  timeoutMs: number,
-  doFetch: typeof fetch,
-): Promise<{ ok: boolean; status: number; statusText: string; json: unknown; detail: string }> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await doFetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...headers },
-      body: JSON.stringify(body),
-      signal: controller.signal,
-    });
-    const detail = response.ok ? "" : await response.text().catch(() => "");
-    const json = response.ok ? await response.json().catch(() => null) : null;
-    return { ok: response.ok, status: response.status, statusText: response.statusText, json, detail };
-  } finally {
-    clearTimeout(timer);
-  }
-}
 
 export interface SmsConfig {
   apiKey: string;
