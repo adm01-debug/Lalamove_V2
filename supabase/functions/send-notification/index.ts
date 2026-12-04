@@ -837,14 +837,34 @@ serve(async (req) => {
       // reenviado, e o mesmo destino repetido dentro da própria config também
       // não. Sem isso o contato da coleta podia receber o alerta duas vezes
       // quando estava nos dois lugares.
-      const dispatchIfNew = async (channel: string, destination: string) => {
+      const dispatchIfNew = async (channel: string, rawDestination: string) => {
         anyAttempted = true;
+        // Etapa 69: a configuração guarda o telefone como o operador digitou.
+        // Antes, o normalizado só servia para dedup e opt-out — o valor cru ia
+        // para o provedor, que descartava `(41) 99999-8888` sem DDI. Aqui o
+        // destino é reatribuído uma única vez, como no laço ad-hoc.
+        let destination = rawDestination;
+        if (channel === "whatsapp" || channel === "sms") {
+          const normalized = normalizePhone(rawDestination);
+          if (!normalized) {
+            logger.log(
+              `[Notification] Destinatário da configuração com telefone inutilizável foi descartado: ${
+                JSON.stringify({ channel, phone: rawDestination })
+              }`,
+            );
+            results.push({
+              channel: `${channel}:invalid_phone`,
+              success: false,
+              error: "invalid_phone",
+            });
+            return;
+          }
+          destination = normalized;
+        }
         // A configuração guarda o telefone como o operador digitou; o pedido
         // chega já em E.164. Sem normalizar dos dois lados, o mesmo contato
         // entraria na dedup como dois destinos diferentes.
-        const comparable = (channel === "whatsapp" || channel === "sms")
-          ? (normalizePhone(destination) ?? destination)
-          : destination;
+        const comparable = destination;
         const key = recipientKey(channel, comparable);
         if (
           orderRecipientsDelivered.has(key) ||
@@ -861,7 +881,7 @@ serve(async (req) => {
         // continuava sendo avisado quando o telefone vinha de
         // `alert_configurations` — o caminho mais comum em produção.
         if (channel === "whatsapp" || channel === "sms") {
-          const optedPhone = normalizePhone(destination) ?? destination;
+          const optedPhone = destination;
           if (await isPhoneOptedOut(optedPhone)) {
             logger.log(
               `[Notification] Destinatário em opt-out ignorado: ${channel}`,
@@ -958,7 +978,28 @@ serve(async (req) => {
             `[Notification] Triggering fallback channel: ${cfg.fallback_channel}`,
           );
           for (const recipient of fallbackRecipients) {
-            await dispatch(cfg.fallback_channel, recipient, effectiveMessage);
+            // Etapa 69: o fallback também recebia o valor cru.
+            let fallbackTo = recipient;
+            if (
+              cfg.fallback_channel === "whatsapp" ||
+              cfg.fallback_channel === "sms"
+            ) {
+              const normalized = normalizePhone(recipient);
+              if (!normalized) {
+                logger.log(
+                  `[Notification] Fallback com telefone inutilizável foi descartado: ${
+                    JSON.stringify({ channel: cfg.fallback_channel })
+                  }`,
+                );
+                continue;
+              }
+              fallbackTo = normalized;
+            }
+            await dispatch(
+              cfg.fallback_channel,
+              fallbackTo,
+              effectiveMessage,
+            );
           }
         } else {
           logger.log(
