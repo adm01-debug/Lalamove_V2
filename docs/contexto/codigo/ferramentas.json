@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (725)",
+   "TypeScript (727)",
    "SQL (238)",
    "JavaScript (117)",
    "Markdown (115)",
@@ -929,6 +929,10 @@
    },
    {
     "host": "empresa.bitrix24.com",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.example",
     "arquivos": 1
    },
    {

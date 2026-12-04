@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d992ee971e` · branch `main` · 2026-12-04 15:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4288792982` · branch `main` · 2026-12-04 15:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2186,7 +2186,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2148 testes em 216 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2154 testes em 217 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2336,6 +2336,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSLAMetrics.test.ts` | 6 | useSLAMetrics · deve calcular métricas SLA com pedidos completos · deve retornar onTimeRate null sem pedidos completos · deve simular 200 pedidos para stress test de statusBreakdown … |
 | `src/hooks/__tests__/useTrackingHistory.test.ts` | 6 | useTrackingHistory · deve buscar histórico de tracking · deve lidar com erro graciosamente · deve limpar histórico … |
 | `src/lib/approach.test.ts` | 6 | validateApproachRadius · aceita vazio como padrao do sistema · aceita valor dentro da faixa · recusa negativo, zero, fora da faixa e decimal … |
+| `src/lib/__tests__/authRedirect.test.ts` | 6 | authRedirect - volta para a tela pedida depois do login (etapa 286) · devolve o pathname guardado pelo AppLayout · sem estado nenhum, cai no painel · pathname vazio ou que nao comeca com barra nao vira destino … |
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
 | `src/lib/__tests__/postMessage.test.ts` | 6 | isTrustedBitrix24Origin · aceita a origem da própria página · aceita a origem do Supabase (callback da edge function) · rejeita origem desconhecida (XSS por postMessage) … |
 | `src/lib/__tests__/postgrest.test.ts` | 6 | escapeIlike · remove caracteres com significado no DSL do PostgREST · mantém caracteres comuns de busca · buildOrIlike … |

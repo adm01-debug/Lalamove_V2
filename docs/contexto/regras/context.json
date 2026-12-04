@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d992ee971e8fcd097b57eaf41491985a90a4dabf",
+  "sha": "4288792982ce030233518f3f07dc5cd6398f19be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 15:35 UTC",
-  "files_total": 1275,
-  "code_files": 1087,
-  "code_lines": 178524
+  "generated_at": "2026-12-04 15:39 UTC",
+  "files_total": 1277,
+  "code_files": 1089,
+  "code_lines": 178572
  },
  "version": "1.3.2",
- "facts_hash": "3e69e92d57bd57bd",
+ "facts_hash": "9460ab29cf3b32f1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 472,
+   ".ts": 474,
    ".tsx": 253,
    ".sql": 238,
    ".mjs": 111,
@@ -18706,7 +18706,7 @@
      "clear_login_attempts",
      "record_failed_login_v2"
     ],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -22683,7 +22683,7 @@
   {
    "module": "src/components",
    "files": 173,
-   "lines": 31085,
+   "lines": 31088,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -23122,12 +23122,13 @@
   },
   {
    "module": "src/lib",
-   "files": 79,
-   "lines": 6354,
+   "files": 81,
+   "lines": 6398,
    "tables": [],
    "exports": [
     "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
     "approach.ts: APPROACH_RADIUS_RANGE, APPROACH_ETA_RANGE, ApproachValidationResult, validateApproachRadius, validateApproachEta",
+    "authRedirect.ts: resolveRedirectFrom",
     "bitrix-config.ts: isBitrixConfigured, setBitrixConfigured",
     "cep.ts: CepValidation, sanitizeCep, maskCep, validateCep, ViaCepAddress, lookupCep",
     "deliveryDuration.ts: MAX_DELIVERY_MINUTES, DeliveryTimes, deliveryDurationMinutes, averageDeliveryMinutes",
@@ -23164,16 +23165,15 @@
     "statusPalette.ts: StatusLevel, STATUS_PALETTE, statusColor, statusColorCss, STATUS_GLYPH, STATUS_A11Y_LABEL",
     "uapi-proxy.ts: UAPIResponse, UAPIUserData, UAPISessionStatus, uapi",
     "uapiErrors.ts: UapiErrorInfo, UAPI_ERROR_MAP, resolveUapiError, isUapiAuthFailure, UAPI_SESSION_MISSING_MESSAGE, UAPI_SESSION_MISSING_HINT",
-    "uapiFormat.ts: formatFen, formatUapiTime",
-    "uapiSnapshot.ts: SnapshotTone, UapiSnapshotInfo, SnapshotDescription, SNAPSHOT_STALE_MINUTES, describeSnapshotAge"
+    "uapiFormat.ts: formatFen, formatUapiTime"
    ],
    "docs": [
     "alertRuleChannel.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
     "approach.ts: Faixas de raio e ETA de aproximacao aceitas pelo gatilho de aviso \"motorista chegando\". Mesmos limites de supabase/functions/_shared/schemas.ts.",
+    "authRedirect.ts: Destino após o login a partir de `location.state.from`. Só caminho interno: `//host` e `/\\host` são protocol-relative e levariam o usuário para fora do app.",
     "bitrix-config.ts: Habilita o cadastro externo (ação `external-companies` da Edge Function) e a página /external-data. O gate exigia `bitrix24_configured=true` no localStorage, mas nenhum código grava essa flag — nem existe tela para isso. Resultado: a busca de endereço do cadastro e a página de dados externos nunca l …",
     "cep.ts: Utilidades para CEP brasileiro: - Validação de formato (8 dígitos, não sequencial) - Máscara automática (00000-000) - Consulta ViaCEP com timeout e normalização de endereço",
-    "deliveryDuration.ts: Duracao de entrega em minutos, fonte unica dos quatro paineis que mostram \"tempo medio de entrega\" (Analytics, Relatorios, SLA e Metricas). Antes cada tela tinha a sua regra: o Analytics somava apenas pedidos com os dois horarios mas dividia por TODOS os concluidos (media puxada para baixo) e usava …",
-    "format.ts: Formatadores unicos do app. Antes cada tela escrevia o seu e os valores apareciam como R$ mesmo quando o pedido foi cotado em outra moeda. `formatFen`/`formatCents` de `uapiFormat` continuam separados: partem de centavos, nao de valor decimal."
+    "deliveryDuration.ts: Duracao de entrega em minutos, fonte unica dos quatro paineis que mostram \"tempo medio de entrega\" (Analytics, Relatorios, SLA e Metricas). Antes cada tela tinha a sua regra: o Analytics somava apenas pedidos com os dois horarios mas dividia por TODOS os concluidos (media puxada para baixo) e usava …"
    ],
    "deps": [
     "@date-fns/tz",
@@ -23200,6 +23200,7 @@
     "src/lib/alertRuleChannel.ts",
     "src/lib/approach.test.ts",
     "src/lib/approach.ts",
+    "src/lib/authRedirect.ts",
     "src/lib/bitrix-config.test.ts",
     "src/lib/bitrix-config.ts",
     "src/lib/cep.ts",
@@ -23258,6 +23259,7 @@
     "src/lib/user-display.ts",
     "src/lib/utils.test.ts",
     "src/lib/utils.ts",
+    "src/lib/__tests__/authRedirect.test.ts",
     "src/lib/__tests__/filterValidSpecialRequests.test.ts",
     "src/lib/__tests__/html.test.ts",
     "src/lib/__tests__/lalamoveCanonical.test.ts",
@@ -23273,14 +23275,13 @@
     "src/lib/__tests__/realtimeTopic.test.ts",
     "src/lib/__tests__/roles.test.ts",
     "src/lib/__tests__/sidebarRoutes.test.ts",
-    "src/lib/__tests__/statusPalette.test.ts",
-    "src/lib/__tests__/uapiErrors.test.ts"
+    "src/lib/__tests__/statusPalette.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 100,
-   "lines": 22633,
+   "lines": 22634,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -43645,6 +43646,30 @@
    {
     "file": "src/lib/utils.test.ts",
     "name": "deve lidar com 0 como argumento"
+   },
+   {
+    "file": "src/lib/__tests__/authRedirect.test.ts",
+    "name": "authRedirect - volta para a tela pedida depois do login (etapa 286)"
+   },
+   {
+    "file": "src/lib/__tests__/authRedirect.test.ts",
+    "name": "devolve o pathname guardado pelo AppLayout"
+   },
+   {
+    "file": "src/lib/__tests__/authRedirect.test.ts",
+    "name": "sem estado nenhum, cai no painel"
+   },
+   {
+    "file": "src/lib/__tests__/authRedirect.test.ts",
+    "name": "pathname vazio ou que nao comeca com barra nao vira destino"
+   },
+   {
+    "file": "src/lib/__tests__/authRedirect.test.ts",
+    "name": "nao aceita //host nem /\\\\host (protocol-relative sai do app)"
+   },
+   {
+    "file": "src/lib/__tests__/authRedirect.test.ts",
+    "name": "query e hash do caminho interno sao preservados"
    },
    {
     "file": "src/lib/__tests__/filterValidSpecialRequests.test.ts",
@@ -66497,7 +66522,7 @@
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 404,
+   "lines": 407,
    "exports": [
     "function AppLayout"
    ],
@@ -74887,6 +74912,14 @@
     }
    ]
   },
+  "src/lib/authRedirect.ts": {
+   "path": "src/lib/authRedirect.ts",
+   "lines": 12,
+   "exports": [
+    "function resolveRedirectFrom"
+   ],
+   "doc": "Destino após o login a partir de `location.state.from`. Só caminho interno: `//host` e `/\\host` são protocol-relative e levariam o usuário para fora do app."
+  },
   "src/lib/bitrix-config.test.ts": {
    "path": "src/lib/bitrix-config.test.ts",
    "lines": 23,
@@ -76086,6 +76119,19 @@
     "function cn"
    ]
   },
+  "src/lib/__tests__/authRedirect.test.ts": {
+   "path": "src/lib/__tests__/authRedirect.test.ts",
+   "lines": 32,
+   "is_test": true,
+   "tests": [
+    "authRedirect - volta para a tela pedida depois do login (etapa 286)",
+    "devolve o pathname guardado pelo AppLayout",
+    "sem estado nenhum, cai no painel",
+    "pathname vazio ou que nao comeca com barra nao vira destino",
+    "nao aceita //host nem /\\\\host (protocol-relative sai do app)",
+    "query e hash do caminho interno sao preservados"
+   ]
+  },
   "src/lib/__tests__/filterValidSpecialRequests.test.ts": {
    "path": "src/lib/__tests__/filterValidSpecialRequests.test.ts",
    "lines": 46,
@@ -76508,7 +76554,7 @@
   },
   "src/pages/AuthPage.tsx": {
    "path": "src/pages/AuthPage.tsx",
-   "lines": 306,
+   "lines": 307,
    "exports": [
     "function AuthPage"
    ],
@@ -87312,10 +87358,23 @@
   }
  },
  "git": {
-  "sha": "d992ee971e8fcd097b57eaf41491985a90a4dabf",
+  "sha": "4288792982ce030233518f3f07dc5cd6398f19be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4288792",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(auth): volta para a tela pedida depois do login (etapa 286) (#700)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/layout/AppLayout.tsx",
+     "src/lib/__tests__/authRedirect.test.ts",
+     "src/lib/authRedirect.ts",
+     "src/pages/AuthPage.tsx"
+    ]
+   },
    {
     "sha": "d992ee9",
     "date": "2026-12-04",
@@ -87636,16 +87695,6 @@
      "src/hooks/__tests__/normalizeStoppedPair.test.ts",
      "src/hooks/useAlertSettings.ts"
     ]
-   },
-   {
-    "sha": "f5d39bb",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(ci): remove .lintstagedrc que nenhum hook lia (etapa 291) (#688)",
-    "files": [
-     ".lintstagedrc",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -87662,12 +87711,28 @@
     9
    ],
    [
+    "src/components/layout/AppLayout.tsx",
+    2
+   ],
+   [
     ".github/workflows/ci.yml",
     2
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
     2
+   ],
+   [
+    "src/lib/__tests__/authRedirect.test.ts",
+    1
+   ],
+   [
+    "src/lib/authRedirect.ts",
+    1
+   ],
+   [
+    "src/pages/AuthPage.tsx",
+    1
    ],
    [
     "docs/pendencias/P-16-hooks-orfaos-triagem.md",
@@ -87698,10 +87763,6 @@
     1
    ],
    [
-    "src/components/layout/AppLayout.tsx",
-    1
-   ],
-   [
     "src/components/map/LiveMap.tsx",
     1
    ],
@@ -87715,18 +87776,6 @@
    ],
    [
     "src/components/dashboard/__tests__/OrdersTable.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    1
-   ],
-   [
-    "docs/DATA_DICTIONARY.md",
-    1
-   ],
-   [
-    "src/pages/RolesPage.tsx",
     1
    ]
   ]

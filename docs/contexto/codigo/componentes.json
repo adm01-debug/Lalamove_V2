@@ -690,7 +690,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 404,
+   "linhas": 407,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAccessibility",
@@ -2431,7 +2431,7 @@
     "AuthPage"
    ],
    "export_default": null,
-   "linhas": 306,
+   "linhas": 307,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

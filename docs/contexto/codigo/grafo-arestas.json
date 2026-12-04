@@ -1518,7 +1518,8 @@
    "src/components/ui/separator.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useLoginLockout.ts",
-   "src/integrations/lovable/index.ts"
+   "src/integrations/lovable/index.ts",
+   "src/lib/authRedirect.ts"
   ],
   "src/pages/Bitrix24Page.tsx": [
    "src/components/ui/badge.tsx",

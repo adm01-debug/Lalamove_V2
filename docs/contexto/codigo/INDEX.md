@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d992ee971e8fcd097b57eaf41491985a90a4dabf` (2026-12-04T12:26:16-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4288792982ce030233518f3f07dc5cd6398f19be` (2026-12-04T12:26:21-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (725), SQL (238), JavaScript (117), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (727), SQL (238), JavaScript (117), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1279 |
-| arquivos_codigo | 841 |
-| linhas_codigo | 155121 |
+| arquivos_total | 1281 |
+| arquivos_codigo | 843 |
+| linhas_codigo | 155169 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 227 |
 | cron_jobs | 25 |
-| testes | 267 |
+| testes | 268 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 115 |
@@ -58,8 +58,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - telas: src/pages (55)
 - componentes: src/components (130), src/pages (89), src/hooks (3)
 - hooks: src/hooks (84), src/components (13), scripts/ai-context (1)
-- servicos_logica: src/lib (43), src/utils (5), src/integrations (4)
-- testes: supabase/functions/<edge> (82), co-localizado (__tests__) (76), guards em scripts/ (47)
+- servicos_logica: src/lib (44), src/utils (5), src/integrations (4)
+- testes: supabase/functions/<edge> (82), co-localizado (__tests__) (77), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -81,7 +81,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/ui | 0 | 0 | 63 | 8 | 0 | 0 |
 | functions | 0 | 0 | 102 | 0 | 8 | 49 |
 | hooks | 0 | 0 | 85 | 231 | 16 | 55 |
-| lib | 0 | 0 | 43 | 8 | 3 | 0 |
+| lib | 0 | 0 | 44 | 8 | 3 | 0 |
 | pages | 49 | 56 | 57 | 215 | 15 | 55 |
 | pages/map-tools | 0 | 0 | 7 | 9 | 1 | 0 |
 | pages/reports | 0 | 0 | 5 | 1 | 0 | 3 |
@@ -294,16 +294,16 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10587 nós · 22222 arestas · 767 comunidades · grafo do commit `d992ee97`
-- comunidades maiores: lucide-react (169), cn (165), vitest (141), badge.tsx (132), react (130), geo-gateway/index.ts (111), framer-motion (111), 4. Componentes, hooks, libs e estado — **revisado** (98), send-notification/index.ts (95), ref_node_url (89), App.tsx (83), utils.ts (81)
+- 10590 nós · 22230 arestas · 745 comunidades · grafo do commit `42887929`
+- comunidades maiores: cn (214), vitest (172), RolesPage.tsx (150), lucide-react (143), geo-gateway/index.ts (126), send-notification/index.ts (119), button.tsx (116), 4. Componentes, hooks, libs e estado — **revisado** (112), snapshot.py (106), ref_node_url (106), generate.py (95), App.tsx (88)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (82)
+- docs/qa/05-PROGRESSO.md (83)
 - .github/workflows/ci.yml (19)
 - package-lock.json (18)
 - package.json (18)
-- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (17)
+- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (16)
 - supabase/functions/lalamove-api/index.ts (15)
 - supabase/functions/lalamove-uapi/index.ts (15)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
@@ -313,7 +313,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/lalamove-webhook/index.ts (11)
 - src/App.tsx (10)
-- supabase/functions/external-companies/index.ts (10)
+- supabase/functions/external-companies/index.ts (9)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `4288792` fix(auth): volta para a tela pedida depois do login (etapa 286) (#700)
 - 2026-12-04 `d992ee9` fix(motoristas): mutations invalidam o detalhe do motorista (etapa 290) (#697)
 - 2026-12-04 `e5bdd40` fix(ci): smoke test do deploy usa a secret key que o gateway aceita (#589)
 - 2026-12-04 `e2978ba` chore(deps): Bump @radix-ui/react-tooltip from 1.2.16 to 1.4.1 (#606)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `f554667` fix(health): ociosidade e canais caídos deixam de acusar degradação falsa (#704)
 - 2026-12-04 `f62ce83` docs(qa): marca as etapas 209, 211, 213, 265, 266 e 300 no progresso (#690)
 - 2026-12-04 `ed9ab62` test(ci): cobre o bump de patch do ESLint no guarda de divida de lint (#689)
-- 2026-12-04 `510e01e` feat(aprovacoes): whitelist e blacklist pedem confirmacao, exigem motivo e tem desfazer (#667)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
