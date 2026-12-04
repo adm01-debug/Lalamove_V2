@@ -602,7 +602,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 296 — docs/pendencias/P-10 contradiz o codigo atual e o AGENTS.md sobre chaves em scripts/ e sobre a rotacao — onda 8 — Baixa
 - [ ] 297 — Ferramental de teste declarado em `dependencies` em vez de `devDependencies` — onda 8 — Baixa
 - [ ] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
-- [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
+- [x] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
+  - Etapa 299: `ipWhitelistFormSchema` valida `cidr_range` (campo vazio passa; faixa usa o `validateIpOrCidr` existente e exige `/prefixo`). `IPWhitelistDialogs.tsx` mostra o erro no campo. 2 casos novos em `ipValidation.test.ts`; o de CIDR malformado falha no codigo anterior. Producao: `select count(*) from ip_whitelist` = 0 linhas, nada a limpar.
 - [ ] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
 
 - [x] 102 — deploy.md e github-ci.md congelados em 08/11 (M-023)
