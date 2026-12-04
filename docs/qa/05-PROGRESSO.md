@@ -593,7 +593,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
 - [ ] 288 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado — onda 8 — Baixa
 - [ ] 289 — Deferimento por horário de silêncio perde os destinatários do pedido — onda 8 — Baixa
-- [ ] 290 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos) — onda 8 — Baixa
+- [x] 290 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos) — onda 8 — Baixa
+  - Etapa 290: `useDriver` e `useDriverIncidents` mantidos (decisao registrada em `docs/pendencias/P-16-hooks-orfaos-triagem.md`); as 7 mutations de `src/hooks/useDrivers.ts` que recebem `id` passaram a invalidar `['driver', id]` — antes so `['drivers']`, entao o detalhe nasceria com dado velho. `useDriverIncidents` nao precisou: `['incidents']` cobre por prefixo. `tsc` EXIT 0, `lint-ratchet` EXIT 0, eslint 0 erros (1 warning `DriverRow` herdado do commit inicial).
 - [x] 291 — .lintstagedrc configurado sem lint-staged, husky nem prettier instalados — onda 8 — Baixa
   - Etapa 291: `.lintstagedrc` removido (opção a do plano; `.prettierrc` mantido conforme o ajuste do revisor). Prova: `package.json` sem `lint-staged`, `prettier`, `husky` nem script `prepare`; `.husky` inexistente; nenhuma referência ao arquivo fora de `docs/qa`.
 - [ ] 292 — A PR automatica do inventario semanal nasce sem CI e, com os required checks ativos, nao tem como ser mergeada — onda 8 — Baixa
