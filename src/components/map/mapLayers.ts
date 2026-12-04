@@ -15,43 +15,13 @@ import { statusColorCss as statusHsl } from '@/lib/statusPalette';
 export function setupMapLayers(map: mapboxgl.Map, showTraffic: boolean): void {
   // Stage 4: Dynamic Risk Clusters (Geofencing 2.0)
   if (!map.getSource('risk-zones')) {
+    // Source vazia de proposito: zona de risco e dado operacional e so aparece
+    // quando algum chamador aplica setRiskZones com regras reais. Antes havia
+    // dois poligonos de exemplo em Sao Paulo que ninguem atualizava.
     map.addSource('risk-zones', {
       type: 'geojson',
-      data: {
-        type: 'FeatureCollection',
-        features: [
-          {
-            type: 'Feature',
-            properties: { severity: 'high', name: 'Área de Alto Risco - Zona Sul' },
-            geometry: {
-              type: 'Polygon',
-              coordinates: [[
-                [-46.666, -23.570],
-                [-46.640, -23.570],
-                [-46.640, -23.550],
-                [-46.666, -23.550],
-                [-46.666, -23.570],
-              ]],
-            },
-          },
-          {
-            type: 'Feature',
-            properties: { severity: 'medium', name: 'Área de Atenção - Zona Norte' },
-            geometry: {
-              type: 'Polygon',
-              coordinates: [[
-                [-46.680, -23.500],
-                [-46.650, -23.500],
-                [-46.650, -23.480],
-                [-46.680, -23.480],
-                [-46.680, -23.500],
-              ]],
-            },
-          },
-        ],
-      },
+      data: { type: 'FeatureCollection', features: [] },
     });
-
     map.addLayer({
       id: 'risk-zones-fill',
       type: 'fill',
@@ -251,6 +221,43 @@ export function setDriverTrail(map: mapboxgl.Map, points: RoutePoint[] | null | 
   const source = map.getSource('driver-trail') as mapboxgl.GeoJSONSource | undefined;
   if (!source) return;
   source.setData(lineFeature(points ?? []));
+}
+
+/** Zona de risco desenhada no mapa (poligono fechado, anel externo). */
+export type RiskZone = {
+  name: string;
+  severity: 'high' | 'medium' | 'low';
+  /** Anel externo no formato GeoJSON: [[lng, lat], ...]. */
+  ring: [number, number][];
+};
+
+/**
+ * Alimenta a source 'risk-zones' com as areas de risco reais. Lista vazia
+ * limpa o mapa -- sem fonte, nenhum poligono e desenhado.
+ */
+export function setRiskZones(map: mapboxgl.Map, zones: RiskZone[] | null | undefined): void {
+  const source = map.getSource('risk-zones') as mapboxgl.GeoJSONSource | undefined;
+  if (!source) return;
+  const ring = (z: RiskZone) => {
+    const pontos = z.ring.map(([lng, lat]) => [lng, lat] as [number, number]);
+    const primeiro = pontos[0];
+    const ultimo = pontos[pontos.length - 1];
+    if (!primeiro) return [];
+    const fechado = ultimo && ultimo[0] === primeiro[0] && ultimo[1] === primeiro[1]
+      ? pontos
+      : [...pontos, primeiro];
+    return [fechado];
+  };
+  source.setData({
+    type: 'FeatureCollection',
+    features: (zones ?? [])
+      .filter((z) => z.ring.length >= 3)
+      .map((z) => ({
+        type: 'Feature' as const,
+        properties: { name: z.name, severity: z.severity },
+        geometry: { type: 'Polygon' as const, coordinates: ring(z) },
+      })),
+  });
 }
 
 const RASTER_LAYER_ID = 'lovable-raster-overlay';const RASTER_SOURCE_ID = 'lovable-raster-overlay-source';
