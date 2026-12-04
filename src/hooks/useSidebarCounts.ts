@@ -11,28 +11,33 @@ import { supabase } from '@/integrations/supabase/client';
 
 const STALE_TIME_MS = 30_000;
 
+// `count` indefinido nao e zero: falha de consulta precisa virar erro do
+// react-query (badge some), senao a sidebar anuncia 0 alerta com o banco fora.
 async function countUnreadAlerts() {
-  const { count } = await supabase
+  const { count, error } = await supabase
     .from('alerts')
     .select('*', { count: 'exact', head: true })
     .eq('is_read', false)
     .eq('is_dismissed', false);
+  if (error) throw error;
   return count ?? 0;
 }
 
 async function countPendingApprovals() {
-  const { count } = await supabase
+  const { count, error } = await supabase
     .from('driver_approval_queue')
     .select('*', { count: 'exact', head: true })
     .eq('status', 'PENDING');
+  if (error) throw error;
   return count ?? 0;
 }
 
 async function countOpenIncidents() {
-  const { count } = await supabase
+  const { count, error } = await supabase
     .from('driver_incidents')
     .select('*', { count: 'exact', head: true })
     .eq('resolved', false);
+  if (error) throw error;
   return count ?? 0;
 }
 
