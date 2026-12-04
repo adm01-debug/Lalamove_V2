@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "e99e08fa5bf85a976b6aa2551059c0fa1972fac0",
+  "commit": "d4da57ef210caee05a9f48f4ee804702c807bfe9",
   "branch": "main",
-  "data_commit": "2026-12-04T14:34:45-03:00",
+  "data_commit": "2026-12-04T15:46:53-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d4da57e",
+    "data": "2026-12-04",
+    "assunto": "feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)"
+   },
    {
     "sha": "e99e08f",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "2a9aec7",
     "data": "2026-12-04",
     "assunto": "fix(geo): geo_evaluate_tracking volta a preencher v_notify_del e v_driver_name (#592)"
-   },
-   {
-    "sha": "401c0ba",
-    "data": "2026-12-04",
-    "assunto": "chore(deps-dev): Bump typescript-eslint from 8.73.0 to 8.74.0 (#611)"
    }
   ],
-  "arquivos_mudados_7d": 400,
+  "arquivos_mudados_7d": 401,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 85
+    "mudancas": 86
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 85
+    "mudancas": 86
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1284,
-  "arquivos_codigo": 846,
-  "linhas_codigo": 155413,
+  "arquivos_total": 1285,
+  "arquivos_codigo": 847,
+  "linhas_codigo": 155502,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 95,
   "migrations": 227,
   "cron_jobs": 25,
-  "testes": 271,
+  "testes": 272,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -527,8 +527,8 @@
    "linhas": 31
   },
   "src/components": {
-   "arquivos": 174,
-   "linhas": 31192
+   "arquivos": 175,
+   "linhas": 31281
   },
   "src/hooks": {
    "arquivos": 131,

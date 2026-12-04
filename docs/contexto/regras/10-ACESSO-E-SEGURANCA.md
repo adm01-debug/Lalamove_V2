@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e99e08fa5b` · branch `main` · 2026-12-04 17:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4da57ef21` · branch `main` · 2026-12-04 18:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -398,6 +398,7 @@
 | /roles | ProtectedRoute | admin | `src/App.tsx` |
 | /s | ProtectedRoute |  | `scripts/ai-context/cenarios.mjs` |
 | /security | ProtectedRoute | admin | `src/App.tsx` |
+| /segredo | ProtectedRoute |  | `src/components/auth/ProtectedRoute.mfaDefault.test.tsx` |
 | /settings | ProtectedRoute |  | `scripts/ai-context/gerar.unit.mjs` |
 | /settings | ProtectedRoute | manager | `src/App.tsx` |
 | /settings/lalamove | ProtectedRoute | manager | `src/App.tsx` |

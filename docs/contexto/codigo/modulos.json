@@ -216,8 +216,8 @@
   {
    "modulo": "components/auth",
    "arquivos": 9,
-   "testes": 1,
-   "linhas": 1384,
+   "testes": 2,
+   "linhas": 1388,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

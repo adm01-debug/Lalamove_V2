@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e99e08fa5bf85a976b6aa2551059c0fa1972fac0",
+  "sha": "d4da57ef210caee05a9f48f4ee804702c807bfe9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 17:35 UTC",
-  "files_total": 1280,
-  "code_files": 1092,
-  "code_lines": 178816
+  "generated_at": "2026-12-04 18:49 UTC",
+  "files_total": 1281,
+  "code_files": 1093,
+  "code_lines": 178905
  },
  "version": "1.3.2",
- "facts_hash": "f20ceeb6a4720b51",
+ "facts_hash": "dd24d7b33f9141a4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -183,7 +183,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 475,
-   ".tsx": 255,
+   ".tsx": 256,
    ".sql": 238,
    ".mjs": 111,
    ".py": 7,
@@ -20706,6 +20706,13 @@
     "component": "div",
     "guard": "",
     "roles": [],
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
+   },
+   {
+    "path": "/mfa-enroll",
+    "component": "div",
+    "guard": "",
+    "roles": [],
     "file": "src/components/auth/ProtectedRoute.test.tsx"
    },
    {
@@ -20714,6 +20721,13 @@
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/mfa-verify",
+    "component": "div",
+    "guard": "",
+    "roles": [],
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
    },
    {
     "path": "/mfa-verify",
@@ -20886,6 +20900,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/segredo",
+    "component": "ProtectedRoute",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
+   },
+   {
     "path": "/settings",
     "component": "SuspenseWrapper",
     "guard": "ProtectedRoute",
@@ -21045,6 +21066,13 @@
     "file": "src/__tests__/appRoutesSuspense.test.ts"
    },
    {
+    "path": "[^",
+    "component": "",
+    "guard": "",
+    "roles": [],
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
+   },
+   {
     "path": "\\*",
     "component": "",
     "guard": "",
@@ -21112,7 +21140,7 @@
     "file": ".github/workflows/inventario-estado-semanal.yml"
    }
   ],
-  "components_count": 175,
+  "components_count": 176,
   "hooks": [
    {
     "name": "useOrders",
@@ -22335,6 +22363,18 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/components/auth/ProtectedRoute.test.tsx"
    },
    {
@@ -22682,8 +22722,8 @@
   },
   {
    "module": "src/components",
-   "files": 174,
-   "lines": 31192,
+   "files": 175,
+   "lines": 31281,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22736,6 +22776,7 @@
     "UapiSessionRequired.tsx: UapiSessionRequired"
    ],
    "docs": [
+    "ProtectedRoute.mfaDefault.test.tsx: Etapa 038 (A-022): MFA era aplicado por rota, e uma rota nova nascia SEM o segundo fator — uma sessao que parou no primeiro fator (so a senha) abria as 31 telas que nao declaravam a flag. O default passou a exigir MFA e as telas operacionais declaram `requireMFA={false}` explicitamente.",
     "ContactPicker.tsx: Combobox de busca de contatos reutilizáveis. Exibe sugestões por nome/telefone/endereço e devolve o contato selecionado ao consumidor, que decide quais campos preencher.",
     "csvImport.ts: Regras da importacao de CSV do historico (etapa 158 / M-076). Cada ID enviado vira uma chamada paga a Lalamove, entao nada aqui adivinha coluna: quando o cabecalho nao e reconhecido, o operador escolhe."
    ],
@@ -22796,6 +22837,7 @@
     "src/components/auth/PasskeySettings.tsx",
     "src/components/auth/PasswordStrengthIndicator.tsx",
     "src/components/auth/PermissionGate.tsx",
+    "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
     "src/components/auth/ProtectedRoute.test.tsx",
     "src/components/auth/ProtectedRoute.tsx",
     "src/components/dashboard/AIRouteChatbot.tsx",
@@ -22855,8 +22897,7 @@
     "src/components/map/__tests__/markerFactories.test.ts",
     "src/components/map/hooks/useGoogleMapsLoader.ts",
     "src/components/map/hooks/useMapAlerts.ts",
-    "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
-    "src/components/map/hooks/useMapMarkers.ts"
+    "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts"
    ]
   },
   {
@@ -28967,6 +29008,10 @@
    {
     "file": "src/components/auth/PermissionGate.tsx",
     "text": "Check permission"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.tsx",
+    "text": "normalmente; so 18 das 49 rotas tinham a flag. Quem deve ficar sem declara"
    },
    {
     "file": "src/components/auth/ProtectedRoute.tsx",
@@ -40671,6 +40716,30 @@
    {
     "file": "src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx",
     "name": "handles rows spread across many hours"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+    "name": "etapa 038: ProtectedRoute exige MFA por padrão"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+    "name": "rota que nao declara a flag nao abre para quem parou no primeiro fator"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+    "name": "quem ainda nao tem fator cai no cadastro, nao na verificacao"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+    "name": "etapa 038: App.tsx nao tem rota sem decisao explicita"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+    "name": "toda <ProtectedRoute> declara requireMFA ou requireMFA={false}"
+   },
+   {
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+    "name": "as telas que concedem privilegio continuam sem a excecao"
    },
    {
     "file": "src/components/auth/ProtectedRoute.test.tsx",
@@ -59155,6 +59224,18 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/components/auth/ProtectedRoute.test.tsx"
    },
    {
@@ -59552,6 +59633,13 @@
      "admin"
     ],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/segredo",
+    "component": "ProtectedRoute",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
    },
    {
     "path": "/settings",
@@ -66043,6 +66131,51 @@
     "Check permission"
    ]
   },
+  "src/components/auth/ProtectedRoute.mfaDefault.test.tsx": {
+   "path": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+   "lines": 85,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/segredo",
+     "component": "ProtectedRoute",
+     "guard": "ProtectedRoute",
+     "roles": []
+    },
+    {
+     "path": "/mfa-verify",
+     "component": "div",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/mfa-enroll",
+     "component": "div",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "[^",
+     "component": "",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "guards": [
+    "ProtectedRoute",
+    "ProtectedRoute",
+    "ProtectedRoute"
+   ],
+   "doc": "Etapa 038 (A-022): MFA era aplicado por rota, e uma rota nova nascia SEM o segundo fator — uma sessao que parou no primeiro fator (so a senha) abria as 31 telas que nao declaravam a flag. O default passou a exigir MFA e as telas operacionais declaram `requireMFA={false}` explicitamente.",
+   "tests": [
+    "etapa 038: ProtectedRoute exige MFA por padrão",
+    "rota que nao declara a flag nao abre para quem parou no primeiro fator",
+    "quem ainda nao tem fator cai no cadastro, nao na verificacao",
+    "etapa 038: App.tsx nao tem rota sem decisao explicita",
+    "toda <ProtectedRoute> declara requireMFA ou requireMFA={false}",
+    "as telas que concedem privilegio continuam sem a excecao"
+   ]
+  },
   "src/components/auth/ProtectedRoute.test.tsx": {
    "path": "src/components/auth/ProtectedRoute.test.tsx",
    "lines": 301,
@@ -66118,7 +66251,7 @@
   },
   "src/components/auth/ProtectedRoute.tsx": {
    "path": "src/components/auth/ProtectedRoute.tsx",
-   "lines": 171,
+   "lines": 175,
    "exports": [
     "function ProtectedRoute"
    ],
@@ -66130,6 +66263,7 @@
     ">\n          <AlertCircle className="
    ],
    "rule_comments": [
+    "normalmente; so 18 das 49 rotas tinham a flag. Quem deve ficar sem declara",
     "MFA required but no verified factor -> must enroll first",
     "MFA required but not verified",
     "Permission check"
@@ -87482,10 +87616,22 @@
   }
  },
  "git": {
-  "sha": "e99e08fa5bf85a976b6aa2551059c0fa1972fac0",
+  "sha": "d4da57ef210caee05a9f48f4ee804702c807bfe9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d4da57e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/App.tsx",
+     "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+     "src/components/auth/ProtectedRoute.tsx"
+    ]
+   },
    {
     "sha": "e99e08f",
     "date": "2026-12-04",
@@ -87819,30 +87965,20 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "72fc466",
-    "date": "2026-12-04",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): Bump @radix-ui/react-alert-dialog from 1.1.23 to 1.2.1 (#604)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
+    12
    ],
    [
     "package-lock.json",
-    8
+    7
    ],
    [
     "package.json",
-    8
+    7
    ],
    [
     "src/components/layout/AppLayout.tsx",
@@ -87855,6 +87991,18 @@
    [
     "supabase/functions/lalamove-api/index.ts",
     2
+   ],
+   [
+    "src/App.tsx",
+    1
+   ],
+   [
+    "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+    1
+   ],
+   [
+    "src/components/auth/ProtectedRoute.tsx",
+    1
    ],
    [
     "src/pages/LiveMapPage.tsx",
@@ -87898,18 +88046,6 @@
    ],
    [
     "src/hooks/useCommandPaletteSearch.ts",
-    1
-   ],
-   [
-    "src/hooks/usePendingApprovals.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/sidebarRoutes.test.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/authRedirect.test.ts",
     1
    ]
   ]

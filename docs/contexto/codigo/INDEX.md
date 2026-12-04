@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `e99e08fa5bf85a976b6aa2551059c0fa1972fac0` (2026-12-04T14:34:45-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d4da57ef210caee05a9f48f4ee804702c807bfe9` (2026-12-04T15:46:53-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (730), SQL (238), JavaScript (117), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (731), SQL (238), JavaScript (117), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1284 |
-| arquivos_codigo | 846 |
-| linhas_codigo | 155413 |
+| arquivos_total | 1285 |
+| arquivos_codigo | 847 |
+| linhas_codigo | 155502 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 227 |
 | cron_jobs | 25 |
-| testes | 271 |
+| testes | 272 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 115 |
@@ -294,18 +294,18 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10603 nós · 22285 arestas · 757 comunidades · grafo do commit `e99e08fa`
-- comunidades maiores: cn (210), lucide-react (180), react (151), button.tsx (140), geo-gateway/index.ts (120), send-notification/index.ts (95), ref_node_url (92), AlertsPage.tsx (85), dependencies (81), App.tsx (78), framer-motion (78), package.json (77)
+- 10607 nós · 22295 arestas · 734 comunidades · grafo do commit `d4da57ef`
+- comunidades maiores: cn (249), badge.tsx (187), geo-gateway/index.ts (121), RolesPage.tsx (113), snapshot.py (106), react (104), App.tsx (100), vitest (99), ref_node_url (94), send-notification/index.ts (87), dependencies (81), framer-motion (80)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (85)
+- docs/qa/05-PROGRESSO.md (86)
 - .github/workflows/ci.yml (19)
 - package-lock.json (18)
 - package.json (18)
 - supabase/functions/lalamove-api/index.ts (15)
 - supabase/functions/lalamove-uapi/index.ts (15)
-- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (14)
+- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (13)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
 - supabase/functions/_shared/schemas.ts (12)
 - supabase/functions/send-notification/index.ts (12)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `d4da57e` feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)
 - 2026-12-04 `e99e08f` fix(mapa): botão Simular some em produção e 403 de ambiente não vira erro de permissão (etapa 261) (#708)
 - 2026-12-04 `53becb6` fix(nav): recorta paleta, sidebar e menu mobile por papel (etapas 256-258) (#705)
 - 2026-12-04 `4288792` fix(auth): volta para a tela pedida depois do login (etapa 286) (#700)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `66616b4` docs(banco): dicionario de dados passa a bater com o schema real (etapa 287) (#699)
 - 2026-12-04 `adbe277` fix(ui): aba Permissoes da tela de Roles mostra o que cada papel pode fazer (etapa 285) (#701)
 - 2026-12-04 `4113f4c` test(lalamove-api): uma formula de assinatura HMAC so, com teste (etapa 282) (#703)
-- 2026-12-04 `f554667` fix(health): ociosidade e canais caídos deixam de acusar degradação falsa (#704)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

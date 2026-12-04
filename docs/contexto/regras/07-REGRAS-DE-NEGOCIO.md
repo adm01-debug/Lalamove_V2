@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e99e08fa5b` · branch `main` · 2026-12-04 17:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4da57ef21` · branch `main` · 2026-12-04 18:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2187,7 +2187,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2164 testes em 220 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2170 testes em 221 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2328,6 +2328,7 @@ _nenhum item encontrado_
 | `supabase/functions/lalamove-uapi/import-status.test.ts` | 7 | [bulk-import] pedido novo (sem status) aceita o status mapeado da UAPI · [bulk-import] PICKED_UP não regride para ON_GOING vindo da UAPI · [bulk-import] DELIVERING não regride para ASSIGNING_DRIVER · [bulk-import] COMPLETED é terminal: não é sobrescrito … |
 | `supabase/functions/send-notification/recipients.test.ts` | 7 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
 | `supabase/functions/simulate-driver-movement/replay.test.ts` | 7 | replay: primeiro passo pula o ponto 0 (posicao inicial) e chega ao 1 · replay: e deterministico — mesma entrada, mesma saida · replay: percorre a fixture inteira e para no ultimo ponto · replay: ETA decresce ao longo do trajeto … |
+| `src/components/auth/ProtectedRoute.mfaDefault.test.tsx` | 6 | etapa 038: ProtectedRoute exige MFA por padrão · rota que nao declara a flag nao abre para quem parou no primeiro fator · quem ainda nao tem fator cai no cadastro, nao na verificacao · etapa 038: App.tsx nao tem rota sem decisao explicita … |
 | `src/components/dashboard/__tests__/OrdersTable.test.tsx` | 6 | OrdersTable - rotulo de status · mostra  · mantem os rotulos que ja existiam · OrdersTable - icone do veiculo … |
 | `src/components/lalamove/__tests__/UapiSessionRequired.test.tsx` | 6 | sessão UAPI ausente não vira erro genérico · avisa que falta configuração, com link de configuração e retry · painel do extrato mostra o caminho de configuração em vez do erro cru da edge · painel do extrato mantém o aviso de erro para falhas que não são de sessão … |
 | `src/components/orders/OrderGeoEvents.test.tsx` | 6 | OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio) · estado vazio explica o que aparece ali em vez de sumir · lista evento com rótulo em PT-BR, distância, ETA e status · status sem destinatário é sinalizado na UI (motivo do reenvio) … |
@@ -2562,6 +2563,7 @@ _nenhum item encontrado_
 | * Gráfico de tendência de longo prazo (série mensal agregada) da proporção de | `src/components/admin/telemetry/ContractVersionMonthlyTrend.tsx` |
 | Tendência de longo prazo (série mensal consolidada) */} | `src/components/admin/telemetry/ContractVersionUsagePanel.tsx` |
 | Check permission | `src/components/auth/PermissionGate.tsx` |
+| normalmente; so 18 das 49 rotas tinham a flag. Quem deve ficar sem declara | `src/components/auth/ProtectedRoute.tsx` |
 | MFA required but no verified factor -> must enroll first | `src/components/auth/ProtectedRoute.tsx` |
 | MFA required but not verified | `src/components/auth/ProtectedRoute.tsx` |
 | Permission check | `src/components/auth/ProtectedRoute.tsx` |
@@ -2854,5 +2856,4 @@ _nenhum item encontrado_
 | lenta prende a requisicao ate o limite da plataforma e o operador nao recebe | `supabase/functions/lalamove-uapi/index.ts` |
 | não pode cair na sessão nova — antes ele pegava "a linha ativa do | `supabase/functions/lalamove-uapi/index.ts` |
 | Etapa 183: prazo na chamada ao terceiro. | `supabase/functions/lalamove-uapi/index.ts` |
-| Rate limit respect | `supabase/functions/lalamove-uapi/index.ts` |
-| … +52 linhas — lista completa em `context.json` | |
+| … +53 linhas — lista completa em `context.json` | |
