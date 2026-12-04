@@ -150,7 +150,7 @@ export function useCommandPaletteSearch() {
   const handleSignOut = useCallback(async () => { await signOut(); setOpen(false); }, [signOut]);
   const handleRefreshPage = useCallback(() => { window.location.reload(); setOpen(false); }, []);
 
-  const navigationItems: NavigationItem[] = useMemo(() => [
+  const navigationItems: NavigationItem[] = useMemo(() => ([
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/', keywords: ['home', 'inicio', 'principal'], shortcut: 'G D', category: 'main' },
     { id: 'orders', label: 'Pedidos', icon: Package, path: '/orders', keywords: ['entregas', 'delivery', 'compras'], shortcut: 'G O', category: 'main', requiredRole: 'operator' },
     { id: 'drivers', label: 'Motoristas', icon: Users, path: '/drivers', keywords: ['entregadores', 'condutores'], shortcut: 'G M', category: 'main', requiredRole: 'operator' },
@@ -178,14 +178,14 @@ export function useCommandPaletteSearch() {
     { id: 'cache-monitoring', label: 'Cache Monitor', icon: HardDrive, path: '/cache-monitoring', keywords: ['performance', 'sistema', 'memoria'], category: 'settings', requiredRole: 'manager' },
     { id: 'system-health', label: 'Saúde do Sistema', icon: Activity, path: '/system-health', keywords: ['status', 'monitoramento'], category: 'settings', requiredRole: 'manager' },
     { id: 'settings', label: 'Configurações', icon: Settings, path: '/settings', keywords: ['preferencias', 'conta'], shortcut: 'G ,', category: 'settings' },
-  ].filter((item) => meetsRole(userRole, item.requiredRole)), [userRole]);
+  ] as NavigationItem[]).filter((item) => meetsRole(userRole, item.requiredRole)), [userRole]);
 
-  const quickActions: QuickAction[] = useMemo(() => [
+  const quickActions: QuickAction[] = useMemo(() => ([
     { id: 'toggle-theme', label: theme === 'dark' ? 'Modo Claro' : 'Modo Escuro', icon: theme === 'dark' ? Sun : Moon, action: handleToggleTheme, shortcut: 'T', category: 'theme', description: 'Alternar tema da interface' },
     { id: 'refresh', label: 'Atualizar Página', icon: RefreshCw, action: handleRefreshPage, shortcut: '⌘ R', category: 'actions', description: 'Recarregar a página atual' },
     { id: 'keyboard-shortcuts', label: 'Atalhos de Teclado', icon: Keyboard, action: () => { setOpen(false); document.dispatchEvent(new KeyboardEvent('keydown', { key: '?' })); }, shortcut: '?', category: 'actions', description: 'Ver todos os atalhos disponíveis' },
     { id: 'logout', label: 'Sair da Conta', icon: LogOut, action: handleSignOut, shortcut: '⌘ Q', category: 'actions', description: 'Encerrar sessão atual' },
-  ], [theme, handleToggleTheme, handleRefreshPage, handleSignOut]);
+  ] as QuickAction[]), [theme, handleToggleTheme, handleRefreshPage, handleSignOut]);
 
   // Search database — paralelo com AbortController para cancelar buscas anteriores
   useEffect(() => {

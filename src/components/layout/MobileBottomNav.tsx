@@ -113,7 +113,7 @@ export function MobileBottomNav() {
   const isRoot = location.pathname === '/' || location.pathname === '/dashboard';
 
   // Main navigation items (max 5 for bottom nav)
-  const mainNavItems: NavItem[] = [
+  const mainNavItems: NavItem[] = ([
     { 
       id: isRoot ? 'dashboard' : 'back', 
       label: isRoot ? 'Home' : 'Voltar', 
@@ -124,7 +124,7 @@ export function MobileBottomNav() {
     { id: 'approvals', label: 'Aprovações', icon: Shield, path: '/approvals', badge: pendingApprovalsCount, critical: pendingApprovalsCount >= 5, requiredRole: 'manager' },
     { id: 'alerts', label: 'Alertas', icon: Bell, path: '/alerts', badge: unreadAlertsCount, critical: criticalAlertsCount > 0, requiredRole: 'operator' },
     { id: 'more', label: 'Mais', icon: MoreHorizontal, path: '#more' },
-  ]
+  ] as NavItem[])
     .filter((item) => can(item.requiredRole))
     // Sem "Aprovações" no meio, os botões ficam melhor distribuídos.
     .map((item) => ({ ...item, requiredRole: item.requiredRole }));

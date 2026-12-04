@@ -16,7 +16,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState, useEffect } from 'react';
 import { BackButton } from '@/components/ui/back-button';
-import { meetsRole, getHighestRole } from '@/lib/roles';
+import { meetsRole, getHighestRole, type AppRole } from '@/lib/roles';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
@@ -27,7 +27,7 @@ interface MenuItem {
   label: string;
   icon: React.ElementType;
   badgeType?: 'alerts' | 'approvals' | 'incidents';
-  requiredRole?: 'admin' | 'manager';
+  requiredRole?: AppRole;
 }
 
 interface MenuCategory {
