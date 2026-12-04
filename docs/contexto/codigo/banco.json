@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 222,
+ "migrations": 227,
  "seeds": [],
  "avisos": [
   "20 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -165,6 +165,7 @@
   "get_driver_stats_cached",
   "get_hourly_metrics_cached",
   "get_hourly_stats",
+  "get_http_cron_health",
   "get_next_jobs",
   "get_pending_escalations",
   "get_queue_statistics",
@@ -489,6 +490,11 @@
    "nome": "cleanup_audit_logs_daily",
    "agenda": "45 3 * * *",
    "migration": "20260723174804_fdc57530-908c-4784-9758-01d59f616f3b.sql"
+  },
+  {
+   "nome": "cleanup_processing_logs_daily",
+   "agenda": "35 3 * * *",
+   "migration": "20261204140000_schedule_processing_log_cleanup.sql"
   },
   {
    "nome": "cleanup-old-cron-logs",
@@ -5621,39 +5627,15 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admin can view all jobs",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Admins can create jobs",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Admins view jobs",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "Service role can manage jobs",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Service role full access",
      "comando": "all",
      "para": "service_role",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own jobs",
-     "comando": "select",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -12482,6 +12464,11 @@
   },
   {
    "nome": "get_cron_jobs_health",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_http_cron_health",
    "definida": true,
    "usada_em": 1
   },

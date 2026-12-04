@@ -821,7 +821,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
    "arquivos": 4,
-   "linhas": 1433,
+   "linhas": 1440,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -853,6 +853,7 @@
    "buckets": [],
    "chama_edges": [
     "evaluate-driver",
+    "llm-wh",
     "send-notification"
    ],
    "hosts_externos": [],
@@ -881,7 +882,7 @@
    "servico": "Dados externos",
    "entrada": "supabase/functions/llm-wh/index.ts",
    "arquivos": 1,
-   "linhas": 95,
+   "linhas": 100,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -906,7 +907,9 @@
     "telemetry.ts"
    ],
    "chamada_pelo_front": [],
-   "chamada_por_edges": [],
+   "chamada_por_edges": [
+    "lalamove-webhook"
+   ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0

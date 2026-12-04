@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 578,
- "arestas": 1927,
+ "nos": 579,
+ "arestas": 1934,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 134
+   "importado_por": 135
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 31
+   "importado_por": 32
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
@@ -117,6 +117,10 @@
    "importado_por": 13
   },
   {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 13
+  },
+  {
    "arquivo": "supabase/functions/geo-gateway/providers/types.ts",
    "importado_por": 13
   },
@@ -129,10 +133,6 @@
    "importado_por": 12
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 12
-  },
-  {
    "arquivo": "src/types/lalamove.ts",
    "importado_por": 12
   },
@@ -141,16 +141,16 @@
    "importado_por": 12
   },
   {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 11
+  },
+  {
    "arquivo": "src/components/ui/progress.tsx",
    "importado_por": 11
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 11
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 10
   },
   {
    "arquivo": "src/hooks/useMapbox.ts",

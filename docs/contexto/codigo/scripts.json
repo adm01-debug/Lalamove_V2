@@ -317,7 +317,9 @@
    "linhas": 121,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },

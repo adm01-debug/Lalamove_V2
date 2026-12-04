@@ -14,10 +14,10 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 260,
+ "total": 261,
  "por_tipo": {
   "contrato (deno)": 3,
-  "e2e (playwright)": 8,
+  "e2e (playwright)": 9,
   "edge (deno)": 78,
   "guard (node --test)": 34,
   "unit (vitest)": 130
@@ -41,7 +41,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 8
+   "arquivos": 9
   },
   {
    "padrao": "outro",
@@ -101,6 +101,13 @@
    "linhas": 94,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "e2e/quarantine.js",
+   "tipo": "e2e (playwright)",
+   "linhas": 10,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "e2e/rbac.e2e.ts",
@@ -812,11 +819,11 @@
   {
    "arquivo": "src/hooks/__tests__/useApprovalActions.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 62,
+   "linhas": 141,
    "testa": [
     "src/hooks/useApprovalActions.ts"
    ],
-   "casos": 2
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useAuth.cache.test.tsx",
@@ -2178,13 +2185,13 @@
   {
    "arquivo": "supabase/functions/lalamove-webhook/security.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 255,
+   "linhas": 273,
    "testa": [
     "supabase/functions/lalamove-webhook/index.ts",
     "supabase/functions/lalamove-webhook/normalize.ts",
     "supabase/functions/lalamove-webhook/security.ts"
    ],
-   "casos": 26
+   "casos": 28
   },
   {
    "arquivo": "supabase/functions/new-device-alert/authorize.test.ts",

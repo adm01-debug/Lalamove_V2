@@ -3,9 +3,9 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (716)",
-   "SQL (233)",
-   "JavaScript (116)",
+   "TypeScript (717)",
+   "SQL (238)",
+   "JavaScript (117)",
    "Markdown (115)",
    "JSON (38)",
    "Shell (10)",
@@ -87,11 +87,11 @@
    "react-resizable-panels": "^2.1.9",
    "react-router-dom": "^7.18.6",
    "react-window": "^2.2.7",
-   "recharts": "^3.10.1",
+   "recharts": "^3.11.3",
    "tailwindcss-animate": "^1.0.7",
    "vitest": "^5.0.3",
    "zod": "^4.4.3",
-   "zustand": "^5.0.13"
+   "zustand": "^5.1.0"
   },
   "engines": null,
   "packageManager": null
@@ -169,6 +169,7 @@
    "permissoes": [],
    "scripts_usados": [
     "scripts/ci/check-agents-md-integrity.mjs",
+    "scripts/ci/check-quarantine.mjs",
     "scripts/ci/check-repo-secrets.mjs",
     "scripts/ci/lint-ratchet.mjs"
    ],
@@ -708,7 +709,7 @@
    {
     "pacote": "recharts",
     "servico": "Recharts",
-    "versao": "^3.10.1"
+    "versao": "^3.11.3"
    },
    {
     "pacote": "@supabase/supabase-js",
@@ -728,7 +729,7 @@
    {
     "pacote": "zustand",
     "servico": "zustand",
-    "versao": "^5.0.13"
+    "versao": "^5.1.0"
    }
   ],
   "servicos_por_edge": [

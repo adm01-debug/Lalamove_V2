@@ -2,6 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "arestas": {
+  "playwright.config.ts": [
+   "e2e/quarantine.js",
+   "scripts/ci/check-quarantine.mjs"
+  ],
   "scripts/ai-context/cenarios.mjs": [
    "src/components/auth/ProtectedRoute.tsx",
    "src/components/layout/AppLayout.tsx",
@@ -1501,6 +1505,7 @@
    "src/hooks/usePendingApprovals.ts",
    "src/lib/utils.ts",
    "src/pages/approvals/ApprovalCard.tsx",
+   "src/pages/approvals/PermanentDecisionDialog.tsx",
    "src/types/index.ts"
   ],
   "src/pages/AuthPage.tsx": [
@@ -2119,6 +2124,12 @@
    "src/lib/riskLevel.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
+  ],
+  "src/pages/approvals/PermanentDecisionDialog.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx"
   ],
   "src/pages/bitrix24/Bitrix24SubComponents.tsx": [
    "src/components/ui/badge.tsx",

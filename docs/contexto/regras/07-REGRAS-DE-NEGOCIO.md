@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `baa8f68a7e` · branch `main` · 2026-12-04 14:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `510e01e6c0` · branch `main` · 2026-12-04 14:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -18,10 +18,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `saved_filters` | Users can delete own filters | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `system_logs` | system_logs_select | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `system_logs` | system_logs_insert | INSERT | public | permissive |  | `true` |
-| `job_queue` | Admin can view all jobs | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
-| `job_queue` | Service role can manage jobs | ALL | public | permissive | `auth.role() = 'service_role'` |  |
-| `job_queue` | Users can view their own jobs | SELECT | public | permissive | `auth.uid() = created_by OR auth.uid() IN ( SELECT id FROM auth.users WHERE raw_user_meta_data->>'role' = 'admin' )` |  |
-| `job_queue` | Admins can create jobs | INSERT | public | permissive |  | `auth.uid() IN ( SELECT id FROM auth.users WHERE raw_user_meta_data->>'role' = 'admin' )` |
 | `role_permissions` | Admins can manage role_permissions | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `rate_limit_logs` | Admins can view rate limit logs | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `blocked_ips` | Admins can manage blocked IPs | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
@@ -605,6 +601,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `invoke_edge` | invoke_edge: nome de funcao invalido: % | `supabase/migrations/20261128150000_cron_invoke_edge_vault.sql` |
 | `get_cron_jobs_status` | get_cron_jobs_status: acesso restrito a administradores | `supabase/migrations/20261128150000_cron_invoke_edge_vault.sql` |
 | `refresh_cache_view` | Acesso negado: refresh de cache requer papel manager ou admin | `supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql` |
+| `get_http_cron_health` | Acesso negado: requer papel de administrador | `supabase/migrations/20261204130000_http_cron_health.sql` |
+| `get_http_cron_health` | Janela invalida: use um intervalo positivo | `supabase/migrations/20261204130000_http_cron_health.sql` |
+| `get_http_cron_health` | Janela maxima de 6 horas: o pg_net purga net._http_response antes disso | `supabase/migrations/20261204130000_http_cron_health.sql` |
 | `assert_true` | FALHOU: % | `supabase/tests/02_scenarios.sql` |
 
 ## E. Estados, máquinas de estado e transições
@@ -1778,6 +1777,8 @@ _nenhum item encontrado_
 | `AND t.last_updated > now() - interval '2 hours'` | `supabase/migrations/20261126130000_geo_jobs_freshness.sql` |
 | `OR t.route_computed_at < now() - interval '30 minutes'` | `supabase/migrations/20261126130000_geo_jobs_freshness.sql` |
 | `expires_at timestamptz NOT NULL DEFAULT now() + interval '6 hours',` | `supabase/migrations/20261126140000_uapi_snapshot.sql` |
+| `IF p_window > interval '6 hours' THEN` | `supabase/migrations/20261204130000_http_cron_health.sql` |
+| `IF p_window IS NULL OR p_window <= interval '0 seconds' THEN` | `supabase/migrations/20261204130000_http_cron_health.sql` |
 
 ### H.3 Limites de paginação
 
@@ -2023,7 +2024,6 @@ _nenhum item encontrado_
 | Esta solicitacao ja foi decidida por outro usuario. | `src/hooks/useApprovalActions.ts` |
 | Falha ao adicionar à blacklist. | `src/hooks/useApprovalActions.ts` |
 | Falha ao adicionar à whitelist. | `src/hooks/useApprovalActions.ts` |
-| Motorista na Blacklist | `src/hooks/useApprovalActions.ts` |
 | useAuth must be used within an AuthProvider | `src/hooks/useAuth.tsx` |
 | Erro ao conectar | `src/hooks/useBitrix24.ts` |
 | Erro ao sincronizar | `src/hooks/useBitrix24.ts` |
@@ -2141,7 +2141,8 @@ _nenhum item encontrado_
 | Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar reserva: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +138 linhas — lista completa em `context.json` | |
+| Falha no teste: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
+| … +137 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2185,7 +2186,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2110 testes em 210 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2117 testes em 210 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2193,7 +2194,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/contract.test.ts` | 59 | formato único de erro: estrutura consistente · [${name}] payload válido é aceito (v1) · [${name}] corpo vazio é aceito (contrato de corpo opcional) · [${name}] corpo que não é objeto retorna 422 no formato único … |
 | `src/lib/lalamoveUapiPayload.test.ts` | 34 | uapiData · desembrulha o payload cru da UAPI · continua aceitando o envelope do proxy externo legado · devolve undefined quando a UAPI recusa a chamada … |
 | `src/types/__tests__/types.test.ts` | 29 | Type Contracts - Order · deve aceitar todas as propriedades obrigatórias · deve aceitar propriedades opcionais · deve validar todos os OrderStatus … |
-| `supabase/functions/lalamove-webhook/security.test.ts` | 26 | [HMAC] FAIL-CLOSED: secret ausente rejeita mesmo com assinatura válida presente · [HMAC] assinatura correta é aceita · [HMAC] assinatura incorreta é rejeitada · [HMAC] prefixo sha256= e caixa alta são normalizados … |
+| `supabase/functions/lalamove-webhook/security.test.ts` | 28 | [HMAC] FAIL-CLOSED: secret ausente rejeita mesmo com assinatura válida presente · [HMAC] assinatura correta é aceita · [HMAC] assinatura incorreta é rejeitada · [HMAC] prefixo sha256= e caixa alta são normalizados … |
 | `src/components/map/__tests__/markerFactories.test.ts` | 25 | markerFactories · createClusterMarkerElement · escala tamanho logaritmicamente e usa cor crítica quando há criticos · renderiza badges por tipo de veículo ordenados por volume … |
 | `src/utils/__tests__/exportUtils.test.ts` | 25 | exportToCSV · não deve fazer nada com array vazio · deve gerar CSV com headers corretos · deve escapar valores com vírgula … |
 | `supabase/functions/external-db-bridge/index.test.ts` | 25 | classifySeverity: error takes priority · classifySeverity: very_slow threshold at 8000ms · classifySeverity: slow threshold at 3000ms · classifySeverity: normal for fast queries … |
@@ -2297,6 +2298,7 @@ _nenhum item encontrado_
 | `src/hooks/useEvaluateDriver.test.ts` | 8 | assertEvaluation (A-032) · aceita o payload plano que a edge devolve · aceita o atalho de blacklist (riskScore 10, autoBlocked true) · recusa o envelope antigo inventado em vez de estourar TypeError … |
 | `src/hooks/useLalamoveStatus.test.ts` | 8 | buildLalamoveStatus · marca os dois canais conectados e usa o e-mail como usuário · não inventa usuário quando a UAPI não manda e-mail · canal rejeitado aparece desconectado … |
 | `src/hooks/useMetrics.test.ts` | 8 | autoApprovalRate (M-099) · nao fica negativa quando a fila tem mais linhas que motoristas · conta motorista distinto, nao linha da fila · fila vazia = 100% de auto-aprovacao … |
+| `src/hooks/__tests__/useApprovalActions.test.tsx` | 8 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado · etapa 189: whitelist e blacklist sao reversiveis … |
 | `src/hooks/__tests__/useDeliveryMetrics.test.ts` | 8 | useDeliveryMetrics · deve calcular métricas de entrega corretamente · deve retornar zeros sem dados · deve propagar erro do supabase … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 8 | useLoginLockout · deve mapear checkLockout corretamente · deve retornar fallback no erro de checkLockout · deve mapear recordFailedAttempt corretamente … |
 | `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
@@ -2379,7 +2381,6 @@ _nenhum item encontrado_
 | `src/components/orders/StatusTimeline.test.tsx` | 3 | StatusTimeline — falha de leitura nao vira  · lista vazia de verdade mostra o estado vazio · erro de leitura aparece como erro e nao como lista vazia |
 | `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` | 3 | useActiveAlerts — assinatura em tempo real · ler alertas nao assina o canal (senao desmontar a tela mata o tempo real das outras) · a assinatura dedicada e quem chama o canal, respeitando o enabled |
 | `src/hooks/__tests__/useAlertGrouping.test.ts` | 3 | mapas de alerta · todo tipo do banco tem rótulo e ícone · cobre os tipos que já existem em produção |
-| `src/hooks/__tests__/useApprovalActions.test.tsx` | 3 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado |
 | `src/hooks/__tests__/useCronJobsHealth.test.ts` | 3 | useCronJobsHealth · deve retornar a saúde dos jobs de cron · deve propagar erro quando a RPC falha (ex.: sem permissão de admin) |
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
 | `src/hooks/__tests__/useLalamoveQuota.test.ts` | 3 | useLalamoveQuota · usa o count do banco quando a amostra de 2000 linhas é menor que a janela · não sinaliza truncamento quando a amostra cobre a janela |
@@ -2534,12 +2535,17 @@ _nenhum item encontrado_
 | `notify_whatsapp` | `supabase/migrations/20261124120000_internal_alert_channels.sql` |
 | `notify_` | `supabase/migrations/20261126170000_enable_delivery_alert_notifications.sql` |
 | `notify_whatsapp` | `supabase/migrations/20261126170000_enable_delivery_alert_notifications.sql` |
+| `notify_delivery_contact` | `supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql` |
+| `notify_` | `supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql` |
+| `notify_lalamove_quota_low` | `supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql` |
+| `notify_webhook_security_event` | `supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql` |
 
 ## N. Regras citadas em comentários do código
 
 | Comentário | Arquivo |
 |---|---|
 | failures that must never break the UI flow. | `eslint.config.js` |
+| Specs em quarentena (com prazo e issue) não rodam; ver e2e/quarantine.js. | `playwright.config.ts` |
 | Background sync is best-effort; failures must not surface as console noise. | `public/sw.js` |
 | Dashboard (item 51 — papel mínimo viewer) */} | `src/App.tsx` |
 | * Gráfico de tendência de longo prazo (série mensal agregada) da proporção de | `src/components/admin/telemetry/ContractVersionMonthlyTrend.tsx` |
@@ -2581,6 +2587,7 @@ _nenhum item encontrado_
 | outra aba salvou primeiro e este update nao pode sobrescrever. */ | `src/hooks/useAlertConfigurations.ts` |
 | O liga/desliga e os minutos vivem na linha do canal da regra | `src/hooks/useAlertSettings.ts` |
 | Falha de leitura nao pode virar INSERT as cegas: com a chave unica | `src/hooks/useAlertSettings.ts` |
+| Falhar aqui nao pode impedir a acao em si: o desfazer degrada para devolver | `src/hooks/useApprovalActions.ts` |
 | que expira, é revogada ou é encerrada em outra aba não passa pelo botão | `src/hooks/useAuth.tsx` |
 | dispara de hora em hora com o mesmo id e não pode zerar o cache. | `src/hooks/useAuth.tsx` |
 | sem argumento refresca as 3 views; com argumento, apenas a informada. | `src/hooks/useCacheViews.ts` |
@@ -2590,6 +2597,7 @@ _nenhum item encontrado_
 | * `true` quando a proporção de `v1` já está no/abaixo do limite seguro. */ | `src/hooks/useContractV1SunsetReadiness.ts` |
 | * Limite (p.p.) usado para decidir a remoção segura. */ | `src/hooks/useContractV1SunsetReadiness.ts` |
 | * Tendência de longo prazo do uso de versões de contrato, lida da tabela | `src/hooks/useContractVersionUsageMonthly.ts` |
+| * A janela é limitada a 6h porque o pg_net apaga `net._http_response` nesse prazo. | `src/hooks/useCronJobsHealth.ts` |
 | Fonte unica: estimated_delivery (ou scheduled_at) e o prazo contratual; | `src/hooks/useDashboardStats.ts` |
 | pedido sem prazo registrado fica fora da conta, nao vira "no prazo". | `src/hooks/useDashboardStats.ts` |
 | Mesma regra dos outros painies: src/lib/deliveryDuration.ts | `src/hooks/useDeliveryMetrics.ts` |
@@ -2836,7 +2844,4 @@ _nenhum item encontrado_
 | Rate limit respect | `supabase/functions/lalamove-uapi/index.ts` |
 | UAPI nem consumir rate limit. Devolve apenas metadados — o token sai | `supabase/functions/lalamove-uapi/index.ts` |
 | * `token_expires_at` é apenas a estimativa de 24 h da última renovação e NÃO | `supabase/functions/lalamove-uapi/session-health.ts` |
-| * Faixa de linhas da página (mesma regra do `range` do PostgREST). */ | `supabase/functions/lalamove-uapi/statement-items.ts` |
-| regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING'). | `supabase/functions/lalamove-webhook/index.ts` |
-| HMAC validation. | `supabase/functions/lalamove-webhook/index.ts` |
-| … +46 linhas — lista completa em `context.json` | |
+| … +49 linhas — lista completa em `context.json` | |

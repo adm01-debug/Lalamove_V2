@@ -512,7 +512,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 46
   },
   {
    "caminho": "/auth",
@@ -3183,12 +3183,14 @@
    "redireciona": null,
    "hooks": [
     "useCronJobsHealth",
+    "useHttpCronHealth",
     "useQuery",
     "useSLOMetrics",
     "useSystemHealth"
    ],
    "hooks_locais": [
     "useCronJobsHealth",
+    "useHttpCronHealth",
     "useSLOMetrics",
     "useSystemHealth"
    ],
@@ -3199,7 +3201,8 @@
     "webhook_events"
    ],
    "rpcs": [
-    "get_cron_jobs_health"
+    "get_cron_jobs_health",
+    "get_http_cron_health"
    ],
    "edges": [
     "get-mapbox-token"
@@ -3479,6 +3482,7 @@
     "useGoogleMapsLoader",
     "useHints",
     "useHourlyMetricsCache",
+    "useHttpCronHealth",
     "useId",
     "useImperativeHandle",
     "useInView",
@@ -3675,6 +3679,7 @@
     "useGoogleMapsLoader",
     "useHints",
     "useHourlyMetricsCache",
+    "useHttpCronHealth",
     "useIncidentCounts",
     "useIncidentMetrics",
     "useIncidents",
@@ -3816,6 +3821,7 @@
    "rpcs": [
     "acknowledge_alert",
     "get_cron_jobs_health",
+    "get_http_cron_health",
     "get_user_permissions",
     "mark_job_failed",
     "refresh_cache_view"
@@ -3863,7 +3869,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 302
+   "arquivos_puxados": 303
   }
  ],
  "menu": [

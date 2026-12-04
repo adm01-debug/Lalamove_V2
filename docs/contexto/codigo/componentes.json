@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 222,
+ "total": 223,
  "orfaos": 4,
  "nomes_duplicados": {
   "ExtendedFAB": [
@@ -577,10 +577,11 @@
     "CronJobsHealthPanel"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 208,
    "dominio": "components/health",
    "hooks_locais": [
-    "useCronJobsHealth"
+    "useCronJobsHealth",
+    "useHttpCronHealth"
    ],
    "tabelas": [],
    "edges": [],
@@ -1265,7 +1266,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -1341,7 +1342,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 132,
+   "usado_por": 133,
    "orfao": false
   },
   {
@@ -1712,7 +1713,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "orfao": false
   },
   {
@@ -2133,7 +2134,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "orfao": false
   },
   {
@@ -2381,7 +2382,22 @@
     "HistoryCard"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 160,
+   "dominio": "pages/approvals",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/approvals/PermanentDecisionDialog.tsx",
+   "exports": [
+    "PermanentDecision",
+    "PermanentDecisionDialog"
+   ],
+   "export_default": null,
+   "linhas": 128,
    "dominio": "pages/approvals",
    "hooks_locais": [],
    "tabelas": [],
@@ -2395,7 +2411,7 @@
     "ApprovalsPage"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 176,
    "dominio": "pages",
    "hooks_locais": [
     "useApprovalActions",

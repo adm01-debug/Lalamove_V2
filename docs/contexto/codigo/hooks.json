@@ -610,7 +610,7 @@
    "hooks_exportados": [
     "useApprovalActions"
    ],
-   "linhas": 171,
+   "linhas": 268,
    "dominio": "hooks",
    "tabelas": [
     "driver_approval_queue",
@@ -960,13 +960,15 @@
   {
    "arquivo": "src/hooks/useCronJobsHealth.ts",
    "hooks_exportados": [
-    "useCronJobsHealth"
+    "useCronJobsHealth",
+    "useHttpCronHealth"
    ],
-   "linhas": 40,
+   "linhas": 76,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
-    "get_cron_jobs_health"
+    "get_cron_jobs_health",
+    "get_http_cron_health"
    ],
    "edges": [],
    "hooks_internos": [

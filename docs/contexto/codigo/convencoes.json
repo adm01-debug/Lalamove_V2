@@ -7,7 +7,7 @@
   ],
   "componentes": [
    "src/components (130)",
-   "src/pages (88)",
+   "src/pages (89)",
    "src/hooks (3)"
   ],
   "hooks": [
@@ -54,7 +54,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (222)"
+  ".tsx (223)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(interface): alerta critico nunca fica abaixo do aviso e bloqueio pede confirmacao (etapas 265, 266) (#687)",
-   "chore(ci): remove .lintstagedrc que nenhum hook lia (etapa 291) (#688)",
-   "fix: pontualidade com uma única fórmula em todas as telas (etapa 089) (#636)",
-   "fix(dashboard): mapa hero ocupa a altura do cartao (etapa 209) (#685)",
-   "fix(integracoes): prazo nas chamadas a Lalamove, Mapbox, Google, Bitrix, WhatsApp e IA (#663)"
+   "feat(aprovacoes): whitelist e blacklist pedem confirmacao, exigem motivo e tem desfazer (#667)",
+   "infra(db): agenda cleanup_processing_logs, orfa desde a criacao (#653)",
+   "chore(ci): quarentena de E2E passa a ter efeito e prazo cobrado no CI (#651)",
+   "fix(cron): painel mostra o status HTTP real das chamadas agendadas (#649)",
+   "fix: job_queue sem policies permissivas (042) e assinatura v3 do proxy llm-wh (048) (#615)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

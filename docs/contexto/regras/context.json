@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "baa8f68a7eac1e6a393da81dba0fc7c7b0d8722e",
+  "sha": "510e01e6c0b9be83ae3bb204af5d1bca6bf5c96b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 14:23 UTC",
-  "files_total": 1260,
-  "code_files": 1072,
-  "code_lines": 176874
+  "generated_at": "2026-12-04 14:36 UTC",
+  "files_total": 1267,
+  "code_files": 1079,
+  "code_lines": 177917
  },
  "version": "1.3.2",
- "facts_hash": "237fe5becdf1fd42",
+ "facts_hash": "9e7538e97a93021e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72,7 +72,7 @@
     "in": "package.json"
    },
    "recharts": {
-    "version": "^3.10.1",
+    "version": "^3.11.3",
     "role": "Gráficos Recharts",
     "in": "package.json"
    },
@@ -87,7 +87,7 @@
     "in": "package.json"
    },
    "zustand": {
-    "version": "^5.0.13",
+    "version": "^5.1.0",
     "role": "Estado Zustand",
     "in": "package.json"
    },
@@ -183,11 +183,11 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 467,
-   ".tsx": 249,
-   ".sql": 233,
+   ".tsx": 250,
+   ".sql": 238,
    ".mjs": 111,
    ".py": 7,
-   ".js": 4,
+   ".js": 5,
    ".cjs": 1
   },
   "monorepo_packages": [],
@@ -9112,46 +9112,6 @@
     "src": "supabase/migrations/20251226000001_create_system_logs.sql"
    },
    {
-    "name": "Admin can view all jobs",
-    "table": "job_queue",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.role() = 'authenticated'",
-    "check": "",
-    "src": "supabase/migrations/20251226000003_create_job_queue.sql"
-   },
-   {
-    "name": "Service role can manage jobs",
-    "table": "job_queue",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.role() = 'service_role'",
-    "check": "",
-    "src": "supabase/migrations/20251226000003_create_job_queue.sql"
-   },
-   {
-    "name": "Users can view their own jobs",
-    "table": "job_queue",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = created_by OR auth.uid() IN ( SELECT id FROM auth.users WHERE raw_user_meta_data->>'role' = 'admin' )",
-    "check": "",
-    "src": "supabase/migrations/20251226010000_create_job_queue_system.sql"
-   },
-   {
-    "name": "Admins can create jobs",
-    "table": "job_queue",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() IN ( SELECT id FROM auth.users WHERE raw_user_meta_data->>'role' = 'admin' )",
-    "src": "supabase/migrations/20251226010000_create_job_queue_system.sql"
-   },
-   {
     "name": "Admins can manage role_permissions",
     "table": "role_permissions",
     "cmd": "ALL",
@@ -12652,14 +12612,15 @@
     "args": "",
     "returns": "TRIGGER",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723132258_bb348d49-2f3a-458f-885a-327cabee5179.sql",
+    "src": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_severity alert_severity; v_dedup_key text; v_should_send boolean; v_window_seconds int := 900; v_title text; v_message text; BEGIN IF NEW.limit_remaining IS NULL OR NEW.limit_remaining > 10 THEN RETURN NEW; END IF; IF NEW.limit_remaining <= 3 OR COALESCE(NEW.usage_ratio, 0) >= 0.95 THEN v_severity := 'CRITICAL'; ELSE v_severity := 'WARNING'; END IF; v_dedup_key := 'lalamove_quota_low:' || COALESCE(NEW.endpoint, 'unknown') || ':' || v_severity::text; SELECT should_send INTO v_should_send FROM public.claim_alert_notification(v_dedup_key, 'INTEGRATION_FAILURE'::alert_type, v_window_seconds); IF NOT COALESCE(v_should_send, false) THEN RETURN NEW; END IF; v_title := 'Quota Lalamove baix …",
+    "body": "DECLARE v_severity alert_severity; v_dedup_key text; v_should_send boolean; v_window_seconds int := 900; v_title text; v_message text; v_alert_id uuid; v_metadata jsonb; BEGIN IF NEW.limit_remaining IS NULL OR NEW.limit_remaining > 10 THEN RETURN NEW; END IF; IF NEW.limit_remaining <= 3 OR COALESCE(NEW.usage_ratio, 0) >= 0.95 THEN v_severity := 'CRITICAL'; ELSE v_severity := 'WARNING'; END IF; v_dedup_key := 'lalamove_quota_low:' || COALESCE(NEW.endpoint, 'unknown') || ':' || v_severity::text; SELECT should_send INTO v_should_send FROM public.claim_alert_notification(v_dedup_key, 'INTEGRATION_FAILURE'::alert_type, v_window_seconds); IF NOT COALESCE(v_should_send, false) THEN RETURN NEW; END …",
     "raises": [],
     "tables": [
      "alerts",
      "claim_alert_notification",
+     "v_alert_id",
      "v_should_send"
     ]
    },
@@ -12667,14 +12628,16 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723173506_f797adca-6a56-4477-b962-b1a865de6238.sql",
+    "src": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_severity alert_severity; v_dedup_key text; v_should_send boolean; v_title text; v_message text; v_subtype text; BEGIN IF NEW.event_type NOT IN ('SIGNATURE_INVALID', 'REPLAY_REJECTED') THEN RETURN NEW; END IF; IF NEW.event_type = 'SIGNATURE_INVALID' THEN v_severity := 'CRITICAL'; v_subtype := 'WEBHOOK_SIGNATURE_INVALID'; v_title := 'Webhook Lalamove: assinatura HMAC inválida'; v_message := format( 'Rejeição HMAC detectada. Motivo: %s. Verifique se o LALAMOVE_API_SECRET está sincronizado com o provedor.', COALESCE(NEW.error_message, 'assinatura ausente ou incorreta') ); ELSE v_severity := 'WARNING'; v_subtype := 'WEBHOOK_REPLAY_REJECTED'; v_title := 'Webhook Lalamove: replay rejeitad …",
+    "body": "DECLARE v_severity alert_severity; v_dedup_key text; v_should_send boolean; v_title text; v_message text; v_subtype text; v_alert_id uuid; v_metadata jsonb; BEGIN IF NEW.event_type NOT IN ('SIGNATURE_INVALID', 'REPLAY_REJECTED') THEN RETURN NEW; END IF; IF NEW.event_type = 'SIGNATURE_INVALID' THEN v_severity := 'CRITICAL'; v_subtype := 'WEBHOOK_SIGNATURE_INVALID'; v_title := 'Webhook Lalamove: assinatura HMAC inválida'; v_message := format( 'Rejeição HMAC detectada. Motivo: %s. Verifique se o LALAMOVE_API_SECRET está sincronizado com o provedor.', COALESCE(NEW.error_message, 'assinatura ausente ou incorreta') ); ELSE v_severity := 'WARNING'; v_subtype := 'WEBHOOK_REPLAY_REJECTED'; v_title := …",
     "raises": [],
     "tables": [
      "alerts",
      "claim_alert_notification",
+     "date_trunc",
+     "v_alert_id",
      "v_should_send"
     ]
    },
@@ -13112,6 +13075,24 @@
      "v_key",
      "v_req",
      "vault"
+    ]
+   },
+   "get_http_cron_health": {
+    "args": "p_window interval DEFAULT '6 hours'",
+    "returns": "TABLE(\n  status_code       integer,\n  timed_out         boolean,\n  total             bigint,\n  first_seen        timestamptz,\n  last_seen         timestamptz,\n  last_error_sample text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_oldest timestamptz; BEGIN IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado: requer papel de administrador' USING ERRCODE = '42501'; END IF; IF p_window IS NULL OR p_window <= interval '0 seconds' THEN RAISE EXCEPTION 'Janela invalida: use um intervalo positivo'; END IF; IF p_window > interval '6 hours' THEN RAISE EXCEPTION 'Janela maxima de 6 horas: o pg_net purga net._http_response antes disso'; END IF; SELECT min(r.created) INTO v_oldest FROM net._http_response r WHERE r.created > now() - p_window; IF v_oldest IS NULL THEN RETURN; END IF; RETURN QUERY SELECT r.status_code, r.timed_out, count(*)::bigint, min(r.created), max(r.created), (array_agg( le …",
+    "raises": [
+     "Acesso negado: requer papel de administrador",
+     "Janela invalida: use um intervalo positivo",
+     "Janela maxima de 6 horas: o pg_net purga net._http_response antes disso"
+    ],
+    "tables": [
+     "net",
+     "v_oldest"
     ]
    },
    "uid": {
@@ -15398,6 +15379,12 @@
     "schedule": "* * * * *",
     "body": "select public.process_job_queue(10);",
     "src": "supabase/migrations/20261122140000_fix_crons_dispatcher.sql"
+   },
+   {
+    "job": "cleanup_processing_logs_daily",
+    "schedule": "35 3 * * *",
+    "body": "SELECT public.cleanup_processing_logs();",
+    "src": "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql"
    }
   ],
   "views": {
@@ -15662,7 +15649,12 @@
    "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
    "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
    "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
+   "supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql",
    "supabase/migrations/20261129090000_optouts_indice_unico_normalizado.sql",
+   "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
+   "supabase/migrations/20261203235000_job_queue_remove_policies_permissivas.sql",
+   "supabase/migrations/20261204130000_http_cron_health.sql",
+   "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql",
    "supabase/migrations/20261204180000_risk_rules_campos_avaliador.sql",
    "supabase/migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql",
    "supabase/tests/00_stubs.sql",
@@ -18372,6 +18364,30 @@
     "objkind": "function",
     "roles": "PUBLIC, anon",
     "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_http_cron_health",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_http_cron_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_http_cron_health",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
    }
   ],
   "raises": [
@@ -18434,6 +18450,21 @@
     "function": "refresh_cache_view",
     "msg": "Acesso negado: refresh de cache requer papel manager ou admin",
     "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
+   },
+   {
+    "function": "get_http_cron_health",
+    "msg": "Acesso negado: requer papel de administrador",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "function": "get_http_cron_health",
+    "msg": "Janela invalida: use um intervalo positivo",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "function": "get_http_cron_health",
+    "msg": "Janela maxima de 6 horas: o pg_net purga net._http_response antes disso",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
    },
    {
     "function": "assert_true",
@@ -18657,7 +18688,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "",
@@ -19315,7 +19346,8 @@
      "get-mapbox-token"
     ],
     "rpc_transitive": [
-     "get_cron_jobs_health"
+     "get_cron_jobs_health",
+     "get_http_cron_health"
     ],
     "deps_count": 14
    },
@@ -19388,6 +19420,7 @@
     ],
     "rpc_transitive": [
      "get_cron_jobs_health",
+     "get_http_cron_health",
      "get_user_permissions"
     ],
     "deps_count": 61
@@ -21309,6 +21342,10 @@
     "file": "src/hooks/useCronJobsHealth.ts"
    },
    {
+    "name": "useHttpCronHealth",
+    "file": "src/hooks/useCronJobsHealth.ts"
+   },
+   {
     "name": "useDashboardStats",
     "file": "src/hooks/useDashboardStats.ts"
    },
@@ -22309,7 +22346,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 395,
+   "lines": 399,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -22333,7 +22370,10 @@
     "vite",
     "vitest"
    ],
-   "imports_modules": [],
+   "imports_modules": [
+    "e2e",
+    "scripts"
+   ],
    "file_list": [
     "eslint.config.js",
     "playwright.config.ts",
@@ -22345,13 +22385,16 @@
   },
   {
    "module": "e2e",
-   "files": 8,
-   "lines": 837,
+   "files": 9,
+   "lines": 847,
    "tables": [],
    "exports": [
+    "quarantine.js: quarentena",
     "auth.ts: InjectedSession, getInjectedSession, restoreSession, ensureSignedOut, expectRedirectToAuth"
    ],
-   "docs": [],
+   "docs": [
+    "quarantine.js: Quarentena formal da suíte E2E — lida por `scripts/ci/check-quarantine.mjs` e por `playwright.config.ts` (via `testIgnore`). Cada item precisa de: spec (`e2e/*.e2e.ts` existente), motivo, issue e prazo. Item vencido derruba o CI. NÃO use quarentena para teste que não roda por falta de credencial — p …"
+   ],
    "deps": [
     "@playwright/test"
    ],
@@ -22363,6 +22406,7 @@
     "e2e/mfa.e2e.ts",
     "e2e/new-order-autocomplete.e2e.ts",
     "e2e/password-reset.e2e.ts",
+    "e2e/quarantine.js",
     "e2e/rbac.e2e.ts",
     "e2e/helpers/auth.ts"
    ]
@@ -22638,7 +22682,7 @@
   {
    "module": "src/components",
    "files": 172,
-   "lines": 30889,
+   "lines": 30975,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22817,7 +22861,7 @@
   {
    "module": "src/hooks",
    "files": 129,
-   "lines": 21034,
+   "lines": 21246,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -22895,7 +22939,7 @@
     "useContractV1SunsetReadiness.ts: ContractV1SunsetReadiness, useContractV1SunsetReadiness",
     "useContractVersionUsage.ts: ContractUsageRow, ContractUsageDailyPoint, ContractUsageTrend, ContractUsageSummary, SUSTAINED_MIN_DAYS, detectSustainedReversal",
     "useContractVersionUsageMonthly.ts: MonthlyVersionUsagePoint, MonthlyUsageRow, aggregateMonthly, useContractVersionUsageMonthly",
-    "useCronJobsHealth.ts: CronJobHealth, useCronJobsHealth",
+    "useCronJobsHealth.ts: CronJobHealth, useCronJobsHealth, CronHttpHealth, useHttpCronHealth",
     "useDashboardStats.ts: DashboardStatsResult, useDashboardStats",
     "useDataRefresh.ts: DataRefreshOptions, DataRefreshResult, useDataRefresh",
     "useDebouncedValue.ts: useDebouncedValue",
@@ -23050,7 +23094,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 5379,
+   "lines": 5390,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -23234,8 +23278,8 @@
   },
   {
    "module": "src/pages",
-   "files": 97,
-   "lines": 22336,
+   "files": 98,
+   "lines": 22483,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23389,6 +23433,7 @@
     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
     "src/pages/alert-configurations/AlertConfigCard.tsx",
     "src/pages/approvals/ApprovalCard.tsx",
+    "src/pages/approvals/PermanentDecisionDialog.tsx",
     "src/pages/bitrix24/Bitrix24SubComponents.tsx",
     "src/pages/drivers/DriverCard.tsx",
     "src/pages/drivers/DriverConfirmDialog.tsx",
@@ -23400,8 +23445,7 @@
     "src/pages/ip-whitelist/IPWhitelistDialogs.tsx",
     "src/pages/lalamove/LalamoveV3Explorer.tsx",
     "src/pages/map-tools/CoordinateInput.tsx",
-    "src/pages/map-tools/IsochroneTab.tsx",
-    "src/pages/map-tools/MapMatchingTab.tsx"
+    "src/pages/map-tools/IsochroneTab.tsx"
    ]
   },
   {
@@ -23506,7 +23550,7 @@
   {
    "module": "supabase/functions",
    "files": 180,
-   "lines": 36121,
+   "lines": 36151,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23702,8 +23746,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 222,
-   "lines": 15121,
+   "files": 227,
+   "lines": 15664,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -24108,6 +24152,7 @@
      "scripts/seed-database.ts",
      "src/hooks/healthChecks.ts",
      "src/hooks/useAnalyticsData.ts",
+     "src/hooks/useApprovalActions.ts",
      "src/hooks/useCommandPaletteSearch.ts",
      "src/hooks/useDashboardStats.ts",
      "src/hooks/useDeliveryMetrics.ts",
@@ -24895,6 +24940,7 @@
     "total_deliveries"
    ],
    "drivers": [
+    "blacklist_reason",
     "blacklisted",
     "completed_deliveries",
     "count",
@@ -25795,6 +25841,9 @@
     "src/hooks/useContractV1SunsetReadiness.ts"
    ],
    "get_cron_jobs_health": [
+    "src/hooks/useCronJobsHealth.ts"
+   ],
+   "get_http_cron_health": [
     "src/hooks/useCronJobsHealth.ts"
    ],
    "get_order_stats": [
@@ -27701,10 +27750,6 @@
     "msg": "Falha ao adicionar à whitelist."
    },
    {
-    "file": "src/hooks/useApprovalActions.ts",
-    "msg": "Motorista na Blacklist"
-   },
-   {
     "file": "src/hooks/useAuth.tsx",
     "msg": "useAuth must be used within an AuthProvider"
    },
@@ -28881,6 +28926,10 @@
     "text": "failures that must never break the UI flow."
    },
    {
+    "file": "playwright.config.ts",
+    "text": "Specs em quarentena (com prazo e issue) não rodam; ver e2e/quarantine.js."
+   },
+   {
     "file": "public/sw.js",
     "text": "Background sync is best-effort; failures must not surface as console noise."
    },
@@ -29045,6 +29094,10 @@
     "text": "Falha de leitura nao pode virar INSERT as cegas: com a chave unica"
    },
    {
+    "file": "src/hooks/useApprovalActions.ts",
+    "text": "Falhar aqui nao pode impedir a acao em si: o desfazer degrada para devolver"
+   },
+   {
     "file": "src/hooks/useAuth.tsx",
     "text": "que expira, é revogada ou é encerrada em outra aba não passa pelo botão"
    },
@@ -29079,6 +29132,10 @@
    {
     "file": "src/hooks/useContractVersionUsageMonthly.ts",
     "text": "* Tendência de longo prazo do uso de versões de contrato, lida da tabela"
+   },
+   {
+    "file": "src/hooks/useCronJobsHealth.ts",
+    "text": "* A janela é limitada a 6h porque o pg_net apaga `net._http_response` nesse prazo."
    },
    {
     "file": "src/hooks/useDashboardStats.ts",
@@ -35526,6 +35583,18 @@
    {
     "file": "src/hooks/useApprovalActions.ts",
     "field": "status",
+    "value": "PENDING",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING_APPROVAL",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
     "value": "APPROVED",
     "kind": "escreve"
    },
@@ -39370,6 +39439,14 @@
    {
     "file": "supabase/migrations/20261126140000_uapi_snapshot.sql",
     "line": "expires_at timestamptz NOT NULL DEFAULT now() + interval '6 hours',"
+   },
+   {
+    "file": "supabase/migrations/20261204130000_http_cron_health.sql",
+    "line": "IF p_window > interval '6 hours' THEN"
+   },
+   {
+    "file": "supabase/migrations/20261204130000_http_cron_health.sql",
+    "line": "IF p_window IS NULL OR p_window <= interval '0 seconds' THEN"
    }
   ],
   "percents": [
@@ -41978,6 +42055,26 @@
    {
     "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
     "name": "segunda decisao nao sobrescreve: fila ja decidida vira erro tratado"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
+    "name": "etapa 189: whitelist e blacklist sao reversiveis"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
+    "name": "blacklist captura o estado do motorista antes de sobrescrever risk_score e risk_level"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
+    "name": "desfazer devolve o motorista ao estado anterior, inclusive o score"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
+    "name": "desfazer nao reabre solicitacao ja decidida por outra pessoa"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
+    "name": "fila ja decidida nao remove o cartao nem grava no motorista"
    },
    {
     "file": "src/hooks/__tests__/useAuth.cache.test.tsx",
@@ -47332,6 +47429,14 @@
     "name": "[classify] assinatura errada no header permanece falha real"
    },
    {
+    "file": "supabase/functions/lalamove-webhook/security.test.ts",
+    "name": "[HMAC v3] assinatura calculada com o caminho do proxy e aceita quando ele entra na lista"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/security.test.ts",
+    "name": "[HMAC v3] sem o caminho do proxy na lista a assinatura v3 e rejeitada"
+   },
+   {
     "file": "supabase/functions/new-device-alert/authorize.test.ts",
     "name": "usuario do JWT igual ao do corpo passa"
    },
@@ -48498,6 +48603,22 @@
    {
     "file": "supabase/migrations/20261126170000_enable_delivery_alert_notifications.sql",
     "call": "notify_whatsapp"
+   },
+   {
+    "file": "supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql",
+    "call": "notify_delivery_contact"
+   },
+   {
+    "file": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
+    "call": "notify_"
+   },
+   {
+    "file": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
+    "call": "notify_lalamove_quota_low"
+   },
+   {
+    "file": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
+    "call": "notify_webhook_security_event"
    }
   ],
   "db_policies": [
@@ -48570,46 +48691,6 @@
     "using": "",
     "check": "true",
     "src": "supabase/migrations/20251226000001_create_system_logs.sql"
-   },
-   {
-    "name": "Admin can view all jobs",
-    "table": "job_queue",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.role() = 'authenticated'",
-    "check": "",
-    "src": "supabase/migrations/20251226000003_create_job_queue.sql"
-   },
-   {
-    "name": "Service role can manage jobs",
-    "table": "job_queue",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.role() = 'service_role'",
-    "check": "",
-    "src": "supabase/migrations/20251226000003_create_job_queue.sql"
-   },
-   {
-    "name": "Users can view their own jobs",
-    "table": "job_queue",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = created_by OR auth.uid() IN ( SELECT id FROM auth.users WHERE raw_user_meta_data->>'role' = 'admin' )",
-    "check": "",
-    "src": "supabase/migrations/20251226010000_create_job_queue_system.sql"
-   },
-   {
-    "name": "Admins can create jobs",
-    "table": "job_queue",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() IN ( SELECT id FROM auth.users WHERE raw_user_meta_data->>'role' = 'admin' )",
-    "src": "supabase/migrations/20251226010000_create_job_queue_system.sql"
    },
    {
     "name": "Admins can manage role_permissions",
@@ -52112,14 +52193,15 @@
     "args": "",
     "returns": "TRIGGER",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723132258_bb348d49-2f3a-458f-885a-327cabee5179.sql",
+    "src": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_severity alert_severity; v_dedup_key text; v_should_send boolean; v_window_seconds int := 900; v_title text; v_message text; BEGIN IF NEW.limit_remaining IS NULL OR NEW.limit_remaining > 10 THEN RETURN NEW; END IF; IF NEW.limit_remaining <= 3 OR COALESCE(NEW.usage_ratio, 0) >= 0.95 THEN v_severity := 'CRITICAL'; ELSE v_severity := 'WARNING'; END IF; v_dedup_key := 'lalamove_quota_low:' || COALESCE(NEW.endpoint, 'unknown') || ':' || v_severity::text; SELECT should_send INTO v_should_send FROM public.claim_alert_notification(v_dedup_key, 'INTEGRATION_FAILURE'::alert_type, v_window_seconds); IF NOT COALESCE(v_should_send, false) THEN RETURN NEW; END IF; v_title := 'Quota Lalamove baix …",
+    "body": "DECLARE v_severity alert_severity; v_dedup_key text; v_should_send boolean; v_window_seconds int := 900; v_title text; v_message text; v_alert_id uuid; v_metadata jsonb; BEGIN IF NEW.limit_remaining IS NULL OR NEW.limit_remaining > 10 THEN RETURN NEW; END IF; IF NEW.limit_remaining <= 3 OR COALESCE(NEW.usage_ratio, 0) >= 0.95 THEN v_severity := 'CRITICAL'; ELSE v_severity := 'WARNING'; END IF; v_dedup_key := 'lalamove_quota_low:' || COALESCE(NEW.endpoint, 'unknown') || ':' || v_severity::text; SELECT should_send INTO v_should_send FROM public.claim_alert_notification(v_dedup_key, 'INTEGRATION_FAILURE'::alert_type, v_window_seconds); IF NOT COALESCE(v_should_send, false) THEN RETURN NEW; END …",
     "raises": [],
     "tables": [
      "alerts",
      "claim_alert_notification",
+     "v_alert_id",
      "v_should_send"
     ]
    },
@@ -52127,14 +52209,16 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260723173506_f797adca-6a56-4477-b962-b1a865de6238.sql",
+    "src": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_severity alert_severity; v_dedup_key text; v_should_send boolean; v_title text; v_message text; v_subtype text; BEGIN IF NEW.event_type NOT IN ('SIGNATURE_INVALID', 'REPLAY_REJECTED') THEN RETURN NEW; END IF; IF NEW.event_type = 'SIGNATURE_INVALID' THEN v_severity := 'CRITICAL'; v_subtype := 'WEBHOOK_SIGNATURE_INVALID'; v_title := 'Webhook Lalamove: assinatura HMAC inválida'; v_message := format( 'Rejeição HMAC detectada. Motivo: %s. Verifique se o LALAMOVE_API_SECRET está sincronizado com o provedor.', COALESCE(NEW.error_message, 'assinatura ausente ou incorreta') ); ELSE v_severity := 'WARNING'; v_subtype := 'WEBHOOK_REPLAY_REJECTED'; v_title := 'Webhook Lalamove: replay rejeitad …",
+    "body": "DECLARE v_severity alert_severity; v_dedup_key text; v_should_send boolean; v_title text; v_message text; v_subtype text; v_alert_id uuid; v_metadata jsonb; BEGIN IF NEW.event_type NOT IN ('SIGNATURE_INVALID', 'REPLAY_REJECTED') THEN RETURN NEW; END IF; IF NEW.event_type = 'SIGNATURE_INVALID' THEN v_severity := 'CRITICAL'; v_subtype := 'WEBHOOK_SIGNATURE_INVALID'; v_title := 'Webhook Lalamove: assinatura HMAC inválida'; v_message := format( 'Rejeição HMAC detectada. Motivo: %s. Verifique se o LALAMOVE_API_SECRET está sincronizado com o provedor.', COALESCE(NEW.error_message, 'assinatura ausente ou incorreta') ); ELSE v_severity := 'WARNING'; v_subtype := 'WEBHOOK_REPLAY_REJECTED'; v_title := …",
     "raises": [],
     "tables": [
      "alerts",
      "claim_alert_notification",
+     "date_trunc",
+     "v_alert_id",
      "v_should_send"
     ]
    },
@@ -52574,6 +52658,24 @@
      "vault"
     ]
    },
+   "get_http_cron_health": {
+    "args": "p_window interval DEFAULT '6 hours'",
+    "returns": "TABLE(\n  status_code       integer,\n  timed_out         boolean,\n  total             bigint,\n  first_seen        timestamptz,\n  last_seen         timestamptz,\n  last_error_sample text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_oldest timestamptz; BEGIN IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado: requer papel de administrador' USING ERRCODE = '42501'; END IF; IF p_window IS NULL OR p_window <= interval '0 seconds' THEN RAISE EXCEPTION 'Janela invalida: use um intervalo positivo'; END IF; IF p_window > interval '6 hours' THEN RAISE EXCEPTION 'Janela maxima de 6 horas: o pg_net purga net._http_response antes disso'; END IF; SELECT min(r.created) INTO v_oldest FROM net._http_response r WHERE r.created > now() - p_window; IF v_oldest IS NULL THEN RETURN; END IF; RETURN QUERY SELECT r.status_code, r.timed_out, count(*)::bigint, min(r.created), max(r.created), (array_agg( le …",
+    "raises": [
+     "Acesso negado: requer papel de administrador",
+     "Janela invalida: use um intervalo positivo",
+     "Janela maxima de 6 horas: o pg_net purga net._http_response antes disso"
+    ],
+    "tables": [
+     "net",
+     "v_oldest"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -52812,6 +52914,21 @@
     "function": "refresh_cache_view",
     "msg": "Acesso negado: refresh de cache requer papel manager ou admin",
     "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
+   },
+   {
+    "function": "get_http_cron_health",
+    "msg": "Acesso negado: requer papel de administrador",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "function": "get_http_cron_health",
+    "msg": "Janela invalida: use um intervalo positivo",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "function": "get_http_cron_health",
+    "msg": "Janela maxima de 6 horas: o pg_net purga net._http_response antes disso",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
    },
    {
     "function": "assert_true",
@@ -54842,23 +54959,16 @@
    "job_queue": {
     "rls": "enabled",
     "SELECT": [
-     "public: auth.role() = 'authenticated'",
-     "public: auth.role() = 'service_role'",
-     "public: auth.uid() = created_by OR auth.uid() IN ( SELECT id FROM auth.users WHERE raw_user_meta_data->>'role' = 'admin' )",
      "service_role: true",
      "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
     ],
     "INSERT": [
-     "public: auth.role() = 'service_role'",
-     "public: auth.uid() IN ( SELECT id FROM auth.users WHERE raw_user_meta_data->>'role' = 'admin' )",
      "service_role: true"
     ],
     "UPDATE": [
-     "public: auth.role() = 'service_role'",
      "service_role: true"
     ],
     "DELETE": [
-     "public: auth.role() = 'service_role'",
      "service_role: true"
     ]
    },
@@ -55818,7 +55928,8 @@
    "supabase/migrations/20261127010000_lalamove_uapi_statement_item.sql",
    "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
    "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
-   "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
+   "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
+   "supabase/migrations/20261204130000_http_cron_health.sql"
   ],
   "security_definer_fns": [
    "acknowledge_alert",
@@ -55850,6 +55961,7 @@
    "get_cron_jobs_health",
    "get_cron_jobs_status",
    "get_current_user_role",
+   "get_http_cron_health",
    "get_pending_escalations",
    "get_user_permissions",
    "get_user_roles",
@@ -58514,6 +58626,30 @@
     "objkind": "function",
     "roles": "PUBLIC, anon",
     "src": "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_http_cron_health",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_http_cron_health",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_http_cron_health",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204130000_http_cron_health.sql"
    }
   ],
   "guards": [
@@ -60670,7 +60806,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 41,
+   "lines": 45,
    "exports": [
     "default defineConfig"
    ],
@@ -60678,6 +60814,9 @@
     "CI",
     "E2E_BASE_URL",
     "E2E_PORT"
+   ],
+   "rule_comments": [
+    "Specs em quarentena (com prazo e issue) não rodam; ver e2e/quarantine.js."
    ],
    "temporal": [
     "expect: { timeout: 10_000 },",
@@ -60803,6 +60942,17 @@
     "await expect(page.getByText(/Erro ao enviar email de recupera..o/i)).toBeVisible({ timeout: 15_000 });",
     "await expect(page.getByText(/Se existir uma conta/i)).toBeVisible({ timeout: 15_000 });"
    ]
+  },
+  "e2e/quarantine.js": {
+   "path": "e2e/quarantine.js",
+   "lines": 10,
+   "exports": [
+    "const quarentena"
+   ],
+   "rule_comments": [
+    "* Cada item precisa de: spec (`e2e/*.e2e.ts` existente), motivo, issue e prazo."
+   ],
+   "doc": "Quarentena formal da suíte E2E — lida por `scripts/ci/check-quarantine.mjs` e por `playwright.config.ts` (via `testIgnore`). Cada item precisa de: spec (`e2e/*.e2e.ts` existente), motivo, issue e prazo. Item vencido derruba o CI. NÃO use quarentena para teste que não roda por falta de credencial — p …"
   },
   "e2e/rbac.e2e.ts": {
    "path": "e2e/rbac.e2e.ts",
@@ -66106,7 +66256,7 @@
   },
   "src/components/health/CronJobsHealthPanel.tsx": {
    "path": "src/components/health/CronJobsHealthPanel.tsx",
-   "lines": 122,
+   "lines": 208,
    "exports": [
     "const CronJobsHealthPanel"
    ],
@@ -69452,7 +69602,7 @@
   },
   "src/hooks/useApprovalActions.ts": {
    "path": "src/hooks/useApprovalActions.ts",
-   "lines": 171,
+   "lines": 268,
    "exports": [
     "function useApprovalActions"
    ],
@@ -69460,6 +69610,18 @@
     {
      "table": "driver_approval_queue",
      "op": "select,update"
+    },
+    {
+     "table": "drivers",
+     "op": "select"
+    },
+    {
+     "table": "driver_approval_queue",
+     "op": "select,update"
+    },
+    {
+     "table": "drivers",
+     "op": "update"
     },
     {
      "table": "drivers",
@@ -69500,15 +69662,19 @@
      "status"
     ],
     "drivers": [
+     "blacklist_reason",
+     "blacklisted",
      "id",
-     "status"
+     "risk_level",
+     "risk_score",
+     "status",
+     "whitelisted"
     ]
    },
    "errors": [
     "Esta solicitacao ja foi decidida por outro usuario.",
     "Falha ao adicionar à blacklist.",
-    "Falha ao adicionar à whitelist.",
-    "Motorista na Blacklist"
+    "Falha ao adicionar à whitelist."
    ],
    "params": [
     {
@@ -69520,6 +69686,16 @@
     {
      "field": "status",
      "value": "APPROVED",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "PENDING",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "PENDING_APPROVAL",
      "kind": "escreve"
     },
     {
@@ -69637,6 +69813,9 @@
      "value": "PENDING_APPROVAL",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "Falhar aqui nao pode impedir a acao em si: o desfazer degrada para devolver"
    ],
    "hooks": [
     "useApprovalActions"
@@ -70271,16 +70450,23 @@
   },
   "src/hooks/useCronJobsHealth.ts": {
    "path": "src/hooks/useCronJobsHealth.ts",
-   "lines": 40,
+   "lines": 76,
    "exports": [
     "interface CronJobHealth",
-    "const useCronJobsHealth"
+    "const useCronJobsHealth",
+    "interface CronHttpHealth",
+    "const useHttpCronHealth"
    ],
    "rpc": [
-    "get_cron_jobs_health"
+    "get_cron_jobs_health",
+    "get_http_cron_health"
+   ],
+   "rule_comments": [
+    "* A janela é limitada a 6h porque o pg_net apaga `net._http_response` nesse prazo."
    ],
    "hooks": [
-    "useCronJobsHealth"
+    "useCronJobsHealth",
+    "useHttpCronHealth"
    ]
   },
   "src/hooks/useDashboardStats.ts": {
@@ -73961,12 +74147,17 @@
   },
   "src/hooks/__tests__/useApprovalActions.test.tsx": {
    "path": "src/hooks/__tests__/useApprovalActions.test.tsx",
-   "lines": 62,
+   "lines": 141,
    "is_test": true,
    "tests": [
     "etapa 094: decisao da fila de aprovacao",
     "aprovar so afeta a solicitacao ainda pendente",
-    "segunda decisao nao sobrescreve: fila ja decidida vira erro tratado"
+    "segunda decisao nao sobrescreve: fila ja decidida vira erro tratado",
+    "etapa 189: whitelist e blacklist sao reversiveis",
+    "blacklist captura o estado do motorista antes de sobrescrever risk_score e risk_level",
+    "desfazer devolve o motorista ao estado anterior, inclusive o score",
+    "desfazer nao reabre solicitacao ja decidida por outra pessoa",
+    "fila ja decidida nao remove o cartao nem grava no motorista"
    ]
   },
   "src/hooks/__tests__/useAuth.cache.test.tsx": {
@@ -74405,7 +74596,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 5234,
+   "lines": 5245,
    "exports": [
     "type Json",
     "type Database",
@@ -76109,7 +76300,7 @@
   },
   "src/pages/ApprovalsPage.tsx": {
    "path": "src/pages/ApprovalsPage.tsx",
-   "lines": 160,
+   "lines": 176,
    "exports": [
     "function ApprovalsPage"
    ],
@@ -77488,7 +77679,7 @@
   },
   "src/pages/approvals/ApprovalCard.tsx": {
    "path": "src/pages/approvals/ApprovalCard.tsx",
-   "lines": 157,
+   "lines": 160,
    "exports": [
     "function ApprovalCard",
     "function HistoryCard"
@@ -77504,6 +77695,14 @@
      "value": "APPROVED",
      "kind": "compara"
     }
+   ]
+  },
+  "src/pages/approvals/PermanentDecisionDialog.tsx": {
+   "path": "src/pages/approvals/PermanentDecisionDialog.tsx",
+   "lines": 128,
+   "exports": [
+    "type PermanentDecision",
+    "function PermanentDecisionDialog"
    ]
   },
   "src/pages/bitrix24/Bitrix24SubComponents.tsx": {
@@ -83647,7 +83846,7 @@
   },
   "supabase/functions/lalamove-webhook/index.ts": {
    "path": "supabase/functions/lalamove-webhook/index.ts",
-   "lines": 1116,
+   "lines": 1123,
    "exports": [
     "function validateTimestampFreshness"
    ],
@@ -84050,7 +84249,7 @@
   },
   "supabase/functions/lalamove-webhook/security.test.ts": {
    "path": "supabase/functions/lalamove-webhook/security.test.ts",
-   "lines": 255,
+   "lines": 273,
    "is_test": true,
    "doc": "Testes do gate de assinatura HMAC do webhook (fail-closed). Rodam in-memory (só WebCrypto local, sem rede). Executados no job contract-tests do CI.",
    "temporal": [
@@ -84082,7 +84281,9 @@
     "[classify] request sem nenhuma assinatura vira SIGNATURE_MISSING (nao alerta)",
     "[classify] assinatura presente e invalida continua SIGNATURE_INVALID (alerta)",
     "[classify] corpo vazio e sem header: probe real de producao",
-    "[classify] assinatura errada no header permanece falha real"
+    "[classify] assinatura errada no header permanece falha real",
+    "[HMAC v3] assinatura calculada com o caminho do proxy e aceita quando ele entra na lista",
+    "[HMAC v3] sem o caminho do proxy na lista a assinatura v3 e rejeitada"
    ]
   },
   "supabase/functions/lalamove-webhook/security.ts": {
@@ -84115,7 +84316,7 @@
   },
   "supabase/functions/llm-wh/index.ts": {
    "path": "supabase/functions/llm-wh/index.ts",
-   "lines": 95,
+   "lines": 100,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -86743,9 +86944,42 @@
    "lines": 101,
    "uses_service_role": true
   },
+  "supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql": {
+   "path": "supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql",
+   "lines": 232,
+   "side_effects": [
+    "notify_delivery_contact"
+   ]
+  },
   "supabase/migrations/20261129090000_optouts_indice_unico_normalizado.sql": {
    "path": "supabase/migrations/20261129090000_optouts_indice_unico_normalizado.sql",
    "lines": 18
+  },
+  "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql": {
+   "path": "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql",
+   "lines": 197,
+   "side_effects": [
+    "notify_",
+    "notify_lalamove_quota_low",
+    "notify_webhook_security_event"
+   ]
+  },
+  "supabase/migrations/20261203235000_job_queue_remove_policies_permissivas.sql": {
+   "path": "supabase/migrations/20261203235000_job_queue_remove_policies_permissivas.sql",
+   "lines": 15
+  },
+  "supabase/migrations/20261204130000_http_cron_health.sql": {
+   "path": "supabase/migrations/20261204130000_http_cron_health.sql",
+   "lines": 79,
+   "temporal": [
+    "IF p_window > interval '6 hours' THEN",
+    "IF p_window IS NULL OR p_window <= interval '0 seconds' THEN"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql": {
+   "path": "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql",
+   "lines": 20
   },
   "supabase/migrations/20261204180000_risk_rules_campos_avaliador.sql": {
    "path": "supabase/migrations/20261204180000_risk_rules_campos_avaliador.sql",
@@ -86812,10 +87046,170 @@
   }
  },
  "git": {
-  "sha": "baa8f68a7eac1e6a393da81dba0fc7c7b0d8722e",
+  "sha": "510e01e6c0b9be83ae3bb204af5d1bca6bf5c96b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "510e01e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(aprovacoes): whitelist e blacklist pedem confirmacao, exigem motivo e tem desfazer (#667)",
+    "files": [
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "src/hooks/__tests__/useApprovalActions.test.tsx",
+     "src/hooks/useApprovalActions.ts",
+     "src/pages/ApprovalsPage.tsx",
+     "src/pages/approvals/ApprovalCard.tsx",
+     "src/pages/approvals/PermanentDecisionDialog.tsx"
+    ]
+   },
+   {
+    "sha": "7da97cf",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "infra(db): agenda cleanup_processing_logs, orfa desde a criacao (#653)",
+    "files": [
+     "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql"
+    ]
+   },
+   {
+    "sha": "eef47c0",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(ci): quarentena de E2E passa a ter efeito e prazo cobrado no CI (#651)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "e2e/quarantine.js",
+     "playwright.config.ts"
+    ]
+   },
+   {
+    "sha": "c222804",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(cron): painel mostra o status HTTP real das chamadas agendadas (#649)",
+    "files": [
+     "src/components/health/CronJobsHealthPanel.tsx",
+     "src/hooks/useCronJobsHealth.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261204130000_http_cron_health.sql"
+    ]
+   },
+   {
+    "sha": "afa1817",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: job_queue sem policies permissivas (042) e assinatura v3 do proxy llm-wh (048) (#615)",
+    "files": [
+     ".claude/hooks/session-start.sh",
+     "scripts/ci/implicit-any-ratchet.mjs",
+     "scripts/docs/verificar-docs-realtime.mjs",
+     "scripts/graphify/setup.sh",
+     "scripts/qa/contraste-busca.mjs",
+     "scripts/qa/contraste-tokens.mjs",
+     "scripts/qa/medir-tipografia.cjs",
+     "scripts/regras_negocio/generate.py",
+     "scripts/regras_negocio/publish.sh",
+     "scripts/ui-audit/layout-guard.mjs",
+     "scripts/ui-audit/width-regression.mjs",
+     "scripts/vercel/ignore-build.sh",
+     "scripts/vercel/verify-production.mjs",
+     "scripts/vercel/verify-release-targets.mjs",
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/security.test.ts",
+     "supabase/functions/llm-wh/index.ts",
+     "supabase/migrations/20261203235000_job_queue_remove_policies_permissivas.sql"
+    ]
+   },
+   {
+    "sha": "5de9eda",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): webhook e quota param de morrer em alerts (#613)",
+    "files": [
+     "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql"
+    ]
+   },
+   {
+    "sha": "2a9aec7",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(geo): geo_evaluate_tracking volta a preencher v_notify_del e v_driver_name (#592)",
+    "files": [
+     "supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql"
+    ]
+   },
+   {
+    "sha": "401c0ba",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): Bump typescript-eslint from 8.73.0 to 8.74.0 (#611)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "5cc23e9",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): Bump zustand from 5.0.14 to 5.1.0 (#609)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "1afa84a",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): Bump recharts from 3.10.1 to 3.11.3 (#608)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "c6b8f87",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): Bump @radix-ui/react-toast from 1.2.14 to 1.3.1 (#607)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "221b149",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): Bump @radix-ui/react-toggle-group from 1.1.10 to 1.2.1 (#605)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "72fc466",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): Bump @radix-ui/react-alert-dialog from 1.1.23 to 1.2.1 (#604)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "dfa99cd",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): Bump @radix-ui/react-label from 2.1.7 to 2.1.17 (#603)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "baa8f68",
     "date": "2026-12-04",
@@ -86989,174 +87383,16 @@
     "files": [
      "src/hooks/useAnalyticsData.ts"
     ]
-   },
-   {
-    "sha": "f13adea",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(mapa): botoes Trajeto e Google do popup do motorista voltam a funcionar (#621)",
-    "files": [
-     "src/components/map/__tests__/markerFactories.test.ts",
-     "src/components/map/markerFactories.ts"
-    ]
-   },
-   {
-    "sha": "2da35f2",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(sync): traduz o status da Lalamove antes de gravar e conta falha como erro (#620)",
-    "files": [
-     "supabase/functions/lalamove-api/index.ts"
-    ]
-   },
-   {
-    "sha": "4c804b0",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(mapa): mini-mapa do pedido usa o mesmo provedor da tela de rastreamento (#666)",
-    "files": [
-     "src/components/map/OrderTrackingMap.tsx",
-     "src/components/map/__tests__/OrderTrackingMap.test.tsx"
-    ]
-   },
-   {
-    "sha": "faeedf4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(lgpd): opt-out conferido no ponto unico de saida das notificacoes (#658)",
-    "files": [
-     "supabase/functions/_shared/messaging/router.test.ts",
-     "supabase/functions/_shared/messaging/router.ts",
-     "supabase/functions/send-notification/index.ts"
-    ]
-   },
-   {
-    "sha": "cb06e6f",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(lalamove): deadline no upstream das edges api e uapi (#655)",
-    "files": [
-     "supabase/functions/lalamove-api/fetch-timeout.test.ts",
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/lalamove-uapi/index.ts"
-    ]
-   },
-   {
-    "sha": "b3cf9e8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(quota): contagem de chamadas passa a vir do banco, nao da amostra (#650)",
-    "files": [
-     "src/hooks/__tests__/useLalamoveQuota.test.ts",
-     "src/hooks/useLalamoveQuota.ts",
-     "src/pages/LalamoveQuotaPage.tsx"
-    ]
-   },
-   {
-    "sha": "a654658",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: mapa avisa e cai para o basemap quando o tile gratuito falha (#646)",
-    "files": [
-     "src/components/map/LiveMap.tsx",
-     "src/components/map/MapProviderSelector.tsx",
-     "src/components/map/__tests__/mapLayers.test.ts",
-     "src/components/map/mapLayers.ts"
-    ]
-   },
-   {
-    "sha": "988a9ef",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): CORS das edges passa a ecoar a origem da requisicao (#674)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/cors-edges.test.ts",
-     "supabase/functions/job-worker/index.ts",
-     "supabase/functions/lalamove-webhook/index.ts",
-     "supabase/functions/llm-wh/index.ts"
-    ]
-   },
-   {
-    "sha": "908de90",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(bitrix24): fila nao duplica atividade e refresh de token vira condicional (#675)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-     "supabase/functions/bitrix24-process-queue/concurrency.ts",
-     "supabase/functions/bitrix24-process-queue/index.ts"
-    ]
-   },
-   {
-    "sha": "3e499d2",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "ci: liga a cobertura do vitest e aplica o piso real medido (#678)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "package-lock.json",
-     "package.json",
-     "vitest.config.ts"
-    ]
-   },
-   {
-    "sha": "2438c93",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "ci: adiciona timeout e concurrency em todos os jobs do ci.yml (#677)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "96f7f5a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(auth): limpa cache quando a sessão troca de usuário (#676)",
-    "files": [
-     "src/hooks/__tests__/useAuth.cache.test.tsx",
-     "src/hooks/useAuth.tsx",
-     "src/hooks/useRole.ts"
-    ]
-   },
-   {
-    "sha": "8125b8d",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)",
-    "files": [
-     "src/pages/RiskRulesPage.dialogs.tsx",
-     "src/pages/RiskRulesPage.tsx",
-     "src/pages/__tests__/riskRuleFields.test.ts",
-     "supabase/functions/evaluate-driver/index.ts",
-     "supabase/migrations/20261204180000_risk_rules_campos_avaliador.sql"
-    ]
-   },
-   {
-    "sha": "17242ec",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)",
-    "files": [
-     "supabase/functions/evaluate-driver/index.ts",
-     "supabase/migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    ".github/workflows/ci.yml",
-    4
+    "package-lock.json",
+    7
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    3
+    "package.json",
+    7
    ],
    [
     "docs/qa/05-PROGRESSO.md",
@@ -87167,63 +87403,67 @@
     2
    ],
    [
-    "supabase/functions/bitrix24-process-queue/index.ts",
-    2
-   ],
-   [
     "supabase/functions/geo-admin/index.ts",
     2
    ],
    [
-    "supabase/functions/lalamove-uapi/index.ts",
+    "supabase/functions/send-notification/index.ts",
     2
    ],
    [
-    "supabase/functions/evaluate-driver/index.ts",
-    2
-   ],
-   [
-    "src/components/orders/OrderDetailModal.tsx",
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
     1
    ],
    [
-    "src/hooks/__tests__/normalizeStoppedPair.test.ts",
+    "src/hooks/__tests__/useApprovalActions.test.tsx",
     1
    ],
    [
-    "src/hooks/useAlertSettings.ts",
+    "src/hooks/useApprovalActions.ts",
     1
    ],
    [
-    ".lintstagedrc",
+    "src/pages/ApprovalsPage.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useDashboardStats.test.ts",
+    "src/pages/approvals/ApprovalCard.tsx",
     1
    ],
    [
-    "src/hooks/useAdvancedReports.ts",
+    "src/pages/approvals/PermanentDecisionDialog.tsx",
     1
    ],
    [
-    "src/hooks/useDashboardStats.ts",
+    "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql",
     1
    ],
    [
-    "src/hooks/useSLAMetrics.ts",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "src/lib/onTimeRate.test.ts",
+    "e2e/quarantine.js",
     1
    ],
    [
-    "src/lib/onTimeRate.ts",
+    "playwright.config.ts",
     1
    ],
    [
-    "src/components/dashboard/LiveMapPlaceholder.tsx",
+    "src/components/health/CronJobsHealthPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCronJobsHealth.ts",
+    1
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261204130000_http_cron_health.sql",
     1
    ]
   ]
