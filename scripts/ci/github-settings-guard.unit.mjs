@@ -137,12 +137,30 @@ test('lerPerimetro: 403 vira ponto cego e NAO derruba a leitura (licao E95)', as
   assert.match(pontosCegos[0].motivo, /403/u);
 });
 
-test('lerPerimetro: 401 vira ponto cego do bloco (token recusado, nao regressao)', async () => {
+test('lerPerimetro: 401 sobe como TokenRecusado, nao vira ponto cego (etapa 270)', async () => {
+  // Antes: 401 virava 6 pontos cegos e o main imprimia "OK ... nenhuma divergencia"
+  // com exit 0 — o alarme de "repositorio virou publico" nunca tocava.
   const fetchImpl = async () => ({ status: 401, ok: false, text: async () => 'Bad credentials' });
-  const { perimetro, pontosCegos } = await lerPerimetro({ repo: 'o/r', token: 'ruim', fetchImpl });
-  assert.deepEqual(perimetro, {});
-  assert.equal(pontosCegos.length, 6, 'todos os blocos ficam cegos');
-  assert.ok(pontosCegos.every((p) => /401/u.test(p.motivo)));
+  await assert.rejects(
+    () => lerPerimetro({ repo: 'o/r', token: 'ruim', fetchImpl }),
+    (erro) => erro instanceof TokenRecusado && /401/u.test(erro.message),
+  );
+});
+
+test('main: token recusado sai com 2, mesmo antes de comparar com o baseline (etapa 270)', async () => {
+  const anterior = process.env.GITHUB_TOKEN;
+  const anteriorRepo = process.env.GITHUB_REPOSITORY;
+  process.env.GITHUB_TOKEN = 'token-que-nao-vale';
+  process.env.GITHUB_REPOSITORY = 'o/r';
+  const fetchOriginal = globalThis.fetch;
+  globalThis.fetch = async () => ({ status: 401, ok: false, json: async () => ({}), text: async () => 'Bad credentials' });
+  try {
+    assert.equal(await main([]), 2, 'fail-closed tambem para 401');
+  } finally {
+    globalThis.fetch = fetchOriginal;
+    if (anterior === undefined) delete process.env.GITHUB_TOKEN; else process.env.GITHUB_TOKEN = anterior;
+    if (anteriorRepo === undefined) delete process.env.GITHUB_REPOSITORY; else process.env.GITHUB_REPOSITORY = anteriorRepo;
+  }
 });
 
 test('lerPerimetro: erro que nao e de permissao sobe (nao e ponto cego)', async () => {

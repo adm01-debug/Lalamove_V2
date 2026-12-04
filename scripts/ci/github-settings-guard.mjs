@@ -92,7 +92,12 @@ export async function lerPerimetro({ repo = REPO_PADRAO, token, adminToken, fetc
     try {
       perimetro[chave] = transforma(await gh(caminho, { token: tok, fetchImpl }));
     } catch (erro) {
-      if (erro instanceof NaoVerificavel || erro instanceof TokenRecusado) {
+      // 401 NAO e ponto cego: e token recusado. Ponto cego e "o token nao tem esse
+      // escopo" (403/404 documentado no baseline); 401 significa que o token nao vale,
+      // e ai nenhuma leitura abaixo vale — deixar virar ponto cego fazia o alarme de
+      // "repositorio virou publico" nao tocar (etapa 270).
+      if (erro instanceof TokenRecusado) throw erro;
+      if (erro instanceof NaoVerificavel) {
         pontosCegos.push({ campo: chave, motivo: semQuebra(erro.message) });
         return;
       }
@@ -242,6 +247,10 @@ export async function main(argv = process.argv.slice(2)) {
     try {
       leitura = await lerPerimetro({ repo: process.env.GITHUB_REPOSITORY ?? REPO_PADRAO, token, adminToken });
     } catch (erro) {
+      if (erro instanceof TokenRecusado) {
+        console.error(`ERRO: GITHUB_TOKEN recusado — ${semQuebra(erro.message)}. Token expirado, revogado ou malformado: nada foi verificado (fail-closed). Renove o token ou rode com --entrada.`);
+        return 2;
+      }
       console.error(`ERRO ao ler o perimetro: ${semQuebra(erro.message)}`);
       return 2;
     }
