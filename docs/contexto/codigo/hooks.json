@@ -1157,7 +1157,7 @@
     "useRemoveFromWhitelist",
     "useUpdateDriver"
    ],
-   "linhas": 371,
+   "linhas": 374,
    "dominio": "hooks",
    "tabelas": [
     "driver_incidents",
@@ -2288,7 +2288,7 @@
    "hooks_exportados": [
     "useSidebarCounts"
    ],
-   "linhas": 59,
+   "linhas": 64,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
