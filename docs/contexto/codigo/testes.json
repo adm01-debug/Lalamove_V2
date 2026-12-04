@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 251,
+ "total": 252,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 73,
   "guard (node --test)": 34,
-  "unit (vitest)": 126
+  "unit (vitest)": 127
  },
  "onde_ficam": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 68
+   "arquivos": 69
   },
   {
    "padrao": "guards em scripts/",
@@ -1493,6 +1493,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/__tests__/riskRuleFields.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 36,
+   "testa": [
+    "src/pages/RiskRulesPage.dialogs.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 141,
@@ -2435,6 +2444,7 @@
   "src/pages/NotificationHistoryPage.tsx": 1,
   "src/pages/PermissionsPage.tsx": 1,
   "src/pages/ResetPasswordPage.tsx": 1,
+  "src/pages/RiskRulesPage.dialogs.tsx": 1,
   "src/pages/SLODashboardPage.tsx": 1,
   "src/pages/SystemHealthPage.tsx": 1,
   "src/pages/alert-configurations/AlertConfigCard.tsx": 1,

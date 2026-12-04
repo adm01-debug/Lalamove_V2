@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b521ca1967` · branch `main` · 2026-12-04 09:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8125b8d778` · branch `main` · 2026-12-04 10:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -82,7 +82,7 @@
 | `rate_limit_logs` | Log de requisicoes por endpoint para monitoramento de rate limiting. | 11 colunas | migration |
 | `region_cache` | Cache por regiao para performance de consultas. | 4 colunas | migration |
 | `report_presets` | Presets de relatorios salvos pelos usuarios. | 6 colunas | migration |
-| `risk_rules` | Regras configuraveis para calculo de risk score dos motoristas. | 8 colunas | migration |
+| `risk_rules` | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador  | 8 colunas | migration |
 | `role_permissions` | Associacao entre roles e permissoes (RBAC). | 4 colunas | migration |
 | `runtime_error_logs` | Logs de erros em runtime capturados pelo monitoramento. | 21 colunas | migration |
 | `saved_filters` | Armazena filtros salvos pelos usuários para diferentes entidades | 8 colunas | migration |

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b521ca1967` · branch `main` · 2026-12-04 09:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8125b8d778` · branch `main` · 2026-12-04 10:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -421,6 +421,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `driver_evaluations` | `evaluated_at` | default now() |
 | `driver_evaluations` | `created_at` | default now() |
 | `driver_evaluations` | `(tabela)` | constraint driver_evaluations_risk_score_range CHECK (risk_score >= 0 AND risk_score <= 100), ADD CONSTRAINT driver_evaluations_failure_rate_range CHECK (failure_rate IS NULL OR (failure_rate >= 0 AND failure_rate <= 1)), ADD CONSTRAINT driver_evaluations_total_deliveries_non_negative CHECK (total_d … |
+| `driver_evaluations` | `(tabela)` | constraint driver_evaluations_failure_rate_range CHECK (failure_rate IS NULL OR (failure_rate >= 0 AND failure_rate <= 100)) |
 | `system_logs` | `id` | PK; default gen_random_uuid() |
 | `system_logs` | `level` | obrigatório; CHECK level IN ('debug', 'info', 'warn', 'error', 'critical') |
 | `system_logs` | `source` | obrigatório |
@@ -545,8 +546,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | `status` | default 'pending'; CHECK status IN ('pending', 'approved', 'rejected') |
 | `password_reset_requests` | `reviewed_by` | FK → users.id |
 | `password_reset_requests` | `expires_at` | default (now() |
-| `password_reset_requests` | `created_at` | default now() |
-| … +334 linhas — lista completa em `context.json` | | |
+| … +335 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -2117,7 +2117,7 @@ _nenhum item encontrado_
 | Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar reserva: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +137 linhas — lista completa em `context.json` | |
+| … +138 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2161,7 +2161,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2055 testes em 201 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2057 testes em 202 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2364,6 +2364,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/realtimeChannels.test.ts` | 2 | canais realtime · dois consumidores do mesmo hook nao reutilizam o canal ja subscrito |
 | `src/lib/__tests__/realtimeTopic.test.ts` | 2 | uniqueTopic · nao repete o topic entre duas montagens |
 | `src/pages/__tests__/GeoBlockingPage.error.test.tsx` | 2 | GeoBlockingPage — falha de carga (etapa 192) · mostra erro e nao informa 0 permitidos / 25 bloqueados quando a consulta falha |
+| `src/pages/__tests__/riskRuleFields.test.ts` | 2 | campos de regra de risco x avaliador da edge · encontrou o avaliador e os cases |
 | `supabase/functions/_shared/risk.test.ts` | 2 | cortes de risco batem com docs/agentes/regras-dominio.md · riskLevelFromScore classifica cada faixa |
 | `supabase/functions/lalamove-uapi/statement-items.test.ts` | 2 | faixa da página segue a regra do range · página montada mantém o formato da UAPI |
 
@@ -2629,6 +2630,8 @@ _nenhum item encontrado_
 | dispara job nenhum: apenas recarrega. | `src/pages/JobQueuePage.tsx` |
 | existiam apenas no backend: histórico por cursor, extrato/comprovantes, | `src/pages/LalamoveOperationsPage.tsx` |
 | * Rótulo de negócio para cada função geo (a chave é o CHECK do banco). */ | `src/pages/MapsSettingsPage.tsx` |
+| * Fonte única dos campos de regra. Cada item aqui precisa ter um `case` no | `src/pages/RiskRulesPage.dialogs.tsx` |
+| `evaluateCondition` da edge evaluate-driver — campo sem case vira regra | `src/pages/RiskRulesPage.dialogs.tsx` |
 | Action Required */} | `src/pages/evaluations/EvaluationDetails.tsx` |
 | * Precisão de geocodificação — mesmo vocabulário de negócio do edge. */ | `src/types/geo.ts` |
 | * Presente somente quando o cliente habilita POD. */ | `src/types/lalamove.ts` |
@@ -2693,6 +2696,9 @@ _nenhum item encontrado_
 | Geocoda um endereço fixo e devolve latência, SKU e o saldo de rate limit do | `supabase/functions/check-external-api/index.ts` |
 | 4xx do provedor tambem e requisicao cobrada; 429 e limite local/do provedor, nao cobra. | `supabase/functions/check-external-api/index.ts` |
 | ============= RULE EVALUATOR ============= | `supabase/functions/evaluate-driver/index.ts` |
+| deixando a regra "Ativa" e muda. Implementados aqui, que é quem decide. | `supabase/functions/evaluate-driver/index.ts` |
+| Sem histórico não há taxa a acusar: regra não casa em vez de punir o novo. | `supabase/functions/evaluate-driver/index.ts` |
+| Sem data de cadastro não há como afirmar que o motorista é novo: regra não casa. | `supabase/functions/evaluate-driver/index.ts` |
 | O valor digitado na regra e o que soma: a tela e o texto de | `supabase/functions/evaluate-driver/index.ts` |
 | Add rule factors to reasons | `supabase/functions/evaluate-driver/index.ts` |
 | apenas em `suppliers` (sede) e `supplier_branches` (filial/CD). | `supabase/functions/external-companies/index.ts` |
@@ -2801,9 +2807,4 @@ _nenhum item encontrado_
 | // Só os campos que interessam ao operador são mantidos. Documento vira apenas o | `supabase/functions/telemetry-csp-report/report.ts` |
 | * Somente o caminho do documento — nunca query string nem origin completo. */ | `supabase/functions/telemetry-csp-report/report.ts` |
 | * Extrai no máximo `limit` violações de um corpo de relatório (string JSON). */ | `supabase/functions/telemetry-csp-report/report.ts` |
-| * Limite por IP em memória do isolate. Não é um contador global (cada isolate tem | `supabase/functions/telemetry-csp-report/report.ts` |
-| com a anon key esperando 422, por isso a validação de contrato vem antes). | `supabase/functions/test-notification/index.ts` |
-| de banco nao pode virar uma fila de retentativas identicas. | `supabase/functions/zapp-callback/index.ts` |
-| 200 de proposito: evento que nao sabemos tratar nao pode ser reenviado | `supabase/functions/zapp-callback/index.ts` |
-| para que os testes injetem um fake e exercitem a regra sem banco: e aqui que | `supabase/functions/zapp-callback/ledger.ts` |
-| … +8 linhas — lista completa em `context.json` | |
+| … +13 linhas — lista completa em `context.json` | |

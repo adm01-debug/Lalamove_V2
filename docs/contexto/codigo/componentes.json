@@ -3464,10 +3464,11 @@
     "DeleteRuleConfirm",
     "FIELD_OPTIONS",
     "OPERATOR_OPTIONS",
+    "RISK_RULE_FIELDS",
     "RiskRuleFormDialog"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 147,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -3481,7 +3482,7 @@
     "RiskRulesPage"
    ],
    "export_default": null,
-   "linhas": 348,
+   "linhas": 329,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateRiskRule",

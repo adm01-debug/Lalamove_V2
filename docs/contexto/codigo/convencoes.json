@@ -22,7 +22,7 @@
   ],
   "testes": [
    "supabase/functions/<edge> (75)",
-   "co-localizado (__tests__) (68)",
+   "co-localizado (__tests__) (69)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)",
+   "fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)",
    "fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)",
    "fix: regra de risco soma o valor integral configurado (etapa 090) (#635)",
-   "fix(mapa): falha do token sai do spinner e diz o motivo ao operador (#625)",
-   "fix(permissoes): chave pendente deixa de quebrar o UUID e erro de gravação vira aviso (#623)",
-   "fix(test): casos de I/O pulam sem sessão de admin em vez de falhar (#622)"
+   "fix(mapa): falha do token sai do spinner e diz o motivo ao operador (#625)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "b521ca19678273cc81f4327a1b96a0a861117609",
+  "commit": "8125b8d778de3ce4c117634ef361cb1ace6a64b0",
   "branch": "main",
-  "data_commit": "2026-12-04T06:42:19-03:00",
+  "data_commit": "2026-12-04T06:43:31-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "8125b8d",
+    "data": "2026-12-04",
+    "assunto": "fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)"
+   },
+   {
+    "sha": "17242ec",
+    "data": "2026-12-04",
+    "assunto": "fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)"
+   },
    {
     "sha": "b521ca1",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "1f6136d",
     "data": "2026-12-04",
     "assunto": "docs(mapa-repo): scripts sem segredo hardcoded, docs gerados por workflow e circuitBreaker removido (#643)"
-   },
-   {
-    "sha": "427ea5b",
-    "data": "2026-12-04",
-    "assunto": "docs(cron): tabela de cache reflete o cron.job real de producao (#642)"
-   },
-   {
-    "sha": "44caf6a",
-    "data": "2026-12-04",
-    "assunto": "feat(geo): provedor reserva passa a ser configuravel pela tela (#641)"
    }
   ],
-  "arquivos_mudados_7d": 307,
+  "arquivos_mudados_7d": 312,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -176,16 +176,16 @@
     "mudancas": 24
    },
    {
-    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 23
+    "pasta": "supabase/functions/lalamove-uapi",
+    "mudancas": 22
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
-    "pasta": "supabase/functions/lalamove-uapi",
-    "mudancas": 22
+    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "mudancas": 21
    },
    {
     "pasta": "src/components/dashboard",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 23
+    "mudancas": 21
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -230,10 +230,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": "scripts/uapi-collector/collect.mjs",
     "mudancas": 11
    },
@@ -246,11 +242,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 10
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/job-worker/index.ts",
+    "arquivo": "src/App.tsx",
     "mudancas": 10
    },
    {
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 9
    },
    {
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1253,
-  "arquivos_codigo": 821,
-  "linhas_codigo": 152700,
+  "arquivos_total": 1256,
+  "arquivos_codigo": 822,
+  "linhas_codigo": 152792,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -318,9 +318,9 @@
   "hooks": 101,
   "edge_functions": 28,
   "tabelas": 95,
-  "migrations": 220,
+  "migrations": 222,
   "cron_jobs": 24,
-  "testes": 251,
+  "testes": 252,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -543,8 +543,8 @@
    "linhas": 28
   },
   "src/pages": {
-   "arquivos": 96,
-   "linhas": 22290
+   "arquivos": 97,
+   "linhas": 22325
   },
   "src/services": {
    "arquivos": 1,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 173,
-   "linhas": 35318
+   "linhas": 35375
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -629,12 +629,12 @@
    "linhas": 1007
   },
   {
-   "arquivo": "scripts/ai-context/gerar.mjs",
-   "linhas": 901
+   "arquivo": "supabase/functions/evaluate-driver/index.ts",
+   "linhas": 918
   },
   {
-   "arquivo": "supabase/functions/evaluate-driver/index.ts",
-   "linhas": 861
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linhas": 901
   },
   {
    "arquivo": "scripts/uapi-collector/collect.mjs",

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `b521ca19678273cc81f4327a1b96a0a861117609` (2026-12-04T06:42:19-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `8125b8d778de3ce4c117634ef361cb1ace6a64b0` (2026-12-04T06:43:31-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (706), SQL (231), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (707), SQL (233), JavaScript (116), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1253 |
-| arquivos_codigo | 821 |
-| linhas_codigo | 152700 |
+| arquivos_total | 1256 |
+| arquivos_codigo | 822 |
+| linhas_codigo | 152792 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -47,9 +47,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 101 |
 | edge_functions | 28 |
 | tabelas | 95 |
-| migrations | 220 |
+| migrations | 222 |
 | cron_jobs | 24 |
-| testes | 251 |
+| testes | 252 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 115 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (130), src/pages (88), src/hooks (3)
 - hooks: src/hooks (85), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (43), src/utils (5), src/integrations (4)
-- testes: supabase/functions/<edge> (75), co-localizado (__tests__) (68), guards em scripts/ (47)
+- testes: supabase/functions/<edge> (75), co-localizado (__tests__) (69), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -293,26 +293,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10468 nós · 21887 arestas · 743 comunidades · grafo do commit `b521ca19`
-- comunidades maiores: cn (265), badge.tsx (179), button.tsx (168), react (129), contract.ts (117), vitest (99), ref_node_url (97), geo-gateway/index.ts (96), 4. Componentes, hooks, libs e estado — **revisado** (90), client.ts (81), dependencies (81), framer-motion (81)
+- 10471 nós · 21894 arestas · 744 comunidades · grafo do commit `8125b8d7`
+- comunidades maiores: cn (290), button.tsx (148), ref_https (123), vitest (99), send-notification/index.ts (95), UserPreferencesPage.tsx (92), MapsSettingsPage.tsx (89), dependencies (81), 4. Componentes, hooks, libs e estado — **revisado** (79), ref_node_url (79), lucide-react (77), package.json (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (72)
 - docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (23)
+- docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md (21)
 - .github/workflows/ci.yml (17)
 - supabase/functions/_shared/schemas.ts (14)
 - supabase/functions/lalamove-api/index.ts (14)
 - supabase/functions/lalamove-uapi/index.ts (14)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
-- supabase/functions/send-notification/index.ts (12)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/external-companies/index.ts (11)
+- supabase/functions/send-notification/index.ts (11)
 - src/App.tsx (10)
-- supabase/functions/job-worker/index.ts (10)
 - supabase/functions/lalamove-token-refresh/index.ts (10)
+- supabase/functions/lalamove-webhook/index.ts (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -394,6 +394,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `8125b8d` fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)
+- 2026-12-04 `17242ec` fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)
 - 2026-12-04 `b521ca1` fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)
 - 2026-12-04 `18d8af8` fix: regra de risco soma o valor integral configurado (etapa 090) (#635)
 - 2026-12-04 `54acf72` fix(mapa): falha do token sai do spinner e diz o motivo ao operador (#625)
@@ -407,8 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `1bcf067` fix(paginacao): webhooks, rate limit e aprovacoes de reset com pagina e counts exatos (#661)
 - 2026-12-04 `a42bb8b` test(seguranca): exercita o lockout de login contra a funcao real do banco (#664)
 - 2026-12-04 `cc467d5` fix(mapa): Google Earth 3D avisa quando nao carrega e some do seletor sem a biblioteca (#665)
-- 2026-12-04 `6d07c78` fix(alertas): impede sobrescrita entre abas e fechamento prematuro na configuracao de alerta (#668)
-- 2026-12-04 `fe252b5` fix(geo): painel de bloqueio nao informa 0 permitidos / 25 bloqueados quando a carga falha (#669)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
