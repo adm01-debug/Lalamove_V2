@@ -26,6 +26,7 @@ import {
   zappChannelFromEnv,
 } from "../_shared/channels/zapp.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
+import { DEFAULT_TIMEOUT_MS, postRaw } from "../_shared/http.ts";
 import { dispatchSms } from "./sms-dispatch.ts";
 import {
   DEDUP_SEVERITY_FREE_EVENTS,
@@ -1153,6 +1154,7 @@ async function sendWhatsApp(
   driverId?: string,
   mediaDataUrl?: string | null,
   options?: SendOptions,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   const evolutionUrl = Deno.env.get("EVOLUTION_API_URL");
   const evolutionKey = Deno.env.get("EVOLUTION_API_KEY");
@@ -1208,9 +1210,10 @@ async function sendWhatsApp(
       (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
       `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
+    // Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os
+    // canais seguintes nunca sao chamados.
     const response = mediaDataUrl
-      ? await fetch(`${evolutionUrl}/message/sendMedia/${instanceName}`, {
-        method: "POST",
+      ? await postRaw(`${evolutionUrl}/message/sendMedia/${instanceName}`, {
         headers: { "Content-Type": "application/json", "apikey": evolutionKey },
         body: JSON.stringify({
           number: formattedNumber,
@@ -1219,12 +1222,11 @@ async function sendWhatsApp(
           media: mediaDataUrl.slice(mediaDataUrl.indexOf(",") + 1),
           caption: text,
         }),
-      })
-      : await fetch(`${evolutionUrl}/message/sendText/${instanceName}`, {
-        method: "POST",
+      }, DEFAULT_TIMEOUT_MS, fetchImpl)
+      : await postRaw(`${evolutionUrl}/message/sendText/${instanceName}`, {
         headers: { "Content-Type": "application/json", "apikey": evolutionKey },
         body: JSON.stringify({ number: formattedNumber, text }),
-      });
+      }, DEFAULT_TIMEOUT_MS, fetchImpl);
 
     if (!response.ok) {
       throw new Error(`Evolution API error: ${response.statusText}`);
@@ -1285,6 +1287,7 @@ async function sendEmail(
   message: string,
   orderId?: string,
   driverId?: string,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   const resendKey = Deno.env.get("RESEND_API_KEY");
 
@@ -1329,8 +1332,7 @@ async function sendEmail(
       </div>
     `;
 
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
+    const response = await postRaw("https://api.resend.com/emails", {
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${resendKey}`,
@@ -1341,7 +1343,7 @@ async function sendEmail(
         subject: `[${severity}] ${title}`,
         html,
       }),
-    });
+    }, DEFAULT_TIMEOUT_MS, fetchImpl);
 
     if (!response.ok) {
       throw new Error(`Resend error: ${response.statusText}`);
@@ -1363,6 +1365,7 @@ async function sendSlack(
   message: string,
   orderId?: string,
   driverId?: string,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   let url = webhookUrl;
   if (!url.startsWith("http")) {
@@ -1400,11 +1403,10 @@ async function sendSlack(
       }],
     };
 
-    const response = await fetch(url, {
-      method: "POST",
+    const response = await postRaw(url, {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-    });
+    }, DEFAULT_TIMEOUT_MS, fetchImpl);
 
     if (!response.ok) {
       throw new Error(`Slack error: ${response.statusText}`);
@@ -1426,6 +1428,7 @@ async function sendBitrix24Task(
   title: string,
   message: string,
   orderId?: string,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const { data: tokenData } = await supabase
@@ -1465,13 +1468,14 @@ async function sendBitrix24Task(
       },
     };
 
-    const response = await fetch(
+    const response = await postRaw(
       `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add?auth=${token.access_token}`,
       {
-        method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(taskData),
       },
+      DEFAULT_TIMEOUT_MS,
+      fetchImpl,
     );
 
     if (!response.ok) {
@@ -1490,21 +1494,21 @@ async function sendBitrix24Task(
 async function sendN8NWebhook(
   webhookUrl: string,
   data: Record<string, unknown>,
+  fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   if (!webhookUrl) {
     return { success: false, error: "N8N webhook URL not configured" };
   }
 
   try {
-    const response = await fetch(webhookUrl, {
-      method: "POST",
+    const response = await postRaw(webhookUrl, {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...data,
         timestamp: new Date().toISOString(),
         source: "lalamove-alerts",
       }),
-    });
+    }, DEFAULT_TIMEOUT_MS, fetchImpl);
 
     if (!response.ok) {
       throw new Error(`N8N error: ${response.statusText}`);
