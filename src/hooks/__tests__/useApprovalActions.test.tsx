@@ -18,7 +18,17 @@ vi.mock('@/integrations/supabase/client', () => {
   return {
     supabase: {
       from: (tabela: string) => {
-        const b: Record<string, any> = { patch: {}, gravando: false, colunas: '' };
+        type MockBuilder = {
+          patch: Record<string, unknown>;
+          gravando: boolean;
+          colunas: string;
+          update?: (patch: Record<string, unknown>) => MockBuilder;
+          eq?: (coluna: string, valor: unknown) => MockBuilder;
+          select?: (colunas: string) => unknown;
+          then?: (ok: (v: unknown) => unknown, fail?: (e: unknown) => unknown) => unknown;
+          maybeSingle?: () => Promise<{ data: unknown; error: null }>;
+        };
+        const b: MockBuilder = { patch: {}, gravando: false, colunas: "" };
         b.update = (patch: Record<string, unknown>) => { b.patch = patch; b.gravando = true; return b; };
         b.eq = (coluna: string, valor: unknown) => { filtros.push({ tabela, coluna, valor }); return b; };
         b.select = (colunas: string) => {

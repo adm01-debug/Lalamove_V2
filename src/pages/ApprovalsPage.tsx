@@ -15,7 +15,7 @@ import { DriverApproval } from '@/types';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
-import { PermanentDecisionDialog, type PermanentDecision } from './approvals/PermanentDecisionDialog';
+import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
 
 const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.08 } } };
 const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }, exit: { opacity: 0, x: -50, transition: { duration: 0.3 } } };
