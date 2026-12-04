@@ -630,12 +630,12 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 279 — workflow_dispatch de apply-migrations.yml interpola o input direto no bash, com o token de producao no ambiente — onda 8 — Média
 - [ ] 280 — O retorno do OAuth do Bitrix24 é impossível: a URL de redirect aponta para uma edge com `verify_jwt = true` — onda 8 — Média
 - [ ] 281 — Edge geo-admin: rotação do token do Mapbox foi construída, está deployada e nunca roda — nenhum chamador, nenhuma entrada de menu, nenhum agendamento — onda 8 — Média
-- [x] 282 — Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
-  - Etapa 282: fórmula HMAC extraída para `lalamove-api/signature.ts` (`canonicalSignatureString`, `bodyForSignature`, `generateSignature`, `authorizationHeader`) — as 2 cópias em `index.ts` (cliente HTTP e self-test) eliminadas. 6 testes em `signature.test.ts` comparam com implementação de referência independente.
-- [ ] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
-- [ ] 284 — Suíte órfã com teste vermelho há tempo indeterminado: baseline congelada de assinaturas realtime não bate mais com o código — onda 8 — Média
-- [x] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
-  - Etapa 285: `RolesPage` cruza `permissions` com `role_permissions` do papel selecionado (`grantedPermissionIds`); a não concedida aparece apagada com `X`, e não desaparece. 2 testes em `src/pages/__tests__/RolesPage.permissions.test.tsx` — o do Visualizador falha com o filtro `() => true` antigo.
+- [ ] 282 — Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
+- [x] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
+  - Etapa 283: `ci.yml` job `contract-tests`: passo `deno test` com glob dos `.test.ts` + citação literal dos 2 de integração; job `guard-agents-md`: suítes Node de db-audit/qa/ui-audit/vercel + `check-test-inventory.mjs` (OK, 47 suítes, 0 órfão). `actionlint` EXIT 0.
+- [x] 284 — Suíte órfã com teste vermelho há tempo indeterminado: baseline congelada de assinaturas realtime não bate mais com o código — onda 8 — Média
+  - Etapa 284: `db-audit/check-realtime-subscriptions.test.mjs`: `ASSINHARAS_MORTAS_CONHECIDAS` vazio — a migration `20261109004100` (92a54114) publicou as 4 tabelas; novo teste prova que o guard ainda acusa tabela fora da publicação. 228 pass / 0 fail em `scripts/db-audit`.
+- [ ] 285 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel — onda 8 — Média
 - [ ] 286 — Após login o usuário sempre cai no painel: AppLayout redireciona sem guardar a rota de origem — onda 8 — Média
 - [x] 287 — docs/DATA_DICTIONARY.md diverge do schema em cinco pontos, inclusive na escala do score de risco — onda 8 — Baixa
   - Etapa 287: `docs/DATA_DICTIONARY.md` reescrito contra a fonte real — `risk_score` passa de "0-100" para `DECIMAL(3,1)` escala 0-10 (`migration 20251224143803_….sql:87` + `evaluate-driver/index.ts:627`), `status` de 3 valores para os 5 de `driver_status`, `order_status` de 4 para 8, `alert_type` de 4 valores inexistentes para os 17 reais, e `tracking_events` deixa de prometer FK (`Relationships: []`). Banco NAO tocado: a escala 0-10 e a do codigo.

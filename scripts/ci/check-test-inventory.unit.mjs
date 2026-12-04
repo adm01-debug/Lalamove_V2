@@ -61,9 +61,10 @@ test('as suítes Node deste diretório aparecem no inventário do disco', () => 
   assert.ok(suites.includes('scripts/ci/commit-msg-lint.unit.mjs'));
 });
 
-test('T1 (achado real): supabase/functions/external-db-bridge/index.test.ts está órfão no ci.yml', () => {
-  // O ci.yml cita só contract.test.ts, lalamove-webhook/security.test.ts e
-  // contract.integration.test.ts. Este teste documenta o achado; consertar o ci.yml é
-  // tarefa do dono (há PR aberta no arquivo).
-  assert.ok(orfaosDeno().includes('supabase/functions/external-db-bridge/index.test.ts'));
+test('T1 (resolvido na etapa 283): external-db-bridge/index.test.ts é citado no ci.yml', () => {
+  // O ci.yml citava só contract.test.ts, lalamove-webhook/security.test.ts e
+  // contract.integration.test.ts, e este teste documentava o achado. Na etapa
+  // 283 o passo `deno test supabase/functions/external-db-bridge/index.test.ts`
+  // entrou no job contract-tests, além do glob que cobre os demais .test.ts.
+  assert.ok(!orfaosDeno().includes('supabase/functions/external-db-bridge/index.test.ts'));
 });
