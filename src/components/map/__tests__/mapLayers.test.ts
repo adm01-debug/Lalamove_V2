@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import type mapboxgl from 'mapbox-gl';
-import { setupMapLayers, setExpectedRoute, setDriverTrail } from '../mapLayers';
+import { setupMapLayers, setExpectedRoute, setDriverTrail, setRiskZones } from '../mapLayers';
 
 /**
  * Fábrica de mock de mapa Mapbox que rastreia sources/layers adicionados.
@@ -10,8 +10,13 @@ function createMapMock(existingSources: string[] = []) {
   const sources = new Set<string>(existingSources);
   const layers: Array<{ id: string; source?: string; type: string }> = [];
 
+  const fonteMock = (id: string) =>
+    id === 'risk-zones'
+      ? { id, setData: vi.fn() }
+      : { id };
+
   const map = {
-    getSource: vi.fn((id: string) => (sources.has(id) ? { id } : undefined)),
+    getSource: vi.fn((id: string) => (sources.has(id) ? fonteMock(id) : undefined)),
     addSource: vi.fn((id: string) => {
       sources.add(id);
     }),
@@ -133,5 +138,41 @@ describe('setExpectedRoute / setDriverTrail', () => {
   it('não quebra quando a source ainda não existe', () => {
     const { map } = createSourceMapMock('outra-source');
     expect(() => setExpectedRoute(map, [{ lat: 1, lng: 2 }, { lat: 3, lng: 4 }])).not.toThrow();
+  });
+});
+describe('setRiskZones', () => {
+  it('a source nasce vazia: nenhum poligono de exemplo no mapa', () => {
+    const { map } = createMapMock();
+    setupMapLayers(map, false);
+    const chamada = vi.mocked(map.addSource).mock.calls.find((c) => c[0] === 'risk-zones');
+    expect(chamada?.[1]).toMatchObject({ type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  });
+
+  it('aplica as zonas recebidas e fecha o anel', () => {
+    const { map } = createMapMock();
+    setupMapLayers(map, false);
+    setRiskZones(map, [
+      { name: 'Zona real', severity: 'high', ring: [[-46.6, -23.5], [-46.5, -23.5], [-46.5, -23.4]] },
+    ]);
+    const chamada = vi.mocked(map.getSource).mock.results
+      .filter((r) => r.value && typeof (r.value as { setData?: unknown }).setData === 'function')
+      .at(-1)!;
+    const data = vi.mocked((chamada.value as { setData: (d: unknown) => void }).setData).mock.calls[0][0] as {
+      features: { properties: { name: string; severity: string }; geometry: { coordinates: number[][][] } }[];
+    };
+    expect(data.features).toHaveLength(1);
+    expect(data.features[0].properties).toEqual({ name: 'Zona real', severity: 'high' });
+    expect(data.features[0].geometry.coordinates[0]).toHaveLength(4);
+  });
+
+  it('lista vazia limpa o mapa', () => {
+    const { map } = createMapMock();
+    setupMapLayers(map, false);
+    setRiskZones(map, []);
+    const chamada = vi.mocked(map.getSource).mock.results
+      .filter((r) => r.value && typeof (r.value as { setData?: unknown }).setData === 'function')
+      .at(-1)!;
+    const data = vi.mocked((chamada.value as { setData: (d: unknown) => void }).setData).mock.calls[0][0] as { features: unknown[] };
+    expect(data.features).toHaveLength(0);
   });
 });
