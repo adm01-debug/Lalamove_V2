@@ -81,8 +81,12 @@ export function useReportData(period: string) {
       const { data: drivers, error: driversError } = await supabase.from('drivers').select('*');
       if (driversError) throw driversError;
 
+      const INCIDENT_SCAN_LIMIT = 5000;
       const { data: incidents, error: incidentsError } = await supabase
-        .from('driver_incidents').select('driver_id').gte('created_at', startDate.toISOString());
+        .from('driver_incidents').select('driver_id').gte('created_at', startDate.toISOString())
+        // Etapa 175: sem teto explicito o PostgREST corta em silencio e o
+        // ranking de motoristas abaixo conta menos incidentes que o real.
+        .limit(INCIDENT_SCAN_LIMIT);
       if (incidentsError) throw incidentsError;
 
       const completedOrders = orders?.filter(o => o.status === 'COMPLETED') || [];
