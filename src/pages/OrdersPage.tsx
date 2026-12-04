@@ -85,7 +85,7 @@ export function OrdersPage() {
 
   const queryClient = useQueryClient();
   const { data: ordersData, isLoading, error, isFetching } = useRecentOrders(currentPage, statusFilter, q);
-  const orders = ordersData?.orders || [];
+  const orders = useMemo(() => ordersData?.orders || [], [ordersData]);
   const totalPages = ordersData?.totalPages ?? 1;
   const totalCount = ordersData?.totalCount ?? 0;
 
