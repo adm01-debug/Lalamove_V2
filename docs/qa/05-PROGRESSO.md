@@ -601,7 +601,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 295 — Dashboard principal mostra o código em inglês do status e some com o ícone do veículo: o mapa de status/ícones do OrdersTable divergiu da cópia usada na página de Pedidos — onda 8 — Baixa
 - [ ] 296 — docs/pendencias/P-10 contradiz o codigo atual e o AGENTS.md sobre chaves em scripts/ e sobre a rotacao — onda 8 — Baixa
 - [ ] 297 — Ferramental de teste declarado em `dependencies` em vez de `devDependencies` — onda 8 — Baixa
-- [ ] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
+- [x] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
+  - Etapa 298: `new-order-autocomplete.e2e.ts:73` troca `test.skip(!pickup || !delivery)` por dois `expect(...).not.toBeNull()` com mensagem por endereço. O skip de sessão (`:64`) fica, por ser outro achado. eslint no arquivo: limpo.
 - [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
 - [ ] 300 — Componente Badge importado e nunca usado na tela de pedidos — onda 8 — Baixa
 
