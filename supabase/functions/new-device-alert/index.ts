@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { escapeHtml } from "../_shared/template.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { logger } from "../_shared/logger.ts";
@@ -239,23 +240,23 @@ const handler = async (req: Request): Promise<Response> => {
               <table>
                 <tr>
                   <td>📅 Data/Hora:</td>
-                  <td>${loginTime}</td>
+                  <td>${escapeHtml(loginTime)}</td>
                 </tr>
                 <tr>
                   <td>🌐 Navegador:</td>
-                  <td>${browser || "Desconhecido"}</td>
+                  <td>${escapeHtml(browser) || "Desconhecido"}</td>
                 </tr>
                 <tr>
                   <td>💻 Sistema:</td>
-                  <td>${os || "Desconhecido"}</td>
+                  <td>${escapeHtml(os) || "Desconhecido"}</td>
                 </tr>
                 <tr>
                   <td>📍 Localização:</td>
-                  <td>${locationInfo}</td>
+                  <td>${escapeHtml(locationInfo)}</td>
                 </tr>
                 <tr>
                   <td>🔢 Endereço IP:</td>
-                  <td>${ipAddress ?? "Desconhecido"}</td>
+                  <td>${escapeHtml(ipAddress) || "Desconhecido"}</td>
                 </tr>
               </table>
             </div>
