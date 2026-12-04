@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { 
@@ -22,6 +21,7 @@ import { supportedLanguages } from '@/i18n';
 import { useScheduledTheme } from '@/hooks/useScheduledTheme';
 import { useSoundSettings } from '@/hooks/useSoundSettings';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
+import { useAccessibilitySettings } from '@/hooks/useAccessibilitySettings';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -42,13 +42,7 @@ export default function UserPreferencesPage() {
   const sound = useSoundSettings();
   const push = usePushNotifications();
 
-  // Accessibility settings
-  const [accessibility, setAccessibility] = useState({
-    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    highContrast: false,
-    largerText: false,
-    focusIndicators: true,
-  });
+  const accessibility = useAccessibilitySettings();
 
   const handleLanguageChange = (lang: string) => {
     i18n.changeLanguage(lang);
@@ -59,12 +53,7 @@ export default function UserPreferencesPage() {
     theme.setMode('auto');
     theme.disableSchedule();
     sound.resetToDefaults();
-    setAccessibility({
-      reducedMotion: false,
-      highContrast: false,
-      largerText: false,
-      focusIndicators: true,
-    });
+    accessibility.resetToDefaults();
     toast.success(t('settings.resetSuccess', 'Configurações restauradas!'));
   };
 
@@ -328,8 +317,8 @@ export default function UserPreferencesPage() {
                     <p className="text-xs text-muted-foreground">{t('settings.reducedMotionDesc', 'Minimiza efeitos de movimento')}</p>
                   </div>
                   <Switch
-                    checked={accessibility.reducedMotion}
-                    onCheckedChange={(checked) => setAccessibility(prev => ({ ...prev, reducedMotion: checked }))}
+                    checked={accessibility.settings.reducedMotion === 'on'}
+                    onCheckedChange={(checked) => accessibility.update('reducedMotion', checked ? 'on' : 'off')}
                   />
                 </div>
                 <Separator />
@@ -339,8 +328,8 @@ export default function UserPreferencesPage() {
                     <p className="text-xs text-muted-foreground">{t('settings.highContrastDesc', 'Aumenta o contraste das cores')}</p>
                   </div>
                   <Switch
-                    checked={accessibility.highContrast}
-                    onCheckedChange={(checked) => setAccessibility(prev => ({ ...prev, highContrast: checked }))}
+                    checked={accessibility.settings.highContrast}
+                    onCheckedChange={(checked) => accessibility.update('highContrast', checked)}
                   />
                 </div>
                 <Separator />
@@ -350,8 +339,8 @@ export default function UserPreferencesPage() {
                     <p className="text-xs text-muted-foreground">{t('settings.largerTextDesc', 'Aumenta o tamanho da fonte')}</p>
                   </div>
                   <Switch
-                    checked={accessibility.largerText}
-                    onCheckedChange={(checked) => setAccessibility(prev => ({ ...prev, largerText: checked }))}
+                    checked={accessibility.settings.largerText}
+                    onCheckedChange={(checked) => accessibility.update('largerText', checked)}
                   />
                 </div>
               </CardContent>
@@ -373,8 +362,8 @@ export default function UserPreferencesPage() {
                     <p className="text-xs text-muted-foreground">{t('settings.focusIndicatorsDesc', 'Destaca elementos selecionados')}</p>
                   </div>
                   <Switch
-                    checked={accessibility.focusIndicators}
-                    onCheckedChange={(checked) => setAccessibility(prev => ({ ...prev, focusIndicators: checked }))}
+                    checked={accessibility.settings.focusIndicators}
+                    onCheckedChange={(checked) => accessibility.update('focusIndicators', checked)}
                   />
                 </div>
                 
