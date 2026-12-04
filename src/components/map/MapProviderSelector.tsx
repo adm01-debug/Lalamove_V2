@@ -9,7 +9,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useMapSettings, type MapProvider } from '@/hooks/useMapSettings';
-import { useEffectiveMapProvider } from '@/hooks/useMapProviderPolicy';
+import { useEffectiveMapProvider, google3dAvailable } from '@/hooks/useMapProviderPolicy';
+import { USING_OWN_KEY } from '@/components/map/hooks/useGoogleMapsLoader';
 import { openExternal } from '@/lib/html';
 
 interface ProviderOption {
@@ -29,6 +30,14 @@ const OPTIONS: ProviderOption[] = [
   { id: 'esri-sat', label: 'Esri Satélite', icon: Satellite, hint: 'Grátis' },
 ];
 
+/**
+ * Etapa 187: `google-3d` depende de `maps3d`, ausente no canal `weekly` usado
+ * com a chave própria — oferecer a opção nesse modo dava retângulo vazio.
+ */
+function visibleForSelector(usingOwnKey: boolean): ProviderOption[] {
+  return OPTIONS.filter((o) => o.id !== 'google-3d' || google3dAvailable(usingOwnKey));
+}
+
 interface MapProviderSelectorProps {
   externalCoords?: { lat: number; lng: number } | null;
   className?: string;
@@ -37,8 +46,9 @@ interface MapProviderSelectorProps {
 export function MapProviderSelector({ externalCoords, className = '' }: MapProviderSelectorProps) {
   const setProvider = useMapSettings((s) => s.setPreferredProvider);
   const { provider, allowed } = useEffectiveMapProvider();
-  const visibleOptions = OPTIONS.filter((o) => allowed.includes(o.id));
-  const current = OPTIONS.find((o) => o.id === provider) ?? OPTIONS[0];
+  const options = visibleForSelector(USING_OWN_KEY);
+  const visibleOptions = options.filter((o) => allowed.includes(o.id));
+  const current = options.find((o) => o.id === provider) ?? options[0];
   const CurrentIcon = current.icon;
 
   const lat = externalCoords?.lat;
