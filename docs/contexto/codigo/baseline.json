@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "192558f3c2ea59c3c2fec1102d34f592e46937ee",
+  "commit": "d36033f19e4a96cb65a9da038680d30bd6700ab6",
   "branch": "main",
-  "data_commit": "2026-12-04T18:27:06-03:00",
+  "data_commit": "2026-12-04T19:02:37-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d36033f",
+    "data": "2026-12-04",
+    "assunto": "chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)"
+   },
+   {
+    "sha": "3f16353",
+    "data": "2026-12-04",
+    "assunto": "fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)"
+   },
+   {
+    "sha": "ab59ab6",
+    "data": "2026-12-04",
+    "assunto": "fix: campo CIDR da whitelist recusa faixa malformada (etapa 299) (#692)"
+   },
+   {
+    "sha": "8c79059",
+    "data": "2026-12-04",
+    "assunto": "fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)"
+   },
+   {
+    "sha": "6f6bfac",
+    "data": "2026-12-04",
+    "assunto": "fix(inventario): a main tem 10 required checks — corpo da PR passa a explicar como mergear (etapa 292) (#696)"
+   },
+   {
+    "sha": "a79a333",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): liga o guard de teste orfao e destrava a baseline de realtime (etapas 283, 284) (#702)"
+   },
    {
     "sha": "192558f",
     "data": "2026-12-04",
@@ -101,39 +131,9 @@
     "sha": "4113f4c",
     "data": "2026-12-04",
     "assunto": "test(lalamove-api): uma formula de assinatura HMAC so, com teste (etapa 282) (#703)"
-   },
-   {
-    "sha": "f554667",
-    "data": "2026-12-04",
-    "assunto": "fix(health): ociosidade e canais caídos deixam de acusar degradação falsa (#704)"
-   },
-   {
-    "sha": "f62ce83",
-    "data": "2026-12-04",
-    "assunto": "docs(qa): marca as etapas 209, 211, 213, 265, 266 e 300 no progresso (#690)"
-   },
-   {
-    "sha": "ed9ab62",
-    "data": "2026-12-04",
-    "assunto": "test(ci): cobre o bump de patch do ESLint no guarda de divida de lint (#689)"
-   },
-   {
-    "sha": "510e01e",
-    "data": "2026-12-04",
-    "assunto": "feat(aprovacoes): whitelist e blacklist pedem confirmacao, exigem motivo e tem desfazer (#667)"
-   },
-   {
-    "sha": "7da97cf",
-    "data": "2026-12-04",
-    "assunto": "infra(db): agenda cleanup_processing_logs, orfa desde a criacao (#653)"
-   },
-   {
-    "sha": "eef47c0",
-    "data": "2026-12-04",
-    "assunto": "chore(ci): quarentena de E2E passa a ter efeito e prazo cobrado no CI (#651)"
    }
   ],
-  "arquivos_mudados_7d": 416,
+  "arquivos_mudados_7d": 422,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 89
+    "mudancas": 94
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,10 +157,6 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 29
-   },
-   {
-    "pasta": "src/components/layout",
     "mudancas": 28
    },
    {
@@ -169,15 +165,11 @@
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/geo-gateway",
     "mudancas": 24
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 23
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
@@ -188,30 +180,38 @@
     "mudancas": 23
    },
    {
+    "pasta": "src/components/dashboard",
+    "mudancas": 22
+   },
+   {
     "pasta": "src/lib/__tests__",
     "mudancas": 22
    },
    {
     "pasta": ".github/workflows/ci.yml",
+    "mudancas": 21
+   },
+   {
+    "pasta": "src/components/layout",
     "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 89
+    "mudancas": 94
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -222,11 +222,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
-    "mudancas": 13
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
+    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
     "mudancas": 13
    },
    {
@@ -246,14 +246,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/LiveMapPage.tsx",
     "mudancas": 9
    },
@@ -270,7 +262,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/AppLayout.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
@@ -296,6 +288,14 @@
    {
     "arquivo": "src/components/lalamove/UapiStatementPanel.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useDashboardStats.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1295,
-  "arquivos_codigo": 856,
-  "linhas_codigo": 156064,
+  "arquivos_total": 1297,
+  "arquivos_codigo": 857,
+  "linhas_codigo": 156155,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -322,9 +322,9 @@
   "hooks": 100,
   "edge_functions": 28,
   "tabelas": 95,
-  "migrations": 228,
+  "migrations": 229,
   "cron_jobs": 25,
-  "testes": 278,
+  "testes": 279,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -423,12 +423,12 @@
    "linhas": 72
   },
   "scripts/ci": {
-   "arquivos": 57,
-   "linhas": 11580
+   "arquivos": 58,
+   "linhas": 11622
   },
   "scripts/db-audit": {
    "arquivos": 29,
-   "linhas": 7019
+   "linhas": 7029
   },
   "scripts/diagnose-rpc.ts": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/lib": {
    "arquivos": 83,
-   "linhas": 6510
+   "linhas": 6542
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -552,7 +552,7 @@
   },
   "src/pages": {
    "arquivos": 100,
-   "linhas": 22730
+   "linhas": 22733
   },
   "src/services": {
    "arquivos": 1,
@@ -572,7 +572,7 @@
   },
   "supabase/functions": {
    "arquivos": 191,
-   "linhas": 36706
+   "linhas": 36710
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1571
+   "linhas": 1575
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",

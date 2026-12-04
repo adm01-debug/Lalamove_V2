@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `192558f3c2` · branch `main` · 2026-12-04 21:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d36033f19e` · branch `main` · 2026-12-04 22:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -973,6 +973,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { ip_address: z.string(), description: z.string().trim().min(1, 'Descri\u00e7\u00e3o obrigat\u00f3ria').max(255), cidr_range: z.string().optional(), }
   ```
+  - Regras cruzadas (refine): “Faixa CIDR inv\u00e1lida. Use endere\u00e7o/prefixo, ex: 192.168.1.0/24”
 - **loginSchema** (`src/pages/AuthPage.tsx`, z.object):
   ```ts
   { email: z.string().email('Email inválido'), password: z.string().min(1, 'Senha é obrigatória'), }
@@ -2191,7 +2192,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2200 testes em 227 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2203 testes em 227 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2232,19 +2233,19 @@ _nenhum item encontrado_
 | `scripts/db-audit/check-manifest-fresh.test.mjs` | 15 | aceita manifesto identico apesar da ordem e do generated_at · detecta objeto novo na secao  · detecta alteracao de default pelo hash · detecta constraint removida do banco … |
 | `src/hooks/__tests__/useContractVersionUsage.trend.test.ts` | 15 | detectTrend — alerta de reversão de uso v1 · marca amostra insuficiente com menos de 4 pontos válidos · não alerta quando a proporção está descendo · não alerta quando a proporção é estável em zero … |
 | `src/hooks/__tests__/useMapSettings.test.ts` | 15 | useMapSettings Persistence · should load default values initially · should update state when setters are called · should load settings from supabase for a specific context (driver/delivery) … |
+| `src/lib/ipValidation.test.ts` | 15 | isValidIpv6 · aceita o exemplo do proprio formulario e outras formas abreviadas · recusa endereco invalido · validateIpOrCidr … |
 | `src/lib/utils.test.ts` | 15 | deve combinar classes simples · deve lidar com valores undefined · deve lidar com valores null · deve lidar com condicionais … |
 | `src/lib/__tests__/orderSearch.test.ts` | 15 | escapeFilterValue · escapa os caracteres que reescrevem o filtro do PostgREST · mantém texto comum intacto · buildOrdersFilter … |
 | `supabase/functions/_shared/bitrix24-token.test.ts` | 15 | tokenExpirado: data no passado expira · tokenExpirado: data no futuro vale · tokenExpirado: data vazia conta como expirada · tokenExpirado: data ilegivel conta como expirada … |
 | `supabase/functions/geo-gateway/google.test.ts` | 15 | autocomplete: Places API (New) normalizado; sessionToken passado; units=0 com sessão · autocomplete: sem session_token conta units=1 (sem sessão paga) · placeDetails: componentes mapeados (número/rua/bairro sublocality_level_1/cidade/UF/CEP), retainable=true · geocode: ROOFTOP vira precisão exact; structured monta address_line1+city+state+postal_code … |
 | `supabase/functions/geo-gateway/resolver.test.ts` | 15 | primário configurado é escolhido; Google sem chave cai para fallback Mapbox · orçamento estourado: fallback usável assume; sem fallback → 429 · off → 503 com mensagem clara; validate só existe no Google · auto: escolhe quem tem cota grátis; empate → mapbox; sem cota → o primeiro usável … |
+| `scripts/db-audit/check-realtime-subscriptions.test.mjs` | 14 | extracts direct channel and shared-hook subscriptions from TypeScript · fails closed for dynamic schemas and object spreads · resolves const event aliases and bracket/bound on calls · resolves imported wrapper aliases and namespaces … |
 | `src/components/orders/csvImport.test.ts` | 14 | detectIdColumn · nao adivinha a primeira coluna quando nada e reconhecido · reconhece os cabecalhos do projeto · extractOrderIds … |
 | `src/lib/__tests__/lalamoveTimeline.test.ts` | 14 | normalizeOrderStatus · mapeia aliases legados e UAPI · retorna null para valores inválidos · buildOrderTimeline … |
 | `supabase/functions/_shared/messaging/inbound.test.ts` | 14 | etapa 113: id da opcao tem prioridade sobre qualquer palavra · etapa 113: digito escolhe a opcao oferecida no envio · etapa 113: digito sem mapa de opcoes nao vira escolha · etapa 113: variacoes de chegada caem na mesma intencao … |
 | `supabase/functions/geo-gateway/error-monitor.test.ts` | 14 | shouldAlert: taxa abaixo do limite não dispara · shouldAlert: taxa exatamente no limite não dispara (é > 5%, não >=) · shouldAlert: taxa acima do limite dispara · shouldAlert: amostra pequena não dispara mesmo com 100% de erro … |
-| `scripts/db-audit/check-realtime-subscriptions.test.mjs` | 13 | extracts direct channel and shared-hook subscriptions from TypeScript · fails closed for dynamic schemas and object spreads · resolves const event aliases and bracket/bound on calls · resolves imported wrapper aliases and namespaces … |
 | `scripts/db-audit/database-identity.test.mjs` | 13 | fingerprint versionado corresponde ao projeto oficial documentado · extrai project-ref do host direto sem depender de senha · extrai project-ref do usuario do pooler · rejeita host parecido que nao e Supabase Cloud … |
 | `src/hooks/useAnalyticsData.test.ts` | 13 | analyticsChange (A-059) · nao devolve variacao inventada: sem base de comparacao = null · pedidos subindo 25% · alertas caindo pela metade … |
-| `src/lib/ipValidation.test.ts` | 13 | isValidIpv6 · aceita o exemplo do proprio formulario e outras formas abreviadas · recusa endereco invalido · validateIpOrCidr … |
 | `supabase/functions/lalamove-api/geocode-fallback.test.ts` | 13 | geocodeAddress devolve coordenada e place_id do gateway · geocodeAddress marca revisao quando o endereco nao tem numero · geocodeAddress marca revisao com precisao baixa · geocodeAddress nao marca revisao com precisao exact e numero … |
 | `supabase/functions/zapp-callback/ledger.test.ts` | 13 | status delivered atualiza a linha e grava delivered_at · status atrasado nao regride o ledger · status de mensagem desconhecida nao inventa linha · status failed grava failed_at e o codigo do erro … |
 | `supabase/functions/zapp-callback/security.test.ts` | 13 | parseSignatureHeader le t e v1 · parseSignatureHeader aceita espacos e ordem invertida · parseSignatureHeader rejeita header ausente ou malformado · timingSafeEqual compara conteudo e tamanho … |

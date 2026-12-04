@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "192558f3c2ea59c3c2fec1102d34f592e46937ee",
+  "sha": "d36033f19e4a96cb65a9da038680d30bd6700ab6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 21:58 UTC",
-  "files_total": 1291,
-  "code_files": 1103,
-  "code_lines": 179484
+  "generated_at": "2026-12-04 22:29 UTC",
+  "files_total": 1293,
+  "code_files": 1105,
+  "code_lines": 179601
  },
  "version": "1.3.2",
- "facts_hash": "5fa7bff8ba661843",
+ "facts_hash": "10657afbe7a48ebb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -76,11 +76,6 @@
     "role": "Gráficos Recharts",
     "in": "package.json"
    },
-   "vitest": {
-    "version": "^5.0.3",
-    "role": "Testes Vitest",
-    "in": "package.json"
-   },
    "zod": {
     "version": "^4.4.3",
     "role": "Validação de schemas (Zod)",
@@ -104,6 +99,11 @@
    "vite": {
     "version": "^8.3.8",
     "role": "Bundler Vite",
+    "in": "package.json"
+   },
+   "vitest": {
+    "version": "^5.0.3",
+    "role": "Testes Vitest",
     "in": "package.json"
    }
   },
@@ -184,8 +184,8 @@
   "languages": {
    ".ts": 483,
    ".tsx": 257,
-   ".sql": 239,
-   ".mjs": 111,
+   ".sql": 240,
+   ".mjs": 112,
    ".py": 7,
    ".js": 5,
    ".cjs": 1
@@ -15657,6 +15657,7 @@
    "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql",
    "supabase/migrations/20261204180000_risk_rules_campos_avaliador.sql",
    "supabase/migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql",
+   "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql",
    "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
@@ -22471,8 +22472,8 @@
   },
   {
    "module": "scripts",
-   "files": 148,
-   "lines": 33810,
+   "files": 149,
+   "lines": 33862,
    "tables": [
     "a",
     "active_tracking",
@@ -22630,6 +22631,7 @@
     "scripts/ci/check-agents-md-integrity.mjs",
     "scripts/ci/check-bundle-secrets.mjs",
     "scripts/ci/check-bundle-secrets.unit.mjs",
+    "scripts/ci/check-crons-deduplicados.unit.mjs",
     "scripts/ci/check-e2e-artifact-secrets.mjs",
     "scripts/ci/check-e2e-artifact-secrets.unit.mjs",
     "scripts/ci/check-edge-error-exposure.mjs",
@@ -22668,8 +22670,7 @@
     "scripts/ci/render-workflow-docs.mjs",
     "scripts/ci/render-workflow-docs.unit.mjs",
     "scripts/ci/typecheck-ratchet.mjs",
-    "scripts/ci/typecheck-ratchet.unit.mjs",
-    "scripts/ci/vercel-env-baseline.mjs"
+    "scripts/ci/typecheck-ratchet.unit.mjs"
    ]
   },
   {
@@ -23166,7 +23167,7 @@
   {
    "module": "src/lib",
    "files": 83,
-   "lines": 6510,
+   "lines": 6542,
    "tables": [],
    "exports": [
     "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
@@ -23325,7 +23326,7 @@
   {
    "module": "src/pages",
    "files": 100,
-   "lines": 22730,
+   "lines": 22733,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23596,7 +23597,7 @@
   {
    "module": "supabase/functions",
    "files": 191,
-   "lines": 36706,
+   "lines": 36710,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23792,8 +23793,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 228,
-   "lines": 15681,
+   "files": 229,
+   "lines": 15707,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -26240,7 +26241,9 @@
     "name": "ipWhitelistFormSchema",
     "kind": "object",
     "body": "{ ip_address: z.string(), description: z.string().trim().min(1, 'Descri\\u00e7\\u00e3o obrigat\\u00f3ria').max(255), cidr_range: z.string().optional(), }",
-    "refines": [],
+    "refines": [
+     "Faixa CIDR inv\\u00e1lida. Use endere\\u00e7o/prefixo, ex: 192.168.1.0/24"
+    ],
     "chain": [
      "superRefine"
     ]
@@ -40275,6 +40278,10 @@
     "name": "nenhuma assinatura dinamica e nenhuma assinatura morta nova no repositorio"
    },
    {
+    "file": "scripts/db-audit/check-realtime-subscriptions.test.mjs",
+    "name": "o guard pega assinatura nova fora da publicacao"
+   },
+   {
     "file": "scripts/db-audit/check-screen-permission-db-guards.test.mjs",
     "name": "cruza permissao e papel da tela com a trava no banco e marca TRAVADA / SEM TRAVA"
    },
@@ -43293,6 +43300,14 @@
    {
     "file": "src/lib/ipValidation.test.ts",
     "name": "aceita o IPv6 abreviado que o proprio formulario sugere"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "recusa faixa CIDR malformada no campo cidr_range"
+   },
+   {
+    "file": "src/lib/ipValidation.test.ts",
+    "name": "aceita faixa CIDR valida ou campo vazio"
    },
    {
     "file": "src/lib/ipValidation.test.ts",
@@ -62911,6 +62926,20 @@
    ],
    "uses_service_role": true
   },
+  "scripts/ci/check-crons-deduplicados.unit.mjs": {
+   "path": "scripts/ci/check-crons-deduplicados.unit.mjs",
+   "lines": 41,
+   "params": [
+    {
+     "name": "DEDUP",
+     "value": "'20261204200000_deduplica_crons_limpeza.sql'"
+    }
+   ],
+   "rule_comments": [
+    "reexecutam. O que nao pode e uma migration NOVA reagendar os nomes."
+   ],
+   "doc": "Guarda da etapa 259: as rotinas de limpeza nao podem voltar a ter dois jobs. A migration de 09/01/2026 e a de 12/07/2026 agendavam, cada uma com seu nome, exatamente as mesmas duas funcoes. A de 04/12/2026 removeu os nomes antigos."
+  },
   "scripts/ci/check-e2e-artifact-secrets.mjs": {
    "path": "scripts/ci/check-e2e-artifact-secrets.mjs",
    "lines": 185,
@@ -63147,7 +63176,7 @@
   },
   "scripts/ci/check-test-inventory.unit.mjs": {
    "path": "scripts/ci/check-test-inventory.unit.mjs",
-   "lines": 70
+   "lines": 71
   },
   "scripts/ci/check-workflow-pins-resolvem.mjs": {
    "path": "scripts/ci/check-workflow-pins-resolvem.mjs",
@@ -64095,7 +64124,7 @@
   },
   "scripts/db-audit/check-realtime-subscriptions.test.mjs": {
    "path": "scripts/db-audit/check-realtime-subscriptions.test.mjs",
-   "lines": 149,
+   "lines": 159,
    "is_test": true,
    "tests": [
     "extracts direct channel and shared-hook subscriptions from TypeScript",
@@ -64110,7 +64139,8 @@
     "fails closed for a spread that precedes the properties and for a duplicated property",
     "resolves an event alias declared with a type assertion",
     "a publicacao vem das migrations e inclui ADD TABLE dentro de bloco DO $$",
-    "nenhuma assinatura dinamica e nenhuma assinatura morta nova no repositorio"
+    "nenhuma assinatura dinamica e nenhuma assinatura morta nova no repositorio",
+    "o guard pega assinatura nova fora da publicacao"
    ]
   },
   "scripts/db-audit/check-remocoes-destrutivas.mjs": {
@@ -75566,7 +75596,7 @@
   },
   "src/lib/ipValidation.test.ts": {
    "path": "src/lib/ipValidation.test.ts",
-   "lines": 73,
+   "lines": 91,
    "is_test": true,
    "tests": [
     "isValidIpv6",
@@ -75578,6 +75608,8 @@
     "recusa CIDR fora do limite, IP invalido e vazio",
     "ipWhitelistFormSchema",
     "aceita o IPv6 abreviado que o proprio formulario sugere",
+    "recusa faixa CIDR malformada no campo cidr_range",
+    "aceita faixa CIDR valida ou campo vazio",
     "aponta o erro no campo do IP quando o formato e invalido",
     "continua exigindo descricao",
     "toStoredIp",
@@ -75586,7 +75618,7 @@
   },
   "src/lib/ipValidation.ts": {
    "path": "src/lib/ipValidation.ts",
-   "lines": 98,
+   "lines": 112,
    "exports": [
     "function isValidIpv6",
     "type IpValidationResult",
@@ -75599,7 +75631,9 @@
      "name": "ipWhitelistFormSchema",
      "kind": "object",
      "body": "{ ip_address: z.string(), description: z.string().trim().min(1, 'Descri\\u00e7\\u00e3o obrigat\\u00f3ria').max(255), cidr_range: z.string().optional(), }",
-     "refines": [],
+     "refines": [
+      "Faixa CIDR inv\\u00e1lida. Use endere\\u00e7o/prefixo, ex: 192.168.1.0/24"
+     ],
      "chain": [
       "superRefine"
      ]
@@ -78616,7 +78650,7 @@
   },
   "src/pages/ip-whitelist/IPWhitelistDialogs.tsx": {
    "path": "src/pages/ip-whitelist/IPWhitelistDialogs.tsx",
-   "lines": 129,
+   "lines": 132,
    "exports": [
     "function AddEditIPDialog",
     "function DeleteIPDialog"
@@ -85695,7 +85729,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1571,
+   "lines": 1575,
    "tables": [
     {
      "table": "geo_defaults",
@@ -87883,6 +87917,10 @@
    "path": "supabase/migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql",
    "lines": 18
   },
+  "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql": {
+   "path": "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql",
+   "lines": 26
+  },
   "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql": {
    "path": "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
    "lines": 17
@@ -87944,10 +87982,77 @@
   }
  },
  "git": {
-  "sha": "192558f3c2ea59c3c2fec1102d34f592e46937ee",
+  "sha": "d36033f19e4a96cb65a9da038680d30bd6700ab6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d36033f",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "3f16353",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
+   {
+    "sha": "ab59ab6",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: campo CIDR da whitelist recusa faixa malformada (etapa 299) (#692)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/lib/ipValidation.test.ts",
+     "src/lib/ipValidation.ts",
+     "src/pages/ip-whitelist/IPWhitelistDialogs.tsx"
+    ]
+   },
+   {
+    "sha": "8c79059",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)",
+    "files": [
+     "docs/CRON_JOBS.md",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/check-crons-deduplicados.unit.mjs",
+     "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql"
+    ]
+   },
+   {
+    "sha": "6f6bfac",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(inventario): a main tem 10 required checks — corpo da PR passa a explicar como mergear (etapa 292) (#696)",
+    "files": [
+     ".github/workflows/inventario-estado-semanal.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "a79a333",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ci): liga o guard de teste orfao e destrava a baseline de realtime (etapas 283, 284) (#702)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/check-test-inventory.unit.mjs",
+     "scripts/db-audit/check-realtime-subscriptions.test.mjs"
+    ]
+   },
    {
     "sha": "192558f",
     "date": "2026-12-04",
@@ -88242,89 +88347,24 @@
     "files": [
      "supabase/migrations/20261204140000_schedule_processing_log_cleanup.sql"
     ]
-   },
-   {
-    "sha": "eef47c0",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(ci): quarentena de E2E passa a ter efeito e prazo cobrado no CI (#651)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "e2e/quarantine.js",
-     "playwright.config.ts"
-    ]
-   },
-   {
-    "sha": "c222804",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(cron): painel mostra o status HTTP real das chamadas agendadas (#649)",
-    "files": [
-     "src/components/health/CronJobsHealthPanel.tsx",
-     "src/hooks/useCronJobsHealth.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261204130000_http_cron_health.sql"
-    ]
-   },
-   {
-    "sha": "afa1817",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: job_queue sem policies permissivas (042) e assinatura v3 do proxy llm-wh (048) (#615)",
-    "files": [
-     ".claude/hooks/session-start.sh",
-     "scripts/ci/implicit-any-ratchet.mjs",
-     "scripts/docs/verificar-docs-realtime.mjs",
-     "scripts/graphify/setup.sh",
-     "scripts/qa/contraste-busca.mjs",
-     "scripts/qa/contraste-tokens.mjs",
-     "scripts/qa/medir-tipografia.cjs",
-     "scripts/regras_negocio/generate.py",
-     "scripts/regras_negocio/publish.sh",
-     "scripts/ui-audit/layout-guard.mjs",
-     "scripts/ui-audit/width-regression.mjs",
-     "scripts/vercel/ignore-build.sh",
-     "scripts/vercel/verify-production.mjs",
-     "scripts/vercel/verify-release-targets.mjs",
-     "supabase/functions/lalamove-webhook/index.ts",
-     "supabase/functions/lalamove-webhook/security.test.ts",
-     "supabase/functions/llm-wh/index.ts",
-     "supabase/migrations/20261203235000_job_queue_remove_policies_permissivas.sql"
-    ]
-   },
-   {
-    "sha": "5de9eda",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): webhook e quota param de morrer em alerts (#613)",
-    "files": [
-     "supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql"
-    ]
-   },
-   {
-    "sha": "2a9aec7",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(geo): geo_evaluate_tracking volta a preencher v_notify_del e v_driver_name (#592)",
-    "files": [
-     "supabase/migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql"
-    ]
-   },
-   {
-    "sha": "401c0ba",
-    "date": "2026-12-04",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): Bump typescript-eslint from 8.73.0 to 8.74.0 (#611)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    20
+   ],
+   [
+    "package-lock.json",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    3
    ],
    [
     ".github/workflows/ci.yml",
@@ -88336,14 +88376,6 @@
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
-    3
-   ],
-   [
-    "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
     3
    ],
    [
@@ -88371,35 +88403,31 @@
     2
    ],
    [
-    "supabase/functions/send-notification/index.ts",
-    2
-   ],
-   [
     "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
     2
    ],
    [
-    "src/hooks/__tests__/useRecentOrders.export.test.ts",
+    ".impeccable/hook.cache.json",
     1
    ],
    [
-    "src/hooks/useRecentOrders.ts",
+    "src/lib/ipValidation.test.ts",
     1
    ],
    [
-    "src/pages/OrdersPage.tsx",
+    "src/lib/ipValidation.ts",
     1
    ],
    [
-    "e2e/new-order-autocomplete.e2e.ts",
+    "src/pages/ip-whitelist/IPWhitelistDialogs.tsx",
     1
    ],
    [
-    "docs/agentes/regras-dominio.md",
+    "docs/CRON_JOBS.md",
     1
    ],
    [
-    "src/components/approvals/UrgencyIndicator.tsx",
+    "scripts/ci/check-crons-deduplicados.unit.mjs",
     1
    ]
   ]

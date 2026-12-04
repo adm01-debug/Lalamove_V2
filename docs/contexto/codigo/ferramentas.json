@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (740)",
-   "SQL (239)",
-   "JavaScript (117)",
+   "SQL (240)",
+   "JavaScript (118)",
    "Markdown (115)",
    "JSON (38)",
    "Shell (10)",
@@ -64,8 +64,8 @@
    "test:e2e:report": "playwright show-report",
    "test:e2e:ui": "playwright test --ui"
   },
-  "dependencias": 80,
-  "dev_dependencias": 22,
+  "dependencias": 75,
+  "dev_dependencias": 27,
   "principais": {
    "@supabase/supabase-js": "^2.116.0",
    "@tanstack/react-query": "^5.108.4",
@@ -89,7 +89,6 @@
    "react-window": "^2.2.7",
    "recharts": "^3.11.3",
    "tailwindcss-animate": "^1.0.7",
-   "vitest": "^5.0.3",
    "zod": "^4.4.3",
    "zustand": "^5.1.0"
   },
@@ -171,6 +170,7 @@
     "scripts/ci/check-agents-md-integrity.mjs",
     "scripts/ci/check-quarantine.mjs",
     "scripts/ci/check-repo-secrets.mjs",
+    "scripts/ci/check-test-inventory.mjs",
     "scripts/ci/lint-ratchet.mjs"
    ],
    "npm_scripts": [
@@ -374,7 +374,7 @@
   {
    "arquivo": "docs/CRON_JOBS.md",
    "titulo": "⏱️ Cron Jobs & Rotinas de Manutenção",
-   "linhas": 135
+   "linhas": 133
   },
   {
    "arquivo": "docs/DATA_DICTIONARY.md",

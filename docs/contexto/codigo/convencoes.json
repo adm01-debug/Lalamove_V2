@@ -23,7 +23,7 @@
   "testes": [
    "supabase/functions/<edge> (87)",
    "co-localizado (__tests__) (80)",
-   "co-localizado (*.test) (47)"
+   "guards em scripts/ (48)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "feat(pedidos): exportar todos os pedidos do filtro em CSV e Excel (#670)",
-   "test(e2e): coordenada ausente no geo-gateway passa a falhar, nao pular (etapa 298) (#694)",
-   "fix(pedido): pedido pago na Lalamove volta a ser gravado + etapas 011, 014, 015, 029, 030, 038, 262, 263, 264 (#714)",
-   "chore(docs): registra 13 etapas ja entregues que nao estavam marcadas (#718)",
-   "feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)"
+   "chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)",
+   "fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)",
+   "fix: campo CIDR da whitelist recusa faixa malformada (etapa 299) (#692)",
+   "fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)",
+   "fix(inventario): a main tem 10 required checks — corpo da PR passa a explicar como mergear (etapa 292) (#696)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

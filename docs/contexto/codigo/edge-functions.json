@@ -1136,7 +1136,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 7,
-   "linhas": 2066,
+   "linhas": 2070,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

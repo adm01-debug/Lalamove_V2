@@ -2828,7 +2828,7 @@
     "DeleteIPDialog"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 132,
    "dominio": "pages/ip-whitelist",
    "hooks_locais": [],
    "tabelas": [],

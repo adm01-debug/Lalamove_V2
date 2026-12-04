@@ -14,12 +14,12 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 278,
+ "total": 279,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 9,
   "edge (deno)": 85,
-  "guard (node --test)": 34,
+  "guard (node --test)": 35,
   "unit (vitest)": 140
  },
  "onde_ficam": [
@@ -32,11 +32,11 @@
    "arquivos": 80
   },
   {
-   "padrao": "co-localizado (*.test)",
-   "arquivos": 47
+   "padrao": "guards em scripts/",
+   "arquivos": 48
   },
   {
-   "padrao": "guards em scripts/",
+   "padrao": "co-localizado (*.test)",
    "arquivos": 47
   },
   {
@@ -180,6 +180,13 @@
    "casos": 27
   },
   {
+   "arquivo": "scripts/ci/check-crons-deduplicados.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 41,
+   "testa": [],
+   "casos": 4
+  },
+  {
    "arquivo": "scripts/ci/check-e2e-artifact-secrets.unit.mjs",
    "tipo": "guard (node --test)",
    "linhas": 183,
@@ -227,7 +234,7 @@
   {
    "arquivo": "scripts/ci/check-test-inventory.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 70,
+   "linhas": 71,
    "testa": [
     "scripts/ci/check-test-inventory.mjs"
    ],
@@ -403,11 +410,11 @@
   {
    "arquivo": "scripts/db-audit/check-realtime-subscriptions.test.mjs",
    "tipo": "unit (vitest)",
-   "linhas": 149,
+   "linhas": 159,
    "testa": [
     "scripts/db-audit/check-realtime-subscriptions.mjs"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "scripts/db-audit/check-screen-permission-db-guards.test.mjs",
@@ -1469,11 +1476,11 @@
   {
    "arquivo": "src/lib/ipValidation.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 73,
+   "linhas": 91,
    "testa": [
     "src/lib/ipValidation.ts"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/lib/lalamoveUapiPayload.test.ts",
