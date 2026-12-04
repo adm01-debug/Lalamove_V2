@@ -600,7 +600,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 293 — Atualização automática de dependência vulnerável está desligada num repositório público — onda 8 — Baixa
 - [ ] 294 — Doc e teste de integração afirmam um gate de IP no webhook da Lalamove que o código só registra em log — e o teste passa por acaso — onda 8 — Baixa
 - [ ] 295 — Dashboard principal mostra o código em inglês do status e some com o ícone do veículo: o mapa de status/ícones do OrdersTable divergiu da cópia usada na página de Pedidos — onda 8 — Baixa
-- [ ] 296 — docs/pendencias/P-10 contradiz o codigo atual e o AGENTS.md sobre chaves em scripts/ e sobre a rotacao — onda 8 — Baixa
+- [x] 296 — docs/pendencias/P-10 contradiz o codigo atual e o AGENTS.md sobre chaves em scripts/ e sobre a rotacao — onda 8 — Baixa
+  - Etapa 296: conferido na main — `docs/pendencias/P-10-scripts-chaves-legacy.md:3` ja diz "OBSOLETO quanto ao codigo (limpeza da PR #80)" e `:15` registra que a varredura de 2026-12-03 nao achou segredo real; `scripts/list-tables.ts:8` e `scripts/seed-database.ts:12` leem `process.env.SUPABASE_SERVICE_ROLE_KEY` (zero `eyJ`/`sbp_` em `scripts/` fora das guardas). Resta so a rotacao, que `AGENTS.md:40`, `P-10` e `docs/pendencias/P-04-...md:3` descrevem igual: pendente com o dono, NAO VERIFICADO (nenhum MCP aponta para iecgydonctmabiijadsf). Contradicao inexistente — nada a mudar no codigo.
 - [ ] 297 — Ferramental de teste declarado em `dependencies` em vez de `devDependencies` — onda 8 — Baixa
 - [ ] 298 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha — onda 8 — Baixa
 - [ ] 299 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco — onda 8 — Baixa
