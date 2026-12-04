@@ -252,7 +252,7 @@
    "npm_scripts": [],
    "secrets": [
     "SUPABASE_ACCESS_TOKEN",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "SUPABASE_SECRET_KEY",
     "VITE_SUPABASE_URL"
    ],
    "actions": [
@@ -634,6 +634,7 @@
   "secrets_em_workflows": [
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
+   "SUPABASE_SECRET_KEY",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "mjs"

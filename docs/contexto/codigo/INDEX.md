@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `e2978ba918716a184f51eedb71219fbe283cf677` (2026-12-04T11:55:47-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d992ee971e8fcd097b57eaf41491985a90a4dabf` (2026-12-04T12:26:16-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1279 |
 | arquivos_codigo | 841 |
-| linhas_codigo | 155114 |
+| linhas_codigo | 155121 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -294,16 +294,16 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10586 nós · 22208 arestas · 762 comunidades · grafo do commit `e2978ba9`
-- comunidades maiores: cn (256), lucide-react (161), App.tsx (155), MessagingSettingsPage.tsx (146), vitest (144), geo-gateway/index.ts (126), AppLayout.tsx (103), 4. Componentes, hooks, libs e estado — **revisado** (94), ref_node_url (87), dependencies (81), DashboardRedesigned.tsx (78), gerar.mjs (76)
+- 10587 nós · 22222 arestas · 767 comunidades · grafo do commit `d992ee97`
+- comunidades maiores: lucide-react (169), cn (165), vitest (141), badge.tsx (132), react (130), geo-gateway/index.ts (111), framer-motion (111), 4. Componentes, hooks, libs e estado — **revisado** (98), send-notification/index.ts (95), ref_node_url (89), App.tsx (83), utils.ts (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (81)
+- docs/qa/05-PROGRESSO.md (82)
 - .github/workflows/ci.yml (19)
-- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (19)
 - package-lock.json (18)
 - package.json (18)
+- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (17)
 - supabase/functions/lalamove-api/index.ts (15)
 - supabase/functions/lalamove-uapi/index.ts (15)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
@@ -395,6 +395,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `d992ee9` fix(motoristas): mutations invalidam o detalhe do motorista (etapa 290) (#697)
+- 2026-12-04 `e5bdd40` fix(ci): smoke test do deploy usa a secret key que o gateway aceita (#589)
 - 2026-12-04 `e2978ba` chore(deps): Bump @radix-ui/react-tooltip from 1.2.16 to 1.4.1 (#606)
 - 2026-12-04 `b40f314` chore(deps): Bump @radix-ui/react-aspect-ratio from 1.1.7 to 1.2.0 (#610)
 - 2026-12-04 `11a3673` fix(quota): telemetria da Lalamove le o header com sufixo de endpoint (etapa 205) (#680)
@@ -408,8 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `f62ce83` docs(qa): marca as etapas 209, 211, 213, 265, 266 e 300 no progresso (#690)
 - 2026-12-04 `ed9ab62` test(ci): cobre o bump de patch do ESLint no guarda de divida de lint (#689)
 - 2026-12-04 `510e01e` feat(aprovacoes): whitelist e blacklist pedem confirmacao, exigem motivo e tem desfazer (#667)
-- 2026-12-04 `7da97cf` infra(db): agenda cleanup_processing_logs, orfa desde a criacao (#653)
-- 2026-12-04 `eef47c0` chore(ci): quarentena de E2E passa a ter efeito e prazo cobrado no CI (#651)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
