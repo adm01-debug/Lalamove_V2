@@ -38,6 +38,6 @@
     "copilot"
   ],
   "nao_verificavel_automaticamente": {
-    "branch_protection_main": "403 em /repos/adm01-debug/Lalamove_V2/branches/main/protection: exige administration:read, que o GITHUB_TOKEN de workflow nao tem. Medido 2026-11-08: GET /branches/main responde protected=false, ou seja, main NAO tem branch protection (coerente com o AGENTS.md: sem required check, o gate e o agente)."
+    "branch_protection_main": "Ativa. Medido 2026-12-04 via GET /repos/adm01-debug/Lalamove_V2/branches/main/protection: required_status_checks com 10 contexts, enforce_admins=true, required_approving_review_count=0, allow_force_pushes=false, allow_deletions=false. (O valor anterior dizia '403, sem branch protection' — medicao de 2026-11-08 feita com token sem administration:read; ver etapas 103/114.)"
   }
 }

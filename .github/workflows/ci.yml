@@ -147,7 +147,11 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - run: npm audit --audit-level=critical
+      # high, nao critical: critical deixava passar CVE high em dependencia de
+      # producao com o selo verde. --omit=dev porque security e required check e
+      # um high em ferramenta de build (devDependency) nao pode travar o merge de
+      # PR que nao mexe em dependencia nenhuma.
+      - run: npm audit --audit-level=high --omit=dev
       # Nao depende de npm ci: roda em <1s e falha se alguma credencial de producao
       # (pk_prod_/sk_prod_ da Lalamove, sb_publishable_, tokens Mapbox, webhook Bitrix24)
       # voltar para um arquivo versionado.
@@ -379,14 +383,4 @@ jobs:
         env:
           PGPASSWORD: postgres
         run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_trigger.test.sql
-
-  deploy:
-    timeout-minutes: 15
-    needs: build
-    runs-on: ubuntu-24.04
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - uses: actions/checkout@v7
-      - name: Deploy Edge Functions
-        run: echo "Deploy automÃ¡tico via Lovable"
 
