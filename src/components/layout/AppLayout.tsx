@@ -16,6 +16,7 @@ import { enableAudioOnInteraction } from '@/utils/alertSounds';
 import { toast } from 'sonner';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Badge } from '@/components/ui/badge';
+import { menuCategories } from '@/components/layout/sidebar-config';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
@@ -27,7 +28,7 @@ const pageConfig: Record<string, { title: string; subtitle?: string }> = {
   '/approvals': { title: 'Aprovações', subtitle: 'Fila de aprovação manual' },
   '/incidents': { title: 'Incidentes', subtitle: 'Gestão de ocorrências' },
   '/metrics': { title: 'Métricas', subtitle: 'Dashboard de performance' },
-  '/map': { title: 'Mapa ao Vivo', subtitle: 'Rastreamento em tempo real' },
+  '/live-map': { title: 'Mapa ao Vivo', subtitle: 'Rastreamento em tempo real' },
   '/alerts': { title: 'Alertas', subtitle: 'Central de notificações' },
   '/reports': { title: 'Relatórios', subtitle: 'Análises e métricas' },
   '/heatmap': { title: 'Mapa de Calor', subtitle: 'Regiões com maior volume' },
@@ -46,12 +47,31 @@ const pageConfig: Record<string, { title: string; subtitle?: string }> = {
   '/notification-history': { title: 'Histórico de Notificações', subtitle: 'Registro de alertas enviados' },
 };
 
+/**
+ * Etapa 213: o `pageConfig` acima e uma tabela manual que ficou para tras — 25
+ * das 49 rotas internas caiam no literal 'Dashboard' no cabecalho. O menu lateral
+ * ja tem rotulo para todas as rotas, entao ele vira o fallback; `pageConfig` vence
+ * sempre que a chave existir (o menu tem rotulos de apresentacao, como
+ * 'Dashboard (alias)' e 'Perfil', que nao servem de titulo de pagina).
+ */
+const menuTitleByPath: Record<string, string> = Object.fromEntries(
+  menuCategories.flatMap((categoria) =>
+    categoria.items
+      .filter((item) => item.path && !(item.path in pageConfig))
+      .map((item) => [item.path, item.label] as const),
+  ),
+);
+
+function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
+  return pageConfig[pathname] ?? { title: menuTitleByPath[pathname] ?? 'Dashboard' };
+}
+
 export function AppLayout() {
   const { user, loading } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
-  const config = pageConfig[location.pathname] || { title: 'Dashboard' };
+  const config = tituloDaPagina(location.pathname);
   const fabRef = useRef<FloatingActionButtonRef>(null);
   const [fabOpen, setFabOpen] = useState(false);
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);

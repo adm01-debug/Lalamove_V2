@@ -28,7 +28,10 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       PROJECT_REF: iecgydonctmabiijadsf
       SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-      ANON_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # provider-status passa por requireRole(["admin","manager"]) e a chave
+      # publicavel nao e JWT de usuario: ela volta 401 e o smoke test acusava
+      # falha em deploy que estava no ar (run 46646362369, 2026-12-01).
+      GATEWAY_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -57,8 +60,8 @@ jobs:
         run: |
           set -euo pipefail
           resp=$(curl -sS -w '\n%{http_code}' -X POST "$SUPABASE_URL/functions/v1/geo-gateway" \
-            -H "Authorization: Bearer $ANON_KEY" \
-            -H "apikey: $ANON_KEY" \
+            -H "Authorization: Bearer $GATEWAY_KEY" \
+            -H "apikey: $GATEWAY_KEY" \
             -H "Content-Type: application/json" \
             -d '{"action":"provider-status"}')
           code=$(printf '%s' "$resp" | tail -n1)

@@ -11,55 +11,54 @@
 
 | Função | Tabelas |
 |---|---|
-| `apply-fixes` | — |
 | `bitrix24-process-queue` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens` |
 | `bitrix24-sync` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens`, `lalamove_orders` |
 | `check-driver-alerts` | `active_tracking`, `alert_configurations`, `alerts` |
 | `check-external-api` | — |
 | `escalate-alerts` | — |
 | `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `driver_incidents`, `drivers`, `lalamove_orders`, `risk_rules` |
-| `external-companies` | `carriers`, `companies`, `contacts`, `customers`, `suppliers` |
+| `external-companies` | `supplier_branches`, `suppliers` |
 | `external-db-bridge` | `query_telemetry` |
+| `geo-admin` | `audit_log`, `user_roles` |
 | `geo-gateway` | `alerts`, `geo_budget`, `geo_cache`, `geo_price_list`, `geo_settings`, `geo_usage_month`, `query_telemetry` |
 | `get-mapbox-token` | — |
-| `job-worker` | `active_tracking`, `lalamove_orders`, `lalamove_stops`, `tracking_events` |
-| `lalamove-api` | `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stops` |
+| `job-worker` | `active_tracking`, `alert_configurations`, `driver_locations`, `lalamove_orders`, `lalamove_stops`, `tracking_events` |
+| `lalamove-api` | `alerts`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stops` |
 | `lalamove-gateway` | `alerts`, `lalamove_rate_limits`, `query_telemetry` |
-| `lalamove-token-refresh` | `alerts`, `lalamove_uapi_sessions` |
-| `lalamove-uapi` | `lalamove_orders`, `lalamove_uapi_sessions` |
+| `lalamove-token-refresh` | `alerts`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot` |
+| `lalamove-uapi` | `lalamove_orders`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `lalamove_uapi_statement_item` |
 | `lalamove-webhook` | `active_tracking`, `alerts`, `driver_locations`, `drivers`, `lalamove_order_replacements`, `lalamove_orders`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `tracking_events`, `webhook_events` |
 | `llm-wh` | — |
 | `mcp-query` | `query_telemetry` |
 | `new-device-alert` | `auth_logs`, `new_device_alerts`, `user_devices` |
+| `passkey-login` | `user_passkeys`, `webauthn_challenges` |
 | `rotate-tokens` | `alerts`, `bitrix24_tokens` |
-| `route-analyzer` | `alerts`, `drivers`, `lalamove_orders` |
-| `seed-fix-rls` | — |
-| `send-notification` | `alert_configurations`, `alerts`, `alerts_sent`, `bitrix24_tokens`, `geo_defaults`, `job_queue`, `order_geo_events` |
+| `route-analyzer` | `alerts`, `drivers`, `lalamove_orders`, `user_roles` |
+| `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `bitrix24_tokens`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` |
 | `simulate-driver-movement` | `active_tracking`, `tracking_events`, `user_roles` |
-| `test-notification` | `bitrix24_tokens` |
+| `telemetry-csp-report` | — |
+| `test-notification` | `alert_configurations`, `bitrix24_tokens` |
+| `zapp-callback` | `active_tracking`, `alerts`, `driver_incidents`, `drivers`, `lalamove_orders`, `notification_messages`, `notification_optouts`, `tracking_events` |
 
 ## Por tabela
 
 | Tabela | Funções |
 |---|---|
-| `active_tracking` | `check-driver-alerts`, `job-worker`, `lalamove-webhook`, `simulate-driver-movement` |
-| `alert_configurations` | `check-driver-alerts`, `send-notification` |
-| `alerts` | `check-driver-alerts`, `evaluate-driver`, `geo-gateway`, `lalamove-gateway`, `lalamove-token-refresh`, `lalamove-webhook`, `rotate-tokens`, `route-analyzer`, `send-notification` |
+| `active_tracking` | `check-driver-alerts`, `job-worker`, `lalamove-webhook`, `send-notification`, `simulate-driver-movement`, `zapp-callback` |
+| `alert_configurations` | `check-driver-alerts`, `job-worker`, `send-notification`, `test-notification` |
+| `alerts` | `check-driver-alerts`, `evaluate-driver`, `geo-gateway`, `lalamove-api`, `lalamove-gateway`, `lalamove-token-refresh`, `lalamove-webhook`, `rotate-tokens`, `route-analyzer`, `send-notification`, `zapp-callback` |
 | `alerts_sent` | `send-notification` |
+| `audit_log` | `geo-admin` |
 | `auth_logs` | `new-device-alert` |
 | `bitrix24_activities` | `bitrix24-process-queue`, `bitrix24-sync` |
 | `bitrix24_stage_mappings` | `bitrix24-process-queue`, `bitrix24-sync` |
 | `bitrix24_sync` | `bitrix24-process-queue`, `bitrix24-sync` |
 | `bitrix24_tokens` | `bitrix24-process-queue`, `bitrix24-sync`, `rotate-tokens`, `send-notification`, `test-notification` |
-| `carriers` | `external-companies` |
-| `companies` | `external-companies` |
-| `contacts` | `external-companies` |
-| `customers` | `external-companies` |
 | `driver_approval_queue` | `evaluate-driver` |
 | `driver_evaluations` | `evaluate-driver` |
-| `driver_incidents` | `evaluate-driver` |
-| `driver_locations` | `lalamove-webhook` |
-| `drivers` | `evaluate-driver`, `lalamove-api`, `lalamove-webhook`, `route-analyzer` |
+| `driver_incidents` | `evaluate-driver`, `zapp-callback` |
+| `driver_locations` | `job-worker`, `lalamove-webhook` |
+| `drivers` | `evaluate-driver`, `lalamove-api`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
 | `geo_budget` | `geo-gateway` |
 | `geo_cache` | `geo-gateway` |
 | `geo_defaults` | `send-notification` |
@@ -68,19 +67,26 @@
 | `geo_usage_month` | `geo-gateway` |
 | `job_queue` | `send-notification` |
 | `lalamove_order_replacements` | `lalamove-webhook` |
-| `lalamove_orders` | `bitrix24-sync`, `evaluate-driver`, `job-worker`, `lalamove-api`, `lalamove-uapi`, `lalamove-webhook`, `route-analyzer` |
+| `lalamove_orders` | `bitrix24-sync`, `evaluate-driver`, `job-worker`, `lalamove-api`, `lalamove-uapi`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
 | `lalamove_priority_fee_history` | `lalamove-api` |
 | `lalamove_rate_limits` | `lalamove-api`, `lalamove-gateway` |
 | `lalamove_status_history` | `lalamove-api`, `lalamove-webhook` |
 | `lalamove_stop_proofs` | `lalamove-webhook` |
 | `lalamove_stops` | `job-worker`, `lalamove-api`, `lalamove-webhook` |
 | `lalamove_uapi_sessions` | `lalamove-token-refresh`, `lalamove-uapi` |
+| `lalamove_uapi_snapshot` | `lalamove-token-refresh`, `lalamove-uapi` |
+| `lalamove_uapi_statement_item` | `lalamove-uapi` |
 | `new_device_alerts` | `new-device-alert` |
+| `notification_messages` | `zapp-callback` |
+| `notification_optouts` | `zapp-callback` |
 | `order_geo_events` | `send-notification` |
 | `query_telemetry` | `external-db-bridge`, `geo-gateway`, `lalamove-gateway`, `mcp-query` |
 | `risk_rules` | `evaluate-driver` |
+| `supplier_branches` | `external-companies` |
 | `suppliers` | `external-companies` |
-| `tracking_events` | `job-worker`, `lalamove-webhook`, `simulate-driver-movement` |
+| `tracking_events` | `job-worker`, `lalamove-webhook`, `simulate-driver-movement`, `zapp-callback` |
 | `user_devices` | `new-device-alert` |
-| `user_roles` | `simulate-driver-movement` |
+| `user_passkeys` | `passkey-login` |
+| `user_roles` | `geo-admin`, `route-analyzer`, `simulate-driver-movement` |
+| `webauthn_challenges` | `passkey-login` |
 | `webhook_events` | `lalamove-webhook` |
