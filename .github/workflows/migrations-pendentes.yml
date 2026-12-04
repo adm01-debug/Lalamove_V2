@@ -1,0 +1,86 @@
+name: Migrations pendentes (aviso no merge)
+
+# Etapa 111: o codigo sobe sozinho no merge, mas a migration dependia de alguem
+# lembrar do nome do arquivo e disparar o apply-migrations.yml a mao. Este
+# workflow roda a cada push na main, compara supabase/migrations/ com o ledger
+# de producao e avisa o que ficou para tras — no resumo do run, na anotacao e
+# no issue fixo. NAO aplica DDL sozinho: aplicar schema em producao sem
+# revisao e decisao do dono (regra 7), entao aqui e so o alarme.
+
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/migrations/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: migrations-pendentes
+  cancel-in-progress: true
+
+jobs:
+  pendentes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: iecgydonctmabiijadsf
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Comparar repo com o ledger
+        run: |
+          set -euo pipefail
+          ledger=$(jq -n '{query: "SELECT version FROM supabase_migrations.schema_migrations"}' \
+            | curl -sfS -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
+                -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @- \
+            | jq -r '.[].version')
+          [ -n "$ledger" ] || { echo "::error::ledger vazio ou inacessivel"; exit 1; }
+
+          pendentes=""
+          for path in supabase/migrations/*.sql; do
+            base=$(basename "$path")
+            version="${base%%_*}"
+            grep -qx "$version" <<< "$ledger" || pendentes="$pendentes $base"
+          done
+          pendentes=$(echo "$pendentes" | xargs)
+
+          if [ -z "$pendentes" ]; then
+            echo "Nenhuma migration pendente: o repo e o ledger de producao estao iguais." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "pendentes=" >> "$GITHUB_OUTPUT"
+          else
+            qtd=$(echo "$pendentes" | wc -w)
+            echo "### $qtd migration(oes) no repo que nao estao em producao" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            for m in $pendentes; do
+              echo "- \`$m\` ($(wc -l < "supabase/migrations/$m") linhas)" >> "$GITHUB_STEP_SUMMARY"
+            done
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "Para aplicar: Actions -> **Apply Migrations (manual)** -> \`files\` com a lista acima." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::$qtd migration(oes) no repo sem registro no ledger de producao: $pendentes"
+            echo "pendentes=$pendentes" >> "$GITHUB_OUTPUT"
+          fi
+        id: cmp
+
+      - name: Manter o issue de acompanhamento
+        if: ${{ steps.cmp.outputs.pendentes != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PENDENTES: ${{ steps.cmp.outputs.pendentes }}
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC2016  # os apóstrofos do SQL são literais
+          titulo="Migrations no repo que nao estao em producao"
+          corpo=$(printf 'Arquivos em `supabase/migrations/` sem registro em `supabase_migrations.schema_migrations` no projeto `%s`.\n\n```\n%s\n```\n\nAplicar com o workflow **Apply Migrations (manual)**, informando os nomes nesta ordem. Este issue e atualizado a cada push na `main`.\n' "$PROJECT_REF" "$(echo "$PENDENTES" | tr ' ' '\n')")
+          existente=$(gh issue list --label migrations-pendentes --state open --json number -q '.[0].number' || true)
+          if [ -n "$existente" ]; then
+            gh issue edit "$existente" --body "$corpo" >/dev/null
+            echo "Issue #$existente atualizado."
+          else
+            gh label create migrations-pendentes --description "Migration no repo sem registro no ledger de producao" --color FBCA04 2>/dev/null || true
+            gh issue create --title "$titulo" --body "$corpo" --label migrations-pendentes >/dev/null
+            echo "Issue criado."
+          fi
