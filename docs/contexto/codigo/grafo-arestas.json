@@ -723,6 +723,7 @@
    "src/components/map/OrderTrackingMap.tsx",
    "src/components/orders/OrderGeoEvents.tsx",
    "src/components/orders/StatusTimeline.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -1021,6 +1022,7 @@
    "src/hooks/useRegionResolver.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/money.ts",
+   "src/lib/onTimeRate.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useAlertConfigurations.ts": [
@@ -1102,6 +1104,7 @@
   ],
   "src/hooks/useDashboardStats.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/onTimeRate.ts",
    "src/types/index.ts"
   ],
   "src/hooks/useDeliveryHeatmapData.ts": [
@@ -1304,6 +1307,7 @@
    "src/hooks/useRealtimeSubscriptions.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/deliveryDuration.ts",
+   "src/lib/onTimeRate.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useSLOMetrics.ts": [
@@ -2293,6 +2297,7 @@
   "src/pages/reports/useReportData.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/deliveryDuration.ts",
+   "src/lib/onTimeRate.ts",
    "src/utils/logger.ts"
   ],
   "src/pages/settings/LateDeliveryCard.tsx": [
@@ -2396,6 +2401,7 @@
    "supabase/functions/_shared/bitrix24-domain.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
@@ -2406,6 +2412,7 @@
    "supabase/functions/_shared/bitrix24-token.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
@@ -2466,6 +2473,7 @@
   "supabase/functions/geo-admin/index.ts": [
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/geo-admin/rotation.ts"
@@ -2499,11 +2507,13 @@
    "supabase/functions/geo-gateway/providers/types.ts"
   ],
   "supabase/functions/geo-gateway/providers/google.ts": [
+   "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/geo-gateway/polyline.ts",
    "supabase/functions/geo-gateway/providers/types.ts"
   ],
   "supabase/functions/geo-gateway/providers/mapbox.ts": [
    "supabase/functions/_shared/geo-precision.ts",
+   "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/geo-gateway/polyline.ts",
    "supabase/functions/geo-gateway/providers/types.ts"
   ],
@@ -2542,6 +2552,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/orderStatus.ts",
    "supabase/functions/_shared/schemas.ts",
@@ -2568,6 +2579,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
@@ -2640,6 +2652,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/route-analyzer/gate.ts"

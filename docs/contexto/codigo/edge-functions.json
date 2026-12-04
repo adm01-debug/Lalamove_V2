@@ -37,6 +37,8 @@
   "supabase/functions/_shared/guardian-freshness.ts",
   "supabase/functions/_shared/http.test.ts",
   "supabase/functions/_shared/http.ts",
+  "supabase/functions/_shared/httpTimeout.test.ts",
+  "supabase/functions/_shared/httpTimeout.ts",
   "supabase/functions/_shared/logger.ts",
   "supabase/functions/_shared/messaging/auto-notices.test.ts",
   "supabase/functions/_shared/messaging/auto-notices.ts",
@@ -72,7 +74,7 @@
    "servico": "Bitrix24",
    "entrada": "supabase/functions/bitrix24-process-queue/index.ts",
    "arquivos": 2,
-   "linhas": 422,
+   "linhas": 426,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -99,6 +101,7 @@
     "bitrix24-domain.ts",
     "contract.ts",
     "cors.ts",
+    "httpTimeout.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -116,7 +119,7 @@
    "servico": "Bitrix24",
    "entrada": "supabase/functions/bitrix24-sync/index.ts",
    "arquivos": 1,
-   "linhas": 441,
+   "linhas": 446,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -145,6 +148,7 @@
     "bitrix24-token.ts",
     "contract.ts",
     "cors.ts",
+    "httpTimeout.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -424,7 +428,7 @@
    "servico": null,
    "entrada": "supabase/functions/geo-admin/index.ts",
    "arquivos": 2,
-   "linhas": 359,
+   "linhas": 364,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -453,6 +457,7 @@
    "usa_shared": [
     "contract.ts",
     "cors.ts",
+    "httpTimeout.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -467,7 +472,7 @@
    "servico": null,
    "entrada": "supabase/functions/geo-gateway/index.ts",
    "arquivos": 10,
-   "linhas": 2222,
+   "linhas": 2245,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -508,6 +513,7 @@
     "contract.ts",
     "cors.ts",
     "geo-precision.ts",
+    "httpTimeout.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -619,7 +625,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 3,
-   "linhas": 1675,
+   "linhas": 1677,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -655,6 +661,7 @@
     "auth.ts",
     "contract.ts",
     "cors.ts",
+    "httpTimeout.ts",
     "logger.ts",
     "orderStatus.ts",
     "schemas.ts",
@@ -763,7 +770,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-uapi/index.ts",
    "arquivos": 5,
-   "linhas": 1353,
+   "linhas": 1357,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -795,6 +802,7 @@
     "auth.ts",
     "contract.ts",
     "cors.ts",
+    "httpTimeout.ts",
     "logger.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -1072,7 +1080,7 @@
    "servico": "Lovable AI (custo por token)",
    "entrada": "supabase/functions/route-analyzer/index.ts",
    "arquivos": 2,
-   "linhas": 368,
+   "linhas": 371,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1100,6 +1108,7 @@
     "auth.ts",
     "contract.ts",
     "cors.ts",
+    "httpTimeout.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -1116,7 +1125,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 6,
-   "linhas": 2039,
+   "linhas": 2040,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

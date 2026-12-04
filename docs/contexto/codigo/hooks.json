@@ -170,7 +170,7 @@
    "hooks_exportados": [
     "useTrackingData"
    ],
-   "linhas": 115,
+   "linhas": 184,
    "dominio": "components/map",
    "tabelas": [
     "active_tracking"
@@ -480,7 +480,7 @@
    "hooks_exportados": [
     "useAdvancedReports"
    ],
-   "linhas": 557,
+   "linhas": 558,
    "dominio": "hooks",
    "tabelas": [
     "lalamove_orders"
@@ -559,7 +559,7 @@
    "hooks_exportados": [
     "useAlertSettings"
    ],
-   "linhas": 162,
+   "linhas": 183,
    "dominio": "hooks",
    "tabelas": [
     "alert_configurations"
@@ -578,7 +578,7 @@
     "src/pages/settings/RouteDeviationCard.tsx",
     "src/pages/settings/StoppedDriverCard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAnalyticsData.ts",
@@ -984,7 +984,7 @@
    "hooks_exportados": [
     "useDashboardStats"
    ],
-   "linhas": 156,
+   "linhas": 150,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -2272,7 +2272,7 @@
    "hooks_exportados": [
     "useSLAMetrics"
    ],
-   "linhas": 209,
+   "linhas": 205,
    "dominio": "hooks",
    "tabelas": [
     "active_tracking",
@@ -2599,7 +2599,7 @@
    "hooks_exportados": [
     "useReportData"
    ],
-   "linhas": 187,
+   "linhas": 185,
    "dominio": "pages/reports",
    "tabelas": [
     "driver_incidents",

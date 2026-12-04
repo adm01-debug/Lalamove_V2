@@ -861,11 +861,15 @@
    "arquivo": "src/lib/onTimeRate.ts",
    "camada": "lib",
    "exports": [
-    "OnTimeOrderLike",
-    "computeOnTimeRate"
+    "OnTimeOrder",
+    "OnTimeResult",
+    "computeOnTimeRate",
+    "isOnTime",
+    "isOnTimeMeasurable",
+    "onTimeRate"
    ],
    "export_default": null,
-   "linhas": 23,
+   "linhas": 76,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -874,9 +878,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 5,
    "usado_por_modulos": [
-    "hooks"
+    "hooks",
+    "pages/reports"
    ],
    "coberto_por_testes": 1,
    "orfao": false

@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (713)",
+   "TypeScript (716)",
    "SQL (233)",
    "JavaScript (116)",
    "Markdown (115)",
@@ -100,7 +100,6 @@
   ".github/PULL_REQUEST_TEMPLATE.md",
   ".github/dependabot.yml",
   ".graphifyignore",
-  ".lintstagedrc",
   ".prettierrc",
   "Makefile",
   "components.json",
@@ -940,6 +939,10 @@
    },
    {
     "host": "example.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "example.test",
     "arquivos": 1
    },
    {

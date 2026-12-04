@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d5ce71728` · branch `main` · 2026-12-04 13:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `baa8f68a7e` · branch `main` · 2026-12-04 14:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -757,7 +757,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `BLACKLIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/components/drivers/DriverProfileTabs.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +3 |
 | `status` | `BLOCKED` | compara, escreve, filtra | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +3 |
 | `status` | `CANCELLED` | compara, escreve | `src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/pages/reports/useReportData.ts`<br>`supabase/functions/evaluate-driver/index.ts`<br>`supabase/functions/lalamove-api/index.ts` |
-| `status` | `COMPLETED` | compara, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/hooks/useAnalyticsData.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useDeliveryHeatmapData.ts`<br>… +9 |
+| `status` | `COMPLETED` | compara, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/hooks/useAnalyticsData.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useDeliveryHeatmapData.ts`<br>… +8 |
 | `status` | `DELETED` | compara | `supabase/migrations/20251226020000_create_materialized_views_cache.sql` |
 | `status` | `DELIVERING` | compara | `src/lib/lalamoveOrderEdit.ts` |
 | `status` | `DRIVER_CHANGED` | escreve | `supabase/functions/lalamove-api/index.ts` |
@@ -833,6 +833,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `viewer` | compara, escreve | `src/lib/roles.ts`<br>`src/pages/RolesPage.tsx` |
 | `last_status` | `succeeded` | compara | `src/components/health/CronJobsHealthPanel.tsx` |
 | `tracking_status` | `ACTIVE` | compara, filtra | `src/components/map/hooks/useTrackingData.ts`<br>`src/components/orders/OrderDetailModal.tsx`<br>`src/hooks/useSLAMetrics.ts`<br>`src/pages/LiveMapPage.tsx`<br>`supabase/functions/check-driver-alerts/index.ts`<br>… +1 |
+| `tracking_status` | `INACTIVE` | compara | `src/components/map/hooks/useTrackingData.ts` |
 | `notification_status` | `no_recipient` | compara | `src/components/orders/OrderGeoEvents.tsx` |
 | `notification_status` | `queued` | filtra | `supabase/functions/send-notification/index.ts` |
 | `state` | `current` | compara | `src/components/orders/StatusTimeline.tsx` |
@@ -1202,6 +1203,14 @@ _nenhum item encontrado_
   ```
   void,
   ```
+- **aplicarDados(linhas: TrackingData[])** — `src/components/map/hooks/useTrackingData.ts`
+  ```
+  allDataRef.current = linhas; setAllTrackingData(linhas); setTrackingData(filtrar(linhas, vehicleFilter, statusFilter));
+  ```
+- **aplicarEvento(payload: TrackingEventPayload)** — `src/components/map/hooks/useTrackingData.ts`
+  ```
+  const linha = payload.new ?? undefined; const id = linha?.id ?? payload.old?.id; if (!id) return; if (payload.eventType === 'DELETE' || linha?.tracking_status === 'INACTIVE') { aplicarDados(allDataRef.current.filter(t => t.id !== id)); return; } if (!linha) return; const mesclado = allDataRef.current.map(t => t.id === id ? { ...t, ...(linha as TrackingData), driver: t.driver, order: t.order } : t, ); aplicarDados(mesclado);
+  ```
 - **applyColumn(column: string | null)** — `src/components/orders/ImportCSVDialog.tsx`
   ```
   setIdColumn(column); if (!column) { setOrderIds([]); return 0; } const { ids, totalBeforeLimit, dropped } = extractOrderIds(rows, column); setCancelled(false); setOrderIds(ids); if (dropped > 0) { toast.warning(`Arquivo tem ${totalBeforeLimit} IDs; serao importados os primeiros ${CSV_MAX_ROWS}.`, { description: 'Divida o CSV para importar o restante.', }); } return ids.length;
@@ -1314,9 +1323,9 @@ _nenhum item encontrado_
   ```
   const allowed = SPECIAL_REQUESTS_BY_VEHICLE[vehicleType]; if (!allowed) { return { valid: false, allowed: [], invalid: [...requests], duplicates: [], error: `Tipo de veículo desconhecido: ${vehicleType}`, }; } const seen = new Set<string>(); const duplicates: string[] = []; const invalid: string[] = []; for (const r of requests) { if (seen.has(r)) { duplicates.push(r); continue; } seen.add(r); if (!allowed.includes(r)) invalid.push(r); } if (invalid.length > 0) { return { valid: false, allowed, …
   ```
-- **computeOnTimeRate(orders: OnTimeOrderLike[])** — `src/lib/onTimeRate.ts`
+- **computeOnTimeRate(orders: readonly OnTimeOrder[])** — `src/lib/onTimeRate.ts`
   ```
-  const completed = orders.filter((o) => o.status === "COMPLETED"); const measurable = completed.filter((o) => o.estimated_delivery && o.actual_delivery); if (completed.length === 0 || measurable.length === 0) return null; const onTime = measurable.filter( (o) => new Date(o.actual_delivery as string) <= new Date(o.estimated_delivery as string) ).length; return Math.round((onTime / measurable.length) * 100);
+  return onTimeRate(orders).rate;
   ```
 - **validateBrazilianPhone(input: string)** — `src/lib/phone.ts`
   ```
@@ -1514,6 +1523,8 @@ _nenhum item encontrado_
 | `VERY_FAR_ZOOM_THRESHOLD` | `9.5` | `src/components/map/LiveMap.tsx` |
 | `DRIVER_ANIM_MS` | `10` | `src/components/map/googleLayers.ts` |
 | `TRAIL_MAX_POINTS` | `60` | `src/components/map/googleLayers.ts` |
+| `EVENT_BATCH_MS` | `400` | `src/components/map/hooks/useTrackingData.ts` |
+| `REFRESH_INTERVAL_MS` | `30` | `src/components/map/hooks/useTrackingData.ts` |
 | `POINTS_PER_ORDER` | `60` | `src/components/map/hooks/useTrackingTrails.ts` |
 | `REFRESH_MS` | `15` | `src/components/map/hooks/useTrackingTrails.ts` |
 | `BATCH_SIZE` | `20` | `src/components/orders/ImportCSVDialog.tsx` |
@@ -1578,6 +1589,10 @@ _nenhum item encontrado_
 | `MAX_TRACKING_AGE_MIN` | `15` | `supabase/functions/_shared/guardian-freshness.ts` |
 | `POD_ALERT_LOOKBACK_HOURS` | `24` | `supabase/functions/_shared/guardian-freshness.ts` |
 | `DEFAULT_TIMEOUT_MS` | `10` | `supabase/functions/_shared/http.ts` |
+| `TIMEOUT_CURTO_MS` | `10` | `supabase/functions/_shared/httpTimeout.ts` |
+| `TIMEOUT_MEDIO_MS` | `25` | `supabase/functions/_shared/httpTimeout.ts` |
+| `TIMEOUT_LONGO_MS` | `60` | `supabase/functions/_shared/httpTimeout.ts` |
+| `TIMEOUT_LOTE_MS` | `120` | `supabase/functions/_shared/httpTimeout.ts` |
 | `RISK_MEDIUM_FROM` | `2.5` | `supabase/functions/_shared/risk.ts` |
 | `RISK_HIGH_FROM` | `5` | `supabase/functions/_shared/risk.ts` |
 | `RISK_CRITICAL_FROM` | `7.5` | `supabase/functions/_shared/risk.ts` |
@@ -2170,7 +2185,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2093 testes em 208 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2110 testes em 210 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2244,6 +2259,7 @@ _nenhum item encontrado_
 | `scripts/db-audit/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
 | `scripts/lib/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
 | `src/components/layout/sidebar-config.test.ts` | 10 | buildVisibleCategories · admin enxerga todos os itens cadastrados · viewer nao recebe item nem categoria que exige admin ou manager · manager enxerga itens de manager e nao os de admin … |
+| `src/components/map/hooks/__tests__/useTrackingData.test.ts` | 10 | useTrackingData · faz o fetch inicial e popula trackingData/allTrackingData · filtra por tipo de veículo · filtra por status STOPPED … |
 | `src/hooks/__tests__/useRegionResolver.test.ts` | 10 | coordKey · arredonda para 3 casas decimais (~110m) · agrupa coordenadas muito próximas na mesma chave · gera chaves distintas para pontos distantes … |
 | `src/lib/edge-error.test.ts` | 10 | parseEdgeError · lê o formato único de erro do body do FunctionsHttpError · retorna null para erro que não é FunctionsHttpError · retorna null quando o body não traz nem  … |
 | `src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts` | 10 | matriz de special requests: tela x edge · cobre exatamente as serviceTypes do catálogo · é idêntica, código por código, em todos os veículos · não contém os códigos inventados da matriz antiga da edge … |
@@ -2284,6 +2300,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDeliveryMetrics.test.ts` | 8 | useDeliveryMetrics · deve calcular métricas de entrega corretamente · deve retornar zeros sem dados · deve propagar erro do supabase … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 8 | useLoginLockout · deve mapear checkLockout corretamente · deve retornar fallback no erro de checkLockout · deve mapear recordFailedAttempt corretamente … |
 | `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
+| `src/lib/onTimeRate.test.ts` | 8 | computeOnTimeRate · devolve null sem entrega concluida ou sem hora real · calcula sobre as entregas mensuraveis · onTimeRate … |
 | `src/lib/phone.test.ts` | 8 | validateBrazilianPhone — casos válidos · aceita %s (nacional cru) · aceita 55 sem + como código do país · validateBrazilianPhone — rejeições … |
 | `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 8 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar … |
 | `supabase/functions/bitrix24-process-queue/concurrency.test.ts` | 8 | atividade: primeira transicao cria · atividade: mesma transicao no mesmo deal NAO duplica · atividade: status diferente no mesmo deal cria · atividade: mesmo status em OUTRO deal cria (a chave e o par deal+status) … |
@@ -2293,7 +2310,6 @@ _nenhum item encontrado_
 | `scripts/db-audit/catalog-from-types.test.mjs` | 7 | catalogoDeTypes le tabelas, views, funcoes e enums do schema public · catalogoDeTypes para no export const Constants (nao reabre Enums) · catalogoDeTypes ignora campos internos (Row/Args/Returns) como objetos · catalogoDeTypes devolve a forma esperada pelo supabase-usage-guard … |
 | `scripts/db-audit/psql-safe.test.mjs` | 7 | forwards flags/args to psql without the connection string in argv · propagates psql stdin (heredoc), stdout and stderr, and its exit code · propagates a non-zero psql exit code unchanged · derives PGHOST/PGPORT/PGUSER/PGDATABASE/PGPASSFILE from DESTINO_URL and never leaks DESTINO_URL to the child … |
 | `src/components/map/__tests__/mapA11yNames.test.tsx` | 7 | etapa 82 — aria-label dos controles de mapa vem do i18n · MapHistoryPanel: botão fechar usa map.actions.closeHistory · MapHistoryPanel: em inglês o aria-label muda de idioma · MapHUD: as três ações expõem nome acessível traduzido … |
-| `src/components/map/hooks/__tests__/useTrackingData.test.ts` | 7 | useTrackingData · faz o fetch inicial e popula trackingData/allTrackingData · filtra por tipo de veículo · filtra por status STOPPED … |
 | `src/hooks/systemHealth.test.ts` | 7 | painel de saude nao mostra numero inventado (M-067) · uptime e conexoes fixas nao existem mais · a disponibilidade exibida vem da metrica real · latencia da funcao continua sendo medicao real … |
 | `src/hooks/useSLOMetrics.test.ts` | 7 | latencyBudgetConsumed · saudavel com p95 abaixo do alvo NAO aparece com 0% livre (era o bug) · saudavel com folga real mostra orcamento livre · situacao saudavel deixa orcamento livre … |
 | `src/hooks/__tests__/useContractVersionUsageMonthly.test.ts` | 7 | aggregateMonthly — consolidação da série mensal de versões · retorna vazio para entrada vazia · soma múltiplos contratos por mês e versão · ordena os meses cronologicamente (ascendente) … |
@@ -2331,6 +2347,7 @@ _nenhum item encontrado_
 | `src/hooks/jobQueueButtons.test.ts` | 5 | Fila de Jobs nao confirma acao que nao aconteceu (M-085) · nao existe mais botao de deletar que nao apaga nada · o botao do topo recarrega, nao  · o retry real continua existindo … |
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
 | `src/hooks/usePermissions.gate-error.test.ts` | 5 | usePermissions — resiliencia da query que sustenta o gate de acesso · a query de papeis tenta mais de uma vez antes de desistir · o hook expoe o erro da query de papeis para o gate diferenciar de negacao · o refetch manual inclui a query de papeis … |
+| `src/hooks/__tests__/normalizeStoppedPair.test.ts` | 5 | normalizeStoppedPair (etapa 265) · empurra o critico para acima do aviso quando o aviso sobe · mantem o critico quando o aviso continua abaixo dele · puxa o aviso para baixo do critico quando o critico desce … |
 | `src/hooks/__tests__/useAuth.cache.test.tsx` | 5 | useAuth — troca de usuário limpa o cache · SIGNED_OUT limpa o cache mesmo sem clicar em Sair · login de OUTRO usuário não herda o cache do anterior · TOKEN_REFRESHED do mesmo usuário NÃO zera o cache … |
 | `src/lib/alertRuleChannel.test.ts` | 5 | pickAlertRuleRows · devolve uma linha por tipo · a linha do canal da regra vence as outras, na ordem que vierem · sem linha do canal da regra, a primeira em ordem de canal representa o tipo … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
@@ -2351,6 +2368,7 @@ _nenhum item encontrado_
 | `src/pages/NotificationHistoryPage.geo.test.tsx` | 4 | NotificationHistoryPage — avisos geo pendentes (etapa 73) · mostra evento deferred com rótulo em PT-BR, distância e ETA · mostra no_recipient e failed como casos que exigem ação · não renderiza o card quando não há evento pendente |
 | `src/pages/__tests__/ResetPasswordPage.gate.test.tsx` | 4 | ResetPasswordPage - gate de sessao (etapa 195) · sessao comum logada NAO libera o formulario · PASSWORD_RECOVERY libera o formulario · link com type=recovery no hash libera mesmo antes do evento chegar |
 | `supabase/functions/_shared/approachRange.test.ts` | 4 | aceita raio e ETA dentro da faixa · recusa raio fora da faixa · recusa ETA fora da faixa · metadata sem os campos continua valido |
+| `supabase/functions/_shared/httpTimeout.test.ts` | 4 | comPrazo aborta o fetch que nunca responde · comPrazo deixa passar a resposta normal · comPrazo respeita o signal do chamador · ehTimeout nao confunde erro de rede com prazo |
 | `supabase/functions/job-worker/geo-freshness.test.ts` | 4 | posicao dentro da janela nao bloqueia rota/ETA · posicao velha e barrada com o motivo e a idade · tracking orfao (GPS de meses atras) nunca recalcula · sem data de atualizacao tambem bloqueia |
 | `supabase/functions/lalamove-token-refresh/session-renewal.test.ts` | 4 | refresh_token no tamanho mínimo é utilizável · refresh_token abaixo do mínimo não é utilizável · refresh_token vazio, nulo ou ausente não é utilizável · espaços nas pontas não contam como tamanho |
 | `scripts/db-audit/diff.test.mjs` | 3 | aceita estruturas identicas de bancos com identidades diferentes · retorna 1 e identifica objeto divergente · retorna 2 para manifesto invalido |
@@ -2365,7 +2383,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCronJobsHealth.test.ts` | 3 | useCronJobsHealth · deve retornar a saúde dos jobs de cron · deve propagar erro quando a RPC falha (ex.: sem permissão de admin) |
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
 | `src/hooks/__tests__/useLalamoveQuota.test.ts` | 3 | useLalamoveQuota · usa o count do banco quando a amostra de 2000 linhas é menor que a janela · não sinaliza truncamento quando a amostra cobre a janela |
-| `src/lib/onTimeRate.test.ts` | 3 | computeOnTimeRate · devolve null sem entrega concluida ou sem hora real · calcula sobre as entregas mensuraveis |
 | `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
 | `supabase/functions/_shared/alert-rule.test.ts` | 3 | uma linha por tipo · a linha do canal da regra vence, em qualquer ordem · sem a linha da regra, a primeira em ordem de canal representa o tipo |
@@ -2573,6 +2590,8 @@ _nenhum item encontrado_
 | * `true` quando a proporção de `v1` já está no/abaixo do limite seguro. */ | `src/hooks/useContractV1SunsetReadiness.ts` |
 | * Limite (p.p.) usado para decidir a remoção segura. */ | `src/hooks/useContractV1SunsetReadiness.ts` |
 | * Tendência de longo prazo do uso de versões de contrato, lida da tabela | `src/hooks/useContractVersionUsageMonthly.ts` |
+| Fonte unica: estimated_delivery (ou scheduled_at) e o prazo contratual; | `src/hooks/useDashboardStats.ts` |
+| pedido sem prazo registrado fica fora da conta, nao vira "no prazo". | `src/hooks/useDashboardStats.ts` |
 | Mesma regra dos outros painies: src/lib/deliveryDuration.ts | `src/hooks/useDeliveryMetrics.ts` |
 | resposta no maximo de linhas (1000) sem devolver erro. Acima disso o mapa | `src/hooks/useDrivers.ts` |
 | - =term     : Exact match (items must include "term" exactly) | `src/hooks/useFuseSearch.ts` |
@@ -2607,6 +2626,8 @@ _nenhum item encontrado_
 | ignoreDuplicates: gravamos apenas inserts. Regiões são determinísticas | `src/hooks/useRegionResolver.ts` |
 | Fetch all required data in parallel | `src/hooks/useSLAMetrics.ts` |
 | Falha de consulta nao pode virar "100% no prazo": quem decide o que mostrar | `src/hooks/useSLAMetrics.ts` |
+| Pontualidade vem da fonte unica (src/lib/onTimeRate.ts): pedido sem prazo | `src/hooks/useSLAMetrics.ts` |
+| registrado nao conta como no prazo. | `src/hooks/useSLAMetrics.ts` |
 | Mesma regra dos outros paineis: src/lib/deliveryDuration.ts | `src/hooks/useSLAMetrics.ts` |
 | (Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas | `src/hooks/useSLOMetrics.ts` |
 | frontend. Agora ele aparece apenas em `failureSources`. | `src/hooks/useSLOMetrics.ts` |
@@ -2628,9 +2649,10 @@ _nenhum item encontrado_
 | - `edit`: apenas após atribuição do motorista e antes da coleta. Durante | `src/lib/lalamoveOrderEdit.ts` |
 | 24 * 60) return { valid: false, iso: '', error: 'Agendamento máximo: 30 dias' }; | `src/lib/lalamoveValidation.ts` |
 | Um pedido em USD nao deve rotular um total dominado por BRL. | `src/lib/money.ts` |
-| * Percentual de entregas concluidas dentro do prazo. | `src/lib/onTimeRate.ts` |
-| Pedido sem previsao ou sem horario real conta como no prazo (mesma regra ja | `src/lib/onTimeRate.ts` |
-| usada em useSLAMetrics), por isso nao pode ser comparado com zero numerico. | `src/lib/onTimeRate.ts` |
+| nao batiam; pior, pedido sem prazo registrado entrava como "no prazo". | `src/lib/onTimeRate.ts` |
+| - Prazo contratual = `estimated_delivery`; sem ele, `scheduled_at`. | `src/lib/onTimeRate.ts` |
+| - Mensuravel = entregue (`actual_delivery`) E com prazo. `delay_minutes` e o | `src/lib/onTimeRate.ts` |
+| * Entregues sem prazo registrado: nao entram na conta, mas a tela pode citar. */ | `src/lib/onTimeRate.ts` |
 | busca NÃO pode ser local (Fuse) — filtrar só o que já está na página faz o | `src/lib/orderSearch.ts` |
 | * Também não pode ser a sintaxe estendida do Fuse (`^x`, `x$`, `=x`, `!x`): | `src/lib/orderSearch.ts` |
 | * Regra: o termo vai para o banco como ilike em três colunas, com escape do | `src/lib/orderSearch.ts` |
@@ -2676,6 +2698,10 @@ _nenhum item encontrado_
 | * fetch com prazo. Um provedor pendurado (e-mail, Slack, Bitrix24, n8n, | `supabase/functions/_shared/http.ts` |
 | WhatsApp) sem `AbortController` trava a edge function ate o limite da | `supabase/functions/_shared/http.ts` |
 | * GET com prazo, para os provedores consultados por URL. */ | `supabase/functions/_shared/http.ts` |
+| * Etapa 183: prazo em chamada de terceiro. | `supabase/functions/_shared/httpTimeout.ts` |
+| invocacao ate o limite de parede da plataforma — e, onde existe retry, cada | `supabase/functions/_shared/httpTimeout.ts` |
+| de prazo curto nao anula o cancelamento do chamador nem vice-versa. | `supabase/functions/_shared/httpTimeout.ts` |
+| * Diferencia prazo estourado de erro de rede — a mensagem vai para o log e para o 502. */ | `supabase/functions/_shared/httpTimeout.ts` |
 | o chamador deve ignorar o evento em vez de assumir um estado (o antigo | `supabase/functions/_shared/orderStatus.ts` |
 | 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em | `supabase/functions/_shared/schemas.ts` |
 | Etapa 38: Address Validation. Google-only (o Mapbox não tem equivalente; o gateway | `supabase/functions/_shared/schemas.ts` |
@@ -2709,7 +2735,9 @@ _nenhum item encontrado_
 | criam duas atividades iguais no histórico do negócio. Antes de criar a | `supabase/functions/bitrix24-process-queue/concurrency.ts` |
 | * Decide se a atividade de mudança de status já existe no negócio. | `supabase/functions/bitrix24-process-queue/concurrency.ts` |
 | (aí o chamador deve RELER o token, e não renovar de novo). | `supabase/functions/bitrix24-process-queue/concurrency.ts` |
+| Etapa 183: prazo na chamada ao Bitrix. | `supabase/functions/bitrix24-process-queue/index.ts` |
 | registrada para o negócio (etapa 199: duas execuções sobrepostas liam | `supabase/functions/bitrix24-process-queue/index.ts` |
+| Etapa 183: prazo na chamada ao Bitrix. | `supabase/functions/bitrix24-sync/index.ts` |
 | Parse configurations: a linha do canal da regra vence; sem ela, a | `supabase/functions/check-driver-alerts/index.ts` |
 | Tracking sem atualizacao recente nao pode virar alerta: os registros | `supabase/functions/check-driver-alerts/index.ts` |
 | If order is COMPLETED but no POD received after deadline | `supabase/functions/check-driver-alerts/index.ts` |
@@ -2727,6 +2755,7 @@ _nenhum item encontrado_
 | apenas em `suppliers` (sede) e `supplier_branches` (filial/CD). | `supabase/functions/external-companies/index.ts` |
 | Somente as colunas que a UI consome. `select('*')` trazia | `supabase/functions/external-companies/index.ts` |
 | Apenas administradores: leitura E escrita no banco externo rodam com a | `supabase/functions/external-db-bridge/index.ts` |
+| Etapa 183: prazo nas chamadas a Tokens API. | `supabase/functions/geo-admin/index.ts` |
 | Qual id o passo 3 do runbook deve revogar. `pickTokenToRevoke` devolve null | `supabase/functions/geo-admin/index.ts` |
 | apenas quando ele está presente. | `supabase/functions/geo-admin/rotation.ts` |
 | sozinho quando o cooldown expira. | `supabase/functions/geo-gateway/error-monitor.ts` |
@@ -2748,10 +2777,16 @@ _nenhum item encontrado_
 | `resolver.rateGuard`/`waitForCapacity` e pelo `geo_budget`, que é o limite que importa. | `supabase/functions/geo-gateway/rate-limit.ts` |
 | Um lote maior que o limite do minuto nunca cabe: recusa sem gravar o bucket. | `supabase/functions/geo-gateway/resolver.ts` |
 | (até `maxWaitMs`). Retorna `true` quando há folga; `false` se o limite continuar | `supabase/functions/geo-gateway/resolver.ts` |
+| * Etapa 183: os quatro fetch desta classe herdam o prazo do wrapper. */ | `supabase/functions/geo-gateway/providers/google.ts` |
 | ── Address Validation API (etapa 38; D7: desligada por padrão) ───────── | `supabase/functions/geo-gateway/providers/google.ts` |
 | "Timestamp must be set to a future time" — a hora chega ao servidor do Google | `supabase/functions/geo-gateway/providers/google.ts` |
+| Etapa 183: matrix de ate 625 elementos nao cabe no prazo curto. | `supabase/functions/geo-gateway/providers/google.ts` |
+| Baixa a imagem inteira: prazo de lote, mas com prazo. | `supabase/functions/geo-gateway/providers/google.ts` |
+| * Prazo por natureza da chamada. Lote de matrix/geocode recebe prazo maior em `call()`. */ | `supabase/functions/geo-gateway/providers/mapbox.ts` |
 | * HTTP com o token do provedor. `consume` diz quantos slots do rate limit esta chamada | `supabase/functions/geo-gateway/providers/mapbox.ts` |
+| Matrix/geocode-batch legitimamente passam de 25 s: vao com prazo de lote. | `supabase/functions/geo-gateway/providers/mapbox.ts` |
 | 1 slot de rate limit por consulta, não por requisição | `supabase/functions/geo-gateway/providers/mapbox.ts` |
+| Baixa a imagem inteira: prazo longo, mas com prazo. | `supabase/functions/geo-gateway/providers/mapbox.ts` |
 | * Etapa 38 do plano de 100 etapas: resultado de validação de endereço. | `supabase/functions/geo-gateway/providers/types.ts` |
 | * Etapa 38: validação de endereço. Opcional — o gateway devolve 501 quando ausente, | `supabase/functions/geo-gateway/providers/types.ts` |
 | Provedor desligado / orçamento estourado / rate limit: não é falha do job. | `supabase/functions/job-worker/index.ts` |
@@ -2797,29 +2832,11 @@ _nenhum item encontrado_
 | Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, uma UAPI | `supabase/functions/lalamove-uapi/index.ts` |
 | lenta prende a requisicao ate o limite da plataforma e o operador nao recebe | `supabase/functions/lalamove-uapi/index.ts` |
 | não pode cair na sessão nova — antes ele pegava "a linha ativa do | `supabase/functions/lalamove-uapi/index.ts` |
+| Etapa 183: prazo na chamada ao terceiro. | `supabase/functions/lalamove-uapi/index.ts` |
 | Rate limit respect | `supabase/functions/lalamove-uapi/index.ts` |
 | UAPI nem consumir rate limit. Devolve apenas metadados — o token sai | `supabase/functions/lalamove-uapi/index.ts` |
 | * `token_expires_at` é apenas a estimativa de 24 h da última renovação e NÃO | `supabase/functions/lalamove-uapi/session-health.ts` |
 | * Faixa de linhas da página (mesma regra do `range` do PostgREST). */ | `supabase/functions/lalamove-uapi/statement-items.ts` |
 | regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING'). | `supabase/functions/lalamove-webhook/index.ts` |
 | HMAC validation. | `supabase/functions/lalamove-webhook/index.ts` |
-| funcoes locais chamadas pelos dois caminhos, sem duplicar regra. | `supabase/functions/lalamove-webhook/index.ts` |
-| entao nao pode rodar depois do patch. | `supabase/functions/lalamove-webhook/index.ts` |
-| Atualiza lalamove_id somente se ainda estiver no ID antigo (evita sobrescrever migrações posteriores). | `supabase/functions/lalamove-webhook/index.ts` |
-| codigo que antes estava dentro de `index.ts`, apenas parametrizado com | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
-| atribuicao apenas troca o motorista: grava o historico e sai. | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
-| Etapa 093: pedido apagado/inexistente nao pode cair em `oldStatus = null` | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
-| (entregue/cancelado voltava a 'ON_GOING'). A regra fica em | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
-| ── HMAC Validation (FAIL-CLOSED) ── | `supabase/functions/lalamove-webhook/security.ts` |
-| nao pode gerar alerta CRITICAL de integracao. Assinatura presente e invalida | `supabase/functions/lalamove-webhook/security.ts` |
-| ── Lalamove v3 body-signature validation ── | `supabase/functions/lalamove-webhook/security.ts` |
-| 3. NÃO existe SQL cru, NÃO existe leitura de tabelas de negócio e NÃO existe | `supabase/functions/mcp-query/index.ts` |
-| `mcp_introspect`, que aceita apenas operações de uma allowlist fixa. | `supabase/functions/mcp-query/index.ts` |
-| * Normaliza os parâmetros: apenas campos conhecidos, tipos coagidos e | `supabase/functions/mcp-query/index.ts` |
-| ── 3. Validação de entrada (contrato: 422 no formato único + v1/v2) ───── | `supabase/functions/mcp-query/index.ts` |
-| Replay: o contador nao pode retroceder (0 significa "autenticador sem contador"). | `supabase/functions/passkey-login/verify.ts` |
-| Deve ser chamada periodicamente (ex: a cada hora via cron job externo) | `supabase/functions/rotate-tokens/index.ts` |
-| verify_jwt=true so a valid JWT is required, but that includes ordinary | `supabase/functions/send-notification/index.ts` |
-| lets the caller pick an arbitrary destination, so it must be restricted to | `supabase/functions/send-notification/index.ts` |
-| Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui. | `supabase/functions/send-notification/index.ts` |
-| … +25 linhas — lista completa em `context.json` | |
+| … +46 linhas — lista completa em `context.json` | |

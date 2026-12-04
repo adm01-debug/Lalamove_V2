@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 577,
- "arestas": 1914,
+ "nos": 578,
+ "arestas": 1927,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -149,20 +149,20 @@
    "importado_por": 11
   },
   {
-   "arquivo": "src/hooks/useMapbox.ts",
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 10
   },
   {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 9
+   "arquivo": "src/hooks/useMapbox.ts",
+   "importado_por": 10
   },
   {
    "arquivo": "src/lib/uapiErrors.ts",
    "importado_por": 9
   },
   {
-   "arquivo": "src/components/map/types.ts",
-   "importado_por": 8
+   "arquivo": "supabase/functions/_shared/httpTimeout.ts",
+   "importado_por": 9
   }
  ],
  "ciclos": {

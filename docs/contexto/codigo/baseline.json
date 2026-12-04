@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "7d5ce71728ab54fa2d32691c59f785886e9d6b1b",
+  "commit": "baa8f68a7eac1e6a393da81dba0fc7c7b0d8722e",
   "branch": "main",
-  "data_commit": "2026-12-04T09:36:47-03:00",
+  "data_commit": "2026-12-04T10:19:19-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "baa8f68",
+    "data": "2026-12-04",
+    "assunto": "fix(interface): alerta critico nunca fica abaixo do aviso e bloqueio pede confirmacao (etapas 265, 266) (#687)"
+   },
+   {
+    "sha": "f5d39bb",
+    "data": "2026-12-04",
+    "assunto": "chore(ci): remove .lintstagedrc que nenhum hook lia (etapa 291) (#688)"
+   },
+   {
+    "sha": "38a5d0e",
+    "data": "2026-12-04",
+    "assunto": "fix: pontualidade com uma única fórmula em todas as telas (etapa 089) (#636)"
+   },
+   {
+    "sha": "d967914",
+    "data": "2026-12-04",
+    "assunto": "fix(dashboard): mapa hero ocupa a altura do cartao (etapa 209) (#685)"
+   },
+   {
+    "sha": "22092ee",
+    "data": "2026-12-04",
+    "assunto": "fix(integracoes): prazo nas chamadas a Lalamove, Mapbox, Google, Bitrix, WhatsApp e IA (#663)"
+   },
+   {
+    "sha": "398e80b",
+    "data": "2026-12-04",
+    "assunto": "perf(mapa): evento de GPS atualiza a linha em vez de refazer a consulta inteira (#662)"
+   },
    {
     "sha": "7d5ce71",
     "data": "2026-12-04",
@@ -101,51 +131,21 @@
     "sha": "908de90",
     "data": "2026-12-04",
     "assunto": "fix(bitrix24): fila nao duplica atividade e refresh de token vira condicional (#675)"
-   },
-   {
-    "sha": "3e499d2",
-    "data": "2026-12-04",
-    "assunto": "ci: liga a cobertura do vitest e aplica o piso real medido (#678)"
-   },
-   {
-    "sha": "2438c93",
-    "data": "2026-12-04",
-    "assunto": "ci: adiciona timeout e concurrency em todos os jobs do ci.yml (#677)"
-   },
-   {
-    "sha": "96f7f5a",
-    "data": "2026-12-04",
-    "assunto": "fix(auth): limpa cache quando a sessão troca de usuário (#676)"
-   },
-   {
-    "sha": "8125b8d",
-    "data": "2026-12-04",
-    "assunto": "fix(regras de risco): campos oferecidos na tela passam a pesar na avaliacao (#626)"
-   },
-   {
-    "sha": "17242ec",
-    "data": "2026-12-04",
-    "assunto": "fix(avaliacoes): failure_rate em percentual grava e erros de escrita deixam de sumir (#628)"
-   },
-   {
-    "sha": "b521ca1",
-    "data": "2026-12-04",
-    "assunto": "fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)"
    }
   ],
-  "arquivos_mudados_7d": 337,
+  "arquivos_mudados_7d": 349,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 105
+    "mudancas": 107
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 68
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 42
+    "mudancas": 44
    },
    {
     "pasta": "src/components/orders",
@@ -172,11 +172,19 @@
     "mudancas": 24
    },
    {
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 24
+   },
+   {
     "pasta": "supabase/functions/lalamove-uapi",
+    "mudancas": 24
+   },
+   {
+    "pasta": "supabase/functions/send-notification",
     "mudancas": 23
    },
    {
-    "pasta": "supabase/functions/geo-gateway",
+    "pasta": "src/components/dashboard",
     "mudancas": 22
    },
    {
@@ -184,22 +192,14 @@
     "mudancas": 22
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 22
-   },
-   {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 21
-   },
-   {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/lib/__tests__",
     "mudancas": 21
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
@@ -230,6 +230,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "scripts/uapi-collector/collect.mjs",
     "mudancas": 11
    },
@@ -240,14 +244,6 @@
    {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 10
    },
    {
     "arquivo": "src/App.tsx",
@@ -268,6 +264,10 @@
    {
     "arquivo": "package.json",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
@@ -294,7 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/LalamoveSettingsPage.tsx",
+    "arquivo": "src/hooks/useSLAMetrics.ts",
     "mudancas": 7
    }
   ],
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1262,
-  "arquivos_codigo": 828,
-  "linhas_codigo": 153599,
+  "arquivos_total": 1264,
+  "arquivos_codigo": 831,
+  "linhas_codigo": 154014,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 222,
   "cron_jobs": 24,
-  "testes": 258,
+  "testes": 260,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -520,11 +520,11 @@
   },
   "src/components": {
    "arquivos": 172,
-   "linhas": 30723
+   "linhas": 30889
   },
   "src/hooks": {
-   "arquivos": 128,
-   "linhas": 20983
+   "arquivos": 129,
+   "linhas": 21034
   },
   "src/i18n": {
    "arquivos": 1,
@@ -536,7 +536,7 @@
   },
   "src/lib": {
    "arquivos": 79,
-   "linhas": 6274
+   "linhas": 6354
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 97,
-   "linhas": 22339
+   "linhas": 22336
   },
   "src/services": {
    "arquivos": 1,
@@ -563,8 +563,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 178,
-   "linhas": 36000
+   "arquivos": 180,
+   "linhas": 36121
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -586,11 +586,11 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1557
+   "linhas": 1558
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1384
+   "linhas": 1386
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
@@ -602,7 +602,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-   "linhas": 1195
+   "linhas": 1199
   },
   {
    "arquivo": "src/pages/MessagingSettingsPage.tsx",
@@ -618,7 +618,7 @@
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",
-   "linhas": 1033
+   "linhas": 1071
   },
   {
    "arquivo": "src/pages/MapsSettingsPage.tsx",
@@ -658,7 +658,7 @@
   },
   {
    "arquivo": "src/hooks/useAdvancedReports.ts",
-   "linhas": 557
+   "linhas": 558
   },
   {
    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
@@ -677,8 +677,8 @@
    "linhas": 529
   },
   {
-   "arquivo": "src/components/dashboard/OrdersTable.tsx",
-   "linhas": 504
+   "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
+   "linhas": 511
   }
  ],
  "qualidade": {
@@ -687,7 +687,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
-  "arquivos_acima_500_linhas": 25
+  "arquivos_acima_500_linhas": 26
  },
  "todos": [
   {
@@ -716,7 +716,7 @@
   },
   {
    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
-   "linha": 345,
+   "linha": 355,
    "tipo": "TODO",
    "texto": "o resto de `p` (geometries, overview, steps,"
   },

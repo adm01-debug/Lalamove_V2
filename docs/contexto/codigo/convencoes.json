@@ -21,8 +21,8 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (79)",
-   "co-localizado (__tests__) (71)",
+   "supabase/functions/<edge> (80)",
+   "co-localizado (__tests__) (72)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(etapa-175): teto explicito e visivel nas consultas de driver_incidents (#659)",
-   "chore(docs): progresso marca as etapas ja resolvidas por PRs mergeadas (#684)",
-   "chore(risco): remove copia morta calculo de risco do front (etapa 207) (#682)",
-   "chore(ci): coverage/ entra no .gitignore (#683)",
-   "fix(contrato): geo-admin entra no registro de contratos (etapa 206) (#681)"
+   "fix(interface): alerta critico nunca fica abaixo do aviso e bloqueio pede confirmacao (etapas 265, 266) (#687)",
+   "chore(ci): remove .lintstagedrc que nenhum hook lia (etapa 291) (#688)",
+   "fix: pontualidade com uma única fórmula em todas as telas (etapa 089) (#636)",
+   "fix(dashboard): mapa hero ocupa a altura do cartao (etapa 209) (#685)",
+   "fix(integracoes): prazo nas chamadas a Lalamove, Mapbox, Google, Bitrix, WhatsApp e IA (#663)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

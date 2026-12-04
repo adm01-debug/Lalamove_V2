@@ -424,7 +424,7 @@
     "LiveMapPlaceholder"
    ],
    "export_default": null,
-   "linhas": 51,
+   "linhas": 49,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -1105,7 +1105,7 @@
     "OrderDetailModal"
    ],
    "export_default": null,
-   "linhas": 1033,
+   "linhas": 1071,
    "dominio": "components/orders",
    "hooks_locais": [
     "useEvaluateDriver",
@@ -1265,7 +1265,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "orfao": false
   },
   {
@@ -2518,7 +2518,7 @@
     "DashboardRedesigned"
    ],
    "export_default": null,
-   "linhas": 476,
+   "linhas": 475,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveAlerts",

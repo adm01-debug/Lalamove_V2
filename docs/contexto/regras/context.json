@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7d5ce71728ab54fa2d32691c59f785886e9d6b1b",
+  "sha": "baa8f68a7eac1e6a393da81dba0fc7c7b0d8722e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 13:06 UTC",
-  "files_total": 1258,
-  "code_files": 1069,
-  "code_lines": 176459
+  "generated_at": "2026-12-04 14:23 UTC",
+  "files_total": 1260,
+  "code_files": 1072,
+  "code_lines": 176874
  },
  "version": "1.3.2",
- "facts_hash": "e2e72686bf6ad88c",
+ "facts_hash": "237fe5becdf1fd42",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 464,
+   ".ts": 467,
    ".tsx": 249,
    ".sql": 233,
    ".mjs": 111,
@@ -18605,7 +18605,7 @@
      "get-mapbox-token"
     ],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -19175,7 +19175,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
@@ -19235,7 +19235,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -19390,7 +19390,7 @@
      "get_cron_jobs_health",
      "get_user_permissions"
     ],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "*",
@@ -22638,7 +22638,7 @@
   {
    "module": "src/components",
    "files": 172,
-   "lines": 30723,
+   "lines": 30889,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22816,8 +22816,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 128,
-   "lines": 20983,
+   "files": 129,
+   "lines": 21034,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -22881,7 +22881,7 @@
     "useAdvancedReports.ts: AdvancedReportFilters, DEFAULT_FILTERS, CostSummary, PerformanceSummary, GeoRow, WeightedGeoPoint",
     "useAlertConfigurations.ts: AlertConfigConflictError, AlertConfiguration, useAlertConfigurations, useUpdateAlertConfiguration, useCreateAlertConfiguration, useDeleteAlertConfiguration",
     "useAlertGrouping.ts: GroupBy, SortBy, ViewMode, GroupedAlerts, alertIcons, severityConfig",
-    "useAlertSettings.ts: AlertSettings, defaultAlertSettings, useAlertSettings",
+    "useAlertSettings.ts: AlertSettings, normalizeStoppedPair, defaultAlertSettings, useAlertSettings",
     "useAnalyticsData.ts: AnalyticsData, calcChangePercent, analyticsChange, countDrivers, previousWindow, useAnalyticsData",
     "useApprovalActions.ts: useApprovalActions",
     "useAuth.tsx: AuthProvider, useAuth",
@@ -23078,7 +23078,7 @@
   {
    "module": "src/lib",
    "files": 79,
-   "lines": 6274,
+   "lines": 6354,
    "tables": [],
    "exports": [
     "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
@@ -23105,7 +23105,7 @@
     "lazyWithRetry.ts: lazyWithRetry",
     "localDay.ts: OPERATION_TIME_ZONE, localDayKey, localDayLabel",
     "money.ts: cents, sumCents, dominantCurrency",
-    "onTimeRate.ts: OnTimeOrderLike, computeOnTimeRate",
+    "onTimeRate.ts: OnTimeOrder, isOnTimeMeasurable, isOnTime, OnTimeResult, onTimeRate, computeOnTimeRate",
     "orderErrors.ts: OrderErrorField, ParsedOrderError, parseOrderError",
     "orderSearch.ts: UNSUPPORTED_OPERATORS, escapeFilterValue, splitSearchTerms, usesUnsupportedOperator, buildOrdersFilter",
     "phone.ts: PhoneValidationResult, validateBrazilianPhone, maskBrazilianPhone, toWhatsAppUrl",
@@ -23235,7 +23235,7 @@
   {
    "module": "src/pages",
    "files": 97,
-   "lines": 22339,
+   "lines": 22336,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23505,8 +23505,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 178,
-   "lines": 36000,
+   "files": 180,
+   "lines": 36121,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23568,6 +23568,7 @@
     "geo-precision.ts: GeoPrecision, ACCURACY_TO_PRECISION, precisionFromAccuracy",
     "guardian-freshness.ts: MAX_TRACKING_AGE_MIN, POD_ALERT_LOOKBACK_HOURS, trackingAgeMinutes, isRecent, isTrackingFresh, isWithinLookbackHours",
     "http.ts: DEFAULT_TIMEOUT_MS, JsonPostResult, JsonPostOptions, timeoutError, postJson, postRaw",
+    "httpTimeout.ts: TIMEOUT_CURTO_MS, TIMEOUT_MEDIO_MS, TIMEOUT_LONGO_MS, TIMEOUT_LOTE_MS, comPrazo, ehTimeout",
     "logger.ts: logger",
     "orderStatus.ts: RANK, TERMINAL, LALAMOVE_TO_INTERNAL, mapLalamoveStatus, TransitionDecision, decideTransition",
     "phone.ts: normalizePhone, maskPhone, isDeliverablePhone, resolveGeoRecipient",
@@ -23597,8 +23598,7 @@
     "failover.ts: isFailoverWorthy, FailoverResolver, FailoverDeps, FailoverOutcome, callWithFailover",
     "index.ts: DEFAULT_SETTINGS",
     "metering.ts: CACHE_TTL_S, resolveTtl, sha256, stableStringify, cacheKey, cacheGet",
-    "polyline.ts: decodePolyline, encodePolyline, simplify",
-    "rate-limit.ts: userAllowed, uidFromJwt"
+    "polyline.ts: decodePolyline, encodePolyline, simplify"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -23639,6 +23639,8 @@
     "supabase/functions/_shared/guardian-freshness.ts",
     "supabase/functions/_shared/http.test.ts",
     "supabase/functions/_shared/http.ts",
+    "supabase/functions/_shared/httpTimeout.test.ts",
+    "supabase/functions/_shared/httpTimeout.ts",
     "supabase/functions/_shared/logger.ts",
     "supabase/functions/_shared/orderStatus.test.ts",
     "supabase/functions/_shared/orderStatus.ts",
@@ -23695,9 +23697,7 @@
     "supabase/functions/geo-gateway/budget-error.test.ts",
     "supabase/functions/geo-gateway/error-monitor.test.ts",
     "supabase/functions/geo-gateway/error-monitor.ts",
-    "supabase/functions/geo-gateway/failover.test.ts",
-    "supabase/functions/geo-gateway/failover.ts",
-    "supabase/functions/geo-gateway/google.test.ts"
+    "supabase/functions/geo-gateway/failover.test.ts"
    ]
   },
   {
@@ -29081,6 +29081,14 @@
     "text": "* Tendência de longo prazo do uso de versões de contrato, lida da tabela"
    },
    {
+    "file": "src/hooks/useDashboardStats.ts",
+    "text": "Fonte unica: estimated_delivery (ou scheduled_at) e o prazo contratual;"
+   },
+   {
+    "file": "src/hooks/useDashboardStats.ts",
+    "text": "pedido sem prazo registrado fica fora da conta, nao vira \"no prazo\"."
+   },
+   {
     "file": "src/hooks/useDeliveryMetrics.ts",
     "text": "Mesma regra dos outros painies: src/lib/deliveryDuration.ts"
    },
@@ -29218,6 +29226,14 @@
    },
    {
     "file": "src/hooks/useSLAMetrics.ts",
+    "text": "Pontualidade vem da fonte unica (src/lib/onTimeRate.ts): pedido sem prazo"
+   },
+   {
+    "file": "src/hooks/useSLAMetrics.ts",
+    "text": "registrado nao conta como no prazo."
+   },
+   {
+    "file": "src/hooks/useSLAMetrics.ts",
     "text": "Mesma regra dos outros paineis: src/lib/deliveryDuration.ts"
    },
    {
@@ -29302,15 +29318,19 @@
    },
    {
     "file": "src/lib/onTimeRate.ts",
-    "text": "* Percentual de entregas concluidas dentro do prazo."
+    "text": "nao batiam; pior, pedido sem prazo registrado entrava como \"no prazo\"."
    },
    {
     "file": "src/lib/onTimeRate.ts",
-    "text": "Pedido sem previsao ou sem horario real conta como no prazo (mesma regra ja"
+    "text": "- Prazo contratual = `estimated_delivery`; sem ele, `scheduled_at`."
    },
    {
     "file": "src/lib/onTimeRate.ts",
-    "text": "usada em useSLAMetrics), por isso nao pode ser comparado com zero numerico."
+    "text": "- Mensuravel = entregue (`actual_delivery`) E com prazo. `delay_minutes` e o"
+   },
+   {
+    "file": "src/lib/onTimeRate.ts",
+    "text": "* Entregues sem prazo registrado: nao entram na conta, mas a tela pode citar. */"
    },
    {
     "file": "src/lib/orderSearch.ts",
@@ -29493,6 +29513,22 @@
     "text": "* GET com prazo, para os provedores consultados por URL. */"
    },
    {
+    "file": "supabase/functions/_shared/httpTimeout.ts",
+    "text": "* Etapa 183: prazo em chamada de terceiro."
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.ts",
+    "text": "invocacao ate o limite de parede da plataforma — e, onde existe retry, cada"
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.ts",
+    "text": "de prazo curto nao anula o cancelamento do chamador nem vice-versa."
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.ts",
+    "text": "* Diferencia prazo estourado de erro de rede — a mensagem vai para o log e para o 502. */"
+   },
+   {
     "file": "supabase/functions/_shared/orderStatus.ts",
     "text": "o chamador deve ignorar o evento em vez de assumir um estado (o antigo"
    },
@@ -29626,7 +29662,15 @@
    },
    {
     "file": "supabase/functions/bitrix24-process-queue/index.ts",
+    "text": "Etapa 183: prazo na chamada ao Bitrix."
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/index.ts",
     "text": "registrada para o negócio (etapa 199: duas execuções sobrepostas liam"
+   },
+   {
+    "file": "supabase/functions/bitrix24-sync/index.ts",
+    "text": "Etapa 183: prazo na chamada ao Bitrix."
    },
    {
     "file": "supabase/functions/check-driver-alerts/index.ts",
@@ -29695,6 +29739,10 @@
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "text": "Apenas administradores: leitura E escrita no banco externo rodam com a"
+   },
+   {
+    "file": "supabase/functions/geo-admin/index.ts",
+    "text": "Etapa 183: prazo nas chamadas a Tokens API."
    },
    {
     "file": "supabase/functions/geo-admin/index.ts",
@@ -29782,6 +29830,10 @@
    },
    {
     "file": "supabase/functions/geo-gateway/providers/google.ts",
+    "text": "* Etapa 183: os quatro fetch desta classe herdam o prazo do wrapper. */"
+   },
+   {
+    "file": "supabase/functions/geo-gateway/providers/google.ts",
     "text": "── Address Validation API (etapa 38; D7: desligada por padrão) ─────────"
    },
    {
@@ -29789,12 +29841,32 @@
     "text": "\"Timestamp must be set to a future time\" — a hora chega ao servidor do Google"
    },
    {
+    "file": "supabase/functions/geo-gateway/providers/google.ts",
+    "text": "Etapa 183: matrix de ate 625 elementos nao cabe no prazo curto."
+   },
+   {
+    "file": "supabase/functions/geo-gateway/providers/google.ts",
+    "text": "Baixa a imagem inteira: prazo de lote, mas com prazo."
+   },
+   {
+    "file": "supabase/functions/geo-gateway/providers/mapbox.ts",
+    "text": "* Prazo por natureza da chamada. Lote de matrix/geocode recebe prazo maior em `call()`. */"
+   },
+   {
     "file": "supabase/functions/geo-gateway/providers/mapbox.ts",
     "text": "* HTTP com o token do provedor. `consume` diz quantos slots do rate limit esta chamada"
    },
    {
     "file": "supabase/functions/geo-gateway/providers/mapbox.ts",
+    "text": "Matrix/geocode-batch legitimamente passam de 25 s: vao com prazo de lote."
+   },
+   {
+    "file": "supabase/functions/geo-gateway/providers/mapbox.ts",
     "text": "1 slot de rate limit por consulta, não por requisição"
+   },
+   {
+    "file": "supabase/functions/geo-gateway/providers/mapbox.ts",
+    "text": "Baixa a imagem inteira: prazo longo, mas com prazo."
    },
    {
     "file": "supabase/functions/geo-gateway/providers/types.ts",
@@ -29978,6 +30050,10 @@
    },
    {
     "file": "supabase/functions/lalamove-uapi/index.ts",
+    "text": "Etapa 183: prazo na chamada ao terceiro."
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/index.ts",
     "text": "Rate limit respect"
    },
    {
@@ -30065,6 +30141,10 @@
     "text": "Deve ser chamada periodicamente (ex: a cada hora via cron job externo)"
    },
    {
+    "file": "supabase/functions/route-analyzer/index.ts",
+    "text": "Etapa 183: inferencia de IA demora; prazo longo, mas com prazo."
+   },
+   {
     "file": "supabase/functions/send-notification/index.ts",
     "text": "verify_jwt=true so a valid JWT is required, but that includes ordinary"
    },
@@ -30083,6 +30163,10 @@
    {
     "file": "supabase/functions/send-notification/index.ts",
     "text": "Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os"
+   },
+   {
+    "file": "supabase/functions/send-notification/index.ts",
+    "text": "Etapa 183: o prazo vem do `timeoutMs` do postRaw (DEFAULT_TIMEOUT_MS)."
    },
    {
     "file": "supabase/functions/send-notification/recipients.ts",
@@ -33391,6 +33475,16 @@
     "value": "60"
    },
    {
+    "file": "src/components/map/hooks/useTrackingData.ts",
+    "name": "EVENT_BATCH_MS",
+    "value": "400"
+   },
+   {
+    "file": "src/components/map/hooks/useTrackingData.ts",
+    "name": "REFRESH_INTERVAL_MS",
+    "value": "30"
+   },
+   {
     "file": "src/components/map/hooks/useTrackingTrails.ts",
     "name": "POINTS_PER_ORDER",
     "value": "60"
@@ -33709,6 +33803,26 @@
     "file": "supabase/functions/_shared/http.ts",
     "name": "DEFAULT_TIMEOUT_MS",
     "value": "10"
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.ts",
+    "name": "TIMEOUT_CURTO_MS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.ts",
+    "name": "TIMEOUT_MEDIO_MS",
+    "value": "25"
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.ts",
+    "name": "TIMEOUT_LONGO_MS",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.ts",
+    "name": "TIMEOUT_LOTE_MS",
+    "value": "120"
    },
    {
     "file": "supabase/functions/_shared/risk.ts",
@@ -34682,6 +34796,12 @@
     "field": "type",
     "value": "LineString",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/map/hooks/useTrackingData.ts",
+    "field": "tracking_status",
+    "value": "INACTIVE",
+    "kind": "compara"
    },
    {
     "file": "src/components/map/hooks/useTrackingData.ts",
@@ -36475,12 +36595,6 @@
     "file": "src/lib/lalamoveOrderEdit.ts",
     "field": "status",
     "value": "ASSIGNING_DRIVER",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/onTimeRate.ts",
-    "field": "status",
-    "value": "COMPLETED",
     "kind": "compara"
    },
    {
@@ -38424,6 +38538,18 @@
     "body": "void,"
    },
    {
+    "file": "src/components/map/hooks/useTrackingData.ts",
+    "name": "aplicarDados",
+    "params": "linhas: TrackingData[]",
+    "body": "allDataRef.current = linhas; setAllTrackingData(linhas); setTrackingData(filtrar(linhas, vehicleFilter, statusFilter));"
+   },
+   {
+    "file": "src/components/map/hooks/useTrackingData.ts",
+    "name": "aplicarEvento",
+    "params": "payload: TrackingEventPayload",
+    "body": "const linha = payload.new ?? undefined; const id = linha?.id ?? payload.old?.id; if (!id) return; if (payload.eventType === 'DELETE' || linha?.tracking_status === 'INACTIVE') { aplicarDados(allDataRef.current.filter(t => t.id !== id)); return; } if (!linha) return; const mesclado = allDataRef.current.map(t => t.id === id ? { ...t, ...(linha as TrackingData), driver: t.driver, order: t.order } : t, ); aplicarDados(mesclado);"
+   },
+   {
     "file": "src/components/orders/ImportCSVDialog.tsx",
     "name": "applyColumn",
     "params": "column: string | null",
@@ -38594,8 +38720,8 @@
    {
     "file": "src/lib/onTimeRate.ts",
     "name": "computeOnTimeRate",
-    "params": "orders: OnTimeOrderLike[]",
-    "body": "const completed = orders.filter((o) => o.status === \"COMPLETED\"); const measurable = completed.filter((o) => o.estimated_delivery && o.actual_delivery); if (completed.length === 0 || measurable.length === 0) return null; const onTime = measurable.filter( (o) => new Date(o.actual_delivery as string) <= new Date(o.estimated_delivery as string) ).length; return Math.round((onTime / measurable.length) * 100);"
+    "params": "orders: readonly OnTimeOrder[]",
+    "body": "return onTimeRate(orders).rate;"
    },
    {
     "file": "src/lib/phone.ts",
@@ -41131,7 +41257,19 @@
    },
    {
     "file": "src/components/map/hooks/__tests__/useTrackingData.test.ts",
-    "name": "faz polling a cada 5 segundos"
+    "name": "usa o intervalo como rede de seguranca (30 s)"
+   },
+   {
+    "file": "src/components/map/hooks/__tests__/useTrackingData.test.ts",
+    "name": "aplica o evento de GPS na linha existente sem refazer a consulta"
+   },
+   {
+    "file": "src/components/map/hooks/__tests__/useTrackingData.test.ts",
+    "name": "reavalia o filtro na linha mesclada (nao deixa linha filtrável reaparecer)"
+   },
+   {
+    "file": "src/components/map/hooks/__tests__/useTrackingData.test.ts",
+    "name": "remove a linha quando o tracking e encerrado ou apagado"
    },
    {
     "file": "src/components/orders/AddressAutocomplete.test.tsx",
@@ -41740,6 +41878,26 @@
    {
     "file": "src/hooks/useSLOMetrics.test.ts",
     "name": "acima do tolerado satura em 999 e nao fica negativo"
+   },
+   {
+    "file": "src/hooks/__tests__/normalizeStoppedPair.test.ts",
+    "name": "normalizeStoppedPair (etapa 265)"
+   },
+   {
+    "file": "src/hooks/__tests__/normalizeStoppedPair.test.ts",
+    "name": "empurra o critico para acima do aviso quando o aviso sobe"
+   },
+   {
+    "file": "src/hooks/__tests__/normalizeStoppedPair.test.ts",
+    "name": "mantem o critico quando o aviso continua abaixo dele"
+   },
+   {
+    "file": "src/hooks/__tests__/normalizeStoppedPair.test.ts",
+    "name": "puxa o aviso para baixo do critico quando o critico desce"
+   },
+   {
+    "file": "src/hooks/__tests__/normalizeStoppedPair.test.ts",
+    "name": "nao mexe em outros campos"
    },
    {
     "file": "src/hooks/__tests__/realtimeChannels.test.ts",
@@ -43100,6 +43258,26 @@
    {
     "file": "src/lib/onTimeRate.test.ts",
     "name": "calcula sobre as entregas mensuraveis"
+   },
+   {
+    "file": "src/lib/onTimeRate.test.ts",
+    "name": "onTimeRate"
+   },
+   {
+    "file": "src/lib/onTimeRate.test.ts",
+    "name": "pedido entregue sem prazo registrado nao vira "
+   },
+   {
+    "file": "src/lib/onTimeRate.test.ts",
+    "name": "usa scheduled_at quando nao ha estimated_delivery"
+   },
+   {
+    "file": "src/lib/onTimeRate.test.ts",
+    "name": "sem prazo e sem status usa o sinal de delay_minutes"
+   },
+   {
+    "file": "src/lib/onTimeRate.test.ts",
+    "name": "pedido ainda nao entregue nunca e mensuravel"
    },
    {
     "file": "src/lib/orderErrors.test.ts",
@@ -45032,6 +45210,22 @@
    {
     "file": "supabase/functions/_shared/http.test.ts",
     "name": "http: default de prazo e 10s e a mensagem traz o valor"
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.test.ts",
+    "name": "comPrazo aborta o fetch que nunca responde"
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.test.ts",
+    "name": "comPrazo deixa passar a resposta normal"
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.test.ts",
+    "name": "comPrazo respeita o signal do chamador"
+   },
+   {
+    "file": "supabase/functions/_shared/httpTimeout.test.ts",
+    "name": "ehTimeout nao confunde erro de rede com prazo"
    },
    {
     "file": "supabase/functions/_shared/orderStatus.test.ts",
@@ -53660,7 +53854,6 @@
       "compara:src/hooks/useDeliveryHeatmapData.ts",
       "compara:src/hooks/useDeliveryMetrics.ts",
       "compara:src/hooks/useSLAMetrics.ts",
-      "compara:src/lib/onTimeRate.ts",
       "compara:src/pages/DashboardRedesigned.tsx",
       "compara:src/pages/JobQueuePage.tsx",
       "compara:src/pages/OrdersPage.tsx",
@@ -54043,6 +54236,9 @@
      ]
     },
     "tracking_status": {
+     "INACTIVE": [
+      "compara:src/components/map/hooks/useTrackingData.ts"
+     ],
      "ACTIVE": [
       "compara:src/components/orders/OrderDetailModal.tsx",
       "filtra:src/components/map/hooks/useTrackingData.ts",
@@ -65693,7 +65889,7 @@
   },
   "src/components/dashboard/LiveMapPlaceholder.tsx": {
    "path": "src/components/dashboard/LiveMapPlaceholder.tsx",
-   "lines": 51,
+   "lines": 49,
    "exports": [
     "function LiveMapPlaceholder"
    ],
@@ -66855,9 +67051,11 @@
   },
   "src/components/map/hooks/useTrackingData.ts": {
    "path": "src/components/map/hooks/useTrackingData.ts",
-   "lines": 115,
+   "lines": 184,
    "exports": [
     "interface TrackingData",
+    "const EVENT_BATCH_MS",
+    "const REFRESH_INTERVAL_MS",
     "function useTrackingData"
    ],
    "tables": [
@@ -66871,7 +67069,22 @@
      "tracking_status"
     ]
    },
+   "params": [
+    {
+     "name": "EVENT_BATCH_MS",
+     "value": "400"
+    },
+    {
+     "name": "REFRESH_INTERVAL_MS",
+     "value": "30"
+    }
+   ],
    "status_values": [
+    {
+     "field": "tracking_status",
+     "value": "INACTIVE",
+     "kind": "compara"
+    },
     {
      "field": "tracking_status",
      "value": "ACTIVE",
@@ -66880,6 +67093,18 @@
    ],
    "hooks": [
     "useTrackingData"
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarDados",
+     "params": "linhas: TrackingData[]",
+     "body": "allDataRef.current = linhas; setAllTrackingData(linhas); setTrackingData(filtrar(linhas, vehicleFilter, statusFilter));"
+    },
+    {
+     "name": "aplicarEvento",
+     "params": "payload: TrackingEventPayload",
+     "body": "const linha = payload.new ?? undefined; const id = linha?.id ?? payload.old?.id; if (!id) return; if (payload.eventType === 'DELETE' || linha?.tracking_status === 'INACTIVE') { aplicarDados(allDataRef.current.filter(t => t.id !== id)); return; } if (!linha) return; const mesclado = allDataRef.current.map(t => t.id === id ? { ...t, ...(linha as TrackingData), driver: t.driver, order: t.order } : t, ); aplicarDados(mesclado);"
+    }
    ]
   },
   "src/components/map/hooks/useTrackingTrails.ts": {
@@ -66993,7 +67218,7 @@
   },
   "src/components/map/hooks/__tests__/useTrackingData.test.ts": {
    "path": "src/components/map/hooks/__tests__/useTrackingData.test.ts",
-   "lines": 146,
+   "lines": 207,
    "is_test": true,
    "tests": [
     "useTrackingData",
@@ -67002,7 +67227,10 @@
     "filtra por status STOPPED",
     "filtra por status OFF_ROUTE e IN_TRANSIT",
     "remove o canal Realtime ao desmontar",
-    "faz polling a cada 5 segundos"
+    "usa o intervalo como rede de seguranca (30 s)",
+    "aplica o evento de GPS na linha existente sem refazer a consulta",
+    "reavalia o filtro na linha mesclada (nao deixa linha filtrável reaparecer)",
+    "remove a linha quando o tracking e encerrado ou apagado"
    ]
   },
   "src/components/notifications/NotificationPreferences.tsx": {
@@ -67313,7 +67541,7 @@
   },
   "src/components/orders/OrderDetailModal.tsx": {
    "path": "src/components/orders/OrderDetailModal.tsx",
-   "lines": 1033,
+   "lines": 1071,
    "exports": [
     "const OrderDetailModal"
    ],
@@ -68880,7 +69108,7 @@
   },
   "src/hooks/useAdvancedReports.ts": {
    "path": "src/hooks/useAdvancedReports.ts",
-   "lines": 557,
+   "lines": 558,
    "exports": [
     "interface AdvancedReportFilters",
     "const DEFAULT_FILTERS",
@@ -69044,9 +69272,10 @@
   },
   "src/hooks/useAlertSettings.ts": {
    "path": "src/hooks/useAlertSettings.ts",
-   "lines": 162,
+   "lines": 183,
    "exports": [
     "interface AlertSettings",
+    "function normalizeStoppedPair",
     "const defaultAlertSettings",
     "function useAlertSettings"
    ],
@@ -70056,7 +70285,7 @@
   },
   "src/hooks/useDashboardStats.ts": {
    "path": "src/hooks/useDashboardStats.ts",
-   "lines": 156,
+   "lines": 150,
    "exports": [
     "type DashboardStatsResult",
     "function useDashboardStats"
@@ -70143,6 +70372,10 @@
      "value": "COMPLETED",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "Fonte unica: estimated_delivery (ou scheduled_at) e o prazo contratual;",
+    "pedido sem prazo registrado fica fora da conta, nao vira \"no prazo\"."
    ],
    "hooks": [
     "useDashboardStats"
@@ -72835,7 +73068,7 @@
   },
   "src/hooks/useSLAMetrics.ts": {
    "path": "src/hooks/useSLAMetrics.ts",
-   "lines": 209,
+   "lines": 205,
    "exports": [
     "interface SLAMetrics",
     "function useSLAMetrics"
@@ -72902,6 +73135,8 @@
    "rule_comments": [
     "Fetch all required data in parallel",
     "Falha de consulta nao pode virar \"100% no prazo\": quem decide o que mostrar",
+    "Pontualidade vem da fonte unica (src/lib/onTimeRate.ts): pedido sem prazo",
+    "registrado nao conta como no prazo.",
     "Mesma regra dos outros paineis: src/lib/deliveryDuration.ts"
    ],
    "hooks": [
@@ -73664,6 +73899,18 @@
     "5000"
    ]
   },
+  "src/hooks/__tests__/normalizeStoppedPair.test.ts": {
+   "path": "src/hooks/__tests__/normalizeStoppedPair.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "normalizeStoppedPair (etapa 265)",
+    "empurra o critico para acima do aviso quando o aviso sobe",
+    "mantem o critico quando o aviso continua abaixo dele",
+    "puxa o aviso para baixo do critico quando o critico desce",
+    "nao mexe em outros campos"
+   ]
+  },
   "src/hooks/__tests__/realtimeChannels.test.ts": {
    "path": "src/hooks/__tests__/realtimeChannels.test.ts",
    "lines": 95,
@@ -73791,13 +74038,14 @@
   },
   "src/hooks/__tests__/useDashboardStats.test.ts": {
    "path": "src/hooks/__tests__/useDashboardStats.test.ts",
-   "lines": 199,
+   "lines": 200,
    "is_test": true,
    "rule_comments": [
     "With no deliveries the dashboard must report real zeros, not fabricated defaults.",
     "O limite de \"hoje\" é a meia-noite de São Paulo (UTC-3, sem horário de verão"
    ],
    "temporal": [
+    "const due = new Date(now.getTime() + 10 * 60 * 1000);",
     "const estimated = new Date(now.getTime() + 10 * 60 * 1000);",
     "const scheduled = new Date(now.getTime() - 30 * 60 * 1000);"
    ],
@@ -74975,38 +75223,42 @@
   },
   "src/lib/onTimeRate.test.ts": {
    "path": "src/lib/onTimeRate.test.ts",
-   "lines": 30,
+   "lines": 57,
    "is_test": true,
    "tests": [
     "computeOnTimeRate",
     "devolve null sem entrega concluida ou sem hora real",
-    "calcula sobre as entregas mensuraveis"
+    "calcula sobre as entregas mensuraveis",
+    "onTimeRate",
+    "pedido entregue sem prazo registrado nao vira ",
+    "usa scheduled_at quando nao ha estimated_delivery",
+    "sem prazo e sem status usa o sinal de delay_minutes",
+    "pedido ainda nao entregue nunca e mensuravel"
    ]
   },
   "src/lib/onTimeRate.ts": {
    "path": "src/lib/onTimeRate.ts",
-   "lines": 23,
+   "lines": 76,
    "exports": [
-    "interface OnTimeOrderLike",
+    "type OnTimeOrder",
+    "function isOnTimeMeasurable",
+    "function isOnTime",
+    "type OnTimeResult",
+    "function onTimeRate",
     "function computeOnTimeRate"
    ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "COMPLETED",
-     "kind": "compara"
-    }
-   ],
    "rule_comments": [
-    "* Percentual de entregas concluidas dentro do prazo.",
-    "Pedido sem previsao ou sem horario real conta como no prazo (mesma regra ja",
-    "usada em useSLAMetrics), por isso nao pode ser comparado com zero numerico."
+    "nao batiam; pior, pedido sem prazo registrado entrava como \"no prazo\".",
+    "- Prazo contratual = `estimated_delivery`; sem ele, `scheduled_at`.",
+    "- Mensuravel = entregue (`actual_delivery`) E com prazo. `delay_minutes` e o",
+    "* Entregues sem prazo registrado: nao entram na conta, mas a tela pode citar. */"
    ],
+   "doc": "Fonte unica da pontualidade. Cada tela calculava do seu jeito e os percentuais nao batiam; pior, pedido sem prazo registrado entrava como \"no prazo\". Contrato: - Prazo contratual = `estimated_delivery`; sem ele, `scheduled_at`. - Mensuravel = entregue (`actual_delivery`) E com prazo. `delay_minutes` …",
    "calc_fns": [
     {
      "name": "computeOnTimeRate",
-     "params": "orders: OnTimeOrderLike[]",
-     "body": "const completed = orders.filter((o) => o.status === \"COMPLETED\"); const measurable = completed.filter((o) => o.estimated_delivery && o.actual_delivery); if (completed.length === 0 || measurable.length === 0) return null; const onTime = measurable.filter( (o) => new Date(o.actual_delivery as string) <= new Date(o.estimated_delivery as string) ).length; return Math.round((onTime / measurable.length) * 100);"
+     "params": "orders: readonly OnTimeOrder[]",
+     "body": "return onTimeRate(orders).rate;"
     }
    ]
   },
@@ -76040,7 +76292,7 @@
   },
   "src/pages/DashboardRedesigned.tsx": {
    "path": "src/pages/DashboardRedesigned.tsx",
-   "lines": 476,
+   "lines": 475,
    "exports": [
     "function DashboardRedesigned"
    ],
@@ -77634,7 +77886,7 @@
   },
   "src/pages/reports/useReportData.ts": {
    "path": "src/pages/reports/useReportData.ts",
-   "lines": 187,
+   "lines": 185,
    "exports": [
     "interface DeliveryStats",
     "interface DriverPerformance",
@@ -78743,6 +78995,57 @@
    "percents": [
     "* Bitrix24 manda query string na URL). Os headers ficam 100% a cargo do"
    ]
+  },
+  "supabase/functions/_shared/httpTimeout.test.ts": {
+   "path": "supabase/functions/_shared/httpTimeout.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "rule_comments": [
+    "fetchFn que nunca resolve: sem prazo, o teste ficaria pendurado."
+   ],
+   "tests": [
+    "comPrazo aborta o fetch que nunca responde",
+    "comPrazo deixa passar a resposta normal",
+    "comPrazo respeita o signal do chamador",
+    "ehTimeout nao confunde erro de rede com prazo"
+   ]
+  },
+  "supabase/functions/_shared/httpTimeout.ts": {
+   "path": "supabase/functions/_shared/httpTimeout.ts",
+   "lines": 38,
+   "exports": [
+    "const TIMEOUT_CURTO_MS",
+    "const TIMEOUT_MEDIO_MS",
+    "const TIMEOUT_LONGO_MS",
+    "const TIMEOUT_LOTE_MS",
+    "function comPrazo",
+    "function ehTimeout"
+   ],
+   "params": [
+    {
+     "name": "TIMEOUT_CURTO_MS",
+     "value": "10"
+    },
+    {
+     "name": "TIMEOUT_MEDIO_MS",
+     "value": "25"
+    },
+    {
+     "name": "TIMEOUT_LONGO_MS",
+     "value": "60"
+    },
+    {
+     "name": "TIMEOUT_LOTE_MS",
+     "value": "120"
+    }
+   ],
+   "rule_comments": [
+    "* Etapa 183: prazo em chamada de terceiro.",
+    "invocacao ate o limite de parede da plataforma — e, onde existe retry, cada",
+    "de prazo curto nao anula o cancelamento do chamador nem vice-versa.",
+    "* Diferencia prazo estourado de erro de rede — a mensagem vai para o log e para o 502. */"
+   ],
+   "doc": "Etapa 183: prazo em chamada de terceiro. Sem `signal`, um provedor que aceita a conexao e nunca responde prende a invocacao ate o limite de parede da plataforma — e, onde existe retry, cada tentativa pendura de novo. Um wrapper em volta do `fetch` cobre todos os pontos de uma vez, sem repetir `Abort …"
   },
   "supabase/functions/_shared/logger.ts": {
    "path": "supabase/functions/_shared/logger.ts",
@@ -80268,7 +80571,7 @@
   },
   "supabase/functions/bitrix24-process-queue/index.ts": {
    "path": "supabase/functions/bitrix24-process-queue/index.ts",
-   "lines": 331,
+   "lines": 335,
    "tables": [
     {
      "table": "bitrix24_sync",
@@ -80358,6 +80661,7 @@
     }
    ],
    "rule_comments": [
+    "Etapa 183: prazo na chamada ao Bitrix.",
     "registrada para o negócio (etapa 199: duas execuções sobrepostas liam"
    ],
    "pagination": [
@@ -80368,7 +80672,7 @@
   },
   "supabase/functions/bitrix24-sync/index.ts": {
    "path": "supabase/functions/bitrix24-sync/index.ts",
-   "lines": 441,
+   "lines": 446,
    "tables": [
     {
      "table": "bitrix24_tokens",
@@ -80443,6 +80747,9 @@
    ],
    "errors": [
     "Authorization code missing"
+   ],
+   "rule_comments": [
+    "Etapa 183: prazo na chamada ao Bitrix."
    ],
    "uses_service_role": true
   },
@@ -81135,7 +81442,7 @@
   },
   "supabase/functions/geo-admin/index.ts": {
    "path": "supabase/functions/geo-admin/index.ts",
-   "lines": 250,
+   "lines": 255,
    "tables": [
     {
      "table": "user_roles",
@@ -81181,6 +81488,7 @@
     "service_role"
    ],
    "rule_comments": [
+    "Etapa 183: prazo nas chamadas a Tokens API.",
     "Qual id o passo 3 do runbook deve revogar. `pickTokenToRevoke` devolve null"
    ],
    "doc": "Etapa 9 do plano Mapbox: administracao do token de servidor pela Tokens API. Duas actions, ambas idempotentes e explicitas: rotate-mapbox-token -> cria um `sk.` novo com os mesmos scopes (menos `tokens:*`) e devolve o valor UMA vez na resposta; revoke-mapbox-token -> revoga um token pelo id, depois …",
@@ -81733,7 +82041,7 @@
   },
   "supabase/functions/geo-gateway/providers/google.ts": {
    "path": "supabase/functions/geo-gateway/providers/google.ts",
-   "lines": 401,
+   "lines": 413,
    "exports": [
     "interface GoogleOptions",
     "class GoogleProvider"
@@ -81787,8 +82095,11 @@
     }
    ],
    "rule_comments": [
+    "* Etapa 183: os quatro fetch desta classe herdam o prazo do wrapper. */",
     "── Address Validation API (etapa 38; D7: desligada por padrão) ─────────",
-    "\"Timestamp must be set to a future time\" — a hora chega ao servidor do Google"
+    "\"Timestamp must be set to a future time\" — a hora chega ao servidor do Google",
+    "Etapa 183: matrix de ate 625 elementos nao cabe no prazo curto.",
+    "Baixa a imagem inteira: prazo de lote, mas com prazo."
    ],
    "doc": "Provedor Google — implementa a interface GeoProvider (Bloco 2, etapas 24-29 do plano). APIs usadas: Places API (New) `autocomplete`/`places/{id}`, Geocoding API clássica (`maps/api/geocode/json`, address e latlng), Routes API `computeRoutes`/`computeRouteMatrix`, Static Maps API. Chave: GOOGLE_MAPS_ …",
    "calc_fns": [
@@ -81801,7 +82112,7 @@
   },
   "supabase/functions/geo-gateway/providers/mapbox.ts": {
    "path": "supabase/functions/geo-gateway/providers/mapbox.ts",
-   "lines": 500,
+   "lines": 511,
    "exports": [
     "const MAPBOX_RATE_LIMITS",
     "interface MapboxOptions",
@@ -81822,8 +82133,11 @@
     }
    ],
    "rule_comments": [
+    "* Prazo por natureza da chamada. Lote de matrix/geocode recebe prazo maior em `call()`. */",
     "* HTTP com o token do provedor. `consume` diz quantos slots do rate limit esta chamada",
-    "1 slot de rate limit por consulta, não por requisição"
+    "Matrix/geocode-batch legitimamente passam de 25 s: vao com prazo de lote.",
+    "1 slot de rate limit por consulta, não por requisição",
+    "Baixa a imagem inteira: prazo longo, mas com prazo."
    ],
    "doc": "Provedor Mapbox — porta do mapbox-proxy para a interface GeoProvider. Docs: Search Box (sessões), Geocoding v6 (temporary/permanent), Directions v5, Matrix v1, Map Matching v5, Static Images. Token: MAPBOX_SERVER_TOKEN (sk.) com fallback para MAPBOX_ACCESS_TOKEN (pk.)."
   },
@@ -82512,7 +82826,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1384,
+   "lines": 1386,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -83097,7 +83411,7 @@
   },
   "supabase/functions/lalamove-uapi/index.ts": {
    "path": "supabase/functions/lalamove-uapi/index.ts",
-   "lines": 1195,
+   "lines": 1199,
    "tables": [
     {
      "table": "lalamove_uapi_sessions",
@@ -83220,6 +83534,7 @@
     "Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, uma UAPI",
     "lenta prende a requisicao ate o limite da plataforma e o operador nao recebe",
     "não pode cair na sessão nova — antes ele pegava \"a linha ativa do",
+    "Etapa 183: prazo na chamada ao terceiro.",
     "Rate limit respect",
     "UAPI nem consumir rate limit. Devolve apenas metadados — o token sai"
    ],
@@ -84206,7 +84521,7 @@
   },
   "supabase/functions/route-analyzer/index.ts": {
    "path": "supabase/functions/route-analyzer/index.ts",
-   "lines": 253,
+   "lines": 256,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -84291,6 +84606,9 @@
      "kind": "filtra"
     }
    ],
+   "rule_comments": [
+    "Etapa 183: inferencia de IA demora; prazo longo, mas com prazo."
+   ],
    "pagination": [
     "20"
    ],
@@ -84298,7 +84616,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1557,
+   "lines": 1558,
    "tables": [
     {
      "table": "geo_defaults",
@@ -84440,7 +84758,8 @@
     "lets the caller pick an arbitrary destination, so it must be restricted to",
     "Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui.",
     "O limite e por PESSOA, nao por pedido: um motorista com 20 entregas no",
-    "Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os"
+    "Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os",
+    "Etapa 183: o prazo vem do `timeoutMs` do postRaw (DEFAULT_TIMEOUT_MS)."
    ],
    "side_effects": [
     "invoke(",
@@ -86493,10 +86812,85 @@
   }
  },
  "git": {
-  "sha": "7d5ce71728ab54fa2d32691c59f785886e9d6b1b",
+  "sha": "baa8f68a7eac1e6a393da81dba0fc7c7b0d8722e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "baa8f68",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(interface): alerta critico nunca fica abaixo do aviso e bloqueio pede confirmacao (etapas 265, 266) (#687)",
+    "files": [
+     "src/components/orders/OrderDetailModal.tsx",
+     "src/hooks/__tests__/normalizeStoppedPair.test.ts",
+     "src/hooks/useAlertSettings.ts"
+    ]
+   },
+   {
+    "sha": "f5d39bb",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(ci): remove .lintstagedrc que nenhum hook lia (etapa 291) (#688)",
+    "files": [
+     ".lintstagedrc",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "38a5d0e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: pontualidade com uma única fórmula em todas as telas (etapa 089) (#636)",
+    "files": [
+     "src/hooks/__tests__/useDashboardStats.test.ts",
+     "src/hooks/useAdvancedReports.ts",
+     "src/hooks/useDashboardStats.ts",
+     "src/hooks/useSLAMetrics.ts",
+     "src/lib/onTimeRate.test.ts",
+     "src/lib/onTimeRate.ts",
+     "src/pages/reports/useReportData.ts"
+    ]
+   },
+   {
+    "sha": "d967914",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): mapa hero ocupa a altura do cartao (etapa 209) (#685)",
+    "files": [
+     "src/components/dashboard/LiveMapPlaceholder.tsx",
+     "src/pages/DashboardRedesigned.tsx"
+    ]
+   },
+   {
+    "sha": "22092ee",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(integracoes): prazo nas chamadas a Lalamove, Mapbox, Google, Bitrix, WhatsApp e IA (#663)",
+    "files": [
+     "supabase/functions/_shared/httpTimeout.test.ts",
+     "supabase/functions/_shared/httpTimeout.ts",
+     "supabase/functions/bitrix24-process-queue/index.ts",
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/functions/geo-admin/index.ts",
+     "supabase/functions/geo-gateway/providers/google.ts",
+     "supabase/functions/geo-gateway/providers/mapbox.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-uapi/index.ts",
+     "supabase/functions/route-analyzer/index.ts",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
+   {
+    "sha": "398e80b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "perf(mapa): evento de GPS atualiza a linha em vez de refazer a consulta inteira (#662)",
+    "files": [
+     "src/components/map/hooks/__tests__/useTrackingData.test.ts",
+     "src/components/map/hooks/useTrackingData.ts"
+    ]
+   },
    {
     "sha": "7d5ce71",
     "date": "2026-12-04",
@@ -86749,63 +87143,6 @@
      "supabase/functions/evaluate-driver/index.ts",
      "supabase/migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql"
     ]
-   },
-   {
-    "sha": "b521ca1",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)",
-    "files": [
-     "supabase/functions/new-device-alert/index.ts"
-    ]
-   },
-   {
-    "sha": "18d8af8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: regra de risco soma o valor integral configurado (etapa 090) (#635)",
-    "files": [
-     "supabase/functions/evaluate-driver/index.ts"
-    ]
-   },
-   {
-    "sha": "54acf72",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(mapa): falha do token sai do spinner e diz o motivo ao operador (#625)",
-    "files": [
-     "src/components/map/LiveMap.tsx",
-     "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
-     "src/components/map/hooks/useMapboxToken.ts"
-    ]
-   },
-   {
-    "sha": "f432c85",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(permissoes): chave pendente deixa de quebrar o UUID e erro de gravação vira aviso (#623)",
-    "files": [
-     "src/pages/PermissionsPage.tsx",
-     "src/pages/permissions/PermissionModuleList.tsx"
-    ]
-   },
-   {
-    "sha": "dd43cdd",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(test): casos de I/O pulam sem sessão de admin em vez de falhar (#622)",
-    "files": [
-     "supabase/functions/_shared/contract.integration.test.ts"
-    ]
-   },
-   {
-    "sha": "bd34547",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(priority-fee): nao grava taxa fantasma quando a Lalamove recusa o aumento (#619)",
-    "files": [
-     "supabase/functions/lalamove-api/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -86818,75 +87155,75 @@
     3
    ],
    [
-    "supabase/functions/evaluate-driver/index.ts",
+    "supabase/functions/send-notification/index.ts",
     3
    ],
    [
-    "supabase/functions/new-device-alert/index.ts",
+    "docs/qa/05-PROGRESSO.md",
     2
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    2
-   ],
-   [
-    "src/components/map/LiveMap.tsx",
-    2
-   ],
-   [
-    "src/hooks/__tests__/useDrivers.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useDrivers.ts",
-    1
    ],
    [
     "src/pages/reports/useReportData.ts",
-    1
+    2
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    1
-   ],
-   [
-    "src/hooks/useDriverEvaluations.ts",
-    1
-   ],
-   [
-    ".gitignore",
-    1
-   ],
-   [
-    "docs/API_CONTRACTS.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/contract.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/schemas.ts",
-    1
+    "supabase/functions/bitrix24-process-queue/index.ts",
+    2
    ],
    [
     "supabase/functions/geo-admin/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-uapi/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/evaluate-driver/index.ts",
+    2
+   ],
+   [
+    "src/components/orders/OrderDetailModal.tsx",
     1
    ],
    [
-    "supabase/functions/check-driver-alerts/index.ts",
+    "src/hooks/__tests__/normalizeStoppedPair.test.ts",
     1
    ],
    [
-    "supabase/functions/check-driver-alerts/thresholds.test.ts",
+    "src/hooks/useAlertSettings.ts",
     1
    ],
    [
-    "supabase/functions/_shared/template.test.ts",
+    ".lintstagedrc",
     1
    ],
    [
-    "supabase/functions/_shared/template.ts",
+    "src/hooks/__tests__/useDashboardStats.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useAdvancedReports.ts",
+    1
+   ],
+   [
+    "src/hooks/useDashboardStats.ts",
+    1
+   ],
+   [
+    "src/hooks/useSLAMetrics.ts",
+    1
+   ],
+   [
+    "src/lib/onTimeRate.test.ts",
+    1
+   ],
+   [
+    "src/lib/onTimeRate.ts",
+    1
+   ],
+   [
+    "src/components/dashboard/LiveMapPlaceholder.tsx",
     1
    ]
   ]

@@ -2150,7 +2150,7 @@
     "option",
     "status"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "caminho": "/password-reset-approvals",
@@ -2485,7 +2485,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "caminho": "/reports/advanced",
@@ -2538,7 +2538,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "caminho": "/reset-password",
@@ -3123,7 +3123,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "caminho": "/slo",
