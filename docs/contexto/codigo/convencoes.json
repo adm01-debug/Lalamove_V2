@@ -21,7 +21,7 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (78)",
+   "supabase/functions/<edge> (79)",
    "co-localizado (__tests__) (71)",
    "guards em scripts/ (47)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(sync): traduz o status da Lalamove antes de gravar e conta falha como erro (#620)",
-   "fix(mapa): mini-mapa do pedido usa o mesmo provedor da tela de rastreamento (#666)",
-   "fix(lgpd): opt-out conferido no ponto unico de saida das notificacoes (#658)",
-   "fix(lalamove): deadline no upstream das edges api e uapi (#655)",
-   "fix(quota): contagem de chamadas passa a vir do banco, nao da amostra (#650)"
+   "fix(contrato): geo-admin entra no registro de contratos (etapa 206) (#681)",
+   "fix: minutos de aviso e critico configurados na tela tem efeito (etapa 088) (#634)",
+   "fix: escapa HTML nos e-mails de alerta (etapa 052) (#631)",
+   "fix: telemetria de erro grava como usuario autenticado (etapa 054) (#630)",
+   "fix(fila de jobs): tela le a fila real (job_queue) em vez de tabelas-proxy (#627)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

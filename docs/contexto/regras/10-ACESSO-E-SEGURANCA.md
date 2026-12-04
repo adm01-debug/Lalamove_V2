@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2da35f2472` · branch `main` · 2026-12-04 11:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4cb82be426` · branch `main` · 2026-12-04 12:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -116,7 +116,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 149 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 150 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -152,6 +152,7 @@
 - `scripts/test-after-fix.ts`
 - `scripts/test-user-permissions.ts`
 - `scripts/uapi-collector/collect.mjs`
+- `src/hooks/useJobQueue.ts`
 - `src/lib/bitrix-config.ts`
 - `supabase/functions/_shared/auth.test.ts`
 - `supabase/functions/_shared/auth.ts`

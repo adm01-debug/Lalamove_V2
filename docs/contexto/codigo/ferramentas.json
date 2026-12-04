@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (713)",
+   "TypeScript (714)",
    "SQL (233)",
    "JavaScript (116)",
    "Markdown (115)",
@@ -339,7 +339,7 @@
   {
    "arquivo": "docs/API_CONTRACTS.md",
    "titulo": "📑 Contratos de API — Webhooks & Edge Functions",
-   "linhas": 214
+   "linhas": 218
   },
   {
    "arquivo": "docs/API_REFERENCE.md",

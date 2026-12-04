@@ -2484,7 +2484,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "bitrix24-process-queue",
     "bitrix24-sync"
@@ -3786,7 +3786,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "evaluate-driver"
    ],
@@ -5731,7 +5731,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "send-notification"
    ],
@@ -12409,7 +12409,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "lalamove-webhook"
    ],
@@ -12518,7 +12518,7 @@
   {
    "nome": "mark_job_failed",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "mcp_introspect",

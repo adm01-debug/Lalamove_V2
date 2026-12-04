@@ -1533,16 +1533,16 @@
     "useRetryJob"
    ],
    "tabelas": [
-    "bitrix24_sync",
-    "driver_evaluations",
-    "webhook_events"
+    "job_queue"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "mark_job_failed"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 10
   },
   {
    "caminho": "/lalamove-operacoes",
@@ -3793,6 +3793,7 @@
     "geo_settings",
     "hourly_metrics_cache",
     "ip_whitelist",
+    "job_queue",
     "lalamove_orders",
     "lalamove_status_history",
     "lalamove_stops",
@@ -3816,6 +3817,7 @@
     "acknowledge_alert",
     "get_cron_jobs_health",
     "get_user_permissions",
+    "mark_job_failed",
     "refresh_cache_view"
    ],
    "edges": [

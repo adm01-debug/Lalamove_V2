@@ -1163,7 +1163,7 @@
   ],
   "src/hooks/useJobQueue.ts": [
    "src/integrations/supabase/client.ts",
-   "src/utils/logger.ts"
+   "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useLalamove.ts": [
    "src/lib/lalamove-api.ts",
@@ -2469,7 +2469,10 @@
    "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/geo-admin/index.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/schemas.ts",
+   "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/geo-admin/rotation.ts"
   ],
   "supabase/functions/geo-gateway/error-monitor.ts": [
@@ -2619,6 +2622,7 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
+   "supabase/functions/_shared/template.ts",
    "supabase/functions/new-device-alert/authorize.ts",
    "supabase/functions/new-device-alert/client-ip.ts"
   ],

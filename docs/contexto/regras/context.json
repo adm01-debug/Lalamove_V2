@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2da35f2472e524d780dbd5ff46112713dbd80ed6",
+  "sha": "4cb82be42632d61683dca8fdffcc25ef86c0a917",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 11:52 UTC",
-  "files_total": 1258,
-  "code_files": 1069,
-  "code_lines": 176635
+  "generated_at": "2026-12-04 12:23 UTC",
+  "files_total": 1259,
+  "code_files": 1070,
+  "code_lines": 176731
  },
  "version": "1.3.2",
- "facts_hash": "5692f782bd7eaec2",
+ "facts_hash": "0b557d26c46ac49e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 464,
+   ".ts": 465,
    ".tsx": 249,
    ".sql": 233,
    ".mjs": 111,
@@ -18883,13 +18883,13 @@
     "file": "src/pages/JobQueuePage.tsx",
     "component": "JobQueuePage",
     "tables_transitive": [
-     "bitrix24_sync",
-     "driver_evaluations",
-     "webhook_events"
+     "job_queue"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 12
+    "rpc_transitive": [
+     "mark_job_failed"
+    ],
+    "deps_count": 10
    },
    {
     "path": "",
@@ -22650,7 +22650,7 @@
   {
    "module": "src/components",
    "files": 172,
-   "lines": 30695,
+   "lines": 30723,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22829,7 +22829,7 @@
   {
    "module": "src/hooks",
    "files": 129,
-   "lines": 21340,
+   "lines": 21259,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -22857,6 +22857,7 @@
     "geo_usage_month",
     "hourly_metrics_cache",
     "ip_whitelist",
+    "job_queue",
     "lalamove_orders",
     "lalamove_rate_limits",
     "map_settings_overrides",
@@ -22894,7 +22895,7 @@
     "useAlertConfigurations.ts: AlertConfigConflictError, AlertConfiguration, useAlertConfigurations, useUpdateAlertConfiguration, useCreateAlertConfiguration, useDeleteAlertConfiguration",
     "useAlertGrouping.ts: GroupBy, SortBy, ViewMode, GroupedAlerts, alertIcons, severityConfig",
     "useAlertSettings.ts: AlertSettings, defaultAlertSettings, useAlertSettings",
-    "useAnalyticsData.ts: AnalyticsData, calcChangePercent, analyticsChange, previousWindow, useAnalyticsData",
+    "useAnalyticsData.ts: AnalyticsData, calcChangePercent, analyticsChange, countDrivers, previousWindow, useAnalyticsData",
     "useApprovalActions.ts: useApprovalActions",
     "useAuth.tsx: AuthProvider, useAuth",
     "useAuthLogs.ts: AuthLog, useAuthLogs",
@@ -22929,7 +22930,7 @@
     "useApprovalRealtime.ts: Re-export from centralized realtime subscriptions This file is kept for backward compatibility",
     "useContacts.ts: Hook para busca e persistência de contatos reutilizáveis. Dedup por (owner_id, phone_e164) — insert-or-update via upsert.",
     "useGeo.ts: Implementação única dos hooks de mapa. `useMapbox.ts` é o módulo que fala com o geo-gateway (camada única de provedores: cache, orçamento e `geo_settings`), e este arquivo existe para que consumidores novos importem de `@/hooks/useGeo`. Ver docs/planos/PLANO_MAPBOX_100_ETAPAS.md, etapas 60 e 83.",
-    "useJobQueue.ts: Job Queue Hook - Simula fila de jobs usando dados reais das tabelas existentes Usa webhook_events como proxy para jobs de webhook Usa driver_evaluations como proxy para jobs de avaliação Usa bitrix24_sync como proxy para jobs de sincronização",
+    "useJobQueue.ts: Job Queue Hook - le a fila real (public.job_queue), consumida pelo job-worker. Nao usa mais tabelas-proxy: os numeros da tela refletem o que de fato esta pendente, processando ou falhando. job_queue_processing_log guarda o historico de cada rodada do worker.",
     "useMessaging.ts: Hook do painel de mensageria ao motorista (plano M1-M12). Le e escreve as tabelas do motor (`messaging_settings`, `notification_routes`, `message_templates`, `notification_optouts`) e le o ledger (`notification_messages`) + consumo (`messaging_usage`).",
     "useRealtimeSubscriptions.ts: Centralized Realtime Subscriptions Manager This hook consolidates all Supabase Realtime subscriptions into a single manageable system, preventing duplicate channels and optimizing performance."
    ],
@@ -23419,7 +23420,7 @@
   {
    "module": "src/services",
    "files": 1,
-   "lines": 206,
+   "lines": 216,
    "tables": [],
    "exports": [
     "errorMonitoring.ts: captureError, initErrorMonitoring"
@@ -23517,8 +23518,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 177,
-   "lines": 35861,
+   "files": 178,
+   "lines": 36000,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23587,7 +23588,7 @@
     "schemas.ts: ContractName, CONTRACT_REGISTRY, OPTIONAL_BODY_CONTRACTS, getSchema",
     "specialRequests.ts: SPECIAL_REQUESTS_BY_SERVICE, SERVICE_TYPES, isKnownServiceType, SanitizedSpecialRequests, sanitizeSpecialRequests",
     "telemetry.ts: trackContractUsage",
-    "template.ts: TEMPLATE_VARS, TemplateVar, TemplateVars, renderTemplate, missingTemplateVars",
+    "template.ts: TEMPLATE_VARS, TemplateVar, TemplateVars, renderTemplate, missingTemplateVars, escapeHtml",
     "sms.ts: TextChannelResult, DeliveryStatus, SmsSendResult, SmsInbound, SmsChannel, toGsm7",
     "whatsapp-test.ts: WhatsAppTestSender, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender",
     "zapp.ts: ErrorAction, ERROR_CODE_ACTIONS, actionForErrorCode, SendOptions, TextChannelResult, TextChannel",
@@ -23600,6 +23601,7 @@
     "registry.ts: ReadClient, MESSAGE_CHANNELS, MESSAGE_ROLES, QuietWindow, MessagingSettings, SAFE_SETTINGS",
     "router.ts: MessageRole, MessageChannel, IMMEDIATE_FALLBACK_REASONS, ImmediateFallbackReason, RouteRule, DEFAULT_ROUTES",
     "concurrency.ts: BitrixActivityRow, PlanoAtividade, subjectStatusNovo, planejarAtividade, gravarTokenSeNinguemRenovou",
+    "index.ts: resolveStalledThresholds",
     "cache.ts: comCache, limparCache",
     "classify.ts: classifyLalamoveStatus",
     "index.ts: classifySeverity, buildTelemetry, emitTelemetry",
@@ -23609,8 +23611,7 @@
     "index.ts: DEFAULT_SETTINGS",
     "metering.ts: CACHE_TTL_S, resolveTtl, sha256, stableStringify, cacheKey, cacheGet",
     "polyline.ts: decodePolyline, encodePolyline, simplify",
-    "rate-limit.ts: userAllowed, uidFromJwt",
-    "resolver.ts: GeoSettingRow, BudgetRow, QuotaRow, ResolverDeps, PRIMARY_SKU, mergeSettings"
+    "rate-limit.ts: userAllowed, uidFromJwt"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -23690,6 +23691,7 @@
     "supabase/functions/bitrix24-process-queue/index.ts",
     "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
+    "supabase/functions/check-driver-alerts/thresholds.test.ts",
     "supabase/functions/check-external-api/cache.test.ts",
     "supabase/functions/check-external-api/cache.ts",
     "supabase/functions/check-external-api/classify.test.ts",
@@ -23708,8 +23710,7 @@
     "supabase/functions/geo-gateway/error-monitor.ts",
     "supabase/functions/geo-gateway/failover.test.ts",
     "supabase/functions/geo-gateway/failover.ts",
-    "supabase/functions/geo-gateway/google.test.ts",
-    "supabase/functions/geo-gateway/index.ts"
+    "supabase/functions/geo-gateway/google.test.ts"
    ]
   },
   {
@@ -23961,18 +23962,15 @@
    "bitrix24_sync": {
     "select": [
      "src/hooks/healthChecks.ts",
-     "src/hooks/useBitrix24.ts",
-     "src/hooks/useJobQueue.ts"
+     "src/hooks/useBitrix24.ts"
     ],
     "insert": [
-     "src/hooks/useBitrix24.ts",
-     "src/hooks/useJobQueue.ts"
-    ],
-    "update": [
-     "src/hooks/useJobQueue.ts",
-     "supabase/functions/bitrix24-process-queue/index.ts"
+     "src/hooks/useBitrix24.ts"
     ],
     "ref": [
+     "supabase/functions/bitrix24-process-queue/index.ts"
+    ],
+    "update": [
      "supabase/functions/bitrix24-process-queue/index.ts"
     ],
     "upsert": [
@@ -24072,7 +24070,6 @@
    "driver_evaluations": {
     "select": [
      "src/hooks/useDriverEvaluations.ts",
-     "src/hooks/useJobQueue.ts",
      "src/pages/EvaluationsPage.tsx"
     ],
     "insert": [
@@ -24273,7 +24270,11 @@
     ]
    },
    "job_queue": {
+    "select": [
+     "src/hooks/useJobQueue.ts"
+    ],
     "insert": [
+     "src/hooks/useJobQueue.ts",
      "supabase/functions/send-notification/index.ts"
     ]
    },
@@ -24747,14 +24748,12 @@
     "select": [
      "src/components/webhooks/WebhookSecurityPanel.tsx",
      "src/hooks/healthChecks.ts",
-     "src/hooks/useJobQueue.ts",
      "src/hooks/useSLOMetrics.ts",
      "src/hooks/useWebhookEvents.ts",
      "src/hooks/useWebhookSecurityMetrics.ts",
      "supabase/functions/lalamove-webhook/index.ts"
     ],
     "update": [
-     "src/hooks/useJobQueue.ts",
      "src/hooks/useWebhookEvents.ts",
      "supabase/functions/lalamove-webhook/index.ts"
     ],
@@ -24887,7 +24886,6 @@
     "status"
    ],
    "driver_evaluations": [
-    "created_at",
     "driver_id"
    ],
    "driver_incidents": [
@@ -24987,6 +24985,13 @@
    ],
    "ip_whitelist": [
     "id"
+   ],
+   "job_queue": [
+    "completed_at",
+    "created_at",
+    "id",
+    "started_at",
+    "status"
    ],
    "lalamove_orders": [
     "actual_delivery",
@@ -25224,7 +25229,6 @@
     "idempotency_key",
     "lalamove_order_id",
     "processed",
-    "processed_at",
     "raw_payload",
     "received_at"
    ]
@@ -25842,6 +25846,7 @@
     "supabase/functions/job-worker/index.ts"
    ],
    "mark_job_failed": [
+    "src/hooks/useJobQueue.ts",
     "supabase/functions/job-worker/index.ts"
    ],
    "mcp_introspect": [
@@ -26431,6 +26436,14 @@
     "chain": [
      "superRefine"
     ]
+   },
+   {
+    "file": "supabase/functions/_shared/schemas.ts",
+    "name": "geoAdminV1",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
+    "refines": [],
+    "chain": []
    }
   ],
   "rhf": [],
@@ -26845,7 +26858,7 @@
    {
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "ContractName",
-    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
+    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin"
    },
    {
     "file": "supabase/functions/_shared/template.ts",
@@ -27814,6 +27827,10 @@
    {
     "file": "src/hooks/useIncidents.ts",
     "msg": "Falha ao resolver incidente."
+   },
+   {
+    "file": "src/hooks/useJobQueue.ts",
+    "msg": "Este job não está mais aguardando processamento (já foi concluído ou cancelado)."
    },
    {
     "file": "src/hooks/useMFA.ts",
@@ -35806,122 +35823,14 @@
    },
    {
     "file": "src/hooks/useJobQueue.ts",
-    "field": "type",
-    "value": "evaluation",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "status",
-    "value": "COMPLETED",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "type",
-    "value": "sync_bitrix24",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "type",
-    "value": "webhook",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "sync_status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "sync_status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
     "field": "status",
     "value": "PENDING",
-    "kind": "compara"
+    "kind": "filtra"
    },
    {
     "file": "src/hooks/useJobQueue.ts",
     "field": "status",
     "value": "COMPLETED",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "status",
-    "value": "FAILED",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "status",
-    "value": "PENDING",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "status",
-    "value": "COMPLETED",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "status",
-    "value": "FAILED",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "sync_status",
-    "value": "synced",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "sync_status",
-    "value": "error",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "sync_status",
-    "value": "synced",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "type",
-    "value": "sync_bitrix24",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "sync_status",
-    "value": "pending",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "sync_status",
-    "value": "pending",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "sync_status",
-    "value": "synced",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useJobQueue.ts",
-    "field": "sync_status",
-    "value": "error",
     "kind": "filtra"
    },
    {
@@ -39042,7 +38951,11 @@
    },
    {
     "file": "src/hooks/useJobQueue.ts",
-    "line": "const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);"
+    "line": "const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "src/hooks/useJobQueue.ts",
+    "line": "const vinteQuatroHorasAtras = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "src/hooks/useLalamove.ts",
@@ -41031,6 +40944,10 @@
    {
     "file": "src/components/map/__tests__/markerFactories.test.ts",
     "name": "dispara show-driver-history sem onclick inline (dados via atributos, string pura)"
+   },
+   {
+    "file": "src/components/map/__tests__/markerFactories.test.ts",
+    "name": "botao Google do popup abre o Maps com a coordenada do motorista"
    },
    {
     "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
@@ -45285,6 +45202,18 @@
     "name": "missingTemplateVars: template completo devolve lista vazia"
    },
    {
+    "file": "supabase/functions/_shared/template.test.ts",
+    "name": "escapeHtml neutraliza markup que vem do banco"
+   },
+   {
+    "file": "supabase/functions/_shared/template.test.ts",
+    "name": "escapeHtml aceita numero, null e undefined"
+   },
+   {
+    "file": "supabase/functions/_shared/template.test.ts",
+    "name": "escapeHtml nao transforma barra ou acento"
+   },
+   {
     "file": "supabase/functions/_shared/channels/sms.test.ts",
     "name": "toGsm7 remove acento para nao pagar 2 segmentos"
    },
@@ -45947,6 +45876,26 @@
    {
     "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
     "name": "token: erro do banco nao e confundido com derrota na corrida"
+   },
+   {
+    "file": "supabase/functions/check-driver-alerts/thresholds.test.ts",
+    "name": "sem nada configurado usa os padroes de fabrica"
+   },
+   {
+    "file": "supabase/functions/check-driver-alerts/thresholds.test.ts",
+    "name": "os minutos configurados na tela valem quando o pedido nao tem ajuste"
+   },
+   {
+    "file": "supabase/functions/check-driver-alerts/thresholds.test.ts",
+    "name": "o ajuste do pedido vence a configuracao da tela"
+   },
+   {
+    "file": "supabase/functions/check-driver-alerts/thresholds.test.ts",
+    "name": "critico configurado abaixo do aviso e respeitado (o dono mandou)"
+   },
+   {
+    "file": "supabase/functions/check-driver-alerts/thresholds.test.ts",
+    "name": "sem critico configurado o critico e o dobro do aviso, no minimo 10"
    },
    {
     "file": "supabase/functions/check-external-api/cache.test.ts",
@@ -52817,6 +52766,10 @@
     "limit": "1"
    },
    {
+    "file": "src/hooks/useJobQueue.ts",
+    "limit": "500"
+   },
+   {
     "file": "src/hooks/useMessaging.ts",
     "limit": "1"
    },
@@ -53487,14 +53440,6 @@
       "compara:supabase/functions/job-worker/index.ts",
       "escreve:src/hooks/useJobQueue.ts"
      ],
-     "evaluation": [
-      "compara:supabase/functions/job-worker/index.ts",
-      "escreve:src/hooks/useJobQueue.ts"
-     ],
-     "sync_bitrix24": [
-      "compara:src/hooks/useJobQueue.ts",
-      "escreve:src/hooks/useJobQueue.ts"
-     ],
      "neighborhood": [
       "escreve:src/hooks/useMapbox.ts"
      ],
@@ -53642,6 +53587,9 @@
      "string": [
       "compara:supabase/functions/job-worker/index.ts"
      ],
+     "evaluation": [
+      "compara:supabase/functions/job-worker/index.ts"
+     ],
      "bitrix_sync": [
       "compara:supabase/functions/job-worker/index.ts"
      ],
@@ -53735,7 +53683,6 @@
       "compara:src/hooks/useCommandPaletteSearch.ts",
       "compara:src/hooks/useDeliveryHeatmapData.ts",
       "compara:src/hooks/useDeliveryMetrics.ts",
-      "compara:src/hooks/useJobQueue.ts",
       "compara:src/hooks/useSLAMetrics.ts",
       "compara:src/lib/onTimeRate.ts",
       "compara:src/pages/DashboardRedesigned.tsx",
@@ -53743,8 +53690,8 @@
       "compara:src/pages/OrdersPage.tsx",
       "compara:src/pages/reports/useReportData.ts",
       "compara:supabase/functions/check-driver-alerts/index.ts",
-      "escreve:src/hooks/useJobQueue.ts",
-      "filtra:src/hooks/useDashboardStats.ts"
+      "filtra:src/hooks/useDashboardStats.ts",
+      "filtra:src/hooks/useJobQueue.ts"
      ],
      "WHITELIST": [
       "compara:src/components/drivers/DriverProfileModal.tsx",
@@ -53861,7 +53808,6 @@
      ],
      "PENDING": [
       "compara:src/hooks/useAnalyticsData.ts",
-      "compara:src/hooks/useJobQueue.ts",
       "compara:src/hooks/useMetrics.ts",
       "compara:src/pages/JobQueuePage.tsx",
       "escreve:src/hooks/useApprovalActions.ts",
@@ -53871,6 +53817,7 @@
       "filtra:src/hooks/useApprovalActions.ts",
       "filtra:src/hooks/useCommandPaletteSearch.ts",
       "filtra:src/hooks/useDashboardStats.ts",
+      "filtra:src/hooks/useJobQueue.ts",
       "filtra:src/hooks/usePendingApprovals.ts",
       "filtra:src/hooks/usePredictiveAnalysis.ts",
       "filtra:src/hooks/useSLAMetrics.ts",
@@ -53914,10 +53861,6 @@
       "escreve:src/hooks/useSystemHealthExpanded.ts",
       "escreve:supabase/functions/check-external-api/classify.ts",
       "escreve:supabase/functions/check-external-api/index.ts"
-     ],
-     "FAILED": [
-      "compara:src/hooks/useJobQueue.ts",
-      "compara:src/pages/JobQueuePage.tsx"
      ],
      "ALL": [
       "compara:src/hooks/useNotificationHistory.ts",
@@ -53976,6 +53919,9 @@
      ],
      "OPEN": [
       "compara:src/pages/IncidentsPage.tsx"
+     ],
+     "FAILED": [
+      "compara:src/pages/JobQueuePage.tsx"
      ],
      "PROCESSING": [
       "compara:src/pages/JobQueuePage.tsx"
@@ -54155,22 +54101,14 @@
     "sync_status": {
      "pending": [
       "escreve:src/hooks/useBitrix24.ts",
-      "escreve:src/hooks/useJobQueue.ts",
       "filtra:src/hooks/healthChecks.ts",
-      "filtra:src/hooks/useJobQueue.ts",
       "filtra:supabase/functions/bitrix24-process-queue/index.ts"
-     ],
-     "synced": [
-      "compara:src/hooks/useJobQueue.ts",
-      "filtra:src/hooks/useJobQueue.ts"
-     ],
-     "error": [
-      "compara:src/hooks/useJobQueue.ts",
-      "escreve:supabase/functions/bitrix24-process-queue/index.ts",
-      "filtra:src/hooks/useJobQueue.ts"
      ],
      "success": [
       "compara:src/pages/Bitrix24Page.tsx"
+     ],
+     "error": [
+      "escreve:supabase/functions/bitrix24-process-queue/index.ts"
      ]
     },
     "refresh_status": {
@@ -55593,6 +55531,7 @@
    "scripts/test-after-fix.ts",
    "scripts/test-user-permissions.ts",
    "scripts/uapi-collector/collect.mjs",
+   "src/hooks/useJobQueue.ts",
    "src/lib/bitrix-config.ts",
    "supabase/functions/_shared/auth.test.ts",
    "supabase/functions/_shared/auth.ts",
@@ -60127,14 +60066,6 @@
     "msg": "valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/utils/alertSounds.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `synced` para `sync_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useJobQueue.ts",
-     "filtra:src/hooks/useJobQueue.ts"
     ]
    },
    {
@@ -66623,7 +66554,7 @@
   },
   "src/components/map/markerFactories.ts": {
    "path": "src/components/map/markerFactories.ts",
-   "lines": 342,
+   "lines": 353,
    "exports": [
     "type MarkerDensity",
     "interface ClusterInfo",
@@ -66783,7 +66714,7 @@
   },
   "src/components/map/__tests__/markerFactories.test.ts": {
    "path": "src/components/map/__tests__/markerFactories.test.ts",
-   "lines": 217,
+   "lines": 234,
    "is_test": true,
    "rule_comments": [
     "MOTORCYCLE deve aparecer antes de CAR e VAN nos badges.",
@@ -66813,7 +66744,8 @@
     "não cria elemento <b> a partir do endereço de coleta no marcador",
     "não cria elemento <svg> a partir do endereço de entrega no marcador",
     "não cria elemento <img> no label do marcador",
-    "dispara show-driver-history sem onclick inline (dados via atributos, string pura)"
+    "dispara show-driver-history sem onclick inline (dados via atributos, string pura)",
+    "botao Google do popup abre o Maps com a coordenada do motorista"
    ]
   },
   "src/components/map/hooks/useGoogleMapsLoader.ts": {
@@ -69201,15 +69133,20 @@
   },
   "src/hooks/useAnalyticsData.ts": {
    "path": "src/hooks/useAnalyticsData.ts",
-   "lines": 134,
+   "lines": 141,
    "exports": [
     "interface AnalyticsData",
     "function calcChangePercent",
     "function analyticsChange",
+    "function countDrivers",
     "function previousWindow",
     "function useAnalyticsData"
    ],
    "tables": [
+    {
+     "table": "drivers",
+     "op": "select"
+    },
     {
      "table": "lalamove_orders",
      "op": "select"
@@ -69240,14 +69177,6 @@
     }
    ],
    "table_cols": {
-    "lalamove_orders": [
-     "actual_delivery",
-     "created_at",
-     "driver_id",
-     "id",
-     "scheduled_at",
-     "status"
-    ],
     "drivers": [
      "completed_deliveries",
      "id",
@@ -69255,6 +69184,14 @@
      "rating",
      "success_rate",
      "total_deliveries"
+    ],
+    "lalamove_orders": [
+     "actual_delivery",
+     "created_at",
+     "driver_id",
+     "id",
+     "scheduled_at",
+     "status"
     ],
     "driver_approval_queue": [
      "id",
@@ -71159,7 +71096,7 @@
   },
   "src/hooks/useJobQueue.ts": {
    "path": "src/hooks/useJobQueue.ts",
-   "lines": 333,
+   "lines": 245,
    "exports": [
     "const useQueueStatistics",
     "const useJobQueue",
@@ -71169,78 +71106,41 @@
    ],
    "tables": [
     {
-     "table": "webhook_events",
+     "table": "job_queue",
      "op": "select"
     },
     {
-     "table": "webhook_events",
+     "table": "job_queue",
      "op": "select"
     },
     {
-     "table": "webhook_events",
+     "table": "job_queue",
      "op": "select"
     },
     {
-     "table": "bitrix24_sync",
+     "table": "job_queue",
      "op": "select"
     },
     {
-     "table": "driver_evaluations",
-     "op": "select"
-    },
-    {
-     "table": "webhook_events",
-     "op": "select"
-    },
-    {
-     "table": "webhook_events",
-     "op": "select"
-    },
-    {
-     "table": "driver_evaluations",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
+     "table": "job_queue",
      "op": "insert,select"
-    },
-    {
-     "table": "webhook_events",
-     "op": "select"
-    },
-    {
-     "table": "webhook_events",
-     "op": "update"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "update"
     }
    ],
    "table_cols": {
-    "webhook_events": [
-     "error_message",
+    "job_queue": [
+     "completed_at",
+     "created_at",
      "id",
-     "processed",
-     "processed_at",
-     "received_at"
-    ],
-    "bitrix24_sync": [
-     "id",
-     "sync_status"
-    ],
-    "driver_evaluations": [
-     "created_at"
+     "started_at",
+     "status"
     ]
    },
+   "rpc": [
+    "mark_job_failed"
+   ],
+   "errors": [
+    "Este job não está mais aguardando processamento (já foi concluído ou cancelado)."
+   ],
    "status_values": [
     {
      "field": "type",
@@ -71248,107 +71148,17 @@
      "kind": "escreve"
     },
     {
-     "field": "type",
-     "value": "evaluation",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "COMPLETED",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "sync_bitrix24",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "webhook",
-     "kind": "escreve"
-    },
-    {
-     "field": "sync_status",
-     "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "sync_status",
-     "value": "pending",
-     "kind": "escreve"
-    },
-    {
      "field": "status",
      "value": "PENDING",
-     "kind": "compara"
+     "kind": "filtra"
     },
     {
      "field": "status",
      "value": "COMPLETED",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "FAILED",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "PENDING",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "COMPLETED",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "FAILED",
-     "kind": "compara"
-    },
-    {
-     "field": "sync_status",
-     "value": "synced",
-     "kind": "compara"
-    },
-    {
-     "field": "sync_status",
-     "value": "error",
-     "kind": "compara"
-    },
-    {
-     "field": "sync_status",
-     "value": "synced",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "sync_bitrix24",
-     "kind": "compara"
-    },
-    {
-     "field": "sync_status",
-     "value": "pending",
-     "kind": "filtra"
-    },
-    {
-     "field": "sync_status",
-     "value": "pending",
-     "kind": "filtra"
-    },
-    {
-     "field": "sync_status",
-     "value": "synced",
-     "kind": "filtra"
-    },
-    {
-     "field": "sync_status",
-     "value": "error",
      "kind": "filtra"
     }
    ],
-   "doc": "Job Queue Hook - Simula fila de jobs usando dados reais das tabelas existentes Usa webhook_events como proxy para jobs de webhook Usa driver_evaluations como proxy para jobs de avaliação Usa bitrix24_sync como proxy para jobs de sincronização",
+   "doc": "Job Queue Hook - le a fila real (public.job_queue), consumida pelo job-worker. Nao usa mais tabelas-proxy: os numeros da tela refletem o que de fato esta pendente, processando ou falhando. job_queue_processing_log guarda o historico de cada rodada do worker.",
    "hooks": [
     "useQueueStatistics",
     "useJobQueue",
@@ -71357,11 +71167,14 @@
     "useProcessQueue"
    ],
    "temporal": [
-    "const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);"
+    "const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString();",
+    "const vinteQuatroHorasAtras = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();"
    ],
    "pagination": [
-    "1"
-   ]
+    "1",
+    "500"
+   ],
+   "uses_service_role": true
   },
   "src/hooks/useLalamove.ts": {
    "path": "src/hooks/useLalamove.ts",
@@ -77988,7 +77801,7 @@
   },
   "src/services/errorMonitoring.ts": {
    "path": "src/services/errorMonitoring.ts",
-   "lines": 206,
+   "lines": 216,
    "exports": [
     "function captureError",
     "function initErrorMonitoring"
@@ -78699,7 +78512,7 @@
   },
   "supabase/functions/_shared/contract.test.ts": {
    "path": "supabase/functions/_shared/contract.test.ts",
-   "lines": 999,
+   "lines": 1008,
    "is_test": true,
    "errors": [
     ": {\n    payload: { ...VALID_PAYLOADS[",
@@ -78711,7 +78524,8 @@
     "é o payload mínimo válido (ver OPTIONAL_BODY_CONTRACTS em schemas.ts).",
     "* Caso de falha por contrato: payload + campo que deve aparecer em `error.fields`. */",
     "número —, que antes passava adiante sem validação alguma.",
-    "passthrough: o proxy repassa o corpo cru, nada é descartado na validação."
+    "passthrough: o proxy repassa o corpo cru, nada é descartado na validação.",
+    "`Deno.readDir('supabase/functions')` poderia quebrar por permissão em vez de"
    ],
    "doc": "============================================================================ Testes de Contrato — Validam que payloads válidos e inválidos produzem respostas CONSISTENTES em todos os webhooks e Edge Functions. Cobertura: - Payload válido → ok:true - Campos ausentes → 422 + formato único - Tipos inco …",
    "tests": [
@@ -79109,7 +78923,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1100,
+   "lines": 1120,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -79334,12 +79148,19 @@
      "chain": [
       "superRefine"
      ]
+    },
+    {
+     "name": "geoAdminV1",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
+     "refines": [],
+     "chain": []
     }
    ],
    "enums": [
     {
      "name": "ContractName",
-     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi"
+     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin"
     }
    ],
    "rule_comments": [
@@ -79395,7 +79216,7 @@
   },
   "supabase/functions/_shared/template.test.ts": {
    "path": "supabase/functions/_shared/template.test.ts",
-   "lines": 66,
+   "lines": 83,
    "is_test": true,
    "tests": [
     "renderTemplate: substitui as variaveis do template PT-BR de coleta",
@@ -79406,18 +79227,22 @@
     "renderTemplate: eta_min e arredondado e nunca menor que 1",
     "renderTemplate: template vazio devolve string vazia",
     "missingTemplateVars: lista so as variaveis sem valor",
-    "missingTemplateVars: template completo devolve lista vazia"
+    "missingTemplateVars: template completo devolve lista vazia",
+    "escapeHtml neutraliza markup que vem do banco",
+    "escapeHtml aceita numero, null e undefined",
+    "escapeHtml nao transforma barra ou acento"
    ]
   },
   "supabase/functions/_shared/template.ts": {
    "path": "supabase/functions/_shared/template.ts",
-   "lines": 70,
+   "lines": 87,
    "exports": [
     "const TEMPLATE_VARS",
     "type TemplateVar",
     "type TemplateVars",
     "function renderTemplate",
-    "function missingTemplateVars"
+    "function missingTemplateVars",
+    "function escapeHtml"
    ],
    "enums": [
     {
@@ -80681,7 +80506,10 @@
   },
   "supabase/functions/check-driver-alerts/index.ts": {
    "path": "supabase/functions/check-driver-alerts/index.ts",
-   "lines": 358,
+   "lines": 380,
+   "exports": [
+    "function resolveStalledThresholds"
+   ],
    "tables": [
     {
      "table": "alert_configurations",
@@ -80843,6 +80671,18 @@
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/check-driver-alerts/thresholds.test.ts": {
+   "path": "supabase/functions/check-driver-alerts/thresholds.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "sem nada configurado usa os padroes de fabrica",
+    "os minutos configurados na tela valem quando o pedido nao tem ajuste",
+    "o ajuste do pedido vence a configuracao da tela",
+    "critico configurado abaixo do aviso e respeitado (o dono mandou)",
+    "sem critico configurado o critico e o dobro do aviso, no minimo 10"
+   ]
   },
   "supabase/functions/check-external-api/cache.test.ts": {
    "path": "supabase/functions/check-external-api/cache.test.ts",
@@ -81353,7 +81193,7 @@
   },
   "supabase/functions/geo-admin/index.ts": {
    "path": "supabase/functions/geo-admin/index.ts",
-   "lines": 233,
+   "lines": 250,
    "tables": [
     {
      "table": "user_roles",
@@ -84112,7 +83952,7 @@
   },
   "supabase/functions/new-device-alert/index.ts": {
    "path": "supabase/functions/new-device-alert/index.ts",
-   "lines": 339,
+   "lines": 340,
    "tables": [
     {
      "table": "user_devices",
@@ -84516,7 +84356,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1556,
+   "lines": 1557,
    "tables": [
     {
      "table": "geo_defaults",
@@ -86711,10 +86551,81 @@
   }
  },
  "git": {
-  "sha": "2da35f2472e524d780dbd5ff46112713dbd80ed6",
+  "sha": "4cb82be42632d61683dca8fdffcc25ef86c0a917",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4cb82be",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(contrato): geo-admin entra no registro de contratos (etapa 206) (#681)",
+    "files": [
+     "docs/API_CONTRACTS.md",
+     "supabase/functions/_shared/contract.test.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/geo-admin/index.ts"
+    ]
+   },
+   {
+    "sha": "d7910a7",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: minutos de aviso e critico configurados na tela tem efeito (etapa 088) (#634)",
+    "files": [
+     "supabase/functions/check-driver-alerts/index.ts",
+     "supabase/functions/check-driver-alerts/thresholds.test.ts"
+    ]
+   },
+   {
+    "sha": "3059fe0",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: escapa HTML nos e-mails de alerta (etapa 052) (#631)",
+    "files": [
+     "supabase/functions/_shared/template.test.ts",
+     "supabase/functions/_shared/template.ts",
+     "supabase/functions/new-device-alert/index.ts",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
+   {
+    "sha": "b22bff0",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: telemetria de erro grava como usuario autenticado (etapa 054) (#630)",
+    "files": [
+     "src/services/errorMonitoring.ts"
+    ]
+   },
+   {
+    "sha": "c6940b1",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(fila de jobs): tela le a fila real (job_queue) em vez de tabelas-proxy (#627)",
+    "files": [
+     "src/hooks/useJobQueue.ts"
+    ]
+   },
+   {
+    "sha": "f1aaccc",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(analytics): total de motoristas deixa de ser o tamanho do ranking (#624)",
+    "files": [
+     "src/hooks/useAnalyticsData.ts"
+    ]
+   },
+   {
+    "sha": "f13adea",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(mapa): botoes Trajeto e Google do popup do motorista voltam a funcionar (#621)",
+    "files": [
+     "src/components/map/__tests__/markerFactories.test.ts",
+     "src/components/map/markerFactories.ts"
+    ]
+   },
    {
     "sha": "2da35f2",
     "date": "2026-12-04",
@@ -86960,91 +86871,16 @@
      "src/hooks/useUserDevices.ts",
      "src/pages/IncidentsPage.tsx"
     ]
-   },
-   {
-    "sha": "1bcf067",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(paginacao): webhooks, rate limit e aprovacoes de reset com pagina e counts exatos (#661)",
-    "files": [
-     "src/hooks/__tests__/useRateLimiting.test.ts",
-     "src/hooks/__tests__/useWebhookEvents.test.ts",
-     "src/hooks/useRateLimiting.ts",
-     "src/hooks/useWebhookEvents.ts",
-     "src/pages/PasswordResetApprovalsPage.tsx",
-     "src/pages/RateLimitDashboardPage.tsx",
-     "src/pages/WebhooksPage.tsx"
-    ]
-   },
-   {
-    "sha": "a42bb8b",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(seguranca): exercita o lockout de login contra a funcao real do banco (#664)",
-    "files": [
-     "supabase/tests/00_stubs.sql",
-     "supabase/tests/02_scenarios.sql",
-     "supabase/tests/run.sh"
-    ]
-   },
-   {
-    "sha": "cc467d5",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(mapa): Google Earth 3D avisa quando nao carrega e some do seletor sem a biblioteca (#665)",
-    "files": [
-     "src/components/map/Google3DCanvas.tsx",
-     "src/components/map/MapProviderSelector.tsx",
-     "src/hooks/__tests__/useMapProviderPolicy.test.ts",
-     "src/hooks/useMapProviderPolicy.ts"
-    ]
-   },
-   {
-    "sha": "6d07c78",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): impede sobrescrita entre abas e fechamento prematuro na configuracao de alerta (#668)",
-    "files": [
-     "src/hooks/useAlertConfigurations.ts",
-     "src/pages/IPWhitelistPage.tsx",
-     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
-     "src/pages/alert-configurations/AlertConfigCard.tsx"
-    ]
-   },
-   {
-    "sha": "fe252b5",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(geo): painel de bloqueio nao informa 0 permitidos / 25 bloqueados quando a carga falha (#669)",
-    "files": [
-     "src/pages/GeoBlockingPage.tsx",
-     "src/pages/__tests__/GeoBlockingPage.error.test.tsx"
-    ]
-   },
-   {
-    "sha": "6b15a47",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(auth): /reset-password so aceita a sessao criada pelo link de recuperacao (#671)",
-    "files": [
-     "src/pages/ResetPasswordPage.tsx",
-     "src/pages/__tests__/ResetPasswordPage.gate.test.tsx"
-    ]
-   },
-   {
-    "sha": "00963a5",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(e2e): rota inexistente passa a exigir a pagina 404, nao so o body visivel (#672)",
-    "files": [
-     "e2e/rbac.e2e.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     4
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    3
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -87055,7 +86891,7 @@
     3
    ],
    [
-    "supabase/functions/send-notification/index.ts",
+    "supabase/functions/new-device-alert/index.ts",
     2
    ],
    [
@@ -87063,63 +86899,59 @@
     2
    ],
    [
-    "src/components/map/MapProviderSelector.tsx",
-    2
+    "docs/API_CONTRACTS.md",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contract.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
+    1
+   ],
+   [
+    "supabase/functions/geo-admin/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-driver-alerts/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-driver-alerts/thresholds.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/template.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/template.ts",
+    1
+   ],
+   [
+    "src/services/errorMonitoring.ts",
+    1
+   ],
+   [
+    "src/hooks/useJobQueue.ts",
+    1
+   ],
+   [
+    "src/hooks/useAnalyticsData.ts",
+    1
+   ],
+   [
+    "src/components/map/__tests__/markerFactories.test.ts",
+    1
+   ],
+   [
+    "src/components/map/markerFactories.ts",
+    1
    ],
    [
     "src/components/map/OrderTrackingMap.tsx",
-    1
-   ],
-   [
-    "src/components/map/__tests__/OrderTrackingMap.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/messaging/router.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/messaging/router.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-api/fetch-timeout.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-uapi/index.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useLalamoveQuota.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useLalamoveQuota.ts",
-    1
-   ],
-   [
-    "src/pages/LalamoveQuotaPage.tsx",
-    1
-   ],
-   [
-    "src/components/map/__tests__/mapLayers.test.ts",
-    1
-   ],
-   [
-    "src/components/map/mapLayers.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/cors-edges.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/job-worker/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-webhook/index.ts",
     1
    ]
   ]

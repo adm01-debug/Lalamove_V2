@@ -585,7 +585,7 @@
    "hooks_exportados": [
     "useAnalyticsData"
    ],
-   "linhas": 134,
+   "linhas": 141,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -1475,14 +1475,14 @@
     "useQueueStatistics",
     "useRetryJob"
    ],
-   "linhas": 333,
+   "linhas": 245,
    "dominio": "hooks",
    "tabelas": [
-    "bitrix24_sync",
-    "driver_evaluations",
-    "webhook_events"
+    "job_queue"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "mark_job_failed"
+   ],
    "edges": [],
    "hooks_internos": [
     "useQuery",

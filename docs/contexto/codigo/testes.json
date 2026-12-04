@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 257,
+ "total": 258,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 76,
+  "edge (deno)": 77,
   "guard (node --test)": 34,
   "unit (vitest)": 129
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 78
+   "arquivos": 79
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -627,12 +627,12 @@
   {
    "arquivo": "src/components/map/__tests__/markerFactories.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 217,
+   "linhas": 234,
    "testa": [
     "src/components/map/hooks/useTrackingData.ts",
     "src/components/map/markerFactories.ts"
    ],
-   "casos": 18
+   "casos": 19
   },
   {
    "arquivo": "src/components/map/__tests__/OrderTrackingMap.test.tsx",
@@ -1694,7 +1694,7 @@
   {
    "arquivo": "supabase/functions/_shared/contract.test.ts",
    "tipo": "contrato (deno)",
-   "linhas": 999,
+   "linhas": 1008,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/schemas.ts"
@@ -1850,11 +1850,11 @@
   {
    "arquivo": "supabase/functions/_shared/template.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 66,
+   "linhas": 83,
    "testa": [
     "supabase/functions/_shared/template.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
@@ -1864,6 +1864,15 @@
     "supabase/functions/bitrix24-process-queue/concurrency.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/check-driver-alerts/thresholds.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 35,
+   "testa": [
+    "supabase/functions/check-driver-alerts/index.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/check-external-api/cache.test.ts",
@@ -2526,6 +2535,7 @@
   "supabase/functions/_shared/specialRequests.ts": 1,
   "supabase/functions/_shared/template.ts": 1,
   "supabase/functions/bitrix24-process-queue/concurrency.ts": 1,
+  "supabase/functions/check-driver-alerts/index.ts": 1,
   "supabase/functions/check-external-api/cache.ts": 1,
   "supabase/functions/check-external-api/classify.ts": 1,
   "supabase/functions/geo-admin/rotation.ts": 1,
@@ -2678,7 +2688,6 @@
   ],
   "edges": [
    "bitrix24-sync",
-   "check-driver-alerts",
    "escalate-alerts",
    "evaluate-driver",
    "external-companies",

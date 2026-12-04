@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "nos": 578,
- "arestas": 1913,
+ "arestas": 1917,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -25,11 +25,11 @@
    "importado_por": 99
   },
   {
-   "arquivo": "src/utils/logger.ts",
-   "importado_por": 45
+   "arquivo": "src/components/ui/input.tsx",
+   "importado_por": 44
   },
   {
-   "arquivo": "src/components/ui/input.tsx",
+   "arquivo": "src/utils/logger.ts",
    "importado_por": 44
   },
   {
@@ -42,14 +42,14 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 30
-  },
-  {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 28
+   "importado_por": 31
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
+   "importado_por": 29
+  },
+  {
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 28
   },
   {
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/telemetry.ts",
-   "importado_por": 25
+   "importado_por": 26
   },
   {
    "arquivo": "src/types/index.ts",
@@ -105,15 +105,15 @@
    "importado_por": 14
   },
   {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 14
+  },
+  {
    "arquivo": "src/lib/geo-gateway.ts",
    "importado_por": 14
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 13
-  },
-  {
-   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 13
   },
   {

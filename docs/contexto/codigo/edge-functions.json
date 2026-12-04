@@ -164,7 +164,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/check-driver-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 358,
+   "linhas": 380,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -203,7 +203,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "check-external-api",
@@ -424,7 +424,7 @@
    "servico": null,
    "entrada": "supabase/functions/geo-admin/index.ts",
    "arquivos": 2,
-   "linhas": 342,
+   "linhas": 359,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -451,7 +451,10 @@
     "api.mapbox.com"
    ],
    "usa_shared": [
-    "cors.ts"
+    "contract.ts",
+    "cors.ts",
+    "schemas.ts",
+    "telemetry.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -944,7 +947,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/new-device-alert/index.ts",
    "arquivos": 3,
-   "linhas": 402,
+   "linhas": 403,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -973,7 +976,8 @@
     "cors.ts",
     "logger.ts",
     "schemas.ts",
-    "telemetry.ts"
+    "telemetry.ts",
+    "template.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useDeviceDetection.ts"
@@ -1112,7 +1116,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 6,
-   "linhas": 2038,
+   "linhas": 2039,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
