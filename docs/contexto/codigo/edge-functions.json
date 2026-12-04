@@ -806,7 +806,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
    "arquivos": 4,
-   "linhas": 1408,
+   "linhas": 1439,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

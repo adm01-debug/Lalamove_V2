@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(webhook): ORDER_STATUS_CHANGED fecha o ciclo de coleta, entrega e cancelamento (#617)",
    "fix(alertas): telefone da configuracao vira E.164 antes de enviar (#614)",
    "fix(db): migration de user_roles preserva o dono e nao apaga admin legitimo (#590)",
    "feat(mfa): exigir segundo fator nas rotas de privilegio (#612)",
-   "fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)",
-   "fix(alertas): uma regra por alerta, na linha que a tela grava (#601)"
+   "fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

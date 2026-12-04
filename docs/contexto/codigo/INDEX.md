@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `eb1d19e51f7c42d28d4cd45b9bdb9fe775be07bf` (2026-12-03T21:35:42-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `cfe5211603434cc11854cac95c66751ef22f8d7e` (2026-12-03T23:19:55-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1250 |
 | arquivos_codigo | 819 |
-| linhas_codigo | 152452 |
+| linhas_codigo | 152501 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -293,8 +293,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10434 nós · 21833 arestas · 733 comunidades · grafo do commit `eb1d19e5`
-- comunidades maiores: cn (194), lucide-react (170), react (144), ref_https (137), EvaluationsPage.tsx (119), button.tsx (119), DashboardRedesigned.tsx (113), AlertsPage.tsx (99), providers/types.ts (92), vitest (87), client.ts (83), dependencies (81)
+- 10437 nós · 21841 arestas · 752 comunidades · grafo do commit `cfe52116`
+- comunidades maiores: cn (259), lucide-react (180), client.ts (128), geo-gateway/index.ts (124), badge.tsx (99), 4. Componentes, hooks, libs e estado — **revisado** (95), DashboardRedesigned.tsx (89), AppLayout.tsx (86), ref_node_url (86), RolesPage.tsx (83), useRealtimeSubscriptions.ts (82), vitest (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useAuth() (src/hooks/useAuth.tsx), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -311,8 +311,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/external-companies/index.ts (11)
+- supabase/functions/lalamove-webhook/index.ts (11)
 - src/App.tsx (10)
-- supabase/functions/lalamove-token-refresh/index.ts (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-03 `cfe5211` fix(webhook): ORDER_STATUS_CHANGED fecha o ciclo de coleta, entrega e cancelamento (#617)
 - 2026-12-03 `eb1d19e` fix(alertas): telefone da configuracao vira E.164 antes de enviar (#614)
 - 2026-12-03 `c556e2c` fix(db): migration de user_roles preserva o dono e nao apaga admin legitimo (#590)
 - 2026-12-03 `f788285` feat(mfa): exigir segundo fator nas rotas de privilegio (#612)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-03 `0eb36c3` fix(seguranca): raiz do repo deixa de expor dados de negocio e identificacao da conta (etapa 057) (#588)
 - 2026-12-01 `4c123df` test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)
 - 2026-12-01 `d33072e` fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)
-- 2026-12-01 `fba5738` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

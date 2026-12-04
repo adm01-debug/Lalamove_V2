@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb1d19e51f` · branch `main` · 2026-12-04 00:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cfe5211603` · branch `main` · 2026-12-04 03:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1427,7 +1427,7 @@ _nenhum item encontrado_
   ```
 - **applyOrderStatusUpdate(deps: OrderStatusUpdaterDeps, orderUuid: string, newStatus: string, metadata?: Record<string, unknown>,)** — `supabase/functions/lalamove-webhook/orderStatusUpdate.ts`
   ```
-  const { supabase, logger, eventType } = deps; // Etapa 093: 'MATCHED' e o unico status interno fora do vocabulario da // Lalamove. `RANK` o posiciona junto de 'PENDING' para que um PENDING -> // MATCHED valha como avanco, e por isso `decideTransition` o leria como // REGRESSAO a partir de ON_GOING/PICKED_UP ? justamente o caso da troca de // motorista (etapa 223). Enquanto o pedido nao chegou a ser coletado a // atribuicao apenas troca o motorista: grava o historico e sai. if (newStatus === 'MAT …
+  oldStatus: string | null; applied: boolean
   ```
 - **validateHmacSignature(body: string, signature: string | null, secret: string)** — `supabase/functions/lalamove-webhook/security.ts`
   ```
@@ -2169,7 +2169,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2016 testes em 197 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2019 testes em 197 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2281,6 +2281,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 8 | useLoginLockout · deve mapear checkLockout corretamente · deve retornar fallback no erro de checkLockout · deve mapear recordFailedAttempt corretamente … |
 | `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
 | `src/lib/phone.test.ts` | 8 | validateBrazilianPhone — casos válidos · aceita %s (nacional cru) · aceita 55 sem + como código do país · validateBrazilianPhone — rejeições … |
+| `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 8 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
 | `supabase/functions/test-notification/resolveDestino.test.ts` | 8 | whatsapp dentro da configuracao e aceito · whatsapp fora da configuracao e recusado · um destinatario fora ja recusa o lote inteiro · e-mail compara sem diferenciar maiusculas … |
 | `scripts/db-audit/catalog-from-types.test.mjs` | 7 | catalogoDeTypes le tabelas, views, funcoes e enums do schema public · catalogoDeTypes para no export const Constants (nao reabre Enums) · catalogoDeTypes ignora campos internos (Row/Args/Returns) como objetos · catalogoDeTypes devolve a forma esperada pelo supabase-usage-guard … |
@@ -2334,7 +2335,6 @@ _nenhum item encontrado_
 | `supabase/functions/geo-gateway/rate-limit.test.ts` | 5 | service_role nao tem sub: vira null (sem balde por usuario) · usuario comum usa o sub; sem sub cai em anon · chamada interna nao consume o balde mesmo passando de 20 rotas · a mesma chamada interna nao bloqueia o usuario real no mesmo minuto … |
 | `supabase/functions/job-worker/notification-bridge.test.ts` | 5 | M4: chegada na coleta avisa o motorista · M4: sem motorista nao ha aviso · M4: sem pedido nao ha aviso · M4: evento que fala com o contato da coleta nao vira aviso ao motorista … |
 | `supabase/functions/lalamove-uapi/statement-history.test.ts` | 5 | pagina anterior incompleta prova o fim do historico · pagina anterior cheia nao prova nada · sem pagina anterior no snapshot nao ha prova · pagina vazia mantem o formato da UAPI … |
-| `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 5 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `src/hooks/useNotificationHistory.test.ts` | 4 | historico de notificacoes lendo o ledger (etapa 138) · mapeia a linha de notification_messages para a timeline · linha sem telefone, alerta ou tentativa continua renderizavel · soma ledger e legado no mesmo criterio dos cards |
 | `src/hooks/__tests__/useFeatureFlags.test.ts` | 4 | useFeatureFlag · expõe isEnabled=true quando a flag existe e está habilitada · expõe isEnabled=false quando a flag existe mas está desligada · cai para false quando a flag não existe (kill-switch seguro) |
 | `src/hooks/__tests__/useIncidents.test.ts` | 4 | useIncidents · deve buscar e mapear incidentes corretamente · deve lidar com erro na busca · deve retornar lista vazia quando sem dados |
@@ -2768,6 +2768,7 @@ _nenhum item encontrado_
 | * Faixa de linhas da página (mesma regra do `range` do PostgREST). */ | `supabase/functions/lalamove-uapi/statement-items.ts` |
 | regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING'). | `supabase/functions/lalamove-webhook/index.ts` |
 | HMAC validation. | `supabase/functions/lalamove-webhook/index.ts` |
+| funcoes locais chamadas pelos dois caminhos, sem duplicar regra. | `supabase/functions/lalamove-webhook/index.ts` |
 | entao nao pode rodar depois do patch. | `supabase/functions/lalamove-webhook/index.ts` |
 | Atualiza lalamove_id somente se ainda estiver no ID antigo (evita sobrescrever migrações posteriores). | `supabase/functions/lalamove-webhook/index.ts` |
 | codigo que antes estava dentro de `index.ts`, apenas parametrizado com | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |

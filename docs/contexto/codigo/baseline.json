@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "eb1d19e51f7c42d28d4cd45b9bdb9fe775be07bf",
+  "commit": "cfe5211603434cc11854cac95c66751ef22f8d7e",
   "branch": "main",
-  "data_commit": "2026-12-03T21:35:42-03:00",
+  "data_commit": "2026-12-03T23:19:55-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "cfe5211",
+    "data": "2026-12-03",
+    "assunto": "fix(webhook): ORDER_STATUS_CHANGED fecha o ciclo de coleta, entrega e cancelamento (#617)"
+   },
    {
     "sha": "eb1d19e",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "7e1ff61",
     "data": "2026-11-29",
     "assunto": "fix: telas de IP e pais nao prometem bloqueio que nao existe (#570)"
-   },
-   {
-    "sha": "92ecccf",
-    "data": "2026-11-29",
-    "assunto": "fix: falha na consulta de MFA nao abre mais tela que exige segundo fator (#569)"
    }
   ],
   "arquivos_mudados_7d": 246,
@@ -192,8 +192,8 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 21
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -250,15 +250,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
    },
    {
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 1250,
   "arquivos_codigo": 819,
-  "linhas_codigo": 152452,
+  "linhas_codigo": 152501,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -564,7 +564,7 @@
   },
   "supabase/functions": {
    "arquivos": 171,
-   "linhas": 35028
+   "linhas": 35077
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -609,12 +609,12 @@
    "linhas": 1130
   },
   {
-   "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1100
+   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+   "linhas": 1122
   },
   {
-   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1095
+   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "linhas": 1100
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",
@@ -682,7 +682,7 @@
   }
  ],
  "qualidade": {
-  "any": 152,
+  "any": 154,
   "console_log": 433,
   "ts_ignore": 0,
   "eslint_disable": 1,

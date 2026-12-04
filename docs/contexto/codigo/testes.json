@@ -2052,11 +2052,11 @@
   {
    "arquivo": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 91,
+   "linhas": 109,
    "testa": [
     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/security.test.ts",
