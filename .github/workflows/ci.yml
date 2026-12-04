@@ -95,6 +95,13 @@ jobs:
           CLAUDE_MD_BASE=origin/main node scripts/ci/check-agents-md-integrity.mjs
       - name: Testa o lint de mensagem de commit
         run: node --test scripts/ci/*.unit.mjs
+      - name: Guarda de divida de lint (so falha em issue nova)
+        env:
+          # Em PR compara com a branch de destino; em push na main, com o commit anterior.
+          BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          git fetch origin "$BASE_REF" --quiet || true
+          node scripts/ci/lint-ratchet.mjs --base "origin/$BASE_REF"
 
   security:
     runs-on: ubuntu-24.04
