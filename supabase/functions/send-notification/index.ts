@@ -1176,7 +1176,9 @@ async function sendWhatsApp(
       : await zapp.sendText(number, text, options);
     if (zappResult.success) {
       logger.log(
-        `[WhatsApp] Sent via Zapp to ${number.replace(/\D/g, "")}${
+        `[WhatsApp] Sent via Zapp to ${
+          maskPhone(number) ?? "numero invalido"
+        }${
           mediaDataUrl ? " (com imagem)" : ""
         }` +
           (zappResult.providerMessageId
@@ -1466,11 +1468,13 @@ async function sendBitrix24Task(
     };
 
     const response = await fetch(
-      `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add?auth=${token.access_token}`,
+      `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add.json`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(taskData),
+        // O auth vai no corpo: na query string ele entra na URL, e a mensagem de
+        // erro do fetch no Deno inclui a URL (token vazaria para o log).
+        body: JSON.stringify({ auth: token.access_token, ...taskData }),
       },
     );
 
@@ -1481,7 +1485,7 @@ async function sendBitrix24Task(
     logger.log("[Bitrix24] Task created");
     return { success: true };
   } catch (error: any) {
-    logger.error("[Bitrix24] Error:", error);
+    logger.error("[Bitrix24] Error:", error?.message || "Unknown error");
     return { success: false, error: error?.message || "Unknown error" };
   }
 }
@@ -1513,7 +1517,7 @@ async function sendN8NWebhook(
     logger.log("[N8N] Webhook sent");
     return { success: true };
   } catch (error: any) {
-    logger.error("[N8N] Error:", error);
+    logger.error("[N8N] Error:", error?.message || "Unknown error");
     return { success: false, error: error?.message || "Unknown error" };
   }
 }
