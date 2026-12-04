@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (704)",
+   "TypeScript (702)",
    "SQL (230)",
    "JavaScript (116)",
    "Markdown (115)",
@@ -373,7 +373,7 @@
   {
    "arquivo": "docs/CRON_JOBS.md",
    "titulo": "⏱️ Cron Jobs & Rotinas de Manutenção",
-   "linhas": 130
+   "linhas": 135
   },
   {
    "arquivo": "docs/DATA_DICTIONARY.md",

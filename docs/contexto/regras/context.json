@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2c6478e587e00434174efd7cf5239ff7c4badfd0",
+  "sha": "561a5d113bad5b13e588caba203bde55c762e21b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 06:15 UTC",
-  "files_total": 1245,
-  "code_files": 1057,
-  "code_lines": 175169
+  "generated_at": "2026-12-04 06:36 UTC",
+  "files_total": 1244,
+  "code_files": 1055,
+  "code_lines": 174466
  },
  "version": "1.3.2",
- "facts_hash": "89b337525bf336a5",
+ "facts_hash": "a2710cf42f3e4e5b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -183,7 +183,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 456,
-   ".tsx": 248,
+   ".tsx": 246,
    ".sql": 230,
    ".mjs": 111,
    ".py": 7,
@@ -18579,7 +18579,7 @@
     "rpc_transitive": [
      "get_contract_v1_sunset_readiness"
     ],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -18595,7 +18595,7 @@
      "get-mapbox-token"
     ],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -18752,7 +18752,7 @@
      "acknowledge_alert",
      "get_user_permissions"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -19085,7 +19085,7 @@
      "lalamove-api"
     ],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "",
@@ -19307,7 +19307,7 @@
     "rpc_transitive": [
      "get_cron_jobs_health"
     ],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "",
@@ -19337,7 +19337,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -19380,7 +19380,7 @@
      "get_cron_jobs_health",
      "get_user_permissions"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "*",
@@ -21069,7 +21069,7 @@
     "file": ".github/workflows/inventario-estado-semanal.yml"
    }
   ],
-  "components_count": 175,
+  "components_count": 173,
   "hooks": [
    {
     "name": "useOrders",
@@ -21144,6 +21144,10 @@
     "file": "src/hooks/useAccessibility.tsx"
    },
    {
+    "name": "useAccessibilitySettings",
+    "file": "src/hooks/useAccessibilitySettings.ts"
+   },
+   {
     "name": "useAchievementsSystem",
     "file": "src/hooks/useAchievementsSystem.tsx"
    },
@@ -21202,10 +21206,6 @@
    {
     "name": "useApprovalActions",
     "file": "src/hooks/useApprovalActions.ts"
-   },
-   {
-    "name": "useApprovalActionsWithAchievements",
-    "file": "src/hooks/useApprovalActionsEnhanced.ts"
    },
    {
     "name": "useAuth",
@@ -21806,14 +21806,6 @@
    {
     "name": "usePendingGeoEvents",
     "file": "src/hooks/useNotificationHistory.ts"
-   },
-   {
-    "name": "useOfflineStorage",
-    "file": "src/hooks/useOfflineStorage.ts"
-   },
-   {
-    "name": "useOfflineSettings",
-    "file": "src/hooks/useOfflineStorage.ts"
    },
    {
     "name": "usePasswordResetActions",
@@ -22640,8 +22632,8 @@
   },
   {
    "module": "src/components",
-   "files": 174,
-   "lines": 30934,
+   "files": 172,
+   "lines": 30411,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22659,7 +22651,6 @@
     "TelemetryCharts.tsx: TelemetryCharts",
     "AlertsAdvanced.tsx: BulkActionsBar, AlertGroupHeader, AlertListItem, AlertsToolbar",
     "PredictiveAlerts.tsx: PredictiveAlerts",
-    "SwipeableApprovalCard.tsx: SwipeableApprovalCard, CompactApprovalCard",
     "UrgencyIndicator.tsx: UrgencyIndicator, PriorityBadge, UrgencyRing",
     "WaitingTimeCounter.tsx: WaitingTimeCounter",
     "DeviceDetector.tsx: DeviceDetector",
@@ -22684,14 +22675,15 @@
     "OrdersTable.tsx: OrdersTable",
     "RiskScoreGauge.tsx: RiskScoreGauge",
     "UAPIStatusCards.tsx: UAPIStatusCards",
-    "AuditReportGenerator.tsx: AuditReportGenerator",
     "AdvancedFilters.tsx: DriverFilters, defaultFilters, AdvancedFilters, getActiveFilterCount",
     "BulkActions.tsx: BulkActionsProps, BulkActions, SelectionCheckbox, SelectAllHeader",
     "DriverProfileModal.tsx: DriverProfileModal",
     "DriverProfileTabs.tsx: OverviewTab, PerformanceTab, HistoryTab",
     "CronJobsHealthPanel.tsx: CronJobsHealthPanel",
     "UapiCouponsPanel.tsx: UapiCouponsPanel",
-    "UapiFleetPanel.tsx: UapiFleetPanel"
+    "UapiFleetPanel.tsx: UapiFleetPanel",
+    "UapiOrderHistoryPanel.tsx: UapiOrderHistoryPanel",
+    "UapiSessionRequired.tsx: UapiSessionRequired"
    ],
    "docs": [
     "ContactPicker.tsx: Combobox de busca de contatos reutilizáveis. Exibe sugestões por nome/telefone/endereço e devolve o contato selecionado ao consumidor, que decide quais campos preencher.",
@@ -22744,7 +22736,6 @@
     "src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx",
     "src/components/alerts/AlertsAdvanced.tsx",
     "src/components/alerts/PredictiveAlerts.tsx",
-    "src/components/approvals/SwipeableApprovalCard.tsx",
     "src/components/approvals/UrgencyIndicator.tsx",
     "src/components/approvals/WaitingTimeCounter.tsx",
     "src/components/auth/DeviceDetector.tsx",
@@ -22770,7 +22761,6 @@
     "src/components/dashboard/OrdersTable.tsx",
     "src/components/dashboard/RiskScoreGauge.tsx",
     "src/components/dashboard/UAPIStatusCards.tsx",
-    "src/components/debug/AuditReportGenerator.tsx",
     "src/components/drivers/AdvancedFilters.tsx",
     "src/components/drivers/BulkActions.tsx",
     "src/components/drivers/DriverProfileModal.tsx",
@@ -22814,13 +22804,15 @@
     "src/components/map/hooks/useGoogleMapsLoader.ts",
     "src/components/map/hooks/useMapAlerts.ts",
     "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
-    "src/components/map/hooks/useMapMarkers.ts"
+    "src/components/map/hooks/useMapMarkers.ts",
+    "src/components/map/hooks/useMapboxToken.ts",
+    "src/components/map/hooks/useTrackingData.ts"
    ]
   },
   {
    "module": "src/hooks",
-   "files": 128,
-   "lines": 21090,
+   "files": 127,
+   "lines": 20769,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -22878,6 +22870,7 @@
     "healthChecks.ts: HealthStatus, ComponentHealth, ExternalAPIHealth, SystemHealth, checkDatabase, checkEdgeFunctions",
     "use-mobile.tsx: useIsMobile",
     "useAccessibility.tsx: useAccessibility, useAnnounce, SkipLink, useInputMethod",
+    "useAccessibilitySettings.ts: MotionPreference, AccessibilitySettings, DEFAULT_ACCESSIBILITY_SETTINGS, getAccessibilitySettings, useAccessibilitySettings",
     "useAchievementsSystem.tsx: AchievementId, AchievementRarity, Achievement, ACHIEVEMENTS, RARITY_COLORS, AchievementsProvider",
     "useActiveAlerts.ts: useAlertsRealtimeSubscription, useActiveAlerts, useAlertActions",
     "useAdvancedReports.ts: AdvancedReportFilters, DEFAULT_FILTERS, CostSummary, PerformanceSummary, GeoRow, WeightedGeoPoint",
@@ -22886,7 +22879,6 @@
     "useAlertSettings.ts: AlertSettings, defaultAlertSettings, useAlertSettings",
     "useAnalyticsData.ts: AnalyticsData, calcChangePercent, analyticsChange, previousWindow, useAnalyticsData",
     "useApprovalActions.ts: useApprovalActions",
-    "useApprovalActionsEnhanced.ts: useApprovalActionsWithAchievements",
     "useAuth.tsx: AuthProvider, useAuth",
     "useAuthLogs.ts: AuthLog, useAuthLogs",
     "useBitrix24.ts: useBitrix24",
@@ -22932,7 +22924,6 @@
     "date-fns",
     "framer-motion",
     "fuse.js",
-    "idb",
     "lucide-react",
     "node:fs",
     "node:path",
@@ -22955,6 +22946,7 @@
     "src/hooks/systemHealth.test.ts",
     "src/hooks/use-mobile.tsx",
     "src/hooks/useAccessibility.tsx",
+    "src/hooks/useAccessibilitySettings.ts",
     "src/hooks/useAchievementsSystem.tsx",
     "src/hooks/useActiveAlerts.ts",
     "src/hooks/useAdvancedReports.ts",
@@ -22964,7 +22956,6 @@
     "src/hooks/useAnalyticsData.test.ts",
     "src/hooks/useAnalyticsData.ts",
     "src/hooks/useApprovalActions.ts",
-    "src/hooks/useApprovalActionsEnhanced.ts",
     "src/hooks/useApprovalRealtime.ts",
     "src/hooks/useAuth.tsx",
     "src/hooks/useAuthLogs.ts",
@@ -23015,7 +23006,6 @@
     "src/hooks/useMetrics.ts",
     "src/hooks/useNotificationHistory.test.ts",
     "src/hooks/useNotificationHistory.ts",
-    "src/hooks/useOfflineStorage.ts",
     "src/hooks/usePasswordResetActions.ts",
     "src/hooks/usePendingApprovals.ts",
     "src/hooks/usePermissions.gate-error.test.ts",
@@ -23029,7 +23019,8 @@
     "src/hooks/useRecentOrders.ts",
     "src/hooks/useRegionResolver.ts",
     "src/hooks/useReportPresets.ts",
-    "src/hooks/useRiskRules.ts"
+    "src/hooks/useRiskRules.ts",
+    "src/hooks/useRole.ts"
    ]
   },
   {
@@ -23081,8 +23072,8 @@
   },
   {
    "module": "src/lib",
-   "files": 77,
-   "lines": 6162,
+   "files": 79,
+   "lines": 6274,
    "tables": [],
    "exports": [
     "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
@@ -23091,6 +23082,7 @@
     "cep.ts: CepValidation, sanitizeCep, maskCep, validateCep, ViaCepAddress, lookupCep",
     "deliveryDuration.ts: MAX_DELIVERY_MINUTES, DeliveryTimes, deliveryDurationMinutes, averageDeliveryMinutes",
     "edge-error.ts: EdgeFieldError, EdgeErrorInfo, parseEdgeError, formatEdgeError",
+    "format.ts: LOCALE, formatCurrency, FormatDateTimeOptions, formatDateTime, formatDayMonth, formatTime",
     "geo-gateway.ts: GeoFieldError, GeoGatewayError, callGeo, countMapLoad",
     "html.ts: escapeHtml, openExternal",
     "ipValidation.ts: isValidIpv6, IpValidationResult, validateIpOrCidr, ipWhitelistFormSchema, toStoredIp",
@@ -23123,8 +23115,7 @@
     "uapi-proxy.ts: UAPIResponse, UAPIUserData, UAPISessionStatus, uapi",
     "uapiErrors.ts: UapiErrorInfo, UAPI_ERROR_MAP, resolveUapiError, isUapiAuthFailure, UAPI_SESSION_MISSING_MESSAGE, UAPI_SESSION_MISSING_HINT",
     "uapiFormat.ts: formatFen, formatUapiTime",
-    "uapiSnapshot.ts: SnapshotTone, UapiSnapshotInfo, SnapshotDescription, SNAPSHOT_STALE_MINUTES, describeSnapshotAge",
-    "uapiStatement.ts: AccountingRow, toIsoDate, fenToDecimal, toAccountingRows, summarizeAccountingRows"
+    "uapiSnapshot.ts: SnapshotTone, UapiSnapshotInfo, SnapshotDescription, SNAPSHOT_STALE_MINUTES, describeSnapshotAge"
    ],
    "docs": [
     "alertRuleChannel.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -23132,7 +23123,7 @@
     "bitrix-config.ts: Habilita o cadastro externo (ação `external-companies` da Edge Function) e a página /external-data. O gate exigia `bitrix24_configured=true` no localStorage, mas nenhum código grava essa flag — nem existe tela para isso. Resultado: a busca de endereço do cadastro e a página de dados externos nunca l …",
     "cep.ts: Utilidades para CEP brasileiro: - Validação de formato (8 dígitos, não sequencial) - Máscara automática (00000-000) - Consulta ViaCEP com timeout e normalização de endereço",
     "deliveryDuration.ts: Duracao de entrega em minutos, fonte unica dos quatro paineis que mostram \"tempo medio de entrega\" (Analytics, Relatorios, SLA e Metricas). Antes cada tela tinha a sua regra: o Analytics somava apenas pedidos com os dois horarios mas dividia por TODOS os concluidos (media puxada para baixo) e usava …",
-    "html.ts: Escapa texto para interpolação segura em HTML (defesa contra dados imprevistos). Fonte de verdade única para o escape de valores de usuário (nomes, endereços, IDs) antes de interpolação em `innerHTML`/`setHTML`. Cobre as 5 entidades essenciais de HTML."
+    "format.ts: Formatadores unicos do app. Antes cada tela escrevia o seu e os valores apareciam como R$ mesmo quando o pedido foi cotado em outra moeda. `formatFen`/`formatCents` de `uapiFormat` continuam separados: partem de centavos, nao de valor decimal."
    ],
    "deps": [
     "@date-fns/tz",
@@ -23166,6 +23157,8 @@
     "src/lib/deliveryDuration.ts",
     "src/lib/edge-error.test.ts",
     "src/lib/edge-error.ts",
+    "src/lib/format.test.ts",
+    "src/lib/format.ts",
     "src/lib/geo-gateway.test.ts",
     "src/lib/geo-gateway.ts",
     "src/lib/html.ts",
@@ -23237,7 +23230,7 @@
   {
    "module": "src/pages",
    "files": 94,
-   "lines": 21934,
+   "lines": 22023,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23471,12 +23464,11 @@
   },
   {
    "module": "src/utils",
-   "files": 8,
-   "lines": 1133,
+   "files": 7,
+   "lines": 1073,
    "tables": [],
    "exports": [
     "alertSounds.ts: playToneType, playAlertSound, playTestSound, previewTone, enableAudioOnInteraction, isAudioEnabled",
-    "circuitBreaker.ts: withCircuitBreaker",
     "exportUtils.ts: exportToCSV, exportToJSON, exportToExcel, escapeHtml, exportToPDFText",
     "logger.ts: logger",
     "timeUtils.ts: ElapsedTime, getElapsedTime, formatElapsedTimeCompact, formatElapsedTimeDetailed",
@@ -23484,7 +23476,6 @@
    ],
    "docs": [
     "alertSounds.ts: Alert sound utilities using Web Audio API",
-    "circuitBreaker.ts: Circuit Breaker Pattern Utility Previne falhas em cascata ao lidar com integrações instáveis.",
     "exportUtils.ts: Export utilities for CSV, JSON, Excel (.xlsx), and PDF text download",
     "timeUtils.ts: ============================================= TIME UTILITIES - Funções compartilhadas para cálculo de tempo ============================================="
    ],
@@ -23499,7 +23490,6 @@
    ],
    "file_list": [
     "src/utils/alertSounds.ts",
-    "src/utils/circuitBreaker.ts",
     "src/utils/exportUtils.ts",
     "src/utils/logger.ts",
     "src/utils/timeUtils.ts",
@@ -26499,6 +26489,11 @@
     "values": "ok | degraded | down | unknown"
    },
    {
+    "file": "src/hooks/useAccessibilitySettings.ts",
+    "name": "MotionPreference",
+    "values": "auto | on | off"
+   },
+   {
     "file": "src/hooks/useAchievementsSystem.tsx",
     "name": "AchievementId",
     "values": "first_approval | speed_demon | streak_5 | streak_10 | risk_master | zero_alerts | bulk_approver | perfect_day | early_bird | night_owl"
@@ -27490,10 +27485,6 @@
     "msg": "Telefone inválido para o pedido ${order.internalOrderId || order.lalamoveId}."
    },
    {
-    "file": "src/components/debug/AuditReportGenerator.tsx",
-    "msg": "PDF generation triggered. In a CI environment, this would use a tool like "
-   },
-   {
     "file": "src/components/lalamove/UapiCouponsPanel.tsx",
     "msg": "Falha ao resgatar o cupom."
    },
@@ -28143,6 +28134,10 @@
    },
    {
     "file": "src/pages/MapsSettingsPage.tsx",
+    "msg": "Falha ao trocar reserva: ${(err as Error).message}"
+   },
+   {
+    "file": "src/pages/MapsSettingsPage.tsx",
     "msg": "Falha no teste: ${(err as Error).message}"
    },
    {
@@ -28268,10 +28263,6 @@
    {
     "file": "src/utils/alertSounds.ts",
     "msg": "AudioContext not supported in this browser"
-   },
-   {
-    "file": "src/utils/circuitBreaker.ts",
-    "msg": "Circuit Breaker [${name}] is OPEN. Integration temporarily disabled."
    },
    {
     "file": "supabase/functions/_shared/schemas.ts",
@@ -33222,11 +33213,6 @@
     "value": "1"
    },
    {
-    "file": "src/components/approvals/SwipeableApprovalCard.tsx",
-    "name": "SWIPE_THRESHOLD",
-    "value": "100"
-   },
-   {
     "file": "src/components/map/LiveMap.tsx",
     "name": "DEFAULT_ZOOM",
     "value": "12"
@@ -33367,11 +33353,6 @@
     "value": "200"
    },
    {
-    "file": "src/hooks/useOfflineStorage.ts",
-    "name": "DB_VERSION",
-    "value": "1"
-   },
-   {
     "file": "src/hooks/useRecentOrders.ts",
     "name": "PAGE_SIZE",
     "value": "20"
@@ -33425,6 +33406,16 @@
     "file": "src/lib/deliveryDuration.ts",
     "name": "MAX_DELIVERY_MINUTES",
     "value": "480"
+   },
+   {
+    "file": "src/lib/format.ts",
+    "name": "LOCALE",
+    "value": "'pt-BR'"
+   },
+   {
+    "file": "src/lib/format.ts",
+    "name": "FALLBACK_CURRENCY",
+    "value": "'BRL'"
    },
    {
     "file": "src/lib/ipValidation.ts",
@@ -33485,6 +33476,11 @@
     "file": "src/pages/ExternalDataPage.tsx",
     "name": "PAGE_SIZE",
     "value": "25"
+   },
+   {
+    "file": "src/pages/MapsSettingsPage.tsx",
+    "name": "FALLBACK_NONE",
+    "value": "'none'"
    },
    {
     "file": "src/pages/map-tools/OptimizationTab.tsx",
@@ -34297,30 +34293,6 @@
    {
     "file": "src/components/map/mapLayers.ts",
     "field": "type",
-    "value": "Feature",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/map/mapLayers.ts",
-    "field": "type",
-    "value": "Polygon",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/map/mapLayers.ts",
-    "field": "type",
-    "value": "Feature",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/map/mapLayers.ts",
-    "field": "type",
-    "value": "Polygon",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/map/mapLayers.ts",
-    "field": "type",
     "value": "fill",
     "kind": "escreve"
    },
@@ -34430,6 +34402,24 @@
     "file": "src/components/map/mapLayers.ts",
     "field": "type",
     "value": "LineString",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/map/mapLayers.ts",
+    "field": "type",
+    "value": "FeatureCollection",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/map/mapLayers.ts",
+    "field": "type",
+    "value": "Feature",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/map/mapLayers.ts",
+    "field": "type",
+    "value": "Polygon",
     "kind": "escreve"
    },
    {
@@ -35969,36 +35959,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/hooks/useOfflineStorage.ts",
-    "field": "type",
-    "value": "approve",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useOfflineStorage.ts",
-    "field": "type",
-    "value": "approve",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useOfflineStorage.ts",
-    "field": "status",
-    "value": "syncing",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useOfflineStorage.ts",
-    "field": "status",
-    "value": "syncing",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useOfflineStorage.ts",
-    "field": "status",
-    "value": "syncing",
-    "kind": "escreve"
-   },
-   {
     "file": "src/hooks/usePasswordResetActions.ts",
     "field": "status",
     "value": "approved",
@@ -37229,24 +37189,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/utils/circuitBreaker.ts",
-    "field": "state",
-    "value": "CLOSED",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/circuitBreaker.ts",
-    "field": "state",
-    "value": "CLOSED",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/circuitBreaker.ts",
-    "field": "state",
-    "value": "OPEN",
-    "kind": "compara"
-   },
-   {
     "file": "src/utils/webVitals.ts",
     "field": "type",
     "value": "web-vitals",
@@ -38281,18 +38223,6 @@
     "body": "direction: 'up' | 'down' | 'neutral'; percentage: number"
    },
    {
-    "file": "src/components/dashboard/OrdersTable.tsx",
-    "name": "formatCurrency",
-    "params": "value: number, currency: string",
-    "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);"
-   },
-   {
-    "file": "src/components/debug/AuditReportGenerator.tsx",
-    "name": "generatePDF",
-    "params": "",
-    "body": "{ setIsGenerating(true); try { // Logic to generate PDF from markdown or current view logger.log(\"Generating PDF from audit_report.md...\"); // In this environment, we can't easily generate a real PDF and save it back to the filesystem // but we could use a library if it were installed. alert(\"PDF generation triggered. In a CI environment, this would use a tool like 'md-to-pdf'.\"); } finally { setIs"
-   },
-   {
     "file": "src/components/drivers/DriverProfileModal.tsx",
     "name": "generatePerformanceData",
     "params": "base: number",
@@ -38365,10 +38295,10 @@
     "body": "if (!form.scheduleAt) return { valid: true as const, iso: '' as string, error: '' }; const dt = new Date(form.scheduleAt); if (Number.isNaN(dt.getTime())) return { valid: false as const, iso: '', error: 'Data/hora inválida' }; // eslint-disable-next-line react-hooks/purity const diffMin = (dt.getTime() - Date.now()) / 60000; if (diffMin < 30) return { valid: false as const, iso: '', error: 'Agendamento mínimo: 30 minutos à frente' }; if (diffMin > 30 * 24 * 60) return { valid: false as const, is …"
    },
    {
-    "file": "src/components/orders/OrderDetailModal.tsx",
-    "name": "formatCurrency",
-    "params": "value: number, currency: string",
-    "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);"
+    "file": "src/hooks/useAccessibilitySettings.ts",
+    "name": "applyAccessibility",
+    "params": "settings: AccessibilitySettings",
+    "body": "if (typeof document === 'undefined') return; const root = document.documentElement; if (settings.reducedMotion === 'auto') delete root.dataset.reducedMotion; else root.dataset.reducedMotion = settings.reducedMotion; root.dataset.highContrast = settings.highContrast ? 'true' : 'false'; root.dataset.largerText = settings.largerText ? 'true' : 'false'; root.dataset.focusIndicators = settings.focusIndicators ? 'true' : 'false';"
    },
    {
     "file": "src/hooks/useAdvancedReports.ts",
@@ -38393,12 +38323,6 @@
     "name": "invalidateAll",
     "params": "",
     "body": "queryClient.invalidateQueries({ queryKey: ['pending-approvals'] }); queryClient.invalidateQueries({ queryKey: ['approval-history'] }); queryClient.invalidateQueries({ queryKey: ['approval-stats'] }); queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] }); queryClient.invalidateQueries({ queryKey: ['drivers'] });"
-   },
-   {
-    "file": "src/hooks/useCachedStats.ts",
-    "name": "formatCurrency",
-    "params": "value: number",
-    "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', }).format(value);"
    },
    {
     "file": "src/hooks/useContractVersionUsage.ts",
@@ -38471,6 +38395,12 @@
     "name": "validateCep",
     "params": "raw: string",
     "body": "const digits = sanitizeCep(raw); const masked = maskCep(digits); if (digits.length === 0) { return { valid: false, digits, masked, error: 'CEP obrigatório' }; } if (!CEP_DIGITS.test(digits)) { return { valid: false, digits, masked, error: 'CEP deve conter 8 dígitos' }; } if (SEQUENTIAL_CEP.test(digits)) { return { valid: false, digits, masked, error: 'CEP inválido' }; } return { valid: true, digits, masked, error: '' };"
+   },
+   {
+    "file": "src/lib/format.ts",
+    "name": "formatCurrency",
+    "params": "value: number | null | undefined, currency?: string | null",
+    "body": "const amount = Number(value ?? 0); return new Intl.NumberFormat(LOCALE, { style: 'currency', currency: (currency || FALLBACK_CURRENCY).toUpperCase(), }).format(Number.isFinite(amount) ? amount : 0);"
    },
    {
     "file": "src/lib/ipValidation.ts",
@@ -38555,12 +38485,6 @@
     "name": "calculateSecurityScore",
     "params": "",
     "body": "const checks = { mfaEnabled: isMFAEnabled ? 20 : 0, hasPasskeys: hasPasskeys ? 15 : 0, hasRole: (userRoles?.length || 0) > 0 ? 15 : 0, noBlockedActivity: rateLimitStats.blockedRequests === 0 ? 20 : 10, recentLoginSuccess: authStats.successful > authStats.failed ? 15 : 5, // Monitoring counts only when auth events are actually being recorded. activeMonitoring: authStats.total > 0 ? 15 : 0, }; return Object.values(checks).reduce((a, b) => a + b, 0);"
-   },
-   {
-    "file": "src/pages/orders/OrderCard.tsx",
-    "name": "formatCurrency",
-    "params": "value: number, currency: string",
-    "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);"
    },
    {
     "file": "src/services/errorMonitoring.ts",
@@ -40705,6 +40629,22 @@
     "name": "não quebra quando a source ainda não existe"
    },
    {
+    "file": "src/components/map/__tests__/mapLayers.test.ts",
+    "name": "setRiskZones"
+   },
+   {
+    "file": "src/components/map/__tests__/mapLayers.test.ts",
+    "name": "a source nasce vazia: nenhum poligono de exemplo no mapa"
+   },
+   {
+    "file": "src/components/map/__tests__/mapLayers.test.ts",
+    "name": "aplica as zonas recebidas e fecha o anel"
+   },
+   {
+    "file": "src/components/map/__tests__/mapLayers.test.ts",
+    "name": "lista vazia limpa o mapa"
+   },
+   {
     "file": "src/components/map/__tests__/mapLoadBilling.test.tsx",
     "name": "GoogleMapsCanvas — contagem de map load (etapa 80)"
    },
@@ -42495,6 +42435,50 @@
    {
     "file": "src/lib/edge-error.test.ts",
     "name": "usa message quando não há campos"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "formatCurrency"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "usa a moeda do dado, nao BRL fixo"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "cai para BRL quando a moeda nao vem"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "trata nulo e invalido como zero"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "formatDateTime"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "mostra data e hora por padrao"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "omite a hora quando comHora=false"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "texto vazio quando nao ha data"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "formatDayMonth / formatTime"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "dia e mes sem ano"
+   },
+   {
+    "file": "src/lib/format.test.ts",
+    "name": "hora local sem data"
    },
    {
     "file": "src/lib/geo-gateway.test.ts",
@@ -47567,10 +47551,6 @@
    {
     "file": "src/hooks/useMessaging.ts",
     "call": "invoke("
-   },
-   {
-    "file": "src/hooks/useOfflineStorage.ts",
-    "call": "notify"
    },
    {
     "file": "src/hooks/useRegionResolver.ts",
@@ -53083,9 +53063,6 @@
      "postcode": [
       "escreve:src/hooks/useMapbox.ts"
      ],
-     "approve": [
-      "escreve:src/hooks/useOfflineStorage.ts"
-     ],
      "driver_risk": [
       "escreve:src/hooks/usePredictiveAnalysis.ts"
      ],
@@ -53379,8 +53356,7 @@
       "escreve:src/components/ui/data-refresh-indicator.tsx"
      ],
      "syncing": [
-      "compara:src/components/ui/data-refresh-indicator.tsx",
-      "escreve:src/hooks/useOfflineStorage.ts"
+      "compara:src/components/ui/data-refresh-indicator.tsx"
      ],
      "Entregue": [
       "compara:src/components/ui/hover-preview.tsx"
@@ -53723,12 +53699,6 @@
      ],
      "suspended": [
       "compara:src/utils/alertSounds.ts"
-     ],
-     "CLOSED": [
-      "escreve:src/utils/circuitBreaker.ts"
-     ],
-     "OPEN": [
-      "compara:src/utils/circuitBreaker.ts"
      ]
     },
     "sync_status": {
@@ -59488,8 +59458,7 @@
     "kind": "status",
     "msg": "valor `syncing` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/ui/data-refresh-indicator.tsx",
-     "escreve:src/hooks/useOfflineStorage.ts"
+     "compara:src/components/ui/data-refresh-indicator.tsx"
     ]
    },
    {
@@ -59706,20 +59675,6 @@
     "msg": "valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/utils/alertSounds.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `CLOSED` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:src/utils/circuitBreaker.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `OPEN` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/utils/circuitBreaker.ts"
     ]
    },
    {
@@ -64918,7 +64873,7 @@
   },
   "src/components/admin/telemetry/ContractVersionUsagePanel.tsx": {
    "path": "src/components/admin/telemetry/ContractVersionUsagePanel.tsx",
-   "lines": 287,
+   "lines": 281,
    "exports": [
     "function ContractVersionUsagePanel"
    ],
@@ -65019,20 +64974,6 @@
    "lines": 208,
    "exports": [
     "const PredictiveAlerts"
-   ]
-  },
-  "src/components/approvals/SwipeableApprovalCard.tsx": {
-   "path": "src/components/approvals/SwipeableApprovalCard.tsx",
-   "lines": 504,
-   "exports": [
-    "function SwipeableApprovalCard",
-    "function CompactApprovalCard"
-   ],
-   "params": [
-    {
-     "name": "SWIPE_THRESHOLD",
-     "value": "100"
-    }
    ]
   },
   "src/components/approvals/UrgencyIndicator.tsx": {
@@ -65410,7 +65351,7 @@
   },
   "src/components/dashboard/OrdersTable.tsx": {
    "path": "src/components/dashboard/OrdersTable.tsx",
-   "lines": 511,
+   "lines": 504,
    "exports": [
     "const OrdersTable"
    ],
@@ -65450,13 +65391,6 @@
      "value": "ON_GOING",
      "kind": "compara"
     }
-   ],
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "value: number, currency: string",
-     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);"
-    }
    ]
   },
   "src/components/dashboard/RiskScoreGauge.tsx": {
@@ -65474,23 +65408,6 @@
    ],
    "navigates": [
     "/settings/lalamove"
-   ]
-  },
-  "src/components/debug/AuditReportGenerator.tsx": {
-   "path": "src/components/debug/AuditReportGenerator.tsx",
-   "lines": 36,
-   "exports": [
-    "default AuditReportGenerator"
-   ],
-   "errors": [
-    "PDF generation triggered. In a CI environment, this would use a tool like "
-   ],
-   "calc_fns": [
-    {
-     "name": "generatePDF",
-     "params": "",
-     "body": "{ setIsGenerating(true); try { // Logic to generate PDF from markdown or current view logger.log(\"Generating PDF from audit_report.md...\"); // In this environment, we can't easily generate a real PDF and save it back to the filesystem // but we could use a library if it were installed. alert(\"PDF generation triggered. In a CI environment, this would use a tool like 'md-to-pdf'.\"); } finally { setIs"
-    }
    ]
   },
   "src/components/drivers/AdvancedFilters.tsx": {
@@ -65634,7 +65551,7 @@
   },
   "src/components/health/CronJobsHealthPanel.tsx": {
    "path": "src/components/health/CronJobsHealthPanel.tsx",
-   "lines": 126,
+   "lines": 122,
    "exports": [
     "const CronJobsHealthPanel"
    ],
@@ -66084,12 +66001,14 @@
   },
   "src/components/map/mapLayers.ts": {
    "path": "src/components/map/mapLayers.ts",
-   "lines": 320,
+   "lines": 327,
    "exports": [
     "function setupMapLayers",
     "interface RoutePoint",
     "function setExpectedRoute",
     "function setDriverTrail",
+    "type RiskZone",
+    "function setRiskZones",
     "type RasterProvider",
     "function applyRasterOverlay"
    ],
@@ -66108,26 +66027,6 @@
     {
      "field": "type",
      "value": "FeatureCollection",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "Feature",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "Polygon",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "Feature",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "Polygon",
      "kind": "escreve"
     },
     {
@@ -66223,6 +66122,21 @@
     {
      "field": "type",
      "value": "LineString",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "FeatureCollection",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "Feature",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "Polygon",
      "kind": "escreve"
     },
     {
@@ -66366,7 +66280,7 @@
   },
   "src/components/map/__tests__/mapLayers.test.ts": {
    "path": "src/components/map/__tests__/mapLayers.test.ts",
-   "lines": 138,
+   "lines": 179,
    "is_test": true,
    "rule_comments": [
     "* Mock mínimo que captura o `setData()` do GeoJSON source. */"
@@ -66381,7 +66295,11 @@
     "setExpectedRoute / setDriverTrail",
     "envia LineString com coordenadas [lng,lat] na ordem do Mapbox",
     "limpa a camada quando há menos de 2 pontos",
-    "não quebra quando a source ainda não existe"
+    "não quebra quando a source ainda não existe",
+    "setRiskZones",
+    "a source nasce vazia: nenhum poligono de exemplo no mapa",
+    "aplica as zonas recebidas e fecha o anel",
+    "lista vazia limpa o mapa"
    ]
   },
   "src/components/map/__tests__/mapLoadBilling.test.tsx": {
@@ -67013,7 +66931,7 @@
   },
   "src/components/orders/OrderDetailModal.tsx": {
    "path": "src/components/orders/OrderDetailModal.tsx",
-   "lines": 1045,
+   "lines": 1033,
    "exports": [
     "const OrderDetailModal"
    ],
@@ -67077,13 +66995,6 @@
      "field": "status",
      "value": "ON_GOING",
      "kind": "compara"
-    }
-   ],
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "value: number, currency: string",
-     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);"
     }
    ],
    "side_effects": [
@@ -67263,7 +67174,7 @@
   },
   "src/components/reports/GeoHeatmap.tsx": {
    "path": "src/components/reports/GeoHeatmap.tsx",
-   "lines": 330,
+   "lines": 328,
    "exports": [
     "type HeatmapMetric",
     "interface GeoHeatmapProps",
@@ -68459,6 +68370,33 @@
     ".add('mouse-user'"
    ]
   },
+  "src/hooks/useAccessibilitySettings.ts": {
+   "path": "src/hooks/useAccessibilitySettings.ts",
+   "lines": 78,
+   "exports": [
+    "type MotionPreference",
+    "interface AccessibilitySettings",
+    "const DEFAULT_ACCESSIBILITY_SETTINGS",
+    "const getAccessibilitySettings",
+    "function useAccessibilitySettings"
+   ],
+   "enums": [
+    {
+     "name": "MotionPreference",
+     "values": "auto | on | off"
+    }
+   ],
+   "hooks": [
+    "useAccessibilitySettings"
+   ],
+   "calc_fns": [
+    {
+     "name": "applyAccessibility",
+     "params": "settings: AccessibilitySettings",
+     "body": "if (typeof document === 'undefined') return; const root = document.documentElement; if (settings.reducedMotion === 'auto') delete root.dataset.reducedMotion; else root.dataset.reducedMotion = settings.reducedMotion; root.dataset.highContrast = settings.highContrast ? 'true' : 'false'; root.dataset.largerText = settings.largerText ? 'true' : 'false'; root.dataset.focusIndicators = settings.focusIndicators ? 'true' : 'false';"
+    }
+   ]
+  },
   "src/hooks/useAchievementsSystem.tsx": {
    "path": "src/hooks/useAchievementsSystem.tsx",
    "lines": 444,
@@ -69090,16 +69028,6 @@
     }
    ]
   },
-  "src/hooks/useApprovalActionsEnhanced.ts": {
-   "path": "src/hooks/useApprovalActionsEnhanced.ts",
-   "lines": 98,
-   "exports": [
-    "function useApprovalActionsWithAchievements"
-   ],
-   "hooks": [
-    "useApprovalActionsWithAchievements"
-   ]
-  },
   "src/hooks/useApprovalRealtime.ts": {
    "path": "src/hooks/useApprovalRealtime.ts",
    "lines": 6,
@@ -69324,7 +69252,7 @@
   },
   "src/hooks/useCachedStats.ts": {
    "path": "src/hooks/useCachedStats.ts",
-   "lines": 353,
+   "lines": 343,
    "exports": [
     "interface DriverStatsCached",
     "interface DeliveryMetricsCached",
@@ -69337,7 +69265,6 @@
     "function useTopDrivers",
     "function useDashboardSummary",
     "function useMetricsComparison",
-    "function formatCurrency",
     "function formatRating",
     "function formatDuration"
    ],
@@ -69401,13 +69328,6 @@
     "useTopDrivers",
     "useDashboardSummary",
     "useMetricsComparison"
-   ],
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "value: number",
-     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', }).format(value);"
-    }
    ],
    "temporal": [
     "refetchInterval: 10 * 60 * 1000,",
@@ -71802,55 +71722,6 @@
     "5000"
    ]
   },
-  "src/hooks/useOfflineStorage.ts": {
-   "path": "src/hooks/useOfflineStorage.ts",
-   "lines": 291,
-   "exports": [
-    "function useOfflineStorage",
-    "function useOfflineSettings",
-    "class OfflineSyncManager"
-   ],
-   "params": [
-    {
-     "name": "DB_VERSION",
-     "value": "1"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "approve",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "approve",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "syncing",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "syncing",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "syncing",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useOfflineStorage",
-    "useOfflineSettings"
-   ],
-   "side_effects": [
-    "notify"
-   ]
-  },
   "src/hooks/usePasswordResetActions.ts": {
    "path": "src/hooks/usePasswordResetActions.ts",
    "lines": 87,
@@ -74156,6 +74027,54 @@
     "function formatEdgeError"
    ]
   },
+  "src/lib/format.test.ts": {
+   "path": "src/lib/format.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "formatCurrency",
+    "usa a moeda do dado, nao BRL fixo",
+    "cai para BRL quando a moeda nao vem",
+    "trata nulo e invalido como zero",
+    "formatDateTime",
+    "mostra data e hora por padrao",
+    "omite a hora quando comHora=false",
+    "texto vazio quando nao ha data",
+    "formatDayMonth / formatTime",
+    "dia e mes sem ano",
+    "hora local sem data"
+   ]
+  },
+  "src/lib/format.ts": {
+   "path": "src/lib/format.ts",
+   "lines": 59,
+   "exports": [
+    "const LOCALE",
+    "function formatCurrency",
+    "interface FormatDateTimeOptions",
+    "function formatDateTime",
+    "function formatDayMonth",
+    "function formatTime"
+   ],
+   "params": [
+    {
+     "name": "LOCALE",
+     "value": "'pt-BR'"
+    },
+    {
+     "name": "FALLBACK_CURRENCY",
+     "value": "'BRL'"
+    }
+   ],
+   "doc": "Formatadores unicos do app. Antes cada tela escrevia o seu e os valores apareciam como R$ mesmo quando o pedido foi cotado em outra moeda. `formatFen`/`formatCents` de `uapiFormat` continuam separados: partem de centavos, nao de valor decimal.",
+   "calc_fns": [
+    {
+     "name": "formatCurrency",
+     "params": "value: number | null | undefined, currency?: string | null",
+     "body": "const amount = Number(value ?? 0); return new Intl.NumberFormat(LOCALE, { style: 'currency', currency: (currency || FALLBACK_CURRENCY).toUpperCase(), }).format(Number.isFinite(amount) ? amount : 0);"
+    }
+   ]
+  },
   "src/lib/geo-gateway.test.ts": {
    "path": "src/lib/geo-gateway.test.ts",
    "lines": 163,
@@ -75555,7 +75474,7 @@
   },
   "src/pages/AlertConfigurationsPage.tsx": {
    "path": "src/pages/AlertConfigurationsPage.tsx",
-   "lines": 182,
+   "lines": 216,
    "exports": [
     "function AlertConfigurationsPage"
    ],
@@ -75586,7 +75505,7 @@
   },
   "src/pages/ApprovalsPage.tsx": {
    "path": "src/pages/ApprovalsPage.tsx",
-   "lines": 149,
+   "lines": 160,
    "exports": [
     "function ApprovalsPage"
    ],
@@ -76055,7 +75974,7 @@
   },
   "src/pages/IPWhitelistPage.tsx": {
    "path": "src/pages/IPWhitelistPage.tsx",
-   "lines": 209,
+   "lines": 220,
    "exports": [
     "function IPWhitelistPage"
    ],
@@ -76241,7 +76160,7 @@
   },
   "src/pages/MapsSettingsPage.tsx": {
    "path": "src/pages/MapsSettingsPage.tsx",
-   "lines": 994,
+   "lines": 1033,
    "exports": [
     "function MapsSettingsPage"
    ],
@@ -76250,6 +76169,7 @@
     "Falha ao salvar padrões: ${(err as Error).message}",
     "Falha ao salvar teto: ${(err as Error).message}",
     "Falha ao trocar provedor: ${(err as Error).message}",
+    "Falha ao trocar reserva: ${(err as Error).message}",
     "Falha no teste: ${(err as Error).message}"
    ],
    "html_constraints": [
@@ -76268,6 +76188,12 @@
     {
      "field": "def-off-route",
      "rules": "type=number, min=0"
+    }
+   ],
+   "params": [
+    {
+     "name": "FALLBACK_NONE",
+     "value": "'none'"
     }
    ],
    "status_values": [
@@ -76801,7 +76727,7 @@
   },
   "src/pages/UserPreferencesPage.tsx": {
    "path": "src/pages/UserPreferencesPage.tsx",
-   "lines": 408,
+   "lines": 397,
    "exports": [
     "function UserPreferencesPage"
    ],
@@ -76884,7 +76810,7 @@
   },
   "src/pages/approvals/ApprovalCard.tsx": {
    "path": "src/pages/approvals/ApprovalCard.tsx",
-   "lines": 146,
+   "lines": 157,
    "exports": [
     "function ApprovalCard",
     "function HistoryCard"
@@ -77163,7 +77089,7 @@
   },
   "src/pages/orders/OrderCard.tsx": {
    "path": "src/pages/orders/OrderCard.tsx",
-   "lines": 160,
+   "lines": 154,
    "exports": [
     "const OrderCard"
    ],
@@ -77177,13 +77103,6 @@
      "field": "status",
      "value": "ON_GOING",
      "kind": "compara"
-    }
-   ],
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "value: number, currency: string",
-     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);"
     }
    ],
    "percents": [
@@ -77750,34 +77669,6 @@
     "Check if user has interacted with the page (required for audio)"
    ],
    "doc": "Alert sound utilities using Web Audio API"
-  },
-  "src/utils/circuitBreaker.ts": {
-   "path": "src/utils/circuitBreaker.ts",
-   "lines": 60,
-   "exports": [
-    "function withCircuitBreaker"
-   ],
-   "errors": [
-    "Circuit Breaker [${name}] is OPEN. Integration temporarily disabled."
-   ],
-   "status_values": [
-    {
-     "field": "state",
-     "value": "CLOSED",
-     "kind": "escreve"
-    },
-    {
-     "field": "state",
-     "value": "CLOSED",
-     "kind": "escreve"
-    },
-    {
-     "field": "state",
-     "value": "OPEN",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Circuit Breaker Pattern Utility Previne falhas em cascata ao lidar com integrações instáveis."
   },
   "src/utils/exportUtils.ts": {
    "path": "src/utils/exportUtils.ts",
@@ -85967,10 +85858,109 @@
   }
  },
  "git": {
-  "sha": "2c6478e587e00434174efd7cf5239ff7c4badfd0",
+  "sha": "561a5d113bad5b13e588caba203bde55c762e21b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "561a5d1",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: cartoes de resumo usam classes literais em vez de interpolar cor (#647)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/pages/ApprovalsPage.tsx",
+     "src/pages/IPWhitelistPage.tsx",
+     "src/pages/approvals/ApprovalCard.tsx"
+    ]
+   },
+   {
+    "sha": "d3d332d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore: remove cinco componentes e hooks sem nenhum consumidor (#645)",
+    "files": [
+     "src/components/approvals/SwipeableApprovalCard.tsx",
+     "src/components/debug/AuditReportGenerator.tsx",
+     "src/hooks/useApprovalActionsEnhanced.ts",
+     "src/hooks/useOfflineStorage.ts",
+     "src/utils/circuitBreaker.ts"
+    ]
+   },
+   {
+    "sha": "f63f4ea",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "refactor(format): um so formatador de moeda e data (#644)",
+    "files": [
+     "src/components/admin/telemetry/ContractVersionUsagePanel.tsx",
+     "src/components/dashboard/OrdersTable.tsx",
+     "src/components/health/CronJobsHealthPanel.tsx",
+     "src/components/orders/OrderDetailModal.tsx",
+     "src/components/reports/GeoHeatmap.tsx",
+     "src/hooks/useCachedStats.ts",
+     "src/lib/format.test.ts",
+     "src/lib/format.ts",
+     "src/pages/orders/OrderCard.tsx"
+    ]
+   },
+   {
+    "sha": "1f6136d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(mapa-repo): scripts sem segredo hardcoded, docs gerados por workflow e circuitBreaker removido (#643)",
+    "files": [
+     "docs/agentes/mapa-repo.md"
+    ]
+   },
+   {
+    "sha": "427ea5b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(cron): tabela de cache reflete o cron.job real de producao (#642)",
+    "files": [
+     "docs/CRON_JOBS.md"
+    ]
+   },
+   {
+    "sha": "44caf6a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(geo): provedor reserva passa a ser configuravel pela tela (#641)",
+    "files": [
+     "src/pages/MapsSettingsPage.tsx"
+    ]
+   },
+   {
+    "sha": "708f3ae",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): aviso de canal sem destino reflete o estado real da tela (#640)",
+    "files": [
+     "src/pages/AlertConfigurationsPage.tsx"
+    ]
+   },
+   {
+    "sha": "1fce0a1",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(preferences): acessibilidade aplica e persiste as escolhas do usuario (#639)",
+    "files": [
+     "src/hooks/useAccessibilitySettings.ts",
+     "src/index.css",
+     "src/pages/UserPreferencesPage.tsx"
+    ]
+   },
+   {
+    "sha": "dac3aea",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(map): zonas de risco deixam de ser poligonos fixos e passam a vir de dado real (#638)",
+    "files": [
+     "src/components/map/__tests__/mapLayers.test.ts",
+     "src/components/map/mapLayers.ts"
+    ]
+   },
    {
     "sha": "2c6478e",
     "date": "2026-12-04",
@@ -86214,197 +86204,87 @@
      "src/lib/orderSearch.ts",
      "src/pages/OrdersPage.tsx"
     ]
-   },
-   {
-    "sha": "e16bcd5",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: extras pagos escolhidos na tela passam a chegar na cotacao (A-057) (#575)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
-     "src/lib/lalamoveCatalog.ts",
-     "supabase/functions/_shared/specialRequests.ts",
-     "supabase/functions/lalamove-api/index.ts"
-    ]
-   },
-   {
-    "sha": "d5d572b",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/orders/ImportCSVDialog.tsx",
-     "src/components/orders/csvImport.test.ts",
-     "src/components/orders/csvImport.ts"
-    ]
-   },
-   {
-    "sha": "50cf2da",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: runbook de mensageria para de prometer o que nao esta no ar (#572)",
-    "files": [
-     "docs/agentes/mensageria.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "48b93ee",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
-     "src/components/map/hooks/useMapMarkers.ts"
-    ]
-   },
-   {
-    "sha": "08e8416",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: AGENTS.md aponta geo-gateway e pendencias refletem a realidade (etapas 145+146) (#571)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/pendencias-dono.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "7e1ff61",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: telas de IP e pais nao prometem bloqueio que nao existe (#570)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/GeoBlockingPage.tsx",
-     "src/pages/IPWhitelistPage.tsx",
-     "src/pages/geo-ip-aviso.test.ts"
-    ]
-   },
-   {
-    "sha": "92ecccf",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: falha na consulta de MFA nao abre mais tela que exige segundo fator (#569)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/auth/ProtectedRoute.test.tsx",
-     "src/components/auth/ProtectedRoute.tsx",
-     "src/hooks/useMFA.ts",
-     "src/hooks/usePermissions.gate-error.test.ts",
-     "src/hooks/usePermissions.ts"
-    ]
-   },
-   {
-    "sha": "698a835",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: falha de leitura deixa de aparecer como 'nenhum registro' no pedido (#567)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/orders/OrderDetailModal.stops-error.test.ts",
-     "src/components/orders/OrderDetailModal.tsx",
-     "src/components/orders/OrderGeoEvents.test.tsx",
-     "src/components/orders/OrderGeoEvents.tsx",
-     "src/components/orders/StatusTimeline.test.tsx",
-     "src/components/orders/StatusTimeline.tsx"
-    ]
-   },
-   {
-    "sha": "4aa85d4",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: painel do mapa nao zera mais os limiares de alerta (#566)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/map/MapSettingsPanel.tsx",
-     "src/hooks/__tests__/useMapSettings.test.ts",
-     "src/hooks/useMapSettings.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    16
+    7
+   ],
+   [
+    "docs/agentes/mapa-repo.md",
+    2
+   ],
+   [
+    "src/pages/AlertConfigurationsPage.tsx",
+    2
    ],
    [
     "src/App.tsx",
     2
    ],
    [
-    "src/components/auth/ProtectedRoute.test.tsx",
-    2
-   ],
-   [
-    "src/components/auth/ProtectedRoute.tsx",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-api/index.ts",
-    2
-   ],
-   [
-    "AGENTS.md",
-    2
-   ],
-   [
-    "src/hooks/useDrivers.ts",
+    ".impeccable/hook.cache.json",
     1
    ],
    [
-    "src/hooks/useSidebarCounts.ts",
+    "src/pages/ApprovalsPage.tsx",
     1
    ],
    [
-    "supabase/functions/lalamove-webhook/index.ts",
+    "src/pages/IPWhitelistPage.tsx",
     1
    ],
    [
-    "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "src/pages/approvals/ApprovalCard.tsx",
     1
    ],
    [
-    "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "src/components/approvals/SwipeableApprovalCard.tsx",
     1
    ],
    [
-    "src/pages/alert-configurations/AlertConfigCard.tsx",
+    "src/components/debug/AuditReportGenerator.tsx",
     1
    ],
    [
-    "supabase/functions/send-notification/index.ts",
+    "src/hooks/useApprovalActionsEnhanced.ts",
     1
    ],
    [
-    "supabase/functions/send-notification/phone-normalization.test.ts",
+    "src/hooks/useOfflineStorage.ts",
     1
    ],
    [
-    "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
+    "src/utils/circuitBreaker.ts",
     1
    ],
    [
-    "src/pages/MFAEnrollPage.tsx",
+    "src/components/admin/telemetry/ContractVersionUsagePanel.tsx",
     1
    ],
    [
-    "src/hooks/useLalamove.ts",
+    "src/components/dashboard/OrdersTable.tsx",
     1
    ],
    [
-    "src/lib/lalamove-api.ts",
+    "src/components/health/CronJobsHealthPanel.tsx",
     1
    ],
    [
-    "src/pages/LalamoveSettingsPage.tsx",
+    "src/components/orders/OrderDetailModal.tsx",
     1
    ],
    [
-    "src/pages/UAPISettingsPage.tsx",
+    "src/components/reports/GeoHeatmap.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCachedStats.ts",
+    1
+   ],
+   [
+    "src/lib/format.test.ts",
     1
    ]
   ]

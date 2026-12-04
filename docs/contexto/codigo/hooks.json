@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 102,
+ "total": 101,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -357,9 +357,8 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "usado_por_arquivos": [
-    "src/components/approvals/SwipeableApprovalCard.tsx",
     "src/components/dashboard/AlertsPanel.tsx",
     "src/components/dashboard/ApprovalQueue.tsx",
     "src/components/dashboard/OrdersTable.tsx",
@@ -396,6 +395,27 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useAccessibilitySettings.ts",
+   "hooks_exportados": [
+    "useAccessibilitySettings"
+   ],
+   "linhas": 78,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/UserPreferencesPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useAchievementsSystem.tsx",
    "hooks_exportados": [
     "useAchievementsSystem",
@@ -414,10 +434,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/hooks/useApprovalActionsEnhanced.ts"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -609,27 +627,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/hooks/useApprovalActionsEnhanced.ts",
-   "hooks_exportados": [
-    "useAchievementsSystem",
-    "useApprovalActionsWithAchievements"
-   ],
-   "linhas": 98,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useAchievementsContext",
-    "useBaseApprovalActions",
-    "useCallback"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/hooks/useApprovalRealtime.ts",
    "hooks_exportados": [
     "useApprovalRealtime"
@@ -753,7 +750,7 @@
     "useMetricsComparison",
     "useTopDrivers"
    ],
-   "linhas": 353,
+   "linhas": 343,
    "dominio": "hooks",
    "tabelas": [
     "delivery_metrics_cache",
@@ -1827,27 +1824,6 @@
    "coberto_por_testes": 2
   },
   {
-   "arquivo": "src/hooks/useOfflineStorage.ts",
-   "hooks_exportados": [
-    "useOfflineSettings",
-    "useOfflineStorage"
-   ],
-   "linhas": 291,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/hooks/usePasswordResetActions.ts",
    "hooks_exportados": [
     "usePasswordResetActions"
@@ -1889,11 +1865,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/layout/AppLayout.tsx",
     "src/components/layout/MobileBottomNav.tsx",
-    "src/hooks/useApprovalActionsEnhanced.ts",
     "src/pages/ApprovalsPage.tsx",
     "src/pages/DashboardRedesigned.tsx"
    ],

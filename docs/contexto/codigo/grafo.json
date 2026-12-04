@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 579,
- "arestas": 1913,
+ "nos": 576,
+ "arestas": 1904,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 136
+   "importado_por": 134
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 120
+   "importado_por": 119
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 106
+   "importado_por": 105
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -22,11 +22,11 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 100
+   "importado_por": 99
   },
   {
    "arquivo": "src/utils/logger.ts",
-   "importado_por": 48
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -57,16 +57,16 @@
    "importado_por": 26
   },
   {
-   "arquivo": "src/types/index.ts",
-   "importado_por": 25
-  },
-  {
    "arquivo": "supabase/functions/_shared/telemetry.ts",
    "importado_por": 25
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
    "importado_por": 24
+  },
+  {
+   "arquivo": "src/types/index.ts",
+   "importado_por": 23
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -186,35 +186,31 @@
  },
  "orfaos": [
   "public/sw.js",
-  "src/components/approvals/SwipeableApprovalCard.tsx",
-  "src/components/debug/AuditReportGenerator.tsx",
   "src/components/ui/chart.tsx",
   "src/components/ui/hero-metric.tsx",
   "src/components/ui/icon-button.tsx",
-  "src/hooks/useApprovalActionsEnhanced.ts",
+  "src/hooks/useAchievementsSystem.tsx",
   "src/hooks/useDriverEvaluations.ts",
   "src/hooks/useGeo.ts",
-  "src/hooks/useOfflineStorage.ts",
   "src/lib/lalamoveGuards.ts",
   "src/lib/lalamoveValidation.ts",
-  "src/lib/queryKeys.ts",
-  "src/utils/circuitBreaker.ts"
+  "src/lib/queryKeys.ts"
  ],
  "modulos_mais_acoplados": [
-  {
-   "modulo": "components/ui",
-   "depende_de": 3,
-   "importado_por": 33
-  },
   {
    "modulo": "pages",
    "depende_de": 35,
    "importado_por": 1
   },
   {
+   "modulo": "components/ui",
+   "depende_de": 3,
+   "importado_por": 32
+  },
+  {
    "modulo": "hooks",
    "depende_de": 7,
-   "importado_por": 28
+   "importado_por": 27
   },
   {
    "modulo": "lib",
@@ -224,12 +220,7 @@
   {
    "modulo": "utils",
    "depende_de": 2,
-   "importado_por": 14
-  },
-  {
-   "modulo": "components/dashboard",
-   "depende_de": 7,
-   "importado_por": 6
+   "importado_por": 13
   },
   {
    "modulo": "integrations/supabase",
@@ -237,9 +228,14 @@
    "importado_por": 13
   },
   {
+   "modulo": "components/dashboard",
+   "depende_de": 7,
+   "importado_por": 5
+  },
+  {
    "modulo": "types",
    "depende_de": 1,
-   "importado_por": 10
+   "importado_por": 9
   },
   {
    "modulo": "components/map",
@@ -250,11 +246,6 @@
    "modulo": "components/orders",
    "depende_de": 8,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/approvals",
-   "depende_de": 6,
-   "importado_por": 2
   },
   {
    "modulo": "components/drivers",
@@ -290,6 +281,11 @@
    "modulo": "components/alerts",
    "depende_de": 4,
    "importado_por": 1
+  },
+  {
+   "modulo": "components/approvals",
+   "depende_de": 3,
+   "importado_por": 2
   },
   {
    "modulo": "components/lalamove",

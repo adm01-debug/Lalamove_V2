@@ -5,10 +5,10 @@
  "por_camada": {
   "i18n": 1,
   "integrations": 4,
-  "lib": 42,
+  "lib": 43,
   "services": 1,
   "types": 4,
-  "utils": 6
+  "utils": 5
  },
  "arquivos": [
   {
@@ -318,6 +318,39 @@
    "usado_por_modulos": [
     "hooks",
     "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/format.ts",
+   "camada": "lib",
+   "exports": [
+    "FormatDateTimeOptions",
+    "LOCALE",
+    "formatCurrency",
+    "formatDateTime",
+    "formatDayMonth",
+    "formatTime"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/admin",
+    "components/dashboard",
+    "components/health",
+    "components/orders",
+    "components/reports",
+    "pages/orders"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1044,9 +1077,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "components/approvals",
     "components/dashboard",
     "pages/approvals"
    ],
@@ -1323,7 +1355,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 119,
+   "usado_por": 118,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -1493,10 +1525,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 21,
    "usado_por_modulos": [
     "components/alerts",
-    "components/approvals",
     "components/dashboard",
     "components/orders",
     "hooks",
@@ -1605,27 +1636,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/utils/circuitBreaker.ts",
-   "camada": "utils",
-   "exports": [
-    "withCircuitBreaker"
-   ],
-   "export_default": null,
-   "linhas": 60,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/utils/exportUtils.ts",
    "camada": "utils",
    "exports": [
@@ -1674,10 +1684,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 48,
+   "usado_por": 45,
    "usado_por_modulos": [
     "components",
-    "components/debug",
     "components/map",
     "components/notifications",
     "components/orders",

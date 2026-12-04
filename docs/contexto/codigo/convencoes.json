@@ -6,18 +6,18 @@
    "src/pages (55)"
   ],
   "componentes": [
-   "src/components (132)",
+   "src/components (130)",
    "src/pages (88)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (86)",
+   "src/hooks (85)",
    "src/components (13)",
    "scripts/ai-context (1)"
   ],
   "servicos_logica": [
-   "src/lib (42)",
-   "src/utils (6)",
+   "src/lib (43)",
+   "src/utils (5)",
    "src/integrations (4)"
   ],
   "testes": [
@@ -54,7 +54,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (224)"
+  ".tsx (222)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "fix: falha de consulta deixa de virar zero nos contadores e incidentes (etapa 148) (#637)",
-   "chore(docs): checklist marca etapas 046 e 048 como concluidas (#616)",
-   "fix(webhook): ORDER_STATUS_CHANGED fecha o ciclo de coleta, entrega e cancelamento (#617)",
-   "fix(alertas): telefone da configuracao vira E.164 antes de enviar (#614)",
-   "fix(db): migration de user_roles preserva o dono e nao apaga admin legitimo (#590)"
+   "fix: cartoes de resumo usam classes literais em vez de interpolar cor (#647)",
+   "chore: remove cinco componentes e hooks sem nenhum consumidor (#645)",
+   "refactor(format): um so formatador de moeda e data (#644)",
+   "docs(mapa-repo): scripts sem segredo hardcoded, docs gerados por workflow e circuitBreaker removido (#643)",
+   "docs(cron): tabela de cache reflete o cron.job real de producao (#642)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

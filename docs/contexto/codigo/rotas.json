@@ -229,7 +229,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 108
   },
   {
    "caminho": "/*",
@@ -284,6 +284,7 @@
     "useAlertConfigurations",
     "useCreateAlertConfiguration",
     "useDeleteAlertConfiguration",
+    "useMemo",
     "useMutation",
     "useQuery",
     "useQueryClient",
@@ -989,7 +990,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 108
   },
   {
    "caminho": "/delivery-metrics",
@@ -2147,7 +2148,7 @@
     "option",
     "status"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 84
   },
   {
    "caminho": "/password-reset-approvals",
@@ -2304,6 +2305,7 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useAccessibilitySettings",
     "useCallback",
     "useEffect",
     "usePushNotifications",
@@ -2313,6 +2315,7 @@
     "useTranslation"
    ],
    "hooks_locais": [
+    "useAccessibilitySettings",
     "usePushNotifications",
     "useScheduledTheme",
     "useSoundSettings"
@@ -2323,7 +2326,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "caminho": "/profile",
@@ -2533,7 +2536,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 24
   },
   {
    "caminho": "/reset-password",
@@ -3202,7 +3205,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 14
   },
   {
    "caminho": "/system-health-expanded",
@@ -3289,7 +3292,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 20
   },
   {
    "caminho": "/unauthorized",
@@ -3389,6 +3392,7 @@
    "definida_em": "src/App.tsx",
    "hooks": [
     "useAccessibility",
+    "useAccessibilitySettings",
     "useActiveAlerts",
     "useAddToBlacklist",
     "useAddToWhitelist",
@@ -3585,6 +3589,7 @@
    ],
    "hooks_locais": [
     "useAccessibility",
+    "useAccessibilitySettings",
     "useActiveAlerts",
     "useAddToBlacklist",
     "useAddToWhitelist",
@@ -3848,7 +3853,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 300
+   "arquivos_puxados": 302
   }
  ],
  "menu": [

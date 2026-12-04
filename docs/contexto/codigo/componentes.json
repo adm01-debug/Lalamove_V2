@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 224,
- "orfaos": 5,
+ "total": 222,
+ "orfaos": 4,
  "nomes_duplicados": {
   "ExtendedFAB": [
    "src/components/ui/fab-variants.tsx",
@@ -62,7 +62,7 @@
     "ContractVersionUsagePanel"
    ],
    "export_default": null,
-   "linhas": 287,
+   "linhas": 281,
    "dominio": "components/admin",
    "hooks_locais": [
     "useContractV1SunsetReadiness",
@@ -121,23 +121,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/approvals/SwipeableApprovalCard.tsx",
-   "exports": [
-    "CompactApprovalCard",
-    "SwipeableApprovalCard"
-   ],
-   "export_default": null,
-   "linhas": 504,
-   "dominio": "components/approvals",
-   "hooks_locais": [
-    "useIsMobile"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/approvals/UrgencyIndicator.tsx",
    "exports": [
     "PriorityBadge",
@@ -150,7 +133,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -469,7 +452,7 @@
     "OrdersTable"
    ],
    "export_default": null,
-   "linhas": 511,
+   "linhas": 504,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useIsMobile"
@@ -490,7 +473,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -509,20 +492,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/debug/AuditReportGenerator.tsx",
-   "exports": [
-    "AuditReportGenerator"
-   ],
-   "export_default": "AuditReportGenerator",
-   "linhas": 36,
-   "dominio": "components/debug",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/drivers/AdvancedFilters.tsx",
@@ -608,7 +577,7 @@
     "CronJobsHealthPanel"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 122,
    "dominio": "components/health",
    "hooks_locais": [
     "useCronJobsHealth"
@@ -1136,7 +1105,7 @@
     "OrderDetailModal"
    ],
    "export_default": null,
-   "linhas": 1045,
+   "linhas": 1033,
    "dominio": "components/orders",
    "hooks_locais": [
     "useEvaluateDriver",
@@ -1215,7 +1184,7 @@
     "HeatmapMetric"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 328,
    "dominio": "components/reports",
    "hooks_locais": [
     "useMapboxToken"
@@ -1357,7 +1326,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 106,
+   "usado_por": 105,
    "orfao": false
   },
   {
@@ -1372,7 +1341,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 134,
+   "usado_por": 132,
    "orfao": false
   },
   {
@@ -1392,7 +1361,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 99,
    "orfao": false
   },
   {
@@ -2285,8 +2254,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -2359,7 +2328,7 @@
     "AlertConfigurationsPage"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 216,
    "dominio": "pages",
    "hooks_locais": [
     "useAlertConfigurations",
@@ -2412,7 +2381,7 @@
     "HistoryCard"
    ],
    "export_default": null,
-   "linhas": 146,
+   "linhas": 157,
    "dominio": "pages/approvals",
    "hooks_locais": [],
    "tabelas": [],
@@ -2426,7 +2395,7 @@
     "ApprovalsPage"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 160,
    "dominio": "pages",
    "hooks_locais": [
     "useApprovalActions",
@@ -2855,7 +2824,7 @@
     "IPWhitelistPage"
    ],
    "export_default": "IPWhitelistPage",
-   "linhas": 209,
+   "linhas": 220,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -3094,7 +3063,7 @@
     "MapsSettingsPage"
    ],
    "export_default": "MapsSettingsPage",
-   "linhas": 994,
+   "linhas": 1033,
    "dominio": "pages",
    "hooks_locais": [
     "useGeoBudgetStatus",
@@ -3259,7 +3228,7 @@
     "OrderCard"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 154,
    "dominio": "pages/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -3755,9 +3724,10 @@
     "UserPreferencesPage"
    ],
    "export_default": "UserPreferencesPage",
-   "linhas": 408,
+   "linhas": 397,
    "dominio": "pages",
    "hooks_locais": [
+    "useAccessibilitySettings",
     "usePushNotifications",
     "useScheduledTheme",
     "useSoundSettings"

@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "2c6478e587e00434174efd7cf5239ff7c4badfd0",
+  "commit": "561a5d113bad5b13e588caba203bde55c762e21b",
   "branch": "main",
-  "data_commit": "2026-12-04T02:18:38-03:00",
+  "data_commit": "2026-12-04T02:19:28-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "561a5d1",
+    "data": "2026-12-04",
+    "assunto": "fix: cartoes de resumo usam classes literais em vez de interpolar cor (#647)"
+   },
+   {
+    "sha": "d3d332d",
+    "data": "2026-12-04",
+    "assunto": "chore: remove cinco componentes e hooks sem nenhum consumidor (#645)"
+   },
+   {
+    "sha": "f63f4ea",
+    "data": "2026-12-04",
+    "assunto": "refactor(format): um so formatador de moeda e data (#644)"
+   },
+   {
+    "sha": "1f6136d",
+    "data": "2026-12-04",
+    "assunto": "docs(mapa-repo): scripts sem segredo hardcoded, docs gerados por workflow e circuitBreaker removido (#643)"
+   },
+   {
+    "sha": "427ea5b",
+    "data": "2026-12-04",
+    "assunto": "docs(cron): tabela de cache reflete o cron.job real de producao (#642)"
+   },
+   {
+    "sha": "44caf6a",
+    "data": "2026-12-04",
+    "assunto": "feat(geo): provedor reserva passa a ser configuravel pela tela (#641)"
+   },
+   {
+    "sha": "708f3ae",
+    "data": "2026-12-04",
+    "assunto": "fix(alertas): aviso de canal sem destino reflete o estado real da tela (#640)"
+   },
+   {
+    "sha": "1fce0a1",
+    "data": "2026-12-04",
+    "assunto": "fix(preferences): acessibilidade aplica e persiste as escolhas do usuario (#639)"
+   },
+   {
+    "sha": "dac3aea",
+    "data": "2026-12-04",
+    "assunto": "fix(map): zonas de risco deixam de ser poligonos fixos e passam a vir de dado real (#638)"
+   },
    {
     "sha": "2c6478e",
     "data": "2026-12-04",
@@ -86,58 +131,13 @@
     "sha": "4c123df",
     "data": "2026-12-01",
     "assunto": "test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)"
-   },
-   {
-    "sha": "d33072e",
-    "data": "2026-12-01",
-    "assunto": "fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)"
-   },
-   {
-    "sha": "fba5738",
-    "data": "2026-12-01",
-    "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)"
-   },
-   {
-    "sha": "94677ad",
-    "data": "2026-11-30",
-    "assunto": "fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)"
-   },
-   {
-    "sha": "5ddf697",
-    "data": "2026-11-30",
-    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#579)"
-   },
-   {
-    "sha": "3c9562a",
-    "data": "2026-11-29",
-    "assunto": "fix: busca de pedidos deixa de prometer operadores que nao funcionam (M-077) (#576)"
-   },
-   {
-    "sha": "e16bcd5",
-    "data": "2026-11-29",
-    "assunto": "fix: extras pagos escolhidos na tela passam a chegar na cotacao (A-057) (#575)"
-   },
-   {
-    "sha": "d5d572b",
-    "data": "2026-11-29",
-    "assunto": "fix: importacao de CSV nao adivinha coluna e pode ser interrompida (#574)"
-   },
-   {
-    "sha": "50cf2da",
-    "data": "2026-11-29",
-    "assunto": "chore: runbook de mensageria para de prometer o que nao esta no ar (#572)"
-   },
-   {
-    "sha": "48b93ee",
-    "data": "2026-11-29",
-    "assunto": "fix: mapa nao guarda tracado nem pinos de pedido encerrado (#573)"
    }
   ],
-  "arquivos_mudados_7d": 248,
+  "arquivos_mudados_7d": 269,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 100
+    "mudancas": 99
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -145,31 +145,31 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 65
    },
    {
-    "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 41
-   },
-   {
-    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "pasta": "src/components/orders",
     "mudancas": 40
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 39
+    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "mudancas": 38
    },
    {
     "pasta": "src/hooks/__tests__",
     "mudancas": 34
    },
    {
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 32
+   },
+   {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 40
+    "mudancas": 38
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -266,14 +266,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/geo-gateway/index.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/planos/PLANO_MAPBOX_100_ETAPAS.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 8
    },
@@ -290,11 +282,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/orders/OrderDetailModal.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useLalamove.ts",
     "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/LalamoveSettingsPage.tsx",
     "mudancas": 7
    }
   ],
@@ -306,21 +306,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1250,
-  "arquivos_codigo": 819,
-  "linhas_codigo": 152509,
+  "arquivos_total": 1248,
+  "arquivos_codigo": 817,
+  "linhas_codigo": 151806,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
   "itens_menu": 51,
-  "modulos": 43,
-  "componentes": 224,
-  "hooks": 102,
+  "modulos": 42,
+  "componentes": 222,
+  "hooks": 101,
   "edge_functions": 28,
   "tabelas": 95,
   "migrations": 219,
   "cron_jobs": 24,
-  "testes": 247,
+  "testes": 248,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -519,12 +519,12 @@
    "linhas": 31
   },
   "src/components": {
-   "arquivos": 174,
-   "linhas": 30934
+   "arquivos": 172,
+   "linhas": 30411
   },
   "src/hooks": {
-   "arquivos": 128,
-   "linhas": 21090
+   "arquivos": 127,
+   "linhas": 20769
   },
   "src/i18n": {
    "arquivos": 1,
@@ -535,8 +535,8 @@
    "linhas": 5379
   },
   "src/lib": {
-   "arquivos": 77,
-   "linhas": 6162
+   "arquivos": 79,
+   "linhas": 6274
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/pages": {
    "arquivos": 94,
-   "linhas": 21934
+   "linhas": 22023
   },
   "src/services": {
    "arquivos": 1,
@@ -559,8 +559,8 @@
    "linhas": 1069
   },
   "src/utils": {
-   "arquivos": 8,
-   "linhas": 1133
+   "arquivos": 7,
+   "linhas": 1073
   },
   "supabase/functions": {
    "arquivos": 171,
@@ -618,15 +618,15 @@
   },
   {
    "arquivo": "src/components/orders/OrderDetailModal.tsx",
-   "linhas": 1045
+   "linhas": 1033
+  },
+  {
+   "arquivo": "src/pages/MapsSettingsPage.tsx",
+   "linhas": 1033
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
    "linhas": 1007
-  },
-  {
-   "arquivo": "src/pages/MapsSettingsPage.tsx",
-   "linhas": 994
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
@@ -678,7 +678,7 @@
   },
   {
    "arquivo": "src/components/dashboard/OrdersTable.tsx",
-   "linhas": 511
+   "linhas": 504
   }
  ],
  "qualidade": {
@@ -687,7 +687,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
-  "arquivos_acima_500_linhas": 26
+  "arquivos_acima_500_linhas": 25
  },
  "todos": [
   {
@@ -769,11 +769,10 @@
   ],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [
-   "src/components/approvals/SwipeableApprovalCard.tsx",
-   "src/components/debug/AuditReportGenerator.tsx",
    "src/components/ui/chart.tsx",
    "src/components/ui/hero-metric.tsx",
-   "src/components/ui/icon-button.tsx"
+   "src/components/ui/icon-button.tsx",
+   "src/hooks/useAchievementsSystem.tsx"
   ],
   "componentes_com_nome_duplicado": [
    "ExtendedFAB",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2c6478e587` · branch `main` · 2026-12-04 06:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `561a5d113b` · branch `main` · 2026-12-04 06:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -123,6 +123,7 @@
 | `ID_COLUMNS` (TS) | 'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number', |  | `src/components/orders/csvImport.ts` |
 | `HeatmapMetric` (TS) | volume \| cost \| delay |  | `src/components/reports/GeoHeatmap.tsx` |
 | `HealthStatus` (TS) | ok \| degraded \| down \| unknown |  | `src/hooks/healthChecks.ts` |
+| `MotionPreference` (TS) | auto \| on \| off |  | `src/hooks/useAccessibilitySettings.ts` |
 | `AchievementId` (TS) | first_approval \| speed_demon \| streak_5 \| streak_10 \| risk_master \| zero_alerts \| bulk_approver \| perfect_day \| early_bird \| night_owl |  | `src/hooks/useAchievementsSystem.tsx` |
 | `AchievementRarity` (TS) | common \| uncommon \| rare \| epic \| legendary |  | `src/hooks/useAchievementsSystem.tsx` |
 | `GroupBy` (TS) | none \| severity \| type \| time |  | `src/hooks/useAlertGrouping.ts` |
@@ -231,7 +232,7 @@ _nenhum item encontrado_
 | status | valor `quoted` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/NewOrderDialog.tsx` |
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFASettings.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:supabase/functions/lalamove-uapi/index.ts`<br>`escreve:src/hooks/useMFA.ts` |
 | status | valor `synced` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/data-refresh-indicator.tsx` |
-| status | valor `syncing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/data-refresh-indicator.tsx`<br>`escreve:src/hooks/useOfflineStorage.ts` |
+| status | valor `syncing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/data-refresh-indicator.tsx` |
 | status | valor `Entregue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/hover-preview.tsx` |
 | status | valor `Disponível` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/hover-preview.tsx` |
 | status | valor `completed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/timeline-item.tsx` |
@@ -262,8 +263,6 @@ _nenhum item encontrado_
 | status | valor `succeeded` para `last_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/health/CronJobsHealthPanel.tsx` |
 | status | valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useServiceWorker.ts` |
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/utils/alertSounds.ts` |
-| status | valor `CLOSED` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/utils/circuitBreaker.ts` |
-| status | valor `OPEN` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/utils/circuitBreaker.ts` |
 | status | valor `synced` para `sync_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useJobQueue.ts`<br>`filtra:src/hooks/useJobQueue.ts` |
 | coluna | coluna `count` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `delivery_contact_name` usada no código não existe no schema de `lalamove_orders` |  |

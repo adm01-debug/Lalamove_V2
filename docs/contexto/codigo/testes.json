@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 247,
+ "total": 248,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
   "edge (deno)": 72,
   "guard (node --test)": 34,
-  "unit (vitest)": 123
+  "unit (vitest)": 124
  },
  "onde_ficam": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 44
+   "arquivos": 45
   },
   {
    "padrao": "e2e/",
@@ -599,11 +599,11 @@
   {
    "arquivo": "src/components/map/__tests__/mapLayers.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 138,
+   "linhas": 179,
    "testa": [
     "src/components/map/mapLayers.ts"
    ],
-   "casos": 8
+   "casos": 11
   },
   {
    "arquivo": "src/components/map/__tests__/mapLoadBilling.test.tsx",
@@ -1344,6 +1344,15 @@
    "linhas": 91,
    "testa": [
     "src/lib/edge-error.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/format.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 53,
+   "testa": [
+    "src/lib/format.ts"
    ],
    "casos": 8
   },
@@ -2360,6 +2369,7 @@
   "src/lib/bitrix-config.ts": 1,
   "src/lib/deliveryDuration.ts": 1,
   "src/lib/edge-error.ts": 1,
+  "src/lib/format.ts": 1,
   "src/lib/geo-gateway.ts": 6,
   "src/lib/html.ts": 1,
   "src/lib/ipValidation.ts": 1,
@@ -2534,9 +2544,9 @@
    "src/components/ui/undo-toast.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAccessibility.tsx",
+   "src/hooks/useAccessibilitySettings.ts",
    "src/hooks/useAchievementsSystem.tsx",
    "src/hooks/useAlertSettings.ts",
-   "src/hooks/useApprovalActionsEnhanced.ts",
    "src/hooks/useApprovalRealtime.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useAuthLogs.ts",
@@ -2558,7 +2568,6 @@
    "src/hooks/useJobQueue.ts",
    "src/hooks/useLalamoveQuota.ts",
    "src/hooks/useMFA.ts",
-   "src/hooks/useOfflineStorage.ts",
    "src/hooks/usePasswordResetActions.ts",
    "src/hooks/usePredictiveAnalysis.ts",
    "src/hooks/usePrefetch.ts",

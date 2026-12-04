@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2c6478e587` · branch `main` · 2026-12-04 06:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `561a5d113b` · branch `main` · 2026-12-04 06:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -685,7 +685,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `alert` | compara, escreve | `src/components/CommandPaletteEnhanced.tsx`<br>`src/components/ui/activity-timeline.tsx`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/usePushNotifications.ts`<br>`src/hooks/useRealtimeSubscriptions.ts`<br>… +2 |
 | `type` | `all` | compara | `src/components/ui/activity-timeline.tsx` |
 | `type` | `approval` | compara, escreve | `src/components/CommandPaletteEnhanced.tsx`<br>`src/components/ui/activity-timeline.tsx`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/usePushNotifications.ts`<br>`src/pages/DashboardRedesigned.tsx` |
-| `type` | `approve` | escreve | `src/hooks/useOfflineStorage.ts` |
 | `type` | `area_hotspot` | escreve | `src/hooks/usePredictiveAnalysis.ts` |
 | `type` | `authentication` | compara, escreve | `supabase/functions/passkey-login/index.ts`<br>`supabase/functions/passkey-login/verify.ts` |
 | `type` | `beep` | escreve | `src/hooks/useSoundSettings.ts` |
@@ -811,7 +810,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `success` | compara, escreve | `src/hooks/useCacheViews.ts`<br>`src/pages/CacheMonitoringPage.tsx`<br>`src/pages/CacheStatusPage.tsx` |
 | `status` | `suppressed` | compara, escreve | `src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/messaging/notify-driver.ts` |
 | `status` | `synced` | escreve | `src/components/ui/data-refresh-indicator.tsx` |
-| `status` | `syncing` | compara, escreve | `src/components/ui/data-refresh-indicator.tsx`<br>`src/hooks/useOfflineStorage.ts` |
+| `status` | `syncing` | compara | `src/components/ui/data-refresh-indicator.tsx` |
 | `status` | `uncertain` | compara | `src/hooks/useNotificationHistory.ts` |
 | `status` | `unknown` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/pages/MapsSettingsPage.tsx`<br>`supabase/functions/_shared/messaging/notify-driver.ts`<br>`supabase/functions/check-external-api/index.ts` |
 | `status` | `update_error` | escreve | `supabase/functions/job-worker/index.ts` |
@@ -836,8 +835,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tracking_status` | `ACTIVE` | compara, filtra | `src/components/map/hooks/useTrackingData.ts`<br>`src/components/orders/OrderDetailModal.tsx`<br>`src/hooks/useSLAMetrics.ts`<br>`src/pages/LiveMapPage.tsx`<br>`supabase/functions/check-driver-alerts/index.ts`<br>… +1 |
 | `notification_status` | `no_recipient` | compara | `src/components/orders/OrderGeoEvents.tsx` |
 | `notification_status` | `queued` | filtra | `supabase/functions/send-notification/index.ts` |
-| `state` | `CLOSED` | escreve | `src/utils/circuitBreaker.ts` |
-| `state` | `OPEN` | compara | `src/utils/circuitBreaker.ts` |
 | `state` | `current` | compara | `src/components/orders/StatusTimeline.tsx` |
 | `state` | `done` | compara | `src/components/orders/StatusTimeline.tsx` |
 | `state` | `installed` | compara | `src/hooks/useServiceWorker.ts` |
@@ -874,6 +871,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ID_COLUMNS | 'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number', | `src/components/orders/csvImport.ts` |
 | HeatmapMetric | volume \| cost \| delay | `src/components/reports/GeoHeatmap.tsx` |
 | HealthStatus | ok \| degraded \| down \| unknown | `src/hooks/healthChecks.ts` |
+| MotionPreference | auto \| on \| off | `src/hooks/useAccessibilitySettings.ts` |
 | AchievementId | first_approval \| speed_demon \| streak_5 \| streak_10 \| risk_master \| zero_alerts \| bulk_approver \| perfect_day \| early_bird \| night_owl | `src/hooks/useAchievementsSystem.tsx` |
 | AchievementRarity | common \| uncommon \| rare \| epic \| legendary | `src/hooks/useAchievementsSystem.tsx` |
 | GroupBy | none \| severity \| type \| time | `src/hooks/useAlertGrouping.ts` |
@@ -1161,14 +1159,6 @@ _nenhum item encontrado_
   ```
   direction: 'up' | 'down' | 'neutral'; percentage: number
   ```
-- **formatCurrency(value: number, currency: string)** — `src/components/dashboard/OrdersTable.tsx`
-  ```
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);
-  ```
-- **generatePDF()** — `src/components/debug/AuditReportGenerator.tsx`
-  ```
-  { setIsGenerating(true); try { // Logic to generate PDF from markdown or current view logger.log("Generating PDF from audit_report.md..."); // In this environment, we can't easily generate a real PDF and save it back to the filesystem // but we could use a library if it were installed. alert("PDF generation triggered. In a CI environment, this would use a tool like 'md-to-pdf'."); } finally { setIs
-  ```
 - **generatePerformanceData(base: number)** — `src/components/drivers/DriverProfileModal.tsx`
   ```
   
@@ -1217,9 +1207,9 @@ _nenhum item encontrado_
   ```
   if (!form.scheduleAt) return { valid: true as const, iso: '' as string, error: '' }; const dt = new Date(form.scheduleAt); if (Number.isNaN(dt.getTime())) return { valid: false as const, iso: '', error: 'Data/hora inválida' }; // eslint-disable-next-line react-hooks/purity const diffMin = (dt.getTime() - Date.now()) / 60000; if (diffMin < 30) return { valid: false as const, iso: '', error: 'Agendamento mínimo: 30 minutos à frente' }; if (diffMin > 30 * 24 * 60) return { valid: false as const, is …
   ```
-- **formatCurrency(value: number, currency: string)** — `src/components/orders/OrderDetailModal.tsx`
+- **applyAccessibility(settings: AccessibilitySettings)** — `src/hooks/useAccessibilitySettings.ts`
   ```
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);
+  if (typeof document === 'undefined') return; const root = document.documentElement; if (settings.reducedMotion === 'auto') delete root.dataset.reducedMotion; else root.dataset.reducedMotion = settings.reducedMotion; root.dataset.highContrast = settings.highContrast ? 'true' : 'false'; root.dataset.largerText = settings.largerText ? 'true' : 'false'; root.dataset.focusIndicators = settings.focusIndicators ? 'true' : 'false';
   ```
 - **round(n: number, d = 0)** — `src/hooks/useAdvancedReports.ts`
   ```
@@ -1236,10 +1226,6 @@ _nenhum item encontrado_
 - **invalidateAll()** — `src/hooks/useApprovalActions.ts`
   ```
   queryClient.invalidateQueries({ queryKey: ['pending-approvals'] }); queryClient.invalidateQueries({ queryKey: ['approval-history'] }); queryClient.invalidateQueries({ queryKey: ['approval-stats'] }); queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] }); queryClient.invalidateQueries({ queryKey: ['drivers'] });
-  ```
-- **formatCurrency(value: number)** — `src/hooks/useCachedStats.ts`
-  ```
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', }).format(value);
   ```
 - **round1(n: number)** — `src/hooks/useContractVersionUsage.ts`
   ```
@@ -1288,6 +1274,10 @@ _nenhum item encontrado_
 - **validateCep(raw: string)** — `src/lib/cep.ts`
   ```
   const digits = sanitizeCep(raw); const masked = maskCep(digits); if (digits.length === 0) { return { valid: false, digits, masked, error: 'CEP obrigatório' }; } if (!CEP_DIGITS.test(digits)) { return { valid: false, digits, masked, error: 'CEP deve conter 8 dígitos' }; } if (SEQUENTIAL_CEP.test(digits)) { return { valid: false, digits, masked, error: 'CEP inválido' }; } return { valid: true, digits, masked, error: '' };
+  ```
+- **formatCurrency(value: number | null | undefined, currency?: string | null)** — `src/lib/format.ts`
+  ```
+  const amount = Number(value ?? 0); return new Intl.NumberFormat(LOCALE, { style: 'currency', currency: (currency || FALLBACK_CURRENCY).toUpperCase(), }).format(Number.isFinite(amount) ? amount : 0);
   ```
 - **validateIpOrCidr(raw: string)** — `src/lib/ipValidation.ts`
   ```
@@ -1344,10 +1334,6 @@ _nenhum item encontrado_
 - **calculateSecurityScore()** — `src/pages/SecurityDashboardPage.tsx`
   ```
   const checks = { mfaEnabled: isMFAEnabled ? 20 : 0, hasPasskeys: hasPasskeys ? 15 : 0, hasRole: (userRoles?.length || 0) > 0 ? 15 : 0, noBlockedActivity: rateLimitStats.blockedRequests === 0 ? 20 : 10, recentLoginSuccess: authStats.successful > authStats.failed ? 15 : 5, // Monitoring counts only when auth events are actually being recorded. activeMonitoring: authStats.total > 0 ? 15 : 0, }; return Object.values(checks).reduce((a, b) => a + b, 0);
-  ```
-- **formatCurrency(value: number, currency: string)** — `src/pages/orders/OrderCard.tsx`
-  ```
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);
   ```
 - **generateFingerprint(name: string, message: string, stack?: string)** — `src/services/errorMonitoring.ts`
   ```
@@ -1519,7 +1505,6 @@ _nenhum item encontrado_
 |---|---|---|
 | `RUNTIME_CACHE` | `'runtime-cache-v3'` | `public/sw.js` |
 | `SAFE_REMOVAL_THRESHOLD` | `1` | `src/components/admin/telemetry/ContractVersionUsagePanel.tsx` |
-| `SWIPE_THRESHOLD` | `100` | `src/components/approvals/SwipeableApprovalCard.tsx` |
 | `DEFAULT_ZOOM` | `12` | `src/components/map/LiveMap.tsx` |
 | `FAR_ZOOM_THRESHOLD` | `11.5` | `src/components/map/LiveMap.tsx` |
 | `VERY_FAR_ZOOM_THRESHOLD` | `9.5` | `src/components/map/LiveMap.tsx` |
@@ -1548,7 +1533,6 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `20` | `src/hooks/useLalamoveUapi.ts` |
 | `ATTRIBUTION` | `'© Mapbox © OpenStreetMap'` | `src/hooks/useMapbox.ts` |
 | `HISTORY_LIMIT` | `200` | `src/hooks/useNotificationHistory.ts` |
-| `DB_VERSION` | `1` | `src/hooks/useOfflineStorage.ts` |
 | `PAGE_SIZE` | `20` | `src/hooks/useRecentOrders.ts` |
 | `PRECISION` | `3` | `src/hooks/useRegionResolver.ts` |
 | `MAX_PER_RUN` | `60` | `src/hooks/useRegionResolver.ts` |
@@ -1560,6 +1544,8 @@ _nenhum item encontrado_
 | `RETRY_DELAY` | `250` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `ALERT_RULE_CHANNEL` | `'in_app'` | `src/lib/alertRuleChannel.ts` |
 | `MAX_DELIVERY_MINUTES` | `480` | `src/lib/deliveryDuration.ts` |
+| `LOCALE` | `'pt-BR'` | `src/lib/format.ts` |
+| `FALLBACK_CURRENCY` | `'BRL'` | `src/lib/format.ts` |
 | `EMPTY_ERROR` | `'Informe o IP'` | `src/lib/ipValidation.ts` |
 | `MAX_PRIORITY_FEE_BRL` | `500` | `src/lib/lalamoveOrderEdit.ts` |
 | `UAPI_TIME_ZONE` | `'America/Sao_Paulo'` | `src/lib/lalamoveUapiPayload.ts` |
@@ -1572,6 +1558,7 @@ _nenhum item encontrado_
 | `UAPI_SESSION_MISSING_MESSAGE` | `'Sessão UAPI não configurada.'` | `src/lib/uapiErrors.ts` |
 | `SNAPSHOT_STALE_MINUTES` | `60` | `src/lib/uapiSnapshot.ts` |
 | `PAGE_SIZE` | `25` | `src/pages/ExternalDataPage.tsx` |
+| `FALLBACK_NONE` | `'none'` | `src/pages/MapsSettingsPage.tsx` |
 | `OPTIMIZATION_THRESHOLD_PCT` | `5` | `src/pages/map-tools/OptimizationTab.tsx` |
 | `DEDUP_WINDOW_MS` | `30` | `src/services/errorMonitoring.ts` |
 | `ALERT_RULE_CHANNEL` | `"in_app"` | `supabase/functions/_shared/alert-rule.ts` |
@@ -1961,7 +1948,6 @@ _nenhum item encontrado_
 | Nenhum pedido selecionado possui contato de fornecedor/cliente. | `src/components/dashboard/BatchActionsToolbar.tsx` |
 | Não foi possível copiar: permissão de clipboard negada. | `src/components/dashboard/BatchActionsToolbar.tsx` |
 | Telefone inválido para o pedido ${order.internalOrderId \|\| order.lalamoveId}. | `src/components/dashboard/BatchActionsToolbar.tsx` |
-| PDF generation triggered. In a CI environment, this would use a tool like  | `src/components/debug/AuditReportGenerator.tsx` |
 | Falha ao resgatar o cupom. | `src/components/lalamove/UapiCouponsPanel.tsx` |
 | Informe o código do cupom. | `src/components/lalamove/UapiCouponsPanel.tsx` |
 | Erro ao Carregar | `src/components/map/MapSettingsPanel.tsx` |
@@ -2124,8 +2110,9 @@ _nenhum item encontrado_
 | Falha ao salvar padrões: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
+| Falha ao trocar reserva: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha no teste: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +136 linhas — lista completa em `context.json` | |
+| … +135 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2169,7 +2156,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2019 testes em 197 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2034 testes em 198 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2214,6 +2201,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/bitrix24-token.test.ts` | 15 | tokenExpirado: data no passado expira · tokenExpirado: data no futuro vale · tokenExpirado: data vazia conta como expirada · tokenExpirado: data ilegivel conta como expirada … |
 | `supabase/functions/geo-gateway/google.test.ts` | 15 | autocomplete: Places API (New) normalizado; sessionToken passado; units=0 com sessão · autocomplete: sem session_token conta units=1 (sem sessão paga) · placeDetails: componentes mapeados (número/rua/bairro sublocality_level_1/cidade/UF/CEP), retainable=true · geocode: ROOFTOP vira precisão exact; structured monta address_line1+city+state+postal_code … |
 | `supabase/functions/geo-gateway/resolver.test.ts` | 15 | primário configurado é escolhido; Google sem chave cai para fallback Mapbox · orçamento estourado: fallback usável assume; sem fallback → 429 · off → 503 com mensagem clara; validate só existe no Google · auto: escolhe quem tem cota grátis; empate → mapbox; sem cota → o primeiro usável … |
+| `src/components/map/__tests__/mapLayers.test.ts` | 14 | setupMapLayers · adiciona sources e layers de zonas de risco, heatmap e geofence · adiciona a camada de tráfego somente quando showTraffic=true · é idempotente: não recria sources já existentes … |
 | `src/components/orders/csvImport.test.ts` | 14 | detectIdColumn · nao adivinha a primeira coluna quando nada e reconhecido · reconhece os cabecalhos do projeto · extractOrderIds … |
 | `src/lib/__tests__/lalamoveTimeline.test.ts` | 14 | normalizeOrderStatus · mapeia aliases legados e UAPI · retorna null para valores inválidos · buildOrderTimeline … |
 | `supabase/functions/_shared/messaging/inbound.test.ts` | 14 | etapa 113: id da opcao tem prioridade sobre qualquer palavra · etapa 113: digito escolhe a opcao oferecida no envio · etapa 113: digito sem mapa de opcoes nao vira escolha · etapa 113: variacoes de chegada caem na mesma intencao … |
@@ -2233,6 +2221,7 @@ _nenhum item encontrado_
 | `src/components/map/hooks/useMapMarkers.route-cleanup.test.ts` | 11 | removeRouteLayer · remove a camada ANTES da source (o Mapbox recusa a ordem inversa) · nao explode quando o estilo ja trocou e nada existe · engole o erro quando o estilo esta no meio de uma troca … |
 | `src/components/orders/AddressAutocomplete.test.tsx` | 11 | AddressAutocomplete — estados de falha (etapa 40) · 429 mostra  · erro sem status (rede) tem mensagem distinta do 429 · sem resultado e sem falha sugere incluir número ou CEP … |
 | `src/hooks/useSLOAvailability.test.ts` | 11 | availabilityPercent (A-044) · nunca fica negativo nem passa de 100, mesmo com mais falhas que requisicoes · calcula o percentual simples · sem requisicoes e 100 (nada falhou) … |
+| `src/lib/format.test.ts` | 11 | formatCurrency · usa a moeda do dado, nao BRL fixo · cai para BRL quando a moeda nao vem · trata nulo e invalido como zero … |
 | `src/lib/geo-gateway.test.ts` | 11 | countMapLoad · chama geo-gateway com a action count-map-load e o provider informado · nunca lança quando invoke retorna error (telemetria best-effort) · nunca lança quando invoke rejeita (ex.: rede fora) … |
 | `supabase/functions/_shared/channels/sms.test.ts` | 11 | toGsm7 remove acento para nao pagar 2 segmentos · smsSegments conta 160 no primeiro e 153 nos seguintes · composeSmsText corta no espaco e sinaliza truncamento · composeSmsText nao trunca mensagem curta … |
 | `supabase/functions/geo-admin/rotation.test.ts` | 11 | tokenKind separa segredo, publico e temporario · kindOfListedToken usa  · tokenFingerprint nao expoe o valor: prefixo, sufixo e tamanho · tokenFingerprint aguenta valor curto e vazio sem estourar … |
@@ -2240,7 +2229,6 @@ _nenhum item encontrado_
 | `scripts/db-audit/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
 | `scripts/lib/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
 | `src/components/layout/sidebar-config.test.ts` | 10 | buildVisibleCategories · admin enxerga todos os itens cadastrados · viewer nao recebe item nem categoria que exige admin ou manager · manager enxerga itens de manager e nao os de admin … |
-| `src/components/map/__tests__/mapLayers.test.ts` | 10 | setupMapLayers · adiciona sources e layers de zonas de risco, heatmap e geofence · adiciona a camada de tráfego somente quando showTraffic=true · é idempotente: não recria sources já existentes … |
 | `src/hooks/__tests__/useRegionResolver.test.ts` | 10 | coordKey · arredonda para 3 casas decimais (~110m) · agrupa coordenadas muito próximas na mesma chave · gera chaves distintas para pontos distantes … |
 | `src/lib/edge-error.test.ts` | 10 | parseEdgeError · lê o formato único de erro do body do FunctionsHttpError · retorna null para erro que não é FunctionsHttpError · retorna null quando o body não traz nem  … |
 | `src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts` | 10 | matriz de special requests: tela x edge · cobre exatamente as serviceTypes do catálogo · é idêntica, código por código, em todos os veículos · não contém os códigos inventados da matriz antiga da edge … |
@@ -2413,7 +2401,6 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useIncidents.ts` |
 | `invoke(` | `src/hooks/useLalamoveUapi.ts` |
 | `invoke(` | `src/hooks/useMessaging.ts` |
-| `notify` | `src/hooks/useOfflineStorage.ts` |
 | `invoke(` | `src/hooks/useRegionResolver.ts` |
 | `.add('dark'` | `src/hooks/useScheduledTheme.ts` |
 | `.add('theme-transition'` | `src/hooks/useScheduledTheme.ts` |
