@@ -24,7 +24,11 @@ Deno.test("edge: o 403 de papel continua sem codigo (mensagem de permissao)", ()
 });
 
 Deno.test("app: 403 de ambiente e 403 de papel dao mensagens diferentes", () => {
-  assert(pagina.includes("body?.code === 'SIMULATION_DISABLED'"), "app nao le o codigo de ambiente");
+  // A comparacao usa a constante importada (o literal solto disparava
+  // `no-unused-vars` na constante e reprovava o lint-ratchet), mas o valor
+  // conferido continua sendo o mesmo codigo que a edge devolve.
+  assert(pagina.includes("body?.code === SIMULATION_ENVIRONMENT_DISABLED"), "app nao le o codigo de ambiente");
+  assert(pagina.includes("const SIMULATION_ENVIRONMENT_DISABLED = 'SIMULATION_DISABLED'"), "constante do codigo de ambiente removida");
   assert(pagina.includes("Sem permissão para simular"), "mensagem de papel removida por engano");
   assert(pagina.includes("apenas em ambiente de desenvolvimento"), "mensagem de ambiente ausente");
 });
