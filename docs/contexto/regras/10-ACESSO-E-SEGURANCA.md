@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `510e01e6c0` · branch `main` · 2026-12-04 14:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f554667537` · branch `main` · 2026-12-04 15:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -464,7 +464,7 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
-| `cache_status` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCacheViews.ts` |
+| `cache_status` | acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/healthChecks.ts`<br>`src/hooks/useCacheViews.ts` |
 | `delivery_metrics_cache` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCachedStats.ts` |
 | `driver_stats_cache` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCachedStats.ts` |
 | `geo_blocks` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/pages/GeoBlockingPage.tsx` |

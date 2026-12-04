@@ -3294,7 +3294,7 @@
     "PerformanceDashboardPage"
    ],
    "export_default": "PerformanceDashboardPage",
-   "linhas": 416,
+   "linhas": 419,
    "dominio": "pages",
    "hooks_locais": [
     "useWebVitals"

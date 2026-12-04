@@ -22,7 +22,7 @@
   ],
   "testes": [
    "supabase/functions/<edge> (80)",
-   "co-localizado (__tests__) (72)",
+   "co-localizado (__tests__) (74)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(health): ociosidade e canais caídos deixam de acusar degradação falsa (#704)",
+   "docs(qa): marca as etapas 209, 211, 213, 265, 266 e 300 no progresso (#690)",
+   "test(ci): cobre o bump de patch do ESLint no guarda de divida de lint (#689)",
    "feat(aprovacoes): whitelist e blacklist pedem confirmacao, exigem motivo e tem desfazer (#667)",
-   "infra(db): agenda cleanup_processing_logs, orfa desde a criacao (#653)",
-   "chore(ci): quarentena de E2E passa a ter efeito e prazo cobrado no CI (#651)",
-   "fix(cron): painel mostra o status HTTP real das chamadas agendadas (#649)",
-   "fix: job_queue sem policies permissivas (042) e assinatura v3 do proxy llm-wh (048) (#615)"
+   "infra(db): agenda cleanup_processing_logs, orfa desde a criacao (#653)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

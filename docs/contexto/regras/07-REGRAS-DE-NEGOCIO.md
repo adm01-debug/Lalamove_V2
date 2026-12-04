@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `510e01e6c0` · branch `main` · 2026-12-04 14:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f554667537` · branch `main` · 2026-12-04 15:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -838,6 +838,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `current` | compara | `src/components/orders/StatusTimeline.tsx` |
 | `state` | `done` | compara | `src/components/orders/StatusTimeline.tsx` |
 | `state` | `installed` | compara | `src/hooks/useServiceWorker.ts` |
+| `state` | `joined` | compara | `src/hooks/healthChecks.ts` |
 | `state` | `suspended` | compara | `src/utils/alertSounds.ts` |
 | `sync_status` | `error` | escreve | `supabase/functions/bitrix24-process-queue/index.ts` |
 | `sync_status` | `pending` | escreve, filtra | `src/hooks/healthChecks.ts`<br>`src/hooks/useBitrix24.ts`<br>`supabase/functions/bitrix24-process-queue/index.ts` |
@@ -1682,7 +1683,6 @@ _nenhum item encontrado_
 | `setTimeout(() => { resetForm(); onOpenChange(false); onSuccess(); }, 1500);` | `src/components/orders/NewOrderDialog.tsx` |
 | `const timer = setTimeout(() => setIsActive(true), 2000);` | `src/components/ui/contextual-hints.tsx` |
 | `if (event.relatedId) { navigator.clipboard.writeText(event.relatedId); setCopied(true); setTimeout(() => setCopied(false), 2000); }` | `src/components/ui/timeline-item.tsx` |
-| `const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000);` | `src/hooks/healthChecks.ts` |
 | `timeoutRef.current = setTimeout(() => { announcer.textContent = ''; }, 1000);` | `src/hooks/useAccessibility.tsx` |
 | `const timer = setTimeout(onDismiss, 5000);` | `src/hooks/useAchievementsSystem.tsx` |
 | `setTimeout(() => setShowConfetti(false), 3000);` | `src/hooks/useAchievementsSystem.tsx` |
@@ -2186,7 +2186,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2117 testes em 210 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2126 testes em 212 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2328,6 +2328,7 @@ _nenhum item encontrado_
 | `supabase/functions/simulate-driver-movement/replay.test.ts` | 7 | replay: primeiro passo pula o ponto 0 (posicao inicial) e chega ao 1 · replay: e deterministico — mesma entrada, mesma saida · replay: percorre a fixture inteira e para no ultimo ponto · replay: ETA decresce ao longo do trajeto … |
 | `src/components/lalamove/__tests__/UapiSessionRequired.test.tsx` | 6 | sessão UAPI ausente não vira erro genérico · avisa que falta configuração, com link de configuração e retry · painel do extrato mostra o caminho de configuração em vez do erro cru da edge · painel do extrato mantém o aviso de erro para falhas que não são de sessão … |
 | `src/components/orders/OrderGeoEvents.test.tsx` | 6 | OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio) · estado vazio explica o que aparece ali em vez de sumir · lista evento com rótulo em PT-BR, distância, ETA e status · status sem destinatário é sinalizado na UI (motivo do reenvio) … |
+| `src/hooks/__tests__/healthChecks.ociosidade.test.ts` | 6 | checkRealtime · canal aberto mas caído não conta como saudável · nenhum canal inscrito fica degradado · checkCache … |
 | `src/hooks/__tests__/useDashboardStats.test.ts` | 6 | useDashboardStats · deve retornar stats padrão quando supabase retorna zeros · deve calcular onTimeRate corretamente com dados de entrega · deve consultar 7 queries do supabase … |
 | `src/hooks/__tests__/useGeoAdmin.latency.test.ts` | 6 | aggregateGeoLatency (etapa 80) · agrupa por provedor e função e calcula p50/p95 · separa provedores e funções diferentes · descarta linhas sem duração e operações que não são do geo-gateway … |
 | `src/hooks/__tests__/useSLAMetrics.test.ts` | 6 | useSLAMetrics · deve calcular métricas SLA com pedidos completos · deve retornar onTimeRate null sem pedidos completos · deve simular 200 pedidos para stress test de statusBreakdown … |
@@ -2386,6 +2387,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useLalamoveQuota.test.ts` | 3 | useLalamoveQuota · usa o count do banco quando a amostra de 2000 linhas é menor que a janela · não sinaliza truncamento quando a amostra cobre a janela |
 | `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
+| `src/pages/__tests__/PerformanceDashboardPage.score.test.tsx` | 3 | PerformanceDashboardPage — estado sem métricas · sem métricas não mostra nota zero nem  · com métricas coletadas mostra o score calculado |
 | `supabase/functions/_shared/alert-rule.test.ts` | 3 | uma linha por tipo · a linha do canal da regra vence, em qualquer ordem · sem a linha da regra, a primeira em ordem de canal representa o tipo |
 | `supabase/functions/_shared/geo-precision.test.ts` | 3 | precisionFromAccuracy: mapeia o vocabulário do Geocoding v6 · precisionFromAccuracy: ausente ou fora do vocabulário nunca vira exact · ACCURACY_TO_PRECISION: cobre exatamente as 7 chaves do provedor |
 | `supabase/functions/check-external-api/cache.test.ts` | 3 | chama uma vez dentro do TTL · TTL vencido volta a chamar · chaves diferentes nao se misturam |

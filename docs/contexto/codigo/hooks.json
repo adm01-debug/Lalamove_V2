@@ -2644,7 +2644,7 @@
     "src/main.tsx",
     "src/pages/PerformanceDashboardPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   }
  ]
 }

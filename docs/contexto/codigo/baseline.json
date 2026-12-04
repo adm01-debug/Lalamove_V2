@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "510e01e6c0b9be83ae3bb204af5d1bca6bf5c96b",
+  "commit": "f5546675376d03dfcd45e533ea77750dd24571c6",
   "branch": "main",
-  "data_commit": "2026-12-04T11:05:35-03:00",
+  "data_commit": "2026-12-04T11:53:38-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "f554667",
+    "data": "2026-12-04",
+    "assunto": "fix(health): ociosidade e canais caídos deixam de acusar degradação falsa (#704)"
+   },
+   {
+    "sha": "f62ce83",
+    "data": "2026-12-04",
+    "assunto": "docs(qa): marca as etapas 209, 211, 213, 265, 266 e 300 no progresso (#690)"
+   },
+   {
+    "sha": "ed9ab62",
+    "data": "2026-12-04",
+    "assunto": "test(ci): cobre o bump de patch do ESLint no guarda de divida de lint (#689)"
+   },
    {
     "sha": "510e01e",
     "data": "2026-12-04",
@@ -116,32 +131,17 @@
     "sha": "5df4d0c",
     "data": "2026-12-04",
     "assunto": "chore(docs): progresso marca as etapas ja resolvidas por PRs mergeadas (#684)"
-   },
-   {
-    "sha": "ab1afef",
-    "data": "2026-12-04",
-    "assunto": "chore(risco): remove copia morta calculo de risco do front (etapa 207) (#682)"
-   },
-   {
-    "sha": "a08b5f7",
-    "data": "2026-12-04",
-    "assunto": "chore(ci): coverage/ entra no .gitignore (#683)"
-   },
-   {
-    "sha": "4cb82be",
-    "data": "2026-12-04",
-    "assunto": "fix(contrato): geo-admin entra no registro de contratos (etapa 206) (#681)"
    }
   ],
-  "arquivos_mudados_7d": 374,
+  "arquivos_mudados_7d": 379,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 107
+    "mudancas": 104
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 76
    },
    {
     "pasta": "src/components/map",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/orders",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "src/components/layout",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 76
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "package-lock.json",
@@ -222,10 +222,6 @@
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 14
    },
@@ -234,15 +230,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
-    "mudancas": 12
+    "arquivo": "supabase/functions/_shared/schemas.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/uapi-collector/collect.mjs",
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/external-companies/index.ts",
+    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
     "mudancas": 11
    },
    {
@@ -258,19 +254,19 @@
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/external-companies/index.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/_shared/contract.test.ts",
     "mudancas": 8
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/LalamoveSettingsPage.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/LiveMapPage.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1271,
-  "arquivos_codigo": 833,
-  "linhas_codigo": 154514,
+  "arquivos_total": 1273,
+  "arquivos_codigo": 835,
+  "linhas_codigo": 154701,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 95,
   "migrations": 227,
   "cron_jobs": 25,
-  "testes": 261,
+  "testes": 263,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -424,7 +424,7 @@
   },
   "scripts/ci": {
    "arquivos": 57,
-   "linhas": 11541
+   "linhas": 11580
   },
   "scripts/db-audit": {
    "arquivos": 29,
@@ -531,8 +531,8 @@
    "linhas": 30975
   },
   "src/hooks": {
-   "arquivos": 129,
-   "linhas": 21246
+   "arquivos": 130,
+   "linhas": 21343
   },
   "src/i18n": {
    "arquivos": 1,
@@ -551,8 +551,8 @@
    "linhas": 28
   },
   "src/pages": {
-   "arquivos": 98,
-   "linhas": 22483
+   "arquivos": 99,
+   "linhas": 22534
   },
   "src/services": {
    "arquivos": 1,

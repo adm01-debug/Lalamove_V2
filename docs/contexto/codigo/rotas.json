@@ -3239,6 +3239,7 @@
    ],
    "tabelas": [
     "bitrix24_sync",
+    "cache_status",
     "drivers",
     "lalamove_orders",
     "webhook_events"

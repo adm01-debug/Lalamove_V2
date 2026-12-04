@@ -89,11 +89,11 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 14
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 15
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 14
   },
   {

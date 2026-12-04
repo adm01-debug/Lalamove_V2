@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `510e01e6c0b9be83ae3bb204af5d1bca6bf5c96b` (2026-12-04T11:05:35-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5546675376d03dfcd45e533ea77750dd24571c6` (2026-12-04T11:53:38-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (717), SQL (238), JavaScript (117), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (719), SQL (238), JavaScript (117), Markdown (115), JSON (38), Shell (10), YAML (8), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1271 |
-| arquivos_codigo | 833 |
-| linhas_codigo | 154514 |
+| arquivos_total | 1273 |
+| arquivos_codigo | 835 |
+| linhas_codigo | 154701 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 95 |
 | migrations | 227 |
 | cron_jobs | 25 |
-| testes | 261 |
+| testes | 263 |
 | workflows | 5 |
 | scripts | 110 |
 | docs_md | 115 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (130), src/pages (89), src/hooks (3)
 - hooks: src/hooks (84), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (43), src/utils (5), src/integrations (4)
-- testes: supabase/functions/<edge> (80), co-localizado (__tests__) (72), guards em scripts/ (47)
+- testes: supabase/functions/<edge> (80), co-localizado (__tests__) (74), guards em scripts/ (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -294,26 +294,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10552 nós · 22111 arestas · 755 comunidades · grafo do commit `510e01e6`
-- comunidades maiores: cn (182), badge.tsx (182), react (178), ref_https (150), snapshot.py (106), 4. Componentes, hooks, libs e estado — **revisado** (106), mapbox.ts (106), vitest (106), utils.ts (98), ref_node_url (97), generate.py (95), geo-gateway/index.ts (83)
+- 10558 nós · 22127 arestas · 776 comunidades · grafo do commit `f5546675`
+- comunidades maiores: cn (221), vitest (152), geo-gateway/index.ts (140), button.tsx (133), lucide-react (121), MessagingSettingsPage.tsx (112), 4. Componentes, hooks, libs e estado — **revisado** (103), ref_node_url (94), react (88), DashboardRedesigned.tsx (86), dependencies (81), Sidebar (78)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts), uniq() (scripts/ai-context/gerar.mjs)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (74)
-- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (26)
-- .github/workflows/ci.yml (19)
+- docs/qa/05-PROGRESSO.md (76)
+- docs/planos/PLANO_FRONTEND_190_ETAPAS.md (25)
+- .github/workflows/ci.yml (18)
 - package-lock.json (16)
 - package.json (16)
 - supabase/functions/lalamove-uapi/index.ts (16)
-- supabase/functions/_shared/schemas.ts (14)
 - supabase/functions/lalamove-api/index.ts (14)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (13)
-- supabase/functions/check-driver-alerts/index.ts (12)
+- supabase/functions/_shared/schemas.ts (13)
 - scripts/uapi-collector/collect.mjs (11)
-- supabase/functions/external-companies/index.ts (11)
+- supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/lalamove-webhook/index.ts (11)
 - supabase/functions/send-notification/index.ts (11)
 - src/App.tsx (10)
+- supabase/functions/external-companies/index.ts (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -395,6 +395,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `f554667` fix(health): ociosidade e canais caídos deixam de acusar degradação falsa (#704)
+- 2026-12-04 `f62ce83` docs(qa): marca as etapas 209, 211, 213, 265, 266 e 300 no progresso (#690)
+- 2026-12-04 `ed9ab62` test(ci): cobre o bump de patch do ESLint no guarda de divida de lint (#689)
 - 2026-12-04 `510e01e` feat(aprovacoes): whitelist e blacklist pedem confirmacao, exigem motivo e tem desfazer (#667)
 - 2026-12-04 `7da97cf` infra(db): agenda cleanup_processing_logs, orfa desde a criacao (#653)
 - 2026-12-04 `eef47c0` chore(ci): quarentena de E2E passa a ter efeito e prazo cobrado no CI (#651)
@@ -407,9 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `1afa84a` chore(deps): Bump recharts from 3.10.1 to 3.11.3 (#608)
 - 2026-12-04 `c6b8f87` chore(deps): Bump @radix-ui/react-toast from 1.2.14 to 1.3.1 (#607)
 - 2026-12-04 `221b149` chore(deps): Bump @radix-ui/react-toggle-group from 1.1.10 to 1.2.1 (#605)
-- 2026-12-04 `72fc466` chore(deps): Bump @radix-ui/react-alert-dialog from 1.1.23 to 1.2.1 (#604)
-- 2026-12-04 `dfa99cd` chore(deps): Bump @radix-ui/react-label from 2.1.7 to 2.1.17 (#603)
-- 2026-12-04 `baa8f68` fix(interface): alerta critico nunca fica abaixo do aviso e bloqueio pede confirmacao (etapas 265, 266) (#687)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
