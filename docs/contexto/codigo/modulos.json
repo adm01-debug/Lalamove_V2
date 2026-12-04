@@ -1429,8 +1429,8 @@
   {
    "modulo": "functions",
    "arquivos": 102,
-   "testes": 82,
-   "linhas": 25067,
+   "testes": 83,
+   "linhas": 25069,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2596,7 +2596,7 @@
    "modulo": "pages",
    "arquivos": 57,
    "testes": 4,
-   "linhas": 18107,
+   "linhas": 18143,
    "itens_menu": [
     "Dashboard Analytics",
     "Dashboard SLA",

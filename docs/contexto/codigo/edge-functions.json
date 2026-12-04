@@ -1204,7 +1204,7 @@
    "servico": "Motoristas",
    "entrada": "supabase/functions/simulate-driver-movement/index.ts",
    "arquivos": 2,
-   "linhas": 396,
+   "linhas": 398,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1239,7 +1239,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "telemetry-csp-report",

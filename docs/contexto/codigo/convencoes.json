@@ -21,7 +21,7 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (82)",
+   "supabase/functions/<edge> (83)",
    "co-localizado (__tests__) (79)",
    "guards em scripts/ (47)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(mapa): botão Simular some em produção e 403 de ambiente não vira erro de permissão (etapa 261) (#708)",
    "fix(nav): recorta paleta, sidebar e menu mobile por papel (etapas 256-258) (#705)",
    "fix(auth): volta para a tela pedida depois do login (etapa 286) (#700)",
    "fix(motoristas): mutations invalidam o detalhe do motorista (etapa 290) (#697)",
-   "fix(ci): smoke test do deploy usa a secret key que o gateway aceita (#589)",
-   "chore(deps): Bump @radix-ui/react-tooltip from 1.2.16 to 1.4.1 (#606)"
+   "fix(ci): smoke test do deploy usa a secret key que o gateway aceita (#589)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `53becb69cd` · branch `main` · 2026-12-04 16:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e99e08fa5b` · branch `main` · 2026-12-04 17:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1579,6 +1579,7 @@ _nenhum item encontrado_
 | `UAPI_SESSION_MISSING_MESSAGE` | `'Sessão UAPI não configurada.'` | `src/lib/uapiErrors.ts` |
 | `SNAPSHOT_STALE_MINUTES` | `60` | `src/lib/uapiSnapshot.ts` |
 | `PAGE_SIZE` | `25` | `src/pages/ExternalDataPage.tsx` |
+| `SIMULATION_ENVIRONMENT_DISABLED` | `'SIMULATION_DISABLED'` | `src/pages/LiveMapPage.tsx` |
 | `FALLBACK_NONE` | `'none'` | `src/pages/MapsSettingsPage.tsx` |
 | `OPTIMIZATION_THRESHOLD_PCT` | `5` | `src/pages/map-tools/OptimizationTab.tsx` |
 | `INCIDENT_SCAN_LIMIT` | `5000` | `src/pages/reports/useReportData.ts` |
@@ -2136,13 +2137,13 @@ _nenhum item encontrado_
 | Erro ao renovar token | `src/pages/LalamoveSettingsPage.tsx` |
 | Não foi possível renovar. Cole um novo token manualmente. | `src/pages/LalamoveSettingsPage.tsx` |
 | Refresh token não pode ser vazio | `src/pages/LalamoveSettingsPage.tsx` |
+| Erro ao simular movimento | `src/pages/LiveMapPage.tsx` |
+| Sem permissão para simular (requer admin ou manager) | `src/pages/LiveMapPage.tsx` |
+| Simulação disponível apenas em ambiente de desenvolvimento | `src/pages/LiveMapPage.tsx` |
 | ${providerLabel(provider)}: ${result.message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar padrões: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| Falha ao trocar reserva: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| Falha no teste: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +138 linhas — lista completa em `context.json` | |
+| … +141 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2186,7 +2187,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2160 testes em 219 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2164 testes em 220 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2378,6 +2379,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/httpTimeout.test.ts` | 4 | comPrazo aborta o fetch que nunca responde · comPrazo deixa passar a resposta normal · comPrazo respeita o signal do chamador · ehTimeout nao confunde erro de rede com prazo |
 | `supabase/functions/job-worker/geo-freshness.test.ts` | 4 | posicao dentro da janela nao bloqueia rota/ETA · posicao velha e barrada com o motivo e a idade · tracking orfao (GPS de meses atras) nunca recalcula · sem data de atualizacao tambem bloqueia |
 | `supabase/functions/lalamove-token-refresh/session-renewal.test.ts` | 4 | refresh_token no tamanho mínimo é utilizável · refresh_token abaixo do mínimo não é utilizável · refresh_token vazio, nulo ou ausente não é utilizável · espaços nas pontas não contam como tamanho |
+| `supabase/functions/simulate-driver-movement/gate-simulacao.test.ts` | 4 | edge: o 403 de ambiente traz o codigo SIMULATION_DISABLED · edge: o 403 de papel continua sem codigo (mensagem de permissao) · app: 403 de ambiente e 403 de papel dao mensagens diferentes · app: o botao Simular so aparece quando a simulacao pode funcionar |
 | `scripts/db-audit/diff.test.mjs` | 3 | aceita estruturas identicas de bancos com identidades diferentes · retorna 1 e identifica objeto divergente · retorna 2 para manifesto invalido |
 | `src/__tests__/appRoutesSuspense.test.ts` | 3 | App.tsx — toda rota lazy tem Suspense (M-101) · a rota catch-all envolve NotFound no SuspenseWrapper · nenhuma rota do arquivo monta um componente lazy sem SuspenseWrapper |
 | `src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx` | 3 | MobileBottomNav — RBAC (etapa 258) · viewer não vê Aprovações, Pedidos nem atalhos restritos · manager vê Aprovações e os itens de gestão |
@@ -2687,6 +2689,7 @@ _nenhum item encontrado_
 | Se houver apenas uma palavra, retorna as 2 primeiras letras. | `src/lib/user-display.ts` |
 | dispara job nenhum: apenas recarrega. | `src/pages/JobQueuePage.tsx` |
 | existiam apenas no backend: histórico por cursor, extrato/comprovantes, | `src/pages/LalamoveOperationsPage.tsx` |
+| dispara WhatsApp real ao fornecedor). Em producao o botao nao deve existir. | `src/pages/LiveMapPage.tsx` |
 | * Rótulo de negócio para cada função geo (a chave é o CHECK do banco). */ | `src/pages/MapsSettingsPage.tsx` |
 | * Fonte única dos campos de regra. Cada item aqui precisa ter um `case` no | `src/pages/RiskRulesPage.dialogs.tsx` |
 | `evaluateCondition` da edge evaluate-driver — campo sem case vira regra | `src/pages/RiskRulesPage.dialogs.tsx` |
@@ -2852,5 +2855,4 @@ _nenhum item encontrado_
 | não pode cair na sessão nova — antes ele pegava "a linha ativa do | `supabase/functions/lalamove-uapi/index.ts` |
 | Etapa 183: prazo na chamada ao terceiro. | `supabase/functions/lalamove-uapi/index.ts` |
 | Rate limit respect | `supabase/functions/lalamove-uapi/index.ts` |
-| UAPI nem consumir rate limit. Devolve apenas metadados — o token sai | `supabase/functions/lalamove-uapi/index.ts` |
-| … +50 linhas — lista completa em `context.json` | |
+| … +52 linhas — lista completa em `context.json` | |

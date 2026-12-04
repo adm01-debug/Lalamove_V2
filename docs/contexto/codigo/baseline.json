@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "53becb69cdb2248ea1a7cecbc609a5ed28b62e96",
+  "commit": "e99e08fa5bf85a976b6aa2551059c0fa1972fac0",
   "branch": "main",
-  "data_commit": "2026-12-04T13:25:38-03:00",
+  "data_commit": "2026-12-04T14:34:45-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "e99e08f",
+    "data": "2026-12-04",
+    "assunto": "fix(mapa): botão Simular some em produção e 403 de ambiente não vira erro de permissão (etapa 261) (#708)"
+   },
    {
     "sha": "53becb6",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "401c0ba",
     "data": "2026-12-04",
     "assunto": "chore(deps-dev): Bump typescript-eslint from 8.73.0 to 8.74.0 (#611)"
-   },
-   {
-    "sha": "5cc23e9",
-    "data": "2026-12-04",
-    "assunto": "chore(deps): Bump zustand from 5.0.14 to 5.1.0 (#609)"
    }
   ],
-  "arquivos_mudados_7d": 398,
+  "arquivos_mudados_7d": 400,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "src/components/ui",
@@ -192,14 +192,14 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/components/auth",
-    "mudancas": 20
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -214,16 +214,16 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 15
-   },
-   {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 15
+   },
+   {
+    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
@@ -262,12 +262,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
+    "arquivo": "src/pages/LiveMapPage.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/auth/ProtectedRoute.tsx",
-    "mudancas": 7
+    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/layout/sidebar-config.ts",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/new-device-alert/index.ts",
     "mudancas": 7
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1283,
-  "arquivos_codigo": 845,
-  "linhas_codigo": 155336,
+  "arquivos_total": 1284,
+  "arquivos_codigo": 846,
+  "linhas_codigo": 155413,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 95,
   "migrations": 227,
   "cron_jobs": 25,
-  "testes": 270,
+  "testes": 271,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -552,7 +552,7 @@
   },
   "src/pages": {
    "arquivos": 100,
-   "linhas": 22634
+   "linhas": 22670
   },
   "src/services": {
    "arquivos": 1,
@@ -571,8 +571,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 184,
-   "linhas": 36355
+   "arquivos": 185,
+   "linhas": 36396
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -695,7 +695,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
-  "arquivos_acima_500_linhas": 27
+  "arquivos_acima_500_linhas": 28
  },
  "todos": [
   {
