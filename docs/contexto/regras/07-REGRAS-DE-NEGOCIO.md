@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d812d990d3` · branch `main` · 2026-12-04 21:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `192558f3c2` · branch `main` · 2026-12-04 21:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1557,6 +1557,7 @@ _nenhum item encontrado_
 | `RISK_PAGE_SIZE` | `1000` | `src/hooks/usePendingApprovals.ts` |
 | `RATE_LIMIT_PAGE_SIZE` | `100` | `src/hooks/useRateLimiting.ts` |
 | `PAGE_SIZE` | `20` | `src/hooks/useRecentOrders.ts` |
+| `EXPORT_PAGE_SIZE` | `1000` | `src/hooks/useRecentOrders.ts` |
 | `PRECISION` | `3` | `src/hooks/useRegionResolver.ts` |
 | `MAX_PER_RUN` | `60` | `src/hooks/useRegionResolver.ts` |
 | `CONCURRENCY` | `5` | `src/hooks/useRegionResolver.ts` |
@@ -2146,7 +2147,7 @@ _nenhum item encontrado_
 | ${providerLabel(provider)}: ${result.message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar padrões: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +141 linhas — lista completa em `context.json` | |
+| … +142 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2190,7 +2191,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2197 testes em 226 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2200 testes em 227 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2402,6 +2403,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCronJobsHealth.test.ts` | 3 | useCronJobsHealth · deve retornar a saúde dos jobs de cron · deve propagar erro quando a RPC falha (ex.: sem permissão de admin) |
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
 | `src/hooks/__tests__/useLalamoveQuota.test.ts` | 3 | useLalamoveQuota · usa o count do banco quando a amostra de 2000 linhas é menor que a janela · não sinaliza truncamento quando a amostra cobre a janela |
+| `src/hooks/__tests__/useRecentOrders.export.test.ts` | 3 | fetchAllOrders (etapa 193) · aplica os filtros de status e busca, e mapeia o pedido · quando ALL e sem busca nao filtra |
 | `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
 | `src/pages/__tests__/PerformanceDashboardPage.score.test.tsx` | 3 | PerformanceDashboardPage — estado sem métricas · sem métricas não mostra nota zero nem  · com métricas coletadas mostra o score calculado |
@@ -2652,6 +2654,7 @@ _nenhum item encontrado_
 | Request notification permission | `src/hooks/usePushNotifications.ts` |
 | Etapa 177: paginas explicitas. O PostgREST corta no limite do projeto sem | `src/hooks/useRateLimiting.ts` |
 | Buscar logs de rate limit | `src/hooks/useRateLimiting.ts` |
+| Pagina de 1000 em 1000 (limite padrao do PostgREST) ate o setimo lote, para | `src/hooks/useRecentOrders.ts` |
 | `permanent` (Geocoding v6) — resultado temporário não pode ser retido | `src/hooks/useRegionResolver.ts` |
 | * Máximo de coordenadas novas resolvidas por execução (proteção de custo). */ | `src/hooks/useRegionResolver.ts` |
 | * Máximo de chaves por consulta ao backend (evita URLs longas no filtro `in`). */ | `src/hooks/useRegionResolver.ts` |
@@ -2864,5 +2867,4 @@ _nenhum item encontrado_
 | * Regra do watchdog do snapshot UAPI, isolada do worker para poder ser testada | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | `max(updated_at)`) enquanto um destes parou de ser coletado — a regra por | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | Anti-WAF headers required for UAPI | `supabase/functions/lalamove-uapi/index.ts` |
-| Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, uma UAPI | `supabase/functions/lalamove-uapi/index.ts` |
-| … +56 linhas — lista completa em `context.json` | |
+| … +57 linhas — lista completa em `context.json` | |

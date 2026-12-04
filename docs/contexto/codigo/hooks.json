@@ -2058,7 +2058,7 @@
    "hooks_exportados": [
     "useRecentOrders"
    ],
-   "linhas": 95,
+   "linhas": 136,
    "dominio": "hooks",
    "tabelas": [
     "lalamove_orders"
@@ -2074,7 +2074,7 @@
     "src/pages/DashboardRedesigned.tsx",
     "src/pages/OrdersPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useRegionResolver.ts",

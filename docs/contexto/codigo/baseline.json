@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d812d990d31cc83e671ec8fed4b4b5006f6dd6ac",
+  "commit": "192558f3c2ea59c3c2fec1102d34f592e46937ee",
   "branch": "main",
-  "data_commit": "2026-12-04T18:05:54-03:00",
+  "data_commit": "2026-12-04T18:27:06-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "192558f",
+    "data": "2026-12-04",
+    "assunto": "feat(pedidos): exportar todos os pedidos do filtro em CSV e Excel (#670)"
+   },
    {
     "sha": "d812d99",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "eef47c0",
     "data": "2026-12-04",
     "assunto": "chore(ci): quarentena de E2E passa a ter efeito e prazo cobrado no CI (#651)"
-   },
-   {
-    "sha": "c222804",
-    "data": "2026-12-04",
-    "assunto": "fix(cron): painel mostra o status HTTP real das chamadas agendadas (#649)"
    }
   ],
-  "arquivos_mudados_7d": 415,
+  "arquivos_mudados_7d": 416,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 47
-   },
-   {
-    "pasta": "src/components/layout",
-    "mudancas": 31
+    "mudancas": 48
    },
    {
     "pasta": "src/components/orders",
     "mudancas": 29
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 28
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "src/App.tsx",
@@ -274,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/layout/sidebar-config.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useLalamove.ts",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/new-device-alert/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/lalamove/UapiStatementPanel.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1294,
-  "arquivos_codigo": 855,
-  "linhas_codigo": 155902,
+  "arquivos_total": 1295,
+  "arquivos_codigo": 856,
+  "linhas_codigo": 156064,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 95,
   "migrations": 228,
   "cron_jobs": 25,
-  "testes": 277,
+  "testes": 278,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -531,8 +531,8 @@
    "linhas": 31266
   },
   "src/hooks": {
-   "arquivos": 131,
-   "linhas": 21404
+   "arquivos": 132,
+   "linhas": 21505
   },
   "src/i18n": {
    "arquivos": 1,
@@ -552,7 +552,7 @@
   },
   "src/pages": {
    "arquivos": 100,
-   "linhas": 22669
+   "linhas": 22730
   },
   "src/services": {
    "arquivos": 1,

@@ -22,7 +22,7 @@
   ],
   "testes": [
    "supabase/functions/<edge> (87)",
-   "co-localizado (__tests__) (79)",
+   "co-localizado (__tests__) (80)",
    "co-localizado (*.test) (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(pedidos): exportar todos os pedidos do filtro em CSV e Excel (#670)",
    "test(e2e): coordenada ausente no geo-gateway passa a falhar, nao pular (etapa 298) (#694)",
    "fix(pedido): pedido pago na Lalamove volta a ser gravado + etapas 011, 014, 015, 029, 030, 038, 262, 263, 264 (#714)",
    "chore(docs): registra 13 etapas ja entregues que nao estavam marcadas (#718)",
-   "feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)",
-   "fix(mapa): botão Simular some em produção e 403 de ambiente não vira erro de permissão (etapa 261) (#708)"
+   "feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

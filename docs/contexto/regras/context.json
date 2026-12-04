@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d812d990d31cc83e671ec8fed4b4b5006f6dd6ac",
+  "sha": "192558f3c2ea59c3c2fec1102d34f592e46937ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 21:25 UTC",
-  "files_total": 1290,
-  "code_files": 1102,
-  "code_lines": 179322
+  "generated_at": "2026-12-04 21:58 UTC",
+  "files_total": 1291,
+  "code_files": 1103,
+  "code_lines": 179484
  },
  "version": "1.3.2",
- "facts_hash": "72303ce5b507b075",
+ "facts_hash": "5fa7bff8ba661843",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,7 +182,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 482,
+   ".ts": 483,
    ".tsx": 257,
    ".sql": 239,
    ".mjs": 111,
@@ -22904,8 +22904,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 131,
-   "lines": 21404,
+   "files": 132,
+   "lines": 21505,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23325,7 +23325,7 @@
   {
    "module": "src/pages",
    "files": 100,
-   "lines": 22669,
+   "lines": 22730,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -28328,6 +28328,10 @@
     "msg": "Texto vazio"
    },
    {
+    "file": "src/pages/OrdersPage.tsx",
+    "msg": "Falha ao exportar"
+   },
+   {
     "file": "src/pages/PermissionsPage.tsx",
     "msg": "${falhas.length} de ${Object.keys(pendingChanges).length} alteração(ões) não foram gravadas"
    },
@@ -29346,6 +29350,10 @@
    {
     "file": "src/hooks/useRateLimiting.ts",
     "text": "Buscar logs de rate limit"
+   },
+   {
+    "file": "src/hooks/useRecentOrders.ts",
+    "text": "Pagina de 1000 em 1000 (limite padrao do PostgREST) ate o setimo lote, para"
    },
    {
     "file": "src/hooks/useRegionResolver.ts",
@@ -33793,6 +33801,11 @@
     "value": "20"
    },
    {
+    "file": "src/hooks/useRecentOrders.ts",
+    "name": "EXPORT_PAGE_SIZE",
+    "value": "1000"
+   },
+   {
     "file": "src/hooks/useRegionResolver.ts",
     "name": "PRECISION",
     "value": "3"
@@ -36589,6 +36602,12 @@
     "file": "src/hooks/useRealtimeSubscriptions.ts",
     "field": "status",
     "value": "REJECTED",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useRecentOrders.ts",
+    "field": "status",
+    "value": "ALL",
     "kind": "compara"
    },
    {
@@ -42818,6 +42837,18 @@
    {
     "file": "src/hooks/__tests__/useRateLimiting.test.ts",
     "name": "deve executar blockIP com sucesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentOrders.export.test.ts",
+    "name": "fetchAllOrders (etapa 193)"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentOrders.export.test.ts",
+    "name": "aplica os filtros de status e busca, e mapeia o pedido"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentOrders.export.test.ts",
+    "name": "quando ALL e sem busca nao filtra"
    },
    {
     "file": "src/hooks/__tests__/useRecentOrders.test.ts",
@@ -73596,11 +73627,16 @@
   },
   "src/hooks/useRecentOrders.ts": {
    "path": "src/hooks/useRecentOrders.ts",
-   "lines": 95,
+   "lines": 136,
    "exports": [
+    "function fetchAllOrders",
     "function useRecentOrders"
    ],
    "tables": [
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    },
     {
      "table": "lalamove_orders",
      "op": "select"
@@ -73610,6 +73646,10 @@
     {
      "name": "PAGE_SIZE",
      "value": "20"
+    },
+    {
+     "name": "EXPORT_PAGE_SIZE",
+     "value": "1000"
     }
    ],
    "status_values": [
@@ -73617,7 +73657,15 @@
      "field": "status",
      "value": "ALL",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ALL",
+     "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "Pagina de 1000 em 1000 (limite padrao do PostgREST) ate o setimo lote, para"
    ],
    "hooks": [
     "useRecentOrders"
@@ -75028,6 +75076,16 @@
     "deve calcular estatísticas básicas corretamente",
     "deve simular stress com 780 cenários agregados sem quebrar",
     "deve executar blockIP com sucesso"
+   ]
+  },
+  "src/hooks/__tests__/useRecentOrders.export.test.ts": {
+   "path": "src/hooks/__tests__/useRecentOrders.export.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "fetchAllOrders (etapa 193)",
+    "aplica os filtros de status e busca, e mapeia o pedido",
+    "quando ALL e sem busca nao filtra"
    ]
   },
   "src/hooks/__tests__/useRecentOrders.test.ts": {
@@ -77780,9 +77838,12 @@
   },
   "src/pages/OrdersPage.tsx": {
    "path": "src/pages/OrdersPage.tsx",
-   "lines": 279,
+   "lines": 340,
    "exports": [
     "function OrdersPage"
+   ],
+   "errors": [
+    "Falha ao exportar"
    ],
    "status_values": [
     {
@@ -87883,10 +87944,22 @@
   }
  },
  "git": {
-  "sha": "d812d990d31cc83e671ec8fed4b4b5006f6dd6ac",
+  "sha": "192558f3c2ea59c3c2fec1102d34f592e46937ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "192558f",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(pedidos): exportar todos os pedidos do filtro em CSV e Excel (#670)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "src/hooks/__tests__/useRecentOrders.export.test.ts",
+     "src/hooks/useRecentOrders.ts",
+     "src/pages/OrdersPage.tsx"
+    ]
+   },
    {
     "sha": "d812d99",
     "date": "2026-12-04",
@@ -88246,30 +88319,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "5cc23e9",
-    "date": "2026-12-04",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): Bump zustand from 5.0.14 to 5.1.0 (#609)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     15
-   ],
-   [
-    "package-lock.json",
-    4
-   ],
-   [
-    "package.json",
-    4
    ],
    [
     ".github/workflows/ci.yml",
@@ -88282,6 +88337,18 @@
    [
     "supabase/functions/lalamove-api/index.ts",
     3
+   ],
+   [
+    "package-lock.json",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
+    "scripts/ci/eslint-baseline.json",
+    2
    ],
    [
     "docs/pendencias/P-16-hooks-orfaos-triagem.md",
@@ -88312,6 +88379,18 @@
     2
    ],
    [
+    "src/hooks/__tests__/useRecentOrders.export.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useRecentOrders.ts",
+    1
+   ],
+   [
+    "src/pages/OrdersPage.tsx",
+    1
+   ],
+   [
     "e2e/new-order-autocomplete.e2e.ts",
     1
    ],
@@ -88320,23 +88399,7 @@
     1
    ],
    [
-    "scripts/ci/eslint-baseline.json",
-    1
-   ],
-   [
     "src/components/approvals/UrgencyIndicator.tsx",
-    1
-   ],
-   [
-    "src/components/approvals/WaitingTimeCounter.tsx",
-    1
-   ],
-   [
-    "src/components/orders/NewOrderDialog.tsx",
-    1
-   ],
-   [
-    "src/lib/orderErrors.test.ts",
     1
    ]
   ]

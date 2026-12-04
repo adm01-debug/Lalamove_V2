@@ -1541,7 +1541,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "orfao": false
   },
   {
@@ -3260,7 +3260,7 @@
     "OrdersPage"
    ],
    "export_default": null,
-   "linhas": 279,
+   "linhas": 340,
    "dominio": "pages",
    "hooks_locais": [
     "useRecentOrders"

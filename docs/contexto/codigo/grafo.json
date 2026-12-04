@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "nos": 585,
- "arestas": 1948,
+ "arestas": 1950,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -113,6 +113,10 @@
    "importado_por": 14
   },
   {
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/components/ui/table.tsx",
    "importado_por": 13
   },
@@ -126,10 +130,6 @@
   },
   {
    "arquivo": "src/components/map/hooks/useTrackingData.ts",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
    "importado_por": 12
   },
   {
