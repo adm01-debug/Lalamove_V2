@@ -42,7 +42,7 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - run: npx vitest run --reporter=verbose
+      - run: npx vitest run --coverage --reporter=verbose
 
   e2e:
     timeout-minutes: 15
