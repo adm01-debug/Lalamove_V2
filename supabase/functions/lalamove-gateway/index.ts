@@ -374,7 +374,7 @@ Deno.serve(async (req) => {
 
     if (!upstream.ok) {
       return json(
-        { error: `Proxy error: ${upstream.status}`, status: upstream.status, body: parsed, requestId },
+        { error: `Proxy error: ${upstream.status}`, status: upstream.status, requestId },
         upstream.status >= 500 ? 502 : upstream.status,
         requestId,
       );
@@ -383,7 +383,9 @@ Deno.serve(async (req) => {
 
     return json(parsed, 200, requestId);
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Erro desconhecido';
-    return json({ error: message, requestId }, 500, requestId);
+    // err.message pode carregar env ausente, URL interna ou detalhe de driver de
+    // banco. O requestId liga a reclamacao do usuario ao log do servidor.
+    console.error('[lalamove-gateway] falha nao prevista', requestId, err instanceof Error ? err.message : err);
+    return json({ error: 'Erro interno no gateway', requestId }, 500, requestId);
   }
 });
