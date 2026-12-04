@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "cc5fc2624a69faf49581398f5d6f435b05b31a6a",
+  "commit": "c0134cbdb6b3c8fc19296d7d689c173fe0b2c107",
   "branch": "main",
-  "data_commit": "2026-12-04T19:29:32-03:00",
+  "data_commit": "2026-12-04T20:02:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c0134cb",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)"
+   },
+   {
+    "sha": "68d2df4",
+    "data": "2026-12-04",
+    "assunto": "chore(ci): remove o job deploy que so imprimia uma frase (etapa 238) (#725)"
+   },
+   {
+    "sha": "71f7f75",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): guarda de settings recusa dizer \"tudo certo\" com token invalido (etapa 270) (#724)"
+   },
+   {
+    "sha": "b664cfc",
+    "data": "2026-12-04",
+    "assunto": "fix(docs): alinha documentacao com a protecao real da main (10 required checks) (#719)"
+   },
    {
     "sha": "cc5fc26",
     "data": "2026-12-04",
@@ -111,37 +131,17 @@
     "sha": "445b572",
     "data": "2026-12-04",
     "assunto": "fix(interface): replay obedece a velocidade e cabecalho mostra a tela certa (etapas 211, 213) (#686)"
-   },
-   {
-    "sha": "39471e6",
-    "data": "2026-12-04",
-    "assunto": "fix(interface): dashboard mostra os 11 status em portugues e o icone do veiculo (etapa 295) (#691)"
-   },
-   {
-    "sha": "735a661",
-    "data": "2026-12-04",
-    "assunto": "fix(notificacao): aviso adiado por horario de silencio mantem os destinatarios (etapa 289) (#698)"
-   },
-   {
-    "sha": "66616b4",
-    "data": "2026-12-04",
-    "assunto": "docs(banco): dicionario de dados passa a bater com o schema real (etapa 287) (#699)"
-   },
-   {
-    "sha": "adbe277",
-    "data": "2026-12-04",
-    "assunto": "fix(ui): aba Permissoes da tela de Roles mostra o que cada papel pode fazer (etapa 285) (#701)"
    }
   ],
-  "arquivos_mudados_7d": 424,
+  "arquivos_mudados_7d": 427,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 101
+    "mudancas": 100
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 95
+    "mudancas": 98
    },
    {
     "pasta": "src/components/ui",
@@ -189,29 +189,29 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
-    "pasta": "src/components/layout",
+    "pasta": "package-lock.json",
     "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 95
+    "mudancas": 98
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1299,
   "arquivos_codigo": 858,
-  "linhas_codigo": 156202,
+  "linhas_codigo": 156229,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -424,7 +424,7 @@
   },
   "scripts/ci": {
    "arquivos": 59,
-   "linhas": 11669
+   "linhas": 11696
   },
   "scripts/db-audit": {
    "arquivos": 29,

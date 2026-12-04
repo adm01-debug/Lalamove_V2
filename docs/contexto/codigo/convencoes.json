@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)",
-   "chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)",
-   "fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)",
-   "fix: campo CIDR da whitelist recusa faixa malformada (etapa 299) (#692)",
-   "fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)"
+   "fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)",
+   "chore(ci): remove o job deploy que so imprimia uma frase (etapa 238) (#725)",
+   "fix(ci): guarda de settings recusa dizer \"tudo certo\" com token invalido (etapa 270) (#724)",
+   "fix(docs): alinha documentacao com a protecao real da main (10 required checks) (#719)",
+   "fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

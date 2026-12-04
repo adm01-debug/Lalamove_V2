@@ -162,8 +162,7 @@
     "sql-geo-tests",
     "edge-integration-tests",
     "geo-sql-tests",
-    "geo-trigger-sql-tests",
-    "deploy"
+    "geo-trigger-sql-tests"
    ],
    "permissoes": [],
    "scripts_usados": [

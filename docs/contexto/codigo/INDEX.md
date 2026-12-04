@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `cc5fc2624a69faf49581398f5d6f435b05b31a6a` (2026-12-04T19:29:32-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0134cbdb6b3c8fc19296d7d689c173fe0b2c107` (2026-12-04T20:02:47-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1299 |
 | arquivos_codigo | 858 |
-| linhas_codigo | 156202 |
+| linhas_codigo | 156229 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -294,15 +294,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10655 nós · 22383 arestas · 763 comunidades · grafo do commit `cc5fc262`
-- comunidades maiores: cn (261), geo-gateway/index.ts (152), vitest (141), button.tsx (138), card.tsx (115), send-notification/index.ts (104), ref_node_url (104), framer-motion (96), badge.tsx (94), 4. Componentes, hooks, libs e estado — **revisado** (90), dependencies (76), gerar.mjs (76)
+- 10656 nós · 22384 arestas · 757 comunidades · grafo do commit `c0134cbd`
+- comunidades maiores: cn (219), vitest (162), lucide-react (162), NewOrderDialog.tsx (125), MessagingSettingsPage.tsx (120), contract.ts (117), ref_node_url (100), send-notification/index.ts (97), App.tsx (92), job-worker/index.ts (88), NotificationPreferences.tsx (82), DashboardRedesigned.tsx (82)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (95)
-- .github/workflows/ci.yml (20)
-- package-lock.json (19)
-- package.json (19)
+- docs/qa/05-PROGRESSO.md (98)
+- .github/workflows/ci.yml (21)
+- package-lock.json (20)
+- package.json (20)
 - supabase/functions/lalamove-api/index.ts (16)
 - supabase/functions/lalamove-uapi/index.ts (15)
 - supabase/functions/send-notification/index.ts (13)
@@ -395,6 +395,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `c0134cb` fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)
+- 2026-12-04 `68d2df4` chore(ci): remove o job deploy que so imprimia uma frase (etapa 238) (#725)
+- 2026-12-04 `71f7f75` fix(ci): guarda de settings recusa dizer "tudo certo" com token invalido (etapa 270) (#724)
+- 2026-12-04 `b664cfc` fix(docs): alinha documentacao com a protecao real da main (10 required checks) (#719)
 - 2026-12-04 `cc5fc26` fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)
 - 2026-12-04 `d36033f` chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)
 - 2026-12-04 `3f16353` fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)
@@ -406,10 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `d812d99` test(e2e): coordenada ausente no geo-gateway passa a falhar, nao pular (etapa 298) (#694)
 - 2026-12-04 `44e7f27` fix(pedido): pedido pago na Lalamove volta a ser gravado + etapas 011, 014, 015, 029, 030, 038, 262, 263, 264 (#714)
 - 2026-12-04 `020e401` chore(docs): registra 13 etapas ja entregues que nao estavam marcadas (#718)
-- 2026-12-04 `d4da57e` feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)
-- 2026-12-04 `e99e08f` fix(mapa): botão Simular some em produção e 403 de ambiente não vira erro de permissão (etapa 261) (#708)
-- 2026-12-04 `53becb6` fix(nav): recorta paleta, sidebar e menu mobile por papel (etapas 256-258) (#705)
-- 2026-12-04 `4288792` fix(auth): volta para a tela pedida depois do login (etapa 286) (#700)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

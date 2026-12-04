@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cc5fc2624a69faf49581398f5d6f435b05b31a6a",
+  "sha": "c0134cbdb6b3c8fc19296d7d689c173fe0b2c107",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 22:51 UTC",
+  "generated_at": "2026-12-04 23:07 UTC",
   "files_total": 1295,
   "code_files": 1107,
-  "code_lines": 179714
+  "code_lines": 179741
  },
  "version": "1.3.2",
- "facts_hash": "42c9f78d74c9ece4",
+ "facts_hash": "a8a1f0b1c782c5c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22479,7 +22479,7 @@
   {
    "module": "scripts",
    "files": 150,
-   "lines": 33909,
+   "lines": 33936,
    "tables": [
     "a",
     "active_tracking",
@@ -25454,6 +25454,9 @@
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/bump-toolchain.mjs"
    ],
+   "GITHUB_": [
+    "scripts/ci/github-settings-guard.unit.mjs"
+   ],
    "GITHUB_API_URL": [
     "scripts/ci/actions-kpi.mjs"
    ],
@@ -25463,7 +25466,8 @@
    "GITHUB_REPOSITORY": [
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/fila-merge.mjs",
-    "scripts/ci/github-settings-guard.mjs"
+    "scripts/ci/github-settings-guard.mjs",
+    "scripts/ci/github-settings-guard.unit.mjs"
    ],
    "GITHUB_STEP_SUMMARY": [
     "scripts/ci/actions-kpi.mjs",
@@ -25473,7 +25477,8 @@
    "GITHUB_TOKEN": [
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/bump-toolchain.mjs",
-    "scripts/ci/github-settings-guard.mjs"
+    "scripts/ci/github-settings-guard.mjs",
+    "scripts/ci/github-settings-guard.unit.mjs"
    ],
    "GIT_SHA": [
     "scripts/qa/medir-tipografia.cjs"
@@ -63417,7 +63422,7 @@
   },
   "scripts/ci/github-settings-guard.mjs": {
    "path": "scripts/ci/github-settings-guard.mjs",
-   "lines": 298,
+   "lines": 307,
    "exports": [
     "const semQuebra",
     "class NaoVerificavel",
@@ -63453,7 +63458,12 @@
   },
   "scripts/ci/github-settings-guard.unit.mjs": {
    "path": "scripts/ci/github-settings-guard.unit.mjs",
-   "lines": 193,
+   "lines": 211,
+   "env": [
+    "GITHUB_",
+    "GITHUB_REPOSITORY",
+    "GITHUB_TOKEN"
+   ],
    "doc": "Testes do github-settings-guard.mjs. Nada aqui toca a rede: `comparar` e `formatar` sao puras e `lerPerimetro` recebe um `fetchImpl` falso."
   },
   "scripts/ci/implicit-any-ratchet.mjs": {
@@ -88018,10 +88028,54 @@
   }
  },
  "git": {
-  "sha": "cc5fc2624a69faf49581398f5d6f435b05b31a6a",
+  "sha": "c0134cbdb6b3c8fc19296d7d689c173fe0b2c107",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c0134cb",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "68d2df4",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(ci): remove o job deploy que so imprimia uma frase (etapa 238) (#725)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "71f7f75",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guarda de settings recusa dizer \"tudo certo\" com token invalido (etapa 270) (#724)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/github-settings-guard.mjs",
+     "scripts/ci/github-settings-guard.unit.mjs"
+    ]
+   },
+   {
+    "sha": "b664cfc",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(docs): alinha documentacao com a protecao real da main (10 required checks) (#719)",
+    "files": [
+     "docs/agentes/github-ci.md",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/github-settings-baseline.json"
+    ]
+   },
    {
     "sha": "cc5fc26",
     "date": "2026-12-04",
@@ -88340,72 +88394,27 @@
      "supabase/functions/lalamove-api/signature.test.ts",
      "supabase/functions/lalamove-api/signature.ts"
     ]
-   },
-   {
-    "sha": "f554667",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(health): ociosidade e canais caídos deixam de acusar degradação falsa (#704)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/healthChecks.ociosidade.test.ts",
-     "src/hooks/healthChecks.ts",
-     "src/pages/PerformanceDashboardPage.tsx",
-     "src/pages/__tests__/PerformanceDashboardPage.score.test.tsx"
-    ]
-   },
-   {
-    "sha": "f62ce83",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(qa): marca as etapas 209, 211, 213, 265, 266 e 300 no progresso (#690)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "ed9ab62",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(ci): cobre o bump de patch do ESLint no guarda de divida de lint (#689)",
-    "files": [
-     "scripts/ci/lint-ratchet.unit.mjs"
-    ]
-   },
-   {
-    "sha": "510e01e",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(aprovacoes): whitelist e blacklist pedem confirmacao, exigem motivo e tem desfazer (#667)",
-    "files": [
-     "docs/ci/MATRIZ_EDGE_TABELA.md",
-     "src/hooks/__tests__/useApprovalActions.test.tsx",
-     "src/hooks/useApprovalActions.ts",
-     "src/pages/ApprovalsPage.tsx",
-     "src/pages/approvals/ApprovalCard.tsx",
-     "src/pages/approvals/PermanentDecisionDialog.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
-   ],
-   [
-    "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    3
+    23
    ],
    [
     ".github/workflows/ci.yml",
+    5
+   ],
+   [
+    "package-lock.json",
+    4
+   ],
+   [
+    "package.json",
+    4
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
     3
    ],
    [
@@ -88445,27 +88454,27 @@
     2
    ],
    [
+    "scripts/ci/github-settings-guard.mjs",
+    1
+   ],
+   [
+    "scripts/ci/github-settings-guard.unit.mjs",
+    1
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    1
+   ],
+   [
+    "scripts/ci/github-settings-baseline.json",
+    1
+   ],
+   [
     "scripts/ci/check-fk-autoria.unit.mjs",
     1
    ],
    [
     "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql",
-    1
-   ],
-   [
-    ".impeccable/hook.cache.json",
-    1
-   ],
-   [
-    "src/lib/ipValidation.test.ts",
-    1
-   ],
-   [
-    "src/lib/ipValidation.ts",
-    1
-   ],
-   [
-    "src/pages/ip-whitelist/IPWhitelistDialogs.tsx",
     1
    ]
   ]

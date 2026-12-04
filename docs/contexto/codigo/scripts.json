@@ -417,7 +417,7 @@
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "pasta": "scripts/ci",
    "descricao": "* Confere o perimetro do GitHub do repositorio contra o baseline versionado",
-   "linhas": 298,
+   "linhas": 307,
    "env": [
     "ADMIN_READ_TOKEN",
     "GITHUB_REPOSITORY",

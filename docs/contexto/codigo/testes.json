@@ -295,11 +295,11 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 193,
+   "linhas": 211,
    "testa": [
     "scripts/ci/github-settings-guard.mjs"
    ],
-   "casos": 16
+   "casos": 17
   },
   {
    "arquivo": "scripts/ci/implicit-any-ratchet.unit.mjs",
