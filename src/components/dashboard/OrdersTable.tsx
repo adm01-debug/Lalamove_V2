@@ -39,6 +39,9 @@ const statusConfig: Record<string, { label: string; variant: BadgeVariant }> = {
   CANCELLED: { label: 'Cancelado', variant: 'destructive' },
   REJECTED: { label: 'Rejeitado', variant: 'destructive' },
   EXPIRED: { label: 'Expirado', variant: 'muted' },
+  QUOTED: { label: 'Cotado', variant: 'pending' },
+  ASSIGNING_DRIVER: { label: 'Atribuindo Motorista', variant: 'info' },
+  DELIVERING: { label: 'Entregando', variant: 'live' },
 };
 
 // Guardian: Check for stalled drivers (> 15 min), route deviation (> 15 min delay), or missing PODs
@@ -60,8 +63,12 @@ const getGuardianAlert = (order: Order) => {
 const vehicleIcons: Record<string, string> = {
   MOTORCYCLE: '🏍️',
   CAR: '🚗',
+  MPV: '🚙',
   VAN: '🚐',
+  UV_FIORINO: '🚚',
   TRUCK: '🚛',
+  TRUCK330: '🚛',
+  TRUCK175: '🚛',
 };
 
 
@@ -99,7 +106,7 @@ function OrderCard({
       <CardContent className="p-3 sm:p-4 pl-10 sm:pl-12">
         <div className="flex items-start justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <span className="text-xl sm:text-2xl flex-shrink-0">{vehicleIcons[order.vehicleType]}</span>
+            <span className="text-xl sm:text-2xl flex-shrink-0">{vehicleIcons[order.vehicleType] ?? '📦'}</span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <p className="font-mono text-xs sm:text-sm font-medium text-foreground truncate max-w-[100px] sm:max-w-none">
@@ -215,7 +222,7 @@ function OrdersTableDesktop({
                     align="start"
                     trigger={
                       <div className="flex items-center gap-3 cursor-pointer">
-                        <span className="text-xl">{vehicleIcons[order.vehicleType]}</span>
+                        <span className="text-xl">{vehicleIcons[order.vehicleType] ?? '📦'}</span>
                         <div>
                           <p className="font-medium text-foreground font-mono text-sm">
                             {order.internalOrderId || order.lalamoveId}
@@ -318,7 +325,7 @@ function OrderPreviewCard({ order, status }: { order: Order; status: { label: st
       {/* Header */}
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-          <span className="text-2xl">{vehicleIcons[order.vehicleType]}</span>
+          <span className="text-2xl">{vehicleIcons[order.vehicleType] ?? '📦'}</span>
         </div>
         <div className="flex-1">
           <h4 className="font-semibold text-foreground">
