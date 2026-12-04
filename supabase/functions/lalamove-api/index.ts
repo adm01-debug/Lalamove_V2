@@ -4,6 +4,11 @@ import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
 import {
+  authorizationHeader,
+  bodyForSignature,
+  generateSignature,
+} from './signature.ts';
+import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -17,6 +22,8 @@ import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
+import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
+import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 
 const LALAMOVE_API_KEY = Deno.env.get('LALAMOVE_API_KEY');
 const LALAMOVE_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET');
@@ -34,7 +41,9 @@ const adminDb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 /**
  * Persist Lalamove rate-limit headers for proactive observability.
  * Fire-and-forget: never throws, never blocks the caller.
- * Headers follow the IETF `ratelimits-*` family (limit / remaining / reset).
+ * Headers follow the IETF `ratelimits-*` family, com o endpoint no sufixo
+ * (`ratelimits-limit-getcities`). A leitura fica em `_shared/lalamove-rate-limits.ts`
+ * para que `lalamove-api` e `lalamove-gateway` gravem a mesma linha na tabela.
  */
 function persistRateLimit(params: {
   method: string;
@@ -45,24 +54,9 @@ function persistRateLimit(params: {
   headers: Record<string, string>;
 }): void {
   try {
-    const { headers } = params;
-    const limitTotal = Number(headers['ratelimits-limit']);
-    const limitRemaining = Number(headers['ratelimits-remaining']);
-    const resetRaw = headers['ratelimits-reset'];
-
-    // `reset` may come as epoch seconds or delta seconds — treat >10^9 as epoch.
-    let resetAt: string | null = null;
-    if (resetRaw) {
-      const n = Number(resetRaw);
-      if (Number.isFinite(n) && n > 0) {
-        const ms = n > 1_000_000_000 ? n * 1000 : Date.now() + n * 1000;
-        resetAt = new Date(ms).toISOString();
-      }
-    }
-
-    const usageRatio = Number.isFinite(limitTotal) && limitTotal > 0 && Number.isFinite(limitRemaining)
-      ? Number((((limitTotal - limitRemaining) / limitTotal) * 100).toFixed(2))
-      : null;
+    const snapshot = readLalamoveRateLimitsFromRecord(params.headers);
+    const limitTotal = snapshot?.limitTotal ?? null;
+    const limitRemaining = snapshot?.limitRemaining ?? null;
 
     // Fire-and-forget: do not await.
     adminDb.from('lalamove_rate_limits').insert({
@@ -70,19 +64,20 @@ function persistRateLimit(params: {
       method: params.method,
       status: params.status,
       attempts: params.attempts,
-      limit_total: Number.isFinite(limitTotal) ? limitTotal : null,
-      limit_remaining: Number.isFinite(limitRemaining) ? limitRemaining : null,
-      limit_reset_at: resetAt,
-      usage_ratio: usageRatio,
+      limit_total: limitTotal,
+      limit_remaining: limitRemaining,
+      limit_reset_at: snapshot?.limitResetAt ?? null,
+      // Fracao 0-1, igual ao gateway: a mesma coluna nao pode ter duas escalas.
+      usage_ratio: snapshot?.usageRatio ?? null,
       request_id: params.requestId,
-      raw_headers: headers,
+      raw_headers: snapshot?.raw ?? params.headers,
     }).then(({ error }) => {
       if (error) logger.error('persistRateLimit insert failed:', error.message);
     });
 
     // Early warning: alert when quota is critically low.
-    if (Number.isFinite(limitRemaining) && limitRemaining <= 10) {
-      logger.error(`⚠️ Lalamove rate-limit CRITICAL: ${limitRemaining}/${limitTotal} on ${params.method} ${params.endpoint}`);
+    if (limitRemaining !== null && limitRemaining <= 10) {
+      logger.error(`⚠️ Lalamove rate-limit CRITICAL: ${limitRemaining}/${limitTotal ?? '?'} on ${params.method} ${params.endpoint}`);
     }
   } catch (err) {
     logger.error('persistRateLimit unexpected error:', err instanceof Error ? err.message : err);
@@ -92,28 +87,6 @@ function persistRateLimit(params: {
 // ========== HMAC Authentication (Doc Section 1) ==========
 // RAW_STRING = TIMESTAMP + \r\n + METHOD + \r\n + PATH + \r\n\r\n + BODY_JSON
 // BODY_JSON = "" for GET/DELETE (but \r\n\r\n must be present)
-async function generateSignature(
-  method: string,
-  path: string,
-  timestamp: string,
-  body: string
-): Promise<string> {
-  const rawSignature = `${timestamp}\r\n${method}\r\n${path}\r\n\r\n${body}`;
-  
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(LALAMOVE_API_SECRET!),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-  const signatureBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(rawSignature));
-  return Array.from(new Uint8Array(signatureBuffer))
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
 async function getAuthHeaders(
   method: string,
   path: string,
@@ -121,11 +94,13 @@ async function getAuthHeaders(
   requestId?: string,
 ): Promise<HeadersInit> {
   const timestamp = Date.now().toString();
-  const bodyString = body ? JSON.stringify(body) : '';
-  const signature = await generateSignature(method, path, timestamp, bodyString);
+  const bodyString = bodyForSignature(body);
+  const signature = await generateSignature(
+    LALAMOVE_API_SECRET!, method, path, timestamp, bodyString,
+  );
 
   return {
-    'Authorization': `hmac ${LALAMOVE_API_KEY}:${timestamp}:${signature}`,
+    'Authorization': authorizationHeader(LALAMOVE_API_KEY!, timestamp, signature),
     'Content-Type': 'application/json',
     'Market': LALAMOVE_MARKET,
     // Stable Request-ID across retries acts as an idempotency key: Lalamove
@@ -209,7 +184,16 @@ async function lalamoveRequest(
   // One stable Request-ID for all attempts of this logical call → idempotency.
   const requestId = crypto.randomUUID();
 
-  let lastError = '';
+  // Rotulo publico para resposta da Lalamove fora do formato documentado. O texto
+// cru fica so no log; o cliente nao precisa ver HTML de WAF nem detalhe interno.
+function errorLabelForStatus(status: number): string {
+  if (status === 429) return 'Lalamove: limite de requisicoes atingido, tente em instantes';
+  if (status >= 500) return 'Lalamove indisponivel no momento, tente novamente';
+  if (status >= 400) return `Lalamove recusou a requisicao (HTTP ${status})`;
+  return 'Falha inesperada na Lalamove';
+}
+
+let lastError = '';
   let lastStatus = 0;
   let lastRateLimits: Record<string, string> = {};
   const deadlineAt = Date.now() + DEADLINE_MS;
@@ -259,8 +243,14 @@ async function lalamoveRequest(
             errorDetail = errorJson.errors.map((e: { id: string; message: string; detail?: string }) =>
               `${e.id}: ${e.message}${e.detail ? ` (${e.detail})` : ''}`
             ).join('; ');
+          } else {
+            // Corpo fora do formato documentado (pagina de WAF, HTML, texto livre):
+            // o detalhe fica no log (:217) e o cliente recebe um rotulo por status.
+            errorDetail = errorLabelForStatus(response.status);
           }
-        } catch { /* keep raw text */ }
+        } catch {
+          errorDetail = errorLabelForStatus(response.status);
+        }
 
         lastError = errorDetail;
         lastStatus = response.status;
@@ -819,7 +809,12 @@ serve(async (req) => {
           // aqui, então check-driver-alerts sempre lia null/default pra eles.
           const requestMetadata = (body as Record<string, unknown>).metadata as Record<string, unknown> | undefined;
 
-          const { data: insertedOrder } = await supabase.from('lalamove_orders').insert({
+          // Etapa 015 (C-014): o serviceType do catalogo v3 (14 valores) nao existe
+          // no enum vehicle_type (4 valores). Gravar o cru aqui fazia o insert ser
+          // recusado com 22P02 e o erro era descartado — o pedido pago na Lalamove
+          // ficava fora do banco. Agora o tipo comercial vai para service_type e o
+          // enum recebe o equivalente valido.
+          const { data: insertedOrder, error: insertError } = await supabase.from('lalamove_orders').insert({
             lalamove_id: orderData.orderId,
             quotation_id: body.quotationId,
             status: orderData.status, // ASSIGNING_DRIVER
@@ -830,7 +825,8 @@ serve(async (req) => {
             share_link: orderData.shareLink as string || null,
             total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
             distance_meters: distance ? parseInt(distance.value) : null,
-            vehicle_type: body.serviceType || 'MOTORCYCLE',
+            service_type: toServiceTypeColumn(body.serviceType),
+            vehicle_type: toVehicleTypeEnum(body.serviceType),
             metadata: orderData.metadata || {},
             internal_order_id: requestMetadata?.internalOrderId as string ?? null,
             auto_notify_supplier: requestMetadata?.autoNotifySupplier as boolean ?? false,
@@ -849,6 +845,26 @@ serve(async (req) => {
             approach_eta_min: typeof requestMetadata?.approachEtaMin === 'number' ? requestMetadata.approachEtaMin as number : null,
             notify_delivery_contact: typeof requestMetadata?.notifyDeliveryContact === 'boolean' ? requestMetadata.notifyDeliveryContact as boolean : null,
           }).select('id').single();
+
+          // Pedido pago sem linha local = invisivel para acompanhamento, cobranca e
+          // alertas. Nao adianta engolir: o operador precisa saber que a gravacao falhou.
+          if (insertError) {
+            logger.error('Falha ao gravar o pedido da Lalamove no banco:', {
+              orderId: orderData.orderId,
+              serviceType: body.serviceType ?? null,
+              code: insertError.code,
+              message: insertError.message,
+            });
+            return new Response(
+              JSON.stringify({
+                error: 'O pedido foi criado na Lalamove, mas nao foi possivel grava-lo aqui. Registre o ID abaixo antes de fechar a tela.',
+                code: 'ORDER_NOT_PERSISTED',
+                orderId: orderData.orderId,
+                shareLink: orderData.shareLink ?? null,
+              }),
+              { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+            );
+          }
 
           // As coordenadas reais vêm da resposta da Lalamove (a cotação geocodifica).
           // Antes disto pickup_/delivery_latitude ficavam sempre NULL e o /map não
@@ -1296,16 +1312,9 @@ serve(async (req) => {
 
         const webhookPath = '/functions/v1/lalamove-webhook';
         const timestamp = Math.floor(Date.now() / 1000);
-        const raw = `${timestamp}\r\nPOST\r\n${webhookPath}\r\n\r\n${JSON.stringify(data)}`;
-
-        const encoder = new TextEncoder();
-        const key = await crypto.subtle.importKey(
-          'raw', encoder.encode(LALAMOVE_API_SECRET!),
-          { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
+        const signature = await generateSignature(
+          LALAMOVE_API_SECRET!, 'POST', webhookPath, timestamp, bodyForSignature(data),
         );
-        const sigBuf = await crypto.subtle.sign('HMAC', key, encoder.encode(raw));
-        const signature = Array.from(new Uint8Array(sigBuf))
-          .map(b => b.toString(16).padStart(2, '0')).join('');
 
         const payload = {
           apiKey: LALAMOVE_API_KEY,

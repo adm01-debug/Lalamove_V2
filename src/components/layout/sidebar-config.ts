@@ -1,4 +1,4 @@
-import { meetsRole } from '@/lib/roles';
+import { meetsRole, type AppRole } from '@/lib/roles';
 import {
   LayoutDashboard, Package, Users, Map, Bell, Settings,
   Shield, BarChart3, Truck, Flame, Activity,
@@ -13,7 +13,10 @@ export interface MenuItem {
   label: string;
   icon: React.ElementType;
   badgeType?: 'alerts' | 'approvals' | 'incidents';
-  requiredRole?: 'admin' | 'manager';
+  // Etapa 257 (M-133): aceita os quatro papéis. Antes era 'admin' | 'manager',
+  // então itens que exigem 'operator' não tinham como declarar e passavam
+  // pelo filtro do menu — o viewer via 7 links que a rota recusava.
+  requiredRole?: AppRole;
 }
 
 export interface MenuCategory {
@@ -22,7 +25,7 @@ export interface MenuCategory {
   icon: React.ElementType;
   items: MenuItem[];
   defaultOpen?: boolean;
-  requiredRole?: 'admin' | 'manager';
+  requiredRole?: AppRole;
 }
 
 export const menuCategories: MenuCategory[] = [
@@ -31,10 +34,10 @@ export const menuCategories: MenuCategory[] = [
     items: [
       { id: 'dashboard', path: '/', label: 'Dashboard', icon: LayoutDashboard },
       { id: 'dashboard-alias', path: '/dashboard', label: 'Dashboard (alias)', icon: LayoutDashboard },
-      { id: 'orders', path: '/orders', label: 'Pedidos', icon: Package },
-      { id: 'drivers', path: '/drivers', label: 'Motoristas', icon: Users },
-      { id: 'contacts', path: '/contacts', label: 'Contatos', icon: Contact },
-      { id: 'lalamove-ops', path: '/lalamove-operacoes', label: 'Operações Lalamove', icon: Package },
+      { id: 'orders', path: '/orders', label: 'Pedidos', icon: Package, requiredRole: 'operator' },
+      { id: 'drivers', path: '/drivers', label: 'Motoristas', icon: Users, requiredRole: 'operator' },
+      { id: 'contacts', path: '/contacts', label: 'Contatos', icon: Contact, requiredRole: 'operator' },
+      { id: 'lalamove-ops', path: '/lalamove-operacoes', label: 'Operações Lalamove', icon: Package, requiredRole: 'operator' },
 
     ]
   },
@@ -42,10 +45,10 @@ export const menuCategories: MenuCategory[] = [
     id: 'operations', label: 'Operações', icon: Gauge,
     items: [
       { id: 'approvals', path: '/approvals', label: 'Aprovações', icon: Shield, badgeType: 'approvals', requiredRole: 'manager' },
-      { id: 'incidents', path: '/incidents', label: 'Incidentes', icon: AlertTriangle, badgeType: 'incidents' },
+      { id: 'incidents', path: '/incidents', label: 'Incidentes', icon: AlertTriangle, badgeType: 'incidents', requiredRole: 'operator' },
       { id: 'map', path: '/map', label: 'Mapa ao Vivo', icon: Map },
       { id: 'live-map', path: '/live-map', label: 'Mapa ao Vivo', icon: Map },
-      { id: 'evaluations', path: '/evaluations', label: 'Avaliações', icon: ClipboardCheck },
+      { id: 'evaluations', path: '/evaluations', label: 'Avaliações', icon: ClipboardCheck, requiredRole: 'operator' },
     ]
   },
   {
@@ -64,7 +67,7 @@ export const menuCategories: MenuCategory[] = [
   {
     id: 'notifications', label: 'Notificações', icon: Bell,
     items: [
-      { id: 'alerts', path: '/alerts', label: 'Alertas', icon: Bell, badgeType: 'alerts' },
+      { id: 'alerts', path: '/alerts', label: 'Alertas', icon: Bell, badgeType: 'alerts', requiredRole: 'operator' },
       { id: 'alert-config', path: '/alert-configurations', label: 'Config. Alertas', icon: Bell, requiredRole: 'manager' },
       { id: 'notification-history', path: '/notification-history', label: 'Histórico', icon: History },
     ]
@@ -122,7 +125,7 @@ export const menuCategories: MenuCategory[] = [
 // Papéis, hierarquia e exibição são re-exportados da fonte única `@/lib/roles`
 // (item 48) para não divergirem a ordem dos papéis entre camadas.
 export { roleHierarchy, getRoleDisplayName, getRoleColor } from '@/lib/roles';
-export type { AppRole } from '@/lib/roles';
+export type { AppRole };
 
 /**
  * Recorte do menu para o papel informado (etapa 135): categoria sem nivel, item sem

@@ -179,7 +179,7 @@ export function useApprovalHistory() {
   return useQuery({ queryKey: ['approval-history'], queryFn: fetchApprovalHistory, staleTime: 30000 });
 }
 
-export function useApprovalStats() {
+export function useApprovalStats(options?: { enabled?: boolean }) {
   return useQuery({ queryKey: ['approval-stats'], queryFn: fetchApprovalStats, refetchInterval: 30000,
-    refetchIntervalInBackground: false, staleTime: 10000 });
+    refetchIntervalInBackground: false, staleTime: 10000, enabled: options?.enabled ?? true });
 }
