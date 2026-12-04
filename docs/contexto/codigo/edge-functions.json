@@ -34,6 +34,8 @@
   "supabase/functions/_shared/geo-precision.ts",
   "supabase/functions/_shared/guardian-freshness.test.ts",
   "supabase/functions/_shared/guardian-freshness.ts",
+  "supabase/functions/_shared/http.test.ts",
+  "supabase/functions/_shared/http.ts",
   "supabase/functions/_shared/logger.ts",
   "supabase/functions/_shared/messaging/auto-notices.test.ts",
   "supabase/functions/_shared/messaging/auto-notices.ts",
@@ -292,7 +294,7 @@
    "servico": "Motoristas",
    "entrada": "supabase/functions/evaluate-driver/index.ts",
    "arquivos": 1,
-   "linhas": 860,
+   "linhas": 861,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -613,7 +615,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 3,
-   "linhas": 1589,
+   "linhas": 1606,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -939,7 +941,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/new-device-alert/index.ts",
    "arquivos": 3,
-   "linhas": 382,
+   "linhas": 402,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1107,7 +1109,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 6,
-   "linhas": 2002,
+   "linhas": 2006,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1151,6 +1153,7 @@
     "bitrix24-domain.ts",
     "contract.ts",
     "cors.ts",
+    "http.ts",
     "logger.ts",
     "phone.ts",
     "router.ts",

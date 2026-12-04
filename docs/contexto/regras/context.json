@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b225754cf65bc1cf50eb401d4fc0f79f33dc1a7e",
+  "sha": "b521ca19678273cc81f4327a1b96a0a861117609",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 09:38 UTC",
-  "files_total": 1245,
-  "code_files": 1056,
-  "code_lines": 174496
+  "generated_at": "2026-12-04 09:57 UTC",
+  "files_total": 1249,
+  "code_files": 1060,
+  "code_lines": 175515
  },
  "version": "1.3.2",
- "facts_hash": "c07e15b967142685",
+ "facts_hash": "94ab384b7a647376",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -182,8 +182,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 456,
-   ".tsx": 246,
+   ".ts": 458,
+   ".tsx": 248,
    ".sql": 231,
    ".mjs": 111,
    ".py": 7,
@@ -3391,84 +3391,84 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "ip_address",
-      "type": "INET NOT NULL UNIQUE",
+      "type": "inet NOT NULL UNIQUE",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "reason",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "blocked_by",
-      "type": "UUID",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "blocked_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
+      "type": "timestamp with time zone DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "expires_at",
-      "type": "TIMESTAMP WITH TIME ZONE",
+      "type": "timestamp with time zone",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "is_permanent",
-      "type": "BOOLEAN DEFAULT false",
+      "type": "boolean DEFAULT false",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "attempts_count",
-      "type": "INTEGER DEFAULT 0",
+      "type": "integer DEFAULT 0",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "last_attempt_at",
-      "type": "TIMESTAMP WITH TIME ZONE",
+      "type": "timestamp with time zone",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "metadata",
-      "type": "JSONB DEFAULT '{}'::jsonb",
+      "type": "jsonb DEFAULT '{}'::jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
+      "type": "timestamp with time zone DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql",
+    "src": "supabase/tests/00_stubs.sql",
     "comment": "IPs bloqueados por rate limit/seguranca com motivo e expiracao.",
     "origin": "migration"
    },
@@ -4200,83 +4200,81 @@
       "type": "uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "email",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "ip_address",
       "type": "inet",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "attempt_count",
       "type": "integer NOT NULL DEFAULT 1",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "first_attempt_at",
       "type": "timestamp with time zone NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "last_attempt_at",
       "type": "timestamp with time zone NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "locked_until",
       "type": "timestamp with time zone",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "created_at",
       "type": "timestamp with time zone NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "user_agent",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql"
-     },
-     {
-      "name": "block_reason",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "is_suspicious",
-      "type": "boolean | null",
+      "type": "boolean DEFAULT false",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/tests/00_stubs.sql"
+     },
+     {
+      "name": "block_reason",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/00_stubs.sql"
      }
     ],
-    "constraints": [
-     "constraint login_attempts_attempt_count_non_negative CHECK (attempt_count >= 0)"
-    ],
-    "src": "supabase/migrations/20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql",
+    "constraints": [],
+    "src": "supabase/tests/00_stubs.sql",
     "comment": "Tentativas de login com IP e resultado para lockout de conta.",
     "origin": "migration"
    },
@@ -20119,9 +20117,7 @@
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://api.resend.com/emails"
-    ],
+    "external": [],
     "invokes": [
      "geo-gateway"
     ],
@@ -21537,6 +21533,10 @@
     "file": "src/hooks/useIncidents.ts"
    },
    {
+    "name": "useIncidentCounts",
+    "file": "src/hooks/useIncidents.ts"
+   },
+   {
     "name": "useDriverIncidents",
     "file": "src/hooks/useIncidents.ts"
    },
@@ -22005,6 +22005,10 @@
     "file": "src/hooks/useWebhookEvents.ts"
    },
    {
+    "name": "useWebhookCounts",
+    "file": "src/hooks/useWebhookEvents.ts"
+   },
+   {
     "name": "useEventTypes",
     "file": "src/hooks/useWebhookEvents.ts"
    },
@@ -22350,7 +22354,7 @@
   {
    "module": "e2e",
    "files": 8,
-   "lines": 834,
+   "lines": 837,
    "tables": [],
    "exports": [
     "auth.ts: InjectedSession, getInjectedSession, restoreSession, ensureSignedOut, expectRedirectToAuth"
@@ -22642,7 +22646,7 @@
   {
    "module": "src/components",
    "files": 172,
-   "lines": 30411,
+   "lines": 30497,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22821,7 +22825,7 @@
   {
    "module": "src/hooks",
    "files": 127,
-   "lines": 20769,
+   "lines": 21054,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -22883,7 +22887,7 @@
     "useAchievementsSystem.tsx: AchievementId, AchievementRarity, Achievement, ACHIEVEMENTS, RARITY_COLORS, AchievementsProvider",
     "useActiveAlerts.ts: useAlertsRealtimeSubscription, useActiveAlerts, useAlertActions",
     "useAdvancedReports.ts: AdvancedReportFilters, DEFAULT_FILTERS, CostSummary, PerformanceSummary, GeoRow, WeightedGeoPoint",
-    "useAlertConfigurations.ts: AlertConfiguration, useAlertConfigurations, useUpdateAlertConfiguration, useCreateAlertConfiguration, useDeleteAlertConfiguration",
+    "useAlertConfigurations.ts: AlertConfigConflictError, AlertConfiguration, useAlertConfigurations, useUpdateAlertConfiguration, useCreateAlertConfiguration, useDeleteAlertConfiguration",
     "useAlertGrouping.ts: GroupBy, SortBy, ViewMode, GroupedAlerts, alertIcons, severityConfig",
     "useAlertSettings.ts: AlertSettings, defaultAlertSettings, useAlertSettings",
     "useAnalyticsData.ts: AnalyticsData, calcChangePercent, analyticsChange, previousWindow, useAnalyticsData",
@@ -23238,8 +23242,8 @@
   },
   {
    "module": "src/pages",
-   "files": 94,
-   "lines": 22023,
+   "files": 96,
+   "lines": 22290,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23387,6 +23391,8 @@
     "src/pages/WebhooksPage.tsx",
     "src/pages/error-state.test.tsx",
     "src/pages/geo-ip-aviso.test.ts",
+    "src/pages/__tests__/GeoBlockingPage.error.test.tsx",
+    "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
     "src/pages/alert-configurations/AlertConfigCard.tsx",
     "src/pages/approvals/ApprovalCard.tsx",
@@ -23403,9 +23409,7 @@
     "src/pages/map-tools/CoordinateInput.tsx",
     "src/pages/map-tools/IsochroneTab.tsx",
     "src/pages/map-tools/MapMatchingTab.tsx",
-    "src/pages/map-tools/MatrixTab.tsx",
-    "src/pages/map-tools/OptimizationTab.tsx",
-    "src/pages/map-tools/StaticImageTab.tsx"
+    "src/pages/map-tools/MatrixTab.tsx"
    ]
   },
   {
@@ -23509,8 +23513,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 171,
-   "lines": 35077,
+   "files": 173,
+   "lines": 35318,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23571,6 +23575,7 @@
     "cors.ts: corsOrigin, corsFor, corsHeaders",
     "geo-precision.ts: GeoPrecision, ACCURACY_TO_PRECISION, precisionFromAccuracy",
     "guardian-freshness.ts: MAX_TRACKING_AGE_MIN, POD_ALERT_LOOKBACK_HOURS, trackingAgeMinutes, isRecent, isTrackingFresh, isWithinLookbackHours",
+    "http.ts: DEFAULT_TIMEOUT_MS, JsonPostResult, JsonPostOptions, timeoutError, postJson, postRaw",
     "logger.ts: logger",
     "orderStatus.ts: RANK, TERMINAL, LALAMOVE_TO_INTERNAL, mapLalamoveStatus, TransitionDecision, decideTransition",
     "phone.ts: normalizePhone, maskPhone, isDeliverablePhone, resolveGeoRecipient",
@@ -23601,8 +23606,7 @@
     "polyline.ts: decodePolyline, encodePolyline, simplify",
     "rate-limit.ts: userAllowed, uidFromJwt",
     "resolver.ts: GeoSettingRow, BudgetRow, QuotaRow, ResolverDeps, PRIMARY_SKU, mergeSettings",
-    "google.ts: GoogleOptions, GoogleProvider",
-    "mapbox.ts: MAPBOX_RATE_LIMITS, MapboxOptions, MapboxProvider"
+    "google.ts: GoogleOptions, GoogleProvider"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -23640,6 +23644,8 @@
     "supabase/functions/_shared/geo-precision.ts",
     "supabase/functions/_shared/guardian-freshness.test.ts",
     "supabase/functions/_shared/guardian-freshness.ts",
+    "supabase/functions/_shared/http.test.ts",
+    "supabase/functions/_shared/http.ts",
     "supabase/functions/_shared/logger.ts",
     "supabase/functions/_shared/orderStatus.test.ts",
     "supabase/functions/_shared/orderStatus.ts",
@@ -23699,9 +23705,7 @@
     "supabase/functions/geo-gateway/index.ts",
     "supabase/functions/geo-gateway/mapbox.test.ts",
     "supabase/functions/geo-gateway/metering.test.ts",
-    "supabase/functions/geo-gateway/metering.ts",
-    "supabase/functions/geo-gateway/polyline.test.ts",
-    "supabase/functions/geo-gateway/polyline.ts"
+    "supabase/functions/geo-gateway/metering.ts"
    ]
   },
   {
@@ -23799,7 +23803,7 @@
   {
    "module": "supabase/tests",
    "files": 7,
-   "lines": 1437,
+   "lines": 1574,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -25119,6 +25123,9 @@
     "stop_index",
     "triggered_at"
    ],
+   "password_reset_requests": [
+    "status"
+   ],
    "query_telemetry": [
     "created_at",
     "duration_ms",
@@ -25128,6 +25135,9 @@
     "rpc_name",
     "severity",
     "table_name"
+   ],
+   "rate_limit_logs": [
+    "blocked"
    ],
    "region_cache": [
     "coord_key",
@@ -25638,6 +25648,12 @@
     "supabase/functions/test-notification/index.ts",
     "supabase/functions/zapp-callback/index.ts"
    ],
+   "TEST_ADMIN_EMAIL": [
+    "supabase/functions/_shared/contract.integration.test.ts"
+   ],
+   "TEST_ADMIN_PASSWORD": [
+    "supabase/functions/_shared/contract.integration.test.ts"
+   ],
    "UAPI_CITY_ID": [
     "scripts/uapi-collector/collect.mjs"
    ],
@@ -25957,7 +25973,6 @@
     "src/components/auth/PasswordStrengthIndicator.tsx"
    ],
    "https://api.resend.com": [
-    "supabase/functions/send-notification/index.ts",
     "supabase/functions/test-notification/index.ts"
    ],
    "https://api.supabase.com": [
@@ -27654,6 +27669,10 @@
     "msg": "Erro ao excluir"
    },
    {
+    "file": "src/hooks/useAlertConfigurations.ts",
+    "msg": "Outra pessoa alterou esta configuração"
+   },
+   {
     "file": "src/hooks/useAlertSettings.ts",
     "msg": "Erro ao carregar configurações"
    },
@@ -28180,6 +28199,10 @@
    {
     "file": "src/pages/MessagingSettingsPage.tsx",
     "msg": "Texto vazio"
+   },
+   {
+    "file": "src/pages/PermissionsPage.tsx",
+    "msg": "${falhas.length} de ${Object.keys(pendingChanges).length} alteração(ões) não foram gravadas"
    },
    {
     "file": "src/pages/PermissionsPage.tsx",
@@ -28994,6 +29017,10 @@
     "text": "Falha na janela anterior não deve quebrar o relatório principal."
    },
    {
+    "file": "src/hooks/useAlertConfigurations.ts",
+    "text": "outra aba salvou primeiro e este update nao pode sobrescrever. */"
+   },
+   {
     "file": "src/hooks/useAlertSettings.ts",
     "text": "O liga/desliga e os minutos vivem na linha do canal da regra"
    },
@@ -29079,6 +29106,10 @@
    },
    {
     "file": "src/hooks/useIncidents.ts",
+    "text": "Etapa 176: o PostgREST devolve no maximo o numero de linhas configurado no"
+   },
+   {
+    "file": "src/hooks/useIncidents.ts",
     "text": "acao. Falha aqui nao pode derrubar a mutation do incidente, que ja foi gravada."
    },
    {
@@ -29092,6 +29123,10 @@
    {
     "file": "src/hooks/useMFA.ts",
     "text": "Falhar aqui nao pode abrir tela que exige segundo fator (ver ProtectedRoute)"
+   },
+   {
+    "file": "src/hooks/usePendingApprovals.ts",
+    "text": "corta a resposta no maximo de linhas sem erro, entao nenhuma pagina pode ser"
    },
    {
     "file": "src/hooks/usePermissions.ts",
@@ -29120,6 +29155,10 @@
    {
     "file": "src/hooks/usePushNotifications.ts",
     "text": "Request notification permission"
+   },
+   {
+    "file": "src/hooks/useRateLimiting.ts",
+    "text": "Etapa 177: paginas explicitas. O PostgREST corta no limite do projeto sem"
    },
    {
     "file": "src/hooks/useRateLimiting.ts",
@@ -29406,6 +29445,18 @@
     "text": "* `true` somente quando o tracking foi atualizado dentro da janela aceitavel."
    },
    {
+    "file": "supabase/functions/_shared/http.ts",
+    "text": "* fetch com prazo. Um provedor pendurado (e-mail, Slack, Bitrix24, n8n,"
+   },
+   {
+    "file": "supabase/functions/_shared/http.ts",
+    "text": "WhatsApp) sem `AbortController` trava a edge function ate o limite da"
+   },
+   {
+    "file": "supabase/functions/_shared/http.ts",
+    "text": "* GET com prazo, para os provedores consultados por URL. */"
+   },
+   {
     "file": "supabase/functions/_shared/orderStatus.ts",
     "text": "o chamador deve ignorar o evento em vez de assumir um estado (o antigo"
    },
@@ -29563,7 +29614,7 @@
    },
    {
     "file": "supabase/functions/evaluate-driver/index.ts",
-    "text": "Add rule bonus to score"
+    "text": "O valor digitado na regra e o que soma: a tela e o texto de"
    },
    {
     "file": "supabase/functions/evaluate-driver/index.ts",
@@ -29790,6 +29841,10 @@
     "text": "Validação numérica: > 0, até 2 casas decimais, teto de segurança R$500."
    },
    {
+    "file": "supabase/functions/lalamove-api/index.ts",
+    "text": "fantasma em `lalamove_orders.priority_fee`, e como a regra acima e monotona"
+   },
+   {
     "file": "supabase/functions/lalamove-gateway/index.ts",
     "text": "`ratelimits-limit-{endpoint}` / `-remaining-` / `-reset-` (Unix seconds)."
    },
@@ -29944,6 +29999,10 @@
    {
     "file": "supabase/functions/send-notification/index.ts",
     "text": "O limite e por PESSOA, nao por pedido: um motorista com 20 entregas no"
+   },
+   {
+    "file": "supabase/functions/send-notification/index.ts",
+    "text": "Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os"
    },
    {
     "file": "supabase/functions/send-notification/recipients.ts",
@@ -31571,8 +31630,8 @@
    },
    {
     "table": "login_attempts",
-    "column": "(tabela)",
-    "rule": "constraint login_attempts_attempt_count_non_negative CHECK (attempt_count >= 0)"
+    "column": "is_suspicious",
+    "rule": "default false"
    },
    {
     "table": "cron_job_logs",
@@ -33342,6 +33401,11 @@
     "value": "50"
    },
    {
+    "file": "src/hooks/useIncidents.ts",
+    "name": "INCIDENTS_PAGE_SIZE",
+    "value": "1000"
+   },
+   {
     "file": "src/hooks/useLalamoveQuota.ts",
     "name": "HOURS_LOOKBACK",
     "value": "24"
@@ -33360,6 +33424,16 @@
     "file": "src/hooks/useNotificationHistory.ts",
     "name": "HISTORY_LIMIT",
     "value": "200"
+   },
+   {
+    "file": "src/hooks/usePendingApprovals.ts",
+    "name": "RISK_PAGE_SIZE",
+    "value": "1000"
+   },
+   {
+    "file": "src/hooks/useRateLimiting.ts",
+    "name": "RATE_LIMIT_PAGE_SIZE",
+    "value": "100"
    },
    {
     "file": "src/hooks/useRecentOrders.ts",
@@ -33390,6 +33464,11 @@
     "file": "src/hooks/useSidebarCounts.ts",
     "name": "STALE_TIME_MS",
     "value": "30"
+   },
+   {
+    "file": "src/hooks/useWebhookEvents.ts",
+    "name": "WEBHOOK_PAGE_SIZE",
+    "value": "50"
    },
    {
     "file": "src/integrations/supabase/previewAuthStorage.ts",
@@ -33525,6 +33604,11 @@
     "file": "supabase/functions/_shared/guardian-freshness.ts",
     "name": "POD_ALERT_LOOKBACK_HOURS",
     "value": "24"
+   },
+   {
+    "file": "supabase/functions/_shared/http.ts",
+    "name": "DEFAULT_TIMEOUT_MS",
+    "value": "10"
    },
    {
     "file": "supabase/functions/_shared/risk.ts",
@@ -36024,6 +36108,18 @@
    {
     "file": "src/hooks/usePendingApprovals.ts",
     "field": "status",
+    "value": "PENDING",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/usePendingApprovals.ts",
+    "field": "status",
+    "value": "PENDING",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/usePendingApprovals.ts",
+    "field": "status",
     "value": "APPROVED",
     "kind": "filtra"
    },
@@ -36031,12 +36127,6 @@
     "file": "src/hooks/usePendingApprovals.ts",
     "field": "status",
     "value": "REJECTED",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/usePendingApprovals.ts",
-    "field": "status",
-    "value": "PENDING",
     "kind": "filtra"
    },
    {
@@ -36812,6 +36902,24 @@
     "field": "status",
     "value": "pending",
     "kind": "compara"
+   },
+   {
+    "file": "src/pages/PasswordResetApprovalsPage.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/pages/PasswordResetApprovalsPage.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/pages/PasswordResetApprovalsPage.tsx",
+    "field": "status",
+    "value": "rejected",
+    "kind": "filtra"
    },
    {
     "file": "src/pages/PermissionsPage.tsx",
@@ -39244,6 +39352,10 @@
     "line": "transition={{ delay: index * 0.05 }}"
    },
    {
+    "file": "supabase/functions/_shared/http.ts",
+    "line": "* Bitrix24 manda query string na URL). Os headers ficam 100% a cargo do"
+   },
+   {
     "file": "supabase/functions/_shared/schemas.ts",
     "line": "// merge do passo 4 das notas de integração, 100% desse tráfego vira 422."
    },
@@ -40911,7 +41023,15 @@
    },
    {
     "file": "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
-    "name": "falha silenciosamente (mapbox é opcional) quando a edge function retorna erro"
+    "name": "expõe mensagem de sessão expirada quando a edge recusa com 401"
+   },
+   {
+    "file": "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
+    "name": "tenta de novo (no máximo 2 vezes) quando o servidor falha com 5xx"
+   },
+   {
+    "file": "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
+    "name": "sai do estado de carregamento mesmo quando o token nunca chega"
    },
    {
     "file": "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
@@ -41984,6 +42104,18 @@
    {
     "file": "src/hooks/__tests__/useMapProviderPolicy.test.ts",
     "name": "restrito a google mantém raster gratuito e tira Mapbox"
+   },
+   {
+    "file": "src/hooks/__tests__/useMapProviderPolicy.test.ts",
+    "name": "esconde Google Earth 3D quando há chave própria"
+   },
+   {
+    "file": "src/hooks/__tests__/useMapProviderPolicy.test.ts",
+    "name": "mantém Google Earth 3D no conector gerenciado e quando a chave é desconhecida"
+   },
+   {
+    "file": "src/hooks/__tests__/useMapProviderPolicy.test.ts",
+    "name": "esconder o 3D não tira as outras opções do Google"
    },
    {
     "file": "src/hooks/__tests__/useMapSettings.test.ts",
@@ -43946,6 +44078,30 @@
     "name": "as telas continuam cadastrando (a lista nao foi removida)"
    },
    {
+    "file": "src/pages/__tests__/GeoBlockingPage.error.test.tsx",
+    "name": "GeoBlockingPage — falha de carga (etapa 192)"
+   },
+   {
+    "file": "src/pages/__tests__/GeoBlockingPage.error.test.tsx",
+    "name": "mostra erro e nao informa 0 permitidos / 25 bloqueados quando a consulta falha"
+   },
+   {
+    "file": "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
+    "name": "ResetPasswordPage - gate de sessao (etapa 195)"
+   },
+   {
+    "file": "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
+    "name": "sessao comum logada NAO libera o formulario"
+   },
+   {
+    "file": "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
+    "name": "PASSWORD_RECOVERY libera o formulario"
+   },
+   {
+    "file": "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
+    "name": "link com type=recovery no hash libera mesmo antes do evento chegar"
+   },
+   {
     "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
     "name": "AlertConfigCard — eventos geo (etapa 72)"
    },
@@ -43960,6 +44116,22 @@
    {
     "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
     "name": "preserva variável desconhecida no preview em vez de apagar"
+   },
+   {
+    "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    "name": "AlertConfigCard — configuração de alerta (etapa 191)"
+   },
+   {
+    "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    "name": "reabre o formulário com os valores atuais, descartando o que foi digitado e não salvo"
+   },
+   {
+    "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    "name": "mantém o diálogo aberto enquanto salva e só fecha no sucesso"
+   },
+   {
+    "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    "name": "envia a versão carregada como trava e descarta destinatário vazio de vírgula final"
    },
    {
     "file": "src/types/__tests__/types.test.ts",
@@ -44732,6 +44904,26 @@
    {
     "file": "supabase/functions/_shared/guardian-freshness.test.ts",
     "name": "janela de POD aceita valor de horas customizado"
+   },
+   {
+    "file": "supabase/functions/_shared/http.test.ts",
+    "name": "http: postRaw aborta quando o provedor nao responde"
+   },
+   {
+    "file": "supabase/functions/_shared/http.test.ts",
+    "name": "http: postJson aborta quando o provedor nao responde"
+   },
+   {
+    "file": "supabase/functions/_shared/http.test.ts",
+    "name": "http: postRaw preserva headers do chamador e nao inventa Content-Type"
+   },
+   {
+    "file": "supabase/functions/_shared/http.test.ts",
+    "name": "http: postJson injeta Content-Type application/json"
+   },
+   {
+    "file": "supabase/functions/_shared/http.test.ts",
+    "name": "http: default de prazo e 10s e a mensagem traz o valor"
    },
    {
     "file": "supabase/functions/_shared/orderStatus.test.ts",
@@ -46368,6 +46560,10 @@
    {
     "file": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
     "name": "geocodeAddress devolve null quando o provedor nao acha nada"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
+    "name": "geocodeAddress ainda aceita o envelope antigo { data: [...] }"
    },
    {
     "file": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
@@ -52410,10 +52606,6 @@
     "limit": "50"
    },
    {
-    "file": "src/hooks/useRateLimiting.ts",
-    "limit": "500"
-   },
-   {
     "file": "src/hooks/useSLOMetrics.ts",
     "limit": "10000"
    },
@@ -52422,8 +52614,8 @@
     "limit": "1"
    },
    {
-    "file": "src/hooks/useWebhookEvents.ts",
-    "limit": "100"
+    "file": "src/hooks/useUserDevices.ts",
+    "limit": "200"
    },
    {
     "file": "src/hooks/useWebhookSecurityMetrics.ts",
@@ -53392,7 +53584,8 @@
       "compara:src/hooks/useNotificationHistory.ts",
       "compara:src/hooks/usePasswordResetActions.ts",
       "compara:src/pages/PasswordResetApprovalsPage.tsx",
-      "filtra:src/hooks/usePasswordResetActions.ts"
+      "filtra:src/hooks/usePasswordResetActions.ts",
+      "filtra:src/pages/PasswordResetApprovalsPage.tsx"
      ],
      "down": [
       "compara:src/hooks/healthChecks.ts",
@@ -53460,7 +53653,8 @@
      "rejected": [
       "compara:src/hooks/useDashboardStats.ts",
       "compara:src/pages/PasswordResetApprovalsPage.tsx",
-      "escreve:src/hooks/usePasswordResetActions.ts"
+      "escreve:src/hooks/usePasswordResetActions.ts",
+      "filtra:src/pages/PasswordResetApprovalsPage.tsx"
      ],
      "fulfilled": [
       "compara:src/hooks/useDashboardStats.ts",
@@ -53515,7 +53709,8 @@
      ],
      "approved": [
       "compara:src/pages/PasswordResetApprovalsPage.tsx",
-      "escreve:src/hooks/usePasswordResetActions.ts"
+      "escreve:src/hooks/usePasswordResetActions.ts",
+      "filtra:src/pages/PasswordResetApprovalsPage.tsx"
      ],
      "number": [
       "compara:src/lib/geo-gateway.ts"
@@ -60260,7 +60455,7 @@
   },
   "e2e/rbac.e2e.ts": {
    "path": "e2e/rbac.e2e.ts",
-   "lines": 84,
+   "lines": 87,
    "rule_comments": [
     "A NotFound é pública; não deve vazar conteúdo protegido nem quebrar.",
     "Nunca deve cair na tela de login pública."
@@ -65744,7 +65939,7 @@
   },
   "src/components/map/Google3DCanvas.tsx": {
    "path": "src/components/map/Google3DCanvas.tsx",
-   "lines": 150,
+   "lines": 160,
    "exports": [
     "function Google3DCanvas"
    ]
@@ -65765,7 +65960,7 @@
   },
   "src/components/map/LiveMap.tsx": {
    "path": "src/components/map/LiveMap.tsx",
-   "lines": 675,
+   "lines": 681,
    "exports": [
     "function LiveMap"
    ],
@@ -65870,7 +66065,7 @@
   },
   "src/components/map/MapProviderSelector.tsx": {
    "path": "src/components/map/MapProviderSelector.tsx",
-   "lines": 136,
+   "lines": 146,
    "exports": [
     "function MapProviderSelector"
    ]
@@ -66471,7 +66666,7 @@
   },
   "src/components/map/hooks/useMapboxToken.ts": {
    "path": "src/components/map/hooks/useMapboxToken.ts",
-   "lines": 38,
+   "lines": 62,
    "exports": [
     "function useMapboxToken"
    ],
@@ -66607,12 +66802,17 @@
   },
   "src/components/map/hooks/__tests__/useMapboxToken.test.ts": {
    "path": "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
-   "lines": 81,
+   "lines": 117,
    "is_test": true,
+   "temporal": [
+    "{ timeout: 3000 },"
+   ],
    "tests": [
     "useMapboxToken",
     "retorna o token quando a edge function responde com sucesso",
-    "falha silenciosamente (mapbox é opcional) quando a edge function retorna erro",
+    "expõe mensagem de sessão expirada quando a edge recusa com 401",
+    "tenta de novo (no máximo 2 vezes) quando o servidor falha com 5xx",
+    "sai do estado de carregamento mesmo quando o token nunca chega",
     "define erro específico quando o token está ausente na resposta",
     "define erro quando invoke lança exceção",
     "descarta a resposta se o componente for desmontado antes do fetch (guarda cancelled)"
@@ -68574,8 +68774,9 @@
   },
   "src/hooks/useAlertConfigurations.ts": {
    "path": "src/hooks/useAlertConfigurations.ts",
-   "lines": 183,
+   "lines": 211,
    "exports": [
+    "class AlertConfigConflictError",
     "interface AlertConfiguration",
     "function useAlertConfigurations",
     "function useUpdateAlertConfiguration",
@@ -68608,7 +68809,11 @@
    "errors": [
     "Erro ao atualizar",
     "Erro ao criar",
-    "Erro ao excluir"
+    "Erro ao excluir",
+    "Outra pessoa alterou esta configuração"
+   ],
+   "rule_comments": [
+    "outra aba salvou primeiro e este update nao pode sobrescrever. */"
    ],
    "hooks": [
     "useAlertConfigurations",
@@ -70575,12 +70780,15 @@
   },
   "src/hooks/useIncidents.ts": {
    "path": "src/hooks/useIncidents.ts",
-   "lines": 313,
+   "lines": 369,
    "exports": [
     "interface Incident",
     "interface CreateIncidentInput",
     "interface UpdateIncidentInput",
+    "interface IncidentCounts",
+    "function fetchIncidentCounts",
     "function useIncidents",
+    "function useIncidentCounts",
     "function useDriverIncidents",
     "function useCreateIncident",
     "function useUpdateIncident",
@@ -70588,6 +70796,22 @@
     "function useResolveIncident"
    ],
    "tables": [
+    {
+     "table": "driver_incidents",
+     "op": "select"
+    },
+    {
+     "table": "driver_incidents",
+     "op": "select"
+    },
+    {
+     "table": "driver_incidents",
+     "op": "select"
+    },
+    {
+     "table": "driver_incidents",
+     "op": "select"
+    },
     {
      "table": "driver_incidents",
      "op": "select"
@@ -70620,7 +70844,9 @@
    "table_cols": {
     "driver_incidents": [
      "driver_id",
-     "id"
+     "id",
+     "resolved",
+     "severity"
     ]
    },
    "invokes": [
@@ -70632,11 +70858,19 @@
     "Falha ao registrar incidente.",
     "Falha ao resolver incidente."
    ],
+   "params": [
+    {
+     "name": "INCIDENTS_PAGE_SIZE",
+     "value": "1000"
+    }
+   ],
    "rule_comments": [
+    "Etapa 176: o PostgREST devolve no maximo o numero de linhas configurado no",
     "acao. Falha aqui nao pode derrubar a mutation do incidente, que ja foi gravada."
    ],
    "hooks": [
     "useIncidents",
+    "useIncidentCounts",
     "useDriverIncidents",
     "useCreateIncident",
     "useUpdateIncident",
@@ -71120,11 +71354,12 @@
   },
   "src/hooks/useMapProviderPolicy.ts": {
    "path": "src/hooks/useMapProviderPolicy.ts",
-   "lines": 67,
+   "lines": 82,
    "exports": [
     "const PROVIDER_FAMILY",
     "type TilesProvider",
     "function useTilesProvider",
+    "function google3dAvailable",
     "function allowedProvidersFor",
     "function useAllowedMapProviders",
     "function useEffectiveMapProvider"
@@ -71787,13 +72022,17 @@
   },
   "src/hooks/usePendingApprovals.ts": {
    "path": "src/hooks/usePendingApprovals.ts",
-   "lines": 148,
+   "lines": 186,
    "exports": [
     "function usePendingApprovals",
     "function useApprovalHistory",
     "function useApprovalStats"
    ],
    "tables": [
+    {
+     "table": "driver_approval_queue",
+     "op": "select"
+    },
     {
      "table": "driver_approval_queue",
      "op": "select"
@@ -71826,6 +72065,12 @@
      "status"
     ]
    },
+   "params": [
+    {
+     "name": "RISK_PAGE_SIZE",
+     "value": "1000"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -71849,6 +72094,16 @@
     },
     {
      "field": "status",
+     "value": "PENDING",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "PENDING",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
      "value": "APPROVED",
      "kind": "filtra"
     },
@@ -71856,12 +72111,10 @@
      "field": "status",
      "value": "REJECTED",
      "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "PENDING",
-     "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "corta a resposta no maximo de linhas sem erro, entao nenhuma pagina pode ser"
    ],
    "hooks": [
     "usePendingApprovals",
@@ -72206,14 +72459,20 @@
   },
   "src/hooks/useRateLimiting.ts": {
    "path": "src/hooks/useRateLimiting.ts",
-   "lines": 245,
+   "lines": 282,
    "exports": [
+    "const RATE_LIMIT_PAGE_SIZE",
+    "interface RateLimitPage",
     "interface RateLimitLog",
     "interface BlockedIP",
     "interface IPWhitelist",
     "function useRateLimiting"
    ],
    "tables": [
+    {
+     "table": "rate_limit_logs",
+     "op": "select"
+    },
     {
      "table": "rate_limit_logs",
      "op": "select"
@@ -72248,6 +72507,9 @@
     }
    ],
    "table_cols": {
+    "rate_limit_logs": [
+     "blocked"
+    ],
     "blocked_ips": [
      "id"
     ],
@@ -72260,14 +72522,18 @@
     "Erro ao desbloquear IP: ${error.message}",
     "Erro: ${error.message}"
    ],
+   "params": [
+    {
+     "name": "RATE_LIMIT_PAGE_SIZE",
+     "value": "100"
+    }
+   ],
    "rule_comments": [
+    "Etapa 177: paginas explicitas. O PostgREST corta no limite do projeto sem",
     "Buscar logs de rate limit"
    ],
    "hooks": [
     "useRateLimiting"
-   ],
-   "pagination": [
-    "500"
    ]
   },
   "src/hooks/useRealtimeSubscriptions.ts": {
@@ -73120,7 +73386,7 @@
   },
   "src/hooks/useUserDevices.ts": {
    "path": "src/hooks/useUserDevices.ts",
-   "lines": 109,
+   "lines": 111,
    "exports": [
     "interface UserDevice",
     "function useUserDevices"
@@ -73154,6 +73420,9 @@
    ],
    "hooks": [
     "useUserDevices"
+   ],
+   "pagination": [
+    "200"
    ]
   },
   "src/hooks/useWebAuthn.ts": {
@@ -73272,16 +73541,24 @@
   },
   "src/hooks/useWebhookEvents.ts": {
    "path": "src/hooks/useWebhookEvents.ts",
-   "lines": 151,
+   "lines": 213,
    "exports": [
     "interface WebhookEvent",
+    "const WEBHOOK_PAGE_SIZE",
+    "interface WebhookPage",
+    "interface WebhookCounts",
     "function useWebhookEvents",
+    "function useWebhookCounts",
     "function useEventTypes",
     "function useReprocessWebhook",
     "function useMarkWebhookProcessed",
     "function useDeleteWebhook"
    ],
    "tables": [
+    {
+     "table": "webhook_events",
+     "op": "select"
+    },
     {
      "table": "webhook_events",
      "op": "select"
@@ -73309,15 +73586,19 @@
      "id"
     ]
    },
+   "params": [
+    {
+     "name": "WEBHOOK_PAGE_SIZE",
+     "value": "50"
+    }
+   ],
    "hooks": [
     "useWebhookEvents",
+    "useWebhookCounts",
     "useEventTypes",
     "useReprocessWebhook",
     "useMarkWebhookProcessed",
     "useDeleteWebhook"
-   ],
-   "pagination": [
-    "100"
    ]
   },
   "src/hooks/useWebhookSecurityMetrics.ts": {
@@ -73592,13 +73873,16 @@
   },
   "src/hooks/__tests__/useMapProviderPolicy.test.ts": {
    "path": "src/hooks/__tests__/useMapProviderPolicy.test.ts",
-   "lines": 21,
+   "lines": 38,
    "is_test": true,
    "tests": [
     "allowedProvidersFor",
     "libera tudo quando a política é off (fail-open)",
     "restrito a mapbox mantém raster gratuito e tira Google",
-    "restrito a google mantém raster gratuito e tira Mapbox"
+    "restrito a google mantém raster gratuito e tira Mapbox",
+    "esconde Google Earth 3D quando há chave própria",
+    "mantém Google Earth 3D no conector gerenciado e quando a chave é desconhecida",
+    "esconder o 3D não tira as outras opções do Google"
    ]
   },
   "src/hooks/__tests__/useMapSettings.test.ts": {
@@ -73625,7 +73909,7 @@
   },
   "src/hooks/__tests__/usePendingApprovals.test.ts": {
    "path": "src/hooks/__tests__/usePendingApprovals.test.ts",
-   "lines": 217,
+   "lines": 223,
    "is_test": true,
    "tests": [
     "usePendingApprovals",
@@ -73660,7 +73944,7 @@
   },
   "src/hooks/__tests__/useRateLimiting.test.ts": {
    "path": "src/hooks/__tests__/useRateLimiting.test.ts",
-   "lines": 150,
+   "lines": 174,
    "is_test": true,
    "tests": [
     "useRateLimiting",
@@ -75983,7 +76267,7 @@
   },
   "src/pages/IPWhitelistPage.tsx": {
    "path": "src/pages/IPWhitelistPage.tsx",
-   "lines": 220,
+   "lines": 224,
    "exports": [
     "function IPWhitelistPage"
    ],
@@ -76016,7 +76300,7 @@
   },
   "src/pages/IncidentsPage.tsx": {
    "path": "src/pages/IncidentsPage.tsx",
-   "lines": 238,
+   "lines": 241,
    "exports": [
     "function IncidentsPage"
    ],
@@ -76370,7 +76654,7 @@
   },
   "src/pages/PasswordResetApprovalsPage.tsx": {
    "path": "src/pages/PasswordResetApprovalsPage.tsx",
-   "lines": 206,
+   "lines": 245,
    "exports": [
     "function PasswordResetApprovalsPage"
    ],
@@ -76378,8 +76662,25 @@
     {
      "table": "password_reset_requests",
      "op": "select"
+    },
+    {
+     "table": "password_reset_requests",
+     "op": "select"
+    },
+    {
+     "table": "password_reset_requests",
+     "op": "select"
+    },
+    {
+     "table": "password_reset_requests",
+     "op": "select"
     }
    ],
+   "table_cols": {
+    "password_reset_requests": [
+     "status"
+    ]
+   },
    "status_values": [
     {
      "field": "status",
@@ -76400,6 +76701,21 @@
      "field": "status",
      "value": "pending",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "filtra"
     }
    ]
   },
@@ -76415,7 +76731,7 @@
   },
   "src/pages/PermissionsPage.tsx": {
    "path": "src/pages/PermissionsPage.tsx",
-   "lines": 248,
+   "lines": 260,
    "exports": [
     "function PermissionsPage"
    ],
@@ -76436,6 +76752,7 @@
     ]
    },
    "errors": [
+    "${falhas.length} de ${Object.keys(pendingChanges).length} alteração(ões) não foram gravadas",
     "Erro ao salvar: ${error instanceof Error ? error.message : "
    ],
    "status_values": [
@@ -76486,7 +76803,7 @@
   },
   "src/pages/RateLimitDashboardPage.tsx": {
    "path": "src/pages/RateLimitDashboardPage.tsx",
-   "lines": 486,
+   "lines": 499,
    "exports": [
     "function RateLimitDashboardPage"
    ]
@@ -76512,7 +76829,7 @@
   },
   "src/pages/ResetPasswordPage.tsx": {
    "path": "src/pages/ResetPasswordPage.tsx",
-   "lines": 265,
+   "lines": 268,
    "exports": [
     "function ResetPasswordPage"
    ],
@@ -76746,7 +77063,7 @@
   },
   "src/pages/WebhooksPage.tsx": {
    "path": "src/pages/WebhooksPage.tsx",
-   "lines": 465,
+   "lines": 488,
    "exports": [
     "function WebhooksPage"
    ],
@@ -76785,15 +77102,39 @@
     "as telas continuam cadastrando (a lista nao foi removida)"
    ]
   },
+  "src/pages/__tests__/GeoBlockingPage.error.test.tsx": {
+   "path": "src/pages/__tests__/GeoBlockingPage.error.test.tsx",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "GeoBlockingPage — falha de carga (etapa 192)",
+    "mostra erro e nao informa 0 permitidos / 25 bloqueados quando a consulta falha"
+   ]
+  },
+  "src/pages/__tests__/ResetPasswordPage.gate.test.tsx": {
+   "path": "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "ResetPasswordPage - gate de sessao (etapa 195)",
+    "sessao comum logada NAO libera o formulario",
+    "PASSWORD_RECOVERY libera o formulario",
+    "link com type=recovery no hash libera mesmo antes do evento chegar"
+   ]
+  },
   "src/pages/alert-configurations/AlertConfigCard.test.tsx": {
    "path": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
-   "lines": 86,
+   "lines": 141,
    "is_test": true,
    "tests": [
     "AlertConfigCard — eventos geo (etapa 72)",
     "mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru",
     "renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto",
-    "preserva variável desconhecida no preview em vez de apagar"
+    "preserva variável desconhecida no preview em vez de apagar",
+    "AlertConfigCard — configuração de alerta (etapa 191)",
+    "reabre o formulário com os valores atuais, descartando o que foi digitado e não salvo",
+    "mantém o diálogo aberto enquanto salva e só fecha no sucesso",
+    "envia a versão carregada como trava e descarta destinatário vazio de vírgula final"
    ],
    "side_effects": [
     "notify_bitrix24_task",
@@ -76805,7 +77146,7 @@
   },
   "src/pages/alert-configurations/AlertConfigCard.tsx": {
    "path": "src/pages/alert-configurations/AlertConfigCard.tsx",
-   "lines": 217,
+   "lines": 244,
    "exports": [
     "function AlertConfigCard"
    ],
@@ -77986,11 +78327,13 @@
   },
   "supabase/functions/_shared/contract.integration.test.ts": {
    "path": "supabase/functions/_shared/contract.integration.test.ts",
-   "lines": 293,
+   "lines": 351,
    "is_test": true,
    "env": [
     "CORS_ALLOWED_ORIGIN",
     "LOVABLE_API_KEY",
+    "TEST_ADMIN_EMAIL",
+    "TEST_ADMIN_PASSWORD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -78265,6 +78608,49 @@
     "* `true` somente quando o tracking foi atualizado dentro da janela aceitavel."
    ],
    "doc": "Atualidade do dado antes de virar alerta. O cron do Guardian roda a cada 2 min e lia TODO registro de `active_tracking`, sem olhar quando o dado foi atualizado. Com trackings orfaos (nunca encerrados depois que a sincronizacao parou) ligar DRIVER_STOPPED/ROUTE_DEVIATION gerava alerta CRITICO falso d …"
+  },
+  "supabase/functions/_shared/http.test.ts": {
+   "path": "supabase/functions/_shared/http.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "rule_comments": [
+    "destinatarios do send-notification ate o limite da edge function."
+   ],
+   "tests": [
+    "http: postRaw aborta quando o provedor nao responde",
+    "http: postJson aborta quando o provedor nao responde",
+    "http: postRaw preserva headers do chamador e nao inventa Content-Type",
+    "http: postJson injeta Content-Type application/json",
+    "http: default de prazo e 10s e a mensagem traz o valor"
+   ]
+  },
+  "supabase/functions/_shared/http.ts": {
+   "path": "supabase/functions/_shared/http.ts",
+   "lines": 97,
+   "exports": [
+    "const DEFAULT_TIMEOUT_MS",
+    "interface JsonPostResult",
+    "interface JsonPostOptions",
+    "function timeoutError",
+    "function postJson",
+    "function postRaw",
+    "function getComPrazo"
+   ],
+   "params": [
+    {
+     "name": "DEFAULT_TIMEOUT_MS",
+     "value": "10"
+    }
+   ],
+   "rule_comments": [
+    "* fetch com prazo. Um provedor pendurado (e-mail, Slack, Bitrix24, n8n,",
+    "WhatsApp) sem `AbortController` trava a edge function ate o limite da",
+    "* GET com prazo, para os provedores consultados por URL. */"
+   ],
+   "doc": "fetch com prazo. Um provedor pendurado (e-mail, Slack, Bitrix24, n8n, WhatsApp) sem `AbortController` trava a edge function ate o limite da plataforma — e, em `send-notification`, os destinatarios seguintes do laco nunca sao chamados. Extraido de `_shared/channels/sms.ts` (postJson) para nao existir …",
+   "percents": [
+    "* Bitrix24 manda query string na URL). Os headers ficam 100% a cargo do"
+   ]
   },
   "supabase/functions/_shared/logger.ts": {
    "path": "supabase/functions/_shared/logger.ts",
@@ -78725,7 +79111,7 @@
   },
   "supabase/functions/_shared/channels/sms.ts": {
    "path": "supabase/functions/_shared/channels/sms.ts",
-   "lines": 281,
+   "lines": 260,
    "exports": [
     "interface TextChannelResult",
     "type DeliveryStatus",
@@ -78797,8 +79183,7 @@
    ],
    "rule_comments": [
     "coleta - via Avenida\" com um \"A\" acentuado custa 2. A regra e agressiva de"
-   ],
-   "doc": "Etapas 119, 120 e 124 do plano de mensageria: canal SMS de contingencia. O SMS so existe para quando o WhatsApp falha — motorista sem internet, sessao do Zapp caida, numero que nunca instalou o app. Por isso a interface e a mesma do canal Zapp (`{success, error?}`) e o despacho troca de canal sem ra …"
+   ]
   },
   "supabase/functions/_shared/channels/whatsapp-test.test.ts": {
    "path": "supabase/functions/_shared/channels/whatsapp-test.test.ts",
@@ -80267,7 +80652,7 @@
   },
   "supabase/functions/evaluate-driver/index.ts": {
    "path": "supabase/functions/evaluate-driver/index.ts",
-   "lines": 860,
+   "lines": 861,
    "tables": [
     {
      "table": "drivers",
@@ -80386,7 +80771,7 @@
    ],
    "rule_comments": [
     "============= RULE EVALUATOR =============",
-    "Add rule bonus to score",
+    "O valor digitado na regra e o que soma: a tela e o texto de",
     "Add rule factors to reasons"
    ],
    "calc_fns": [
@@ -81885,7 +82270,7 @@
   },
   "supabase/functions/lalamove-api/geocode-fallback.test.ts": {
    "path": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
-   "lines": 115,
+   "lines": 120,
    "is_test": true,
    "tests": [
     "geocodeAddress devolve coordenada e place_id do gateway",
@@ -81895,6 +82280,7 @@
     "geocodeAddress devolve null quando o gateway falha (pedido nunca cai por geo)",
     "geocodeAddress devolve null para endereco vazio/curto",
     "geocodeAddress devolve null quando o provedor nao acha nada",
+    "geocodeAddress ainda aceita o envelope antigo { data: [...] }",
     "geocodeAddress pede persist=true ao gateway (retencao permanente no Mapbox)",
     "geocodeOrderFallback grava coleta e entrega com provedor do gateway",
     "geocodeOrderFallback propaga requires_address_review quando um lado e impreciso",
@@ -81905,7 +82291,7 @@
   },
   "supabase/functions/lalamove-api/geocode-fallback.ts": {
    "path": "supabase/functions/lalamove-api/geocode-fallback.ts",
-   "lines": 144,
+   "lines": 147,
    "exports": [
     "interface GeocodeFallbackResult",
     "interface GeocodeFallbackDeps",
@@ -81920,7 +82306,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 1301,
+   "lines": 1315,
    "exports": [
     "const CHANGE_DRIVER_REASONS"
    ],
@@ -82096,7 +82482,8 @@
     "body ja passou pelo contrato (_shared/schemas.ts, lalamoveApiV1); a validacao de forma",
     "não pode ser sobrescrita para 'lalamove' — sem isso o custo do geocode",
     "`orderId` identifica o pedido na URL do PATCH e não pode viajar",
-    "Validação numérica: > 0, até 2 casas decimais, teto de segurança R$500."
+    "Validação numérica: > 0, até 2 casas decimais, teto de segurança R$500.",
+    "fantasma em `lalamove_orders.priority_fee`, e como a regra acima e monotona"
    ],
    "calc_fns": [
     {
@@ -83282,7 +83669,7 @@
   },
   "supabase/functions/new-device-alert/index.ts": {
    "path": "supabase/functions/new-device-alert/index.ts",
-   "lines": 319,
+   "lines": 339,
    "tables": [
     {
      "table": "user_devices",
@@ -83686,7 +84073,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1520,
+   "lines": 1524,
    "tables": [
     {
      "table": "geo_defaults",
@@ -83779,9 +84166,6 @@
    "invokes": [
     "geo-gateway"
    ],
-   "external_urls": [
-    "https://api.resend.com/emails"
-   ],
    "env": [
     "EMAIL_FROM",
     "EVOLUTION_API_KEY",
@@ -83829,7 +84213,8 @@
    "rule_comments": [
     "verify_jwt=true so a valid JWT is required, but that includes ordinary",
     "lets the caller pick an arbitrary destination, so it must be restricted to",
-    "O limite e por PESSOA, nao por pedido: um motorista com 20 entregas no"
+    "O limite e por PESSOA, nao por pedido: um motorista com 20 entregas no",
+    "Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os"
    ],
    "side_effects": [
     "invoke(",
@@ -85819,7 +86204,7 @@
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
-   "lines": 146,
+   "lines": 177,
    "is_test": true,
    "side_effects": [
     "notify_delivery_contact"
@@ -85835,11 +86220,14 @@
   },
   "supabase/tests/02_scenarios.sql": {
    "path": "supabase/tests/02_scenarios.sql",
-   "lines": 507,
+   "lines": 613,
    "is_test": true,
    "temporal": [
     "-25.4295963, -49.2712724, -25.4433, -49.2288, now() + interval '30 minutes');",
     "-25.4295963, -49.2712724, -25.4433, -49.2288, now() - interval '90 minutes');",
+    "SET first_attempt_at = now() - interval '25 hours',",
+    "UPDATE login_attempts SET locked_until = now() - interval '1 second' WHERE email = v_email;",
+    "last_attempt_at = now() - interval '25 hours',",
     "now() - interval '60 minutes', 'Motorista ETA', 'ETA1A23');"
    ]
   },
@@ -85871,10 +86259,191 @@
   }
  },
  "git": {
-  "sha": "b225754cf65bc1cf50eb401d4fc0f79f33dc1a7e",
+  "sha": "b521ca19678273cc81f4327a1b96a0a861117609",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "b521ca1",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)",
+    "files": [
+     "supabase/functions/new-device-alert/index.ts"
+    ]
+   },
+   {
+    "sha": "18d8af8",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: regra de risco soma o valor integral configurado (etapa 090) (#635)",
+    "files": [
+     "supabase/functions/evaluate-driver/index.ts"
+    ]
+   },
+   {
+    "sha": "54acf72",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(mapa): falha do token sai do spinner e diz o motivo ao operador (#625)",
+    "files": [
+     "src/components/map/LiveMap.tsx",
+     "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
+     "src/components/map/hooks/useMapboxToken.ts"
+    ]
+   },
+   {
+    "sha": "f432c85",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(permissoes): chave pendente deixa de quebrar o UUID e erro de gravação vira aviso (#623)",
+    "files": [
+     "src/pages/PermissionsPage.tsx",
+     "src/pages/permissions/PermissionModuleList.tsx"
+    ]
+   },
+   {
+    "sha": "dd43cdd",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(test): casos de I/O pulam sem sessão de admin em vez de falhar (#622)",
+    "files": [
+     "supabase/functions/_shared/contract.integration.test.ts"
+    ]
+   },
+   {
+    "sha": "bd34547",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(priority-fee): nao grava taxa fantasma quando a Lalamove recusa o aumento (#619)",
+    "files": [
+     "supabase/functions/lalamove-api/index.ts"
+    ]
+   },
+   {
+    "sha": "eaf11d1",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(geo): geocode-fallback le o array puro do geo-gateway e volta a geocodificar (#618)",
+    "files": [
+     "supabase/functions/lalamove-api/geocode-fallback.test.ts",
+     "supabase/functions/lalamove-api/geocode-fallback.ts"
+    ]
+   },
+   {
+    "sha": "7ec4eb6",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(docs): marca no progresso as 21 etapas da onda 4 concluidas (#648)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "8a5147c",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(notificacoes): prazo nas chamadas de Resend, Slack, Bitrix24, n8n e Evolution (#656)",
+    "files": [
+     "supabase/functions/_shared/channels/sms.ts",
+     "supabase/functions/_shared/http.test.ts",
+     "supabase/functions/_shared/http.ts",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
+   {
+    "sha": "367f5b8",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(etapa-176): paginacao explicita e totais exatos em incidentes e aprovacoes (#660)",
+    "files": [
+     "src/hooks/__tests__/useIncidents.test.ts",
+     "src/hooks/__tests__/usePendingApprovals.test.ts",
+     "src/hooks/useIncidents.ts",
+     "src/hooks/usePendingApprovals.ts",
+     "src/hooks/useUserDevices.ts",
+     "src/pages/IncidentsPage.tsx"
+    ]
+   },
+   {
+    "sha": "1bcf067",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(paginacao): webhooks, rate limit e aprovacoes de reset com pagina e counts exatos (#661)",
+    "files": [
+     "src/hooks/__tests__/useRateLimiting.test.ts",
+     "src/hooks/__tests__/useWebhookEvents.test.ts",
+     "src/hooks/useRateLimiting.ts",
+     "src/hooks/useWebhookEvents.ts",
+     "src/pages/PasswordResetApprovalsPage.tsx",
+     "src/pages/RateLimitDashboardPage.tsx",
+     "src/pages/WebhooksPage.tsx"
+    ]
+   },
+   {
+    "sha": "a42bb8b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(seguranca): exercita o lockout de login contra a funcao real do banco (#664)",
+    "files": [
+     "supabase/tests/00_stubs.sql",
+     "supabase/tests/02_scenarios.sql",
+     "supabase/tests/run.sh"
+    ]
+   },
+   {
+    "sha": "cc467d5",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(mapa): Google Earth 3D avisa quando nao carrega e some do seletor sem a biblioteca (#665)",
+    "files": [
+     "src/components/map/Google3DCanvas.tsx",
+     "src/components/map/MapProviderSelector.tsx",
+     "src/hooks/__tests__/useMapProviderPolicy.test.ts",
+     "src/hooks/useMapProviderPolicy.ts"
+    ]
+   },
+   {
+    "sha": "6d07c78",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): impede sobrescrita entre abas e fechamento prematuro na configuracao de alerta (#668)",
+    "files": [
+     "src/hooks/useAlertConfigurations.ts",
+     "src/pages/IPWhitelistPage.tsx",
+     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+     "src/pages/alert-configurations/AlertConfigCard.tsx"
+    ]
+   },
+   {
+    "sha": "fe252b5",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(geo): painel de bloqueio nao informa 0 permitidos / 25 bloqueados quando a carga falha (#669)",
+    "files": [
+     "src/pages/GeoBlockingPage.tsx",
+     "src/pages/__tests__/GeoBlockingPage.error.test.tsx"
+    ]
+   },
+   {
+    "sha": "6b15a47",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(auth): /reset-password so aceita a sessao criada pelo link de recuperacao (#671)",
+    "files": [
+     "src/pages/ResetPasswordPage.tsx",
+     "src/pages/__tests__/ResetPasswordPage.gate.test.tsx"
+    ]
+   },
+   {
+    "sha": "00963a5",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(e2e): rota inexistente passa a exigir a pagina 404, nao so o body visivel (#672)",
+    "files": [
+     "e2e/rbac.e2e.ts"
+    ]
+   },
    {
     "sha": "b225754",
     "date": "2026-12-04",
@@ -86012,290 +86581,87 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "cfe5211",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(webhook): ORDER_STATUS_CHANGED fecha o ciclo de coleta, entrega e cancelamento (#617)",
-    "files": [
-     "supabase/functions/lalamove-webhook/index.ts",
-     "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
-     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
-    ]
-   },
-   {
-    "sha": "eb1d19e",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): telefone da configuracao vira E.164 antes de enviar (#614)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/alert-configurations/AlertConfigCard.tsx",
-     "supabase/functions/send-notification/index.ts",
-     "supabase/functions/send-notification/phone-normalization.test.ts"
-    ]
-   },
-   {
-    "sha": "c556e2c",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(db): migration de user_roles preserva o dono e nao apaga admin legitimo (#590)",
-    "files": [
-     "supabase/migrations/20261128140000_harden_user_roles_rls.sql"
-    ]
-   },
-   {
-    "sha": "f788285",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat(mfa): exigir segundo fator nas rotas de privilegio (#612)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/App.tsx",
-     "src/components/auth/ProtectedRoute.test.tsx",
-     "src/components/auth/ProtectedRoute.tsx",
-     "src/pages/MFAEnrollPage.tsx"
-    ]
-   },
-   {
-    "sha": "a2e7a0c",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useLalamove.ts",
-     "src/lib/lalamove-api.ts",
-     "src/pages/LalamoveSettingsPage.tsx",
-     "src/pages/UAPISettingsPage.tsx",
-     "supabase/functions/lalamove-gateway/route.test.ts",
-     "supabase/functions/lalamove-gateway/route.ts",
-     "supabase/functions/lalamove-uapi/index.ts"
-    ]
-   },
-   {
-    "sha": "29e3ece",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): uma regra por alerta, na linha que a tela grava (#601)",
-    "files": [
-     "src/hooks/useAlertSettings.ts",
-     "src/lib/alertRuleChannel.test.ts",
-     "src/lib/alertRuleChannel.ts",
-     "src/pages/AlertConfigurationsPage.tsx",
-     "supabase/functions/_shared/alert-rule.test.ts",
-     "supabase/functions/_shared/alert-rule.ts",
-     "supabase/functions/check-driver-alerts/index.ts"
-    ]
-   },
-   {
-    "sha": "a46b9ad",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): fecha SSRF e destinatario arbitrario no teste de alertas (etapa 032) (#599)",
-    "files": [
-     "src/components/map/markerFactories.ts",
-     "supabase/functions/test-notification/index.ts",
-     "supabase/functions/test-notification/resolveDestino.test.ts",
-     "supabase/functions/test-notification/resolveDestino.ts",
-     "supabase/functions/test-notification/webhook.test.ts",
-     "supabase/functions/test-notification/webhook.ts"
-    ]
-   },
-   {
-    "sha": "fdbc0b2",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore(seguranca): remove as edges de DDL destrutivo apply-fixes e seed-fix-rls (etapa 030) (#598)",
-    "files": [
-     "scripts/ci/check-edge-error-exposure-baseline.json",
-     "scripts/ci/check-edge-error-exposure.unit.mjs",
-     "scripts/db-audit/known-violations.json",
-     "supabase/functions/_shared/contract.test.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/apply-fixes/index.ts",
-     "supabase/functions/seed-fix-rls/index.ts"
-    ]
-   },
-   {
-    "sha": "ee0b0f1",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(lalamove): cancelar pedido deixa de responder 500 depois de cancelar de fato (etapa 029) (#597)",
-    "files": [
-     "supabase/functions/lalamove-api/index.ts"
-    ]
-   },
-   {
-    "sha": "95728b0",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)",
-    "files": [
-     "supabase/functions/_shared/auth.test.ts",
-     "supabase/functions/_shared/auth.ts"
-    ]
-   },
-   {
-    "sha": "9587ee1",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): P-04 e P-10 alinhados a evidencia de 03/12 (etapa 021) (#594)",
-    "files": [
-     "docs/pendencias/P-04-rotacionar-jwt-secret-painel.md",
-     "docs/pendencias/P-10-scripts-chaves-legacy.md"
-    ]
-   },
-   {
-    "sha": "f4a95cd",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "docs(qa): registra conclusao das etapas 017, 018 e 020 com evidencia de producao (#593)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "0eb36c3",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): raiz do repo deixa de expor dados de negocio e identificacao da conta (etapa 057) (#588)",
-    "files": [
-     "docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md",
-     "docs/LALAMOVE_MASTER_ANALYSIS.md",
-     "docs/agentes/lalamove-api.md",
-     "docs/agentes/mapa-repo.md",
-     "docs/integracoes/README.md",
-     "docs/qa/05-PROGRESSO.md",
-     "lalamove_cron_setup.sh",
-     "lalamove_documentacao_completa.md.pdf",
-     "lalamove_n8n_integration.md",
-     "lalamove_order_history_full.md",
-     "lalamove_setup_guide.html",
-     "lalamove_suplemento_v2.docx",
-     "lalamove_token_manager.py",
-     "n8n/README.md",
-     "src/lib/lalamoveUapiPayload.test.ts"
-    ]
-   },
-   {
-    "sha": "4c123df",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "test(edges): preflight de CORS manda Origin permitida, como o navegador (#582)",
-    "files": [
-     "supabase/functions/_shared/contract.integration.test.ts"
-    ]
-   },
-   {
-    "sha": "d33072e",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(scripts): inventário do banco calcula o orçamento geo sem chamar RPC (#583)",
-    "files": [
-     "scripts/inventario/banco.sql"
-    ]
-   },
-   {
-    "sha": "fba5738",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#581)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "94677ad",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "fix(rotas): pagina 404 passa a abrir em vez da tela de erro (M-101) (#580)",
-    "files": [
-     "src/App.tsx",
-     "src/__tests__/appRoutesSuspense.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    6
-   ],
-   [
-    "docs/agentes/mapa-repo.md",
     2
-   ],
-   [
-    "src/pages/AlertConfigurationsPage.tsx",
-    2
-   ],
-   [
-    "src/App.tsx",
-    2
-   ],
-   [
-    "supabase/migrations/20261129090000_optouts_indice_unico_normalizado.sql",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "scripts/ci/eslint-baseline.json",
-    1
-   ],
-   [
-    "scripts/ci/lint-ratchet.mjs",
-    1
-   ],
-   [
-    ".impeccable/hook.cache.json",
-    1
-   ],
-   [
-    "src/pages/ApprovalsPage.tsx",
-    1
    ],
    [
     "src/pages/IPWhitelistPage.tsx",
+    2
+   ],
+   [
+    "supabase/functions/new-device-alert/index.ts",
     1
    ],
    [
-    "src/pages/approvals/ApprovalCard.tsx",
+    "supabase/functions/evaluate-driver/index.ts",
     1
    ],
    [
-    "src/components/approvals/SwipeableApprovalCard.tsx",
+    "src/components/map/LiveMap.tsx",
     1
    ],
    [
-    "src/components/debug/AuditReportGenerator.tsx",
+    "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
     1
    ],
    [
-    "src/hooks/useApprovalActionsEnhanced.ts",
+    "src/components/map/hooks/useMapboxToken.ts",
     1
    ],
    [
-    "src/hooks/useOfflineStorage.ts",
+    "src/pages/PermissionsPage.tsx",
     1
    ],
    [
-    "src/utils/circuitBreaker.ts",
+    "src/pages/permissions/PermissionModuleList.tsx",
     1
    ],
    [
-    "src/components/admin/telemetry/ContractVersionUsagePanel.tsx",
+    "supabase/functions/_shared/contract.integration.test.ts",
     1
    ],
    [
-    "src/components/dashboard/OrdersTable.tsx",
+    "supabase/functions/lalamove-api/index.ts",
     1
    ],
    [
-    "src/components/health/CronJobsHealthPanel.tsx",
+    "supabase/functions/lalamove-api/geocode-fallback.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-api/geocode-fallback.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/channels/sms.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/http.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/http.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useIncidents.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/usePendingApprovals.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useIncidents.ts",
     1
    ]
   ]

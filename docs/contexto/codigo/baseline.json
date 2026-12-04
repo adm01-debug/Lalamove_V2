@@ -2,11 +2,96 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "b225754cf65bc1cf50eb401d4fc0f79f33dc1a7e",
+  "commit": "b521ca19678273cc81f4327a1b96a0a861117609",
   "branch": "main",
-  "data_commit": "2026-12-04T06:30:08-03:00",
+  "data_commit": "2026-12-04T06:42:19-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "b521ca1",
+    "data": "2026-12-04",
+    "assunto": "fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)"
+   },
+   {
+    "sha": "18d8af8",
+    "data": "2026-12-04",
+    "assunto": "fix: regra de risco soma o valor integral configurado (etapa 090) (#635)"
+   },
+   {
+    "sha": "54acf72",
+    "data": "2026-12-04",
+    "assunto": "fix(mapa): falha do token sai do spinner e diz o motivo ao operador (#625)"
+   },
+   {
+    "sha": "f432c85",
+    "data": "2026-12-04",
+    "assunto": "fix(permissoes): chave pendente deixa de quebrar o UUID e erro de gravação vira aviso (#623)"
+   },
+   {
+    "sha": "dd43cdd",
+    "data": "2026-12-04",
+    "assunto": "fix(test): casos de I/O pulam sem sessão de admin em vez de falhar (#622)"
+   },
+   {
+    "sha": "bd34547",
+    "data": "2026-12-04",
+    "assunto": "fix(priority-fee): nao grava taxa fantasma quando a Lalamove recusa o aumento (#619)"
+   },
+   {
+    "sha": "eaf11d1",
+    "data": "2026-12-04",
+    "assunto": "fix(geo): geocode-fallback le o array puro do geo-gateway e volta a geocodificar (#618)"
+   },
+   {
+    "sha": "7ec4eb6",
+    "data": "2026-12-04",
+    "assunto": "chore(docs): marca no progresso as 21 etapas da onda 4 concluidas (#648)"
+   },
+   {
+    "sha": "8a5147c",
+    "data": "2026-12-04",
+    "assunto": "fix(notificacoes): prazo nas chamadas de Resend, Slack, Bitrix24, n8n e Evolution (#656)"
+   },
+   {
+    "sha": "367f5b8",
+    "data": "2026-12-04",
+    "assunto": "fix(etapa-176): paginacao explicita e totais exatos em incidentes e aprovacoes (#660)"
+   },
+   {
+    "sha": "1bcf067",
+    "data": "2026-12-04",
+    "assunto": "fix(paginacao): webhooks, rate limit e aprovacoes de reset com pagina e counts exatos (#661)"
+   },
+   {
+    "sha": "a42bb8b",
+    "data": "2026-12-04",
+    "assunto": "test(seguranca): exercita o lockout de login contra a funcao real do banco (#664)"
+   },
+   {
+    "sha": "cc467d5",
+    "data": "2026-12-04",
+    "assunto": "fix(mapa): Google Earth 3D avisa quando nao carrega e some do seletor sem a biblioteca (#665)"
+   },
+   {
+    "sha": "6d07c78",
+    "data": "2026-12-04",
+    "assunto": "fix(alertas): impede sobrescrita entre abas e fechamento prematuro na configuracao de alerta (#668)"
+   },
+   {
+    "sha": "fe252b5",
+    "data": "2026-12-04",
+    "assunto": "fix(geo): painel de bloqueio nao informa 0 permitidos / 25 bloqueados quando a carga falha (#669)"
+   },
+   {
+    "sha": "6b15a47",
+    "data": "2026-12-04",
+    "assunto": "fix(auth): /reset-password so aceita a sessao criada pelo link de recuperacao (#671)"
+   },
+   {
+    "sha": "00963a5",
+    "data": "2026-12-04",
+    "assunto": "test(e2e): rota inexistente passa a exigir a pagina 404, nao so o body visivel (#672)"
+   },
    {
     "sha": "b225754",
     "data": "2026-12-04",
@@ -46,130 +131,41 @@
     "sha": "44caf6a",
     "data": "2026-12-04",
     "assunto": "feat(geo): provedor reserva passa a ser configuravel pela tela (#641)"
-   },
-   {
-    "sha": "708f3ae",
-    "data": "2026-12-04",
-    "assunto": "fix(alertas): aviso de canal sem destino reflete o estado real da tela (#640)"
-   },
-   {
-    "sha": "1fce0a1",
-    "data": "2026-12-04",
-    "assunto": "fix(preferences): acessibilidade aplica e persiste as escolhas do usuario (#639)"
-   },
-   {
-    "sha": "dac3aea",
-    "data": "2026-12-04",
-    "assunto": "fix(map): zonas de risco deixam de ser poligonos fixos e passam a vir de dado real (#638)"
-   },
-   {
-    "sha": "2c6478e",
-    "data": "2026-12-04",
-    "assunto": "fix: falha de consulta deixa de virar zero nos contadores e incidentes (etapa 148) (#637)"
-   },
-   {
-    "sha": "29c55a8",
-    "data": "2026-12-03",
-    "assunto": "chore(docs): checklist marca etapas 046 e 048 como concluidas (#616)"
-   },
-   {
-    "sha": "cfe5211",
-    "data": "2026-12-03",
-    "assunto": "fix(webhook): ORDER_STATUS_CHANGED fecha o ciclo de coleta, entrega e cancelamento (#617)"
-   },
-   {
-    "sha": "eb1d19e",
-    "data": "2026-12-03",
-    "assunto": "fix(alertas): telefone da configuracao vira E.164 antes de enviar (#614)"
-   },
-   {
-    "sha": "c556e2c",
-    "data": "2026-12-03",
-    "assunto": "fix(db): migration de user_roles preserva o dono e nao apaga admin legitimo (#590)"
-   },
-   {
-    "sha": "f788285",
-    "data": "2026-12-03",
-    "assunto": "feat(mfa): exigir segundo fator nas rotas de privilegio (#612)"
-   },
-   {
-    "sha": "a2e7a0c",
-    "data": "2026-12-03",
-    "assunto": "fix(lalamove): formulario de chave v3 vira status e a troca de token aponta para a rota que grava (etapa 034) (#602)"
-   },
-   {
-    "sha": "29e3ece",
-    "data": "2026-12-03",
-    "assunto": "fix(alertas): uma regra por alerta, na linha que a tela grava (#601)"
-   },
-   {
-    "sha": "a46b9ad",
-    "data": "2026-12-03",
-    "assunto": "fix(seguranca): fecha SSRF e destinatario arbitrario no teste de alertas (etapa 032) (#599)"
-   },
-   {
-    "sha": "fdbc0b2",
-    "data": "2026-12-03",
-    "assunto": "chore(seguranca): remove as edges de DDL destrutivo apply-fixes e seed-fix-rls (etapa 030) (#598)"
-   },
-   {
-    "sha": "ee0b0f1",
-    "data": "2026-12-03",
-    "assunto": "fix(lalamove): cancelar pedido deixa de responder 500 depois de cancelar de fato (etapa 029) (#597)"
-   },
-   {
-    "sha": "95728b0",
-    "data": "2026-12-03",
-    "assunto": "fix(auth): resolver papel sem depender de claim editavel e com fallback de getClaims (#595)"
-   },
-   {
-    "sha": "9587ee1",
-    "data": "2026-12-03",
-    "assunto": "docs(pendencias): P-04 e P-10 alinhados a evidencia de 03/12 (etapa 021) (#594)"
-   },
-   {
-    "sha": "f4a95cd",
-    "data": "2026-12-03",
-    "assunto": "docs(qa): registra conclusao das etapas 017, 018 e 020 com evidencia de producao (#593)"
    }
   ],
-  "arquivos_mudados_7d": 272,
+  "arquivos_mudados_7d": 307,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 99
+    "mudancas": 101
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 68
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 65
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 38
-   },
-   {
-    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 37
-   },
-   {
     "pasta": "src/hooks/__tests__",
+    "mudancas": 39
+   },
+   {
+    "pasta": "src/components/orders",
     "mudancas": 34
    },
    {
-    "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 32
+    "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 30
    },
    {
-    "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 28
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 27
    },
    {
     "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
@@ -180,42 +176,46 @@
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 24
+    "pasta": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "mudancas": 23
    },
    {
-    "pasta": "supabase/functions/job-worker",
-    "mudancas": 22
+    "pasta": "supabase/functions/send-notification",
+    "mudancas": 23
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
     "mudancas": 22
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 22
+    "pasta": "src/components/dashboard",
+    "mudancas": 21
+   },
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 21
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 71
-   },
-   {
-    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
-    "mudancas": 37
+    "mudancas": 72
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
     "mudancas": 26
    },
    {
+    "arquivo": "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md",
+    "mudancas": 23
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "mudancas": 17
    },
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -230,12 +230,8 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/uapi-collector/collect.mjs",
@@ -250,15 +246,19 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/job-worker/index.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
    },
    {
@@ -270,10 +270,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/orders/NewOrderDialog.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
     "mudancas": 8
    },
@@ -282,7 +278,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/orders/OrderDetailModal.tsx",
+    "arquivo": "src/components/orders/NewOrderDialog.tsx",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/LalamoveSettingsPage.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/LiveMapPage.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1249,
-  "arquivos_codigo": 817,
-  "linhas_codigo": 151818,
+  "arquivos_total": 1253,
+  "arquivos_codigo": 821,
+  "linhas_codigo": 152700,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -320,7 +320,7 @@
   "tabelas": 95,
   "migrations": 220,
   "cron_jobs": 24,
-  "testes": 248,
+  "testes": 251,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -356,7 +356,7 @@
   },
   "e2e/rbac.e2e.ts": {
    "arquivos": 1,
-   "linhas": 84
+   "linhas": 87
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -520,11 +520,11 @@
   },
   "src/components": {
    "arquivos": 172,
-   "linhas": 30411
+   "linhas": 30497
   },
   "src/hooks": {
    "arquivos": 127,
-   "linhas": 20769
+   "linhas": 21054
   },
   "src/i18n": {
    "arquivos": 1,
@@ -543,8 +543,8 @@
    "linhas": 28
   },
   "src/pages": {
-   "arquivos": 94,
-   "linhas": 22023
+   "arquivos": 96,
+   "linhas": 22290
   },
   "src/services": {
    "arquivos": 1,
@@ -563,8 +563,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 171,
-   "linhas": 35077
+   "arquivos": 173,
+   "linhas": 35318
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -586,7 +586,7 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1520
+   "linhas": 1524
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1301
+   "linhas": 1315
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "supabase/functions/evaluate-driver/index.ts",
-   "linhas": 860
+   "linhas": 861
   },
   {
    "arquivo": "scripts/uapi-collector/collect.mjs",
@@ -645,12 +645,12 @@
    "linhas": 764
   },
   {
-   "arquivo": "scripts/ci/lint-ratchet.mjs",
-   "linhas": 680
+   "arquivo": "src/components/map/LiveMap.tsx",
+   "linhas": 681
   },
   {
-   "arquivo": "src/components/map/LiveMap.tsx",
-   "linhas": 675
+   "arquivo": "scripts/ci/lint-ratchet.mjs",
+   "linhas": 680
   },
   {
    "arquivo": "src/pages/AlertsPage.tsx",

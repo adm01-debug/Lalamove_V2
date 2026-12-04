@@ -14,22 +14,22 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 248,
+ "total": 251,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 8,
-  "edge (deno)": 72,
+  "edge (deno)": 73,
   "guard (node --test)": 34,
-  "unit (vitest)": 124
+  "unit (vitest)": 126
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 74
+   "arquivos": 75
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 66
+   "arquivos": 68
   },
   {
    "padrao": "guards em scripts/",
@@ -105,7 +105,7 @@
   {
    "arquivo": "e2e/rbac.e2e.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 84,
+   "linhas": 87,
    "testa": [],
    "casos": 7
   },
@@ -675,11 +675,11 @@
   {
    "arquivo": "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 81,
+   "linhas": 117,
    "testa": [
     "src/components/map/hooks/useMapboxToken.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/components/map/hooks/__tests__/useMapMarkers.test.ts",
@@ -925,11 +925,11 @@
   {
    "arquivo": "src/hooks/__tests__/useMapProviderPolicy.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 21,
+   "linhas": 38,
    "testa": [
     "src/hooks/useMapProviderPolicy.ts"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useMapSettings.test.ts",
@@ -944,7 +944,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePendingApprovals.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 217,
+   "linhas": 223,
    "testa": [
     "src/hooks/usePendingApprovals.ts",
     "src/integrations/supabase/client.ts"
@@ -964,7 +964,7 @@
   {
    "arquivo": "src/hooks/__tests__/useRateLimiting.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 150,
+   "linhas": 174,
    "testa": [
     "src/hooks/useRateLimiting.ts",
     "src/integrations/supabase/client.ts"
@@ -1475,14 +1475,32 @@
    "casos": 15
   },
   {
+   "arquivo": "src/pages/__tests__/GeoBlockingPage.error.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 34,
+   "testa": [
+    "src/pages/GeoBlockingPage.tsx"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 54,
+   "testa": [
+    "src/pages/ResetPasswordPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 86,
+   "linhas": 141,
    "testa": [
     "src/hooks/useAlertConfigurations.ts",
     "src/pages/alert-configurations/AlertConfigCard.tsx"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/pages/error-state.test.tsx",
@@ -1637,12 +1655,12 @@
   {
    "arquivo": "supabase/functions/_shared/contract.integration.test.ts",
    "tipo": "contrato (deno)",
-   "linhas": 293,
+   "linhas": 351,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/schemas.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/contract.test.ts",
@@ -1680,6 +1698,15 @@
     "supabase/functions/_shared/guardian-freshness.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/http.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 60,
+   "testa": [
+    "supabase/functions/_shared/http.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/messaging/auto-notices.test.ts",
@@ -1980,11 +2007,11 @@
   {
    "arquivo": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 115,
+   "linhas": 120,
    "testa": [
     "supabase/functions/lalamove-api/geocode-fallback.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/lalamove-gateway/route.test.ts",
@@ -2403,9 +2430,11 @@
   "src/pages/Bitrix24Page.tsx": 1,
   "src/pages/ContactsPage.tsx": 1,
   "src/pages/ExternalDataPage.tsx": 1,
+  "src/pages/GeoBlockingPage.tsx": 1,
   "src/pages/MessagingSettingsPage.tsx": 1,
   "src/pages/NotificationHistoryPage.tsx": 1,
   "src/pages/PermissionsPage.tsx": 1,
+  "src/pages/ResetPasswordPage.tsx": 1,
   "src/pages/SLODashboardPage.tsx": 1,
   "src/pages/SystemHealthPage.tsx": 1,
   "src/pages/alert-configurations/AlertConfigCard.tsx": 1,
@@ -2424,6 +2453,7 @@
   "supabase/functions/_shared/cors.ts": 1,
   "supabase/functions/_shared/geo-precision.ts": 1,
   "supabase/functions/_shared/guardian-freshness.ts": 1,
+  "supabase/functions/_shared/http.ts": 1,
   "supabase/functions/_shared/messaging/auto-notices.ts": 1,
   "supabase/functions/_shared/messaging/dispatch.ts": 1,
   "supabase/functions/_shared/messaging/inbound-actions.ts": 2,
@@ -2499,7 +2529,6 @@
    "src/pages/ErrorMonitoringPage.tsx",
    "src/pages/EvaluationsPage.tsx",
    "src/pages/ForgotPasswordPage.tsx",
-   "src/pages/GeoBlockingPage.tsx",
    "src/pages/HeatmapPage.tsx",
    "src/pages/IPWhitelistPage.tsx",
    "src/pages/IncidentsPage.tsx",
@@ -2520,7 +2549,6 @@
    "src/pages/ProfilePage.tsx",
    "src/pages/RateLimitDashboardPage.tsx",
    "src/pages/ReportsPage.tsx",
-   "src/pages/ResetPasswordPage.tsx",
    "src/pages/RiskRulesPage.tsx",
    "src/pages/RolesPage.tsx",
    "src/pages/SLADashboardPage.tsx",

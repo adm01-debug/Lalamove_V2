@@ -788,7 +788,7 @@
     "Google3DCanvas"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 160,
    "dominio": "components/map",
    "hooks_locais": [
     "useGoogleMapsLoader",
@@ -823,7 +823,7 @@
     "LiveMap"
    ],
    "export_default": null,
-   "linhas": 675,
+   "linhas": 681,
    "dominio": "components/map",
    "hooks_locais": [
     "useEffectiveMapProvider",
@@ -887,7 +887,7 @@
     "MapProviderSelector"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 146,
    "dominio": "components/map",
    "hooks_locais": [
     "useEffectiveMapProvider",
@@ -2310,7 +2310,7 @@
     "AlertConfigCard"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 244,
    "dominio": "pages/alert-configurations",
    "hooks_locais": [
     "useDeleteAlertConfiguration",
@@ -2788,13 +2788,14 @@
     "IncidentsPage"
    ],
    "export_default": null,
-   "linhas": 238,
+   "linhas": 241,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateIncident",
     "useDeleteIncident",
     "useDrivers",
     "useFuseSearchWithMatches",
+    "useIncidentCounts",
     "useIncidents",
     "useResolveIncident"
    ],
@@ -2824,7 +2825,7 @@
     "IPWhitelistPage"
    ],
    "export_default": "IPWhitelistPage",
-   "linhas": 220,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -3258,7 +3259,7 @@
     "PasswordResetApprovalsPage"
    ],
    "export_default": "PasswordResetApprovalsPage",
-   "linhas": 206,
+   "linhas": 245,
    "dominio": "pages",
    "hooks_locais": [
     "useFuseSearchWithMatches",
@@ -3307,7 +3308,7 @@
     "PermissionsPage"
    ],
    "export_default": "PermissionsPage",
-   "linhas": 248,
+   "linhas": 260,
    "dominio": "pages",
    "hooks_locais": [
     "useFuseSearchWithMatches",
@@ -3360,7 +3361,7 @@
     "RateLimitDashboardPage"
    ],
    "export_default": "RateLimitDashboardPage",
-   "linhas": 486,
+   "linhas": 499,
    "dominio": "pages",
    "hooks_locais": [
     "useFuseSearchWithMatches",
@@ -3449,7 +3450,7 @@
     "ResetPasswordPage"
    ],
    "export_default": "ResetPasswordPage",
-   "linhas": 265,
+   "linhas": 268,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -3743,13 +3744,14 @@
     "WebhooksPage"
    ],
    "export_default": null,
-   "linhas": 465,
+   "linhas": 488,
    "dominio": "pages",
    "hooks_locais": [
     "useDeleteWebhook",
     "useEventTypes",
     "useMarkWebhookProcessed",
     "useReprocessWebhook",
+    "useWebhookCounts",
     "useWebhookEvents"
    ],
    "tabelas": [],

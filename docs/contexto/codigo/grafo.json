@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 576,
- "arestas": 1904,
+ "nos": 577,
+ "arestas": 1908,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -209,7 +209,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 7,
+   "depende_de": 8,
    "importado_por": 27
   },
   {
@@ -233,14 +233,14 @@
    "importado_por": 5
   },
   {
+   "modulo": "components/map",
+   "depende_de": 5,
+   "importado_por": 5
+  },
+  {
    "modulo": "types",
    "depende_de": 1,
    "importado_por": 9
-  },
-  {
-   "modulo": "components/map",
-   "depende_de": 5,
-   "importado_por": 4
   },
   {
    "modulo": "components/orders",

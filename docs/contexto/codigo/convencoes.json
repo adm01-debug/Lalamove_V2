@@ -21,8 +21,8 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (74)",
-   "co-localizado (__tests__) (66)",
+   "supabase/functions/<edge> (75)",
+   "co-localizado (__tests__) (68)",
    "guards em scripts/ (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(db): indice unico no telefone normalizado de notification_optouts (#673)",
-   "chore(ci): liga o guarda de divida de lint e para de morrer por bump de patch (#679)",
-   "fix: cartoes de resumo usam classes literais em vez de interpolar cor (#647)",
-   "chore: remove cinco componentes e hooks sem nenhum consumidor (#645)",
-   "refactor(format): um so formatador de moeda e data (#644)"
+   "fix: new-device-alert responde 503 em vez de 500 sem RESEND_API_KEY (etapa 084) (#633)",
+   "fix: regra de risco soma o valor integral configurado (etapa 090) (#635)",
+   "fix(mapa): falha do token sai do spinner e diz o motivo ao operador (#625)",
+   "fix(permissoes): chave pendente deixa de quebrar o UUID e erro de gravação vira aviso (#623)",
+   "fix(test): casos de I/O pulam sem sessão de admin em vez de falhar (#622)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

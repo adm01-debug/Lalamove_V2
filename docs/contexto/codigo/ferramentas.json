@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (702)",
+   "TypeScript (706)",
    "SQL (231)",
    "JavaScript (116)",
    "Markdown (115)",
@@ -618,6 +618,8 @@
    "SUPABASE_PROJECT_REF",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
+   "TEST_ADMIN_EMAIL",
+   "TEST_ADMIN_PASSWORD",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "ZAPP_CALLBACK_SECRET"
@@ -937,6 +939,10 @@
     "arquivos": 1
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 1
+   },
+   {
     "host": "exemplo.test",
     "arquivos": 1
    },
@@ -990,6 +996,10 @@
    },
    {
     "host": "projeto.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "provedor.invalid",
     "arquivos": 1
    },
    {

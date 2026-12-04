@@ -1388,6 +1388,7 @@
     "useEffect",
     "useFuseSearch",
     "useFuseSearchWithMatches",
+    "useIncidentCounts",
     "useIncidents",
     "useMemo",
     "useMotionValue",
@@ -1419,6 +1420,7 @@
     "useDrivers",
     "useFuseSearch",
     "useFuseSearchWithMatches",
+    "useIncidentCounts",
     "useIncidents",
     "usePullToRefresh",
     "useRemoveFromBlacklist",
@@ -3351,6 +3353,7 @@
     "useQueryClient",
     "useReprocessWebhook",
     "useState",
+    "useWebhookCounts",
     "useWebhookEvents",
     "useWebhookSecurityMetrics"
    ],
@@ -3359,6 +3362,7 @@
     "useEventTypes",
     "useMarkWebhookProcessed",
     "useReprocessWebhook",
+    "useWebhookCounts",
     "useWebhookEvents",
     "useWebhookSecurityMetrics"
    ],
@@ -3478,6 +3482,7 @@
     "useId",
     "useImperativeHandle",
     "useInView",
+    "useIncidentCounts",
     "useIncidentMetrics",
     "useIncidents",
     "useInputMethod",
@@ -3584,6 +3589,7 @@
     "useWalletHistory",
     "useWebAuthn",
     "useWebVitals",
+    "useWebhookCounts",
     "useWebhookEvents",
     "useWebhookSecurityMetrics"
    ],
@@ -3669,6 +3675,7 @@
     "useGoogleMapsLoader",
     "useHints",
     "useHourlyMetricsCache",
+    "useIncidentCounts",
     "useIncidentMetrics",
     "useIncidents",
     "useInputMethod",
@@ -3760,6 +3767,7 @@
     "useWalletHistory",
     "useWebAuthn",
     "useWebVitals",
+    "useWebhookCounts",
     "useWebhookEvents",
     "useWebhookSecurityMetrics"
    ],

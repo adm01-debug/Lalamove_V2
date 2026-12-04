@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b225754cf6` · branch `main` · 2026-12-04 09:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b521ca1967` · branch `main` · 2026-12-04 09:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -777,7 +777,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `WHITELIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/DriversPage.tsx`<br>… +2 |
 | `status` | `ZERO_RESULTS` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
 | `status` | `all` | compara, escreve | `src/hooks/useAdvancedReports.ts`<br>`src/hooks/useMessaging.ts`<br>`src/pages/AdvancedReportsPage.tsx` |
-| `status` | `approved` | compara, escreve | `src/hooks/usePasswordResetActions.ts`<br>`src/pages/PasswordResetApprovalsPage.tsx` |
+| `status` | `approved` | compara, escreve, filtra | `src/hooks/usePasswordResetActions.ts`<br>`src/pages/PasswordResetApprovalsPage.tsx` |
 | `status` | `at_risk` | compara | `src/pages/SLODashboardPage.tsx` |
 | `status` | `breached` | compara | `src/pages/SLODashboardPage.tsx` |
 | `status` | `completed` | compara | `src/components/ui/timeline-item.tsx` |
@@ -802,7 +802,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `queued` | compara, escreve | `src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/messaging/notify-driver.ts` |
 | `status` | `read` | compara | `src/hooks/useNotificationHistory.ts` |
 | `status` | `refreshed` | escreve | `supabase/functions/job-worker/index.ts` |
-| `status` | `rejected` | compara, escreve | `src/hooks/useDashboardStats.ts`<br>`src/hooks/usePasswordResetActions.ts`<br>`src/pages/PasswordResetApprovalsPage.tsx` |
+| `status` | `rejected` | compara, escreve, filtra | `src/hooks/useDashboardStats.ts`<br>`src/hooks/usePasswordResetActions.ts`<br>`src/pages/PasswordResetApprovalsPage.tsx` |
 | `status` | `sent` | compara, escreve | `src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/channels/sms.ts`<br>`supabase/functions/_shared/messaging/notify-driver.ts`<br>`supabase/functions/zapp-callback/payload.ts` |
 | `status` | `skipped` | escreve | `supabase/functions/job-worker/index.ts` |
 | `status` | `stale` | compara | `src/pages/CacheMonitoringPage.tsx` |
@@ -1485,6 +1485,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.1 }}` | `src/pages/SecurityDashboardPage.tsx` |
 | `// Fonte real de disponibilidade (query_telemetry). Substitui o uptime fixo de 99,9%.` | `src/pages/SystemHealthPage.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/orders/OrderCard.tsx` |
+| `* Bitrix24 manda query string na URL). Os headers ficam 100% a cargo do` | `supabase/functions/_shared/http.ts` |
 | `// merge do passo 4 das notas de integração, 100% desse tráfego vira 422.` | `supabase/functions/_shared/schemas.ts` |
 | `// Etapa 36: `contact_name`/`contact_phone` de `lalamove_stops` eram 100% NULL` | `supabase/functions/lalamove-api/coordinates.ts` |
 | `// ficavam NULL em 100% dos pedidos e o /map não desenhava coleta nem entrega.` | `supabase/functions/lalamove-api/coordinates.ts` |
@@ -1529,16 +1530,20 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `1000` | `src/hooks/useDeliveryMetrics.ts` |
 | `SESSION_TTL_MS` | `170` | `src/hooks/useGeoSearch.ts` |
 | `DEFAULT_BIAS_RADIUS_M` | `50` | `src/hooks/useGeoSearch.ts` |
+| `INCIDENTS_PAGE_SIZE` | `1000` | `src/hooks/useIncidents.ts` |
 | `HOURS_LOOKBACK` | `24` | `src/hooks/useLalamoveQuota.ts` |
 | `PAGE_SIZE` | `20` | `src/hooks/useLalamoveUapi.ts` |
 | `ATTRIBUTION` | `'© Mapbox © OpenStreetMap'` | `src/hooks/useMapbox.ts` |
 | `HISTORY_LIMIT` | `200` | `src/hooks/useNotificationHistory.ts` |
+| `RISK_PAGE_SIZE` | `1000` | `src/hooks/usePendingApprovals.ts` |
+| `RATE_LIMIT_PAGE_SIZE` | `100` | `src/hooks/useRateLimiting.ts` |
 | `PAGE_SIZE` | `20` | `src/hooks/useRecentOrders.ts` |
 | `PRECISION` | `3` | `src/hooks/useRegionResolver.ts` |
 | `MAX_PER_RUN` | `60` | `src/hooks/useRegionResolver.ts` |
 | `CONCURRENCY` | `5` | `src/hooks/useRegionResolver.ts` |
 | `BACKEND_CHUNK` | `100` | `src/hooks/useRegionResolver.ts` |
 | `STALE_TIME_MS` | `30` | `src/hooks/useSidebarCounts.ts` |
+| `WEBHOOK_PAGE_SIZE` | `50` | `src/hooks/useWebhookEvents.ts` |
 | `RESULT` | `'lovable-preview-auth:result'` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `TIMEOUT` | `2000` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `RETRY_DELAY` | `250` | `src/integrations/supabase/previewAuthStorage.ts` |
@@ -1566,6 +1571,7 @@ _nenhum item encontrado_
 | `RECOMMENDED_VERSION` | `"v2"` | `supabase/functions/_shared/contract.ts` |
 | `MAX_TRACKING_AGE_MIN` | `15` | `supabase/functions/_shared/guardian-freshness.ts` |
 | `POD_ALERT_LOOKBACK_HOURS` | `24` | `supabase/functions/_shared/guardian-freshness.ts` |
+| `DEFAULT_TIMEOUT_MS` | `10` | `supabase/functions/_shared/http.ts` |
 | `RISK_MEDIUM_FROM` | `2.5` | `supabase/functions/_shared/risk.ts` |
 | `RISK_HIGH_FROM` | `5` | `supabase/functions/_shared/risk.ts` |
 | `RISK_CRITICAL_FROM` | `7.5` | `supabase/functions/_shared/risk.ts` |
@@ -1780,10 +1786,9 @@ _nenhum item encontrado_
 | 50 | `src/hooks/usePendingApprovals.ts` |
 | 100 | `src/hooks/usePredictiveAnalysis.ts` |
 | 50 | `src/hooks/usePredictiveAnalysis.ts` |
-| 500 | `src/hooks/useRateLimiting.ts` |
 | 10000 | `src/hooks/useSLOMetrics.ts` |
 | 1 | `src/hooks/useSystemHealth.ts` |
-| 100 | `src/hooks/useWebhookEvents.ts` |
+| 200 | `src/hooks/useUserDevices.ts` |
 | 5000 | `src/hooks/useWebhookSecurityMetrics.ts` |
 | 500 | `src/pages/EvaluationsPage.tsx` |
 | 1 | `supabase/functions/_shared/messaging/auto-notices.ts` |
@@ -1988,6 +1993,7 @@ _nenhum item encontrado_
 | Erro ao atualizar | `src/hooks/useAlertConfigurations.ts` |
 | Erro ao criar | `src/hooks/useAlertConfigurations.ts` |
 | Erro ao excluir | `src/hooks/useAlertConfigurations.ts` |
+| Outra pessoa alterou esta configuração | `src/hooks/useAlertConfigurations.ts` |
 | Erro ao carregar configurações | `src/hooks/useAlertSettings.ts` |
 | Erro ao salvar configurações | `src/hooks/useAlertSettings.ts` |
 | Esta solicitacao ja foi decidida por outro usuario. | `src/hooks/useApprovalActions.ts` |
@@ -2111,8 +2117,7 @@ _nenhum item encontrado_
 | Falha ao salvar teto: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar provedor: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
 | Falha ao trocar reserva: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| Falha no teste: ${(err as Error).message} | `src/pages/MapsSettingsPage.tsx` |
-| … +135 linhas — lista completa em `context.json` | |
+| … +137 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2156,7 +2161,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2034 testes em 198 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2055 testes em 201 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2210,10 +2215,10 @@ _nenhum item encontrado_
 | `scripts/db-audit/database-identity.test.mjs` | 13 | fingerprint versionado corresponde ao projeto oficial documentado · extrai project-ref do host direto sem depender de senha · extrai project-ref do usuario do pooler · rejeita host parecido que nao e Supabase Cloud … |
 | `src/hooks/useAnalyticsData.test.ts` | 13 | analyticsChange (A-059) · nao devolve variacao inventada: sem base de comparacao = null · pedidos subindo 25% · alertas caindo pela metade … |
 | `src/lib/ipValidation.test.ts` | 13 | isValidIpv6 · aceita o exemplo do proprio formulario e outras formas abreviadas · recusa endereco invalido · validateIpOrCidr … |
+| `supabase/functions/lalamove-api/geocode-fallback.test.ts` | 13 | geocodeAddress devolve coordenada e place_id do gateway · geocodeAddress marca revisao quando o endereco nao tem numero · geocodeAddress marca revisao com precisao baixa · geocodeAddress nao marca revisao com precisao exact e numero … |
 | `supabase/functions/zapp-callback/ledger.test.ts` | 13 | status delivered atualiza a linha e grava delivered_at · status atrasado nao regride o ledger · status de mensagem desconhecida nao inventa linha · status failed grava failed_at e o codigo do erro … |
 | `supabase/functions/zapp-callback/security.test.ts` | 13 | parseSignatureHeader le t e v1 · parseSignatureHeader aceita espacos e ordem invertida · parseSignatureHeader rejeita header ausente ou malformado · timingSafeEqual compara conteudo e tamanho … |
 | `supabase/functions/job-worker/eta-cadence.test.ts` | 12 | nunca medido: nao pula (primeira medicao sempre acontece) · ETA na janela de aproximacao sempre mede, mesmo recem-medido e parado · ETA 15 (fronteira) ainda mede; 16 ja entra na regra de custo · motorista andou mais de 300 m: mede mesmo com ETA alto … |
-| `supabase/functions/lalamove-api/geocode-fallback.test.ts` | 12 | geocodeAddress devolve coordenada e place_id do gateway · geocodeAddress marca revisao quando o endereco nao tem numero · geocodeAddress marca revisao com precisao baixa · geocodeAddress nao marca revisao com precisao exact e numero … |
 | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.test.ts` | 12 | [watchdog] coleta recente mantém o painel servido e sem alerta · [watchdog] fronteira de 120 min ainda é considerada saudável · [watchdog] 121 min já alerta: é o que evita carteira congelada em silêncio · [watchdog] snapshot vazio alerta mesmo sem data … |
 | `supabase/functions/passkey-login/verify.test.ts` | 12 | assercao valida autentica o dono da credencial e consome o challenge · assinatura adulterada e 401 e nada e consumido · credencial de outra chave nao autentica (assinatura de terceiro) · origin diferente e 401 (cerimonia de outro site) … |
 | `supabase/functions/send-notification/static-map.test.ts` | 12 | só as aproximações levam imagem · markers na ordem coleta → entrega → motorista, com rota quando há 2+ pontos · rota de um ponto só não vira path (path exige 2) · sem nenhum ponto não gera request (Google exige center/markers/path) … |
@@ -2262,6 +2267,7 @@ _nenhum item encontrado_
 | `supabase/functions/zapp-callback/inbound-exec.test.ts` | 9 | etapa 114: coleta carimba o pedido e grava evento de rastreio · etapa 114: carimbo nao sobrescreve o que ja aconteceu · etapa 114: problema vira incidente do motorista · etapa 114: sem posicao conhecida nao inventa evento de rastreio … |
 | `src/components/map/hooks/__tests__/useGoogleMapsLoader.test.ts` | 8 | useGoogleMapsLoader · reporta não configurado quando falta a chave do conector · respeita a chave injetada via env do conector · resolve imediatamente quando window.google já existe … |
 | `src/components/map/hooks/__tests__/useMapMarkers.test.ts` | 8 | useMapMarkers · cria um marker por veículo quando o mapa está vivo · não cria markers enquanto o loading do mapa é true · não toca em mapa destruído (regressão do appendChild no StrictMode) … |
+| `src/components/map/hooks/__tests__/useMapboxToken.test.ts` | 8 | useMapboxToken · retorna o token quando a edge function responde com sucesso · expõe mensagem de sessão expirada quando a edge recusa com 401 · tenta de novo (no máximo 2 vezes) quando o servidor falha com 5xx … |
 | `src/hooks/useEvaluateDriver.test.ts` | 8 | assertEvaluation (A-032) · aceita o payload plano que a edge devolve · aceita o atalho de blacklist (riskScore 10, autoBlocked true) · recusa o envelope antigo inventado em vez de estourar TypeError … |
 | `src/hooks/useLalamoveStatus.test.ts` | 8 | buildLalamoveStatus · marca os dois canais conectados e usa o e-mail como usuário · não inventa usuário quando a UAPI não manda e-mail · canal rejeitado aparece desconectado … |
 | `src/hooks/useMetrics.test.ts` | 8 | autoApprovalRate (M-099) · nao fica negativa quando a fila tem mais linhas que motoristas · conta motorista distinto, nao linha da fila · fila vazia = 100% de auto-aprovacao … |
@@ -2269,6 +2275,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 8 | useLoginLockout · deve mapear checkLockout corretamente · deve retornar fallback no erro de checkLockout · deve mapear recordFailedAttempt corretamente … |
 | `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
 | `src/lib/phone.test.ts` | 8 | validateBrazilianPhone — casos válidos · aceita %s (nacional cru) · aceita 55 sem + como código do país · validateBrazilianPhone — rejeições … |
+| `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 8 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar … |
 | `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 8 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
 | `supabase/functions/test-notification/resolveDestino.test.ts` | 8 | whatsapp dentro da configuracao e aceito · whatsapp fora da configuracao e recusado · um destinatario fora ja recusa o lote inteiro · e-mail compara sem diferenciar maiusculas … |
@@ -2279,6 +2286,7 @@ _nenhum item encontrado_
 | `src/hooks/systemHealth.test.ts` | 7 | painel de saude nao mostra numero inventado (M-067) · uptime e conexoes fixas nao existem mais · a disponibilidade exibida vem da metrica real · latencia da funcao continua sendo medicao real … |
 | `src/hooks/useSLOMetrics.test.ts` | 7 | latencyBudgetConsumed · saudavel com p95 abaixo do alvo NAO aparece com 0% livre (era o bug) · saudavel com folga real mostra orcamento livre · situacao saudavel deixa orcamento livre … |
 | `src/hooks/__tests__/useContractVersionUsageMonthly.test.ts` | 7 | aggregateMonthly — consolidação da série mensal de versões · retorna vazio para entrada vazia · soma múltiplos contratos por mês e versão · ordena os meses cronologicamente (ascendente) … |
+| `src/hooks/__tests__/useMapProviderPolicy.test.ts` | 7 | allowedProvidersFor · libera tudo quando a política é off (fail-open) · restrito a mapbox mantém raster gratuito e tira Google · restrito a google mantém raster gratuito e tira Mapbox … |
 | `src/hooks/__tests__/usePermissions.test.ts` | 7 | usePermissions · deve carregar roles e permissões do usuário · empurra o prazo do papel temporário para a consulta, e não para o JavaScript · deve retornar false para permissões inexistentes … |
 | `src/hooks/__tests__/useRiskRules.test.ts` | 7 | useRiskRules · deve buscar e mapear regras de risco · deve retornar lista vazia sem regras · deve propagar erro … |
 | `src/lib/roleAssignment.test.ts` | 7 | roleAssignment · aceita UUID canonico e recusa texto livre · explica cada motivo de recusa em PT-BR · normaliza o que foi colado … |
@@ -2290,7 +2298,6 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/recipients.test.ts` | 7 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
 | `supabase/functions/simulate-driver-movement/replay.test.ts` | 7 | replay: primeiro passo pula o ponto 0 (posicao inicial) e chega ao 1 · replay: e deterministico — mesma entrada, mesma saida · replay: percorre a fixture inteira e para no ultimo ponto · replay: ETA decresce ao longo do trajeto … |
 | `src/components/lalamove/__tests__/UapiSessionRequired.test.tsx` | 6 | sessão UAPI ausente não vira erro genérico · avisa que falta configuração, com link de configuração e retry · painel do extrato mostra o caminho de configuração em vez do erro cru da edge · painel do extrato mantém o aviso de erro para falhas que não são de sessão … |
-| `src/components/map/hooks/__tests__/useMapboxToken.test.ts` | 6 | useMapboxToken · retorna o token quando a edge function responde com sucesso · falha silenciosamente (mapbox é opcional) quando a edge function retorna erro · define erro específico quando o token está ausente na resposta … |
 | `src/components/orders/OrderGeoEvents.test.tsx` | 6 | OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio) · estado vazio explica o que aparece ali em vez de sumir · lista evento com rótulo em PT-BR, distância, ETA e status · status sem destinatário é sinalizado na UI (motivo do reenvio) … |
 | `src/hooks/__tests__/useDashboardStats.test.ts` | 6 | useDashboardStats · deve retornar stats padrão quando supabase retorna zeros · deve calcular onTimeRate corretamente com dados de entrega · deve consultar 7 queries do supabase … |
 | `src/hooks/__tests__/useGeoAdmin.latency.test.ts` | 6 | aggregateGeoLatency (etapa 80) · agrupa por provedor e função e calcula p50/p95 · separa provedores e funções diferentes · descarta linhas sem duração e operações que não são do geo-gateway … |
@@ -2318,6 +2325,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
 | `src/pages/geo-ip-aviso.test.ts` | 5 | telas de IP/geobloqueio nao prometem protecao inexistente · GeoBlockingPage avisa que a lista ainda nao e aplicada · GeoBlockingPage nao afirma bloqueio automatico global · IPWhitelistPage nao afirma que os IPs listados tem acesso permitido … |
 | `supabase/functions/_shared/auth.test.ts` | 5 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · admin reconhecido por user_roles mesmo sem claim de papel · app_metadata.role so decide quando vem da Auth API · getUser falhando nao derruba o admin: getClaims resolve o sub … |
+| `supabase/functions/_shared/http.test.ts` | 5 | http: postRaw aborta quando o provedor nao responde · http: postJson aborta quando o provedor nao responde · http: postRaw preserva headers do chamador e nao inventa Content-Type · http: postJson injeta Content-Type application/json … |
 | `supabase/functions/_shared/channels/whatsapp-test.test.ts` | 5 | teste whatsapp: usa Zapp quando ZAPP_API_URL/KEY existem · teste whatsapp: cai no Evolution quando so ele tem secrets · teste whatsapp: sem secrets devolve null e mensagem de configuracao · teste whatsapp: 401 do Evolution vira provider_rejected/give_up … |
 | `supabase/functions/check-external-api/classify.test.ts` | 5 | 2xx e ok · credencial recusada vira degraded com o codigo na mensagem · 429 e quota, nao queda · 5xx e down … |
 | `supabase/functions/geo-gateway/rate-limit.test.ts` | 5 | service_role nao tem sub: vira null (sem balde por usuario) · usuario comum usa o sub; sem sub cai em anon · chamada interna nao consume o balde mesmo passando de 20 rotas · a mesma chamada interna nao bloqueia o usuario real no mesmo minuto … |
@@ -2326,11 +2334,10 @@ _nenhum item encontrado_
 | `src/hooks/useNotificationHistory.test.ts` | 4 | historico de notificacoes lendo o ledger (etapa 138) · mapeia a linha de notification_messages para a timeline · linha sem telefone, alerta ou tentativa continua renderizavel · soma ledger e legado no mesmo criterio dos cards |
 | `src/hooks/__tests__/useFeatureFlags.test.ts` | 4 | useFeatureFlag · expõe isEnabled=true quando a flag existe e está habilitada · expõe isEnabled=false quando a flag existe mas está desligada · cai para false quando a flag não existe (kill-switch seguro) |
 | `src/hooks/__tests__/useIncidents.test.ts` | 4 | useIncidents · deve buscar e mapear incidentes corretamente · deve lidar com erro na busca · deve retornar lista vazia quando sem dados |
-| `src/hooks/__tests__/useMapProviderPolicy.test.ts` | 4 | allowedProvidersFor · libera tudo quando a política é off (fail-open) · restrito a mapbox mantém raster gratuito e tira Google · restrito a google mantém raster gratuito e tira Mapbox |
 | `src/hooks/__tests__/useRateLimiting.test.ts` | 4 | useRateLimiting · deve calcular estatísticas básicas corretamente · deve simular stress com 780 cenários agregados sem quebrar · deve executar blockIP com sucesso |
 | `src/lib/bitrix-config.test.ts` | 4 | isBitrixConfigured · libera o cadastro externo por padrão (nunca houve tela para gravar a flag) · respeita o desligamento explícito · volta a liberar quando religado |
 | `src/pages/NotificationHistoryPage.geo.test.tsx` | 4 | NotificationHistoryPage — avisos geo pendentes (etapa 73) · mostra evento deferred com rótulo em PT-BR, distância e ETA · mostra no_recipient e failed como casos que exigem ação · não renderiza o card quando não há evento pendente |
-| `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 4 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar |
+| `src/pages/__tests__/ResetPasswordPage.gate.test.tsx` | 4 | ResetPasswordPage - gate de sessao (etapa 195) · sessao comum logada NAO libera o formulario · PASSWORD_RECOVERY libera o formulario · link com type=recovery no hash libera mesmo antes do evento chegar |
 | `supabase/functions/_shared/approachRange.test.ts` | 4 | aceita raio e ETA dentro da faixa · recusa raio fora da faixa · recusa ETA fora da faixa · metadata sem os campos continua valido |
 | `supabase/functions/job-worker/geo-freshness.test.ts` | 4 | posicao dentro da janela nao bloqueia rota/ETA · posicao velha e barrada com o motivo e a idade · tracking orfao (GPS de meses atras) nunca recalcula · sem data de atualizacao tambem bloqueia |
 | `supabase/functions/lalamove-token-refresh/session-renewal.test.ts` | 4 | refresh_token no tamanho mínimo é utilizável · refresh_token abaixo do mínimo não é utilizável · refresh_token vazio, nulo ou ausente não é utilizável · espaços nas pontas não contam como tamanho |
@@ -2356,6 +2363,7 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/phone-normalization.test.ts` | 3 | telefone da configuracao ganha DDI 55 e perde a mascara · telefone que ja vem pontual nao e alterado · numero inutilizavel e rejeitado para cair no log, nao no provedor |
 | `src/hooks/__tests__/realtimeChannels.test.ts` | 2 | canais realtime · dois consumidores do mesmo hook nao reutilizam o canal ja subscrito |
 | `src/lib/__tests__/realtimeTopic.test.ts` | 2 | uniqueTopic · nao repete o topic entre duas montagens |
+| `src/pages/__tests__/GeoBlockingPage.error.test.tsx` | 2 | GeoBlockingPage — falha de carga (etapa 192) · mostra erro e nao informa 0 permitidos / 25 bloqueados quando a consulta falha |
 | `supabase/functions/_shared/risk.test.ts` | 2 | cortes de risco batem com docs/agentes/regras-dominio.md · riskLevelFromScore classifica cada faixa |
 | `supabase/functions/lalamove-uapi/statement-items.test.ts` | 2 | faixa da página segue a regra do range · página montada mantém o formato da UAPI |
 
@@ -2536,6 +2544,7 @@ _nenhum item encontrado_
 | * Custo mínimo (string vazia = sem filtro). */ | `src/hooks/useAdvancedReports.ts` |
 | * Custo máximo (string vazia = sem filtro). */ | `src/hooks/useAdvancedReports.ts` |
 | Falha na janela anterior não deve quebrar o relatório principal. | `src/hooks/useAdvancedReports.ts` |
+| outra aba salvou primeiro e este update nao pode sobrescrever. */ | `src/hooks/useAlertConfigurations.ts` |
 | O liga/desliga e os minutos vivem na linha do canal da regra | `src/hooks/useAlertSettings.ts` |
 | Falha de leitura nao pode virar INSERT as cegas: com a chave unica | `src/hooks/useAlertSettings.ts` |
 | sem argumento refresca as 3 views; com argumento, apenas a informada. | `src/hooks/useCacheViews.ts` |
@@ -2557,10 +2566,12 @@ _nenhum item encontrado_
 | retrieve (regra de cobrança por sessão do Search Box, ToS etapa 8). | `src/hooks/useGeoSearch.ts` |
 | inflando o sku `searchbox_session`. Renovamos aos 170 s para nunca chegar no limite. | `src/hooks/useGeoSearch.ts` |
 | sugestões, então o cache não pode devolver a lista do centro anterior. | `src/hooks/useGeoSearch.ts` |
+| Etapa 176: o PostgREST devolve no maximo o numero de linhas configurado no | `src/hooks/useIncidents.ts` |
 | acao. Falha aqui nao pode derrubar a mutation do incidente, que ja foi gravada. | `src/hooks/useIncidents.ts` |
 | v2: além do lockout por e-mail, considera bloqueio/rate-limit por IP. | `src/hooks/useLoginLockout.ts` |
 | v2: rate-limit progressivo + detecção de atividade suspeita por IP. | `src/hooks/useLoginLockout.ts` |
 | Falhar aqui nao pode abrir tela que exige segundo fator (ver ProtectedRoute) | `src/hooks/useMFA.ts` |
+| corta a resposta no maximo de linhas sem erro, entao nenhuma pagina pode ser | `src/hooks/usePendingApprovals.ts` |
 | Falhar aqui derruba o acesso; uma oscilacao de rede nao pode expulsar o operador | `src/hooks/usePermissions.ts` |
 | Verificar se usuário tem uma permissão específica | `src/hooks/usePermissions.ts` |
 | "nao consegui ler os papeis" e diferente de "nao tem permissao": o gate | `src/hooks/usePermissions.ts` |
@@ -2568,6 +2579,7 @@ _nenhum item encontrado_
 | 24 * 60 * 60 * 1000).toISOString()).limit(50), | `src/hooks/usePredictiveAnalysis.ts` |
 | Get current permission status | `src/hooks/usePushNotifications.ts` |
 | Request notification permission | `src/hooks/usePushNotifications.ts` |
+| Etapa 177: paginas explicitas. O PostgREST corta no limite do projeto sem | `src/hooks/useRateLimiting.ts` |
 | Buscar logs de rate limit | `src/hooks/useRateLimiting.ts` |
 | `permanent` (Geocoding v6) — resultado temporário não pode ser retido | `src/hooks/useRegionResolver.ts` |
 | * Máximo de coordenadas novas resolvidas por execução (proteção de custo). */ | `src/hooks/useRegionResolver.ts` |
@@ -2639,6 +2651,9 @@ _nenhum item encontrado_
 | * Mapeamento oficial Mapbox Geocoding v6 `accuracy` -> precisao de negocio. */ | `supabase/functions/_shared/geo-precision.ts` |
 | * `true` somente quando o dado tem no maximo `maxAgeMin` minutos. */ | `supabase/functions/_shared/guardian-freshness.ts` |
 | * `true` somente quando o tracking foi atualizado dentro da janela aceitavel. | `supabase/functions/_shared/guardian-freshness.ts` |
+| * fetch com prazo. Um provedor pendurado (e-mail, Slack, Bitrix24, n8n, | `supabase/functions/_shared/http.ts` |
+| WhatsApp) sem `AbortController` trava a edge function ate o limite da | `supabase/functions/_shared/http.ts` |
+| * GET com prazo, para os provedores consultados por URL. */ | `supabase/functions/_shared/http.ts` |
 | o chamador deve ignorar o evento em vez de assumir um estado (o antigo | `supabase/functions/_shared/orderStatus.ts` |
 | 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em | `supabase/functions/_shared/schemas.ts` |
 | Etapa 38: Address Validation. Google-only (o Mapbox não tem equivalente; o gateway | `supabase/functions/_shared/schemas.ts` |
@@ -2678,7 +2693,7 @@ _nenhum item encontrado_
 | Geocoda um endereço fixo e devolve latência, SKU e o saldo de rate limit do | `supabase/functions/check-external-api/index.ts` |
 | 4xx do provedor tambem e requisicao cobrada; 429 e limite local/do provedor, nao cobra. | `supabase/functions/check-external-api/index.ts` |
 | ============= RULE EVALUATOR ============= | `supabase/functions/evaluate-driver/index.ts` |
-| Add rule bonus to score | `supabase/functions/evaluate-driver/index.ts` |
+| O valor digitado na regra e o que soma: a tela e o texto de | `supabase/functions/evaluate-driver/index.ts` |
 | Add rule factors to reasons | `supabase/functions/evaluate-driver/index.ts` |
 | apenas em `suppliers` (sede) e `supplier_branches` (filial/CD). | `supabase/functions/external-companies/index.ts` |
 | Somente as colunas que a UI consome. `select('*')` trazia | `supabase/functions/external-companies/index.ts` |
@@ -2735,6 +2750,7 @@ _nenhum item encontrado_
 | não pode ser sobrescrita para 'lalamove' — sem isso o custo do geocode | `supabase/functions/lalamove-api/index.ts` |
 | `orderId` identifica o pedido na URL do PATCH e não pode viajar | `supabase/functions/lalamove-api/index.ts` |
 | Validação numérica: > 0, até 2 casas decimais, teto de segurança R$500. | `supabase/functions/lalamove-api/index.ts` |
+| fantasma em `lalamove_orders.priority_fee`, e como a regra acima e monotona | `supabase/functions/lalamove-api/index.ts` |
 | `ratelimits-limit-{endpoint}` / `-remaining-` / `-reset-` (Unix seconds). | `supabase/functions/lalamove-gateway/index.ts` |
 | * Persistência best-effort da telemetria de rate limit. Nunca deve derrubar a | `supabase/functions/lalamove-gateway/index.ts` |
 | requisição principal — falhas são apenas logadas. | `supabase/functions/lalamove-gateway/index.ts` |
@@ -2774,6 +2790,7 @@ _nenhum item encontrado_
 | verify_jwt=true so a valid JWT is required, but that includes ordinary | `supabase/functions/send-notification/index.ts` |
 | lets the caller pick an arbitrary destination, so it must be restricted to | `supabase/functions/send-notification/index.ts` |
 | O limite e por PESSOA, nao por pedido: um motorista com 20 entregas no | `supabase/functions/send-notification/index.ts` |
+| Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os | `supabase/functions/send-notification/index.ts` |
 | descarta o que não dá para enviar — entrada inválida nunca deve lançar, senão | `supabase/functions/send-notification/recipients.ts` |
 | destinos que são URLs/canais, mas a mesma regra de chave vale. | `supabase/functions/send-notification/recipients.ts` |
 | fazer quando o orçamento bloqueia — o alerta não pode morrer por causa da | `supabase/functions/send-notification/static-map.ts` |
@@ -2789,11 +2806,4 @@ _nenhum item encontrado_
 | de banco nao pode virar uma fila de retentativas identicas. | `supabase/functions/zapp-callback/index.ts` |
 | 200 de proposito: evento que nao sabemos tratar nao pode ser reenviado | `supabase/functions/zapp-callback/index.ts` |
 | para que os testes injetem um fake e exercitem a regra sem banco: e aqui que | `supabase/functions/zapp-callback/ledger.ts` |
-| "1" nao pode virar dois carimbos. | `supabase/functions/zapp-callback/ledger.ts` |
-| * Igual ao webhook da Lalamove, a validacao e fail-closed: sem | `supabase/functions/zapp-callback/security.ts` |
-| Zapp adiantado em segundos nao pode virar 401 intermitente. | `supabase/functions/zapp-callback/security.ts` |
-| INTO sync_record FROM bitrix24_sync WHERE order_id = NEW.id LIMIT 1; | `supabase/migrations/20251224183135_7bee6f7f-f6a0-4c50-8a8e-e08a57ff2b25.sql` |
-| ) > 1 LIMIT 50) t; | `supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql` |
-| ) > 1 LIMIT 50) t; | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
-| _prefix_check` e aceitava `lalamove:` apenas em `lalamove_stops`. Isso ficou | `supabase/migrations/20261122013022_geo_place_id_provider_prefix.sql` |
-| process_job_queue(limit): dispara o dispatcher da fila com a chave do vault. | `supabase/migrations/20261126150000_least_privilege_funcoes_manutencao.sql` |
+| … +8 linhas — lista completa em `context.json` | |

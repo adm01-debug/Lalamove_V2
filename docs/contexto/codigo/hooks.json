@@ -86,11 +86,13 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/map/Google3DCanvas.tsx",
     "src/components/map/GoogleMapsCanvas.tsx",
-    "src/components/map/OrderTrackingMap.tsx"
+    "src/components/map/MapProviderSelector.tsx",
+    "src/components/map/OrderTrackingMap.tsx",
+    "src/hooks/useMapProviderPolicy.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -119,7 +121,7 @@
    "hooks_exportados": [
     "useMapboxToken"
    ],
-   "linhas": 38,
+   "linhas": 62,
    "dominio": "components/map",
    "tabelas": [],
    "rpcs": [],
@@ -127,7 +129,8 @@
     "get-mapbox-token"
    ],
    "hooks_internos": [
-    "useEffect"
+    "useEffect",
+    "useState"
    ],
    "canais_realtime": [],
    "usado_por": 4,
@@ -508,7 +511,7 @@
     "useDeleteAlertConfiguration",
     "useUpdateAlertConfiguration"
    ],
-   "linhas": 183,
+   "linhas": 211,
    "dominio": "hooks",
    "tabelas": [
     "alert_configurations"
@@ -1435,11 +1438,12 @@
     "useCreateIncident",
     "useDeleteIncident",
     "useDriverIncidents",
+    "useIncidentCounts",
     "useIncidents",
     "useResolveIncident",
     "useUpdateIncident"
    ],
-   "linhas": 313,
+   "linhas": 369,
    "dominio": "hooks",
    "tabelas": [
     "driver_incidents"
@@ -1657,7 +1661,7 @@
     "useEffectiveMapProvider",
     "useTilesProvider"
    ],
-   "linhas": 67,
+   "linhas": 82,
    "dominio": "hooks",
    "tabelas": [
     "geo_settings"
@@ -1854,7 +1858,7 @@
     "useApprovalStats",
     "usePendingApprovals"
    ],
-   "linhas": 148,
+   "linhas": 186,
    "dominio": "hooks",
    "tabelas": [
     "driver_approval_queue"
@@ -2013,7 +2017,7 @@
    "hooks_exportados": [
     "useRateLimiting"
    ],
-   "linhas": 245,
+   "linhas": 282,
    "dominio": "hooks",
    "tabelas": [
     "blocked_ips",
@@ -2025,7 +2029,8 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useState"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -2509,7 +2514,7 @@
    "hooks_exportados": [
     "useUserDevices"
    ],
-   "linhas": 109,
+   "linhas": 111,
    "dominio": "hooks",
    "tabelas": [
     "user_devices"
@@ -2567,9 +2572,10 @@
     "useEventTypes",
     "useMarkWebhookProcessed",
     "useReprocessWebhook",
+    "useWebhookCounts",
     "useWebhookEvents"
    ],
-   "linhas": 151,
+   "linhas": 213,
    "dominio": "hooks",
    "tabelas": [
     "webhook_events"
