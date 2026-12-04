@@ -41,16 +41,21 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 
 | Job | Schedule | Frequência | O que atualiza |
 |-----|----------|------------|----------------|
-| `refresh-cache-views` | `3 * * * *` | 1 h (minuto 3) | `public.refresh_cache_views()` |
-| `refresh-driver-stats-cache` | `*/15 * * * *` | 15 min | Estatísticas por motorista |
-| `refresh-delivery-hourly-stats` | `5 * * * *` | 1 h | Agregado horário de entregas |
-| `refresh-risk-distribution` | `*/30 * * * *` | 30 min | Distribuição de risco |
+| `refresh-cache-views` | `3 * * * *` | 1 h (minuto 3) | `public.refresh_cache_view()` |
+| `refresh-driver-stats-cache` | `*/15 * * * *` | 15 min | **Não está em produção.** Só existe no arquivo `20251226020000_create_materialized_views_cache.sql`, cujo DDL nunca rodou (ver nota abaixo) |
+| `refresh-delivery-hourly-stats` | `5 * * * *` | 1 h | **Não está em produção.** Mesmo caso: migration não aplicada e a view-alvo não existe |
+| `refresh-risk-distribution` | `*/30 * * * *` | 30 min | **Não está em produção.** Mesmo caso: migration não aplicada e a view-alvo não existe |
 
-> `refresh-driver-stats-cache` aparece em duas migrations
-> (`20251226000004_create_cache_views.sql` e
-> `20251226020000_create_materialized_views_cache.sql`). `cron.schedule` com o
-> mesmo `jobname` substitui o agendamento, então não há duplicidade em produção —
-> o schedule efetivo é `*/15 * * * *`.
+> Esta tabela foi conferida contra `cron.job` de producao: os unicos jobs de
+> refresh/cache agendados sao `refresh-cache-views` (jobid 26) e
+> `geo-jobs-refresh` (jobid 25). `refresh-driver-stats-cache`,
+> `refresh-delivery-hourly-stats` e `refresh-risk-distribution` vem de
+> `20251226020000_create_materialized_views_cache.sql`, arquivo marcado como nao
+> aplicado em `20261123110000_cron_refresh_cache_views.sql`; as views que os dois
+> ultimos atualizariam so nascem no mesmo arquivo. Nenhuma tela consome essas
+> views. O cache das tres views vigentes e feito por `refresh-cache-views`, que
+> chama `public.refresh_cache_view()` (singular) — nao existe
+> `public.refresh_cache_views()`.
 
 ### Limpeza e retenção
 
