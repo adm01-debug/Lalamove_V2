@@ -15,6 +15,7 @@ import { requireRole } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
+import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
 
 const LALAMOVE_API_KEY = Deno.env.get('LALAMOVE_API_KEY');
 const LALAMOVE_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET');
@@ -478,9 +479,13 @@ async function syncOrderToDatabase(
   const priceBreakdown = orderData.priceBreakdown as Record<string, string> | undefined;
   const distance = orderData.distance as Record<string, string> | undefined;
   
+  // Etapa 074: o status cru da Lalamove ('CANCELED', 'DELIVERING', ...) nao existe no
+  // enum `order_status` e o UPDATE morria em 22P02, prendendo o pedido em "ativo"
+  // para sempre. Traduz pela fonte unica; valor desconhecido nao altera o status.
+  const mappedStatus = mapLalamoveStatus(orderData.status);
   const order: Record<string, unknown> = {
     lalamove_id: orderData.orderId as string,
-    status: orderData.status as string,
+    ...(mappedStatus ? { status: mappedStatus } : {}),
     total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
     currency: priceBreakdown?.currency || 'BRL',
     share_link: orderData.shareLink as string || null,
@@ -532,7 +537,7 @@ async function syncOrderToDatabase(
   // Insert status history
   await supabase.from('lalamove_status_history').insert({
     order_id: updatedOrder.id,
-    status: orderData.status as string,
+    status: mappedStatus ?? (orderData.status as string),
     metadata: { source: 'api_sync' },
   });
 
@@ -662,7 +667,13 @@ async function syncActiveOrders(supabase: any): Promise<{ synced: number; errors
     // Etapa 031: a gravação das paradas devolve o resultado em vez de sumir no log.
     // Sem isto, uma parada recusada pelo banco deixava o pedido "sincronizado".
     const sincronizado = await syncOrderToDatabase(supabase, result.data as Record<string, unknown>);
-    if (sincronizado?.paradas && !sincronizado.paradas.ok) {
+    // Etapa 074: `null` = o UPDATE falhou. Antes isso nao entrava no relatorio e a
+    // gravacao quebrada ficava invisivel.
+    if (sincronizado === null) {
+      errors.push(`Order ${order.lalamove_id}: gravação local falhou`);
+      continue;
+    }
+    if (sincronizado.paradas && !sincronizado.paradas.ok) {
       errors.push(`Order ${order.lalamove_id}: paradas não gravadas (${sincronizado.paradas.erro}: ${sincronizado.paradas.mensagem})`);
     }
     synced++;
