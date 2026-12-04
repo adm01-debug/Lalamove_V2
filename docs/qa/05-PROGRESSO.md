@@ -225,7 +225,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > Provado com o handler real (`serve` e `createClient` interceptados): manager → **403** com **0 chamadas à Mapbox**;
   > admin → 200, filtro `{"user_id":"…","role":"admin"}`, 1 chamada (listagem) e `dry_run` sem `new_token`.
   > `deno check` limpo; `deno test rotation.test.ts` → 11 passed.
-- [ ] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
+- [x] 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role" — onda 1 — Média
 - [x] 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição — onda 1 — Média
   > O token de mapa é a credencial da empresa e saía inteiro para qualquer chamador com a chave públicavel (que está no
   > bundle). Feito: (1) `requireRole([admin, manager, operator])` antes de devolver o token — os perfis que abrem o mapa
@@ -244,7 +244,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > viewer -> 403 sem token; manager/admin/operator -> 200 com o token (o mapa continua carregando). `deno check` limpo
   > (precisou de cast `as { healthCheck?: boolean }`: `parsedBody.value` é `{}`); `tsc --noEmit` limpo; `vitest` de
   > `useMapboxToken` + `error-state` -> **13 passed**.
-- [ ] 048 — llm-wh: o proxy de webhook quebra a assinatura v3 da Lalamove — todo evento repassado por ele é recusado com 401 — onda 1 — Média
+- [x] 048 — llm-wh: o proxy de webhook quebra a assinatura v3 da Lalamove — todo evento repassado por ele é recusado com 401 — onda 1 — Média
 - [x] 049 — o campo que decide o efeito colateral do webhook (eventType) fica fora da assinatura HMAC, e a checagem de frescor é opcional — onda 1 — Média
   > A fórmula oficial assina só o bloco `data` (`security.ts:56-59`), mas o switch decide pelo `eventType`, que está fora
   > dele: uma chamada legítima capturada podia ser reapresentada como outro evento, e a assinatura continuava válida. O
