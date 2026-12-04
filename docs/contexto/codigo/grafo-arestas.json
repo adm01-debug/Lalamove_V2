@@ -463,11 +463,14 @@
    "src/lib/user-display.ts"
   ],
   "src/components/layout/MobileBottomNav.tsx": [
+   "src/components/layout/sidebar-config.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/drawer.tsx",
    "src/hooks/useActiveAlerts.ts",
    "src/hooks/usePendingApprovals.ts",
+   "src/hooks/usePermissions.ts",
    "src/hooks/usePrefetch.ts",
+   "src/lib/roles.ts",
    "src/lib/utils.ts"
   ],
   "src/components/layout/MobileSidebar.tsx": [
@@ -1082,9 +1085,11 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useDebouncedValue.ts",
    "src/hooks/useFuseSearch.ts",
+   "src/hooks/usePermissions.ts",
    "src/hooks/useTheme.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/postgrest.ts",
+   "src/lib/roles.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useContacts.ts": [

@@ -811,7 +811,7 @@
    "hooks_exportados": [
     "useCommandPaletteSearch"
    ],
-   "linhas": 239,
+   "linhas": 246,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -830,6 +830,7 @@
     "useLocation",
     "useMemo",
     "useNavigate",
+    "usePermissions",
     "useState",
     "useTheme"
    ],
@@ -838,7 +839,7 @@
    "usado_por_arquivos": [
     "src/components/CommandPaletteEnhanced.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useContacts.ts",
@@ -1880,13 +1881,15 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/components/auth/PermissionGate.tsx",
     "src/components/auth/ProtectedRoute.tsx",
     "src/components/dashboard/AIRouteChatbot.tsx",
+    "src/components/layout/MobileBottomNav.tsx",
     "src/components/layout/MobileSidebar.tsx",
     "src/components/layout/Sidebar.tsx",
+    "src/hooks/useCommandPaletteSearch.ts",
     "src/hooks/useContextualHints.ts",
     "src/hooks/useRole.ts",
     "src/pages/MapsSettingsPage.tsx",

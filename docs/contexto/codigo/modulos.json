@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 519,
+   "linhas": 525,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -19,6 +19,7 @@
     "useErrorHandler",
     "useFuseSearch",
     "useFuseSearchWithMatches",
+    "usePermissions",
     "useTheme"
    ],
    "hooks_definidos": [
@@ -29,9 +30,14 @@
     "alerts",
     "driver_approval_queue",
     "drivers",
-    "lalamove_orders"
+    "lalamove_orders",
+    "permissions",
+    "role_permissions",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_user_permissions"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -41,7 +47,11 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin",
+    "manager",
+    "operator"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -564,8 +574,8 @@
   {
    "modulo": "components/layout",
    "arquivos": 6,
-   "testes": 1,
-   "linhas": 1794,
+   "testes": 2,
+   "linhas": 1836,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1649,7 +1659,7 @@
    "modulo": "hooks",
    "arquivos": 85,
    "testes": 13,
-   "linhas": 16339,
+   "linhas": 16346,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

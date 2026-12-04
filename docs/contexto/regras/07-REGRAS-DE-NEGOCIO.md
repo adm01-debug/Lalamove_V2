@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4288792982` · branch `main` · 2026-12-04 15:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `53becb69cd` · branch `main` · 2026-12-04 16:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2186,7 +2186,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2154 testes em 217 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2160 testes em 219 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2380,12 +2380,14 @@ _nenhum item encontrado_
 | `supabase/functions/lalamove-token-refresh/session-renewal.test.ts` | 4 | refresh_token no tamanho mínimo é utilizável · refresh_token abaixo do mínimo não é utilizável · refresh_token vazio, nulo ou ausente não é utilizável · espaços nas pontas não contam como tamanho |
 | `scripts/db-audit/diff.test.mjs` | 3 | aceita estruturas identicas de bancos com identidades diferentes · retorna 1 e identifica objeto divergente · retorna 2 para manifesto invalido |
 | `src/__tests__/appRoutesSuspense.test.ts` | 3 | App.tsx — toda rota lazy tem Suspense (M-101) · a rota catch-all envolve NotFound no SuspenseWrapper · nenhuma rota do arquivo monta um componente lazy sem SuspenseWrapper |
+| `src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx` | 3 | MobileBottomNav — RBAC (etapa 258) · viewer não vê Aprovações, Pedidos nem atalhos restritos · manager vê Aprovações e os itens de gestão |
 | `src/components/map/__tests__/mapLoadBilling.test.tsx` | 3 | GoogleMapsCanvas — contagem de map load (etapa 80) · cobra o load no provedor google, não no mapbox · não cobra load quando o mapa não chega a ser instanciado |
 | `src/components/map/hooks/__tests__/parseExpectedRoute.test.ts` | 3 | parseExpectedRoute · aceita array de {lat,lng} com 2+ pontos · devolve null para valores que não são polyline válida |
 | `src/components/orders/OrderDetailModal.stops-error.test.ts` | 3 | OrderDetailModal — consulta de paradas propaga a falha · a queryFn de paradas lanca o erro do supabase · o aviso de erro cobre as secoes de codigos e de POD/POP |
 | `src/components/orders/StatusTimeline.test.tsx` | 3 | StatusTimeline — falha de leitura nao vira  · lista vazia de verdade mostra o estado vazio · erro de leitura aparece como erro e nao como lista vazia |
 | `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` | 3 | useActiveAlerts — assinatura em tempo real · ler alertas nao assina o canal (senao desmontar a tela mata o tempo real das outras) · a assinatura dedicada e quem chama o canal, respeitando o enabled |
 | `src/hooks/__tests__/useAlertGrouping.test.ts` | 3 | mapas de alerta · todo tipo do banco tem rótulo e ícone · cobre os tipos que já existem em produção |
+| `src/hooks/__tests__/useCommandPaletteSearch.papel.test.tsx` | 3 | useCommandPaletteSearch — recorte por papel (etapa 256) · viewer não recebe atalhos de admin na paleta · admin continua recebendo tudo |
 | `src/hooks/__tests__/useCronJobsHealth.test.ts` | 3 | useCronJobsHealth · deve retornar a saúde dos jobs de cron · deve propagar erro quando a RPC falha (ex.: sem permissão de admin) |
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
 | `src/hooks/__tests__/useLalamoveQuota.test.ts` | 3 | useLalamoveQuota · usa o count do banco quando a amostra de 2000 linhas é menor que a janela · não sinaliza truncamento quando a amostra cobre a janela |

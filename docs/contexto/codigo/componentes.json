@@ -284,7 +284,7 @@
     "CommandPaletteEnhanced"
    ],
    "export_default": null,
-   "linhas": 203,
+   "linhas": 209,
    "dominio": "components",
    "hooks_locais": [
     "useCommandPaletteSearch"
@@ -732,11 +732,12 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 324,
+   "linhas": 363,
    "dominio": "components/layout",
    "hooks_locais": [
     "useActiveAlerts",
     "useApprovalStats",
+    "usePermissions",
     "usePrefetch"
    ],
    "tabelas": [],

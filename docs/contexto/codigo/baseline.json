@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4288792982ce030233518f3f07dc5cd6398f19be",
+  "commit": "53becb69cdb2248ea1a7cecbc609a5ed28b62e96",
   "branch": "main",
-  "data_commit": "2026-12-04T12:26:21-03:00",
+  "data_commit": "2026-12-04T13:25:38-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "53becb6",
+    "data": "2026-12-04",
+    "assunto": "fix(nav): recorta paleta, sidebar e menu mobile por papel (etapas 256-258) (#705)"
+   },
    {
     "sha": "4288792",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "5cc23e9",
     "data": "2026-12-04",
     "assunto": "chore(deps): Bump zustand from 5.0.14 to 5.1.0 (#609)"
-   },
-   {
-    "sha": "1afa84a",
-    "data": "2026-12-04",
-    "assunto": "chore(deps): Bump recharts from 3.10.1 to 3.11.3 (#608)"
    }
   ],
-  "arquivos_mudados_7d": 391,
+  "arquivos_mudados_7d": 398,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 46
+    "mudancas": 47
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 30
    },
    {
     "pasta": "src/components/orders",
     "mudancas": 28
-   },
-   {
-    "pasta": "src/components/layout",
-    "mudancas": 26
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "src/components/auth",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -266,11 +266,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/new-device-alert/index.ts",
-    "mudancas": 8
+    "arquivo": "src/components/auth/ProtectedRoute.tsx",
+    "mudancas": 7
    },
    {
-    "arquivo": "src/components/auth/ProtectedRoute.tsx",
+    "arquivo": "src/components/layout/sidebar-config.ts",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1281,
-  "arquivos_codigo": 843,
-  "linhas_codigo": 155169,
+  "arquivos_total": 1283,
+  "arquivos_codigo": 845,
+  "linhas_codigo": 155336,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 95,
   "migrations": 227,
   "cron_jobs": 25,
-  "testes": 268,
+  "testes": 270,
   "workflows": 5,
   "scripts": 110,
   "docs_md": 115
@@ -527,12 +527,12 @@
    "linhas": 31
   },
   "src/components": {
-   "arquivos": 173,
-   "linhas": 31088
+   "arquivos": 174,
+   "linhas": 31192
   },
   "src/hooks": {
-   "arquivos": 130,
-   "linhas": 21350
+   "arquivos": 131,
+   "linhas": 21411
   },
   "src/i18n": {
    "arquivos": 1,
@@ -544,7 +544,7 @@
   },
   "src/lib": {
    "arquivos": 81,
-   "linhas": 6398
+   "linhas": 6400
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -740,15 +740,7 @@
   "rotas_sem_protecao": [
    "/mfa-enroll"
   ],
-  "menu_visivel_sem_acesso": [
-   "Alertas -> /alerts (menu: todos; rota: operator)",
-   "Avaliações -> /evaluations (menu: todos; rota: operator)",
-   "Incidentes -> /incidents (menu: todos; rota: operator)",
-   "Contatos -> /contacts (menu: todos; rota: operator)",
-   "Motoristas -> /drivers (menu: todos; rota: operator)",
-   "Operações Lalamove -> /lalamove-operacoes (menu: todos; rota: operator)",
-   "Pedidos -> /orders (menu: todos; rota: operator)"
-  ],
+  "menu_visivel_sem_acesso": [],
   "componentes_ambiguos": [],
   "menu_sem_destino": [],
   "edges_orfas": [

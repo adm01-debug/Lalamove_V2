@@ -4111,11 +4111,13 @@
    "destino": "/alerts",
    "grupo": "Notificações",
    "papel_do_grupo": null,
-   "papeis": [],
+   "papeis": [
+    "operator"
+   ],
    "papeis_nao_resolvidos": null,
    "badge": "alerts",
    "definido_em": "src/components/layout/sidebar-config.ts",
-   "papel_efetivo": null,
+   "papel_efetivo": "operator",
    "resolve_para": "src/pages/AlertsPage.tsx"
   },
   {
@@ -4163,11 +4165,13 @@
    "destino": "/evaluations",
    "grupo": "Operações",
    "papel_do_grupo": null,
-   "papeis": [],
+   "papeis": [
+    "operator"
+   ],
    "papeis_nao_resolvidos": null,
    "badge": null,
    "definido_em": "src/components/layout/sidebar-config.ts",
-   "papel_efetivo": null,
+   "papel_efetivo": "operator",
    "resolve_para": "src/pages/EvaluationsPage.tsx"
   },
   {
@@ -4175,11 +4179,13 @@
    "destino": "/incidents",
    "grupo": "Operações",
    "papel_do_grupo": null,
-   "papeis": [],
+   "papeis": [
+    "operator"
+   ],
    "papeis_nao_resolvidos": null,
    "badge": "incidents",
    "definido_em": "src/components/layout/sidebar-config.ts",
-   "papel_efetivo": null,
+   "papel_efetivo": "operator",
    "resolve_para": "src/pages/IncidentsPage.tsx"
   },
   {
@@ -4211,11 +4217,13 @@
    "destino": "/contacts",
    "grupo": "Principal",
    "papel_do_grupo": null,
-   "papeis": [],
+   "papeis": [
+    "operator"
+   ],
    "papeis_nao_resolvidos": null,
    "badge": null,
    "definido_em": "src/components/layout/sidebar-config.ts",
-   "papel_efetivo": null,
+   "papel_efetivo": "operator",
    "resolve_para": "src/pages/ContactsPage.tsx"
   },
   {
@@ -4247,11 +4255,13 @@
    "destino": "/drivers",
    "grupo": "Principal",
    "papel_do_grupo": null,
-   "papeis": [],
+   "papeis": [
+    "operator"
+   ],
    "papeis_nao_resolvidos": null,
    "badge": null,
    "definido_em": "src/components/layout/sidebar-config.ts",
-   "papel_efetivo": null,
+   "papel_efetivo": "operator",
    "resolve_para": "src/pages/DriversPage.tsx"
   },
   {
@@ -4259,11 +4269,13 @@
    "destino": "/lalamove-operacoes",
    "grupo": "Principal",
    "papel_do_grupo": null,
-   "papeis": [],
+   "papeis": [
+    "operator"
+   ],
    "papeis_nao_resolvidos": null,
    "badge": null,
    "definido_em": "src/components/layout/sidebar-config.ts",
-   "papel_efetivo": null,
+   "papel_efetivo": "operator",
    "resolve_para": "src/pages/LalamoveOperationsPage.tsx"
   },
   {
@@ -4271,11 +4283,13 @@
    "destino": "/orders",
    "grupo": "Principal",
    "papel_do_grupo": null,
-   "papeis": [],
+   "papeis": [
+    "operator"
+   ],
    "papeis_nao_resolvidos": null,
    "badge": null,
    "definido_em": "src/components/layout/sidebar-config.ts",
-   "papel_efetivo": null,
+   "papel_efetivo": "operator",
    "resolve_para": "src/pages/OrdersPage.tsx"
   },
   {

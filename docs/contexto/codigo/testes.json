@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 268,
+ "total": 270,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 9,
   "edge (deno)": 80,
   "guard (node --test)": 34,
-  "unit (vitest)": 135
+  "unit (vitest)": 137
  },
  "onde_ficam": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 77
+   "arquivos": 79
   },
   {
    "padrao": "guards em scripts/",
@@ -584,6 +584,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 56,
+   "testa": [
+    "src/components/layout/MobileBottomNav.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/layout/sidebar-config.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 64,
@@ -852,6 +861,15 @@
     "src/hooks/useAuth.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCommandPaletteSearch.papel.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 54,
+   "testa": [
+    "src/hooks/useCommandPaletteSearch.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useContractVersionUsage.trend.test.ts",
@@ -1344,7 +1362,7 @@
   {
    "arquivo": "src/lib/__tests__/sidebarRoutes.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 85,
+   "linhas": 87,
    "testa": [],
    "casos": 2
   },
@@ -2483,6 +2501,7 @@
   "src/components/dashboard/UAPIStatusCards.tsx": 1,
   "src/components/lalamove/UapiSessionRequired.tsx": 1,
   "src/components/lalamove/UapiStatementPanel.tsx": 1,
+  "src/components/layout/MobileBottomNav.tsx": 1,
   "src/components/layout/sidebar-config.ts": 1,
   "src/components/map/GoogleMapsCanvas.tsx": 1,
   "src/components/map/MapHUD.tsx": 1,
@@ -2516,6 +2535,7 @@
   "src/hooks/useApprovalActions.ts": 1,
   "src/hooks/useAuth.tsx": 1,
   "src/hooks/useCacheViews.ts": 1,
+  "src/hooks/useCommandPaletteSearch.ts": 1,
   "src/hooks/useContractVersionUsage.ts": 1,
   "src/hooks/useContractVersionUsageMonthly.ts": 1,
   "src/hooks/useCronJobsHealth.ts": 1,
@@ -2747,7 +2767,6 @@
    "src/hooks/useAuthLogs.ts",
    "src/hooks/useBitrix24.ts",
    "src/hooks/useCachedStats.ts",
-   "src/hooks/useCommandPaletteSearch.ts",
    "src/hooks/useContacts.ts",
    "src/hooks/useContextualHints.ts",
    "src/hooks/useContractV1SunsetReadiness.ts",
