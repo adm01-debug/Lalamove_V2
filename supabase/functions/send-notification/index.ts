@@ -52,6 +52,7 @@ import {
 } from "./static-map.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { isFallbackChannelSuportado } from "./fallback-channels.ts";
 
 // verify_jwt=true so a valid JWT is required, but that includes ordinary
 // authenticated users, not just internal service_role callers. metadata.recipients
@@ -1001,7 +1002,25 @@ serve(async (req) => {
       const needFallback = (anyAttempted && !anySucceeded) || (!anyAttempted);
       if (needFallback && cfg.fallback_channel) {
         const fallbackRecipients = cfg.fallback_recipients ?? [];
-        if (fallbackRecipients.length > 0) {
+        // O CHECK de fallback_channel aceita 'bitrix24' (migration 20260712221144),
+        // mas o Bitrix24 precisa de bitrix24_user_ids numericos, nao de um
+        // destinatario em texto: `dispatch` cairia no default com
+        // "Unsupported channel". Recusa aqui, com motivo, e registra em alerts_sent
+        // para o alerta nao sumir sem rastro.
+        if (!isFallbackChannelSuportado(cfg.fallback_channel)) {
+          logger.error(
+            `[Notification] fallback_channel '${cfg.fallback_channel}' nao e valido como canal de contingencia ` +
+              `(use notify_bitrix24_task + bitrix24_user_ids); nenhum fallback enviado`,
+          );
+          await recordNotificationLog(
+            supabase,
+            alert_id,
+            cfg.fallback_channel,
+            (fallbackRecipients[0] ?? ""),
+            false,
+            `fallback_channel '${cfg.fallback_channel}' nao suportado como contingencia`,
+          );
+        } else if (fallbackRecipients.length > 0) {
           logger.log(
             `[Notification] Triggering fallback channel: ${cfg.fallback_channel}`,
           );
