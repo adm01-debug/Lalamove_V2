@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { HighlightText } from '@/components/ui/highlight-match';
 import type { WithMatches } from '@/hooks/useFuseSearch';
 import { forwardRef } from 'react';
+import { formatCurrency, formatDateTime } from '@/lib/format';
 
 const statusConfig: Record<OrderStatus, { label: string; variant: 'success' | 'warning' | 'destructive' | 'info' | 'muted' | 'live' | 'pending' }> = {
   PENDING: { label: 'Pendente', variant: 'pending' },
@@ -28,13 +29,6 @@ const vehicleIcons: Record<string, string> = {
   UV_FIORINO: '🚚', TRUCK: '🚛', TRUCK330: '🚛', TRUCK175: '🚛',
 };
 
-function formatDate(date: Date): string {
-  return date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-}
-
-function formatCurrency(value: number, currency: string): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);
-}
 
 interface OrderCardProps {
   order: Order;
@@ -125,7 +119,7 @@ export const OrderCard = forwardRef<HTMLDivElement, OrderCardProps>(function Ord
           <div className="flex items-center justify-between pt-2 border-t border-border/30">
             <div className="flex items-center gap-1.5 text-sm">
               <Clock className="w-4 h-4 text-muted-foreground" />
-              <span className="text-muted-foreground">{formatDate(order.scheduledAt)}</span>
+              <span className="text-muted-foreground">{formatDateTime(order.scheduledAt)}</span>
             </div>
             <span className="font-bold text-foreground bg-gradient-to-r from-success/15 to-emerald/10 px-2.5 py-1 rounded-lg border border-success/20">
               {formatCurrency(order.totalCost, order.currency)}

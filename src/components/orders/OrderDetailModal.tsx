@@ -50,6 +50,7 @@ import { OrderGeoEvents } from './OrderGeoEvents';
 import { evaluateOrderOperation, validatePriorityFee } from '@/lib/lalamoveOrderEdit';
 import { changeDriverReasonOptions, cancelOrderReasonOptions } from '@/lib/lalamoveReasons';
 import { useFleetMutation, UapiError } from '@/hooks/useLalamoveUapi';
+import { formatCurrency, formatDateTime } from '@/lib/format';
 
 
 interface OrderDetailModalProps {
@@ -424,19 +425,6 @@ function OrderActions({ order, onOpenChange }: { order: Order; onOpenChange: (op
   );
 }
 
-function formatDate(date: Date): string {
-  return date.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
-function formatCurrency(value: number, currency: string): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);
-}
 
 // forwardRef aqui evita warnings quando este modal está dentro de animações/layout
 interface StopProof {
@@ -833,7 +821,7 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
                   <p className="text-xs text-muted-foreground uppercase tracking-wide">Agendado para</p>
                   <p className="text-sm text-foreground flex items-center gap-1 mt-1">
                     <Clock className="w-4 h-4 text-muted-foreground" />
-                    {formatDate(order.scheduledAt)}
+                    {formatDateTime(order.scheduledAt)}
                   </p>
                 </div>
                 <div>
@@ -845,13 +833,13 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
                 {order.estimatedDelivery && (
                   <div>
                     <p className="text-xs text-muted-foreground uppercase tracking-wide">Previsão de Entrega</p>
-                    <p className="text-sm text-foreground mt-1">{formatDate(order.estimatedDelivery)}</p>
+                    <p className="text-sm text-foreground mt-1">{formatDateTime(order.estimatedDelivery)}</p>
                   </div>
                 )}
                 {order.actualDelivery && (
                   <div>
                     <p className="text-xs text-muted-foreground uppercase tracking-wide">Entrega Real</p>
-                    <p className="text-sm text-foreground mt-1">{formatDate(order.actualDelivery)}</p>
+                    <p className="text-sm text-foreground mt-1">{formatDateTime(order.actualDelivery)}</p>
                   </div>
                 )}
               </div>

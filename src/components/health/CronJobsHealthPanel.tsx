@@ -4,16 +4,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Clock, CheckCircle2, XCircle, AlertTriangle, ShieldAlert } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCronJobsHealth, type CronJobHealth } from '@/hooks/useCronJobsHealth';
+import { formatDateTime } from '@/lib/format';
 
 const formatDuration = (ms: number | null): string => {
   if (ms === null || Number.isNaN(ms)) return '—';
   if (ms < 1000) return `${Math.round(ms)}ms`;
   return `${(ms / 1000).toFixed(2)}s`;
-};
-
-const formatDateTime = (iso: string | null): string => {
-  if (!iso) return 'Nunca executado';
-  return new Date(iso).toLocaleString('pt-BR');
 };
 
 interface StatusVisual {
@@ -60,7 +56,7 @@ const CronJobCard = ({ job }: { job: CronJobHealth }) => {
       <dl className="grid grid-cols-2 gap-2 text-sm">
         <div>
           <dt className="text-muted-foreground">Última execução</dt>
-          <dd>{formatDateTime(job.last_run_started)}</dd>
+          <dd>{job.last_run_started ? formatDateTime(job.last_run_started) : 'Nunca executado'}</dd>
         </div>
         <div>
           <dt className="text-muted-foreground">Duração</dt>

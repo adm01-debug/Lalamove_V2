@@ -21,6 +21,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { HoverPreview } from '@/components/ui/hover-preview';
 import { BatchActionsToolbar } from './BatchActionsToolbar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { formatCurrency, formatTime } from '@/lib/format';
 
 interface OrdersTableProps {
   orders: Order[];
@@ -63,14 +64,6 @@ const vehicleIcons: Record<string, string> = {
   TRUCK: '🚛',
 };
 
-function formatTime(date: Date | string): string {
-  const d = typeof date === 'string' ? new Date(date) : date;
-  return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-}
-
-function formatCurrency(value: number, currency: string): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(value);
-}
 
 // Mobile card view for orders
 function OrderCard({ 
