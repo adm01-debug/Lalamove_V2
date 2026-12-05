@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd45a8a75e` · branch `main` · 2026-12-05 08:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b6b650147` · branch `main` · 2026-12-05 09:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1259,6 +1259,10 @@ _nenhum item encontrado_
 - **generateFingerprint()** — `src/hooks/useDeviceDetection.ts`
   ```
   const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); if (ctx) { ctx.textBaseline = 'top'; ctx.font = '14px Arial'; ctx.fillText('fingerprint', 2, 2); } const components = [ navigator.userAgent, navigator.language, screen.width + 'x' + screen.height, screen.colorDepth, new Date().getTimezoneOffset(), navigator.hardwareConcurrency || 'unknown', canvas.toDataURL(), ]; // Simple hash function const str = components.join('|'); let hash = 0; for (let i = 0; i < str.len …
+  ```
+- **invalidarMotorista(queryClient: ReturnType<typeof useQueryClient>, id: string)** — `src/hooks/useDrivers.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: ['drivers'] }); queryClient.invalidateQueries({ queryKey: ['driver', id] });
   ```
 - **recalculateDriverRiskScore(driverId: string)** — `src/hooks/useIncidents.ts`
   ```

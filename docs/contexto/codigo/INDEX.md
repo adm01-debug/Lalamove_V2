@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd45a8a75e464432e0b6532db3178a136e1dd633` (2026-12-05T05:59:20-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `3b6b6501477c33613aebffec322d5e38d1172fe2` (2026-12-05T06:07:57-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1309 |
 | arquivos_codigo | 862 |
-| linhas_codigo | 157227 |
+| linhas_codigo | 157238 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10706 nós · 22479 arestas · 745 comunidades · grafo do commit `bd45a8a7`
-- comunidades maiores: cn (273), vitest (170), lucide-react (153), geo-gateway/index.ts (116), useAuth (111), badge.tsx (110), button.tsx (106), App.tsx (104), ref_node_url (100), DashboardRedesigned.tsx (99), send-notification/index.ts (94), mapbox.ts (89)
+- 10707 nós · 22487 arestas · 759 comunidades · grafo do commit `3b6b6501`
+- comunidades maiores: cn (240), lucide-react (227), vitest (197), Bloco 1 — Botão "Voltar" global (21–40) (151), geo-gateway/index.ts (132), MessagingSettingsPage.tsx (129), DashboardRedesigned.tsx (117), react (106), 4. Componentes, hooks, libs e estado — **revisado** (105), ref_node_url (95), send-notification/index.ts (92), job-worker/index.ts (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (117)
+- docs/qa/05-PROGRESSO.md (118)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `3b6b650` fix(motoristas): detalhe do motorista deixa de mostrar dado velho apos aprovar ou bloquear (etapa 290) (#753)
 - 2026-12-05 `bd45a8a` fix(pedidos): pagina invalida na URL nao derruba mais a tela (etapa 268) (#756)
 - 2026-12-05 `af56acd` docs(progresso): marca 098, 193, 195, 197 e 260 como resolvidas (#761)
 - 2026-12-05 `b947acb` docs(progresso): marca 232, 271 e 277 como resolvidas (#759)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-05 `0196819` fix(relatorios): exportacao e painel buscam o periodo inteiro, nao a fatia de 1000 (etapa 217) (#744)
 - 2026-12-05 `f5ccac8` fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)
 - 2026-12-05 `4d55959` fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)
-- 2026-12-05 `1bd3946` fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "bd45a8a75e464432e0b6532db3178a136e1dd633",
+  "commit": "3b6b6501477c33613aebffec322d5e38d1172fe2",
   "branch": "main",
-  "data_commit": "2026-12-05T05:59:20-03:00",
+  "data_commit": "2026-12-05T06:07:57-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "3b6b650",
+    "data": "2026-12-05",
+    "assunto": "fix(motoristas): detalhe do motorista deixa de mostrar dado velho apos aprovar ou bloquear (etapa 290) (#753)"
+   },
    {
     "sha": "bd45a8a",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "40d60cc",
     "data": "2026-12-04",
     "assunto": "fix(ci): destrava os testes de integracao Deno e documenta o workflow de migrations (#732)"
-   },
-   {
-    "sha": "66a18f9",
-    "data": "2026-12-04",
-    "assunto": "docs(agentes): deploy de edge e automatico e as contagens saem de comando (etapas 063, 065, 100, 101) (#730)"
    }
   ],
   "arquivos_mudados_7d": 450,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 117
+    "mudancas": 118
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 99
+    "mudancas": 98
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 117
+    "mudancas": 118
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -266,6 +266,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/useDrivers.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/useLalamove.ts",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 5
-   },
-   {
-    "arquivo": "docs/agentes/mensageria.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1309,
   "arquivos_codigo": 862,
-  "linhas_codigo": 157227,
+  "linhas_codigo": 157238,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -532,7 +532,7 @@
   },
   "src/hooks": {
    "arquivos": 134,
-   "linhas": 21936
+   "linhas": 21947
   },
   "src/i18n": {
    "arquivos": 1,
