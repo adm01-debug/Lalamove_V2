@@ -429,7 +429,10 @@ jobs:
         run: |
           # Só as funções puras de geometria: elas não dependem de auth/alert_type,
           # então rodam num Postgres limpo. Etapa 17 do plano Google Maps.
-          sed -n '277,345p' supabase/migrations/20261122130100_geo_foundation.sql \
+          # Faixa por marcador de secao, nao por numero de linha: editar o arquivo
+          # acima desloca os numeros e o sed cortava no meio de um CREATE (2026-12-13).
+          awk '/^-- 8\. Funcoes de geometria/{on=1} /^-- 9\. Trigger/{on=0} on' \
+            supabase/migrations/20261122130100_geo_foundation.sql \
             | psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1
       - name: Run known-value asserts
         env:
@@ -466,10 +469,11 @@ jobs:
           MIG=supabase/migrations/20261122130100_geo_foundation.sql
           psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1 \
             -f supabase/tests/fixtures/geo_trigger_schema.sql
-          for range in 277,341 347,387 389,533; do
-            sed -n "${range}p" "$MIG" \
-              | psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1
-          done
+          # Faixa por marcador de secao, nao por numero de linha (ver job geo-sql-tests).
+          awk '/^-- 6\. active_tracking/{on=1} /^-- 8\. Funcoes de geometria/{on=0} on' "$MIG" \
+            | psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1
+          awk '/^-- 8\. Funcoes de geometria/{on=1} /^-- 10\. alert_configurations/{on=0} on' "$MIG" \
+            | psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1
       - name: Run geo trigger behaviour asserts
         env:
           PGPASSWORD: postgres
