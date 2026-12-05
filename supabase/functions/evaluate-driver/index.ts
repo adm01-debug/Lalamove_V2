@@ -9,6 +9,7 @@ import { requireRole } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { riskLevelFromScore, type RiskLevel } from "../_shared/risk.ts";
+import { calculateRiskAnalysis, type RiskAnalysis, type RiskFactor } from "./risk.ts";
 
 // ============= TYPES =============
 
@@ -57,20 +58,6 @@ interface DriverStats {
   avgDelayMinutes: number;
 }
 
-interface RiskFactor {
-  factor: string;
-  score: number;
-  weight: number;
-  description: string;
-}
-
-interface RiskAnalysis {
-  score: number;
-  level: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-  factors: RiskFactor[];
-  reasons: string[];
-}
-
 interface EvaluationResult {
   approved: boolean;
   requiresManualApproval: boolean;
@@ -84,209 +71,7 @@ interface EvaluationResult {
 }
 
 // ============= RISK CALCULATOR =============
-
-const WEIGHTS = {
-  LOW_DELIVERIES: 2.0,
-  HIGH_FAILURE_RATE: 3.0,
-  RECENT_INCIDENTS: 2.5,
-  CRITICAL_INCIDENTS: 4.0,
-  DELAYS: 1.5,
-  FIRST_DELIVERY: 1.0,
-  LOW_RATING: 2.0,
-  CANCELLATIONS: 1.5
-};
-
-function calculateRiskAnalysis(
-  stats: DriverStats, 
-  incidentCount: number, 
-  hasCriticalIncidents: boolean,
-  driverRating: number
-): RiskAnalysis {
-  const factors: RiskFactor[] = [];
-  let totalScore = 0;
-
-  // Factor 1: Experiência (entregas totais)
-  if (stats.totalDeliveries === 0) {
-    factors.push({
-      factor: 'FIRST_DELIVERY',
-      score: 5.0,
-      weight: WEIGHTS.FIRST_DELIVERY,
-      description: 'Primeira entrega com este motorista'
-    });
-    totalScore += 5.0 * WEIGHTS.FIRST_DELIVERY;
-  } else if (stats.totalDeliveries < 10) {
-    const score = 3.0;
-    factors.push({
-      factor: 'LOW_DELIVERIES',
-      score,
-      weight: WEIGHTS.LOW_DELIVERIES,
-      description: `Apenas ${stats.totalDeliveries} entregas registradas`
-    });
-    totalScore += score * WEIGHTS.LOW_DELIVERIES;
-  } else if (stats.totalDeliveries < 30) {
-    const score = 1.5;
-    factors.push({
-      factor: 'LOW_DELIVERIES',
-      score,
-      weight: WEIGHTS.LOW_DELIVERIES,
-      description: 'Motorista com experiência limitada'
-    });
-    totalScore += score * WEIGHTS.LOW_DELIVERIES;
-  }
-
-  // Factor 2: Taxa de falha
-  if (stats.failureRate > 20) {
-    const score = 8.0;
-    factors.push({
-      factor: 'HIGH_FAILURE_RATE',
-      score,
-      weight: WEIGHTS.HIGH_FAILURE_RATE,
-      description: `Taxa de falha muito alta: ${stats.failureRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.HIGH_FAILURE_RATE;
-  } else if (stats.failureRate > 15) {
-    const score = 6.0;
-    factors.push({
-      factor: 'HIGH_FAILURE_RATE',
-      score,
-      weight: WEIGHTS.HIGH_FAILURE_RATE,
-      description: `Taxa de falha alta: ${stats.failureRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.HIGH_FAILURE_RATE;
-  } else if (stats.failureRate > 10) {
-    const score = 3.0;
-    factors.push({
-      factor: 'HIGH_FAILURE_RATE',
-      score,
-      weight: WEIGHTS.HIGH_FAILURE_RATE,
-      description: `Taxa de falha preocupante: ${stats.failureRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.HIGH_FAILURE_RATE;
-  }
-
-  // Factor 3: Incidentes
-  if (hasCriticalIncidents) {
-    const score = 9.0;
-    factors.push({
-      factor: 'CRITICAL_INCIDENTS',
-      score,
-      weight: WEIGHTS.CRITICAL_INCIDENTS,
-      description: 'Histórico de incidentes críticos'
-    });
-    totalScore += score * WEIGHTS.CRITICAL_INCIDENTS;
-  } else if (incidentCount > 5) {
-    const score = 6.0;
-    factors.push({
-      factor: 'RECENT_INCIDENTS',
-      score,
-      weight: WEIGHTS.RECENT_INCIDENTS,
-      description: `${incidentCount} incidentes registrados`
-    });
-    totalScore += score * WEIGHTS.RECENT_INCIDENTS;
-  } else if (incidentCount > 2) {
-    const score = 3.0;
-    factors.push({
-      factor: 'RECENT_INCIDENTS',
-      score,
-      weight: WEIGHTS.RECENT_INCIDENTS,
-      description: `${incidentCount} incidentes no histórico`
-    });
-    totalScore += score * WEIGHTS.RECENT_INCIDENTS;
-  }
-
-  // Factor 4: Atrasos
-  if (stats.avgDelayMinutes > 30) {
-    const score = 4.0;
-    factors.push({
-      factor: 'DELAYS',
-      score,
-      weight: WEIGHTS.DELAYS,
-      description: `Média de ${stats.avgDelayMinutes.toFixed(0)} minutos de atraso`
-    });
-    totalScore += score * WEIGHTS.DELAYS;
-  } else if (stats.avgDelayMinutes > 15) {
-    const score = 2.0;
-    factors.push({
-      factor: 'DELAYS',
-      score,
-      weight: WEIGHTS.DELAYS,
-      description: 'Histórico de atrasos frequentes'
-    });
-    totalScore += score * WEIGHTS.DELAYS;
-  }
-
-  // Factor 5: Rating baixo
-  if (driverRating < 3) {
-    const score = 5.0;
-    factors.push({
-      factor: 'LOW_RATING',
-      score,
-      weight: WEIGHTS.LOW_RATING,
-      description: `Avaliação muito baixa: ${driverRating.toFixed(1)}`
-    });
-    totalScore += score * WEIGHTS.LOW_RATING;
-  } else if (driverRating < 4) {
-    const score = 2.5;
-    factors.push({
-      factor: 'LOW_RATING',
-      score,
-      weight: WEIGHTS.LOW_RATING,
-      description: `Avaliação abaixo da média: ${driverRating.toFixed(1)}`
-    });
-    totalScore += score * WEIGHTS.LOW_RATING;
-  }
-
-  // Factor 6: Cancelamentos
-  const cancellationRate = stats.totalDeliveries > 0 
-    ? (stats.cancelledDeliveries / stats.totalDeliveries) * 100 
-    : 0;
-  
-  if (cancellationRate > 15) {
-    const score = 4.0;
-    factors.push({
-      factor: 'CANCELLATIONS',
-      score,
-      weight: WEIGHTS.CANCELLATIONS,
-      description: `Taxa de cancelamento alta: ${cancellationRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.CANCELLATIONS;
-  } else if (cancellationRate > 10) {
-    const score = 2.0;
-    factors.push({
-      factor: 'CANCELLATIONS',
-      score,
-      weight: WEIGHTS.CANCELLATIONS,
-      description: `Taxa de cancelamento preocupante: ${cancellationRate.toFixed(1)}%`
-    });
-    totalScore += score * WEIGHTS.CANCELLATIONS;
-  }
-
-  // Normalizar score (0-10)
-  const normalizedScore = factors.length > 0 
-    ? Math.min(10, totalScore / factors.length) 
-    : 0;
-
-  // Determinar risk level (cortes unicos em _shared/risk.ts, iguais aos da UI)
-  const level: RiskLevel = riskLevelFromScore(normalizedScore);
-
-  // Gerar razões
-  const reasons: string[] = [];
-  if (level === 'CRITICAL') {
-    reasons.push('BLOQUEIO RECOMENDADO: Risco crítico identificado');
-  } else if (level === 'HIGH') {
-    reasons.push('APROVAÇÃO MANUAL OBRIGATÓRIA: Alto risco');
-  } else if (level === 'MEDIUM') {
-    reasons.push('ATENÇÃO: Monitoramento recomendado');
-  }
-  factors.forEach(f => reasons.push(f.description));
-
-  return {
-    score: Math.round(normalizedScore * 10) / 10,
-    level,
-    factors,
-    reasons
-  };
-}
+// A formula e os cortes vivem em ./risk.ts e ../_shared/risk.ts (etapa 091).
 
 // ============= DECISION MAKER =============
 
@@ -706,7 +491,7 @@ serve(async (req) => {
     // C-003: os numeros do corpo SO valem para chamador confiavel (job-worker
     // com service_role). Para operador no painel eles eram o caminho mais curto
     // para bloquear um motorista: 100 entregas, 100 falhas e nota 1 inventadas
-    // davam score >= 8 e disparavam o bloqueio automatico.
+    // davam risco critico e disparavam o bloqueio automatico.
     let stats: DriverStats;
     const payloadEstatistico = chamadorConfiavel && parseResult.data.totalDeliveries !== undefined && parseResult.data.totalDeliveries !== null;
     if (payloadEstatistico) {
@@ -750,12 +535,18 @@ serve(async (req) => {
       }
     }
 
-    // Calculate risk analysis
+    // Calculate risk analysis (etapa 091: soma ponderada, ver ./risk.ts).
+    // A recencia sai do pedido mais recente ja buscado acima; os pedidos vem
+    // ordenados por created_at desc, entao [0] e o mais novo.
+    const pedidoMaisRecente = (orders && orders.length > 0)
+      ? ((orders[0] as { created_at?: string | null }).created_at ?? null)
+      : null;
     const riskAnalysis = calculateRiskAnalysis(
       stats,
       incidentCount,
       hasCriticalIncidents,
-      (chamadorConfiavel ? parseResult.data.rating : null) ?? evaluatedDriver.rating ?? 5
+      (chamadorConfiavel ? parseResult.data.rating : null) ?? evaluatedDriver.rating ?? 5,
+      pedidoMaisRecente,
     );
 
     // O valor digitado na regra e o que soma: a tela e o texto de
@@ -763,11 +554,9 @@ serve(async (req) => {
     const finalScore = Math.min(10, riskAnalysis.score + ruleBonus);
     riskAnalysis.score = Math.round(finalScore * 10) / 10;
 
-    // Recalculate level with final score
-    if (riskAnalysis.score >= 8) riskAnalysis.level = 'CRITICAL';
-    else if (riskAnalysis.score >= 5) riskAnalysis.level = 'HIGH';
-    else if (riskAnalysis.score >= 3) riskAnalysis.level = 'MEDIUM';
-    else riskAnalysis.level = 'LOW';
+    // Mesma funcao de cortes de ./../_shared/risk.ts: ter uma copia aqui fazia o
+    // bonus de regra mudar de faixa com numeros diferentes dos do calculo.
+    riskAnalysis.level = riskLevelFromScore(riskAnalysis.score);
 
     // Add rule factors to reasons
     if (ruleFactors.length > 0) {
