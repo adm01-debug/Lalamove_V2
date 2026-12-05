@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `436a6076d03e29570cbdef5c3ccbfffe08b38225` (2026-12-05T02:53:50-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f010daf80b2d108c59c18b582c22ba3a350a6e2e` (2026-12-05T03:20:01-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1308 |
 | arquivos_codigo | 861 |
-| linhas_codigo | 157004 |
+| linhas_codigo | 157110 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -75,14 +75,14 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/auth | 0 | 0 | 9 | 5 | 2 | 5 |
 | components/dashboard | 0 | 0 | 13 | 45 | 5 | 8 |
 | components/lalamove | 0 | 0 | 6 | 8 | 1 | 0 |
-| components/layout | 0 | 0 | 6 | 177 | 15 | 40 |
+| components/layout | 0 | 0 | 6 | 178 | 15 | 40 |
 | components/map | 0 | 0 | 20 | 22 | 2 | 4 |
 | components/orders | 0 | 0 | 10 | 37 | 7 | 8 |
 | components/ui | 0 | 0 | 63 | 8 | 0 | 0 |
 | functions | 0 | 0 | 104 | 0 | 8 | 49 |
-| hooks | 0 | 0 | 85 | 231 | 16 | 55 |
+| hooks | 0 | 0 | 85 | 232 | 16 | 55 |
 | lib | 0 | 0 | 45 | 8 | 3 | 0 |
-| pages | 49 | 56 | 57 | 215 | 15 | 55 |
+| pages | 49 | 56 | 57 | 216 | 15 | 55 |
 | pages/map-tools | 0 | 0 | 7 | 9 | 1 | 0 |
 | pages/reports | 0 | 0 | 5 | 1 | 0 | 3 |
 | pages/settings | 0 | 0 | 5 | 1 | 0 | 1 |
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10696 nós · 22461 arestas · 754 comunidades · grafo do commit `436a6076`
-- comunidades maiores: cn (235), MessagingSettingsPage.tsx (175), lucide-react (168), geo-gateway/index.ts (130), react (123), vitest (112), job-worker/index.ts (97), send-notification/index.ts (94), ref_node_url (94), 4. Componentes, hooks, libs e estado — **revisado** (92), client.ts (79), AlertsPage.tsx (76)
+- 10701 nós · 22473 arestas · 765 comunidades · grafo do commit `f010daf8`
+- comunidades maiores: cn (289), react (213), button.tsx (167), geo-gateway/index.ts (138), badge.tsx (128), DashboardRedesigned.tsx (102), job-worker/index.ts (97), RolesPage.tsx (96), ref_node_url (94), send-notification/index.ts (80), NewOrderDialog.tsx (79), package.json (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (110)
+- docs/qa/05-PROGRESSO.md (111)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/job-worker/index.ts (9)
 - supabase/functions/lalamove-webhook/index.ts (9)
 - supabase/functions/lalamove-token-refresh/index.ts (8)
-- docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (7)
+- supabase/functions/evaluate-driver/index.ts (7)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `f010daf` fix(pedidos): cartoes de estatistica contam no banco, nao na pagina de 20 (etapa 230) (#751)
 - 2026-12-05 `436a607` fix(paineis): totais vem de count exato no banco, nao da fatia de 1000 (etapa 215) (#748)
 - 2026-12-05 `43f75f1` test(priority-fee): protege a guarda que impede taxa fantasma quando a Lalamove recusa (etapa 073) (#749)
 - 2026-12-05 `b99eeea` docs(progresso): marca 027, 073, 215, 216 e 270 como resolvidas (#750)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `099e22c` fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)
 - 2026-12-04 `8f0c662` chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)
 - 2026-12-04 `ec4da6c` fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)
-- 2026-12-04 `15c3a88` fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

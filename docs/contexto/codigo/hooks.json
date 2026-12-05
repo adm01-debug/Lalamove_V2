@@ -2056,9 +2056,10 @@
   {
    "arquivo": "src/hooks/useRecentOrders.ts",
    "hooks_exportados": [
+    "useOrderStats",
     "useRecentOrders"
    ],
-   "linhas": 136,
+   "linhas": 189,
    "dominio": "hooks",
    "tabelas": [
     "lalamove_orders"

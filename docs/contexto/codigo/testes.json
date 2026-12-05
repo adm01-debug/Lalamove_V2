@@ -1099,12 +1099,12 @@
   {
    "arquivo": "src/hooks/__tests__/useRecentOrders.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 204,
+   "linhas": 253,
    "testa": [
     "src/hooks/useRecentOrders.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useRegionResolver.test.ts",
