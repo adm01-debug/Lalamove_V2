@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { uniqueTopic } from '@/lib/realtimeTopic';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,6 +19,7 @@ import { usePasswordResetActions, type PasswordResetRequest } from "@/hooks/useP
 const PASSWORD_RESET_PAGE_SIZE = 50;
 
 export function PasswordResetApprovalsPage() {
+  const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("pending");
   const [selectedRequest, setSelectedRequest] = useState<PasswordResetRequest | null>(null);
@@ -69,10 +70,13 @@ export function PasswordResetApprovalsPage() {
   useEffect(() => {
     const channel = supabase
       .channel(uniqueTopic("password-reset-changes"))
-      .on("postgres_changes", { event: "*", schema: "public", table: "password_reset_requests" }, () => refetch())
+      .on("postgres_changes", { event: "*", schema: "public", table: "password_reset_requests" }, () => {
+        void refetch();
+        void queryClient.invalidateQueries({ queryKey: ["password-reset-request-counts"] });
+      })
       .subscribe();
     return () => { supabase.removeChannel(channel); };
-  }, [refetch]);
+  }, [refetch, queryClient]);
 
   const requestSearchKeys = useMemo(() => ['user_email', 'ip_address'], []);
   const requestSearchResults = useFuseSearchWithMatches(requests, requestSearchKeys, searchTerm);
