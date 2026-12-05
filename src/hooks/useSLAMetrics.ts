@@ -3,8 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useCallback } from 'react';
 import { useSLAMetricsRealtime } from './useRealtimeSubscriptions';
 import { logger } from '@/utils/logger';
-import { averageDeliveryMinutes, deliveryDurationMinutes } from '@/lib/deliveryDuration';
-import { isOnTime, isOnTimeMeasurable, onTimeRate } from '@/lib/onTimeRate';
 
 export interface SLAMetrics {
   // Delivery metrics
@@ -37,21 +35,37 @@ export interface SLAMetrics {
   statusBreakdown: { status: string; count: number }[];
 }
 
+/** Linha devolvida por `public.get_sla_metrics` (etapa 216). */
+interface SLAMetricsRow {
+  total_orders: number;
+  total_active: number;
+  on_time: number;
+  late: number;
+  at_risk: number;
+  measured: number;
+  avg_delivery_minutes: number | null;
+  fastest_delivery: number | null;
+  slowest_delivery: number | null;
+  status_breakdown: { status: string; count: number }[] | null;
+  hourly_stats: { hour: string; completed: number; onTime: number }[] | null;
+}
+
+const HOURS_OF_DAY = Array.from({ length: 24 }, (_, i) => `${i.toString().padStart(2, '0')}:00`);
+
 async function fetchSLAMetrics(): Promise<SLAMetrics> {
   const now = new Date();
   const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   
   // Fetch all required data in parallel
+  // Pedidos vem agregados do banco (`get_sla_metrics`): baixar as linhas batia no
+  // teto de 1000 do PostgREST e o painel passava a mostrar numero de menos.
   const [
-    ordersResult,
+    slaResult,
     activeTrackingResult,
     alertsResult,
     approvalsResult,
   ] = await Promise.all([
-    supabase
-      .from('lalamove_orders')
-      .select('status, scheduled_at, estimated_delivery, actual_delivery, created_at')
-      .gte('created_at', todayStart.toISOString()),
+    supabase.rpc('get_sla_metrics', { p_from: todayStart.toISOString() }),
     supabase
       .from('active_tracking')
       .select('tracking_status, is_stopped, is_on_route, speed')
@@ -70,7 +84,7 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
   // Falha de consulta nao pode virar "100% no prazo": quem decide o que mostrar
   // e a tela, que ja tem o ramo de erro (`SLADashboardPage`, `error || !metrics`).
   const falha = [
-    ['lalamove_orders', ordersResult.error],
+    ['get_sla_metrics', slaResult.error],
     ['active_tracking', activeTrackingResult.error],
     ['alerts', alertsResult.error],
     ['driver_approval_queue', approvalsResult.error],
@@ -80,36 +94,25 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     throw falha[1];
   }
 
-  const orders = ordersResult.data || [];
+  // `rpc` devolve um array com a unica linha da funcao (SETOF de 1 linha). As
+  // colunas jsonb chegam como `Json` nos tipos gerados; o cast recupera o shape.
+  const sla = ((Array.isArray(slaResult.data) ? slaResult.data[0] : slaResult.data) ?? {
+    total_orders: 0,
+    total_active: 0,
+    on_time: 0,
+    late: 0,
+    at_risk: 0,
+    measured: 0,
+    avg_delivery_minutes: null,
+    fastest_delivery: null,
+    slowest_delivery: null,
+    status_breakdown: [],
+    hourly_stats: [],
+  }) as SLAMetricsRow;
+
   const activeTracking = activeTrackingResult.data || [];
   const alerts = alertsResult.data || [];
   const pendingApprovals = approvalsResult.data || [];
-  const completedOrders = orders.filter(o => o.status === 'COMPLETED');
-  const activeOrders = orders.filter(o => ['ON_GOING', 'PICKED_UP', 'MATCHED'].includes(o.status));
-  
-  // Pontualidade vem da fonte unica (src/lib/onTimeRate.ts): pedido sem prazo
-  // registrado nao conta como no prazo.
-  const onTimeSummary = onTimeRate(completedOrders);
-  const onTimeOrders = completedOrders.filter(isOnTime);
-  const lateOrders = completedOrders.filter(
-    (o) => isOnTimeMeasurable(o) && !isOnTime(o),
-  );
-
-  // At-risk: active orders with ETA exceeded or about to exceed
-  const atRiskOrders = activeOrders.filter(o => {
-    if (!o.estimated_delivery) return false;
-    const eta = new Date(o.estimated_delivery);
-    const buffer = 10 * 60 * 1000; // 10 minutes
-    return eta.getTime() - buffer <= now.getTime();
-  });
-
-  // Mesma regra dos outros paineis: src/lib/deliveryDuration.ts
-  const deliveryTimes = completedOrders
-    .map(order => deliveryDurationMinutes(order))
-    .filter((minutes): minutes is number => minutes !== null);
-  const avgDeliveryTime = averageDeliveryMinutes(completedOrders) ?? 0;
-  const fastestDelivery = deliveryTimes.length > 0 ? Math.round(Math.min(...deliveryTimes)) : 0;
-  const slowestDelivery = deliveryTimes.length > 0 ? Math.round(Math.max(...deliveryTimes)) : 0;
 
   // Driver metrics
   const stoppedDrivers = activeTracking.filter(t => t.is_stopped).length;
@@ -125,53 +128,32 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
   const criticalAlerts = alerts.filter(a => a.severity === 'CRITICAL').length;
   const warningAlerts = alerts.filter(a => a.severity === 'WARNING').length;
 
-  // Hourly breakdown
-  const hourlyMap = new Map<string, { completed: number; onTime: number }>();
-  for (let i = 0; i < 24; i++) {
-    const hour = i.toString().padStart(2, '0') + ':00';
-    hourlyMap.set(hour, { completed: 0, onTime: 0 });
-  }
-  
-  completedOrders.forEach(o => {
-    if (o.actual_delivery) {
-      const hour = new Date(o.actual_delivery).getHours().toString().padStart(2, '0') + ':00';
-      const stats = hourlyMap.get(hour) || { completed: 0, onTime: 0 };
-      stats.completed++;
-      if (!isOnTimeMeasurable(o) || isOnTime(o)) {
-        stats.onTime++;
-      }
-      hourlyMap.set(hour, stats);
-    }
-  });
-
-  const hourlyStats = Array.from(hourlyMap.entries()).map(([hour, stats]) => ({
+  // Hourly breakdown: o banco devolve so as horas com entrega; as demais ficam zeradas.
+  const hourlyPorHora = new Map(
+    (sla.hourly_stats ?? []).map((h) => [h.hour, { completed: h.completed, onTime: h.onTime }]),
+  );
+  const hourlyStats = HOURS_OF_DAY.map((hour) => ({
     hour,
-    ...stats
+    completed: hourlyPorHora.get(hour)?.completed ?? 0,
+    onTime: hourlyPorHora.get(hour)?.onTime ?? 0,
   }));
 
-  // Status breakdown
-  const statusCount = new Map<string, number>();
-  orders.forEach(o => {
-    statusCount.set(o.status, (statusCount.get(o.status) || 0) + 1);
-  });
-  const statusBreakdown = Array.from(statusCount.entries()).map(([status, count]) => ({
-    status,
-    count
-  }));
+  const statusBreakdown = sla.status_breakdown ?? [];
 
   // Sem entrega concluida hoje nao existe taxa: `null` (a tela mostra "sem dados")
-  // em vez do 100% fabricado que escondia atraso.
-  const onTimeRateValue = onTimeSummary.rate;
+  // em vez do 100% fabricado que escondia atraso. O banco devolve `measured = 0`.
+  // A tela (`SLADashboardPage`) exibe e usa a taxa em pontos percentuais.
+  const onTimeRateValue = sla.measured > 0 ? (sla.on_time / sla.measured) * 100 : null;
 
   return {
-    totalActiveDeliveries: activeOrders.length,
-    onTimeDeliveries: onTimeOrders.length,
-    lateDeliveries: lateOrders.length,
-    atRiskDeliveries: atRiskOrders.length,
+    totalActiveDeliveries: sla.total_active,
+    onTimeDeliveries: sla.on_time,
+    lateDeliveries: sla.late,
+    atRiskDeliveries: sla.at_risk,
     onTimeRate: onTimeRateValue,
-    avgDeliveryTime,
-    fastestDelivery,
-    slowestDelivery,
+    avgDeliveryTime: sla.avg_delivery_minutes ?? 0,
+    fastestDelivery: sla.fastest_delivery ?? 0,
+    slowestDelivery: sla.slowest_delivery ?? 0,
     activeDrivers: activeTracking.length,
     stoppedDrivers,
     offRouteDrivers,
