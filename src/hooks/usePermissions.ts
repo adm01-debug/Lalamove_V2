@@ -130,16 +130,14 @@ export function usePermissions() {
   // Atribuir role a usuário
   const assignRoleMutation = useMutation({
     mutationFn: async ({ userId, role, notes }: { userId: string; role: AppRole; notes?: string }) => {
-      const { data, error } = await supabase
-        .from('user_roles')
-        .insert({
-          user_id: userId,
-          role,
-          assigned_by: user?.id,
-          notes,
-        })
-        .select()
-        .single();
+      // RPC: as policies de user_roles exigem is_aal2() e o insert direto falha.
+      const { data, error } = await supabase.rpc('admin_assign_user_role', {
+        p_user_id: userId,
+        p_role: role,
+        p_notes: notes ?? null,
+        p_expires_at: null,
+        p_email: null,
+      });
       
       if (error) throw error;
       return data;
@@ -158,11 +156,10 @@ export function usePermissions() {
   // Revogar role de usuário
   const revokeRoleMutation = useMutation({
     mutationFn: async ({ userId, role }: { userId: string; role: AppRole }) => {
-      const { error } = await supabase
-        .from('user_roles')
-        .update({ is_active: false })
-        .eq('user_id', userId)
-        .eq('role', role);
+      const { error } = await supabase.rpc('admin_revoke_user_role', {
+        p_user_id: userId,
+        p_role: role,
+      });
       
       if (error) throw error;
     },
