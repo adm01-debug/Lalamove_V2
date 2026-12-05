@@ -4,21 +4,21 @@
  "presente": true,
  "como_gerar": "npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.",
  "relatorio": null,
- "commit_do_grafo": "4d2770f95a83aac61d7d58c7dfba54d4e8b8ddf7",
+ "commit_do_grafo": "44eb4aef45bf527c82deec782bbea3af01962d82",
  "grafo_atual": true,
  "nos": 10712,
- "arestas": 22497,
+ "arestas": 22500,
  "comunidades_total": 759,
  "relacoes": {
-  "calls": 2941,
+  "calls": 2942,
   "case_of": 41,
   "cites": 5,
   "contains": 8691,
   "defines": 10,
   "dynamic_import": 126,
   "implements": 2,
-  "imports": 4423,
-  "imports_from": 3926,
+  "imports": 4424,
+  "imports_from": 3927,
   "indexes": 253,
   "indirect_call": 154,
   "inherits": 18,
@@ -30,7 +30,7 @@
   "triggers": 33
  },
  "origem": {
-  "EXTRACTED": 21166,
+  "EXTRACTED": 21169,
   "INFERRED": 1331
  },
  "comunidades": [
@@ -351,19 +351,19 @@
   },
   {
    "id": 20,
-   "nome": "types/index.ts",
+   "nome": "useRealtimeSubscriptions.ts",
    "nos": 59,
-   "callables": 41,
-   "arquivos": 18,
+   "callables": 44,
+   "arquivos": 11,
    "exemplos_arquivos": [
-    "docs/agentes/regras-dominio.md",
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
     "docs/qa/04-PLANO.md",
-    "src/components/alerts/AlertsAdvanced.tsx",
-    "src/components/dashboard/AlertsPanel.tsx",
-    "src/components/dashboard/ApprovalQueue.tsx",
-    "src/components/dashboard/BatchActionsToolbar.tsx",
-    "src/components/dashboard/DashboardHeroSection.tsx",
-    "src/components/dashboard/OrdersTable.tsx"
+    "src/components/notifications/NotificationPreferences.tsx",
+    "src/hooks/useApprovalRealtime.ts",
+    "src/hooks/usePushNotifications.ts",
+    "src/hooks/useRealtimeSubscriptions.ts",
+    "src/hooks/useSoundSettings.ts",
+    "src/lib/__tests__/realtimeTopic.test.ts"
    ]
   },
   {
@@ -571,6 +571,23 @@
   },
   {
    "id": 34,
+   "nome": "types/index.ts",
+   "nos": 48,
+   "callables": 37,
+   "arquivos": 16,
+   "exemplos_arquivos": [
+    "docs/agentes/regras-dominio.md",
+    "src/components/alerts/AlertsAdvanced.tsx",
+    "src/components/dashboard/AlertsPanel.tsx",
+    "src/components/dashboard/ApprovalQueue.tsx",
+    "src/components/dashboard/BatchActionsToolbar.tsx",
+    "src/components/dashboard/DashboardHeroSection.tsx",
+    "src/components/dashboard/OrdersTable.tsx",
+    "src/components/dashboard/__tests__/OrdersTable.test.tsx"
+   ]
+  },
+  {
+   "id": 35,
    "nome": "Onda 3 — Integridade de dados e regras de negócio",
    "nos": 48,
    "callables": 0,
@@ -580,7 +597,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 36,
    "nome": "test_snapshot.py",
    "nos": 47,
    "callables": 21,
@@ -594,7 +611,7 @@
    ]
   },
   {
-   "id": 36,
+   "id": 37,
    "nome": "check-screen-permission-db-guards.mjs",
    "nos": 47,
    "callables": 20,
@@ -607,7 +624,7 @@
    ]
   },
   {
-   "id": 37,
+   "id": 38,
    "nome": "snapshot.py",
    "nos": 46,
    "callables": 34,
@@ -617,7 +634,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 39,
    "nome": "useLalamove.ts",
    "nos": 46,
    "callables": 36,
@@ -631,23 +648,6 @@
     "src/hooks/useLalamoveStatus.test.ts",
     "src/hooks/useLalamoveUapi.ts",
     "src/lib/lalamove-api.ts"
-   ]
-  },
-  {
-   "id": 39,
-   "nome": "MobileBottomNav.tsx",
-   "nos": 46,
-   "callables": 24,
-   "arquivos": 15,
-   "exemplos_arquivos": [
-    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "docs/qa/04-PLANO.md",
-    "docs/qa/05-PROGRESSO.md",
-    "package.json",
-    "src/components/auth/ProtectedRoute.tsx",
-    "src/components/layout/MobileBottomNav.tsx",
-    "src/components/layout/MobileSidebar.tsx",
-    "src/components/layout/sidebar-config.test.ts"
    ]
   },
   {
@@ -736,19 +736,19 @@
   },
   {
    "id": 46,
-   "nome": "4. Componentes, hooks, libs e estado — **revisado**",
-   "nos": 42,
-   "callables": 25,
-   "arquivos": 11,
+   "nome": "useCacheViews.ts",
+   "nos": 43,
+   "callables": 30,
+   "arquivos": 9,
    "exemplos_arquivos": [
-    "docs/pendencias/P-16-hooks-orfaos-triagem.md",
-    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
-    "docs/qa/01-INVENTARIO.md",
-    "src/hooks/__tests__/normalizeStoppedPair.test.ts",
-    "src/hooks/useAchievementsSystem.tsx",
-    "src/hooks/useAlertSettings.ts",
-    "src/hooks/useDataRefresh.ts",
-    "src/hooks/useErrorLogs.ts"
+    "docs/agentes/regras-dominio.md",
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/qa/04-PLANO.md",
+    "src/hooks/useCacheViews.test.ts",
+    "src/hooks/useCacheViews.ts",
+    "src/hooks/useCachedStats.ts",
+    "src/pages/CacheMonitoringPage.tsx",
+    "src/pages/CacheStatusPage.tsx"
    ]
   },
   {
@@ -763,23 +763,6 @@
   },
   {
    "id": 48,
-   "nome": "🪝 Hooks Personalizados",
-   "nos": 41,
-   "callables": 27,
-   "arquivos": 14,
-   "exemplos_arquivos": [
-    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
-    "docs/qa/04-PLANO.md",
-    "docs/qa/05-PROGRESSO.md",
-    "src/hooks/__tests__/useSLAMetrics.test.ts",
-    "src/hooks/usePredictiveAnalysis.ts",
-    "src/hooks/useSLAMetrics.ts",
-    "src/hooks/useTrackingHistory.ts",
-    "src/lib/deliveryDuration.test.ts"
-   ]
-  },
-  {
-   "id": 49,
    "nome": "📦 Sistema de Filas Assíncronas - Job Queue",
    "nos": 41,
    "callables": 0,
@@ -789,7 +772,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 49,
    "nome": "CommandPaletteEnhanced.tsx",
    "nos": 41,
    "callables": 23,
@@ -806,20 +789,7 @@
    ]
   },
   {
-   "id": 51,
-   "nome": "useSoundSettings.ts",
-   "nos": 40,
-   "callables": 16,
-   "arquivos": 4,
-   "exemplos_arquivos": [
-    "docs/ARCHITECTURE.md",
-    "src/components/notifications/NotificationPreferences.tsx",
-    "src/hooks/useSoundSettings.ts",
-    "src/utils/alertSounds.ts"
-   ]
-  },
-  {
-   "id": 52,
+   "id": 50,
    "nome": "lalamove-token-refresh/index.ts",
    "nos": 40,
    "callables": 26,
@@ -832,6 +802,39 @@
     "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts",
     "supabase/functions/lalamove-token-refresh/uapi-direct.test.ts",
     "supabase/functions/lalamove-token-refresh/uapi-direct.ts"
+   ]
+  },
+  {
+   "id": 51,
+   "nome": "useSLAMetrics.ts",
+   "nos": 39,
+   "callables": 27,
+   "arquivos": 13,
+   "exemplos_arquivos": [
+    "docs/qa/04-PLANO.md",
+    "docs/qa/05-PROGRESSO.md",
+    "src/hooks/__tests__/useSLAMetrics.test.ts",
+    "src/hooks/usePredictiveAnalysis.ts",
+    "src/hooks/useRealtimeSubscriptions.ts",
+    "src/hooks/useSLAMetrics.ts",
+    "src/lib/deliveryDuration.test.ts",
+    "src/lib/deliveryDuration.ts"
+   ]
+  },
+  {
+   "id": 52,
+   "nome": "Bloco 5 — Acessibilidade da navegação (97–116)",
+   "nos": 38,
+   "callables": 11,
+   "arquivos": 7,
+   "exemplos_arquivos": [
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
+    "docs/qa/04-PLANO.md",
+    "src/components/layout/MobileSidebar.tsx",
+    "src/hooks/useAccessibility.tsx",
+    "src/hooks/useRealtimeSubscriptions.ts",
+    "src/hooks/useSidebarCounts.ts"
    ]
   },
   {
@@ -952,38 +955,22 @@
   },
   {
    "id": 62,
-   "nome": "useRealtimeSubscriptions.ts",
+   "nome": "Bloco 0 — Fonte única de verdade das rotas (1–20)",
    "nos": 36,
-   "callables": 28,
-   "arquivos": 8,
+   "callables": 4,
+   "arquivos": 7,
    "exemplos_arquivos": [
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
     "docs/qa/04-PLANO.md",
-    "src/components/notifications/NotificationPreferences.tsx",
-    "src/hooks/useApprovalRealtime.ts",
-    "src/hooks/usePushNotifications.ts",
-    "src/hooks/useRealtimeSubscriptions.ts",
-    "src/lib/__tests__/realtimeTopic.test.ts",
-    "src/lib/realtimeTopic.ts",
-    "src/utils/alertSounds.ts"
+    "scripts/ai-context/README.md",
+    "scripts/inventario/README.md",
+    "src/components/auth/ProtectedRoute.test.tsx",
+    "src/components/auth/ProtectedRoute.tsx"
    ]
   },
   {
    "id": 63,
-   "nome": "useCacheViews.ts",
-   "nos": 36,
-   "callables": 29,
-   "arquivos": 6,
-   "exemplos_arquivos": [
-    "docs/qa/04-PLANO.md",
-    "src/hooks/useCacheViews.test.ts",
-    "src/hooks/useCacheViews.ts",
-    "src/hooks/useCachedStats.ts",
-    "src/pages/CacheMonitoringPage.tsx",
-    "src/pages/CacheStatusPage.tsx"
-   ]
-  },
-  {
-   "id": 64,
    "nome": "router.ts",
    "nos": 35,
    "callables": 15,
@@ -997,28 +984,42 @@
    ]
   },
   {
-   "id": 65,
-   "nome": "Bloco 5 — Acessibilidade da navegação (97–116)",
+   "id": 64,
+   "nome": "Bloco 3 — Dados, erros e estados de tela (61–85)",
    "nos": 35,
-   "callables": 8,
-   "arquivos": 6,
+   "callables": 6,
+   "arquivos": 3,
    "exemplos_arquivos": [
-    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
-    "docs/qa/04-PLANO.md",
-    "src/components/layout/MobileSidebar.tsx",
-    "src/components/ui/drawer.tsx",
-    "src/hooks/useAccessibility.tsx",
-    "src/hooks/useRealtimeSubscriptions.ts"
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "src/hooks/__tests__/useDashboardStats.test.ts",
+    "src/hooks/useDashboardStats.ts"
    ]
   },
   {
-   "id": 66,
+   "id": 65,
    "nome": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
    "nos": 35,
    "callables": 0,
    "arquivos": 1,
    "exemplos_arquivos": [
     "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+   ]
+  },
+  {
+   "id": 66,
+   "nome": "useRecentOrders.ts",
+   "nos": 34,
+   "callables": 22,
+   "arquivos": 9,
+   "exemplos_arquivos": [
+    "CHANGELOG.md",
+    "src/hooks/__tests__/useRecentOrders.export.test.ts",
+    "src/hooks/__tests__/useRecentOrders.test.ts",
+    "src/hooks/useRecentOrders.ts",
+    "src/lib/__tests__/orderSearch.test.ts",
+    "src/lib/__tests__/postgrest.test.ts",
+    "src/lib/orderSearch.ts",
+    "src/lib/postgrest.ts"
    ]
   },
   {
@@ -1039,6 +1040,40 @@
   },
   {
    "id": 68,
+   "nome": "useAnalyticsData.ts",
+   "nos": 34,
+   "callables": 26,
+   "arquivos": 8,
+   "exemplos_arquivos": [
+    "package.json",
+    "src/hooks/__tests__/useDeliveryMetrics.test.ts",
+    "src/hooks/useAnalyticsData.test.ts",
+    "src/hooks/useAnalyticsData.ts",
+    "src/hooks/useDeliveryMetrics.ts",
+    "src/lib/localDay.test.ts",
+    "src/lib/localDay.ts",
+    "src/pages/DeliveryMetricsPage.tsx"
+   ]
+  },
+  {
+   "id": 69,
+   "nome": "Onda 1 — Segurança e risco de perda de dado",
+   "nos": 33,
+   "callables": 21,
+   "arquivos": 12,
+   "exemplos_arquivos": [
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "docs/qa/04-PLANO.md",
+    "docs/qa/05-PROGRESSO.md",
+    "src/components/auth/ProtectedRoute.tsx",
+    "src/components/layout/MobileBottomNav.tsx",
+    "src/components/layout/MobileSidebar.tsx",
+    "src/components/layout/sidebar-config.test.ts",
+    "src/components/layout/sidebar-config.ts"
+   ]
+  },
+  {
+   "id": 70,
    "nome": "auto-notices.ts",
    "nos": 33,
    "callables": 21,
@@ -1051,23 +1086,7 @@
    ]
   },
   {
-   "id": 69,
-   "nome": "Bloco 8 — Manutenibilidade e arquitetura (166–180)",
-   "nos": 32,
-   "callables": 11,
-   "arquivos": 7,
-   "exemplos_arquivos": [
-    "docs/AUDITORIA_PRS_FECHADAS_2026-11.md",
-    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
-    "src/components/ErrorBoundary.tsx",
-    "src/hooks/useSystemHealth.ts",
-    "src/pages/SystemHealthExpandedPage.tsx",
-    "src/pages/SystemHealthPage.tsx"
-   ]
-  },
-  {
-   "id": 70,
+   "id": 71,
    "nome": "GoogleMapsCanvas.tsx",
    "nos": 32,
    "callables": 25,
@@ -1082,7 +1101,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 72,
    "nome": "Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)",
    "nos": 32,
    "callables": 7,
@@ -1095,7 +1114,19 @@
    ]
   },
   {
-   "id": 72,
+   "id": 73,
+   "nome": "Bloco 2 — Breadcrumbs e hierarquia (41–58)",
+   "nos": 32,
+   "callables": 9,
+   "arquivos": 3,
+   "exemplos_arquivos": [
+    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
+    "src/components/ui/breadcrumb-config.ts",
+    "src/components/ui/smart-breadcrumbs.tsx"
+   ]
+  },
+  {
+   "id": 74,
    "nome": "lalamove-gateway/index.ts",
    "nos": 32,
    "callables": 21,
@@ -1109,7 +1140,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 75,
    "nome": "useBitrix24.ts",
    "nos": 31,
    "callables": 13,
@@ -1126,7 +1157,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 76,
    "nome": "applyCallback",
    "nos": 31,
    "callables": 15,
@@ -1142,7 +1173,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 77,
    "nome": "Fase 1 — As 20 Dimensões",
    "nos": 31,
    "callables": 0,
@@ -1152,7 +1183,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 78,
    "nome": "Plano Mapbox × Lalamove V2 — 100 etapas com checklists (21/11/2026)",
    "nos": 31,
    "callables": 2,
@@ -1163,19 +1194,7 @@
    ]
   },
   {
-   "id": 77,
-   "nome": "Bloco 2 — Breadcrumbs e hierarquia (41–58)",
-   "nos": 31,
-   "callables": 9,
-   "arquivos": 3,
-   "exemplos_arquivos": [
-    "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
-    "src/components/ui/breadcrumb-config.ts",
-    "src/components/ui/smart-breadcrumbs.tsx"
-   ]
-  },
-  {
-   "id": 78,
+   "id": 79,
    "nome": "useDrivers.ts",
    "nos": 30,
    "callables": 23,
@@ -1185,22 +1204,6 @@
     "src/hooks/__tests__/useDrivers.test.ts",
     "src/hooks/useDrivers.ts",
     "src/pages/DriversPage.tsx"
-   ]
-  },
-  {
-   "id": 79,
-   "nome": "useRecentOrders.ts",
-   "nos": 30,
-   "callables": 20,
-   "arquivos": 7,
-   "exemplos_arquivos": [
-    "CHANGELOG.md",
-    "src/hooks/__tests__/useRecentOrders.export.test.ts",
-    "src/hooks/__tests__/useRecentOrders.test.ts",
-    "src/hooks/useRecentOrders.ts",
-    "src/lib/__tests__/orderSearch.test.ts",
-    "src/lib/orderSearch.ts",
-    "src/pages/OrdersPage.tsx"
    ]
   }
  ],
@@ -2126,8 +2129,8 @@
   "docs/planos/PLANO_GOOGLE_MAPS_100_ETAPAS.md": "GeoProvider",
   "docs/planos/PLANO_MAPBOX_100_ETAPAS.md": "metering.ts",
   "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md": "notify-driver.ts",
-  "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md": "Bloco 4 — Consistência: um cabeçalho, um padrão (79–96)",
-  "docs/planos/README.md": "Bloco 0 — Fonte única de verdade das rotas (1–20)",
+  "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md": "Bloco 8 — Manutenibilidade e arquitetura (166–180)",
+  "docs/planos/README.md": "MobileBottomNav.tsx",
   "docs/qa/00-RESUMO.md": "00 — Resumo para o dono",
   "docs/qa/01-INVENTARIO.md": "Bloco 4 — Consistência: um cabeçalho, um padrão (79–96)",
   "docs/qa/02-CENARIOS.md": "Causa raiz: Função de servidor que exige login mas nunca confere o papel",
@@ -2160,7 +2163,7 @@
   "public/sw.js": "sw.js",
   "react-router-dom": "uapiErrors.ts",
   "scripts/add-security-manage.ts": "add-security-manage.ts",
-  "scripts/ai-context/README.md": "ProtectedRoute",
+  "scripts/ai-context/README.md": "Bloco 0 — Fonte única de verdade das rotas (1–20)",
   "scripts/ai-context/cenarios.mjs": "cenarios.mjs",
   "scripts/ai-context/gerar.mjs": "gerar.mjs",
   "scripts/ai-context/gerar.unit.mjs": "gerar.unit.mjs",
@@ -2294,7 +2297,7 @@
   "scripts/geo/searchbox-coverage.ts": "searchbox-coverage.ts",
   "scripts/graphify/setup.sh": "setup.sh",
   "scripts/health-check.sh": "health-check.sh",
-  "scripts/inventario/README.md": "ProtectedRoute",
+  "scripts/inventario/README.md": "Bloco 0 — Fonte única de verdade das rotas (1–20)",
   "scripts/inventario/banco.sql": "banco.sql",
   "scripts/inventario/gerar-banco.mjs": "gerar-banco.mjs",
   "scripts/inventario/gerar-repo.mjs": "gerar-repo.mjs",
@@ -2343,7 +2346,7 @@
   "scripts/vercel/verify-production.unit.mjs": "verify-release-targets.mjs",
   "scripts/vercel/verify-release-targets.mjs": "verify-release-targets.mjs",
   "scripts/vercel/verify-release-targets.unit.mjs": "verify-release-targets.mjs",
-  "src/App.tsx": "App.tsx",
+  "src/App.tsx": "Bloco 3 — Feedback visual da transição (59–78)",
   "src/__tests__/appRoutesSuspense.test.ts": "ref_node_fs",
   "src/components/CommandPaletteEnhanced.tsx": "CommandPaletteEnhanced.tsx",
   "src/components/ErrorBoundary.tsx": "Bloco 8 — Manutenibilidade e arquitetura (166–180)",
@@ -2365,8 +2368,8 @@
   "src/components/auth/PasswordStrengthIndicator.tsx": "PasswordStrengthIndicator.tsx",
   "src/components/auth/PermissionGate.tsx": "react",
   "src/components/auth/ProtectedRoute.mfaDefault.test.tsx": "vitest",
-  "src/components/auth/ProtectedRoute.test.tsx": "ProtectedRoute",
-  "src/components/auth/ProtectedRoute.tsx": "MobileBottomNav.tsx",
+  "src/components/auth/ProtectedRoute.test.tsx": "Bloco 0 — Fonte única de verdade das rotas (1–20)",
+  "src/components/auth/ProtectedRoute.tsx": "Onda 1 — Segurança e risco de perda de dado",
   "src/components/dashboard/AIRouteChatbot.tsx": "lucide-react",
   "src/components/dashboard/AlertActionCard.tsx": "framer-motion",
   "src/components/dashboard/AlertsPanel.tsx": "types/index.ts",
@@ -2396,12 +2399,12 @@
   "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx": "uapiErrors.ts",
   "src/components/layout/AppLayout.tsx": "05 — Progresso",
   "src/components/layout/Header.tsx": "cn",
-  "src/components/layout/MobileBottomNav.tsx": "MobileBottomNav.tsx",
+  "src/components/layout/MobileBottomNav.tsx": "Onda 1 — Segurança e risco de perda de dado",
   "src/components/layout/MobileSidebar.tsx": "cn",
   "src/components/layout/Sidebar.tsx": "AppLayout",
-  "src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx": "Bloco 8 — Métricas, telemetria e iteração (165–182)",
-  "src/components/layout/sidebar-config.test.ts": "MobileBottomNav.tsx",
-  "src/components/layout/sidebar-config.ts": "MobileBottomNav.tsx",
+  "src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx": "MobileBottomNav.tsx",
+  "src/components/layout/sidebar-config.test.ts": "Onda 1 — Segurança e risco de perda de dado",
+  "src/components/layout/sidebar-config.ts": "Onda 1 — Segurança e risco de perda de dado",
   "src/components/map/Google3DCanvas.tsx": "useTrackingData.ts",
   "src/components/map/GoogleMapsCanvas.tsx": "useTrackingData.ts",
   "src/components/map/LiveMap.tsx": "useTrackingData.ts",
@@ -2536,8 +2539,8 @@
   "src/hooks/__tests__/useContractVersionUsage.trend.test.ts": "useContractVersionUsage.ts",
   "src/hooks/__tests__/useContractVersionUsageMonthly.test.ts": "useContractVersionUsageMonthly.ts",
   "src/hooks/__tests__/useCronJobsHealth.test.ts": "CronJobsHealthPanel.tsx",
-  "src/hooks/__tests__/useDashboardStats.test.ts": "useDeliveryMetrics.ts",
-  "src/hooks/__tests__/useDeliveryMetrics.test.ts": "useDeliveryMetrics.ts",
+  "src/hooks/__tests__/useDashboardStats.test.ts": "Bloco 3 — Dados, erros e estados de tela (61–85)",
+  "src/hooks/__tests__/useDeliveryMetrics.test.ts": "useAnalyticsData.ts",
   "src/hooks/__tests__/useDrivers.test.ts": "useDrivers.ts",
   "src/hooks/__tests__/useFeatureFlags.test.ts": "utils/logger.ts",
   "src/hooks/__tests__/useGeo.contract.test.ts": "useGeo.ts",
@@ -2548,14 +2551,14 @@
   "src/hooks/__tests__/useLoginLockout.test.ts": "react",
   "src/hooks/__tests__/useMapProviderPolicy.test.ts": "LiveMap.tsx",
   "src/hooks/__tests__/useMapSettings.test.ts": "LiveMap.tsx",
-  "src/hooks/__tests__/usePendingApprovals.test.ts": "types/index.ts",
+  "src/hooks/__tests__/usePendingApprovals.test.ts": "4. Componentes, hooks, libs e estado — **revisado**",
   "src/hooks/__tests__/usePermissions.test.ts": "react",
   "src/hooks/__tests__/useRateLimiting.test.ts": "react",
   "src/hooks/__tests__/useRecentOrders.export.test.ts": "useRecentOrders.ts",
   "src/hooks/__tests__/useRecentOrders.test.ts": "useRecentOrders.ts",
   "src/hooks/__tests__/useRegionResolver.test.ts": "useAdvancedReports.ts",
   "src/hooks/__tests__/useRiskRules.test.ts": "RiskRulesPage.tsx",
-  "src/hooks/__tests__/useSLAMetrics.test.ts": "🪝 Hooks Personalizados",
+  "src/hooks/__tests__/useSLAMetrics.test.ts": "useSLAMetrics.ts",
   "src/hooks/__tests__/useTrackingHistory.test.ts": "react",
   "src/hooks/__tests__/useUAPI.wallet.test.ts": "ref_node_fs",
   "src/hooks/__tests__/useWebhookEvents.test.ts": "useWebhookEvents.ts",
@@ -2565,7 +2568,7 @@
   "src/hooks/use-mobile.tsx": "framer-motion",
   "src/hooks/useAccessibility.tsx": "Bloco 5 — Acessibilidade da navegação (97–116)",
   "src/hooks/useAccessibilitySettings.ts": "useScheduledTheme.ts",
-  "src/hooks/useAchievementsSystem.tsx": "4. Componentes, hooks, libs e estado — **revisado**",
+  "src/hooks/useAchievementsSystem.tsx": "useAchievementsSystem.tsx",
   "src/hooks/useActiveAlerts.ts": "react",
   "src/hooks/useAdvancedReports.ts": "useReportPresets.ts",
   "src/hooks/useAlertConfigurations.ts": "useAlertConfigurations.ts",
@@ -2588,14 +2591,14 @@
   "src/hooks/useContractVersionUsage.ts": "useContractVersionUsage.ts",
   "src/hooks/useContractVersionUsageMonthly.ts": "useContractVersionUsageMonthly.ts",
   "src/hooks/useCronJobsHealth.ts": "CronJobsHealthPanel.tsx",
-  "src/hooks/useDashboardStats.ts": "useDeliveryMetrics.ts",
+  "src/hooks/useDashboardStats.ts": "Bloco 3 — Dados, erros e estados de tela (61–85)",
   "src/hooks/useDataRefresh.ts": "4. Componentes, hooks, libs e estado — **revisado**",
   "src/hooks/useDebouncedValue.ts": "AddressAutocomplete",
   "src/hooks/useDeliveryHeatmapData.ts": "HeatmapPage.tsx",
-  "src/hooks/useDeliveryMetrics.ts": "useDeliveryMetrics.ts",
+  "src/hooks/useDeliveryMetrics.ts": "useAnalyticsData.ts",
   "src/hooks/useDeviceDetection.ts": "react",
   "src/hooks/useDrivers.ts": "badge.tsx",
-  "src/hooks/useErrorLogs.ts": "4. Componentes, hooks, libs e estado — **revisado**",
+  "src/hooks/useErrorLogs.ts": "useAchievementsSystem.tsx",
   "src/hooks/useEvaluateDriver.test.ts": "useEvaluateDriver.ts",
   "src/hooks/useEvaluateDriver.ts": "useEvaluateDriver.ts",
   "src/hooks/useExternalData.ts": "useExternalData.ts",
@@ -2627,8 +2630,8 @@
   "src/hooks/usePendingApprovals.ts": "types/index.ts",
   "src/hooks/usePermissions.gate-error.test.ts": "ref_node_fs",
   "src/hooks/usePermissions.ts": "react",
-  "src/hooks/usePredictiveAnalysis.ts": "🪝 Hooks Personalizados",
-  "src/hooks/usePrefetch.ts": "Bloco 0 — Fonte única de verdade das rotas (1–20)",
+  "src/hooks/usePredictiveAnalysis.ts": "useSLAMetrics.ts",
+  "src/hooks/usePrefetch.ts": "MobileBottomNav.tsx",
   "src/hooks/usePushNotifications.ts": "useRealtimeSubscriptions.ts",
   "src/hooks/useQuotationExpiry.ts": "useQuotationExpiry",
   "src/hooks/useRateLimiting.ts": "react",
@@ -2638,14 +2641,14 @@
   "src/hooks/useReportPresets.ts": "useReportPresets.ts",
   "src/hooks/useRiskRules.ts": "RiskRulesPage.tsx",
   "src/hooks/useRole.ts": "react",
-  "src/hooks/useSLAMetrics.ts": "🪝 Hooks Personalizados",
+  "src/hooks/useSLAMetrics.ts": "useSLAMetrics.ts",
   "src/hooks/useSLOAvailability.test.ts": "useSLOMetrics.ts",
   "src/hooks/useSLOMetrics.test.ts": "useSLOMetrics.ts",
   "src/hooks/useSLOMetrics.ts": "useSLOMetrics.ts",
   "src/hooks/useScheduledTheme.ts": "useScheduledTheme.ts",
   "src/hooks/useSecurityPushNotifications.ts": "react",
   "src/hooks/useServiceWorker.ts": "OfflineIndicator.tsx",
-  "src/hooks/useSidebarCounts.ts": "Bloco 2 — Rotas, RBAC e navegação (46–60)",
+  "src/hooks/useSidebarCounts.ts": "Bloco 5 — Acessibilidade da navegação (97–116)",
   "src/hooks/useSoundSettings.ts": "lucide-react",
   "src/hooks/useSystemHealth.ts": "react",
   "src/hooks/useSystemHealthExpanded.ts": "healthChecks.ts",
@@ -2674,9 +2677,9 @@
   "src/lib/__tests__/lalamoveTimeline.test.ts": "StatusTimeline.tsx",
   "src/lib/__tests__/orderSearch.test.ts": "useRecentOrders.ts",
   "src/lib/__tests__/postMessage.test.ts": "useBitrix24.ts",
-  "src/lib/__tests__/postgrest.test.ts": "useCommandPaletteSearch.ts",
+  "src/lib/__tests__/postgrest.test.ts": "useRecentOrders.ts",
   "src/lib/__tests__/realtimeTopic.test.ts": "useRealtimeSubscriptions.ts",
-  "src/lib/__tests__/roles.test.ts": "MobileBottomNav.tsx",
+  "src/lib/__tests__/roles.test.ts": "Onda 1 — Segurança e risco de perda de dado",
   "src/lib/__tests__/sidebarRoutes.test.ts": "ref_node_fs",
   "src/lib/__tests__/statusPalette.test.ts": "useMapMarkers.ts",
   "src/lib/__tests__/uapiErrors.test.ts": "uapiErrors.ts",
@@ -2688,8 +2691,8 @@
   "src/lib/bitrix-config.test.ts": "useExternalData.ts",
   "src/lib/bitrix-config.ts": "useExternalData.ts",
   "src/lib/cep.ts": "CepQuickFill",
-  "src/lib/deliveryDuration.test.ts": "🪝 Hooks Personalizados",
-  "src/lib/deliveryDuration.ts": "🪝 Hooks Personalizados",
+  "src/lib/deliveryDuration.test.ts": "useSLAMetrics.ts",
+  "src/lib/deliveryDuration.ts": "useSLAMetrics.ts",
   "src/lib/edge-error.test.ts": "useBitrix24.ts",
   "src/lib/edge-error.ts": "useBitrix24.ts",
   "src/lib/format.test.ts": "format.ts",
@@ -2717,22 +2720,22 @@
   "src/lib/localDay.ts": "useAnalyticsData.ts",
   "src/lib/money.test.ts": "useAdvancedReports.ts",
   "src/lib/money.ts": "useAdvancedReports.ts",
-  "src/lib/onTimeRate.test.ts": "🪝 Hooks Personalizados",
-  "src/lib/onTimeRate.ts": "🪝 Hooks Personalizados",
+  "src/lib/onTimeRate.test.ts": "useSLAMetrics.ts",
+  "src/lib/onTimeRate.ts": "useSLAMetrics.ts",
   "src/lib/orderErrors.test.ts": "Simulação exaustiva de cenários de falha — Lalamove (v3 + UAPI)",
   "src/lib/orderErrors.ts": "Simulação exaustiva de cenários de falha — Lalamove (v3 + UAPI)",
   "src/lib/orderSearch.ts": "useRecentOrders.ts",
   "src/lib/phone.test.ts": "CommandPaletteEnhanced.tsx",
   "src/lib/phone.ts": "CommandPaletteEnhanced.tsx",
   "src/lib/postMessage.ts": "useBitrix24.ts",
-  "src/lib/postgrest.ts": "useCommandPaletteSearch.ts",
+  "src/lib/postgrest.ts": "useRecentOrders.ts",
   "src/lib/queryKeys.ts": "queryKeys.ts",
   "src/lib/realtimeTopic.ts": "useRealtimeSubscriptions.ts",
   "src/lib/riskLevel.test.ts": "riskLevel.ts",
   "src/lib/riskLevel.ts": "riskLevel.ts",
   "src/lib/roleAssignment.test.ts": "RolesPage",
   "src/lib/roleAssignment.ts": "RolesPage",
-  "src/lib/roles.ts": "MobileBottomNav.tsx",
+  "src/lib/roles.ts": "Onda 1 — Segurança e risco de perda de dado",
   "src/lib/statusPalette.ts": "useMapMarkers.ts",
   "src/lib/uapi-proxy.ts": "useUAPI.ts",
   "src/lib/uapiErrors.ts": "uapiErrors.ts",
@@ -2760,7 +2763,7 @@
   "src/pages/CacheStatusPage.tsx": "useCacheViews.ts",
   "src/pages/ContactsPage.tsx": "CommandPaletteEnhanced.tsx",
   "src/pages/DashboardRedesigned.tsx": "react",
-  "src/pages/DeliveryMetricsPage.tsx": "useDeliveryMetrics.ts",
+  "src/pages/DeliveryMetricsPage.tsx": "useAnalyticsData.ts",
   "src/pages/DriversPage.tsx": "cn",
   "src/pages/ErrorMonitoringPage.tsx": "lucide-react",
   "src/pages/EvaluationsPage.tsx": "badge.tsx",
@@ -2797,14 +2800,14 @@
   "src/pages/RiskRulesPage.dialogs.tsx": "RiskRulesPage.tsx",
   "src/pages/RiskRulesPage.tsx": "RiskRulesPage.tsx",
   "src/pages/RolesPage.tsx": "RolesPage",
-  "src/pages/SLADashboardPage.tsx": "🪝 Hooks Personalizados",
+  "src/pages/SLADashboardPage.tsx": "useSLAMetrics.ts",
   "src/pages/SLODashboardPage.tsx": "useSLOMetrics.ts",
   "src/pages/SecurityDashboardPage.tsx": "react",
-  "src/pages/SettingsPage.tsx": "4. Componentes, hooks, libs e estado — **revisado**",
-  "src/pages/SystemHealthExpandedPage.tsx": "Bloco 8 — Manutenibilidade e arquitetura (166–180)",
-  "src/pages/SystemHealthPage.tsx": "Bloco 8 — Manutenibilidade e arquitetura (166–180)",
+  "src/pages/SettingsPage.tsx": "useRealtimeSubscriptions.ts",
+  "src/pages/SystemHealthExpandedPage.tsx": "useCacheViews.ts",
+  "src/pages/SystemHealthPage.tsx": "4. Componentes, hooks, libs e estado — **revisado**",
   "src/pages/UAPISettingsPage.tsx": "useUAPI.ts",
-  "src/pages/UnauthorizedPage.tsx": "MobileBottomNav.tsx",
+  "src/pages/UnauthorizedPage.tsx": "Onda 1 — Segurança e risco de perda de dado",
   "src/pages/UserPreferencesPage.tsx": "useScheduledTheme.ts",
   "src/pages/WebhooksPage.tsx": "useWebhookEvents.ts",
   "src/pages/__tests__/GeoBlockingPage.error.test.tsx": "vitest",
@@ -2857,7 +2860,7 @@
   "src/types/lalamove.ts": "StatusTimeline.tsx",
   "src/utils/__tests__/exportUtils.test.ts": "WebhookSecurityPanel.tsx",
   "src/utils/__tests__/timeUtils.test.ts": "05 — Progresso",
-  "src/utils/alertSounds.ts": "useSoundSettings.ts",
+  "src/utils/alertSounds.ts": "useRealtimeSubscriptions.ts",
   "src/utils/exportUtils.ts": "WebhookSecurityPanel.tsx",
   "src/utils/logger.ts": "utils/logger.ts",
   "src/utils/timeUtils.ts": "05 — Progresso",

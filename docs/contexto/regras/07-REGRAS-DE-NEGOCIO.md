@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d2770f95a` · branch `main` · 2026-12-05 10:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44eb4aef45` · branch `main` · 2026-12-05 10:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2210,7 +2210,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2248 testes em 233 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2251 testes em 233 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2313,6 +2313,7 @@ _nenhum item encontrado_
 | `src/lib/money.test.ts` | 9 | sumCents · soma valores sem perder centavo · acumula 1000 parcelas de 0,01 exatamente em 10,00 · ignora nulos e negativos ja tratados pelo chamador … |
 | `src/lib/uapiSnapshot.test.ts` | 9 | describeSnapshotAge · marca leitura direta como ao vivo · mostra a idade da coleta em minutos · usa singular na primeira unidade … |
 | `src/lib/__tests__/lalamoveContract.test.ts` | 9 | contrato Lalamove — fixtures reais · parseia a resposta de cotação preservando o TTL de 5 minutos · trata driverId vazio na criação como  · normaliza o status do webhook para o enum canônico … |
+| `src/lib/__tests__/postgrest.test.ts` | 9 | escapeIlike · nao deixa virgula, parentese ou ponto quebrarem o filtro · neutraliza os curingas do ilike para o termo casar literalmente · escapa a propria contrabarra antes de tudo … |
 | `supabase/functions/job-worker/geo-backfill-orders.test.ts` | 9 | grava coordenada de coleta e entrega e marca provedor/precisão · endereço sem número liga requires_address_review · precisão low liga requires_address_review · lado que já tem coordenada não é recotado nem sobrescrito … |
 | `supabase/functions/new-device-alert/client-ip.test.ts` | 9 | x-forwarded-for com um salto devolve o proprio IP · x-forwarded-for com varios saltos devolve o cliente, nao o proxy · espacos em volta do valor sao removidos · cf-connecting-ip e usado quando nao ha x-forwarded-for … |
 | `supabase/functions/route-analyzer/gate.test.ts` | 9 | getCaller reconhece service_role e o sub do usuario · service_role passa sem consultar user_roles · sem JWT e 401 · viewer recebe 403 (nao gasta IA) … |
@@ -2366,7 +2367,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/authRedirect.test.ts` | 6 | authRedirect - volta para a tela pedida depois do login (etapa 286) · devolve o pathname guardado pelo AppLayout · sem estado nenhum, cai no painel · pathname vazio ou que nao comeca com barra nao vira destino … |
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
 | `src/lib/__tests__/postMessage.test.ts` | 6 | isTrustedBitrix24Origin · aceita a origem da própria página · aceita a origem do Supabase (callback da edge function) · rejeita origem desconhecida (XSS por postMessage) … |
-| `src/lib/__tests__/postgrest.test.ts` | 6 | escapeIlike · remove caracteres com significado no DSL do PostgREST · mantém caracteres comuns de busca · buildOrIlike … |
 | `supabase/functions/_shared/cors.test.ts` | 6 | cors: primeira origem permitida recebe eco · cors: SEGUNDA origem permitida também recebe eco (antes quebrava) · cors: origem desconhecida não recebe header e não cai em * · cors: Vary: Origin entra mesmo quando a origem é recusada … |
 | `supabase/functions/geo-gateway/failover.test.ts` | 6 | primário OK: nenhum fallback é consultado e o provedor é o primário · primário 5xx → fallback responde em UMA chamada e o header aponta o fallback · primário 5xx sem alternativo usável → erro ORIGINAL sobe · entrada inválida NÃO troca de provedor (a falha se repetiria no outro) … |
 | `supabase/functions/geo-gateway/metering.test.ts` | 6 | resolveTtl sem config usa o TTL de codigo · geocode Mapbox temporario nunca cacheia (termos Mapbox) · config.retention reduz o TTL de codigo · config.retention nao aumenta o TTL acima do padrao … |

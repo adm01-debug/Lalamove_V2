@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(busca): uma unica regra de escape para o filtro do PostgREST (#767)",
    "fix(comprovante): abre a aba no clique e avisa quando o navegador bloqueia (#764)",
    "docs(pendencias): linha de base vira comandos verificaveis (etapa 272) (#760)",
    "fix(relatorios): nota de motorista ausente fica null nas duas telas (etapa 269) (#755)",
-   "fix(motoristas): detalhe do motorista deixa de mostrar dado velho apos aprovar ou bloquear (etapa 290) (#753)",
-   "fix(pedidos): pagina invalida na URL nao derruba mais a tela (etapa 268) (#756)"
+   "fix(motoristas): detalhe do motorista deixa de mostrar dado velho apos aprovar ou bloquear (etapa 290) (#753)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

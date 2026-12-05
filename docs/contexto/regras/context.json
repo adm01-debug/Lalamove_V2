@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d2770f95a83aac61d7d58c7dfba54d4e8b8ddf7",
+  "sha": "44eb4aef45bf527c82deec782bbea3af01962d82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 10:03 UTC",
+  "generated_at": "2026-12-05 10:15 UTC",
   "files_total": 1307,
   "code_files": 1113,
-  "code_lines": 180336
+  "code_lines": 180356
  },
  "version": "1.3.2",
- "facts_hash": "7fdd5cbf0ca71f97",
+ "facts_hash": "f0ebfb6ec6cb3517",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23040,7 +23040,7 @@
   {
    "module": "src/lib",
    "files": 83,
-   "lines": 6579,
+   "lines": 6599,
    "tables": [],
    "exports": [
     "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
@@ -44515,11 +44515,23 @@
    },
    {
     "file": "src/lib/__tests__/postgrest.test.ts",
-    "name": "remove caracteres com significado no DSL do PostgREST"
+    "name": "nao deixa virgula, parentese ou ponto quebrarem o filtro"
    },
    {
     "file": "src/lib/__tests__/postgrest.test.ts",
-    "name": "mantém caracteres comuns de busca"
+    "name": "neutraliza os curingas do ilike para o termo casar literalmente"
+   },
+   {
+    "file": "src/lib/__tests__/postgrest.test.ts",
+    "name": "escapa a propria contrabarra antes de tudo"
+   },
+   {
+    "file": "src/lib/__tests__/postgrest.test.ts",
+    "name": "e o mesmo escape da busca de pedidos (sem duas regras divergentes)"
+   },
+   {
+    "file": "src/lib/__tests__/postgrest.test.ts",
+    "name": "preserva o texto digitado: nome com virgula continua buscavel"
    },
    {
     "file": "src/lib/__tests__/postgrest.test.ts",
@@ -44527,11 +44539,11 @@
    },
    {
     "file": "src/lib/__tests__/postgrest.test.ts",
-    "name": "monta filtro ilike válido para vários campos"
+    "name": "monta o ou entre colunas com o termo ja escapado"
    },
    {
     "file": "src/lib/__tests__/postgrest.test.ts",
-    "name": "escapa o termo antes de interpolar"
+    "name": "termo com virgula nao vira um filtro extra"
    },
    {
     "file": "src/lib/__tests__/realtimeTopic.test.ts",
@@ -76462,12 +76474,11 @@
   },
   "src/lib/postgrest.ts": {
    "path": "src/lib/postgrest.ts",
-   "lines": 23,
+   "lines": 31,
    "exports": [
     "function escapeIlike",
     "function buildOrIlike"
-   ],
-   "doc": "Escapa um termo de busca para uso em filtros `ilike` do PostgREST. PostgREST interpreta `,`, `(`, `)`, `.` e `%` como operadores/estrutura no filtro `.or(...)`. Sem escapar, um termo de usuário como `a,b)c` quebra o filtro ou injeta uma condição arbitrária. Remove os caracteres que têm significado n …"
+   ]
   },
   "src/lib/queryKeys.ts": {
    "path": "src/lib/queryKeys.ts",
@@ -77082,15 +77093,18 @@
   },
   "src/lib/__tests__/postgrest.test.ts": {
    "path": "src/lib/__tests__/postgrest.test.ts",
-   "lines": 26,
+   "lines": 38,
    "is_test": true,
    "tests": [
     "escapeIlike",
-    "remove caracteres com significado no DSL do PostgREST",
-    "mantém caracteres comuns de busca",
+    "nao deixa virgula, parentese ou ponto quebrarem o filtro",
+    "neutraliza os curingas do ilike para o termo casar literalmente",
+    "escapa a propria contrabarra antes de tudo",
+    "e o mesmo escape da busca de pedidos (sem duas regras divergentes)",
+    "preserva o texto digitado: nome com virgula continua buscavel",
     "buildOrIlike",
-    "monta filtro ilike válido para vários campos",
-    "escapa o termo antes de interpolar"
+    "monta o ou entre colunas com o termo ja escapado",
+    "termo com virgula nao vira um filtro extra"
    ]
   },
   "src/lib/__tests__/realtimeTopic.test.ts": {
@@ -88268,10 +88282,20 @@
   }
  },
  "git": {
-  "sha": "4d2770f95a83aac61d7d58c7dfba54d4e8b8ddf7",
+  "sha": "44eb4aef45bf527c82deec782bbea3af01962d82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "44eb4ae",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(busca): uma unica regra de escape para o filtro do PostgREST (#767)",
+    "files": [
+     "src/lib/__tests__/postgrest.test.ts",
+     "src/lib/postgrest.ts"
+    ]
+   },
    {
     "sha": "4d2770f",
     "date": "2026-12-05",
@@ -88592,15 +88616,6 @@
      "docs/agentes/mapa-repo.md",
      "docs/agentes/regras-dominio.md"
     ]
-   },
-   {
-    "sha": "9444cea",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "infra(ci): avisa quando o merge traz migration sem aplicar em producao (etapa 111) (#727)",
-    "files": [
-     ".github/workflows/migrations-pendentes.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -88641,8 +88656,12 @@
     2
    ],
    [
-    ".github/workflows/migrations-pendentes.yml",
-    2
+    "src/lib/__tests__/postgrest.test.ts",
+    1
+   ],
+   [
+    "src/lib/postgrest.ts",
+    1
    ],
    [
     "src/components/lalamove/UapiOrderHistoryPanel.tsx",
@@ -88678,10 +88697,6 @@
    ],
    [
     "src/components/lalamove/UapiCouponsPanel.tsx",
-    1
-   ],
-   [
-    "src/components/lalamove/UapiFleetPanel.tsx",
     1
    ]
   ]

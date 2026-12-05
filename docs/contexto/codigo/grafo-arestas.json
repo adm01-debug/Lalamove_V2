@@ -1420,6 +1420,9 @@
   "src/lib/orderErrors.ts": [
    "src/lib/lalamoveErrors.ts"
   ],
+  "src/lib/postgrest.ts": [
+   "src/lib/orderSearch.ts"
+  ],
   "src/lib/uapi-proxy.ts": [
    "src/lib/lalamove-api.ts"
   ],

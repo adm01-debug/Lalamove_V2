@@ -1401,11 +1401,11 @@
   {
    "arquivo": "src/lib/__tests__/postgrest.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 26,
+   "linhas": 38,
    "testa": [
     "src/lib/postgrest.ts"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/lib/__tests__/postMessage.test.ts",

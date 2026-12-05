@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4d2770f95a83aac61d7d58c7dfba54d4e8b8ddf7",
+  "commit": "44eb4aef45bf527c82deec782bbea3af01962d82",
   "branch": "main",
-  "data_commit": "2026-12-05T06:46:49-03:00",
+  "data_commit": "2026-12-05T07:09:06-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "44eb4ae",
+    "data": "2026-12-05",
+    "assunto": "fix(busca): uma unica regra de escape para o filtro do PostgREST (#767)"
+   },
    {
     "sha": "4d2770f",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "8f0c662",
     "data": "2026-12-04",
     "assunto": "chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)"
-   },
-   {
-    "sha": "ec4da6c",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)"
    }
   ],
-  "arquivos_mudados_7d": 455,
+  "arquivos_mudados_7d": 457,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
+    "mudancas": 94
    },
    {
     "pasta": "src/components/ui",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
@@ -234,12 +234,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
+    "arquivo": "supabase/functions/external-companies/index.ts",
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/external-companies/index.ts",
-    "mudancas": 9
+    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1311,
   "arquivos_codigo": 864,
-  "linhas_codigo": 157368,
+  "linhas_codigo": 157388,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -544,7 +544,7 @@
   },
   "src/lib": {
    "arquivos": 83,
-   "linhas": 6579
+   "linhas": 6599
   },
   "src/main.tsx": {
    "arquivos": 1,
