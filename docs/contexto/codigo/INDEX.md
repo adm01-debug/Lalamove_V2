@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4751ca403bc4b7828fd7816ca9922f6a13f2d7a7` (2026-12-05T07:46:09-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `166ffe58bf1b7155b9a3057e3790bf6356886dd9` (2026-12-05T08:26:22-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (746), SQL (246), JavaScript (119), Markdown (117), JSON (38), Shell (10), YAML (9), Python (7)
+- linguagens: TypeScript (748), SQL (246), JavaScript (119), Markdown (117), JSON (38), Shell (10), YAML (9), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1313 |
-| arquivos_codigo | 864 |
-| linhas_codigo | 157573 |
+| arquivos_total | 1315 |
+| arquivos_codigo | 866 |
+| linhas_codigo | 157818 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 92 |
 | migrations | 232 |
 | cron_jobs | 24 |
-| testes | 286 |
+| testes | 287 |
 | workflows | 6 |
 | scripts | 110 |
 | docs_md | 117 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (130), src/pages (89), src/hooks (3)
 - hooks: src/hooks (84), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (45), src/utils (5), src/integrations (4)
-- testes: supabase/functions/<edge> (88), co-localizado (__tests__) (85), guards em scripts/ (49)
+- testes: supabase/functions/<edge> (89), co-localizado (__tests__) (85), guards em scripts/ (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -79,7 +79,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/map | 0 | 0 | 20 | 22 | 2 | 4 |
 | components/orders | 0 | 0 | 10 | 37 | 7 | 8 |
 | components/ui | 0 | 0 | 63 | 8 | 0 | 0 |
-| functions | 0 | 0 | 104 | 0 | 8 | 49 |
+| functions | 0 | 0 | 105 | 0 | 8 | 49 |
 | hooks | 0 | 0 | 85 | 231 | 16 | 55 |
 | lib | 0 | 0 | 45 | 8 | 3 | 0 |
 | pages | 49 | 56 | 57 | 216 | 15 | 55 |
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10723 nós · 22529 arestas · 768 comunidades · grafo do commit `4751ca40`
-- comunidades maiores: cn (232), badge.tsx (192), react (154), vitest (145), lucide-react (132), geo-gateway/index.ts (127), AdvancedReportsPage.tsx (114), send-notification/index.ts (106), ref_node_url (103), 4. Componentes, hooks, libs e estado — **revisado** (95), App.tsx (87), package.json (76)
+- 10733 nós · 22551 arestas · 758 comunidades · grafo do commit `166ffe58`
+- comunidades maiores: cn (193), Button (162), App.tsx (148), react (120), geo-gateway/index.ts (113), client.ts (104), RolesPage.tsx (101), DashboardRedesigned.tsx (93), ref_node_url (92), AppLayout.tsx (83), 4. Componentes, hooks, libs e estado — **revisado** (81), AlertsPage.tsx (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (127)
+- docs/qa/05-PROGRESSO.md (129)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
@@ -307,7 +307,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/send-notification/index.ts (14)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/_shared/schemas.ts (11)
-- supabase/functions/lalamove-webhook/index.ts (10)
+- supabase/functions/lalamove-webhook/index.ts (11)
 - supabase/functions/external-companies/index.ts (9)
 - supabase/functions/lalamove-token-refresh/index.ts (8)
 - src/hooks/useAnalyticsData.ts (7)
@@ -395,6 +395,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `166ffe5` fix(webhook): recusa anonima deixa de gravar uma linha por tentativa (etapa 050) (#772)
+- 2026-12-05 `9c3b76b` docs(qa): etapa 184 marcada — o lockout ja tem teste da implementacao real (#771)
 - 2026-12-05 `4751ca4` fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)
 - 2026-12-05 `fac956c` fix(240): cadeia de migrations aplica do zero (21 bloqueios reais) (#758)
 - 2026-12-05 `963801e` fix(lalamove): etapa do Bitrix não volta para "Novo" e histórico para de inventar transição (etapas 129 e 130) (#762)
@@ -408,8 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-05 `3b6b650` fix(motoristas): detalhe do motorista deixa de mostrar dado velho apos aprovar ou bloquear (etapa 290) (#753)
 - 2026-12-05 `bd45a8a` fix(pedidos): pagina invalida na URL nao derruba mais a tela (etapa 268) (#756)
 - 2026-12-05 `af56acd` docs(progresso): marca 098, 193, 195, 197 e 260 como resolvidas (#761)
-- 2026-12-05 `b947acb` docs(progresso): marca 232, 271 e 277 como resolvidas (#759)
-- 2026-12-05 `f11f760` fix(lalamove): cupons paginam e frota avisa que mostra os 50 primeiros (etapa 267) (#757)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

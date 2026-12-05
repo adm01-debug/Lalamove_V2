@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4751ca403bc4b7828fd7816ca9922f6a13f2d7a7",
+  "commit": "166ffe58bf1b7155b9a3057e3790bf6356886dd9",
   "branch": "main",
-  "data_commit": "2026-12-05T07:46:09-03:00",
+  "data_commit": "2026-12-05T08:26:22-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "166ffe5",
+    "data": "2026-12-05",
+    "assunto": "fix(webhook): recusa anonima deixa de gravar uma linha por tentativa (etapa 050) (#772)"
+   },
+   {
+    "sha": "9c3b76b",
+    "data": "2026-12-05",
+    "assunto": "docs(qa): etapa 184 marcada — o lockout ja tem teste da implementacao real (#771)"
+   },
    {
     "sha": "4751ca4",
     "data": "2026-12-05",
@@ -121,23 +131,13 @@
     "sha": "0196819",
     "data": "2026-12-05",
     "assunto": "fix(relatorios): exportacao e painel buscam o periodo inteiro, nao a fatia de 1000 (etapa 217) (#744)"
-   },
-   {
-    "sha": "f5ccac8",
-    "data": "2026-12-05",
-    "assunto": "fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)"
-   },
-   {
-    "sha": "4d55959",
-    "data": "2026-12-05",
-    "assunto": "fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)"
    }
   ],
-  "arquivos_mudados_7d": 473,
+  "arquivos_mudados_7d": 469,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 127
+    "mudancas": 129
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -168,6 +168,10 @@
     "mudancas": 27
    },
    {
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 25
+   },
+   {
     "pasta": "src/lib/__tests__",
     "mudancas": 24
    },
@@ -177,10 +181,6 @@
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
-    "mudancas": 22
-   },
-   {
-    "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 22
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 127
+    "mudancas": 129
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/external-companies/index.ts",
@@ -259,10 +259,6 @@
    },
    {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 7
    },
    {
@@ -290,6 +286,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/job-worker/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/new-device-alert/index.ts",
     "mudancas": 6
    },
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1313,
-  "arquivos_codigo": 864,
-  "linhas_codigo": 157573,
+  "arquivos_total": 1315,
+  "arquivos_codigo": 866,
+  "linhas_codigo": 157818,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 92,
   "migrations": 232,
   "cron_jobs": 24,
-  "testes": 286,
+  "testes": 287,
   "workflows": 6,
   "scripts": 110,
   "docs_md": 117
@@ -571,8 +571,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 192,
-   "linhas": 37176
+   "arquivos": 194,
+   "linhas": 37421
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -605,16 +605,16 @@
    "linhas": 1395
   },
   {
+   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+   "linhas": 1251
+  },
+  {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
    "linhas": 1221
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
    "linhas": 1199
-  },
-  {
-   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1179
   },
   {
    "arquivo": "src/pages/MessagingSettingsPage.tsx",

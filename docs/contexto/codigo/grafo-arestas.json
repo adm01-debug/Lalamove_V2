@@ -2637,7 +2637,8 @@
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/lalamove-webhook/normalize.ts",
    "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
-   "supabase/functions/lalamove-webhook/security.ts"
+   "supabase/functions/lalamove-webhook/security.ts",
+   "supabase/functions/lalamove-webhook/signatureAggregate.ts"
   ],
   "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": [
    "supabase/functions/_shared/orderStatus.ts"
