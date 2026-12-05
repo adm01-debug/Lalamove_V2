@@ -405,7 +405,7 @@ jobs:
 
   geo-sql-tests:
     timeout-minutes: 30
-    name: Geo geometry SQL tests
+    name: Geo SQL (harness do trigger e das funcoes)
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
     services:
@@ -423,59 +423,17 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Create geometry functions from the geo_foundation migration
+      - name: Rodar o harness (stubs, funcoes reais, fixture, cenarios)
         env:
           PGPASSWORD: postgres
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGDATABASE: geotest
         run: |
-          # Só as funções puras de geometria: elas não dependem de auth/alert_type,
-          # então rodam num Postgres limpo. Etapa 17 do plano Google Maps.
-          # Faixa por marcador de secao, nao por numero de linha: editar o arquivo
-          # acima desloca os numeros e o sed cortava no meio de um CREATE (2026-12-13).
-          awk '/^-- 8\. Funcoes de geometria/{on=1} /^-- 9\. Trigger/{on=0} on' \
-            supabase/migrations/20261122130100_geo_foundation.sql \
-            | psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1
-      - name: Run known-value asserts
-        env:
-          PGPASSWORD: postgres
-        run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_functions.test.sql
-
-  geo-trigger-sql-tests:
-    timeout-minutes: 30
-    name: Geo trigger SQL tests
-    runs-on: ubuntu-24.04
-    needs: lint-and-typecheck
-    services:
-      postgres:
-        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: geotest
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Create the schema the geo trigger depends on
-        env:
-          PGPASSWORD: postgres
-        run: |
-          # O trigger geo_evaluate_tracking toca lalamove_orders, active_tracking,
-          # alerts e job_queue, então precisa de um schema mínimo antes das
-          # funções da migration. Etapa 64 do plano Google Maps.
-          MIG=supabase/migrations/20261122130100_geo_foundation.sql
-          psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1 \
-            -f supabase/tests/fixtures/geo_trigger_schema.sql
-          # Faixa por marcador de secao, nao por numero de linha (ver job geo-sql-tests).
-          awk '/^-- 6\. active_tracking/{on=1} /^-- 8\. Funcoes de geometria/{on=0} on' "$MIG" \
-            | psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1
-          awk '/^-- 8\. Funcoes de geometria/{on=1} /^-- 10\. alert_configurations/{on=0} on' "$MIG" \
-            | psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1
-      - name: Run geo trigger behaviour asserts
-        env:
-          PGPASSWORD: postgres
-        run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_trigger.test.sql
+          # O harness monta o schema minimo, regenera 01_functions.sql com o codigo
+          # literal das migrations (entao nunca fica defasado) e roda os cenarios.
+          # Substitui os antigos recortes por numero de linha do ci.yml, que quebravam
+          # a cada edicao nas migrations e apontavam para arquivos ja removidos.
+          bash supabase/tests/run.sh
 
