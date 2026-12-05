@@ -47,6 +47,24 @@ export function previousWindow(days: number, now: Date = new Date()): { prevStar
   return { prevStartDate: prevStart.toISOString(), prevEndDate: prevEnd.toISOString() };
 }
 
+/**
+ * Contagem exata de pedidos na janela, por recorte de status. `head: true` nao
+ * baixa linha nenhuma: o teto de 1000 do PostgREST nao encosta no numero.
+ */
+type OrderStatus = 'PENDING' | 'REJECTED' | 'MATCHED' | 'ON_GOING' | 'PICKED_UP' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED' | 'QUOTED' | 'ASSIGNING_DRIVER' | 'DELIVERING';
+
+async function countOrders(startDate: string, endDate: string, status?: OrderStatus[]): Promise<number> {
+  let query = supabase
+    .from('lalamove_orders')
+    .select('id', { count: 'exact', head: true })
+    .gte('created_at', startDate)
+    .lte('created_at', endDate);
+  if (status) query = query.in('status', status);
+  const { count, error } = await query;
+  if (error) throw error;
+  return count ?? 0;
+}
+
 async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
   const startDate = startOfDay(subDays(new Date(), days - 1)).toISOString();
   const endDate = endOfDay(new Date()).toISOString();
@@ -69,6 +87,18 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
   const alerts = alertsRes.data || [];
   const prevOrders = prevOrdersRes.data || [];
 
+  // Totais vem do banco (etapa 215): somar o array carregado descrevia so a fatia
+  // de 1000 que o PostgREST devolve, e o numero do painel encolhia em silencio.
+  const [totalOrders, totalCompleted, totalOngoing, totalCancelled, totalPending, prevTotalOrders, prevTotalCompleted] = await Promise.all([
+    countOrders(startDate, endDate),
+    countOrders(startDate, endDate, ['COMPLETED']),
+    countOrders(startDate, endDate, ['ON_GOING', 'PICKED_UP', 'MATCHED']),
+    countOrders(startDate, endDate, ['CANCELLED', 'REJECTED']),
+    countOrders(startDate, endDate, ['PENDING']),
+    countOrders(prevStartDate, prevEndDate),
+    countOrders(prevStartDate, prevEndDate, ['COMPLETED']),
+  ]);
+
   const dateRange = eachDayOfInterval({ start: subDays(new Date(), days - 1), end: new Date() });
   const chartData: DailyChartData[] = dateRange.map(date => {
     const dateStr = localDayKey(date) ?? format(date, 'yyyy-MM-dd');
@@ -78,16 +108,11 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
     return { date: format(date, 'dd/MM'), dateRaw: dateStr, pedidos: dayOrders.length, entregas: dayOrders.filter(o => o.status === 'COMPLETED').length, aprovacoes: dayApprovals.length, alertas: dayAlerts.length };
   });
 
-  const completed = orders.filter(o => o.status === 'COMPLETED').length;
-  const ongoing = orders.filter(o => ['ON_GOING', 'PICKED_UP', 'MATCHED'].includes(o.status)).length;
-  const cancelled = orders.filter(o => ['CANCELLED', 'REJECTED'].includes(o.status)).length;
-  const pending = orders.filter(o => o.status === 'PENDING').length;
-
   const pieData = [
-    { name: 'Concluídas', value: completed, color: 'hsl(var(--success))' },
-    { name: 'Em andamento', value: ongoing, color: 'hsl(var(--primary))' },
-    { name: 'Canceladas', value: cancelled, color: 'hsl(var(--destructive))' },
-    { name: 'Pendentes', value: pending, color: 'hsl(var(--warning))' },
+    { name: 'Concluídas', value: totalCompleted, color: 'hsl(var(--success))' },
+    { name: 'Em andamento', value: totalOngoing, color: 'hsl(var(--primary))' },
+    { name: 'Canceladas', value: totalCancelled, color: 'hsl(var(--destructive))' },
+    { name: 'Pendentes', value: totalPending, color: 'hsl(var(--warning))' },
   ].filter(d => d.value > 0);
 
   const calcChange = calcChangePercent;
@@ -96,11 +121,14 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
   const completedOrders = orders.filter(o => o.status === 'COMPLETED');
   const prevCompleted = prevOrders.filter(o => o.status === 'COMPLETED');
 
+  // Media de duracao segue sobre as linhas carregadas: e a fonte unica
+  // (src/lib/deliveryDuration.ts) e a coluna pesada (actual_delivery) nao ganhou
+  // agregacao propria ainda. Os TOTAIS, que o dono le, ja sao exatos.
   const avgDeliveryMins = averageDeliveryMinutes(completedOrders);
   const prevAvgDeliveryMins = averageDeliveryMinutes(prevCompleted);
 
-  const successRate = orders.length > 0 ? ((completedOrders.length / orders.length) * 100).toFixed(1) : '0';
-  const prevSuccessRate = prevOrders.length > 0 ? ((prevCompleted.length / prevOrders.length) * 100) : 0;
+  const successRate = totalOrders > 0 ? ((totalCompleted / totalOrders) * 100).toFixed(1) : '0';
+  const prevSuccessRate = prevTotalOrders > 0 ? ((prevTotalCompleted / prevTotalOrders) * 100) : 0;
 
   const performanceData = [
     {
@@ -115,8 +143,8 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
   ];
 
   const changes = {
-    pedidos: calcChangeOrNull(orders.length, prevOrders.length),
-    entregas: calcChangeOrNull(completedOrders.length, prevCompleted.length),
+    pedidos: calcChangeOrNull(totalOrders, prevTotalOrders),
+    entregas: calcChangeOrNull(totalCompleted, prevTotalCompleted),
     aprovacoes: calcChangeOrNull(approvals.length, (prevApprovalsRes.data || []).length),
     alertas: calcChangeOrNull(alerts.length, prevAlertCount),
   };
@@ -127,7 +155,7 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
     pieData,
     performanceData,
     driverRanking: drivers.slice(0, 5).map(d => ({ name: d.name, entregas: d.completed_deliveries || 0, rating: Number(d.rating) || 0, taxa: Number(d.success_rate) || 0 })),
-    totals: { pedidos: orders.length, entregas: completedOrders.length, aprovacoes: approvals.length, alertas: alerts.length },
+    totals: { pedidos: totalOrders, entregas: totalCompleted, aprovacoes: approvals.length, alertas: alerts.length },
   };
 }
 
