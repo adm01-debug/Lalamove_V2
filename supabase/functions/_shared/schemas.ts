@@ -1020,6 +1020,17 @@ const geoAdminV1 = z.discriminatedUnion("action", [
 ]);
 const geoAdminV2 = geoAdminV1;
 
+// ── login-guard ──────────────────────────────────────────────────────
+
+// Etapa 123: o IP e lido na edge (nunca aceito do browser); o corpo so diz
+// qual acao de lockout executar e para qual e-mail.
+const loginGuardV1 = z.object({
+  action: z.enum(["check", "record", "clear"]),
+  email: z.string().email("email inválido"),
+});
+
+const loginGuardV2 = loginGuardV1;
+
 // ── Registro central de contratos ────────────────────────────────────────────
 
 export type ContractName =
@@ -1048,7 +1059,8 @@ export type ContractName =
   | "job-worker"
   | "lalamove-api"
   | "lalamove-uapi"
-  | "geo-admin";
+  | "geo-admin"
+  | "login-guard";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1088,6 +1100,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "lalamove-api": { v1: lalamoveApiV1, v2: lalamoveApiV2 },
   "lalamove-uapi": { v1: lalamoveUapiV1, v2: lalamoveUapiV2 },
   "geo-admin": { v1: geoAdminV1, v2: geoAdminV2 },
+  "login-guard": { v1: loginGuardV1, v2: loginGuardV2 },
 };
 
 /**
