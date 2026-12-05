@@ -193,12 +193,15 @@ jobs:
       # Sem este gate ele apontava 20 problemas ja corrigidos e escondia rotas novas.
       - name: Inventario de rotas atualizado
         run: node scripts/inventario/gerar-rotas.mjs --check
-      # O guard le process.env.GITHUB_TOKEN, que o Actions ja injeta em todo step —
-      # nao precisa de env explicito. E isso e o que mantem o job seguro em PR:
-      # `secrets.GITHUB_TOKEN` explicito faz o check-pr-workflow-secrets barrar o
-      # proprio ci.yml (ele nao distingue o token efemero do run de uma credencial
-      # privilegiada). Sem token o guard sai fail-closed.
+      # O guard le process.env.GITHUB_TOKEN e sem ele sai fail-closed. Vem do
+      # contexto `github.token`, nao de `secrets.GITHUB_TOKEN`: o
+      # check-pr-workflow-secrets barra qualquer `secrets.*` fora da allowlist em
+      # workflow de PR (ele nao distingue o token efemero do run de uma credencial
+      # privilegiada) e passaria a barrar o proprio ci.yml. `github.token` e o
+      # mesmo valor, com a mesma permissao read-only padrao em pull_request.
       - name: Perimetro do repositorio igual ao baseline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/ci/github-settings-guard.mjs
 
   guards-qualidade:
