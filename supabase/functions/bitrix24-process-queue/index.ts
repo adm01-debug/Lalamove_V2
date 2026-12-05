@@ -204,8 +204,20 @@ serve(async (req) => {
 
         logger.log(`Processing sync for order ${order.lalamove_id}, deal ${sync.deal_id}`);
 
+        // Etapa 129: sem mapeamento, a etapa do negocio fica como esta. O fallback
+        // "NEW" jogava DELIVERING (e qualquer status novo do enum) para o inicio do
+        // funil — a integracao andava para tras no momento mais avancado da entrega.
+        const etapaBitrix: string | undefined = stageMap.get(order.status);
+        if (!etapaBitrix) {
+          // logger.warn so escreve em dev; em producao o buraco de mapeamento
+          // precisa aparecer no log da edge function.
+          logger.error(
+            `Sem mapeamento de etapa para o status ${order.status} do pedido ${order.lalamove_id}; etapa do negocio preservada`,
+          );
+        }
+
         const dealFields: Record<string, unknown> = {
-          STAGE_ID: stageMap.get(order.status) || "NEW",
+          ...(etapaBitrix ? { STAGE_ID: etapaBitrix } : {}),
           TITLE: `Pedido ${order.lalamove_id} - ${order.customer_name}`,
           UF_CRM_LALAMOVE_ID: order.lalamove_id,
           UF_CRM_PICKUP_ADDRESS: order.pickup_address,

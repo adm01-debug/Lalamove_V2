@@ -19,6 +19,7 @@ const statusLabels: Record<string, string> = {
   PENDING: "Pendente", MATCHED: "Motorista Atribuído", ON_GOING: "Em Andamento",
   PICKED_UP: "Coletado", COMPLETED: "Concluído", CANCELLED: "Cancelado",
   REJECTED: "Rejeitado", EXPIRED: "Expirado",
+  QUOTED: "Cotado", ASSIGNING_DRIVER: "Buscando Motorista", DELIVERING: "Em Entrega",
 };
 
 export function StageMappingRow({ mapping, onUpdate }: {

@@ -352,6 +352,18 @@ serve(async (req) => {
         .from('lalamove_orders').select('id').eq('lalamove_id', lalamoveId).maybeSingle();
       return data ? (data as OrderIdRecord).id : null;
     }
+
+    // Etapa 130: eventos que NAO mudam estado (POD, codigo de entrega, edicao,
+    // troca de preco, pedido substituido) registravam status fixo no historico
+    // ('ON_GOING' na maioria, 'PICKED_UP'/'FAILED' no POD), criando transicao que
+    // nunca aconteceu — a tela marcava "fora de ordem" num pedido saudavel. Aqui o
+    // status gravado e o status REAL do pedido: o evento fica na trilha de auditoria
+    // sem alegar mudanca de estado.
+    async function statusAtualDoPedido(lalamoveId: string): Promise<string | null> {
+      const { data } = await supabase
+        .from('lalamove_orders').select('status').eq('lalamove_id', lalamoveId).maybeSingle();
+      return data ? ((data as OrderStatusRecord).status ?? null) : null;
+    }
     
     // Etapa 242: acha a parada dona de uma prova (POD/POP). Sem `stopIndex` numerico
     // tenta pelo `stopId` que a Lalamove manda no payload -- nunca cai para "todas as
@@ -862,9 +874,11 @@ serve(async (req) => {
               await supabase.from('lalamove_orders').update({ pod_received: true }).eq('id', orderUuid);
             }
 
-            await supabase.from('lalamove_status_history').insert({
+            // Etapa 130: status REAL do pedido — este evento nao muda estado.
+            const podStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
+            if (podStatusAtual) await supabase.from('lalamove_status_history').insert({
               order_id: orderUuid,
-              status: stopStatus === 'FAILED' ? 'FAILED' : 'PICKED_UP',
+              status: podStatusAtual,
               change_reason: `POD_STATUS_CHANGED: ${stopStatus}`,
               metadata: { stopId, stopIndex, image: imageUrl, deliveredAt },
             });
@@ -934,9 +948,11 @@ serve(async (req) => {
           const codeStatus = ((codeData as Record<string, unknown>).status as string | undefined)?.toUpperCase();
 
           if (orderUuid) {
-            await supabase.from('lalamove_status_history').insert({
+            // Etapa 130: codigo de entrega nao muda o estado do pedido.
+            const codeStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
+            if (codeStatusAtual) await supabase.from('lalamove_status_history').insert({
               order_id: orderUuid,
-              status: 'ON_GOING',
+              status: codeStatusAtual,
               change_reason: `DELIVERY_CODE_STATUS_CHANGED: ${codeStatus ?? 'UNKNOWN'}`,
               metadata: { delivery_code: code, delivery_code_status: codeStatus },
             });
@@ -1007,9 +1023,11 @@ serve(async (req) => {
 
         // Só registra no histórico quando a substituição foi efetivamente aplicada agora.
         if (updated && updated.length > 0) {
-          await supabase.from('lalamove_status_history').insert({
+          // Etapa 130: trocar o ID Lalamove nao muda o estado do pedido.
+          const replacedStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
+          if (replacedStatusAtual) await supabase.from('lalamove_status_history').insert({
             order_id: orderUuid,
-            status: 'ON_GOING',
+            status: replacedStatusAtual,
             change_reason: `ORDER_REPLACED: ${previousOrderId} -> ${lalamoveOrderId}`,
             metadata: { previous_order_id: previousOrderId, new_order_id: lalamoveOrderId, reason },
           });
@@ -1036,9 +1054,11 @@ serve(async (req) => {
                   .eq('id', orderUuid);
               }
             }
-            await supabase.from('lalamove_status_history').insert({
+            // Etapa 130: editar o pedido nao muda o estado.
+            const editStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
+            if (editStatusAtual) await supabase.from('lalamove_status_history').insert({
               order_id: orderUuid,
-              status: 'ON_GOING',
+              status: editStatusAtual,
               change_reason: 'ORDER_EDITED',
               metadata: { priceBreakdown, stops: (editData as Record<string, unknown>).stops },
             });
@@ -1101,9 +1121,11 @@ serve(async (req) => {
                   .eq('id', orderUuid);
               }
             }
-            await supabase.from('lalamove_status_history').insert({
+            // Etapa 130: mudanca de preco nao muda o estado.
+            const amountStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
+            if (amountStatusAtual) await supabase.from('lalamove_status_history').insert({
               order_id: orderUuid,
-              status: 'ON_GOING',
+              status: amountStatusAtual,
               change_reason: `ORDER_AMOUNT_CHANGED (priorityFee=${priorityFee ?? 'n/a'})`,
               metadata: { priceBreakdown, priorityFee },
             });
