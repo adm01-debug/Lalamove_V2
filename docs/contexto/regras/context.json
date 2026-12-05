@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1bc4b754fe61732a28ea1314257e37524c411351",
+  "sha": "40d60cc657c76acaf7b613193ab31edb93c9cf8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-04 23:36 UTC",
-  "files_total": 1297,
+  "generated_at": "2026-12-05 00:27 UTC",
+  "files_total": 1298,
   "code_files": 1108,
-  "code_lines": 179764
+  "code_lines": 179773
  },
  "version": "1.3.2",
- "facts_hash": "1beb371160e4b6a9",
+ "facts_hash": "b7e471eebf4afc1f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -176,6 +176,14 @@
     "name": "Inventário do estado real (semanal)",
     "triggers": [
      "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/migrations-pendentes.yml",
+    "name": "Migrations pendentes (aviso no merge)",
+    "triggers": [
+     "push",
      "workflow_dispatch"
     ]
    }
@@ -23604,7 +23612,7 @@
   {
    "module": "supabase/functions",
    "files": 191,
-   "lines": 36710,
+   "lines": 36719,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -82435,7 +82443,7 @@
   },
   "supabase/functions/external-db-bridge/index.test.ts": {
    "path": "supabase/functions/external-db-bridge/index.test.ts",
-   "lines": 422,
+   "lines": 431,
    "is_test": true,
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -82444,6 +82452,7 @@
    "rule_comments": [
     "não apenas sessão. Uma sessão válida sem papel (o caso de quem só tem a chave"
    ],
+   "doc": "Carrega .env quando existir, sem exigir que ele cubra todas as chaves de .env.example: no runner da CI o .env e escrito so com as 4 vars do ambiente e os testes de logica pura nao leem nenhuma delas (o assertSafe padrao do load.ts derrubava a suite inteira antes do primeiro teste).",
    "calc_fns": [
     {
      "name": "shouldPersist",
@@ -88033,10 +88042,42 @@
   }
  },
  "git": {
-  "sha": "1bc4b754fe61732a28ea1314257e37524c411351",
+  "sha": "40d60cc657c76acaf7b613193ab31edb93c9cf8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "40d60cc",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ci): destrava os testes de integracao Deno e documenta o workflow de migrations (#732)",
+    "files": [
+     ".github/workflows/migrations-pendentes.yml",
+     "docs/ci/README.md",
+     "supabase/functions/external-db-bridge/index.test.ts"
+    ]
+   },
+   {
+    "sha": "66a18f9",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): deploy de edge e automatico e as contagens saem de comando (etapas 063, 065, 100, 101) (#730)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/agentes/deploy.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/agentes/regras-dominio.md"
+    ]
+   },
+   {
+    "sha": "9444cea",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "infra(ci): avisa quando o merge traz migration sem aplicar em producao (etapa 111) (#727)",
+    "files": [
+     ".github/workflows/migrations-pendentes.yml"
+    ]
+   },
    {
     "sha": "1bc4b75",
     "date": "2026-12-04",
@@ -88360,52 +88401,16 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "11a3673",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(quota): telemetria da Lalamove le o header com sufixo de endpoint (etapa 205) (#680)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md",
-     "supabase/functions/_shared/lalamove-rate-limits.test.ts",
-     "supabase/functions/_shared/lalamove-rate-limits.ts",
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/lalamove-gateway/index.ts"
-    ]
-   },
-   {
-    "sha": "445b572",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(interface): replay obedece a velocidade e cabecalho mostra a tela certa (etapas 211, 213) (#686)",
-    "files": [
-     "src/components/layout/AppLayout.tsx",
-     "src/components/map/LiveMap.tsx",
-     "src/components/map/MapHistoryPanel.tsx"
-    ]
-   },
-   {
-    "sha": "39471e6",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(interface): dashboard mostra os 11 status em portugues e o icone do veiculo (etapa 295) (#691)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/dashboard/OrdersTable.tsx",
-     "src/components/dashboard/__tests__/OrdersTable.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    20
    ],
    [
     ".github/workflows/ci.yml",
-    6
+    5
    ],
    [
     "package-lock.json",
@@ -88416,8 +88421,16 @@
     4
    ],
    [
-    "src/components/layout/AppLayout.tsx",
-    3
+    ".github/workflows/migrations-pendentes.yml",
+    2
+   ],
+   [
+    "docs/ci/README.md",
+    2
+   ],
+   [
+    "docs/agentes/regras-dominio.md",
+    2
    ],
    [
     ".github/workflows/deploy-edges.yml",
@@ -88436,6 +88449,10 @@
     2
    ],
    [
+    "src/components/layout/AppLayout.tsx",
+    2
+   ],
+   [
     "src/hooks/useDrivers.ts",
     2
    ],
@@ -88448,35 +88465,23 @@
     2
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-gateway/index.ts",
-    2
-   ],
-   [
     "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
     2
    ],
    [
-    ".github/workflows/apply-migrations.yml",
+    "supabase/functions/external-db-bridge/index.test.ts",
     1
    ],
    [
-    ".github/workflows/contexto.yml",
+    "docs/agentes/banco.md",
     1
    ],
    [
-    "docs/ci/README.md",
+    "docs/agentes/deploy.md",
     1
    ],
    [
-    "scripts/ci/render-workflow-docs.unit.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261206090000_remover_indices_redundantes.sql",
+    "docs/agentes/mapa-repo.md",
     1
    ]
   ]

@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(ci): destrava os testes de integracao Deno e documenta o workflow de migrations (#732)",
+   "docs(agentes): deploy de edge e automatico e as contagens saem de comando (etapas 063, 065, 100, 101) (#730)",
+   "infra(ci): avisa quando o merge traz migration sem aplicar em producao (etapa 111) (#727)",
    "docs(ci): cabecalho do contexto diz a verdade e todo workflow declara seu bloco docs (etapa 235) (#722)",
-   "chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)",
-   "fix(qa): remove 19 etapas duplicadas do progresso (319 linhas -> 300) (#728)",
-   "perf(banco): remove tres indices redundantes (etapa 232) (#721)",
-   "fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)"
+   "chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

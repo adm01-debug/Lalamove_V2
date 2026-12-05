@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `1bc4b754fe61732a28ea1314257e37524c411351` (2026-12-04T20:35:47-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `40d60cc657c76acaf7b613193ab31edb93c9cf8e` (2026-12-04T21:26:42-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (740), SQL (242), JavaScript (119), Markdown (116), JSON (38), Shell (10), YAML (8), Python (7)
+- linguagens: TypeScript (740), SQL (242), JavaScript (119), Markdown (116), JSON (38), Shell (10), YAML (9), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1301 |
+| arquivos_total | 1302 |
 | arquivos_codigo | 858 |
-| linhas_codigo | 156228 |
+| linhas_codigo | 156237 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | migrations | 231 |
 | cron_jobs | 25 |
 | testes | 280 |
-| workflows | 5 |
+| workflows | 6 |
 | scripts | 110 |
 | docs_md | 116 |
 
@@ -294,8 +294,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10666 nós · 22387 arestas · 765 comunidades · grafo do commit `1bc4b754`
-- comunidades maiores: cn (227), Button (156), App.tsx (139), contract.ts (128), badge.tsx (114), notify-driver.ts (112), vitest (104), button.tsx (103), ref_node_url (100), 4. Componentes, hooks, libs e estado — **revisado** (98), client.ts (77), send-notification/index.ts (77)
+- 10667 nós · 22388 arestas · 770 comunidades · grafo do commit `40d60cc6`
+- comunidades maiores: cn (198), App.tsx (159), button.tsx (153), geo-gateway/index.ts (125), badge.tsx (121), send-notification/index.ts (110), vitest (106), 4. Componentes, hooks, libs e estado — **revisado** (102), react (96), ref_node_url (85), lalamove-api/index.ts (78), client.ts (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -321,6 +321,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `contexto.yml` — Contexto para agentes de IA (10 min) (push, schedule, workflow_dispatch; cron 3 * * * *)
 - `deploy-edges.yml` — Deploy Edge Functions (push, workflow_dispatch)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 37 9 * * 1)
+- `migrations-pendentes.yml` — Migrations pendentes (aviso no merge) (push, workflow_dispatch)
 
 ## Scripts npm
 - `dev`: `vite`
@@ -395,6 +396,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `40d60cc` fix(ci): destrava os testes de integracao Deno e documenta o workflow de migrations (#732)
+- 2026-12-04 `66a18f9` docs(agentes): deploy de edge e automatico e as contagens saem de comando (etapas 063, 065, 100, 101) (#730)
+- 2026-12-04 `9444cea` infra(ci): avisa quando o merge traz migration sem aplicar em producao (etapa 111) (#727)
 - 2026-12-04 `1bc4b75` docs(ci): cabecalho do contexto diz a verdade e todo workflow declara seu bloco docs (etapa 235) (#722)
 - 2026-12-04 `faa941f` chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)
 - 2026-12-04 `9998752` fix(qa): remove 19 etapas duplicadas do progresso (319 linhas -> 300) (#728)
@@ -407,9 +411,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `d36033f` chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)
 - 2026-12-04 `3f16353` fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)
 - 2026-12-04 `ab59ab6` fix: campo CIDR da whitelist recusa faixa malformada (etapa 299) (#692)
-- 2026-12-04 `8c79059` fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)
-- 2026-12-04 `6f6bfac` fix(inventario): a main tem 10 required checks — corpo da PR passa a explicar como mergear (etapa 292) (#696)
-- 2026-12-04 `a79a333` fix(ci): liga o guard de teste orfao e destrava a baseline de realtime (etapas 283, 284) (#702)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

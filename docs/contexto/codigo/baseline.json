@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "1bc4b754fe61732a28ea1314257e37524c411351",
+  "commit": "40d60cc657c76acaf7b613193ab31edb93c9cf8e",
   "branch": "main",
-  "data_commit": "2026-12-04T20:35:47-03:00",
+  "data_commit": "2026-12-04T21:26:42-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "40d60cc",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): destrava os testes de integracao Deno e documenta o workflow de migrations (#732)"
+   },
+   {
+    "sha": "66a18f9",
+    "data": "2026-12-04",
+    "assunto": "docs(agentes): deploy de edge e automatico e as contagens saem de comando (etapas 063, 065, 100, 101) (#730)"
+   },
+   {
+    "sha": "9444cea",
+    "data": "2026-12-04",
+    "assunto": "infra(ci): avisa quando o merge traz migration sem aplicar em producao (etapa 111) (#727)"
+   },
    {
     "sha": "1bc4b75",
     "data": "2026-12-04",
@@ -116,24 +131,9 @@
     "sha": "53becb6",
     "data": "2026-12-04",
     "assunto": "fix(nav): recorta paleta, sidebar e menu mobile por papel (etapas 256-258) (#705)"
-   },
-   {
-    "sha": "4288792",
-    "data": "2026-12-04",
-    "assunto": "fix(auth): volta para a tela pedida depois do login (etapa 286) (#700)"
-   },
-   {
-    "sha": "d992ee9",
-    "data": "2026-12-04",
-    "assunto": "fix(motoristas): mutations invalidam o detalhe do motorista (etapa 290) (#697)"
-   },
-   {
-    "sha": "e5bdd40",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): smoke test do deploy usa a secret key que o gateway aceita (#589)"
    }
   ],
-  "arquivos_mudados_7d": 432,
+  "arquivos_mudados_7d": 433,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -192,8 +192,8 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 20
+    "pasta": "package-lock.json",
+    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/new-device-alert/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/LalamoveSettingsPage.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/_shared/contract.test.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1301,
+  "arquivos_total": 1302,
   "arquivos_codigo": 858,
-  "linhas_codigo": 156228,
+  "linhas_codigo": 156237,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -325,7 +325,7 @@
   "migrations": 231,
   "cron_jobs": 25,
   "testes": 280,
-  "workflows": 5,
+  "workflows": 6,
   "scripts": 110,
   "docs_md": 116
  },
@@ -572,7 +572,7 @@
   },
   "supabase/functions": {
    "arquivos": 191,
-   "linhas": 36710
+   "linhas": 36719
   },
   "tailwind.config.ts": {
    "arquivos": 1,

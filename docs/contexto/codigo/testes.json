@@ -2054,7 +2054,7 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/index.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 422,
+   "linhas": 431,
    "testa": [],
    "casos": 25
   },
