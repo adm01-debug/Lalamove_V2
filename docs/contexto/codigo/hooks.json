@@ -1510,10 +1510,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/dashboard/UAPIStatusCards.tsx",
+    "src/hooks/useUAPI.ts",
     "src/pages/LalamoveSettingsPage.tsx",
+    "src/pages/UAPISettingsPage.tsx",
     "src/pages/lalamove/LalamoveV3Explorer.tsx"
    ],
    "coberto_por_testes": 1
@@ -2480,7 +2482,7 @@
     "useUpdateToken",
     "useWalletBalance"
    ],
-   "linhas": 78,
+   "linhas": 74,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

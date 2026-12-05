@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f010daf80b2d108c59c18b582c22ba3a350a6e2e",
+  "commit": "0b39f167423f74ff968994acebabbb6db2e6458a",
   "branch": "main",
-  "data_commit": "2026-12-05T03:20:01-03:00",
+  "data_commit": "2026-12-05T03:39:22-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0b39f16",
+    "data": "2026-12-05",
+    "assunto": "fix(uapi): saldo tem uma implementacao so, com um cache so (etapa 208) (#754)"
+   },
+   {
+    "sha": "ab53d79",
+    "data": "2026-12-05",
+    "assunto": "docs(progresso): marca 150, 201, 202, 203 e 247 como resolvidas (#752)"
+   },
    {
     "sha": "f010daf",
     "data": "2026-12-05",
@@ -121,23 +131,13 @@
     "sha": "9998752",
     "data": "2026-12-04",
     "assunto": "fix(qa): remove 19 etapas duplicadas do progresso (319 linhas -> 300) (#728)"
-   },
-   {
-    "sha": "b311f7e",
-    "data": "2026-12-04",
-    "assunto": "perf(banco): remove tres indices redundantes (etapa 232) (#721)"
-   },
-   {
-    "sha": "c0134cb",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)"
    }
   ],
-  "arquivos_mudados_7d": 445,
+  "arquivos_mudados_7d": 447,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 111
+    "mudancas": 113
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "src/components/orders",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 111
+    "mudancas": 113
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -254,12 +254,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/evaluate-driver/index.ts",
+    "arquivo": "src/pages/UAPISettingsPage.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
-    "mudancas": 6
+    "arquivo": "supabase/functions/evaluate-driver/index.ts",
+    "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useAnalyticsData.ts",
@@ -271,14 +271,6 @@
    },
    {
     "arquivo": "src/hooks/useSLAMetrics.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/IPWhitelistPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/UAPISettingsPage.tsx",
     "mudancas": 6
    },
    {
@@ -296,6 +288,14 @@
    {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/mensageria.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/regras-dominio.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1308,
-  "arquivos_codigo": 861,
-  "linhas_codigo": 157110,
+  "arquivos_total": 1309,
+  "arquivos_codigo": 862,
+  "linhas_codigo": 157141,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 92,
   "migrations": 230,
   "cron_jobs": 24,
-  "testes": 283,
+  "testes": 284,
   "workflows": 6,
   "scripts": 110,
   "docs_md": 117
@@ -531,8 +531,8 @@
    "linhas": 31331
   },
   "src/hooks": {
-   "arquivos": 133,
-   "linhas": 21866
+   "arquivos": 134,
+   "linhas": 21893
   },
   "src/i18n": {
    "arquivos": 1,
@@ -552,7 +552,7 @@
   },
   "src/pages": {
    "arquivos": 100,
-   "linhas": 22737
+   "linhas": 22741
   },
   "src/services": {
    "arquivos": 1,

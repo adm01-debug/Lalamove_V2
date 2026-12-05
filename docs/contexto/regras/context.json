@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f010daf80b2d108c59c18b582c22ba3a350a6e2e",
+  "sha": "0b39f167423f74ff968994acebabbb6db2e6458a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 06:20 UTC",
-  "files_total": 1304,
-  "code_files": 1110,
-  "code_lines": 180078
+  "generated_at": "2026-12-05 06:39 UTC",
+  "files_total": 1305,
+  "code_files": 1111,
+  "code_lines": 180109
  },
  "version": "1.3.2",
- "facts_hash": "282dadb4ae6fdc5a",
+ "facts_hash": "6337d198e4cda1c7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -190,7 +190,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 485,
+   ".ts": 486,
    ".tsx": 258,
    ".sql": 244,
    ".mjs": 113,
@@ -19237,7 +19237,7 @@
      "lalamove-uapi"
     ],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 18
    },
    {
     "path": "",
@@ -21915,10 +21915,6 @@
     "file": "src/hooks/useUAPI.ts"
    },
    {
-    "name": "useWalletBalance",
-    "file": "src/hooks/useUAPI.ts"
-   },
-   {
     "name": "useUAPIOrders",
     "file": "src/hooks/useUAPI.ts"
    },
@@ -22782,8 +22778,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 133,
-   "lines": 21866,
+   "files": 134,
+   "lines": 21893,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23203,7 +23199,7 @@
   {
    "module": "src/pages",
    "files": 100,
-   "lines": 22737,
+   "lines": 22741,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -42985,6 +42981,18 @@
    {
     "file": "src/hooks/__tests__/useTrackingHistory.test.ts",
     "name": "deve simular 300 pontos de rastreamento sem quebrar"
+   },
+   {
+    "file": "src/hooks/__tests__/useUAPI.wallet.test.ts",
+    "name": "saldo da UAPI (etapa 208)"
+   },
+   {
+    "file": "src/hooks/__tests__/useUAPI.wallet.test.ts",
+    "name": "existe uma única implementação de useWalletBalance"
+   },
+   {
+    "file": "src/hooks/__tests__/useUAPI.wallet.test.ts",
+    "name": "a tela lê o campo que o hook único devolve"
    },
    {
     "file": "src/hooks/__tests__/useWebhookEvents.test.ts",
@@ -74551,12 +74559,11 @@
   },
   "src/hooks/useUAPI.ts": {
    "path": "src/hooks/useUAPI.ts",
-   "lines": 78,
+   "lines": 74,
    "exports": [
     "function useUAPIStatus",
     "function useUAPITest",
     "function useUAPIUser",
-    "function useWalletBalance",
     "function useUAPIOrders",
     "function useUpdateToken",
     "function useUAPICall"
@@ -74565,7 +74572,6 @@
     "useUAPIStatus",
     "useUAPITest",
     "useUAPIUser",
-    "useWalletBalance",
     "useUAPIOrders",
     "useUpdateToken",
     "useUAPICall"
@@ -75304,6 +75310,16 @@
     "deve limpar histórico",
     "deve buscar com orderId e limit",
     "deve simular 300 pontos de rastreamento sem quebrar"
+   ]
+  },
+  "src/hooks/__tests__/useUAPI.wallet.test.ts": {
+   "path": "src/hooks/__tests__/useUAPI.wallet.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "saldo da UAPI (etapa 208)",
+    "existe uma única implementação de useWalletBalance",
+    "a tela lê o campo que o hook único devolve"
    ]
   },
   "src/hooks/__tests__/useWebhookEvents.test.ts": {
@@ -78401,7 +78417,7 @@
   },
   "src/pages/UAPISettingsPage.tsx": {
    "path": "src/pages/UAPISettingsPage.tsx",
-   "lines": 223,
+   "lines": 227,
    "exports": [
     "function UAPISettingsPage"
    ],
@@ -88164,10 +88180,32 @@
   }
  },
  "git": {
-  "sha": "f010daf80b2d108c59c18b582c22ba3a350a6e2e",
+  "sha": "0b39f167423f74ff968994acebabbb6db2e6458a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0b39f16",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(uapi): saldo tem uma implementacao so, com um cache so (etapa 208) (#754)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useUAPI.wallet.test.ts",
+     "src/hooks/useUAPI.ts",
+     "src/pages/UAPISettingsPage.tsx"
+    ]
+   },
+   {
+    "sha": "ab53d79",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(progresso): marca 150, 201, 202, 203 e 247 como resolvidas (#752)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "f010daf",
     "date": "2026-12-05",
@@ -88468,28 +88506,6 @@
      "docs/qa/05-PROGRESSO.md",
      "scripts/ci/github-settings-baseline.json"
     ]
-   },
-   {
-    "sha": "cc5fc26",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/check-fk-autoria.unit.mjs",
-     "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql"
-    ]
-   },
-   {
-    "sha": "d36033f",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -88498,12 +88514,12 @@
     19
    ],
    [
-    "package-lock.json",
+    ".github/workflows/ci.yml",
     3
    ],
    [
-    ".github/workflows/ci.yml",
-    3
+    ".impeccable/hook.cache.json",
+    2
    ],
    [
     "supabase/functions/_shared/auth.test.ts",
@@ -88522,6 +88538,10 @@
     2
    ],
    [
+    "package-lock.json",
+    2
+   ],
+   [
     "supabase/functions/external-db-bridge/index.test.ts",
     2
    ],
@@ -88534,11 +88554,15 @@
     2
    ],
    [
-    "package.json",
-    2
+    "src/hooks/__tests__/useUAPI.wallet.test.ts",
+    1
    ],
    [
-    ".impeccable/hook.cache.json",
+    "src/hooks/useUAPI.ts",
+    1
+   ],
+   [
+    "src/pages/UAPISettingsPage.tsx",
     1
    ],
    [
@@ -88563,14 +88587,6 @@
    ],
    [
     "src/hooks/useDeliveryMetrics.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-api/priority-fee.test.ts",
-    1
-   ],
-   [
-    "docs/agentes/mensageria.md",
     1
    ]
   ]

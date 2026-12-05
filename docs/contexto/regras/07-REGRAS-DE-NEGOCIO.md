@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f010daf80b` · branch `main` · 2026-12-05 06:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0b39f16742` · branch `main` · 2026-12-05 06:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2205,7 +2205,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2235 testes em 230 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2238 testes em 231 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2421,6 +2421,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCronJobsHealth.test.ts` | 3 | useCronJobsHealth · deve retornar a saúde dos jobs de cron · deve propagar erro quando a RPC falha (ex.: sem permissão de admin) |
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
 | `src/hooks/__tests__/useRecentOrders.export.test.ts` | 3 | fetchAllOrders (etapa 193) · aplica os filtros de status e busca, e mapeia o pedido · quando ALL e sem busca nao filtra |
+| `src/hooks/__tests__/useUAPI.wallet.test.ts` | 3 | saldo da UAPI (etapa 208) · existe uma única implementação de useWalletBalance · a tela lê o campo que o hook único devolve |
 | `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
 | `src/pages/__tests__/PerformanceDashboardPage.score.test.tsx` | 3 | PerformanceDashboardPage — estado sem métricas · sem métricas não mostra nota zero nem  · com métricas coletadas mostra o score calculado |

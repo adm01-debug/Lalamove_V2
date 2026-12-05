@@ -22,7 +22,7 @@
   ],
   "testes": [
    "supabase/functions/<edge> (88)",
-   "co-localizado (__tests__) (82)",
+   "co-localizado (__tests__) (83)",
    "guards em scripts/ (49)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(uapi): saldo tem uma implementacao so, com um cache so (etapa 208) (#754)",
+   "docs(progresso): marca 150, 201, 202, 203 e 247 como resolvidas (#752)",
    "fix(pedidos): cartoes de estatistica contam no banco, nao na pagina de 20 (etapa 230) (#751)",
    "fix(paineis): totais vem de count exato no banco, nao da fatia de 1000 (etapa 215) (#748)",
-   "test(priority-fee): protege a guarda que impede taxa fantasma quando a Lalamove recusa (etapa 073) (#749)",
-   "docs(progresso): marca 027, 073, 215, 216 e 270 como resolvidas (#750)",
-   "docs(mensageria): runbook diz que ledger e zapp-callback nao existem, mas os dois estao na main (etapa 065) (#747)"
+   "test(priority-fee): protege a guarda que impede taxa fantasma quando a Lalamove recusa (etapa 073) (#749)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

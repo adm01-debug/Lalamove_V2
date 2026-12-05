@@ -1359,6 +1359,7 @@
    "src/utils/logger.ts"
   ],
   "src/hooks/useUAPI.ts": [
+   "src/hooks/useLalamove.ts",
    "src/lib/lalamoveUapiPayload.ts",
    "src/lib/uapi-proxy.ts"
   ],
@@ -2072,6 +2073,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/query-state.tsx",
+   "src/hooks/useLalamove.ts",
    "src/hooks/useUAPI.ts"
   ],
   "src/pages/UnauthorizedPage.tsx": [
