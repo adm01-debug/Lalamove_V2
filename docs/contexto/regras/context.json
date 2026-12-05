@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "963801ec09a90d81091b7a05dd9037ceacb4e25a",
+  "sha": "4751ca403bc4b7828fd7816ca9922f6a13f2d7a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 10:46 UTC",
-  "files_total": 1308,
-  "code_files": 1114,
-  "code_lines": 180491
+  "generated_at": "2026-12-05 10:50 UTC",
+  "files_total": 1309,
+  "code_files": 1115,
+  "code_lines": 180713
  },
  "version": "1.3.2",
- "facts_hash": "35d277ea5c8c5141",
+ "facts_hash": "0b8178b0abc75ec2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".ts": 487,
    ".tsx": 259,
-   ".sql": 245,
+   ".sql": 246,
    ".mjs": 113,
    ".py": 7,
    ".js": 5,
@@ -3068,6 +3068,84 @@
     "constraints": [],
     "src": "supabase/migrations/20261123160000_job_queue_processing_log.sql",
     "comment": "Historico das rodadas do processador de fila (processados, sucesso, falha, duracao).",
+    "origin": "migration"
+   },
+   "geo_blocks": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     },
+     {
+      "name": "country_code",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     },
+     {
+      "name": "country_name",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     },
+     {
+      "name": "is_blocked",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     },
+     {
+      "name": "block_type",
+      "type": "text NOT NULL DEFAULT 'blocklist'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     },
+     {
+      "name": "reason",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     },
+     {
+      "name": "expires_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     },
+     {
+      "name": "blocked_by",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20251226015000_create_geo_blocks.sql",
+    "comment": "Bloqueios geograficos por pais (permanente ou temporario).",
     "origin": "migration"
    },
    "user_roles": {
@@ -7072,84 +7150,6 @@
     "src": "supabase/tests/fixtures/geo_trigger_schema.sql",
     "comment": "",
     "origin": "migration"
-   },
-   "geo_blocks": {
-    "columns": [
-     {
-      "name": "block_type",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "blocked_by",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "country_code",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "country_name",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "created_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "expires_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "is_blocked",
-      "type": "boolean not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "reason",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "updated_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "src/integrations/supabase/types.ts",
-    "comment": "Bloqueios geograficos por pais (permanente ou temporario).",
-    "origin": "types.ts"
    },
    "tracking_events_default": {
     "columns": [
@@ -11741,34 +11741,6 @@
     "raises": [],
     "tables": []
    },
-   "add_job": {
-    "args": "p_job_type text, p_payload jsonb, p_priority integer DEFAULT 0, p_max_attempts integer DEFAULT 3, p_idempotency_key text DEFAULT NULL, p_metadata jsonb DEFAULT '{}'",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/tests/fixtures/geo_trigger_schema.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_id uuid; BEGIN INSERT INTO job_queue (job_type, payload, priority, max_attempts, idempotency_key, metadata) VALUES (p_job_type, p_payload, p_priority, p_max_attempts, p_idempotency_key, p_metadata) ON CONFLICT (idempotency_key) DO NOTHING RETURNING id INTO v_id; RETURN v_id; END;",
-    "raises": [],
-    "tables": [
-     "job_queue",
-     "v_id"
-    ]
-   },
-   "get_next_jobs": {
-    "args": "p_limit integer DEFAULT 10, p_types text[] DEFAULT NULL",
-    "returns": "SETOF public.job_queue",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN RETURN QUERY SELECT * FROM job_queue WHERE status = 'PENDING' AND (next_retry_at IS NULL OR next_retry_at <= now()) AND (p_types IS NULL OR type = ANY(p_types)) ORDER BY priority DESC, created_at ASC LIMIT p_limit FOR UPDATE SKIP LOCKED; END;",
-    "raises": [],
-    "tables": [
-     "SKIP",
-     "job_queue"
-    ]
-   },
    "mark_job_processing": {
     "args": "p_job_id uuid",
     "returns": "boolean",
@@ -11783,19 +11755,6 @@
      "v"
     ]
    },
-   "mark_job_completed": {
-    "args": "p_job_id uuid, p_result jsonb DEFAULT NULL",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN UPDATE job_queue SET status='COMPLETED', completed_at=now(), metadata = CASE WHEN p_result IS NOT NULL THEN metadata || jsonb_build_object('result',p_result) ELSE metadata END, updated_at=now() WHERE id=p_job_id AND status='PROCESSING'; RETURN FOUND; END;",
-    "raises": [],
-    "tables": [
-     "job_queue"
-    ]
-   },
    "mark_job_failed": {
     "args": "p_job_id uuid, p_error_message text, p_error_stack text DEFAULT NULL",
     "returns": "boolean",
@@ -11808,39 +11767,6 @@
     "tables": [
      "job_queue",
      "v_job"
-    ]
-   },
-   "process_job_queue": {
-    "args": "p_limit integer DEFAULT 10",
-    "returns": "TABLE(processed integer, requeued integer)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261123160000_job_queue_processing_log.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_job RECORD; v_processed integer := 0; v_requeued integer := 0; v_failed integer := 0; v_skipped integer := 0; v_key text; v_start TIMESTAMPTZ := clock_timestamp(); v_url text := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1'; BEGIN SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'dispatcher_key' LIMIT 1; WITH stale AS ( UPDATE job_queue SET status = CASE WHEN attempts >= max_attempts THEN 'FAILED' ELSE 'PENDING' END, next_retry_at = now(), error_message = COALESCE(error_message, 'Requeued by process_job_queue: stuck in PROCESSING > 10 min'), completed_at = CASE WHEN attempts >= max_attempts THEN now() ELSE completed_at END, updated_at = now() W …",
-    "raises": [],
-    "tables": [
-     "clock_timestamp",
-     "get_next_jobs",
-     "job_queue",
-     "job_queue_processing_log",
-     "stale",
-     "v_key",
-     "v_requeued",
-     "vault"
-    ]
-   },
-   "cleanup_old_jobs": {
-    "args": "p_days_old integer DEFAULT 30",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "DECLARE v integer; BEGIN DELETE FROM job_queue WHERE status IN ('COMPLETED','FAILED','CANCELLED') AND created_at < now() - (p_days_old || ' days')::interval; GET DIAGNOSTICS v = ROW_COUNT; RETURN v; END;",
-    "raises": [],
-    "tables": [
-     "job_queue"
     ]
    },
    "get_queue_statistics": {
@@ -11880,6 +11806,26 @@
     "raises": [],
     "tables": [
      "job_queue"
+    ]
+   },
+   "process_job_queue": {
+    "args": "p_limit integer DEFAULT 10",
+    "returns": "TABLE(processed integer, requeued integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261123160000_job_queue_processing_log.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_job RECORD; v_processed integer := 0; v_requeued integer := 0; v_failed integer := 0; v_skipped integer := 0; v_key text; v_start TIMESTAMPTZ := clock_timestamp(); v_url text := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1'; BEGIN SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'dispatcher_key' LIMIT 1; WITH stale AS ( UPDATE job_queue SET status = CASE WHEN attempts >= max_attempts THEN 'FAILED' ELSE 'PENDING' END, next_retry_at = now(), error_message = COALESCE(error_message, 'Requeued by process_job_queue: stuck in PROCESSING > 10 min'), completed_at = CASE WHEN attempts >= max_attempts THEN now() ELSE completed_at END, updated_at = now() W …",
+    "raises": [],
+    "tables": [
+     "clock_timestamp",
+     "get_next_jobs",
+     "job_queue",
+     "job_queue_processing_log",
+     "stale",
+     "v_key",
+     "v_requeued",
+     "vault"
     ]
    },
    "get_cron_jobs_status": {
@@ -11947,6 +11893,19 @@
      "job_queue_processing_log"
     ]
    },
+   "is_country_blocked": {
+    "args": "_country_code TEXT",
+    "returns": "BOOLEAN",
+    "lang": "sql",
+    "src": "supabase/migrations/20251226015000_create_geo_blocks.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.geo_blocks WHERE upper(country_code) = upper(_country_code) AND is_blocked = true AND (expires_at IS NULL OR expires_at > now()) )",
+    "raises": [],
+    "tables": [
+     "geo_blocks"
+    ]
+   },
    "get_driver_stats": {
     "args": "p_driver_id UUID",
     "returns": "TABLE(\n  driver_id UUID,\n  name TEXT,\n  lalamove_driver_id TEXT,\n  phone TEXT,\n  vehicle_plate TEXT,\n  vehicle_type TEXT,\n  status TEXT,\n  risk_score NUMERIC,\n  risk_level TEXT,\n  is_whitelist BOOLEAN,\n  is_blacklist BOOLEAN,\n  total_deliveries BIGINT,\n  successful_deliveries BIGINT,\n  cancelled_deliveries BIGINT,\n  failed_deliveries BIGINT,\n  failure_rate_percent NUMERIC,\n  avg_delay_minutes NUMERIC,\n  max_delay_minutes INTEGER,\n  avg_rating NUMERIC,\n  good_ratings_count BIGINT,\n  bad_ratings_count BIGINT,\n  total_incidents BIGINT,\n  active_incidents BIGINT,\n  critical_incidents BIGINT,\n  high_incidents BIGINT,\n  total_evaluations BIGINT,\n  approved_evaluations BIGINT,\n  manual_approvals_count BIGINT,\n  first_delivery_at TIMESTAMPTZ,\n  last_delivery_at TIMESTAMPTZ,\n  last_evaluation_at TIMESTAMPTZ,\n  cached_at TIMESTAMPTZ,\n  driver_created_at TIMESTAMPTZ,\n  driver_updated_at TIMESTAMPTZ\n)",
@@ -11967,7 +11926,7 @@
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "BEGIN RETURN QUERY EXECUTE format(' SELECT driver_id, name, total_deliveries, avg_rating, failure_rate_percent, risk_level FROM driver_stats_cache WHERE status != ''DELETED'' ORDER BY %I DESC LIMIT %L ', p_order_by, p_limit); END;",
+    "body": "BEGIN RETURN QUERY EXECUTE format(' SELECT driver_id, name, total_deliveries, avg_rating, failure_rate_percent, risk_level FROM driver_stats_cache WHERE status != ''BLOCKED'' ORDER BY %I DESC LIMIT %L ', p_order_by, p_limit); END;",
     "raises": [],
     "tables": [
      "driver_stats_cache"
@@ -12677,6 +12636,60 @@
      "now"
     ]
    },
+   "add_job": {
+    "args": "p_job_type text, p_payload jsonb, p_priority integer DEFAULT 0, p_max_attempts integer DEFAULT 3, p_idempotency_key text DEFAULT NULL, p_metadata jsonb DEFAULT '{}'",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/fixtures/geo_trigger_schema.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_id uuid; BEGIN INSERT INTO job_queue (job_type, payload, priority, max_attempts, idempotency_key, metadata) VALUES (p_job_type, p_payload, p_priority, p_max_attempts, p_idempotency_key, p_metadata) ON CONFLICT (idempotency_key) DO NOTHING RETURNING id INTO v_id; RETURN v_id; END;",
+    "raises": [],
+    "tables": [
+     "job_queue",
+     "v_id"
+    ]
+   },
+   "get_next_jobs": {
+    "args": "p_limit integer DEFAULT 10, p_types text[] DEFAULT NULL",
+    "returns": "SETOF public.job_queue",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN RETURN QUERY SELECT * FROM job_queue WHERE status = 'PENDING' AND (next_retry_at IS NULL OR next_retry_at <= now()) AND (p_types IS NULL OR type = ANY(p_types)) ORDER BY priority DESC, created_at ASC LIMIT p_limit FOR UPDATE SKIP LOCKED; END;",
+    "raises": [],
+    "tables": [
+     "SKIP",
+     "job_queue"
+    ]
+   },
+   "mark_job_completed": {
+    "args": "p_job_id uuid, p_result jsonb DEFAULT NULL",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN UPDATE job_queue SET status='COMPLETED', completed_at=now(), metadata = CASE WHEN p_result IS NOT NULL THEN metadata || jsonb_build_object('result',p_result) ELSE metadata END, updated_at=now() WHERE id=p_job_id AND status='PROCESSING'; RETURN FOUND; END;",
+    "raises": [],
+    "tables": [
+     "job_queue"
+    ]
+   },
+   "cleanup_old_jobs": {
+    "args": "p_days_old integer DEFAULT 30",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v integer; BEGIN DELETE FROM job_queue WHERE status IN ('COMPLETED','FAILED','CANCELLED') AND created_at < now() - (p_days_old || ' days')::interval; GET DIAGNOSTICS v = ROW_COUNT; RETURN v; END;",
+    "raises": [],
+    "tables": [
+     "job_queue"
+    ]
+   },
    "geo_usage_increment": {
     "args": "p_provider text, p_function text, p_sku text, p_count integer DEFAULT 1",
     "returns": "void",
@@ -13136,17 +13149,6 @@
     "tables": []
    },
    "SetofOptions": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "is_country_blocked": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -13779,6 +13781,22 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20251226010001_configure_pg_cron.sql"
+   },
+   {
+    "name": "geo_blocks_country_code_key",
+    "table": "geo_blocks",
+    "columns": "country_code",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+   },
+   {
+    "name": "idx_geo_blocks_blocked_by",
+    "table": "geo_blocks",
+    "columns": "blocked_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
    },
    {
     "name": "idx_driver_stats_cache_driver_id",
@@ -15157,6 +15175,14 @@
     "src": "supabase/migrations/20261126180000_hardening_searchpath_indices_fk.sql"
    },
    {
+    "name": "system_logs_user_id_idx",
+    "table": "system_logs",
+    "columns": "user_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261126180000_hardening_searchpath_indices_fk.sql"
+   },
+   {
     "name": "lalamove_uapi_statement_item_paginate_idx",
     "table": "lalamove_uapi_statement_item",
     "columns": "occurred_at_local desc, item_key desc",
@@ -15247,15 +15273,15 @@
     "src": "supabase/migrations/20251226010001_configure_pg_cron.sql"
    },
    "driver_stats_cache": {
-    "body": "SELECT d.id as driver_id, d.name, d.lalamove_driver_id, d.phone, d.vehicle_plate, d.vehicle_type, d.status, d.risk_score, d.risk_level, d.is_whitelist, d.is_blacklist, COUNT(DISTINCT lo.id) as total_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'DELIVERED') as successful_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'CANCELLED') as cancelled_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'FAILED') as failed_deliveries, COALESCE( ROUND( COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'FAILED')::NUMERIC / NULLIF(COUNT(DISTINCT lo.id), 0) * 100, 2 ), 0 ) a …",
+    "body": "SELECT d.id as driver_id, d.name, d.lalamove_id, d.lalamove_id AS lalamove_driver_id, d.phone, d.vehicle_plate, d.vehicle_type, d.status, d.risk_score, d.risk_level, (d.status = 'WHITELIST') AS is_whitelist, (d.status = 'BLACKLIST') AS is_blacklist, COUNT(DISTINCT lo.id) as total_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'COMPLETED') as successful_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'CANCELLED') as cancelled_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'REJECTED') as failed_deliveries, COALESCE( ROUND( COUNT(DISTINCT lo.id) FILTER (WHERE …",
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql"
    },
    "delivery_hourly_stats_cache": {
-    "body": "SELECT DATE_TRUNC('hour', created_at) as hour, COUNT(*) as total_orders, COUNT(*) FILTER (WHERE status = 'DELIVERED') as delivered_count, COUNT(*) FILTER (WHERE status = 'CANCELLED') as cancelled_count, COUNT(*) FILTER (WHERE status = 'FAILED') as failed_count, COALESCE(AVG(delay_minutes), 0) as avg_delay_minutes, COALESCE(AVG(rating), 0) as avg_rating, COUNT(DISTINCT driver_id) as unique_drivers, NOW() as cached_at FROM lalamove_orders WHERE created_at > NOW() - INTERVAL '30 days' GROUP BY DATE_TRUNC('hour', created_at) ORDER BY hour DESC",
+    "body": "SELECT DATE_TRUNC('hour', lo.created_at) as hour, COUNT(*) as total_orders, COUNT(*) FILTER (WHERE lo.status = 'COMPLETED') as delivered_count, COUNT(*) FILTER (WHERE lo.status = 'CANCELLED') as cancelled_count, COUNT(*) FILTER (WHERE lo.status = 'REJECTED') as failed_count, COALESCE(AVG(lo.delay_minutes), 0) as avg_delay_minutes, COALESCE(AVG(COALESCE(d.external_rating, d.rating)), 0) as avg_rating, COUNT(DISTINCT lo.driver_id) as unique_drivers, NOW() as cached_at FROM lalamove_orders lo LEFT JOIN drivers d ON d.id = lo.driver_id WHERE lo.created_at > NOW() - INTERVAL '30 days' GROUP BY DATE …",
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql"
    },
    "risk_level_distribution_cache": {
-    "body": "SELECT risk_level, COUNT(*) as driver_count, ROUND(COUNT(*)::NUMERIC / SUM(COUNT(*)) OVER () * 100, 2) as percentage, COALESCE(AVG(risk_score), 0) as avg_risk_score, MIN(risk_score) as min_risk_score, MAX(risk_score) as max_risk_score, NOW() as cached_at FROM drivers WHERE status != 'DELETED' GROUP BY risk_level ORDER BY CASE risk_level WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'MEDIUM' THEN 3 WHEN 'LOW' THEN 4 ELSE 5 END",
+    "body": "SELECT risk_level, COUNT(*) as driver_count, ROUND(COUNT(*)::NUMERIC / SUM(COUNT(*)) OVER () * 100, 2) as percentage, COALESCE(AVG(risk_score), 0) as avg_risk_score, MIN(risk_score) as min_risk_score, MAX(risk_score) as max_risk_score, NOW() as cached_at FROM drivers WHERE status != 'BLOCKED' GROUP BY risk_level ORDER BY CASE risk_level WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'MEDIUM' THEN 3 WHEN 'LOW' THEN 4 ELSE 5 END",
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql"
    },
    "cache_status": {
@@ -15295,6 +15321,7 @@
    "supabase/migrations/20251226000003_create_job_queue.sql",
    "supabase/migrations/20251226010000_create_job_queue_system.sql",
    "supabase/migrations/20251226010001_configure_pg_cron.sql",
+   "supabase/migrations/20251226015000_create_geo_blocks.sql",
    "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
    "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql",
    "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql",
@@ -15543,6 +15570,7 @@
    "system_logs": "enabled",
    "audit_log": "enabled",
    "job_queue": "enabled",
+   "geo_blocks": "enabled",
    "user_roles": "enabled",
    "permissions": "enabled",
    "role_permissions": "enabled",
@@ -15604,6 +15632,14 @@
   },
   "grants": [
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_job_queue",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20251226010001_configure_pg_cron.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "process_job_queue",
@@ -15626,6 +15662,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20251226010001_configure_pg_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_country_blocked",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_country_blocked",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
    },
    {
     "kind": "grant",
@@ -18133,6 +18185,14 @@
    },
    {
     "kind": "grant",
+    "privs": "all",
+    "object": "lalamove_uapi_sessions",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "refresh_cache_view",
     "objkind": "function",
@@ -18362,7 +18422,7 @@
    "table:job_queue": "Fila assincrona (webhook, notificacao, POD, sync). Recriada no baseline 2026-11 por drift: estava no ledger mas ausente na producao.",
    "function:add_job": "Adiciona um novo job à fila",
    "function:process_job_queue": "Processa fila de jobs chamando Edge Function worker",
-   "function:cleanup_old_jobs": "Remove jobs antigos já finalizados",
+   "function:cleanup_old_jobs": "Remove jobs antigos (completados >30d, falhados >90d)",
    "function:get_queue_statistics": "Retorna estatísticas da fila em tempo real",
    "column:job_queue.type": "Tipo do job: webhook, notification, evaluation, etc",
    "column:job_queue.payload": "Dados do job em formato JSON",
@@ -18371,16 +18431,11 @@
    "column:job_queue.max_attempts": "Número máximo de tentativas antes de falhar definitivamente",
    "column:job_queue.priority": "Prioridade (1-10, maior = mais prioritário)",
    "column:job_queue.next_retry_at": "Timestamp do próximo retry (para jobs que falharam)",
-   "function:get_next_jobs": "Busca próximos jobs para processar (com lock)",
-   "function:mark_job_processing": "Marca job como em processamento",
-   "function:mark_job_completed": "Marca job como completo",
-   "function:mark_job_failed": "Marca job como falhado e agenda retry se possível",
-   "function:cancel_job": "Cancela um job pendente ou em processamento",
-   "function:get_queue_stats": "Retorna estatísticas da fila de jobs",
    "function:get_cron_jobs_status": "Status dos cron jobs (somente service_role; nao expoe cron.job para contas comuns)",
    "function:monitor_queue_health": "Monitora saúde da fila e retorna alertas",
    "function:pause_cron_job": "Pausa um cron job específico",
    "function:resume_cron_job": "Retoma um cron job pausado",
+   "table:geo_blocks": "Bloqueios geograficos por pais (permanente ou temporario).",
    "function:get_driver_stats": "Busca stats de um motorista (usa cache)",
    "function:get_top_drivers": "Busca top motoristas ordenados (usa cache)",
    "function:get_hourly_stats": "Busca estatísticas horárias (usa cache)",
@@ -18411,7 +18466,6 @@
    "table:drivers": "Cadastro de motoristas com metricas de performance e score de risco.",
    "table:email_verifications": "Tokens de verificacao de email com expiracao.",
    "table:feature_flags": "Flags de feature para ativacao/desativacao de funcionalidades.",
-   "table:geo_blocks": "Bloqueios geograficos por pais (permanente ou temporario).",
    "table:ip_whitelist": "IPs autorizados com CIDR para acesso privilegiado.",
    "table:lalamove_order_replacements": "Registro de pedidos de reposicao/reescolha na Lalamove.",
    "table:lalamove_orders": "Pedidos Lalamove com campos customizados e status em tempo real.",
@@ -19045,7 +19099,7 @@
     "rpc_transitive": [
      "get_user_permissions"
     ],
-    "deps_count": 16
+    "deps_count": 18
    },
    {
     "path": "",
@@ -22780,7 +22834,7 @@
   {
    "module": "src/hooks",
    "files": 135,
-   "lines": 21981,
+   "lines": 21984,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23200,7 +23254,7 @@
   {
    "module": "src/pages",
    "files": 100,
-   "lines": 22749,
+   "lines": 22815,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23667,8 +23721,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 231,
-   "lines": 15248,
+   "files": 232,
+   "lines": 15401,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -23690,6 +23744,7 @@
     "supabase/migrations/20251226000003_create_job_queue.sql",
     "supabase/migrations/20251226010000_create_job_queue_system.sql",
     "supabase/migrations/20251226010001_configure_pg_cron.sql",
+    "supabase/migrations/20251226015000_create_geo_blocks.sql",
     "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
     "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql",
     "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql",
@@ -23753,8 +23808,7 @@
     "supabase/migrations/20260712115419_13f7b360-c360-415a-8e19-fd5a59d701eb.sql",
     "supabase/migrations/20260712115647_ca94455a-fb7b-4bf3-b990-14efd298a5b1.sql",
     "supabase/migrations/20260712191718_936be1d2-95d1-4a12-95c0-77802fd64e45.sql",
-    "supabase/migrations/20260712194831_1bd67c8e-482f-4a15-abfc-6f3986b33611.sql",
-    "supabase/migrations/20260712194900_44309c44-9b9e-4254-bcce-4ebe25dee988.sql"
+    "supabase/migrations/20260712194831_1bd67c8e-482f-4a15-abfc-6f3986b33611.sql"
    ]
   },
   {
@@ -31369,6 +31423,46 @@
     "rule": "default '{}'::jsonb"
    },
    {
+    "table": "geo_blocks",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "geo_blocks",
+    "column": "country_code",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "geo_blocks",
+    "column": "country_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "geo_blocks",
+    "column": "is_blocked",
+    "rule": "default true"
+   },
+   {
+    "table": "geo_blocks",
+    "column": "block_type",
+    "rule": "default 'blocklist'"
+   },
+   {
+    "table": "geo_blocks",
+    "column": "blocked_by",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "geo_blocks",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "geo_blocks",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
     "table": "user_roles",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -33312,41 +33406,6 @@
     "table": "auth.users",
     "column": "id",
     "rule": "PK"
-   },
-   {
-    "table": "geo_blocks",
-    "column": "block_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "geo_blocks",
-    "column": "country_code",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "geo_blocks",
-    "column": "country_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "geo_blocks",
-    "column": "created_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "geo_blocks",
-    "column": "id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "geo_blocks",
-    "column": "is_blocked",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "geo_blocks",
-    "column": "updated_at",
-    "rule": "obrigatório"
    },
    {
     "table": "tracking_events_default",
@@ -38571,7 +38630,7 @@
    {
     "file": "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
     "field": "status",
-    "value": "DELETED",
+    "value": "BLOCKED",
     "kind": "compara"
    }
   ],
@@ -51919,34 +51978,6 @@
     "raises": [],
     "tables": []
    },
-   "add_job": {
-    "args": "p_job_type text, p_payload jsonb, p_priority integer DEFAULT 0, p_max_attempts integer DEFAULT 3, p_idempotency_key text DEFAULT NULL, p_metadata jsonb DEFAULT '{}'",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/tests/fixtures/geo_trigger_schema.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_id uuid; BEGIN INSERT INTO job_queue (job_type, payload, priority, max_attempts, idempotency_key, metadata) VALUES (p_job_type, p_payload, p_priority, p_max_attempts, p_idempotency_key, p_metadata) ON CONFLICT (idempotency_key) DO NOTHING RETURNING id INTO v_id; RETURN v_id; END;",
-    "raises": [],
-    "tables": [
-     "job_queue",
-     "v_id"
-    ]
-   },
-   "get_next_jobs": {
-    "args": "p_limit integer DEFAULT 10, p_types text[] DEFAULT NULL",
-    "returns": "SETOF public.job_queue",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN RETURN QUERY SELECT * FROM job_queue WHERE status = 'PENDING' AND (next_retry_at IS NULL OR next_retry_at <= now()) AND (p_types IS NULL OR type = ANY(p_types)) ORDER BY priority DESC, created_at ASC LIMIT p_limit FOR UPDATE SKIP LOCKED; END;",
-    "raises": [],
-    "tables": [
-     "SKIP",
-     "job_queue"
-    ]
-   },
    "mark_job_processing": {
     "args": "p_job_id uuid",
     "returns": "boolean",
@@ -51961,19 +51992,6 @@
      "v"
     ]
    },
-   "mark_job_completed": {
-    "args": "p_job_id uuid, p_result jsonb DEFAULT NULL",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN UPDATE job_queue SET status='COMPLETED', completed_at=now(), metadata = CASE WHEN p_result IS NOT NULL THEN metadata || jsonb_build_object('result',p_result) ELSE metadata END, updated_at=now() WHERE id=p_job_id AND status='PROCESSING'; RETURN FOUND; END;",
-    "raises": [],
-    "tables": [
-     "job_queue"
-    ]
-   },
    "mark_job_failed": {
     "args": "p_job_id uuid, p_error_message text, p_error_stack text DEFAULT NULL",
     "returns": "boolean",
@@ -51986,39 +52004,6 @@
     "tables": [
      "job_queue",
      "v_job"
-    ]
-   },
-   "process_job_queue": {
-    "args": "p_limit integer DEFAULT 10",
-    "returns": "TABLE(processed integer, requeued integer)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261123160000_job_queue_processing_log.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_job RECORD; v_processed integer := 0; v_requeued integer := 0; v_failed integer := 0; v_skipped integer := 0; v_key text; v_start TIMESTAMPTZ := clock_timestamp(); v_url text := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1'; BEGIN SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'dispatcher_key' LIMIT 1; WITH stale AS ( UPDATE job_queue SET status = CASE WHEN attempts >= max_attempts THEN 'FAILED' ELSE 'PENDING' END, next_retry_at = now(), error_message = COALESCE(error_message, 'Requeued by process_job_queue: stuck in PROCESSING > 10 min'), completed_at = CASE WHEN attempts >= max_attempts THEN now() ELSE completed_at END, updated_at = now() W …",
-    "raises": [],
-    "tables": [
-     "clock_timestamp",
-     "get_next_jobs",
-     "job_queue",
-     "job_queue_processing_log",
-     "stale",
-     "v_key",
-     "v_requeued",
-     "vault"
-    ]
-   },
-   "cleanup_old_jobs": {
-    "args": "p_days_old integer DEFAULT 30",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "DECLARE v integer; BEGIN DELETE FROM job_queue WHERE status IN ('COMPLETED','FAILED','CANCELLED') AND created_at < now() - (p_days_old || ' days')::interval; GET DIAGNOSTICS v = ROW_COUNT; RETURN v; END;",
-    "raises": [],
-    "tables": [
-     "job_queue"
     ]
    },
    "get_queue_statistics": {
@@ -52058,6 +52043,26 @@
     "raises": [],
     "tables": [
      "job_queue"
+    ]
+   },
+   "process_job_queue": {
+    "args": "p_limit integer DEFAULT 10",
+    "returns": "TABLE(processed integer, requeued integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261123160000_job_queue_processing_log.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_job RECORD; v_processed integer := 0; v_requeued integer := 0; v_failed integer := 0; v_skipped integer := 0; v_key text; v_start TIMESTAMPTZ := clock_timestamp(); v_url text := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1'; BEGIN SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'dispatcher_key' LIMIT 1; WITH stale AS ( UPDATE job_queue SET status = CASE WHEN attempts >= max_attempts THEN 'FAILED' ELSE 'PENDING' END, next_retry_at = now(), error_message = COALESCE(error_message, 'Requeued by process_job_queue: stuck in PROCESSING > 10 min'), completed_at = CASE WHEN attempts >= max_attempts THEN now() ELSE completed_at END, updated_at = now() W …",
+    "raises": [],
+    "tables": [
+     "clock_timestamp",
+     "get_next_jobs",
+     "job_queue",
+     "job_queue_processing_log",
+     "stale",
+     "v_key",
+     "v_requeued",
+     "vault"
     ]
    },
    "get_cron_jobs_status": {
@@ -52125,6 +52130,19 @@
      "job_queue_processing_log"
     ]
    },
+   "is_country_blocked": {
+    "args": "_country_code TEXT",
+    "returns": "BOOLEAN",
+    "lang": "sql",
+    "src": "supabase/migrations/20251226015000_create_geo_blocks.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.geo_blocks WHERE upper(country_code) = upper(_country_code) AND is_blocked = true AND (expires_at IS NULL OR expires_at > now()) )",
+    "raises": [],
+    "tables": [
+     "geo_blocks"
+    ]
+   },
    "get_driver_stats": {
     "args": "p_driver_id UUID",
     "returns": "TABLE(\n  driver_id UUID,\n  name TEXT,\n  lalamove_driver_id TEXT,\n  phone TEXT,\n  vehicle_plate TEXT,\n  vehicle_type TEXT,\n  status TEXT,\n  risk_score NUMERIC,\n  risk_level TEXT,\n  is_whitelist BOOLEAN,\n  is_blacklist BOOLEAN,\n  total_deliveries BIGINT,\n  successful_deliveries BIGINT,\n  cancelled_deliveries BIGINT,\n  failed_deliveries BIGINT,\n  failure_rate_percent NUMERIC,\n  avg_delay_minutes NUMERIC,\n  max_delay_minutes INTEGER,\n  avg_rating NUMERIC,\n  good_ratings_count BIGINT,\n  bad_ratings_count BIGINT,\n  total_incidents BIGINT,\n  active_incidents BIGINT,\n  critical_incidents BIGINT,\n  high_incidents BIGINT,\n  total_evaluations BIGINT,\n  approved_evaluations BIGINT,\n  manual_approvals_count BIGINT,\n  first_delivery_at TIMESTAMPTZ,\n  last_delivery_at TIMESTAMPTZ,\n  last_evaluation_at TIMESTAMPTZ,\n  cached_at TIMESTAMPTZ,\n  driver_created_at TIMESTAMPTZ,\n  driver_updated_at TIMESTAMPTZ\n)",
@@ -52145,7 +52163,7 @@
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "BEGIN RETURN QUERY EXECUTE format(' SELECT driver_id, name, total_deliveries, avg_rating, failure_rate_percent, risk_level FROM driver_stats_cache WHERE status != ''DELETED'' ORDER BY %I DESC LIMIT %L ', p_order_by, p_limit); END;",
+    "body": "BEGIN RETURN QUERY EXECUTE format(' SELECT driver_id, name, total_deliveries, avg_rating, failure_rate_percent, risk_level FROM driver_stats_cache WHERE status != ''BLOCKED'' ORDER BY %I DESC LIMIT %L ', p_order_by, p_limit); END;",
     "raises": [],
     "tables": [
      "driver_stats_cache"
@@ -52855,6 +52873,60 @@
      "now"
     ]
    },
+   "add_job": {
+    "args": "p_job_type text, p_payload jsonb, p_priority integer DEFAULT 0, p_max_attempts integer DEFAULT 3, p_idempotency_key text DEFAULT NULL, p_metadata jsonb DEFAULT '{}'",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/fixtures/geo_trigger_schema.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_id uuid; BEGIN INSERT INTO job_queue (job_type, payload, priority, max_attempts, idempotency_key, metadata) VALUES (p_job_type, p_payload, p_priority, p_max_attempts, p_idempotency_key, p_metadata) ON CONFLICT (idempotency_key) DO NOTHING RETURNING id INTO v_id; RETURN v_id; END;",
+    "raises": [],
+    "tables": [
+     "job_queue",
+     "v_id"
+    ]
+   },
+   "get_next_jobs": {
+    "args": "p_limit integer DEFAULT 10, p_types text[] DEFAULT NULL",
+    "returns": "SETOF public.job_queue",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN RETURN QUERY SELECT * FROM job_queue WHERE status = 'PENDING' AND (next_retry_at IS NULL OR next_retry_at <= now()) AND (p_types IS NULL OR type = ANY(p_types)) ORDER BY priority DESC, created_at ASC LIMIT p_limit FOR UPDATE SKIP LOCKED; END;",
+    "raises": [],
+    "tables": [
+     "SKIP",
+     "job_queue"
+    ]
+   },
+   "mark_job_completed": {
+    "args": "p_job_id uuid, p_result jsonb DEFAULT NULL",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN UPDATE job_queue SET status='COMPLETED', completed_at=now(), metadata = CASE WHEN p_result IS NOT NULL THEN metadata || jsonb_build_object('result',p_result) ELSE metadata END, updated_at=now() WHERE id=p_job_id AND status='PROCESSING'; RETURN FOUND; END;",
+    "raises": [],
+    "tables": [
+     "job_queue"
+    ]
+   },
+   "cleanup_old_jobs": {
+    "args": "p_days_old integer DEFAULT 30",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261122120200_job_queue_system.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v integer; BEGIN DELETE FROM job_queue WHERE status IN ('COMPLETED','FAILED','CANCELLED') AND created_at < now() - (p_days_old || ' days')::interval; GET DIAGNOSTICS v = ROW_COUNT; RETURN v; END;",
+    "raises": [],
+    "tables": [
+     "job_queue"
+    ]
+   },
    "geo_usage_increment": {
     "args": "p_provider text, p_function text, p_sku text, p_count integer DEFAULT 1",
     "returns": "void",
@@ -53324,17 +53396,6 @@
     "raises": [],
     "tables": []
    },
-   "is_country_blocked": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
    "mcp_exec": {
     "args": "",
     "returns": "?",
@@ -53563,15 +53624,15 @@
     "src": "supabase/migrations/20251226010001_configure_pg_cron.sql"
    },
    "driver_stats_cache": {
-    "body": "SELECT d.id as driver_id, d.name, d.lalamove_driver_id, d.phone, d.vehicle_plate, d.vehicle_type, d.status, d.risk_score, d.risk_level, d.is_whitelist, d.is_blacklist, COUNT(DISTINCT lo.id) as total_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'DELIVERED') as successful_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'CANCELLED') as cancelled_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'FAILED') as failed_deliveries, COALESCE( ROUND( COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'FAILED')::NUMERIC / NULLIF(COUNT(DISTINCT lo.id), 0) * 100, 2 ), 0 ) a …",
+    "body": "SELECT d.id as driver_id, d.name, d.lalamove_id, d.lalamove_id AS lalamove_driver_id, d.phone, d.vehicle_plate, d.vehicle_type, d.status, d.risk_score, d.risk_level, (d.status = 'WHITELIST') AS is_whitelist, (d.status = 'BLACKLIST') AS is_blacklist, COUNT(DISTINCT lo.id) as total_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'COMPLETED') as successful_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'CANCELLED') as cancelled_deliveries, COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'REJECTED') as failed_deliveries, COALESCE( ROUND( COUNT(DISTINCT lo.id) FILTER (WHERE …",
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql"
    },
    "delivery_hourly_stats_cache": {
-    "body": "SELECT DATE_TRUNC('hour', created_at) as hour, COUNT(*) as total_orders, COUNT(*) FILTER (WHERE status = 'DELIVERED') as delivered_count, COUNT(*) FILTER (WHERE status = 'CANCELLED') as cancelled_count, COUNT(*) FILTER (WHERE status = 'FAILED') as failed_count, COALESCE(AVG(delay_minutes), 0) as avg_delay_minutes, COALESCE(AVG(rating), 0) as avg_rating, COUNT(DISTINCT driver_id) as unique_drivers, NOW() as cached_at FROM lalamove_orders WHERE created_at > NOW() - INTERVAL '30 days' GROUP BY DATE_TRUNC('hour', created_at) ORDER BY hour DESC",
+    "body": "SELECT DATE_TRUNC('hour', lo.created_at) as hour, COUNT(*) as total_orders, COUNT(*) FILTER (WHERE lo.status = 'COMPLETED') as delivered_count, COUNT(*) FILTER (WHERE lo.status = 'CANCELLED') as cancelled_count, COUNT(*) FILTER (WHERE lo.status = 'REJECTED') as failed_count, COALESCE(AVG(lo.delay_minutes), 0) as avg_delay_minutes, COALESCE(AVG(COALESCE(d.external_rating, d.rating)), 0) as avg_rating, COUNT(DISTINCT lo.driver_id) as unique_drivers, NOW() as cached_at FROM lalamove_orders lo LEFT JOIN drivers d ON d.id = lo.driver_id WHERE lo.created_at > NOW() - INTERVAL '30 days' GROUP BY DATE …",
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql"
    },
    "risk_level_distribution_cache": {
-    "body": "SELECT risk_level, COUNT(*) as driver_count, ROUND(COUNT(*)::NUMERIC / SUM(COUNT(*)) OVER () * 100, 2) as percentage, COALESCE(AVG(risk_score), 0) as avg_risk_score, MIN(risk_score) as min_risk_score, MAX(risk_score) as max_risk_score, NOW() as cached_at FROM drivers WHERE status != 'DELETED' GROUP BY risk_level ORDER BY CASE risk_level WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'MEDIUM' THEN 3 WHEN 'LOW' THEN 4 ELSE 5 END",
+    "body": "SELECT risk_level, COUNT(*) as driver_count, ROUND(COUNT(*)::NUMERIC / SUM(COUNT(*)) OVER () * 100, 2) as percentage, COALESCE(AVG(risk_score), 0) as avg_risk_score, MIN(risk_score) as min_risk_score, MAX(risk_score) as max_risk_score, NOW() as cached_at FROM drivers WHERE status != 'BLOCKED' GROUP BY risk_level ORDER BY CASE risk_level WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'MEDIUM' THEN 3 WHEN 'LOW' THEN 4 ELSE 5 END",
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql"
    },
    "cache_status": {
@@ -54642,6 +54703,7 @@
       "compara:src/hooks/useMetrics.ts",
       "compara:src/pages/DriversPage.tsx",
       "compara:src/pages/drivers/DriverCard.tsx",
+      "compara:supabase/migrations/20251226020000_create_materialized_views_cache.sql",
       "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts",
       "escreve:supabase/functions/evaluate-driver/index.ts",
@@ -54889,9 +54951,6 @@
      "string": [
       "compara:supabase/functions/lalamove-api/index.ts",
       "compara:supabase/functions/zapp-callback/ledger.ts"
-     ],
-     "DELETED": [
-      "compara:supabase/migrations/20251226020000_create_materialized_views_cache.sql"
      ]
     },
     "role": {
@@ -55484,7 +55543,7 @@
     "DELETE": []
    },
    "geo_blocks": {
-    "rls": "não encontrado",
+    "rls": "enabled",
     "SELECT": [],
     "INSERT": [
      "authenticated: public.has_role(auth.uid(), 'admin')"
@@ -56332,7 +56391,7 @@
    },
    {
     "table": "geo_blocks",
-    "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
+    "issue": "front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários",
     "files": [
      "src/pages/GeoBlockingPage.tsx"
     ]
@@ -56477,6 +56536,7 @@
    "supabase/migrations/20251226000003_create_job_queue.sql",
    "supabase/migrations/20251226010000_create_job_queue_system.sql",
    "supabase/migrations/20251226010001_configure_pg_cron.sql",
+   "supabase/migrations/20251226015000_create_geo_blocks.sql",
    "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
    "supabase/migrations/20260315151153_789547cf-e79d-4291-8123-61567f7973e1.sql",
    "supabase/migrations/20260628122429_d14ba247-4805-46fb-b2e6-ffcd95780937.sql",
@@ -56594,6 +56654,7 @@
    "invalidate_old_tokens",
    "invoke_edge",
    "is_aal2",
+   "is_country_blocked",
    "is_ip_blocked",
    "is_ip_whitelisted",
    "is_known_device",
@@ -56635,6 +56696,14 @@
   "auth_config": {},
   "grants": [
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_job_queue",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20251226010001_configure_pg_cron.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "process_job_queue",
@@ -56657,6 +56726,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20251226010001_configure_pg_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_country_blocked",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_country_blocked",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20251226015000_create_geo_blocks.sql"
    },
    {
     "kind": "grant",
@@ -59164,6 +59249,14 @@
    },
    {
     "kind": "grant",
+    "privs": "all",
+    "object": "lalamove_uapi_sessions",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "refresh_cache_view",
     "objkind": "function",
@@ -60188,6 +60281,10 @@
     "updated_at"
    ],
    "job_queue_processing_log": [],
+   "geo_blocks": [
+    "created_at",
+    "updated_at"
+   ],
    "user_roles": [
     "created_at",
     "updated_at"
@@ -60363,10 +60460,6 @@
    "lalamove_uapi_statement_item": [],
    "fixture_route_curitiba": [],
    "auth.users": [],
-   "geo_blocks": [
-    "created_at",
-    "updated_at"
-   ],
    "tracking_events_default": [
     "created_at"
    ],
@@ -60984,13 +61077,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `DELETED` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/migrations/20251226020000_create_materialized_views_cache.sql"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `succeeded` para `last_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/health/CronJobsHealthPanel.tsx"
@@ -61169,7 +61255,7 @@
    },
    {
     "kind": "rls",
-    "msg": "`geo_blocks`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
+    "msg": "`geo_blocks`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários",
     "where": [
      "src/pages/GeoBlockingPage.tsx"
     ]
@@ -74658,7 +74744,7 @@
   },
   "src/hooks/useUserDevices.ts": {
    "path": "src/hooks/useUserDevices.ts",
-   "lines": 111,
+   "lines": 114,
    "exports": [
     "interface UserDevice",
     "function useUserDevices"
@@ -78261,7 +78347,7 @@
   },
   "src/pages/ProfilePage.tsx": {
    "path": "src/pages/ProfilePage.tsx",
-   "lines": 416,
+   "lines": 482,
    "exports": [
     "default ProfilePage"
    ],
@@ -87109,26 +87195,31 @@
   },
   "supabase/migrations/20251226000003_create_job_queue.sql": {
    "path": "supabase/migrations/20251226000003_create_job_queue.sql",
-   "lines": 417,
+   "lines": 426,
    "uses_service_role": true
   },
   "supabase/migrations/20251226010000_create_job_queue_system.sql": {
    "path": "supabase/migrations/20251226010000_create_job_queue_system.sql",
-   "lines": 433,
+   "lines": 457,
    "uses_service_role": true
   },
   "supabase/migrations/20251226010001_configure_pg_cron.sql": {
    "path": "supabase/migrations/20251226010001_configure_pg_cron.sql",
-   "lines": 354,
+   "lines": 364,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20251226015000_create_geo_blocks.sql": {
+   "path": "supabase/migrations/20251226015000_create_geo_blocks.sql",
+   "lines": 68,
    "uses_service_role": true
   },
   "supabase/migrations/20251226020000_create_materialized_views_cache.sql": {
    "path": "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
-   "lines": 485,
+   "lines": 494,
    "status_values": [
     {
      "field": "status",
-     "value": "DELETED",
+     "value": "BLOCKED",
      "kind": "compara"
     }
    ],
@@ -87797,7 +87888,7 @@
   },
   "supabase/migrations/20260828000003_comprehensive_rls_fix.sql": {
    "path": "supabase/migrations/20260828000003_comprehensive_rls_fix.sql",
-   "lines": 81,
+   "lines": 84,
    "uses_service_role": true
   },
   "supabase/migrations/20260828000004_populate_permissions.sql": {
@@ -87811,7 +87902,7 @@
   },
   "supabase/migrations/20260902000000_harden_revoke_anon_grants.sql": {
    "path": "supabase/migrations/20260902000000_harden_revoke_anon_grants.sql",
-   "lines": 28,
+   "lines": 38,
    "uses_service_role": true
   },
   "supabase/migrations/20261109004100_add_security_tables_to_realtime.sql": {
@@ -87869,14 +87960,14 @@
   },
   "supabase/migrations/20261122013022_geo_place_id_provider_prefix.sql": {
    "path": "supabase/migrations/20261122013022_geo_place_id_provider_prefix.sql",
-   "lines": 39,
+   "lines": 48,
    "rule_comments": [
     "_prefix_check` e aceitava `lalamove:` apenas em `lalamove_stops`. Isso ficou"
    ]
   },
   "supabase/migrations/20261122090000_cache_system_backend.sql": {
    "path": "supabase/migrations/20261122090000_cache_system_backend.sql",
-   "lines": 188,
+   "lines": 192,
    "uses_service_role": true
   },
   "supabase/migrations/20261122110913_revoke_anon_geo_rpcs.sql": {
@@ -88081,7 +88172,7 @@
   },
   "supabase/migrations/20261126180000_hardening_searchpath_indices_fk.sql": {
    "path": "supabase/migrations/20261126180000_hardening_searchpath_indices_fk.sql",
-   "lines": 92
+   "lines": 93
   },
   "supabase/migrations/20261126190000_audit_log_policies_restritas.sql": {
    "path": "supabase/migrations/20261126190000_audit_log_policies_restritas.sql",
@@ -88126,7 +88217,7 @@
   },
   "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql": {
    "path": "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
-   "lines": 49,
+   "lines": 55,
    "uses_service_role": true
   },
   "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql": {
@@ -88266,10 +88357,42 @@
   }
  },
  "git": {
-  "sha": "963801ec09a90d81091b7a05dd9037ceacb4e25a",
+  "sha": "4751ca403bc4b7828fd7816ca9922f6a13f2d7a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4751ca4",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/useUserDevices.ts",
+     "src/pages/ProfilePage.tsx"
+    ]
+   },
+   {
+    "sha": "fac956c",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(240): cadeia de migrations aplica do zero (21 bloqueios reais) (#758)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20251226000003_create_job_queue.sql",
+     "supabase/migrations/20251226010000_create_job_queue_system.sql",
+     "supabase/migrations/20251226010001_configure_pg_cron.sql",
+     "supabase/migrations/20251226015000_create_geo_blocks.sql",
+     "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
+     "supabase/migrations/20260828000003_comprehensive_rls_fix.sql",
+     "supabase/migrations/20260902000000_harden_revoke_anon_grants.sql",
+     "supabase/migrations/20261122013022_geo_place_id_provider_prefix.sql",
+     "supabase/migrations/20261122090000_cache_system_backend.sql",
+     "supabase/migrations/20261126180000_hardening_searchpath_indices_fk.sql",
+     "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql"
+    ]
+   },
    {
     "sha": "963801e",
     "date": "2026-12-05",
@@ -88583,34 +88706,16 @@
      "scripts/ci/github-settings-baseline.json",
      "scripts/ci/github-settings-guard.unit.mjs"
     ]
-   },
-   {
-    "sha": "8f0c662",
-    "date": "2026-12-04",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "ec4da6c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)",
-    "files": [
-     "supabase/functions/external-db-bridge/index.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    24
+    26
    ],
    [
     ".impeccable/hook.cache.json",
-    7
+    8
    ],
    [
     "supabase/functions/bitrix24-process-queue/index.ts",
@@ -88637,51 +88742,51 @@
     2
    ],
    [
-    "src/lib/__tests__/lalamoveTimeline.test.ts",
+    "src/hooks/useUserDevices.ts",
     1
    ],
    [
-    "src/lib/lalamoveTimeline.ts",
+    "src/pages/ProfilePage.tsx",
     1
    ],
    [
-    "src/pages/bitrix24/Bitrix24SubComponents.tsx",
+    "supabase/migrations/20251226000003_create_job_queue.sql",
     1
    ],
    [
-    "supabase/migrations/20261207090000_bitrix24_stage_mappings_status_novos.sql",
+    "supabase/migrations/20251226010000_create_job_queue_system.sql",
     1
    ],
    [
-    "supabase/functions/bitrix24-sync/index.ts",
+    "supabase/migrations/20251226010001_configure_pg_cron.sql",
     1
    ],
    [
-    "supabase/functions/send-notification/index.ts",
+    "supabase/migrations/20251226015000_create_geo_blocks.sql",
     1
    ],
    [
-    "src/hooks/usePasswordResetActions.ts",
+    "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
     1
    ],
    [
-    "src/pages/PasswordResetApprovalsPage.tsx",
+    "supabase/migrations/20260828000003_comprehensive_rls_fix.sql",
     1
    ],
    [
-    "src/lib/__tests__/postgrest.test.ts",
+    "supabase/migrations/20260902000000_harden_revoke_anon_grants.sql",
     1
    ],
    [
-    "src/lib/postgrest.ts",
+    "supabase/migrations/20261122013022_geo_place_id_provider_prefix.sql",
     1
    ],
    [
-    "src/components/lalamove/UapiOrderHistoryPanel.tsx",
+    "supabase/migrations/20261122090000_cache_system_backend.sql",
     1
    ],
    [
-    "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
+    "supabase/migrations/20261126180000_hardening_searchpath_indices_fk.sql",
     1
    ]
   ]

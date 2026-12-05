@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 231,
+ "migrations": 232,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -180,6 +180,7 @@
   "invalidate_old_tokens",
   "invoke_edge",
   "is_aal2",
+  "is_country_blocked",
   "is_ip_blocked",
   "is_ip_whitelisted",
   "is_known_device",
@@ -4745,8 +4746,79 @@
    "nao_usada": false
   },
   "geo_blocks": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "block_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'blocklist'",
+     "ref": null
+    },
+    "blocked_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "country_code": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "country_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "expires_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_blocked": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [
     {
      "nome": "Admins can delete geo blocks",
@@ -4769,6 +4841,11 @@
    ],
    "indices": [
     {
+     "nome": "geo_blocks_country_code_key",
+     "colunas": "country_code",
+     "unico": true
+    },
+    {
      "nome": "idx_geo_blocks_blocked_by",
      "colunas": "blocked_by",
      "unico": false
@@ -4777,7 +4854,7 @@
    "fks": [
     "blocked_by->auth"
    ],
-   "criada_em": null,
+   "criada_em": "20251226015000_create_geo_blocks.sql",
    "colunas_types": {
     "block_type": "string",
     "blocked_by": "string | null",
@@ -4789,6 +4866,10 @@
     "is_blocked": "boolean",
     "reason": "string | null",
     "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -11151,6 +11232,11 @@
     {
      "nome": "system_logs_source_idx",
      "colunas": "source",
+     "unico": false
+    },
+    {
+     "nome": "system_logs_user_id_idx",
+     "colunas": "user_id",
      "unico": false
     }
    ],

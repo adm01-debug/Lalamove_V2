@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)",
+   "fix(240): cadeia de migrations aplica do zero (21 bloqueios reais) (#758)",
    "fix(lalamove): etapa do Bitrix não volta para \"Novo\" e histórico para de inventar transição (etapas 129 e 130) (#762)",
    "fix(bitrix): erro de negócio em corpo HTTP 200 deixa de virar sucesso (etapa 244) (#769)",
-   "fix(webhook): prova de entrega e gravada so na parada identificada (#768)",
-   "fix(reset-senha): contadores dos cartoes param de ficar parados (#766)",
-   "fix(busca): uma unica regra de escape para o filtro do PostgREST (#767)"
+   "fix(webhook): prova de entrega e gravada so na parada identificada (#768)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

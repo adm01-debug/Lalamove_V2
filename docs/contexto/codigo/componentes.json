@@ -1267,7 +1267,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -1490,7 +1490,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -3345,7 +3345,7 @@
     "ProfilePage"
    ],
    "export_default": "ProfilePage",
-   "linhas": 416,
+   "linhas": 482,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

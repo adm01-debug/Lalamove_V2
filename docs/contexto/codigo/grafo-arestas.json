@@ -1915,10 +1915,12 @@
    "src/pages/permissions/PermissionModuleList.tsx"
   ],
   "src/pages/ProfilePage.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/data-error-banner.tsx",
+   "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useAuthLogs.ts",

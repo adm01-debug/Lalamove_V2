@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `963801ec09` · branch `main` · 2026-12-05 10:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4751ca403b` · branch `main` · 2026-12-05 10:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -38,7 +38,7 @@
 | `email_verifications` | Tokens de verificacao de email com expiracao. | 7 colunas | migration |
 | `feature_flags` | Flags de feature para ativacao/desativacao de funcionalidades. | 7 colunas | migration |
 | `fixture_route_curitiba` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
-| `geo_blocks` | Bloqueios geograficos por pais (permanente ou temporario). | 10 colunas | types.ts |
+| `geo_blocks` | Bloqueios geograficos por pais (permanente ou temporario). | 10 colunas | migration |
 | `geo_budget` | Orcamento mensal por provedor; geo_budget_status() informa bloqueio/aviso. | 8 colunas | migration |
 | `geo_cache` | Cache de respostas de geocode/rota/static por hash de request (TTL por funcao). | 6 colunas | migration |
 | `geo_defaults` | Parametros globais de geofence/notificacao (raio, ETA, horario silencioso). | 12 colunas | migration |
@@ -262,7 +262,6 @@ _nenhum item encontrado_
 | status | valor `not_found` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/job-worker/index.ts` |
 | status | valor `DRIVER_CHANGED` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/lalamove-api/index.ts` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lalamove-api/index.ts`<br>`compara:supabase/functions/zapp-callback/ledger.ts` |
-| status | valor `DELETED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20251226020000_create_materialized_views_cache.sql` |
 | status | valor `succeeded` para `last_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/health/CronJobsHealthPanel.tsx` |
 | status | valor `joined` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/healthChecks.ts` |
 | status | valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useServiceWorker.ts` |
@@ -289,7 +288,7 @@ _nenhum item encontrado_
 | rls | `cache_status`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/healthChecks.ts`<br>`src/hooks/useCacheViews.ts` |
 | rls | `delivery_metrics_cache`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCachedStats.ts` |
 | rls | `driver_stats_cache`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCachedStats.ts` |
-| rls | `geo_blocks`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/pages/GeoBlockingPage.tsx` |
+| rls | `geo_blocks`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/pages/GeoBlockingPage.tsx` |
 | rls | `geo_budget`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |
 | rls | `geo_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `geo_defaults`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |

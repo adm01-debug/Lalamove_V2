@@ -2392,7 +2392,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 18
   },
   {
    "caminho": "/rate-limiting",

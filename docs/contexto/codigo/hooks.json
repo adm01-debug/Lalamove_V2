@@ -2504,7 +2504,7 @@
    "hooks_exportados": [
     "useUserDevices"
    ],
-   "linhas": 111,
+   "linhas": 114,
    "dominio": "hooks",
    "tabelas": [
     "user_devices"

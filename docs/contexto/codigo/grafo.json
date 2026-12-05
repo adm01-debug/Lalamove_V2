@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "nos": 585,
- "arestas": 1954,
+ "arestas": 1956,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 26
+   "importado_por": 27
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
@@ -133,16 +133,16 @@
    "importado_por": 12
   },
   {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 12
+  },
+  {
    "arquivo": "src/types/lalamove.ts",
    "importado_por": 12
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
    "importado_por": 12
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 11
   },
   {
    "arquivo": "src/components/ui/progress.tsx",

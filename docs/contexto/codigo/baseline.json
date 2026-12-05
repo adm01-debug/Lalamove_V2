@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "963801ec09a90d81091b7a05dd9037ceacb4e25a",
+  "commit": "4751ca403bc4b7828fd7816ca9922f6a13f2d7a7",
   "branch": "main",
-  "data_commit": "2026-12-05T07:43:40-03:00",
+  "data_commit": "2026-12-05T07:46:09-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4751ca4",
+    "data": "2026-12-05",
+    "assunto": "fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)"
+   },
+   {
+    "sha": "fac956c",
+    "data": "2026-12-05",
+    "assunto": "fix(240): cadeia de migrations aplica do zero (21 bloqueios reais) (#758)"
+   },
    {
     "sha": "963801e",
     "data": "2026-12-05",
@@ -121,23 +131,13 @@
     "sha": "4d55959",
     "data": "2026-12-05",
     "assunto": "fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)"
-   },
-   {
-    "sha": "1bd3946",
-    "data": "2026-12-05",
-    "assunto": "fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)"
-   },
-   {
-    "sha": "e2bd1c2",
-    "data": "2026-12-05",
-    "assunto": "docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)"
    }
   ],
-  "arquivos_mudados_7d": 462,
+  "arquivos_mudados_7d": 473,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 125
+    "mudancas": 127
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 125
+    "mudancas": 127
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
+    "arquivo": "supabase/functions/new-device-alert/index.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/new-device-alert/index.ts",
+    "arquivo": "supabase/functions/route-analyzer/index.ts",
     "mudancas": 6
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1312,
+  "arquivos_total": 1313,
   "arquivos_codigo": 864,
-  "linhas_codigo": 157504,
+  "linhas_codigo": 157573,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -322,7 +322,7 @@
   "hooks": 100,
   "edge_functions": 28,
   "tabelas": 92,
-  "migrations": 231,
+  "migrations": 232,
   "cron_jobs": 24,
   "testes": 286,
   "workflows": 6,
@@ -532,7 +532,7 @@
   },
   "src/hooks": {
    "arquivos": 135,
-   "linhas": 21981
+   "linhas": 21984
   },
   "src/i18n": {
    "arquivos": 1,
@@ -552,7 +552,7 @@
   },
   "src/pages": {
    "arquivos": 100,
-   "linhas": 22749
+   "linhas": 22815
   },
   "src/services": {
    "arquivos": 1,
