@@ -17,7 +17,7 @@ export interface AnalyticsData {
   chartData: DailyChartData[];
   pieData: { name: string; value: number; color: string }[];
   performanceData: { metric: string; value: string; change: number; trend: 'up' | 'down' }[];
-  driverRanking: { name: string; entregas: number; rating: number; taxa: number }[];
+  driverRanking: { name: string; entregas: number; rating: number | null; taxa: number }[];
   totals: { pedidos: number; entregas: number; aprovacoes: number; alertas: number };
   /** Variação percentual vs janela anterior. `null` = não havia base de comparação. */
   changes: { pedidos: number | null; entregas: number | null; aprovacoes: number | null; alertas: number | null };
@@ -154,7 +154,7 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
     changes,
     pieData,
     performanceData,
-    driverRanking: drivers.slice(0, 5).map(d => ({ name: d.name, entregas: d.completed_deliveries || 0, rating: Number(d.rating) || 0, taxa: Number(d.success_rate) || 0 })),
+    driverRanking: drivers.slice(0, 5).map(d => ({ name: d.name, entregas: d.completed_deliveries || 0, rating: d.rating === null || d.rating === undefined ? null : Number(d.rating), taxa: Number(d.success_rate) || 0 })),
     totals: { pedidos: totalOrders, entregas: totalCompleted, aprovacoes: approvals.length, alertas: alerts.length },
   };
 }
