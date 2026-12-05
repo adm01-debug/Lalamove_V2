@@ -1,6 +1,6 @@
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { crypto } from "https://deno.land/std@0.190.0/crypto/mod.ts";
 import { encode } from "https://deno.land/std@0.190.0/encoding/hex.ts";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
@@ -9,6 +9,7 @@ import { resolveContractVersion, parseJsonBody, validateContract, errorResponse 
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFailure } from "./security.ts";
+import { AGGREGATE_WINDOW_MS, buildAggregatePayload, previousWindowStart, windowStart } from "./signatureAggregate.ts";
 import { normalizeLalamoveV3Payload } from "./normalize.ts";
 import { applyOrderStatusUpdate } from "./orderStatusUpdate.ts";
 import { normalizePhone } from "../_shared/phone.ts";
@@ -150,6 +151,74 @@ async function computeIdempotencyKey(body: string): Promise<string> {
   return new TextDecoder().decode(encode(new Uint8Array(hash)));
 }
 
+/**
+ * Etapa 050: grava a recusa anonima AGREGADA na janela anterior.
+ *
+ * A linha e uma so por (event_type, janela): a primeira recusa da janela faz
+ * INSERT e o trigger de alerta dispara na hora; as seguintes fazem UPDATE na
+ * mesma linha. Sem retencao nova, o volume cai de "1 linha por bot" para
+ * "1 linha por evento por hora".
+ *
+ * Falha de banco aqui NAO derruba o webhook: a resposta ao remetente e
+ * 401 de qualquer forma e o motivo ja foi logado.
+ */
+async function recordRejectedSignature(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: SupabaseClient<any, "public", any>,
+  rejection: { eventType: string; reason: string; body: string; signature: string | null },
+): Promise<void> {
+  const now = Date.now();
+  const current = windowStart(now, AGGREGATE_WINDOW_MS);
+  const previous = previousWindowStart(now, AGGREGATE_WINDOW_MS);
+
+  try {
+    // A janela pode ter virado entre a leitura e a escrita; tentamos até 2x.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const { data: existing, error: readError } = await supabase
+        .from('webhook_events')
+        .select('event_type, raw_payload, error_message, processed')
+        .eq('event_type', rejection.eventType)
+        .eq('raw_payload->>window_start', previous)
+        .order('id', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (readError) {
+        logger.error('[Webhook] falha ao ler agregado de recusas', readError);
+        return;
+      }
+
+      const payload = buildAggregatePayload(
+        existing
+          ? { ...(existing as { event_type: string; raw_payload: Record<string, unknown>; error_message: string | null; processed: boolean }) }
+          : null,
+        rejection,
+      );
+
+      if (!existing) {
+        const { error: insertError } = await supabase.from('webhook_events').insert({
+          ...payload,
+          raw_payload: { ...payload.raw_payload, window_start: current },
+        });
+        if (!insertError) return;
+        logger.error('[Webhook] falha ao inserir agregado de recusas', insertError);
+        return;
+      }
+
+      const { error: updateError } = await supabase
+        .from('webhook_events')
+        .update({ raw_payload: payload.raw_payload, error_message: payload.error_message })
+        .eq('event_type', rejection.eventType)
+        .eq('raw_payload->>window_start', previous);
+      if (!updateError) return;
+      logger.error('[Webhook] falha ao atualizar agregado de recusas', updateError);
+      return;
+    }
+  } catch (err) {
+    logger.error('[Webhook] erro inesperado ao agregar recusas', err);
+  }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
@@ -228,11 +297,14 @@ serve(async (req) => {
       // entao varredura externa para de poluir o painel de alertas criticos.
       const hasAnySignature = Boolean(signature)
         || Boolean(preParsed && typeof preParsed === 'object' && 'signature' in preParsed);
-      await supabase.from('webhook_events').insert({
-        event_type: classifySignatureFailure(hasAnySignature),
-        raw_payload: { body: rawBody.substring(0, 1000), signature, reason: hmacResult.reason },
-        processed: true,
-        error_message: hmacResult.reason,
+      // Etapa 050: uma linha POR JANELA, nao por tentativa. O detalhe de cada
+      // recusa ja esta no logger.warn acima; gravar por request deixava
+      // qualquer um inflar a tabela sem ter provado nada.
+      await recordRejectedSignature(supabase, {
+        eventType: classifySignatureFailure(hasAnySignature),
+        reason: hmacResult.reason ?? 'assinatura invalida',
+        body: rawBody,
+        signature,
       });
       return new Response(
         JSON.stringify({ error: 'Invalid signature' }),
