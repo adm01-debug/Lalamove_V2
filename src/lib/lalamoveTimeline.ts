@@ -117,7 +117,12 @@ export function buildOrderTimeline(entries: readonly TimelineEventInput[]): Orde
 
     const rank = rankOf(canonical);
     const alreadyReached = canonical !== null && reachedAt.has(canonical);
-    const outOfOrder = canonical !== null && (alreadyReached || rank < highestRank);
+    // Etapa 130: repetir o status VIGENTE nao e regressao — e o evento de auditoria
+    // (POD, codigo de entrega, edicao, preco) que nao muda estado e passou a gravar
+    // o status real do pedido. So e fora de ordem quando volta a um estagio ja
+    // superado.
+    const vigente = currentStatus !== null && canonical === currentStatus;
+    const outOfOrder = canonical !== null && !vigente && (alreadyReached || rank < highestRank);
 
     if (canonical !== null && !alreadyReached) {
       reachedAt.set(canonical, entry.created_at);

@@ -106,6 +106,20 @@ describe('buildOrderTimeline', () => {
     expect(tl.events[0].label).toBe('WEIRD');
     expect(tl.events[0].outOfOrder).toBe(false);
   });
+
+  // Etapa 130: os eventos que nao mudam estado passaram a gravar o status REAL do
+  // pedido. O efeito no leitor e esse: uma sequencia longa de eventos no mesmo
+  // status nao pode marcar "fora de ordem".
+  it('evento sem mudança de estado não marca fora de ordem', () => {
+    const tl = buildOrderTimeline([
+      { id: '1', status: 'ON_GOING', created_at: t(1) },
+      { id: '2', status: 'ON_GOING', created_at: t(2) },
+      { id: '3', status: 'DELIVERING', created_at: t(3) },
+      { id: '4', status: 'DELIVERING', created_at: t(4) },
+    ]);
+    expect(tl.events.map((e) => e.outOfOrder)).toEqual([false, false, false, false]);
+    expect(tl.currentStatus).toBe('DELIVERING');
+  });
 });
 
 describe('formatDuration', () => {
