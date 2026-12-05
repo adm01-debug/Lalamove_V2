@@ -564,7 +564,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 247 — Filtro de busca sem escape: virgula ou parentese no termo quebram a consulta da lista de pedidos — onda 7 — Média
 - [ ] 248 — "Motoristas Ativos" conta linhas de rastreamento e de cache, não motoristas distintos — onda 7 — Média
 - [ ] 249 — "Pedidos (7d)" do Cache Status são as 7 linhas mais recentes da view, que podem abranger meses — onda 7 — Média
-- [ ] 250 — Busca de erros monta o filtro do PostgREST por concatenação: vírgula ou parêntese no termo quebra a consulta — onda 7 — Média
+- [x] 250 — Busca de erros monta o filtro do PostgREST por concatenação: vírgula ou parêntese no termo quebra a consulta — onda 7 — Média
 - [ ] 251 — CSV de Relatórios traz a coluna "Tempo Médio (min)" sempre zerada — onda 7 — Média
 - [ ] 252 — Rate Limiting: "Total Requests" conta linhas de log (teto 500) ignorando request_count, e o gráfico "Últimas 24 horas" são os últimos 24 registros — onda 7 — Média
 - [x] 253 — SLO: o "orçamento de erro" da latência não é orçamento — indicador saudável aparece com 0% livre — onda 7 — Média

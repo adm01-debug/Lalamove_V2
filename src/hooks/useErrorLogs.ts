@@ -35,6 +35,15 @@ interface ErrorLogFilters {
   limit?: number;
 }
 
+// Etapa 250: o termo entra na sintaxe de filtro do PostgREST, onde `,` separa
+// condicoes e `(` / `)` delimitam o grupo. Sem sanear, `a,b` vira duas condicoes
+// e `Error (500)` fecha o grupo antes da hora. Aspas e `\\` tambem tem papel na
+// gramatica: trocamos todos por `%`, que e curinga em `ilike` e neutro no filtro
+// (o termo continua encontrando o texto, so que sem esses caracteres literais).
+export function sanitizeSearchTerm(termo: string): string {
+  return termo.replace(/[,()"'\\]/g, '%').trim();
+}
+
 const API_BASE = `${import.meta.env.VITE_SUPABASE_URL}/rest/v1`;
 const API_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
@@ -63,11 +72,18 @@ export function useErrorLogs(filters: ErrorLogFilters = {}) {
       if (filters.severity) params.set('severity', `eq.${filters.severity}`);
       if (filters.source) params.set('source', `eq.${filters.source}`);
       if (filters.resolved !== undefined) params.set('resolved', `eq.${filters.resolved}`);
-      if (filters.search) params.set('or', `(error_name.ilike.%${filters.search}%,error_message.ilike.%${filters.search}%)`);
+      const termo = filters.search ? sanitizeSearchTerm(filters.search) : '';
+      if (termo) params.set('or', `(error_name.ilike.%${termo}%,error_message.ilike.%${termo}%)`);
 
       const res = await fetch(`${API_BASE}/runtime_error_logs?${params}`, { headers });
       const body = await res.json();
-      if (!res.ok) throw new Error(body.message ?? 'Failed to fetch error logs');
+      if (!res.ok) {
+        // Etapa 250: erro de busca nao pode derrubar a tela inteira como se o
+        // servico estivesse fora. A pagina mostra a mensagem e mantem o resto.
+        const erro = new Error(body.message ?? 'Failed to fetch error logs');
+        erro.name = 'RuntimeErrorLogsQueryError';
+        throw erro;
+      }
       return body as RuntimeErrorLog[];
     },
     refetchInterval: 30_000,
