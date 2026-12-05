@@ -348,7 +348,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 070 — Botão "Avaliar motorista" nunca mostra o resultado: o hook lê um formato de resposta que a edge evaluate-driver não devolve — onda 2 — Alta
 - [x] 071 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo" — onda 2 — Alta
 - [x] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
-- [ ] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
+- [x] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
 - [x] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
 - [x] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
 - [x] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
