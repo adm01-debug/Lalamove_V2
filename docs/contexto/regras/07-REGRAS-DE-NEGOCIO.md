@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5ccac8b67` · branch `main` · 2026-12-05 04:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `01968197c3` · branch `main` · 2026-12-05 04:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1550,6 +1550,8 @@ _nenhum item encontrado_
 | `POINT_LAYER` | `'deliveries-point'` | `src/components/reports/GeoHeatmap.tsx` |
 | `MAX_RECENT_PAGES` | `5` | `src/components/ui/breadcrumb-config.ts` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
+| `PAGE_SIZE` | `1000` | `src/hooks/useAdvancedReports.ts` |
+| `MAX_PAGES` | `20` | `src/hooks/useAdvancedReports.ts` |
 | `ALREADY_DECIDED` | `'ALREADY_DECIDED'` | `src/hooks/useApprovalActions.ts` |
 | `MAX_RECENT_SEARCHES` | `5` | `src/hooks/useCommandPaletteSearch.ts` |
 | `TREND_RISE_THRESHOLD` | `0.5` | `src/hooks/useContractVersionUsage.ts` |
@@ -2202,7 +2204,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2222 testes em 228 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2227 testes em 229 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2374,6 +2376,7 @@ _nenhum item encontrado_
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
 | `src/hooks/usePermissions.gate-error.test.ts` | 5 | usePermissions — resiliencia da query que sustenta o gate de acesso · a query de papeis tenta mais de uma vez antes de desistir · o hook expoe o erro da query de papeis para o gate diferenciar de negacao · o refetch manual inclui a query de papeis … |
 | `src/hooks/__tests__/normalizeStoppedPair.test.ts` | 5 | normalizeStoppedPair (etapa 265) · empurra o critico para acima do aviso quando o aviso sobe · mantem o critico quando o aviso continua abaixo dele · puxa o aviso para baixo do critico quando o critico desce … |
+| `src/hooks/__tests__/useAdvancedReports.paginacao.test.ts` | 5 | fetchPeriodRange (etapa 217) · busca os 1500 registros do periodo, nao so a primeira pagina de 1000 · para na primeira pagina quando o periodo cabe nela · ordena por created_at e desempata por id, para a fatia nao mudar entre recargas … |
 | `src/hooks/__tests__/useAuth.cache.test.tsx` | 5 | useAuth — troca de usuário limpa o cache · SIGNED_OUT limpa o cache mesmo sem clicar em Sair · login de OUTRO usuário não herda o cache do anterior · TOKEN_REFRESHED do mesmo usuário NÃO zera o cache … |
 | `src/lib/alertRuleChannel.test.ts` | 5 | pickAlertRuleRows · devolve uma linha por tipo · a linha do canal da regra vence as outras, na ordem que vierem · sem linha do canal da regra, a primeira em ordem de canal representa o tipo … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
@@ -2622,7 +2625,8 @@ _nenhum item encontrado_
 | * Accessible icon-only button with required label for aria-label and tooltip. | `src/components/ui/icon-button.tsx` |
 | * Custo mínimo (string vazia = sem filtro). */ | `src/hooks/useAdvancedReports.ts` |
 | * Custo máximo (string vazia = sem filtro). */ | `src/hooks/useAdvancedReports.ts` |
-| Falha na janela anterior não deve quebrar o relatório principal. | `src/hooks/useAdvancedReports.ts` |
+| * Limite maximo de linhas que o PostgREST devolve quando a consulta nao pede `.range()`. */ | `src/hooks/useAdvancedReports.ts` |
+| Falha na janela anterior nao deve quebrar o relatorio principal. | `src/hooks/useAdvancedReports.ts` |
 | outra aba salvou primeiro e este update nao pode sobrescrever. */ | `src/hooks/useAlertConfigurations.ts` |
 | O liga/desliga e os minutos vivem na linha do canal da regra | `src/hooks/useAlertSettings.ts` |
 | Falha de leitura nao pode virar INSERT as cegas: com a chave unica | `src/hooks/useAlertSettings.ts` |
@@ -2879,5 +2883,4 @@ _nenhum item encontrado_
 | * Ação conhecida mas que não pode ser atendida sem o proxy externo. */ | `supabase/functions/lalamove-gateway/route.ts` |
 | `max(updated_at)`. A regra por recurso nomeia qual tela parou de ser | `supabase/functions/lalamove-token-refresh/index.ts` |
 | Watchdog nao pode derrubar o worker de refresh. | `supabase/functions/lalamove-token-refresh/index.ts` |
-| * Regra do watchdog do snapshot UAPI, isolada do worker para poder ser testada | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
-| … +59 linhas — lista completa em `context.json` | |
+| … +60 linhas — lista completa em `context.json` | |

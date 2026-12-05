@@ -22,7 +22,7 @@
   ],
   "testes": [
    "supabase/functions/<edge> (87)",
-   "co-localizado (__tests__) (81)",
+   "co-localizado (__tests__) (82)",
    "guards em scripts/ (49)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(relatorios): exportacao e painel buscam o periodo inteiro, nao a fatia de 1000 (etapa 217) (#744)",
    "fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)",
    "fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)",
    "fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)",
-   "docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)",
-   "fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)"
+   "docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

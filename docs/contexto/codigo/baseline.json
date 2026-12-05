@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f5ccac8b67573ac348f1f23667478ef14dd3d490",
+  "commit": "01968197c3cc00e925d52fdbcce17b53991d2bd0",
   "branch": "main",
-  "data_commit": "2026-12-05T01:09:31-03:00",
+  "data_commit": "2026-12-05T01:19:21-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0196819",
+    "data": "2026-12-05",
+    "assunto": "fix(relatorios): exportacao e painel buscam o periodo inteiro, nao a fatia de 1000 (etapa 217) (#744)"
+   },
    {
     "sha": "f5ccac8",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "d36033f",
     "data": "2026-12-04",
     "assunto": "chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)"
-   },
-   {
-    "sha": "3f16353",
-    "data": "2026-12-04",
-    "assunto": "fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)"
    }
   ],
-  "arquivos_mudados_7d": 441,
+  "arquivos_mudados_7d": 442,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 107
+    "mudancas": 108
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "src/components/orders",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 107
+    "mudancas": 108
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/UAPISettingsPage.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
     "mudancas": 7
    },
@@ -278,7 +274,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/LalamoveSettingsPage.tsx",
+    "arquivo": "src/pages/UAPISettingsPage.tsx",
     "mudancas": 6
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/test-notification/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1306,
-  "arquivos_codigo": 859,
-  "linhas_codigo": 156706,
+  "arquivos_total": 1307,
+  "arquivos_codigo": 860,
+  "linhas_codigo": 156825,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 92,
   "migrations": 230,
   "cron_jobs": 24,
-  "testes": 281,
+  "testes": 282,
   "workflows": 6,
   "scripts": 110,
   "docs_md": 117
@@ -531,8 +531,8 @@
    "linhas": 31331
   },
   "src/hooks": {
-   "arquivos": 132,
-   "linhas": 21539
+   "arquivos": 133,
+   "linhas": 21658
   },
   "src/i18n": {
    "arquivos": 1,
@@ -666,7 +666,7 @@
   },
   {
    "arquivo": "src/hooks/useAdvancedReports.ts",
-   "linhas": 558
+   "linhas": 583
   },
   {
    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
