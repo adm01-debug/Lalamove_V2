@@ -490,12 +490,12 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 182 — 24 referencias de GitHub Action por tag mutavel e 2 actions fora da allowlist — onda 5 — Média
 - [x] 183 — Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController` — onda 5 — Média
 - [x] 184 — O bloqueio por tentativas de login (anti-força-bruta) não tem nenhum teste da implementação real — o e2e simula o backend inteiro — onda 5 — Média
-- [ ] 185 — O teste de RBAC autenticado passa tanto se o usuário for barrado quanto se ele entrar — onda 5 — Média
+- [x] 185 — O teste de RBAC autenticado passa tanto se o usuário for barrado quanto se ele entrar — onda 5 — Média
 - [x] 186 — Webhook da Lalamove: só o HMAC é testado; mapeamento de status, replay e idempotência não têm teste e o arquivo não exporta nada — onda 5 — Média
 - [x] 187 — Google Earth 3D falha calado: biblioteca maps3d não é carregada com a chave própria e nenhuma mensagem ou fallback aparece — onda 5 — Média
 - [x] 188 — Provedor de mapa decidido por duas regras diferentes: mapa ao vivo segue a preferência do usuário, mini-mapa do pedido segue só a política do admin — onda 5 — Média
 - [x] 189 — Blacklist e Whitelist de motorista executam no primeiro clique, sem confirmação e sem desfazer — onda 5 — Média
-- [ ] 190 — Decisão de aprovação de motorista não checa o status atual: duas abas sobrescrevem uma à outra — onda 5 — Média
+- [x] 190 — Decisão de aprovação de motorista não checa o status atual: duas abas sobrescrevem uma à outra — onda 5 — Média
 - [x] 191 — Editar configuração de alerta sobrescreve o que outra aba salvou e perde a edição se o salvamento falhar — onda 5 — Média
 - [x] 192 — Falha ao carregar lista vira estado vazio em três telas de segurança e aprovação — onda 5 — Média
 - [x] 193 — Botao 'Exportar' da tela de pedidos nao tem handler nenhum — onda 5 — Média
