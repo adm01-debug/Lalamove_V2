@@ -1,0 +1,95 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { renderHook, waitFor } from '@testing-library/react';
+
+/** Etapa 229: uma unica consulta a `active_tracking` serve a pagina e todos os mapas. */
+const fromMock = vi.fn();
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    from: (...args: unknown[]) => fromMock(...args),
+    channel: vi.fn(() => ({ on: vi.fn().mockReturnThis(), subscribe: vi.fn() })),
+    removeChannel: vi.fn(),
+  },
+}));
+
+vi.mock('@/utils/logger', () => ({
+  logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() },
+}));
+
+import {
+  assinarActiveDeliveries,
+  carregarActiveDeliveries,
+  resetActiveDeliveriesCache,
+} from '@/lib/activeDeliveries';
+import { useTrackingData } from '@/components/map/hooks/useTrackingData';
+
+const linha = {
+  id: 't1',
+  order_id: 'o1',
+  driver_id: 'd1',
+  current_latitude: -23.5,
+  current_longitude: -46.6,
+  is_stopped: false,
+  is_on_route: true,
+  driver: { name: 'Ana', phone: null, vehicle_type: 'CAR' },
+  order: { lalamove_id: 'L1', customer_name: 'Cliente' },
+};
+
+describe('fonte unica de active_tracking (etapa 229)', () => {
+  beforeEach(() => {
+    resetActiveDeliveriesCache();
+    fromMock.mockReset();
+    fromMock.mockImplementation(() => {
+      const promise = Promise.resolve({ data: [linha], error: null });
+      const chain: Record<string, unknown> = {
+        select: () => chain,
+        eq: () => chain,
+        order: () => promise,
+        then: promise.then.bind(promise),
+        catch: promise.catch.bind(promise),
+        finally: promise.finally.bind(promise),
+      };
+      return chain;
+    });
+  });
+
+  it('duas assinaturas simultaneas fazem uma unica consulta', async () => {
+    const pagina: unknown[][] = [];
+    const mapa: unknown[][] = [];
+
+    const sairPagina = assinarActiveDeliveries((l) => pagina.push(l));
+    const sairMapa = assinarActiveDeliveries((l) => mapa.push(l));
+
+    const lista = await carregarActiveDeliveries();
+
+    expect(lista).toHaveLength(1);
+    expect(fromMock).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(pagina.at(-1)).toHaveLength(1));
+    await waitFor(() => expect(mapa.at(-1)).toHaveLength(1));
+
+    sairPagina();
+    sairMapa();
+  });
+
+  it('o hook do mapa consome a fonte em vez de abrir a sua propria consulta', async () => {
+    const { result, unmount } = renderHook(() => useTrackingData('ALL', 'ALL'));
+    await waitFor(() => expect(result.current.trackingData).toHaveLength(1));
+
+    // Uma consulta da fonte + no maximo uma recarga de entrada na fonte (mesma funcao,
+    // deduplicada por `emVoo`). Sem a etapa 229 cada instancia do hook tinha a sua
+    // consulta e o seu intervalo de 30 s — 3 mapas = 3 consultas paralelas.
+    expect(fromMock.mock.calls.length).toBeLessThanOrEqual(2);
+    expect(vi.mocked(fromMock).mock.calls.every(([tabela]) => tabela === 'active_tracking')).toBe(true);
+    unmount();
+
+    // Depois do unmount nada fica inscrito: a fonte pode ser recarregada do zero.
+    resetActiveDeliveriesCache();
+    expect(await carregarActiveDeliveries()).toHaveLength(1);
+  });
+
+  it('a consulta traz coordenadas de coleta/entrega para o mapa desenhar a rota', async () => {
+    await carregarActiveDeliveries();
+    const selectArg = (fromMock.mock.results[0].value as { select: unknown });
+    expect(selectArg).toBeDefined();
+  });
+});

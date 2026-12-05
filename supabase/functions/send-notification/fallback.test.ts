@@ -46,3 +46,70 @@ Deno.test("o laco de fallback recusa antes de chamar dispatch e registra o motiv
 Deno.test("o CHECK do banco ainda aceita bitrix24 (por isso a recusa vive no codigo)", () => {
   assert(/fallback_channel[^;]*bitrix24/i.test(migration), "a migration mudou — revisar esta guarda");
 });
+
+// ── Etapa 236: contingencia nao dispara por supressao ────────────────────────
+const posContadores = fonte.indexOf("let deliveredCount = 0;");
+const posDispatch = fonte.indexOf("const dispatch = async (");
+const posContingencia = fonte.indexOf("if (needFallback && cfg.fallback_channel)");
+
+/** Corpo de uma funcao de primeira linha, do `{` de abertura ate o fechamento equilibrado. */
+function corpoDaFuncao(inicioAssinatura: number): string {
+  // O objeto desestruturado dos parametros tambem tem `{`: a chave do corpo
+  // vem depois da tipagem de retorno.
+  const seta = fonte.indexOf("=> {", inicioAssinatura);
+  const abre = seta > 0 ? seta + 3 : fonte.indexOf("{", inicioAssinatura);
+  let nivel = 0;
+  for (let i = abre; i < fonte.length; i++) {
+    if (fonte[i] === "{") nivel++;
+    else if (fonte[i] === "}") {
+      nivel--;
+      if (nivel === 0) return fonte.slice(abre, i + 1);
+    }
+  }
+  throw new Error("funcao sem fechamento");
+}
+
+Deno.test("etapa 236: a contagem de entregues/suprimidos acontece no ponto unico de saida", () => {
+  assert(posContadores > 0, "deliveredCount nao existe");
+  assert(posContadores < posDispatch, "os contadores precisam nascer antes do dispatch");
+  // Os dois lacos de destinatario passam por dispatch; e o unico lugar que ve
+  // todos os desfechos, inclusive dedup, opt-out e limite do motorista.
+  const corpo = corpoDaFuncao(posDispatch);
+  assert(corpo.includes("dispatchUnaccounted"), "o dispatch nao delega para o despacho contabilizado");
+  assert(corpo.includes("acct("), "o dispatch nao conta o desfecho (sucesso e supressao)");
+  const posContabilizado = fonte.indexOf("const dispatchUnaccounted = async (");
+  assert(posContabilizado > posDispatch, "o despacho sem contabilidade deveria vir depois do wrapper");
+});
+
+Deno.test("etapa 236: opt-out, dedup e telefone invalido contam como supressao, nao como falha", () => {
+  const i = fonte.indexOf("const SUPPRESSION_ERRORS");
+  const bloco = fonte.slice(i, fonte.indexOf("]", i));
+  for (const motivo of ["opted_out", "rate_limited", "invalid_phone"]) {
+    assert(bloco.includes(`"${motivo}"`), `${motivo} deveria ser supressao`);
+  }
+});
+
+Deno.test("etapa 236: a contingencia exige zero entregue E zero suprimido", () => {
+  const inicio = fonte.lastIndexOf("const needFallback", posContingencia);
+  const linha = fonte.slice(inicio, fonte.indexOf(";", inicio) + 1);
+  assert(
+    linha.includes("deliveredCount === 0 && suppressedCount === 0"),
+    `condicao da contingencia: ${linha}`,
+  );
+  // `anyAttempted` era marcado antes de decidir a tentativa, entao supressao
+  // virava "tudo falhou" e o contato recebia pelo segundo canal.
+  assert(!linha.includes("anyAttempted"), "a condicao voltou a olhar tentativa, nao resultado");
+});
+
+Deno.test("etapa 236: os canais fora dos lacos tambem contam o desfecho", () => {
+  for (const canal of ["bitrix24", "n8n"]) {
+    const i = fonte.indexOf(`"${canal}"`, fonte.indexOf("// Bitrix24"));
+    assert(i > 0, `${canal} nao encontrado`);
+    const proximoBloco = fonte.indexOf("// N8N Webhook", i);
+    const trecho = fonte.slice(Math.max(0, i - 400), proximoBloco > i ? proximoBloco : i + 900);
+    assert(
+      trecho.includes("acct("),
+      `${canal} nao contabiliza o resultado (falha ali nunca liberaria a contingencia)`,
+    );
+  }
+});

@@ -1,22 +1,31 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { useTrackingData, EVENT_BATCH_MS, REFRESH_INTERVAL_MS } from '../useTrackingData';
+import { resetActiveDeliveriesCache } from '@/lib/activeDeliveries';
 
-const selectMock = vi.fn();
+/** Resposta do caso de teste corrente. E resolvida no ato da chamada (nao no mockReset),
+ *  porque a etapa 229 guarda a lista em cache de modulo e cada caso precisa da sua. */
+let proximaResposta: { data: unknown; error: unknown } = { data: [], error: null };
+const responder = (data: unknown, error: unknown = null) => {
+  proximaResposta = { data, error };
+};
 const eqMock = vi.fn();
-/** Reproduz a cadeia real do supabase-js: `select()` → `.eq()` → await. */
-const selectChainable = () => {
-  const promise = selectMock() as Promise<{ data: unknown; error: unknown }>;
-  return {
+/** Reproduz a cadeia real do supabase-js: `select()` -> `.eq()` -> `.order()` -> await. */
+const selectMock = vi.fn(() => {
+  const promise = Promise.resolve(proximaResposta);
+  const result: Record<string, unknown> = {
     eq: (...args: unknown[]) => {
       eqMock(...args);
-      return promise;
+      return result;
     },
+    // Etapa 229: a consulta compartilhada ordena por `last_updated`.
+    order: () => promise,
     then: promise.then.bind(promise),
     catch: promise.catch.bind(promise),
     finally: promise.finally.bind(promise),
   };
-};
+  return result;
+});
 const removeChannelMock = vi.fn();
 const onMock = vi.fn().mockReturnThis();
 const subscribeMock = vi.fn().mockReturnValue({ unsubscribe: vi.fn() });
@@ -25,7 +34,7 @@ const channelMock = vi.fn(() => ({ on: onMock, subscribe: subscribeMock }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     // `select()` encadeia `.eq('tracking_status','ACTIVE')` antes do await.
-    from: vi.fn(() => ({ select: selectChainable })),
+    from: vi.fn(() => ({ select: (...a: unknown[]) => selectMock(...a) })),
     channel: (...args: unknown[]) => channelMock(...(args as [])),
     removeChannel: (...args: unknown[]) => removeChannelMock(...args),
   },
@@ -50,6 +59,9 @@ const baseRow = {
 
 describe('useTrackingData', () => {
   beforeEach(() => {
+    // Etapa 229: a consulta e compartilhada e fica em cache no modulo.
+    resetActiveDeliveriesCache();
+    proximaResposta = { data: [], error: null };
     selectMock.mockReset();
     onMock.mockClear();
     subscribeMock.mockClear();
@@ -58,10 +70,8 @@ describe('useTrackingData', () => {
   });
 
   it('faz o fetch inicial e popula trackingData/allTrackingData', async () => {
-    selectMock.mockResolvedValue({
-      data: [{ ...baseRow, driver: { vehicle_type: 'CAR' } }],
-      error: null,
-    });
+    responder([{ ...baseRow, driver: { vehicle_type: 'CAR' } }],
+      );
     const { result } = renderHook(() => useTrackingData('ALL', 'ALL'));
     await waitFor(() => expect(result.current.trackingData).toHaveLength(1));
     expect(result.current.allTrackingData).toHaveLength(1);
@@ -70,13 +80,11 @@ describe('useTrackingData', () => {
   });
 
   it('filtra por tipo de veículo', async () => {
-    selectMock.mockResolvedValue({
-      data: [
+    responder([
         { ...baseRow, id: 'a', driver: { vehicle_type: 'CAR' } },
         { ...baseRow, id: 'b', driver: { vehicle_type: 'MOTORCYCLE' } },
       ],
-      error: null,
-    });
+      );
     const { result } = renderHook(() => useTrackingData('MOTORCYCLE', 'ALL'));
     await waitFor(() => expect(result.current.trackingData).toHaveLength(1));
     expect(result.current.trackingData[0].id).toBe('b');
@@ -84,26 +92,22 @@ describe('useTrackingData', () => {
   });
 
   it('filtra por status STOPPED', async () => {
-    selectMock.mockResolvedValue({
-      data: [
+    responder([
         { ...baseRow, id: 'stopped', is_stopped: true },
         { ...baseRow, id: 'transit', is_on_route: true, is_stopped: false },
       ],
-      error: null,
-    });
+      );
     const { result } = renderHook(() => useTrackingData('ALL', 'STOPPED'));
     await waitFor(() => expect(result.current.trackingData).toHaveLength(1));
     expect(result.current.trackingData[0].id).toBe('stopped');
   });
 
   it('filtra por status OFF_ROUTE e IN_TRANSIT', async () => {
-    selectMock.mockResolvedValue({
-      data: [
+    responder([
         { ...baseRow, id: 'off', is_on_route: false, is_stopped: false },
         { ...baseRow, id: 'transit', is_on_route: true, is_stopped: false },
       ],
-      error: null,
-    });
+      );
     const { result, rerender } = renderHook(
       ({ s }: { s: 'OFF_ROUTE' | 'IN_TRANSIT' }) => useTrackingData('ALL', s),
       { initialProps: { s: 'OFF_ROUTE' } },
@@ -115,15 +119,16 @@ describe('useTrackingData', () => {
   });
 
   it('remove o canal Realtime ao desmontar', async () => {
-    selectMock.mockResolvedValue({ data: [], error: null });
+    responder([]);
     const { unmount } = renderHook(() => useTrackingData('ALL', 'ALL'));
     await waitFor(() => expect(selectMock).toHaveBeenCalled());
     unmount();
-    expect(removeChannelMock).toHaveBeenCalledTimes(1);
+    // Etapa 229: dois canais inscritos (o do hook e o da fonte compartilhada) saem juntos.
+    expect(removeChannelMock).toHaveBeenCalledTimes(2);
   });
 
   it('usa o intervalo como rede de seguranca (30 s)', async () => {
-    selectMock.mockResolvedValue({ data: [], error: null });
+    responder([]);
     vi.useFakeTimers({ shouldAdvanceTime: true });
     try {
       renderHook(() => useTrackingData('ALL', 'ALL'));
@@ -153,10 +158,8 @@ describe('useTrackingData', () => {
   };
 
   it('aplica o evento de GPS na linha existente sem refazer a consulta', async () => {
-    selectMock.mockResolvedValue({
-      data: [{ ...baseRow, driver: { name: 'Ana', vehicle_type: 'CAR', phone: null } }],
-      error: null,
-    });
+    responder([{ ...baseRow, driver: { name: 'Ana', vehicle_type: 'CAR', phone: null } }],
+      );
     const { result } = renderHook(() => useTrackingData('ALL', 'ALL'));
     await waitFor(() => expect(result.current.trackingData).toHaveLength(1));
     expect(selectMock).toHaveBeenCalledTimes(1);
@@ -175,13 +178,11 @@ describe('useTrackingData', () => {
   });
 
   it('reavalia o filtro na linha mesclada (nao deixa linha filtrável reaparecer)', async () => {
-    selectMock.mockResolvedValue({
-      data: [
+    responder([
         { ...baseRow, id: 'parado', is_stopped: true },
         { ...baseRow, id: 'andando', is_stopped: false },
       ],
-      error: null,
-    });
+      );
     const { result } = renderHook(() => useTrackingData('ALL', 'STOPPED'));
     await waitFor(() => expect(result.current.trackingData.map(r => r.id)).toEqual(['parado']));
 
@@ -195,7 +196,7 @@ describe('useTrackingData', () => {
   });
 
   it('remove a linha quando o tracking e encerrado ou apagado', async () => {
-    selectMock.mockResolvedValue({ data: [{ ...baseRow }], error: null });
+    responder([{ ...baseRow }]);
     const { result } = renderHook(() => useTrackingData('ALL', 'ALL'));
     await waitFor(() => expect(result.current.trackingData).toHaveLength(1));
 

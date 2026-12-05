@@ -1,5 +1,5 @@
 import { logger } from '@/utils/logger';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { DriverApproval, Order, Driver, VehicleType, DriverStatus, OrderStatus } from '@/types';
 
@@ -92,12 +92,42 @@ function mapApprovalData(data: ApprovalDataRow[]): DriverApproval[] {
   });
 }
 
-async function fetchPendingApprovals(): Promise<DriverApproval[]> {
-  const { data, error } = await supabase
-    .from('driver_approval_queue').select(SELECT_QUERY)
-    .eq('status', 'PENDING').order('requested_at', { ascending: false }).limit(50);
+export const PENDING_PAGE_SIZE = 20;
+
+interface PendingApprovalsResult {
+  approvals: DriverApproval[];
+  totalCount: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+/** Guarda defensiva: o hook também é chamado sem argumento, e NaN/0/negativo gera intervalo inválido. */
+function normalizarPagina(page: number): number {
+  return Number.isFinite(page) ? Math.max(1, Math.trunc(page)) : 1;
+}
+
+// Etapa 222: cortar em 50 sem paginar escondia as solicitações mais antigas (a
+// ordenação é decrescente) enquanto o cartão "Pend." mostrava o total real —
+// pedidos parados esperando decisão que ninguém conseguia abrir.
+async function fetchPendingApprovals(page: number): Promise<PendingApprovalsResult> {
+  const safePage = normalizarPagina(page);
+  const from = (safePage - 1) * PENDING_PAGE_SIZE;
+
+  const { data, error, count } = await supabase
+    .from('driver_approval_queue').select(SELECT_QUERY, { count: 'exact' })
+    .eq('status', 'PENDING').order('requested_at', { ascending: true })
+    .range(from, from + PENDING_PAGE_SIZE - 1);
   if (error) { logger.error('Error fetching approvals:', error); throw error; }
-  return mapApprovalData(data || []);
+
+  const totalCount = count ?? 0;
+  return {
+    approvals: mapApprovalData((data || []) as unknown as ApprovalDataRow[]),
+    totalCount,
+    page: safePage,
+    pageSize: PENDING_PAGE_SIZE,
+    totalPages: Math.max(1, Math.ceil(totalCount / PENDING_PAGE_SIZE)),
+  };
 }
 
 async function fetchApprovalHistory(): Promise<DriverApproval[]> {
@@ -170,9 +200,15 @@ async function fetchApprovalStats() {
   };
 }
 
-export function usePendingApprovals() {
-  return useQuery({ queryKey: ['pending-approvals'], queryFn: fetchPendingApprovals, refetchInterval: 15000,
-    refetchIntervalInBackground: false, staleTime: 5000 });
+export function usePendingApprovals(page = 1) {
+  const safePage = normalizarPagina(page);
+  return useQuery({
+    queryKey: ['pending-approvals', safePage],
+    queryFn: () => fetchPendingApprovals(safePage),
+    placeholderData: keepPreviousData,
+    refetchInterval: 15000,
+    refetchIntervalInBackground: false, staleTime: 5000,
+  });
 }
 
 export function useApprovalHistory() {

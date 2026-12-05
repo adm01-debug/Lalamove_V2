@@ -379,10 +379,10 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 094 — Fila de aprovação aceita decisão em cima de decisão: dois gestores simultâneos, e o desfazer devolve motorista bloqueado para 'aguardando aprovação' — onda 3 — Alta — PR #505
 - [x] 095 — usage_ratio é gravado em duas escalas diferentes pelas edges; o painel de Quota mostra 0,9% no lugar de 90% e o alerta crítico dispara errado — onda 3 — Alta
 - [ ] 096 — Auditoria de MFA nunca grava: log_mfa_session() insere na coluna aal_level, que não existe, e omite duas colunas NOT NULL — onda 3 — Média
-- [ ] 097 — Schema local divergente do de produção: CREATE TABLE IF NOT EXISTS antigo vence e as migrations de restauração viram no-op — onda 3 — Média
+- [x] 097 — Schema local divergente do de produção: CREATE TABLE IF NOT EXISTS antigo vence e as migrations de restauração viram no-op — onda 3 — Média
 - [x] 098 — Valor de enum DRIVER_ASSIGNED pode não existir em produção, derrubando o alerta de motorista designado — onda 3 — Média
-- [ ] 099 — tracking_events perdeu chave primária e as duas chaves estrangeiras ao ser reparticionada — onda 3 — Média
-- [ ] 100 — Contagens de inventario erradas e em cadeia nos docs de agentes: 153/157 migrations contra 191 reais, 4 specs e2e contra 7, 6 rotas com MFA contra 7 — onda 3 — Média
+- [x] 099 — tracking_events perdeu chave primária e as duas chaves estrangeiras ao ser reparticionada — onda 3 — Média
+- [x] 100 — Contagens de inventario erradas e em cadeia nos docs de agentes: 153/157 migrations contra 191 reais, 4 specs e2e contra 7, 6 rotas com MFA contra 7 — onda 3 — Média
 - [x] 101 — O indice do backlog (docs/pendencias/README.md) nao lista P-14, P-15 e P-16 — inclusive o unico item ativo da fila — onda 3 — Média
 - [x] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
 - [x] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
@@ -490,12 +490,12 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 182 — 24 referencias de GitHub Action por tag mutavel e 2 actions fora da allowlist — onda 5 — Média
 - [x] 183 — Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController` — onda 5 — Média
 - [x] 184 — O bloqueio por tentativas de login (anti-força-bruta) não tem nenhum teste da implementação real — o e2e simula o backend inteiro — onda 5 — Média
-- [ ] 185 — O teste de RBAC autenticado passa tanto se o usuário for barrado quanto se ele entrar — onda 5 — Média
+- [x] 185 — O teste de RBAC autenticado passa tanto se o usuário for barrado quanto se ele entrar — onda 5 — Média
 - [x] 186 — Webhook da Lalamove: só o HMAC é testado; mapeamento de status, replay e idempotência não têm teste e o arquivo não exporta nada — onda 5 — Média
 - [x] 187 — Google Earth 3D falha calado: biblioteca maps3d não é carregada com a chave própria e nenhuma mensagem ou fallback aparece — onda 5 — Média
 - [x] 188 — Provedor de mapa decidido por duas regras diferentes: mapa ao vivo segue a preferência do usuário, mini-mapa do pedido segue só a política do admin — onda 5 — Média
 - [x] 189 — Blacklist e Whitelist de motorista executam no primeiro clique, sem confirmação e sem desfazer — onda 5 — Média
-- [ ] 190 — Decisão de aprovação de motorista não checa o status atual: duas abas sobrescrevem uma à outra — onda 5 — Média
+- [x] 190 — Decisão de aprovação de motorista não checa o status atual: duas abas sobrescrevem uma à outra — onda 5 — Média
 - [x] 191 — Editar configuração de alerta sobrescreve o que outra aba salvou e perde a edição se o salvamento falhar — onda 5 — Média
 - [x] 192 — Falha ao carregar lista vira estado vazio em três telas de segurança e aprovação — onda 5 — Média
 - [x] 193 — Botao 'Exportar' da tela de pedidos nao tem handler nenhum — onda 5 — Média
@@ -509,14 +509,14 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 201 — O logout promete limpar as preferências da sessão anterior mas apaga apenas 2 de ~8 chaves — onda 5 — Baixa
 - [x] 202 — Nenhum job do ci.yml tem timeout nem concurrency — onda 5 — Baixa
 - [x] 203 — Os limites de cobertura de 70% do vitest nunca sao aplicados: a CI roda vitest sem --coverage — onda 5 — Baixa
-- [ ] 204 — npm run lint nunca pode falhar: todas as regras ruidosas sao warning e o ratchet que conteria a divida esta quebrado — onda 5 — Baixa
+- [x] 204 — npm run lint nunca pode falhar: todas as regras ruidosas sao warning e o ratchet que conteria a divida esta quebrado — onda 5 — Baixa
 - [x] 205 — Telemetria de quota da Lalamove lê o header sem o sufixo de endpoint: `lalamove_rate_limits` sempre nulo e o alerta de quota crítica nunca dispara — onda 5 — Baixa
 - [x] 206 — `geo-admin` ficou fora do registro de contratos, mas o doc afirma "26 de 26 Edge Functions com entrada validada" — onda 5 — Baixa
-- [ ] 207 — Cálculo de risco de motorista duplicado: cópia morta no front com pesos diferentes da que roda de verdade na edge evaluate-driver — onda 5 — Baixa
+- [x] 207 — Cálculo de risco de motorista duplicado: cópia morta no front com pesos diferentes da que roda de verdade na edge evaluate-driver — onda 5 — Baixa
 - [x] 208 — Dois `useWalletBalance` exportados com formatos de dado diferentes; a tela de UAPI usa a versão sem trava de configuração e consulta a cada 30s mesmo sem Lalamove configurado — onda 5 — Baixa
 - [x] 209 — O mapa "hero" do dashboard tem altura fixa de 300px dentro de um cartão de até 600px, e a prop activeDeliveries que ele recebe nunca é usada — onda 5 — Baixa
   - Etapa 209: `h-[300px]` virou `h-full` (ocupa os 600px do cartão) e a prop morta `activeDeliveries` saiu junto do `useState` sem uso. PR #685.
-- [ ] 210 — Orçamento de mapas do Mapbox nasce com limite zero e parada obrigatória — bloqueia no primeiro centavo e sem aviso prévio — onda 5 — Baixa
+- [x] 210 — Orçamento de mapas do Mapbox nasce com limite zero e parada obrigatória — bloqueia no primeiro centavo e sem aviso prévio — onda 5 — Baixa
 - [x] 211 — Trocar a velocidade do replay de trajeto não tem efeito enquanto a reprodução está rodando — onda 5 — Baixa
   - Etapa 211: `playbackSpeed` entrou nas dependências do efeito do replay e `onPlaybackUpdate` virou `useCallback` estável, para o efeito não reiniciar a cada render. PR #686.
 - [x] 212 — Download do comprovante abre a janela depois do await e falha calado quando o navegador bloqueia — onda 5 — Baixa
@@ -530,24 +530,24 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 216 — Mover as médias e taxas para agregação no banco (RPC) em vez de média do navegador — onda 6 — Alta
 - [x] 217 — Fazer a exportação (CSV/PDF/XLSX) buscar o conjunto completo, não a página da tela — onda 6 — Alta
 - [ ] 218 — Fila do Bitrix24: o trigger enfileira a cada mudança de status, mas nada drena — só um botão manual na tela — onda 6 — Média
-- [ ] 219 — refresh_geo_jobs enfileira 1 a 2 jobs por rastreio ativo a cada 5 min contra um dispatcher de 10 jobs por minuto — onda 6 — Média
-- [ ] 220 — Aviso automático ao fornecedor é reemitido a cada novo alerta de parada, sem teto por pedido — onda 6 — Média
-- [ ] 221 — Teto de 6 mensagens/10min por motorista lê alerts_sent sem filtro por destinatário nem limite — onda 6 — Média
-- [ ] 222 — Fila de aprovações é cortada em 50 itens sem paginação enquanto o contador mostra o total — onda 6 — Média
+- [x] 219 — refresh_geo_jobs enfileira 1 a 2 jobs por rastreio ativo a cada 5 min contra um dispatcher de 10 jobs por minuto — onda 6 — Média
+- [x] 220 — Aviso automático ao fornecedor é reemitido a cada novo alerta de parada, sem teto por pedido — onda 6 — Média
+- [x] 221 — Teto de 6 mensagens/10min por motorista lê alerts_sent sem filtro por destinatário nem limite — onda 6 — Média
+- [x] 222 — Fila de aprovações é cortada em 50 itens sem paginação enquanto o contador mostra o total — onda 6 — Média
 - [x] 223 — useSLAMetrics recria o canal realtime a cada render (handleUpdate depende do objeto da query) — onda 6 — Média
-- [ ] 224 — useTrackingHistory sem proteção contra resposta atrasada: histórico de um motorista pode sobrescrever o de outro — onda 6 — Média
-- [ ] 225 — Os jobs de SQL testam a migration por faixas de linha fixas (sed -n '277,345p') — onda 6 — Média
-- [ ] 226 — Balão de informações do motorista fecha sozinho a cada ciclo de atualização — onda 6 — Média
-- [ ] 227 — Cada troca de estilo ou de provedor recria o mapa Mapbox e cobra um novo map load, além de refazer as chamadas de Directions — onda 6 — Média
-- [ ] 228 — Loop de animação a 60 fps roda sem parar no mapa ao vivo, inclusive sem movimento e com provedor Google ativo — onda 6 — Média
-- [ ] 229 — Mesma tabela active_tracking consultada por 2 a 3 pollings simultâneos e 2 canais realtime, e o kill-switch documentado não desliga o polling — onda 6 — Média
+- [x] 224 — useTrackingHistory sem proteção contra resposta atrasada: histórico de um motorista pode sobrescrever o de outro — onda 6 — Média
+- [x] 225 — Os jobs de SQL testam a migration por faixas de linha fixas (sed -n '277,345p') — onda 6 — Média
+- [x] 226 — Balão de informações do motorista fecha sozinho a cada ciclo de atualização — onda 6 — Média
+- [x] 227 — Cada troca de estilo ou de provedor recria o mapa Mapbox e cobra um novo map load, além de refazer as chamadas de Directions — onda 6 — Média
+- [x] 228 — Loop de animação a 60 fps roda sem parar no mapa ao vivo, inclusive sem movimento e com provedor Google ativo — onda 6 — Média
+- [x] 229 — Mesma tabela active_tracking consultada por 2 a 3 pollings simultâneos e 2 canais realtime, e o kill-switch documentado não desliga o polling — onda 6 — Média
 - [x] 230 — Cartoes de estatistica da tela de pedidos misturam total geral com contagem da pagina atual — onda 6 — Média
-- [ ] 231 — Endereco escolhido no CRM ou em 'Ja usados' entra no pedido sem a coordenada que o sistema ja tinha gravada — onda 6 — Média
+- [x] 231 — Endereco escolhido no CRM ou em 'Ja usados' entra no pedido sem a coordenada que o sistema ja tinha gravada — onda 6 — Média
 - [x] 232 — Cinco índices redundantes: duplicam o prefixo de um índice único ou composto já existente — onda 6 — Baixa
-- [ ] 233 — Trigger de auditoria da configuração de mapas grava resource_id aleatório porque a coluna é uuid NOT NULL — onda 6 — Baixa
-- [ ] 234 — active_tracking.tracking_status sem CHECK e já gravado em caixas diferentes ('ACTIVE' e 'ended') — onda 6 — Baixa
+- [x] 233 — Trigger de auditoria da configuração de mapas grava resource_id aleatório porque a coluna é uuid NOT NULL — onda 6 — Baixa
+- [x] 234 — active_tracking.tracking_status sem CHECK e já gravado em caixas diferentes ('ACTIVE' e 'ended') — onda 6 — Baixa
 - [x] 235 — O comentário do workflow de contexto diz "a cada 10 min"; o agendamento é horário — onda 6 — Baixa
-- [ ] 236 — Canal de contingência dispara mesmo quando a mensagem já saiu ou foi barrada por opt-out — onda 6 — Baixa
+- [x] 236 — Canal de contingência dispara mesmo quando a mensagem já saiu ou foi barrada por opt-out — onda 6 — Baixa
 - [ ] 237 — escalate-alerts dispara a mesma escalação uma vez por linha de configuração do tipo, e a escalação não passa por dedup — onda 6 — Baixa
 - [x] 238 — O job deploy do ci.yml so imprime uma frase e aparece como deploy bem-sucedido — onda 6 — Baixa
 

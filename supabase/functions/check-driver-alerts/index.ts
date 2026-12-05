@@ -124,7 +124,7 @@ serve(async (req) => {
     const POD_DEADLINE = podConfig.config?.pod_deadline_minutes || DEFAULT_POD_DEADLINE_MINUTES;
 
     // Fetch all active tracking records with driver and order details.
-    // Só tracking ACTIVE: end_order_tracking() marca 'ended' e atualiza
+    // Só tracking ACTIVE: end_order_tracking() marca 'ENDED' e atualiza
     // last_updated, então sem este filtro um tracking encerrado voltava a
     // parecer fresco e recriava "Motorista parado há N minutos".
     const { data: trackingData, error: trackingError } = await supabase
@@ -235,6 +235,13 @@ serve(async (req) => {
             // Guardian: Auto-notify supplier if configured
             if (newAlert && order.auto_notify_supplier && order.supplier_contact) {
               logger.log(`[Guardian] Auto-notifying supplier ${order.supplier_contact} for order ${order.id}`);
+              /**
+               * Etapa 220: motorista em transito pesado oscila parado/andando; a
+               * dispensa automatica apaga o alerta e cada oscilacao cria um novo,
+               * reemitindo o aviso. A chave por pedido + hora limita a 1 aviso por
+               * pedido por hora, independente de quantos ciclos acontecerem.
+               */
+              const horaDoAviso = new Date().toISOString().slice(0, 13);
               await supabase.functions.invoke('send-notification', {
                 body: {
                   alert_id: newAlert.id,
@@ -243,6 +250,7 @@ serve(async (req) => {
                   title: 'Aviso de Atraso Guardian',
                   message: `[Guardian] Olá, o motorista ${driverName} está parado há ${stoppedMinutes}min próximo à região de coleta/entrega. Pedido: ${orderIdDisplay}.`,
                   order_id: order.id,
+                  dedup_key: `SUPPLIER_DELAY_NOTICE:${order.id}:${horaDoAviso}`,
                   metadata: { recipients: [{ role: 'supplier', channel: 'whatsapp', to: order.supplier_contact }] }
                 }
               });

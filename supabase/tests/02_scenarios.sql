@@ -608,6 +608,142 @@ BEGIN
 END $$;
 
 \echo ''
+
+-- ---------------------------------------------------------------------------
+-- Cenarios 14 e 15 — absorvidos de supabase/tests/geo_trigger.test.sql (etapa 225).
+-- Eram exercitados apenas por um job de CI que recortava a migration por faixa de
+-- linha fixa; agora rodam no harness, que copia a funcao pelo nome.
+-- ---------------------------------------------------------------------------
+-- Cenario 14 — fora do raio e com ETA alto: nenhum evento. O motorista a 3 km
+--          ainda nao esta "chegando" — avisar aqui seria alarme falso.
+-- ---------------------------------------------------------------------------
+DO $test$
+DECLARE
+  v_order uuid;
+  v_events integer;
+  v_dist numeric;
+BEGIN
+  INSERT INTO lalamove_orders (lalamove_id, lalamove_status, pickup_latitude, pickup_longitude)
+  VALUES ('T-CASE3', 'ON_GOING', -25.4284, -49.2733) RETURNING id INTO v_order;
+
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude, eta_minutes)
+  VALUES (v_order, gen_random_uuid(), -25.4550, -49.2733, 40);   -- ~3 km ao sul
+
+  SELECT count(*) INTO v_events FROM order_geo_events WHERE order_id = v_order;
+  ASSERT v_events = 0, format('cenario 14: longe e com ETA alto nao deve emitir, veio %s', v_events);
+
+  SELECT distance_to_next_stop_m INTO v_dist FROM active_tracking WHERE order_id = v_order;
+  ASSERT v_dist > 2000, format('cenario 14: distancia deve refletir os ~3 km, veio %s', v_dist);
+  RAISE NOTICE 'ok: cenario absorvido (etapa 225) passou';
+END; $test$;
+
+-- ---------------------------------------------------------------------------
+-- Cenario 15 — ETA baixo com distancia grande ainda avisa: o criterio e
+--          "raio OU eta", o que vier primeiro (decisao D4).
+-- ---------------------------------------------------------------------------
+DO $test$
+DECLARE
+  v_order uuid;
+  v_events integer;
+BEGIN
+  INSERT INTO lalamove_orders (lalamove_id, lalamove_status, pickup_latitude, pickup_longitude)
+  VALUES ('T-CASE4', 'ON_GOING', -25.4284, -49.2733) RETURNING id INTO v_order;
+
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude, eta_minutes)
+  VALUES (v_order, gen_random_uuid(), -25.4550, -49.2733, 4);
+
+  SELECT count(*) INTO v_events FROM order_geo_events
+   WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_PICKUP';
+  ASSERT v_events = 1, format('cenario 15: ETA <= 5 min deve avisar mesmo longe, veio %s', v_events);
+  RAISE NOTICE 'ok: cenario absorvido (etapa 225) passou';
+END; $test$;
+
+-- ---------------------------------------------------------------------------
+
+
+
+-- ---------------------------------------------------------------------------
+-- Cenario 16 — funcoes puras de geometria (absorvido de geo_functions.test.sql,
+-- etapa 225): haversine, ponto-segmento e ponto-polilinha sem banco de trajeto.
+-- ---------------------------------------------------------------------------
+DO $test$
+DECLARE
+  d double precision;
+  r record;
+  seg double precision := 0.0;
+  poly jsonb := '[{"lat":-25.4400,"lng":-49.2700},{"lat":-25.4500,"lng":-49.2700}]'::jsonb;
+BEGIN
+  -- 1. haversine: Centro de Curitiba -> Jardim Botanico (4,16 km geodesicos)
+  d := public.geo_haversine_m(-25.4284, -49.2733, -25.4480, -49.2380);
+  ASSERT d BETWEEN 4050 AND 4270, format('Centro->Jardim Botanico: esperado ~4160 m, veio %s', d);
+
+  -- 2. haversine: 0.001 grau de latitude ~ 111 m
+  d := public.geo_haversine_m(-25.4284, -49.2733, -25.4274, -49.2733);
+  ASSERT d BETWEEN 105 AND 117, format('0.001 grau lat: esperado ~111 m, veio %s', d);
+
+  -- 3. haversine: mesmo ponto = 0
+  d := public.geo_haversine_m(-25.4284, -49.2733, -25.4284, -49.2733);
+  ASSERT d = 0, format('mesmo ponto deve dar 0, veio %s', d);
+
+  -- 4. ponto sobre o segmento = 0
+  d := public.geo_point_to_segment_m(-25.4450, -49.2700, -25.4400, -49.2700, -25.4500, -49.2700);
+  ASSERT d < 1, format('ponto sobre segmento deve dar ~0, veio %s', d);
+
+  -- 5. ponto a 0.01 grau de longitude do segmento (~1.000 m nesta latitude)
+  d := public.geo_point_to_segment_m(-25.4450, -49.2600, -25.4400, -49.2700, -25.4500, -49.2700);
+  ASSERT d BETWEEN 900 AND 1100, format('ponto a 0.01 grau: esperado ~1000 m, veio %s', d);
+
+  -- 6. polilinha de 2 vertices = menor distancia entre os dois segmentos
+  d := public.geo_point_to_polyline_m(-25.4450, -49.2600, poly);
+  ASSERT d BETWEEN 900 AND 1100, format('polilinha: esperado ~1000 m, veio %s', d);
+
+  -- 7. polilinha vazia nao explode (devolve NULL)
+  d := public.geo_point_to_polyline_m(-25.4450, -49.2600, '[]'::jsonb);
+  ASSERT d IS NULL, format('polilinha vazia deve devolver NULL, veio %s', d);
+
+  RAISE NOTICE 'cenario 16: 7 asserts de geometria OK';
+END;
+$test$;
+
+-- ===========================================================================
+-- Cenario 17 — etapa 234: o status de rastreamento tem um so vocabulario
+-- O escritor de encerramento gravava 'ended' (minusculo) e todo leitor compara
+-- com 'ACTIVE'/'ENDED'; o pedido encerrado continuava parecendo ativo.
+-- ===========================================================================
+DO $test$
+DECLARE
+  v_order uuid := '77777777-0000-4000-8000-000000000017';
+  v_n integer;
+BEGIN
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
+      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
+      scheduled_at)
+  VALUES (v_order, 'LM-END-17', 'ON_GOING', 'ON_GOING',
+      -25.4295963, -49.2712724, -25.4433, -49.2288, now() - interval '90 minutes');
+
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status)
+  VALUES (v_order, '66666666-1111-4000-8000-000000000017', -25.4295963, -49.2712724, 40, 'ACTIVE');
+
+  -- 1. encerrar grava a caixa canonica
+  PERFORM public.end_order_tracking(v_order, 'teste');
+  SELECT count(*) INTO v_n FROM active_tracking
+   WHERE order_id = v_order AND tracking_status = 'ENDED';
+  ASSERT v_n = 1, 'encerrar deveria gravar ENDED';
+
+  -- 2. a segunda chamada nao encontra mais nada para encerrar (filtro na mesma caixa)
+  ASSERT public.end_order_tracking(v_order, 'teste') = 0,
+    'encerrar de novo deveria devolver 0 (filtro com a caixa trocada recontaria a linha)';
+
+  -- 3. nenhum status em minuscula ficou para tras
+  SELECT count(*) INTO v_n FROM active_tracking
+   WHERE tracking_status IS NOT NULL AND tracking_status <> upper(tracking_status);
+  ASSERT v_n = 0, format('sobrou status fora da caixa canonica: %s', v_n);
+
+  RAISE NOTICE 'cenario 17 (etapa 234): status ENDED canonico e encerramento idempotente OK';
+END;
+$test$;
+
 \echo '================================================'
 \echo ' TUDO OK — todos os cenarios passaram'
 \echo '================================================'

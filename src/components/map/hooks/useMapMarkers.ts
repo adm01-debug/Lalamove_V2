@@ -6,6 +6,7 @@ import { vehicleColors } from '../types';
 import {
   createDriverMarkerElement,
   createDriverPopup,
+  criarConteudoDriverPopup,
   createPickupMarkerElement,
   createDeliveryMarkerElement,
   createStoppedMarkerElement,
@@ -97,6 +98,9 @@ function isLiveMap(map: mapboxgl.Map | null | undefined): map is mapboxgl.Map {
   }
 }
 
+/** Distancia (em graus) a partir da qual a posicao e considerada chegada ao alvo. */
+const LERP_LIMIAR_GRAUS = 1e-6;
+
 interface UseMapMarkersParams {
   /** Ref da instância ativa do Mapbox. Pode conter `null` durante remount. */
   mapRef: React.MutableRefObject<mapboxgl.Map | null>;
@@ -168,6 +172,10 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
     clusterMarkers.current.forEach(m => m.remove());
     clusterMarkers.current.clear();
     routeLines.current.clear();
+    if (animationFrameRef.current !== null) {
+      cancelAnimationFrame(animationFrameRef.current);
+      animationFrameRef.current = null;
+    }
   }, []);
 
   const togglePopup = useCallback((id: string) => {
@@ -176,26 +184,53 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
 
 
   // Animation loop — interpolação linear suave entre posição atual e target.
-  useEffect(() => {
+  //
+  // Etapa 228: o loop rodava a 60 fps enquanto a tela do mapa estivesse montada, mexendo
+  // no DOM de todo motorista mesmo sem ninguem se mover (a LERP de 5% se aproxima do alvo
+  // mas nunca o alcanca) e mesmo sem nenhum motorista. Agora ele para quando todas as
+  // posicoes chegaram perto do alvo (ou quando nao ha nenhum marker) e e religado pela
+  // reconciliacao quando algum `target` muda. O criterio de parada e por proximidade, nao
+  // desligar a animacao: e ela que evita o teletransporte entre leituras de 5 s.
+  const pararAnimacao = useCallback(() => {
+    if (animationFrameRef.current !== null) {
+      cancelAnimationFrame(animationFrameRef.current);
+      animationFrameRef.current = null;
+    }
+  }, []);
+
+  const iniciarAnimacao = useCallback(() => {
+    if (animationFrameRef.current !== null) return;
     const animate = () => {
+      let algoEmMovimento = false;
       if (mapRef.current) {
         markerPositions.current.forEach((pos, id) => {
           const marker = driverMarkers.current.get(id);
           if (!marker) return;
+          const dx = pos.target[0] - pos.current[0];
+          const dy = pos.target[1] - pos.current[1];
+          if (Math.abs(dx) < LERP_LIMIAR_GRAUS && Math.abs(dy) < LERP_LIMIAR_GRAUS) {
+            if (pos.current[0] !== pos.target[0] || pos.current[1] !== pos.target[1]) {
+              pos.current = pos.target;
+              marker.setLngLat(pos.current);
+            }
+            return;
+          }
+          algoEmMovimento = true;
           const lerpFactor = 0.05;
-          const newLng = pos.current[0] + (pos.target[0] - pos.current[0]) * lerpFactor;
-          const newLat = pos.current[1] + (pos.target[1] - pos.current[1]) * lerpFactor;
-          pos.current = [newLng, newLat];
+          pos.current = [pos.current[0] + dx * lerpFactor, pos.current[1] + dy * lerpFactor];
           marker.setLngLat(pos.current);
         });
       }
-      animationFrameRef.current = requestAnimationFrame(animate);
+      // Sem marker (inclusive com provedor Google, onde nao ha Mapbox) nao ha o que animar.
+      animationFrameRef.current = algoEmMovimento ? requestAnimationFrame(animate) : null;
     };
     animationFrameRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
-    };
   }, [mapRef]);
+
+  useEffect(() => {
+    iniciarAnimacao();
+    return pararAnimacao;
+  }, [iniciarAnimacao, pararAnimacao]);
 
   // Reconciliação de markers, rotas e stops.
   useEffect(() => {
@@ -224,8 +259,13 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
       const existingDriverMarker = driverMarkers.current.get(tracking.id);
       if (existingDriverMarker) {
         const pos = markerPositions.current.get(tracking.id);
-        if (pos) pos.target = targetPos;
-        else markerPositions.current.set(tracking.id, { current: targetPos, target: targetPos });
+        if (pos) {
+          // Etapa 228: o loop para quando chega no alvo; ao mudar o alvo, religa.
+          if (pos.target[0] !== targetPos[0] || pos.target[1] !== targetPos[1]) {
+            pos.target = targetPos;
+            iniciarAnimacao();
+          }
+        } else markerPositions.current.set(tracking.id, { current: targetPos, target: targetPos });
 
         const el = createDriverMarkerElement(tracking, isSelected, effectiveDensity);
         const domEl = existingDriverMarker.getElement();
@@ -235,8 +275,12 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
         domEl.style.filter = isOtherInFocus ? 'grayscale(0.8) blur(1px)' : 'none';
         domEl.style.pointerEvents = isOtherInFocus ? 'none' : 'auto';
 
-        if (existingDriverMarker.getPopup()?.isOpen()) {
-          existingDriverMarker.setPopup(createDriverPopup(tracking));
+        // Etapa 226: trocar a instancia com setPopup fecha o balao (o Marker.remove()
+        // do popup antigo) e o novo nasce fechado — a cada 5 s o operador perdia o
+        // que estava lendo. Atualiza o conteudo da instancia aberta no lugar.
+        const popupAberto = existingDriverMarker.getPopup();
+        if (popupAberto?.isOpen()) {
+          popupAberto.setDOMContent(criarConteudoDriverPopup(tracking));
         }
       } else {
         const el = createDriverMarkerElement(tracking, isSelected, effectiveDensity);
@@ -393,7 +437,7 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
     }
   }, [
     mapRef, trackingData, loading, selectedId, focusMode, markerDensity,
-    isFarZoom, offRouteAlerts, stoppedAlerts, stoppedThreshold, onSelect,
+    isFarZoom, offRouteAlerts, stoppedAlerts, stoppedThreshold, onSelect, iniciarAnimacao,
   ]);
 
   // Clustering em zoom muito afastado.

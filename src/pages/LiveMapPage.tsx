@@ -4,8 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LiveMap, VehicleFilter, StatusFilter } from '@/components/map/LiveMap';
-import { supabase } from '@/integrations/supabase/client';
-import { uniqueTopic } from '@/lib/realtimeTopic';
+import { assinarActiveDeliveries, carregarActiveDeliveries, type ActiveDelivery } from '@/lib/activeDeliveries';
 import { toast } from 'sonner';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useFeatureFlag } from '@/hooks/useFeatureFlags';
@@ -32,30 +31,7 @@ const readErrorBody = async (
   }
 };
 
-interface ActiveDelivery {
-  id: string;
-  order_id: string;
-  driver_id: string;
-  current_latitude: number;
-  current_longitude: number;
-  speed: number | null;
-  eta_minutes: number | null;
-  is_stopped: boolean | null;
-  is_on_route: boolean | null;
-  driver?: {
-    name: string;
-    phone: string | null;
-    vehicle_type: string;
-  };
-  order?: {
-    lalamove_id: string;
-    internal_order_id: string | null;
-    customer_name: string;
-    pickup_address: string;
-    delivery_address: string;
-    status: string;
-  };
-}
+
 
 const vehicleIcons: Record<string, React.ReactNode> = {
   MOTORCYCLE: <Bike className="w-4 h-4" />,
@@ -100,24 +76,13 @@ export function LiveMapPage() {
 
   const fetchDeliveries = async () => {
     setIsRefreshing(true);
-    const { data, error } = await supabase
-      .from('active_tracking')
-      .select(`
-        *,
-        driver:drivers(name, phone, vehicle_type),
-        order:lalamove_orders(lalamove_id, internal_order_id, customer_name, pickup_address, delivery_address, status)
-      `)
-      .eq('tracking_status', 'ACTIVE')
-      .order('last_updated', { ascending: false });
-
-    if (error) {
+    const linhas = await carregarActiveDeliveries();
+    if (linhas === null) {
       setFetchError('Falha ao atualizar dados. Tentando de novo em 10 s.');
       setIsRefreshing(false);
       return;
     }
-
     setFetchError(null);
-    setDeliveries(data || []);
     setLastRefresh(new Date());
     setIsRefreshing(false);
   };
@@ -179,14 +144,16 @@ export function LiveMapPage() {
     toast.success('Simulação iniciada - motoristas em movimento!');
   };
 
+  // Etapa 229: a pagina nao tem mais fetch nem canal proprio — assina a fonte unica
+  // (`assinarActiveDeliveries`), que tambem alimenta o LiveMap e os canvases Google.
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    fetchDeliveries();
-
-    const interval = setInterval(fetchDeliveries, 10000);
-
+    const cancelar = assinarActiveDeliveries((linhas) => {
+      setDeliveries(linhas);
+      setFetchError(null);
+      setLastRefresh(new Date());
+    });
     return () => {
-      clearInterval(interval);
+      cancelar();
       simulationRunId.current += 1;
       if (simulationInterval.current) {
         clearInterval(simulationInterval.current);
@@ -194,31 +161,6 @@ export function LiveMapPage() {
       }
     };
   }, []);
-
-  // Canal Realtime só é aberto quando `realtime_map_updates` está habilitada.
-  // Enquanto as flags carregam não abrimos nada; o polling acima já cobre.
-  useEffect(() => {
-    if (flagsLoading || !realtimeEnabled) return;
-
-    const channel = supabase
-      .channel(uniqueTopic('live-map-tracking'))
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'active_tracking'
-        },
-        () => {
-          fetchDeliveries();
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [realtimeEnabled, flagsLoading]);
 
   const getStatusInfo = (delivery: ActiveDelivery) => {
     if (delivery.is_stopped) {

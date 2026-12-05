@@ -34,6 +34,7 @@ import {
   DRIVER_RATE_LIMIT,
   deveFallbackImediatoSms,
   isRateLimited,
+  rateLimitRecipientFilter,
   needsImmediateFallback,
   RATE_LIMIT_EXEMPT_EVENTS,
 } from "../_shared/messaging/router.ts";
@@ -174,9 +175,15 @@ serve(async (req) => {
         (DEDUP_SEVERITY_FREE_EVENTS.has(type)
           ? `${type}:${order_id ?? driver_id ?? "global"}`
           : `${type}:${order_id ?? driver_id ?? "global"}:${severity}`);
+      /**
+       * Etapa 220: quem manda a chave decide a janela. O `dedup_key` explicito
+       * do aviso ao fornecedor tem granularidade de hora, entao a marca vale a
+       * hora inteira — com 300 s fixos o aviso voltaria no ciclo seguinte.
+       */
+      const dedupWindowSeconds = extra.dedup_key ? 3600 : 300;
       const { data: dedupRows, error: dedupError } = await supabase.rpc(
         "claim_alert_notification",
-        { p_dedup_key: dedupKey, p_alert_type: type, p_window_seconds: 300 },
+        { p_dedup_key: dedupKey, p_alert_type: type, p_window_seconds: dedupWindowSeconds },
       );
       if (dedupError) {
         logger.error(
@@ -260,6 +267,23 @@ serve(async (req) => {
       { channel: string; success: boolean; error?: string }
     > = [];
 
+    /**
+     * Etapa 236: contadores por motivo do desfecho dos envios da configuracao.
+     * A contingencia so pode ser liberada por **falha**; dedup e opt-out sao
+     * supressao deliberada e nao podem virar segundo canal.
+     */
+    let deliveredCount = 0;
+    let suppressedCount = 0;
+    const SUPPRESSION_ERRORS = new Set([
+      "opted_out",
+      "rate_limited",
+      "invalid_phone",
+    ]);
+    const acct = (success: boolean, error?: string): void => {
+      if (success) deliveredCount += 1;
+      else if (error && SUPPRESSION_ERRORS.has(error)) suppressedCount += 1;
+    };
+
     // ── Etapa 68: imagem do trajeto no WhatsApp ────────────────────────────
     // Só `DRIVER_APPROACHING_*` leva mapa, e só quando o pedido tem coordenada.
     // A imagem é gerada uma vez por alerta (não por destinatário) e é opcional:
@@ -317,6 +341,23 @@ serve(async (req) => {
       // de destinatario. O laço de `fallback_recipients` chama `dispatch` por
       // fora dos dois laços que ja checavam, e quem pediu para parar de receber
       // continuava sendo avisado pelo canal de contingencia (exposicao de LGPD).
+      // Etapa 236: todo desfecho (inclusive supressao) passa por aqui.
+      try {
+        const r = await dispatchUnaccounted(channel, recipient, effectiveMessage, role);
+        acct(r.success, r.error);
+        return r;
+      } catch (e) {
+        acct(false);
+        throw e;
+      }
+    };
+
+    const dispatchUnaccounted = async (
+      channel: string,
+      recipient: string,
+      effectiveMessage: string,
+      role: string = "recipient",
+    ): Promise<{ success: boolean; error?: string }> => {
       if (channel === "whatsapp" || channel === "sms") {
         if (await isPhoneOptedOut(recipient)) {
           logger.log(
@@ -676,10 +717,21 @@ serve(async (req) => {
       try {
         const since = new Date(Date.now() - DRIVER_RATE_LIMIT.windowMs)
           .toISOString();
+        /**
+         * Etapa 221: filtrar no banco pelo telefone E.164 do motorista em vez de
+         * trazer a janela inteira. Linhas antigas (gravadas antes da normalizacao
+         * na escrita) nao casam com o `.eq`; o `.or` as recupera pelo sufixo para
+         * o teto nao subcontar enquanto a base nao estiver toda normalizada.
+         */
+        const driverPhone = normalizePhone(driverDigits);
+        const filtro = rateLimitRecipientFilter(driverPhone, driverDigits);
         const { data, error } = await supabase
           .from("alerts_sent")
           .select("sent_at, recipient")
-          .gte("sent_at", since);
+          .gte("sent_at", since)
+          .or(filtro)
+          .order("sent_at", { ascending: false })
+          .limit(DRIVER_RATE_LIMIT.maxMessages + 1);
         if (error) {
           logger.error(
             "[Notification] Rate limit query failed, proceeding:",
@@ -978,6 +1030,7 @@ serve(async (req) => {
           order_id ?? undefined,
         );
         results.push({ channel: "bitrix24", ...result });
+        acct(result.success, result.error);
         await recordNotificationLog(
           supabase,
           alert_id,
@@ -992,14 +1045,23 @@ serve(async (req) => {
       // N8N Webhook
       if (cfg.notify_n8n_webhook && cfg.n8n_webhook_url) {
         anyAttempted = true;
-        const r = await dispatch("n8n", cfg.n8n_webhook_url, effectiveMessage);
+        const r = await dispatchUnaccounted(
+          "n8n",
+          cfg.n8n_webhook_url,
+          effectiveMessage,
+        );
+        acct(r.success, r.error);
         anySucceeded = anySucceeded || r.success;
       }
 
       // ── Fallback channel ────────────────────────────────────────────────
       // When every configured channel failed (or none was configured but a
       // fallback exists), attempt the contingency channel so alerts are not lost.
-      const needFallback = (anyAttempted && !anySucceeded) || (!anyAttempted);
+      // Etapa 236: contingencia so quando nada saiu E nada foi suprimido de
+      // proposito. Antes, dedup/opt-out deixavam `anyAttempted=true` com
+      // `anySucceeded=false` e isso era lido como "tudo falhou" — o contato que
+      // ja tinha recebido (ou que pediu para sair) era alcancado de novo.
+      const needFallback = deliveredCount === 0 && suppressedCount === 0;
       if (needFallback && cfg.fallback_channel) {
         const fallbackRecipients = cfg.fallback_recipients ?? [];
         // O CHECK de fallback_channel aceita 'bitrix24' (migration 20260712221144),
@@ -1148,7 +1210,8 @@ async function recordNotificationLog(
     await supabase.from("alerts_sent").insert({
       alert_id: alertId,
       channel,
-      recipient,
+      // Etapa 221: sempre E.164 para o teto por motorista filtrar no banco.
+      recipient: normalizePhone(recipient) ?? recipient,
       status: success ? "sent" : "failed",
       sent_at: success ? new Date().toISOString() : null,
       error_message: errorMessage,
