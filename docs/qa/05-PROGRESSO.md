@@ -342,7 +342,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 064 — docs/DEPLOYMENT.md e README.md descrevem a producao na Lovable, e banco.md usa o DEPLOYMENT.md como fonte do fluxo de migration — onda 2 — Alta
 - [ ] 065 — mensageria.md manda o plantao olhar o ledger notification_messages e a edge zapp-callback; nenhum dos dois existe no repo — onda 2 — Alta
 - [x] 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe — onda 2 — Alta
-- [ ] 067 — O worker horario de renovacao do token UAPI nunca renova nada: depende de um proxy que nao existe e, no caminho de sucesso, nao grava o token novo — so zera o contador de idade — onda 2 — Alta
+- [x] 067 — O worker horario de renovacao do token UAPI nunca renova nada: depende de um proxy que nao existe e, no caminho de sucesso, nao grava o token novo — so zera o contador de idade — onda 2 — Alta
 - [x] 068 — Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia — onda 2 — Alta
 - [x] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
 - [x] 070 — Botão "Avaliar motorista" nunca mostra o resultado: o hook lê um formato de resposta que a edge evaluate-driver não devolve — onda 2 — Alta
@@ -350,8 +350,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
 - [ ] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
 - [x] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
-- [ ] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
-- [ ] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
+- [x] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
+- [x] 076 — Passar os pontos de escrita de status a usar a tradução única — onda 2 — Alta
 - [x] 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado) — onda 2 — Alta
 - [x] 078 — Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta\n  - Etapa 078: PR #625 — falha do token do mapa sai do spinner; caso de teste que congelava o bug substituido por 3. 7 passed no arquivo, 99 em src/components/map.Falha do get-mapbox-token deixa o mapa ao vivo travado no spinner, sem mensagem e sem retry — onda 2 — Alta
 - [x] 079 — Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta\n  - Etapa 079: PR #626 (regra 8, aguarda o dono) — risco: avaliador passou a reconhecer os 5 campos que a tela ja gravava; teste riscoRiskRuleFields trava a divergencia entre FIELD_OPTIONS e evaluateCondition.Regras de risco: 5 dos 8 campos oferecidos na tela não existem no avaliador — a regra é salva como Ativa e nunca dispara — onda 2 — Alta
@@ -525,7 +525,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 
 ### Onda 6 — Performance
 
-- [ ] 214 — useSidebarCounts.refetchCounts muda de identidade a cada render e recria o canal realtime da sidebar sem parar — onda 6 — Alta
+- [x] 214 — useSidebarCounts.refetchCounts muda de identidade a cada render e recria o canal realtime da sidebar sem parar — onda 6 — Alta
 - [ ] 215 — Mover os totais dos painéis para contagem no banco (count exact) em vez de somar no navegador — onda 6 — Alta
 - [ ] 216 — Mover as médias e taxas para agregação no banco (RPC) em vez de média do navegador — onda 6 — Alta
 - [ ] 217 — Fazer a exportação (CSV/PDF/XLSX) buscar o conjunto completo, não a página da tela — onda 6 — Alta
@@ -553,7 +553,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 
 ### Onda 7 — Experiência de uso e consistência
 
-- [ ] 239 — Buscar o endereco pelo CEP depois de escolher no autocomplete deixa a coordenada antiga: a cotacao vai com o ponto do endereco anterior — onda 7 — Alta
+- [x] 239 — Buscar o endereco pelo CEP depois de escolher no autocomplete deixa a coordenada antiga: a cotacao vai com o ponto do endereco anterior — onda 7 — Alta
 - [ ] 240 — A cadeia de migrations não aplica do zero: quatro colisões abortam `supabase db reset` / recriação do banco — onda 7 — Média
 - [ ] 241 — Trigger de geofence lê OLD em INSERT: o primeiro ponto do rastreio pode abortar o upsert e o rastreio nunca começa — onda 7 — Média
 - [ ] 242 — Prova de entrega sem stopIndex sobrescreve TODAS as paradas do pedido com a mesma imagem e o mesmo status — onda 7 — Média

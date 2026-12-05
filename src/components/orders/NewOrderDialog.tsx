@@ -677,7 +677,10 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
                 <CepQuickFill
                   accent="info"
                   label="CEP da coleta"
-                  onResolved={(formatted) => updateField('pickupAddress', formatted)}
+                  onResolved={(formatted) => {
+                    updateField('pickupAddress', formatted);
+                    setPickupGeo(null);
+                  }}
                 />
                 <AddressAutocomplete
                   value={form.pickupAddress}
@@ -744,7 +747,10 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
                 <CepQuickFill
                   accent="success"
                   label="CEP da entrega"
-                  onResolved={(formatted) => updateField('deliveryAddress', formatted)}
+                  onResolved={(formatted) => {
+                    updateField('deliveryAddress', formatted);
+                    setDeliveryGeo(null);
+                  }}
                 />
                 <AddressAutocomplete
                   value={form.deliveryAddress}
