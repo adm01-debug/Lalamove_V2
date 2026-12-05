@@ -533,7 +533,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 219 — refresh_geo_jobs enfileira 1 a 2 jobs por rastreio ativo a cada 5 min contra um dispatcher de 10 jobs por minuto — onda 6 — Média
 - [ ] 220 — Aviso automático ao fornecedor é reemitido a cada novo alerta de parada, sem teto por pedido — onda 6 — Média
 - [ ] 221 — Teto de 6 mensagens/10min por motorista lê alerts_sent sem filtro por destinatário nem limite — onda 6 — Média
-- [ ] 222 — Fila de aprovações é cortada em 50 itens sem paginação enquanto o contador mostra o total — onda 6 — Média
+- [x] 222 — Fila de aprovações é cortada em 50 itens sem paginação enquanto o contador mostra o total — onda 6 — Média
 - [x] 223 — useSLAMetrics recria o canal realtime a cada render (handleUpdate depende do objeto da query) — onda 6 — Média
 - [ ] 224 — useTrackingHistory sem proteção contra resposta atrasada: histórico de um motorista pode sobrescrever o de outro — onda 6 — Média
 - [ ] 225 — Os jobs de SQL testam a migration por faixas de linha fixas (sed -n '277,345p') — onda 6 — Média

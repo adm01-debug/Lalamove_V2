@@ -66,7 +66,18 @@ export function DashboardRedesigned() {
   
   const { data: stats, isLoading: statsLoading, isError: statsError, refetch: refetchStats } = useDashboardStats();
   const { data: ordersData, isLoading: ordersLoading, isError: ordersError, refetch: refetchOrders } = useRecentOrders();
-  const { data: approvals, isLoading: approvalsLoading, isError: approvalsError, refetch: refetchApprovals } = usePendingApprovals();
+  // Etapa 222: a fila passou a ser paginada; o dashboard mostra so a primeira
+  // pagina (lista e linha do tempo de atividades).
+  const { data: approvalsPage, isLoading: approvalsLoading, isError: approvalsError, refetch: refetchApprovals } = usePendingApprovals();
+  // Etapa 222: o cartao "Pend." do hero usa o total real do banco, nao o tamanho da pagina.
+  const displayStats = useMemo(
+    () => {
+      const base = stats ?? defaultStats;
+      return approvalsPage ? { ...base, pendingApprovals: approvalsPage.totalCount } : base;
+    },
+    [stats, approvalsPage],
+  );
+  const approvals = useMemo(() => approvalsPage?.approvals ?? [], [approvalsPage]);
   const { data: alerts, isLoading: alertsLoading, isError: alertsError, refetch: refetchAlerts } = useActiveAlerts();
   
   const { approveMutation, rejectMutation } = useApprovalActions();
@@ -119,7 +130,7 @@ export function DashboardRedesigned() {
   // Compute dynamic counts from real data
   const highRiskDriversCount = useMemo(() => {
     // Count drivers with HIGH/CRITICAL risk from approval queue
-    return (approvals ?? []).filter(a => a.riskScore >= 70).length;
+    return approvals.filter(a => a.riskScore >= 70).length;
   }, [approvals]);
 
   const nearSLACount = useMemo(() => {
@@ -182,7 +193,7 @@ export function DashboardRedesigned() {
     });
 
     // Add pending approvals
-    const recentApprovals = (approvals ?? []).slice(0, 1);
+    const recentApprovals = approvals.slice(0, 1);
     recentApprovals.forEach((a) => {
       events.push({
         id: `approval-${a.id}`,
@@ -246,8 +257,6 @@ export function DashboardRedesigned() {
   if (isLoading) {
     return <DashboardSkeleton />;
   }
-
-  const displayStats = stats ?? defaultStats;
 
   // Cada consulta pode falhar sozinha: o aviso diz quais areas ficaram sem
   // dado e oferece uma nova tentativa, em vez de mostrar cartao vazio.
@@ -433,7 +442,7 @@ export function DashboardRedesigned() {
           </div>
           
           <ApprovalQueue 
-            approvals={approvals ?? []} 
+            approvals={approvals} 
             onApprove={handleApprove}
             onReject={handleReject}
           />

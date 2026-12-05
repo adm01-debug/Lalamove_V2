@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Shield, AlertTriangle, CheckCircle2, XCircle, Clock, History, Loader2, RefreshCw, Zap, TrendingUp, Sparkles } from 'lucide-react';
+import { Shield, AlertTriangle, CheckCircle2, XCircle, Clock, History, Loader2, RefreshCw, Zap, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
 import { usePendingApprovals, useApprovalHistory, useApprovalStats, useApprovalActions } from '@/hooks/usePendingApprovals';
 import { useApprovalRealtime } from '@/hooks/useApprovalRealtime';
 import { DriverApproval } from '@/types';
@@ -31,14 +31,23 @@ const STAT_TONES: Record<string, { gradient: string; background: string; border:
 export function ApprovalsPage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [permanent, setPermanent] = useState<{ kind: 'whitelist' | 'blacklist'; approval: DriverApproval } | null>(null);
+  const [page, setPage] = useState(1);
   const queryClient = useQueryClient();
-  const { data: pendingApprovals = [], isLoading, error, refetch, isFetching } = usePendingApprovals();
+  const { data: pendingData, isLoading, error, refetch, isFetching } = usePendingApprovals(page);
+  const pendingApprovals = pendingData?.approvals ?? [];
+  const totalPending = pendingData?.totalCount ?? 0;
+  const totalPages = pendingData?.totalPages ?? 1;
   const { data: historyApprovals = [], isLoading: historyLoading, isError: historyError, refetch: refetchHistory } = useApprovalHistory();
   const { data: stats } = useApprovalStats();
   const { approveMutation, rejectMutation, whitelistMutation, blacklistMutation } = useApprovalActions();
   useApprovalRealtime();
 
   const isProcessing = approveMutation.isPending || rejectMutation.isPending || whitelistMutation.isPending || blacklistMutation.isPending;
+  // Decidir a última linha da página a deixa vazia: recua uma página em vez de
+  // mostrar "nenhuma pendente" com o contador ainda cheio.
+  const paginaExibida = pendingData && pendingData.approvals.length === 0 && totalPending > 0
+    ? Math.max(1, Math.min(page - 1, totalPages))
+    : page;
   const handleRefresh = useCallback(async () => { await queryClient.invalidateQueries({ queryKey: ['pending-approvals'] }); await queryClient.invalidateQueries({ queryKey: ['approval-history'] }); setLastUpdated(new Date()); }, [queryClient]);
   const handleApprove = (approval: DriverApproval, notes?: string) => { approveMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }); };
   const handleReject = (approval: DriverApproval, notes?: string) => { rejectMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }); };
@@ -53,7 +62,7 @@ export function ApprovalsPage() {
   };
 
   const statsCards = [
-    { icon: Clock, tone: 'warning', value: stats?.pending || pendingApprovals.length, label: 'Pend.', fullLabel: 'Pendentes' },
+    { icon: Clock, tone: 'warning', value: stats?.pending || totalPending, label: 'Pend.', fullLabel: 'Pendentes' },
     { icon: CheckCircle2, tone: 'success', value: stats?.approvedToday || 0, label: 'Aprov.', fullLabel: 'Aprovados hoje' },
     { icon: XCircle, tone: 'destructive', value: stats?.rejectedToday || 0, label: 'Rej.', fullLabel: 'Rejeitados hoje' },
     { icon: TrendingUp, tone: 'accent', value: stats?.avgRiskScore ? stats.avgRiskScore.toFixed(1) : '--', label: 'Score', fullLabel: 'Score médio' }
@@ -107,7 +116,7 @@ export function ApprovalsPage() {
         <motion.div variants={itemVariants} className="flex-1 flex flex-col">
           <Tabs defaultValue="pending" className="flex-1 flex flex-col">
             <TabsList className="bg-background/80 backdrop-blur-sm border border-border/50 p-1 w-fit">
-              <TabsTrigger value="pending" className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-primary/80 data-[state=active]:text-primary-foreground"><Clock className="w-4 h-4" />Pendentes{pendingApprovals.length > 0 && <Badge variant="secondary" className="ml-1 text-xs px-1.5">{pendingApprovals.length}</Badge>}</TabsTrigger>
+              <TabsTrigger value="pending" className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-primary/80 data-[state=active]:text-primary-foreground"><Clock className="w-4 h-4" />Pendentes{totalPending > 0 && <Badge variant="secondary" className="ml-1 text-xs px-1.5">{totalPending}</Badge>}</TabsTrigger>
               <TabsTrigger value="history" className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-primary/80 data-[state=active]:text-primary-foreground"><History className="w-4 h-4" />Histórico</TabsTrigger>
             </TabsList>
 
@@ -138,6 +147,17 @@ export function ApprovalsPage() {
                   <AnimatePresence mode="popLayout">
                     {pendingApprovals.map((approval) => <motion.div key={approval.id} variants={itemVariants} layout exit={{ opacity: 0, x: -50, transition: { duration: 0.3 } }}><ApprovalCard approval={approval} onApprove={handleApprove} onReject={handleReject} onWhitelist={handleWhitelist} onBlacklist={handleBlacklist} isProcessing={isProcessing} /></motion.div>)}
                   </AnimatePresence>
+                  {totalPages > 1 && (
+                    <div className="flex items-center justify-between gap-2 pt-2">
+                      <Button variant="outline" size="sm" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={paginaExibida <= 1 || isFetching}>
+                        <ChevronLeft className="w-4 h-4 mr-1" />Anterior
+                      </Button>
+                      <span className="text-xs text-muted-foreground">Página {paginaExibida} de {totalPages} · {totalPending} pendente{totalPending === 1 ? '' : 's'}</span>
+                      <Button variant="outline" size="sm" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={paginaExibida >= totalPages || isFetching}>
+                        Próxima<ChevronRight className="w-4 h-4 ml-1" />
+                      </Button>
+                    </div>
+                  )}
                 </motion.div>
               )}
             </TabsContent>

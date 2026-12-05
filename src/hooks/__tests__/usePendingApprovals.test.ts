@@ -84,8 +84,8 @@ describe('usePendingApprovals', () => {
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    expect(result.current.data).toHaveLength(1);
-    const approval = result.current.data![0];
+    expect(result.current.data!.approvals).toHaveLength(1);
+    const approval = result.current.data!.approvals[0];
     expect(approval.driverId).toBe('drv-1');
     expect(approval.orderId).toBe('ord-1');
     expect(approval.riskScore).toBe(7.5);
@@ -118,7 +118,7 @@ describe('usePendingApprovals', () => {
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    const approval = result.current.data![0];
+    const approval = result.current.data!.approvals[0];
     expect(approval.driver?.name).toBe('Motorista');
     expect(approval.order?.customerName).toBe('');
     expect(approval.riskFactors).toEqual([]);
@@ -145,7 +145,7 @@ describe('usePendingApprovals', () => {
     const { result } = renderHook(() => usePendingApprovals(), { wrapper: createWrapper() });
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data).toHaveLength(0);
+    expect(result.current.data!.approvals).toHaveLength(0);
   });
 
   it('deve mapear todas as prioridades', async () => {
@@ -168,7 +168,44 @@ describe('usePendingApprovals', () => {
     const { result } = renderHook(() => usePendingApprovals(), { wrapper: createWrapper() });
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data!.map(a => a.approvalPriority)).toEqual(priorities);
+    expect(result.current.data!.approvals.map(a => a.approvalPriority)).toEqual(priorities);
+  });
+});
+
+describe('usePendingApprovals — paginacao (etapa 222)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.resetModules();
+  });
+
+  it('pagina por range crescente, mais antigas primeiro, e devolve total real', async () => {
+    const chain = chainable({ data: [], error: null, count: 137 });
+    (supabase.from as ReturnType<typeof vi.fn>).mockReturnValue(chain);
+
+    const { usePendingApprovals, PENDING_PAGE_SIZE } = await import('../usePendingApprovals');
+    const { result } = renderHook(() => usePendingApprovals(3), { wrapper: createWrapper() });
+
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(chain.select).toHaveBeenCalledWith(expect.any(String), { count: 'exact' });
+    expect(chain.order).toHaveBeenCalledWith('requested_at', { ascending: true });
+    expect(chain.range).toHaveBeenCalledWith((3 - 1) * PENDING_PAGE_SIZE, 3 * PENDING_PAGE_SIZE - 1);
+    expect(chain.limit).not.toHaveBeenCalled();
+    expect(result.current.data!.totalCount).toBe(137);
+    expect(result.current.data!.totalPages).toBe(Math.ceil(137 / PENDING_PAGE_SIZE));
+  });
+
+  it('trata pagina invalida como 1', async () => {
+    const chain = chainable({ data: [], error: null, count: 0 });
+    (supabase.from as ReturnType<typeof vi.fn>).mockReturnValue(chain);
+
+    const { usePendingApprovals, PENDING_PAGE_SIZE } = await import('../usePendingApprovals');
+    const { result } = renderHook(() => usePendingApprovals(Number.NaN), { wrapper: createWrapper() });
+
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(chain.range).toHaveBeenCalledWith(0, PENDING_PAGE_SIZE - 1);
+    expect(result.current.data!.page).toBe(1);
+    expect(result.current.data!.totalPages).toBe(1);
   });
 });
 
