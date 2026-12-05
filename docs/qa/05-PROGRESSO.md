@@ -519,7 +519,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 210 — Orçamento de mapas do Mapbox nasce com limite zero e parada obrigatória — bloqueia no primeiro centavo e sem aviso prévio — onda 5 — Baixa
 - [x] 211 — Trocar a velocidade do replay de trajeto não tem efeito enquanto a reprodução está rodando — onda 5 — Baixa
   - Etapa 211: `playbackSpeed` entrou nas dependências do efeito do replay e `onPlaybackUpdate` virou `useCallback` estável, para o efeito não reiniciar a cada render. PR #686.
-- [ ] 212 — Download do comprovante abre a janela depois do await e falha calado quando o navegador bloqueia — onda 5 — Baixa
+- [x] 212 — Download do comprovante abre a janela depois do await e falha calado quando o navegador bloqueia — onda 5 — Baixa
 - [x] 213 — Cabeçalho mostra "Dashboard" em 25 das 49 telas internas, inclusive no Mapa ao Vivo canônico — onda 5 — Baixa
   - Etapa 213: `tituloDaPagina` cai no título do menu quando a rota não está em `pageConfig`, e `/map` foi alinhado ao canônico `/live-map`. Script comparando as 57 rotas de `App.tsx`: 50 telas internas com título próprio, 0 caindo em "Dashboard". PR #686.
 

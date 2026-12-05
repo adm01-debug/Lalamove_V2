@@ -26,10 +26,27 @@ export function UapiOrderHistoryPanel() {
   const orders = flattenOrderPages(data?.pages);
 
   const handleReceipt = async (orderUuid: string) => {
+    // Etapa 212: o comprovante so fica pronto depois de um await, e nesse ponto o
+    // navegador ja nao considera mais a acao como gesto do usuario — abrir a aba
+    // so entao faz o popup ser bloqueado sem nenhum erro. A aba e aberta vazia
+    // ainda dentro do clique e so aponta para o comprovante quando ele chega.
+    // `noopener` nao vai nos features porque ele faria `window.open` devolver
+    // null mesmo quando a aba abre; o `opener` e cortado na mao.
+    const win = window.open('about:blank', '_blank');
+    if (win) win.opener = null;
+
     try {
       const url = await receipt.mutateAsync(orderUuid);
-      window.open(url, '_blank', 'noopener,noreferrer');
+      if (win) {
+        win.location.href = url;
+        return;
+      }
+      toast.success('Comprovante pronto', {
+        description: 'Seu navegador bloqueou a abertura automatica.',
+        action: { label: 'Abrir comprovante', onClick: () => window.open(url, '_blank', 'noopener,noreferrer') },
+      });
     } catch (err) {
+      if (win) win.close();
       const message = err instanceof UapiError ? err.message : 'Falha ao obter o comprovante';
       toast.error(message, { description: err instanceof UapiError ? err.hint : undefined });
     }
