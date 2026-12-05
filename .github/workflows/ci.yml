@@ -137,6 +137,37 @@ jobs:
       - name: Confere a quarentena de E2E (prazo e forma)
         run: node scripts/ci/check-quarantine.mjs
 
+  # Etapa 274 (M-138): os quatro guardas de seguranca existiam no disco e nenhum
+  # rodava aqui — so os testes unitarios deles, com fixtures sinteticas, o que
+  # passa mesmo quando o repositorio esta exposto. Agora cada um varre o repo de
+  # verdade. Um job separado (e nao um lote com os 28) porque
+  # check-test-inventory e check-workflow-pins falham hoje por motivo alheio ao
+  # PR e deixariam a main vermelha sem relacao com a mudanca.
+  # Reverter = remover este job e o check nao fica mais entre o merge e producao.
+  guards-seguranca:
+    timeout-minutes: 15
+    name: Guardas de seguranca (bundle, e2e, edge, workflow)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      # check-bundle-secrets varre o dist/: precisa do build.
+      - run: npm run build
+      - name: Bundle nao carrega segredo (service_role, .env de producao)
+        run: node scripts/ci/check-bundle-secrets.mjs
+      - name: Artefato de E2E nao publica credencial
+        run: node scripts/ci/check-e2e-artifact-secrets.mjs
+      - name: Edge nao expoe stack ou mensagem interna
+        run: node scripts/ci/check-edge-error-exposure.mjs
+      - name: Workflow de PR nao recebe secret privilegiado
+        run: node scripts/ci/check-pr-workflow-secrets.mjs
+
   security:
     timeout-minutes: 15
     runs-on: ubuntu-24.04

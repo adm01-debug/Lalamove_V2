@@ -11,10 +11,11 @@ Rode tudo com:
 node --test scripts/ci/*.unit.mjs        # testes dos próprios guardas
 ```
 
-> **Nenhum destes guardas está ligado ao `.github/workflows/ci.yml` ainda.** O ci.yml tem
-> PR aberta (#81) e não pode ser editado nesta leva. Os comandos para ligar cada um estão
-> na coluna "como rodar"; o passo que falta no ci.yml está em
-> [Pendências de ligação](#pendências-de-ligação).
+> **Quatro guardas já rodam na CI** (etapa 274): `check-bundle-secrets`,
+> `check-e2e-artifact-secrets`, `check-edge-error-exposure` e `check-pr-workflow-secrets`
+> estão no job `guards-seguranca` do `.github/workflows/ci.yml`. Os demais continuam só em
+> teste unitário — os comandos para ligar cada um estão na coluna "como rodar" e o passo
+> que falta está em [Pendências de ligação](#pendências-de-ligação).
 
 ---
 
