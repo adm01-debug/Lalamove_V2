@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb8cc9d524` · branch `main` · 2026-12-05 10:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `963801ec09` · branch `main` · 2026-12-05 10:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -769,7 +769,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `Entregue` | compara | `src/components/ui/hover-preview.tsx` |
 | `status` | `FAILED` | compara | `src/pages/JobQueuePage.tsx` |
 | `status` | `OK` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
-| `status` | `ON_GOING` | compara, escreve, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/components/orders/OrderDetailModal.tsx`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/usePredictiveAnalysis.ts`<br>`src/pages/orders/OrderCard.tsx`<br>… +3 |
+| `status` | `ON_GOING` | compara, escreve, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/components/orders/OrderDetailModal.tsx`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/usePredictiveAnalysis.ts`<br>`src/pages/orders/OrderCard.tsx`<br>… +2 |
 | `status` | `OPEN` | compara | `src/pages/IncidentsPage.tsx` |
 | `status` | `OVER_QUERY_LIMIT` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
 | `status` | `PENDING` | compara, escreve, filtra | `src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useJobQueue.ts`<br>`src/hooks/useMetrics.ts`<br>… +7 |
@@ -2210,7 +2210,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2251 testes em 233 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2252 testes em 233 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2253,6 +2253,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useMapSettings.test.ts` | 15 | useMapSettings Persistence · should load default values initially · should update state when setters are called · should load settings from supabase for a specific context (driver/delivery) … |
 | `src/lib/ipValidation.test.ts` | 15 | isValidIpv6 · aceita o exemplo do proprio formulario e outras formas abreviadas · recusa endereco invalido · validateIpOrCidr … |
 | `src/lib/utils.test.ts` | 15 | deve combinar classes simples · deve lidar com valores undefined · deve lidar com valores null · deve lidar com condicionais … |
+| `src/lib/__tests__/lalamoveTimeline.test.ts` | 15 | normalizeOrderStatus · mapeia aliases legados e UAPI · retorna null para valores inválidos · buildOrderTimeline … |
 | `src/lib/__tests__/orderSearch.test.ts` | 15 | escapeFilterValue · escapa os caracteres que reescrevem o filtro do PostgREST · mantém texto comum intacto · buildOrdersFilter … |
 | `supabase/functions/_shared/auth.test.ts` | 15 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · admin reconhecido por user_roles mesmo sem claim de papel · app_metadata.role so decide quando vem da Auth API · getUser falhando nao derruba o admin: getClaims resolve o sub … |
 | `supabase/functions/_shared/bitrix24-token.test.ts` | 15 | tokenExpirado: data no passado expira · tokenExpirado: data no futuro vale · tokenExpirado: data vazia conta como expirada · tokenExpirado: data ilegivel conta como expirada … |
@@ -2261,7 +2262,6 @@ _nenhum item encontrado_
 | `scripts/db-audit/check-realtime-subscriptions.test.mjs` | 14 | extracts direct channel and shared-hook subscriptions from TypeScript · fails closed for dynamic schemas and object spreads · resolves const event aliases and bracket/bound on calls · resolves imported wrapper aliases and namespaces … |
 | `src/components/orders/csvImport.test.ts` | 14 | detectIdColumn · nao adivinha a primeira coluna quando nada e reconhecido · reconhece os cabecalhos do projeto · extractOrderIds … |
 | `src/hooks/__tests__/useRecentOrders.test.ts` | 14 | useRecentOrders · deve buscar e mapear pedidos corretamente · deve calcular paginação corretamente · deve lidar com driver null … |
-| `src/lib/__tests__/lalamoveTimeline.test.ts` | 14 | normalizeOrderStatus · mapeia aliases legados e UAPI · retorna null para valores inválidos · buildOrderTimeline … |
 | `supabase/functions/_shared/messaging/inbound.test.ts` | 14 | etapa 113: id da opcao tem prioridade sobre qualquer palavra · etapa 113: digito escolhe a opcao oferecida no envio · etapa 113: digito sem mapa de opcoes nao vira escolha · etapa 113: variacoes de chegada caem na mesma intencao … |
 | `supabase/functions/geo-gateway/error-monitor.test.ts` | 14 | shouldAlert: taxa abaixo do limite não dispara · shouldAlert: taxa exatamente no limite não dispara (é > 5%, não >=) · shouldAlert: taxa acima do limite dispara · shouldAlert: amostra pequena não dispara mesmo com 100% de erro … |
 | `scripts/db-audit/database-identity.test.mjs` | 13 | fingerprint versionado corresponde ao projeto oficial documentado · extrai project-ref do host direto sem depender de senha · extrai project-ref do usuario do pooler · rejeita host parecido que nao e Supabase Cloud … |
@@ -2803,6 +2803,7 @@ _nenhum item encontrado_
 | * Decide se a atividade de mudança de status já existe no negócio. | `supabase/functions/bitrix24-process-queue/concurrency.ts` |
 | (aí o chamador deve RELER o token, e não renovar de novo). | `supabase/functions/bitrix24-process-queue/concurrency.ts` |
 | Etapa 183: prazo na chamada ao Bitrix. | `supabase/functions/bitrix24-process-queue/index.ts` |
+| Etapa 129: sem mapeamento, a etapa do negocio fica como esta. O fallback | `supabase/functions/bitrix24-process-queue/index.ts` |
 | registrada para o negócio (etapa 199: duas execuções sobrepostas liam | `supabase/functions/bitrix24-process-queue/index.ts` |
 | Etapa 183: prazo na chamada ao Bitrix. | `supabase/functions/bitrix24-sync/index.ts` |
 | Etapa 244: erro de negocio do Bitrix volta em HTTP 200 com | `supabase/functions/bitrix24-sync/index.ts` |
@@ -2892,5 +2893,4 @@ _nenhum item encontrado_
 | ── 4. Chamada com deadline ──────────────────────────────────────────── | `supabase/functions/lalamove-gateway/index.ts` |
 | ── 5. Telemetria de rate limit (Etapa 14) ───────────────────────────── | `supabase/functions/lalamove-gateway/index.ts` |
 | * Ação conhecida mas que não pode ser atendida sem o proxy externo. */ | `supabase/functions/lalamove-gateway/route.ts` |
-| `max(updated_at)`. A regra por recurso nomeia qual tela parou de ser | `supabase/functions/lalamove-token-refresh/index.ts` |
-| … +62 linhas — lista completa em `context.json` | |
+| … +63 linhas — lista completa em `context.json` | |

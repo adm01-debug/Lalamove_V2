@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bb8cc9d5240fce75d041c8fff1b49c985de8513e",
+  "sha": "963801ec09a90d81091b7a05dd9037ceacb4e25a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 10:35 UTC",
-  "files_total": 1307,
-  "code_files": 1113,
-  "code_lines": 180418
+  "generated_at": "2026-12-05 10:46 UTC",
+  "files_total": 1308,
+  "code_files": 1114,
+  "code_lines": 180491
  },
  "version": "1.3.2",
- "facts_hash": "352a75a8b7b0f206",
+ "facts_hash": "35d277ea5c8c5141",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".ts": 487,
    ".tsx": 259,
-   ".sql": 244,
+   ".sql": 245,
    ".mjs": 113,
    ".py": 7,
    ".js": 5,
@@ -15510,6 +15510,7 @@
    "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
    "supabase/migrations/20261206090000_remover_indices_redundantes.sql",
    "supabase/migrations/20261206180000_cron_rotate_tokens.sql",
+   "supabase/migrations/20261207090000_bitrix24_stage_mappings_status_novos.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -23040,7 +23041,7 @@
   {
    "module": "src/lib",
    "files": 83,
-   "lines": 6599,
+   "lines": 6618,
    "tables": [],
    "exports": [
     "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
@@ -23199,7 +23200,7 @@
   {
    "module": "src/pages",
    "files": 100,
-   "lines": 22748,
+   "lines": 22749,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -23470,7 +23471,7 @@
   {
    "module": "supabase/functions",
    "files": 192,
-   "lines": 37142,
+   "lines": 37176,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23666,8 +23667,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 230,
-   "lines": 15229,
+   "files": 231,
+   "lines": 15248,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -29742,6 +29743,10 @@
    {
     "file": "supabase/functions/bitrix24-process-queue/index.ts",
     "text": "Etapa 183: prazo na chamada ao Bitrix."
+   },
+   {
+    "file": "supabase/functions/bitrix24-process-queue/index.ts",
+    "text": "Etapa 129: sem mapeamento, a etapa do negocio fica como esta. O fallback"
    },
    {
     "file": "supabase/functions/bitrix24-process-queue/index.ts",
@@ -38410,31 +38415,7 @@
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
     "field": "status",
-    "value": "ON_GOING",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/lalamove-webhook/index.ts",
-    "field": "status",
-    "value": "ON_GOING",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/lalamove-webhook/index.ts",
-    "field": "status",
-    "value": "ON_GOING",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/lalamove-webhook/index.ts",
-    "field": "status",
     "value": "ASSIGNING_DRIVER",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/lalamove-webhook/index.ts",
-    "field": "status",
-    "value": "ON_GOING",
     "kind": "escreve"
    },
    {
@@ -44424,6 +44405,10 @@
    {
     "file": "src/lib/__tests__/lalamoveTimeline.test.ts",
     "name": "preserva status desconhecido como rótulo bruto"
+   },
+   {
+    "file": "src/lib/__tests__/lalamoveTimeline.test.ts",
+    "name": "evento sem mudança de estado não marca fora de ordem"
    },
    {
     "file": "src/lib/__tests__/lalamoveTimeline.test.ts",
@@ -54585,7 +54570,6 @@
       "compara:src/hooks/usePredictiveAnalysis.ts",
       "compara:src/pages/orders/OrderCard.tsx",
       "escreve:supabase/functions/lalamove-api/index.ts",
-      "escreve:supabase/functions/lalamove-webhook/index.ts",
       "filtra:src/hooks/useDashboardStats.ts",
       "filtra:src/hooks/usePredictiveAnalysis.ts",
       "filtra:supabase/functions/route-analyzer/index.ts"
@@ -76113,7 +76097,7 @@
   },
   "src/lib/lalamoveTimeline.ts": {
    "path": "src/lib/lalamoveTimeline.ts",
-   "lines": 198,
+   "lines": 203,
    "exports": [
     "const CANONICAL_STAGES",
     "const STATUS_LABEL_PT",
@@ -77045,8 +77029,11 @@
   },
   "src/lib/__tests__/lalamoveTimeline.test.ts": {
    "path": "src/lib/__tests__/lalamoveTimeline.test.ts",
-   "lines": 124,
+   "lines": 138,
    "is_test": true,
+   "rule_comments": [
+    "status nao pode marcar \"fora de ordem\"."
+   ],
    "tests": [
     "normalizeOrderStatus",
     "mapeia aliases legados e UAPI",
@@ -77060,6 +77047,7 @@
     "ordena eventos recebidos embaralhados",
     "suporta histórico vazio",
     "preserva status desconhecido como rótulo bruto",
+    "evento sem mudança de estado não marca fora de ordem",
     "formatDuration",
     "formata %s"
    ]
@@ -78719,7 +78707,7 @@
   },
   "src/pages/bitrix24/Bitrix24SubComponents.tsx": {
    "path": "src/pages/bitrix24/Bitrix24SubComponents.tsx",
-   "lines": 84,
+   "lines": 85,
    "exports": [
     "function StageMappingRow",
     "function LinkOrderRow"
@@ -81874,7 +81862,7 @@
   },
   "supabase/functions/bitrix24-process-queue/index.ts": {
    "path": "supabase/functions/bitrix24-process-queue/index.ts",
-   "lines": 339,
+   "lines": 351,
    "tables": [
     {
      "table": "bitrix24_sync",
@@ -81965,6 +81953,7 @@
    ],
    "rule_comments": [
     "Etapa 183: prazo na chamada ao Bitrix.",
+    "Etapa 129: sem mapeamento, a etapa do negocio fica como esta. O fallback",
     "registrada para o negócio (etapa 199: duas execuções sobrepostas liam"
    ],
    "pagination": [
@@ -85029,7 +85018,7 @@
   },
   "supabase/functions/lalamove-webhook/index.ts": {
    "path": "supabase/functions/lalamove-webhook/index.ts",
-   "lines": 1157,
+   "lines": 1179,
    "exports": [
     "function validateTimestampFreshness"
    ],
@@ -85053,6 +85042,10 @@
     {
      "table": "webhook_events",
      "op": "insert,select"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "select"
     },
     {
      "table": "lalamove_orders",
@@ -85209,6 +85202,7 @@
      "internal_order_id",
      "lalamove_id",
      "pickup_address",
+     "status",
      "supplier_contact"
     ],
     "lalamove_stops": [
@@ -85281,27 +85275,7 @@
     },
     {
      "field": "status",
-     "value": "ON_GOING",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ON_GOING",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ON_GOING",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
      "value": "ASSIGNING_DRIVER",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ON_GOING",
      "kind": "escreve"
     }
    ],
@@ -88231,6 +88205,10 @@
    "lines": 54,
    "uses_service_role": true
   },
+  "supabase/migrations/20261207090000_bitrix24_stage_mappings_status_novos.sql": {
+   "path": "supabase/migrations/20261207090000_bitrix24_stage_mappings_status_novos.sql",
+   "lines": 19
+  },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
    "lines": 177,
@@ -88288,10 +88266,25 @@
   }
  },
  "git": {
-  "sha": "bb8cc9d5240fce75d041c8fff1b49c985de8513e",
+  "sha": "963801ec09a90d81091b7a05dd9037ceacb4e25a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "963801e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(lalamove): etapa do Bitrix não volta para \"Novo\" e histórico para de inventar transição (etapas 129 e 130) (#762)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/lib/__tests__/lalamoveTimeline.test.ts",
+     "src/lib/lalamoveTimeline.ts",
+     "src/pages/bitrix24/Bitrix24SubComponents.tsx",
+     "supabase/functions/bitrix24-process-queue/index.ts",
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/migrations/20261207090000_bitrix24_stage_mappings_status_novos.sql"
+    ]
+   },
    {
     "sha": "bb8cc9d",
     "date": "2026-12-05",
@@ -88608,32 +88601,24 @@
     "files": [
      "supabase/functions/external-db-bridge/index.test.ts"
     ]
-   },
-   {
-    "sha": "15c3a88",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)",
-    "files": [
-     "src/hooks/useRole.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/roleAssignment.test.ts",
-     "src/lib/roleAssignment.ts",
-     "src/pages/RolesPage.tsx",
-     "supabase/functions/_shared/auth.test.ts",
-     "supabase/functions/_shared/auth.ts",
-     "supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    23
+    24
    ],
    [
     ".impeccable/hook.cache.json",
     7
+   ],
+   [
+    "supabase/functions/bitrix24-process-queue/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-webhook/index.ts",
+    2
    ],
    [
     "src/hooks/useAnalyticsData.ts",
@@ -88652,15 +88637,19 @@
     2
    ],
    [
-    "supabase/functions/_shared/auth.test.ts",
-    2
+    "src/lib/__tests__/lalamoveTimeline.test.ts",
+    1
    ],
    [
-    "supabase/functions/_shared/auth.ts",
-    2
+    "src/lib/lalamoveTimeline.ts",
+    1
    ],
    [
-    "supabase/functions/bitrix24-process-queue/index.ts",
+    "src/pages/bitrix24/Bitrix24SubComponents.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261207090000_bitrix24_stage_mappings_status_novos.sql",
     1
    ],
    [
@@ -88669,10 +88658,6 @@
    ],
    [
     "supabase/functions/send-notification/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-webhook/index.ts",
     1
    ],
    [
@@ -88697,14 +88682,6 @@
    ],
    [
     "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/_linha-de-base.md",
-    1
-   ],
-   [
-    "src/hooks/__tests__/ratingAusente.test.ts",
     1
    ]
   ]

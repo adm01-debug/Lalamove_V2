@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "bb8cc9d5240fce75d041c8fff1b49c985de8513e",
+  "commit": "963801ec09a90d81091b7a05dd9037ceacb4e25a",
   "branch": "main",
-  "data_commit": "2026-12-05T07:30:33-03:00",
+  "data_commit": "2026-12-05T07:43:40-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "963801e",
+    "data": "2026-12-05",
+    "assunto": "fix(lalamove): etapa do Bitrix não volta para \"Novo\" e histórico para de inventar transição (etapas 129 e 130) (#762)"
+   },
    {
     "sha": "bb8cc9d",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "e2bd1c2",
     "data": "2026-12-05",
     "assunto": "docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)"
-   },
-   {
-    "sha": "147677a",
-    "data": "2026-12-04",
-    "assunto": "fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)"
    }
   ],
-  "arquivos_mudados_7d": 458,
+  "arquivos_mudados_7d": 462,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 124
+    "mudancas": 125
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -168,15 +168,19 @@
     "mudancas": 27
    },
    {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 24
+   },
+   {
     "pasta": "supabase/functions/geo-gateway",
     "mudancas": 24
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 23
+    "pasta": "supabase/functions/lalamove-uapi",
+    "mudancas": 22
    },
    {
-    "pasta": "supabase/functions/lalamove-uapi",
+    "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 22
    },
    {
@@ -190,16 +194,12 @@
    {
     "pasta": "src/components/lalamove",
     "mudancas": 21
-   },
-   {
-    "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 21
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 124
+    "mudancas": 125
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -234,11 +234,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/external-companies/index.ts",
-    "mudancas": 9
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "arquivo": "supabase/functions/external-companies/index.ts",
     "mudancas": 9
    },
    {
@@ -251,6 +251,10 @@
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/bitrix24-process-queue/index.ts",
     "mudancas": 7
    },
    {
@@ -282,10 +286,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/bitrix24-process-queue/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/bitrix24-sync/index.ts",
     "mudancas": 6
    },
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1311,
+  "arquivos_total": 1312,
   "arquivos_codigo": 864,
-  "linhas_codigo": 157450,
+  "linhas_codigo": 157504,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -322,7 +322,7 @@
   "hooks": 100,
   "edge_functions": 28,
   "tabelas": 92,
-  "migrations": 230,
+  "migrations": 231,
   "cron_jobs": 24,
   "testes": 286,
   "workflows": 6,
@@ -544,7 +544,7 @@
   },
   "src/lib": {
    "arquivos": 83,
-   "linhas": 6599
+   "linhas": 6618
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -552,7 +552,7 @@
   },
   "src/pages": {
    "arquivos": 100,
-   "linhas": 22748
+   "linhas": 22749
   },
   "src/services": {
    "arquivos": 1,
@@ -572,7 +572,7 @@
   },
   "supabase/functions": {
    "arquivos": 192,
-   "linhas": 37142
+   "linhas": 37176
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -614,7 +614,7 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1157
+   "linhas": 1179
   },
   {
    "arquivo": "src/pages/MessagingSettingsPage.tsx",

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `bb8cc9d5240fce75d041c8fff1b49c985de8513e` (2026-12-05T07:30:33-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `963801ec09a90d81091b7a05dd9037ceacb4e25a` (2026-12-05T07:43:40-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (746), SQL (244), JavaScript (119), Markdown (117), JSON (38), Shell (10), YAML (9), Python (7)
+- linguagens: TypeScript (746), SQL (245), JavaScript (119), Markdown (117), JSON (38), Shell (10), YAML (9), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1311 |
+| arquivos_total | 1312 |
 | arquivos_codigo | 864 |
-| linhas_codigo | 157450 |
+| linhas_codigo | 157504 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -47,7 +47,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 100 |
 | edge_functions | 28 |
 | tabelas | 92 |
-| migrations | 230 |
+| migrations | 231 |
 | cron_jobs | 24 |
 | testes | 286 |
 | workflows | 6 |
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10713 nós · 22501 arestas · 764 comunidades · grafo do commit `bb8cc9d5`
-- comunidades maiores: cn (256), card.tsx (175), App.tsx (172), vitest (157), geo-gateway/index.ts (122), send-notification/index.ts (115), RolesPage.tsx (108), job-worker/index.ts (97), react (95), ref_node_url (94), 4. Componentes, hooks, libs e estado — **revisado** (92), utils/logger.ts (89)
+- 10715 nós · 22502 arestas · 766 comunidades · grafo do commit `963801ec`
+- comunidades maiores: cn (271), AppLayout.tsx (177), button.tsx (168), vitest (136), contract.ts (125), utils.ts (103), client.ts (101), ref_node_url (100), App.tsx (100), RolesPage.tsx (96), AlertsPage.tsx (89), 4. Componentes, hooks, libs e estado — **revisado** (88)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (124)
+- docs/qa/05-PROGRESSO.md (125)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
@@ -307,12 +307,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/send-notification/index.ts (14)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/_shared/schemas.ts (11)
+- supabase/functions/lalamove-webhook/index.ts (10)
 - supabase/functions/external-companies/index.ts (9)
-- supabase/functions/lalamove-webhook/index.ts (9)
 - supabase/functions/lalamove-token-refresh/index.ts (8)
 - src/hooks/useAnalyticsData.ts (7)
 - src/pages/UAPISettingsPage.tsx (7)
-- supabase/functions/evaluate-driver/index.ts (7)
+- supabase/functions/bitrix24-process-queue/index.ts (7)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `963801e` fix(lalamove): etapa do Bitrix não volta para "Novo" e histórico para de inventar transição (etapas 129 e 130) (#762)
 - 2026-12-05 `bb8cc9d` fix(bitrix): erro de negócio em corpo HTTP 200 deixa de virar sucesso (etapa 244) (#769)
 - 2026-12-05 `a66c856` fix(webhook): prova de entrega e gravada so na parada identificada (#768)
 - 2026-12-05 `216ab5c` fix(reset-senha): contadores dos cartoes param de ficar parados (#766)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-05 `f11f760` fix(lalamove): cupons paginam e frota avisa que mostra os 50 primeiros (etapa 267) (#757)
 - 2026-12-05 `0b39f16` fix(uapi): saldo tem uma implementacao so, com um cache so (etapa 208) (#754)
 - 2026-12-05 `ab53d79` docs(progresso): marca 150, 201, 202, 203 e 247 como resolvidas (#752)
-- 2026-12-05 `f010daf` fix(pedidos): cartoes de estatistica contam no banco, nao na pagina de 20 (etapa 230) (#751)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1383,11 +1383,11 @@
   {
    "arquivo": "src/lib/__tests__/lalamoveTimeline.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 124,
+   "linhas": 138,
    "testa": [
     "src/lib/lalamoveTimeline.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/lib/__tests__/orderSearch.test.ts",

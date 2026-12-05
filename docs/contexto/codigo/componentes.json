@@ -2450,7 +2450,7 @@
     "StageMappingRow"
    ],
    "export_default": null,
-   "linhas": 84,
+   "linhas": 85,
    "dominio": "pages/bitrix24",
    "hooks_locais": [],
    "tabelas": [],

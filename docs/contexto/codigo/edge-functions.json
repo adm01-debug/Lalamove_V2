@@ -79,7 +79,7 @@
    "servico": "Bitrix24",
    "entrada": "supabase/functions/bitrix24-process-queue/index.ts",
    "arquivos": 2,
-   "linhas": 430,
+   "linhas": 442,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -830,7 +830,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
    "arquivos": 4,
-   "linhas": 1474,
+   "linhas": 1496,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
