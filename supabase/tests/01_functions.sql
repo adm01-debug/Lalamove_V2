@@ -345,6 +345,41 @@ BEGIN
   RETURN NEW;
 END; $$;
 
+-- end_order_tracking <- 20261208140100_tracking_status_normalizacao.sql
+CREATE OR REPLACE FUNCTION public.end_order_tracking(
+  p_order_id uuid,
+  p_reason text DEFAULT 'order_closed'
+)
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_ended integer := 0;
+  v_cancelled integer := 0;
+BEGIN
+  IF p_order_id IS NULL THEN RETURN 0; END IF;
+
+  UPDATE active_tracking
+     SET tracking_status = 'ENDED',
+         tracking_ended_at = COALESCE(tracking_ended_at, now()),
+         last_updated = now()
+   WHERE order_id = p_order_id
+     AND COALESCE(tracking_status, 'ACTIVE') <> 'ENDED';
+  GET DIAGNOSTICS v_ended = ROW_COUNT;
+
+  -- Eventos que ficaram esperando a janela de horario nunca devem sair depois
+  -- que o pedido acabou.
+  UPDATE order_geo_events
+     SET notification_status = 'skipped'
+   WHERE order_id = p_order_id
+     AND notification_status = 'deferred';
+  GET DIAGNOSTICS v_cancelled = ROW_COUNT;
+
+  IF v_ended > 0 OR v_cancelled > 0 THEN
+    RAISE LOG 'end_order_tracking(%): % tracking(s) encerrado(s), % evento(s) cancelado(s) [%]',
+      p_order_id, v_ended, v_cancelled, p_reason;
+  END IF;
+  RETURN v_ended;
+END; $$;
+
 -- check_login_lockout_v2 <- 20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql
 CREATE OR REPLACE FUNCTION public.check_login_lockout_v2(
   p_email text,

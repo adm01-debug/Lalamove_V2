@@ -48,6 +48,8 @@ JOBQUEUE = '20261122120200_job_queue_system.sql'
 ETA = '20261122131000_geo_eta_delay.sql'
 # Lockout de login (etapa 184): as duas RPCs que o front chama e o reset de sucesso.
 LOCKOUT = '20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql'
+# Etapa 234: versao canonica (ACTIVE/ENDED) do encerramento de tracking.
+OPTEND = '20261208140100_tracking_status_normalizacao.sql'
 CLEAR = '20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql'
 
 parts = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
@@ -58,6 +60,7 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
                 ('geo_emit_event', FOUNDATION),
                 ('add_job', JOBQUEUE),
                 ('geo_evaluate_tracking', ETA),
+                ('end_order_tracking', OPTEND),
                 ('check_login_lockout_v2', LOCKOUT),
                 ('record_failed_login_v2', LOCKOUT),
                 ('clear_login_attempts', CLEAR)]:

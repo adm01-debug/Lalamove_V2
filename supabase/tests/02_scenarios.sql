@@ -705,6 +705,45 @@ BEGIN
 END;
 $test$;
 
+-- ===========================================================================
+-- Cenario 17 — etapa 234: o status de rastreamento tem um so vocabulario
+-- O escritor de encerramento gravava 'ended' (minusculo) e todo leitor compara
+-- com 'ACTIVE'/'ENDED'; o pedido encerrado continuava parecendo ativo.
+-- ===========================================================================
+DO $test$
+DECLARE
+  v_order uuid := '77777777-0000-4000-8000-000000000017';
+  v_n integer;
+BEGIN
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
+      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
+      scheduled_at)
+  VALUES (v_order, 'LM-END-17', 'ON_GOING', 'ON_GOING',
+      -25.4295963, -49.2712724, -25.4433, -49.2288, now() - interval '90 minutes');
+
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status)
+  VALUES (v_order, '66666666-1111-4000-8000-000000000017', -25.4295963, -49.2712724, 40, 'ACTIVE');
+
+  -- 1. encerrar grava a caixa canonica
+  PERFORM public.end_order_tracking(v_order, 'teste');
+  SELECT count(*) INTO v_n FROM active_tracking
+   WHERE order_id = v_order AND tracking_status = 'ENDED';
+  ASSERT v_n = 1, 'encerrar deveria gravar ENDED';
+
+  -- 2. a segunda chamada nao encontra mais nada para encerrar (filtro na mesma caixa)
+  ASSERT public.end_order_tracking(v_order, 'teste') = 0,
+    'encerrar de novo deveria devolver 0 (filtro com a caixa trocada recontaria a linha)';
+
+  -- 3. nenhum status em minuscula ficou para tras
+  SELECT count(*) INTO v_n FROM active_tracking
+   WHERE tracking_status IS NOT NULL AND tracking_status <> upper(tracking_status);
+  ASSERT v_n = 0, format('sobrou status fora da caixa canonica: %s', v_n);
+
+  RAISE NOTICE 'cenario 17 (etapa 234): status ENDED canonico e encerramento idempotente OK';
+END;
+$test$;
+
 \echo '================================================'
 \echo ' TUDO OK — todos os cenarios passaram'
 \echo '================================================'
