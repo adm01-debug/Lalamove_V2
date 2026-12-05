@@ -16,8 +16,14 @@ interface OrdersResult {
   totalPages: number;
 }
 
+/** Guarda defensiva: o hook também é chamado de fora da página, e NaN/0/negativo gera intervalo inválido. */
+function normalizarPagina(page: number): number {
+  return Number.isFinite(page) ? Math.max(1, Math.trunc(page)) : 1;
+}
+
 async function fetchOrders(page: number, status?: OrderStatusFilter, query?: string): Promise<OrdersResult> {
-  const from = (page - 1) * PAGE_SIZE;
+  const safePage = normalizarPagina(page);
+  const from = (safePage - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
 
   let supabaseQuery = supabase
@@ -48,7 +54,7 @@ async function fetchOrders(page: number, status?: OrderStatusFilter, query?: str
     throw error;
   }
 
-  return buildResult(data, count, page);
+  return buildResult(data, count, safePage);
 }
 
 function mapOrder(order: Record<string, unknown>): Order {
