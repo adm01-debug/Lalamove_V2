@@ -11,12 +11,12 @@ import { ensureSignedOut } from './helpers/auth';
  *    "Entrar" fica desabilitado durante a janela de contagem regressiva).
  *  - Quando a janela de tempo configurada expira, o backend passa a reportar
  *    `is_locked = false` e o formulário é reabilitado (o app faz re-check via
- *    `check_login_lockout_v2` ao fim da contagem).
+ *    `login-guard` ao fim da contagem).
  *
- * Determinismo: interceptamos as chamadas de rede para as RPCs
- * `check_login_lockout_v2` / `record_failed_login_v2` e o endpoint de token do
- * Auth, simulando o backend. Assim o teste roda de forma estável em qualquer
- * ambiente, sem depender do estado real do banco.
+ * Determinismo: interceptamos a chamada de rede para a edge `login-guard`
+ * (etapa 123 — e ela que chama as RPCs v2 com o IP real da requisicao) e o
+ * endpoint de token do Auth, simulando o backend. Assim o teste roda de forma
+ * estavel em qualquer ambiente, sem depender do estado real do banco.
  */
 
 const TEST_EMAIL = 'lockout-e2e@example.com';
@@ -62,39 +62,38 @@ async function installLockoutBackend(page: Page): Promise<LockoutState> {
       body: JSON.stringify(body),
     });
 
-  // check_login_lockout_v2 → status atual do bloqueio.
-  await page.route('**/rest/v1/rpc/check_login_lockout_v2', (route) =>
-    jsonRoute(route, [
-      {
-        is_locked: state.locked && remainingSeconds() > 0,
-        remaining_seconds: remainingSeconds(),
-        attempt_count: state.attempts,
-      },
-    ]),
-  );
+  // login-guard → emula as RPCs v2 escolhendo pelo campo `action` do corpo.
+  // O IP real e responsabilidade da edge; aqui o corpo so traz acao e e-mail.
+  await page.route('**/functions/v1/login-guard', (route: Route) => {
+    const body = (route.request().postDataJSON() ?? {}) as { action?: string };
+    const action = body.action;
 
-  // record_failed_login_v2 → incrementa e bloqueia ao atingir o limite.
-  await page.route('**/rest/v1/rpc/record_failed_login_v2', (route) => {
-    state.attempts += 1;
-    if (state.attempts >= MAX_ATTEMPTS) {
-      state.locked = true;
-      state.lockedUntil = Date.now() + LOCKOUT_SECONDS * 1000;
+    if (action === 'clear') {
+      state.attempts = 0;
+      state.locked = false;
+      state.lockedUntil = 0;
+      return jsonRoute(route, null);
     }
-    return jsonRoute(route, [
-      {
+
+    if (action === 'record') {
+      state.attempts += 1;
+      if (state.attempts >= MAX_ATTEMPTS) {
+        state.locked = true;
+        state.lockedUntil = Date.now() + LOCKOUT_SECONDS * 1000;
+      }
+      return jsonRoute(route, {
         is_locked: state.locked,
         lockout_seconds: state.locked ? remainingSeconds() : 0,
         attempt_count: state.attempts,
-      },
-    ]);
-  });
+      });
+    }
 
-  // clear_login_attempts → reset (login bem-sucedido).
-  await page.route('**/rest/v1/rpc/clear_login_attempts', (route) => {
-    state.attempts = 0;
-    state.locked = false;
-    state.lockedUntil = 0;
-    return jsonRoute(route, null);
+    // action === 'check' (padrao)
+    return jsonRoute(route, {
+      is_locked: state.locked && remainingSeconds() > 0,
+      remaining_seconds: remainingSeconds(),
+      attempt_count: state.attempts,
+    });
   });
 
   // Auth token: sempre falha (credenciais inválidas) para acionar o lockout.
@@ -162,7 +161,7 @@ test.describe('Fluxo de bloqueio de login (lockout v2)', () => {
     ).toBeVisible({ timeout: 10_000 });
 
     // Aguarda a janela de lockout expirar; o countdown do app dispara um
-    // re-check via check_login_lockout_v2 que agora retorna is_locked=false.
+    // re-check via login-guard que agora retorna is_locked=false.
     await expect(page.getByLabel('Email')).toBeEnabled({
       timeout: (LOCKOUT_SECONDS + 5) * 1000,
     });
