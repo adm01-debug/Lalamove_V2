@@ -175,9 +175,15 @@ serve(async (req) => {
         (DEDUP_SEVERITY_FREE_EVENTS.has(type)
           ? `${type}:${order_id ?? driver_id ?? "global"}`
           : `${type}:${order_id ?? driver_id ?? "global"}:${severity}`);
+      /**
+       * Etapa 220: quem manda a chave decide a janela. O `dedup_key` explicito
+       * do aviso ao fornecedor tem granularidade de hora, entao a marca vale a
+       * hora inteira — com 300 s fixos o aviso voltaria no ciclo seguinte.
+       */
+      const dedupWindowSeconds = extra.dedup_key ? 3600 : 300;
       const { data: dedupRows, error: dedupError } = await supabase.rpc(
         "claim_alert_notification",
-        { p_dedup_key: dedupKey, p_alert_type: type, p_window_seconds: 300 },
+        { p_dedup_key: dedupKey, p_alert_type: type, p_window_seconds: dedupWindowSeconds },
       );
       if (dedupError) {
         logger.error(

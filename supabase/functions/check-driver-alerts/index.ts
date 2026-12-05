@@ -235,6 +235,13 @@ serve(async (req) => {
             // Guardian: Auto-notify supplier if configured
             if (newAlert && order.auto_notify_supplier && order.supplier_contact) {
               logger.log(`[Guardian] Auto-notifying supplier ${order.supplier_contact} for order ${order.id}`);
+              /**
+               * Etapa 220: motorista em transito pesado oscila parado/andando; a
+               * dispensa automatica apaga o alerta e cada oscilacao cria um novo,
+               * reemitindo o aviso. A chave por pedido + hora limita a 1 aviso por
+               * pedido por hora, independente de quantos ciclos acontecerem.
+               */
+              const horaDoAviso = new Date().toISOString().slice(0, 13);
               await supabase.functions.invoke('send-notification', {
                 body: {
                   alert_id: newAlert.id,
@@ -243,6 +250,7 @@ serve(async (req) => {
                   title: 'Aviso de Atraso Guardian',
                   message: `[Guardian] Olá, o motorista ${driverName} está parado há ${stoppedMinutes}min próximo à região de coleta/entrega. Pedido: ${orderIdDisplay}.`,
                   order_id: order.id,
+                  dedup_key: `SUPPLIER_DELAY_NOTICE:${order.id}:${horaDoAviso}`,
                   metadata: { recipients: [{ role: 'supplier', channel: 'whatsapp', to: order.supplier_contact }] }
                 }
               });
