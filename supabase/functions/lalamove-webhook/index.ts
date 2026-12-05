@@ -353,6 +353,27 @@ serve(async (req) => {
       return data ? (data as OrderIdRecord).id : null;
     }
     
+    // Etapa 242: acha a parada dona de uma prova (POD/POP). Sem `stopIndex` numerico
+    // tenta pelo `stopId` que a Lalamove manda no payload -- nunca cai para "todas as
+    // paradas do pedido". Devolve null quando nao ha exatamente uma parada.
+    async function resolveStopRow(
+      orderUuid: string,
+      stopIndex: number | null,
+      stopId: string | undefined,
+    ): Promise<{ id: string; stop_index: number | null } | null> {
+      const alvo = supabase.from('lalamove_stops').select('id, stop_index').eq('order_id', orderUuid);
+      const filtro = stopIndex !== null
+        ? alvo.eq('stop_index', stopIndex)
+        : (stopId ? alvo.eq('stop_id', stopId) : null);
+      if (!filtro) return null;
+      const { data, error } = await filtro.maybeSingle();
+      if (error) {
+        logger.error(`[Webhook] Falha ao localizar parada do pedido ${orderUuid}: ${error.message}`);
+        return null;
+      }
+      return (data as { id: string; stop_index: number | null } | null) ?? null;
+    }
+
     // Etapa 068: a v3 entrega tudo como ORDER_STATUS_CHANGED com o status dentro de
     // data.order.status, entao os cases especificos (ORDER_PICKED_UP/COMPLETED/
     // CANCELLED) eram codigo morto para o trafego real. Os efeitos colaterais viram
@@ -807,18 +828,24 @@ serve(async (req) => {
               pod_image_url: imageUrl ?? null,
               pod_delivered_at: deliveredIso,
             };
-            let q = supabase.from('lalamove_stops').update(updates).eq('order_id', orderUuid);
-            if (stopIndex !== null) q = q.eq('stop_index', stopIndex);
-            const { error: podErr } = await q;
-            if (podErr) logger.error(`[Webhook] POD update failed: ${podErr.message}`);
+            // Etapa 242: a prova e de UMA parada. Antes, quando stopIndex nao vinha
+            // (ausente, string, ou so stopId), o filtro por parada era descartado e o
+            // UPDATE carimbava imagem e status em TODAS as paradas do pedido. Resolve a
+            // parada primeiro -- por stop_index e, faltando ele, por stop_id -- e sem
+            // parada unica nao escreve, igual ao caso de pedido sem driver_id acima.
+            const stopRow = await resolveStopRow(orderUuid, stopIndex, stopId);
+            if (stopRow) {
+              const { error: podErr } = await supabase.from('lalamove_stops')
+                .update(updates).eq('id', stopRow.id);
+              if (podErr) logger.error(`[Webhook] POD update failed: ${podErr.message}`);
+            } else {
+              logger.error(
+                `[Webhook] POD ${stopStatus} do pedido ${lalamoveOrderId} sem parada identificada ` +
+                `(stopIndex=${String(stopIndex)}, stopId=${String(stopId)}): nada gravado`,
+              );
+            }
 
             // Etapa 2: persistir POD granular em lalamove_stop_proofs (upsert por stop_id)
-            let stopRow: { id: string } | null = null;
-            if (stopIndex !== null) {
-              const { data: sRow } = await supabase.from('lalamove_stops')
-                .select('id').eq('order_id', orderUuid).eq('stop_index', stopIndex).maybeSingle();
-              stopRow = sRow as { id: string } | null;
-            }
             if (stopRow?.id) {
               const { error: proofErr } = await supabase.from('lalamove_stop_proofs').upsert({
                 stop_id: stopRow.id,
@@ -858,18 +885,25 @@ serve(async (req) => {
         if (lalamoveOrderId) {
           const orderUuid = await getOrderUuid(lalamoveOrderId);
           const popData = payload.data || {};
-          const stopIndex = typeof popData.stopIndex === 'number' ? popData.stopIndex : 0;
+          // Etapa 242: aqui o default era 0, entao um POP sem indice carimbava a
+          // parada 0 (a coleta de outro cliente). Sem parada identificada nao grava.
+          const stopIndex = typeof popData.stopIndex === 'number' ? popData.stopIndex : null;
           const stopId = (popData as Record<string, unknown>).stopId as string | undefined;
           const imageUrl = (popData as Record<string, unknown>).image as string | undefined;
           const pickedUpAt = (popData as Record<string, unknown>).pickedUpAt as string | undefined;
 
           if (orderUuid) {
             // Etapa 2: persistir POP granular em lalamove_stop_proofs
-            const { data: sRow } = await supabase.from('lalamove_stops')
-              .select('id').eq('order_id', orderUuid).eq('stop_index', stopIndex).maybeSingle();
+            const sRow = await resolveStopRow(orderUuid, stopIndex, stopId);
+            if (!sRow) {
+              logger.error(
+                `[Webhook] POP do pedido ${lalamoveOrderId} sem parada identificada ` +
+                `(stopIndex=${String(stopIndex)}, stopId=${String(stopId)}): nada gravado`,
+              );
+            }
             if (sRow?.id) {
               const { error: proofErr } = await supabase.from('lalamove_stop_proofs').upsert({
-                stop_id: (sRow as { id: string }).id,
+                stop_id: sRow.id,
                 order_id: orderUuid,
                 pop_status: 'picked_up',
                 pop_image_url: imageUrl ?? null,
