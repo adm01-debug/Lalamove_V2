@@ -1,6 +1,6 @@
-import { logger } from '@/utils/logger';
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { assinarActiveDeliveries, carregarActiveDeliveries, type ActiveDelivery } from '@/lib/activeDeliveries';
 import type { VehicleFilter, StatusFilter } from '../types';
 import { uniqueTopic } from '@/lib/realtimeTopic';
 
@@ -121,32 +121,19 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
       aplicarDados(mesclado);
     };
 
-    const fetchTrackingData = async () => {
-      const { data, error } = await supabase
-        .from('active_tracking')
-        .select(`
-          *,
-          driver:drivers(name, vehicle_type, phone),
-          order:lalamove_orders(
-            lalamove_id, internal_order_id, status, customer_name, 
-            pickup_address, delivery_address, pickup_latitude,
-            pickup_longitude, delivery_latitude, delivery_longitude
-          )
-        `)
-        .eq('tracking_status', 'ACTIVE');
-
-      // Descarta respostas de requisicoes obsoletas (troca de filtro / unmount).
+    /**
+     * Etapa 229: a consulta e o canal realtime vem da fonte unica
+     * (`assinarActiveDeliveries`), compartilhada com a `LiveMapPage`. Antes cada
+     * instancia deste hook (LiveMap, GoogleMapsCanvas, Google3DCanvas) abria a sua
+     * propria consulta a cada 30 s e o seu proprio canal — 3x o mesmo dado.
+     */
+    const aplicarLista = (linhas: ActiveDelivery[]) => {
+      // Descarta respostas que chegam depois do unmount / troca de filtro.
       if (cancelled) return;
-
-      if (error) {
-        logger.error('Error fetching tracking data:', error);
-        return;
-      }
-
-      aplicarDados(data || []);
+      aplicarDados(linhas as unknown as TrackingData[]);
     };
 
-    fetchTrackingData();
+    const cancelarAssinatura = assinarActiveDeliveries(aplicarLista);
 
     const channel = supabase
       .channel(uniqueTopic('active-tracking-changes'))
@@ -165,7 +152,7 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
 
     // Rede de seguranca: recarrega tudo (inclusive linhas novas e joins ausentes
     // no payload). 30 s porque o caminho rapido agora e o evento.
-    const interval = setInterval(fetchTrackingData, REFRESH_INTERVAL_MS);
+    const interval = setInterval(() => { void carregarActiveDeliveries(); }, REFRESH_INTERVAL_MS);
 
     return () => {
       cancelled = true;
@@ -174,6 +161,7 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
         debounceRef.current = null;
       }
       filaRef.current = [];
+      cancelarAssinatura();
       supabase.removeChannel(channel);
       clearInterval(interval);
     };
