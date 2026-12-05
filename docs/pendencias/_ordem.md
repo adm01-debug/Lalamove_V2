@@ -7,7 +7,7 @@
 | # | Item | Por quê | Bloqueado por |
 |---|---|---|---|
 | 1 | P-04 Rotacionar JWT_SECRET no painel | único resíduo ativo da era pré-rotação; sem isso o gate 401 e login não se revalidam | ação do dono (sem MCP) |
-| 2 | P-15 Pipeline de escalonamento de alertas | cron rodou 2016x sem escalar nada: lert_configurations nunca teve seed e a funcao faz INNER JOIN nela. PR #119 validada por dry-run | apply em producao (regra 8, PR #119) |
+| 2 | P-15 Pipeline de escalonamento de alertas | cron rodou 2016x sem escalar nada: `alert_configurations` nunca teve seed e a funcao faz INNER JOIN nela. Codigo ja na `main` (migration `20261121193000` em `0047f99`, tela em `1e2d9ce`) | apply em producao **NAO VERIFICADO** — depende do dispatch de `.github/workflows/apply-migrations.yml` |
 | 3 | P-10 Scripts chaves legacy | decidido: manter; nada a executar | — |
 
 - **P-16** (2026-11-21): hooks orfaos triados — 51 encontrados, 3 wireados na PR #125 (squash `53b286b`: feature_flags como kill-switch + dados reais no perfil + secao Dispositivos), 3 cobertos pela PR #119, 1 adiado por decisao de produto (`useEvaluateDriverOnAssignment`, flag `driver_auto_evaluation` desligada), 3 descartados como cobertos por invoke direto, 41 declarados utilitarios nao adotados. Ver `P-16-hooks-orfaos-triagem.md`.
