@@ -22,8 +22,8 @@ jobs:
     timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -41,8 +41,8 @@ jobs:
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -55,8 +55,8 @@ jobs:
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -71,7 +71,7 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report
           path: playwright-report/
@@ -84,8 +84,8 @@ jobs:
     runs-on: ubuntu-24.04
     needs: [test, contract-tests]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -97,10 +97,10 @@ jobs:
     name: Guarda AGENTS.md / docs/agentes
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -137,12 +137,104 @@ jobs:
       - name: Confere a quarentena de E2E (prazo e forma)
         run: node scripts/ci/check-quarantine.mjs
 
+  guards-seguranca:
+    timeout-minutes: 15
+    name: Guardas de segredo e exposicao
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      # Etapa 274 (M-138). Os 4 guardas existiam desde o porte do Zapp Web V2 e
+      # nenhum rodava aqui: o que a CI pintava de verde nao conferia segredo no
+      # bundle, credencial vazando no artefato do Playwright, stack trace em
+      # resposta de edge nem workflow de PR recebendo secret privilegiado.
+      # Cada um roda sozinho (nao um job com os 28) para que a falha diga qual
+      # portao caiu.
+      - name: Segredo no bundle publicado
+        run: node scripts/ci/check-bundle-secrets.mjs
+      - name: Credencial no artefato do e2e
+        run: node scripts/ci/check-e2e-artifact-secrets.mjs
+      - name: Erro interno exposto por edge
+        run: node scripts/ci/check-edge-error-exposure.mjs
+      - name: Secret privilegiado em workflow de PR
+        run: node scripts/ci/check-pr-workflow-secrets.mjs
+
+  guards-qualidade:
+    timeout-minutes: 15
+    name: Ratchets de qualidade
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      # Etapa 275 (M-138). Mesmo problema do job acima, para divida de codigo.
+      # Sao ratchets: falham no que e NOVO, nao na divida ja registrada no
+      # baseline (lint 540, a11y 82, implicit-any 0, typecheck 0) - por isso o
+      # job pode nascer verde numa base que ainda tem divida. `build` vem antes
+      # do bundle porque o teto e medido sobre o `dist/` real.
+      - name: Divida de lint (so falha em issue nova)
+        run: node scripts/ci/lint-ratchet.mjs
+      - name: Erro de tipo (so falha em erro novo)
+        run: node scripts/ci/typecheck-ratchet.mjs
+      - name: any implicito (so falha em ocorrencia nova)
+        run: node scripts/ci/implicit-any-ratchet.mjs
+      - name: Botao sem nome acessivel (so falha em violacao nova)
+        run: node scripts/ci/a11y-button-name-ratchet.mjs
+      - name: Paridade de traducao entre os locales
+        run: npm run lint:i18n
+      - name: Build para medir bundle
+        run: npm run build
+      - name: Teto de bundle (gzip, 4 metricas)
+        run: node scripts/ci/bundle-budget.mjs
+
+  guards-perimetro:
+    timeout-minutes: 15
+    name: Guardas de perimetro e workflow
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      # Etapa 276 (M-138). Vigia o que a CI e o repositorio assumem sobre si
+      # mesmos. O settings-guard roda com token para reportar 0 pontos cegos;
+      # sem `administration:read` ele lista o ponto cego em vez de fingir que
+      # esta tudo certo (etapa 270 deixou o 401 fail-closed).
+      - name: Invariantes dos workflows (gate, duplicacao, artefato)
+        run: node scripts/ci/workflow-invariants.mjs
+      - name: Actions fixadas por SHA e allowlist
+        run: node scripts/ci/check-workflow-pins.mjs
+      - name: Cada SHA e o commit real da tag declarada
+        run: node scripts/ci/check-workflow-pins-resolvem.mjs
+      - name: Matriz edge x tabela em dia
+        run: node scripts/ci/gerar-matriz-edge-tabela.mjs --check
+      - name: Perimetro do GitHub igual ao baseline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/ci/github-settings-guard.mjs
+
   security:
     timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -163,9 +255,9 @@ jobs:
     name: Deno Contract Tests
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Setup Deno
-        uses: denoland/setup-deno@v2
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: v1.x
       # Login por biometria: verifica assinatura ECDSA real, origin, rpId,
@@ -281,7 +373,7 @@ jobs:
       PGUSER: postgres
       PGPASSWORD: x
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Run SQL geo trigger harness
         run: bash supabase/tests/run.sh
 
@@ -294,9 +386,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: contract-tests
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Setup Deno
-        uses: denoland/setup-deno@v2
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: v1.x
       - name: Write .env for integration tests
@@ -331,7 +423,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Create geometry functions from the geo_foundation migration
         env:
           PGPASSWORD: postgres
@@ -364,7 +456,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Create the schema the geo trigger depends on
         env:
           PGPASSWORD: postgres
@@ -384,3 +476,16 @@ jobs:
           PGPASSWORD: postgres
         run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_trigger.test.sql
 
+<<<<<<< HEAD
+  deploy:
+    timeout-minutes: 15
+    needs: build
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Deploy Edge Functions
+        run: echo "Deploy automÃ¡tico via Lovable"
+
+=======
+>>>>>>> origin/main

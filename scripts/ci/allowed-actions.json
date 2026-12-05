@@ -7,6 +7,8 @@
     "actions/download-artifact",
     "actions/cache",
     "actions/github-script",
-    "denoland/setup-deno"
+    "denoland/setup-deno",
+    "supabase/setup-cli",
+    "peter-evans/create-pull-request"
   ]
 }
