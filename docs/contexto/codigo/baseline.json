@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "3b6b6501477c33613aebffec322d5e38d1172fe2",
+  "commit": "d78088d17362bcc3d187385a8d8e8efa95004487",
   "branch": "main",
-  "data_commit": "2026-12-05T06:07:57-03:00",
+  "data_commit": "2026-12-05T06:08:01-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d78088d",
+    "data": "2026-12-05",
+    "assunto": "fix(relatorios): nota de motorista ausente fica null nas duas telas (etapa 269) (#755)"
+   },
    {
     "sha": "3b6b650",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "da806a6",
     "data": "2026-12-04",
     "assunto": "fix(qa): repoe as 23 marcacoes que a #720 perdeu no rebase (#731)"
-   },
-   {
-    "sha": "40d60cc",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): destrava os testes de integracao Deno e documenta o workflow de migrations (#732)"
    }
   ],
-  "arquivos_mudados_7d": 450,
+  "arquivos_mudados_7d": 452,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 118
+    "mudancas": 119
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 98
+    "mudancas": 96
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "src/components/orders",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 118
+    "mudancas": 119
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -250,6 +250,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/hooks/useAnalyticsData.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
     "mudancas": 7
    },
@@ -260,10 +264,6 @@
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useAnalyticsData.ts",
-    "mudancas": 6
    },
    {
     "arquivo": "src/hooks/useDrivers.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1309,
-  "arquivos_codigo": 862,
-  "linhas_codigo": 157238,
+  "arquivos_total": 1310,
+  "arquivos_codigo": 863,
+  "linhas_codigo": 157267,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 92,
   "migrations": 230,
   "cron_jobs": 24,
-  "testes": 284,
+  "testes": 285,
   "workflows": 6,
   "scripts": 110,
   "docs_md": 117
@@ -531,8 +531,8 @@
    "linhas": 31372
   },
   "src/hooks": {
-   "arquivos": 134,
-   "linhas": 21947
+   "arquivos": 135,
+   "linhas": 21975
   },
   "src/i18n": {
    "arquivos": 1,
@@ -552,7 +552,7 @@
   },
   "src/pages": {
    "arquivos": 100,
-   "linhas": 22743
+   "linhas": 22744
   },
   "src/services": {
    "arquivos": 1,

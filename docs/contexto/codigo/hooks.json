@@ -2611,7 +2611,7 @@
    "hooks_exportados": [
     "useReportData"
    ],
-   "linhas": 185,
+   "linhas": 186,
    "dominio": "pages/reports",
    "tabelas": [
     "driver_incidents",

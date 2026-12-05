@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 284,
+ "total": 285,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 9,
   "edge (deno)": 86,
   "guard (node --test)": 36,
-  "unit (vitest)": 143
+  "unit (vitest)": 144
  },
  "onde_ficam": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 83
+   "arquivos": 84
   },
   {
    "padrao": "guards em scripts/",
@@ -838,6 +838,13 @@
     "src/hooks/useAlertSettings.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/ratingAusente.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 28,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/realtimeChannels.test.ts",

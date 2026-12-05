@@ -22,7 +22,7 @@
   ],
   "testes": [
    "supabase/functions/<edge> (88)",
-   "co-localizado (__tests__) (83)",
+   "co-localizado (__tests__) (84)",
    "guards em scripts/ (49)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(relatorios): nota de motorista ausente fica null nas duas telas (etapa 269) (#755)",
    "fix(motoristas): detalhe do motorista deixa de mostrar dado velho apos aprovar ou bloquear (etapa 290) (#753)",
    "fix(pedidos): pagina invalida na URL nao derruba mais a tela (etapa 268) (#756)",
    "docs(progresso): marca 098, 193, 195, 197 e 260 como resolvidas (#761)",
-   "docs(progresso): marca 232, 271 e 277 como resolvidas (#759)",
-   "fix(lalamove): cupons paginam e frota avisa que mostra os 50 primeiros (etapa 267) (#757)"
+   "docs(progresso): marca 232, 271 e 277 como resolvidas (#759)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
