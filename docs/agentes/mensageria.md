@@ -13,10 +13,14 @@ Vale para quem está de plantão e precisa decidir em minutos, sem ler código.
    bloqueado, opt-out, instância fora do ar.
 4. O destino final fica em `alerts_sent` (tabela em produção). O envio só sai **depois** de a linha
    nascer `queued` (`_shared/messaging/notify-driver.ts`): evento repetido devolve `duplicate` sem
-   chamar o provedor. O ledger `notification_messages` citado no plano (migration
-   `20261125120000_notification_ledger.sql`) **não existe no repo** — a tela de histórico (etapa 138)
-   continua pendente até ele ser criado.
-5. A resposta do motorista chega pelo `zapp-callback`. O dígito do template ("1 = coletado /
+   chamar o provedor. O ledger `notification_messages` (migration
+   `20261125120000_notification_ledger.sql`) **existe e é escrito pelo `zapp-callback`**, não pelo
+   envio: ele registra o que voltou do provedor (entregue, lido, resposta), não o que saiu. Para
+   "saiu?", a fonte é `alerts_sent`; para "voltou?", `notification_messages`. A tela de histórico
+   (etapa 138) segue pendente.
+5. A resposta do motorista chega pelo `zapp-callback` (HMAC + janela anti-replay em
+   `zapp-callback/security.ts`), que grava no ledger `notification_messages`
+   (`20261125120000_notification_ledger.sql`). O dígito do template ("1 = coletado /
    2 = problema") não casa com palavra-chave nenhuma, então `_shared/messaging/inbound-event.ts`
    traduz a opção para a frase canônica antes de classificar (`_shared/messaging/inbound.ts`). O plano
    sai de `_shared/messaging/inbound-actions.ts` e quem grava é `zapp-callback/inbound-exec.ts`:
@@ -49,10 +53,13 @@ Sintoma: mensagem aparece como `sent` e nunca vira `delivered`/`read`.
 
 - O callback do Zapp exige HMAC válido e janela anti-replay (`zapp-callback/security.ts`). Relógio
   errado no provedor derruba tudo: confira `ZAPP_CALLBACK_SECRET` e o timestamp do payload.
-- Callback repetido é inofensivo: `provider_message_id` tem índice único e o ledger descarta duplicata.
+- Callback repetido é inofensivo: `notification_messages.provider_message_id` tem índice único
+  (`notification_messages_provider_message_id_key`, parcial `WHERE provider_message_id IS NOT NULL`)
+  e o ledger descarta duplicata.
 - Callback fora de ordem não perde evento: `provider_sequence` + `occurred_at` decidem o que vale.
-- Fila morta de verdade só aparece se a edge `zapp-callback` estiver fora. Confira o log da função no
-  painel Supabase antes de suspeitar do provedor.
+- Fila morta de verdade aparece quando a edge `zapp-callback` está fora ou recusando assinatura: a
+  mensagem fica em `sent` em `alerts_sent` e nada chega ao ledger. Confira o log da função no painel
+  Supabase antes de suspeitar do provedor.
 
 ## Rotação de chave
 
@@ -91,7 +98,8 @@ Pedido coletado, cancelado, concluído ou sem motorista não gera nada disso.
 
 **Não está no ar.** O envio imediato de SMS quando o Zapp recusa (número inválido, contato
 bloqueado, instância fora do ar) funciona. Mas o **SMS de contingência depois de 10 minutos** para
-quem recebeu no WhatsApp e não leu **não existe**: nada no sistema acompanha se a mensagem foi lida.
+quem recebeu no WhatsApp e não leu **não existe**: o ledger `notification_messages` já registra a
+leitura devolvida pelo `zapp-callback`, mas nada agenda o reenvio por SMS a partir dele.
 
 - O desenho está escrito e testado em `_shared/messaging/router.ts` (`resolveChannels`,
   `shouldFallback`, `suppressionReason`), mas **nenhum código o chama** — só os testes. A rota que
@@ -117,3 +125,7 @@ Não prometa o que não está no ar: tela Admin > Mensageria (133), editor de te
 evento × papel (135), CRUD de opt-outs (136), uso/custo (137) e a tela de histórico lendo o ledger (138)
 dependem das migrations `messaging_settings`, `message_templates`, `notification_routes` e
 `messaging_usage`, ainda não aplicadas. Até lá, a configuração é por variável de ambiente.
+
+O ledger `notification_messages` e a edge `zapp-callback` **existem** (migration
+`20261125120000_notification_ledger.sql`; `supabase/functions/zapp-callback/`). O que não existe é a
+tela que lê esse ledger (138).
