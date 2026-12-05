@@ -53,6 +53,7 @@
     "useFuseSearchWithMatches",
     "useGlobalUndo",
     "useGoogleMapsLoader",
+    "useGuardianAlerts",
     "useInView",
     "useInputMethod",
     "useIsMobile",
@@ -203,6 +204,7 @@
    ],
    "rpcs": [
     "acknowledge_alert",
+    "classificar_motorista_da_fila",
     "get_user_permissions"
    ],
    "edges": [
@@ -506,7 +508,9 @@
     "driver_approval_queue",
     "drivers"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "classificar_motorista_da_fila"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -816,6 +820,7 @@
     "useFuseSearchWithMatches",
     "useGlobalUndo",
     "useGoogleMapsLoader",
+    "useGuardianAlerts",
     "useInView",
     "useInputMethod",
     "useIsMobile",
@@ -966,6 +971,7 @@
    ],
    "rpcs": [
     "acknowledge_alert",
+    "classificar_motorista_da_fila",
     "get_user_permissions"
    ],
    "edges": [
@@ -3163,15 +3169,16 @@
    "tabelas": [
     "active_tracking",
     "alerts",
-    "driver_approval_queue",
-    "lalamove_orders"
+    "driver_approval_queue"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sla_metrics"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 28
   },
   {
    "caminho": "/slo",
@@ -3529,6 +3536,7 @@
     "useFuseSearchWithMatches",
     "useGlobalUndo",
     "useGoogleMapsLoader",
+    "useGuardianAlerts",
     "useHints",
     "useHourlyMetricsCache",
     "useHttpCronHealth",
@@ -3874,8 +3882,10 @@
     "admin_assign_user_role",
     "admin_list_user_roles",
     "admin_revoke_user_role",
+    "classificar_motorista_da_fila",
     "get_cron_jobs_health",
     "get_http_cron_health",
+    "get_sla_metrics",
     "get_user_permissions",
     "mark_job_failed",
     "refresh_cache_view"

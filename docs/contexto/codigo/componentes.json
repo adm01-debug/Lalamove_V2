@@ -452,12 +452,14 @@
     "OrdersTable"
    ],
    "export_default": null,
-   "linhas": 511,
+   "linhas": 559,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useIsMobile"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "alerts"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false

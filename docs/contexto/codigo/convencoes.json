@@ -22,7 +22,7 @@
   ],
   "testes": [
    "supabase/functions/<edge> (90)",
-   "co-localizado (__tests__) (85)",
+   "co-localizado (__tests__) (86)",
    "guards em scripts/ (49)"
   ],
   "edge_functions": "supabase/functions",
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(pedidos): limiar cadastrado deixa de virar alerta de motorista parado (etapa 125) (#776)",
+   "feat(sla): painel SLA agrega no banco em vez de baixar so as primeiras 1000 linhas (etapa 216) (#746)",
+   "fix(aprovacao): decisao da fila de motorista em transacao unica e com autor (#763)",
    "test(webhook): cobrir replay, idempotencia e rate limit (etapa 186) (#775)",
-   "docs(auditoria): pendências dos docs confrontadas com código e banco (#773)",
-   "fix(webhook): recusa anonima deixa de gravar uma linha por tentativa (etapa 050) (#772)",
-   "docs(qa): etapa 184 marcada — o lockout ja tem teste da implementacao real (#771)",
-   "fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)"
+   "docs(auditoria): pendências dos docs confrontadas com código e banco (#773)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

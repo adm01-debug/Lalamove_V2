@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "49955a9643f746a9112633873ce7677ba7af6f06",
+  "sha": "0b1e5724981210fd3f679c82868e647335f6c022",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 12:48 UTC",
-  "files_total": 1314,
-  "code_files": 1119,
-  "code_lines": 181138
+  "generated_at": "2026-12-05 13:06 UTC",
+  "files_total": 1317,
+  "code_files": 1122,
+  "code_lines": 181745
  },
  "version": "1.3.2",
- "facts_hash": "64622232726cbfec",
+ "facts_hash": "61f6f894d463a9ac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -190,9 +190,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 491,
+   ".ts": 492,
    ".tsx": 259,
-   ".sql": 246,
+   ".sql": 248,
    ".mjs": 113,
    ".py": 7,
    ".js": 5,
@@ -13102,6 +13102,80 @@
      "v_oldest"
     ]
    },
+   "get_sla_metrics": {
+    "args": "p_from timestamptz, p_now timestamptz DEFAULT now(",
+    "returns": "TABLE (\n  total_orders         bigint,\n  total_active         bigint,\n  on_time              bigint,\n  late                 bigint,\n  at_risk              bigint,\n  measured             bigint,\n  avg_delivery_minutes integer,\n  fastest_delivery     integer,\n  slowest_delivery     integer,\n  status_breakdown     jsonb,\n  hourly_stats         jsonb\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206200000_sla_metrics_rpc.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "WITH base AS ( SELECT o.status, o.created_at, o.scheduled_at, o.actual_delivery, o.estimated_delivery, o.delay_minutes FROM public.lalamove_orders o WHERE o.created_at >= p_from ), cls AS ( SELECT b.*, (b.actual_delivery IS NOT NULL AND upper(b.status) IN ('COMPLETED', 'DELIVERED', 'FINISHED')) AS entregue, COALESCE(b.estimated_delivery, b.scheduled_at) AS prazo FROM base b ), pont AS ( SELECT c.*, (c.entregue AND (c.prazo IS NOT NULL OR c.delay_minutes IS NOT NULL)) AS mensuravel, CASE WHEN c.entregue AND (c.prazo IS NOT NULL OR c.delay_minutes IS NOT NULL) THEN CASE WHEN c.prazo IS NULL THEN COALESCE(c.delay_minutes, 0) <= 0 ELSE c.actual_delivery <= c.prazo END ELSE NULL END AS no_prazo F …",
+    "raises": [],
+    "tables": [
+     "base",
+     "cls",
+     "dur",
+     "lalamove_orders",
+     "pont",
+     "por_hora",
+     "por_status",
+     "totais"
+    ]
+   },
+   "aprovar_motorista_da_fila": {
+    "args": "p_approval_id uuid, p_notes text DEFAULT NULL",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'aprovacao exige usuario autenticado' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = 'APPROVED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Aprovado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = 'APPROVED' WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPTION 'motorista nao esta mais aguardando aprovacao' USING ERR …",
+    "raises": [
+     "aprovacao exige usuario autenticado",
+     "motorista nao esta mais aguardando aprovacao"
+    ],
+    "tables": [
+     "driver_approval_queue",
+     "drivers",
+     "v_driver_id"
+    ]
+   },
+   "rejeitar_motorista_da_fila": {
+    "args": "p_approval_id uuid, p_notes text DEFAULT NULL",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'rejeicao exige usuario autenticado' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = 'REJECTED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Rejeitado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = 'BLOCKED' WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPTION 'motorista nao esta mais aguardando aprovacao' USING ERRC …",
+    "raises": [
+     "rejeicao exige usuario autenticado",
+     "motorista nao esta mais aguardando aprovacao"
+    ],
+    "tables": [
+     "driver_approval_queue",
+     "drivers",
+     "v_driver_id"
+    ]
+   },
+   "classificar_motorista_da_fila": {
+    "args": "p_approval_id uuid, p_queue_status public.approval_status, p_driver_status public.driver_status, p_risk_level text, p_risk_score numeric, p_notes text, p_blacklist_reason text, p_whitelisted boolean",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'classificacao exige usuario autenticado' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = p_queue_status, reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = p_notes WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = p_driver_status, whitelisted = p_whitelisted, blacklisted = NOT p_whitelisted, risk_level = p_risk_level, risk_score = p_risk_score, blacklist_reason = p_blacklist_reason WHERE id = v_driver_id AND status = 'PENDING_APPROVAL …",
+    "raises": [
+     "classificacao exige usuario autenticado",
+     "motorista nao esta mais aguardando aprovacao"
+    ],
+    "tables": [
+     "driver_approval_queue",
+     "drivers",
+     "v_driver_id"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -15537,7 +15611,9 @@
    "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
    "supabase/migrations/20261206090000_remover_indices_redundantes.sql",
    "supabase/migrations/20261206180000_cron_rotate_tokens.sql",
+   "supabase/migrations/20261206200000_sla_metrics_rpc.sql",
    "supabase/migrations/20261207090000_bitrix24_stage_mappings_status_novos.sql",
+   "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -18294,6 +18370,78 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_sla_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206200000_sla_metrics_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_sla_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206200000_sla_metrics_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_sla_metrics",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206200000_sla_metrics_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
    }
   ],
   "raises": [
@@ -18396,6 +18544,36 @@
     "function": "get_http_cron_health",
     "msg": "Janela maxima de 6 horas: o pg_net purga net._http_response antes disso",
     "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "aprovacao exige usuario autenticado",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "rejeicao exige usuario autenticado",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "classificacao exige usuario autenticado",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
    },
    {
     "function": "assert_true",
@@ -18611,7 +18789,9 @@
      "drivers"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "classificar_motorista_da_fila"
+    ],
     "deps_count": 44
    },
    {
@@ -18715,6 +18895,7 @@
     ],
     "rpc_transitive": [
      "acknowledge_alert",
+     "classificar_motorista_da_fila",
      "get_user_permissions"
     ],
     "deps_count": 106
@@ -19188,12 +19369,13 @@
     "tables_transitive": [
      "active_tracking",
      "alerts",
-     "driver_approval_queue",
-     "lalamove_orders"
+     "driver_approval_queue"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 27
+    "rpc_transitive": [
+     "get_sla_metrics"
+    ],
+    "deps_count": 25
    },
    {
     "path": "",
@@ -22654,9 +22836,10 @@
   {
    "module": "src/components",
    "files": 177,
-   "lines": 31473,
+   "lines": 31599,
    "tables": [
     "active_tracking",
+    "alerts",
     "lalamove_orders",
     "lalamove_status_history",
     "lalamove_stops",
@@ -22833,8 +23016,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 135,
-   "lines": 21984,
+   "files": 136,
+   "lines": 22119,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23067,7 +23250,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 5421,
+   "lines": 5458,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -23721,8 +23904,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 232,
-   "lines": 15401,
+   "files": 234,
+   "lines": 15710,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -23902,10 +24085,12 @@
     ],
     "select": [
      "scripts/seed-database.ts",
+     "src/components/dashboard/OrdersTable.tsx",
      "src/hooks/useActiveAlerts.ts",
      "src/hooks/useAnalyticsData.ts",
      "src/hooks/useCommandPaletteSearch.ts",
      "src/hooks/useDashboardStats.ts",
+     "src/hooks/usePredictiveAnalysis.ts",
      "src/hooks/useSLAMetrics.ts",
      "src/hooks/useSidebarCounts.ts",
      "supabase/functions/_shared/messaging/auto-notices.ts",
@@ -24311,7 +24496,6 @@
      "src/hooks/useGeoSearch.ts",
      "src/hooks/usePredictiveAnalysis.ts",
      "src/hooks/useRecentOrders.ts",
-     "src/hooks/useSLAMetrics.ts",
      "src/pages/reports/useReportData.ts",
      "supabase/functions/_shared/messaging/auto-notices.ts",
      "supabase/functions/_shared/messaging/notify-driver.ts",
@@ -25799,6 +25983,9 @@
     "supabase/functions/lalamove-token-refresh/index.ts",
     "supabase/functions/send-notification/index.ts"
    ],
+   "classificar_motorista_da_fila": [
+    "src/hooks/useApprovalActions.ts"
+   ],
    "clear_login_attempts": [
     "src/hooks/useLoginLockout.ts"
    ],
@@ -25843,6 +26030,9 @@
    ],
    "get_pending_escalations": [
     "supabase/functions/escalate-alerts/index.ts"
+   ],
+   "get_sla_metrics": [
+    "src/hooks/useSLAMetrics.ts"
    ],
    "get_user_permissions": [
     "scripts/diagnose-rpc.ts",
@@ -29337,18 +29527,6 @@
    {
     "file": "src/hooks/useSLAMetrics.ts",
     "text": "Falha de consulta nao pode virar \"100% no prazo\": quem decide o que mostrar"
-   },
-   {
-    "file": "src/hooks/useSLAMetrics.ts",
-    "text": "Pontualidade vem da fonte unica (src/lib/onTimeRate.ts): pedido sem prazo"
-   },
-   {
-    "file": "src/hooks/useSLAMetrics.ts",
-    "text": "registrado nao conta como no prazo."
-   },
-   {
-    "file": "src/hooks/useSLAMetrics.ts",
-    "text": "Mesma regra dos outros paineis: src/lib/deliveryDuration.ts"
    },
    {
     "file": "src/hooks/useSLOMetrics.ts",
@@ -34562,18 +34740,6 @@
    {
     "file": "src/components/dashboard/OrdersTable.tsx",
     "field": "status",
-    "value": "ON_GOING",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/dashboard/OrdersTable.tsx",
-    "field": "status",
-    "value": "PICKED_UP",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/dashboard/OrdersTable.tsx",
-    "field": "status",
     "value": "COMPLETED",
     "kind": "compara"
    },
@@ -34600,6 +34766,12 @@
     "field": "status",
     "value": "ON_GOING",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/dashboard/OrdersTable.tsx",
+    "field": "type",
+    "value": "DRIVER_STOPPED",
+    "kind": "filtra"
    },
    {
     "file": "src/components/drivers/BulkActions.tsx",
@@ -35755,121 +35927,73 @@
    },
    {
     "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "APPROVED",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING_APPROVAL",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "APPROVED",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "APPROVED",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING_APPROVAL",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "REJECTED",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "BLOCKED",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING_APPROVAL",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "APPROVED",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
+    "field": "p_driver_status",
     "value": "WHITELIST",
     "kind": "escreve"
    },
    {
     "file": "src/hooks/useApprovalActions.ts",
     "field": "status",
-    "value": "REJECTED",
+    "value": "PENDING",
     "kind": "escreve"
    },
    {
     "file": "src/hooks/useApprovalActions.ts",
     "field": "status",
+    "value": "PENDING_APPROVAL",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING_APPROVAL",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "status",
+    "value": "PENDING_APPROVAL",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "p_queue_status",
+    "value": "APPROVED",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "p_driver_status",
+    "value": "WHITELIST",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "p_queue_status",
+    "value": "REJECTED",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "field": "p_driver_status",
     "value": "BLACKLIST",
     "kind": "escreve"
    },
    {
     "file": "src/hooks/useApprovalActions.ts",
     "field": "status",
-    "value": "PENDING",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING_APPROVAL",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING_APPROVAL",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
     "value": "APPROVED",
     "kind": "filtra"
    },
@@ -35877,12 +36001,6 @@
     "file": "src/hooks/useApprovalActions.ts",
     "field": "status",
     "value": "APPROVED",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING_APPROVAL",
     "kind": "filtra"
    },
    {
@@ -35895,18 +36013,6 @@
     "file": "src/hooks/useApprovalActions.ts",
     "field": "status",
     "value": "BLOCKED",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING_APPROVAL",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useApprovalActions.ts",
-    "field": "status",
-    "value": "PENDING_APPROVAL",
     "kind": "filtra"
    },
    {
@@ -36547,14 +36653,14 @@
    },
    {
     "file": "src/hooks/usePredictiveAnalysis.ts",
-    "field": "status",
-    "value": "ON_GOING",
+    "field": "type",
+    "value": "DRIVER_STOPPED",
     "kind": "compara"
    },
    {
     "file": "src/hooks/usePredictiveAnalysis.ts",
-    "field": "status",
-    "value": "ON_GOING",
+    "field": "type",
+    "value": "ROUTE_DEVIATION",
     "kind": "compara"
    },
    {
@@ -36567,6 +36673,12 @@
     "file": "src/hooks/usePredictiveAnalysis.ts",
     "field": "status",
     "value": "ON_GOING",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/usePredictiveAnalysis.ts",
+    "field": "type",
+    "value": "DRIVER_STOPPED",
     "kind": "filtra"
    },
    {
@@ -36645,12 +36757,6 @@
     "file": "src/hooks/useRecentOrders.ts",
     "field": "status",
     "value": "ALL",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useSLAMetrics.ts",
-    "field": "status",
-    "value": "COMPLETED",
     "kind": "compara"
    },
    {
@@ -38668,6 +38774,12 @@
     "field": "status",
     "value": "BLOCKED",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
+    "field": "status",
+    "value": "PENDING",
+    "kind": "filtra"
    }
   ],
   "calc_fns": [
@@ -39326,10 +39438,6 @@
     "line": "staleTime: 60 * 60 * 1000, // 1 hour"
    },
    {
-    "file": "src/hooks/useSLAMetrics.ts",
-    "line": "const buffer = 10 * 60 * 1000; // 10 minutes"
-   },
-   {
     "file": "src/hooks/useSLOMetrics.ts",
     "line": "'1h': 60 * 60 * 1000,"
    },
@@ -39608,6 +39716,10 @@
    {
     "file": "supabase/migrations/20261204130000_http_cron_health.sql",
     "line": "IF p_window IS NULL OR p_window <= interval '0 seconds' THEN"
+   },
+   {
+    "file": "supabase/migrations/20261206200000_sla_metrics_rpc.sql",
+    "line": "AND estimated_delivery - interval '10 minutes' <= p_now"
    }
   ],
   "percents": [
@@ -39673,7 +39785,7 @@
    },
    {
     "file": "src/hooks/useSLAMetrics.ts",
-    "line": "// em vez do 100% fabricado que escondia atraso."
+    "line": "// em vez do 100% fabricado que escondia atraso. O banco devolve `measured = 0`."
    },
    {
     "file": "src/hooks/useSLOMetrics.ts",
@@ -40928,6 +41040,34 @@
    {
     "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
     "name": "nao deixa a celula do veiculo vazia para um tipo desconhecido"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "OrdersTable - alerta do Guardian (etapa 125)"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "tolerancia alta cadastrada no pedido nao vira "
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "tolerancia de desvio alta tambem nao vira "
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "alerta aberto do Guardian mostra "
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "motivo parado tem precedencia sobre desvio quando os dois estao abertos"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "alerta de outro pedido nao contamina este"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    "name": "falha na consulta de alertas nao quebra a tabela"
    },
    {
     "file": "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
@@ -42922,6 +43062,34 @@
     "name": "deve propagar erro do rpc de permissões"
    },
    {
+    "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+    "name": "fetchAnalysisData - motorista parado e desvio (etapa 125)"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+    "name": "tolerancia alta no pedido nao marca motorista como parado"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+    "name": "delay alto com tolerancia folgada tambem nao marca parado"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+    "name": "alerta DRIVER_STOPPED aberto vira motorista parado, com os minutos do alerta"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+    "name": "alerta ROUTE_DEVIATION aberto vira desvio com a distancia do alerta"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+    "name": "consulta so alertas de parada e desvio, e so os nao dispensados"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+    "name": "alerta sem pedido correspondente na lista nao quebra"
+   },
+   {
     "file": "src/hooks/__tests__/useRateLimiting.test.ts",
     "name": "useRateLimiting"
    },
@@ -43079,23 +43247,19 @@
    },
    {
     "file": "src/hooks/__tests__/useSLAMetrics.test.ts",
-    "name": "deve calcular métricas SLA com pedidos completos"
+    "name": "consome a agregacao do banco em vez de baixar as linhas"
    },
    {
     "file": "src/hooks/__tests__/useSLAMetrics.test.ts",
-    "name": "deve retornar onTimeRate null sem pedidos completos"
+    "name": "devolve onTimeRate null quando nenhuma entrega e mensuravel"
    },
    {
     "file": "src/hooks/__tests__/useSLAMetrics.test.ts",
-    "name": "deve simular 200 pedidos para stress test de statusBreakdown"
+    "name": "mantem o statusBreakdown inteiro vindo do banco"
    },
    {
     "file": "src/hooks/__tests__/useSLAMetrics.test.ts",
-    "name": "deve filtrar outliers de tempo > 480 min"
-   },
-   {
-    "file": "src/hooks/__tests__/useSLAMetrics.test.ts",
-    "name": "deve propagar erro de consulta em vez de publicar pontualidade fabricada"
+    "name": "propaga erro da agregacao em vez de publicar pontualidade fabricada"
    },
    {
     "file": "src/hooks/__tests__/useTrackingHistory.test.ts",
@@ -53467,6 +53631,80 @@
      "v_oldest"
     ]
    },
+   "get_sla_metrics": {
+    "args": "p_from timestamptz, p_now timestamptz DEFAULT now(",
+    "returns": "TABLE (\n  total_orders         bigint,\n  total_active         bigint,\n  on_time              bigint,\n  late                 bigint,\n  at_risk              bigint,\n  measured             bigint,\n  avg_delivery_minutes integer,\n  fastest_delivery     integer,\n  slowest_delivery     integer,\n  status_breakdown     jsonb,\n  hourly_stats         jsonb\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206200000_sla_metrics_rpc.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "WITH base AS ( SELECT o.status, o.created_at, o.scheduled_at, o.actual_delivery, o.estimated_delivery, o.delay_minutes FROM public.lalamove_orders o WHERE o.created_at >= p_from ), cls AS ( SELECT b.*, (b.actual_delivery IS NOT NULL AND upper(b.status) IN ('COMPLETED', 'DELIVERED', 'FINISHED')) AS entregue, COALESCE(b.estimated_delivery, b.scheduled_at) AS prazo FROM base b ), pont AS ( SELECT c.*, (c.entregue AND (c.prazo IS NOT NULL OR c.delay_minutes IS NOT NULL)) AS mensuravel, CASE WHEN c.entregue AND (c.prazo IS NOT NULL OR c.delay_minutes IS NOT NULL) THEN CASE WHEN c.prazo IS NULL THEN COALESCE(c.delay_minutes, 0) <= 0 ELSE c.actual_delivery <= c.prazo END ELSE NULL END AS no_prazo F …",
+    "raises": [],
+    "tables": [
+     "base",
+     "cls",
+     "dur",
+     "lalamove_orders",
+     "pont",
+     "por_hora",
+     "por_status",
+     "totais"
+    ]
+   },
+   "aprovar_motorista_da_fila": {
+    "args": "p_approval_id uuid, p_notes text DEFAULT NULL",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'aprovacao exige usuario autenticado' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = 'APPROVED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Aprovado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = 'APPROVED' WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPTION 'motorista nao esta mais aguardando aprovacao' USING ERR …",
+    "raises": [
+     "aprovacao exige usuario autenticado",
+     "motorista nao esta mais aguardando aprovacao"
+    ],
+    "tables": [
+     "driver_approval_queue",
+     "drivers",
+     "v_driver_id"
+    ]
+   },
+   "rejeitar_motorista_da_fila": {
+    "args": "p_approval_id uuid, p_notes text DEFAULT NULL",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'rejeicao exige usuario autenticado' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = 'REJECTED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Rejeitado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = 'BLOCKED' WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPTION 'motorista nao esta mais aguardando aprovacao' USING ERRC …",
+    "raises": [
+     "rejeicao exige usuario autenticado",
+     "motorista nao esta mais aguardando aprovacao"
+    ],
+    "tables": [
+     "driver_approval_queue",
+     "drivers",
+     "v_driver_id"
+    ]
+   },
+   "classificar_motorista_da_fila": {
+    "args": "p_approval_id uuid, p_queue_status public.approval_status, p_driver_status public.driver_status, p_risk_level text, p_risk_score numeric, p_notes text, p_blacklist_reason text, p_whitelisted boolean",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'classificacao exige usuario autenticado' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = p_queue_status, reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = p_notes WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = p_driver_status, whitelisted = p_whitelisted, blacklisted = NOT p_whitelisted, risk_level = p_risk_level, risk_score = p_risk_score, blacklist_reason = p_blacklist_reason WHERE id = v_driver_id AND status = 'PENDING_APPROVAL …",
+    "raises": [
+     "classificacao exige usuario autenticado",
+     "motorista nao esta mais aguardando aprovacao"
+    ],
+    "tables": [
+     "driver_approval_queue",
+     "drivers",
+     "v_driver_id"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -53734,6 +53972,36 @@
     "function": "get_http_cron_health",
     "msg": "Janela maxima de 6 horas: o pg_net purga net._http_response antes disso",
     "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "aprovacao exige usuario autenticado",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "rejeicao exige usuario autenticado",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "classificacao exige usuario autenticado",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
    },
    {
     "function": "assert_true",
@@ -54404,6 +54672,13 @@
       "escreve:src/hooks/usePushNotifications.ts",
       "escreve:src/pages/DashboardRedesigned.tsx"
      ],
+     "DRIVER_STOPPED": [
+      "compara:src/hooks/usePredictiveAnalysis.ts",
+      "escreve:supabase/functions/check-driver-alerts/index.ts",
+      "filtra:src/components/dashboard/OrdersTable.tsx",
+      "filtra:src/hooks/usePredictiveAnalysis.ts",
+      "filtra:supabase/functions/check-driver-alerts/index.ts"
+     ],
      "block": [
       "escreve:src/components/drivers/BulkActions.tsx"
      ],
@@ -54569,6 +54844,11 @@
      "route_deviation": [
       "escreve:src/hooks/usePredictiveAnalysis.ts"
      ],
+     "ROUTE_DEVIATION": [
+      "compara:src/hooks/usePredictiveAnalysis.ts",
+      "escreve:supabase/functions/check-driver-alerts/index.ts",
+      "filtra:supabase/functions/check-driver-alerts/index.ts"
+     ],
      "test": [
       "escreve:src/hooks/usePushNotifications.ts"
      ],
@@ -54648,16 +54928,8 @@
       "escreve:supabase/functions/bitrix24-process-queue/concurrency.ts",
       "escreve:supabase/functions/bitrix24-process-queue/index.ts"
      ],
-     "DRIVER_STOPPED": [
-      "escreve:supabase/functions/check-driver-alerts/index.ts",
-      "filtra:supabase/functions/check-driver-alerts/index.ts"
-     ],
      "SUPPLIER_DELAY_NOTICE": [
       "escreve:supabase/functions/check-driver-alerts/index.ts"
-     ],
-     "ROUTE_DEVIATION": [
-      "escreve:supabase/functions/check-driver-alerts/index.ts",
-      "filtra:supabase/functions/check-driver-alerts/index.ts"
      ],
      "MISSING_POD": [
       "escreve:supabase/functions/check-driver-alerts/index.ts",
@@ -54757,28 +55029,12 @@
       "compara:supabase/functions/lalamove-uapi/index.ts",
       "escreve:src/hooks/useMFA.ts"
      ],
-     "ON_GOING": [
-      "compara:src/components/dashboard/OrdersTable.tsx",
-      "compara:src/components/orders/OrderDetailModal.tsx",
-      "compara:src/hooks/usePredictiveAnalysis.ts",
-      "compara:src/pages/orders/OrderCard.tsx",
-      "escreve:supabase/functions/lalamove-api/index.ts",
-      "filtra:src/hooks/useDashboardStats.ts",
-      "filtra:src/hooks/usePredictiveAnalysis.ts",
-      "filtra:supabase/functions/route-analyzer/index.ts"
-     ],
-     "PICKED_UP": [
-      "compara:src/components/dashboard/OrdersTable.tsx",
-      "compara:src/lib/lalamoveOrderEdit.ts",
-      "escreve:supabase/functions/lalamove-webhook/index.ts"
-     ],
      "COMPLETED": [
       "compara:src/components/dashboard/OrdersTable.tsx",
       "compara:src/hooks/useAnalyticsData.ts",
       "compara:src/hooks/useCommandPaletteSearch.ts",
       "compara:src/hooks/useDeliveryHeatmapData.ts",
       "compara:src/hooks/useDeliveryMetrics.ts",
-      "compara:src/hooks/useSLAMetrics.ts",
       "compara:src/pages/DashboardRedesigned.tsx",
       "compara:src/pages/JobQueuePage.tsx",
       "compara:src/pages/reports/useReportData.ts",
@@ -54786,13 +55042,21 @@
       "filtra:src/hooks/useDashboardStats.ts",
       "filtra:src/hooks/useJobQueue.ts"
      ],
+     "ON_GOING": [
+      "compara:src/components/dashboard/OrdersTable.tsx",
+      "compara:src/components/orders/OrderDetailModal.tsx",
+      "compara:src/pages/orders/OrderCard.tsx",
+      "escreve:supabase/functions/lalamove-api/index.ts",
+      "filtra:src/hooks/useDashboardStats.ts",
+      "filtra:src/hooks/usePredictiveAnalysis.ts",
+      "filtra:supabase/functions/route-analyzer/index.ts"
+     ],
      "WHITELIST": [
       "compara:src/components/drivers/DriverProfileModal.tsx",
       "compara:src/hooks/useMetrics.ts",
       "compara:src/pages/DriversPage.tsx",
       "compara:src/pages/drivers/DriverCard.tsx",
       "compara:supabase/functions/evaluate-driver/index.ts",
-      "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts"
      ],
      "BLACKLIST": [
@@ -54802,7 +55066,6 @@
       "compara:src/pages/DriversPage.tsx",
       "compara:src/pages/drivers/DriverCard.tsx",
       "compara:supabase/functions/evaluate-driver/index.ts",
-      "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts"
      ],
      "APPROVED": [
@@ -54813,7 +55076,6 @@
       "compara:src/pages/DriversPage.tsx",
       "compara:src/pages/approvals/ApprovalCard.tsx",
       "compara:src/pages/drivers/DriverCard.tsx",
-      "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts",
       "filtra:src/hooks/useApprovalActions.ts",
       "filtra:src/hooks/usePendingApprovals.ts"
@@ -54826,8 +55088,7 @@
       "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts",
       "escreve:supabase/functions/evaluate-driver/index.ts",
-      "escreve:supabase/functions/lalamove-webhook/index.ts",
-      "filtra:src/hooks/useApprovalActions.ts"
+      "escreve:supabase/functions/lalamove-webhook/index.ts"
      ],
      "BLOCKED": [
       "compara:src/components/drivers/DriverProfileModal.tsx",
@@ -54836,7 +55097,6 @@
       "compara:src/pages/DriversPage.tsx",
       "compara:src/pages/drivers/DriverCard.tsx",
       "compara:supabase/migrations/20251226020000_create_materialized_views_cache.sql",
-      "escreve:src/hooks/useApprovalActions.ts",
       "escreve:src/hooks/useDrivers.ts",
       "escreve:supabase/functions/evaluate-driver/index.ts",
       "filtra:src/hooks/useApprovalActions.ts"
@@ -54907,20 +55167,19 @@
       "escreve:src/hooks/usePendingApprovals.ts",
       "escreve:src/types/index.ts",
       "escreve:supabase/functions/evaluate-driver/index.ts",
-      "filtra:src/hooks/useApprovalActions.ts",
       "filtra:src/hooks/useCommandPaletteSearch.ts",
       "filtra:src/hooks/useDashboardStats.ts",
       "filtra:src/hooks/useJobQueue.ts",
       "filtra:src/hooks/usePendingApprovals.ts",
       "filtra:src/hooks/usePredictiveAnalysis.ts",
       "filtra:src/hooks/useSLAMetrics.ts",
-      "filtra:src/hooks/useSidebarCounts.ts"
+      "filtra:src/hooks/useSidebarCounts.ts",
+      "filtra:supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
      ],
      "REJECTED": [
       "compara:src/hooks/useDeliveryMetrics.ts",
       "compara:src/hooks/useMetrics.ts",
       "compara:src/hooks/useRealtimeSubscriptions.ts",
-      "escreve:src/hooks/useApprovalActions.ts",
       "filtra:src/hooks/useApprovalActions.ts",
       "filtra:src/hooks/usePendingApprovals.ts"
      ],
@@ -54997,6 +55256,10 @@
      ],
      "number": [
       "compara:src/lib/geo-gateway.ts"
+     ],
+     "PICKED_UP": [
+      "compara:src/lib/lalamoveOrderEdit.ts",
+      "escreve:supabase/functions/lalamove-webhook/index.ts"
      ],
      "DELIVERING": [
       "compara:src/lib/lalamoveOrderEdit.ts"
@@ -55206,6 +55469,22 @@
      ],
      "error": [
       "escreve:supabase/functions/bitrix24-process-queue/index.ts"
+     ]
+    },
+    "p_driver_status": {
+     "WHITELIST": [
+      "escreve:src/hooks/useApprovalActions.ts"
+     ],
+     "BLACKLIST": [
+      "escreve:src/hooks/useApprovalActions.ts"
+     ]
+    },
+    "p_queue_status": {
+     "APPROVED": [
+      "escreve:src/hooks/useApprovalActions.ts"
+     ],
+     "REJECTED": [
+      "escreve:src/hooks/useApprovalActions.ts"
      ]
     },
     "refresh_status": {
@@ -56742,18 +57021,22 @@
    "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
    "supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql",
    "supabase/migrations/20261204130000_http_cron_health.sql",
-   "supabase/migrations/20261206180000_cron_rotate_tokens.sql"
+   "supabase/migrations/20261206180000_cron_rotate_tokens.sql",
+   "supabase/migrations/20261206200000_sla_metrics_rpc.sql",
+   "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
   ],
   "security_definer_fns": [
    "acknowledge_alert",
    "admin_assign_user_role",
    "admin_list_user_roles",
    "admin_revoke_user_role",
+   "aprovar_motorista_da_fila",
    "cache_view_count",
    "can_run_db_diagnostics",
    "check_login_lockout",
    "check_login_lockout_v2",
    "claim_alert_notification",
+   "classificar_motorista_da_fila",
    "cleanup_expired_tokens",
    "cleanup_old_audit_logs",
    "cleanup_old_cron_logs",
@@ -56808,6 +57091,7 @@
    "record_messaging_usage",
    "refresh_cache_view",
    "refresh_geo_jobs",
+   "rejeitar_motorista_da_fila",
    "resume_cron_job",
    "rollup_contract_version_usage",
    "run_daily_cleanup",
@@ -59491,6 +59775,78 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204130000_http_cron_health.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_sla_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206200000_sla_metrics_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_sla_metrics",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206200000_sla_metrics_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_sla_metrics",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206200000_sla_metrics_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
    }
   ],
   "guards": [
@@ -66998,21 +67354,24 @@
   },
   "src/components/dashboard/OrdersTable.tsx": {
    "path": "src/components/dashboard/OrdersTable.tsx",
-   "lines": 511,
+   "lines": 559,
    "exports": [
     "const OrdersTable"
    ],
+   "tables": [
+    {
+     "table": "alerts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "alerts": [
+     "is_dismissed",
+     "order_id",
+     "type"
+    ]
+   },
    "status_values": [
-    {
-     "field": "status",
-     "value": "ON_GOING",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "PICKED_UP",
-     "kind": "compara"
-    },
     {
      "field": "status",
      "value": "COMPLETED",
@@ -67037,6 +67396,11 @@
      "field": "status",
      "value": "ON_GOING",
      "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "DRIVER_STOPPED",
+     "kind": "filtra"
     }
    ]
   },
@@ -67059,7 +67423,7 @@
   },
   "src/components/dashboard/__tests__/OrdersTable.test.tsx": {
    "path": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
-   "lines": 76,
+   "lines": 154,
    "is_test": true,
    "tests": [
     "OrdersTable - rotulo de status",
@@ -67067,7 +67431,14 @@
     "mantem os rotulos que ja existiam",
     "OrdersTable - icone do veiculo",
     "mostra o icone de %s",
-    "nao deixa a celula do veiculo vazia para um tipo desconhecido"
+    "nao deixa a celula do veiculo vazia para um tipo desconhecido",
+    "OrdersTable - alerta do Guardian (etapa 125)",
+    "tolerancia alta cadastrada no pedido nao vira ",
+    "tolerancia de desvio alta tambem nao vira ",
+    "alerta aberto do Guardian mostra ",
+    "motivo parado tem precedencia sobre desvio quando os dois estao abertos",
+    "alerta de outro pedido nao contamina este",
+    "falha na consulta de alertas nao quebra a tabela"
    ]
   },
   "src/components/drivers/AdvancedFilters.tsx": {
@@ -70599,15 +70970,11 @@
   },
   "src/hooks/useApprovalActions.ts": {
    "path": "src/hooks/useApprovalActions.ts",
-   "lines": 268,
+   "lines": 281,
    "exports": [
     "function useApprovalActions"
    ],
    "tables": [
-    {
-     "table": "driver_approval_queue",
-     "op": "select,update"
-    },
     {
      "table": "drivers",
      "op": "select"
@@ -70621,10 +70988,6 @@
      "op": "update"
     },
     {
-     "table": "drivers",
-     "op": "update"
-    },
-    {
      "table": "driver_approval_queue",
      "op": "select,update"
     },
@@ -70633,20 +70996,8 @@
      "op": "update"
     },
     {
-     "table": "drivers",
-     "op": "update"
-    },
-    {
      "table": "driver_approval_queue",
      "op": "select,update"
-    },
-    {
-     "table": "drivers",
-     "op": "update"
-    },
-    {
-     "table": "drivers",
-     "op": "update"
     },
     {
      "table": "drivers",
@@ -70654,10 +71005,6 @@
     }
    ],
    "table_cols": {
-    "driver_approval_queue": [
-     "id",
-     "status"
-    ],
     "drivers": [
      "blacklist_reason",
      "blacklisted",
@@ -70666,8 +71013,15 @@
      "risk_score",
      "status",
      "whitelisted"
+    ],
+    "driver_approval_queue": [
+     "id",
+     "status"
     ]
    },
+   "rpc": [
+    "classificar_motorista_da_fila"
+   ],
    "errors": [
     "Esta solicitacao ja foi decidida por outro usuario.",
     "Falha ao adicionar à blacklist.",
@@ -70681,113 +71035,68 @@
    ],
    "status_values": [
     {
-     "field": "status",
-     "value": "APPROVED",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "PENDING",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "PENDING_APPROVAL",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "APPROVED",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "APPROVED",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "PENDING",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "PENDING_APPROVAL",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "REJECTED",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "BLOCKED",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "PENDING",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "PENDING_APPROVAL",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "APPROVED",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
+     "field": "p_driver_status",
      "value": "WHITELIST",
      "kind": "escreve"
     },
     {
      "field": "status",
-     "value": "REJECTED",
+     "value": "PENDING",
      "kind": "escreve"
     },
     {
      "field": "status",
+     "value": "PENDING_APPROVAL",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "PENDING",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "PENDING_APPROVAL",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "PENDING",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "PENDING_APPROVAL",
+     "kind": "escreve"
+    },
+    {
+     "field": "p_queue_status",
+     "value": "APPROVED",
+     "kind": "escreve"
+    },
+    {
+     "field": "p_driver_status",
+     "value": "WHITELIST",
+     "kind": "escreve"
+    },
+    {
+     "field": "p_queue_status",
+     "value": "REJECTED",
+     "kind": "escreve"
+    },
+    {
+     "field": "p_driver_status",
      "value": "BLACKLIST",
      "kind": "escreve"
     },
     {
      "field": "status",
-     "value": "PENDING",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "PENDING",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "PENDING_APPROVAL",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "PENDING_APPROVAL",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
      "value": "APPROVED",
      "kind": "filtra"
     },
     {
      "field": "status",
      "value": "APPROVED",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "PENDING_APPROVAL",
      "kind": "filtra"
     },
     {
@@ -70798,16 +71107,6 @@
     {
      "field": "status",
      "value": "BLOCKED",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "PENDING_APPROVAL",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "PENDING_APPROVAL",
      "kind": "filtra"
     }
    ],
@@ -73679,7 +73978,7 @@
   },
   "src/hooks/usePredictiveAnalysis.ts": {
    "path": "src/hooks/usePredictiveAnalysis.ts",
-   "lines": 227,
+   "lines": 244,
    "exports": [
     "interface PredictiveAlert",
     "function usePredictiveAnalysis"
@@ -73699,6 +73998,10 @@
     },
     {
      "table": "driver_incidents",
+     "op": "select"
+    },
+    {
+     "table": "alerts",
      "op": "select"
     }
    ],
@@ -73722,6 +74025,15 @@
      "id",
      "resolved",
      "severity"
+    ],
+    "alerts": [
+     "created_at",
+     "driver_id",
+     "id",
+     "is_dismissed",
+     "metadata",
+     "order_id",
+     "type"
     ]
    },
    "status_values": [
@@ -73771,13 +74083,13 @@
      "kind": "escreve"
     },
     {
-     "field": "status",
-     "value": "ON_GOING",
+     "field": "type",
+     "value": "DRIVER_STOPPED",
      "kind": "compara"
     },
     {
-     "field": "status",
-     "value": "ON_GOING",
+     "field": "type",
+     "value": "ROUTE_DEVIATION",
      "kind": "compara"
     },
     {
@@ -73788,6 +74100,11 @@
     {
      "field": "status",
      "value": "ON_GOING",
+     "kind": "filtra"
+    },
+    {
+     "field": "type",
+     "value": "DRIVER_STOPPED",
      "kind": "filtra"
     }
    ],
@@ -74292,16 +74609,12 @@
   },
   "src/hooks/useSLAMetrics.ts": {
    "path": "src/hooks/useSLAMetrics.ts",
-   "lines": 205,
+   "lines": 187,
    "exports": [
     "interface SLAMetrics",
     "function useSLAMetrics"
    ],
    "tables": [
-    {
-     "table": "lalamove_orders",
-     "op": "select"
-    },
     {
      "table": "active_tracking",
      "op": "select"
@@ -74316,13 +74629,6 @@
     }
    ],
    "table_cols": {
-    "lalamove_orders": [
-     "actual_delivery",
-     "created_at",
-     "estimated_delivery",
-     "scheduled_at",
-     "status"
-    ],
     "active_tracking": [
      "is_on_route",
      "is_stopped",
@@ -74339,12 +74645,10 @@
      "status"
     ]
    },
+   "rpc": [
+    "get_sla_metrics"
+   ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "COMPLETED",
-     "kind": "compara"
-    },
     {
      "field": "tracking_status",
      "value": "ACTIVE",
@@ -74358,19 +74662,13 @@
    ],
    "rule_comments": [
     "Fetch all required data in parallel",
-    "Falha de consulta nao pode virar \"100% no prazo\": quem decide o que mostrar",
-    "Pontualidade vem da fonte unica (src/lib/onTimeRate.ts): pedido sem prazo",
-    "registrado nao conta como no prazo.",
-    "Mesma regra dos outros paineis: src/lib/deliveryDuration.ts"
+    "Falha de consulta nao pode virar \"100% no prazo\": quem decide o que mostrar"
    ],
    "hooks": [
     "useSLAMetrics"
    ],
-   "temporal": [
-    "const buffer = 10 * 60 * 1000; // 10 minutes"
-   ],
    "percents": [
-    "// em vez do 100% fabricado que escondia atraso."
+    "// em vez do 100% fabricado que escondia atraso. O banco devolve `measured = 0`."
    ]
   },
   "src/hooks/useSLOAvailability.test.ts": {
@@ -75219,7 +75517,7 @@
   },
   "src/hooks/__tests__/useApprovalActions.test.tsx": {
    "path": "src/hooks/__tests__/useApprovalActions.test.tsx",
-   "lines": 141,
+   "lines": 156,
    "is_test": true,
    "tests": [
     "etapa 094: decisao da fila de aprovacao",
@@ -75524,6 +75822,20 @@
     "deve propagar erro do rpc de permissões"
    ]
   },
+  "src/hooks/__tests__/usePredictiveAnalysis.test.ts": {
+   "path": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+   "lines": 85,
+   "is_test": true,
+   "tests": [
+    "fetchAnalysisData - motorista parado e desvio (etapa 125)",
+    "tolerancia alta no pedido nao marca motorista como parado",
+    "delay alto com tolerancia folgada tambem nao marca parado",
+    "alerta DRIVER_STOPPED aberto vira motorista parado, com os minutos do alerta",
+    "alerta ROUTE_DEVIATION aberto vira desvio com a distancia do alerta",
+    "consulta so alertas de parada e desvio, e so os nao dispensados",
+    "alerta sem pedido correspondente na lista nao quebra"
+   ]
+  },
   "src/hooks/__tests__/useRateLimiting.test.ts": {
    "path": "src/hooks/__tests__/useRateLimiting.test.ts",
    "lines": 174,
@@ -75599,15 +75911,14 @@
   },
   "src/hooks/__tests__/useSLAMetrics.test.ts": {
    "path": "src/hooks/__tests__/useSLAMetrics.test.ts",
-   "lines": 156,
+   "lines": 179,
    "is_test": true,
    "tests": [
     "useSLAMetrics",
-    "deve calcular métricas SLA com pedidos completos",
-    "deve retornar onTimeRate null sem pedidos completos",
-    "deve simular 200 pedidos para stress test de statusBreakdown",
-    "deve filtrar outliers de tempo > 480 min",
-    "deve propagar erro de consulta em vez de publicar pontualidade fabricada"
+    "consome a agregacao do banco em vez de baixar as linhas",
+    "devolve onTimeRate null quando nenhuma entrega e mensuravel",
+    "mantem o statusBreakdown inteiro vindo do banco",
+    "propaga erro da agregacao em vez de publicar pontualidade fabricada"
    ]
   },
   "src/hooks/__tests__/useTrackingHistory.test.ts": {
@@ -75705,7 +76016,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 5276,
+   "lines": 5313,
    "exports": [
     "type Json",
     "type Database",
@@ -88556,9 +88867,29 @@
    "lines": 54,
    "uses_service_role": true
   },
+  "supabase/migrations/20261206200000_sla_metrics_rpc.sql": {
+   "path": "supabase/migrations/20261206200000_sla_metrics_rpc.sql",
+   "lines": 125,
+   "temporal": [
+    "AND estimated_delivery - interval '10 minutes' <= p_now"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261207090000_bitrix24_stage_mappings_status_novos.sql": {
    "path": "supabase/migrations/20261207090000_bitrix24_stage_mappings_status_novos.sql",
    "lines": 19
+  },
+  "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql": {
+   "path": "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
+   "lines": 184,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "PENDING",
+     "kind": "filtra"
+    }
+   ],
+   "uses_service_role": true
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
@@ -88617,10 +88948,48 @@
   }
  },
  "git": {
-  "sha": "49955a9643f746a9112633873ce7677ba7af6f06",
+  "sha": "0b1e5724981210fd3f679c82868e647335f6c022",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0b1e572",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(pedidos): limiar cadastrado deixa de virar alerta de motorista parado (etapa 125) (#776)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/dashboard/OrdersTable.tsx",
+     "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+     "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+     "src/hooks/usePredictiveAnalysis.ts"
+    ]
+   },
+   {
+    "sha": "2c4f92c",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(sla): painel SLA agrega no banco em vez de baixar so as primeiras 1000 linhas (etapa 216) (#746)",
+    "files": [
+     "src/hooks/__tests__/useSLAMetrics.test.ts",
+     "src/hooks/useSLAMetrics.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261206200000_sla_metrics_rpc.sql"
+    ]
+   },
+   {
+    "sha": "9b1fb11",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacao): decisao da fila de motorista em transacao unica e com autor (#763)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useApprovalActions.test.tsx",
+     "src/hooks/useApprovalActions.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql"
+    ]
+   },
    {
     "sha": "49955a9",
     "date": "2026-12-05",
@@ -88929,46 +89298,12 @@
      "src/hooks/__tests__/useAdvancedReports.paginacao.test.ts",
      "src/hooks/useAdvancedReports.ts"
     ]
-   },
-   {
-    "sha": "f5ccac8",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/job-worker/eta-delay.test.ts",
-     "supabase/functions/job-worker/index.ts"
-    ]
-   },
-   {
-    "sha": "4d55959",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/orders/NewOrderDialog.tsx",
-     "src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx"
-    ]
-   },
-   {
-    "sha": "1bd3946",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useLalamoveQuota.test.ts",
-     "src/hooks/useLalamoveQuota.ts",
-     "src/pages/LalamoveQuotaPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    26
+    25
    ],
    [
     ".impeccable/hook.cache.json",
@@ -88977,6 +89312,10 @@
    [
     "supabase/functions/lalamove-webhook/index.ts",
     4
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "supabase/functions/bitrix24-process-queue/index.ts",
@@ -88999,51 +89338,47 @@
     2
    ],
    [
+    "src/components/dashboard/OrdersTable.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+    1
+   ],
+   [
+    "src/hooks/usePredictiveAnalysis.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useSLAMetrics.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useSLAMetrics.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261206200000_sla_metrics_rpc.sql",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useApprovalActions.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useApprovalActions.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql",
+    1
+   ],
+   [
     "supabase/functions/lalamove-webhook/replay.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-webhook/replay.ts",
-    1
-   ],
-   [
-    "docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-webhook/signatureAggregate.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-webhook/signatureAggregate.ts",
-    1
-   ],
-   [
-    "src/hooks/useUserDevices.ts",
-    1
-   ],
-   [
-    "src/pages/ProfilePage.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20251226000003_create_job_queue.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20251226010000_create_job_queue_system.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20251226010001_configure_pg_cron.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20251226015000_create_geo_blocks.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
     1
    ]
   ]

@@ -312,6 +312,7 @@
    "src/components/ui/hover-preview.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/use-mobile.tsx",
+   "src/integrations/supabase/client.ts",
    "src/lib/format.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
@@ -1319,8 +1320,6 @@
   "src/hooks/useSLAMetrics.ts": [
    "src/hooks/useRealtimeSubscriptions.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/deliveryDuration.ts",
-   "src/lib/onTimeRate.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useSLOMetrics.ts": [

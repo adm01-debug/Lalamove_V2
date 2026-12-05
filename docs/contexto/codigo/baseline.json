@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "49955a9643f746a9112633873ce7677ba7af6f06",
+  "commit": "0b1e5724981210fd3f679c82868e647335f6c022",
   "branch": "main",
-  "data_commit": "2026-12-05T09:33:27-03:00",
+  "data_commit": "2026-12-05T09:36:17-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0b1e572",
+    "data": "2026-12-05",
+    "assunto": "fix(pedidos): limiar cadastrado deixa de virar alerta de motorista parado (etapa 125) (#776)"
+   },
+   {
+    "sha": "2c4f92c",
+    "data": "2026-12-05",
+    "assunto": "feat(sla): painel SLA agrega no banco em vez de baixar so as primeiras 1000 linhas (etapa 216) (#746)"
+   },
+   {
+    "sha": "9b1fb11",
+    "data": "2026-12-05",
+    "assunto": "fix(aprovacao): decisao da fila de motorista em transacao unica e com autor (#763)"
+   },
    {
     "sha": "49955a9",
     "data": "2026-12-05",
@@ -116,28 +131,13 @@
     "sha": "f010daf",
     "data": "2026-12-05",
     "assunto": "fix(pedidos): cartoes de estatistica contam no banco, nao na pagina de 20 (etapa 230) (#751)"
-   },
-   {
-    "sha": "436a607",
-    "data": "2026-12-05",
-    "assunto": "fix(paineis): totais vem de count exato no banco, nao da fatia de 1000 (etapa 215) (#748)"
-   },
-   {
-    "sha": "43f75f1",
-    "data": "2026-12-05",
-    "assunto": "test(priority-fee): protege a guarda que impede taxa fantasma quando a Lalamove recusa (etapa 073) (#749)"
-   },
-   {
-    "sha": "b99eeea",
-    "data": "2026-12-05",
-    "assunto": "docs(progresso): marca 027, 073, 215, 216 e 270 como resolvidas (#750)"
    }
   ],
-  "arquivos_mudados_7d": 472,
+  "arquivos_mudados_7d": 475,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 130
+    "mudancas": 132
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 59
+    "mudancas": 57
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 53
+    "mudancas": 56
    },
    {
     "pasta": "src/components/orders",
@@ -180,15 +180,15 @@
     "mudancas": 24
    },
    {
+    "pasta": "src/components/dashboard",
+    "mudancas": 23
+   },
+   {
     "pasta": "supabase/functions/lalamove-uapi",
     "mudancas": 22
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 21
-   },
-   {
-    "pasta": "src/components/dashboard",
     "mudancas": 21
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 130
+    "mudancas": 132
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -258,10 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useDrivers.ts",
     "mudancas": 6
    },
@@ -290,6 +286,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/new-device-alert/index.ts",
     "mudancas": 6
    },
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1318,
-  "arquivos_codigo": 868,
-  "linhas_codigo": 157998,
+  "arquivos_total": 1321,
+  "arquivos_codigo": 869,
+  "linhas_codigo": 158296,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -322,9 +322,9 @@
   "hooks": 100,
   "edge_functions": 28,
   "tabelas": 92,
-  "migrations": 232,
+  "migrations": 234,
   "cron_jobs": 24,
-  "testes": 288,
+  "testes": 289,
   "workflows": 6,
   "scripts": 110,
   "docs_md": 118
@@ -528,11 +528,11 @@
   },
   "src/components": {
    "arquivos": 177,
-   "linhas": 31473
+   "linhas": 31599
   },
   "src/hooks": {
-   "arquivos": 135,
-   "linhas": 21984
+   "arquivos": 136,
+   "linhas": 22119
   },
   "src/i18n": {
    "arquivos": 1,
@@ -540,7 +540,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 5421
+   "linhas": 5458
   },
   "src/lib": {
    "arquivos": 83,
@@ -590,7 +590,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 5276
+   "linhas": 5313
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
@@ -669,6 +669,10 @@
    "linhas": 583
   },
   {
+   "arquivo": "src/components/dashboard/OrdersTable.tsx",
+   "linhas": 559
+  },
+  {
    "arquivo": "src/pages/AdminTelemetriaPage.tsx",
    "linhas": 547
   },
@@ -683,10 +687,6 @@
   {
    "arquivo": "src/pages/NotificationHistoryPage.tsx",
    "linhas": 529
-  },
-  {
-   "arquivo": "src/pages/RolesPage.tsx",
-   "linhas": 520
   }
  ],
  "qualidade": {

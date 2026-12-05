@@ -610,13 +610,15 @@
    "hooks_exportados": [
     "useApprovalActions"
    ],
-   "linhas": 268,
+   "linhas": 281,
    "dominio": "hooks",
    "tabelas": [
     "driver_approval_queue",
     "drivers"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "classificar_motorista_da_fila"
+   ],
    "edges": [],
    "hooks_internos": [
     "useMutation",
@@ -1908,9 +1910,10 @@
    "hooks_exportados": [
     "usePredictiveAnalysis"
    ],
-   "linhas": 227,
+   "linhas": 244,
    "dominio": "hooks",
    "tabelas": [
+    "alerts",
     "driver_approval_queue",
     "driver_incidents",
     "drivers",
@@ -1927,7 +1930,7 @@
    "usado_por_arquivos": [
     "src/components/alerts/PredictiveAlerts.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePrefetch.ts",
@@ -2284,15 +2287,16 @@
    "hooks_exportados": [
     "useSLAMetrics"
    ],
-   "linhas": 205,
+   "linhas": 187,
    "dominio": "hooks",
    "tabelas": [
     "active_tracking",
     "alerts",
-    "driver_approval_queue",
-    "lalamove_orders"
+    "driver_approval_queue"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sla_metrics"
+   ],
    "edges": [],
    "hooks_internos": [
     "useCallback",

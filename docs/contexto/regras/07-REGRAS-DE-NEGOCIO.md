@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `49955a9643` · branch `main` · 2026-12-05 12:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0b1e572498` · branch `main` · 2026-12-05 13:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -609,6 +609,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_http_cron_health` | Acesso negado: requer papel de administrador | `supabase/migrations/20261204130000_http_cron_health.sql` |
 | `get_http_cron_health` | Janela invalida: use um intervalo positivo | `supabase/migrations/20261204130000_http_cron_health.sql` |
 | `get_http_cron_health` | Janela maxima de 6 horas: o pg_net purga net._http_response antes disso | `supabase/migrations/20261204130000_http_cron_health.sql` |
+| `aprovar_motorista_da_fila` | aprovacao exige usuario autenticado | `supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql` |
+| `aprovar_motorista_da_fila` | motorista nao esta mais aguardando aprovacao | `supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql` |
+| `rejeitar_motorista_da_fila` | rejeicao exige usuario autenticado | `supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql` |
+| `rejeitar_motorista_da_fila` | motorista nao esta mais aguardando aprovacao | `supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql` |
+| `classificar_motorista_da_fila` | classificacao exige usuario autenticado | `supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql` |
+| `classificar_motorista_da_fila` | motorista nao esta mais aguardando aprovacao | `supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql` |
 | `assert_true` | FALHOU: % | `supabase/tests/02_scenarios.sql` |
 
 ## E. Estados, máquinas de estado e transições
@@ -666,7 +672,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `DAMAGE` | compara | `supabase/functions/_shared/messaging/inbound-actions.ts` |
 | `type` | `DRIVER_BLOCKED` | escreve | `supabase/functions/evaluate-driver/index.ts` |
 | `type` | `DRIVER_NO_CONFIRMATION` | escreve, filtra | `supabase/functions/_shared/messaging/auto-notices.ts`<br>`supabase/functions/zapp-callback/inbound-exec.ts` |
-| `type` | `DRIVER_STOPPED` | escreve, filtra | `supabase/functions/check-driver-alerts/index.ts` |
+| `type` | `DRIVER_STOPPED` | compara, escreve, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/hooks/usePredictiveAnalysis.ts`<br>`supabase/functions/check-driver-alerts/index.ts` |
 | `type` | `Feature` | escreve | `src/components/map/LiveMap.tsx`<br>`src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/hooks/useMapMarkers.ts`<br>`src/components/map/mapLayers.ts`<br>`src/components/reports/GeoHeatmap.tsx`<br>… +2 |
 | `type` | `FeatureCollection` | escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/mapLayers.ts`<br>`src/components/reports/GeoHeatmap.tsx`<br>`src/hooks/useMapbox.ts`<br>`src/pages/HeatmapPage.tsx` |
 | `type` | `GEO_BUDGET_WARNING` | escreve | `supabase/functions/geo-gateway/index.ts` |
@@ -679,7 +685,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `ORDER_CANCELLED` | escreve | `supabase/functions/lalamove-api/index.ts` |
 | `type` | `Point` | compara, escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/orders/AddressAutocomplete.tsx`<br>`src/components/reports/GeoHeatmap.tsx`<br>`src/hooks/useMapbox.ts`<br>`src/pages/HeatmapPage.tsx` |
 | `type` | `Polygon` | escreve | `src/components/map/LiveMap.tsx`<br>`src/components/map/mapLayers.ts`<br>`src/hooks/useMapbox.ts` |
-| `type` | `ROUTE_DEVIATION` | escreve, filtra | `supabase/functions/check-driver-alerts/index.ts` |
+| `type` | `ROUTE_DEVIATION` | compara, escreve, filtra | `src/hooks/usePredictiveAnalysis.ts`<br>`supabase/functions/check-driver-alerts/index.ts` |
 | `type` | `SKIP_WAITING` | compara, escreve | `public/sw.js`<br>`src/hooks/useServiceWorker.ts` |
 | `type` | `SUPPLIER_DELAY_NOTICE` | escreve | `supabase/functions/check-driver-alerts/index.ts` |
 | `type` | `TEST` | escreve | `supabase/functions/test-notification/index.ts` |
@@ -758,10 +764,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `ALL` | compara | `src/hooks/useNotificationHistory.ts`<br>`src/hooks/useRecentOrders.ts`<br>`src/pages/DriversPage.tsx`<br>`src/pages/IncidentsPage.tsx`<br>`src/pages/OrdersPage.tsx` |
 | `status` | `APPROVED` | compara, escreve, filtra | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +5 |
 | `status` | `ASSIGNING_DRIVER` | compara, escreve, filtra | `src/lib/lalamoveOrderEdit.ts`<br>`supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
-| `status` | `BLACKLIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/components/drivers/DriverProfileTabs.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +3 |
+| `status` | `BLACKLIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/components/drivers/DriverProfileTabs.tsx`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/DriversPage.tsx`<br>… +2 |
 | `status` | `BLOCKED` | compara, escreve, filtra | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +4 |
 | `status` | `CANCELLED` | compara, escreve | `src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/pages/reports/useReportData.ts`<br>`supabase/functions/evaluate-driver/index.ts`<br>`supabase/functions/lalamove-api/index.ts` |
-| `status` | `COMPLETED` | compara, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/hooks/useAnalyticsData.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useDeliveryHeatmapData.ts`<br>… +7 |
+| `status` | `COMPLETED` | compara, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/hooks/useAnalyticsData.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useDeliveryHeatmapData.ts`<br>… +6 |
 | `status` | `DELIVERING` | compara | `src/lib/lalamoveOrderEdit.ts` |
 | `status` | `DRIVER_CHANGED` | escreve | `supabase/functions/lalamove-api/index.ts` |
 | `status` | `Disponível` | compara | `src/components/ui/hover-preview.tsx` |
@@ -771,13 +777,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `ON_GOING` | compara, escreve, filtra | `src/components/dashboard/OrdersTable.tsx`<br>`src/components/orders/OrderDetailModal.tsx`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/usePredictiveAnalysis.ts`<br>`src/pages/orders/OrderCard.tsx`<br>… +2 |
 | `status` | `OPEN` | compara | `src/pages/IncidentsPage.tsx` |
 | `status` | `OVER_QUERY_LIMIT` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
-| `status` | `PENDING` | compara, escreve, filtra | `src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useJobQueue.ts`<br>`src/hooks/useMetrics.ts`<br>… +7 |
-| `status` | `PENDING_APPROVAL` | compara, escreve, filtra | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/DriversPage.tsx`<br>… +3 |
-| `status` | `PICKED_UP` | compara, escreve | `src/components/dashboard/OrdersTable.tsx`<br>`src/lib/lalamoveOrderEdit.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
+| `status` | `PENDING` | compara, escreve, filtra | `src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useJobQueue.ts`<br>`src/hooks/useMetrics.ts`<br>… +8 |
+| `status` | `PENDING_APPROVAL` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/DriversPage.tsx`<br>… +3 |
+| `status` | `PICKED_UP` | compara, escreve | `src/lib/lalamoveOrderEdit.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
 | `status` | `PROCESSING` | compara | `src/pages/JobQueuePage.tsx` |
-| `status` | `REJECTED` | compara, escreve, filtra | `src/hooks/useApprovalActions.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/hooks/useMetrics.ts`<br>`src/hooks/usePendingApprovals.ts`<br>`src/hooks/useRealtimeSubscriptions.ts` |
+| `status` | `REJECTED` | compara, filtra | `src/hooks/useApprovalActions.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/hooks/useMetrics.ts`<br>`src/hooks/usePendingApprovals.ts`<br>`src/hooks/useRealtimeSubscriptions.ts` |
 | `status` | `REQUEST_DENIED` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
-| `status` | `WHITELIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/DriversPage.tsx`<br>… +2 |
+| `status` | `WHITELIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/DriversPage.tsx`<br>`src/pages/drivers/DriverCard.tsx`<br>… +1 |
 | `status` | `ZERO_RESULTS` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
 | `status` | `all` | compara, escreve | `src/hooks/useAdvancedReports.ts`<br>`src/hooks/useMessaging.ts`<br>`src/pages/AdvancedReportsPage.tsx` |
 | `status` | `approved` | compara, escreve, filtra | `src/hooks/usePasswordResetActions.ts`<br>`src/pages/PasswordResetApprovalsPage.tsx` |
@@ -847,6 +853,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `sync_status` | `error` | escreve | `supabase/functions/bitrix24-process-queue/index.ts` |
 | `sync_status` | `pending` | escreve, filtra | `src/hooks/healthChecks.ts`<br>`src/hooks/useBitrix24.ts`<br>`supabase/functions/bitrix24-process-queue/index.ts` |
 | `sync_status` | `success` | compara | `src/pages/Bitrix24Page.tsx` |
+| `p_driver_status` | `BLACKLIST` | escreve | `src/hooks/useApprovalActions.ts` |
+| `p_driver_status` | `WHITELIST` | escreve | `src/hooks/useApprovalActions.ts` |
+| `p_queue_status` | `APPROVED` | escreve | `src/hooks/useApprovalActions.ts` |
+| `p_queue_status` | `REJECTED` | escreve | `src/hooks/useApprovalActions.ts` |
 | `refresh_status` | `success` | escreve | `src/hooks/useCacheViews.ts` |
 | `approval_status` | `PENDING` | escreve | `src/integrations/supabase/types.ts` |
 | `pop_status` | `picked_up` | escreve | `supabase/functions/lalamove-webhook/index.ts` |
@@ -1495,7 +1505,7 @@ _nenhum item encontrado_
 | `const resistance = Math.min(diff * 0.5, threshold * 1.5);` | `src/components/ui/pull-to-refresh.tsx` |
 | `transition={{ delay: index * 0.05, duration: 0.2 }}` | `src/components/ui/sparkline.tsx` |
 | `const randomDelay = Math.random() * 0.3;` | `src/hooks/useAchievementsSystem.tsx` |
-| `// em vez do 100% fabricado que escondia atraso.` | `src/hooks/useSLAMetrics.ts` |
+| `// em vez do 100% fabricado que escondia atraso. O banco devolve `measured = 0`.` | `src/hooks/useSLAMetrics.ts` |
 | `* (Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas` | `src/hooks/useSLOMetrics.ts` |
 | `* - Disponibilidade: 99.9% (razão de requisições bem-sucedidas)` | `src/hooks/useSLOMetrics.ts` |
 | `* - Taxa de falhas: 1% (proporção de requisições com erro)` | `src/hooks/useSLOMetrics.ts` |
@@ -1735,7 +1745,6 @@ _nenhum item encontrado_
 | `}, { timeout: 2000 });` | `src/hooks/usePrefetch.ts` |
 | `setTimeout(() => notification.close(), 10000);` | `src/hooks/usePushNotifications.ts` |
 | `staleTime: 60 * 60 * 1000, // 1 hour` | `src/hooks/useRiskRules.ts` |
-| `const buffer = 10 * 60 * 1000; // 10 minutes` | `src/hooks/useSLAMetrics.ts` |
 | `'1h': 60 * 60 * 1000,` | `src/hooks/useSLOMetrics.ts` |
 | `'24h': 24 * 60 * 60 * 1000,` | `src/hooks/useSLOMetrics.ts` |
 | `'30d': 30 * 24 * 60 * 60 * 1000,` | `src/hooks/useSLOMetrics.ts` |
@@ -1806,6 +1815,7 @@ _nenhum item encontrado_
 | `expires_at timestamptz NOT NULL DEFAULT now() + interval '6 hours',` | `supabase/migrations/20261126140000_uapi_snapshot.sql` |
 | `IF p_window > interval '6 hours' THEN` | `supabase/migrations/20261204130000_http_cron_health.sql` |
 | `IF p_window IS NULL OR p_window <= interval '0 seconds' THEN` | `supabase/migrations/20261204130000_http_cron_health.sql` |
+| `AND estimated_delivery - interval '10 minutes' <= p_now` | `supabase/migrations/20261206200000_sla_metrics_rpc.sql` |
 
 ### H.3 Limites de paginação
 
@@ -2215,7 +2225,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2273 testes em 235 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2286 testes em 236 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2270,6 +2280,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/messaging/inbound.test.ts` | 14 | etapa 113: id da opcao tem prioridade sobre qualquer palavra · etapa 113: digito escolhe a opcao oferecida no envio · etapa 113: digito sem mapa de opcoes nao vira escolha · etapa 113: variacoes de chegada caem na mesma intencao … |
 | `supabase/functions/geo-gateway/error-monitor.test.ts` | 14 | shouldAlert: taxa abaixo do limite não dispara · shouldAlert: taxa exatamente no limite não dispara (é > 5%, não >=) · shouldAlert: taxa acima do limite dispara · shouldAlert: amostra pequena não dispara mesmo com 100% de erro … |
 | `scripts/db-audit/database-identity.test.mjs` | 13 | fingerprint versionado corresponde ao projeto oficial documentado · extrai project-ref do host direto sem depender de senha · extrai project-ref do usuario do pooler · rejeita host parecido que nao e Supabase Cloud … |
+| `src/components/dashboard/__tests__/OrdersTable.test.tsx` | 13 | OrdersTable - rotulo de status · mostra  · mantem os rotulos que ja existiam · OrdersTable - icone do veiculo … |
 | `src/hooks/useAnalyticsData.test.ts` | 13 | analyticsChange (A-059) · nao devolve variacao inventada: sem base de comparacao = null · pedidos subindo 25% · alertas caindo pela metade … |
 | `supabase/functions/lalamove-api/geocode-fallback.test.ts` | 13 | geocodeAddress devolve coordenada e place_id do gateway · geocodeAddress marca revisao quando o endereco nao tem numero · geocodeAddress marca revisao com precisao baixa · geocodeAddress nao marca revisao com precisao exact e numero … |
 | `supabase/functions/lalamove-webhook/replay.test.ts` | 13 | [idempotencia] o mesmo corpo entregue duas vezes gera a mesma chave · [idempotencia] qualquer byte diferente muda a chave · [idempotencia] a chave e SHA-256 em hexadecimal (64 chars) · [idempotencia] corpo vazio e aceito e tem chave estavel … |
@@ -2351,6 +2362,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useContractVersionUsageMonthly.test.ts` | 7 | aggregateMonthly — consolidação da série mensal de versões · retorna vazio para entrada vazia · soma múltiplos contratos por mês e versão · ordena os meses cronologicamente (ascendente) … |
 | `src/hooks/__tests__/useMapProviderPolicy.test.ts` | 7 | allowedProvidersFor · libera tudo quando a política é off (fail-open) · restrito a mapbox mantém raster gratuito e tira Google · restrito a google mantém raster gratuito e tira Mapbox … |
 | `src/hooks/__tests__/usePermissions.test.ts` | 7 | usePermissions · deve carregar roles e permissões do usuário · empurra o prazo do papel temporário para a consulta, e não para o JavaScript · deve retornar false para permissões inexistentes … |
+| `src/hooks/__tests__/usePredictiveAnalysis.test.ts` | 7 | fetchAnalysisData - motorista parado e desvio (etapa 125) · tolerancia alta no pedido nao marca motorista como parado · delay alto com tolerancia folgada tambem nao marca parado · alerta DRIVER_STOPPED aberto vira motorista parado, com os minutos do alerta … |
 | `src/hooks/__tests__/useRiskRules.test.ts` | 7 | useRiskRules · deve buscar e mapear regras de risco · deve retornar lista vazia sem regras · deve propagar erro … |
 | `src/lib/__tests__/html.test.ts` | 7 | escapeHtml · escapa as 5 entidades de HTML · escapa cada símbolo individualmente · não altera strings sem caracteres especiais … |
 | `supabase/functions/_shared/bitrix24-domain.test.ts` | 7 | normalizarHost aceita host puro e limpa esquema/caminho · normalizarHost rejeita esquema, porta, espaco interno e valores nao-string · secret vence o dominio gravado · dominio envenenado por sufixo e recusado quando o secret define o portal … |
@@ -2361,13 +2373,11 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/recipients.test.ts` | 7 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
 | `supabase/functions/simulate-driver-movement/replay.test.ts` | 7 | replay: primeiro passo pula o ponto 0 (posicao inicial) e chega ao 1 · replay: e deterministico — mesma entrada, mesma saida · replay: percorre a fixture inteira e para no ultimo ponto · replay: ETA decresce ao longo do trajeto … |
 | `src/components/auth/ProtectedRoute.mfaDefault.test.tsx` | 6 | etapa 038: ProtectedRoute exige MFA por padrão · rota que nao declara a flag nao abre para quem parou no primeiro fator · quem ainda nao tem fator cai no cadastro, nao na verificacao · etapa 038: App.tsx nao tem rota sem decisao explicita … |
-| `src/components/dashboard/__tests__/OrdersTable.test.tsx` | 6 | OrdersTable - rotulo de status · mostra  · mantem os rotulos que ja existiam · OrdersTable - icone do veiculo … |
 | `src/components/lalamove/__tests__/UapiSessionRequired.test.tsx` | 6 | sessão UAPI ausente não vira erro genérico · avisa que falta configuração, com link de configuração e retry · painel do extrato mostra o caminho de configuração em vez do erro cru da edge · painel do extrato mantém o aviso de erro para falhas que não são de sessão … |
 | `src/components/orders/OrderGeoEvents.test.tsx` | 6 | OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio) · estado vazio explica o que aparece ali em vez de sumir · lista evento com rótulo em PT-BR, distância, ETA e status · status sem destinatário é sinalizado na UI (motivo do reenvio) … |
 | `src/hooks/__tests__/healthChecks.ociosidade.test.ts` | 6 | checkRealtime · canal aberto mas caído não conta como saudável · nenhum canal inscrito fica degradado · checkCache … |
 | `src/hooks/__tests__/useDashboardStats.test.ts` | 6 | useDashboardStats · deve retornar stats padrão quando supabase retorna zeros · deve calcular onTimeRate corretamente com dados de entrega · deve consultar 7 queries do supabase … |
 | `src/hooks/__tests__/useGeoAdmin.latency.test.ts` | 6 | aggregateGeoLatency (etapa 80) · agrupa por provedor e função e calcula p50/p95 · separa provedores e funções diferentes · descarta linhas sem duração e operações que não são do geo-gateway … |
-| `src/hooks/__tests__/useSLAMetrics.test.ts` | 6 | useSLAMetrics · deve calcular métricas SLA com pedidos completos · deve retornar onTimeRate null sem pedidos completos · deve simular 200 pedidos para stress test de statusBreakdown … |
 | `src/hooks/__tests__/useTrackingHistory.test.ts` | 6 | useTrackingHistory · deve buscar histórico de tracking · deve lidar com erro graciosamente · deve limpar histórico … |
 | `src/lib/approach.test.ts` | 6 | validateApproachRadius · aceita vazio como padrao do sistema · aceita valor dentro da faixa · recusa negativo, zero, fora da faixa e decimal … |
 | `src/lib/urgency.test.tsx` | 6 | fila de aprovações — escala de urgência única · $minutos min → nível $nivel · limiares são exatamente 5, 15 e 30 minutos · $minutos min: contador e indicador concordam … |
@@ -2391,6 +2401,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/normalizeStoppedPair.test.ts` | 5 | normalizeStoppedPair (etapa 265) · empurra o critico para acima do aviso quando o aviso sobe · mantem o critico quando o aviso continua abaixo dele · puxa o aviso para baixo do critico quando o critico desce … |
 | `src/hooks/__tests__/useAdvancedReports.paginacao.test.ts` | 5 | fetchPeriodRange (etapa 217) · busca os 1500 registros do periodo, nao so a primeira pagina de 1000 · para na primeira pagina quando o periodo cabe nela · ordena por created_at e desempata por id, para a fatia nao mudar entre recargas … |
 | `src/hooks/__tests__/useAuth.cache.test.tsx` | 5 | useAuth — troca de usuário limpa o cache · SIGNED_OUT limpa o cache mesmo sem clicar em Sair · login de OUTRO usuário não herda o cache do anterior · TOKEN_REFRESHED do mesmo usuário NÃO zera o cache … |
+| `src/hooks/__tests__/useSLAMetrics.test.ts` | 5 | useSLAMetrics · consome a agregacao do banco em vez de baixar as linhas · devolve onTimeRate null quando nenhuma entrega e mensuravel · mantem o statusBreakdown inteiro vindo do banco … |
 | `src/lib/alertRuleChannel.test.ts` | 5 | pickAlertRuleRows · devolve uma linha por tipo · a linha do canal da regra vence as outras, na ordem que vierem · sem linha do canal da regra, a primeira em ordem de canal representa o tipo … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
 | `src/pages/geo-ip-aviso.test.ts` | 5 | telas de IP/geobloqueio nao prometem protecao inexistente · GeoBlockingPage avisa que a lista ainda nao e aplicada · GeoBlockingPage nao afirma bloqueio automatico global · IPWhitelistPage nao afirma que os IPs listados tem acesso permitido … |
@@ -2696,9 +2707,6 @@ _nenhum item encontrado_
 | ignoreDuplicates: gravamos apenas inserts. Regiões são determinísticas | `src/hooks/useRegionResolver.ts` |
 | Fetch all required data in parallel | `src/hooks/useSLAMetrics.ts` |
 | Falha de consulta nao pode virar "100% no prazo": quem decide o que mostrar | `src/hooks/useSLAMetrics.ts` |
-| Pontualidade vem da fonte unica (src/lib/onTimeRate.ts): pedido sem prazo | `src/hooks/useSLAMetrics.ts` |
-| registrado nao conta como no prazo. | `src/hooks/useSLAMetrics.ts` |
-| Mesma regra dos outros paineis: src/lib/deliveryDuration.ts | `src/hooks/useSLAMetrics.ts` |
 | (Antes era p95/alvo, que marcava 100% consumido quando o p95 apenas | `src/hooks/useSLOMetrics.ts` |
 | frontend. Agora ele aparece apenas em `failureSources`. | `src/hooks/useSLOMetrics.ts` |
 | Latência (apenas operações com duração medida) | `src/hooks/useSLOMetrics.ts` |
@@ -2901,4 +2909,7 @@ _nenhum item encontrado_
 | ── 4. Chamada com deadline ──────────────────────────────────────────── | `supabase/functions/lalamove-gateway/index.ts` |
 | ── 5. Telemetria de rate limit (Etapa 14) ───────────────────────────── | `supabase/functions/lalamove-gateway/index.ts` |
 | * Ação conhecida mas que não pode ser atendida sem o proxy externo. */ | `supabase/functions/lalamove-gateway/route.ts` |
-| … +67 linhas — lista completa em `context.json` | |
+| `max(updated_at)`. A regra por recurso nomeia qual tela parou de ser | `supabase/functions/lalamove-token-refresh/index.ts` |
+| Watchdog nao pode derrubar o worker de refresh. | `supabase/functions/lalamove-token-refresh/index.ts` |
+| * Regra do watchdog do snapshot UAPI, isolada do worker para poder ser testada | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
+| … +64 linhas — lista completa em `context.json` | |

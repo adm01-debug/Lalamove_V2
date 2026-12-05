@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 288,
+ "total": 289,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 9,
   "edge (deno)": 88,
   "guard (node --test)": 36,
-  "unit (vitest)": 145
+  "unit (vitest)": 146
  },
  "onde_ficam": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 85
+   "arquivos": 86
   },
   {
    "padrao": "guards em scripts/",
@@ -587,12 +587,12 @@
   {
    "arquivo": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 76,
+   "linhas": 154,
    "testa": [
     "src/components/dashboard/OrdersTable.tsx",
     "src/types/index.ts"
    ],
-   "casos": 4
+   "casos": 10
   },
   {
    "arquivo": "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
@@ -906,7 +906,7 @@
   {
    "arquivo": "src/hooks/__tests__/useApprovalActions.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 141,
+   "linhas": 156,
    "testa": [
     "src/hooks/useApprovalActions.ts"
    ],
@@ -1094,6 +1094,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 85,
+   "testa": [
+    "src/hooks/usePredictiveAnalysis.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/hooks/__tests__/useRateLimiting.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 174,
@@ -1144,12 +1153,12 @@
   {
    "arquivo": "src/hooks/__tests__/useSLAMetrics.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 156,
+   "linhas": 179,
    "testa": [
     "src/hooks/useSLAMetrics.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 5
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useTrackingHistory.test.ts",
@@ -2714,6 +2723,7 @@
   "src/hooks/useNotificationHistory.ts": 2,
   "src/hooks/usePendingApprovals.ts": 1,
   "src/hooks/usePermissions.ts": 1,
+  "src/hooks/usePredictiveAnalysis.ts": 1,
   "src/hooks/useRateLimiting.ts": 1,
   "src/hooks/useRealtimeSubscriptions.ts": 1,
   "src/hooks/useRecentOrders.ts": 2,
@@ -2941,7 +2951,6 @@
    "src/hooks/useJobQueue.ts",
    "src/hooks/useMFA.ts",
    "src/hooks/usePasswordResetActions.ts",
-   "src/hooks/usePredictiveAnalysis.ts",
    "src/hooks/usePrefetch.ts",
    "src/hooks/usePushNotifications.ts",
    "src/hooks/useQuotationExpiry.ts",

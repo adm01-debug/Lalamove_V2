@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `49955a9643f746a9112633873ce7677ba7af6f06` (2026-12-05T09:33:27-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b1e5724981210fd3f679c82868e647335f6c022` (2026-12-05T09:36:17-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (750), SQL (246), JavaScript (119), Markdown (118), JSON (38), Shell (10), YAML (9), Python (7)
+- linguagens: TypeScript (751), SQL (248), JavaScript (119), Markdown (118), JSON (38), Shell (10), YAML (9), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1318 |
-| arquivos_codigo | 868 |
-| linhas_codigo | 157998 |
+| arquivos_total | 1321 |
+| arquivos_codigo | 869 |
+| linhas_codigo | 158296 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -47,9 +47,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 100 |
 | edge_functions | 28 |
 | tabelas | 92 |
-| migrations | 232 |
+| migrations | 234 |
 | cron_jobs | 24 |
-| testes | 288 |
+| testes | 289 |
 | workflows | 6 |
 | scripts | 110 |
 | docs_md | 118 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (130), src/pages (89), src/hooks (3)
 - hooks: src/hooks (84), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (45), src/utils (5), src/integrations (4)
-- testes: supabase/functions/<edge> (90), co-localizado (__tests__) (85), guards em scripts/ (49)
+- testes: supabase/functions/<edge> (90), co-localizado (__tests__) (86), guards em scripts/ (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -73,7 +73,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | módulo | itens de menu | telas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | components/auth | 0 | 0 | 9 | 5 | 2 | 5 |
-| components/dashboard | 0 | 0 | 13 | 45 | 5 | 8 |
+| components/dashboard | 0 | 0 | 13 | 45 | 5 | 9 |
 | components/lalamove | 0 | 0 | 6 | 8 | 1 | 0 |
 | components/layout | 0 | 0 | 6 | 178 | 15 | 40 |
 | components/map | 0 | 0 | 20 | 22 | 2 | 4 |
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10749 nós · 22584 arestas · 783 comunidades · grafo do commit `49955a96`
-- comunidades maiores: cn (248), lucide-react (175), contract.ts (110), react (105), MessagingSettingsPage.tsx (103), ref_node_url (98), send-notification/index.ts (97), 4. Componentes, hooks, libs e estado — **revisado** (81), NotificationHistoryPage.tsx (77), package.json (76), dependencies (76), gerar.mjs (76)
+- 10771 nós · 22600 arestas · 772 comunidades · grafo do commit `0b1e5724`
+- comunidades maiores: cn (185), badge.tsx (169), react (158), App.tsx (141), geo-gateway/index.ts (129), AppLayout.tsx (110), vitest (103), ref_node_url (101), job-worker/index.ts (97), send-notification/index.ts (97), 4. Componentes, hooks, libs e estado — **revisado** (89), DashboardRedesigned.tsx (83)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (130)
+- docs/qa/05-PROGRESSO.md (132)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
@@ -395,6 +395,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `0b1e572` fix(pedidos): limiar cadastrado deixa de virar alerta de motorista parado (etapa 125) (#776)
+- 2026-12-05 `2c4f92c` feat(sla): painel SLA agrega no banco em vez de baixar so as primeiras 1000 linhas (etapa 216) (#746)
+- 2026-12-05 `9b1fb11` fix(aprovacao): decisao da fila de motorista em transacao unica e com autor (#763)
 - 2026-12-05 `49955a9` test(webhook): cobrir replay, idempotencia e rate limit (etapa 186) (#775)
 - 2026-12-05 `9de05fa` docs(auditoria): pendências dos docs confrontadas com código e banco (#773)
 - 2026-12-05 `166ffe5` fix(webhook): recusa anonima deixa de gravar uma linha por tentativa (etapa 050) (#772)
@@ -407,9 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-05 `216ab5c` fix(reset-senha): contadores dos cartoes param de ficar parados (#766)
 - 2026-12-05 `44eb4ae` fix(busca): uma unica regra de escape para o filtro do PostgREST (#767)
 - 2026-12-05 `4d2770f` fix(comprovante): abre a aba no clique e avisa quando o navegador bloqueia (#764)
-- 2026-12-05 `c6f016e` docs(pendencias): linha de base vira comandos verificaveis (etapa 272) (#760)
-- 2026-12-05 `d78088d` fix(relatorios): nota de motorista ausente fica null nas duas telas (etapa 269) (#755)
-- 2026-12-05 `3b6b650` fix(motoristas): detalhe do motorista deixa de mostrar dado velho apos aprovar ou bloquear (etapa 290) (#753)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

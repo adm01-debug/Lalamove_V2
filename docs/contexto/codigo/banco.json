@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 232,
+ "migrations": 234,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -127,6 +127,7 @@
   "admin_assign_user_role",
   "admin_list_user_roles",
   "admin_revoke_user_role",
+  "aprovar_motorista_da_fila",
   "audit_driver_changes",
   "cache_view_count",
   "can_run_db_diagnostics",
@@ -134,6 +135,7 @@
   "check_login_lockout",
   "check_login_lockout_v2",
   "claim_alert_notification",
+  "classificar_motorista_da_fila",
   "cleanup_expired_tokens",
   "cleanup_old_audit_logs",
   "cleanup_old_cron_logs",
@@ -171,6 +173,7 @@
   "get_queue_statistics",
   "get_queue_stats",
   "get_risk_distribution",
+  "get_sla_metrics",
   "get_top_drivers",
   "get_user_permissions",
   "get_user_roles",
@@ -210,6 +213,7 @@
   "refresh_all_caches",
   "refresh_cache_view",
   "refresh_geo_jobs",
+  "rejeitar_motorista_da_fila",
   "resume_cron_job",
   "rollup_contract_version_usage",
   "run_daily_cleanup",
@@ -1612,7 +1616,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "check-driver-alerts",
     "evaluate-driver",
@@ -6692,7 +6696,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 14,
+   "usada_no_front": 13,
    "usada_em_edges": [
     "bitrix24-sync",
     "evaluate-driver",
@@ -12421,6 +12425,11 @@
    "usada_em": 3
   },
   {
+   "nome": "classificar_motorista_da_fila",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "clear_login_attempts",
    "definida": true,
    "usada_em": 1
@@ -12467,6 +12476,11 @@
   },
   {
    "nome": "get_pending_escalations",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_sla_metrics",
    "definida": true,
    "usada_em": 1
   },
