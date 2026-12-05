@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `147677aa3e` · branch `main` · 2026-12-05 02:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bd3946fbe` · branch `main` · 2026-12-05 03:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2202,7 +2202,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2216 testes em 227 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2217 testes em 227 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2391,6 +2391,7 @@ _nenhum item encontrado_
 | `src/hooks/useNotificationHistory.test.ts` | 4 | historico de notificacoes lendo o ledger (etapa 138) · mapeia a linha de notification_messages para a timeline · linha sem telefone, alerta ou tentativa continua renderizavel · soma ledger e legado no mesmo criterio dos cards |
 | `src/hooks/__tests__/useFeatureFlags.test.ts` | 4 | useFeatureFlag · expõe isEnabled=true quando a flag existe e está habilitada · expõe isEnabled=false quando a flag existe mas está desligada · cai para false quando a flag não existe (kill-switch seguro) |
 | `src/hooks/__tests__/useIncidents.test.ts` | 4 | useIncidents · deve buscar e mapear incidentes corretamente · deve lidar com erro na busca · deve retornar lista vazia quando sem dados |
+| `src/hooks/__tests__/useLalamoveQuota.test.ts` | 4 | useLalamoveQuota · usa o count do banco quando a amostra de 2000 linhas é menor que a janela · não sinaliza truncamento quando a amostra cobre a janela · converte usage_ratio de fracao 0-1 para percentual (etapa 095) |
 | `src/hooks/__tests__/useRateLimiting.test.ts` | 4 | useRateLimiting · deve calcular estatísticas básicas corretamente · deve simular stress com 780 cenários agregados sem quebrar · deve executar blockIP com sucesso |
 | `src/lib/bitrix-config.test.ts` | 4 | isBitrixConfigured · libera o cadastro externo por padrão (nunca houve tela para gravar a flag) · respeita o desligamento explícito · volta a liberar quando religado |
 | `src/pages/NotificationHistoryPage.geo.test.tsx` | 4 | NotificationHistoryPage — avisos geo pendentes (etapa 73) · mostra evento deferred com rótulo em PT-BR, distância e ETA · mostra no_recipient e failed como casos que exigem ação · não renderiza o card quando não há evento pendente |
@@ -2413,7 +2414,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCommandPaletteSearch.papel.test.tsx` | 3 | useCommandPaletteSearch — recorte por papel (etapa 256) · viewer não recebe atalhos de admin na paleta · admin continua recebendo tudo |
 | `src/hooks/__tests__/useCronJobsHealth.test.ts` | 3 | useCronJobsHealth · deve retornar a saúde dos jobs de cron · deve propagar erro quando a RPC falha (ex.: sem permissão de admin) |
 | `src/hooks/__tests__/useDrivers.test.ts` | 3 | useDrivers · deve buscar e mapear motoristas corretamente · deve lidar com erro do supabase |
-| `src/hooks/__tests__/useLalamoveQuota.test.ts` | 3 | useLalamoveQuota · usa o count do banco quando a amostra de 2000 linhas é menor que a janela · não sinaliza truncamento quando a amostra cobre a janela |
 | `src/hooks/__tests__/useRecentOrders.export.test.ts` | 3 | fetchAllOrders (etapa 193) · aplica os filtros de status e busca, e mapeia o pedido · quando ALL e sem busca nao filtra |
 | `src/lib/riskLevel.test.ts` | 3 | riskLevelFromScore · usa os cortes do documento de regras: 2,5 / 5 / 7,5 · classifica a mesma nota sempre na mesma faixa |
 | `src/lib/__tests__/sidebarRoutes.test.ts` | 3 | menu do sidebar × rotas do App (etapa 49) · todo item de menu aponta para uma rota existente no App · itens de menu não exibem link para rota que exige papel maior (sem /unauthorized) |
@@ -2474,6 +2474,7 @@ _nenhum item encontrado_
 | `notify_delivery_contact` | `src/hooks/useGeoAdmin.ts` |
 | `invoke(` | `src/hooks/useGeoSearch.ts` |
 | `invoke(` | `src/hooks/useIncidents.ts` |
+| `notify_lalamove_quota_low` | `src/hooks/useLalamoveQuota.ts` |
 | `invoke(` | `src/hooks/useLalamoveUapi.ts` |
 | `invoke(` | `src/hooks/useMessaging.ts` |
 | `invoke(` | `src/hooks/useRegionResolver.ts` |

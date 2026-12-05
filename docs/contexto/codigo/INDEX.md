@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `147677aa3e90f4975520064b29c5ec4006390b48` (2026-12-04T23:34:41-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `1bd3946fbebeab2cba2a44554ad780532311730a` (2026-12-05T00:15:07-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1305 |
 | arquivos_codigo | 858 |
-| linhas_codigo | 156567 |
+| linhas_codigo | 156597 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10681 nós · 22438 arestas · 775 comunidades · grafo do commit `147677aa`
+- 10681 nós · 22438 arestas · 775 comunidades · grafo do commit `1bd3946f`
 - comunidades maiores: cn (294), badge.tsx (143), send-notification/index.ts (140), react (139), geo-gateway/index.ts (122), lucide-react (110), lalamove-api/index.ts (98), useLalamoveUapi.ts (97), vitest (95), DashboardRedesigned.tsx (89), ref_node_url (89), client.ts (88)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (103)
+- docs/qa/05-PROGRESSO.md (105)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
@@ -311,7 +311,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/lalamove-webhook/index.ts (10)
 - supabase/functions/external-companies/index.ts (9)
-- supabase/functions/job-worker/index.ts (9)
+- supabase/functions/job-worker/index.ts (8)
 - supabase/functions/lalamove-token-refresh/index.ts (8)
 
 ## Workflows
@@ -395,6 +395,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `1bd3946` fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)
+- 2026-12-05 `e2bd1c2` docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)
 - 2026-12-04 `147677a` fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)
 - 2026-12-04 `891b607` chore(migrations): aposenta 3 migrations da modelagem antiga (etapa 271) (#736)
 - 2026-12-04 `099e22c` fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)
@@ -408,8 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `1bc4b75` docs(ci): cabecalho do contexto diz a verdade e todo workflow declara seu bloco docs (etapa 235) (#722)
 - 2026-12-04 `faa941f` chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)
 - 2026-12-04 `9998752` fix(qa): remove 19 etapas duplicadas do progresso (319 linhas -> 300) (#728)
-- 2026-12-04 `b311f7e` perf(banco): remove tres indices redundantes (etapa 232) (#721)
-- 2026-12-04 `c0134cb` fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

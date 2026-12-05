@@ -1001,12 +1001,12 @@
   {
    "arquivo": "src/hooks/__tests__/useLalamoveQuota.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 100,
+   "linhas": 128,
    "testa": [
     "src/hooks/useLalamoveQuota.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useLoginLockout.test.ts",

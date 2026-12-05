@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)",
+   "docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)",
    "fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)",
    "chore(migrations): aposenta 3 migrations da modelagem antiga (etapa 271) (#736)",
-   "fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)",
-   "chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)",
-   "fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)"
+   "fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

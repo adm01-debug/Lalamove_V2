@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "147677aa3e90f4975520064b29c5ec4006390b48",
+  "commit": "1bd3946fbebeab2cba2a44554ad780532311730a",
   "branch": "main",
-  "data_commit": "2026-12-04T23:34:41-03:00",
+  "data_commit": "2026-12-05T00:15:07-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "1bd3946",
+    "data": "2026-12-05",
+    "assunto": "fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)"
+   },
+   {
+    "sha": "e2bd1c2",
+    "data": "2026-12-05",
+    "assunto": "docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)"
+   },
    {
     "sha": "147677a",
     "data": "2026-12-04",
@@ -121,23 +131,13 @@
     "sha": "8c79059",
     "data": "2026-12-04",
     "assunto": "fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)"
-   },
-   {
-    "sha": "6f6bfac",
-    "data": "2026-12-04",
-    "assunto": "fix(inventario): a main tem 10 required checks — corpo da PR passa a explicar como mergear (etapa 292) (#696)"
-   },
-   {
-    "sha": "a79a333",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): liga o guard de teste orfao e destrava a baseline de realtime (etapas 283, 284) (#702)"
    }
   ],
   "arquivos_mudados_7d": 439,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 103
+    "mudancas": 105
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 103
+    "mudancas": 105
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -251,7 +251,7 @@
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1305,
   "arquivos_codigo": 858,
-  "linhas_codigo": 156567,
+  "linhas_codigo": 156597,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -532,7 +532,7 @@
   },
   "src/hooks": {
    "arquivos": 132,
-   "linhas": 21509
+   "linhas": 21539
   },
   "src/i18n": {
    "arquivos": 1,
