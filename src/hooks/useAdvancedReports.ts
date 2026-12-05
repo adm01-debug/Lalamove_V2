@@ -168,6 +168,38 @@ const isCancelled = (s: string) => s === 'CANCELLED' || s === 'REJECTED' || s ==
 const ORDER_SELECT =
   'id,status,vehicle_type,total_cost,currency,cost_center,department,is_urgent,distance_meters,delay_minutes,duration_minutes,pod_received,requires_pod,delivery_address,delivery_latitude,delivery_longitude,pickup_address,customer_name,internal_order_id,lalamove_id,created_at,driver:drivers(name)';
 
+/** Limite maximo de linhas que o PostgREST devolve quando a consulta nao pede `.range()`. */
+const PAGE_SIZE = 1000;
+/** Teto de lotes para nao travar a aba num volume absurdo (mesmo criterio da exportacao de pedidos). */
+const MAX_PAGES = 20;
+
+/**
+ * Etapa 217: busca o periodo inteiro, paginando de 1000 em 1000.
+ *
+ * Antes, a consulta ia sem `.range()` e o PostgREST cortava no teto `db.max-rows`
+ * (1000 no padrao do Supabase) sem aviso: painel e exportacao descreviam so uma fatia
+ * do periodo — e a fatia mudava entre recargas por nao haver ordenacao definida.
+ */
+export async function fetchPeriodRange(startISO: string, endISO: string): Promise<OrderRow[]> {
+  const todas: OrderRow[] = [];
+  for (let pagina = 0; pagina < MAX_PAGES; pagina++) {
+    const from = pagina * PAGE_SIZE;
+    const { data, error } = await supabase
+      .from('lalamove_orders')
+      .select(ORDER_SELECT)
+      .gte('created_at', startISO)
+      .lte('created_at', endISO)
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: true })
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw error;
+    const lote = (data as unknown as OrderRow[]) ?? [];
+    todas.push(...lote);
+    if (lote.length < PAGE_SIZE) break;
+  }
+  return todas;
+}
+
 export function useAdvancedReports(filters: AdvancedReportFilters) {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -188,24 +220,17 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
 
     try {
       const [current, previous] = await Promise.all([
-        supabase
-          .from('lalamove_orders')
-          .select(ORDER_SELECT)
-          .gte('created_at', startDate.toISOString())
-          .lte('created_at', endDate.toISOString())
-          .order('created_at', { ascending: false }),
-        supabase
-          .from('lalamove_orders')
-          .select(ORDER_SELECT)
-          .gte('created_at', prevStart.toISOString())
-          .lte('created_at', prevEnd.toISOString()),
+        fetchPeriodRange(startDate.toISOString(), endDate.toISOString()),
+        // Falha na janela anterior nao deve quebrar o relatorio principal.
+        fetchPeriodRange(prevStart.toISOString(), prevEnd.toISOString()).catch((err) => {
+          logger.error('Erro ao carregar janela anterior dos relatorios:', err);
+          return [] as OrderRow[];
+        }),
       ]);
-      if (current.error) throw current.error;
-      setRows((current.data as unknown as OrderRow[]) ?? []);
-      // Falha na janela anterior não deve quebrar o relatório principal.
-      setPrevRows(previous.error ? [] : ((previous.data as unknown as OrderRow[]) ?? []));
+      setRows(current);
+      setPrevRows(previous);
     } catch (err) {
-      logger.error('Erro ao carregar relatórios avançados:', err);
+      logger.error('Erro ao carregar relatorios avancados:', err);
       setError(err instanceof Error ? err : new Error(String(err)));
       setRows([]);
       setPrevRows([]);
