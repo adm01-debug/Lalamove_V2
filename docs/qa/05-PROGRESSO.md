@@ -452,7 +452,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 159 — Operadores de busca documentados na propria tela de pedidos nunca funcionam — onda 4 — Média
 - [x] 160 — Três crons de cache documentados como ativos vêm de migration que nunca rodou, e dois apontam para materialized views que não existem em lugar nenhum — onda 4 — Baixa
   - Etapa 160: PR #642 — CRON_JOBS.md corrigido pela medicao de cron.job em producao
-- [ ] 161 — Artefatos gerados e commitados estão desatualizados: o inventário diz 54 rotas e 20 problemas, o real é 56 e 0 — onda 4 — Baixa
+- [x] 161 — Artefatos gerados e commitados estão desatualizados: o inventário diz 54 rotas e 20 problemas, o real é 56 e 0 — onda 4 — Baixa
 - [x] 162 — mapa-repo.md afirma que nenhum doc e gerado por script e que vários scripts tem service_role/PAT no codigo; as duas afirmacoes sao falsas hoje — onda 4 — Baixa
   - Etapa 162: PR #643 — mapa-repo.md sem as duas afirmacoes falsas
 - [x] 163 — Formatadores de moeda e data reescritos à mão em 12 lugares, com a moeda fixada em BRL em uma das cópias — onda 4 — Baixa

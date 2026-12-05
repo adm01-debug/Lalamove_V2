@@ -189,6 +189,10 @@ jobs:
         run: node scripts/ci/check-workflow-pins-resolvem.mjs
       - name: Matriz edge x tabela atualizada
         run: node scripts/ci/gerar-matriz-edge-tabela.mjs --check
+      # Etapa 161: o inventario e o mapa que um agente le para saber o que existe.
+      # Sem este gate ele apontava 20 problemas ja corrigidos e escondia rotas novas.
+      - name: Inventario de rotas atualizado
+        run: node scripts/inventario/gerar-rotas.mjs --check
       # Sem token o guard sai fail-closed; com GITHUB_TOKEN ele le o perimetro
       # (branch protection fica ponto cego declarado — exige administration:read).
       - name: Perimetro do repositorio igual ao baseline
