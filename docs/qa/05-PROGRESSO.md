@@ -286,7 +286,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > `Timestamp too old` (vira 409 `REPLAY_REJECTED`); epoch em segundos do topo → aceito; timestamp string numérica não
   > vira `null`; e um teste que **documenta a superfície real** — trocar `eventType` mantém a assinatura válida (por isso o
   > gate é o frescor, não a HMAC) e a captura envelhecida é recusada. `deno check` limpo.
-- [ ] 050 — O webhook grava no banco antes de qualquer autenticacao valida, com limite de requisicoes guardado so na memoria do processo e sem politica de retencao — onda 1 — Média
+- [x] 050 — O webhook grava no banco antes de qualquer autenticacao valida, com limite de requisicoes guardado so na memoria do processo e sem politica de retencao — onda 1 — Média
 - [x] 051 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a própria lista branca —
   > onda 1 — Média
   > A action de destino era escrita na query **antes** do loop que copia os `params` do chamador, e `URLSearchParams.set`
