@@ -151,7 +151,12 @@ CREATE TABLE IF NOT EXISTS public.geo_budget (
   updated_by         uuid REFERENCES auth.users(id),
   updated_at         timestamptz NOT NULL DEFAULT now()
 );
-INSERT INTO public.geo_budget (provider, monthly_limit_usd) VALUES ('google', 50.00), ('mapbox', 0.00)
+-- Etapa 210 (B-028): o mapbox nascia com 0,00 e `hard_stop = true`. Com limite zero a
+-- condicao de bloqueio (spent >= limite AND spent > 0) fica verdadeira no primeiro
+-- centavo e a de aviso (limite > 0) e falsa para sempre: o provedor padrao das funcoes
+-- de mapa desligava sem nunca ter passado pelo aviso de 80%. Alinhado ao valor real
+-- de producao (US$ 50,00 no mapbox, medido em 2026-12-05).
+INSERT INTO public.geo_budget (provider, monthly_limit_usd) VALUES ('google', 50.00), ('mapbox', 50.00)
 ON CONFLICT (provider) DO NOTHING;
 
 CREATE OR REPLACE VIEW public.geo_usage_month WITH (security_invoker = true) AS
