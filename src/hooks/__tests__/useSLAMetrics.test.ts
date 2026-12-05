@@ -53,6 +53,31 @@ function createWrapper() {
 }
 
 describe('useSLAMetrics', () => {
+
+  it('etapa 248: conta motoristas distintos, nao linhas de rastreamento', async () => {
+    // Um motorista com dois pedidos em curso: active_tracking tem duas linhas.
+    const tracking = [
+      { driver_id: 'd1', is_stopped: false, is_on_route: true, speed: 30 },
+      { driver_id: 'd1', is_stopped: false, is_on_route: true, speed: 25 },
+      { driver_id: 'd2', is_stopped: true, is_on_route: false, speed: 0 },
+    ];
+
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
+      if (table === 'active_tracking') return chainable({ data: tracking, error: null });
+      return chainable({ data: [], error: null });
+    });
+    mockRpc([slaRow()]);
+
+    const { useSLAMetrics } = await import('../useSLAMetrics');
+    const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
+
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data!.activeDrivers).toBe(2);
+    // O card "parados" continua por pedido? Nao: segue o motorista parado (d2).
+    expect(result.current.data!.stoppedDrivers).toBe(1);
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     vi.resetModules();
@@ -60,8 +85,8 @@ describe('useSLAMetrics', () => {
 
   it('consome a agregacao do banco em vez de baixar as linhas', async () => {
     const tracking = [
-      { is_stopped: false, is_on_route: true, speed: 30 },
-      { is_stopped: true, is_on_route: false, speed: 0 },
+      { driver_id: 'd1', is_stopped: false, is_on_route: true, speed: 30 },
+      { driver_id: 'd2', is_stopped: true, is_on_route: false, speed: 0 },
     ];
     const alerts = [{ severity: 'CRITICAL' }, { severity: 'WARNING' }, { severity: 'WARNING' }];
 
