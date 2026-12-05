@@ -393,7 +393,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 108 — Jobs de fila dos tipos email/whatsapp/slack nunca entregam e são marcados como concluídos — onda 3 — Média
 - [x] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
 - [x] 110 — Recalculo de risco no navegador sobrescreve o score da edge com outra matemática e ignora whitelist/blacklist — onda 3 — Média
-- [~] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
+- [x] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
 - [x] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
 - [~] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
 - [x] 114 — github-settings-baseline.json afirma que a main nao tem branch protection, e a API diz o contrario — varios workflows repetem a informacao errada — onda 3 — Média
@@ -749,16 +749,25 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   l.54-56).
 - **Validado**: `deno check` de send-notification mantem os 4 erros herdados (baseline via `git stash`).
 
-### 111 – migration aplicada a mao enquanto o codigo sobe sozinho (M-032) – `[~]`
+### 111 – migration aplicada a mao enquanto o codigo sobe sozinho (M-032) – `[x]`
 
 - **Causa**: o merge publica site e edges na hora; se a tela nova depende de uma migration que ninguem
   aplicou, ela quebra em producao. O workflow manual nao provava que foi rodado.
-- **Correcao**: job novo `migrations-applied` no `ci.yml` (so em `pull_request`): pega as migrations
-  **adicionadas** (`git diff --diff-filter=A origin/<base>...HEAD`), le
-  `supabase_migrations.schema_migrations` pela Management API com `SUPABASE_ACCESS_TOKEN` e falha listando
-  o que falta. Comentario no `apply-migrations.yml` aponta o novo consumidor do token.
-- **Validado**: `actionlint` limpo nos dois arquivos; logica simulada em shell (fora do ledger falha,
-  dentro passa); `--diff-filter=A` vazio nesta PR.
+- **Correcao**: job `migrations-gate` no `ci.yml` (roda em `pull_request`, sem token privilegiado): compara
+  **toda** migration de `supabase/migrations/` com o ledger versionado `supabase/migrations-ledger.txt` e
+  falha listando arquivo e caminho de aplicacao. O ledger e mantido igual a producao pelo passo
+  "Versionar o ledger de producao" do `migrations-pendentes.yml` (so `push` na main, onde o
+  `SUPABASE_ACCESS_TOKEN` e permitido — o guarda `check-pr-workflow-secrets.mjs` bloqueia o token em
+  workflow com `pull_request`, e foi por isso que a primeira versao, dentro do `ci.yml`, foi barrada).
+  Comparar **toda** a pasta, e nao so as adicionadas na PR, tambem denuncia migration que entrou por outro
+  merge e ficou para tras.
+- **Descoberto na execucao**: 9 migrations legitimas (etapas 216, 122, 221, 219, 233, 234, 096 e 184) estavam
+  no repo e **nao** em producao — 4 funcoes (`get_sla_metrics`, `aprovar_motorista_da_fila`,
+  `rejeitar_motorista_da_fila`, `classificar_motorista_da_fila`) nao existiam no banco. Aplicadas pela
+  Management API e registradas no ledger (237 -> 246). Hoje `pendentes: []`.
+- **Validado**: `actionlint` nos dois arquivos; `check-pr-workflow-secrets`, `workflow-invariants` e
+  `check-workflow-pins` verdes; gate simulado em shell sobre as 243 migrations (`pendentes: []`);
+  Management API confirmou HTTP 201 nos 9 arquivos e as 4 funcoes existem em producao.
 
 ### 112 – jobs de SQL fora dos required checks e teste de integracao testando codigo antigo (M-033) – `[~]`
 

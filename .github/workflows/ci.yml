@@ -232,6 +232,59 @@ jobs:
       - name: Bundle inicial dentro do budget
         run: node scripts/ci/bundle-budget.mjs
 
+  # Etapa 111 (M-032): a migration era aplicada a mao, digitando o nome do arquivo,
+  # enquanto o codigo subia sozinho no merge. Esquecer nao dava erro: dava codigo novo
+  # rodando sobre tabela e funcao velhas em producao. Agora, se a PR traz migration que
+  # ainda nao esta no ledger de producao, este required check fica vermelho e diz o
+  # nome do arquivo e o caminho (Actions -> Apply Migrations). O ledger de producao e
+  # versionado em supabase/migrations-ledger.txt, e o workflow migrations-pendentes.yml
+  # (roda so em push na main, onde o token privilegiado e permitido) o mantem igual a
+  # tabela supabase_migrations.schema_migrations.
+  migrations-gate:
+    timeout-minutes: 5
+    name: Migrations da PR ja estao em producao
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Comparar migrations da PR com o ledger versionado
+        run: |
+          set -euo pipefail
+          # Este job roda em pull_request e NAO pode receber o SUPABASE_ACCESS_TOKEN
+          # (check-pr-workflow-secrets.mjs bloqueia secret privilegiado em PR). Por
+          # isso compara com o ledger versionado, nao com a Management API.
+          LEDGER=supabase/migrations-ledger.txt
+          if [ ! -f "$LEDGER" ]; then
+            echo "::error::$LEDGER ausente: sem ele o gate nao consegue comparar com a producao e nao pode passar em falso."
+            exit 1
+          fi
+          [ -s "$LEDGER" ] || { echo "::error::$LEDGER vazio"; exit 1; }
+
+          pendentes=""
+          for path in supabase/migrations/*.sql; do
+            [ -e "$path" ] || continue
+            base=$(basename "$path")
+            version="${base%%_*}"
+            grep -qx "$version" "$LEDGER" || pendentes="$pendentes $base"
+          done
+          pendentes=$(echo "$pendentes" | xargs)
+
+          if [ -z "$pendentes" ]; then
+            echo "Toda migration do repo esta no ledger de producao." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          qtd=$(echo "$pendentes" | wc -w)
+          {
+            echo "### $qtd migration(oes) nesta branch ainda nao estao em producao"
+            echo ""
+            for m in $pendentes; do
+              echo "- \`$m\` ($(wc -l < "supabase/migrations/$m") linhas)"
+            done
+            echo ""
+            echo "Aplicar com **Actions -> Apply Migrations (manual)**, informando os nomes acima nesta ordem. Depois rode este job de novo."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::$qtd migration(oes) sem registro no ledger de producao:$pendentes"
+          exit 1
   security:
     timeout-minutes: 15
     runs-on: ubuntu-24.04
