@@ -62,6 +62,42 @@ async function installLockoutBackend(page: Page): Promise<LockoutState> {
       body: JSON.stringify(body),
     });
 
+  // Etapa 123: o front primeiro chama a edge `login-guard`, que e quem le o IP
+  // server-side. Emulamos a mesma logica para a edge e para as RPCs diretas.
+  const checkBody = () => [
+    {
+      is_locked: state.locked && remainingSeconds() > 0,
+      remaining_seconds: remainingSeconds(),
+      attempt_count: state.attempts,
+    },
+  ];
+
+  const recordBody = () => {
+    state.attempts += 1;
+    if (state.attempts >= MAX_ATTEMPTS) {
+      state.locked = true;
+      state.lockedUntil = Date.now() + LOCKOUT_SECONDS * 1000;
+    }
+    return [
+      {
+        is_locked: state.locked,
+        lockout_seconds: state.locked ? remainingSeconds() : 0,
+        attempt_count: state.attempts,
+      },
+    ];
+  };
+
+  await page.route('**/functions/v1/login-guard', async (route) => {
+    const payload = (route.request().postDataJSON() ?? {}) as { action?: string };
+    if (payload.action === 'record') return jsonRoute(route, recordBody()[0]);
+    if (payload.action === 'clear') {
+      state.attempts = 0;
+      state.locked = false;
+      state.lockedUntil = 0;
+      return jsonRoute(route, { is_locked: false, remaining_seconds: 0, attempt_count: 0 });
+    }
+    return jsonRoute(route, checkBody()[0]);
+  });
   // check_login_lockout_v2 → status atual do bloqueio.
   await page.route('**/rest/v1/rpc/check_login_lockout_v2', (route) =>
     jsonRoute(route, [

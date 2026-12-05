@@ -5,6 +5,7 @@ import { renderHook, act } from '@testing-library/react';
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     rpc: vi.fn(),
+    functions: { invoke: vi.fn() },
   },
 }));
 
@@ -14,6 +15,12 @@ import { useLoginLockout } from '../useLoginLockout';
 describe('useLoginLockout', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Por padrão a edge login-guard não está publicada: os testes existentes
+    // seguem pelo caminho direto da RPC (comportamento anterior preservado).
+    (supabase.functions.invoke as ReturnType<typeof vi.fn>).mockResolvedValue({
+      data: null,
+      error: { message: 'Failed to send a request to the Edge Function' },
+    });
   });
 
   it('deve mapear checkLockout corretamente', async () => {
@@ -142,3 +149,82 @@ describe('useLoginLockout', () => {
   });
 });
 
+
+describe('useLoginLockout — etapa 123 (IP real via edge)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('usa a edge login-guard quando ela responde e nao chama a RPC do browser', async () => {
+    const invoke = supabase.functions.invoke as ReturnType<typeof vi.fn>;
+    invoke.mockResolvedValue({
+      data: { is_locked: true, remaining_seconds: 120, attempt_count: 21 },
+      error: null,
+    });
+
+    const { result } = renderHook(() => useLoginLockout());
+    let status: Awaited<ReturnType<typeof result.current.checkLockout>> | undefined;
+    await act(async () => {
+      status = await result.current.checkLockout('user@test.com');
+    });
+
+    expect(status).toEqual({ isLocked: true, remainingSeconds: 120, attemptCount: 21 });
+    expect(invoke).toHaveBeenCalledWith('login-guard', {
+      body: { action: 'check', email: 'user@test.com' },
+    });
+    expect(supabase.rpc).not.toHaveBeenCalled();
+  });
+
+  it('manda o corpo sem IP: quem escolhe o IP e a edge, nunca o navegador', async () => {
+    const invoke = supabase.functions.invoke as ReturnType<typeof vi.fn>;
+    invoke.mockResolvedValue({
+      data: { is_locked: false, lockout_seconds: 0, attempt_count: 1 },
+      error: null,
+    });
+
+    const { result } = renderHook(() => useLoginLockout());
+    await act(async () => {
+      await result.current.recordFailedAttempt('user@test.com');
+    });
+
+    const body = invoke.mock.calls[0][1].body as Record<string, unknown>;
+    expect(body).toEqual({ action: 'record', email: 'user@test.com' });
+    expect(body).not.toHaveProperty('ip');
+    expect(body).not.toHaveProperty('p_ip_address');
+  });
+
+  it('cai para a RPC direta quando a edge nao esta publicada', async () => {
+    const invoke = supabase.functions.invoke as ReturnType<typeof vi.fn>;
+    invoke.mockResolvedValue({ data: null, error: { message: 'not found' } });
+    const rpc = supabase.rpc as ReturnType<typeof vi.fn>;
+    rpc.mockResolvedValue({
+      data: [{ is_locked: true, remaining_seconds: 45, attempt_count: 7 }],
+      error: null,
+    });
+
+    const { result } = renderHook(() => useLoginLockout());
+    let status: Awaited<ReturnType<typeof result.current.checkLockout>> | undefined;
+    await act(async () => {
+      status = await result.current.checkLockout('user@test.com');
+    });
+
+    expect(status).toEqual({ isLocked: true, remainingSeconds: 45, attemptCount: 7 });
+    expect(rpc).toHaveBeenCalledWith('check_login_lockout_v2', { p_email: 'user@test.com' });
+  });
+
+  it('nao limpa tentativas duas vezes quando a edge responde', async () => {
+    const invoke = supabase.functions.invoke as ReturnType<typeof vi.fn>;
+    invoke.mockResolvedValue({ data: { is_locked: false }, error: null });
+    const rpc = supabase.rpc as ReturnType<typeof vi.fn>;
+
+    const { result } = renderHook(() => useLoginLockout());
+    await act(async () => {
+      await result.current.clearAttempts('user@test.com');
+    });
+
+    expect(invoke).toHaveBeenCalledWith('login-guard', {
+      body: { action: 'clear', email: 'user@test.com' },
+    });
+    expect(rpc).not.toHaveBeenCalled();
+  });
+});

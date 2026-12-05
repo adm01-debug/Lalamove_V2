@@ -424,6 +424,7 @@
       ],
       "buckets": [],
       "edges": [
+        "login-guard",
         "passkey-login"
       ],
       "rpcs": [
