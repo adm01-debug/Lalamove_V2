@@ -91,6 +91,55 @@ export async function requireRole(
 }
 
 /**
+ * `true` quando o `Authorization` pertence a service_role: ou e o secret
+ * literal, ou e um JWT cujo claim `role` e `service_role` e que a Auth API
+ * aceita.
+ *
+ * A segunda forma existe por causa dos crons do Postgres: `net.http_post` monta
+ * o header a partir de `vault.decrypted_secrets` (migration 20261206180000),
+ * entao o token chega como JWT de cron e nunca bate com `SUPABASE_SERVICE_ROLE_KEY`
+ * por igualdade.
+ *
+ * O claim sozinho NAO basta: um `anon` autenticado tambem tem JWT, e o payload
+ * e legivel sem assinatura. Por isso o token ainda passa por `getUser`, que
+ * valida a assinatura no servidor.
+ */
+export async function isServiceRoleCaller(req: Request): Promise<boolean> {
+  const authHeader = req.headers.get("Authorization");
+  if (!authHeader?.startsWith("Bearer ")) return false;
+  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+  if (!token) return false;
+  if (SUPABASE_SERVICE_ROLE_KEY && token === SUPABASE_SERVICE_ROLE_KEY) return true;
+
+  const payload = decodeJwtPayload(token);
+  if (payload?.role !== "service_role") return false;
+  if (typeof payload.exp === "number" && payload.exp * 1000 <= Date.now()) return false;
+
+  const client = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await client.auth.getUser(token);
+  return !error && Boolean(data?.user);
+}
+
+/**
+ * Atalho de `requireRole` para administrador, com MFA obrigatoria.
+ *
+ * Criado na etapa 105 porque `rotate-tokens` importava `requireAdmin` desde a
+ * #427 e este export nunca existiu: o `deno check` acusava TS2305 e o deploy
+ * (`supabase functions deploy --yes`, sem typecheck no workflow) publicava a
+ * edge mesmo assim. O import nao resolvido derruba a funcao em tempo de carga,
+ * entao a rota responde 500 sem chegar a rotacionar token nenhum.
+ */
+export function requireAdmin(
+  req: Request,
+  extraHeaders: Record<string, string> = {},
+  options: { requireMfa?: boolean } = {},
+): Promise<{ error: Response | null }> {
+  return requireRole(req, ["admin"], extraHeaders, options);
+}
+
+/**
  * N?vel de garantia da sess?o (`aal2` = segundo fator validado). O `getClaims`
  * valida a assinatura, ent?o o valor n?o pode ser forjado pelo cliente.
  */
@@ -105,7 +154,7 @@ async function resolveAal(
 
 /** Payload do JWT (sem validar assinatura) ? usado s? como fallback e para
  * descartar token expirado antes de chamar a Auth API. */
-function decodeJwtPayload(token: string): { sub?: unknown; exp?: unknown } | null {
+function decodeJwtPayload(token: string): { sub?: unknown; exp?: unknown; role?: unknown } | null {
   const parts = token.split(".");
   if (parts.length !== 3) return null;
   try {

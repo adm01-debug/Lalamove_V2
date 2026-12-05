@@ -14,7 +14,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
-import { requireAdmin } from "../_shared/auth.ts";
+import { requireAdmin, isServiceRoleCaller } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 
@@ -87,10 +87,18 @@ Deno.serve(async (req) => {
     if (!contract.ok) return errorResponse(contract, corsFor(req));
 
     // C-011: rodava com service_role e sem checagem de papel — qualquer conta
-    // logada forçava a rotação de todos os tokens Bitrix24. Chamada agendada
-    // (service_role) continua passando; usuário precisa ser admin.
-    const authGate = await requireAdmin(req, corsFor(req));
-    if (authGate.error) return authGate.error;
+    // logada forçava a rotação de todos os tokens Bitrix24.
+    //
+    // Etapa 105: o cron do Postgres (migration 20261206180000) manda um JWT com
+    // claim role=service_role, que nao e igual byte a byte ao secret e por isso
+    // caia em requireAdmin e recebia 403. O cron entra por resolveCallerRole
+    // ANTES do gate de admin; qualquer outra origem (anon, usuario logado)
+    // continua obrigada a ser admin com MFA.
+    const serviceRoleAllowed = await isServiceRoleCaller(req);
+    if (!serviceRoleAllowed) {
+      const authGate = await requireAdmin(req, corsFor(req));
+      if (authGate.error) return authGate.error;
+    }
 
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     
@@ -146,9 +154,16 @@ Deno.serve(async (req) => {
         });
 
         if (!refreshResponse.ok) {
+          // Etapa 105: o corpo de erro do Bitrix pode citar client_id/secret. Vai
+          // para o log (que e restrito) e a resposta externa recebe so o status,
+          // em vez do texto cru que antes ia direto para o chamador.
           const errorText = await refreshResponse.text();
           logger.error(`[rotate-tokens] Refresh failed for ${token.domain}:`, errorText);
-          results.push({ domain: token.domain, success: false, error: errorText });
+          results.push({
+            domain: token.domain,
+            success: false,
+            error: `bitrix_http_${refreshResponse.status}`,
+          });
           continue;
         }
 
@@ -172,7 +187,7 @@ Deno.serve(async (req) => {
 
         if (updateError) {
           logger.error(`[rotate-tokens] Update failed for ${token.domain}:`, updateError);
-          results.push({ domain: token.domain, success: false, error: updateError.message });
+          results.push({ domain: token.domain, success: false, error: "storage_update_failed" });
           continue;
         }
 
@@ -182,7 +197,7 @@ Deno.serve(async (req) => {
       } catch (tokenError) {
         const errorMessage = tokenError instanceof Error ? tokenError.message : 'Unknown error';
         logger.error(`[rotate-tokens] Error processing ${token.domain}:`, tokenError);
-        results.push({ domain: token.domain, success: false, error: errorMessage });
+        results.push({ domain: token.domain, success: false, error: "unexpected_error" });
       }
     }
 
