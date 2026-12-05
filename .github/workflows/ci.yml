@@ -270,35 +270,33 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    env:
-      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      PROJECT_REF: iecgydonctmabiijadsf
     steps:
       - uses: actions/checkout@v7
 
-      - name: Comparar migrations da PR com o ledger de producao
+      - name: Comparar migrations da PR com o ledger versionado
         run: |
           set -euo pipefail
 
-          # Token ausente nao pode virar verde: sem ele o gate nao verifica nada.
-          # Mesma regra do github-settings-guard.mjs (etapa 270), fail-closed.
-          if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
-            echo "::error::SUPABASE_ACCESS_TOKEN ausente: o gate de migrations nao consegue consultar o ledger e nao pode passar em falso."
+          # O token do Supabase NAO pode entrar aqui: este job roda em
+          # pull_request, e o guarda check-pr-workflow-secrets.mjs (etapa 270)
+          # bloqueia secret privilegiado nesse gatilho — qualquer PR poderia
+          # exfiltrar o token. Por isso o ledger de producao e versionado em
+          # supabase/migrations-ledger.txt, atualizado pelo job
+          # sincronizar-ledger (push na main, sem codigo de PR) e pelo
+          # migrations-pendentes.yml.
+          LEDGER=supabase/migrations-ledger.txt
+          if [ ! -f "$LEDGER" ]; then
+            echo "::error::$LEDGER ausente: sem ele o gate nao consegue comparar com a producao e nao pode passar em falso."
             exit 1
           fi
-
-          ledger=$(jq -n '{query: "SELECT version FROM supabase_migrations.schema_migrations"}' \
-            | curl -sfS -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
-                -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @- \
-            | jq -r '.[].version')
-          [ -n "$ledger" ] || { echo "::error::ledger vazio ou inacessivel"; exit 1; }
+          [ -s "$LEDGER" ] || { echo "::error::$LEDGER vazio"; exit 1; }
 
           pendentes=""
           for path in supabase/migrations/*.sql; do
             [ -e "$path" ] || continue
             base=$(basename "$path")
             version="${base%%_*}"
-            grep -qx "$version" <<< "$ledger" || pendentes="$pendentes $base"
+            grep -qx "$version" "$LEDGER" || pendentes="$pendentes $base"
           done
           pendentes=$(echo "$pendentes" | xargs)
 
