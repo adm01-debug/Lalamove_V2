@@ -15,7 +15,7 @@ function chainable(value: unknown): Record<string, ReturnType<typeof vi.fn>> {
 }
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: vi.fn() },
+  supabase: { from: vi.fn(), rpc: vi.fn() },
 }));
 
 vi.mock('../useRealtimeSubscriptions', () => ({
@@ -23,6 +23,28 @@ vi.mock('../useRealtimeSubscriptions', () => ({
 }));
 
 import { supabase } from '@/integrations/supabase/client';
+
+/** Linha unica devolvida por `get_sla_metrics`. */
+function slaRow(over: Partial<Record<string, unknown>> = {}) {
+  return {
+    total_orders: 0,
+    total_active: 0,
+    on_time: 0,
+    late: 0,
+    at_risk: 0,
+    measured: 0,
+    avg_delivery_minutes: null,
+    fastest_delivery: null,
+    slowest_delivery: null,
+    status_breakdown: [],
+    hourly_stats: [],
+    ...over,
+  };
+}
+
+function mockRpc(row: unknown, error: unknown = null) {
+  (supabase.rpc as ReturnType<typeof vi.fn>).mockResolvedValue({ data: row, error });
+}
 
 function createWrapper() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
@@ -36,42 +58,56 @@ describe('useSLAMetrics', () => {
     vi.resetModules();
   });
 
-  it('deve calcular métricas SLA com pedidos completos', async () => {
-    const orders = [
-      { status: 'COMPLETED', scheduled_at: '2026-03-15T08:00:00Z', actual_delivery: '2026-03-15T08:30:00Z', estimated_delivery: '2026-03-15T09:00:00Z', created_at: '2026-03-15T07:00:00Z' },
-      { status: 'COMPLETED', scheduled_at: '2026-03-15T09:00:00Z', actual_delivery: '2026-03-15T10:30:00Z', estimated_delivery: '2026-03-15T10:00:00Z', created_at: '2026-03-15T08:00:00Z' },
-      { status: 'ON_GOING', scheduled_at: '2026-03-15T11:00:00Z', actual_delivery: null, estimated_delivery: '2026-03-15T12:00:00Z', created_at: '2026-03-15T10:00:00Z' },
-    ];
+  it('consome a agregacao do banco em vez de baixar as linhas', async () => {
     const tracking = [
       { is_stopped: false, is_on_route: true, speed: 30 },
       { is_stopped: true, is_on_route: false, speed: 0 },
     ];
-    const alerts = [
-      { severity: 'CRITICAL' },
-      { severity: 'WARNING' },
-      { severity: 'WARNING' },
-    ];
+    const alerts = [{ severity: 'CRITICAL' }, { severity: 'WARNING' }, { severity: 'WARNING' }];
 
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-      if (table === 'lalamove_orders') return chainable({ data: orders, error: null });
       if (table === 'active_tracking') return chainable({ data: tracking, error: null });
       if (table === 'alerts') return chainable({ data: alerts, error: null });
       if (table === 'driver_approval_queue') return chainable({ data: [{ id: 'a1' }], error: null });
       return chainable({ data: [], error: null });
     });
+    mockRpc([
+      slaRow({
+        total_orders: 3,
+        total_active: 1,
+        on_time: 1,
+        late: 1,
+        at_risk: 1,
+        measured: 2,
+        avg_delivery_minutes: 60,
+        fastest_delivery: 30,
+        slowest_delivery: 90,
+        status_breakdown: [{ status: 'COMPLETED', count: 2 }, { status: 'ON_GOING', count: 1 }],
+        hourly_stats: [{ hour: '08:00', completed: 2, onTime: 1 }],
+      }),
+    ]);
 
     const { useSLAMetrics } = await import('../useSLAMetrics');
     const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
 
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    // `drivers` era buscado com select('*') a cada ciclo e nunca usado
-    expect(supabase.from).not.toHaveBeenCalledWith('drivers');
+    // O teto de 1000 linhas do PostgREST nao alcanca mais o painel.
+    expect(supabase.from).not.toHaveBeenCalledWith('lalamove_orders');
+    expect(supabase.rpc).toHaveBeenCalledWith(
+      'get_sla_metrics',
+      expect.objectContaining({ p_from: expect.any(String) }),
+    );
 
     const m = result.current.data!;
     expect(m.onTimeDeliveries).toBe(1);
     expect(m.lateDeliveries).toBe(1);
+    expect(m.atRiskDeliveries).toBe(1);
+    expect(m.totalActiveDeliveries).toBe(1);
     expect(m.onTimeRate).toBe(50);
+    expect(m.avgDeliveryTime).toBe(60);
+    expect(m.fastestDelivery).toBe(30);
+    expect(m.slowestDelivery).toBe(90);
     expect(m.activeDrivers).toBe(2);
     expect(m.stoppedDrivers).toBe(1);
     expect(m.offRouteDrivers).toBe(1);
@@ -79,12 +115,23 @@ describe('useSLAMetrics', () => {
     expect(m.warningAlerts).toBe(2);
     expect(m.pendingApprovals).toBe(1);
     expect(m.hourlyStats).toHaveLength(24);
+    expect(m.hourlyStats.find((h) => h.hour === '08:00')).toEqual({
+      hour: '08:00',
+      completed: 2,
+      onTime: 1,
+    });
+    expect(m.hourlyStats.find((h) => h.hour === '09:00')).toEqual({
+      hour: '09:00',
+      completed: 0,
+      onTime: 0,
+    });
   });
 
-  it('deve retornar onTimeRate null sem pedidos completos', async () => {
+  it('devolve onTimeRate null quando nenhuma entrega e mensuravel', async () => {
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
       chainable({ data: [], error: null })
     );
+    mockRpc([slaRow()]);
 
     const { useSLAMetrics } = await import('../useSLAMetrics');
     const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
@@ -93,22 +140,16 @@ describe('useSLAMetrics', () => {
     expect(result.current.data!.onTimeRate).toBeNull();
     expect(result.current.data!.avgDeliveryTime).toBe(0);
     expect(result.current.data!.statusBreakdown).toHaveLength(0);
+    expect(result.current.data!.hourlyStats).toHaveLength(24);
   });
 
-  it('deve simular 200 pedidos para stress test de statusBreakdown', async () => {
-    const statuses = ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED'];
-    const orders = Array.from({ length: 200 }, (_, i) => ({
-      status: statuses[i % statuses.length],
-      scheduled_at: '2026-03-15T08:00:00Z',
-      actual_delivery: statuses[i % statuses.length] === 'COMPLETED' ? '2026-03-15T08:40:00Z' : null,
-      estimated_delivery: '2026-03-15T09:00:00Z',
-      created_at: '2026-03-15T07:00:00Z',
-    }));
-
-    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-      if (table === 'lalamove_orders') return chainable({ data: orders, error: null });
-      return chainable({ data: [], error: null });
-    });
+  it('mantem o statusBreakdown inteiro vindo do banco', async () => {
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
+      chainable({ data: [], error: null })
+    );
+    const statusList = ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED'];
+    const breakdown = statusList.map((status, i) => ({ status, count: 30 + i }));
+    mockRpc([slaRow({ total_orders: 195, status_breakdown: breakdown })]);
 
     const { useSLAMetrics } = await import('../useSLAMetrics');
     const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
@@ -116,34 +157,16 @@ describe('useSLAMetrics', () => {
     await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     const m = result.current.data!;
-    expect(m.statusBreakdown.length).toBeGreaterThan(0);
+    expect(m.statusBreakdown).toHaveLength(statusList.length);
     const totalFromBreakdown = m.statusBreakdown.reduce((s, b) => s + b.count, 0);
-    expect(totalFromBreakdown).toBe(200);
+    expect(totalFromBreakdown).toBe(195);
   });
 
-  it('deve filtrar outliers de tempo > 480 min', async () => {
-    const orders = [
-      { status: 'COMPLETED', scheduled_at: '2026-03-10T08:00:00Z', actual_delivery: '2026-03-15T08:00:00Z', estimated_delivery: null, created_at: '2026-03-15T07:00:00Z' },
-      { status: 'COMPLETED', scheduled_at: '2026-03-15T08:00:00Z', actual_delivery: '2026-03-15T08:30:00Z', estimated_delivery: null, created_at: '2026-03-15T07:00:00Z' },
-    ];
-
-    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-      if (table === 'lalamove_orders') return chainable({ data: orders, error: null });
-      return chainable({ data: [], error: null });
-    });
-
-    const { useSLAMetrics } = await import('../useSLAMetrics');
-    const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
-
-    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data!.avgDeliveryTime).toBe(30);
-  });
-
-  it('deve propagar erro de consulta em vez de publicar pontualidade fabricada', async () => {
-    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-      if (table === 'alerts') return chainable({ data: null, error: { message: 'permission denied' } });
-      return chainable({ data: [], error: null });
-    });
+  it('propaga erro da agregacao em vez de publicar pontualidade fabricada', async () => {
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
+      chainable({ data: [], error: null })
+    );
+    mockRpc(null, { message: 'permission denied' });
 
     const { useSLAMetrics } = await import('../useSLAMetrics');
     const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
