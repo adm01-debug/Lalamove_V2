@@ -10,6 +10,13 @@ import { useAuth } from '@/hooks/useAuth';
 import { usePermissions, type AppRole } from '@/hooks/usePermissions';
 import { useAuthLogs } from '@/hooks/useAuthLogs';
 import { useUserDevices } from '@/hooks/useUserDevices';
+import {
+  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
+} from '@/components/ui/dialog';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { getDisplayName } from '@/lib/user-display';
 import { toast } from 'sonner';
@@ -35,7 +42,19 @@ function ProfilePage() {
 
   const { userRoles, userPermissions, isLoading: permissionsLoading } = usePermissions();
   const { stats: authStats } = useAuthLogs({ limit: 100 });
-  const { devices, isLoading: devicesLoading, isError: devicesError, refetch: refetchDevices, trustDevice, removeDevice, renameDevice, isRemoving } = useUserDevices();
+  const { devices, isLoading: devicesLoading, isError: devicesError, refetch: refetchDevices, trustDevice, removeDevice, renameDevice, isRemoving, isRenaming } = useUserDevices();
+
+  // Etapa 245: renomear pergunta o nome num dialogo; antes o botao gravava
+  // "<SO> (<navegador>)" direto, sem o usuario digitar nada.
+  const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
+  const renameInputId = useId();
+
+  const confirmRename = () => {
+    if (!renaming) return;
+    const nome = renaming.name.trim();
+    if (!nome) return;
+    renameDevice({ deviceId: renaming.id, name: nome }, { onSuccess: () => setRenaming(null) });
+  };
 
   // Nome de exibição vem de user_metadata (full_name ou name) ou fallback do email
   const initialName = getDisplayName(user) ?? userEmail.split('@')[0];
@@ -383,31 +402,78 @@ function ProfilePage() {
                   <Button
                     size="sm"
                     variant="ghost"
-                    disabled={isRemoving}
-                    onClick={() => renameDevice({ deviceId: device.id, name: device.os ? `${device.os} (${device.browser ?? 'navegador'})` : 'Meu dispositivo' })}
-                    aria-label="Renomear dispositivo"
+                    disabled={isRenaming}
+                    onClick={() => setRenaming({ id: device.id, name: device.device_name ?? '' })}
+                    aria-label={`Renomear dispositivo ${device.device_name || device.browser || ''}`.trim()}
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="text-destructive hover:text-destructive"
-                    disabled={isRemoving}
-                    onClick={() => {
-                      if (!window.confirm('Remover este dispositivo da lista? Ele voltará a ser tratado como novo no próximo acesso.')) return;
-                      removeDevice(device.id);
-                    }}
-                    aria-label="Remover dispositivo"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="text-destructive hover:text-destructive"
+                        disabled={isRemoving}
+                        aria-label={`Remover dispositivo ${device.device_name || device.browser || ''}`.trim()}
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Remover este dispositivo?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          Ele voltará a ser tratado como novo no próximo acesso.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                        <AlertDialogAction
+                          onClick={() => removeDevice(device.id)}
+                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                        >
+                          Remover
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 </div>
               ))}
             </div>
           )}
         </CardContent>
       </Card>
+
+      <Dialog open={renaming !== null} onOpenChange={(aberto) => { if (!aberto) setRenaming(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Renomear dispositivo</DialogTitle>
+            <DialogDescription>
+              Dê um nome que ajude a reconhecer este aparelho na lista de confiança.
+            </DialogDescription>
+          </DialogHeader>
+          <Input
+            id={renameInputId}
+            aria-label="Novo nome do dispositivo"
+            value={renaming?.name ?? ''}
+            onChange={(e) => setRenaming((atual) => (atual ? { ...atual, name: e.target.value } : atual))}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !isRenaming) confirmRename(); }}
+            disabled={isRenaming}
+            maxLength={80}
+            autoFocus
+            placeholder="Ex.: Notebook da operação"
+          />
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setRenaming(null)} disabled={isRenaming}>
+              Cancelar
+            </Button>
+            <Button onClick={confirmRename} disabled={isRenaming || !renaming?.name.trim()}>
+              {isRenaming ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

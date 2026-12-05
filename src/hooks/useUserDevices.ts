@@ -106,5 +106,8 @@ export function useUserDevices() {
     renameDevice: renameDeviceMutation.mutate,
     isTrusting: trustDeviceMutation.isPending,
     isRemoving: removeDeviceMutation.isPending,
+    // Etapa 245: a pendencia do rename e propria — usar `isRemoving` no botao de
+    // renomear o desabilitava em momentos errados.
+    isRenaming: renameDeviceMutation.isPending,
   };
 }
