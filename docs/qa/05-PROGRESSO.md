@@ -536,7 +536,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 222 — Fila de aprovações é cortada em 50 itens sem paginação enquanto o contador mostra o total — onda 6 — Média
 - [x] 223 — useSLAMetrics recria o canal realtime a cada render (handleUpdate depende do objeto da query) — onda 6 — Média
 - [x] 224 — useTrackingHistory sem proteção contra resposta atrasada: histórico de um motorista pode sobrescrever o de outro — onda 6 — Média
-- [ ] 225 — Os jobs de SQL testam a migration por faixas de linha fixas (sed -n '277,345p') — onda 6 — Média
+- [x] 225 — Os jobs de SQL testam a migration por faixas de linha fixas (sed -n '277,345p') — onda 6 — Média
 - [x] 226 — Balão de informações do motorista fecha sozinho a cada ciclo de atualização — onda 6 — Média
 - [x] 227 — Cada troca de estilo ou de provedor recria o mapa Mapbox e cobra um novo map load, além de refazer as chamadas de Directions — onda 6 — Média
 - [x] 228 — Loop de animação a 60 fps roda sem parar no mapa ao vivo, inclusive sem movimento e com provedor Google ativo — onda 6 — Média
