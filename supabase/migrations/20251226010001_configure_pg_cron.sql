@@ -9,6 +9,11 @@
 -- 1. FUNÇÃO: PROCESSAR FILA DE JOBS
 -- ============================================================================
 
+-- A versao sem argumentos de 20251226000003 retorna outra estrutura
+-- (processed, errors); CREATE OR REPLACE nao troca tipo de retorno (42P13),
+-- entao a versao antiga sai primeiro.
+DROP FUNCTION IF EXISTS process_job_queue();
+
 CREATE OR REPLACE FUNCTION process_job_queue()
 RETURNS TABLE(
   processed INTEGER,
@@ -344,6 +349,11 @@ COMMENT ON FUNCTION resume_cron_job IS 'Retoma um cron job pausado';
 -- ============================================================================
 
 -- Permitir que service role execute as funções
+-- process_job_queue() sem argumentos nasceu com o EXECUTE padrao para PUBLIC
+-- (herdado da criacao da funcao e do CREATE EXTENSION pg_cron em
+-- 20251226000003); 20261126150000 falha alto se ela ficar exposta a anon.
+REVOKE EXECUTE ON FUNCTION process_job_queue() FROM PUBLIC, anon, authenticated;
+
 GRANT EXECUTE ON FUNCTION process_job_queue TO service_role;
 GRANT EXECUTE ON FUNCTION get_cron_jobs_status TO service_role;
 GRANT EXECUTE ON FUNCTION monitor_queue_health TO service_role;

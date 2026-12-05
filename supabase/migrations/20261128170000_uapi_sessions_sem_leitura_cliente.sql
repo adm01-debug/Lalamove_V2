@@ -26,6 +26,12 @@
 REVOKE ALL ON TABLE public.lalamove_uapi_sessions FROM anon, authenticated;
 REVOKE ALL ON TABLE public.lalamove_uapi_sessions FROM PUBLIC;
 
+-- Em producao o GRANT padrao do Supabase ja deu ALL a service_role; num reset
+-- local o default privilege nao roda, entao o REVOKE acima o deixaria sem
+-- acesso. Conceder explicito mantem o efeito igual em producao e faz o reset
+-- reproduzir o mesmo estado.
+GRANT ALL ON TABLE public.lalamove_uapi_sessions TO service_role;
+
 DROP POLICY IF EXISTS "Admins can manage UAPI sessions" ON public.lalamove_uapi_sessions;
 
 -- RLS continua ligada e sem policy de cliente: so service_role (bypassrls) enxerga.

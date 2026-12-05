@@ -88,6 +88,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_hourly_metrics_cache_hour
 -- 4. VIEW DE STATUS DO CACHE
 -- ============================================================================
 
+-- A versao anterior desta view (20251226020000) expunha 'cache_name'; trocar o
+-- nome de coluna por CREATE OR REPLACE falha com 42P16. DROP antes evita isso.
+DROP VIEW IF EXISTS cache_status CASCADE;
+
 CREATE OR REPLACE VIEW cache_status AS
 SELECT
   view_name,

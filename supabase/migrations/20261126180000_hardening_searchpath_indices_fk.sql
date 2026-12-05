@@ -49,6 +49,7 @@ create index if not exists notification_messages_fallback_of_idx on public.notif
 create index if not exists notification_messages_alert_id_idx on public.notification_messages (alert_id);
 create index if not exists notification_optouts_created_by_idx on public.notification_optouts (created_by);
 create index if not exists notification_routes_updated_by_idx on public.notification_routes (updated_by);
+create index if not exists system_logs_user_id_idx on public.system_logs (user_id);
 
 -- 3) BRIN duplicado: cada particao de tracking_events ja tem um BRIN proprio em
 --    created_at (`tracking_events_<particao>_created_at_idx`), criado junto com

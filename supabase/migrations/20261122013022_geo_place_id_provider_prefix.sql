@@ -14,6 +14,15 @@
 -- `mapbox|google|lalamove` nas 3 colunas. Este arquivo fica como no-op idempotente para o
 -- ledger conseguir registrar a versao sem duplicar constraint nem inverter a regra.
 
+-- As colunas nascem em 20261122130100_geo_foundation.sql, que roda DEPOIS deste
+-- arquivo; no replay do zero o CHECK abaixo falhava com 42703. IF NOT EXISTS
+-- mantém producao intacta.
+ALTER TABLE public.lalamove_orders
+  ADD COLUMN IF NOT EXISTS pickup_place_id   text,
+  ADD COLUMN IF NOT EXISTS delivery_place_id text;
+ALTER TABLE public.lalamove_stops
+  ADD COLUMN IF NOT EXISTS place_id text;
+
 DO $$
 BEGIN
   -- Se as constraints equivalentes ainda nao existirem (banco novo, replay do zero),

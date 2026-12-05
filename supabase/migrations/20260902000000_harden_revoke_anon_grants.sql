@@ -23,5 +23,15 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM anon;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon;
 
 -- 4) Mesmo para objetos criados por `supabase_admin` (segundo dono nos defaults)
-ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE ALL ON TABLES FROM anon;
-ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon;
+-- Só é possível alterar defaults de um papel se quem executa for membro dele.
+-- Em bases onde a migration roda sem essa prerrogativa (ex.: reset local com o
+-- usuário `postgres` sem membership), 42501 abortava a cadeia inteira; o passo
+-- é então registrado como pendência em vez de interromper o reset.
+DO $do$
+BEGIN
+  ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE ALL ON TABLES FROM anon;
+  ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon;
+EXCEPTION
+  WHEN insufficient_privilege THEN
+    RAISE WARNING 'Sem permissao para ajustar defaults de supabase_admin (42501); aplicado apenas para o papel atual.';
+END $do$;

@@ -50,21 +50,21 @@ CREATE TABLE IF NOT EXISTS job_queue (
 -- ============================================================================
 
 -- Índice para buscar jobs pendentes
-CREATE INDEX idx_job_queue_pending ON job_queue(status, priority DESC, created_at ASC)
+CREATE INDEX IF NOT EXISTS idx_job_queue_pending ON job_queue(status, priority DESC, created_at ASC)
 WHERE status = 'PENDING';
 
 -- Índice para retry scheduling
-CREATE INDEX idx_job_queue_retry ON job_queue(next_retry_at, status)
+CREATE INDEX IF NOT EXISTS idx_job_queue_retry ON job_queue(next_retry_at, status)
 WHERE status = 'PENDING' AND next_retry_at IS NOT NULL;
 
 -- Índice por tipo
-CREATE INDEX idx_job_queue_type ON job_queue(type);
+CREATE INDEX IF NOT EXISTS idx_job_queue_type ON job_queue(type);
 
 -- Índice por status
-CREATE INDEX idx_job_queue_status ON job_queue(status);
+CREATE INDEX IF NOT EXISTS idx_job_queue_status ON job_queue(status);
 
 -- Índice temporal para cleanup
-CREATE INDEX idx_job_queue_created_at ON job_queue(created_at);
+CREATE INDEX IF NOT EXISTS idx_job_queue_created_at ON job_queue(created_at);
 
 -- ============================================================================
 -- 3. TRIGGER PARA UPDATED_AT
@@ -311,6 +311,7 @@ CREATE OR REPLACE FUNCTION cleanup_old_jobs()
 RETURNS INTEGER AS $$
 DECLARE
   v_deleted INTEGER;
+  v_failed INTEGER;
 BEGIN
   -- Deletar jobs completados com mais de 30 dias
   DELETE FROM job_queue
@@ -324,7 +325,10 @@ BEGIN
   WHERE status = 'FAILED'
     AND updated_at < NOW() - INTERVAL '90 days';
   
-  GET DIAGNOSTICS v_deleted = v_deleted + ROW_COUNT;
+  -- GET DIAGNOSTICS so aceita variavel simples como alvo; somar direto no
+  -- alvo e erro de sintaxe (42601) e abortava o supabase db reset aqui.
+  GET DIAGNOSTICS v_failed = ROW_COUNT;
+  v_deleted := v_deleted + v_failed;
   
   RETURN v_deleted;
 END;
@@ -333,6 +337,11 @@ $$ LANGUAGE plpgsql;
 -- ============================================================================
 -- 11. CONFIGURAR CRON JOBS
 -- ============================================================================
+
+-- pg_cron e criado mais adiante (20251226010000); sem esta linha o reset para
+-- aqui com 'schema "cron" does not exist' (3F000) porque os cron.schedule() abaixo
+-- rodam antes da extensao existir.
+CREATE EXTENSION IF NOT EXISTS pg_cron;
 
 -- Processar fila a cada minuto
 SELECT cron.schedule(

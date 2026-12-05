@@ -62,22 +62,30 @@ CREATE TABLE IF NOT EXISTS job_queue (
 -- 2. ÍNDICES PARA PERFORMANCE
 -- ============================================================================
 
+-- A tabela pode ja existir: 20251226000003 roda antes e cria uma versao
+-- anterior de job_queue. Sem esta convergencia o reset para aqui com
+-- 'column "created_by" does not exist' (42703) nas policies mais abaixo.
+ALTER TABLE job_queue
+  ADD COLUMN IF NOT EXISTS started_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS metadata JSONB DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS created_by UUID REFERENCES auth.users(id);
+
 -- Índice principal para worker buscar jobs pendentes
-CREATE INDEX idx_job_queue_pending ON job_queue(next_retry_at, priority DESC)
+CREATE INDEX IF NOT EXISTS idx_job_queue_pending ON job_queue(next_retry_at, priority DESC)
   WHERE status = 'PENDING';
 
 -- Índice para buscar por status
-CREATE INDEX idx_job_queue_status ON job_queue(status);
+CREATE INDEX IF NOT EXISTS idx_job_queue_status ON job_queue(status);
 
 -- Índice para buscar por tipo
-CREATE INDEX idx_job_queue_type ON job_queue(type);
+CREATE INDEX IF NOT EXISTS idx_job_queue_type ON job_queue(type);
 
 -- Índice para buscar jobs falhados
-CREATE INDEX idx_job_queue_failed ON job_queue(created_at DESC)
+CREATE INDEX IF NOT EXISTS idx_job_queue_failed ON job_queue(created_at DESC)
   WHERE status = 'FAILED';
 
 -- Índice composto para queries de monitoramento
-CREATE INDEX idx_job_queue_monitoring ON job_queue(type, status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_job_queue_monitoring ON job_queue(type, status, created_at DESC);
 
 -- ============================================================================
 -- 3. TRIGGER PARA UPDATED_AT
@@ -91,6 +99,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS trigger_update_job_queue_updated_at ON job_queue;
 CREATE TRIGGER trigger_update_job_queue_updated_at
   BEFORE UPDATE ON job_queue
   FOR EACH ROW
@@ -380,6 +389,7 @@ $$ LANGUAGE plpgsql;
 ALTER TABLE job_queue ENABLE ROW LEVEL SECURITY;
 
 -- Policy: Usuários autenticados podem ver seus próprios jobs
+DROP POLICY IF EXISTS "Users can view their own jobs" ON job_queue;
 CREATE POLICY "Users can view their own jobs"
   ON job_queue FOR SELECT
   USING (auth.uid() = created_by OR auth.uid() IN (
@@ -387,6 +397,7 @@ CREATE POLICY "Users can view their own jobs"
   ));
 
 -- Policy: Apenas admins podem criar jobs manualmente
+DROP POLICY IF EXISTS "Admins can create jobs" ON job_queue;
 CREATE POLICY "Admins can create jobs"
   ON job_queue FOR INSERT
   WITH CHECK (auth.uid() IN (
@@ -394,6 +405,7 @@ CREATE POLICY "Admins can create jobs"
   ));
 
 -- Policy: Service role pode fazer tudo (para Edge Functions)
+DROP POLICY IF EXISTS "Service role full access" ON job_queue;
 CREATE POLICY "Service role full access"
   ON job_queue FOR ALL
   USING (auth.role() = 'service_role');
@@ -411,14 +423,26 @@ COMMENT ON COLUMN job_queue.max_attempts IS 'Número máximo de tentativas antes
 COMMENT ON COLUMN job_queue.priority IS 'Prioridade (1-10, maior = mais prioritário)';
 COMMENT ON COLUMN job_queue.next_retry_at IS 'Timestamp do próximo retry (para jobs que falharam)';
 
-COMMENT ON FUNCTION add_job IS 'Adiciona um novo job à fila';
-COMMENT ON FUNCTION get_next_jobs IS 'Busca próximos jobs para processar (com lock)';
-COMMENT ON FUNCTION mark_job_processing IS 'Marca job como em processamento';
-COMMENT ON FUNCTION mark_job_completed IS 'Marca job como completo';
-COMMENT ON FUNCTION mark_job_failed IS 'Marca job como falhado e agenda retry se possível';
-COMMENT ON FUNCTION cancel_job IS 'Cancela um job pendente ou em processamento';
-COMMENT ON FUNCTION cleanup_old_jobs IS 'Remove jobs antigos já finalizados';
-COMMENT ON FUNCTION get_queue_stats IS 'Retorna estatísticas da fila de jobs';
+-- Existe a versao de 4 parametros criada por 20251226000003; como esta tem
+-- 5, o Postgres criaria uma sobrecarga e o COMMENT abaixo falharia com
+-- 'function name "add_job" is not unique' (42725).
+DROP FUNCTION IF EXISTS add_job(TEXT, JSONB, INTEGER, INTEGER);
+
+COMMENT ON FUNCTION add_job(TEXT, JSONB, INTEGER, INTEGER, JSONB) IS 'Adiciona um novo job à fila';
+-- Assim como add_job, as funcoes abaixo ganharam parametros nesta versao e
+-- ficariam como sobrecargas das de 20251226000003, quebrando os COMMENTs
+-- abaixo com 42725 ('function name ... is not unique').
+DROP FUNCTION IF EXISTS get_next_jobs(INTEGER);
+DROP FUNCTION IF EXISTS mark_job_completed(UUID);
+DROP FUNCTION IF EXISTS cleanup_old_jobs();
+
+COMMENT ON FUNCTION get_next_jobs(INTEGER, TEXT[]) IS 'Busca próximos jobs para processar (com lock)';
+COMMENT ON FUNCTION mark_job_processing(UUID) IS 'Marca job como em processamento';
+COMMENT ON FUNCTION mark_job_completed(UUID, JSONB) IS 'Marca job como completo';
+COMMENT ON FUNCTION mark_job_failed(UUID, TEXT, TEXT) IS 'Marca job como falhado e agenda retry se possível';
+COMMENT ON FUNCTION cancel_job(UUID) IS 'Cancela um job pendente ou em processamento';
+COMMENT ON FUNCTION cleanup_old_jobs(INTEGER) IS 'Remove jobs antigos já finalizados';
+COMMENT ON FUNCTION get_queue_stats() IS 'Retorna estatísticas da fila de jobs';
 
 -- ============================================================================
 -- 14. CONFIGURAR PG_CRON (se ainda não estiver habilitado)
