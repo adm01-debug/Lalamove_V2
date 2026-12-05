@@ -59,7 +59,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
     - `_shared/auth.ts:57-63`: `requireRole` passou a liberar o Bearer exato da `SUPABASE_SERVICE_ROLE_KEY` (padrão `isServiceRoleCaller` do repo). Sem isso, o primeiro gate numa edge chamada por cron derrubaria o job — é o risco que o plano manda evitar em `job-worker`, `escalate-alerts`, `check-driver-alerts` e `lalamove-token-refresh`.
   - Verificação: `deno check --node-modules-dir=auto` limpo em `route-analyzer` e `geo-gateway`; `rotate-tokens` mantém os **2 erros de tipo pré-existentes** (confirmado por `git stash` no `main`: `index.ts:55` e `:198`, do tipo do cliente Supabase), nenhum introduzido aqui. `deno test _shared/` → **420 passed, 1 failed**, a falha sendo `contract.integration.test.ts` (`uncaught error` por falta de `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` reais no ambiente local — o arquivo faz HTTP real).
 
-- [ ] 011 — requireAdmin da lalamove-uapi aceita papel escrito pelo proprio usuario (escalonamento) e nunca reconhece o admin de verdade — onda 1 — Crítica
+- [x] 011 — requireAdmin da lalamove-uapi aceita papel escrito pelo proprio usuario (escalonamento) e nunca reconhece o admin de verdade — onda 1 — Crítica
 - [x] 012 — `bitrix24-sync` action `oauth_callback` manda `BITRIX24_CLIENT_SECRET` para o domínio que vem na query — sem allowlist — onda 1 — Crítica
 
   - **Já resolvido por outro agente — não aplicável.** O `case "oauth_callback"` (`bitrix24-sync/index.ts:96-111`) não lê mais `domain` da query: chama `resolverDominioBitrix24(Deno.env, null)` e só usa o host do secret/do que já está gravado; a query de `oauth_callback` (`:53-56`) serve só para a validação de contrato. Foi o mesmo trabalho da etapa 006 (PR #423). Nada a fazer.
@@ -74,8 +74,8 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   - Verificação: `deno check --node-modules-dir=auto` limpo; **7 testes novos** em `lalamove-uapi/import-status.test.ts` (não regride PICKED_UP/DELIVERING, terminal não é sobrescrito, código 99/undefined não toca a coluna, mapa só com 0..3) → **7/7**; suíte da pasta `lalamove-uapi/` → **20/20**. `deno fmt --check` do `index.ts` acusa 1 arquivo não formatado **pré-existente** (confirmado por `git stash` no `main`).
   - Pendente fora do código: dados já sobrescritos por `'N/A'`/`'Importado UAPI'` precisam de correção à parte (o plano marca como tarefa do dono; sem credencial de produção nesta sessão, não dá para medir `select count(*) from lalamove_orders where customer_name = 'Importado UAPI'`).
 
-- [ ] 014 — RLS de user_roles deixa qualquer usuario logado se promover a admin — onda 1 — Crítica
-- [ ] 015 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco — onda 1 — Crítica
+- [x] 014 — RLS de user_roles deixa qualquer usuario logado se promover a admin — onda 1 — Crítica
+- [x] 015 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco — onda 1 — Crítica
 - [x] 016 — Chave do dispatcher em texto puro no cron e publishable literal na migration
   > **Causa (evidência):** `20261123190000_cron_check_driver_alerts.sql:41-56` usava `format(%L, v_key)`, gravando a chave do vault DENTRO de `cron.job.command`; `20261122140000_fix_crons_dispatcher.sql:119,133` também. `get_cron_jobs_status()` (`20251226010001:126-146`) era `SECURITY DEFINER` sem checagem de papel e devolvia `cron.job` inteiro — qualquer conta logada lia a chave.
   > **Correção:** migration `20261128150000_cron_invoke_edge_vault.sql` — cria `public.invoke_edge(p_fn, p_body)` (URL e chave resolvidas do vault em tempo de execução), reagenda `check-driver-alerts`, `escalate-unacknowledged-alerts` e `lalamove_uapi_token_refresh_hourly` só quando o comando ainda carrega `apikey`/`net.http_post`, exige admin em `get_cron_jobs_status()` e revoga PUBLIC/anon/authenticated das duas funções.
@@ -347,7 +347,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
 - [x] 070 — Botão "Avaliar motorista" nunca mostra o resultado: o hook lê um formato de resposta que a edge evaluate-driver não devolve — onda 2 — Alta
 - [x] 071 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo" — onda 2 — Alta
-- [ ] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
+- [x] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
 - [ ] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
 - [x] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
 - [ ] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
@@ -377,7 +377,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 092 — Tolerância de atraso do ETA tem duas fontes diferentes; a do job-worker usa o campo de intervalo entre alertas como se fosse regra de negócio — onda 3 — Alta
 - [x] 093 — DRIVER_ASSIGNED força status 'MATCHED' sem guarda e sem registrar nada no histórico — onda 3 — Alta
 - [x] 094 — Fila de aprovação aceita decisão em cima de decisão: dois gestores simultâneos, e o desfazer devolve motorista bloqueado para 'aguardando aprovação' — onda 3 — Alta — PR #505
-- [ ] 095 — usage_ratio é gravado em duas escalas diferentes pelas edges; o painel de Quota mostra 0,9% no lugar de 90% e o alerta crítico dispara errado — onda 3 — Alta
+- [x] 095 — usage_ratio é gravado em duas escalas diferentes pelas edges; o painel de Quota mostra 0,9% no lugar de 90% e o alerta crítico dispara errado — onda 3 — Alta
 - [ ] 096 — Auditoria de MFA nunca grava: log_mfa_session() insere na coluna aal_level, que não existe, e omite duas colunas NOT NULL — onda 3 — Média
 - [ ] 097 — Schema local divergente do de produção: CREATE TABLE IF NOT EXISTS antigo vence e as migrations de restauração viram no-op — onda 3 — Média
 - [ ] 098 — Valor de enum DRIVER_ASSIGNED pode não existir em produção, derrubando o alerta de motorista designado — onda 3 — Média
