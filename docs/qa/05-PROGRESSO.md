@@ -436,7 +436,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 148 — Falhas de consulta engolidas: contadores da sidebar e contagem de incidentes viram zero sem avisar — onda 4 — Média
   - Etapa 148: PR #637 — falha de consulta vira estado de erro em vez de zero na sidebar e nos incidentes
 - [x] 149 — Painel de saúde do sistema mostra números inventados e mina um token Mapbox a cada 30 segundos — onda 4 — Média
-- [ ] 150 — Nao existe vercel.json nem fallback de SPA no repositorio, com 58 rotas em BrowserRouter — onda 4 — Média
+- [x] 150 — Nao existe vercel.json nem fallback de SPA no repositorio, com 58 rotas em BrowserRouter — onda 4 — Média
 - [x] 151 — Abrir o painel de configurações do mapa zera os limiares de alerta que o operador acabou de ajustar — onda 4 — Média
 - [x] 152 — Traçado de rota fica no mapa para sempre depois que o pedido sai do rastreamento — onda 4 — Média
 - [x] 153 — Zonas de risco do mapa são polígonos fixos escritos no código, apresentados como informação operacional — onda 4 — Média
@@ -506,9 +506,9 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 198 — CORS: a configuracao de origens so respeita a primeira da lista, e duas das cinco funcoes liberam qualquer origem de forma fixa — onda 5 — Baixa
 - [x] 199 — bitrix24-process-queue processa a fila sem reservar a linha e sem serializar o refresh de token — onda 5 — Baixa
 - [x] 200 — Cache de permissões e de dados administrativos sobrevive à troca de usuário quando a sessão cai sem signOut explícito — onda 5 — Baixa
-- [ ] 201 — O logout promete limpar as preferências da sessão anterior mas apaga apenas 2 de ~8 chaves — onda 5 — Baixa
-- [ ] 202 — Nenhum job do ci.yml tem timeout nem concurrency — onda 5 — Baixa
-- [ ] 203 — Os limites de cobertura de 70% do vitest nunca sao aplicados: a CI roda vitest sem --coverage — onda 5 — Baixa
+- [x] 201 — O logout promete limpar as preferências da sessão anterior mas apaga apenas 2 de ~8 chaves — onda 5 — Baixa
+- [x] 202 — Nenhum job do ci.yml tem timeout nem concurrency — onda 5 — Baixa
+- [x] 203 — Os limites de cobertura de 70% do vitest nunca sao aplicados: a CI roda vitest sem --coverage — onda 5 — Baixa
 - [ ] 204 — npm run lint nunca pode falhar: todas as regras ruidosas sao warning e o ratchet que conteria a divida esta quebrado — onda 5 — Baixa
 - [x] 205 — Telemetria de quota da Lalamove lê o header sem o sufixo de endpoint: `lalamove_rate_limits` sempre nulo e o alerta de quota crítica nunca dispara — onda 5 — Baixa
 - [x] 206 — `geo-admin` ficou fora do registro de contratos, mas o doc afirma "26 de 26 Edge Functions com entrada validada" — onda 5 — Baixa
@@ -561,7 +561,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 244 — Erro do Bitrix24 chega em corpo HTTP 200 e é contado como sucesso em três pontos — onda 7 — Média
 - [ ] 245 — Botão de renomear dispositivo não pergunta o nome: grava um rótulo automático — onda 7 — Média
 - [ ] 246 — Cartões de estatística das aprovações de senha contam apenas a lista já filtrada — 'Aprovadas' e 'Rejeitadas' ficam sempre em zero — onda 7 — Média
-- [ ] 247 — Filtro de busca sem escape: virgula ou parentese no termo quebram a consulta da lista de pedidos — onda 7 — Média
+- [x] 247 — Filtro de busca sem escape: virgula ou parentese no termo quebram a consulta da lista de pedidos — onda 7 — Média
 - [ ] 248 — "Motoristas Ativos" conta linhas de rastreamento e de cache, não motoristas distintos — onda 7 — Média
 - [ ] 249 — "Pedidos (7d)" do Cache Status são as 7 linhas mais recentes da view, que podem abranger meses — onda 7 — Média
 - [ ] 250 — Busca de erros monta o filtro do PostgREST por concatenação: vírgula ou parêntese no termo quebra a consulta — onda 7 — Média
