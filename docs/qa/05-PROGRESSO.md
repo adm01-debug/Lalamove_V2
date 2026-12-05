@@ -347,7 +347,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 069 — Telefone vindo de alert_configurations é enviado sem normalização — só o caminho ad-hoc normaliza — onda 2 — Alta
 - [x] 070 — Botão "Avaliar motorista" nunca mostra o resultado: o hook lê um formato de resposta que a edge evaluate-driver não devolve — onda 2 — Alta
 - [x] 071 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo" — onda 2 — Alta
-- [ ] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
+- [x] 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado — onda 2 — Alta
 - [ ] 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou — onda 2 — Alta
 - [x] 074 — A sincronização periódica grava o status cru da Lalamove no enum: pedido cancelado trava como ativo e é re-sincronizado para sempre — onda 2 — Alta
 - [ ] 075 — Criar a tabela de tradução única de status em _shared e cobri-la de teste — onda 2 — Alta
@@ -377,7 +377,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 092 — Tolerância de atraso do ETA tem duas fontes diferentes; a do job-worker usa o campo de intervalo entre alertas como se fosse regra de negócio — onda 3 — Alta
 - [x] 093 — DRIVER_ASSIGNED força status 'MATCHED' sem guarda e sem registrar nada no histórico — onda 3 — Alta
 - [x] 094 — Fila de aprovação aceita decisão em cima de decisão: dois gestores simultâneos, e o desfazer devolve motorista bloqueado para 'aguardando aprovação' — onda 3 — Alta — PR #505
-- [ ] 095 — usage_ratio é gravado em duas escalas diferentes pelas edges; o painel de Quota mostra 0,9% no lugar de 90% e o alerta crítico dispara errado — onda 3 — Alta
+- [x] 095 — usage_ratio é gravado em duas escalas diferentes pelas edges; o painel de Quota mostra 0,9% no lugar de 90% e o alerta crítico dispara errado — onda 3 — Alta
 - [ ] 096 — Auditoria de MFA nunca grava: log_mfa_session() insere na coluna aal_level, que não existe, e omite duas colunas NOT NULL — onda 3 — Média
 - [ ] 097 — Schema local divergente do de produção: CREATE TABLE IF NOT EXISTS antigo vence e as migrations de restauração viram no-op — onda 3 — Média
 - [ ] 098 — Valor de enum DRIVER_ASSIGNED pode não existir em produção, derrubando o alerta de motorista designado — onda 3 — Média

@@ -291,7 +291,7 @@ export default function LalamoveQuotaPage() {
                     </TableCell>
                     <TableCell className="text-right">{r.attempts}</TableCell>
                     <TableCell className="text-right">
-                      {r.usage_ratio !== null ? `${r.usage_ratio}%` : '—'}
+                      {r.usage_ratio !== null ? `${(r.usage_ratio * 100).toFixed(1)}%` : '—'}
                     </TableCell>
                     <TableCell
                       className={`text-right ${

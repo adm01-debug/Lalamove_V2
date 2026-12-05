@@ -96,4 +96,32 @@ describe('useLalamoveQuota', () => {
     expect(result.current.summary.totalCalls).toBe(40);
     expect(result.current.isSampleTruncated).toBe(false);
   });
+
+  it('converte usage_ratio de fracao 0-1 para percentual (etapa 095)', async () => {
+    const linha = (usage_ratio: number) => ({
+      id: String(usage_ratio),
+      method: 'POST',
+      endpoint: '/v3/orders',
+      status: 200,
+      attempts: 1,
+      created_at: new Date().toISOString(),
+      usage_ratio,
+      limit_remaining: 5,
+      limit_total: 50,
+      limit_reset_at: null,
+    });
+    // O banco e a trigger gravam fracao: 0.9 e 90% de uso, nao 0,9%.
+    mockFrom([
+      { count: 2, error: null },
+      { count: 0, error: null },
+      { count: 0, error: null },
+      { data: [linha(0.9), linha(0.9)], error: null },
+    ]);
+
+    const { result } = renderHook(() => useLalamoveQuota(), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    expect(result.current.endpoints[0].avgUsageRatio).toBe(90);
+    expect(result.current.timeline[0].usage).toBe(90);
+  });
 });
