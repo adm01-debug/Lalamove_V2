@@ -145,7 +145,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > não quebra. No cliente saiu o `const ipAddress = '0.0.0.0'` e o `try/catch` vazio.
   > 9 testes Deno do helper (salto único, múltiplos saltos, espaços, precedência, IPv6, vazio → null).
   > Suíte do CI 270 passando; `deno check` e `tsc --noEmit` limpos; `actionlint` OK.
-- [ ] 027 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao — onda 1 — Alta
+- [x] 027 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao — onda 1 — Alta
 - [x] 028 — Renovação do token Bitrix24 quebrada em dois pontos — onda 1 — Alta — Integrações
   > (a) `sync_order` renovava por **HTTP contra a própria edge** sem `Authorization`; `verify_jwt = true`
   > respondia 401, o retorno nem era lido e a sincronização seguia com o `access_token` lido **antes**
