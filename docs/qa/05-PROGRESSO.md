@@ -402,7 +402,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 117 — `route-analyzer` não checa papel nem limita taxa: qualquer autenticado gasta crédito de IA e manda a base de motoristas e pedidos para fora — onda 3 — Média
 - [x] 118 — Os dois ratchets de tipo têm baseline desatualizado: 17 erros já corrigidos continuam na lista de perdoados e podem voltar com a CI verde — onda 3 — Média
 - [x] 119 — Toda a camada de edge functions está fora do lint e de qualquer verificação de tipo na CI: 94 arquivos .ts sem análise estática, apesar dos 7 checks obrigatórios — onda 3 — Média
-- [ ] 120 — A mesma faixa de risco está escrita com cortes diferentes em quatro lugares — onda 3 — Média
+- [x] 120 — A mesma faixa de risco está escrita com cortes diferentes em quatro lugares — onda 3 — Média
 - [x] 121 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco — onda 3 — Média
 - [ ] 122 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação — onda 3 — Média
 - [ ] 123 — Bloqueio e limite por IP no login nunca são acionados — o front sempre envia o IP como indefinido — onda 3 — Média
@@ -558,7 +558,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 241 — Trigger de geofence lê OLD em INSERT: o primeiro ponto do rastreio pode abortar o upsert e o rastreio nunca começa — onda 7 — Média
 - [x] 242 — Prova de entrega sem stopIndex sobrescreve TODAS as paradas do pedido com a mesma imagem e o mesmo status — onda 7 — Média
 - [ ] 243 — Tema agendado só funciona enquanto a tela de preferências está aberta: dois hooks de tema disputam a mesma classe com chaves diferentes — onda 7 — Média
-- [ ] 244 — Erro do Bitrix24 chega em corpo HTTP 200 e é contado como sucesso em três pontos — onda 7 — Média
+- [x] 244 — Erro do Bitrix24 chega em corpo HTTP 200 e é contado como sucesso em três pontos — onda 7 — Média
 - [ ] 245 — Botão de renomear dispositivo não pergunta o nome: grava um rótulo automático — onda 7 — Média
 - [x] 246 — Cartões de estatística das aprovações de senha contam apenas a lista já filtrada — 'Aprovadas' e 'Rejeitadas' ficam sempre em zero — onda 7 — Média
 - [x] 247 — Filtro de busca sem escape: virgula ou parentese no termo quebram a consulta da lista de pedidos — onda 7 — Média
