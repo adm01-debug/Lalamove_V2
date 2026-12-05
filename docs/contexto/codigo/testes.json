@@ -954,12 +954,12 @@
   {
    "arquivo": "src/hooks/__tests__/useDeliveryMetrics.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 184,
+   "linhas": 212,
    "testa": [
     "src/hooks/useDeliveryMetrics.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useDrivers.test.ts",

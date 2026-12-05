@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `43f75f1f8b99652f671fb32047cc123895a8d1a1` (2026-12-05T02:41:49-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `436a6076d03e29570cbdef5c3ccbfffe08b38225` (2026-12-05T02:53:50-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1308 |
 | arquivos_codigo | 861 |
-| linhas_codigo | 156898 |
+| linhas_codigo | 157004 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -293,8 +293,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10693 nós · 22458 arestas · 769 comunidades · grafo do commit `43f75f1f`
-- comunidades maiores: cn (191), button.tsx (144), contract.ts (141), react (127), notify-driver.ts (122), client.ts (106), utils.ts (104), RolesPage.tsx (89), ref_node_url (86), App.tsx (83), generate.py (76), send-notification/index.ts (76)
+- 10696 nós · 22461 arestas · 754 comunidades · grafo do commit `436a6076`
+- comunidades maiores: cn (235), MessagingSettingsPage.tsx (175), lucide-react (168), geo-gateway/index.ts (130), react (123), vitest (112), job-worker/index.ts (97), send-notification/index.ts (94), ref_node_url (94), 4. Componentes, hooks, libs e estado — **revisado** (92), client.ts (79), AlertsPage.tsx (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -311,8 +311,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/external-companies/index.ts (9)
 - supabase/functions/job-worker/index.ts (9)
 - supabase/functions/lalamove-webhook/index.ts (9)
-- docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (8)
 - supabase/functions/lalamove-token-refresh/index.ts (8)
+- docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (7)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `436a607` fix(paineis): totais vem de count exato no banco, nao da fatia de 1000 (etapa 215) (#748)
 - 2026-12-05 `43f75f1` test(priority-fee): protege a guarda que impede taxa fantasma quando a Lalamove recusa (etapa 073) (#749)
 - 2026-12-05 `b99eeea` docs(progresso): marca 027, 073, 215, 216 e 270 como resolvidas (#750)
 - 2026-12-05 `11e146d` docs(mensageria): runbook diz que ledger e zapp-callback nao existem, mas os dois estao na main (etapa 065) (#747)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `8f0c662` chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)
 - 2026-12-04 `ec4da6c` fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)
 - 2026-12-04 `15c3a88` fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)
-- 2026-12-04 `da806a6` fix(qa): repoe as 23 marcacoes que a #720 perdeu no rebase (#731)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

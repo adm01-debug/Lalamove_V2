@@ -585,7 +585,7 @@
    "hooks_exportados": [
     "useAnalyticsData"
    ],
-   "linhas": 141,
+   "linhas": 169,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -1082,7 +1082,7 @@
     "useDeliveryTrends",
     "useDriverDeliveryStats"
    ],
-   "linhas": 291,
+   "linhas": 341,
    "dominio": "hooks",
    "tabelas": [
     "drivers",

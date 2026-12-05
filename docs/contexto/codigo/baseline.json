@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "43f75f1f8b99652f671fb32047cc123895a8d1a1",
+  "commit": "436a6076d03e29570cbdef5c3ccbfffe08b38225",
   "branch": "main",
-  "data_commit": "2026-12-05T02:41:49-03:00",
+  "data_commit": "2026-12-05T02:53:50-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "436a607",
+    "data": "2026-12-05",
+    "assunto": "fix(paineis): totais vem de count exato no banco, nao da fatia de 1000 (etapa 215) (#748)"
+   },
    {
     "sha": "43f75f1",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "68d2df4",
     "data": "2026-12-04",
     "assunto": "chore(ci): remove o job deploy que so imprimia uma frase (etapa 238) (#725)"
-   },
-   {
-    "sha": "71f7f75",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): guarda de settings recusa dizer \"tudo certo\" com token invalido (etapa 270) (#724)"
    }
   ],
-  "arquivos_mudados_7d": 443,
+  "arquivos_mudados_7d": 444,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/components/orders",
@@ -250,16 +250,20 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 8
    },
    {
+    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useAnalyticsData.ts",
+    "mudancas": 6
    },
    {
     "arquivo": "src/hooks/useLalamove.ts",
@@ -290,10 +294,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/test-notification/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 5
    }
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1308,
   "arquivos_codigo": 861,
-  "linhas_codigo": 156898,
+  "linhas_codigo": 157004,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -532,7 +532,7 @@
   },
   "src/hooks": {
    "arquivos": 133,
-   "linhas": 21658
+   "linhas": 21764
   },
   "src/i18n": {
    "arquivos": 1,
