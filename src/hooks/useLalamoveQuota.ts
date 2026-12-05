@@ -149,8 +149,10 @@ export function useLalamoveQuota(): UseLalamoveQuotaResult {
           method,
           calls: list.length,
           errors: list.filter((r) => r.status >= 400).length,
+          // O banco guarda `usage_ratio` como fracao 0-1 (e o que a trigger
+          // notify_lalamove_quota_low compara com 0.95); a tela mostra %. Etapa 095.
           avgUsageRatio: ratios.length
-            ? Number((ratios.reduce((a, b) => a + b, 0) / ratios.length).toFixed(1))
+            ? Number(((ratios.reduce((a, b) => a + b, 0) / ratios.length) * 100).toFixed(1))
             : 0,
           minRemaining: remainings.length ? Math.min(...remainings) : null,
           lastCall: list[0].created_at,
@@ -175,7 +177,7 @@ export function useLalamoveQuota(): UseLalamoveQuotaResult {
       .map(([time, { usages, remainings }]) => ({
         time,
         usage: usages.length
-          ? Number((usages.reduce((a, b) => a + b, 0) / usages.length).toFixed(1))
+          ? Number(((usages.reduce((a, b) => a + b, 0) / usages.length) * 100).toFixed(1))
           : 0,
         remaining: remainings.length ? Math.min(...remainings) : null,
       }))
