@@ -145,7 +145,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > não quebra. No cliente saiu o `const ipAddress = '0.0.0.0'` e o `try/catch` vazio.
   > 9 testes Deno do helper (salto único, múltiplos saltos, espaços, precedência, IPv6, vazio → null).
   > Suíte do CI 270 passando; `deno check` e `tsc --noEmit` limpos; `actionlint` OK.
-- [ ] 027 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao — onda 1 — Alta
+- [x] 027 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao — onda 1 — Alta
 - [x] 028 — Renovação do token Bitrix24 quebrada em dois pontos — onda 1 — Alta — Integrações
   > (a) `sync_order` renovava por **HTTP contra a própria edge** sem `Authorization`; `verify_jwt = true`
   > respondia 401, o retorno nem era lido e a sincronização seguia com o `access_token` lido **antes**
@@ -527,7 +527,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 
 - [x] 214 — useSidebarCounts.refetchCounts muda de identidade a cada render e recria o canal realtime da sidebar sem parar — onda 6 — Alta
 - [ ] 215 — Mover os totais dos painéis para contagem no banco (count exact) em vez de somar no navegador — onda 6 — Alta
-- [ ] 216 — Mover as médias e taxas para agregação no banco (RPC) em vez de média do navegador — onda 6 — Alta
+- [x] 216 — Mover as médias e taxas para agregação no banco (RPC) em vez de média do navegador — onda 6 — Alta
 - [x] 217 — Fazer a exportação (CSV/PDF/XLSX) buscar o conjunto completo, não a página da tela — onda 6 — Alta
 - [ ] 218 — Fila do Bitrix24: o trigger enfileira a cada mudança de status, mas nada drena — só um botão manual na tela — onda 6 — Média
 - [ ] 219 — refresh_geo_jobs enfileira 1 a 2 jobs por rastreio ativo a cada 5 min contra um dispatcher de 10 jobs por minuto — onda 6 — Média
