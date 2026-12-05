@@ -108,6 +108,11 @@ verify_jwt = true
 # telemetry-csp-report: coletor do header Content-Security-Policy-Report-Only de vercel.json.
 # O navegador nao envia JWT em relatorio de CSP, entao a funcao e publica por natureza; o
 # limite de corpo (8 KB), o rate limit por IP e a ausencia de persistencia estao no codigo.
+# mfa-session-log: grava a sessao MFA verificada na trilha de auditoria
+# mfa_sessions (etapa 096). Exige JWT porque o user_id vem do token, nunca
+# do corpo — o front so avisa que a verificacao deu certo.
+[functions.mfa-session-log]
+verify_jwt = true
 # login-guard: le o IP real do header x-forwarded-for e chama as RPCs v2 de
 # lockout (etapa 123). Publica por natureza: roda enquanto o usuario ainda tenta
 # entrar, sem JWT. O corpo nunca escolhe o IP — so o header conta.

@@ -18,6 +18,20 @@ export interface MFAChallenge {
   expires_at: number;
 }
 
+/**
+ * Etapa 096: a trilha `mfa_sessions` nunca recebeu uma linha — a função do
+ * banco foi escrita para um shape de tabela que não existe em produção e
+ * nenhum trigger a chamava. Quem grava agora é a edge `mfa-session-log`: ela
+ * lê o IP e o user-agent do header (o navegador não tem como saber) e o
+ * `user_id` do JWT. O front só avisa que a verificação deu certo.
+ *
+ * `void` proposital: falha de auditoria não pode desfazer um MFA já aprovado.
+ */
+function logMfaSession(aalLevel: 'aal1' | 'aal2'): void {
+  void supabase.functions
+    .invoke('mfa-session-log', { body: { aal_level: aalLevel } })
+    .catch(() => undefined);
+}
 export function useMFA() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -115,6 +129,8 @@ export function useMFA() {
       });
       
       if (error) throw error;
+
+      logMfaSession('aal2');
       
       // Limpar estado
       setQrCode(null);
@@ -169,6 +185,8 @@ export function useMFA() {
       });
       
       if (error) throw error;
+
+      logMfaSession('aal2');
       
       setChallengeId(null);
       setFactorId(null);

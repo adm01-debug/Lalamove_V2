@@ -1567,7 +1567,9 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "mfa-session-log"
+      ],
       "rpcs": [],
       "tabelas": [
         "runtime_error_logs"
@@ -1596,7 +1598,9 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "mfa-session-log"
+      ],
       "rpcs": [],
       "tabelas": [
         "runtime_error_logs"
@@ -2283,6 +2287,7 @@
       ],
       "buckets": [],
       "edges": [
+        "mfa-session-log",
         "passkey-login"
       ],
       "rpcs": [
