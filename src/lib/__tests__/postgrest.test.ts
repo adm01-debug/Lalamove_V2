@@ -1,25 +1,38 @@
-import { describe, expect, it } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { buildOrIlike, escapeIlike } from '../postgrest';
 
 describe('escapeIlike', () => {
-  it('remove caracteres com significado no DSL do PostgREST', () => {
-    expect(escapeIlike('a,b)c')).toBe('abc');
-    expect(escapeIlike('100%')).toBe('100');
-    expect(escapeIlike('a.b')).toBe('ab');
-    expect(escapeIlike('x\\y')).toBe('xy');
+  it('nao deixa virgula, parentese ou ponto quebrarem o filtro', () => {
+    expect(escapeIlike('a,b)c')).toBe('a\\,b\\)c');
+    expect(escapeIlike('a.b')).toBe('a\\.b');
+    expect(escapeIlike('(')).toBe('\\(');
   });
 
-  it('mantém caracteres comuns de busca', () => {
+  it('neutraliza os curingas do ilike para o termo casar literalmente', () => {
+    expect(escapeIlike('100%')).toBe('100\\%');
+    expect(escapeIlike('a_b')).toBe('a\\_b');
+  });
+
+  it('escapa a propria contrabarra antes de tudo', () => {
+    expect(escapeIlike('x\\y')).toBe('x\\\\y');
+  });
+
+  it('e o mesmo escape da busca de pedidos (sem duas regras divergentes)', () => {
+    expect(escapeIlike('a*b')).toBe('a\\*b');
+  });
+
+  it('preserva o texto digitado: nome com virgula continua buscavel', () => {
+    expect(escapeIlike('Silva, Maria')).toBe('Silva\\, Maria');
     expect(escapeIlike('João Silva')).toBe('João Silva');
   });
 });
 
 describe('buildOrIlike', () => {
-  it('monta filtro ilike válido para vários campos', () => {
+  it('monta o ou entre colunas com o termo ja escapado', () => {
     expect(buildOrIlike(['name', 'phone'], 'joao')).toBe('name.ilike.%joao%,phone.ilike.%joao%');
   });
 
-  it('escapa o termo antes de interpolar', () => {
-    expect(buildOrIlike(['name'], 'a,b)c')).toBe('name.ilike.%abc%');
+  it('termo com virgula nao vira um filtro extra', () => {
+    expect(buildOrIlike(['name'], 'a,b)c')).toBe('name.ilike.%a\\,b\\)c%');
   });
 });
