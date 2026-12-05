@@ -3,8 +3,18 @@
 // e os testes de logica pura nao leem nenhuma delas (o assertSafe padrao do
 // load.ts derrubava a suite inteira antes do primeiro teste).
 import { load } from "https://deno.land/std@0.224.0/dotenv/mod.ts";
+import { fromFileUrl, dirname, join } from "https://deno.land/std@0.224.0/path/mod.ts";
+// load() resolve o .env relativo ao MODULO, nao ao cwd do `deno test`. Este
+// arquivo vive em supabase/functions/external-db-bridge/, entao o .env que o
+// workflow escreve na raiz do repo so aparece subindo tres niveis.
+const ENV_PATH = join(dirname(fromFileUrl(import.meta.url)), "../../..", ".env");
 try {
-  await load({ allowEmptyValues: true });
+  await load({
+    envPath: ENV_PATH,
+    export: true,
+    allowEmptyValues: true,
+    examplePath: null,
+  });
 } catch {
   // sem .env no diretorio: segue com o ambiente do processo
 }
