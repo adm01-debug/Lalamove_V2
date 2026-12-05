@@ -19953,6 +19953,15 @@
           "jobname": "cleanup_processing_logs_daily",
           "schedule": "35 3 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select public.invoke_edge('rotate-tokens', '{}'::jsonb)",
+          "database": "postgres",
+          "jobid": 51,
+          "jobname": "bitrix24_rotate_tokens_hourly",
+          "schedule": "5 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -22044,13 +22053,18 @@
             {
               "file": "supabase/migrations/20261128150000_cron_invoke_edge_vault.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261206180000_cron_rotate_tokens.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "42:check-driver-alerts",
             "43:escalate-unacknowledged-alerts",
-            "44:lalamove_uapi_token_refresh_hourly"
+            "44:lalamove_uapi_token_refresh_hourly",
+            "51:bitrix24_rotate_tokens_hourly"
           ],
           "db": [],
           "triggers": [],
@@ -22122,8 +22136,13 @@
       {
         "args": "_country_code text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20251226015000_create_geo_blocks.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -22877,7 +22896,7 @@
             },
             {
               "file": "supabase/migrations/20251226010001_configure_pg_cron.sql",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "supabase/migrations/20261122140000_fix_crons_dispatcher.sql",
@@ -31165,6 +31184,11 @@
         "statements": 3,
         "statements_sha": "87d77b33eae89e50",
         "version": "20261206090000"
+      },
+      {
+        "name": "cron_rotate_tokens",
+        "statements": null,
+        "version": "20261206180000"
       }
     ],
     "policies": [

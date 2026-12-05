@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 11:45 UTC
+
+- **cron jobs** adicionado (1): `51:bitrix24_rotate_tokens_hourly`
+- **functions** alterado (3): `public.invoke_edge(p_fn text, p_body jsonb)`, `public.is_country_blocked(_country_code text)`, `public.process_job_queue(p_limit integer)`
+- **migrations** adicionado (1): `20261206180000_cron_rotate_tokens`
+
 ## 2026-12-05 02:23 UTC
 
 - **colunas** alterado (2): `public.lalamove_orders.service_type`, `public.lalamove_orders.vehicle_type`

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `166ffe58bf1b7155b9a3057e3790bf6356886dd9` (2026-12-05T08:26:22-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `9de05fa4e6f46d2b47726561bc9e8a85602e0fba` (2026-12-05T11:36:09Z).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (748), SQL (246), JavaScript (119), Markdown (117), JSON (38), Shell (10), YAML (9), Python (7)
+- linguagens: TypeScript (748), SQL (246), JavaScript (119), Markdown (118), JSON (38), Shell (10), YAML (9), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,7 +35,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1315 |
+| arquivos_total | 1316 |
 | arquivos_codigo | 866 |
 | linhas_codigo | 157818 |
 | rotas | 57 |
@@ -52,7 +52,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | testes | 287 |
 | workflows | 6 |
 | scripts | 110 |
-| docs_md | 117 |
+| docs_md | 118 |
 
 ## Onde ficam as coisas
 - telas: src/pages (55)
@@ -293,8 +293,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10733 nós · 22551 arestas · 758 comunidades · grafo do commit `166ffe58`
-- comunidades maiores: cn (193), Button (162), App.tsx (148), react (120), geo-gateway/index.ts (113), client.ts (104), RolesPage.tsx (101), DashboardRedesigned.tsx (93), ref_node_url (92), AppLayout.tsx (83), 4. Componentes, hooks, libs e estado — **revisado** (81), AlertsPage.tsx (81)
+- 10740 nós · 22560 arestas · 767 comunidades · grafo do commit `9de05fa4`
+- comunidades maiores: vitest (187), cn (178), lucide-react (163), geo-gateway/index.ts (140), 4. Componentes, hooks, libs e estado — **revisado** (128), MessagingSettingsPage.tsx (108), framer-motion (102), job-worker/index.ts (98), RolesPage.tsx (93), ref_node_url (91), DriversPage.tsx (89), utils.ts (81)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -307,12 +307,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/send-notification/index.ts (14)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/_shared/schemas.ts (11)
-- supabase/functions/lalamove-webhook/index.ts (11)
+- supabase/functions/lalamove-webhook/index.ts (10)
 - supabase/functions/external-companies/index.ts (9)
-- supabase/functions/lalamove-token-refresh/index.ts (8)
 - src/hooks/useAnalyticsData.ts (7)
 - src/pages/UAPISettingsPage.tsx (7)
 - supabase/functions/bitrix24-process-queue/index.ts (7)
+- supabase/functions/evaluate-driver/index.ts (7)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -391,10 +391,11 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/TROUBLESHOOTING.md` — 🔧 Troubleshooting - Lalamove Guardian (178 linhas)
 - `docs/WEBHOOK_HANDLER.md` — 📡 Webhook Handler - Lalamove Guardian (142 linhas)
 - `docs/audit_report.md` — 🏆 Relatório de Auditoria Enterprise - Lalamove Guardian (124 linhas)
-- subpastas de docs/: docs/pendencias (20), docs/agentes (8), docs/planos (7), docs/qa (6), docs/adr (2), docs/backups (2), docs/ci (2), docs/contexto (2), docs/auditorias (1), docs/integracoes (1)
+- subpastas de docs/: docs/pendencias (20), docs/agentes (8), docs/planos (7), docs/qa (6), docs/adr (2), docs/auditorias (2), docs/backups (2), docs/ci (2), docs/contexto (2), docs/integracoes (1)
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `9de05fa` docs(auditoria): pendências dos docs confrontadas com código e banco (#773)
 - 2026-12-05 `166ffe5` fix(webhook): recusa anonima deixa de gravar uma linha por tentativa (etapa 050) (#772)
 - 2026-12-05 `9c3b76b` docs(qa): etapa 184 marcada — o lockout ja tem teste da implementacao real (#771)
 - 2026-12-05 `4751ca4` fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-05 `d78088d` fix(relatorios): nota de motorista ausente fica null nas duas telas (etapa 269) (#755)
 - 2026-12-05 `3b6b650` fix(motoristas): detalhe do motorista deixa de mostrar dado velho apos aprovar ou bloquear (etapa 290) (#753)
 - 2026-12-05 `bd45a8a` fix(pedidos): pagina invalida na URL nao derruba mais a tela (etapa 268) (#756)
-- 2026-12-05 `af56acd` docs(progresso): marca 098, 193, 195, 197 e 260 como resolvidas (#761)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

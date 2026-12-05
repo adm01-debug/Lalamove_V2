@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "166ffe58bf1b7155b9a3057e3790bf6356886dd9",
+  "sha": "9de05fa4e6f46d2b47726561bc9e8a85602e0fba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 11:30 UTC",
-  "files_total": 1311,
+  "generated_at": "2026-12-05 11:43 UTC",
+  "files_total": 1312,
   "code_files": 1117,
   "code_lines": 180958
  },
@@ -88506,10 +88506,19 @@
   }
  },
  "git": {
-  "sha": "166ffe58bf1b7155b9a3057e3790bf6356886dd9",
+  "sha": "9de05fa4e6f46d2b47726561bc9e8a85602e0fba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "9de05fa",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): pendências dos docs confrontadas com código e banco (#773)",
+    "files": [
+     "docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md"
+    ]
+   },
    {
     "sha": "166ffe5",
     "date": "2026-12-05",
@@ -88840,25 +88849,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "147677a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/auth.test.ts",
-     "supabase/functions/_shared/auth.ts",
-     "supabase/functions/rotate-tokens/index.ts",
-     "supabase/migrations/20261206180000_cron_rotate_tokens.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    27
+    26
    ],
    [
     ".impeccable/hook.cache.json",
@@ -88887,6 +88883,10 @@
    [
     "src/pages/OrdersPage.tsx",
     2
+   ],
+   [
+    "docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md",
+    1
    ],
    [
     "supabase/functions/lalamove-webhook/signatureAggregate.test.ts",
@@ -88930,10 +88930,6 @@
    ],
    [
     "supabase/migrations/20260902000000_harden_revoke_anon_grants.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261122013022_geo_place_id_provider_prefix.sql",
     1
    ]
   ]

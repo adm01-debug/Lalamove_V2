@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "docs(auditoria): pendências dos docs confrontadas com código e banco (#773)",
    "fix(webhook): recusa anonima deixa de gravar uma linha por tentativa (etapa 050) (#772)",
    "docs(qa): etapa 184 marcada — o lockout ja tem teste da implementacao real (#771)",
    "fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)",
-   "fix(240): cadeia de migrations aplica do zero (21 bloqueios reais) (#758)",
-   "fix(lalamove): etapa do Bitrix não volta para \"Novo\" e histórico para de inventar transição (etapas 129 e 130) (#762)"
+   "fix(240): cadeia de migrations aplica do zero (21 bloqueios reais) (#758)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

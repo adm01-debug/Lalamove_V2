@@ -236,3 +236,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261204210000 | [fk_autoria_on_delete_set_null](migrations/20261204210000_fk_autoria_on_delete_set_null.sql) | 13 |
 | 20261205090000 | [documenta_service_type_vehicle_type](migrations/20261205090000_documenta_service_type_vehicle_type.sql) | 2 |
 | 20261206090000 | [remover_indices_redundantes](migrations/20261206090000_remover_indices_redundantes.sql) | 3 |
+| 20261206180000 | [cron_rotate_tokens](migrations/20261206180000_cron_rotate_tokens.sql) | 0 |
