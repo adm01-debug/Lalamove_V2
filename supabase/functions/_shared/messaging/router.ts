@@ -282,6 +282,22 @@ export const RATE_LIMIT_EXEMPT_EVENTS = [
   "DRIVER_ARRIVED_DELIVERY",
 ] as const;
 
+/**
+ * Etapa 221: filtro PostgREST do teto por motorista.
+ *
+ * O teto compara telefone por sufixo (`endsWith` dos 11 ultimos digitos), entao a
+ * consulta nao pode usar so o `recipient` exato. `eq` pega as linhas ja
+ * normalizadas em E.164 (indice `(recipient, sent_at desc)`); o `like` por sufixo
+ * cobre as linhas antigas, gravadas no formato cru, enquanto a base nao estiver
+ * normalizada. Sem o `like`, o teto subcontaria justamente em horario de pico.
+ */
+export function rateLimitRecipientFilter(driverPhone: string | null, driverDigits: string): string {
+  const sufixo = driverDigits.slice(-11);
+  return driverPhone
+    ? `recipient.eq.${driverPhone},recipient.like.%${sufixo}`
+    : `recipient.like.%${sufixo}`;
+}
+
 export interface RateLimitInput {
   recentSends: Date[];
   now: Date;

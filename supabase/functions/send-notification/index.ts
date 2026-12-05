@@ -34,6 +34,7 @@ import {
   DRIVER_RATE_LIMIT,
   deveFallbackImediatoSms,
   isRateLimited,
+  rateLimitRecipientFilter,
   needsImmediateFallback,
   RATE_LIMIT_EXEMPT_EVENTS,
 } from "../_shared/messaging/router.ts";
@@ -676,10 +677,21 @@ serve(async (req) => {
       try {
         const since = new Date(Date.now() - DRIVER_RATE_LIMIT.windowMs)
           .toISOString();
+        /**
+         * Etapa 221: filtrar no banco pelo telefone E.164 do motorista em vez de
+         * trazer a janela inteira. Linhas antigas (gravadas antes da normalizacao
+         * na escrita) nao casam com o `.eq`; o `.or` as recupera pelo sufixo para
+         * o teto nao subcontar enquanto a base nao estiver toda normalizada.
+         */
+        const driverPhone = normalizePhone(driverDigits);
+        const filtro = rateLimitRecipientFilter(driverPhone, driverDigits);
         const { data, error } = await supabase
           .from("alerts_sent")
           .select("sent_at, recipient")
-          .gte("sent_at", since);
+          .gte("sent_at", since)
+          .or(filtro)
+          .order("sent_at", { ascending: false })
+          .limit(DRIVER_RATE_LIMIT.maxMessages + 1);
         if (error) {
           logger.error(
             "[Notification] Rate limit query failed, proceeding:",
@@ -1148,7 +1160,8 @@ async function recordNotificationLog(
     await supabase.from("alerts_sent").insert({
       alert_id: alertId,
       channel,
-      recipient,
+      // Etapa 221: sempre E.164 para o teto por motorista filtrar no banco.
+      recipient: normalizePhone(recipient) ?? recipient,
       status: success ? "sent" : "failed",
       sent_at: success ? new Date().toISOString() : null,
       error_message: errorMessage,
