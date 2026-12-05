@@ -608,7 +608,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   - Etapa 266: o botão passou a abrir `AlertDialog` citando o motorista e avisando que o bloqueio vale para toda a conta. PR #687.
 - [ ] 267 — Cupons e frota da conta Lalamove mostram so a primeira pagina, sem indicacao de que ha mais — onda 7 — Baixa
 - [x] 268 — Parametro de pagina da URL nao e validado e vai direto para o intervalo da consulta — onda 7 — Baixa
-- [ ] 269 — Mesma nota de motorista aparece como 5,0 em uma tela e 0,0 em outra — onda 7 — Baixa
+- [x] 269 — Mesma nota de motorista aparece como 5,0 em uma tela e 0,0 em outra — onda 7 — Baixa
 
 ### Onda 8 — Higiene: código morto, CI, observabilidade
 

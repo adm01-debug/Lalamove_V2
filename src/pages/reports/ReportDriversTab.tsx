@@ -34,7 +34,7 @@ export function ReportDriversTab({ driverPerformance }: ReportDriversTabProps) {
                       <span className="font-semibold text-foreground truncate">{driver.name}</span>
                       <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning/10">
                         <Star className="w-3 h-3 fill-warning text-warning" />
-                        <span className="text-xs font-medium text-warning">{driver.rating.toFixed(1)}</span>
+                        <span className="text-xs font-medium text-warning">{driver.rating === null ? '—' : driver.rating.toFixed(1)}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-4 mt-1 text-xs text-muted-foreground">

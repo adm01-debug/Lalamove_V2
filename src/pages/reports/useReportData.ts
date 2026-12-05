@@ -22,7 +22,7 @@ export interface DriverPerformance {
   name: string;
   completedDeliveries: number;
   avgTime: number;
-  rating: number;
+  rating: number | null;
   onTimeRate: number;
   incidents: number;
 }
@@ -140,10 +140,11 @@ export function useReportData(period: string) {
       setStatusDistribution(Array.from(statusMap.entries()).map(([status, count]) => ({ status: getStatusLabel(status), count })));
 
       // Driver performance
-      const driverStats = new Map<string, { name: string; completed: number; totalTime: number; timeCount: number; rating: number; onTime: number; total: number }>();
+      const driverStats = new Map<string, { name: string; completed: number; totalTime: number; timeCount: number; rating: number | null; onTime: number; total: number }>();
       orders?.forEach(order => {
         if (!order.driver_id) return;
-        const current = driverStats.get(order.driver_id) || { name: order.driver?.name || 'Desconhecido', completed: 0, totalTime: 0, timeCount: 0, rating: order.driver?.rating || 5, onTime: 0, total: 0 };
+        // Nota ausente fica null (não 5 nem 0): quem ainda não foi avaliado não sobe nem cai no ranking.
+        const current = driverStats.get(order.driver_id) || { name: order.driver?.name || 'Desconhecido', completed: 0, totalTime: 0, timeCount: 0, rating: order.driver?.rating ?? null, onTime: 0, total: 0 };
         current.total++;
         if (order.status === 'COMPLETED') {
           current.completed++;
