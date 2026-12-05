@@ -594,7 +594,7 @@
     "UapiCouponsPanel"
    ],
    "export_default": null,
-   "linhas": 107,
+   "linhas": 141,
    "dominio": "components/lalamove",
    "hooks_locais": [
     "useExchangeCoupon",
@@ -611,7 +611,7 @@
     "UapiFleetPanel"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 147,
    "dominio": "components/lalamove",
    "hooks_locais": [
     "useFleetMutation",

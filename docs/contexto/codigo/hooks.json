@@ -1554,7 +1554,7 @@
     "useUapiOrderHistory",
     "useUapiWalletStatement"
    ],
-   "linhas": 450,
+   "linhas": 456,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
