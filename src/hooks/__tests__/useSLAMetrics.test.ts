@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook } from '@testing-library/react';
+import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createElement, type ReactNode } from 'react';
 
@@ -174,5 +174,33 @@ describe('useSLAMetrics', () => {
     await vi.waitFor(() => expect(result.current.isError).toBe(true));
     expect(result.current.data).toBeUndefined();
     expect((result.current.error as { message: string }).message).toBe('permission denied');
+  });
+});
+
+describe('etapa 223 — canal realtime nao e recriado a cada render', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.resetModules();
+  });
+
+  it('entrega o mesmo callback ao canal em renders sucessivos', async () => {
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
+      chainable({ data: [], error: null }),
+    );
+    mockRpc([slaRow()]);
+
+    const realtime = await import('../useRealtimeSubscriptions');
+    const { useSLAMetrics } = await import('../useSLAMetrics');
+    const { result, rerender } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
+
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    rerender();
+    rerender();
+
+    const chamadas = vi.mocked(realtime.useSLAMetricsRealtime).mock.calls;
+    expect(chamadas.length).toBeGreaterThanOrEqual(3);
+    const primeiro = chamadas[0][0];
+    for (const [cb] of chamadas) expect(cb).toBe(primeiro);
   });
 });

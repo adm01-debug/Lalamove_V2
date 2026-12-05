@@ -176,9 +176,13 @@ export function useSLAMetrics() {
   });
 
   // Use centralized realtime subscription
+  // Etapa 223: `query` e objeto novo a cada render, entao dependia dele recriava
+  // o callback a cada refetch (15 s + cada evento realtime) e o canal era
+  // desmontado/remontado em loop, perdendo eventos. `refetch` e estavel no v5.
+  const { refetch } = query;
   const handleUpdate = useCallback(() => {
-    query.refetch();
-  }, [query]);
+    void refetch();
+  }, [refetch]);
 
   useSLAMetricsRealtime(handleUpdate);
 
