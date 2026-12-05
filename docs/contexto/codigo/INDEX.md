@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d55959bcd36cb3839ff095fb744210200574c92` (2026-12-05T00:55:06-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5ccac8b67573ac348f1f23667478ef14dd3d490` (2026-12-05T01:09:31-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1306 |
 | arquivos_codigo | 859 |
-| linhas_codigo | 156662 |
+| linhas_codigo | 156706 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -212,7 +212,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `geo-admin` — tabelas: audit_log, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `geo-gateway` — tabelas: alerts, geo_budget, geo_cache, geo_price_list, geo_settings, geo_usage_month, query_telemetry; chamada por 4 arquivo(s) do front
 - `get-mapbox-token` [Mapbox] — tabelas: -; chamada por 3 arquivo(s) do front
-- `job-worker` [Fila de jobs] — tabelas: active_tracking, alert_configurations, driver_locations, lalamove_orders, lalamove_stops, tracking_events; chamada por 0 arquivo(s) do front, por SQL/cron
+- `job-worker` [Fila de jobs] — tabelas: active_tracking, alert_configurations, driver_locations, geo_defaults, lalamove_orders, lalamove_stops, tracking_events; chamada por 0 arquivo(s) do front, por SQL/cron
 - `lalamove-api` [Lalamove API v3] — tabelas: alerts, drivers, lalamove_orders, lalamove_priority_fee_history, lalamove_rate_limits, lalamove_status_history, lalamove_stops; chamada por 4 arquivo(s) do front
 - `lalamove-gateway` [Lalamove API v3] — tabelas: alerts, lalamove_rate_limits, query_telemetry; chamada por 1 arquivo(s) do front
 - `lalamove-token-refresh` [Lalamove API v3] — tabelas: alerts, lalamove_uapi_sessions, lalamove_uapi_snapshot; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -293,25 +293,25 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10684 nós · 22445 arestas · 762 comunidades · grafo do commit `4d55959b`
+- 10684 nós · 22445 arestas · 762 comunidades · grafo do commit `f5ccac8b`
 - comunidades maiores: cn (219), contract.ts (135), lucide-react (121), DashboardRedesigned.tsx (116), NewOrderDialog.tsx (112), client.ts (107), badge.tsx (99), ref_node_url (99), lalamove-api/index.ts (95), send-notification/index.ts (92), vitest (92), AdvancedReportsPage.tsx (90)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (106)
+- docs/qa/05-PROGRESSO.md (107)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
 - supabase/functions/lalamove-api/index.ts (15)
 - supabase/functions/lalamove-uapi/index.ts (14)
 - supabase/functions/send-notification/index.ts (13)
-- docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (11)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/_shared/schemas.ts (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
-- supabase/functions/lalamove-webhook/index.ts (10)
+- docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (10)
 - supabase/functions/external-companies/index.ts (9)
-- supabase/functions/job-worker/index.ts (8)
+- supabase/functions/job-worker/index.ts (9)
+- supabase/functions/lalamove-webhook/index.ts (9)
 - supabase/functions/lalamove-token-refresh/index.ts (8)
 
 ## Workflows
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `f5ccac8` fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)
 - 2026-12-05 `4d55959` fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)
 - 2026-12-05 `1bd3946` fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)
 - 2026-12-05 `e2bd1c2` docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `66a18f9` docs(agentes): deploy de edge e automatico e as contagens saem de comando (etapas 063, 065, 100, 101) (#730)
 - 2026-12-04 `9444cea` infra(ci): avisa quando o merge traz migration sem aplicar em producao (etapa 111) (#727)
 - 2026-12-04 `1bc4b75` docs(ci): cabecalho do contexto diz a verdade e todo workflow declara seu bloco docs (etapa 235) (#722)
-- 2026-12-04 `faa941f` chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

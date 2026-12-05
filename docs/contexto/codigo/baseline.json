@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4d55959bcd36cb3839ff095fb744210200574c92",
+  "commit": "f5ccac8b67573ac348f1f23667478ef14dd3d490",
   "branch": "main",
-  "data_commit": "2026-12-05T00:55:06-03:00",
+  "data_commit": "2026-12-05T01:09:31-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "f5ccac8",
+    "data": "2026-12-05",
+    "assunto": "fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)"
+   },
    {
     "sha": "4d55959",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "3f16353",
     "data": "2026-12-04",
     "assunto": "fix: token Bitrix24 sai da query string e telefone do Zapp é mascarado (etapa 053) (#632)"
-   },
-   {
-    "sha": "ab59ab6",
-    "data": "2026-12-04",
-    "assunto": "fix: campo CIDR da whitelist recusa faixa malformada (etapa 299) (#692)"
    }
   ],
-  "arquivos_mudados_7d": 440,
+  "arquivos_mudados_7d": 441,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 106
+    "mudancas": 107
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -180,15 +180,15 @@
     "mudancas": 22
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 22
-   },
-   {
     "pasta": ".github/workflows/ci.yml",
     "mudancas": 21
    },
    {
     "pasta": "src/components/dashboard",
+    "mudancas": 21
+   },
+   {
+    "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 21
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 106
+    "mudancas": 107
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -226,10 +226,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "scripts/uapi-collector/collect.mjs",
     "mudancas": 11
    },
@@ -242,7 +238,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
     "mudancas": 10
    },
    {
@@ -251,7 +247,11 @@
    },
    {
     "arquivo": "supabase/functions/job-worker/index.ts",
-    "mudancas": 8
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1306,
   "arquivos_codigo": 859,
-  "linhas_codigo": 156662,
+  "linhas_codigo": 156706,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -572,7 +572,7 @@
   },
   "supabase/functions": {
    "arquivos": 191,
-   "linhas": 36973
+   "linhas": 37017
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -597,12 +597,12 @@
    "linhas": 1575
   },
   {
-   "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 1395
+   "arquivo": "supabase/functions/job-worker/index.ts",
+   "linhas": 1396
   },
   {
-   "arquivo": "supabase/functions/job-worker/index.ts",
-   "linhas": 1377
+   "arquivo": "supabase/functions/lalamove-api/index.ts",
+   "linhas": 1395
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
@@ -690,7 +690,7 @@
   }
  ],
  "qualidade": {
-  "any": 154,
+  "any": 155,
   "console_log": 433,
   "ts_ignore": 0,
   "eslint_disable": 1,

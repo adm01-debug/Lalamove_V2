@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)",
    "fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)",
    "fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)",
    "docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)",
-   "fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)",
-   "chore(migrations): aposenta 3 migrations da modelagem antiga (etapa 271) (#736)"
+   "fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

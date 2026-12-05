@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d55959bcd36cb3839ff095fb744210200574c92",
+  "sha": "f5ccac8b67573ac348f1f23667478ef14dd3d490",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 03:55 UTC",
+  "generated_at": "2026-12-05 04:11 UTC",
   "files_total": 1302,
   "code_files": 1108,
-  "code_lines": 179630
+  "code_lines": 179674
  },
  "version": "1.3.2",
- "facts_hash": "7cb71298f7e033bd",
+ "facts_hash": "60af0fc3607ebe16",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -19643,6 +19643,7 @@
      "alert_configurations",
      "driver_locations",
      "drivers",
+     "geo_defaults",
      "lalamove_orders",
      "lalamove_stops",
      "message_templates",
@@ -23469,7 +23470,7 @@
   {
    "module": "supabase/functions",
    "files": 191,
-   "lines": 36973,
+   "lines": 37017,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24157,6 +24158,7 @@
    "geo_defaults": {
     "select": [
      "src/hooks/useGeoAdmin.ts",
+     "supabase/functions/job-worker/index.ts",
      "supabase/functions/send-notification/index.ts"
     ],
     "update": [
@@ -24740,7 +24742,6 @@
     "config",
     "id",
     "is_enabled",
-    "min_interval_seconds",
     "n8n_webhook_url"
    ],
    "alerts": [
@@ -24895,6 +24896,7 @@
    ],
    "geo_defaults": [
     "id",
+    "late_tolerance_min",
     "quiet_hours_end",
     "quiet_hours_start",
     "quiet_hours_tz"
@@ -29961,6 +29963,10 @@
    {
     "file": "supabase/functions/job-worker/index.ts",
     "text": "Etapa 49: `traffic:false` explícito no tracado. O polilinha de longo prazo"
+   },
+   {
+    "file": "supabase/functions/job-worker/index.ts",
+    "text": "// De `alert_configurations` sobra apenas o liga/desliga. A linha de LATE_DELIVERY"
    },
    {
     "file": "supabase/functions/job-worker/index.ts",
@@ -47218,7 +47224,15 @@
    },
    {
     "file": "supabase/functions/job-worker/eta-delay.test.ts",
-    "name": "ETA_DELAY: limiar vem da linha do canal whatsapp, nao do default de 15 min"
+    "name": "etapa 092: a tolerancia vem de geo_defaults, nao de min_interval_seconds"
+   },
+   {
+    "file": "supabase/functions/job-worker/eta-delay.test.ts",
+    "name": "etapa 092: min_interval_seconds nao mexe mais na tolerancia"
+   },
+   {
+    "file": "supabase/functions/job-worker/eta-delay.test.ts",
+    "name": "etapa 092: sem linha em geo_defaults a tolerancia cai no DEFAULT 15 da coluna"
    },
    {
     "file": "supabase/functions/job-worker/eta-delay.test.ts",
@@ -83309,7 +83323,7 @@
   },
   "supabase/functions/job-worker/eta-delay.test.ts": {
    "path": "supabase/functions/job-worker/eta-delay.test.ts",
-   "lines": 329,
+   "lines": 354,
    "is_test": true,
    "errors": [
     "tabela inesperada: ${table}"
@@ -83321,7 +83335,8 @@
     }
    ],
    "rule_comments": [
-    "cliente Supabase completo; a regra e a unica parte da etapa 49 que nao e"
+    "cliente Supabase completo; a regra e a unica parte da etapa 49 que nao e",
+    "ao trigger; mudar o intervalo mudava a regra de negocio sem ninguem ver."
    ],
    "tests": [
     "ETA_DELAY: agendado no passado e ETA de 45 min emite o alerta",
@@ -83342,7 +83357,9 @@
     "etapa 49: ETA longo nao paga a SKU com transito",
     "etapa 49: ETA na janela de aproximacao usa transito",
     "etapa 49: sem ETA conhecido a primeira medicao sai sem transito",
-    "ETA_DELAY: limiar vem da linha do canal whatsapp, nao do default de 15 min",
+    "etapa 092: a tolerancia vem de geo_defaults, nao de min_interval_seconds",
+    "etapa 092: min_interval_seconds nao mexe mais na tolerancia",
+    "etapa 092: sem linha em geo_defaults a tolerancia cai no DEFAULT 15 da coluna",
     "ETA_DELAY: limiar do canal whatsapp respeita o desligamento pela UI"
    ],
    "side_effects": [
@@ -83384,7 +83401,7 @@
   },
   "supabase/functions/job-worker/index.ts": {
    "path": "supabase/functions/job-worker/index.ts",
-   "lines": 1377,
+   "lines": 1396,
    "exports": [
     "function geoAlertDriverEvent",
     "function processGeoBackfillOrders",
@@ -83445,6 +83462,10 @@
     },
     {
      "table": "alert_configurations",
+     "op": "select"
+    },
+    {
+     "table": "geo_defaults",
      "op": "select"
     },
     {
@@ -83516,8 +83537,11 @@
     "alert_configurations": [
      "alert_type",
      "channel",
-     "is_enabled",
-     "min_interval_seconds"
+     "is_enabled"
+    ],
+    "geo_defaults": [
+     "id",
+     "late_tolerance_min"
     ],
     "driver_locations": [
      "driver_id",
@@ -83744,6 +83768,7 @@
     "controlado pelo `geo-gateway` (orçamento + rate limit), não aqui;",
     "coordenada aproximada não pode passar como exata num pedido que será despachado.",
     "Etapa 49: `traffic:false` explícito no tracado. O polilinha de longo prazo",
+    "// De `alert_configurations` sobra apenas o liga/desliga. A linha de LATE_DELIVERY",
     "* Etapa 48 (D9): deslocamento minimo para justificar nova medicao. */",
     "suficiente. Regra: so recalcula se passou mais de 60 s do ultimo refresh",
     "Verificar autenticação (apenas service role ou autenticado)"
@@ -88036,10 +88061,21 @@
   }
  },
  "git": {
-  "sha": "4d55959bcd36cb3839ff095fb744210200574c92",
+  "sha": "f5ccac8b67573ac348f1f23667478ef14dd3d490",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "f5ccac8",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/job-worker/eta-delay.test.ts",
+     "supabase/functions/job-worker/index.ts"
+    ]
+   },
    {
     "sha": "4d55959",
     "date": "2026-12-05",
@@ -88356,16 +88392,6 @@
      "src/hooks/useRecentOrders.ts",
      "src/pages/OrdersPage.tsx"
     ]
-   },
-   {
-    "sha": "d812d99",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(e2e): coordenada ausente no geo-gateway passa a falhar, nao pular (etapa 298) (#694)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "e2e/new-order-autocomplete.e2e.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -88414,6 +88440,14 @@
     2
    ],
    [
+    "supabase/functions/job-worker/eta-delay.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/job-worker/index.ts",
+    1
+   ],
+   [
     "src/components/orders/NewOrderDialog.tsx",
     1
    ],
@@ -88439,14 +88473,6 @@
    ],
    [
     "supabase/migrations/20261206180000_cron_rotate_tokens.sql",
-    1
-   ],
-   [
-    "supabase/migrations/_superseded/20250102000002_cache_system_complete.sql",
-    1
-   ],
-   [
-    "supabase/migrations/_superseded/20251226000004_create_cache_views.sql",
     1
    ]
   ]

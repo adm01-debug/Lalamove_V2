@@ -2176,11 +2176,11 @@
   {
    "arquivo": "supabase/functions/job-worker/eta-delay.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 329,
+   "linhas": 354,
    "testa": [
     "supabase/functions/job-worker/index.ts"
    ],
-   "casos": 20
+   "casos": 22
   },
   {
    "arquivo": "supabase/functions/job-worker/geo-backfill-orders.test.ts",
