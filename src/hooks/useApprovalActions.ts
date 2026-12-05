@@ -7,8 +7,11 @@ import { showUndoToast } from './useGlobalUndo';
 
 /**
  * Etapa 094 (A-055): a decisao vale so para a solicitacao ainda pendente.
- * `.eq('status', 'PENDING')` + `.select('id')` detectam que outro gestor
- * decidiu primeiro (0 linhas afetadas) em vez de sobrescrever em silencio.
+ * Etapa 122: quem decide e a RPC `aprovar_motorista_da_fila` /
+ * `rejeitar_motorista_da_fila` / `classificar_motorista_da_fila`, que faz as duas
+ * escritas (fila + cadastro do motorista) na mesma transacao e grava
+ * `reviewed_by` a partir de auth.uid() dentro do banco. A funcao devolve false
+ * quando outro gestor decidiu primeiro (a solicitacao nao estava mais PENDING).
  */
 const ALREADY_DECIDED = 'ALREADY_DECIDED';
 
@@ -18,20 +21,33 @@ class ApprovalAlreadyDecidedError extends Error {
   }
 }
 
-type QueueDecision = {
-  status: 'APPROVED' | 'REJECTED';
-  reviewed_at: string;
-  decision_notes: string;
+type QueueDecision = 'APPROVED' | 'REJECTED';
+
+async function decidirFila(
+  rpc: 'aprovar_motorista_da_fila' | 'rejeitar_motorista_da_fila',
+  approvalId: string,
+  notes: string,
+) {
+  const { data, error } = await supabase.rpc(rpc, { p_approval_id: approvalId, p_notes: notes });
+  if (error) throw error;
+  if (data !== true) throw new ApprovalAlreadyDecidedError();
+}
+
+type ClassificacaoParams = {
+  p_approval_id: string;
+  p_queue_status: QueueDecision;
+  p_driver_status: 'WHITELIST' | 'BLACKLIST';
+  p_risk_level: string;
+  p_risk_score: number;
+  p_notes: string;
+  p_blacklist_reason: string | null;
+  p_whitelisted: boolean;
 };
 
-async function decideQueueItem(approvalId: string, patch: QueueDecision) {
-  const { data, error } = await supabase.from('driver_approval_queue')
-    .update(patch)
-    .eq('id', approvalId)
-    .eq('status', 'PENDING')
-    .select('id');
+async function classificarFila(params: ClassificacaoParams) {
+  const { data, error } = await supabase.rpc('classificar_motorista_da_fila', params);
   if (error) throw error;
-  if (!data || data.length === 0) throw new ApprovalAlreadyDecidedError();
+  if (data !== true) throw new ApprovalAlreadyDecidedError();
 }
 
 /**
@@ -121,14 +137,7 @@ export function useApprovalActions() {
 
   const approveMutation = useMutation({
     mutationFn: async ({ approvalId, driverId, notes }: { approvalId: string; driverId: string; notes?: string }) => {
-      await decideQueueItem(approvalId, { status: 'APPROVED', reviewed_at: new Date().toISOString(), decision_notes: notes || 'Aprovado manualmente' });
-      // `.eq('status', 'PENDING_APPROVAL')` impede aprovar quem foi bloqueado
-      // ou posto em blacklist enquanto a solicitacao esperava na fila.
-      const { error: driverError } = await supabase.from('drivers')
-        .update({ status: 'APPROVED' })
-        .eq('id', driverId)
-        .eq('status', 'PENDING_APPROVAL');
-      if (driverError) throw driverError;
+      await decidirFila('aprovar_motorista_da_fila', approvalId, notes || 'Aprovado manualmente');
       return { approvalId, driverId };
     },
     onMutate: ({ approvalId }) => optimisticRemove(approvalId),
@@ -164,12 +173,7 @@ export function useApprovalActions() {
 
   const rejectMutation = useMutation({
     mutationFn: async ({ approvalId, driverId, notes }: { approvalId: string; driverId: string; notes?: string }) => {
-      await decideQueueItem(approvalId, { status: 'REJECTED', reviewed_at: new Date().toISOString(), decision_notes: notes || 'Rejeitado manualmente' });
-      const { error: driverError } = await supabase.from('drivers')
-        .update({ status: 'BLOCKED' })
-        .eq('id', driverId)
-        .eq('status', 'PENDING_APPROVAL');
-      if (driverError) throw driverError;
+      await decidirFila('rejeitar_motorista_da_fila', approvalId, notes || 'Rejeitado manualmente');
       return { approvalId, driverId };
     },
     onMutate: ({ approvalId }) => optimisticRemove(approvalId),
@@ -204,12 +208,16 @@ export function useApprovalActions() {
   const whitelistMutation = useMutation({
     mutationFn: async ({ approvalId, driverId }: { approvalId: string; driverId: string }) => {
       const anterior = await captureRiskState(driverId);
-      await decideQueueItem(approvalId, { status: 'APPROVED', reviewed_at: new Date().toISOString(), decision_notes: 'Adicionado à whitelist' });
-      const { error: driverError } = await supabase.from('drivers')
-        .update({ status: 'WHITELIST', whitelisted: true, blacklisted: false, risk_level: 'LOW', risk_score: 0 })
-        .eq('id', driverId)
-        .eq('status', 'PENDING_APPROVAL');
-      if (driverError) throw driverError;
+      await classificarFila({
+        p_approval_id: approvalId,
+        p_queue_status: 'APPROVED',
+        p_driver_status: 'WHITELIST',
+        p_risk_level: 'LOW',
+        p_risk_score: 0,
+        p_notes: 'Adicionado à whitelist',
+        p_blacklist_reason: null,
+        p_whitelisted: true,
+      });
       return { approvalId, driverId, anterior };
     },
     onMutate: ({ approvalId }) => optimisticRemove(approvalId),
@@ -236,12 +244,17 @@ export function useApprovalActions() {
   const blacklistMutation = useMutation({
     mutationFn: async ({ approvalId, driverId, reason }: { approvalId: string; driverId: string; reason?: string }) => {
       const anterior = await captureRiskState(driverId);
-      await decideQueueItem(approvalId, { status: 'REJECTED', reviewed_at: new Date().toISOString(), decision_notes: reason || 'Adicionado à blacklist' });
-      const { error: driverError } = await supabase.from('drivers')
-        .update({ status: 'BLACKLIST', blacklisted: true, whitelisted: false, risk_level: 'CRITICAL', risk_score: 10, blacklist_reason: reason || 'Bloqueado manualmente' })
-        .eq('id', driverId)
-        .eq('status', 'PENDING_APPROVAL');
-      if (driverError) throw driverError;
+      const motivo = reason || 'Bloqueado manualmente';
+      await classificarFila({
+        p_approval_id: approvalId,
+        p_queue_status: 'REJECTED',
+        p_driver_status: 'BLACKLIST',
+        p_risk_level: 'CRITICAL',
+        p_risk_score: 10,
+        p_notes: reason || 'Adicionado à blacklist',
+        p_blacklist_reason: motivo,
+        p_whitelisted: false,
+      });
       return { approvalId, driverId, anterior };
     },
     onMutate: ({ approvalId }) => optimisticRemove(approvalId),

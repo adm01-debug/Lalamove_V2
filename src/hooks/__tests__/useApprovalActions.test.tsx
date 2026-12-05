@@ -5,9 +5,10 @@ import React from 'react';
 
 type Filtro = { tabela: string; coluna: string; valor: unknown };
 
-const db = vi.hoisted(() => ({ filtros: [] as Filtro[], updates: [] as Array<{ tabela: string; patch: Record<string, unknown> }> }));
-const { filtros, updates } = db;
+const db = vi.hoisted(() => ({ filtros: [] as Filtro[], updates: [] as Array<{ tabela: string; patch: Record<string, unknown> }>, rpcs: [] as Array<{ nome: string; params: Record<string, unknown> }> }));
+const { filtros, updates, rpcs } = db;
 let linhasAfetadas = 1;
+let rpcAplicou = true;
 let motorista: Record<string, unknown> | null = null;
 let motoristaLido = false;
 
@@ -17,6 +18,11 @@ vi.mock('@/integrations/supabase/client', () => {
   // se misturam entre chamadas.
   return {
     supabase: {
+      // Etapa 122: as escritas passaram para RPC transacional.
+      rpc: async (nome: string, params: Record<string, unknown>) => {
+        rpcs.push({ nome, params });
+        return { data: rpcAplicou, error: null };
+      },
       from: (tabela: string) => {
         type MockBuilder = {
           patch: Record<string, unknown>;
@@ -64,19 +70,20 @@ const wrapper = ({ children }: { children: React.ReactNode }) =>
   React.createElement(QueryClientProvider, { client: new QueryClient() }, children);
 
 describe('etapa 094: decisao da fila de aprovacao', () => {
-  beforeEach(() => { filtros.length = 0; updates.length = 0; linhasAfetadas = 1; motorista = null; undo.fn = undefined; });
+  beforeEach(() => { filtros.length = 0; updates.length = 0; rpcs.length = 0; linhasAfetadas = 1; rpcAplicou = true; motorista = null; undo.fn = undefined; });
 
   it('aprovar so afeta a solicitacao ainda pendente', async () => {
     const { result } = renderHook(() => useApprovalActions(), { wrapper });
     await act(async () => {
       await result.current.approveMutation.mutateAsync({ approvalId: 'a1', driverId: 'd1' });
     });
-    expect(filtros).toContainEqual({ tabela: 'driver_approval_queue', coluna: 'status', valor: 'PENDING' });
-    expect(filtros).toContainEqual({ tabela: 'drivers', coluna: 'status', valor: 'PENDING_APPROVAL' });
+    // Etapa 122: fila e cadastro sao gravados na mesma transacao, dentro do banco.
+    expect(rpcs).toEqual([{ nome: 'aprovar_motorista_da_fila', params: { p_approval_id: 'a1', p_notes: 'Aprovado manualmente' } }]);
+    expect(updates.some((u) => u.tabela === 'drivers')).toBe(false);
   });
 
   it('segunda decisao nao sobrescreve: fila ja decidida vira erro tratado', async () => {
-    linhasAfetadas = 0;
+    rpcAplicou = false;
     const { result } = renderHook(() => useApprovalActions(), { wrapper });
     await act(async () => {
       await result.current.rejectMutation.mutateAsync({ approvalId: 'a1', driverId: 'd1', notes: 'x' }).catch(() => undefined);
@@ -88,7 +95,7 @@ describe('etapa 094: decisao da fila de aprovacao', () => {
 });
 
 describe('etapa 189: whitelist e blacklist sao reversiveis', () => {
-  beforeEach(() => { filtros.length = 0; updates.length = 0; linhasAfetadas = 1; motorista = null; undo.fn = undefined; });
+  beforeEach(() => { filtros.length = 0; updates.length = 0; rpcs.length = 0; linhasAfetadas = 1; rpcAplicou = true; motorista = null; undo.fn = undefined; });
 
   it('blacklist captura o estado do motorista antes de sobrescrever risk_score e risk_level', async () => {
     motorista = { status: 'PENDING_APPROVAL', blacklisted: false, whitelisted: false, risk_level: 'HIGH', risk_score: 7, blacklist_reason: null };
@@ -97,8 +104,16 @@ describe('etapa 189: whitelist e blacklist sao reversiveis', () => {
       await result.current.blacklistMutation.mutateAsync({ approvalId: 'a1', driverId: 'd1', reason: 'doc falso' });
     });
     expect(motoristaLido).toBe(true);
-    const patch = updates.find((u) => u.tabela === 'drivers')?.patch;
-    expect(patch).toMatchObject({ status: 'BLACKLIST', risk_score: 10, risk_level: 'CRITICAL', blacklist_reason: 'doc falso' });
+    // Etapa 122: a gravacao vai inteira numa RPC, sem update solto no cadastro.
+    expect(rpcs).toEqual([{
+      nome: 'classificar_motorista_da_fila',
+      params: {
+        p_approval_id: 'a1', p_queue_status: 'REJECTED', p_driver_status: 'BLACKLIST',
+        p_risk_level: 'CRITICAL', p_risk_score: 10, p_notes: 'doc falso',
+        p_blacklist_reason: 'doc falso', p_whitelisted: false,
+      },
+    }]);
+    expect(updates.some((u) => u.tabela === 'drivers')).toBe(false);
     expect(undo.fn).toBeTypeOf('function');
   });
 
@@ -128,7 +143,7 @@ describe('etapa 189: whitelist e blacklist sao reversiveis', () => {
   });
 
   it('fila ja decidida nao remove o cartao nem grava no motorista', async () => {
-    linhasAfetadas = 0;
+    rpcAplicou = false;
     const { result } = renderHook(() => useApprovalActions(), { wrapper });
     await act(async () => {
       await result.current.blacklistMutation.mutateAsync({ approvalId: 'a1', driverId: 'd1' }).catch(() => undefined);
