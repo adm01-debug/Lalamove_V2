@@ -301,7 +301,11 @@ serve(async (req) => {
           });
         }
 
-        processed++;
+        // Etapa 244: a linha acima ja gravou sync_status "error" quando o Bitrix
+        // recusou; contar como processada fazia o relatorio {processed, errors}
+        // divergir do banco e escondia a falha da operacao.
+        if (updateResult.result) processed++;
+        else errors++;
       } catch (syncError) {
         logger.error(`Error processing sync ${sync.id}:`, syncError);
         

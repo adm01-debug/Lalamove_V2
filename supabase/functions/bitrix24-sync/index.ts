@@ -358,7 +358,10 @@ serve(async (req) => {
 
         return new Response(
           JSON.stringify({ 
-            success: true, 
+            // Etapa 244: erro de negocio do Bitrix volta em HTTP 200 com
+            // {error_description}. Expor success: true aqui escondia a recusa.
+            success: !!updateResult.result,
+            error: updateResult.error_description ?? updateResult.error ?? null,
             deal_updated: updateResult.result,
             activity_created: activityResult.result 
           }),

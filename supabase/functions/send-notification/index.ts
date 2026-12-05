@@ -1532,6 +1532,17 @@ async function sendBitrix24Task(
       throw new Error(`Bitrix24 error: ${response.statusText}`);
     }
 
+    // Etapa 244: a REST do Bitrix24 devolve HTTP 200 com {error, error_description}
+    // para erro de negocio (token vencido, usuario inexistente). Sem ler o corpo,
+    // tarefa nao criada voltava como sucesso e o responsavel nao era avisado.
+    // Truncar: error_description pode carregar contexto do portal.
+    const corpo = await response.json().catch(() => ({}));
+    if (!corpo?.result) {
+      const motivo = String(corpo?.error_description ?? corpo?.error ?? "tasks.task.add sem result").slice(0, 300);
+      logger.error(`[Bitrix24] Task nao criada: ${motivo}`);
+      return { success: false, error: motivo };
+    }
+
     logger.log("[Bitrix24] Task created");
     return { success: true };
   } catch (error: any) {
