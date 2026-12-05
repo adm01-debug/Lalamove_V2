@@ -124,7 +124,7 @@ serve(async (req) => {
     const POD_DEADLINE = podConfig.config?.pod_deadline_minutes || DEFAULT_POD_DEADLINE_MINUTES;
 
     // Fetch all active tracking records with driver and order details.
-    // Só tracking ACTIVE: end_order_tracking() marca 'ended' e atualiza
+    // Só tracking ACTIVE: end_order_tracking() marca 'ENDED' e atualiza
     // last_updated, então sem este filtro um tracking encerrado voltava a
     // parecer fresco e recriava "Motorista parado há N minutos".
     const { data: trackingData, error: trackingError } = await supabase
