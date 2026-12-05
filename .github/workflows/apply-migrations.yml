@@ -30,6 +30,11 @@ concurrency:
   group: apply-migrations
   cancel-in-progress: false
 
+defaults:
+  run:
+    # -euo pipefail sem perfil: dado externo nao pode herdar funcao ou alias.
+    shell: bash --noprofile --norc -euo pipefail {0}
+
 jobs:
   apply:
     runs-on: ubuntu-24.04
@@ -50,11 +55,22 @@ jobs:
 
       - name: Aplicar arquivos
         if: ${{ github.event.inputs.dry_run != 'true' }}
+        # Etapa 279 (M-141): o input NAO pode ser interpolado no corpo do script.
+        # `${{ }}` e resolvido antes do shell existir, entao um valor com aspas
+        # duplas fechava a string e rodava comando arbitrario no runner — com o
+        # SUPABASE_ACCESS_TOKEN de producao no ambiente. Vai por env e e validado.
+        env:
+          FILES_INPUT: ${{ github.event.inputs.files }}
         run: |
           set -euo pipefail
-          IFS=',' read -ra FILES <<< "${{ github.event.inputs.files }}"
+          IFS=',' read -ra FILES <<< "$FILES_INPUT"
           for f in "${FILES[@]}"; do
             f="$(echo "$f" | xargs)"
+            case "$f" in
+              ''|*[!a-z0-9_.]*|[!0-9]*)
+                echo "::error::nome de arquivo invalido: $f"; exit 1;;
+            esac
+            [[ "$f" =~ ^[0-9]{14}_[a-z0-9_]+\.sql$ ]] || { echo "::error::nome de arquivo invalido: $f"; exit 1; }
             path="supabase/migrations/$f"
             [ -f "$path" ] || { echo "::error::arquivo não existe: $path"; exit 1; }
             version="${f%%_*}"
@@ -79,9 +95,16 @@ jobs:
 
       - name: Dry run — tamanho dos arquivos
         if: ${{ github.event.inputs.dry_run == 'true' }}
+        env:
+          FILES_INPUT: ${{ github.event.inputs.files }}
         run: |
-          IFS=',' read -ra FILES <<< "${{ github.event.inputs.files }}"
-          for f in "${FILES[@]}"; do wc -l "supabase/migrations/$(echo "$f" | xargs)"; done
+          set -euo pipefail
+          IFS=',' read -ra FILES <<< "$FILES_INPUT"
+          for f in "${FILES[@]}"; do
+            f="$(echo "$f" | xargs)"
+            [[ "$f" =~ ^[0-9]{14}_[a-z0-9_]+\.sql$ ]] || { echo "::error::nome de arquivo invalido: $f"; exit 1; }
+            wc -l "supabase/migrations/$f"
+          done
 
       - name: Ledger depois + verificação geo
         run: |
