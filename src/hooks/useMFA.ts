@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
+import { logger } from '@/utils/logger';
 
 export interface MFAFactor {
   id: string;
@@ -16,6 +17,17 @@ export interface MFAFactor {
 export interface MFAChallenge {
   id: string;
   expires_at: number;
+}
+
+// Etapa 096: a trilha de auditoria de MFA nunca gravava — `log_mfa_session()`
+// inseria em coluna inexistente e nada a chamava. Registramos aqui, depois do
+// `verify` bem-sucedido, nos dois caminhos (enrollment e login). Falha de
+// registro nao pode derrubar o login de quem ja passou pelo MFA: so logamos.
+async function registrarSessaoMfa(factorIdVerificado: string | null): Promise<void> {
+  const { error } = await supabase.rpc('log_mfa_session');
+  if (error) {
+    logger.warn('Nao foi possivel registrar a sessao MFA na auditoria:', factorIdVerificado, error);
+  }
 }
 
 export function useMFA() {
@@ -116,11 +128,14 @@ export function useMFA() {
       
       if (error) throw error;
       
+      // Etapa 096: a partir daqui a sessao esta em aal2 — vai para a auditoria.
+      await registrarSessaoMfa(factorId);
+
       // Limpar estado
       setQrCode(null);
       setSecret(null);
       setFactorId(null);
-      
+
       return data;
     },
     onSuccess: () => {
@@ -169,10 +184,13 @@ export function useMFA() {
       });
       
       if (error) throw error;
-      
+
+      // Etapa 096: verificacao de login concluida — registra na auditoria.
+      await registrarSessaoMfa(factorId);
+
       setChallengeId(null);
       setFactorId(null);
-      
+
       return data;
     },
     onSuccess: () => {
