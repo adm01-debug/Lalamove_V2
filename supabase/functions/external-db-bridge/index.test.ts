@@ -1,4 +1,13 @@
-import "https://deno.land/std@0.224.0/dotenv/load.ts";
+// Carrega .env quando existir, sem exigir que ele cubra todas as chaves de
+// .env.example: no runner da CI o .env e escrito so com as 4 vars do ambiente
+// e os testes de logica pura nao leem nenhuma delas (o assertSafe padrao do
+// load.ts derrubava a suite inteira antes do primeiro teste).
+import { load } from "https://deno.land/std@0.224.0/dotenv/mod.ts";
+try {
+  await load({ allowEmptyValues: true });
+} catch {
+  // sem .env no diretorio: segue com o ambiente do processo
+}
 import { assertEquals, assertExists, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 const SUPABASE_URL = Deno.env.get("VITE_SUPABASE_URL")!;

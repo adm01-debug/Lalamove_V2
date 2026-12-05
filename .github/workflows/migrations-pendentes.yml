@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: push na main e execucao manual
+#   prova:   compara supabase/migrations/ com o ledger de producao e lista o que nao foi aplicado
+#   falha:   o nome da migration pendente aparece no resumo do run e no issue fixo; o job nao aplica DDL
+#   avisa:   o dono, pelo issue fixo e pela anotacao no run
 name: Migrations pendentes (aviso no merge)
 
 # Etapa 111: o codigo sobe sozinho no merge, mas a migration dependia de alguem
