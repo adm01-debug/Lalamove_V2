@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push em main/develop e pull request para main
-#   prova: tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes e as suites SQL de geo passam; na main roda tambem o teste de I/O das edges e o deploy
+#   prova: tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes, as suites SQL de geo e a ausencia de migration pendente passam; na main roda tambem o teste de I/O das edges e o deploy
 #   falha: o job fica vermelho e o required check da PR bloqueia o merge enquanto nao ficar verde
 #   avisa: o autor do push pelo PR e pelo e-mail do GitHub Actions; o dono, pelo run vermelho em main
 name: CI/CD
@@ -254,6 +254,66 @@ jobs:
               | grep -v '^supabase/functions/external-db-bridge/index.test.ts$')
       - name: Check test inventory (nenhum teste orfao, etapa 283)
         run: node scripts/ci/check-test-inventory.mjs
+
+  # Etapa 111 (M-032): o codigo sobe sozinho no merge (Vercel e deploy-edges),
+  # mas a migration dependia de alguem lembrar do nome do arquivo e disparar o
+  # apply-migrations.yml a mao. Esquecer nao dava erro: dava codigo novo
+  # rodando contra schema antigo. Este job fecha essa janela - se a PR adiciona
+  # migration que ainda nao esta no ledger de producao, o required check fica
+  # vermelho e o merge para ate o apply ser feito.
+  #
+  # NAO aplica DDL: DDL automatica em producao e o que o AGENTS.md proibe. Aqui
+  # e so o portao. O alarme pos-merge, para quem escapar, fica no
+  # migrations-pendentes.yml.
+  migrations-gate:
+    name: Migrations pendentes bloqueiam o merge
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Comparar migrations da PR com o ledger versionado
+        run: |
+          set -euo pipefail
+
+          # O token do Supabase NAO pode entrar aqui: este job roda em
+          # pull_request, e o guarda check-pr-workflow-secrets.mjs (etapa 270)
+          # bloqueia secret privilegiado nesse gatilho — qualquer PR poderia
+          # exfiltrar o token. Por isso o ledger de producao e versionado em
+          # supabase/migrations-ledger.txt, atualizado pelo job
+          # sincronizar-ledger (push na main, sem codigo de PR) e pelo
+          # migrations-pendentes.yml.
+          LEDGER=supabase/migrations-ledger.txt
+          if [ ! -f "$LEDGER" ]; then
+            echo "::error::$LEDGER ausente: sem ele o gate nao consegue comparar com a producao e nao pode passar em falso."
+            exit 1
+          fi
+          [ -s "$LEDGER" ] || { echo "::error::$LEDGER vazio"; exit 1; }
+
+          pendentes=""
+          for path in supabase/migrations/*.sql; do
+            [ -e "$path" ] || continue
+            base=$(basename "$path")
+            version="${base%%_*}"
+            grep -qx "$version" "$LEDGER" || pendentes="$pendentes $base"
+          done
+          pendentes=$(echo "$pendentes" | xargs)
+
+          if [ -z "$pendentes" ]; then
+            echo "Toda migration do repo esta no ledger de producao." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          qtd=$(echo "$pendentes" | wc -w)
+          resumo="### $qtd migration(oes) nesta branch ainda nao estao em producao\n\n"
+          for m in $pendentes; do
+            resumo="$resumo- \`$m\` ($(wc -l < "supabase/migrations/$m") linhas)\n"
+          done
+          resumo="$resumo\nAplicar com **Actions -> Apply Migrations (manual)**, informando os nomes acima nesta ordem. Depois rode este job de novo."
+          printf '%b\n' "$resumo" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::$qtd migration(oes) sem registro no ledger de producao:$pendentes"
+          exit 1
 
   sql-geo-tests:
     timeout-minutes: 30

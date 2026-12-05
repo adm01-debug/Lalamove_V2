@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 concurrency:
@@ -69,6 +69,33 @@ jobs:
             echo "pendentes=$pendentes" >> "$GITHUB_OUTPUT"
           fi
         id: cmp
+
+      # Etapa 111: o gate do ci.yml roda em pull_request e NAO pode receber o
+      # SUPABASE_ACCESS_TOKEN (o guarda check-pr-workflow-secrets.mjs bloqueia).
+      # Entao ele compara com este ledger versionado, e so este workflow - que
+      # roda em push na main - fala com a Management API para mantê-lo em dia.
+      - name: Versionar o ledger de producao
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp)
+          jq -n '{query: "SELECT version FROM supabase_migrations.schema_migrations ORDER BY version"}' \
+            | curl -sfS -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
+                -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @- \
+            | jq -r '.[].version' > "$tmp"
+          [ -s "$tmp" ] || { echo "::error::ledger de producao vazio ou inacessivel"; exit 1; }
+
+          if diff -q "$tmp" supabase/migrations-ledger.txt >/dev/null 2>&1; then
+            echo "Ledger versionado ja esta igual a producao." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          cp "$tmp" supabase/migrations-ledger.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add supabase/migrations-ledger.txt
+          git commit -q -m 'chore: sincroniza o ledger de migrations de producao'
+          git push origin HEAD:main
+          echo "Ledger versionado atualizado." | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Manter o issue de acompanhamento
         if: ${{ steps.cmp.outputs.pendentes != '' }}
