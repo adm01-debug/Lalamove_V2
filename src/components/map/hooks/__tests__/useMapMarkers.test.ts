@@ -9,6 +9,7 @@ const setLngLat = vi.fn();
 const setPopup = vi.fn();
 const getElement = vi.fn();
 const remove = vi.fn();
+let currentPopup: Record<string, unknown> | null = null;
 
 vi.mock('mapbox-gl', () => ({
   default: {
@@ -29,7 +30,7 @@ vi.mock('mapbox-gl', () => ({
         setPopup(p);
         return this;
       };
-      getPopup = () => null;
+      getPopup = () => currentPopup;
       getElement = () => {
         getElement();
         return document.createElement('div');
@@ -42,6 +43,7 @@ vi.mock('mapbox-gl', () => ({
 vi.mock('../../markerFactories', () => ({
   createDriverMarkerElement: () => Object.assign(document.createElement('div'), { innerHTML: '' }),
   createDriverPopup: () => ({}),
+  criarConteudoDriverPopup: () => document.createElement('div'),
   createPickupMarkerElement: () => document.createElement('div'),
   createDeliveryMarkerElement: () => document.createElement('div'),
   createStoppedMarkerElement: () => document.createElement('div'),
@@ -120,6 +122,7 @@ function renderMarkers(overrides: Record<string, unknown> = {}) {
 describe('useMapMarkers', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    currentPopup = null;
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation(() => 1);
     vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
   });
@@ -172,5 +175,32 @@ describe('useMapMarkers', () => {
     const { result } = renderMarkers();
     result.current.resetMarkers();
     expect(remove).toHaveBeenCalled();
+  });
+
+  it('atualiza o balao aberto sem fechar nem trocar de instancia (etapa 226)', () => {
+    const popupAberto = { isOpen: () => true, setDOMContent: vi.fn(), remove: vi.fn() };
+    currentPopup = popupAberto;
+    const { rerender, props } = renderMarkers();
+    setPopup.mockClear();
+
+    rerender({ ...props, trackingData: [makeTracking({ current_latitude: -23.6 })] });
+
+    // Antes da 226: `Marker.setPopup(novo)` remove o popup atual, ou seja, fechava o
+    // balao que o operador estava lendo a cada atualizacao de posicao (5 s).
+    expect(setPopup).not.toHaveBeenCalled();
+    expect(popupAberto.setDOMContent).toHaveBeenCalled();
+    expect(popupAberto.remove).not.toHaveBeenCalled();
+  });
+
+  it('nao monta conteudo de balao quando o popup esta fechado', () => {
+    const popupFechado = { isOpen: () => false, setDOMContent: vi.fn() };
+    currentPopup = popupFechado;
+    const { rerender, props } = renderMarkers();
+    setPopup.mockClear();
+
+    rerender({ ...props, trackingData: [makeTracking({ current_latitude: -23.6 })] });
+
+    expect(setPopup).not.toHaveBeenCalled();
+    expect(popupFechado.setDOMContent).not.toHaveBeenCalled();
   });
 });

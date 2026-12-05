@@ -6,6 +6,7 @@ import { vehicleColors } from '../types';
 import {
   createDriverMarkerElement,
   createDriverPopup,
+  criarConteudoDriverPopup,
   createPickupMarkerElement,
   createDeliveryMarkerElement,
   createStoppedMarkerElement,
@@ -235,8 +236,12 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
         domEl.style.filter = isOtherInFocus ? 'grayscale(0.8) blur(1px)' : 'none';
         domEl.style.pointerEvents = isOtherInFocus ? 'none' : 'auto';
 
-        if (existingDriverMarker.getPopup()?.isOpen()) {
-          existingDriverMarker.setPopup(createDriverPopup(tracking));
+        // Etapa 226: trocar a instancia com setPopup fecha o balao (o Marker.remove()
+        // do popup antigo) e o novo nasce fechado — a cada 5 s o operador perdia o
+        // que estava lendo. Atualiza o conteudo da instancia aberta no lugar.
+        const popupAberto = existingDriverMarker.getPopup();
+        if (popupAberto?.isOpen()) {
+          popupAberto.setDOMContent(criarConteudoDriverPopup(tracking));
         }
       } else {
         const el = createDriverMarkerElement(tracking, isSelected, effectiveDensity);
