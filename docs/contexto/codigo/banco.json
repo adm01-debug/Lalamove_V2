@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 229,
+ "migrations": 230,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -479,6 +479,11 @@
   }
  ],
  "cron_jobs": [
+  {
+   "nome": "bitrix24_rotate_tokens_hourly",
+   "agenda": "5 * * * *",
+   "migration": "20261206180000_cron_rotate_tokens.sql"
+  },
   {
    "nome": "check-driver-alerts",
    "agenda": "*/2 * * * *",

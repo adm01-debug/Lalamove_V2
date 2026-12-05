@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `891b60757a` · branch `main` · 2026-12-05 01:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `147677aa3e` · branch `main` · 2026-12-05 02:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -829,7 +829,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `operator` | compara | `src/lib/roles.ts`<br>`src/pages/PermissionsPage.tsx` |
 | `role` | `option` | compara | `src/components/ui/accessible-card.tsx` |
 | `role` | `pickup_contact` | escreve | `supabase/functions/_shared/messaging/router.ts`<br>`supabase/functions/job-worker/index.ts` |
-| `role` | `service_role` | compara | `supabase/functions/geo-admin/index.ts`<br>`supabase/functions/geo-gateway/rate-limit.ts`<br>`supabase/functions/route-analyzer/gate.ts`<br>`supabase/functions/send-notification/index.ts`<br>`supabase/functions/simulate-driver-movement/index.ts` |
+| `role` | `service_role` | compara | `supabase/functions/_shared/auth.ts`<br>`supabase/functions/geo-admin/index.ts`<br>`supabase/functions/geo-gateway/rate-limit.ts`<br>`supabase/functions/route-analyzer/gate.ts`<br>`supabase/functions/send-notification/index.ts`<br>… +1 |
 | `role` | `string` | compara | `supabase/functions/send-notification/recipients.ts` |
 | `role` | `supplier` | escreve | `supabase/functions/check-driver-alerts/index.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
 | `role` | `system` | escreve | `supabase/functions/route-analyzer/index.ts` |
@@ -2187,6 +2187,7 @@ _nenhum item encontrado_
 | `selectedRole` | `src/pages/RolesPage.tsx` |
 | `granted` | `src/pages/UserPreferencesPage.tsx` |
 | `claimRole` | `supabase/functions/_shared/auth.ts` |
+| `service_role` | `supabase/functions/_shared/auth.ts` |
 | `driver` | `supabase/functions/_shared/messaging/dispatch.ts` |
 | `driver` | `supabase/functions/_shared/messaging/router.ts` |
 | `role` | `supabase/functions/_shared/messaging/router.ts` |
@@ -2201,7 +2202,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2209 testes em 227 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2216 testes em 227 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2245,6 +2246,7 @@ _nenhum item encontrado_
 | `src/lib/ipValidation.test.ts` | 15 | isValidIpv6 · aceita o exemplo do proprio formulario e outras formas abreviadas · recusa endereco invalido · validateIpOrCidr … |
 | `src/lib/utils.test.ts` | 15 | deve combinar classes simples · deve lidar com valores undefined · deve lidar com valores null · deve lidar com condicionais … |
 | `src/lib/__tests__/orderSearch.test.ts` | 15 | escapeFilterValue · escapa os caracteres que reescrevem o filtro do PostgREST · mantém texto comum intacto · buildOrdersFilter … |
+| `supabase/functions/_shared/auth.test.ts` | 15 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · admin reconhecido por user_roles mesmo sem claim de papel · app_metadata.role so decide quando vem da Auth API · getUser falhando nao derruba o admin: getClaims resolve o sub … |
 | `supabase/functions/_shared/bitrix24-token.test.ts` | 15 | tokenExpirado: data no passado expira · tokenExpirado: data no futuro vale · tokenExpirado: data vazia conta como expirada · tokenExpirado: data ilegivel conta como expirada … |
 | `supabase/functions/geo-gateway/google.test.ts` | 15 | autocomplete: Places API (New) normalizado; sessionToken passado; units=0 com sessão · autocomplete: sem session_token conta units=1 (sem sessão paga) · placeDetails: componentes mapeados (número/rua/bairro sublocality_level_1/cidade/UF/CEP), retainable=true · geocode: ROOFTOP vira precisão exact; structured monta address_line1+city+state+postal_code … |
 | `supabase/functions/geo-gateway/resolver.test.ts` | 15 | primário configurado é escolhido; Google sem chave cai para fallback Mapbox · orçamento estourado: fallback usável assume; sem fallback → 429 · off → 503 com mensagem clara; validate só existe no Google · auto: escolhe quem tem cota grátis; empate → mapbox; sem cota → o primeiro usável … |
@@ -2321,7 +2323,6 @@ _nenhum item encontrado_
 | `src/lib/onTimeRate.test.ts` | 8 | computeOnTimeRate · devolve null sem entrega concluida ou sem hora real · calcula sobre as entregas mensuraveis · onTimeRate … |
 | `src/lib/phone.test.ts` | 8 | validateBrazilianPhone — casos válidos · aceita %s (nacional cru) · aceita 55 sem + como código do país · validateBrazilianPhone — rejeições … |
 | `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 8 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar … |
-| `supabase/functions/_shared/auth.test.ts` | 8 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · admin reconhecido por user_roles mesmo sem claim de papel · app_metadata.role so decide quando vem da Auth API · getUser falhando nao derruba o admin: getClaims resolve o sub … |
 | `supabase/functions/bitrix24-process-queue/concurrency.test.ts` | 8 | atividade: primeira transicao cria · atividade: mesma transicao no mesmo deal NAO duplica · atividade: status diferente no mesmo deal cria · atividade: mesmo status em OUTRO deal cria (a chave e o par deal+status) … |
 | `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 8 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |

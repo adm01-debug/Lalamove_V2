@@ -1755,11 +1755,11 @@
   {
    "arquivo": "supabase/functions/_shared/auth.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 176,
+   "linhas": 256,
    "testa": [
     "supabase/functions/_shared/auth.ts"
    ],
-   "casos": 8
+   "casos": 15
   },
   {
    "arquivo": "supabase/functions/_shared/bitrix24-domain.test.ts",

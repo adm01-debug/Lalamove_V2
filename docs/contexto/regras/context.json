@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "891b60757a3594be2b8c97950e278927bb5a6815",
+  "sha": "147677aa3e90f4975520064b29c5ec4006390b48",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 01:46 UTC",
-  "files_total": 1300,
-  "code_files": 1106,
-  "code_lines": 179337
+  "generated_at": "2026-12-05 02:40 UTC",
+  "files_total": 1301,
+  "code_files": 1107,
+  "code_lines": 179535
  },
  "version": "1.3.2",
- "facts_hash": "6e106ddd29d9b4ce",
+ "facts_hash": "6d6c49beb7cd4e3c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -192,7 +192,7 @@
   "languages": {
    ".ts": 483,
    ".tsx": 257,
-   ".sql": 243,
+   ".sql": 244,
    ".mjs": 113,
    ".py": 7,
    ".js": 5,
@@ -15509,6 +15509,7 @@
    "supabase/migrations/20261204210000_fk_autoria_on_delete_set_null.sql",
    "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql",
    "supabase/migrations/20261206090000_remover_indices_redundantes.sql",
+   "supabase/migrations/20261206180000_cron_rotate_tokens.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -23468,7 +23469,7 @@
   {
    "module": "supabase/functions",
    "files": 191,
-   "lines": 36829,
+   "lines": 36973,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23522,7 +23523,7 @@
    ],
    "exports": [
     "alert-rule.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
-    "auth.ts: requireRole, fetchRoleResolution",
+    "auth.ts: requireRole, isServiceRoleCaller, requireAdmin, fetchRoleResolution",
     "bitrix24-domain.ts: ResolucaoDominio, normalizarHost, resolverDominioBitrix24, urlPortalBitrix24",
     "bitrix24-token.ts: BitrixTokensRefreshable, RefreshResult, RefreshDeps, tokenExpirado, renovarTokenBitrix24",
     "contract.ts: ContractVersion, SUPPORTED_VERSIONS, DEFAULT_VERSION, RECOMMENDED_VERSION, DEPRECATED_VERSIONS, DEPRECATION_SCHEDULE",
@@ -23664,8 +23665,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 229,
-   "lines": 15175,
+   "files": 230,
+   "lines": 15229,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -28834,6 +28835,10 @@
    {
     "file": "supabase/functions/_shared/auth.ts",
     "value": "claimRole"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.ts",
+    "value": "service_role"
    },
    {
     "file": "supabase/functions/_shared/messaging/dispatch.ts",
@@ -37560,6 +37565,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/auth.ts",
+    "field": "role",
+    "value": "service_role",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/channels/sms.ts",
     "field": "type",
     "value": "text",
@@ -45124,6 +45135,34 @@
    {
     "file": "supabase/functions/_shared/auth.test.ts",
     "name": "sem requireMfa, aal1 continua autorizado"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "isServiceRoleCaller: Bearer igual ao secret entra sem consultar a Auth API"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "isServiceRoleCaller: JWT de cron (claim service_role) entra quando a Auth API aceita"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "isServiceRoleCaller: JWT de anon NAO entra, mesmo com JWT valido"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "isServiceRoleCaller: claim service_role forjado e recusado quando a Auth API nega"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "isServiceRoleCaller: JWT de cron expirado nao chega na Auth API"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "isServiceRoleCaller: sem Authorization, false"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "requireAdmin existe e devolve 401 sem Authorization (TS2305 corrigido)"
    },
    {
     "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
@@ -54742,6 +54781,14 @@
       "compara:src/lib/roles.ts",
       "escreve:src/pages/RolesPage.tsx"
      ],
+     "service_role": [
+      "compara:supabase/functions/_shared/auth.ts",
+      "compara:supabase/functions/geo-admin/index.ts",
+      "compara:supabase/functions/geo-gateway/rate-limit.ts",
+      "compara:supabase/functions/route-analyzer/gate.ts",
+      "compara:supabase/functions/send-notification/index.ts",
+      "compara:supabase/functions/simulate-driver-movement/index.ts"
+     ],
      "driver": [
       "compara:supabase/functions/_shared/messaging/dispatch.ts",
       "compara:supabase/functions/_shared/messaging/router.ts",
@@ -54755,13 +54802,6 @@
      "supplier": [
       "escreve:supabase/functions/check-driver-alerts/index.ts",
       "escreve:supabase/functions/lalamove-webhook/index.ts"
-     ],
-     "service_role": [
-      "compara:supabase/functions/geo-admin/index.ts",
-      "compara:supabase/functions/geo-gateway/rate-limit.ts",
-      "compara:supabase/functions/route-analyzer/gate.ts",
-      "compara:supabase/functions/send-notification/index.ts",
-      "compara:supabase/functions/simulate-driver-movement/index.ts"
      ],
      "delivery_contact": [
       "compara:supabase/functions/send-notification/index.ts",
@@ -56361,7 +56401,8 @@
    "supabase/migrations/20261128170000_uapi_sessions_sem_leitura_cliente.sql",
    "supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql",
    "supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql",
-   "supabase/migrations/20261204130000_http_cron_health.sql"
+   "supabase/migrations/20261204130000_http_cron_health.sql",
+   "supabase/migrations/20261206180000_cron_rotate_tokens.sql"
   ],
   "security_definer_fns": [
    "acknowledge_alert",
@@ -79438,7 +79479,7 @@
   },
   "supabase/functions/_shared/auth.test.ts": {
    "path": "supabase/functions/_shared/auth.test.ts",
-   "lines": 176,
+   "lines": 256,
    "is_test": true,
    "params": [
     {
@@ -79462,15 +79503,24 @@
     "token sem sub valido e jwt invalido -> 401",
     "requireMfa: sessao aal1 recebe 403 MFA_REQUIRED",
     "requireMfa: sessao aal2 passa",
-    "sem requireMfa, aal1 continua autorizado"
+    "sem requireMfa, aal1 continua autorizado",
+    "isServiceRoleCaller: Bearer igual ao secret entra sem consultar a Auth API",
+    "isServiceRoleCaller: JWT de cron (claim service_role) entra quando a Auth API aceita",
+    "isServiceRoleCaller: JWT de anon NAO entra, mesmo com JWT valido",
+    "isServiceRoleCaller: claim service_role forjado e recusado quando a Auth API nega",
+    "isServiceRoleCaller: JWT de cron expirado nao chega na Auth API",
+    "isServiceRoleCaller: sem Authorization, false",
+    "requireAdmin existe e devolve 401 sem Authorization (TS2305 corrigido)"
    ],
    "uses_service_role": true
   },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
-   "lines": 191,
+   "lines": 240,
    "exports": [
     "function requireRole",
+    "function isServiceRoleCaller",
+    "function requireAdmin",
     "function fetchRoleResolution"
    ],
    "tables": [
@@ -79496,10 +79546,16 @@
      "field": "role",
      "value": "admin",
      "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "service_role",
+     "kind": "compara"
     }
    ],
    "role_checks": [
-    "claimRole"
+    "claimRole",
+    "service_role"
    ],
    "rule_comments": [
     "* Returns a 403 response when the caller lacks the required role. `code`",
@@ -85451,7 +85507,7 @@
   },
   "supabase/functions/rotate-tokens/index.ts": {
    "path": "supabase/functions/rotate-tokens/index.ts",
-   "lines": 227,
+   "lines": 242,
    "tables": [
     {
      "table": "alerts",
@@ -87884,6 +87940,11 @@
    "path": "supabase/migrations/20261206090000_remover_indices_redundantes.sql",
    "lines": 24
   },
+  "supabase/migrations/20261206180000_cron_rotate_tokens.sql": {
+   "path": "supabase/migrations/20261206180000_cron_rotate_tokens.sql",
+   "lines": 54,
+   "uses_service_role": true
+  },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
    "lines": 177,
@@ -87941,10 +88002,23 @@
   }
  },
  "git": {
-  "sha": "891b60757a3594be2b8c97950e278927bb5a6815",
+  "sha": "147677aa3e90f4975520064b29c5ec4006390b48",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "147677a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/auth.test.ts",
+     "supabase/functions/_shared/auth.ts",
+     "supabase/functions/rotate-tokens/index.ts",
+     "supabase/migrations/20261206180000_cron_rotate_tokens.sql"
+    ]
+   },
    {
     "sha": "891b607",
     "date": "2026-12-04",
@@ -88282,18 +88356,6 @@
      "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
      "src/components/auth/ProtectedRoute.tsx"
     ]
-   },
-   {
-    "sha": "e99e08f",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(mapa): botão Simular some em produção e 403 de ambiente não vira erro de permissão (etapa 261) (#708)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/LiveMapPage.tsx",
-     "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
-     "supabase/functions/simulate-driver-movement/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -88308,6 +88370,14 @@
    [
     "package-lock.json",
     3
+   ],
+   [
+    "supabase/functions/_shared/auth.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/auth.ts",
+    2
    ],
    [
     "scripts/ci/github-settings-baseline.json",
@@ -88346,12 +88416,12 @@
     2
    ],
    [
-    "src/pages/LiveMapPage.tsx",
-    2
+    "supabase/functions/rotate-tokens/index.ts",
+    1
    ],
    [
-    "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
-    2
+    "supabase/migrations/20261206180000_cron_rotate_tokens.sql",
+    1
    ],
    [
     "supabase/migrations/_superseded/20250102000002_cache_system_complete.sql",
@@ -88367,14 +88437,6 @@
    ],
    [
     "supabase/migrations/_superseded/README.md",
-    1
-   ],
-   [
-    "src/hooks/useRole.ts",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "891b60757a3594be2b8c97950e278927bb5a6815",
+  "commit": "147677aa3e90f4975520064b29c5ec4006390b48",
   "branch": "main",
-  "data_commit": "2026-12-04T22:45:36-03:00",
+  "data_commit": "2026-12-04T23:34:41-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "147677a",
+    "data": "2026-12-04",
+    "assunto": "fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)"
+   },
    {
     "sha": "891b607",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "a79a333",
     "data": "2026-12-04",
     "assunto": "fix(ci): liga o guard de teste orfao e destrava a baseline de realtime (etapas 283, 284) (#702)"
-   },
-   {
-    "sha": "192558f",
-    "data": "2026-12-04",
-    "assunto": "feat(pedidos): exportar todos os pedidos do filtro em CSV e Excel (#670)"
    }
   ],
-  "arquivos_mudados_7d": 438,
+  "arquivos_mudados_7d": 439,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 102
+    "mudancas": 103
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 100
+    "mudancas": 102
    },
    {
     "pasta": "src/components/ui",
@@ -172,10 +172,6 @@
     "mudancas": 24
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 22
-   },
-   {
     "pasta": "src/lib/__tests__",
     "mudancas": 22
    },
@@ -186,6 +182,10 @@
    {
     "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 22
+   },
+   {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 21
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 102
+    "mudancas": 103
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "scripts/uapi-collector/collect.mjs",
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/_shared/auth.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/new-device-alert/index.ts",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "supabase/functions/test-notification/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1304,
+  "arquivos_total": 1305,
   "arquivos_codigo": 858,
-  "linhas_codigo": 156423,
+  "linhas_codigo": 156567,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -322,8 +322,8 @@
   "hooks": 100,
   "edge_functions": 28,
   "tabelas": 92,
-  "migrations": 229,
-  "cron_jobs": 23,
+  "migrations": 230,
+  "cron_jobs": 24,
   "testes": 280,
   "workflows": 6,
   "scripts": 110,
@@ -572,7 +572,7 @@
   },
   "supabase/functions": {
    "arquivos": 191,
-   "linhas": 36829
+   "linhas": 36973
   },
   "tailwind.config.ts": {
    "arquivos": 1,

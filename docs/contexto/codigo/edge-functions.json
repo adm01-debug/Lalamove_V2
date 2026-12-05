@@ -1051,7 +1051,7 @@
    "servico": "Segredos/token",
    "entrada": "supabase/functions/rotate-tokens/index.ts",
    "arquivos": 1,
-   "linhas": 227,
+   "linhas": 242,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
