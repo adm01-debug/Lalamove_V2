@@ -250,3 +250,34 @@ describe('fetchOrderStats (etapa 230)', () => {
     expect(chains[3].in).not.toHaveBeenCalled();
   });
 });
+
+describe('useRecentOrders — página inválida na URL (etapa 268)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.resetModules();
+  });
+
+  it.each([Number.NaN, 0, -3, 2.7])(
+    'não manda intervalo inválido para o banco quando a página é %s',
+    async (invalida) => {
+      const chains: Record<string, ReturnType<typeof vi.fn>>[] = [];
+      (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {
+        const c = chainable({ data: [], count: 0, error: null });
+        chains.push(c);
+        return c;
+      });
+
+      const { useRecentOrders } = await import('../useRecentOrders');
+      const { result } = renderHook(() => useRecentOrders(invalida), { wrapper: createWrapper() });
+      await vi.waitFor(() => expect(result.current.isSuccess || result.current.isError).toBe(true));
+
+      const [from, to] = chains[0].range.mock.calls[0] as [number, number];
+      expect(Number.isFinite(from)).toBe(true);
+      expect(Number.isFinite(to)).toBe(true);
+      expect(from).toBeGreaterThanOrEqual(0);
+      expect(to).toBeGreaterThanOrEqual(from);
+      // página normalizada volta em `page` (truncada e ao menos 1), nunca o valor cru
+      expect(result.current.data?.page).toBe(Number.isFinite(invalida) ? Math.max(1, Math.trunc(invalida)) : 1);
+    }
+  );
+});

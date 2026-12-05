@@ -37,7 +37,9 @@ export function OrdersPage() {
   
   const q = searchParams.get('q') || '';
   const statusFilter = (searchParams.get('status') as OrderStatus | 'ALL') || 'ALL';
-  const currentPage = parseInt(searchParams.get('page') || '1', 10);
+  // ?page=abc/0/-3 virava NaN/-20 no .range() e derrubava a tela inteira em "Erro ao Carregar".
+  const parsedPage = Number.parseInt(searchParams.get('page') ?? '1', 10);
+  const currentPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   const [searchQuery, setSearchQuery] = useState(q);
   
