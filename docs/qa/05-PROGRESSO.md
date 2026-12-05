@@ -554,7 +554,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 ### Onda 7 — Experiência de uso e consistência
 
 - [ ] 239 — Buscar o endereco pelo CEP depois de escolher no autocomplete deixa a coordenada antiga: a cotacao vai com o ponto do endereco anterior — onda 7 — Alta
-- [ ] 240 — A cadeia de migrations não aplica do zero: quatro colisões abortam `supabase db reset` / recriação do banco — onda 7 — Média
+- [x] 240 — A cadeia de migrations não aplica do zero: quatro colisões abortam `supabase db reset` / recriação do banco — onda 7 — Média
 - [ ] 241 — Trigger de geofence lê OLD em INSERT: o primeiro ponto do rastreio pode abortar o upsert e o rastreio nunca começa — onda 7 — Média
 - [ ] 242 — Prova de entrega sem stopIndex sobrescreve TODAS as paradas do pedido com a mesma imagem e o mesmo status — onda 7 — Média
 - [ ] 243 — Tema agendado só funciona enquanto a tela de preferências está aberta: dois hooks de tema disputam a mesma classe com chaves diferentes — onda 7 — Média
@@ -613,7 +613,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 ### Onda 8 — Higiene: código morto, CI, observabilidade
 
 - [ ] 270 — O guarda que vigia as configurações do GitHub dá "tudo certo" quando o token é recusado — onda 8 — Alta
-- [ ] 271 — A cadeia de migrations não roda do zero: três arquivos referenciam objetos que não existem ou que são criados depois — onda 8 — Média
+- [x] 271 — A cadeia de migrations não roda do zero: três arquivos referenciam objetos que não existem ou que são criados depois — onda 8 — Média
 - [ ] 272 — A linha de base anti-regressao, que as regras da pasta mandam rodar antes e depois de cada fatia, esta desatualizada e se contradiz com _ordem.md — onda 8 — Média
 - [ ] 273 — P-15 e P-16 registram a PR #119 como aberta e a main sem o trabalho dela; migration e tela ja estao na main — onda 8 — Média
 - [ ] 274 — Ligar na CI os guardas de segredo e de exposição (bundle, artefato de e2e, erro de edge, workflow com secret) — onda 8 — Média
