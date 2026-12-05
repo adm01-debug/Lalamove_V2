@@ -623,7 +623,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 278 — deploy das edge functions em producao nao depende da CI: contract test vermelho nao impede o deploy — onda 8 — Média
 - [x] 279 — workflow_dispatch de apply-migrations.yml interpola o input direto no bash, com o token de producao no ambiente — onda 8 — Média
 - [x] 280 — O retorno do OAuth do Bitrix24 é impossível: a URL de redirect aponta para uma edge com `verify_jwt = true` — onda 8 — Média
-- [ ] 281 — Edge geo-admin: rotação do token do Mapbox foi construída, está deployada e nunca roda — nenhum chamador, nenhuma entrada de menu, nenhum agendamento — onda 8 — Média
+- [x] 281 — Edge geo-admin: rotação do token do Mapbox foi construída, está deployada e nunca roda — nenhum chamador, nenhuma entrada de menu, nenhum agendamento — onda 8 — Média
 - [x] 282 — Cotação, criação e cancelamento de pedido na edge lalamove-api: nenhuma das 15 ações tem teste, nem a assinatura HMAC que autentica todas elas — onda 8 — Média
 - [x] 283 — O guard que detecta teste órfão falha hoje (exit 1) e nenhum workflow o executa — onda 8 — Média
   - Etapa 283: `ci.yml` job `contract-tests`: passo `deno test` com glob dos `.test.ts` + citação literal dos 2 de integração; job `guard-agents-md`: suítes Node de db-audit/qa/ui-audit/vercel + `check-test-inventory.mjs` (OK, 47 suítes, 0 órfão). `actionlint` EXIT 0.
