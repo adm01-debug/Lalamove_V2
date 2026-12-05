@@ -539,7 +539,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 225 — Os jobs de SQL testam a migration por faixas de linha fixas (sed -n '277,345p') — onda 6 — Média
 - [x] 226 — Balão de informações do motorista fecha sozinho a cada ciclo de atualização — onda 6 — Média
 - [ ] 227 — Cada troca de estilo ou de provedor recria o mapa Mapbox e cobra um novo map load, além de refazer as chamadas de Directions — onda 6 — Média
-- [ ] 228 — Loop de animação a 60 fps roda sem parar no mapa ao vivo, inclusive sem movimento e com provedor Google ativo — onda 6 — Média
+- [x] 228 — Loop de animação a 60 fps roda sem parar no mapa ao vivo, inclusive sem movimento e com provedor Google ativo — onda 6 — Média
 - [ ] 229 — Mesma tabela active_tracking consultada por 2 a 3 pollings simultâneos e 2 canais realtime, e o kill-switch documentado não desliga o polling — onda 6 — Média
 - [x] 230 — Cartoes de estatistica da tela de pedidos misturam total geral com contagem da pagina atual — onda 6 — Média
 - [ ] 231 — Endereco escolhido no CRM ou em 'Ja usados' entra no pedido sem a coordenada que o sistema ja tinha gravada — onda 6 — Média

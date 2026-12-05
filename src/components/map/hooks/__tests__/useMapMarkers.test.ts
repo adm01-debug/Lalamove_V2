@@ -203,4 +203,57 @@ describe('useMapMarkers', () => {
     expect(setPopup).not.toHaveBeenCalled();
     expect(popupFechado.setDOMContent).not.toHaveBeenCalled();
   });
+
+  describe('loop de animacao (etapa 228)', () => {
+    it('para de pedir frames quando nao ha nenhum motorista', () => {
+      renderMarkers({ trackingData: [] });
+      const raf = window.requestAnimationFrame as unknown as ReturnType<typeof vi.fn>;
+      const primeiro = raf.mock.calls[0]?.[0] as FrameRequestCallback | undefined;
+      expect(primeiro).toBeTypeOf('function');
+      raf.mockClear();
+      primeiro!(0);
+      // Sem marker nao ha o que interpolar: nao reagenda.
+      expect(raf).not.toHaveBeenCalled();
+    });
+  });
+});
+
+describe('animacao do marcador (etapa 228)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation(() => 1);
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  function comRafImediato() {
+    const fila: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb: FrameRequestCallback) => {
+      fila.push(cb);
+      return fila.length;
+    });
+    return fila;
+  }
+
+  it('interpola enquanto esta longe e para de reagendar ao chegar no alvo', () => {
+    const fila = comRafImediato();
+    const { rerender, props } = renderMarkers();
+    // Nova leitura de GPS: alvo bem distante da posicao atual.
+    rerender({ ...props, trackingData: [makeTracking({ current_latitude: -23.6 })] });
+    setLngLat.mockClear();
+
+    let frames = 0;
+    while (fila.length > 0 && frames < 500) {
+      const cb = fila.shift()!;
+      cb(0);
+      frames += 1;
+    }
+
+    // Aproximou do alvo em passos (nao "teletransportou") e o loop acabou.
+    expect(setLngLat.mock.calls.length).toBeGreaterThan(1);
+    expect(frames).toBeLessThan(500);
+    expect(fila).toHaveLength(0);
+    const ultimo = setLngLat.mock.calls.at(-1)?.[0] as [number, number];
+    expect(ultimo[1]).toBeCloseTo(-23.6, 6);
+  });
 });
