@@ -1,8 +1,6 @@
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
-import { crypto } from "https://deno.land/std@0.190.0/crypto/mod.ts";
-import { encode } from "https://deno.land/std@0.190.0/encoding/hex.ts";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
 import { resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
@@ -11,6 +9,17 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFailure } from "./security.ts";
 import { AGGREGATE_WINDOW_MS, buildAggregatePayload, previousWindowStart, windowStart } from "./signatureAggregate.ts";
 import { normalizeLalamoveV3Payload } from "./normalize.ts";
+// Etapa 186: rate limit, IP confiavel e idempotencia eram privados aqui e
+// nenhum teste os alcancava. Agora vivem em replay.ts (mesmo comportamento).
+import {
+  RATE_LIMIT_BLOCK_DURATION_MS,
+  RATE_LIMIT_MAX_REQUESTS,
+  RATE_LIMIT_WINDOW_MS,
+  checkRateLimit as checkRateLimitShared,
+  computeIdempotencyKey,
+  isIpTrusted as isIpTrustedShared,
+  type RateLimitState,
+} from "./replay.ts";
 import { applyOrderStatusUpdate } from "./orderStatusUpdate.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { corsFor } from "../_shared/cors.ts";
@@ -28,20 +37,6 @@ interface TrackingRecord { id: string; driver_id: string }
 interface AlertRecord { id: string }
 
 // ── Rate Limiting ──
-const RATE_LIMIT_WINDOW_MS = 60000;
-const RATE_LIMIT_MAX_REQUESTS = 100;
-const RATE_LIMIT_BLOCK_DURATION_MS = 300000;
-
-const TRUSTED_IP_PATTERNS = [
-  "52.76.0.0/16", "54.251.0.0/16", "13.228.0.0/16", "18.136.0.0/16",
-  "127.0.0.1", "::1",
-];
-
-function ipToNumber(ip: string): number {
-  const parts = ip.split('.').map(Number);
-  return (parts[0] << 24) + (parts[1] << 16) + (parts[2] << 8) + parts[3];
-}
-
 /**
  * M7 (etapa 96): resumo legivel da edicao para o aviso ao motorista. O payload
  * so traz o que mudou; devolve null quando nao ha nada que valha avisar, para o
@@ -61,52 +56,14 @@ function describeOrderChanges(data: Record<string, unknown>): string | null {
   return partes.length > 0 ? `${partes.join('. ')}.` : null;
 }
 
-function isIpInCidr(ip: string, cidr: string): boolean {
-  if (cidr.includes('/')) {
-    const [range, bits] = cidr.split('/');
-    const mask = ~((1 << (32 - parseInt(bits))) - 1);
-    return (ipToNumber(ip) & mask) === (ipToNumber(range) & mask);
-  }
-  return ip === cidr;
+const rateLimitStore = new Map<string, RateLimitState>();
+
+function checkRateLimit(clientIp: string) {
+  return checkRateLimitShared(rateLimitStore, clientIp);
 }
 
 function isIpTrusted(ip: string): boolean {
-  const envTrustedIps = Deno.env.get("LALAMOVE_TRUSTED_IPS");
-  const additionalIps = envTrustedIps ? envTrustedIps.split(',').map(s => s.trim()) : [];
-  const allPatterns = [...TRUSTED_IP_PATTERNS, ...additionalIps];
-  for (const pattern of allPatterns) {
-    if (isIpInCidr(ip, pattern)) return true;
-  }
-  return false;
-}
-
-const rateLimitStore = new Map<string, { count: number; windowStart: number; blocked?: boolean; blockedUntil?: number }>();
-
-function checkRateLimit(clientIp: string): { allowed: boolean; remaining: number; resetIn: number; blocked?: boolean } {
-  const now = Date.now();
-  const record = rateLimitStore.get(clientIp);
-  
-  if (record?.blocked && record.blockedUntil && now < record.blockedUntil) {
-    return { allowed: false, remaining: 0, resetIn: Math.ceil((record.blockedUntil - now) / 1000), blocked: true };
-  }
-  if (record?.blocked && record.blockedUntil && now >= record.blockedUntil) {
-    rateLimitStore.delete(clientIp);
-  }
-  
-  const existing = rateLimitStore.get(clientIp);
-  if (!existing || (now - existing.windowStart) > RATE_LIMIT_WINDOW_MS) {
-    rateLimitStore.set(clientIp, { count: 1, windowStart: now });
-    return { allowed: true, remaining: RATE_LIMIT_MAX_REQUESTS - 1, resetIn: RATE_LIMIT_WINDOW_MS / 1000 };
-  }
-  
-  existing.count++;
-  if (existing.count > RATE_LIMIT_MAX_REQUESTS) {
-    existing.blocked = true;
-    existing.blockedUntil = now + RATE_LIMIT_BLOCK_DURATION_MS;
-    return { allowed: false, remaining: 0, resetIn: RATE_LIMIT_BLOCK_DURATION_MS / 1000, blocked: true };
-  }
-  
-  return { allowed: true, remaining: RATE_LIMIT_MAX_REQUESTS - existing.count, resetIn: Math.ceil((RATE_LIMIT_WINDOW_MS - (now - existing.windowStart)) / 1000) };
+  return isIpTrustedShared(ip, Deno.env.get("LALAMOVE_TRUSTED_IPS"));
 }
 
 let requestCount = 0;
@@ -146,10 +103,6 @@ export function validateTimestampFreshness(timestamp: string | null | undefined)
 
 // ── Idempotency Key ──
 // Compute a stable dedup key from body content to detect duplicate webhook deliveries.
-async function computeIdempotencyKey(body: string): Promise<string> {
-  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body));
-  return new TextDecoder().decode(encode(new Uint8Array(hash)));
-}
 
 /**
  * Etapa 050: grava a recusa anonima AGREGADA na janela anterior.
