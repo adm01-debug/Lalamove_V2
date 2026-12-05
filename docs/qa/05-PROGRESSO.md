@@ -560,7 +560,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 243 — Tema agendado só funciona enquanto a tela de preferências está aberta: dois hooks de tema disputam a mesma classe com chaves diferentes — onda 7 — Média
 - [ ] 244 — Erro do Bitrix24 chega em corpo HTTP 200 e é contado como sucesso em três pontos — onda 7 — Média
 - [ ] 245 — Botão de renomear dispositivo não pergunta o nome: grava um rótulo automático — onda 7 — Média
-- [ ] 246 — Cartões de estatística das aprovações de senha contam apenas a lista já filtrada — 'Aprovadas' e 'Rejeitadas' ficam sempre em zero — onda 7 — Média
+- [x] 246 — Cartões de estatística das aprovações de senha contam apenas a lista já filtrada — 'Aprovadas' e 'Rejeitadas' ficam sempre em zero — onda 7 — Média
 - [x] 247 — Filtro de busca sem escape: virgula ou parentese no termo quebram a consulta da lista de pedidos — onda 7 — Média
 - [ ] 248 — "Motoristas Ativos" conta linhas de rastreamento e de cache, não motoristas distintos — onda 7 — Média
 - [ ] 249 — "Pedidos (7d)" do Cache Status são as 7 linhas mais recentes da view, que podem abranger meses — onda 7 — Média

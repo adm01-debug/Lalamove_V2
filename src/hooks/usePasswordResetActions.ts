@@ -49,7 +49,10 @@ export function usePasswordResetActions() {
       if (resetError) throw resetError;
     },
     onSuccess: () => {
+      // Etapa 246: os cartoes contam por consulta propria; sem invalidar a
+      // chave deles os numeros ficariam parados em "Aprovadas: 0".
       queryClient.invalidateQueries({ queryKey: ["password-reset-requests"] });
+      queryClient.invalidateQueries({ queryKey: ["password-reset-request-counts"] });
       toast.success("Solicitação aprovada! Email de reset enviado.");
     },
     onError: (error: Error) => {
@@ -74,7 +77,10 @@ export function usePasswordResetActions() {
       if (error) throw error;
     },
     onSuccess: () => {
+      // Etapa 246: os cartoes contam por consulta propria; sem invalidar a
+      // chave deles os numeros ficariam parados em "Aprovadas: 0".
       queryClient.invalidateQueries({ queryKey: ["password-reset-requests"] });
+      queryClient.invalidateQueries({ queryKey: ["password-reset-request-counts"] });
       toast.success("Solicitação rejeitada");
     },
     onError: (error: Error) => {
