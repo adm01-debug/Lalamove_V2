@@ -78,6 +78,15 @@ verify_jwt = true
 [functions.bitrix24-sync]
 verify_jwt = true
 
+# bitrix24-oauth-callback: retorno do OAuth do Bitrix24 (etapa 280, M-142). O
+# Bitrix24 devolve o navegador com GET e sem header Authorization — com
+# verify_jwt = true o gateway respondia 401 e a integracao nunca conectava.
+# Publica por natureza; a autorizacao e o `state` HMAC emitido por get_auth_url
+# (que continua atras do verify_jwt de bitrix24-sync) e o dominio vem so do
+# secret BITRIX24_DOMAIN, nunca da requisicao.
+[functions.bitrix24-oauth-callback]
+verify_jwt = false
+
 # geo-gateway: camada única de acesso a provedores de mapa (Mapbox/Google) — lê geo_settings, mede
 # custo em geo_usage e usa o token Mapbox de servidor. Sem auth qualquer caller gastaria a cota paga.
 # O front chama via supabase.functions.invoke() (JWT da sessão); edges internas usam service_role.

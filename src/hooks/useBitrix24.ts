@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { BITRIX24_CONNECTED, isTrustedBitrix24Origin } from "@/lib/postMessage";
+import { BITRIX24_CONNECTED, BITRIX24_ERROR, isTrustedBitrix24Origin } from "@/lib/postMessage";
 import { parseEdgeError, formatEdgeError } from "@/lib/edge-error";
 
 interface ConnectionStatus {
@@ -122,8 +122,17 @@ export function useBitrix24() {
       }
 
       const handleMessage = (event: MessageEvent) => {
-        if (event.data !== BITRIX24_CONNECTED) return;
+        // O callback devolve `bitrix24_error` quando o state foi recusado ou o
+        // portal nao entregou token: sem isso a janela fechava em silencio.
+        if (event.data !== BITRIX24_CONNECTED && event.data !== BITRIX24_ERROR) return;
         if (!isTrustedBitrix24Origin(event.origin, window.location.origin, import.meta.env.VITE_SUPABASE_URL)) return;
+        if (event.data === BITRIX24_ERROR) {
+          setIsConnecting(false);
+          toast.error("O Bitrix24 não concluiu a conexão. Tente conectar novamente.");
+          window.removeEventListener("message", handleMessage);
+          clearTimeout(timeoutId);
+          return;
+        }
         queryClient.invalidateQueries({ queryKey: ["bitrix24-connection"] });
         toast.success("Bitrix24 conectado com sucesso!");
         window.removeEventListener("message", handleMessage);

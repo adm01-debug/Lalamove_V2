@@ -11,6 +11,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
 import { renovarTokenBitrix24, tokenExpirado } from "../_shared/bitrix24-token.ts";
+import { assinarState } from "../_shared/bitrix24-oauth-state.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
@@ -81,8 +82,15 @@ serve(async (req) => {
           );
         }
 
-        const redirectUri = `${supabaseUrl}/functions/v1/bitrix24-sync?action=oauth_callback`;
-        const authUrl = `https://${domain}/oauth/authorize/?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}`;
+        // Etapa 280 (M-142): o retorno do OAuth chega como GET de navegador, SEM
+        // header Authorization — em `bitrix24-sync` (verify_jwt = true) o gateway
+        // respondia 401 antes do codigo. O redirect agora vai para a edge
+        // publica `bitrix24-oauth-callback`, que so aceita `state` assinado.
+        const redirectUri = `${supabaseUrl}/functions/v1/bitrix24-oauth-callback`;
+        const state = await assinarState(
+          Deno.env.get("BITRIX24_OAUTH_STATE_SECRET") ?? supabaseKey,
+        );
+        const authUrl = `https://${domain}/oauth/authorize/?client_id=${clientId}&response_type=code&state=${encodeURIComponent(state)}&redirect_uri=${encodeURIComponent(redirectUri)}`;
         
         return new Response(
           JSON.stringify({ auth_url: authUrl }),

@@ -11,6 +11,7 @@
 
 | Função | Tabelas |
 |---|---|
+| `bitrix24-oauth-callback` | `bitrix24_tokens` |
 | `bitrix24-process-queue` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens` |
 | `bitrix24-sync` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens`, `lalamove_orders` |
 | `check-driver-alerts` | `active_tracking`, `alert_configurations`, `alerts` |
@@ -53,7 +54,7 @@
 | `bitrix24_activities` | `bitrix24-process-queue`, `bitrix24-sync` |
 | `bitrix24_stage_mappings` | `bitrix24-process-queue`, `bitrix24-sync` |
 | `bitrix24_sync` | `bitrix24-process-queue`, `bitrix24-sync` |
-| `bitrix24_tokens` | `bitrix24-process-queue`, `bitrix24-sync`, `rotate-tokens`, `send-notification`, `test-notification` |
+| `bitrix24_tokens` | `bitrix24-oauth-callback`, `bitrix24-process-queue`, `bitrix24-sync`, `rotate-tokens`, `send-notification`, `test-notification` |
 | `driver_approval_queue` | `evaluate-driver` |
 | `driver_evaluations` | `evaluate-driver` |
 | `driver_incidents` | `evaluate-driver`, `zapp-callback` |
