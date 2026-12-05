@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import { useUAPIStatus, useUAPIUser, useWalletBalance, useUpdateToken } from '@/hooks/useUAPI';
+// Etapa 208: `useWalletBalance` agora vem de `@/hooks/useLalamove` (a versão
+// única, com `formatted`). Status e usuário seguem em `useUAPI` porque
+// `getStatus` devolve `{ ok, session }`, formato que esta tela lê.
+import { useUAPIStatus, useUAPIUser, useUpdateToken } from '@/hooks/useUAPI';
+import { useWalletBalance } from '@/hooks/useLalamove';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -77,7 +81,7 @@ export default function UAPISettingsPage() {
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold text-foreground">
-              {wallet?.balanceFormatted ?? '—'}
+              {wallet?.formatted ?? '—'}
             </p>
             <UapiSnapshotBadge info={wallet?.freshness} className="mt-2" />
           </CardContent>

@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { uapi, type UAPIResponse, type UAPIUserData } from '@/lib/uapi-proxy';
-import { parseSnapshotMeta, parseWallet, uapiData } from '@/lib/lalamoveUapiPayload';
+import { uapiData } from '@/lib/lalamoveUapiPayload';
 
 export function useUAPIStatus() {
   return useQuery({
@@ -32,23 +32,19 @@ export function useUAPIUser() {
   });
 }
 
-export function useWalletBalance() {
-  return useQuery({
-    queryKey: ['uapi', 'wallet'],
-    queryFn: () => uapi.getWalletBalance(),
-    refetchInterval: 30_000,
-    refetchIntervalInBackground: false,
-    select: (data: UAPIResponse<UAPIUserData>) => {
-      const wallet = parseWallet(data);
-      return {
-        balanceCents: wallet.cents,
-        balanceFormatted: wallet.formatted,
-        freshness: parseSnapshotMeta(data),
-        raw: data,
-      };
-    },
-  });
-}
+/**
+ * Etapa 208: o saldo tinha duas implementações com caches e nomes de campo
+ * diferentes (`['uapi','wallet']` com `balanceCents/balanceFormatted` aqui, e
+ * `['llm','wallet']` com `cents/formatted` em useLalamove.ts). A mesma conta
+ * podia mostrar valores diferentes em duas telas. Ficou uma só — a de
+ * `useLalamove`, que já respeita `isLalamoveConfigured()` e devolve o mesmo
+ * `freshness` (o `balanceFormatted` virou `formatted`).
+ *
+ * `useUAPIStatus`/`useUAPIUser` continuam aqui: `getStatus` devolve o formato
+ * `UAPISessionStatus` (`{ ok, session }`), que é o que `/settings/uapi` lê —
+ * trocar por `useLalamoveStatus` (que devolve `{ v3, uapi }`) quebraria a tela.
+ */
+export { useWalletBalance } from './useLalamove';
 
 export function useUAPIOrders(page = 1, size = 10) {
   return useQuery({
