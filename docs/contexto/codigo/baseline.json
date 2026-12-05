@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "15c3a886b413bacea7b6030dc992a8cd94167559",
+  "commit": "ec4da6c8d73e82ee6e4a51656c16d281a1389696",
   "branch": "main",
-  "data_commit": "2026-12-04T22:07:01-03:00",
+  "data_commit": "2026-12-04T22:29:00-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec4da6c",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)"
+   },
    {
     "sha": "15c3a88",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "020e401",
     "data": "2026-12-04",
     "assunto": "chore(docs): registra 13 etapas ja entregues que nao estavam marcadas (#718)"
-   },
-   {
-    "sha": "d4da57e",
-    "data": "2026-12-04",
-    "assunto": "feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)"
    }
   ],
   "arquivos_mudados_7d": 434,
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
     "mudancas": 7
    },
@@ -294,6 +290,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/LiveMapPage.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/_shared/contract.test.ts",
     "mudancas": 6
    }
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1303,
   "arquivos_codigo": 858,
-  "linhas_codigo": 156409,
+  "linhas_codigo": 156419,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -572,7 +572,7 @@
   },
   "supabase/functions": {
    "arquivos": 191,
-   "linhas": 36819
+   "linhas": 36829
   },
   "tailwind.config.ts": {
    "arquivos": 1,
