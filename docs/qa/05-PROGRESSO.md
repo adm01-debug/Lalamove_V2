@@ -382,7 +382,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [ ] 097 — Schema local divergente do de produção: CREATE TABLE IF NOT EXISTS antigo vence e as migrations de restauração viram no-op — onda 3 — Média
 - [x] 098 — Valor de enum DRIVER_ASSIGNED pode não existir em produção, derrubando o alerta de motorista designado — onda 3 — Média
 - [ ] 099 — tracking_events perdeu chave primária e as duas chaves estrangeiras ao ser reparticionada — onda 3 — Média
-- [ ] 100 — Contagens de inventario erradas e em cadeia nos docs de agentes: 153/157 migrations contra 191 reais, 4 specs e2e contra 7, 6 rotas com MFA contra 7 — onda 3 — Média
+- [x] 100 — Contagens de inventario erradas e em cadeia nos docs de agentes: 153/157 migrations contra 191 reais, 4 specs e2e contra 7, 6 rotas com MFA contra 7 — onda 3 — Média
 - [x] 101 — O indice do backlog (docs/pendencias/README.md) nao lista P-14, P-15 e P-16 — inclusive o unico item ativo da fila — onda 3 — Média
 - [x] 102 — O procedimento de confirmacao de deploy documentado em deploy.md nao funciona com o acesso desta sessao, e o doc da a CI/build como quebrada enquanto o AGENTS.md a da como verde — onda 3 — Média
 - [x] 103 — github-ci.md declara a main sem branch protection e sem required checks; a API mostra 7 required checks e enforce_admins ligado — onda 3 — Média
@@ -509,7 +509,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 201 — O logout promete limpar as preferências da sessão anterior mas apaga apenas 2 de ~8 chaves — onda 5 — Baixa
 - [x] 202 — Nenhum job do ci.yml tem timeout nem concurrency — onda 5 — Baixa
 - [x] 203 — Os limites de cobertura de 70% do vitest nunca sao aplicados: a CI roda vitest sem --coverage — onda 5 — Baixa
-- [ ] 204 — npm run lint nunca pode falhar: todas as regras ruidosas sao warning e o ratchet que conteria a divida esta quebrado — onda 5 — Baixa
+- [x] 204 — npm run lint nunca pode falhar: todas as regras ruidosas sao warning e o ratchet que conteria a divida esta quebrado — onda 5 — Baixa
 - [x] 205 — Telemetria de quota da Lalamove lê o header sem o sufixo de endpoint: `lalamove_rate_limits` sempre nulo e o alerta de quota crítica nunca dispara — onda 5 — Baixa
 - [x] 206 — `geo-admin` ficou fora do registro de contratos, mas o doc afirma "26 de 26 Edge Functions com entrada validada" — onda 5 — Baixa
 - [ ] 207 — Cálculo de risco de motorista duplicado: cópia morta no front com pesos diferentes da que roda de verdade na edge evaluate-driver — onda 5 — Baixa

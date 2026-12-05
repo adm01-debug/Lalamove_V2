@@ -27,9 +27,9 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | Onde | O que tem |
 |---|---|
 | `src/App.tsx` | **todas** as rotas (`<Route>`), cada uma com `ProtectedRoute requiredRole` / `requireMFA` — é o índice real das telas |
-| `src/pages/` | 54 páginas `*Page.tsx` + subpastas por domínio (`orders/`, `drivers/`, `reports/`, `approvals/`, `lalamove/`, `settings/`, `permissions/`, `heatmap/`, `incidents/`, `evaluations/`, `ip-whitelist/`, `ratelimit/`, `map-tools/`, `bitrix24/`, `alert-configurations/`) |
+| `src/pages/` | 53 páginas `*Page.tsx` + subpastas por domínio (`orders/`, `drivers/`, `reports/`, `approvals/`, `lalamove/`, `settings/`, `permissions/`, `heatmap/`, `incidents/`, `evaluations/`, `ip-whitelist/`, `ratelimit/`, `map-tools/`, `bitrix24/`, `alert-configurations/`) |
 | `src/components/` | 131 componentes em `ui/` (shadcn) + por domínio: `dashboard/`, `orders/`, `drivers/`, `map/`, `alerts/`, `approvals/`, `notifications/`, `reports/`, `webhooks/`, `health/`, `admin/`, `auth/`, `layout/`, `pwa/`, `debug/`, `lalamove/` |
-| `src/hooks/` | 82 hooks (`useLalamove`, `useLalamoveUapi`, `useJobQueue`, `usePermissions`, `useMFA`, `useDrivers`, `useApproval*`, `useCache*`, `useMetrics`…) + `__tests__/` |
+| `src/hooks/` | 98 hooks (`useLalamove`, `useLalamoveUapi`, `useJobQueue`, `usePermissions`, `useMFA`, `useDrivers`, `useApproval*`, `useCache*`, `useMetrics`…) + `__tests__/` |
 | `src/lib/` | regra de negócio do Lalamove fora do React: `lalamove-api.ts`, `lalamoveValidation.ts`, `lalamoveGuards.ts`, `lalamoveTimeline.ts`, `lalamoveErrors.ts`, `lalamoveOrderEdit.ts`, `uapi-proxy.ts`, `cep.ts`, `phone.ts`, `bitrix-config.ts` |
 | `src/utils/` | `logger.ts`, `exportUtils.ts`, `alertSounds.ts`, `timeUtils.ts`, `webVitals.ts` |
 | `src/services/` | `errorMonitoring.ts` (as classes de domínio citadas no `README` vivem em `src/lib/` e nas edges) |
@@ -38,7 +38,7 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | `src/types/` | `lalamove.ts`, `driver.ts`, `index.ts` (+ `__tests__/`) |
 | `src/i18n/locales/` | `pt-BR.json`, `en.json`, `es.json` |
 | `supabase/functions/` | 27 edge functions + `_shared/` (`contract.ts`, `schemas.ts`, `cors.ts`, `logger.ts`, `telemetry.ts` e os dois `contract*.test.ts`) |
-| `supabase/migrations/` | Um `.sql` por mudanca de schema. A contagem muda a cada PR: `ls supabase/migrations/*.sql | wc -l` (230 em 2026-12-05, faixa `20241231000000` … `20261205090000`) |
+| `supabase/migrations/` | Um `.sql` por mudanca de schema. A contagem muda a cada PR: `ls supabase/migrations/*.sql | wc -l` (234 em 2026-12-05, faixa `20241231000000` … `20261208090000`) |
 | `supabase/config.toml` | `project_id` + `verify_jwt` por função — leia antes de criar edge nova |
 | `e2e/` | Playwright, specs `*.e2e.ts` (`login-lockout`, `mfa`, `password-reset`, `rbac`) + `helpers/auth.ts` |
 | `scripts/` | 30 scripts soltos de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-*`, `test-*`, `backup.sh`, `deploy.sh`, `health-check.sh`, `pre-commit-secrets.sh`). Os segredos hardcoded foram removidos (PR #80 — `docs/agentes/banco.md` > Segredos commitados) e **alguns ainda reabrem RLS permissiva** (`apply-sql-via-management-api.ts` e irmãos) — não rode por impulso e não crie novos aqui. As subpastas (`scripts/ci/` = guards que o CI roda, `scripts/inventario/`, `scripts/ai-context/`, `scripts/graphify/`) são o caminho certo |

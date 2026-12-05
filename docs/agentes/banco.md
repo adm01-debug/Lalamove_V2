@@ -31,8 +31,8 @@ cria/apaga dado real.
 | Dashboard | https://supabase.com/dashboard/project/iecgydonctmabiijadsf |
 | MCP para SQL | **nenhum nesta sessão** — ver abaixo |
 | Ledger | `supabase_migrations.schema_migrations` (registrado por `.github/workflows/apply-migrations.yml`) |
-| Migrations no repo | Contagem que envelhece a cada PR: rode `ls supabase/migrations/*.sql | wc -l`. Em 2026-12-05 eram 230 arquivos, de `20241231000000` a `20261205090000`. Não crave número aqui |
-| Edge functions no repo | 27 pastas em `supabase/functions/` (+ `_shared/`) |
+| Migrations no repo | Contagem que envelhece a cada PR: rode `ls supabase/migrations/*.sql | wc -l`. Em 2026-12-05 eram 234 arquivos, de `20241231000000` a `20261208090000`. Não crave número aqui |
+| Edge functions no repo | 28 pastas em `supabase/functions/` (+ `_shared/`), saída de `ls -d supabase/functions/*/ | grep -v _shared | wc -l` |
 
 ### Nenhum MCP desta sessão aponta para este banco
 
