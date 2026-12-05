@@ -4,7 +4,7 @@
 > `--check` falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**5 workflows.**
+**6 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -13,6 +13,7 @@
 | Contexto para agentes de IA (10 min) | [`contexto.yml`](../../.github/workflows/contexto.yml) | push em main que toque código, banco, scripts das automações, e2e ou docs/contexto/regras/manual/; a cada hora (minuto 3); dispatch | branch contexto com docs/contexto/{codigo,supabase,regras}/ regerados das três fontes de verdade (código em main, banco oficial iecgydonctmabiijadsf, código+migrations+manual/) e docs/contexto/00-INDEX.md montado a partir dos manifests | falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão; erro de download impede a publicação | ninguém (a branch contexto é a prova; errors.md em supabase/ e 11-GLOSSARIO-E-LACUNAS.md em regras/ listam seções com falha e lacunas) | — | — |
 | Deploy Edge Functions | [`deploy-edges.yml`](../../.github/workflows/deploy-edges.yml) | push em main que mexa em supabase/functions/** ou no config.toml; dispatch manual | cada edge alterada foi publicada no projeto iecgydonctmabiijadsf com o SUPABASE_ACCESS_TOKEN de secret e respondeu ao health check | a publicacao para na function que falhou e o run fica vermelho; as ja publicadas permanecem no ar | o autor do push pelo run vermelho em main — o token do Supabase nunca aparece no log | — | — |
 | Inventário do estado real (semanal) | [`inventario-estado-semanal.yml`](../../.github/workflows/inventario-estado-semanal.yml) | agendado (seg 09:37 UTC) e dispatch | inventario/estado (rotas, edges e, com token, banco) regerado do codigo e do banco oficial | o job fica vermelho e o inventario nao e atualizado | PR automation/inventario-estado com o inventario novo | — | — |
+| Migrations pendentes (aviso no merge) | [`migrations-pendentes.yml`](../../.github/workflows/migrations-pendentes.yml) | push na main e execucao manual | compara supabase/migrations/ com o ledger de producao e lista o que nao foi aplicado | o nome da migration pendente aparece no resumo do run e no issue fixo; o job nao aplica DDL | o dono, pelo issue fixo e pela anotacao no run | — | — |
 
 ## Detalhe
 
@@ -50,6 +51,13 @@
 - **O que prova:** inventario/estado (rotas, edges e, com token, banco) regerado do codigo e do banco oficial
 - **Quando falha:** o job fica vermelho e o inventario nao e atualizado
 - **Quem é avisado:** PR automation/inventario-estado com o inventario novo
+
+### Migrations pendentes (aviso no merge) (`migrations-pendentes.yml`)
+
+- **Gatilho:** push na main e execucao manual
+- **O que prova:** compara supabase/migrations/ com o ledger de producao e lista o que nao foi aplicado
+- **Quando falha:** o nome da migration pendente aparece no resumo do run e no issue fixo; o job nao aplica DDL
+- **Quem é avisado:** o dono, pelo issue fixo e pela anotacao no run
 
 ## O que NÃO é bug
 
