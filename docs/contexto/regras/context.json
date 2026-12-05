@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1bd3946fbebeab2cba2a44554ad780532311730a",
+  "sha": "4d55959bcd36cb3839ff095fb744210200574c92",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 03:15 UTC",
-  "files_total": 1301,
-  "code_files": 1107,
-  "code_lines": 179565
+  "generated_at": "2026-12-05 03:55 UTC",
+  "files_total": 1302,
+  "code_files": 1108,
+  "code_lines": 179630
  },
  "version": "1.3.2",
- "facts_hash": "63d8c53fc7114c18",
+ "facts_hash": "7cb71298f7e033bd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -191,7 +191,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 483,
-   ".tsx": 257,
+   ".tsx": 258,
    ".sql": 244,
    ".mjs": 113,
    ".py": 7,
@@ -21015,7 +21015,7 @@
     "file": ".github/workflows/inventario-estado-semanal.yml"
    }
   ],
-  "components_count": 176,
+  "components_count": 177,
   "hooks": [
    {
     "name": "useOrders",
@@ -22597,8 +22597,8 @@
   },
   {
    "module": "src/components",
-   "files": 175,
-   "lines": 31266,
+   "files": 176,
+   "lines": 31331,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -41619,6 +41619,18 @@
    {
     "file": "src/components/orders/csvImport.test.ts",
     "name": "o lote checa o cancelamento entre lotes"
+   },
+   {
+    "file": "src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx",
+    "name": "CepQuickFill onResolved (etapa 239)"
+   },
+   {
+    "file": "src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx",
+    "name": "dispara onResolved ao localizar o CEP para o formulario poder limpar a coordenada antiga"
+   },
+   {
+    "file": "src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx",
+    "name": "dispara onResolved de novo ao digitar o numero depois do CEP"
    },
    {
     "file": "src/components/ui/__tests__/button-aschild.test.tsx",
@@ -68172,7 +68184,7 @@
   },
   "src/components/orders/NewOrderDialog.tsx": {
    "path": "src/components/orders/NewOrderDialog.tsx",
-   "lines": 1215,
+   "lines": 1221,
    "exports": [
     "function NewOrderDialog"
    ],
@@ -68528,6 +68540,16 @@
     "* Teto por importacao — acima disso o arquivo deve ser dividido. */"
    ],
    "doc": "Regras da importacao de CSV do historico (etapa 158 / M-076). Cada ID enviado vira uma chamada paga a Lalamove, entao nada aqui adivinha coluna: quando o cabecalho nao e reconhecido, o operador escolhe."
+  },
+  "src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx": {
+   "path": "src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "CepQuickFill onResolved (etapa 239)",
+    "dispara onResolved ao localizar o CEP para o formulario poder limpar a coordenada antiga",
+    "dispara onResolved de novo ao digitar o numero depois do CEP"
+   ]
   },
   "src/components/pwa/OfflineIndicator.tsx": {
    "path": "src/components/pwa/OfflineIndicator.tsx",
@@ -88014,10 +88036,21 @@
   }
  },
  "git": {
-  "sha": "1bd3946fbebeab2cba2a44554ad780532311730a",
+  "sha": "4d55959bcd36cb3839ff095fb744210200574c92",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4d55959",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/orders/NewOrderDialog.tsx",
+     "src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx"
+    ]
+   },
    {
     "sha": "1bd3946",
     "date": "2026-12-05",
@@ -88333,41 +88366,6 @@
      "docs/qa/05-PROGRESSO.md",
      "e2e/new-order-autocomplete.e2e.ts"
     ]
-   },
-   {
-    "sha": "44e7f27",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(pedido): pedido pago na Lalamove volta a ser gravado + etapas 011, 014, 015, 029, 030, 038, 262, 263, 264 (#714)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/agentes/regras-dominio.md",
-     "docs/pendencias/P-16-hooks-orfaos-triagem.md",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/eslint-baseline.json",
-     "src/components/approvals/UrgencyIndicator.tsx",
-     "src/components/approvals/WaitingTimeCounter.tsx",
-     "src/components/layout/AppLayout.tsx",
-     "src/components/orders/NewOrderDialog.tsx",
-     "src/hooks/useDrivers.ts",
-     "src/lib/orderErrors.test.ts",
-     "src/lib/orderErrors.ts",
-     "src/lib/urgency.test.tsx",
-     "src/lib/urgency.ts",
-     "src/pages/AuthPage.tsx",
-     "src/pages/LiveMapPage.tsx",
-     "supabase/functions/_shared/error-boundary-lalamove.test.ts",
-     "supabase/functions/_shared/vehicleType.test.ts",
-     "supabase/functions/_shared/vehicleType.ts",
-     "supabase/functions/lalamove-api/cancel-204.test.ts",
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/lalamove-gateway/index.ts",
-     "supabase/functions/send-notification/fallback-channels.ts",
-     "supabase/functions/send-notification/fallback.test.ts",
-     "supabase/functions/send-notification/index.ts",
-     "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
-     "supabase/migrations/20261205090000_documenta_service_type_vehicle_type.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -88377,7 +88375,7 @@
    ],
    [
     ".github/workflows/ci.yml",
-    5
+    4
    ],
    [
     "package-lock.json",
@@ -88412,20 +88410,16 @@
     2
    ],
    [
-    "docs/agentes/regras-dominio.md",
-    2
-   ],
-   [
     "package.json",
     2
    ],
    [
-    "supabase/functions/send-notification/index.ts",
-    2
+    "src/components/orders/NewOrderDialog.tsx",
+    1
    ],
    [
-    "scripts/ci/eslint-baseline.json",
-    2
+    "src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx",
+    1
    ],
    [
     "src/hooks/__tests__/useLalamoveQuota.test.ts",
@@ -88449,6 +88443,10 @@
    ],
    [
     "supabase/migrations/_superseded/20250102000002_cache_system_complete.sql",
+    1
+   ],
+   [
+    "supabase/migrations/_superseded/20251226000004_create_cache_views.sql",
     1
    ]
   ]

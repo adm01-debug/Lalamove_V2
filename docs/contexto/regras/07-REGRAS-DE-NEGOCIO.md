@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bd3946fbe` · branch `main` · 2026-12-05 03:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d55959bcd` · branch `main` · 2026-12-05 03:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2202,7 +2202,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2217 testes em 227 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2220 testes em 228 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2409,6 +2409,7 @@ _nenhum item encontrado_
 | `src/components/map/hooks/__tests__/parseExpectedRoute.test.ts` | 3 | parseExpectedRoute · aceita array de {lat,lng} com 2+ pontos · devolve null para valores que não são polyline válida |
 | `src/components/orders/OrderDetailModal.stops-error.test.ts` | 3 | OrderDetailModal — consulta de paradas propaga a falha · a queryFn de paradas lanca o erro do supabase · o aviso de erro cobre as secoes de codigos e de POD/POP |
 | `src/components/orders/StatusTimeline.test.tsx` | 3 | StatusTimeline — falha de leitura nao vira  · lista vazia de verdade mostra o estado vazio · erro de leitura aparece como erro e nao como lista vazia |
+| `src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx` | 3 | CepQuickFill onResolved (etapa 239) · dispara onResolved ao localizar o CEP para o formulario poder limpar a coordenada antiga · dispara onResolved de novo ao digitar o numero depois do CEP |
 | `src/hooks/__tests__/useActiveAlertsAssinatura.test.ts` | 3 | useActiveAlerts — assinatura em tempo real · ler alertas nao assina o canal (senao desmontar a tela mata o tempo real das outras) · a assinatura dedicada e quem chama o canal, respeitando o enabled |
 | `src/hooks/__tests__/useAlertGrouping.test.ts` | 3 | mapas de alerta · todo tipo do banco tem rótulo e ícone · cobre os tipos que já existem em produção |
 | `src/hooks/__tests__/useCommandPaletteSearch.papel.test.tsx` | 3 | useCommandPaletteSearch — recorte por papel (etapa 256) · viewer não recebe atalhos de admin na paleta · admin continua recebendo tudo |

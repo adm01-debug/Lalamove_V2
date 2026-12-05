@@ -1088,7 +1088,7 @@
     "NewOrderDialog"
    ],
    "export_default": null,
-   "linhas": 1215,
+   "linhas": 1221,
    "dominio": "components/orders",
    "hooks_locais": [
     "useContacts",

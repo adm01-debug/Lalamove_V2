@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "1bd3946fbebeab2cba2a44554ad780532311730a",
+  "commit": "4d55959bcd36cb3839ff095fb744210200574c92",
   "branch": "main",
-  "data_commit": "2026-12-05T00:15:07-03:00",
+  "data_commit": "2026-12-05T00:55:06-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d55959",
+    "data": "2026-12-05",
+    "assunto": "fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)"
+   },
    {
     "sha": "1bd3946",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "ab59ab6",
     "data": "2026-12-04",
     "assunto": "fix: campo CIDR da whitelist recusa faixa malformada (etapa 299) (#692)"
-   },
-   {
-    "sha": "8c79059",
-    "data": "2026-12-04",
-    "assunto": "fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)"
    }
   ],
-  "arquivos_mudados_7d": 439,
+  "arquivos_mudados_7d": 440,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 105
+    "mudancas": 106
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -156,12 +156,12 @@
     "mudancas": 47
    },
    {
-    "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 27
+    "pasta": "src/components/orders",
+    "mudancas": 28
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 26
+    "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/send-notification",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 105
+    "mudancas": 106
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1305,
-  "arquivos_codigo": 858,
-  "linhas_codigo": 156597,
+  "arquivos_total": 1306,
+  "arquivos_codigo": 859,
+  "linhas_codigo": 156662,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 92,
   "migrations": 230,
   "cron_jobs": 24,
-  "testes": 280,
+  "testes": 281,
   "workflows": 6,
   "scripts": 110,
   "docs_md": 117
@@ -527,8 +527,8 @@
    "linhas": 31
   },
   "src/components": {
-   "arquivos": 175,
-   "linhas": 31266
+   "arquivos": 176,
+   "linhas": 31331
   },
   "src/hooks": {
    "arquivos": 132,
@@ -606,7 +606,7 @@
   },
   {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
-   "linhas": 1215
+   "linhas": 1221
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
