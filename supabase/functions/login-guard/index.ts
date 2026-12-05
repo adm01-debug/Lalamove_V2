@@ -19,12 +19,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
 import { corsFor } from "../_shared/cors.ts";
 import {
+  ERROR_CODES,
+  buildErrorBody,
   errorResponse,
   jsonResponse,
   parseJsonBody,
   resolveContractVersion,
   validateContract,
 } from "../_shared/contract.ts";
+import { logger } from "../_shared/logger.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { clientIpFrom } from "../new-device-alert/client-ip.ts";
@@ -72,11 +75,21 @@ const handler = async (req: Request): Promise<Response> => {
     { auth: { persistSession: false } },
   );
 
+  // Detalhe do banco vai para o log; o cliente recebe corpo generico
+  // (guarda de exposicao de erro: .message em 5xx e vazamento).
+  const internalError = (rpc: string, detail: unknown) => {
+    logger.error("login-guard: rpc falhou", rpc, detail);
+    return jsonResponse(
+      buildErrorBody(ERROR_CODES.INTERNAL_ERROR, "Nao foi possivel processar a tentativa de login.", [], version),
+      500,
+      headers,
+      version,
+    );
+  };
+
   if (action === "clear") {
     const { error } = await supabase.rpc("clear_login_attempts", { p_email: email });
-    if (error) {
-      return jsonResponse({ error: error.message }, 500, headers, version);
-    }
+    if (error) return internalError("clear_login_attempts", error);
     return jsonResponse(null, 200, headers, version);
   }
 
@@ -85,9 +98,7 @@ const handler = async (req: Request): Promise<Response> => {
       p_email: email,
       p_ip_address: ipAddress,
     });
-    if (error) {
-      return jsonResponse({ error: error.message }, 500, headers, version);
-    }
+    if (error) return internalError("check_login_lockout_v2", error);
     return jsonResponse(data?.[0] ?? null, 200, headers, version);
   }
 
@@ -96,9 +107,7 @@ const handler = async (req: Request): Promise<Response> => {
     p_ip_address: ipAddress,
     p_user_agent: userAgent,
   });
-  if (error) {
-    return jsonResponse({ error: error.message }, 500, headers, version);
-  }
+  if (error) return internalError("record_failed_login_v2", error);
   return jsonResponse(data?.[0] ?? null, 200, headers, version);
 };
 

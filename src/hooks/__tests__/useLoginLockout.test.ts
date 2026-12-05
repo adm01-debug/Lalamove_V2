@@ -2,14 +2,23 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
 
+// Etapa 123: o hook deixou de chamar as RPCs e passou a chamar a edge
+// `login-guard`, que e quem descobre o IP da requisicao. O mock acompanha.
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    rpc: vi.fn(),
+    functions: { invoke: vi.fn() },
   },
 }));
 
 import { supabase } from '@/integrations/supabase/client';
 import { useLoginLockout } from '../useLoginLockout';
+
+const invokeMock = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
+
+/** Corpo enviado a edge: { action, email } — sem IP (ele vem do servidor). */
+function sentBody(callIndex: number): { action: string; email: string } {
+  return invokeMock.mock.calls[callIndex][1].body;
+}
 
 describe('useLoginLockout', () => {
   beforeEach(() => {
@@ -17,9 +26,8 @@ describe('useLoginLockout', () => {
   });
 
   it('deve mapear checkLockout corretamente', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-    rpcMock.mockResolvedValue({
-      data: [{ is_locked: true, remaining_seconds: 90, attempt_count: 4 }],
+    invokeMock.mockResolvedValue({
+      data: { is_locked: true, remaining_seconds: 90, attempt_count: 4 },
       error: null,
     });
 
@@ -32,11 +40,13 @@ describe('useLoginLockout', () => {
 
     expect(status).toEqual({ isLocked: true, remainingSeconds: 90, attemptCount: 4 });
     expect(result.current.lockoutStatus).toEqual({ isLocked: true, remainingSeconds: 90, attemptCount: 4 });
+    expect(invokeMock).toHaveBeenCalledWith('login-guard', {
+      body: { action: 'check', email: 'user@test.com' },
+    });
   });
 
   it('deve retornar fallback no erro de checkLockout', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-    rpcMock.mockResolvedValue({ data: null, error: { message: 'db_error' } });
+    invokeMock.mockResolvedValue({ data: null, error: { message: 'db_error' } });
 
     const { result } = renderHook(() => useLoginLockout());
 
@@ -48,10 +58,27 @@ describe('useLoginLockout', () => {
     expect(status).toEqual({ isLocked: false, remainingSeconds: 0, attemptCount: 0 });
   });
 
+  it('nunca envia IP no corpo — quem descobre o IP e a edge', async () => {
+    invokeMock.mockResolvedValue({
+      data: { is_locked: false, remaining_seconds: 0, attempt_count: 1 },
+      error: null,
+    });
+
+    const { result } = renderHook(() => useLoginLockout());
+
+    await act(async () => {
+      await result.current.recordFailedAttempt('user@test.com');
+    });
+
+    const body = sentBody(0) as Record<string, unknown>;
+    expect(body).toEqual({ action: 'record', email: 'user@test.com' });
+    expect(body).not.toHaveProperty('ip_address');
+    expect(body).not.toHaveProperty('p_ip_address');
+  });
+
   it('deve mapear recordFailedAttempt corretamente', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-    rpcMock.mockResolvedValue({
-      data: [{ is_locked: true, lockout_seconds: 300, attempt_count: 5 }],
+    invokeMock.mockResolvedValue({
+      data: { is_locked: true, lockout_seconds: 300, attempt_count: 5 },
       error: null,
     });
 
@@ -67,10 +94,9 @@ describe('useLoginLockout', () => {
   });
 
   it('deve limpar tentativas e resetar estado', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-    rpcMock
+    invokeMock
       .mockResolvedValueOnce({
-        data: [{ is_locked: false, lockout_seconds: 0, attempt_count: 3 }],
+        data: { is_locked: false, lockout_seconds: 0, attempt_count: 3 },
         error: null,
       })
       .mockResolvedValueOnce({ data: null, error: null });
@@ -83,6 +109,7 @@ describe('useLoginLockout', () => {
     });
 
     expect(result.current.lockoutStatus).toEqual({ isLocked: false, remainingSeconds: 0, attemptCount: 0 });
+    expect(sentBody(1)).toEqual({ action: 'clear', email: 'user@test.com' });
   });
 
   it('deve formatar tempo restante corretamente (cenários base)', () => {
@@ -111,16 +138,14 @@ describe('useLoginLockout', () => {
   });
 
   it('deve simular 150 respostas progressivas de brute force', async () => {
-    const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-
-    rpcMock.mockImplementation((_fn: string, params: { p_email: string }) => {
-      const suffix = Number(params.p_email.split('+').pop() ?? '1');
+    invokeMock.mockImplementation((_fn: string, opts: { body: { email: string } }) => {
+      const suffix = Number(opts.body.email.split('+').pop() ?? '1');
       return Promise.resolve({
-        data: [{
+        data: {
           is_locked: suffix >= 5,
           lockout_seconds: suffix >= 5 ? 300 : 0,
           attempt_count: suffix,
-        }],
+        },
         error: null,
       });
     });
@@ -141,4 +166,3 @@ describe('useLoginLockout', () => {
     expect(result.current.lockoutStatus.remainingSeconds).toBe(300);
   });
 });
-
