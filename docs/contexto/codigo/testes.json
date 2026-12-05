@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 282,
+ "total": 283,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 9,
-  "edge (deno)": 85,
+  "edge (deno)": 86,
   "guard (node --test)": 36,
   "unit (vitest)": 142
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 87
+   "arquivos": 88
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -2261,6 +2261,13 @@
     "supabase/functions/lalamove-api/geocode-fallback.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/priority-fee.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 73,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/lalamove-api/signature.test.ts",

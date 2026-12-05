@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "01968197c3cc00e925d52fdbcce17b53991d2bd0",
+  "sha": "43f75f1f8b99652f671fb32047cc123895a8d1a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 04:20 UTC",
-  "files_total": 1303,
-  "code_files": 1109,
-  "code_lines": 179793
+  "generated_at": "2026-12-05 05:42 UTC",
+  "files_total": 1304,
+  "code_files": 1110,
+  "code_lines": 179866
  },
  "version": "1.3.2",
- "facts_hash": "8564ff71206ba08d",
+ "facts_hash": "0a11a183d5e8ec38",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -190,7 +190,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 484,
+   ".ts": 485,
    ".tsx": 258,
    ".sql": 244,
    ".mjs": 113,
@@ -23469,8 +23469,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 191,
-   "lines": 37017,
+   "files": 192,
+   "lines": 37090,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24291,6 +24291,9 @@
    "lalamove_priority_fee_history": {
     "insert": [
      "supabase/functions/lalamove-api/index.ts"
+    ],
+    "ref": [
+     "supabase/functions/lalamove-api/priority-fee.test.ts"
     ]
    },
    "lalamove_rate_limits": {
@@ -47515,6 +47518,22 @@
    {
     "file": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
     "name": "geocodeOrderFallback nao inventa coordenada parcial"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/priority-fee.test.ts",
+    "name": "073: a chamada a addPriorityFee vem antes de qualquer escrita local"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/priority-fee.test.ts",
+    "name": "073: recusa da Lalamove interrompe o case antes das escritas"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/priority-fee.test.ts",
+    "name": "073: a recusa e registrada no log, nao silenciada"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/priority-fee.test.ts",
+    "name": "073: as regras vizinhas continuam intactas (teto de R$500 e monotonicidade)"
    },
    {
     "file": "supabase/functions/lalamove-api/signature.test.ts",
@@ -84209,6 +84228,31 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/lalamove-api/priority-fee.test.ts": {
+   "path": "supabase/functions/lalamove-api/priority-fee.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "lalamove_priority_fee_history",
+     "op": "ref"
+    },
+    {
+     "table": "lalamove_priority_fee_history",
+     "op": "ref"
+    }
+   ],
+   "rule_comments": [
+    "fantasma ficava na base da regra monotona (novo > atual) e bloqueava as"
+   ],
+   "doc": "Etapa 073 (A-035): o case `priority-fee` gravava `lalamove_orders.priority_fee` e a trilha de auditoria mesmo quando a Lalamove RECUSAVA o aumento. O valor fantasma ficava na base da regra monotona (novo > atual) e bloqueava as tentativas legitimas seguintes de desencalhar a entrega. A garantia que …",
+   "tests": [
+    "073: a chamada a addPriorityFee vem antes de qualquer escrita local",
+    "073: recusa da Lalamove interrompe o case antes das escritas",
+    "073: a recusa e registrada no log, nao silenciada",
+    "073: as regras vizinhas continuam intactas (teto de R$500 e monotonicidade)"
+   ]
+  },
   "supabase/functions/lalamove-api/signature.test.ts": {
    "path": "supabase/functions/lalamove-api/signature.test.ts",
    "lines": 72,
@@ -88115,10 +88159,38 @@
   }
  },
  "git": {
-  "sha": "01968197c3cc00e925d52fdbcce17b53991d2bd0",
+  "sha": "43f75f1f8b99652f671fb32047cc123895a8d1a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "43f75f1",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "test(priority-fee): protege a guarda que impede taxa fantasma quando a Lalamove recusa (etapa 073) (#749)",
+    "files": [
+     "supabase/functions/lalamove-api/priority-fee.test.ts"
+    ]
+   },
+   {
+    "sha": "b99eeea",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(progresso): marca 027, 073, 215, 216 e 270 como resolvidas (#750)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "11e146d",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(mensageria): runbook diz que ledger e zapp-callback nao existem, mas os dois estao na main (etapa 065) (#747)",
+    "files": [
+     "docs/agentes/mensageria.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "0196819",
     "date": "2026-12-05",
@@ -88411,53 +88483,19 @@
      "src/lib/ipValidation.ts",
      "src/pages/ip-whitelist/IPWhitelistDialogs.tsx"
     ]
-   },
-   {
-    "sha": "8c79059",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(cron): remove os dois jobs de limpeza duplicados (etapa 259) (#706)",
-    "files": [
-     "docs/CRON_JOBS.md",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/check-crons-deduplicados.unit.mjs",
-     "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql"
-    ]
-   },
-   {
-    "sha": "6f6bfac",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(inventario): a main tem 10 required checks — corpo da PR passa a explicar como mergear (etapa 292) (#696)",
-    "files": [
-     ".github/workflows/inventario-estado-semanal.yml",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "a79a333",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ci): liga o guard de teste orfao e destrava a baseline de realtime (etapas 283, 284) (#702)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/check-test-inventory.unit.mjs",
-     "scripts/db-audit/check-realtime-subscriptions.test.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    20
-   ],
-   [
-    ".github/workflows/ci.yml",
-    4
+    19
    ],
    [
     "package-lock.json",
+    3
+   ],
+   [
+    ".github/workflows/ci.yml",
     3
    ],
    [
@@ -88493,6 +88531,14 @@
     2
    ],
    [
+    "supabase/functions/lalamove-api/priority-fee.test.ts",
+    1
+   ],
+   [
+    "docs/agentes/mensageria.md",
+    1
+   ],
+   [
     "src/hooks/__tests__/useAdvancedReports.paginacao.test.ts",
     1
    ],
@@ -88518,14 +88564,6 @@
    ],
    [
     "src/hooks/__tests__/useLalamoveQuota.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useLalamoveQuota.ts",
-    1
-   ],
-   [
-    "src/pages/LalamoveQuotaPage.tsx",
     1
    ]
   ]

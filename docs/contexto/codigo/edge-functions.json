@@ -687,7 +687,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 5
+   "testes": 6
   },
   {
    "nome": "lalamove-gateway",

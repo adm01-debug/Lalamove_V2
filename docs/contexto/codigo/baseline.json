@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "01968197c3cc00e925d52fdbcce17b53991d2bd0",
+  "commit": "43f75f1f8b99652f671fb32047cc123895a8d1a1",
   "branch": "main",
-  "data_commit": "2026-12-05T01:19:21-03:00",
+  "data_commit": "2026-12-05T02:41:49-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "43f75f1",
+    "data": "2026-12-05",
+    "assunto": "test(priority-fee): protege a guarda que impede taxa fantasma quando a Lalamove recusa (etapa 073) (#749)"
+   },
+   {
+    "sha": "b99eeea",
+    "data": "2026-12-05",
+    "assunto": "docs(progresso): marca 027, 073, 215, 216 e 270 como resolvidas (#750)"
+   },
+   {
+    "sha": "11e146d",
+    "data": "2026-12-05",
+    "assunto": "docs(mensageria): runbook diz que ledger e zapp-callback nao existem, mas os dois estao na main (etapa 065) (#747)"
+   },
    {
     "sha": "0196819",
     "data": "2026-12-05",
@@ -116,28 +131,13 @@
     "sha": "71f7f75",
     "data": "2026-12-04",
     "assunto": "fix(ci): guarda de settings recusa dizer \"tudo certo\" com token invalido (etapa 270) (#724)"
-   },
-   {
-    "sha": "b664cfc",
-    "data": "2026-12-04",
-    "assunto": "fix(docs): alinha documentacao com a protecao real da main (10 required checks) (#719)"
-   },
-   {
-    "sha": "cc5fc26",
-    "data": "2026-12-04",
-    "assunto": "fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)"
-   },
-   {
-    "sha": "d36033f",
-    "data": "2026-12-04",
-    "assunto": "chore(deps): ferramental de teste sai de dependencies (etapa 297) (#693)"
    }
   ],
-  "arquivos_mudados_7d": 442,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 108
+    "mudancas": 110
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "supabase/functions/send-notification",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 108
+    "mudancas": 110
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -238,10 +238,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "supabase/functions/external-companies/index.ts",
     "mudancas": 9
    },
@@ -252,6 +248,10 @@
    {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1307,
-  "arquivos_codigo": 860,
-  "linhas_codigo": 156825,
+  "arquivos_total": 1308,
+  "arquivos_codigo": 861,
+  "linhas_codigo": 156898,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 92,
   "migrations": 230,
   "cron_jobs": 24,
-  "testes": 282,
+  "testes": 283,
   "workflows": 6,
   "scripts": 110,
   "docs_md": 117
@@ -571,8 +571,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 191,
-   "linhas": 37017
+   "arquivos": 192,
+   "linhas": 37090
   },
   "tailwind.config.ts": {
    "arquivos": 1,

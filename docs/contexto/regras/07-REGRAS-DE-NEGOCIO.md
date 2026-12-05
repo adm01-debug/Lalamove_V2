@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `01968197c3` · branch `main` · 2026-12-05 04:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43f75f1f8b` · branch `main` · 2026-12-05 05:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2204,7 +2204,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2227 testes em 229 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2231 testes em 230 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2403,6 +2403,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/httpTimeout.test.ts` | 4 | comPrazo aborta o fetch que nunca responde · comPrazo deixa passar a resposta normal · comPrazo respeita o signal do chamador · ehTimeout nao confunde erro de rede com prazo |
 | `supabase/functions/_shared/vehicleType.test.ts` | 4 | catalogo: os 14 serviceTypes do CHECK sao aceitos · todo serviceType do catalogo vira um valor valido do enum · LALAGO (padrao da tela) nao derruba mais o insert · tipo desconhecido nao vaza para o enum nem para o CHECK |
 | `supabase/functions/job-worker/geo-freshness.test.ts` | 4 | posicao dentro da janela nao bloqueia rota/ETA · posicao velha e barrada com o motivo e a idade · tracking orfao (GPS de meses atras) nunca recalcula · sem data de atualizacao tambem bloqueia |
+| `supabase/functions/lalamove-api/priority-fee.test.ts` | 4 | 073: a chamada a addPriorityFee vem antes de qualquer escrita local · 073: recusa da Lalamove interrompe o case antes das escritas · 073: a recusa e registrada no log, nao silenciada · 073: as regras vizinhas continuam intactas (teto de R$500 e monotonicidade) |
 | `supabase/functions/lalamove-token-refresh/session-renewal.test.ts` | 4 | refresh_token no tamanho mínimo é utilizável · refresh_token abaixo do mínimo não é utilizável · refresh_token vazio, nulo ou ausente não é utilizável · espaços nas pontas não contam como tamanho |
 | `supabase/functions/simulate-driver-movement/gate-simulacao.test.ts` | 4 | edge: o 403 de ambiente traz o codigo SIMULATION_DISABLED · edge: o 403 de papel continua sem codigo (mensagem de permissao) · app: 403 de ambiente e 403 de papel dao mensagens diferentes · app: o botao Simular so aparece quando a simulacao pode funcionar |
 | `scripts/db-audit/diff.test.mjs` | 3 | aceita estruturas identicas de bancos com identidades diferentes · retorna 1 e identifica objeto divergente · retorna 2 para manifesto invalido |

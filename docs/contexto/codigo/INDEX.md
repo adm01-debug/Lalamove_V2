@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `01968197c3cc00e925d52fdbcce17b53991d2bd0` (2026-12-05T01:19:21-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `43f75f1f8b99652f671fb32047cc123895a8d1a1` (2026-12-05T02:41:49-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (742), SQL (244), JavaScript (119), Markdown (117), JSON (38), Shell (10), YAML (9), Python (7)
+- linguagens: TypeScript (743), SQL (244), JavaScript (119), Markdown (117), JSON (38), Shell (10), YAML (9), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1307 |
-| arquivos_codigo | 860 |
-| linhas_codigo | 156825 |
+| arquivos_total | 1308 |
+| arquivos_codigo | 861 |
+| linhas_codigo | 156898 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 92 |
 | migrations | 230 |
 | cron_jobs | 24 |
-| testes | 282 |
+| testes | 283 |
 | workflows | 6 |
 | scripts | 110 |
 | docs_md | 117 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (130), src/pages (89), src/hooks (3)
 - hooks: src/hooks (84), src/components (13), scripts/ai-context (1)
 - servicos_logica: src/lib (45), src/utils (5), src/integrations (4)
-- testes: supabase/functions/<edge> (87), co-localizado (__tests__) (82), guards em scripts/ (49)
+- testes: supabase/functions/<edge> (88), co-localizado (__tests__) (82), guards em scripts/ (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (30), scripts/db-audit (20), scripts/inventario (5)
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10687 nós · 22453 arestas · 775 comunidades · grafo do commit `01968197`
-- comunidades maiores: cn (191), lucide-react (147), DashboardRedesigned.tsx (112), send-notification/index.ts (110), geo-gateway/index.ts (109), vitest (109), 4. Componentes, hooks, libs e estado — **revisado** (107), badge.tsx (103), client.ts (92), ref_node_url (89), RolesPage.tsx (89), react (83)
+- 10693 nós · 22458 arestas · 769 comunidades · grafo do commit `43f75f1f`
+- comunidades maiores: cn (191), button.tsx (144), contract.ts (141), react (127), notify-driver.ts (122), client.ts (106), utils.ts (104), RolesPage.tsx (89), ref_node_url (86), App.tsx (83), generate.py (76), send-notification/index.ts (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (108)
+- docs/qa/05-PROGRESSO.md (110)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
@@ -308,10 +308,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/_shared/schemas.ts (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
-- docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (10)
 - supabase/functions/external-companies/index.ts (9)
 - supabase/functions/job-worker/index.ts (9)
 - supabase/functions/lalamove-webhook/index.ts (9)
+- docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (8)
 - supabase/functions/lalamove-token-refresh/index.ts (8)
 
 ## Workflows
@@ -395,6 +395,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `43f75f1` test(priority-fee): protege a guarda que impede taxa fantasma quando a Lalamove recusa (etapa 073) (#749)
+- 2026-12-05 `b99eeea` docs(progresso): marca 027, 073, 215, 216 e 270 como resolvidas (#750)
+- 2026-12-05 `11e146d` docs(mensageria): runbook diz que ledger e zapp-callback nao existem, mas os dois estao na main (etapa 065) (#747)
 - 2026-12-05 `0196819` fix(relatorios): exportacao e painel buscam o periodo inteiro, nao a fatia de 1000 (etapa 217) (#744)
 - 2026-12-05 `f5ccac8` fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)
 - 2026-12-05 `4d55959` fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)
@@ -407,9 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `ec4da6c` fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)
 - 2026-12-04 `15c3a88` fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)
 - 2026-12-04 `da806a6` fix(qa): repoe as 23 marcacoes que a #720 perdeu no rebase (#731)
-- 2026-12-04 `40d60cc` fix(ci): destrava os testes de integracao Deno e documenta o workflow de migrations (#732)
-- 2026-12-04 `66a18f9` docs(agentes): deploy de edge e automatico e as contagens saem de comando (etapas 063, 065, 100, 101) (#730)
-- 2026-12-04 `9444cea` infra(ci): avisa quando o merge traz migration sem aplicar em producao (etapa 111) (#727)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
