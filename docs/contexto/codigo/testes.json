@@ -295,7 +295,7 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 211,
+   "linhas": 215,
    "testa": [
     "scripts/ci/github-settings-guard.mjs"
    ],

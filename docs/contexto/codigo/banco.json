@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 232,
+ "migrations": 229,
  "seeds": [],
  "avisos": [
-  "20 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -128,7 +128,6 @@
   "admin_list_user_roles",
   "admin_revoke_user_role",
   "audit_driver_changes",
-  "cache_status",
   "cache_view_count",
   "can_run_db_diagnostics",
   "cancel_job",
@@ -164,10 +163,7 @@
   "get_cron_jobs_health",
   "get_cron_jobs_status",
   "get_current_user_role",
-  "get_delivery_metrics_cached",
   "get_driver_stats",
-  "get_driver_stats_cached",
-  "get_hourly_metrics_cached",
   "get_hourly_stats",
   "get_http_cron_health",
   "get_next_jobs",
@@ -176,7 +172,6 @@
   "get_queue_stats",
   "get_risk_distribution",
   "get_top_drivers",
-  "get_top_drivers_by_metric",
   "get_user_permissions",
   "get_user_roles",
   "has_permission",
@@ -211,7 +206,6 @@
   "record_failed_login",
   "record_failed_login_v2",
   "record_messaging_usage",
-  "refresh_all_cache_views",
   "refresh_all_caches",
   "refresh_cache_view",
   "refresh_geo_jobs",
@@ -589,19 +583,9 @@
    "migration": "20251226020000_create_materialized_views_cache.sql"
   },
   {
-   "nome": "refresh-delivery-metrics-cache",
-   "agenda": "*/30 * * * *",
-   "migration": "20251226000004_create_cache_views.sql"
-  },
-  {
    "nome": "refresh-driver-stats-cache",
    "agenda": "*/15 * * * *",
    "migration": "20251226020000_create_materialized_views_cache.sql"
-  },
-  {
-   "nome": "refresh-hourly-metrics-cache",
-   "agenda": "*/5 * * * *",
-   "migration": "20251226000004_create_cache_views.sql"
   },
   {
    "nome": "refresh-risk-distribution",
@@ -2834,7 +2818,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20250102000002_cache_system_complete.sql",
+   "criada_em": "20261123150000_cache_refresh_log_restaurado.sql",
    "colunas_types": {
     "error_message": "string | null",
     "id": "string",
@@ -3340,11 +3324,6 @@
      "nome": "idx_delivery_metrics_cache_date",
      "colunas": "delivery_date",
      "unico": true
-    },
-    {
-     "nome": "idx_delivery_metrics_cache_failure_rate",
-     "colunas": "failure_rate_percent DESC",
-     "unico": false
     }
    ],
    "fks": [],
@@ -4142,11 +4121,6 @@
      "unico": false
     },
     {
-     "nome": "idx_driver_stats_cache_blacklisted",
-     "colunas": "is_blacklisted",
-     "unico": false
-    },
-    {
      "nome": "idx_driver_stats_cache_driver_id",
      "colunas": "driver_id",
      "unico": true
@@ -4154,11 +4128,6 @@
     {
      "nome": "idx_driver_stats_cache_failure_rate",
      "colunas": "failure_rate_percent DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_driver_stats_cache_pending_approvals",
-     "colunas": "pending_approvals DESC",
      "unico": false
     },
     {
@@ -4179,11 +4148,6 @@
     {
      "nome": "idx_driver_stats_cache_whitelist",
      "colunas": "is_whitelist",
-     "unico": false
-    },
-    {
-     "nome": "idx_driver_stats_cache_whitelisted",
-     "colunas": "is_whitelisted",
      "unico": false
     }
    ],
@@ -8758,73 +8722,6 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
-  },
-  "mv_delivery_metrics": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [
-    {
-     "nome": "idx_mv_delivery_metrics_date",
-     "colunas": "date DESC",
-     "unico": true
-    }
-   ],
-   "fks": [],
-   "criada_em": null,
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
-  },
-  "mv_driver_stats": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [
-    {
-     "nome": "idx_mv_driver_stats_deliveries",
-     "colunas": "total_deliveries DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_mv_driver_stats_id",
-     "colunas": "id",
-     "unico": true
-    },
-    {
-     "nome": "idx_mv_driver_stats_rating",
-     "colunas": "avg_rating DESC",
-     "unico": false
-    }
-   ],
-   "fks": [],
-   "criada_em": null,
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
-  },
-  "mv_hourly_metrics": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [
-    {
-     "nome": "idx_mv_hourly_metrics_hour",
-     "colunas": "hour DESC",
-     "unico": true
-    }
-   ],
-   "fks": [],
-   "criada_em": null,
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],

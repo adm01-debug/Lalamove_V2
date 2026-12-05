@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `ec4da6c8d73e82ee6e4a51656c16d281a1389696` (2026-12-04T22:29:00-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `891b60757a3594be2b8c97950e278927bb5a6815` (2026-12-04T22:45:36-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (740), SQL (243), JavaScript (119), Markdown (116), JSON (38), Shell (10), YAML (9), Python (7)
+- linguagens: TypeScript (740), SQL (243), JavaScript (119), Markdown (117), JSON (38), Shell (10), YAML (9), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1303 |
+| arquivos_total | 1304 |
 | arquivos_codigo | 858 |
-| linhas_codigo | 156419 |
+| linhas_codigo | 156423 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -46,13 +46,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | componentes | 223 |
 | hooks | 100 |
 | edge_functions | 28 |
-| tabelas | 95 |
-| migrations | 232 |
-| cron_jobs | 25 |
+| tabelas | 92 |
+| migrations | 229 |
+| cron_jobs | 23 |
 | testes | 280 |
 | workflows | 6 |
 | scripts | 110 |
-| docs_md | 116 |
+| docs_md | 117 |
 
 ## Onde ficam as coisas
 - telas: src/pages (55)
@@ -251,9 +251,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `prune-tracking-partitions` 20 0 2 * * (20260711192632_782b3feb-4233-4a31-85ae-def6a74cec82.sql)
 - `refresh-cache-views` 3 * * * * (20261123110000_cron_refresh_cache_views.sql)
 - `refresh-delivery-hourly-stats` 5 * * * * (20251226020000_create_materialized_views_cache.sql)
-- `refresh-delivery-metrics-cache` */30 * * * * (20251226000004_create_cache_views.sql)
 - `refresh-driver-stats-cache` */15 * * * * (20251226020000_create_materialized_views_cache.sql)
-- `refresh-hourly-metrics-cache` */5 * * * * (20251226000004_create_cache_views.sql)
 - `refresh-risk-distribution` */30 * * * * (20251226020000_create_materialized_views_cache.sql)
 - `weekly-cleanup-cron-logs` 0 4 * * 0 (20260109205309_5747a020-5d75-4401-a623-b5688143f754.sql)
 
@@ -294,21 +292,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10676 nós · 22416 arestas · 779 comunidades · grafo do commit `ec4da6c8`
-- comunidades maiores: cn (265), react (167), vitest (150), App.tsx (135), RolesPage.tsx (121), contract.ts (111), DashboardRedesigned.tsx (101), ref_node_url (94), MessagingSettingsPage.tsx (93), lalamove-api/index.ts (88), send-notification/index.ts (85), package.json (76)
+- 10678 nós · 22417 arestas · 780 comunidades · grafo do commit `891b6075`
+- comunidades maiores: cn (290), card.tsx (174), vitest (139), react (124), contract.ts (112), useLalamoveUapi.ts (112), DashboardRedesigned.tsx (105), RolesPage.tsx (90), ref_node_url (89), 4. Componentes, hooks, libs e estado — **revisado** (88), lalamove-api/index.ts (85), job-worker/index.ts (84)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (101)
+- docs/qa/05-PROGRESSO.md (102)
 - .github/workflows/ci.yml (22)
-- package-lock.json (19)
+- package-lock.json (20)
 - package.json (18)
-- supabase/functions/lalamove-api/index.ts (16)
-- supabase/functions/lalamove-uapi/index.ts (15)
+- supabase/functions/lalamove-api/index.ts (15)
+- supabase/functions/lalamove-uapi/index.ts (14)
 - supabase/functions/send-notification/index.ts (13)
 - docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md (12)
-- supabase/functions/_shared/schemas.ts (12)
 - scripts/uapi-collector/collect.mjs (11)
+- supabase/functions/_shared/schemas.ts (11)
 - supabase/functions/check-driver-alerts/index.ts (11)
 - supabase/functions/lalamove-webhook/index.ts (10)
 - supabase/functions/external-companies/index.ts (9)
@@ -396,6 +394,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-04 `891b607` chore(migrations): aposenta 3 migrations da modelagem antiga (etapa 271) (#736)
+- 2026-12-04 `099e22c` fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)
+- 2026-12-04 `8f0c662` chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)
 - 2026-12-04 `ec4da6c` fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)
 - 2026-12-04 `15c3a88` fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)
 - 2026-12-04 `da806a6` fix(qa): repoe as 23 marcacoes que a #720 perdeu no rebase (#731)
@@ -408,9 +409,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-04 `b311f7e` perf(banco): remove tres indices redundantes (etapa 232) (#721)
 - 2026-12-04 `c0134cb` fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)
 - 2026-12-04 `68d2df4` chore(ci): remove o job deploy que so imprimia uma frase (etapa 238) (#725)
-- 2026-12-04 `71f7f75` fix(ci): guarda de settings recusa dizer "tudo certo" com token invalido (etapa 270) (#724)
-- 2026-12-04 `b664cfc` fix(docs): alinha documentacao com a protecao real da main (10 required checks) (#719)
-- 2026-12-04 `cc5fc26` fix(banco): apagar usuario nao pode falhar por causa da autoria (etapa 260) (#707)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

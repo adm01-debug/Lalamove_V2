@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ec4da6c8d73e82ee6e4a51656c16d281a1389696",
+  "sha": "891b60757a3594be2b8c97950e278927bb5a6815",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 01:33 UTC",
-  "files_total": 1299,
-  "code_files": 1109,
-  "code_lines": 180121
+  "generated_at": "2026-12-05 01:46 UTC",
+  "files_total": 1300,
+  "code_files": 1106,
+  "code_lines": 179337
  },
  "version": "1.3.2",
- "facts_hash": "c732a7d66935ae31",
+ "facts_hash": "6e106ddd29d9b4ce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,77 +278,6 @@
     ],
     "src": "supabase/migrations/20250102000001_saved_filters.sql",
     "comment": "Armazena filtros salvos pelos usuários para diferentes entidades",
-    "origin": "migration"
-   },
-   "cache_refresh_log": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-     },
-     {
-      "name": "view_name",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-     },
-     {
-      "name": "refresh_started_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT NOW()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-     },
-     {
-      "name": "refresh_completed_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-     },
-     {
-      "name": "refresh_duration_ms",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-     },
-     {
-      "name": "row_count",
-      "type": "BIGINT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-     },
-     {
-      "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'running' CHECK (status IN ('running', 'success', 'failed'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-     },
-     {
-      "name": "error_message",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-     },
-     {
-      "name": "triggered_by",
-      "type": "TEXT NOT NULL DEFAULT 'system'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql",
-    "comment": "Historico de refresh das materialized views de cache (inicio, fim, duracao, erro).",
     "origin": "migration"
    },
    "drivers": {
@@ -6357,6 +6286,77 @@
     "comment": "Eventos geograficos por pedido (aproximando/chegou coleta e entrega, atraso) — 1 por (pedido, evento, parada).",
     "origin": "migration"
    },
+   "cache_refresh_log": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
+     },
+     {
+      "name": "view_name",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
+     },
+     {
+      "name": "refresh_started_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT NOW()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
+     },
+     {
+      "name": "refresh_completed_at",
+      "type": "TIMESTAMPTZ",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
+     },
+     {
+      "name": "refresh_duration_ms",
+      "type": "INTEGER",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
+     },
+     {
+      "name": "row_count",
+      "type": "BIGINT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
+     },
+     {
+      "name": "status",
+      "type": "TEXT NOT NULL DEFAULT 'running' CHECK (status IN ('running', 'success', 'failed'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
+     },
+     {
+      "name": "error_message",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
+     },
+     {
+      "name": "triggered_by",
+      "type": "TEXT NOT NULL DEFAULT 'system'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql",
+    "comment": "Historico de refresh das materialized views de cache (inicio, fim, duracao, erro).",
+    "origin": "migration"
+   },
    "notification_optouts": {
     "columns": [
      {
@@ -11677,73 +11677,6 @@
     "raises": [],
     "tables": []
    },
-   "get_driver_stats_cached": {
-    "args": "p_driver_id UUID",
-    "returns": "driver_stats_cache",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_stats driver_stats_cache; BEGIN SELECT * INTO v_stats FROM driver_stats_cache WHERE driver_id = p_driver_id; RETURN v_stats; END;",
-    "raises": [],
-    "tables": [
-     "driver_stats_cache",
-     "v_stats"
-    ]
-   },
-   "get_delivery_metrics_cached": {
-    "args": "p_start_date DATE, p_end_date DATE",
-    "returns": "SETOF delivery_metrics_cache",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN RETURN QUERY SELECT * FROM delivery_metrics_cache WHERE delivery_date BETWEEN p_start_date AND p_end_date ORDER BY delivery_date DESC; END;",
-    "raises": [],
-    "tables": [
-     "delivery_metrics_cache"
-    ]
-   },
-   "get_hourly_metrics_cached": {
-    "args": "p_hours_ago INTEGER DEFAULT 24",
-    "returns": "SETOF hourly_metrics_cache",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN RETURN QUERY SELECT * FROM hourly_metrics_cache WHERE hour >= NOW() - (p_hours_ago || ' hours')::INTERVAL ORDER BY hour DESC; END;",
-    "raises": [],
-    "tables": [
-     "hourly_metrics_cache"
-    ]
-   },
-   "get_top_drivers_by_metric": {
-    "args": "p_metric TEXT, p_limit INTEGER DEFAULT 10, p_order TEXT DEFAULT 'DESC'",
-    "returns": "TABLE(\n  driver_id UUID,\n  driver_name TEXT,\n  metric_value NUMERIC\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN RETURN QUERY EXECUTE format( 'SELECT driver_id, driver_name, %I::NUMERIC as metric_value FROM driver_stats_cache WHERE %I IS NOT NULL ORDER BY %I %s LIMIT %L', p_metric, p_metric, p_metric, CASE WHEN upper(p_order) = 'DESC' THEN 'DESC' ELSE 'ASC' END, p_limit ); END;",
-    "raises": [],
-    "tables": [
-     "driver_stats_cache"
-    ]
-   },
-   "cache_status": {
-    "args": "",
-    "returns": "TABLE (\n  view_name TEXT,\n  last_refresh TIMESTAMPTZ,\n  refresh_duration_ms INTEGER,\n  row_count INTEGER,\n  is_stale BOOLEAN,\n  status TEXT\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "WITH latest_refreshes AS ( SELECT DISTINCT ON (view_name) view_name, refresh_completed_at as last_refresh, refresh_duration_ms, row_count, status FROM cache_refresh_log WHERE status = 'success' ORDER BY view_name, refresh_completed_at DESC ) SELECT view_name, last_refresh, refresh_duration_ms, row_count, (last_refresh < NOW() - INTERVAL '1 hour') as is_stale, status FROM latest_refreshes UNION ALL SELECT view_name, NULL as last_refresh, NULL as refresh_duration_ms, NULL as row_count, TRUE as is_stale, 'never_refreshed' as status FROM (VALUES ('mv_driver_stats'), ('mv_delivery_metrics'), ('mv_hourly_metrics') ) as v(view_name) WHERE NOT EXISTS ( SELECT 1 FROM latest_refreshes lr WHERE lr.view …",
-    "raises": [],
-    "tables": [
-     "cache_refresh_log",
-     "latest_refreshes"
-    ]
-   },
    "trigger_bitrix24_sync": {
     "args": "",
     "returns": "trigger",
@@ -11921,23 +11854,6 @@
     "raises": [],
     "tables": [
      "job_queue"
-    ]
-   },
-   "refresh_all_cache_views": {
-    "args": "",
-    "returns": "TABLE(\n  view_name TEXT,\n  refresh_duration_ms INTEGER,\n  rows_count BIGINT\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_start_time TIMESTAMPTZ; v_duration INTEGER; v_count BIGINT; BEGIN v_start_time := clock_timestamp(); REFRESH MATERIALIZED VIEW CONCURRENTLY driver_stats_cache; v_duration := EXTRACT(MILLISECONDS FROM clock_timestamp() - v_start_time)::INTEGER; SELECT COUNT(*) INTO v_count FROM driver_stats_cache; RETURN QUERY SELECT 'driver_stats_cache'::TEXT, v_duration, v_count; v_start_time := clock_timestamp(); REFRESH MATERIALIZED VIEW CONCURRENTLY delivery_metrics_cache; v_duration := EXTRACT(MILLISECONDS FROM clock_timestamp() - v_start_time)::INTEGER; SELECT COUNT(*) INTO v_count FROM delivery_metrics_cache; RETURN QUERY SELECT 'delivery_metrics_cache'::TEXT, v_duration, v_count; v_start_ti …",
-    "raises": [],
-    "tables": [
-     "clock_timestamp",
-     "delivery_metrics_cache",
-     "driver_stats_cache",
-     "hourly_metrics_cache",
-     "v_count"
     ]
    },
    "cancel_job": {
@@ -13409,62 +13325,6 @@
     "src": "supabase/migrations/20250102000001_saved_filters.sql"
    },
    {
-    "name": "idx_mv_driver_stats_id",
-    "table": "mv_driver_stats",
-    "columns": "id",
-    "unique": true,
-    "where": "",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "name": "idx_mv_driver_stats_deliveries",
-    "table": "mv_driver_stats",
-    "columns": "total_deliveries DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "name": "idx_mv_driver_stats_rating",
-    "table": "mv_driver_stats",
-    "columns": "avg_rating DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "name": "idx_mv_delivery_metrics_date",
-    "table": "mv_delivery_metrics",
-    "columns": "date DESC",
-    "unique": true,
-    "where": "",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "name": "idx_mv_hourly_metrics_hour",
-    "table": "mv_hourly_metrics",
-    "columns": "hour DESC",
-    "unique": true,
-    "where": "",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "name": "idx_cache_refresh_log_view",
-    "table": "cache_refresh_log",
-    "columns": "view_name, refresh_started_at DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "name": "idx_cache_refresh_log_status",
-    "table": "cache_refresh_log",
-    "columns": "status",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
     "name": "idx_orders_status",
     "table": "lalamove_orders",
     "columns": "status",
@@ -13871,78 +13731,6 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20251226000003_create_job_queue.sql"
-   },
-   {
-    "name": "idx_driver_stats_cache_driver_id",
-    "table": "driver_stats_cache",
-    "columns": "driver_id",
-    "unique": true,
-    "where": "",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql"
-   },
-   {
-    "name": "idx_driver_stats_cache_risk_level",
-    "table": "driver_stats_cache",
-    "columns": "risk_level",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql"
-   },
-   {
-    "name": "idx_driver_stats_cache_failure_rate",
-    "table": "driver_stats_cache",
-    "columns": "failure_rate_percent DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql"
-   },
-   {
-    "name": "idx_driver_stats_cache_whitelisted",
-    "table": "driver_stats_cache",
-    "columns": "is_whitelisted",
-    "unique": false,
-    "where": "WHERE is_whitelisted = true",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql"
-   },
-   {
-    "name": "idx_driver_stats_cache_blacklisted",
-    "table": "driver_stats_cache",
-    "columns": "is_blacklisted",
-    "unique": false,
-    "where": "WHERE is_blacklisted = true",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql"
-   },
-   {
-    "name": "idx_driver_stats_cache_pending_approvals",
-    "table": "driver_stats_cache",
-    "columns": "pending_approvals DESC",
-    "unique": false,
-    "where": "WHERE pending_approvals > 0",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql"
-   },
-   {
-    "name": "idx_delivery_metrics_cache_date",
-    "table": "delivery_metrics_cache",
-    "columns": "delivery_date DESC",
-    "unique": true,
-    "where": "",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql"
-   },
-   {
-    "name": "idx_delivery_metrics_cache_failure_rate",
-    "table": "delivery_metrics_cache",
-    "columns": "failure_rate_percent DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql"
-   },
-   {
-    "name": "idx_hourly_metrics_cache_hour",
-    "table": "hourly_metrics_cache",
-    "columns": "hour DESC",
-    "unique": true,
-    "where": "",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql"
    },
    {
     "name": "idx_job_queue_pending",
@@ -15001,22 +14789,6 @@
     "src": "supabase/migrations/20261121192500_restore_audit_log.sql"
    },
    {
-    "name": "idx_order_geo_events_alert_id",
-    "table": "order_geo_events",
-    "columns": "alert_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261121201800_indices_alert_id_created_by.sql"
-   },
-   {
-    "name": "idx_job_queue_created_by",
-    "table": "job_queue",
-    "columns": "created_by",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261121201800_indices_alert_id_created_by.sql"
-   },
-   {
     "name": "idx_driver_stats_cache_driver_id",
     "table": "driver_stats_cache",
     "columns": "driver_id",
@@ -15470,10 +15242,6 @@
     "body": "SELECT type, status, COUNT(*) as count, AVG(EXTRACT(EPOCH FROM (COALESCE(completed_at, NOW()) - created_at))) as avg_duration_seconds, MAX(created_at) as last_created_at FROM job_queue WHERE created_at > NOW() - INTERVAL '24 hours' GROUP BY type, status",
     "src": "supabase/migrations/20251226000003_create_job_queue.sql"
    },
-   "cache_status": {
-    "body": "SELECT v.view_name, CASE WHEN lr.refresh_completed_at IS NULL THEN public.cache_view_count(v.view_name) ELSE lr.row_count END AS row_count, lr.refresh_completed_at AS last_refresh, lr.refresh_duration_ms, (lr.refresh_completed_at IS NULL OR lr.refresh_completed_at < now() - interval '1 hour') AS is_stale, CASE WHEN lr.refresh_completed_at IS NULL THEN 'never_refreshed' WHEN lr.refresh_completed_at < now() - interval '1 hour' THEN 'stale' ELSE 'success' END AS status FROM (VALUES ('driver_stats_cache'), ('delivery_metrics_cache'), ('hourly_metrics_cache') ) AS v(view_name) LEFT JOIN LATERAL ( S …",
-    "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-   },
    "cron_job_run_history": {
     "body": "SELECT jr.jobid, j.jobname, jr.runid, jr.job_pid, jr.database, jr.username, jr.command, jr.status, jr.return_message, jr.start_time, jr.end_time, EXTRACT(EPOCH FROM (jr.end_time - jr.start_time)) as duration_seconds FROM cron.job_run_details jr LEFT JOIN cron.job j ON j.jobid = jr.jobid ORDER BY jr.start_time DESC LIMIT 100",
     "src": "supabase/migrations/20251226010001_configure_pg_cron.sql"
@@ -15489,6 +15257,10 @@
    "risk_level_distribution_cache": {
     "body": "SELECT risk_level, COUNT(*) as driver_count, ROUND(COUNT(*)::NUMERIC / SUM(COUNT(*)) OVER () * 100, 2) as percentage, COALESCE(AVG(risk_score), 0) as avg_risk_score, MIN(risk_score) as min_risk_score, MAX(risk_score) as max_risk_score, NOW() as cached_at FROM drivers WHERE status != 'DELETED' GROUP BY risk_level ORDER BY CASE risk_level WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'MEDIUM' THEN 3 WHEN 'LOW' THEN 4 ELSE 5 END",
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql"
+   },
+   "cache_status": {
+    "body": "SELECT v.view_name, CASE WHEN lr.refresh_completed_at IS NULL THEN public.cache_view_count(v.view_name) ELSE lr.row_count END AS row_count, lr.refresh_completed_at AS last_refresh, lr.refresh_duration_ms, (lr.refresh_completed_at IS NULL OR lr.refresh_completed_at < now() - interval '1 hour') AS is_stale, CASE WHEN lr.refresh_completed_at IS NULL THEN 'never_refreshed' WHEN lr.refresh_completed_at < now() - interval '1 hour' THEN 'stale' ELSE 'success' END AS status FROM (VALUES ('driver_stats_cache'), ('delivery_metrics_cache'), ('hourly_metrics_cache') ) AS v(view_name) LEFT JOIN LATERAL ( S …",
+    "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
    },
    "orders_operator_view": {
     "body": "SELECT id, lalamove_id, status, pickup_address, delivery_address, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, customer_name, vehicle_type, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, is_urgent, outcome, delay_minutes, duration_minutes, distance_meters, tags, department, cost_center, internal_status, internal_order_id, share_link, internal_notes, custom_rating, quotation_id, pickup_latitude, pickup_longitude, delivery_latitude, deliv …",
@@ -15511,7 +15283,6 @@
    "supabase/migrations/20241231000000_saved_filters.sql",
    "supabase/migrations/20241231000001_entity_versions.sql",
    "supabase/migrations/20250102000001_saved_filters.sql",
-   "supabase/migrations/20250102000002_cache_system_complete.sql",
    "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
    "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql",
    "supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql",
@@ -15522,7 +15293,6 @@
    "supabase/migrations/20251226000001_create_system_logs.sql",
    "supabase/migrations/20251226000002_create_audit_log.sql",
    "supabase/migrations/20251226000003_create_job_queue.sql",
-   "supabase/migrations/20251226000004_create_cache_views.sql",
    "supabase/migrations/20251226010000_create_job_queue_system.sql",
    "supabase/migrations/20251226010001_configure_pg_cron.sql",
    "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
@@ -15675,7 +15445,6 @@
    "supabase/migrations/20261121192500_restore_audit_log.sql",
    "supabase/migrations/20261121193000_fix_escalation_pipeline.sql",
    "supabase/migrations/20261121194500_geo_jobs_scheduler.sql",
-   "supabase/migrations/20261121201800_indices_alert_id_created_by.sql",
    "supabase/migrations/20261122005314_fix_alert_configs_anon_insert.sql",
    "supabase/migrations/20261122005320_fix_public_rls_bypass.sql",
    "supabase/migrations/20261122013022_geo_place_id_provider_prefix.sql",
@@ -15832,78 +15601,6 @@
    "lalamove_uapi_statement_item": "enabled"
   },
   "grants": [
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "mv_driver_stats",
-    "objkind": "table",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "mv_delivery_metrics",
-    "objkind": "table",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "mv_hourly_metrics",
-    "objkind": "table",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_driver_stats_cached",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_delivery_metrics_cached",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_hourly_metrics_cached",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_top_drivers_by_metric",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "cache_status",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "refresh_cache_view",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
    {
     "kind": "grant",
     "privs": "execute",
@@ -18665,8 +18362,6 @@
    "function:process_job_queue": "Processa fila de jobs chamando Edge Function worker",
    "function:cleanup_old_jobs": "Remove jobs antigos já finalizados",
    "function:get_queue_statistics": "Retorna estatísticas da fila em tempo real",
-   "function:get_driver_stats_cached": "Retorna stats de motorista usando cache (muito mais rápido que query direta)",
-   "function:refresh_all_cache_views": "Atualiza todas as views materializadas e retorna estatísticas do refresh",
    "column:job_queue.type": "Tipo do job: webhook, notification, evaluation, etc",
    "column:job_queue.payload": "Dados do job em formato JSON",
    "column:job_queue.status": "Status atual: PENDING, PROCESSING, COMPLETED, FAILED, CANCELLED",
@@ -22649,7 +22344,7 @@
   {
    "module": "scripts",
    "files": 150,
-   "lines": 33935,
+   "lines": 33939,
    "tables": [
     "a",
     "active_tracking",
@@ -23969,8 +23664,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 232,
-   "lines": 15963,
+   "files": 229,
+   "lines": 15175,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -23980,7 +23675,6 @@
     "supabase/migrations/20241231000000_saved_filters.sql",
     "supabase/migrations/20241231000001_entity_versions.sql",
     "supabase/migrations/20250102000001_saved_filters.sql",
-    "supabase/migrations/20250102000002_cache_system_complete.sql",
     "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
     "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql",
     "supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql",
@@ -23991,7 +23685,6 @@
     "supabase/migrations/20251226000001_create_system_logs.sql",
     "supabase/migrations/20251226000002_create_audit_log.sql",
     "supabase/migrations/20251226000003_create_job_queue.sql",
-    "supabase/migrations/20251226000004_create_cache_views.sql",
     "supabase/migrations/20251226010000_create_job_queue_system.sql",
     "supabase/migrations/20251226010001_configure_pg_cron.sql",
     "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
@@ -24056,7 +23749,9 @@
     "supabase/migrations/20260712115352_f2e122a3-0fb1-45e2-878c-d5b1c726e753.sql",
     "supabase/migrations/20260712115419_13f7b360-c360-415a-8e19-fd5a59d701eb.sql",
     "supabase/migrations/20260712115647_ca94455a-fb7b-4bf3-b990-14efd298a5b1.sql",
-    "supabase/migrations/20260712191718_936be1d2-95d1-4a12-95c0-77802fd64e45.sql"
+    "supabase/migrations/20260712191718_936be1d2-95d1-4a12-95c0-77802fd64e45.sql",
+    "supabase/migrations/20260712194831_1bd67c8e-482f-4a15-abfc-6f3986b33611.sql",
+    "supabase/migrations/20260712194900_44309c44-9b9e-4254-bcce-4ebe25dee988.sql"
    ]
   },
   {
@@ -30674,31 +30369,6 @@
     "rule": "CONSTRAINT unique_filter_name_per_user UNIQUE (user_id, entity_type, name)"
    },
    {
-    "table": "cache_refresh_log",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "cache_refresh_log",
-    "column": "view_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "cache_refresh_log",
-    "column": "refresh_started_at",
-    "rule": "default NOW()"
-   },
-   {
-    "table": "cache_refresh_log",
-    "column": "status",
-    "rule": "default 'running'; CHECK status IN ('running', 'success', 'failed')"
-   },
-   {
-    "table": "cache_refresh_log",
-    "column": "triggered_by",
-    "rule": "default 'system'"
-   },
-   {
     "table": "drivers",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -33227,6 +32897,31 @@
     "table": "order_geo_events",
     "column": "(tabela)",
     "rule": "UNIQUE (order_id, event_type, stop_index)"
+   },
+   {
+    "table": "cache_refresh_log",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "cache_refresh_log",
+    "column": "view_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cache_refresh_log",
+    "column": "refresh_started_at",
+    "rule": "default NOW()"
+   },
+   {
+    "table": "cache_refresh_log",
+    "column": "status",
+    "rule": "default 'running'; CHECK status IN ('running', 'success', 'failed')"
+   },
+   {
+    "table": "cache_refresh_log",
+    "column": "triggered_by",
+    "rule": "default 'system'"
    },
    {
     "table": "notification_optouts",
@@ -51971,73 +51666,6 @@
     "raises": [],
     "tables": []
    },
-   "get_driver_stats_cached": {
-    "args": "p_driver_id UUID",
-    "returns": "driver_stats_cache",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_stats driver_stats_cache; BEGIN SELECT * INTO v_stats FROM driver_stats_cache WHERE driver_id = p_driver_id; RETURN v_stats; END;",
-    "raises": [],
-    "tables": [
-     "driver_stats_cache",
-     "v_stats"
-    ]
-   },
-   "get_delivery_metrics_cached": {
-    "args": "p_start_date DATE, p_end_date DATE",
-    "returns": "SETOF delivery_metrics_cache",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN RETURN QUERY SELECT * FROM delivery_metrics_cache WHERE delivery_date BETWEEN p_start_date AND p_end_date ORDER BY delivery_date DESC; END;",
-    "raises": [],
-    "tables": [
-     "delivery_metrics_cache"
-    ]
-   },
-   "get_hourly_metrics_cached": {
-    "args": "p_hours_ago INTEGER DEFAULT 24",
-    "returns": "SETOF hourly_metrics_cache",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN RETURN QUERY SELECT * FROM hourly_metrics_cache WHERE hour >= NOW() - (p_hours_ago || ' hours')::INTERVAL ORDER BY hour DESC; END;",
-    "raises": [],
-    "tables": [
-     "hourly_metrics_cache"
-    ]
-   },
-   "get_top_drivers_by_metric": {
-    "args": "p_metric TEXT, p_limit INTEGER DEFAULT 10, p_order TEXT DEFAULT 'DESC'",
-    "returns": "TABLE(\n  driver_id UUID,\n  driver_name TEXT,\n  metric_value NUMERIC\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN RETURN QUERY EXECUTE format( 'SELECT driver_id, driver_name, %I::NUMERIC as metric_value FROM driver_stats_cache WHERE %I IS NOT NULL ORDER BY %I %s LIMIT %L', p_metric, p_metric, p_metric, CASE WHEN upper(p_order) = 'DESC' THEN 'DESC' ELSE 'ASC' END, p_limit ); END;",
-    "raises": [],
-    "tables": [
-     "driver_stats_cache"
-    ]
-   },
-   "cache_status": {
-    "args": "",
-    "returns": "TABLE (\n  view_name TEXT,\n  last_refresh TIMESTAMPTZ,\n  refresh_duration_ms INTEGER,\n  row_count INTEGER,\n  is_stale BOOLEAN,\n  status TEXT\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "WITH latest_refreshes AS ( SELECT DISTINCT ON (view_name) view_name, refresh_completed_at as last_refresh, refresh_duration_ms, row_count, status FROM cache_refresh_log WHERE status = 'success' ORDER BY view_name, refresh_completed_at DESC ) SELECT view_name, last_refresh, refresh_duration_ms, row_count, (last_refresh < NOW() - INTERVAL '1 hour') as is_stale, status FROM latest_refreshes UNION ALL SELECT view_name, NULL as last_refresh, NULL as refresh_duration_ms, NULL as row_count, TRUE as is_stale, 'never_refreshed' as status FROM (VALUES ('mv_driver_stats'), ('mv_delivery_metrics'), ('mv_hourly_metrics') ) as v(view_name) WHERE NOT EXISTS ( SELECT 1 FROM latest_refreshes lr WHERE lr.view …",
-    "raises": [],
-    "tables": [
-     "cache_refresh_log",
-     "latest_refreshes"
-    ]
-   },
    "trigger_bitrix24_sync": {
     "args": "",
     "returns": "trigger",
@@ -52215,23 +51843,6 @@
     "raises": [],
     "tables": [
      "job_queue"
-    ]
-   },
-   "refresh_all_cache_views": {
-    "args": "",
-    "returns": "TABLE(\n  view_name TEXT,\n  refresh_duration_ms INTEGER,\n  rows_count BIGINT\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251226000004_create_cache_views.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_start_time TIMESTAMPTZ; v_duration INTEGER; v_count BIGINT; BEGIN v_start_time := clock_timestamp(); REFRESH MATERIALIZED VIEW CONCURRENTLY driver_stats_cache; v_duration := EXTRACT(MILLISECONDS FROM clock_timestamp() - v_start_time)::INTEGER; SELECT COUNT(*) INTO v_count FROM driver_stats_cache; RETURN QUERY SELECT 'driver_stats_cache'::TEXT, v_duration, v_count; v_start_time := clock_timestamp(); REFRESH MATERIALIZED VIEW CONCURRENTLY delivery_metrics_cache; v_duration := EXTRACT(MILLISECONDS FROM clock_timestamp() - v_start_time)::INTEGER; SELECT COUNT(*) INTO v_count FROM delivery_metrics_cache; RETURN QUERY SELECT 'delivery_metrics_cache'::TEXT, v_duration, v_count; v_start_ti …",
-    "raises": [],
-    "tables": [
-     "clock_timestamp",
-     "delivery_metrics_cache",
-     "driver_stats_cache",
-     "hourly_metrics_cache",
-     "v_count"
     ]
    },
    "cancel_job": {
@@ -53758,10 +53369,6 @@
     "body": "SELECT type, status, COUNT(*) as count, AVG(EXTRACT(EPOCH FROM (COALESCE(completed_at, NOW()) - created_at))) as avg_duration_seconds, MAX(created_at) as last_created_at FROM job_queue WHERE created_at > NOW() - INTERVAL '24 hours' GROUP BY type, status",
     "src": "supabase/migrations/20251226000003_create_job_queue.sql"
    },
-   "cache_status": {
-    "body": "SELECT v.view_name, CASE WHEN lr.refresh_completed_at IS NULL THEN public.cache_view_count(v.view_name) ELSE lr.row_count END AS row_count, lr.refresh_completed_at AS last_refresh, lr.refresh_duration_ms, (lr.refresh_completed_at IS NULL OR lr.refresh_completed_at < now() - interval '1 hour') AS is_stale, CASE WHEN lr.refresh_completed_at IS NULL THEN 'never_refreshed' WHEN lr.refresh_completed_at < now() - interval '1 hour' THEN 'stale' ELSE 'success' END AS status FROM (VALUES ('driver_stats_cache'), ('delivery_metrics_cache'), ('hourly_metrics_cache') ) AS v(view_name) LEFT JOIN LATERAL ( S …",
-    "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
-   },
    "cron_job_run_history": {
     "body": "SELECT jr.jobid, j.jobname, jr.runid, jr.job_pid, jr.database, jr.username, jr.command, jr.status, jr.return_message, jr.start_time, jr.end_time, EXTRACT(EPOCH FROM (jr.end_time - jr.start_time)) as duration_seconds FROM cron.job_run_details jr LEFT JOIN cron.job j ON j.jobid = jr.jobid ORDER BY jr.start_time DESC LIMIT 100",
     "src": "supabase/migrations/20251226010001_configure_pg_cron.sql"
@@ -53777,6 +53384,10 @@
    "risk_level_distribution_cache": {
     "body": "SELECT risk_level, COUNT(*) as driver_count, ROUND(COUNT(*)::NUMERIC / SUM(COUNT(*)) OVER () * 100, 2) as percentage, COALESCE(AVG(risk_score), 0) as avg_risk_score, MIN(risk_score) as min_risk_score, MAX(risk_score) as max_risk_score, NOW() as cached_at FROM drivers WHERE status != 'DELETED' GROUP BY risk_level ORDER BY CASE risk_level WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'MEDIUM' THEN 3 WHEN 'LOW' THEN 4 ELSE 5 END",
     "src": "supabase/migrations/20251226020000_create_materialized_views_cache.sql"
+   },
+   "cache_status": {
+    "body": "SELECT v.view_name, CASE WHEN lr.refresh_completed_at IS NULL THEN public.cache_view_count(v.view_name) ELSE lr.row_count END AS row_count, lr.refresh_completed_at AS last_refresh, lr.refresh_duration_ms, (lr.refresh_completed_at IS NULL OR lr.refresh_completed_at < now() - interval '1 hour') AS is_stale, CASE WHEN lr.refresh_completed_at IS NULL THEN 'never_refreshed' WHEN lr.refresh_completed_at < now() - interval '1 hour' THEN 'stale' ELSE 'success' END AS status FROM (VALUES ('driver_stats_cache'), ('delivery_metrics_cache'), ('hourly_metrics_cache') ) AS v(view_name) LEFT JOIN LATERAL ( S …",
+    "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
    },
    "orders_operator_view": {
     "body": "SELECT id, lalamove_id, status, pickup_address, delivery_address, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, customer_name, vehicle_type, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, is_urgent, outcome, delay_minutes, duration_minutes, distance_meters, tags, department, cost_center, internal_status, internal_order_id, share_link, internal_notes, custom_rating, quotation_id, pickup_latitude, pickup_longitude, delivery_latitude, deliv …",
@@ -54011,18 +53622,6 @@
   ],
   "state_machines": {
    "columns": [
-    {
-     "table": "cache_refresh_log",
-     "column": "status",
-     "enum": "",
-     "allowed": [
-      "failed",
-      "running",
-      "success"
-     ],
-     "default": "running",
-     "type": "TEXT NOT NULL DEFAULT 'running' CHECK (status IN ('running', 'success', 'failed'))"
-    },
     {
      "table": "drivers",
      "column": "status",
@@ -54260,6 +53859,18 @@
      ],
      "default": "queued",
      "type": "text NOT NULL DEFAULT 'queued' CHECK (notification_status IN ('queued','deferred','sent','failed','no_recipient','skipped','cancelled'))"
+    },
+    {
+     "table": "cache_refresh_log",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "failed",
+      "running",
+      "success"
+     ],
+     "default": "running",
+     "type": "TEXT NOT NULL DEFAULT 'running' CHECK (status IN ('running', 'success', 'failed'))"
     },
     {
      "table": "notification_messages",
@@ -56835,78 +56446,6 @@
   ],
   "auth_config": {},
   "grants": [
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "mv_driver_stats",
-    "objkind": "table",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "mv_delivery_metrics",
-    "objkind": "table",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "mv_hourly_metrics",
-    "objkind": "table",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_driver_stats_cached",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_delivery_metrics_cached",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_hourly_metrics_cached",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_top_drivers_by_metric",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "cache_status",
-    "objkind": "function",
-    "roles": "authenticated, anon",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "refresh_cache_view",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20250102000002_cache_system_complete.sql"
-   },
    {
     "kind": "grant",
     "privs": "execute",
@@ -60396,7 +59935,6 @@
     "created_at",
     "updated_at"
    ],
-   "cache_refresh_log": [],
    "drivers": [
     "created_at",
     "updated_at"
@@ -60606,6 +60144,7 @@
     "created_at"
    ],
    "order_geo_events": [],
+   "cache_refresh_log": [],
    "notification_optouts": [
     "created_at",
     "created_by"
@@ -61670,7 +61209,6 @@
   ],
   "gaps": [
    "Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.",
-   "`cache_refresh_log.status` tem valores ['failed', 'running', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`drivers.status` tem valores ['APPROVED', 'PENDING_APPROVAL', 'BLOCKED', 'WHITELIST', 'BLACKLIST'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`drivers.whatsapp_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
@@ -61694,6 +61232,7 @@
    "`bitrix24_spa_sync.last_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`bitrix24_spa_sync.sync_status` tem valores ['error', 'pending', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`order_geo_events.notification_status` tem valores ['cancelled', 'deferred', 'failed', 'no_recipient', 'queued', 'sent', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`cache_refresh_log.status` tem valores ['failed', 'running', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`notification_messages.status` tem valores ['delivered', 'expired', 'failed', 'queued', 'read', 'sent', 'suppressed', 'uncertain'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`cache_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`driver_stats_cache.driver_status` tem valores ['APPROVED', 'PENDING_APPROVAL', 'BLOCKED', 'WHITELIST', 'BLACKLIST'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
@@ -63827,7 +63366,7 @@
   },
   "scripts/ci/github-settings-guard.unit.mjs": {
    "path": "scripts/ci/github-settings-guard.unit.mjs",
-   "lines": 211,
+   "lines": 215,
    "env": [
     "GITHUB_",
     "GITHUB_REPOSITORY",
@@ -87197,10 +86736,6 @@
    "path": "supabase/migrations/20250102000001_saved_filters.sql",
    "lines": 67
   },
-  "supabase/migrations/20250102000002_cache_system_complete.sql": {
-   "path": "supabase/migrations/20250102000002_cache_system_complete.sql",
-   "lines": 374
-  },
   "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql": {
    "path": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
    "lines": 438,
@@ -87260,10 +86795,6 @@
    "path": "supabase/migrations/20251226000003_create_job_queue.sql",
    "lines": 417,
    "uses_service_role": true
-  },
-  "supabase/migrations/20251226000004_create_cache_views.sql": {
-   "path": "supabase/migrations/20251226000004_create_cache_views.sql",
-   "lines": 401
   },
   "supabase/migrations/20251226010000_create_job_queue_system.sql": {
    "path": "supabase/migrations/20251226010000_create_job_queue_system.sql",
@@ -88012,10 +87543,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/migrations/20261121201800_indices_alert_id_created_by.sql": {
-   "path": "supabase/migrations/20261121201800_indices_alert_id_created_by.sql",
-   "lines": 13
-  },
   "supabase/migrations/20261122005314_fix_alert_configs_anon_insert.sql": {
    "path": "supabase/migrations/20261122005314_fix_alert_configs_anon_insert.sql",
    "lines": 9
@@ -88414,10 +87941,42 @@
   }
  },
  "git": {
-  "sha": "ec4da6c8d73e82ee6e4a51656c16d281a1389696",
+  "sha": "891b60757a3594be2b8c97950e278927bb5a6815",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "891b607",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(migrations): aposenta 3 migrations da modelagem antiga (etapa 271) (#736)",
+    "files": [
+     "supabase/migrations/_superseded/20250102000002_cache_system_complete.sql",
+     "supabase/migrations/_superseded/20251226000004_create_cache_views.sql",
+     "supabase/migrations/_superseded/20261121201800_indices_alert_id_created_by.sql",
+     "supabase/migrations/_superseded/README.md"
+    ]
+   },
+   {
+    "sha": "099e22c",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/ci/github-settings-baseline.json",
+     "scripts/ci/github-settings-guard.unit.mjs"
+    ]
+   },
+   {
+    "sha": "8f0c662",
+    "date": "2026-12-04",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "ec4da6c",
     "date": "2026-12-04",
@@ -88735,59 +88294,28 @@
      "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
      "supabase/functions/simulate-driver-movement/index.ts"
     ]
-   },
-   {
-    "sha": "53becb6",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(nav): recorta paleta, sidebar e menu mobile por papel (etapas 256-258) (#705)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/CommandPaletteEnhanced.tsx",
-     "src/components/layout/MobileBottomNav.tsx",
-     "src/components/layout/MobileSidebar.tsx",
-     "src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx",
-     "src/components/layout/sidebar-config.ts",
-     "src/hooks/__tests__/useCommandPaletteSearch.papel.test.tsx",
-     "src/hooks/useActiveAlerts.ts",
-     "src/hooks/useCommandPaletteSearch.ts",
-     "src/hooks/usePendingApprovals.ts",
-     "src/lib/__tests__/sidebarRoutes.test.ts"
-    ]
-   },
-   {
-    "sha": "4288792",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(auth): volta para a tela pedida depois do login (etapa 286) (#700)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/layout/AppLayout.tsx",
-     "src/lib/__tests__/authRedirect.test.ts",
-     "src/lib/authRedirect.ts",
-     "src/pages/AuthPage.tsx"
-    ]
-   },
-   {
-    "sha": "d992ee9",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(motoristas): mutations invalidam o detalhe do motorista (etapa 290) (#697)",
-    "files": [
-     "docs/pendencias/P-16-hooks-orfaos-triagem.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/useDrivers.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    21
+    19
    ],
    [
     ".github/workflows/ci.yml",
     5
+   ],
+   [
+    "package-lock.json",
+    3
+   ],
+   [
+    "scripts/ci/github-settings-baseline.json",
+    2
+   ],
+   [
+    "scripts/ci/github-settings-guard.unit.mjs",
+    2
    ],
    [
     "supabase/functions/external-db-bridge/index.test.ts",
@@ -88806,10 +88334,6 @@
     2
    ],
    [
-    "package-lock.json",
-    2
-   ],
-   [
     "package.json",
     2
    ],
@@ -88822,22 +88346,6 @@
     2
    ],
    [
-    "docs/pendencias/P-16-hooks-orfaos-triagem.md",
-    2
-   ],
-   [
-    "src/components/layout/AppLayout.tsx",
-    2
-   ],
-   [
-    "src/hooks/useDrivers.ts",
-    2
-   ],
-   [
-    "src/pages/AuthPage.tsx",
-    2
-   ],
-   [
     "src/pages/LiveMapPage.tsx",
     2
    ],
@@ -88846,19 +88354,27 @@
     2
    ],
    [
+    "supabase/migrations/_superseded/20250102000002_cache_system_complete.sql",
+    1
+   ],
+   [
+    "supabase/migrations/_superseded/20251226000004_create_cache_views.sql",
+    1
+   ],
+   [
+    "supabase/migrations/_superseded/20261121201800_indices_alert_id_created_by.sql",
+    1
+   ],
+   [
+    "supabase/migrations/_superseded/README.md",
+    1
+   ],
+   [
     "src/hooks/useRole.ts",
     1
    ],
    [
     "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "src/lib/roleAssignment.test.ts",
-    1
-   ],
-   [
-    "src/lib/roleAssignment.ts",
     1
    ]
   ]

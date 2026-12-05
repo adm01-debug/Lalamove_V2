@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "ec4da6c8d73e82ee6e4a51656c16d281a1389696",
+  "commit": "891b60757a3594be2b8c97950e278927bb5a6815",
   "branch": "main",
-  "data_commit": "2026-12-04T22:29:00-03:00",
+  "data_commit": "2026-12-04T22:45:36-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "891b607",
+    "data": "2026-12-04",
+    "assunto": "chore(migrations): aposenta 3 migrations da modelagem antiga (etapa 271) (#736)"
+   },
+   {
+    "sha": "099e22c",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)"
+   },
+   {
+    "sha": "8f0c662",
+    "data": "2026-12-04",
+    "assunto": "chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)"
+   },
    {
     "sha": "ec4da6c",
     "data": "2026-12-04",
@@ -116,36 +131,21 @@
     "sha": "192558f",
     "data": "2026-12-04",
     "assunto": "feat(pedidos): exportar todos os pedidos do filtro em CSV e Excel (#670)"
-   },
-   {
-    "sha": "d812d99",
-    "data": "2026-12-04",
-    "assunto": "test(e2e): coordenada ausente no geo-gateway passa a falhar, nao pular (etapa 298) (#694)"
-   },
-   {
-    "sha": "44e7f27",
-    "data": "2026-12-04",
-    "assunto": "fix(pedido): pedido pago na Lalamove volta a ser gravado + etapas 011, 014, 015, 029, 030, 038, 262, 263, 264 (#714)"
-   },
-   {
-    "sha": "020e401",
-    "data": "2026-12-04",
-    "assunto": "chore(docs): registra 13 etapas ja entregues que nao estavam marcadas (#718)"
    }
   ],
-  "arquivos_mudados_7d": 434,
+  "arquivos_mudados_7d": 438,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 102
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 101
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 100
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "src/components/map",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "src/components/orders",
@@ -172,15 +172,15 @@
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/lalamove-uapi",
-    "mudancas": 23
-   },
-   {
     "pasta": ".github/workflows/ci.yml",
     "mudancas": 22
    },
    {
     "pasta": "src/lib/__tests__",
+    "mudancas": 22
+   },
+   {
+    "pasta": "supabase/functions/lalamove-uapi",
     "mudancas": 22
    },
    {
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 19
+    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 101
+    "mudancas": 102
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "package.json",
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
@@ -230,11 +230,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 12
+    "arquivo": "scripts/uapi-collector/collect.mjs",
+    "mudancas": 11
    },
    {
-    "arquivo": "scripts/uapi-collector/collect.mjs",
+    "arquivo": "supabase/functions/_shared/schemas.ts",
     "mudancas": 11
    },
    {
@@ -266,15 +266,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/useLalamove.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useLalamoveUapi.ts",
     "mudancas": 6
    },
    {
@@ -290,29 +282,37 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
+    "arquivo": "supabase/functions/new-device-alert/index.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/_shared/contract.test.ts",
+    "arquivo": "supabase/functions/route-analyzer/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/test-notification/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 10
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 1303,
+  "arquivos_total": 1304,
   "arquivos_codigo": 858,
-  "linhas_codigo": 156419,
+  "linhas_codigo": 156423,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -321,13 +321,13 @@
   "componentes": 223,
   "hooks": 100,
   "edge_functions": 28,
-  "tabelas": 95,
-  "migrations": 232,
-  "cron_jobs": 25,
+  "tabelas": 92,
+  "migrations": 229,
+  "cron_jobs": 23,
   "testes": 280,
   "workflows": 6,
   "scripts": 110,
-  "docs_md": 116
+  "docs_md": 117
  },
  "por_pasta": {
   "e2e/autocomplete.e2e.ts": {
@@ -424,7 +424,7 @@
   },
   "scripts/ci": {
    "arquivos": 59,
-   "linhas": 11695
+   "linhas": 11699
   },
   "scripts/db-audit": {
    "arquivos": 29,

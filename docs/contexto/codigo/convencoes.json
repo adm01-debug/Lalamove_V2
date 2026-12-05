@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "chore(migrations): aposenta 3 migrations da modelagem antiga (etapa 271) (#736)",
+   "fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)",
+   "chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)",
    "fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)",
-   "fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)",
-   "fix(qa): repoe as 23 marcacoes que a #720 perdeu no rebase (#731)",
-   "fix(ci): destrava os testes de integracao Deno e documenta o workflow de migrations (#732)",
-   "docs(agentes): deploy de edge e automatico e as contagens saem de comando (etapas 063, 065, 100, 101) (#730)"
+   "fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
