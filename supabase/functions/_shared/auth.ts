@@ -1,4 +1,4 @@
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "jsr:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -12,10 +12,23 @@ function unauthorized(msg = "Unauthorized", extra: Record<string, string> = {}):
   });
 }
 
-/** Returns a 403 response when the caller lacks the required role. */
-function forbidden(requiredRoles: string[], extra: Record<string, string> = {}): Response {
+/**
+ * Returns a 403 response when the caller lacks the required role. `code`
+ * distingue o segundo fator ausente (`MFA_REQUIRED`) para o front oferecer a
+ * inscri??o/verifica??o em vez de "acesso negado".
+ */
+function forbidden(
+  requiredRoles: string[],
+  extra: Record<string, string> = {},
+  code?: "MFA_REQUIRED",
+): Response {
   return new Response(
-    JSON.stringify({ error: `Forbidden: one of [${requiredRoles.join(", ")}] role required` }),
+    JSON.stringify({
+      error: code === "MFA_REQUIRED"
+        ? "Forbidden: MFA (aal2) required for this action"
+        : `Forbidden: one of [${requiredRoles.join(", ")}] role required`,
+      ...(code ? { code } : {}),
+    }),
     { status: 403, headers: { ...extra, "Content-Type": "application/json" } },
   );
 }
@@ -43,6 +56,7 @@ export async function requireRole(
   req: Request,
   roles: string[],
   extraHeaders: Record<string, string> = {},
+  options: { requireMfa?: boolean } = {},
 ): Promise<{ error: Response | null }> {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
@@ -64,9 +78,29 @@ export async function requireRole(
     SUPABASE_ANON_KEY,
     SUPABASE_SERVICE_ROLE_KEY,
   );
-  if (result.status === 200) return { error: null };
+  if (result.status === 200) {
+    // A??es de alto impacto (gest?o de papel, rota??o de token) seguem a mesma
+    // regra da RLS: admin com MFA validada na sess?o (AAL2).
+    if (options.requireMfa && result.aal !== "aal2") {
+      return { error: forbidden(roles, extraHeaders, "MFA_REQUIRED") };
+    }
+    return { error: null };
+  }
   if (result.status === 403) return { error: forbidden(roles, extraHeaders) };
   return { error: unauthorized("Unauthorized", extraHeaders) };
+}
+
+/**
+ * N?vel de garantia da sess?o (`aal2` = segundo fator validado). O `getClaims`
+ * valida a assinatura, ent?o o valor n?o pode ser forjado pelo cliente.
+ */
+async function resolveAal(
+  client: SupabaseClient,
+  authHeader: string,
+): Promise<string | null> {
+  const claimsResult = await client.auth.getClaims(authHeader.replace(/^Bearer\s+/i, "").trim());
+  const claims = claimsResult.data?.claims as { aal?: unknown } | undefined;
+  return typeof claims?.aal === "string" ? claims.aal : null;
 }
 
 /** Payload do JWT (sem validar assinatura) ? usado s? como fallback e para
@@ -99,13 +133,14 @@ export async function fetchRoleResolution(
   supabaseUrl: string,
   anonKey: string,
   serviceRoleKey: string,
-): Promise<{ status: 200 | 401 | 403; userId: string | null }> {
+): Promise<{ status: 200 | 401 | 403; userId: string | null; aal: string | null }> {
   const anonClient = createClient(supabaseUrl, anonKey, {
     global: { headers: { Authorization: authHeader } },
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
   let userId: string | null = null;
+  let aal: string | null = null;
   const userResult = await anonClient.auth.getUser();
   const user = userResult.data?.user;
   if (!userResult.error && user?.id) {
@@ -113,7 +148,7 @@ export async function fetchRoleResolution(
     const appMetadata = (user.app_metadata ?? {}) as Record<string, unknown>;
     const claimRole = appMetadata.role as string | undefined;
     if (claimRole && roles.includes(claimRole)) {
-      return { status: 200, userId };
+      return { status: 200, userId, aal: await resolveAal(anonClient, authHeader) };
     }
   } else {
     // `getUser()` fala com a Auth API; quando ela não devolve o usuário, o
@@ -124,16 +159,17 @@ export async function fetchRoleResolution(
     const decoded = decodeJwtPayload(token);
     const expired = typeof decoded?.exp === "number" && decoded.exp * 1000 <= Date.now();
     if (!decoded || expired) {
-      return { status: 401, userId: null };
+      return { status: 401, userId: null, aal: null };
     }
     const claimsResult = await anonClient.auth.getClaims(token);
-    const claims = claimsResult.data?.claims as { sub?: unknown } | undefined;
+    const claims = claimsResult.data?.claims as { sub?: unknown; aal?: unknown } | undefined;
+    if (typeof claims?.aal === "string") aal = claims.aal;
     const sub = claims?.sub ?? decoded.sub;
     if (claimsResult.error && typeof decoded.sub !== "string") {
-      return { status: 401, userId: null };
+      return { status: 401, userId: null, aal: null };
     }
     if (typeof sub !== "string") {
-      return { status: 401, userId: null };
+      return { status: 401, userId: null, aal: null };
     }
     userId = sub;
   }
@@ -149,6 +185,6 @@ export async function fetchRoleResolution(
 
   const dbRoles = new Set((rows ?? []).map((row) => (row as { role: string }).role));
   return roles.some((role) => dbRoles.has(role))
-    ? { status: 200, userId }
-    : { status: 403, userId };
+    ? { status: 200, userId, aal: aal ?? (await resolveAal(anonClient, authHeader)) }
+    : { status: 403, userId, aal: null };
 }
