@@ -3,6 +3,17 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 
+/** A RPC recusa a escrita sem segundo fator; sem tradução o admin lê um erro de SQL. */
+function traduzirErroPapel(mensagem: string): string {
+  if (/aal2/i.test(mensagem)) {
+    return 'sua conta precisa do segundo fator ativo. Ative "Verificação em duas etapas" no menu da conta e tente de novo.';
+  }
+  if (/42501|permission denied/i.test(mensagem)) {
+    return 'sua conta não tem permissão de administrador para isso.';
+  }
+  return mensagem;
+}
+
 export type AppRole = 'admin' | 'manager' | 'operator' | 'viewer';
 
 export interface Permission {
@@ -128,19 +139,20 @@ export function usePermissions() {
   const isManagerOrAbove = (): boolean => hasRole('admin') || hasRole('manager');
 
   // Atribuir role a usuário
+  // Escrita por RPC, não direto em `user_roles`: as policies de INSERT/UPDATE/DELETE
+  // dessa tabela exigem `has_role(admin) AND is_aal2()`, então o insert direto
+  // falhava com 42501 para toda conta sem segundo fator. As RPCs `admin_*_user_role`
+  // aplicam o mesmo gate e aceitam usuário que ainda não tem papel.
   const assignRoleMutation = useMutation({
     mutationFn: async ({ userId, role, notes }: { userId: string; role: AppRole; notes?: string }) => {
-      const { data, error } = await supabase
-        .from('user_roles')
-        .insert({
-          user_id: userId,
-          role,
-          assigned_by: user?.id,
-          notes,
-        })
-        .select()
-        .single();
-      
+      const { data, error } = await supabase.rpc('admin_assign_user_role', {
+        p_user_id: userId,
+        p_role: role,
+        p_notes: notes ?? null,
+        p_expires_at: null,
+        p_email: null,
+      });
+
       if (error) throw error;
       return data;
     },
@@ -151,19 +163,18 @@ export function usePermissions() {
       toast.success('Role atribuída com sucesso');
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atribuir role: ${error.message}`);
+      toast.error(`Erro ao atribuir role: ${traduzirErroPapel(error.message)}`);
     },
   });
 
   // Revogar role de usuário
   const revokeRoleMutation = useMutation({
     mutationFn: async ({ userId, role }: { userId: string; role: AppRole }) => {
-      const { error } = await supabase
-        .from('user_roles')
-        .update({ is_active: false })
-        .eq('user_id', userId)
-        .eq('role', role);
-      
+      const { error } = await supabase.rpc('admin_revoke_user_role', {
+        p_user_id: userId,
+        p_role: role,
+      });
+
       if (error) throw error;
     },
     onSuccess: () => {
@@ -173,7 +184,7 @@ export function usePermissions() {
       toast.success('Role revogada com sucesso');
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao revogar role: ${error.message}`);
+      toast.error(`Erro ao revogar role: ${traduzirErroPapel(error.message)}`);
     },
   });
 

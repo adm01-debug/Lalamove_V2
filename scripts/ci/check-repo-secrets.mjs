@@ -18,7 +18,14 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
-const EXTENSOES = ['.md', '.json', '.html', '.py', '.mjs', '.js', '.ts', '.tsx', '.sh', '.yml', '.yaml', '.sql', '.docx'];
+const EXTENSOES = [
+  '.md', '.json', '.html', '.py', '.mjs', '.js', '.ts', '.tsx', '.sh', '.yml', '.yaml', '.sql', '.docx',
+  // Etapa 002: extensoes que ja estavam versionadas e nunca eram lidas. Um
+  // `sk_prod_` dentro de `.txt` passava com a CI verde.
+  '.txt', '.toml', '.ini', '.cfg', '.csv', '.env', '.example', '.properties', '.xml', '.ps1',
+];
+// Arquivos sem extensao que carregam configuracao (`.env`, `.npmrc`).
+const NOMES_EXATOS = new Set(['.env', '.env.local', '.env.production', '.npmrc', '.pypirc']);
 const IGNORAR = new Set(['.git', 'dist', 'node_modules', '.wsl', 'coverage']);
 
 // Cada formato diz o que e, para a mensagem ser acionavel sem revelar o valor.
@@ -36,6 +43,7 @@ export const FORMATOS = [
 /** Retorna true se o arquivo deve ser varrido. */
 export function ehArquivoVarrido(nome) {
   if (nome.endsWith('.min.js') || nome.endsWith('.map')) return false;
+  if (NOMES_EXATOS.has(nome)) return true;
   return EXTENSOES.some((ext) => nome.endsWith(ext));
 }
 
