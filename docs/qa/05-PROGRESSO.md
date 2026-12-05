@@ -487,7 +487,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 179 — Falha transitória na RPC de permissões tranca o usuário em /unauthorized até recarregar a página — onda 5 — Média
 - [x] 180 — Fila de jobs: "Deletar" e "Processar fila" não fazem nada mas confirmam sucesso, e o filtro de status ignora as avaliações — onda 5 — Média
 - [x] 181 — Gate de MFA abre quando a consulta de nível de autenticação falha — onda 5 — Média
-- [ ] 182 — 24 referencias de GitHub Action por tag mutavel e 2 actions fora da allowlist — onda 5 — Média
+- [x] 182 — 24 referencias de GitHub Action por tag mutavel e 2 actions fora da allowlist — onda 5 — Média
 - [x] 183 — Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController` — onda 5 — Média
 - [x] 184 — O bloqueio por tentativas de login (anti-força-bruta) não tem nenhum teste da implementação real — o e2e simula o backend inteiro — onda 5 — Média
 - [x] 185 — O teste de RBAC autenticado passa tanto se o usuário for barrado quanto se ele entrar — onda 5 — Média
