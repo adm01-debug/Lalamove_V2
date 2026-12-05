@@ -1,4 +1,6 @@
 import { forwardRef, useState, useMemo, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
 import { Order } from '@/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -44,16 +46,56 @@ const statusConfig: Record<string, { label: string; variant: BadgeVariant }> = {
   DELIVERING: { label: 'Entregando', variant: 'live' },
 };
 
-// Guardian: Check for stalled drivers (> 15 min), route deviation (> 15 min delay), or missing PODs
-const getGuardianAlert = (order: Order) => {
-  if (order.status === 'ON_GOING' || order.status === 'PICKED_UP') {
-    if (order.stalled_threshold_minutes && order.stalled_threshold_minutes > 15) {
-      return { label: 'Motorista Parado', variant: 'glow-destructive' as BadgeVariant };
-    }
-    if (order.route_deviation_threshold_minutes && order.route_deviation_threshold_minutes > 15) {
-      return { label: 'Desvio de Rota', variant: 'glow-destructive' as BadgeVariant };
-    }
-  }
+type GuardianAlertType = 'DRIVER_STOPPED' | 'ROUTE_DEVIATION';
+
+const GUARDIAN_ALERT_LABELS: Record<GuardianAlertType, { label: string; variant: BadgeVariant }> = {
+  DRIVER_STOPPED: { label: 'Motorista Parado', variant: 'glow-destructive' },
+  ROUTE_DEVIATION: { label: 'Desvio de Rota', variant: 'glow-destructive' },
+};
+
+/**
+ * Alertas abertos do Guardian (fonte unica: o que a edge check-driver-alerts grava).
+ * O limiar cadastrado no pedido e tolerancia, nao medida: so um alerta real indica
+ * que o motorista parou ou saiu da rota.
+ */
+function useGuardianAlerts(orderIds: string[]) {
+  const { data } = useQuery({
+    queryKey: ['guardian-alerts', orderIds],
+    enabled: orderIds.length > 0,
+    staleTime: 30_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('alerts')
+        .select('order_id, type')
+        .in('order_id', orderIds)
+        .in('type', ['DRIVER_STOPPED', 'ROUTE_DEVIATION'])
+        .eq('is_dismissed', false);
+      if (error) return new Map<string, Set<GuardianAlertType>>();
+      const mapa = new Map<string, Set<GuardianAlertType>>();
+      for (const linha of data ?? []) {
+        if (!linha.order_id) continue;
+        const tipo = linha.type as GuardianAlertType;
+        if (!(tipo in GUARDIAN_ALERT_LABELS)) continue;
+        if (!mapa.has(linha.order_id)) mapa.set(linha.order_id, new Set());
+        mapa.get(linha.order_id)!.add(tipo);
+      }
+      return mapa;
+    },
+  });
+  // DRIVER_STOPPED tem precedencia sobre ROUTE_DEVIATION na exibicao
+  const getAlert = (orderId: string): { label: string; variant: BadgeVariant } | null => {
+    const tipos = data?.get(orderId);
+    if (!tipos) return null;
+    const tipo = tipos.has('DRIVER_STOPPED') ? 'DRIVER_STOPPED' : tipos.has('ROUTE_DEVIATION') ? 'ROUTE_DEVIATION' : null;
+    return tipo ? GUARDIAN_ALERT_LABELS[tipo] : null;
+  };
+  return { getAlert };
+}
+
+// POD ausente depende do proprio pedido e continua local
+const getGuardianAlert = (order: Order, getAlert: (orderId: string) => { label: string; variant: BadgeVariant } | null) => {
+  const guardiao = getAlert(order.id);
+  if (guardiao) return guardiao;
   if (order.status === 'COMPLETED' && order.pod_required && !order.pod_url) {
     return { label: 'Falta POD', variant: 'glow-warning' as BadgeVariant };
   }
@@ -77,12 +119,14 @@ function OrderCard({
   order, 
   onViewDetails, 
   isSelected, 
-  onSelect 
+  onSelect,
+  getAlert,
 }: { 
   order: Order; 
   onViewDetails?: (order: Order) => void;
   isSelected: boolean;
   onSelect: (checked: boolean) => void;
+  getAlert: (orderId: string) => { label: string; variant: BadgeVariant } | null;
 }) {
   const status = statusConfig[order.status] || { label: order.status, variant: 'muted' as const };
   
@@ -116,9 +160,9 @@ function OrderCard({
                   <Badge variant={status.variant} size="sm" dot={order.status === 'ON_GOING'} pulse={order.status === 'ON_GOING'} className="text-[10px] sm:text-xs">
                     {status.label}
                   </Badge>
-                  {getGuardianAlert(order) && (
-                    <Badge variant={getGuardianAlert(order)!.variant} size="sm" pulse className="text-[10px] sm:text-xs">
-                      {getGuardianAlert(order)!.label}
+                  {getGuardianAlert(order, getAlert) && (
+                    <Badge variant={getGuardianAlert(order, getAlert)!.variant} size="sm" pulse className="text-[10px] sm:text-xs">
+                      {getGuardianAlert(order, getAlert)!.label}
                     </Badge>
                   )}
                 </div>
@@ -171,8 +215,9 @@ function OrdersTableDesktop({
   selectedIds, 
   onToggleSelect, 
   onToggleAll,
-  isAllSelected
-}: DesktopProps) {
+  isAllSelected,
+  getAlert,
+}: DesktopProps & { getAlert: (orderId: string) => { label: string; variant: BadgeVariant } | null }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full">
@@ -253,9 +298,9 @@ function OrdersTableDesktop({
                         </Tooltip>
                       )}
                     </div>
-                    {getGuardianAlert(order) && (
-                      <Badge variant={getGuardianAlert(order)!.variant} size="sm" pulse className="animate-in fade-in slide-in-from-top-1">
-                        {getGuardianAlert(order)!.label}
+                    {getGuardianAlert(order, getAlert) && (
+                      <Badge variant={getGuardianAlert(order, getAlert)!.variant} size="sm" pulse className="animate-in fade-in slide-in-from-top-1">
+                        {getGuardianAlert(order, getAlert)!.label}
                       </Badge>
                     )}
                   </div>
@@ -412,6 +457,7 @@ function OrderPreviewCard({ order, status }: { order: Order; status: { label: st
 export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function OrdersTable({ orders, onViewDetails }, ref) {
   const isMobile = useIsMobile();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const { getAlert } = useGuardianAlerts(useMemo(() => orders.map(o => o.id), [orders]));
 
   const handleToggleSelect = (id: string, checked: boolean) => {
     const newSelected = new Set(selectedIds);
@@ -482,6 +528,7 @@ export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function
               onViewDetails={onViewDetails}
               isSelected={selectedIds.has(order.id)}
               onSelect={(checked) => handleToggleSelect(order.id, checked)}
+              getAlert={getAlert}
             />
           ))}
           {orders.length > 5 && (
@@ -499,6 +546,7 @@ export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function
           onToggleSelect={handleToggleSelect}
           onToggleAll={handleToggleAll}
           isAllSelected={isAllSelected}
+          getAlert={getAlert}
         />
       )}
 

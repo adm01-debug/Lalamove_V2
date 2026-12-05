@@ -407,7 +407,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 122 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação — onda 3 — Média
 - [ ] 123 — Bloqueio e limite por IP no login nunca são acionados — o front sempre envia o IP como indefinido — onda 3 — Média
 - [x] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
-- [ ] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
+- [x] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
 - [x] 126 — A coluna lalamove_status, que os gatilhos de geo leem como status primário do pedido, nunca é escrita por ninguém — e as listas de liberação não cobrem o vocabulário real — onda 3 — Média
 - [x] 127 — A regra de transição existe, está testada e verde, mas nenhum código de produção a chama — e o P-09 declara o problema obsoleto por causa dela — onda 3 — Média
 - [x] 128 — Evento de POD repetido ou fora de ordem apaga a foto e a data de entrega já gravadas — onda 3 — Média
