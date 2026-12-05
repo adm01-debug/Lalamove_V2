@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d78088d17362bcc3d187385a8d8e8efa95004487",
+  "commit": "4d2770f95a83aac61d7d58c7dfba54d4e8b8ddf7",
   "branch": "main",
-  "data_commit": "2026-12-05T06:08:01-03:00",
+  "data_commit": "2026-12-05T06:46:49-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d2770f",
+    "data": "2026-12-05",
+    "assunto": "fix(comprovante): abre a aba no clique e avisa quando o navegador bloqueia (#764)"
+   },
+   {
+    "sha": "c6f016e",
+    "data": "2026-12-05",
+    "assunto": "docs(pendencias): linha de base vira comandos verificaveis (etapa 272) (#760)"
+   },
    {
     "sha": "d78088d",
     "data": "2026-12-05",
@@ -121,23 +131,13 @@
     "sha": "ec4da6c",
     "data": "2026-12-04",
     "assunto": "fix(ci): teste de I/O aponta o .env da raiz e exporta as vars para Deno.env (#733)"
-   },
-   {
-    "sha": "15c3a88",
-    "data": "2026-12-04",
-    "assunto": "fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)"
-   },
-   {
-    "sha": "da806a6",
-    "data": "2026-12-04",
-    "assunto": "fix(qa): repoe as 23 marcacoes que a #720 perdeu no rebase (#731)"
    }
   ],
-  "arquivos_mudados_7d": 452,
+  "arquivos_mudados_7d": 455,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 119
+    "mudancas": 121
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -188,18 +188,18 @@
     "mudancas": 21
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 20
+    "pasta": "src/components/lalamove",
+    "mudancas": 21
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
+    "pasta": "package-lock.json",
     "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 119
+    "mudancas": 121
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1310,
-  "arquivos_codigo": 863,
-  "linhas_codigo": 157267,
+  "arquivos_total": 1311,
+  "arquivos_codigo": 864,
+  "linhas_codigo": 157368,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 92,
   "migrations": 230,
   "cron_jobs": 24,
-  "testes": 285,
+  "testes": 286,
   "workflows": 6,
   "scripts": 110,
   "docs_md": 117
@@ -527,8 +527,8 @@
    "linhas": 31
   },
   "src/components": {
-   "arquivos": 176,
-   "linhas": 31372
+   "arquivos": 177,
+   "linhas": 31473
   },
   "src/hooks": {
    "arquivos": 135,

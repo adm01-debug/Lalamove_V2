@@ -518,8 +518,8 @@
   {
    "modulo": "components/lalamove",
    "arquivos": 6,
-   "testes": 1,
-   "linhas": 664,
+   "testes": 2,
+   "linhas": 681,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

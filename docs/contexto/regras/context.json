@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d78088d17362bcc3d187385a8d8e8efa95004487",
+  "sha": "4d2770f95a83aac61d7d58c7dfba54d4e8b8ddf7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 09:20 UTC",
-  "files_total": 1306,
-  "code_files": 1112,
-  "code_lines": 180235
+  "generated_at": "2026-12-05 10:03 UTC",
+  "files_total": 1307,
+  "code_files": 1113,
+  "code_lines": 180336
  },
  "version": "1.3.2",
- "facts_hash": "7fda4566b3445750",
+ "facts_hash": "7fdd5cbf0ca71f97",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -191,7 +191,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 487,
-   ".tsx": 258,
+   ".tsx": 259,
    ".sql": 244,
    ".mjs": 113,
    ".py": 7,
@@ -21016,7 +21016,7 @@
     "file": ".github/workflows/inventario-estado-semanal.yml"
    }
   ],
-  "components_count": 177,
+  "components_count": 178,
   "hooks": [
    {
     "name": "useOrders",
@@ -22598,8 +22598,8 @@
   },
   {
    "module": "src/components",
-   "files": 176,
-   "lines": 31372,
+   "files": 177,
+   "lines": 31473,
    "tables": [
     "active_tracking",
     "lalamove_orders",
@@ -22741,6 +22741,7 @@
     "src/components/lalamove/UapiSessionRequired.tsx",
     "src/components/lalamove/UapiSnapshotBadge.tsx",
     "src/components/lalamove/UapiStatementPanel.tsx",
+    "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
     "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
     "src/components/layout/AppLayout.tsx",
     "src/components/layout/Header.tsx",
@@ -22772,8 +22773,7 @@
     "src/components/map/__tests__/mapLoadBilling.test.tsx",
     "src/components/map/__tests__/markerFactories.test.ts",
     "src/components/map/hooks/useGoogleMapsLoader.ts",
-    "src/components/map/hooks/useMapAlerts.ts",
-    "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts"
+    "src/components/map/hooks/useMapAlerts.ts"
    ]
   },
   {
@@ -40840,6 +40840,22 @@
    {
     "file": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
     "name": "nao deixa a celula do veiculo vazia para um tipo desconhecido"
+   },
+   {
+    "file": "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
+    "name": "etapa 212: comprovante abre mesmo quando o popup atrasado seria bloqueado"
+   },
+   {
+    "file": "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
+    "name": "abre a aba no clique e navega para o comprovante depois do await"
+   },
+   {
+    "file": "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
+    "name": "quando o navegador bloqueia a aba, oferece o link no toast"
+   },
+   {
+    "file": "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
+    "name": "falha ao obter o comprovante fecha a aba vazia e avisa"
    },
    {
     "file": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
@@ -67004,7 +67020,7 @@
   },
   "src/components/lalamove/UapiOrderHistoryPanel.tsx": {
    "path": "src/components/lalamove/UapiOrderHistoryPanel.tsx",
-   "lines": 131,
+   "lines": 148,
    "exports": [
     "function UapiOrderHistoryPanel"
    ]
@@ -67028,6 +67044,17 @@
    "lines": 155,
    "exports": [
     "function UapiStatementPanel"
+   ]
+  },
+  "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx": {
+   "path": "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "etapa 212: comprovante abre mesmo quando o popup atrasado seria bloqueado",
+    "abre a aba no clique e navega para o comprovante depois do await",
+    "quando o navegador bloqueia a aba, oferece o link no toast",
+    "falha ao obter o comprovante fecha a aba vazia e avisa"
    ]
   },
   "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx": {
@@ -88241,10 +88268,32 @@
   }
  },
  "git": {
-  "sha": "d78088d17362bcc3d187385a8d8e8efa95004487",
+  "sha": "4d2770f95a83aac61d7d58c7dfba54d4e8b8ddf7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4d2770f",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(comprovante): abre a aba no clique e avisa quando o navegador bloqueia (#764)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/lalamove/UapiOrderHistoryPanel.tsx",
+     "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx"
+    ]
+   },
+   {
+    "sha": "c6f016e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): linha de base vira comandos verificaveis (etapa 272) (#760)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "d78088d",
     "date": "2026-12-05",
@@ -88552,37 +88601,16 @@
     "files": [
      ".github/workflows/migrations-pendentes.yml"
     ]
-   },
-   {
-    "sha": "1bc4b75",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(ci): cabecalho do contexto diz a verdade e todo workflow declara seu bloco docs (etapa 235) (#722)",
-    "files": [
-     ".github/workflows/apply-migrations.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/deploy-edges.yml",
-     "docs/ci/README.md",
-     "scripts/ci/render-workflow-docs.unit.mjs"
-    ]
-   },
-   {
-    "sha": "faa941f",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    21
    ],
    [
     ".impeccable/hook.cache.json",
-    5
+    6
    ],
    [
     "src/hooks/useAnalyticsData.ts",
@@ -88617,8 +88645,16 @@
     2
    ],
    [
-    "docs/ci/README.md",
-    2
+    "src/components/lalamove/UapiOrderHistoryPanel.tsx",
+    1
+   ],
+   [
+    "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
+    1
+   ],
+   [
+    "docs/pendencias/_linha-de-base.md",
+    1
    ],
    [
     "src/hooks/__tests__/ratingAusente.test.ts",
@@ -88646,14 +88682,6 @@
    ],
    [
     "src/components/lalamove/UapiFleetPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/useLalamoveUapi.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useUAPI.wallet.test.ts",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d78088d173` · branch `main` · 2026-12-05 09:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d2770f95a` · branch `main` · 2026-12-05 10:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2210,7 +2210,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2244 testes em 232 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2248 testes em 233 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2397,6 +2397,7 @@ _nenhum item encontrado_
 | `supabase/functions/lalamove-api/cancel-204.test.ts` | 5 | runtime: 204 com corpo lanca (a causa raiz continua valendo) · borda: 204 do upstream vira 200 com o corpo JSON intacto · borda: erro real (404/422/500) nao e mascarado · index.ts: a normalizacao do 204 continua na borda e nao foi removida … |
 | `supabase/functions/lalamove-uapi/statement-history.test.ts` | 5 | pagina anterior incompleta prova o fim do historico · pagina anterior cheia nao prova nada · sem pagina anterior no snapshot nao ha prova · pagina vazia mantem o formato da UAPI … |
 | `supabase/functions/send-notification/fallback.test.ts` | 5 | bitrix24 nao e aceito como canal de fallback · canais que o dispatch conhece continuam aceitos · a lista cobre exatamente os cases do switch de dispatch · o laco de fallback recusa antes de chamar dispatch e registra o motivo … |
+| `src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx` | 4 | etapa 212: comprovante abre mesmo quando o popup atrasado seria bloqueado · abre a aba no clique e navega para o comprovante depois do await · quando o navegador bloqueia a aba, oferece o link no toast · falha ao obter o comprovante fecha a aba vazia e avisa |
 | `src/hooks/useNotificationHistory.test.ts` | 4 | historico de notificacoes lendo o ledger (etapa 138) · mapeia a linha de notification_messages para a timeline · linha sem telefone, alerta ou tentativa continua renderizavel · soma ledger e legado no mesmo criterio dos cards |
 | `src/hooks/__tests__/ratingAusente.test.ts` | 4 | etapa 269 — nota de motorista ausente é null nas duas telas · Relatórios não inventa 5 para quem não foi avaliado nem engole nota 0 · Analytics não inventa 0 para quem não foi avaliado nem engole nota 0 · as duas telas mostram  |
 | `src/hooks/__tests__/useFeatureFlags.test.ts` | 4 | useFeatureFlag · expõe isEnabled=true quando a flag existe e está habilitada · expõe isEnabled=false quando a flag existe mas está desligada · cai para false quando a flag não existe (kill-switch seguro) |

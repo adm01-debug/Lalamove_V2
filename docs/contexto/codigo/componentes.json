@@ -629,7 +629,7 @@
     "UapiOrderHistoryPanel"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 148,
    "dominio": "components/lalamove",
    "hooks_locais": [
     "useDownloadReceipt",
