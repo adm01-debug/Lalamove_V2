@@ -1,0 +1,2181 @@
+# Pendências catalogadas nos docs × realidade (05/12/2026)
+723 pendências únicas (806 itens brutos de 1.528 conferidos).
+
+## implementado_errado (57)
+- **[critica] Repositório público com credenciais no histórico; tornar privado e corrigir o AGENTS.md** — ids: QA-003, AGENTS-REPO-PUBLICO
+  - Evidência: gh api repos/adm01-debug/Lalamove_V2 --jq '.visibility,.private' → public / false (05/12/2026). Isso contradiz o AGENTS.md ('Repo adm01-debug/Lalamove_V2, main, **privado**'). Como o repo é público, o histórico (com pk_prod_/sk_prod_, segundo o 05-PROGRESSO) e os docs com dado de negócio (ver QA-057) estão expostos.
+  - Falta: Decisão do dono: tornar o repo privado (Settings > Danger Zone) ou reescrever o histórico. Também corrigir o AGENTS.md, que hoje afirma 'privado'. · depende do dono
+- **[alta] Vocabulário único de status geo/CRM: lalamove_status nunca escrito e Bitrix24 sempre em 'NEW'** — ids: QA-126, QA-129, PR-537
+  - Evidência: A PR #537 foi fechada sem merge, mas o doc marca [x]. Na produção, lalamove_orders tem lalamove_status preenchido em 0 de 50 pedidos. O webhook só passa lalamove_status em metadata (lalamove-webhook/index.ts:669). Na função viva geo_evaluate_tracking, a lista de coleta é ('ON_GOING','MATCHED','ASSIGNING_DRIVER'), sem PENDING, e a de aproximação de entrega é ('PICKED_UP','ON_GOING'), sem DELIVERING
+  - Falta: Migration corrigindo as listas IN (PENDING e DELIVERING) a partir da definição viva, e decidir se grava lalamove_status ou se tira o COALESCE. É DDL, precisa do dono. Desmarcar o [x]. · depende do dono
+- **[alta] Login respeita a rota de origem (state.from) em vez de cair sempre no painel** — ids: QA-286, UX-015
+  - Evidência: A PR #700 (4288792) foi mergeada, mas a PR #714 (44e7f27, squash de uma branch desatualizada) reverteu a mudança. Na main: src/components/layout/AppLayout.tsx:298 `return <Navigate to="/auth" replace />` (sem state.from) e src/pages/AuthPage.tsx:24 voltou ao cálculo inline sem resolveRedirectFrom. Com isso, src/lib/authRedirect.ts ficou como código morto. `git show 44e7f27 -- src/components/layout
+  - Falta: Reaplicar o diff da #700 em AppLayout.tsx e AuthPage.tsx (o authRedirect.ts e o teste ainda existem) e conferir que o teste do redirect roda na CI. Depois, corrigir o 05-PROGRESSO.
+- **[alta] Drenagem/sincronização automática do Bitrix24 por cron (marcada como implementada, não agendada)** — ids: QA-218, AR-6
+  - Evidência: SQL em cron.job na produção: 18 jobs, nenhum chama bitrix24-process-queue. Nenhuma migration agenda essa edge (grep de cron.schedule com bitrix vazio). O único disparo é o botão manual em src/pages/Bitrix24Page.tsx:25. Hoje bitrix24_sync está vazia na produção (0 linhas), então a fila não acumulou, mas a causa continua.
+  - Falta: Agendar a drenagem (cron chamando invoke_edge('bitrix24-process-queue') ou um job no job_queue) via migration e conferir em job_queue/bitrix24_sync depois de uma mudança de status.
+- **[alta] Pipeline de escalonamento de alertas efetivo (janela 24h, destinatário, seed)** — ids: P-15, PE-7
+  - Evidência: A versão 20261121193000 consta no ledger de produção e há 16 linhas em alert_configurations (seed aplicado). Mas a função get_pending_escalations() em produção (pg_get_functiondef) NÃO tem `created_at > now() - interval '24 hours'` nem o filtro de canal com destinatário. Ela continua sendo o JOIN antigo, enquanto o arquivo supabase/migrations/20261121193000_fix_escalation_pipeline.sql:49-58 tem os
+  - Falta: Reaplicar o CREATE OR REPLACE de get_pending_escalations do arquivo 20261121193000 (janela de 24h + exigência de destinatário) por migration nova e idempotente. Sem isso, a primeira configuração ligada despeja ~1480 alertas antigos de uma vez ou reenfileira o mesmo alerta para sempre. Atualizar o P- · depende do dono
+- **[alta] Webhook Lalamove responde 200 e processa via job_queue (hoje síncrono)** — ids: AI-B19, DT-06
+  - Evidência: O DRIVER_ASSIGNED chama evaluate-driver por fetch síncrono (lalamove-webhook/index.ts:596-605) e send-notification antes de responder (:575-585). O webhook não enfileira nada em job_queue, embora a fila exista em produção.
+  - Falta: Gravar o evento, responder 200 e despachar o efeito via job_queue.
+- **[alta] Job travado volta para PENDING sem incrementar attempts (laço infinito de redispatch)** — ids: QA-061
+  - Evidência: A PR da etapa, #473 ('fix: job travado conta tentativa ao voltar para PENDING (etapa 061)'), foi fechada sem merge. Nenhuma migration do repo recria process_job_queue com o incremento: grep 'attempts + 1' só acha migrations de 2025 e 20261122120200. Na produção, pg_get_functiondef(process_job_queue) ainda tem o CTE stale com 'SET status = CASE WHEN attempts >= max_attempts THEN ''FAILED'' ELSE ''P
+  - Falta: Migration aditiva recriando public.process_job_queue(integer) com 'SET attempts = attempts + 1' e corte em 'attempts + 1 >= max_attempts' no CTE stale (como no corpo de 20261123160000:66-143). Depois: PR → merge → apply (DDL = regra 8, com o dono). Desmarcar o [x] no 05-PROGRESSO:339. · depende do dono
+- **[alta] CI da main vermelha enquanto o AGENTS.md afirma que está verde** — ids: QA-086
+  - Evidência: PR #622 mergeada. PR #497 (texto do AGENTS.md) fechada sem merge. AGENTS.md:87-88 ainda diz 'CI da main está verde desde 21/11/2026'. gh api actions/runs da main: o CI/CD do commit 891b607 terminou em failure, e os últimos ~25 runs são failure ou cancelled. Quem falha é o job 'Deno Edge Function I/O Integration Tests': '37 passed | 2 failed', nos testes external-db-bridge/index.test.ts:218 e :229.
+  - Falta: Corrigir ou isolar os 2 testes do external-db-bridge que rodam contra a produção. Trocar a frase de estado do AGENTS.md:87-88 pelo comando que mede o estado.
+- **[alta] Edge zapp-callback autenticada por HMAC** — ids: MSG-096
+  - Evidência: A edge zapp-callback está deployada na produção com verify_jwt=true (list_edge_functions, v32), e supabase/config.toml não tem [functions.zapp-callback] com verify_jwt=false, ao contrário do lalamove-webhook (config.toml:52-53). Assim o gateway recusa (401) um callback autenticado só por HMAC antes de o código rodar. Se o Zapp manda Bearer com a anon key: NÃO VERIFICADO.
+  - Falta: Adicionar [functions.zapp-callback] verify_jwt=false no config.toml, redeployar e confirmar com um callback real assinado.
+- **[alta] Janela anti-replay do webhook de 24 h (retentativas da Lalamove)** — ids: AI-B20
+  - Evidência: supabase/functions/lalamove-webhook/index.ts:132 continua com WEBHOOK_MAX_AGE_MS = 5*60*1000, e :280-306 deixou o frescor OBRIGATÓRIO (etapa 049) devolvendo 409 REPLAY_REJECTED. Isso contraria o plano: retentativa legítima com mais de 5 min é recusada, e a Lalamove desativa a URL depois de 10 falhas.
+  - Falta: Aceitar até 24 h quando a assinatura confere e o eventId é inédito (deduplicar por eventId), em vez de recusar pela idade.
+- **[alta] requireAdmin em refresh-token e bulk-import do lalamove-uapi** — ids: AI-B9
+  - Evidência: bulk-import tem requireRole admin (lalamove-uapi/index.ts:1077), mas `case 'refresh-token'` (:1087-1110) não tem nenhuma checagem de papel: qualquer autenticado queima o refresh de uso único.
+  - Falta: Pôr requireRole(['admin']) em refresh-token.
+- **[alta] Três edges públicas sem autenticação em produção (check-driver-alerts, escalate-alerts, bitrix24-process-queue)** — ids: DT-04
+  - Evidência: list_edge_functions: check-driver-alerts, escalate-alerts e bitrix24-process-queue com verify_jwt=false (também evaluate-driver e new-device-alert, mas essas validam em código: evaluate-driver/index.ts:523-530, new-device-alert/index.ts:80-84). supabase/config.toml não declara nenhuma das três; grep por requireRole/Authorization/401 nas três index.ts não acha nada — qualquer anônimo dispara o proc
+  - Falta: Exigir Bearer service_role/dispatcher em código nas três (ou declarar verify_jwt=true e garantir que invoke_edge envie JWT válido) e declarar no config.toml; corrigir a tabela do EDGE_DEPLOY_PIPELINE.
+- **[alta] O fechamento em massa de 03/12 (cerca de 90 PRs) usou uma prova que não demonstra que o conteúdo já está na main** — ids: AUD-FECHAMENTO-3WAY
+  - Evidência: Um `git apply --3way` sem conflito também passa quando o patch NUNCA foi aplicado, então a prova não serve. Refiz a conferência com o diff de cada PR contra a main @891b607: `git apply --check --reverse` falha em 116 das 117 PRs fechadas que não são do Dependabot. Contei também quantas linhas adicionadas existem hoje nos arquivos da main: 85 PRs ficam abaixo de 85%, e #433, #450, #506, #507, #508,
+  - Falta: Adotar como prova o reverse-apply ou a busca do artefato principal (função, migration, policy) na main e em produção, e reabrir ou refazer os objetivos marcados como iniciado_abandonado nesta lista.
+- **[media] Fila de reset de senha sem produtor (edge password-reset-request e RPC email_has_account)** — ids: QA-040, PR-452
+  - Evidência: PR #452 fechada sem merge (merged_at nulo). A pasta supabase/functions/password-reset-request não existe; grep 'email_has_account|password-reset-request' em supabase/ → 0 ocorrências. Em produção pg_proc não tem email_has_account, e a única policy de INSERT em password_reset_requests é TO authenticated com user_email = email do próprio uid. A tabela tem 0 linhas. A tela /password-reset-approvals e
+  - Falta: Refazer a edge pública password-reset-request (service_role, resposta 202 sempre) e a RPC, e ligar ao formulário de 'esqueci a senha'. Migration da RPC passa pelo dono. Desmarcar o [x] no 05-PROGRESSO.
+- **[media] geo_blocks sem migration de criação no repo (banco descartável quebra)** — ids: QA-041, PR-453
+  - Evidência: A migration 20261128200000_geo_blocks_baseline.sql não existe em supabase/migrations (ls) nem em schema_migrations da produção. PR #453 fechada sem merge. Em produção a tabela está correta: relrowsecurity=true e 5 policies (admin ALL/INSERT/UPDATE/DELETE + manager SELECT). Portanto o defeito do repo continua: banco novo cai em 42P01 na 20260108144121.
+  - Falta: Reabrir a baseline idempotente (CREATE TABLE IF NOT EXISTS + RLS + policies só se não existirem) e mandar por PR. Desmarcar o [x]. · depende do dono
+- **[media] skip_dedup/is_escalation aceitos de qualquer usuário autenticado** — ids: QA-109, PR-519
+  - Evidência: A PR #519 foi fechada sem merge. O progresso cita 'isServiceRoleCaller(req)' em send-notification/index.ts:160, mas no código a linha 159 é 'const isEscalation = extra.is_escalation === true;', sem gate. Esse valor fura a deduplicação (:169, :216) e grava escalonamento (:1077).
+  - Falta: Fazer isEscalation exigir isServiceRoleCaller(req) e adicionar teste. Corrigir o registro no progresso.
+- **[media] Typecheck/lint das edges (deno check/lint) na CI** — ids: QA-119, PR-530, AI-B40
+  - Evidência: A PR #530 (deno check na CI) foi fechada sem merge. O progresso diz 'Job edge-typecheck em ci.yml', mas grep 'deno check|deno lint|edge-typecheck' em .github/workflows não acha nada. eslint.config.js:8 ignora 'supabase/functions/**'. Os testes de edge rodam com --no-check (ci.yml:251).
+  - Falta: Job com deno check (e, se quiser, deno lint) de todas as edges. Mexe em workflow, então precisa do dono. · depende do dono
+- **[media] Guarda de transição de status do pedido no banco (regra só na edge)** — ids: QA-127, PR-539
+  - Evidência: A PR #539 foi fechada sem merge. Na produção, pg_trigger de lalamove_orders não tem trg_guard_order_status_transition (só on_order_status_change_sync_bitrix24, trg_close_tracking_on_order_end e update_orders_updated_at). shouldApplyStatusTransition continua só em lalamoveGuards.ts:72 e no teste. Há uma mitigação parcial: o webhook usa decideTransition (lalamove-webhook/orderStatusUpdate.ts:75). Ma
+  - Falta: Escolher a trava única: trigger no banco (precisa do dono) ou decideTransition também no sync da lalamove-api. Apagar ou ligar shouldApplyStatusTransition. Corrigir a nota do progresso. · depende do dono
+- **[media] POD repetido/fora de ordem apaga foto e data de entrega** — ids: QA-128, PR-540
+  - Evidência: PR #540 fechada sem merge. lalamove-webhook/index.ts:805-809 ainda faz update com 'pod_image_url: imageUrl ?? null' e 'pod_delivered_at: deliveredIso' (null quando o evento não traz dado), e o upsert em lalamove_stop_proofs (:827-828) faz o mesmo. Não existe podPreserve.test.ts.
+  - Falta: Gravar só os campos presentes no evento e adicionar o teste podPreserve. Desmarcar o [x].
+- **[media] Troca de motorista duplica pedidos de aprovação** — ids: QA-131, PR-541
+  - Evidência: PR #541 fechada sem merge. Na produção, pg_indexes de driver_approval_queue não tem uq_driver_approval_queue_pendente. evaluate-driver/index.ts:828 faz insert simples, sem upsert e sem checar se já existe pendente.
+  - Falta: Índice único parcial (driver_id, order_id) WHERE status='PENDING' (DDL, precisa do dono) mais upsert ou checagem na edge. Desmarcar o [x]. · depende do dono
+- **[media] Preferências de acessibilidade (reduzir animações etc.) só aplicadas com a tela de preferências aberta** — ids: QA-154, UX-075
+  - Evidência: A PR #639 foi mergeada e criou src/hooks/useAccessibilitySettings.ts com as regras CSS em src/index.css:784-826. Só que `applyAccessibility` (useAccessibilitySettings.ts:44-53) roda apenas dentro do useEffect do hook (:58), e o hook só é usado em src/pages/UserPreferencesPage.tsx:45. Nada aplica a preferência salva na abertura do app: `getAccessibilitySettings` não tem chamador fora do hook; main.
+  - Falta: Aplicar as preferências salvas na abertura do app: chamar applyAccessibility(getAccessibilitySettings()) em src/main.tsx ou montar o hook em AppLayout.tsx. Depois, teste de recarga em outra rota.
+- **[media] E2E/Playwright do pedido com autocomplete Mapbox e rota no mapa** — ids: MB-044, MB-085
+  - Evidência: e2e/new-order-autocomplete.e2e.ts:64 e e2e/autocomplete.e2e.ts:50 fazem test.skip(!session). A sessão vem de LOVABLE_BROWSER_SUPABASE_SESSION_JSON (e2e/helpers/auth.ts:19-20), que o job E2E do ci.yml:66-70 não define. Os specs são pulados sempre na CI, então 'CI verde' não prova nada.
+  - Falta: Injetar uma sessão de teste (secret de CI) no job E2E, ou um mock do geo-gateway, para os specs rodarem de fato. · depende do dono
+- **[media] Corrigir vereditos/scorecards '100% implementado' contraditos pela produção** — ids: P-12, P-14, AI-B25
+  - Evidência: Fontes do próprio repo, do mesmo dia ou posteriores, contradizem o veredito. (1) docs/ACHADO_GATEWAY_PROXY_2026-11.md: telas de Configurações Lalamove/carteira/veículos davam 500 em produção, porque o lalamove-gateway dependia de 4 secrets inexistentes. (2) P-15: escalonamento de alertas morto desde o início (0 escalados de 1497). (3) P-16: 51 hooks órfãos; recontei hoje 49 hooks exportados em src
+  - Falta: Rebaixar o veredito do P-12 para "parcial" e referenciar P-15, o ACHADO do gateway e o P-16 como lacunas funcionais reais.
+- **[media] mensageria.md descreve errado o ledger notification_messages e a edge zapp-callback** — ids: QA-065
+  - Evidência: O erro do runbook se inverteu. Agora docs/agentes/mensageria.md:16-17 afirma que o ledger 'notification_messages' (migration 20261125120000_notification_ledger.sql) 'não existe no repo'. Só que o arquivo existe em supabase/migrations/, está aplicado (schema_migrations version 20261125120000 = true) e a tabela existe em produção (to_regclass ok, 0 linhas). A edge zapp-callback existe no repo e está
+  - Falta: Reescrever mensageria.md:14-18 e a seção 'O que ainda não existe' (:114-119) pelo estado real: ledger e zapp-callback no ar, ledger vazio (0 linhas: nenhum envio está gravando lá ainda) e as 4 tabelas de configuração já criadas. Conferir quais telas (133-138) de fato leem essas tabelas. Marcar a eta
+- **[media] deploy.md dá CI/build como quebrados, em contradição com o AGENTS.md** — ids: QA-102
+  - Evidência: PR #513 mergeada e deploy.md:17 atualizado. Mas deploy.md:81-84 ainda afirma 'Build do Vercel quebrado desde 9e04fd9' e 'CI do GitHub vermelho desde 2026-10-03', contradizendo a linha 17 do mesmo arquivo.
+  - Falta: Remover ou datar como histórico o item 3 de deploy.md:81-84 e alinhar com o estado medido.
+- **[media] github-ci.md descreve workflows/jobs/required errados** — ids: QA-104
+  - Evidência: github-ci.md:85 diz '12 jobs', mas ci.yml tem 11. github-ci.md:86 diz 'Os 7 marcados como required', enquanto :32 e :45 do mesmo arquivo dizem 10. O workflow novo migrations-pendentes.yml (são 6 em .github/workflows) não aparece no doc (grep -c = 0). AGENTS.md também ainda fala em '7 required checks'.
+  - Falta: Atualizar a tabela de workflows e jobs para 6 e 11 e unificar o número de required checks em github-ci.md e AGENTS.md. Não foi possível confirmar 7 ou 10 pela API: a branch protection devolveu 403 a este token.
+- **[media] Banner 'Secrets de notificação pendentes' fixo e botão Configurar que não faz nada (M-073)** — ids: QA-155
+  - Evidência: O banner deixou de ser fixo: agora é calculado em src/pages/AlertConfigurationsPage.tsx:64 (pendingChannels) e só aparece com canal ligado sem destino (:142). Mas o botão continua sem efeito: `<a href="#configuracoes">Configurar</a>` (:161) aponta para uma âncora que não existe (`grep -rn configuracoes src` acha só essa linha). Além disso, o cálculo olha destinatários cadastrados, não se o secret 
+  - Falta: Ligar o botão a um destino real: id na lista de cartões ou link para docs/agentes/deploy.md. Opcionalmente, checar no servidor se os secrets ZAPP/SMTP/SLACK existem, usando a edge check-external-api.
+- **[media] Limitar e paginar as consultas de motorista e avaliação (useDrivers, useReportData)** — ids: QA-175
+  - Evidência: src/hooks/useDrivers.ts:52-57 e src/pages/reports/useReportData.ts:85-90 só trocaram por .limit(5000). O PostgREST corta em max_rows, que no padrão é 1000 (supabase/config.toml não define max_rows). Com isso o corte continua silencioso e o aviso de useDrivers.ts:65 (length >= 5000) nunca dispara. useReportData.ts:75-82 ainda lê lalamove_orders e drivers sem range/limit. O próprio comentário em use
+  - Falta: Contar incidentes por motorista no banco (RPC com GROUP BY ou count exact por motorista) em vez de ler linhas. Paginar ou agregar orders e drivers em useReportData. Ajustar o teto do aviso ao max_rows real (1000).
+- **[media] Prazo (timeout) em todas as chamadas a terceiros nos 9 arquivos de integração** — ids: QA-183
+  - Evidência: Quase tudo recebeu prazo: geo-gateway providers via comPrazo, route-analyzer, geo-admin e bitrix24-process-queue. Mas supabase/functions/bitrix24-sync/index.ts:406-413 (crm.deal.list) continua com fetch sem signal; os únicos AbortSignal.timeout do arquivo estão em :119, :313 e :333. Fora da lista da etapa, também ficaram sem prazo rotate-tokens/index.ts:142, llm-wh/index.ts:73 e lalamove-webhook/i
+  - Falta: Colocar signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS) no fetch de bitrix24-sync/index.ts:406. Avaliar também rotate-tokens:142, llm-wh:73 e lalamove-webhook:597.
+- **[media] useSLAMetrics recria o canal realtime a cada render** — ids: QA-223
+  - Evidência: src/hooks/useSLAMetrics.ts:197-199 continua `const handleUpdate = useCallback(() => { query.refetch(); }, [query]);`, que é exatamente a causa citada no título (handleUpdate depende do objeto da query). O resultado de useQuery muda de identidade a cada atualização (refetchInterval de 15 s), e useSLAMetricsRealtime (useRealtimeSubscriptions.ts:408-433, deps [onUpdate]) refaz o canal. O corpo da PR 
+  - Falta: Trocar a dependência por query.refetch (estável) ou queryClient.invalidateQueries({queryKey:['sla-metrics']}); confirmar pelo log '[SLARealtime] Setting up' uma vez por montagem e corrigir a marcação no 05-PROGRESSO.
+- **[media] Busca de pedidos sem escape: vírgula ou parêntese quebram o filtro (M-123)** — ids: QA-247
+  - Evidência: O código já está na main: src/hooks/useRecentOrders.ts:38-39 usa buildOrdersFilter de src/lib/orderSearch.ts, e escapeFilterValue (:28-30) põe barra invertida antes de , ( ) . %. Pela gramática do PostgREST, a barra invertida só escapa dentro de valor entre aspas duplas, que era a recomendação do revisor. Sem aspas, `a\,b` continua dividindo na vírgula. Além disso, a busca com mais de uma palavra 
+  - Falta: Envolver cada valor em aspas duplas, escapando " e \ (por exemplo `customer_name.ilike."%Silva, Maria%"`), e montar a busca de várias palavras com `and(or(...),or(...))`, ou encadear um `.or()` por palavra. Validar com um request real a /rest/v1/lalamove_orders usando 'Silva, Maria' e 'joao silva'.
+- **[media] A cadeia de migrations não roda do zero: três arquivos referenciam objetos inexistentes** — ids: QA-271
+  - Evidência: A PR #736 (891b607) moveu os 3 arquivos para supabase/migrations/_superseded/. O _superseded/README.md afirma que 'nenhum deles consta no ledger de produção', mas é falso: a consulta SELECT em supabase_migrations.schema_migrations devolve 20250102000002, 20251226000004 e 20261121201800. O check-migration-drift.mjs:250-275 exige tombstone registrado (kind ledger-archive/registered-tombstone, com ar
+  - Falta: Criar os tombstones na pasta raiz mais as entradas registered-tombstone em migration-evidence.json, ou documentar a exceção. Corrigir o README de _superseded. Rodar check-migration-drift com DESTINO_URL e `supabase db reset` local. Marcar no 05.
+- **[media] ETA_DELAY — emissor do job-worker (maybeEmitEtaDelay)** — ids: GM-050
+  - Evidência: job-worker/index.ts:789 seleciona `delivery_contact_name, delivery_contact_phone` de lalamove_orders, mas essas colunas não existem em produção (information_schema.columns) nem em nenhuma migration (grep vazio). O PostgREST devolve erro, `order` vem null e a função retorna false em silêncio (:792) — esse emissor nunca dispara. O ETA_DELAY ainda nasce pelo trigger SQL (pg_proc geo_evaluate_tracking
+  - Falta: Remover as duas colunas inexistentes do select (ou criá-las) e decidir uma única fonte de tolerância (geo_defaults vs alert_configurations.LATE_DELIVERY); consolidar as duas seções '50' do plano.
+- **[media] Gravação conforme M2 (coordenada da cotação, geocode_provider='lalamove')** — ids: MB-039
+  - Evidência: lalamove-api/coordinates.ts:74 e :86 usam `preferred?.pickupGeocodeProvider ?? 'lalamove'`, e lalamove-api/index.ts:879-881 passa `requestMetadata.geocodeProvider` (NewOrderDialog.tsx:459 manda pickupGeo.provider). Resultado: um pedido do formulário grava geocode_provider='mapbox' numa coordenada que veio da cotação Lalamove. Isso contradiz as etapas 17/39 e torna a query de aceite da etapa 97 fal
+  - Falta: Separar o 'provedor do endereço' do 'provedor da coordenada' (gravar o autocomplete só em place_id/metadata e manter geocode_provider='lalamove'), usar o provedor certo da entrega e testar com um pedido real.
+- **[media] Tela /settings/maps: célula desabilitada quando o provedor não oferece a função** — ids: MB-063
+  - Evidência: A rota existe (App.tsx:200) e o menu também (sidebar-config.ts:82). Mas MapsSettingsPage.tsx:75 declara `snap: { mapbox: true, google: true }`, enquanto providers/google.ts:62-64 não inclui snap em `supports`. A UI deixa o admin escolher Google para snap, e o gateway não atende; GEO_PENDENCIAS.md:12 confirma que snap é só Mapbox. O PARITY_ROWS (:117-121) também sugere que o Google faz snap via Roa
+  - Falta: Mudar FUNCTION_SUPPORT.snap.google para false (com tooltip), ou implementar snap no provider Google.
+- **[media] Mídia recebida → lalamove_stop_proofs** — ids: MSG-116
+  - Evidência: O doc diz que a foto vai para lalamove_stop_proofs, mas zapp-callback/inbound-exec.ts:169-174 devolve skipped 'comprovante_sem_tipificacao' e não grava nada. A foto de avaria também não é anexada ao incidente.
+  - Falta: Tipificar a parada (POP/POD), gravar em lalamove_stop_proofs e anexar a avaria ao driver_incidents.
+- **[media] Repo × ledger: 3 versões só no ledger (arquivos movidos para _superseded) e README que afirma o contrário** — ids: MIG-SUPERSEDED
+  - Evidência: Comparação feita: as 229 migrations do topo do repo estão todas no ledger, e o ledger tem 232 versões. As 3 versões só no ledger são 20250102000002 (cache_system_complete), 20251226000004 (create_cache_views) e 20261121201800 (indices_alert_id_created_by), justamente as aposentadas em _superseded/ pela PR #736 (891b607). O README de _superseded diz que nenhuma consta no ledger, o que é falso: as 3
+  - Falta: Corrigir o README de _superseded. Criar stubs no-op no topo (padrão de 20241231000001) para as 3 versões ou documentar a exceção no checker scripts/db-audit/check-migration-drift.mjs.
+- **[media] Limpeza automática da job_queue documentada como ativa mas não agendada** — ids: DT-07
+  - Evidência: cron.job (18 jobs) não tem cleanup-old-jobs; função public.cleanup_old_jobs(p_days_old=30) existe. Agendamento só nas migrations antigas 20251226000003/20251226010001 (DDL da modelagem antiga). job_queue tem 2.979 linhas desde 21/11, incl. 678 FAILED 'Unknown job type: route_plan'.
+  - Falta: Migration agendando cron.schedule('cleanup-old-jobs', ..., 'select public.cleanup_old_jobs(30)'). · depende do dono
+- **[media] Logger aprimorado (níveis, batch para banco, PerformanceLogger, alertas críticos) não existe** — ids: DT-15
+  - Evidência: src/utils/logger.ts tem 34 linhas (console em dev + captureError); grep logger-enhanced/PerformanceLogger/measurePerformance em src = 0; tabela system_logs não existe (SQL). Exemplo de check-external-api com GET /v3/ping Bearer está superado pelo código (check-external-api/index.ts:169-172, M-037).
+  - Falta: Reescrever o doc conforme o real (errorMonitoring + healthChecks) ou implementar o logger descrito.
+- **[media] Sistema de cache descrito não bate com o real (hooks, frequência, doc completo)** — ids: DT-16
+  - Evidência: MVs reais: driver_stats_cache, delivery_metrics_cache, hourly_metrics_cache; refresh-cache-views roda '3 * * * *' (horário); useRiskDistribution/useDriverStats/useHourlyStats não existem (src/hooks/useCachedStats.ts:63-293 tem outros nomes); docs/CACHE_SYSTEM_FULL.md inexistente; useCachedStats só é usado em src/pages/CacheStatusPage.tsx (dashboard não consome o cache).
+  - Falta: Ligar dashboards às MVs ou corrigir o doc; remover link para CACHE_SYSTEM_FULL.
+- **[media] Rate limit documentado em evaluate-driver e route-analyzer não existe** — ids: DT-25
+  - Evidência: grep rate/429 em evaluate-driver/index.ts e route-analyzer/index.ts: nenhum limitador (route-analyzer só repassa o 429 do provedor, index.ts:208); só lalamove-webhook tem limite em memória (index.ts:29-32). route-analyzer consome IA paga.
+  - Falta: Implementar limite por usuário em route-analyzer (no mínimo) ou corrigir o doc.
+- **[media] Levantamento/Funcionalidades listam componentes, hooks e dados que não existem mais** — ids: DT-39
+  - Evidência: Arquivos inexistentes: SwipeableApprovalCard.tsx (swipe de aprovação mobile), useOfflineStorage.ts (armazenamento offline), GlobalSearchAdvanced.tsx, HeroMetric.tsx, useApprovalActionsEnhanced.ts, useDriverEvaluations.ts, RiskCalculatorService.ts, RealtimeAlerts.tsx, HeatMap.tsx etc. Tabela de edges marca JWT ❌ em todas, mas config.toml declara verify_jwt=true para get-mapbox-token, lalamove-api, 
+  - Falta: Regenerar o inventário a partir do código (scripts/inventario) e apagar o que foi removido.
+- **[baixa] Docs de deploy (DEPLOYMENT.md/README) ainda descrevem produção e rollback pela Lovable** — ids: QA-064, DT-44
+  - Evidência: PR #476 mergeada. banco.md não cita mais DEPLOYMENT.md como fonte (banco.md:52 aponta apply-migrations.yml). DEPLOYMENT.md:3-6 marca o fluxo Lovable como antigo e :56 removeu o /health. README.md:31-41 tem a tabela de gatilhos real. Sobra docs/DEPLOYMENT.md:98-101 '### Via Lovable UI — Acessar Deployments / Redeploy' como rollback vigente, mas o front hoje está no Vercel.
+  - Falta: Trocar o rollback 'Via Lovable UI' de docs/DEPLOYMENT.md:98-101 pelo rollback do Vercel (promote do deploy anterior) e, para edges, pelo revert + deploy-edges.yml.
+- **[baixa] bitrix24-process-queue processa a fila sem reservar a linha** — ids: QA-199
+  - Evidência: O refresh de token ficou condicional (bitrix24-process-queue/index.ts:142-148), mas a linha da fila continua sem reserva: o código busca sync_status='pending' em :43-46 e processa em :192 sem passar para 'processing' e sem FOR UPDATE SKIP LOCKED. A deduplicação de atividade (:247-252) lê as atividades existentes e só depois chama crm.activity.add. Duas execuções simultâneas leem antes de qualquer 
+  - Falta: Reservar a linha antes de processar: UPDATE ... SET sync_status='processing' WHERE id=? AND sync_status='pending' RETURNING (ou RPC com SKIP LOCKED). Só processar o que foi reservado.
+- **[baixa] docs/DATA_DICTIONARY.md diverge do schema (escala do score de risco e enums)** — ids: QA-287
+  - Evidência: risk_score e alert_type (17) batem com a produção. Mas DATA_DICTIONARY.md:14-16 lista 8 valores de order_status, e enum_range(null::order_status) na produção devolve 11: QUOTED, ASSIGNING_DRIVER e DELIVERING estão faltando. O próprio 05 registra 'order_status de 4 para 8'. Na produção, driver_approval_queue e driver_evaluations têm CHECK risk_score 0-100, e drivers tem 0-10. O dicionário não regis
+  - Falta: Acrescentar os 3 valores de order_status e registrar que as tabelas driver_approval_queue e driver_evaluations usam 0-100.
+- **[baixa] /unauthorized com botão solicitar acesso** — ids: FE-059
+  - Evidência: src/pages/UnauthorizedPage.tsx:77: o mailto vai para 'admin@lalamove.local', domínio .local fixo no código que não entrega e-mail. O doc pedia 'e-mail/Slack configurado'.
+  - Falta: Ler o destino de config/env (e-mail real do admin ou Slack). · depende do dono
+- **[baixa] Link de rastreamento pela fonte oficial** — ids: FE-076
+  - Evidência: src/components/dashboard/BatchActionsToolbar.tsx:62 ainda monta o fallback `https://track.lalamove.com/${o.lalamoveId}`. A evidência do doc ('rg só em phone.ts') é falsa.
+  - Falta: Remover o fallback e omitir pedidos sem shareLink.
+- **[baixa] escapeHtml unificado em src/lib/html.ts** — ids: FE-002
+  - Evidência: rg 'function escapeHtml' src retorna 2: src/lib/html.ts:8 e uma cópia nova em src/utils/exportUtils.ts:90. A evidência do doc ('1 ocorrência') é falsa hoje.
+  - Falta: Fazer exportUtils importar de @/lib/html e apagar a cópia.
+- **[baixa] Fechamento — docs com estado real** — ids: GM-100
+  - Evidência: Docs contraditórios com a produção: docs/GEO_PENDENCIAS.md:16-17 diz 'Google nunca ativado, falta GOOGLE_MAPS_SERVER_KEY' — o secret existe (list_secrets) e houve 62 chamadas Google em 21-22/11 (geo_usage); GEO_PENDENCIAS.md item 4 manda remover mapbox-proxy em produção — ela já não existe (list_edge_functions). PLANO linha 247 diz que o apply de 20261122130100 está pendente — está aplicado. ANALI
+  - Falta: Reescrever GEO_PENDENCIAS.md e trechos do PLANO/ANALISE/GOOGLE_MAPS.md com o estado verificado.
+- **[baixa] geo_price_list Mapbox completa** — ids: MB-012
+  - Evidência: Em produção, geo_price_list (provider=mapbox) tem 11 SKUs, mas isochrone e tilequery estão com free_quota_month=0. A tabela de fatos do próprio plano (linha 120) diz que Isochrone tem 100k grátis. O efeito já aparece em geo_usage: isochrone 4 chamadas = US$ 0,008 e tilequery 4 = US$ 0,008, custo que deveria ser zero dentro da faixa grátis. A faixa grátis do Tilequery: NÃO VERIFICADO.
+  - Falta: Migration corrigindo free_quota_month de isochrone (100000) e conferir tilequery no pricing oficial.
+- **[baixa] Lista do que ficou off/para depois (GEO_PENDENCIAS.md)** — ids: MB-100
+  - Evidência: GEO_PENDENCIAS.md está desatualizado. :17-18 'Google nunca ativado, falta GOOGLE_MAPS_SERVER_KEY': a chave existe. :33 'Remover a edge mapbox-proxy em produção': list_edge_functions já não tem mapbox-proxy. :37-39 'GitHub Actions com budget esgotado': CI verde desde 21/11. :25 diz que o estilo é streets-v12, enquanto MAPBOX.md diz dark-v11/satellite-streets-v12.
+  - Falta: Atualizar GEO_PENDENCIAS.md: tirar os itens resolvidos e deixar as pendências reais (sk., allowedUrls, fallback google, aceites).
+- **[baixa] Runbook docs/agentes/mensageria.md** — ids: MSG-144
+  - Evidência: O runbook existe, mas está desatualizado: mensageria.md:43 diz que messaging_usage está 'pendente de DDL' e :71 diz que a tela de Opt-outs está 'pendente de DDL'. As duas já existem na produção.
+  - Falta: Atualizar o runbook com o estado real.
+- **[baixa] CRON_JOBS.md diverge de cron.job em produção** — ids: DT-08
+  - Evidência: Produção tem cleanup_observability_logs_daily, geo-budget-notify (0 */6), notification_messages_scrub_bodies (25 4), rollup-contract-version-usage (30 0 3 * *) que o doc não lista; doc lista cleanup-processing-logs '0 4 * * *' mas o real é cleanup_processing_logs_daily '35 3 * * *' (jobid 50, nunca executou ainda); cleanup-old-jobs listado mas inexistente.
+  - Falta: Regenerar a tabela a partir de cron.job.
+- **[baixa] Docs de fila citam RPCs e hooks que não existem / não fazem o que dizem** — ids: DT-14
+  - Evidência: pg_proc não tem get_queue_stats, monitor_queue_health, get_queue_statistics, cron_job_run_history; useProcessQueue (src/hooks/useJobQueue.ts:233-244) só invalida cache, não processa a fila.
+  - Falta: Corrigir docs para get_next_jobs/get_cron_jobs_health/useQueueStatistics reais ou criar as RPCs.
+- **[baixa] Postman collection citada não existe** — ids: DT-26
+  - Evidência: ls docs/postman-collection.json → arquivo inexistente.
+  - Falta: Gerar a coleção ou remover a referência.
+- **[baixa] README descreve camada de serviços e rotas que não existem** — ids: DT-40
+  - Evidência: src/services só tem errorMonitoring.ts — ApprovalService, DriverEvaluatorService, IncidentService, RiskCalculatorService não existem (grep = 0; score vive em evaluate-driver). Rotas /sla-dashboard e /notifications não existem (reais: /sla, /notification-history); ~30 rotas reais ausentes da tabela.
+  - Falta: Atualizar README.
+- **[baixa] route-analyzer libera operator, mas a UI e o comentário dizem admin/manager** — ids: DT-45
+  - Evidência: route-analyzer/index.ts:67 requireRole(['admin','manager','operator']) vs AIRouteChatbot.tsx:30-32 ('A edge route-analyzer exige admin/manager') e gate isManagerOrAbove — operator consegue chamar a IA paga direto.
+  - Falta: Alinhar o papel na edge (tirar operator) ou corrigir o comentário/UI.
+
+## iniciado_abandonado (25)
+- **[alta] E2E obrigatório não exercita RBAC/MFA: injetar sessão autenticada no CI** — ids: QA-027, PR-440
+  - Evidência: PR #440 (claude/infra-e2e-sessao-injetada-261128-1610) fechada sem merge. e2e/helpers/auth.ts:19-20 lê LOVABLE_BROWSER_SUPABASE_STORAGE_KEY/SESSION_JSON. e2e/rbac.e2e.ts:63,77 e e2e/mfa.e2e.ts:29,38 fazem test.skip(!session). grep 'E2E_|storageState|SESSION' em .github/workflows/ci.yml → 0 ocorrências, ou seja, o CI não injeta sessão.
+  - Falta: Criar um usuário de teste por papel. Gravar a sessão como secret do GitHub (precisa do dono). Injetar no job E2E do ci.yml e trocar o skip por falha quando faltar sessão no CI. · depende do dono
+- **[alta] Score de risco: fórmula e faixas divergentes do documento (mais fatores podem baixar o score)** — ids: QA-091, PR-502
+  - Evidência: PR #502 fechada sem merge. supabase/functions/evaluate-driver/index.ts:265-267 ainda faz 'Math.min(10, totalScore / factors.length)', ou seja, divide pelo número de fatores disparados. Só os cortes 2,5/5/7,5 mudaram, na etapa 120.
+  - Falta: Trocar a média por uma soma ponderada com divisor constante, com teste de mesa (motorista A x motorista B). Antes, decidir com o dono a fonte do fator de recência e a recalibragem dos bloqueios. · depende do dono
+- **[alta] Tolerância de atraso do ETA usa o intervalo entre alertas como regra de negócio** — ids: QA-092, PR-503
+  - Evidência: PR #503 fechada sem merge. supabase/functions/job-worker/index.ts:805-810: thresholdMin = min_interval_seconds/60. A edge não lê geo_defaults.late_tolerance_min.
+  - Falta: Fazer o job-worker ler a tolerância de geo_defaults.late_tolerance_min e deixar min_interval_seconds só como antispam. Ajustar o eta-delay.test.ts.
+- **[alta] Aprovação de motorista atômica e com registro do autor** — ids: QA-122, PR-533, FE-066
+  - Evidência: PR #533 (RPC transacional) fechada sem merge. src/hooks/useApprovalActions.ts:124,167,207,239 grava status, reviewed_at e decision_notes, mas não reviewed_by. Fila e motorista seguem em updates separados.
+  - Falta: Gravar reviewed_by=auth.uid() já, e criar a RPC atômica junto com o item 3 da etapa 094 (DDL, precisa do dono). · depende do dono
+- **[alta] Fallback temporizado WhatsApp→SMS sem consumidor** — ids: QA-147, MSG-090
+  - Evidência: A PR #572 (mergeada) seguiu a opção (b): docs/agentes/mensageria.md:90-108 agora diz 'Não está no ar'. O código continua sem chamador: `grep shouldFallback|resolveChannels|applyQuietHours|suppressionReason` fora dos testes só acha as definições em supabase/functions/_shared/messaging/router.ts:132,172,254,328. A opção (b) também pedia anotar em docs/pendencias/, e não há item lá (grep shouldFallba
+  - Falta: Implementar a opção (a): enfileirar job em job_queue com next_retry_at = agora + fallback_after_min, com dedup pelo clientMessageId e cancelamento pelo zapp-callback quando chegar a confirmação de leitura. Enquanto isso, criar o item em docs/pendencias/.
+- **[alta] Integração Bitrix24 via SPA 1690 (crm.item + bitrix24_spa_sync) em vez de deals** — ids: AI-1.7, AI-B21
+  - Evidência: A tabela existe em produção (colunas order_id, spa_id, last_stage...), mas grep de bitrix24_spa_sync em supabase/functions não acha nada: nenhum código a usa.
+  - Falta: Ligá-la à edge bitrix24-spa-sync (AI-6.1).
+- **[media] Webhook grava antes de autenticar, rate limit só em memória e sem retenção de webhook_events** — ids: QA-050, PR-462
+  - Evidência: PR #462 (fix-webhook-ruido-e-retencao) fechada sem merge. lalamove-webhook/index.ts:82 ainda usa 'const rateLimitStore = new Map' e :231/:298/:321 fazem insert em webhook_events nas recusas. Em produção, webhook_events recebe linhas SIGNATURE_MISSING todo dia (59 em 04/12, 6 em 05/12). Nenhuma função de limpeza toca webhook_events: pg_get_functiondef de cleanup_old_observability_logs, run_daily_cl
+  - Falta: Agregar falhas por janela em vez de 1 linha por request. Usar rate limit compartilhado (rate_limit_logs ou contador por chave/janela). Criar migration de retenção com cron (DDL, aprovação do dono). · depende do dono
+- **[media] Auditoria de MFA nunca grava (log_mfa_session usa coluna aal_level inexistente)** — ids: QA-096, PR-507
+  - Evidência: PR #507 fechada sem merge. Na produção, pg_get_functiondef(log_mfa_session) ainda faz INSERT em (user_id, aal_level, ...). information_schema mostra que mfa_sessions não tem aal_level, e factor_id e expires_at são NOT NULL. Nenhum trigger usa a função (pg_trigger vazio). count(mfa_sessions)=0.
+  - Falta: Migration que corrija a função (ou a coluna), mais um ponto de chamada real na verificação TOTP. É DDL, precisa do dono. · depende do dono
+- **[media] Schema local divergente: CREATE TABLE IF NOT EXISTS antigo torna migrations de restauração no-op** — ids: QA-097, PR-508
+  - Evidência: PR #508 fechada sem merge. A parte de cache_refresh_log se resolveu indiretamente: 20250102000002_cache_system_complete.sql foi para supabase/migrations/_superseded/ (PR #736). A de audit_log continua: 20251226000002_create_audit_log.sql:4 cria 'user_id UUID REFERENCES auth.users(id)' sem ON DELETE, e 20261121192500_restore_audit_log.sql:17 vira no-op num banco do zero. Na produção o FK está SET N
+  - Falta: Bloco de normalização depois do CREATE IF NOT EXISTS de audit_log (DROP/ADD CONSTRAINT com ON DELETE SET NULL). Depois, conferir com supabase db reset. · depende do dono
+- **[media] Jobs de teste de banco fora dos required e integração não espera o deploy das edges** — ids: QA-112, PR-522
+  - Evidência: Correção 1: os docs e o scripts/ci/github-settings-baseline.json:57 registram 10 required checks. Não deu para confirmar pela API (403). Correção 2: PR #522 fechada sem merge. ci.yml não tem passo 'Esperar o deploy das edges' (grep vazio), e o job edge-integration-tests (ci.yml:288-314) roda na main contra a produção e falha hoje.
+  - Falta: Adicionar a espera pelo deploy-edges do mesmo SHA, ou tirar a dependência da produção, no job de integração. Mexe em workflow, então precisa do dono. · depende do dono
+- **[media] Lockout de login por IP nunca dispara (IP sempre undefined)** — ids: QA-123, PR-534
+  - Evidência: PR #534 fechada sem merge. src/hooks/useLoginLockout.ts:23,51 envia 'p_ip_address: undefined'. Na produção, count(blocked_ips where reason like 'Excesso de tentativas%') = 0.
+  - Falta: Capturar o IP no servidor (edge ou RPC lendo o header) e passá-lo a check_login_lockout_v2/record_failed_login_v2. Precisa do dono. · depende do dono
+- **[media] Guardian/OrdersTable tratam o limiar configurado como desvio medido** — ids: QA-125, PR-536
+  - Evidência: PR #536 fechada sem merge. src/components/dashboard/OrdersTable.tsx:50-55 ainda usa 'stalled_threshold_minutes > 15' e 'route_deviation_threshold_minutes > 15'. src/hooks/usePredictiveAnalysis.ts:54-57 usa o limiar como 'deviation'.
+  - Falta: Ler os alertas abertos (alerts DRIVER_STOPPED/ROUTE_DEVIATION, is_dismissed=false) ou active_tracking em vez do limiar.
+- **[media] Eventos sem mudança de status gravam transição falsa para ON_GOING** — ids: QA-130, PR-538
+  - Evidência: PR #538 fechada sem merge. lalamove-webhook/index.ts:905, :978, :1007 e :1072 gravam lalamove_status_history com status 'ON_GOING' fixo para ORDER_REPLACED, ORDER_EDITED e ORDER_AMOUNT_CHANGED.
+  - Falta: Gravar o status atual lido do pedido, ou não gravar transição, nesses 4 eventos.
+- **[media] Raio/ETA de aproximação validados só no navegador; faixa obrigatória no banco** — ids: QA-138, PR-550
+  - Evidência: PR #549 mergeada: _shared/schemas.ts:902-903 tem int().min(50).max(5000) e min(1).max(60), mais approachRange.test.ts. O passo 3 (CHECK no banco, PR #550) foi fechado sem merge: na produção, lalamove_orders não tem constraint de approach.
+  - Falta: Migration com CHECK de faixa em approach_radius_m e approach_eta_min. É DDL, precisa do dono. · depende do dono
+- **[media] Chaves de query centralizadas e invalidação pelas mutations** — ids: FE-078, FE-174
+  - Evidência: src/lib/queryKeys.ts (fábrica qk) existe, mas 0 arquivos importam o módulo (grep lib/queryKeys = vazio), então é código morto. useTestNotification.ts tem useMutation sem invalidate (pode ser intencional).
+  - Falta: Adotar qk nos hooks de pedidos, motoristas e aprovações, ou apagar o arquivo.
+- **[media] axe (acessibilidade) no e2e/CI** — ids: FE-134, UX-096
+  - Evidência: @axe-core/playwright está no package.json:101, mas nenhum spec o usa (grep axe em e2e: 0; não existe e2e/a11y.e2e.ts)
+  - Falta: Criar e2e/a11y.e2e.ts para as 6 rotas
+- **[media] Componente IconButton com label obrigatório** — ids: FE-113
+  - Evidência: src/components/ui/icon-button.tsx existe (label obrigatório), mas nenhum arquivo o importa; ainda há 100 <Button size="icon"> em src
+  - Falta: Migrar os botões para IconButton
+- **[media] Revisão mensal do plano** — ids: FE-190
+  - Evidência: A tabela de Status (doc:892-898) parou em 22/11/2026 e se contradiz (12/190 numa linha, 9/190 na seguinte); na faixa 96-190 só a etapa 98 está [x], mas este levantamento achou 10 outras já entregues; o cabeçalho não tem 'Status em <data>'
+  - Falta: Reunião com o dono e atualizar o plano e o docs/planos/README.md com o status real · depende do dono
+- **[media] Pre-commit hook ativo** — ids: SC-9
+  - Evidência: scripts/pre-commit-secrets.sh existe, mas não há .husky, .lintstagedrc nem lint-staged no package.json, ou seja, o hook nunca é instalado. O próprio AGENTS.md diz 'Não há hook commit-msg instalado (sem husky)'. A auditoria de 09/2026 citava lint-staged, que foi removido.
+  - Falta: Instalar o hook (simple-git-hooks ou husky) chamando pre-commit-secrets.sh, ou declarar que a CI (PR #729) substitui o hook.
+- **[baixa] useDriver e useDriverIncidents sem consumidor; mutations não invalidam ['driver', id]** — ids: QA-290
+  - Evidência: A PR #697 (d992ee9) foi mergeada: invalidava ['driver', id] nas mutations e registrava a triagem no P-16. A PR #714 (44e7f27) reverteu tudo: useDrivers.ts e P-16 têm -21/-7 linhas nesse commit. Hoje src/hooks/useDrivers.ts:274-276 `invalidateQueries({ queryKey: ['drivers'] })` vem sem ['driver', id], e o P-16 não tem a seção 'Triados na etapa 290'.
+  - Falta: Reaplicar o diff da #697 (useDrivers.ts + P-16) ou apagar os dois hooks com fetchDriverById/fetchIncidentsByDriver.
+- **[baixa] Scripts legados que criam policy USING(true) / GRANT ALL TO anon ainda no repo** — ids: PD-SCRIPTS-PERMISSIVOS
+  - Evidência: scripts/apply-sql-via-management-api.ts tem 3 ocorrências de "TO anon"/"USING (true)". Os irmãos (apply-rls-fix.ts, apply-final-sql.ts, fix-dashboard-via-api.ts etc.) seguem soltos em scripts/. Nenhum segredo literal hoje (grep por JWT/sbp_/sb_secret só acha o detector e a fixture).
+  - Falta: Remover ou arquivar os scripts one-off perigosos de scripts/ (ou mover para scripts/legacy com aviso). Hoje só documentados.
+- **[baixa] LalamoveV3Explorer: remover ou ligar à lalamove-api com admin** — ids: AI-5.5
+  - Evidência: src/pages/lalamove/LalamoveV3Explorer.tsx usa useV3CallMutation, que vai pela passagem genérica do gateway. Segundo o PLANO_ESTADO, essa passagem responde 501 desde a #130. A tela segue ligada (LalamoveSettingsPage).
+  - Falta: Remover a tela ou rotear para ações reais.
+- **[baixa] Notificações offline (push / background sync)** — ids: DT-28
+  - Evidência: public/sw.js:245 (sync) e :279 (push) têm handlers, mas não há pushManager.subscribe nem sync.register em src (grep = 0) nem chave VAPID/edge de push — código morto.
+  - Falta: Assinatura push + VAPID + envio pela edge, ou remover handlers.
+- **[baixa] Sistema de conquistas (gamificação) é código morto** — ids: DT-38
+  - Evidência: AchievementsProvider (useAchievementsSystem.tsx:253) nunca é montado e useApprovalAchievements (:376) nunca é chamado — único outro arquivo que cita o hook é um comentário em useAuth.tsx:30.
+  - Falta: Ligar o provider e os gatilhos de aprovação ou remover o código.
+- **[baixa] Flag driver_auto_evaluation existe mas nenhum código a lê** — ids: DT-41
+  - Evidência: SQL feature_flags: driver_auto_evaluation is_enabled=false; grep em src/supabase só acha testes; lalamove-webhook/index.ts:593-598 avalia sempre, ignorando a flag.
+  - Falta: Respeitar a flag no webhook ou apagá-la.
+
+## parcial (179)
+- **[alta] Tradução única de status Lalamove→enum aplicada em todos os pontos de escrita** — ids: QA-074, QA-075, QA-076, PR-486-487
+  - Evidência: O código está corrigido (PR #620 mergeada): syncOrderToDatabase usa mapLalamoveStatus e não grava status desconhecido (lalamove-api/index.ts:473-479), e o retorno null conta como erro (:661-664). Mas a sincronização 'periódica' não roda: nenhum cron.job com 'sync' e nenhum job do tipo sync em job_queue (só route_plan/eta_refresh/geo_backfill/notification; o último é de 24/11). O sintoma que a etap
+  - Falta: Agendar o sync (cron que enfileire job 'sync' ou chame lalamove-api action=sync; mexer em cron é regra 8). Rodar uma vez para reconciliar os 37 pedidos presos. Corrigir os dados legados com o dono (DML em produção). · depende do dono
+- **[alta] usage_ratio em escalas diferentes: painel de Quota mostra 0,9% no lugar de 90%** — ids: QA-095, PR-506-561-741
+  - Evidência: PRs #506 e #561 fechadas sem merge. As edges foram unificadas por outra via (PR #680, etapa 205): _shared/lalamove-rate-limits.ts:15,72 grava uma fração de 0 a 1, e o trigger usa >= 0.95. Mas src/pages/LalamoveQuotaPage.tsx:226,294 exibe `${usage_ratio}%`, então 0,9 aparece como '0.9%', e useLalamoveQuota.ts:181 arredonda a fração com toFixed(1). A coluna é NUMERIC(5,2). lalamove_rate_limits está 
+  - Falta: Multiplicar por 100 na exibição e no gráfico do painel, ou padronizar em percentual. Adicionar teste do hook com valor 0.9 esperando 90%.
+- **[alta] CSP: headers em report-only e depois enforce** — ids: FE-006, FE-007, DT-24
+  - Evidência: vercel.json:19 já tem Content-Security-Policy-Report-Only com report-uri para a edge telemetry-csp-report, que está ACTIVE em produção. O <script> inline continua em index.html:41-56, e os onload inline das fontes em index.html:75-76 também. Com isso, script-src 'self' vai gerar violação. Header em produção NÃO VERIFICADO: curl na URL de produção recebeu 302.
+  - Falta: Tirar o script inline do manifest e os onload inline; confirmar o header em produção e acompanhar 7 dias de violações. · depende do dono
+- **[alta] Dono único do token UAPI (UAPI Session Worker)** — ids: AI-B8, AI-4.2r
+  - Evidência: lalamove-token-refresh/index.ts:322-326 diz que agora 'só vigia' e que quem renova é scripts/uapi-collector/collect.mjs, mas o caminho de proxy continua lá (:41, :327-328). lalamove-uapi/index.ts:210-231 (getActiveToken) também renova e grava em lalamove_uapi_sessions, então ainda há dois donos.
+  - Falta: Tirar a renovação de dentro do lalamove-uapi e o ramo de proxy do worker.
+- **[alta] audit_log aberto: leitura sem papel e escrita por authenticated** — ids: QA-017
+  - Evidência: Em produção: audit_log_select exige admin/manager (ok); create_audit_log tem ACL só postgres+service_role (ok). Porém a policy audit_log_insert continua 'TO authenticated WITH CHECK (user_id = auth.uid())'. O caminho recomendado do plano (04-PLANO.md:530+) pedia restringir o INSERT a service_role ou remover a policy. Hoje qualquer usuário logado consegue forjar registro de auditoria com o próprio 
+  - Falta: Migration aditiva com DROP POLICY audit_log_insert (o único produtor, geo-admin, usa service_role). DDL, aprovação do dono. · depende do dono
+- **[alta] Fila de aprovação aceita decisão sobre decisão / desfazer destrava blacklist** — ids: QA-094
+  - Evidência: PR #505 mergeada: as guardas .eq('status','PENDING') e o desfazer condicionado estão em src/hooks/useApprovalActions.ts. O próprio progresso registra que o item 3 (RPC atômica) 'segue com o dono'. Hoje são dois updates separados (fila e motorista), sem transação.
+  - Falta: Criar a RPC transacional de decisão (DDL, aprovação do dono). Pode ser feita junto com a etapa 122. · depende do dono
+- **[alta] Mover os totais dos painéis para count exact no banco** — ids: QA-215
+  - Evidência: Feito em useDeliveryMetrics: src/hooks/useDeliveryMetrics.ts:44-73 agora usa count:'exact', filtro de 90 dias e paginação de 1000 em 1000. Faltam os demais: src/hooks/useAnalyticsData.ts:56-63 continua baixando lalamove_orders, driver_approval_queue e alerts sem count nem paginação (o teto do PostgREST corta o total); src/hooks/useErrorLogs.ts:145-157 useErrorStats calcula total = logs.length sobr
+  - Falta: Trocar em useAnalyticsData.ts e useErrorStats os totais por select('id',{count:'exact',head:true}) por métrica, e conferir com select count(*).
+- **[alta] Bloqueio de login no servidor** — ids: FE-005
+  - Evidência: Prod: existem check_login_lockout_v2/record_failed_login_v2 (SECURITY DEFINER), mas is_login_locked não existe. clear_login_attempts: anon=false, mas authenticated=true. O front ainda chama clear_login_attempts e ignora o error (src/hooks/useLoginLockout.ts:77). O bloqueio continua só no cliente: /config/auth com hook_password_verification_attempt_enabled=false, então quem chama o GoTrue direto nã
+  - Falta: Fazer o bloqueio valer no servidor (hook de verificação de senha do GoTrue ou edge de login), revogar EXECUTE de clear_login_attempts para authenticated, tirar a chamada clear_* do front e limitar o abuso de record_failed_login_v2 por anon. · depende do dono
+- **[alta] errorMonitoring sem escrita anônima** — ids: FE-008
+  - Evidência: Feito: pg_policies de runtime_error_logs só para authenticated (INSERT para todos; SELECT só admin/manager; UPDATE/DELETE só admin), e o front usa o token da sessão (src/services/errorMonitoring.ts:69). Falta: o padrão ler-somar-gravar continua via fetch REST (:73-96); a RPC upsert_runtime_error não existe em produção; user_id vem do cliente (:125). Como o UPDATE é só de admin, um operador não con
+  - Falta: Criar a RPC upsert_runtime_error SECURITY DEFINER (incremento atômico, user_id=auth.uid()) e usá-la no front. · depende do dono
+- **[alta] Headers de segurança e cache no Vercel** — ids: FE-159
+  - Evidência: vercel.json já tem nosniff, Referrer-Policy, Permissions-Policy, HSTS, immutable em /assets e SPA fallback; a CSP só está em Content-Security-Policy-Report-Only (enforce depende das etapas 6-7)
+  - Falta: Passar a CSP para enforce depois do período de report-only (decisão D7) · depende do dono
+- **[alta] Testes de autenticação e RBAC** — ids: FE-182
+  - Evidência: Existem ProtectedRoute.test.tsx, ProtectedRoute.mfaDefault.test.tsx, useAuth.cache.test.tsx, useLoginLockout.test.ts e usePermissions.test.ts; falta o teste de useMFA (find *mfa* só acha o do ProtectedRoute)
+  - Falta: Teste do hook useMFA
+- **[alta] Cabeçalho lê o título da config** — ids: UX-003
+  - Evidência: AppLayout.tsx:51-67 (etapa 213 de outro plano): fallback pelo label do menu (menuTitleByPath), mas ainda `pageConfig[pathname] ?? ... ?? 'Dashboard'`, lookup exato sem matchPath (rota com parâmetro cai em 'Dashboard'); sem config de rotas nem teste que percorra todas as rotas
+  - Falta: Trocar por matchRoute(ROUTES) com matchPath e teste que falhe se alguma rota cair no default
+- **[alta] Teste de cobertura BR do Search Box (decide M1)** — ids: MB-036
+  - Evidência: O script foi rodado: docs/MAPBOX.md mostra 30/50 (60%) nos dois modos e 6/50 respostas em outra cidade com confiança high/medium. M1 não foi decidido. A base real do Bitrix24 com CEP nunca foi medida, a 'confirmação visual no mapa antes de salvar' não foi implementada (NÃO VERIFICADO no NewOrderDialog) e a autocomplete de produção continua 100% Mapbox (geo_settings.autocomplete=mapbox/mapbox).
+  - Falta: Rodar searchbox-coverage.ts com a lista real do Bitrix24 e com Google (a chave já existe). Decidir M1 e, enquanto a cobertura ficar abaixo de 90%, exigir confirmação no mapa. · depende do dono
+- **[alta] Envelope de envio (client_message_id, correlation, expires_at…)** — ids: MSG-012
+  - Evidência: O lado Lalamove já envia client_message_id, correlation e expires_at (TTL de 30 min) em _shared/channels/zapp.ts:113-135,289-316. Mas correlation é uma string (zapp.ts:49), não o objeto {source, order_id, event, role, recipient_ref}, e não envia priority/instance. Não há schema em YAML nem receptor no Zapp.
+  - Falta: Alinhar correlation ao objeto do contrato, publicar o schema no YAML e implementar a validação no Zapp.
+- **[alta] Callback de status assinado (X-Zapp-Signature, anti-replay 5 min)** — ids: MSG-015
+  - Evidência: O receptor no Lalamove está pronto: zapp-callback/security.ts:5,17 (formato t=,v1= e REPLAY_WINDOW_SECONDS=5*60) e payload.ts:12 aceita message.status com sequence (:150). Nada emite do lado Zapp. Defeito achado: na produção a edge zapp-callback está com verify_jwt=true (list_edge_functions, v32) e supabase/config.toml não tem entrada para ela. Um callback do Zapp só com HMAC seria recusado com 40
+  - Falta: Implementar o emissor assinado no Zapp. Definir verify_jwt=false para zapp-callback em config.toml (a autenticação é o HMAC) ou combinar o envio de um JWT pelo Zapp.
+- **[alta] Callback de resposta (message.inbound)** — ids: MSG-016
+  - Evidência: O receptor no Lalamove existe: payload.ts:186 trata message.inbound, e inbound-event.ts/inbound-exec.ts executam a ação. O Zapp não emite: no banco Zapp, 0 contatos com tag 'lalamove' e não há dispatcher. Não há exemplos no YAML.
+  - Falta: Emissor no Zapp e exemplos de texto, opção, foto e localização.
+- **[alta] order: revalidar cotação, gravar spa_id, alerta CRITICAL na falha do INSERT** — ids: AI-2.3
+  - Evidência: Já feito: o INSERT é verificado e devolve 500 ORDER_NOT_PERSISTED com orderId (lalamove-api/index.ts:844-862), e o status vem do enum ampliado. Falta: o alerta CRITICAL nesse caso (alerts.insert só existe no cancel, :1063); a revalidação/recotação da cotação no servidor; a gravação de metadata.spa_id.
+  - Falta: Inserir alerta CRITICAL em alerts quando insertError ocorrer; revalidar a cotação com mais de 4 min; persistir spa_id/source.
+- **[alta] Cron lalamove-sync-active (reconciliação a cada 10 min)** — ids: AI-7.1
+  - Evidência: O handler 'lalamove_sync' existe no job-worker (index.ts:244-258, :1200) e a ação sync no lalamove-api (:1350). Nenhum cron enfileira esse job: cron.job tem 18 jobs e nenhum de sync de pedidos; job_queue tem 0 lalamove_sync.
+  - Falta: Agendar o enqueue de lalamove_sync a cada 10 min e o monitor 'pedido ativo sem evento há mais de 1 h'.
+- **[alta] LGPD compliance** — ids: SC-33
+  - Evidência: Há mascaramento e retenção: cron notification_messages_scrub_bodies, cleanup_*_daily, sanitize_auth_log_metadata e opt-out (notification_optouts). Não há doc de bases legais, DPO, nem fluxo de exportação/exclusão de dados do titular (NÃO VERIFICADO exaustivamente).
+  - Falta: Documento LGPD (inventário de dados pessoais de motoristas/contatos, base legal, prazo) e RPC de exclusão do titular. · depende do dono
+- **[media] tracking_events sem PK e sem FKs de pedido/motorista após reparticionar** — ids: QA-099, PR-510
+  - Evidência: A PK voltou (migration 20261126210000_tracking_events_pk.sql, PR #392): na produção, pg_constraint mostra tracking_events_pkey:p. As FKs não voltaram: só há 4 CHECKs e nenhum contype 'f'. A PR #510 (FKs) foi fechada sem merge. Órfãos hoje: 0.
+  - Falta: Migration recriando as FKs order_id -> lalamove_orders e driver_id -> drivers, compatível com o particionamento. Precisa do dono. · depende do dono
+- **[media] check-driver-alerts alerta pedido já encerrado** — ids: QA-132, PR-542
+  - Evidência: A PR #542 foi fechada sem merge e liveOrder.test.ts não existe. check-driver-alerts/index.ts:130-151 filtra só tracking_status='ACTIVE' e não filtra order.status terminal. Há mitigação no banco: o trigger trg_close_tracking_on_order_end existe em lalamove_orders e encerra o rastreio, mas não cobre tracking que ficou aberto.
+  - Falta: Descartar na edge pedido COMPLETED/CANCELLED/REJECTED/EXPIRED e adicionar teste. Corrigir a nota do progresso.
+- **[media] Formatação única de moeda e data (formatadores reescritos em 12 lugares)** — ids: QA-163, FE-141
+  - Evidência: src/lib/format.ts e format.test.ts existem, mas só 5 arquivos importam o módulo (OrderDetailModal, CronJobsHealthPanel, GeoHeatmap, OrdersTable, OrderCard). A verificação do plano falha: ainda há formatadores de moeda locais em NewOrderDialog.tsx:1150, MessagingSettingsPage.tsx:82, AdvancedReportsPage.tsx:54, LalamoveSettingsPage.tsx:345,349, MapsSettingsPage.tsx:97, uapiFormat.ts:5 e lalamoveUapi
+  - Falta: Trocar as cópias restantes de data e moeda por formatDateTime/formatCurrency de src/lib/format.ts, sem fixar BRL onde o dado traz a moeda.
+- **[media] Mapa ao vivo com uma única fonte de atualização (polling + canais realtime duplicados)** — ids: QA-229, FE-084
+  - Evidência: src/pages/LiveMapPage.tsx:186 setInterval(fetchDeliveries, 10000) e :204 canal 'live-map-tracking'; src/components/map/hooks/useTrackingData.ts:152 canal próprio e :168 setInterval(fetchTrackingData, REFRESH_INTERVAL_MS); useTrackingData é instanciado em LiveMap.tsx:107, GoogleMapsCanvas.tsx:102 e Google3DCanvas.tsx:39.
+  - Falta: Uma fonte única (provider/contexto ou query compartilhada do React Query) com um polling e um canal, e o kill-switch desligando o polling.
+- **[media] E2E de RBAC cobrindo rotas × papéis** — ids: FE-060, UX-186
+  - Evidência: e2e/rbac.e2e.ts:19 tem PROTECTED_ROUTES manual; e2e/fixtures/ não existe; não há storageState por papel.
+  - Falta: Exportar as rotas tipadas de App.tsx, criar fixtures por papel e montar a matriz no CI.
+- **[media] Orçamento/monitoramento do tamanho do bundle na CI** — ids: FE-101, AT-19
+  - Evidência: scripts/ci/performance-budget.json e bundle-budget.mjs existem, mas o .github/workflows/ci.yml não chama bundle-budget (grep vazio)
+  - Falta: Ligar node scripts/ci/bundle-budget.mjs no job build (PR de CI fica para o dono) · depende do dono
+- **[media] Quebrar god pages (>400-500 linhas)** — ids: FE-169, AT-22
+  - Evidência: MapsSettingsPage 1032, AdvancedReportsPage 763, AlertsPage 618, useAdvancedReports 557, mais MessagingSettingsPage 1129 (nova); 12 .tsx acima de 500 linhas
+  - Falta: Um arquivo por seção
+- **[media] Fonte única dos schemas Zod entre front e edges** — ids: FE-043, AT-18
+  - Evidência: src/contracts/ não existe; não há teste de paridade.
+  - Falta: Publicar os schemas v2 no front com teste de paridade.
+- **[media] Alertas operacionais de geo: GEO_BUDGET_WARNING e INTEGRATION_FAILURE por taxa de erro** — ids: GM-096, MB-075
+  - Evidência: geo-gateway/error-monitor.ts existe; cron geo-budget-notify ativo e com 12 execuções 'succeeded' em 3 dias. Porém alert_configurations GEO_BUDGET_WARNING é canal 'slack' e SLACK_WEBHOOK_URL não existe nos secrets — a parte 'Slack interno' nunca entrega.
+  - Falta: Cadastrar SLACK_WEBHOOK_URL. · depende do dono
+- **[media] Processo formal de incidente/post-mortem documentado** — ids: AT-25, SC-36
+  - Evidência: Não há docs/INCIDENT*.md nem template de post-mortem; o termo só aparece em docs/qa/* e em docs de auditoria. RUNBOOK_LALAMOVE.md cobre só incidentes da Lalamove.
+  - Falta: Criar docs/agentes/incidentes.md (severidades, quem avisar, template de post-mortem).
+- **[media] Alertas críticos de segurança do webhook/quota não enfileiram notificação** — ids: QA-039
+  - Evidência: PR #451 fechada sem merge, mas a correção entrou pela 20261203230000_alertas_seguranca_enfileiram_entrega (aplicada em produção). pg_get_functiondef(notify_webhook_security_event) contém add_job → true. Mesmo assim alert_configurations de INTEGRATION_FAILURE está is_enabled=false, todos os notify_*=false, recipients=[] e escalation_enabled=false. Além disso, list_secrets não tem nenhum segredo de 
+  - Falta: O dono define o canal e os destinatários dos alertas de segurança em /alert-configurations e configura os segredos do canal. Depois, conferir alerts_sent com um evento real. · depende do dono
+- **[media] geo-admin: manager cunhava credencial Mapbox e o token secreto volta no corpo da resposta** — ids: QA-045
+  - Evidência: geo-admin/index.ts:88 usa .eq("role", "admin") (item 1 ok, PR #457 mergeada). O item 2 (tirar new_token do corpo da resposta) não foi feito de propósito. O 05-PROGRESSO.md:245-249 diz que gravar direto no secret exigiria PAT sbp_ como segredo da edge, decisão do dono.
+  - Falta: O dono decide se a rotação grava o novo sk. direto como secret (via PAT) ou se o token continua voltando ao navegador do admin. · depende do dono
+- **[media] Contagens de inventário erradas nos docs de agentes** — ids: QA-100
+  - Evidência: PR #730 mergeada: a contagem de migrations passou a sair de comando (docs/agentes/mapa-repo.md:41). Mas mapa-repo.md:40 ainda diz '27 edge functions', e o real é 28 (ls supabase/functions, e list_edge_functions devolve 28). E mapa-repo.md:43 cita 4 specs e2e, quando ls e2e/*.e2e.ts dá 7.
+  - Falta: Trocar os números fixos de mapa-repo.md:40 e :43 pelo comando de contagem. Marcar a etapa no progresso.
+- **[media] rotate-tokens sem gate de service_role e sem agendador** — ids: QA-105
+  - Evidência: A PR #516 (service_role + cron) foi fechada sem merge. supabase/functions/rotate-tokens/index.ts:17,92 continua com requireAdmin (vem da PR #427). Na produção, cron.job não tem job '%rotate%' e a migration 20261201000000_rotate_tokens_cron.sql não existe no repo nem no ledger. A seção do progresso (720-733) descreve uma correção que não está na main. || VERIFICADOR: A main avançou: o commit 147677
+  - Falta: Reabrir a correção: gate service_role, cron horário via invoke_edge e não ecoar o erro do Bitrix. Inclui DDL e cron, então precisa do dono. Corrigir também o registro enganoso no 05-PROGRESSO. · depende do dono
+- **[media] Ratchets de tipo com baseline desatualizado** — ids: QA-118
+  - Evidência: As baselines foram zeradas: implicit-any-baseline.json = {baseline:0} e typecheck-baseline.json sem issues. Mas nenhum workflow roda typecheck-ratchet nem implicit-any-ratchet (grep ratchet em ci.yml só acha lint-ratchet, :136). Então um implicit any pode voltar com a CI verde. A PR #729, que liga isso, está aberta e com estado blocked.
+  - Falta: O dono precisa mergear a PR #729 (guards-qualidade com typecheck/implicit-any/bundle-budget). · depende do dono
+- **[media] Faixa de risco com cortes diferentes em vários lugares** — ids: QA-120
+  - Evidência: A PR #531 foi mergeada: riskLevelFromScore está em _shared/risk.ts e src/lib/riskLevel.ts, usada em RiskScoreGauge, ApprovalQueue e ApprovalCard. Mas src/pages/DashboardRedesigned.tsx:122 conta motoristas de alto risco com 'a.riskScore >= 70' numa escala de 0 a 10 (usePendingApprovals.ts:59), e o resultado é sempre 0. useAchievementsSystem.tsx:414 usa >= 7.
+  - Falta: Usar riskLevelFromScore no DashboardRedesigned:122 e no useAchievementsSystem:414. Marcar [x] de forma coerente no checklist.
+- **[media] Zonas de risco do mapa eram polígonos fixos no código (M-071)** — ids: QA-153
+  - Evidência: Os polígonos fixos saíram: a source 'risk-zones' nasce vazia (src/components/map/mapLayers.ts:17-21) e existe setRiskZones (:238). Porém setRiskZones não tem nenhum chamador em src/ (grep fora da definição → 0), então a camada fica sempre vazia. Também não há fonte de dado: a tabela risk_rules em produção tem 0 linhas e nenhuma coluna de geometria (id, name, description, condition, score_impact, i
+  - Falta: Criar a origem geográfica das zonas (tabela com polígono e RLS, via fluxo de migration com o dono) e chamar setRiskZones no LiveMap. Até lá, não adicionar a camada vazia ou corrigir a descrição.
+- **[media] Webhook Lalamove: mapeamento de status, replay e idempotência sem teste** — ids: QA-186
+  - Evidência: Já há testes de mapeamento e transição de status (_shared/orderStatus.test.ts com 10 casos; lalamove-webhook/orderStatusUpdate.test.ts com 8 casos) e de replay por frescor (security.test.ts:107-125). A idempotência de entrega duplicada (index.ts:313-341, idempotency_key) continua sem nenhum teste; um grep por idempot/duplicate nos testes não acha nada. O status no doc está desatualizado.
+  - Falta: Extrair a decisão de duplicata (computeIdempotencyKey + lookup) para uma função testável e cobrir 'mesma entrega duas vezes = 1 efeito'. Marcar o progresso.
+- **[media] A cadeia de migrations não aplica do zero: colisões abortam o supabase db reset (M-116)** — ids: QA-240
+  - Evidência: O corpo da PR #736 (mergeada em 05/12 01:45) promete 'DROP FUNCTION IF EXISTS' com +8 linhas em 20251226010001 e +9 em 20261122090000. O merge, porém, só contém 3 renomeações para supabase/migrations/_superseded/ mais o README (gh api pulls/736/files; commit 891b607). Duas colisões de cache saíram junto com os arquivos aposentados. A colisão de process_job_queue continua: 20251226000003_create_job
+  - Falta: Pôr `DROP FUNCTION IF EXISTS process_job_queue();` imediatamente antes do CREATE em supabase/migrations/20251226010001_configure_pg_cron.sql, rodar supabase db reset em banco descartável até a última migration e corrigir o 05-PROGRESSO. Atenção: o corpo da PR #736 descreve uma mudança que não entrou · depende do dono
+- **[media] Cartões de estatística das aprovações de senha contam só a lista filtrada (M-122)** — ids: QA-246
+  - Evidência: Já existe contagem independente: src/pages/PasswordResetApprovalsPage.tsx:54-66, uma query 'password-reset-request-counts' com count exact/head por status, vinda da PR #661, mergeada. Falta o cuidado (1) do revisor: o realtime (:69-75) chama só o `refetch` da lista (:36), e não há invalidateQueries nos contadores (grep vazio). Depois de aprovar ou rejeitar, os cartões ficam desatualizados até a te
+  - Falta: Refazer a consulta dos contadores (ou invalidar 'password-reset-request-counts') no handler do realtime e nas ações de aprovar/rejeitar, e marcar a etapa no 05-PROGRESSO.
+- **[media] Rate Limiting: 'Total Requests' conta linhas de log ignorando request_count, e o gráfico de 24h são os últimos 24 registros** — ids: QA-252
+  - Evidência: O teto de 500 caiu: src/hooks/useRateLimiting.ts:20-27 pagina com count exact, e o comentário em :83 cita a etapa 177 (PR #661, mergeada). Continua errado: totalRequests (:125) é `logsPage.count`, o número de linhas sem soma de request_count e sem janela de 24h. src/pages/RateLimitDashboardPage.tsx:78 `rateLimitLogs?.slice(0, 24)` ainda rotulado 'Últimas 24 horas' (:244). Produção: rate_limit_logs
+  - Falta: Calcular sum(request_count) com created_at > now()-24h (RPC ou agregação) e montar o gráfico em buckets por hora em vez dos últimos 24 registros.
+- **[media] lalamove-api: as 15 ações e a assinatura HMAC não têm teste** — ids: QA-282
+  - Evidência: Existem supabase/functions/lalamove-api/signature.ts e signature.test.ts, e o index.ts:98 e :1315 usam generateSignature. Rodam na CI pelo glob em ci.yml:249-254. Mas a montagem do corpo do pedido (case 'order'), que o plano mandava extrair, continua inline: index.ts tem 15 `case '` e nenhum export novo além dos módulos coordinates/geocode-fallback. Fora o cancel-204, as ações seguem sem teste.
+  - Falta: Extrair a montagem do corpo de quotation/order para um módulo puro e testar sem rede.
+- **[media] Ações destrutivas lalamove-api só para manager/admin (D6)** — ids: FE-018
+  - Evidência: _shared/auth.ts tem requireRole, aplicado por ação em lalamove-api/index.ts:732-758. Divergência com D6: cancel e edit-order exigem só 'operator' (:740-741), enquanto D6 manda manager/admin. change-driver e priority-fee estão em manager; set-webhook em admin. Não existe lalamove-api/auth.test.ts.
+  - Falta: Confirmar com o dono se operator pode cancelar pedido. Se não, subir cancel e edit-order para manager. Criar teste Deno viewer→403 / manager→200. · depende do dono
+- **[media] 500 nunca vaza mensagem interna** — ids: FE-036
+  - Evidência: scripts/ci/check-edge-error-exposure-baseline.json ainda lista 4 edges com .message em resposta 5xx (external-companies, lalamove-uapi, llm-wh, test-notification). mcp-query/index.ts:224 devolve error.message.
+  - Falta: Padronizar o catch final com buildErrorBody(INTERNAL_ERROR) nas 4 edges e zerar o baseline.
+- **[media] Tipos gerados e fim do fetch REST cru** — ids: FE-079
+  - Evidência: types.ts menciona runtime_error_logs 1×. rest/v1 ainda aparece em src/services/errorMonitoring.ts:73,86,106, src/pages/AdminTelemetriaPage.tsx:84,112 e src/hooks/useErrorLogs.ts:38.
+  - Falta: Regerar os tipos e trocar os 3 arquivos por supabase.from tipado.
+- **[media] framer-motion fora do bundle inicial** — ids: FE-087
+  - Evidência: App.tsx deixou de importar framer-motion (etapa 46). Os componentes do layout sempre montado ainda importam: AppLayout.tsx:20, Sidebar, MobileSidebar, Header, MobileBottomNav e ui/contextual-hints.tsx.
+  - Falta: Trocar por transições CSS no layout.
+- **[media] Web Vitals reportados** — ids: FE-100
+  - Evidência: src/main.tsx:10-13 chama initWebVitals sem analyticsEndpoint, então webVitals.ts:114 nunca envia. PerformanceDashboardPage mostra só métricas locais (getStoredMetrics). Na produção não existe tabela web_vitals (SQL em information_schema: só query_telemetry)
+  - Falta: Endpoint ou tabela de destino, passar analyticsEndpoint e um painel com dados da produção
+- **[media] Marcadores e popups do mapa acessíveis por teclado** — ids: FE-124
+  - Evidência: markerFactories.ts:100,193 dá role=img e aria-label escapado aos marcadores; o popup usa <button data-action> (:322-323) em vez de onclick inline. O marcador, porém, não é focável (sem tabindex/keydown)
+  - Falta: Marcador como <button> focável; Enter abre o popup e o foco vai para ele
+- **[media] Mensagens de erro ligadas ao campo** — ids: FE-132
+  - Evidência: NewOrderDialog.tsx tem 4 aria-describedby/aria-invalid; AuthPage.tsx tem 0; o FormField (etapa 115) não existe
+  - Falta: Ligar o erro ao campo em AuthPage e settings
+- **[media] Máscaras de telefone, CEP e moeda** — ids: FE-138
+  - Evidência: src/lib/phone.ts (validateBrazilianPhone, maskBrazilianPhone) usado em NewOrderDialog, ContactPicker e ContactsPage; src/lib/cep.ts valida CEP. Não existe src/lib/masks.ts nem máscara BRL
+  - Falta: Máscara de moeda e unificação em masks.ts
+- **[media] Toasts com causa e ação** — ids: FE-140
+  - Evidência: src/lib/edge-error.ts existe e parseEdgeError é usado em 5 arquivos, mas ainda há 10 'Erro desconhecido' em src
+  - Falta: Padronizar os toasts com parseEdgeError e ação 'Tentar de novo'
+- **[media] Tabelas responsivas** — ids: FE-143
+  - Evidência: O <Table> do shadcn já envolve em overflow-auto (table.tsx:7) e OrdersPage tem OrderCard; não há versão em cards abaixo de md para Drivers, Webhooks e AdminTelemetria
+  - Falta: Cards no mobile e e2e a 360 px
+- **[media] Diálogos que cabem em 360 px** — ids: FE-145
+  - Evidência: NewOrderDialog.tsx:578 (max-h-[95vh] overflow-y-auto) e OrderDetailModal.tsx:595 (max-h-[90vh]); sem w-[calc(100vw-2rem)] nem footer fixo
+  - Falta: Largura mobile, footer fixo e screenshots
+- **[media] Paginação server-side nas listas** — ids: FE-150
+  - Evidência: Pedidos paginam no banco (useRecentOrders.ts:9,31,44: range + count, ?page= na URL), mas com PAGE_SIZE fixo de 20 e sem 25/50/100. Motoristas buscam tudo (useDrivers.ts:37-40); contatos filtram em memória
+  - Falta: Paginação em motoristas, contatos e histórico, mais seletor de tamanho
+- **[media] Importação CSV com validação** — ids: FE-153
+  - Evidência: ImportCSVDialog.tsx não tem limite de tamanho, checagem de tipo nem schema zod por linha (grep 5*1024|text/csv|safeParse: 0); chama a lalamove-api em lote (:120) || VERIFICADOR: A validação existe em parte: src/components/orders/csvImport.ts:9 fixa CSV_MAX_ROWS=500 com aviso de corte (ImportCSVDialog.tsx:58); detectIdColumn não adivinha a coluna e o operador escolhe (:242); looksLikeLalamoveId avi
+  - Falta: Limite de 5 MB, tipo, zod por linha e preview de erros antes de enviar
+- **[media] ErrorBoundary por rota** — ids: FE-175
+  - Evidência: Há um ErrorBoundary global (App.tsx:132-221) que reporta via captureError (ErrorBoundary.tsx:68); o SuspenseWrapper (App.tsx:107-113) não tem boundary por rota, então um erro numa página derruba o layout
+  - Falta: Boundary dentro do SuspenseWrapper de cada rota
+- **[media] Menu mobile 'Mais' derivado da config** — ids: UX-007
+  - Evidência: MobileBottomNav.tsx:42-80 (etapa 258 de outro plano): RBAC por path vindo do sidebar-config (roleByPath) e filtro por papel; mas moreMenuItems continua lista manual de ~15 itens, sem /lalamove-operacoes nem /contacts
+  - Falta: Montar a gaveta a partir da config (todas as rotas não link-only) agrupada por seção
+- **[media] 404 dentro do layout, pt-BR e com saída** — ids: UX-018
+  - Evidência: src/pages/NotFound.tsx: já usa <Link to="/"> e navigate(-1) e é lazy (App.tsx:85); mas texto segue em inglês 'Oops! Page not found' (:19), rota '*' fora do AppLayout (App.tsx:215, min-h-screen próprio), sem PageHeader e sem sugestões de rotas
+  - Falta: Traduzir, mover para dentro do layout, sugerir 3 rotas próximas
+- **[media] Alias de rota some da navegação** — ids: UX-019
+  - Evidência: /map já é redirect (App.tsx:191). Mas /dashboard continua rota completa duplicada (App.tsx:156) e foi posta NO MENU como 'Dashboard (alias)' (sidebar-config.ts:36) — o contrário do pedido; usePrefetch.ts:6 também lista /dashboard; saveRecentPage não filtra alias (breadcrumb-config.ts:97-104)
+  - Falta: /dashboard → Navigate replace para '/', tirar do menu/recentes/prefetch
+- **[media] Sidebar destaca a cadeia inteira** — ids: UX-050
+  - Evidência: Sidebar.tsx:37 e MobileSidebar.tsx:184-186 já usam `matchPath({ path, end: false })` e abrem a categoria ativa (Sidebar.tsx:40) — N16 resolvido via etapa 54 do FRONTEND_190; falta ancestrais por parent (ex.: /alert-configurations não acende /alerts) e e2e
+  - Falta: Ativo por ancestors da config + e2e /reports/advanced
+- **[media] Landmarks corretos e únicos** — ids: UX-104
+  - Evidência: Sidebar <aside aria-label='Menu lateral de navegação'> (Sidebar.tsx:102) e breadcrumbs com aria-label (smart-breadcrumbs.tsx:66,137) existem; mas role="main" redundante continua em AppLayout.tsx:338; <nav> sem aria-label em MobileBottomNav.tsx:170, MobileSidebar.tsx:223 e Sidebar.tsx:116; Sidebar.tsx:101 põe aria-expanded inválido num <aside>
+  - Falta: Remover role=main, nomear os 3 <nav>, tirar aria-expanded do <aside>
+- **[media] Ordem de foco no mobile / FAB** — ids: UX-105
+  - Evidência: O FAB já vem depois do <nav> no DOM (MobileBottomNav.tsx:337-358 após :170), mas continua sem aria-label e sempre navega para /map (:353)
+  - Falta: aria-label com a ação primária, FAB contextual (etapa 82) e teste de ordem de tabulação em /orders
+- **[media] Badge de contagem lido como texto** — ids: UX-108
+  - Evidência: Sidebar recolhida já põe a contagem no aria-label do link (Sidebar.tsx:68); bottom nav mostra só '99+' visual sem sr-only (MobileBottomNav.tsx:203-215); badge '9+' do recolhido sem aria-hidden (Sidebar.tsx:74)
+  - Falta: Texto sr-only com número real ('3 alertas não lidos') no bottom nav e aria-hidden no número truncado
+- **[media] Validação por passo** — ids: UX-119
+  - Evidência: Validação antes da cotação já existe: isValid com telefones (NewOrderDialog.tsx:295-307) e 'if (!isValid) return' antes de chamar a edge (:373), poupando quota; serverFieldError leva o erro ao campo. Falta: não há passos, nem zod por passo, nem tooltip com a razão no botão
+  - Falta: Schema por passo e botão Continuar com a razão do bloqueio (depende de UX-117)
+- **[media] Desfazer onde é possível** — ids: UX-131
+  - Evidência: useUndoableAction (src/components/ui/undo-toast.tsx) já usado em AlertsPage.tsx:191-244 e DriversPage (timeout 5 s); mas o caso citado no plano — dispensar alerta pelo sino do Header — continua só com toast.success('Alerta dispensado') sem Desfazer (Header.tsx:98-101)
+  - Falta: Desfazer no Header (dispensar/marcar lido) e em remover favorito; timeout 8 s
+- **[media] Importação não perde progresso ao navegar** — ids: UX-135
+  - Evidência: O diálogo não fecha durante o envio (ImportCSVDialog.tsx:184 'if (!importing)'), mas clicar no menu/F5 não é bloqueado (sem useBlocker/beforeunload)
+  - Falta: Guarda de rota e beforeunload durante o envio
+- **[media] Filtros com replace, ações com push** — ids: UX-153
+  - Evidência: Busca digitada já usa replace (OrdersPage.tsx:52,57), mas troca de filtro de status faz push (setSearchParams(newParams) em :68); paginação push (:76) está correta. AlertsPage não conferida
+  - Falta: replace:true na troca de filtro em OrdersPage e AlertsPage
+- **[media] Resolução do destinatário (D1) — ordem pickup_contact → supplier (se auto_notify_supplier) → stop[0]** — ids: GM-059
+  - Evidência: resolveGeoRecipient existe só em supabase/functions/_shared/phone.ts:95 e nos testes — grep não acha nenhum chamador em produção. O trigger usa COALESCE(o.pickup_contact_phone, stops[0].contact_phone) sem supplier (geo_foundation.sql:480-481) e o job-worker usa `order.pickup_contact_phone ?? order.supplier_contact` sem checar auto_notify_supplier (job-worker/index.ts:840-842). A regra 'fornecedor 
+  - Falta: Ligar resolveGeoRecipient (ou equivalente SQL) no trigger/job-worker, respeitando auto_notify_supplier, e gerar alerta interno quando no_recipient.
+- **[media] Inventário da conta Mapbox (plano, cartão, tokens e scopes)** — ids: MB-001
+  - Evidência: PR #135 mergeada em 21/11. docs/MAPBOX.md:12-16 registra só o username `promobrindes`. Plano, cartão e tokens existentes aparecem como 'NÃO VERIFICADO'. A chamada GET /tokens/v2 nunca foi feita.
+  - Falta: O dono precisa abrir mapbox.com/account e passar o plano e a lista de tokens (nome, prefixo, scopes, allowedUrls) para registrar em docs/MAPBOX.md. · depende do dono
+- **[media] Job eta_refresh com Matrix a cada 60 s ou >300 m (M4)** — ids: MB-046
+  - Evidência: processEtaRefresh existe (job-worker/index.ts:1002) com snap e ETA local. Mas a cadência real é 5 min: cron `geo-jobs-refresh` = '1-59/5 * * * *' e refresh_geo_jobs() deduplica por slot de 5 min (pg_get_functiondef). geo_settings.matrix.config refresh_seconds=60/refresh_moved_m=300 não é lido por ninguém (grep vazio em supabase/functions e src). Em produção existem só 3 jobs eta_refresh contra 2.2
+  - Falta: Ou ler refresh_seconds/refresh_moved_m e baixar a cadência, ou corrigir o plano para 5 min. Investigar por que quase não há eta_refresh na fila. Ajustar fallback_provider de matrix para google.
+- **[media] Paridade de ETA Google × Mapbox** — ids: MB-051
+  - Evidência: scripts/geo/eta-parity.ts existe. docs/MAPBOX.md diz 'Paridade ETA... NÃO VERIFICADO' e não há tabela de resultado. GOOGLE_MAPS_SERVER_KEY já existe em produção (list_secrets), então nada impede rodar. Mesmo assim, MapsSettingsPage (etapa 70) cita 'paridade medida'.
+  - Falta: Rodar eta-parity.ts com os 20 pares e registrar a tabela em docs/MAPBOX.md.
+- **[media] Custo por pedido Mapbox (≤1 Directions, ≤70 Matrix, ≤10 Map Matching, 1 Static)** — ids: MB-052
+  - Evidência: A medição existe (geo_usage/geo_usage_month), mas a meta não foi conferida. O dado de produção contradiz a meta: 2.236 Directions entre 21 e 24/11 para 20 trackings (cerca de 37 recálculos de rota por tracking por dia; job_queue tem cerca de 800 route_plan/dia). A causa: refresh_geo_jobs recalcula a cada 30 min ou com off_route_cycles>=2, limitado a 1 a cada 5 min. Não há tráfego real desde 24/11 
+  - Falta: Medir o custo com pedido real e revisar o gatilho de recálculo de rota (30 min/off-route), que gera dezenas de Directions por pedido.
+- **[media] Drill de troca Google↔Mapbox** — ids: MB-072
+  - Evidência: Os passos 4-6 foram executados em 22/11 (PR #194, audit_log com 18 linhas de geo_settings). A pré-condição citada no doc está desatualizada: o provider Google existe (PR #197 mergeada; providers/google.ts) e GOOGLE_MAPS_SERVER_KEY está nos secrets. Os passos 2, 3 e 7 e a troca Google→Mapbox com pedido ativo não foram rodados.
+  - Falta: Rodar a troca real Google→Mapbox→volta com um tracking ativo, preencher os passos 2/3/7 e corrigir a pré-condição em docs/MAPBOX.md.
+- **[media] Aceite de retenção: nenhuma coordenada Mapbox temporária no banco** — ids: MB-097
+  - Evidência: O count=0 é trivial: nenhum dos 50 pedidos tem geocode_provider preenchido e não há pedido desde 27/08. A query é falha: não existe coluna 'permanent', e coordinates.ts:74/86 grava 'mapbox' em coordenada vinda da Lalamove (MB-039). No primeiro pedido pelo formulário o aceite vai acusar falsamente.
+  - Falta: Corrigir MB-039, definir uma query de aceite que distinga coordenada temporária de permanente e rodar depois de pedidos reais.
+- **[media] Atualizar docs do projeto e memória (conta, secrets, provedor por função, cobertura)** — ids: MB-099
+  - Evidência: docs/MAPBOX.md existe, mas se contradiz. 'Google sem GOOGLE_MAPS_SERVER_KEY — nunca ativado' contra 'GOOGLE_MAPS_SERVER_KEY está configurado' (a chave existe, list_secrets). 'fallback_provider = google' contra a produção com mapbox. A pré-condição do drill diz 'Google não implementado'. 'mapbox_mode nunca implementado' contra o código (MB-022). A memória /projects/.../areas/lalamove-v2.md não foi 
+  - Falta: Reescrever as seções 'Estado real', 'Drill' e 'Etapa 22' do docs/MAPBOX.md com o estado atual.
+- **[media] Códigos de erro estáveis + tabela código→ação** — ids: MSG-014
+  - Evidência: A tabela código→ação do Lalamove existe (ERROR_CODE_ACTIONS em _shared/channels/zapp.ts:20-34, com invalid_number/recipient_opted_out/instance_unavailable→fallback, forbidden_connection→give_up, receipt_unconfirmed→alert), mais o mapeamento por HTTP em :159-200. Do lado do Zapp, nenhum código é emitido porque a API não existe. Não há YAML.
+  - Falta: Publicar a tabela no YAML/plano e emitir os códigos no Zapp.
+- **[media] Máquina de estados do ledger** — ids: MSG-074
+  - Evidência: A função foi aplicada em produção: notification_status_transition_allowed('sent','delivered')=true e ('read','sent')=false. Mas ninguém a chama: o grep em supabase/functions só acha types.ts, e o único trigger da tabela, notification_messages_touch_trg, só atualiza updated_at. O banco aceita transição inválida; a regra só vale no TS (nextStatus em zapp-callback/ledger.ts:284), e notify-driver.ts f
+  - Falta: Trigger BEFORE UPDATE que use a função (ou documentar que a regra é só no app) e o teste SQL. · depende do dono
+- **[media] Seed dos templates M1–M12** — ids: MSG-077
+  - Evidência: Há 24 linhas ativas em message_templates (12 chaves M1..M12 × whatsapp/sms) na produção. A aprovação dos textos pelo dono: NÃO VERIFICADO, sem registro.
+  - Falta: O dono aprovar os textos de WhatsApp e SMS e registrar a aprovação. · depende do dono
+- **[media] Rotas evento × papel (notification_routes)** — ids: MSG-078
+  - Evidência: A produção tem 14 rotas semeadas em notification_routes, com channels, fallback_after_min, requires_reply e reply_timeout_min. Mas o motor não usa notify_sms/sms_numbers de alert_configurations: grep em _shared/messaging não acha nada.
+  - Falta: Usar alert_configurations.notify_sms/sms_numbers para os destinatários internos fixos, ou registrar que isso foi descartado.
+- **[media] Estado de canal do motorista em drivers** — ids: MSG-079
+  - Evidência: As 4 colunas existem na produção. last_reply_at é atualizada em zapp-callback/inbound-exec.ts:206. whatsapp_status e whatsapp_checked_at só são lidas (notify-driver.ts:208). Nenhum callback grava 'invalid' quando o Zapp devolve invalid_number.
+  - Falta: O zapp-callback/dispatch gravar whatsapp_status=invalid/valid e whatsapp_checked_at conforme o código de erro ou a entrega.
+- **[media] Opt-out unificado** — ids: MSG-092
+  - Evidência: notify-driver.ts:211 consulta is_phone_opted_out, e dispatch.ts:116 devolve suppress('opt_out'), gravado no ledger como suppressed (notify-driver.ts:382-395). Falta o alerta interno quando o motorista sai: o case 'optout' em inbound-exec.ts:94-103 só insere em notification_optouts.
+  - Falta: Abrir um alerta interno (alerts) quando o motorista pede opt-out.
+- **[media] Troca de motorista (M8 antigo + M1 novo)** — ids: MSG-100
+  - Evidência: lalamove-webhook/index.ts:915-985 grava a trilha de ORDER_REPLACED, mas não há nenhum notifyDriverEvent nesse case. Os templates M1/M8 já existem na produção, então o bloqueio citado no doc caiu.
+  - Falta: Disparar M8 ao motorista antigo e M1 ao novo no case ORDER_REPLACED.
+- **[media] M2 Confirmação com prazo** — ids: MSG-102
+  - Evidência: sendConfirmationNudges/Escalations são chamadas em check-driver-alerts/index.ts:352-363 (cron */2). Na produção não há linha em alert_configurations para DRIVER_NO_CONFIRMATION (SQL devolveu null).
+  - Falta: Criar a linha de alert_configurations para DRIVER_NO_CONFIRMATION, para avisar o operador por canal.
+- **[media] M3 Localização e contato** — ids: MSG-103
+  - Evidência: Os templates M3 existem na produção para DRIVER_ASSIGNED, mas registry.ts:241-245 escolhe o template de menor key (M1_BRIEFING_ATRIBUICAO), então o M3 nunca sai. send-location/send-contact não existem.
+  - Falta: Disparo próprio do M3 com outro seq após o M1, ou envio de localização e contato pelo Zapp.
+- **[media] M8 Cancelamento ignora teto** — ids: MSG-108
+  - Evidência: A rota ORDER_CANCELLED=[sms,whatsapp] está na produção. Mas dispatch.ts:150-156 corta o SMS de qualquer evento quando o teto estoura, sem exceção para o M8. Hoje sms_provider=none e o SMS fica filtrado.
+  - Falta: Isentar o ORDER_CANCELLED do teto em dispatch.ts e mandar SMS e WhatsApp em paralelo.
+- **[media] M9 Lembrete de comprovante** — ids: MSG-109
+  - Evidência: check-driver-alerts/index.ts:320 chama avisarMotorista('MISSING_POD'), ou seja, o disparo existe (divergência a favor do doc). Mas a foto recebida não encerra o lembrete: stop_proof é ignorado em zapp-callback/inbound-exec.ts:169-174.
+  - Falta: Foto recebida gravar em lalamove_stop_proofs e encerrar o lembrete.
+- **[media] M10 Checagem atraso/parada/desvio** — ids: MSG-110
+  - Evidência: ETA_DELAY avisa o motorista pelo job-worker (index.ts:776-860). DRIVER_STOPPED/ROUTE_DEVIATION têm rota na produção, mas check-driver-alerts não chama avisarMotorista para eles (só :320/344/355), e só existe template M10 para ETA_DELAY. A resposta '1' vira 'a caminho' (inbound-event.ts:36-40), não o motivo 'trânsito'.
+  - Falta: Avisar o motorista em DRIVER_STOPPED/ROUTE_DEVIATION (templates + chamadas) e gravar o motivo no pedido.
+- **[media] Texto livre → aguardando operador** — ids: MSG-115
+  - Evidência: inbound-actions.ts:146 gera operator_badge 'texto_livre', mas BADGE_ALERT_TYPES (inbound-exec.ts:55-61) só cobre motorista_recusou. O texto livre fica como skipped 'badge_no_inbox' e não aparece badge no pedido (a aba Comunicação, etapa 131, não existe).
+  - Falta: Badge ou alerta 'aguardando operador' visível no pedido.
+- **[media] Opt-out do motorista** — ids: MSG-117
+  - Evidência: O texto SAIR/PARAR vira insert em notification_optouts (inbound-exec.ts:94-103). Não há tratamento de um evento 'contact.optout' (grep sem resultado) nem alerta interno.
+  - Falta: Tratar o evento contact.optout do Zapp e abrir alerta interno.
+- **[media] Opt-out por SMS + rodapé** — ids: MSG-128
+  - Evidência: O classificador de opt-out existe (inbound.ts) e grava pelo Zapp, mas não há canal de entrada SMS. Não existe rodapé 'SAIR' no 1º SMS: grep em sms-dispatch.ts sem resultado.
+  - Falta: Inbound SMS e rodapé de saída no 1º SMS ao número.
+- **[media] Custo e teto SMS (Z5)** — ids: MSG-129
+  - Evidência: Há registro do custo (notify-driver.ts:500 record_messaging_usage) e bloqueio a 100% (dispatch.ts:150-156). Não existe alerta a 80% (grep sem resultado) nem exceção para o M8. O send-notification legado não registra custo. Na produção monthly_budget_cents=0, ou seja, teto desligado.
+  - Falta: Alerta a 80%, isenção do M8, custo também no caminho legado e o dono definir o teto. · depende do dono
+- **[media] LGPD** — ids: MSG-142
+  - Evidência: maskPhone (_shared/phone.ts) e cron de retenção ativo na produção. Faltam a base legal documentada e o fluxo de exclusão a pedido do titular.
+  - Falta: Documento da base legal e processo de exclusão. · depende do dono
+- **[media] Feature flags por evento e modo sombra** — ids: MSG-145
+  - Evidência: shadow_mode=true na produção, e dispatch.ts:160 grava sem enviar. feature_flags na produção só tem 3 flags (ai_route_optimization, realtime_map_updates, driver_auto_evaluation) e nenhuma é M1-M12 (o liga/desliga fica em notification_routes.is_enabled). Sem pedidos desde 27/08, a semana em sombra não gerou ledger (0 linhas).
+  - Falta: Decidir entre flags por evento ou is_enabled (atualizar o doc) e rodar 1 semana em sombra com pedidos reais. · depende do dono
+- **[media] lalamove-gateway apontando para proxy externo inexistente (telas de Configurações Lalamove com 500)** — ids: GW-1
+  - Evidência: Caminho 2 do doc implementado: supabase/functions/lalamove-gateway/route.ts:1-16 traduz as ações para lalamove-api/lalamove-uapi. Edge em produção v159 (list_edge_functions). Os 4 secrets LALAMOVE_*_PROXY_* seguem ausentes (list_secrets). Restos: ações genéricas v3/uapi/call e update_v3_keys retornam unsupported (route.ts:127-160); a paginação "carregar mais" de orders não avança (route.ts:120-125
+  - Falta: Corrigir a paginação de list-orders (cursor last_id no body) e atualizar docs/ACHADO_GATEWAY_PROXY_2026-11.md com o estado real.
+- **[media] Advisors: cache_status SECURITY DEFINER, MVs expostas, SECDEF executáveis, leaked password** — ids: AI-B37
+  - Evidência: SQL: tabelas sem PK = 0, e 2 policies ainda com auth.uid() sem select (regex aproximada). A view cache_status segue sem a opção security_invoker (reloptions vazio). As 3 MVs e cache_status continuam com SELECT para authenticated (o anon foi revogado). Há 37 funções SECURITY DEFINER executáveis por authenticated e 2 por anon. Leaked password protection: NÃO VERIFICADO.
+  - Falta: security_invoker em cache_status; revogar SELECT das MVs para authenticated; revisar as 37+2 SECDEF; ligar a proteção contra senha vazada.
+- **[media] Pausar o cron UAPI e fechar os alertas repetidos** — ids: AI-0.5
+  - Evidência: O cron lalamove_uapi_token_refresh_hourly (17 * * * *) continua ativo. A enxurrada de 'Nenhuma sessão UAPI' acabou (o worker agora deduplica). Mas há 1.497 alertas com acknowledged_at nulo (todos) e 0 escalados.
+  - Falta: Reconhecer ou limpar o legado de alertas e decidir se o cron fica (hoje ele vigia o coletor).
+- **[media] lalamove_uapi_sessions: unique parcial e device_id** — ids: AI-1.6
+  - Evidência: O índice idx_uapi_sessions_active unique WHERE is_active existe. A coluna device_id não existe (information_schema).
+  - Falta: Coluna device_id persistida e usada pela edge (liga com o B16).
+- **[media] fetch-order/sync persistindo POD/POP** — ids: AI-2.6
+  - Evidência: O mapa de status é fonte única (_shared/orderStatus.ts) e o driverId só é consultado quando não está vazio (lalamove-api:489). Mas syncOrderToDatabase não grava stops[].POD/POP: só o webhook grava (index.ts:810-871). O job pod_fetch depende do webhook (job-worker:262-266).
+  - Falta: Gravar POD/POP em lalamove_stop_proofs no fetch-order/sync.
+- **[media] Testes Deno de contrato com fixtures reais** — ids: AI-2.10
+  - Evidência: _shared/contract.test.ts existe e roda no CI, mas não há fixtures reais (o diretório lalamove-webhook/fixtures não existe).
+  - Falta: Depende do 0.4: capturar as fixtures no sandbox. · depende do dono
+- **[media] Assinatura oficial do webhook + checagem de body.apiKey** — ids: AI-3.1
+  - Evidência: O HMAC no corpo está implementado, com timing-safe e fail-closed (security.ts:69-100, index.ts:218-222). A checagem body.apiKey === LALAMOVE_API_KEY não existe (grep apiKey em index.ts não acha nada). Nenhum evento real da Lalamove chegou: os 438 de webhook_events são sondas '{}' ou E2E-SELFTEST.
+  - Falta: Validar o apiKey e confirmar com um evento real.
+- **[media] Idempotência por eventId e ordenação por rank** — ids: AI-3.3
+  - Evidência: O parser oficial está pronto (normalize.ts) e a guarda contra rebaixar status também (applyOrderStatusUpdate). Mas a idempotência continua pelo hash SHA-256 do corpo (index.ts:316, :149-152), não pelo eventId; webhook_events não tem coluna event_id.
+  - Falta: Deduplicar por eventId, com coluna e índice unique.
+- **[media] PoC da assinatura Argus (tabela método × precisa de browser)** — ids: AI-4.1r
+  - Evidência: O coletor (scripts/uapi-collector/collect.mjs, README) executa os métodos de leitura dentro do Chromium logado. A tabela de price_calculate/order_detail/order_cancellation_eligibility com ret=0 não foi produzida: grep price_calculate no repo não acha nada. NÃO VERIFICADO além disso.
+  - Falta: Medir os métodos protegidos e documentar. · depende do dono
+- **[media] lalamove-uapi reescrita como cliente fino; remover ações mortas** — ids: AI-4.3r
+  - Evidência: A edge passou a servir o snapshot de lalamove_uapi_snapshot (README do coletor). As ações order-detail, cancel-order e cancel-eligibility continuam (lalamove-uapi/index.ts:937-980), chamando endpoints bloqueados pelo WAF.
+  - Falta: Remover as ações mortas ou rotear pelo browser.
+- **[media] Financeiro UAPI (saldo, extrato, comprovante, alerta de saldo baixo)** — ids: AI-4.5r
+  - Evidência: lalamove_uapi_snapshot tem wallet_flow_list p1..p30, coupon_list_web, download_pdf_receipt e order_list_new. Todas as linhas expiraram em 29/11 21:27 (última coleta 29/11 15:27). Alerta de saldo baixo: grep WALLET_LOW sem ocorrência fora do webhook.
+  - Falta: Religar a coleta (ver AI-4.2r) e criar o alerta de saldo baixo. · depende do dono
+- **[media] OrderDetailModal: status cru, cancelar com regra de 5 min, trocar motorista com 4 motivos** — ids: AI-5.3
+  - Evidência: Os motivos vêm de src/lib/lalamoveReasons.ts (OrderDetailModal.tsx:110-114). Não há regra de 5 min. O driverId é o UUID local (ver AI-B27).
+  - Falta: Regra de 5 min e o ID correto do motorista.
+- **[media] Módulo _shared/lalamove (catálogo, status, E.164, HMAC, parser)** — ids: AI-12.3-shared
+  - Evidência: _shared/specialRequests.ts, orderStatus.ts, phone.ts, vehicleType.ts e lalamove-rate-limits.ts existem. O cliente HMAC e o parser de webhook continuam dentro de lalamove-api e lalamove-webhook (normalize.ts).
+  - Falta: Consolidar o cliente HMAC e o parser em _shared.
+- **[media] Gate de cobertura na CI e testes negativos de RLS** — ids: AT-12
+  - Evidência: Gate existe: vitest.config.ts:15-20 com thresholds lines 51/functions 40/branches 43/statements 49, e ci.yml:50 roda vitest --coverage. Testes negativos de RLS não existem: supabase/tests só tem suítes de geo (geo_functions/geo_trigger) e e2e/ só rbac/mfa/lockout.
+  - Falta: Criar uma suíte SQL de RLS negativa (anon, viewer e operator tentando ler e escrever tabelas sensíveis) em supabase/tests e ligá-la à CI. Subir o piso de cobertura.
+- **[media] Distributed tracing com request-id ponta a ponta (n8n, Supabase, Bitrix24)** — ids: AT-14
+  - Evidência: O x-request-id já cobre o caminho Lalamove: src/lib/lalamove-api.ts, lalamove-gateway/index.ts:76,154 grava request_id em query_telemetry e _shared/cors.ts:38 libera o header. Não há propagação para bitrix24-*, send-notification, n8n ou job-worker.
+  - Falta: Propagar o request-id do _shared para send-notification, bitrix24-sync/process-queue e job-worker, e persistir o ID nas tabelas de log.
+- **[media] Deploy real e rollback documentado/automatizado** — ids: AT-15
+  - Evidência: O deploy existe: .github/workflows/deploy-edges.yml publica as edges com health check, e o front sai pelo Vercel. O rollback continua em docs/DEPLOYMENT.md:90-100, que descreve 'Via Lovable UI' e git revert; não há rollback das edges nem de migration.
+  - Falta: Reescrever a seção Rollback de docs/DEPLOYMENT.md e de docs/agentes/deploy.md para Vercel (promote do deploy anterior) e para as edges (redeploy de um SHA anterior via dispatch).
+- **[media] Circuit breakers por integração e feature_flags como kill-switch** — ids: AT-16
+  - Evidência: O geo já tem failover Mapbox→Google (geo-gateway/failover.ts, fallback_provider). Não há circuit breaker (grep -i circuit vazio) para Lalamove, Bitrix24 ou Zapp. feature_flags só é lido no front (useFeatureFlags em AIRouteChatbot e LiveMapPage); nenhuma edge consulta feature_flags.
+  - Falta: Fazer as edges de integração (lalamove-gateway, send-notification, bitrix24-*) lerem um flag de kill-switch e abrirem o circuito após N falhas.
+- **[media] Fallback para APIs críticas (Mapbox/Lalamove)** — ids: AR-1
+  - Evidência: Mapbox tem fallback para Google: geo-gateway/index.ts:17-18,70 e failover.ts. A Lalamove não tem rota alternativa (é provedor único); há só retry e backoff em lalamove-api/index.ts:163.
+  - Falta: Para a Lalamove, definir o modo degradado (fila de criação de pedido e aviso na UI), que é decisão de negócio. · depende do dono
+- **[media] Auditoria de ações administrativas sensíveis** — ids: AR-2
+  - Evidência: SQL: das funções que escrevem em audit_log, admin_revoke_user_role grava e admin_assign_user_role não grava (só assigned_by). Não há trigger de auditoria em nenhuma tabela pública (information_schema.triggers vazio para %audit%). audit_log tem 19 linhas.
+  - Falta: Gravar audit_log em admin_assign_user_role e nas decisões da fila de aprovação de motorista (bypass/override).
+- **[media] Teste mensal de integridade de RLS via SQL** — ids: AR-8
+  - Evidência: supabase/tests/ tem só suítes de geo (geo_functions.test.sql, geo_trigger.test.sql). Não há suíte de RLS nem rotina agendada.
+  - Falta: O mesmo do AT-12: suíte SQL de RLS rodando na CI.
+- **[media] Diagnóstico de clock skew no HMAC v3** — ids: LM-A2
+  - Evidência: Não há detecção automática: grep skew em supabase/functions/_shared e lalamove-gateway volta vazio. O tema só aparece no RUNBOOK_LALAMOVE.md:104 ('Replay rejeitado: geralmente clock skew').
+  - Falta: No lalamove-gateway, comparar o header Date da resposta com o relógio local e emitir alerta específico quando passar de 30 s.
+- **[media] Políticas RLS testadas** — ids: SC-13
+  - Evidência: e2e/rbac.e2e.ts cobre papéis pela UI. Não há teste SQL de policy (supabase/tests só tem geo).
+  - Falta: Ver AT-12.
+- **[media] OAuth2 seguro (Bitrix24)** — ids: SC-19
+  - Evidência: O código OAuth e o rotate-tokens existem, mas bitrix24_tokens = 0 linhas em produção (integração nunca conectada).
+  - Falta: Ver AR-6. · depende do dono
+- **[media] Firewall configurado** — ids: SC-27
+  - Evidência: Na aplicação há bloqueio geo/IP (is_ip_whitelisted em produção) e rate limit no webhook (lalamove-webhook/index.ts:30-32). WAF do Vercel NÃO VERIFICADO.
+  - Falta: Conferir ou ligar as regras do Vercel Firewall (painel do dono). · depende do dono
+- **[media] Remover o espelho de catálogo, cores e ficha fiscal da XBZ (Promo Supply)** — ids: PIM-0.1
+  - Evidência: MCP PROMO_SUPPLY (ref do projeto não confirmado), information_schema.tables: xbz_produtos, xbz_cores e xbz_produto_fiscal não existem; ficam xbz_pedidos, xbz_credentials e xbz_carrinho_log. O código do xbz-proxy está NÃO VERIFICADO: o repo Promo_Supply_V2 não está acessível nesta sessão (gh 403).
+  - Falta: Conferir no repo Promo_Supply_V2 se _shared/xbz_catalog_cache.ts e as ações cores/fiscalSt/catalogo saíram.
+- **[media] Drop das tabelas e gatilhos de catálogo** — ids: PIM-5.2
+  - Evidência: xbz_produtos, xbz_cores e xbz_produto_fiscal ausentes; produtos e produto_fornecedores presentes (MCP PROMO_SUPPLY). Os crons de sync estão NÃO VERIFICADOS.
+  - Falta: Drop de produto_fornecedores e produtos (ou renomear para produtos_legado) depois do backfill, e unschedule dos crons de catálogo, com aprovação do dono. · depende do dono
+- **[baixa] Sanear package.json (deps de dev, react-is, zod divergente)** — ids: FE-161, AI-B39
+  - Evidência: Libs de teste já estão em devDependencies (package.json:100-127) e os scripts test/test:coverage existem; o name continua 'vite_react_shadcn_ts', version '0.0.0' e não há 'engines'
+  - Falta: Nome e versão reais e engines.node >= 22
+- **[baixa] Arquivos na raiz expõem dado real de negócio e identificação da conta** — ids: QA-057
+  - Evidência: PR #588 mergeada; git ls-files | grep '^lalamove_' → vazio, e o fixture usa fake_fid01/Maria Teste. Mas o faturamento continua versionado: docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md:682 ('≈ R$ 536.358,03') e o próprio 05-PROGRESSO.md (lista o valor, 'Andressa' e 'qDdE35mo'). O repo é público (ver QA-003).
+  - Falta: Remover o valor de faturamento do docs/ANALISE...:682 e tirar valor/nome/fid literais do 05-PROGRESSO (trocar por descrição genérica).
+- **[baixa] Opções 'Grátis' do mapa usam tiles públicos de OSM/Esri direto da origem (B-013)** — ids: QA-168
+  - Evidência: Só o mínimo de curto prazo foi feito: o rótulo 'Grátis · sem garantia' (src/components/map/MapProviderSelector.tsx:29-30) e o tratamento de erro de tile (mapLayers.ts:318-323). Os tiles ainda saem direto de a/b/c.tile.openstreetmap.org e server.arcgisonline.com (mapLayers.ts:274-283), sem proxy com cache e sem fornecedor contratado, que era o caminho principal do plano.
+  - Falta: O dono decide entre servir os tiles por proxy com cache (geo-gateway) ou contratar um fornecedor (custo). Sem isso, as políticas de uso do OSM/Esri continuam podendo bloquear o mapa. · depende do dono
+- **[baixa] Classes de cor montadas em tempo de execução não existem no CSS final (B-014)** — ids: QA-169
+  - Evidência: Os 3 arquivos do achado foram corrigidos com mapas literais (IPWhitelistPage.tsx:23,161; approvals/ApprovalCard.tsx:16; ApprovalsPage.tsx:23). O mesmo defeito segue em outras telas: AnalyticsDashboardPage.tsx:89 (`bg-${stat.color}/10`, cartões da etapa 144), MetricsPage.tsx:232-238, DeliveryMetricsPage.tsx:127-128, IncidentsPage.tsx:131-132, DriverProfileTabs.tsx:36-37, DriverProfileModal.tsx:81, 
+  - Falta: Aplicar o mesmo mapa de classes literais nos 8 arquivos restantes.
+- **[baixa] Telemetria de quota Lalamove (lalamove_rate_limits sempre nulo)** — ids: QA-205
+  - Evidência: No código está corrigido: lalamove-api/index.ts:48-72 usa readLalamoveRateLimitsFromRecord (_shared), que lê o header com sufixo. A edge lalamove-api v156 foi atualizada em 05/12. Em produção, porém, nenhuma linha nova: SQL deu 129 linhas, 0 com limit_total não nulo, e a última é de 2026-11-22. A verificação exigida pela etapa (colunas preenchidas) não foi feita.
+  - Falta: Confirmar com a primeira chamada real à Lalamove que limit_total, limit_remaining e usage_ratio saem preenchidos em lalamove_rate_limits.
+- **[baixa] Comentário do workflow de contexto diz 'a cada 10 min'; agendamento é horário** — ids: QA-235
+  - Evidência: O cabeçalho foi corrigido: .github/workflows/contexto.yml:2 diz 'a cada hora (minuto 3)', e `node scripts/ci/render-workflow-docs.mjs --check` retorna OK com exit 0. Porém a mesma informação falsa continua em dois lugares: contexto.yml:11 `name: Contexto para agentes de IA (10 min)` (o nome que aparece na aba Actions) e :411-412, o README publicado na branch contexto, que diz 'regeradas a cada 10 
+  - Falta: Trocar '(10 min)' do name: e o texto do README gerado (contexto.yml:411-412) para 'a cada hora'. · depende do dono
+- **[baixa] Job deploy do ci.yml só imprimia uma frase** — ids: QA-238
+  - Evidência: O job foi removido: commit 68d2df4 (PR #725) apaga 10 linhas de ci.yml, e grep por '^  deploy:' em .github/workflows/ci.yml não encontra nada. Mas o cabeçalho continua dizendo o contrário: ci.yml:3 'na main roda tambem o teste de I/O das edges e o deploy' e :14-15 'menos na main, onde o deploy roda neste mesmo arquivo' (justificativa do cancel-in-progress), que é o mesmo tipo de documentação engan
+  - Falta: Atualizar o bloco docs (ci.yml:3) e o comentário de concurrency (ci.yml:14-15), e rodar render-workflow-docs.mjs para o docs/ci/README.md. · depende do dono
+- **[baixa] A PR automática do inventário semanal nasce sem CI e não tem como ser mergeada** — ids: QA-292
+  - Evidência: inventario-estado-semanal.yml:19-23 só documenta o contorno de fechar e reabrir a PR. A causa (PR aberta com GITHUB_TOKEN não dispara o ci.yml) segue igual. A opção (a), um PAT ou GitHub App, não foi aplicada por envolver segredo (regra do dono).
+  - Falta: Decisão do dono: criar um PAT ou App para a PR do inventário, ou aceitar o contorno manual. · depende do dono
+- **[baixa] Schemas lalamove-api: remover os 400 '<x> is required'** — ids: FE-021
+  - Evidência: O contrato está integrado (lalamove-api/index.ts:716), mas sobraram 7 returns 400 '{error:"x is required"}' (:790, 917, 933, 950, 989, 1005, 1268), e o checklist dizia removê-los.
+  - Falta: Remover os 7 ramos 400, hoje redundantes com o schema, ou trocar por errorResponse 422.
+- **[baixa] Invariantes do formato único e headers de deprecação** — ids: FE-033
+  - Evidência: Testado: meta.deprecation só em v1 (contract.test.ts:563, 574) e error.code (:249). Não testado: grep 'Sunset' em supabase/functions só aparece em _shared/contract.ts. Nenhum teste de headers Warning/Sunset/Deprecation/Link.
+  - Falta: Teste de headers via jsonResponse para v1 e ausência deles em v2.
+- **[baixa] Documentação dos contratos** — ids: FE-044
+  - Evidência: docs/API_CONTRACTS.md tem 27 ✅ e o 'rollout completo' foi removido. As edges telemetry-csp-report e zapp-callback não aparecem no doc.
+  - Falta: Incluir as 2 edges novas (ou registrar que ficam fora de contrato) e corrigir o texto de DEFAULT v1.
+- **[baixa] Zerar any/as any** — ids: FE-080
+  - Evidência: rg ': any|as any' em src fora de testes = 0, mas eslint.config.js:26 mantém no-explicit-any como 'warn' e não 'error'.
+  - Falta: Subir a regra para error.
+- **[baixa] vite.config.ts com build explícito** — ids: FE-086
+  - Evidência: target/sourcemap/chunkSizeWarningLimit/manualChunks presentes (vite.config.ts:13-18). O bloco 'test:' duplicado, que deveria sair, continua em vite.config.ts:29-32 (há vitest.config.ts).
+  - Falta: Remover o bloco test do vite.config.ts.
+- **[baixa] Health check sem invocar edge do token Mapbox** — ids: FE-093
+  - Evidência: useSystemHealth.ts envia healthCheck:true, e a edge trata o caso (get-mapbox-token/index.ts:40). Mas continua invocando a edge com refetchInterval 30000 (useSystemHealth.ts:54), e a etapa pede 60 s e sem invocação periódica.
+  - Falta: Subir o intervalo para 60 s ou ler de uma tabela system_health.
+- **[baixa] Cabeçalhos de tabela com scope** — ids: FE-123
+  - Evidência: Só UapiStatementPanel.tsx:72-75 usa scope=col; TableHead do shadcn (src/components/ui/table.tsx:44-52) não define scope por padrão
+  - Falta: scope=col padrão no TableHead e scope=row nas matrizes
+- **[baixa] DialogTitle em todos os diálogos e foco após ações** — ids: FE-127
+  - Evidência: Todos os <DialogContent> têm DialogTitle, menos o CommandDialog (src/components/ui/command.tsx:29), que gera o aviso. Foco após excluir: NÃO VERIFICADO
+  - Falta: DialogTitle sr-only no CommandDialog e foco gerenciado depois de excluir
+- **[baixa] aria-live em toasts e loaders** — ids: FE-128
+  - Evidência: O Toaster é o sonner, que já tem região aria-live própria (padrão da lib, NÃO VERIFICADO em runtime). src/components/ui/page-loader.tsx não tem role=status nem texto sr-only
+  - Falta: role=status no PageLoader
+- **[baixa] Textos alternativos** — ids: FE-129
+  - Evidência: As 3 <img> sem alt na mesma linha têm alt na linha seguinte (hover-preview.tsx:120, OrderDetailModal.tsx:1021, ApprovalQueue.tsx:73). aria-hidden nos ícones Lucide decorativos não é sistemático (NÃO VERIFICADO de forma exaustiva)
+  - Falta: aria-hidden nos ícones decorativos e checagem com axe
+- **[baixa] Registro único de atalhos** — ids: FE-133
+  - Evidência: Só um listener de Ctrl+K (useCommandPaletteSearch.ts:120), então o conflito da etapa 47 acabou. Mas src/lib/shortcuts.ts não existe e keyboard-shortcuts-help.tsx:47 tem lista própria; não há teste de duplicata
+  - Falta: Registro único, ajuda gerada a partir dele e teste
+- **[baixa] Alto contraste e tema seguem o SO** — ids: FE-135
+  - Evidência: O tema segue prefers-color-scheme (useTheme.ts:10,58). O contraste usa '@media (prefers-contrast: high)' (index.css:33,298) e não 'more' como o plano pede; 'high' é valor antigo da especificação e pode não casar nos navegadores atuais (NÃO VERIFICADO em navegador)
+  - Falta: Usar prefers-contrast: more e reforçar os tokens de texto
+- **[baixa] Alvos de toque ≥ 44 px** — ids: FE-146
+  - Evidência: A classe .touch-target existe (index.css:51) e min-h-11 aparece só em OrdersTable.tsx:303 e IPWhitelistPage.tsx:208
+  - Falta: Aplicar nos botões sm/icon em telas touch
+- **[baixa] Textos em inglês residuais** — ids: FE-148
+  - Evidência: npm run lint:i18n passa ('3 locales em paridade, 232 chaves'), mas ainda há 'Cancel' em DeliveryMetricsPage.tsx:103 e fallback 'Error' em ErrorBoundary.tsx:188
+  - Falta: Traduzir o resíduo
+- **[baixa] Estados vazios com ação** — ids: FE-149
+  - Evidência: EmptyState usado em Orders, Drivers, Alerts e Approvals; NotificationHistoryPage.tsx:499 ainda mostra só um <p> sem ação
+  - Falta: EmptyState com ação nas notificações
+- **[baixa] Filtros na URL** — ids: FE-151
+  - Evidência: OrdersPage (q, status, page) e AlertsPage usam useSearchParams; não existe hook useSearchParamsState; os filtros de DriversPage são estado local
+  - Falta: Hook genérico e filtros de motoristas e período na URL
+- **[baixa] Sourcemaps protegidos e versão do build na UI** — ids: FE-165
+  - Evidência: vite.config.ts:14 sourcemap: 'hidden'; não há define __APP_VERSION__/__BUILD_ID__ (grep 0)
+  - Falta: define da versão exibido em /system-health
+- **[baixa] Remover código morto** — ids: FE-170
+  - Evidência: Removidos: useApprovalActionsEnhanced, useDriverEvaluations, useOfflineStorage, SwipeableApprovalCard, AuditReportGenerator. Ainda sem nenhum import: ui/chart.tsx, ui/fab-variants.tsx, ui/hero-metric.tsx, hooks/useAchievementsSystem.tsx. useGeo e timeline-item estão em uso e não são mortos
+  - Falta: Remover os 4 restantes e rodar knip
+- **[baixa] Linhas gigantes reformatadas + format:check** — ids: FE-172
+  - Evidência: .prettierrc já tem printWidth 100, mas ainda há 61 linhas ≥ 400 caracteres em .tsx e não existe script format:check nem passo no CI
+  - Falta: Rodar o prettier nos arquivos e ligar format:check
+- **[baixa] Tipos únicos a partir de types.ts** — ids: FE-176
+  - Evidência: Uma definição por entidade (src/types/index.ts:3 Order, :52 Driver, :113 Alert), mas escritas à mão, não derivadas de Tables<'lalamove_orders'>
+  - Falta: Derivar dos tipos gerados
+- **[baixa] Prefetch no hover e no foco** — ids: UX-069
+  - Evidência: usePrefetch.ts:105-110 getPrefetchProps já devolve onMouseEnter + onFocus/onBlur; falta onTouchStart e respeito a navigator.connection.saveData (grep saveData = 0)
+  - Falta: onTouchStart e corte por saveData
+- **[baixa] Estados de botão padronizados** — ids: UX-093
+  - Evidência: button.tsx:8 já tem focus-visible:ring-2, disabled:opacity-50/pointer-events-none e active:scale-[0.97]; falta aria-busy/data-[loading] e aplicação nos controles de navegação que não usam Button (Link da sidebar, button cru do bottom nav)
+  - Falta: Estado loading/aria-busy e aplicar nos 4 controles
+- **[baixa] Foco preso e retorno do foco em gaveta/modal** — ids: UX-106
+  - Evidência: Sheet/Drawer/Dialog são shadcn/Radix (trap e retorno de foco nativos), mas não há e2e nem teste que prove o retorno ao botão de menu: NÃO VERIFICADO em execução
+  - Falta: E2E: abrir gaveta, Esc, activeElement = botão de menu; Esc fecha só o overlay do topo
+- **[baixa] aria-expanded nas categorias colapsáveis** — ids: UX-107
+  - Evidência: CollapsibleTrigger do Radix (Sidebar.tsx:124) emite aria-expanded/aria-controls por padrão; ícone ChevronDown sem aria-hidden explícito; nenhum teste/snapshot; aria-expanded mal aplicado no <aside> (Sidebar.tsx:101)
+  - Falta: aria-hidden no indicador, remover aria-expanded do aside, snapshot/axe na sidebar
+- **[baixa] Preferência de tamanho de fonte da app** — ids: UX-112
+  - Evidência: Existe só um interruptor booleano 'Texto maior' (UserPreferencesPage.tsx:338-344) aplicado como data-larger-text → font-size 112.5% (useAccessibilitySettings.ts:51; index.css:804); sem data-font-scale sm|md|lg; navegação usa px fixo e não aumenta
+  - Falta: 3 níveis (data-font-scale) e rem em toda a navegação
+- **[baixa] Importação de CSV como fluxo de 4 passos** — ids: UX-134
+  - Evidência: ImportCSVDialog.tsx (356 linhas) já tem arquivo → detecção de coluna/preview → progresso → resultado com erros e cancelamento (:34-42, :281, :299), mas sem Stepper nem ImportWizard reutilizável; contatos/IP whitelist não usam
+  - Falta: ImportWizard genérico com Stepper e uso nas outras importações
+- **[baixa] Configuração de alertas com salvamento explícito e guarda** — ids: UX-136
+  - Evidência: Edição do cartão já é em diálogo com Cancelar/Salvar (AlertConfigCard.tsx:224-238); falta dirtyRegistry e diálogo ao navegar
+  - Falta: Registrar edição suja e bloquear navegação
+- **[baixa] target=_blank com rel e aviso** — ids: UX-156
+  - Evidência: Os 4 casos já têm noopener/noreferrer (OrderDetailModal.tsx:614,718,1018; UapiOrderHistoryPanel.tsx:31), mas nenhum tem o aviso 'abre em nova aba' (grep = 0)
+  - Falta: Ícone aria-hidden + sr-only 'abre em nova aba'
+- **[baixa] Testes unitários dos 5 componentes de navegação** — ids: UX-191
+  - Evidência: Só MobileBottomNav.rbac.test.tsx e sidebar-config.test.ts existem; nenhum teste de BackButton, PageHeader (não existe), SmartBreadcrumbs nem Sidebar (grep nos *.test = 0)
+  - Falta: Testes de BackButton, SmartBreadcrumbs, Sidebar e PageHeader com MemoryRouter
+- **[baixa] Orçamento de bundle para a navegação** — ids: UX-193
+  - Evidência: Existe scripts/ci/bundle-budget.mjs + performance-budget.json (bundle inicial global), mas não há chunk 'layout' no manualChunks (vite.config.ts:18-25) e o script não é chamado em nenhum workflow (grep 'bundle' em .github/workflows = 0) nem no package.json
+  - Falta: Chunk layout com teto < 60 KB gzip e ligar a checagem no job build · depende do dono
+- **[baixa] Remover código morto de navegação** — ids: UX-196
+  - Evidência: SwipeableApprovalCard já não existe em src (find/grep = 0); mas pageConfig (AppLayout.tsx), moreMenuItems (MobileBottomNav.tsx) e routeLabels (breadcrumb-config.ts, smart-breadcrumbs.tsx) continuam, porque as etapas que os substituem não foram feitas
+  - Falta: Remover após o bloco 0
+- **[baixa] Acessibilidade e i18n — guardas fora do CI** — ids: GM-082
+  - Evidência: package.json:11-12 tem lint:i18n e lint:a11y; grep em .github/ por lint:i18n|lint:a11y|check-i18n|a11y-button → vazio. Chaves e aria-label existem, mas a regressão não é barrada.
+  - Falta: Incluir check-i18n-parity e a11y-button-name-ratchet no ci.yml (mudança de workflow — chamar o dono). · depende do dono
+- **[baixa] Testes do provedor com fixtures reais** — ids: MB-034
+  - Evidência: A CI roda os testes do geo-gateway (ci.yml:199-200, `deno test supabase/functions/geo-gateway/`) e mapbox.test.ts tem 22 testes. Mas não existe nenhuma fixture gravada: `find -name '*fixture*'` só acha supabase/tests/fixtures (rota SQL), e o `__fixtures__/mapbox-suggest-curitiba.json` citado como evidência da etapa 20 não existe. Os testes usam respostas montadas à mão.
+  - Falta: Gravar as fixtures reais (suggest/retrieve/forward/reverse/directions/matrix/matching/static) com um token de dev e usar nos testes, ou corrigir a evidência das etapas 20 e 34.
+- **[baixa] Testes de front (vitest useGeo + Playwright layer expected-route)** — ids: MB-062
+  - Evidência: A parte de vitest está OK: src/hooks/__tests__/useGeo.test.ts e useGeo.contract.test.ts rodam no job test. A parte Playwright não: e2e/livemap-route.e2e.ts:44 faz test.skip sem sessão injetada, e a CI não injeta (ci.yml:66-70).
+  - Falta: Injetar sessão de teste no job E2E (mesmo fix de MB-044). · depende do dono
+- **[baixa] M7 Pedido editado** — ids: MSG-107
+  - Evidência: lalamove-webhook/index.ts:1012-1016 tem describeOrderChanges, mas index.ts:49 só lê stops e preço. Não há diff de contato nem de horário.
+  - Falta: Diff completo de endereço, contato e horário, além do envio real.
+- **[baixa] M12 Encerramento + fechar correlação** — ids: MSG-112
+  - Evidência: lalamove-webhook/index.ts:401 dispara ORDER_COMPLETED. O encerramento da correlação no inbound não existe: grep de COMPLETED/encerr em zapp-callback/ledger.ts e inbound-actions.ts sem resultado.
+  - Falta: Fechar a correlação após o COMPLETED, para que as respostas só vão à fila humana.
+- **[baixa] Seletor de provedor via messaging_settings** — ids: MSG-121
+  - Evidência: registry.ts:124 lê sms_provider, mas só como liga/desliga (dispatch.ts:142). O remetente vem de smsChannelFromEnv() (notify-driver.ts:248), ou seja, o provedor é escolhido pela env SMS_PROVIDER.
+  - Falta: Instanciar o canal pelo valor de messaging_settings.sms_provider, para trocar sem deploy.
+- **[baixa] Link curto no SMS** — ids: MSG-125
+  - Evidência: buildSmsBody em send-notification/sms-dispatch.ts usa o share_link longo (~90 caracteres). Não existe rota curta própria.
+  - Falta: Encurtador próprio, ou aceitar o link longo e marcar a etapa.
+- **[baixa] Admin > Mensageria** — ids: MSG-133
+  - Evidência: Rota em src/App.tsx:201 (admin + requireMFA), item no menu em sidebar-config.ts:81, e useSendTestWhatsApp em useMessaging.ts:332. Não há o /health do Zapp.
+  - Falta: Estado do Zapp via /health (endpoint a definir no Zapp).
+- **[baixa] Editor de templates — prévia real** — ids: MSG-134
+  - Evidência: A prévia usa PREVIEW_VALUES fixos (MessagingSettingsPage.tsx:93,872).
+  - Falta: Prévia com as variáveis de um pedido real (loadOrderVariables).
+- **[baixa] COMMENT ON TABLE em todas as tabelas public** — ids: P-13
+  - Evidência: SQL em produção: 75 tabelas public não-partição, 1 sem comentário: geo_price_list (criada depois do P-13). Migration 20261121100000 está no ledger.
+  - Falta: Migration aditiva com COMMENT ON TABLE public.geo_price_list. Um guard de CI para tabela nova sem comentário seria opcional.
+- **[baixa] Hooks órfãos: triagem e wiring** — ids: P-16
+  - Evidência: Os 3 da PR #125 foram wireados (merged_at 2026-11-21). Os 3 de alert configuration estão hoje ligados em src/pages/AlertConfigurationsPage.tsx:56 e alert-configurations/AlertConfigCard.tsx:104-105. Recontagem hoje: 49 hooks exportados sem consumidor fora de src/hooks (inclui novos de geo: useGeocode, useRoute, useMatrix, useStaticMap, useTilesProvider, useGeoAutocomplete). README e arquivo do item
+  - Falta: Alinhar o status do README. Decidir remover os hooks declarados "utilitários não adotados" ou registrar no código que são biblioteca. Triar os hooks de geo novos (não constavam na triagem).
+- **[baixa] lalamove_stops: stop_id, pop_image_urls, pop_picked_up_at, unique** — ids: AI-1.3
+  - Evidência: stop_id existe, assim como o índice unique uq_lalamove_stops_order_stop_index. As colunas pop_image_urls/pop_picked_up_at não existem (information_schema); o POP vai para lalamove_stop_proofs (webhook:867-871).
+  - Falta: Confirmar que lalamove_stop_proofs basta e fechar o item, ou criar as colunas.
+- **[baixa] Catálogo BR compartilhado; SR inválido vira 400** — ids: AI-2.1
+  - Evidência: A matriz BR única está em _shared/specialRequests.ts (o B10 foi resolvido) e serviceType inválido dá 400 (lalamove-api:772-780). Mas um SR incompatível é descartado só com um log (:337-341), não devolvido como 400 como o critério pede.
+  - Falta: Responder 400 quando houver SR fora da matriz.
+- **[baixa] set-webhook grava em lalamove_webhook_config** — ids: AI-2.7
+  - Evidência: A tabela existe com 1 linha de produção, inserida à mão (as notes dizem 'Registrada via lalamove-api set-webhook em 2026-11-21'). O código do case 'set-webhook' (lalamove-api:1263-1275) não escreve na tabela (grep sem ocorrência em functions).
+  - Falta: Fazer o set-webhook fazer upsert em lalamove_webhook_config.
+- **[baixa] Dropar índices duplicados e criar os que faltam** — ids: AI-12.2-idx
+  - Evidência: Já criados: idx_lalamove_orders_spa_id e uq_lalamove_stops_order_stop_index. O idx_orders_status, citado como redundante, ainda existe. webhook_events tem unique em idempotency_key, mas não em event_id.
+  - Falta: Revisar os duplicados e os não usados.
+- **[baixa] Polling agressivo: substituir por Realtime / só com modal aberto** — ids: AI-B43
+  - Evidência: useRecentOrders.ts:131 faz refetch a cada 30 s; useLalamove.ts:129 e :140 a cada 15 s. || VERIFICADOR: Já existe uma assinatura Realtime em lalamove_orders: src/hooks/useRealtimeSubscriptions.ts:108 e :414 (postgres_changes). O polling foi limitado ao primeiro plano (refetchIntervalInBackground:false em useRecentOrders.ts:132 e useLalamove.ts:130/:141). O refetch de 30 s e o de 15 s continuam, e a
+  - Falta: Realtime em lalamove_orders e polling condicional.
+- **[baixa] Preencher ou logar os catches vazios** — ids: AT-13
+  - Evidência: Restam 5 catches vazios: src/components/ui/smart-breadcrumbs.tsx:59, breadcrumb-config.ts:103 e useCommandPaletteSearch.ts:76/82/97. Todos em localStorage/navigator.share (baixo risco); nenhum nas edges.
+  - Falta: Trocar por logger.debug ou comentário de intenção nos 5 pontos.
+- **[baixa] Política de senha explícita e fluxo de refresh concorrente documentado** — ids: AT-23
+  - Evidência: Só o front valida: PasswordStrengthIndicator.tsx:87 (mínimo 8 e checagem de vazamento). supabase/config.toml não tem minimum_password_length nem password_requirements, e nenhum runbook documenta a política ou a corrida no refresh.
+  - Falta: Configurar a política no Auth (o painel é do dono) e documentá-la em docs/agentes/regras-dominio.md. · depende do dono
+- **[baixa] Guard hasDriver(order) usado em todos os pontos** — ids: LM-3
+  - Evidência: hasDriver aparece só em OrderDetailModal.tsx e lalamoveOrderEdit.ts. O próprio OrderDetailModal.tsx:140,324,570 ainda usa !order.driverId, que trata '' corretamente (falsy), então não há bug funcional, só falta de centralização.
+  - Falta: Trocar os !order.driverId restantes por hasDriver().
+- **[baixa] Nenhum USING (true) em produção** — ids: SC-14
+  - Evidência: SQL pg_policies: 10 policies com true. Oito são do service_role (aceitável). Duas são SELECT de authenticated: feature_flags e region_cache (dados não sensíveis).
+  - Falta: Ajustar o critério do checklist (exceção para service_role) ou restringir as 2 policies a has_role(viewer).
+- **[baixa] Desligar a duplicação SPOT (D-3)** — ids: PIM-5.4
+  - Evidência: spot_produtos, spot_estoque, spot_skus e spot_customization_options não existem no banco; spot_pedidos, spot_sessions e spot_api_sync_log existem. As edges spot-api/spot-proxy estão NÃO VERIFICADAS.
+  - Falta: Confirmar no repo e encerrar. · depende do dono
+- **[baixa] Branches remotas não apagadas depois do merge ou do fechamento** — ids: BR-LIMPEZA
+  - Evidência: `git ls-remote --heads origin`: 85 heads. Dessas, 64 são de PRs já mergeadas, 13 de PRs fechadas sem merge e 5 de PRs abertas. Só 2 não têm PR: contexto e copilot/fix-urg-260206-1700. delete_branch_on_merge está desligado (AGENTS.md).
+  - Falta: Apagar as 64 branches de PRs mergeadas. Para as 13 fechadas sem merge, decidir antes, porque é nelas que estão os conteúdos dos itens PR-* abandonados.
+
+## paralisado_aguardando_dono (84)
+- **[critica] Rotacionar segredos expostos (Lalamove HMAC, JWT/service_role, PAT sbp_, DistanceMatrix, senhas)** — ids: QA-001, P-04, PD-ROT-PAT, AI-0.1, PE-1, SC-20, DT-42, GM-010
+  - Evidência: list_secrets mostra LALAMOVE_API_KEY/LALAMOVE_API_SECRET presentes, mas a API não informa data de troca. Não há registro de rotação em nenhum doc. NÃO VERIFICADO se a chave em produção é a mesma que vazou: exige o painel da Lalamove. O clone local é raso (git rev-parse --is-shallow-repository = true), então não deu para conferir o histórico.
+  - Falta: O dono gera um novo par key/secret no painel Lalamove. Depois: supabase secrets set LALAMOVE_API_KEY/LALAMOVE_API_SECRET, testar com cotação real e conferir que o webhook continua validando o HMAC. · depende do dono
+- **[critica] Alertas multicanal nunca entregues: configurar secrets de canal (Evolution/Resend/Slack)** — ids: DT-01, AI-B29, P-15-CANAIS
+  - Evidência: list_secrets de produção não tem ZAPP_API_KEY/ZAPP_API_URL, EVOLUTION_API_URL/KEY, SMS_PROVIDER_API_KEY, RESEND_API_KEY, SLACK_WEBHOOK_URL (lidos em send-notification/index.ts:1205-1207, _shared/channels/sms.ts:251-255, _shared/channels/zapp.ts). SQL: alerts=1497 (26 nos últimos 7 dias, último 04/12 21:17), alerts_sent=0, notification_messages=0, alertas sem acknowledged_at=1497. Cron escalate-una
+  - Falta: Dono cadastrar os segredos de pelo menos um canal (Zapp ou Evolution para WhatsApp, Resend para e-mail, Slack webhook, provedor SMS) via supabase secrets; depois disparar test-notification e conferir alerts_sent/notification_messages. · depende do dono
+- **[critica] Nenhuma senha hardcoded** — ids: SC-1, SC-D4
+  - Evidência: O código foi limpo (grep de JWT service_role/sbp_ real nos arquivos versionados só achou fixture falsa em scripts/ai-context/cenarios.mjs). Os segredos continuam no histórico do git e a rotação está pendente com o dono (AGENTS.md). O guarda check-bundle-secrets só entra na CI com a PR #729 (aberta).
+  - Falta: O dono rotacionar as chaves vazadas e mergear a PR #729. · depende do dono
+- **[critica] Teste ponta a ponta de notificação (aproximando/chegou no WhatsApp)** — ids: GM-074
+  - Evidência: Produção: list_secrets NÃO tem EVOLUTION_API_URL/KEY, ZAPP_API_URL/KEY, SLACK_WEBHOOK_URL nem RESEND_API_KEY (os únicos que send-notification/index.ts e _shared/channels/zapp.ts:330-331 leem). alerts_sent = 0 linhas desde sempre. order_geo_events = 1 evento (DRIVER_APPROACHING_PICKUP, no_recipient). Último pedido criado em lalamove_orders: 27/08/2026; lalamove_stops = 0 linhas; active_tracking só 
+  - Falta: Dono cadastrar ao menos um canal (ZAPP_API_URL/ZAPP_API_KEY ou EVOLUTION_*) + SLACK_WEBHOOK_URL nos secrets da edge; depois rodar pedido real barato com pickup_contact_phone de teste e conferir order_geo_events/alerts_sent. · depende do dono
+- **[critica] Decidir Z1 (número de WhatsApp dedicado à logística)** — ids: MSG-002
+  - Evidência: Tabela Z (linhas 70-85) só traz a recomendação, sem decisão nem data. Banco Zapp (SELECT de 05/12): whatsapp_connections tem só 'Promo Brindes WhatsApp' (connected/degraded) e '[E2E] Conexão WhatsApp Teste' (disconnected). Não há conexão de logística.
+  - Falta: O dono decide se compra um chip dedicado, providencia a linha e a decisão é registrada com data na tabela Z. · depende do dono
+- **[critica] Conectar o número de logística no Zapp** — ids: MSG-003
+  - Evidência: Banco Zapp: whatsapp_connections tem só as 2 conexões antigas e nenhuma 'Promo Brindes Logística'. Depende do chip da etapa 2.
+  - Falta: Criar a conexão com instância Evolution própria e token no Vault, sem is_default, coberta pelo connection-health-check e saudável por 24 h. · depende do dono
+- **[critica] Secrets do Zapp (ZAPP_API_URL/KEY/CALLBACK_SECRET)** — ids: MSG-087
+  - Evidência: A própria etapa 133 (linha 286 do plano) diz que ZAPP_API_URL/ZAPP_API_KEY não existem no projeto. Não rodei list_secrets: NÃO VERIFICADO diretamente. Sem esses secrets nenhum WhatsApp sai.
+  - Falta: O dono gerar a chave zik_ no Zapp e cadastrar os 3 secrets nas edges. · depende do dono
+- **[alta] Ligar na CI os guardas de segredo, ratchets de qualidade e perímetro/workflow (PR #729)** — ids: QA-274, QA-275, QA-276, PR-729, CI-3
+  - Evidência: Nenhum dos scripts check-bundle-secrets, check-e2e-artifact-secrets, check-edge-error-exposure e check-pr-workflow-secrets aparece em .github/workflows/*.yml (grep vazio). A PR #729 está aberta (gh api pulls/729: state=open). O título usa o tipo `infra(`, que scripts/ci/commit-msg-lint.mjs não aceita.
+  - Falta: O dono aprovar e mergear a #729 (mudança de CI). Antes, corrigir o título para ci:. · depende do dono
+- **[alta] Contrato v2 como padrão e sunset do v1 (31/12/2026) com migração do tráfego** — ids: FE-040, DT-05
+  - Evidência: _shared/contract.ts:20 tem DEFAULT_VERSION='v1'; o sunset é 2026-12-31 (:47). Em contract_version_usage dos últimos 7 dias: v1 = 7.356 chamadas em 10 contratos; v2 = 480 chamadas em 4 contratos. docs/API_CONTRACTS.md não registra aviso aos integradores.
+  - Falta: O dono avisa os integradores (n8n/Bitrix), migra os chamadores para v2 e decide manter ou adiar o sunset de 31/12. Faltam 26 dias e o v1 ainda é a maioria do tráfego. · depende do dono
+- **[alta] Token pk. do Mapbox restrito por allowedUrls (configurar e verificar em produção)** — ids: MB-002, MB-088
+  - Evidência: GEO_PENDENCIAS.md:30 diz que o token público 'aceita qualquer origem'. O [x] é falso: grep por 'pk.' e por startsWith em src/pages/HeatmapPage.tsx, useMapboxToken.ts e get-mapbox-token/index.ts não acha nada. Nenhum ponto do código valida o prefixo pk.
+  - Falta: O dono cria o token `lalamove-v2-web` com allowedUrls no painel Mapbox e troca MAPBOX_ACCESS_TOKEN. Também é preciso corrigir o [x] falso, ou implementar a checagem do prefixo pk. no get-mapbox-token. · depende do dono
+- **[alta] Token sk. do Mapbox com scopes mínimos (configurar e verificar)** — ids: MB-003, MB-089
+  - Evidência: list_secrets em produção não traz MAPBOX_SERVER_TOKEN. geo-gateway/index.ts:29 cai para MAPBOX_ACCESS_TOKEN (o pk.), então todo o tráfego de servidor sai com o token público (docs/MAPBOX.md 'Estado real').
+  - Falta: Criar `lalamove-v2-server` (sk., sem *:write) e `lalamove-v2-rotation` no painel Mapbox. · depende do dono
+- **[alta] Backup automático diário** — ids: SC-15, SC-D8
+  - Evidência: NÃO VERIFICADO: depende do plano Supabase e do PITR no painel; nenhuma ferramenta read-only desta sessão expõe isso.
+  - Falta: O dono confirmar no painel Supabase (Database > Backups) o plano e a retenção. · depende do dono
+- **[alta] Worker horário de renovação do token UAPI nunca renova** — ids: QA-067
+  - Evidência: O código foi reescrito. supabase/functions/lalamove-token-refresh/index.ts:318-325 registra que o proxy nunca existiu e que a via direta recebe 'ret 10010 Gateway signature error' fora de web.lalamove.com. A renovação real ficou com o coletor scripts/uapi-collector/collect.mjs; o worker só vigia e grava o token quando renova (:414-420). O caminho recomendado na etapa (reusar lalamove-uapi refresh-
+  - Falta: O dono precisa refazer o login UAPI ou religar o coletor na máquina dele para a sessão voltar a renovar. Depois, registrar no 05-PROGRESSO que a etapa foi substituída pelo modelo coletor + vigia e fechar com evidência (last_refreshed_at avançando). · depende do dono
+- **[alta] new-device-alert responde 500 e o alerta de login em dispositivo novo não é enviado** — ids: QA-084
+  - Evidência: PR #633 mergeada em 04/12. supabase/functions/new-device-alert/index.ts:41-53 valida o corpo antes (corpo inválido -> 422) e :61-72 devolve 503 quando falta RESEND_API_KEY. list_secrets da produção NÃO lista RESEND_API_KEY. Ou seja, o 500 virou 503, mas o e-mail de alerta continua sem sair.
+  - Falta: O dono precisa cadastrar RESEND_API_KEY nos secrets das edges. Depois, conferir que um login em dispositivo novo gera o e-mail. · depende do dono
+- **[alta] IP Whitelist e Bloqueio Geográfico são telas de segurança que nenhum código aplica (A-058)** — ids: QA-143
+  - Evidência: Só a parte provisória foi feita (PR #570, mergeada em 29/11): as telas agora dizem que a lista não é aplicada (src/pages/GeoBlockingPage.tsx:300,318; src/pages/IPWhitelistPage.tsx:147,182). A aplicação de verdade não existe: `grep -rn "is_ip_whitelisted|is_country_blocked|geo_blocks|ip_whitelist" supabase/functions/` devolve 0 linhas. Em produção: ip_whitelist=0 linhas, geo_blocks=0 (SQL). O plano
+  - Falta: O dono decide onde o bloqueio acontece: (a) guarda nas edges sensíveis no padrão de lalamove-gateway/index.ts:233-245, ou (b) WAF do Vercel. Depois, implementar e verificar com 403 vindo de um IP fora da lista. Até lá, registrar o item em docs/pendencias/. · depende do dono
+- **[alta] Rascunho retomável do pedido (U4, LGPD) 🔒** — ids: UX-120
+  - Evidência: grep 'localStorage|new-order-draft' em NewOrderDialog.tsx = 0; resetForm() continua apagando tudo ao fechar (NewOrderDialog.tsx:540,577); decisão U4 (dado pessoal no navegador) não registrada em docs
+  - Falta: Dono decidir U4 (localStorage x sessionStorage); depois rascunho com TTL 24 h por usuário · depende do dono
+- **[alta] Guarda de saída com useBlocker (U5)** — ids: UX-125
+  - Evidência: useBlocker = 0 no repo; U5 não registrada. Bloqueio técnico que o plano não cita: src/App.tsx:6,227 usa <BrowserRouter>, e useBlocker exige data router (createBrowserRouter) — a etapa precisa migrar o roteador antes
+  - Falta: Decisão U5; migrar para createBrowserRouter; criar useUnsavedChangesGuard · depende do dono
+- **[alta] OrderDetailModal endereçável por URL (U3)** — ids: UX-146
+  - Evidência: OrdersPage.tsx:79-80 ainda selectedOrder/detailModalOpen em useState; U3 não registrada. Bug relacionado: a busca global gera links /orders?highlight=<id>, /drivers?highlight=, /alerts?highlight=, /approvals?highlight= (useCommandPaletteSearch.ts:207-213), mas nenhum arquivo lê 'highlight' — o resultado da busca cai na lista sem abrir nem destacar o item
+  - Falta: Decisão U3; ler ?pedido= (e tratar ou remover o ?highlight= morto) · depende do dono
+- **[alta] Aceite com pedido real (autocomplete → stops → rota → ETA → aviso → POD → ended)** — ids: GM-099
+  - Evidência: Nenhum pedido novo desde 27/08 (max(created_at) lalamove_orders); lalamove_stops vazia; pickup_place_id/geocode_provider = 0 de 50 pedidos; geo_usage sem nenhuma chamada desde 25/11; alertas INTEGRATION_FAILURE 'Nenhuma sessão UAPI ativa' (1333) e 'Token UAPI expirado' até 04/12. Depende de GM-074 (canais) e de volume real.
+  - Falta: Restabelecer UAPI/volume, canais de notificação, e executar o checklist do aceite com evidência em order_geo_events, alerts_sent e geo_usage. · depende do dono
+- **[alta] Secrets Mapbox no Supabase (SERVER_TOKEN, TOKENS_API_TOKEN, USERNAME)** — ids: MB-004
+  - Evidência: .env.example:13-16 está OK. Em produção, list_secrets tem só MAPBOX_ACCESS_TOKEN; faltam MAPBOX_SERVER_TOKEN, MAPBOX_TOKENS_API_TOKEN e MAPBOX_USERNAME.
+  - Falta: Rodar `supabase secrets set` dos 3 secrets depois que o dono criar os tokens. · depende do dono
+- **[alta] Aceite Mapbox-only com pedido real** — ids: MB-093
+  - Evidência: Não há pedido real desde 27/08 (SQL: max(created_at)=2026-08-27; lalamove_stops=0). Todos os active_tracking estão 'ended'. geo_usage parou em 24/11.
+  - Falta: Fazer 1 pedido real ponta a ponta (autocomplete → cotação → rota → ETA → aproximando/chegou) e coletar order_geo_events, alerts_sent e geo_usage. · depende do dono
+- **[alta] Decidir Z2/Z3 e contratar o provedor de SMS** — ids: MSG-004
+  - Evidência: O código já suporta comtele (padrão) e zenvia (supabase/functions/_shared/channels/sms.ts:126,134,254). A produção não tem nenhum segredo SMS_* (list_secrets: 21 secrets, nenhum de mensageria). Em messaging_settings, sms_provider='none'. O plano próprio do Zapp (docs/integracoes/PLANO_GATEWAY_MENSAGENS_SMS_102_ETAPAS.md) usa outro provedor, o SMSDev, o que diverge da Z2.
+  - Falta: O dono escolhe o provedor (e decide entre Comtele/Zenvia e o SMSDev do plano Zapp), contrata e gera a credencial. Depois: definir SMS_PROVIDER/SMS_PROVIDER_API_KEY e registrar provedor e preço na tabela Z. · depende do dono
+- **[alta] Decidir Z4 (equipe/horário da fila Logística e plantão)** — ids: MSG-005
+  - Evidência: A tabela Z não tem decisão. Banco Zapp: nenhuma fila com nome parecido com 'log' em queues.
+  - Falta: Definir equipe, horário e telefone de plantão. · depende do dono
+- **[alta] Zapp: fila 'Logística'** — ids: MSG-066
+  - Evidência: Banco Zapp: queues sem nenhuma fila com 'log' no nome. Os membros dependem da Z4 (etapa 5), sem decisão.
+  - Falta: Decisão Z4, criação da fila e ligação com a conexão de logística. · depende do dono
+- **[alta] M1 Briefing de atribuição** — ids: MSG-101
+  - Evidência: O código está ligado (lalamove-webhook/index.ts:644 notifyDriverEvent('DRIVER_ASSIGNED')). Na produção messaging_settings.shadow_mode=true, os secrets do Zapp não existem e o último pedido em lalamove_orders é de 27/08/2026. Por isso não há nenhuma linha no ledger.
+  - Falta: Secrets do Zapp, decisão de desligar o shadow_mode e um pedido real. · depende do dono
+- **[alta] Provedor SMS principal (Z2)** — ids: MSG-120
+  - Evidência: createComteleChannel/createZenviaChannel estão em _shared/channels/sms.ts. Na produção messaging_settings.sms_provider='none'.
+  - Falta: O dono escolher o provedor e contratar. · depende do dono
+- **[alta] Secrets SMS** — ids: MSG-122
+  - Evidência: Depende do Z2. docs/agentes/mensageria.md:32,40 diz que sem SMS_PROVIDER_API_KEY não há SMS. list_secrets não rodado: NÃO VERIFICADO.
+  - Falta: Cadastrar SMS_PROVIDER_API_KEY, SMS_WEBHOOK_SECRET e o remetente. · depende do dono
+- **[alta] Piloto interno** — ids: MSG-147
+  - Evidência: Exige os secrets do Zapp e um número interno. simulate-driver-movement fica bloqueada na produção (plano, linha 137).
+  - Falta: Secrets do Zapp, número interno e ambiente de teste. · depende do dono
+- **[alta] Piloto real** — ids: MSG-148
+  - Evidência: Não há número de logística (Z1) nem envio real. notification_messages = 0 linhas.
+  - Falta: 1 semana com M1, M5 e M8 e fallback SMS, mais o relatório. · depende do dono
+- **[alta] Capturar o contrato real de webhook no sandbox (fixtures)** — ids: AI-0.4
+  - Evidência: Não há diretório supabase/functions/lalamove-webhook/fixtures nem secrets de sandbox (list_secrets). webhook_events não tem nenhum evento real.
+  - Falta: O dono validar as credenciais de sandbox; depois capturar as fixtures. · depende do dono
+- **[alta] LALAMOVE_BASE_URL por ambiente + secrets de sandbox** — ids: AI-2.9
+  - Evidência: lalamove-api/index.ts:30 lê um LALAMOVE_BASE_URL único. Não existem LALAMOVE_SANDBOX_KEY/SECRET (list_secrets).
+  - Falta: Credenciais de sandbox (dono) e seleção de ambiente na edge. · depende do dono
+- **[alta] Ambiente de staging (Supabase separado/branch + sandbox)** — ids: AI-12.6-staging
+  - Evidência: ci.yml:70/:304 usa os secrets VITE_SUPABASE_URL de produção no E2E; não há projeto de staging (custo).
+  - Falta: O dono aprovar o custo; depois apontar os testes para staging. · depende do dono
+- **[alta] Primeiro pedido real em produção acompanhado ao vivo** — ids: AI-14-golive
+  - Evidência: lalamove_rate_limits tem só cotações e GETs 404 de seed; nenhum POST /orders. webhook_events não tem nenhum evento real; lalamove_stops = 0 e stop_proofs = 0.
+  - Falta: APROVADO do dono depois de sandbox e do v3 end-to-end. · depende do dono
+- **[alta] Rotação trimestral de secrets (Lalamove, Bitrix24, Mapbox)** — ids: AR-7
+  - Evidência: AGENTS.md: a rotação das chaves vazadas em scripts/*.ts e a confirmação da remoção da migrate-helper 'seguem pendentes com o dono'. A edge migrate-helper não aparece em list_edge_functions (removida).
+  - Falta: O dono rotacionar service_role, PAT e as chaves das integrações e registrar a data. · depende do dono
+- **[alta] View v_compras_catalogo no PIM** — ids: PIM-1.1
+  - Evidência: NÃO VERIFICADO: o MCP GESTÃO DE PRODUTOS não expõe SQL nesta sessão. É DDL em produção do PIM (regra 8).
+  - Falta: O dono aprovar e aplicar no Promo_Gifts_V4. · depende do dono
+- **[alta] Secret EXTERNAL_DB_URL/KEY da bridge apontando para o PIM** — ids: PIM-SECRET
+  - Evidência: NÃO VERIFICADO (é secret do projeto Promo Supply).
+  - Falta: O dono cadastrar o secret. · depende do dono
+- **[alta] Análise de rotas com IA (route-analyzer / AIRouteChatbot) quebrada: LOVABLE_API_KEY ausente com a flag ligada** — ids: DT-02
+  - Evidência: route-analyzer/index.ts:30-35 lança 'LOVABLE_API_KEY is not configured'; list_secrets não tem LOVABLE_API_KEY; feature_flags.ai_route_optimization is_enabled=true, então AIRouteChatbot.tsx:29 mostra o botão que sempre falha.
+  - Falta: Dono decidir custo e cadastrar LOVABLE_API_KEY (ou outro provedor) ou desligar a flag ai_route_optimization até lá. · depende do dono
+- **[alta] Webhook Lalamove praticamente sem tráfego real em produção** — ids: DT-27
+  - Evidência: SQL webhook_events: ORDER_STATUS_CHANGED=1 (25/11), SIGNATURE_MISSING=214 (corpo '{}', até hoje), SIGNATURE_INVALID=223; lalamove_orders=50, último updated_at 28/08/2026 (13 ainda ON_GOING). Causa NÃO VERIFICADA: não há como consultar a URL registrada (GET /v3/webhook → 405, docs/LALAMOVE_API_V3.md:546).
+  - Falta: Confirmar/registrar a URL via PATCH /v3/webhook com a conta real e fazer um pedido real ponta a ponta; investigar os SIGNATURE_INVALID de 24/11. · depende do dono
+- **[media] Protocolo de apply de migrations e gate de migration pendente bloqueando o merge (PR #737)** — ids: QA-111, MIG-APPLY-PROTOCOLO, CI-4, PR-737
+  - Evidência: PR #521 fechada sem merge. PR #727 mergeada: workflow migrations-pendentes.yml, que só avisa. PR #737 ('migration pendente bloqueia o merge', etapa 111) está aberta e com estado blocked. Há um sinal de dívida real: produção com 232 migrations, repo com 230.
+  - Falta: O dono precisa decidir e mergear a PR #737 (CI é escopo do dono). · depende do dono
+- **[media] Fixar as 24 GitHub Actions por SHA e respeitar a allowlist** — ids: QA-182, PR-723
+  - Evidência: A PR #723 está aberta com mergeable_state=blocked (gh api, consulta de 05/12). Na main, node scripts/ci/check-workflow-pins.mjs ainda falha: acusa, por exemplo, deploy-edges.yml:43 supabase/setup-cli@v1 e inventario-estado-semanal.yml:94 peter-evans/create-pull-request fora da allowlist. A etapa exige aprovação humana porque mexe em workflows.
+  - Falta: O dono aprova e mergeia a #723, depois de conferir os checks. Em seguida rodar check-workflow-pins-resolvem.mjs. · depende do dono
+- **[media] Rotação do token Mapbox via Tokens API (geo-admin) deployada e nunca executada** — ids: QA-281, MB-009
+  - Evidência: A edge geo-admin está ACTIVE v113 (list_edge_functions). No front só existem as queryKeys em src/lib/queryKeys.ts:37-38, sem hook nem tela que a chamem. O cron.job com geo-admin ou mapbox retorna 0. O plano pede escolher entre (a) ligar, o que exige o secret MAPBOX_TOKENS_API_TOKEN, e (b) remover. Pede também aprovação humana.
+  - Falta: O dono decidir entre (a) cadastrar o secret e criar useGeoAdmin/MapsSettingsPage, ou (b) remover a pasta e o bloco no config.toml. · depende do dono
+- **[media] Tabela ui_navigation_events (U8, DDL) 🔒** — ids: UX-165
+  - Evidência: SQL em produção: information_schema.tables sem ui_navigation_events (só feature_flags e query_telemetry casam); nenhuma migration no repo (grep = 0); U8 não registrada
+  - Falta: Decisão U8; migration + RLS + pg_cron de 90 dias · depende do dono
+- **[media] Aviso também para a equipe interna (Slack 'internal')** — ids: GM-056
+  - Evidência: Banco: alert_configurations DRIVER_APPROACHING_PICKUP/DRIVER_ARRIVED_PICKUP com notify_slack=true e slack_channels={internal} (migration 20261124120000 aplicada). Mas o token 'internal' resolve para SLACK_WEBHOOK_URL e esse secret NÃO existe (list_secrets). Envio interno impossível hoje.
+  - Falta: Dono cadastrar SLACK_WEBHOOK_URL nos secrets das edges. · depende do dono
+- **[media] Imagem estática no WhatsApp** — ids: GM-068
+  - Evidência: Código presente (send-notification/static-map.ts, sendMedia em _shared/channels/zapp.ts). Sem nenhum secret de WhatsApp (ZAPP_*/EVOLUTION_*) em produção, o envio nunca acontece; alerts_sent vazio.
+  - Falta: Secrets do canal WhatsApp (ver GM-074) e validação com pedido real. · depende do dono
+- **[media] VITE_GOOGLE_MAPS_BROWSER_KEY / VITE_GOOGLE_MAPS_MAP_ID na Vercel** — ids: GM-008
+  - Evidência: scripts/ci/vercel-env-baseline.json:18-19 lista as duas vars; cadastro na Vercel NÃO VERIFICADO nesta auditoria (não consultei a Vercel). Sem elas as etapas 75/76 rodam no modo conector (v=beta, sem mapId).
+  - Falta: Cadastrar as 2 envs em Production/Preview/Development (depende de GM-003/GM-006). · depende do dono
+- **[media] Alertas de faturamento no painel Mapbox** — ids: MB-005
+  - Evidência: O segundo item ficou superado pela etapa 73: em produção geo_budget.mapbox está com limite US$ 50, hard_stop=true e alert_at_pct=80 (SQL). O alerta por e-mail no painel Mapbox não foi verificado e não tem rota MCP.
+  - Falta: O dono configura no painel Mapbox o alerta de 80% para map loads, sessões do Search Box e Matrix. O plano também precisa marcar o 2º item como superado pela etapa 73. · depende do dono
+- **[media] Decidir Z5 (teto mensal) e Z8 (retenção)** — ids: MSG-006
+  - Evidência: Produção: messaging_settings.monthly_budget_cents=0, ou seja, teto não definido e o corte de dispatch.ts:151 nunca dispara. A retenção de 90 dias está implementada com o cron notification_messages_scrub_bodies '25 4 * * *', mas a decisão Z8 não foi registrada na tabela Z.
+  - Falta: O dono fixa o teto em R$ (alertas em 80/100 %) e confirma os prazos de retenção. Depois, gravar monthly_budget_cents. · depende do dono
+- **[media] Zapp: auto-resposta fora do horário** — ids: MSG-069
+  - Evidência: Depende do horário e do telefone de plantão da Z4 (etapa 5), sem decisão. Não há fila Logística.
+  - Falta: Decisão Z4 e implementação com limite de 1 a cada 2 h por contato. · depende do dono
+- **[media] M5 Pós-coleta** — ids: MSG-105
+  - Evidência: lalamove-webhook/index.ts:368 dispara ORDER_PICKED_UP. pod_requirement fica em notify-driver.ts:168. O envio real depende do shadow_mode e dos secrets.
+  - Falta: Envio real, que depende da etapa 87 e da saída do modo sombra. · depende do dono
+- **[media] Remetente SMS** — ids: MSG-123
+  - Evidência: Nada configurado. Depende do provedor (Z2).
+  - Falta: Cadastrar o remetente e o modelo no provedor. · depende do dono
+- **[media] Teste ponta a ponta do SMS** — ids: MSG-130
+  - Evidência: Não há provedor nem secrets. notification_messages=0 linhas.
+  - Falta: Envio, DLR, resposta e opt-out no número interno, depois das etapas 120-128. · depende do dono
+- **[media] PRs de CI/workflow aguardando decisão do dono** — ids: PD-PRS-ABERTAS
+  - Evidência: gh api: #737 open (gate de migrations, etapa 111), #729 open (guardas de segredo/ratchets/perímetro na CI, etapas 274-276), #723 open (pin de 24 actions por SHA, etapa 182). As três tocam CI/workflows, que pela regra é decisão do dono. O doc diz "Nenhuma".
+  - Falta: O dono revisar e decidir #737, #729 e #723. Atualizar pendencias-dono.md. · depende do dono
+- **[media] Campos novos no SPA 1690 e mapa veículo B24 → serviceType** — ids: AI-6.3
+  - Evidência: Não há código de SPA (bitrix24-sync usa crm.deal.*, index.ts:307,407). bitrix24_stage_mappings = 0 linhas.
+  - Falta: O dono definir o mapa de veículos e os campos; depois criar no SPA. · depende do dono
+- **[media] Auditar e aposentar os 5 fluxos n8n de março** — ids: AI-6.4
+  - Evidência: Os fluxos não estão no repo (n8n/workflows só tem F00-F04). O acesso MCP depende do dono. NÃO VERIFICADO no n8n.
+  - Falta: O dono liberar 'Available in MCP' e exportar. · depende do dono
+- **[media] Limpar ou marcar os 50 pedidos e 20 motoristas de seed** — ids: AI-7.4
+  - Evidência: SQL: lalamove_orders = 50, todos com metadata.source='seed_script', 0 com tag 'seed'; drivers = 20. Além disso, source='painel' nos 50, o que é enganoso.
+  - Falta: Decisão do dono: apagar ou marcar. · depende do dono
+- **[media] Secret scanning + push protection** — ids: AI-12.1-scan
+  - Evidência: gh api: security_and_analysis = null. Como o repo hoje é público, o recurso ficaria disponível, mas isso não resolve a exposição.
+  - Falta: Decisão do dono sobre visibilidade/plano. · depende do dono
+- **[media] Decisões pendentes: fonte da verdade (Supabase vs B24), sandbox, token UAPI** — ids: PE-8
+  - Evidência: Não há ADR 003/004 em docs/adr (só 001 e 002). A URL do webhook já foi registrada pelo agente em 21/11 (lalamove_webhook_config), sem registro da confirmação do dono sobre o fluxo n8n que ela substituiu.
+  - Falta: O dono decidir; registrar em ADR. · depende do dono
+- **[media] Backups seguros** — ids: SC-17
+  - Evidência: NÃO VERIFICADO (painel Supabase).
+  - Falta: Confirmar com o dono. · depende do dono
+- **[media] View v_compras_precos_faixa** — ids: PIM-1.2
+  - Evidência: NÃO VERIFICADO (sem SQL no PIM).
+  - Falta: DDL com aprovação do dono. · depende do dono
+- **[media] supplier_external_id no gold do PIM** — ids: PIM-1.3
+  - Evidência: NÃO VERIFICADO (sem SQL no PIM).
+  - Falta: DDL e backfill com aprovação do dono. · depende do dono
+- **[media] Backfill de pim_product_id** — ids: PIM-4.2
+  - Evidência: A tabela de trabalho migracao_produto_pim não existe no banco do Promo Supply (information_schema.tables).
+  - Falta: Rodar a reconciliação (4.1) contra dados reais e o backfill com aprovação do dono. · depende do dono
+- **[media] Decisão D-1: produtos/produto_fornecedores morrem ou viram cache** — ids: PIM-D1
+  - Evidência: As tabelas continuam existindo; não há registro da decisão.
+  - Falta: Decisão do dono. · depende do dono
+- **[media] Decisão D-2: id numérico da XBZ** — ids: PIM-D2
+  - Evidência: NÃO VERIFICADO.
+  - Falta: Decisão do dono. · depende do dono
+- **[media] Execução real da reconciliação contra o PIM e o Promo Supply** — ids: PIM-AUD-4
+  - Evidência: Não há relatório de cobertura nem tabela migracao_produto_pim.
+  - Falta: Rodar com credencial de leitura dos dois bancos (acesso liberado pelo dono). · depende do dono
+- **[media] Integração Bitrix24 nunca ativada (sem credenciais OAuth, sem tokens, sem sync, fila só manual)** — ids: DT-03
+  - Evidência: list_secrets sem BITRIX24_CLIENT_ID/BITRIX24_CLIENT_SECRET/BITRIX24_WEBHOOK_URL (lidos pelas edges bitrix24-*); SQL: bitrix24_tokens=0, bitrix24_sync=0; cron.job não tem job para bitrix24-process-queue (único chamador é o botão em src/pages/Bitrix24Page.tsx:25).
+  - Falta: Dono fornecer app OAuth Bitrix24 (client id/secret, domínio) e autorizar; depois agendar bitrix24-process-queue no pg_cron com Bearer service_role. · depende do dono
+- **[media] Regras de negócio manuais não preenchidas; gerador aponta 95 inconsistências e 35 lacunas** — ids: DT-43
+  - Evidência: docs/contexto/regras/manual tem só README.md e TEMPLATE-regras-de-negocio.md; manifest.json da branch contexto (gerado 05/12 02:40): inconsistencias=95, lacunas=35 ('lacunas que só o dono do negócio responde', scripts/regras_negocio/README.md:11).
+  - Falta: Dono responder as 35 lacunas em regras.md; agente tratar as 95 inconsistências código×schema. · depende do dono
+- **[baixa] Artefatos gerados e commitados desatualizados; geradores sem --check na CI (B-006)** — ids: QA-161
+  - Evidência: Os dois geradores já têm modo --check (scripts/inventario/gerar-rotas.mjs:20,290; gerar-matriz-edge-tabela.mjs --check → exit 0 hoje). Nenhum dos dois roda na main: `grep gerar .github/workflows/*.yml` só acha a execução semanal (inventario-estado-semanal.yml:65). A PR #729, aberta e esperando o dono, liga apenas `gerar-matriz-edge-tabela.mjs --check` (diff do ci.yml, linha +156); gerar-rotas fica
+  - Falta: 1) O dono aprova e mergeia a #729 (mexe em workflows). 2) Acrescentar `node scripts/inventario/gerar-rotas.mjs --check` ao job de guardas. 3) Regerar e commitar inventario/estado/rotas.json, que está desatualizado. · depende do dono
+- **[baixa] Swipe-back no mobile (U7)** — ids: UX-109
+  - Evidência: grep useSwipeBack = 0; decisão U7 não registrada em nenhum doc (Status 22/11 'Pendente de decisão do dono: U1–U10'); resolveBackTarget (etapa 21) também não existe
+  - Falta: Decisão U7; depois src/hooks/useSwipeBack.ts e swipeBack:false nas rotas de mapa · depende do dono
+- **[baixa] Infra mínima de A/B** — ids: UX-178
+  - Evidência: src/lib/experiment.ts e useExperiment = 0. Existe infra reaproveitável: tabela public.feature_flags em produção (3 flags: ai_route_optimization, realtime_map_updates, driver_auto_evaluation) e src/hooks/useFeatureFlags.ts, sem variantes
+  - Falta: Dono decidir se haverá A/B; depois useExperiment com hash estável · depende do dono
+- **[baixa] Projeto Google Cloud + billing + alertas de orçamento** — ids: GM-001
+  - Evidência: docs/GOOGLE_MAPS.md:16 ainda diz 'project_id a confirmar no console'. Existe GOOGLE_MAPS_SERVER_KEY em produção (list_secrets) e houve 62 chamadas Google medidas em 21-22/11 (geo_usage), logo algum projeto GCP existe — mas project_id e alertas de billing não estão documentados. NÃO VERIFICADO no console.
+  - Falta: Dono informar project_id e confirmar alertas US$ 50/100 no Cloud Billing; registrar em docs/GOOGLE_MAPS.md. · depende do dono
+- **[baixa] Habilitar APIs (e manter Roads/Address Validation desligadas)** — ids: GM-002
+  - Evidência: geo_usage google em 22/11 registra route, matrix, geocode, reverse, static, autocomplete e place_details — essas APIs responderam. Lista de APIs no console NÃO VERIFICADO.
+  - Falta: Conferência no console GCP pelo dono. · depende do dono
+- **[baixa] Chave de navegador maps-browser-key restrita** — ids: GM-003
+  - Evidência: Front usa fallback VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_* (useGoogleMapsLoader.ts:30-35, v=beta). Criação da chave própria NÃO VERIFICADO (console).
+  - Falta: Dono criar a chave com referrer + restrição de API. · depende do dono
+- **[baixa] Chave de servidor maps-server-key com restrição de API** — ids: GM-004
+  - Evidência: O secret GOOGLE_MAPS_SERVER_KEY existe (list_secrets); as restrições de API da chave NÃO VERIFICADO (console).
+  - Falta: Dono conferir/aplicar restrição de API na chave. · depende do dono
+- **[baixa] Quota caps diários por API no GCP** — ids: GM-005
+  - Evidência: Tabela só documentada em docs/GOOGLE_MAPS.md §4; o próprio doc admite 'NÃO VERIFICADO no console GCP'. Freio interno geo_budget google=50 hard_stop=true existe em produção.
+  - Falta: Dono aplicar os tetos em 'Cotas' do console. · depende do dono
+- **[baixa] Map ID lalamove-v2-web** — ids: GM-006
+  - Evidência: GoogleMapsCanvas.tsx:109-146 só usa AdvancedMarker quando há Map ID; sem VITE_GOOGLE_MAPS_MAP_ID cai em Marker legado.
+  - Falta: Dono criar Map ID e cadastrar a env na Vercel. · depende do dono
+- **[baixa] Conferência de cotas e custo real (geo_usage × fatura GCP)** — ids: GM-095
+  - Evidência: geo_usage google total = 62 chamadas, todas com est_cost_usd 0, última em 22/11; nenhuma chamada geo de qualquer provedor desde 25/11. Não há volume nem fatura para comparar.
+  - Falta: Após volume real, comparar com o relatório do Cloud Billing e registrar tabela em docs/GOOGLE_MAPS.md §6. · depende do dono
+- **[baixa] Reconciliação mensal com a fatura Mapbox** — ids: MB-074
+  - Evidência: Não há tabela de reconciliação em docs/MAPBOX.md. A fatura fica só no painel Mapbox (só o dono acessa).
+  - Falta: O dono exporta a fatura e uso do mês; o agente compara com geo_usage_month e ajusta geo_price_list se a diferença passar de 5%. · depende do dono
+- **[baixa] Custo real após 30 dias vs estimativa** — ids: MB-098
+  - Evidência: A tabela do doc cobre só cerca de 2 dias de dados (geo_usage começa em 21/11 e termina em 24/11) e é de tráfego de teste. Não há volume real nem fatura.
+  - Falta: Depois de 30 dias com pedidos reais, comparar geo_usage_month com a fatura Mapbox/Google. · depende do dono
+- **[baixa] Usuários com papéis operator/manager/viewer para exercitar o RBAC** — ids: AI-B45
+  - Evidência: user_roles = admin:3 e nenhum outro papel (SQL).
+  - Falta: O dono definir quem é operador/gestor; depois testar o RBAC por tela. · depende do dono
+- **[baixa] Decisão D-3: SPOT** — ids: PIM-D3
+  - Evidência: NÃO VERIFICADO; o banco indica remoção parcial (PIM-5.4).
+  - Falta: Decisão do dono. · depende do dono
+- **[baixa] Decisão D-5: punchout_catalogs** — ids: PIM-D5
+  - Evidência: punchout_catalogs existe no banco; decisão sem registro.
+  - Falta: Decisão do dono. · depende do dono
+- **[baixa] Decisão D-6: tenant** — ids: PIM-D6
+  - Evidência: NÃO VERIFICADO.
+  - Falta: Decisão do dono. · depende do dono
+- **[baixa] Upgrade Supabase Team ($599/mês)** — ids: DT-19
+  - Evidência: Decisão de custo; uso atual mínimo (50 pedidos de teste, 20 motoristas).
+  - Falta: Decisão do dono quando houver volume. · depende do dono
+- **[baixa] Checklist ainda não marca 011, 014 e 015 como feitas** — ids: PR-740
+  - Evidência: A PR #740 (aberta em 05/12) só marca o doc. O código já está na main: ver os itens PR-596 e PR-429-591.
+  - Falta: Mergear a #740 com a CI verde.
+
+## planejado_nao_iniciado (378)
+- **[critica] Zapp: tabela integration_clients** — ids: MSG-021
+  - Evidência: Banco Zapp (SELECT de 05/12): to_regclass('public.integration_clients') = null.
+  - Falta: Migration com colunas e RLS só para admin, escrita via RPC, aplicada em produção. · depende do dono
+- **[critica] Zapp: geração e rotação de chave zik_** — ids: MSG-022
+  - Evidência: Não há tabela integration_clients. grep 'zik_' só acha a citação no plano.
+  - Falta: Gerar a chave mostrada uma vez, guardar o hash SHA-256 com pepper e permitir 2 chaves ativas.
+- **[critica] Zapp: edge integration-messages** — ids: MSG-033
+  - Evidência: O repo Zapp supabase/functions (96 pastas) não tem integration-messages, e public-api continua desligada. Sem essa edge, o ZAPP_API_URL do Lalamove não tem destino, e na produção do Lalamove nem existe secret ZAPP_*. Hoje nenhum WhatsApp sai.
+  - Falta: Criar a edge com roteamento, autenticação, validação e resposta 202, e configurar ZAPP_API_URL/ZAPP_API_KEY no Lalamove.
+- **[critica] Zapp: RPC enqueue_integration_message** — ids: MSG-037
+  - Evidência: Banco Zapp: count(*) em pg_proc where proname='enqueue_integration_message' = 0.
+  - Falta: RPC SECURITY DEFINER com execução só para service_role, mesmas validações da enqueue_outbound_message, aplicada em produção. · depende do dono
+- **[critica] Zapp: integration-delivery-worker** — ids: MSG-039
+  - Evidência: A pasta não existe em Zapp supabase/functions.
+  - Falta: Worker com tentativa imediata e cron de 1 min usando claim/complete.
+- **[critica] Zapp: send-text** — ids: MSG-040
+  - Evidência: A rota /messages/send-text não existe no Zapp, embora o Lalamove já a chame (zapp.ts:289).
+  - Falta: Implementar e validar no aparelho de teste.
+- **[critica] Zapp: trigger de status de integração na outbox** — ids: MSG-051
+  - Evidência: Não há mensagens com media_meta.integration nem RPC que as crie. Trigger: NÃO VERIFICADO por nome, mas sem a RPC não teria efeito.
+  - Falta: Migration do trigger, aplicada em produção. · depende do dono
+- **[critica] Zapp: dispatcher integration-callbacks** — ids: MSG-052
+  - Evidência: A pasta não existe em Zapp supabase/functions. A produção do Lalamove tem notification_messages=0 linhas: nenhum callback jamais chegou.
+  - Falta: Dispatcher com HMAC, retry exponencial e fila morta. Também resolver o verify_jwt=true do zapp-callback (MSG-015).
+- **[critica] Zapp: encaminhar inbound ao Lalamove** — ids: MSG-064
+  - Evidência: Não há emissor. O receptor Lalamove está pronto (zapp-callback/inbound-exec.ts), mas em produção tem verify_jwt=true (MSG-015). notification_messages=0 linhas.
+  - Falta: Emitir message.inbound para texto, opção, mídia e localização.
+- **[alta] Ações destrutivas com AlertDialog em vez de window.confirm** — ids: FE-139, UX-129
+  - Evidência: Ainda há confirm(): OrderDetailModal.tsx:325, MapSettingsPanel.tsx:91,100, BatchActionsToolbar.tsx:51 (em setTimeout dentro de loop), AlertConfigCard.tsx:194, ProfilePage.tsx:398
+  - Falta: Trocar os 6 por AlertDialog
+- **[alta] Remover dados simulados / trechos 'MVP/simulated' da produção** — ids: FE-142, FE-178
+  - Evidência: Math.random alimenta a tela: MapHUD.tsx:48,50 (bateria e sinal inventados), DashboardHeroSection.tsx:33 (sparkline), DriverProfileModal.tsx:43
+  - Falta: Remover ou ligar a dado real
+- **[alta] useSidebarCounts.refetchCounts muda de identidade a cada render e recria o canal realtime da sidebar** — ids: QA-214
+  - Evidência: src/hooks/useSidebarCounts.ts:53-55 ainda tem `useCallback(() => { for (const r of results) r.refetch(); }, [results])` sobre o array de useQueries, que muda a cada render; src/hooks/useRealtimeSubscriptions.ts:378-401 o efeito depende de [onUpdate], então refaz removeChannel/subscribe. Só um efeito colateral foi atenuado: o tópico agora é uniqueTopic('sidebar-counts-consolidated') (:382), então S
+  - Falta: Deixar refetchCounts estável (ex.: queryClient.invalidateQueries({queryKey:['sidebar-count']}) num useCallback com deps [queryClient]) ou guardar onUpdate num ref dentro de useSidebarCountsRealtime.
+- **[alta] Mover médias e taxas para RPC de agregação no banco** — ids: QA-216
+  - Evidência: grep por rpc( de agregação em src/hooks não encontra nada. src/hooks/useSLAMetrics.ts:50-69 e src/hooks/useAdvancedReports.ts:190-201 baixam linhas brutas e calculam a média em JS (:121, :343, :348). Não há migration com RPC de SLA ou de relatório.
+  - Falta: Migration com função SQL de agregação (média e taxa por período), que exige aprovação do dono (DDL); depois trocar os dois hooks para usar rpc(). · depende do dono
+- **[alta] Exportação CSV/PDF/XLSX dos relatórios buscar o conjunto completo** — ids: QA-217
+  - Evidência: src/pages/ReportsPage.tsx:80-90 exporta dailyStats/stats já carregados; src/pages/AdvancedReportsPage.tsx:168 exporta buildDetailRows() do estado em memória; src/utils/exportUtils.ts:20,55 só recebem arrays, sem paginação. Para comparar: a tela de pedidos já tem exportação completa (src/pages/OrdersPage.tsx:101-110, fetchAllOrders, etapa 193/PR #670), mas essa tela não entra no escopo da 217.
+  - Falta: Nos relatórios, refazer a consulta paginando até o fim antes de montar o arquivo e mostrar progresso; teste com 1500 linhas.
+- **[alta] Busca por CEP depois do autocomplete mantém a coordenada antiga, e a cotação sai com o ponto do endereço anterior (A-063)** — ids: QA-239
+  - Evidência: src/components/orders/NewOrderDialog.tsx:680 `onResolved={(formatted) => updateField('pickupAddress', formatted)}` e :747 (entrega) continuam sem `setPickupGeo(null)`/`setDeliveryGeo(null)`. A limpeza só existe no onChange do autocomplete (:688, :753). Nenhuma PR encontrada para a etapa 239.
+  - Falta: No onResolved das duas instâncias de CepQuickFill (NewOrderDialog.tsx:680 e :747), limpar também a coordenada (setPickupGeo(null) / setDeliveryGeo(null)) e adicionar um teste.
+- **[alta] Nome acessível nos botões só com ícone + ratchet no CI** — ids: FE-112
+  - Evidência: node scripts/ci/a11y-button-name-ratchet.mjs → '82 violations (baseline: 82)', o mesmo número de 22/11; o ci.yml não roda lint:a11y
+  - Falta: Corrigir os 82 botões e ligar o ratchet no job lint-and-typecheck
+- **[alta] Criar src/routes/route-config.ts como fonte única** — ids: UX-001
+  - Evidência: `ls src/routes` = não existe; grep de ROUTES/route-config em src = 0
+  - Falta: Criar ROUTES tipado com path/label/parent/section/requiredRole/requireMFA/menu/loader
+- **[alta] breadcrumb-config derivado da config** — ids: UX-005
+  - Evidência: grep 'advanced|uapi|maps|lalamove|contacts|telemetria|slo' em src/components/ui/breadcrumb-config.ts = 0 linhas → N8/N9 seguem ('/reports/advanced' vira 'advanced')
+  - Falta: Gerar routeLabels/routeToSection a partir de ROUTES
+- **[alta] useNavigationHistory() — histórico próprio** — ids: UX-012
+  - Evidência: grep useNavigationHistory em src = 0; heurísticas window.history.length seguem em back-button.tsx:31 e MobileBottomNav.tsx:143
+  - Falta: Contexto com pilha de rotas internas (máx 20), previous/canGoBack
+- **[alta] /unauthorized sem history.back()** — ids: UX-017
+  - Evidência: src/pages/UnauthorizedPage.tsx:73 `onClick={() => window.history.back()}` (loop N5 segue). A parte de contexto (rota e papel exigidos, etapa 59 FRONTEND_190) já existe em :17-61
+  - Falta: Voltar para última rota permitida com replace, fallback '/'
+- **[alta] BackButton com destino hierárquico (U1)** — ids: UX-021
+  - Evidência: back-button.tsx:29-37 ainda `if (window.history.length > 2) navigate(-1) else navigate('/')` (N4 segue). Decisão U1 só tem recomendação, sem registro de resposta do dono
+  - Falta: Destino parent→previous, nunca navigate(-1) cego; registrar U1 · depende do dono
+- **[alta] Remover Voltar do MobileBreadcrumbs (U2)** — ids: UX-026
+  - Evidência: smart-breadcrumbs.tsx:138 botão aria-label="Voltar" com navigate(parentPath) por segmento de URL (N6 segue)
+  - Falta: Remover o botão; manter só seção+título · depende do dono
+- **[alta] Tirar slot 'Voltar' do bottom nav (U2)** — ids: UX-027
+  - Evidência: MobileBottomNav.tsx:117-121 alterna Home/Voltar e :142-143 `#back` com window.history.length > 1
+  - Falta: Slot fixo 'Início'; remover lógica #back · depende do dono
+- **[alta] Fechar modal antes de voltar (useOverlayStack)** — ids: UX-028
+  - Evidência: grep useOverlayStack em src = 0
+  - Falta: Registro central de overlays consultado pelo Voltar/Esc/POP
+- **[alta] Breadcrumb pela cadeia de parent** — ids: UX-041
+  - Evidência: smart-breadcrumbs.tsx:32,49 ainda `pathSegments.forEach` (N8)
+  - Falta: Usar ancestors da config
+- **[alta] useDocumentTitle em todas as rotas** — ids: UX-067
+  - Evidência: document.title só em 3 páginas: ContactsPage.tsx:63, LalamoveQuotaPage.tsx:53, LalamoveOperationsPage.tsx:15 (N14 segue)
+  - Falta: Hook único no AppLayout e remover os 3 manuais
+- **[alta] Remover patch global de aria-label (U10)** — ids: UX-097
+  - Evidência: useAccessibility.tsx:24-31 ainda injeta 'Botão de ação' em todo botão sem nome (grep = 1); chamado em AppLayout.tsx:96. U10 sem decisão registrada
+  - Falta: Apagar o efeito após nomear botões (UX-098); registrar U10 · depende do dono
+- **[alta] Nomes acessíveis reais nos controles de navegação** — ids: UX-098
+  - Evidência: MobileBottomNav.tsx:177-185 <button> sem aria-label; FAB (:340-356) sem aria-label
+  - Falta: aria-label com rótulo e badge
+- **[alta] Foco no h1 ao trocar de rota** — ids: UX-099
+  - Evidência: grep 'preventScroll|h1Ref' em src/components/layout e App.tsx = 0 (N22 segue)
+  - Falta: Focar h1 com tabIndex -1 em navegação não-POP
+- **[alta] Anúncio da troca de rota em aria-live** — ids: UX-100
+  - Evidência: grep 'carregada' em layout = 0; único announce de navegação continua no atalho G (AppLayout.tsx:197)
+  - Falta: announce('<Tela> carregada') com debounce
+- **[alta] NewOrderDialog como wizard de 4 passos** — ids: UX-117
+  - Evidência: src/components/orders/NewOrderDialog.tsx:92 ainda 'type Step = 'form' | 'quoting' | 'quoted' | 'creating' | 'done''; arquivo cresceu para 1214 linhas; sem 'Passo 1 de 4'
+  - Falta: Separar step 1..4 de status idle/loading/error
+- **[alta] Fechar o wizard pede confirmação quando há dado** — ids: UX-123
+  - Evidência: NewOrderDialog.tsx:577 onOpenChange só protege 'quoting'/'creating' e chama resetForm() ao fechar; isDirty = 0 no repo
+  - Falta: isDirty + AlertDialog de confirmação ao clicar no backdrop
+- **[alta] beforeunload para F5 e fechar a aba** — ids: UX-126
+  - Evidência: grep 'beforeunload' em src = 0
+  - Falta: Listener beforeunload enquanto isDirty, dentro do hook da guarda
+- **[alta] isDirty real nos 5 formulários** — ids: UX-127
+  - Evidência: grep 'isDirty|useDirtyTracker' em src = 0
+  - Falta: useDirtyTracker em NewOrderDialog, RiskRulesPage, AlertConfigurationsPage, MapsSettingsPage, IPWhitelist
+- **[alta] Aceite de falha: Mapbox 5xx → fallback Google em menos de 1 ciclo** — ids: MB-096
+  - Evidência: failover.ts e failover.test.ts existem. Mas em produção fallback_provider='mapbox' (igual ao primário) em autocomplete, geocode, matrix, reverse, route, snap e static. Só tiles tem google (SQL geo_settings). Com um 5xx do Mapbox não haveria queda para o Google, ao contrário do que dizem docs/MAPBOX.md ('fallback_provider = google') e RUNBOOK_MAPBOX.md §3.
+  - Falta: Ajustar fallback_provider=google nas funções que o Google atende (é dado de configuração, admin pela tela), simular um 5xx e registrar o log do gateway.
+- **[alta] OpenAPI da API de mensageria (zapp-messaging-api.yaml)** — ids: MSG-011
+  - Evidência: grep 'zapp-messaging|integration-messages' em docs/ não acha nenhum YAML. docs/integracoes do Lalamove tem só README.md, e docs/integracoes do Zapp tem só o plano de 102 etapas.
+  - Falta: Escrever o YAML com rotas, autenticação, corpos, erros e callbacks, e validar com redocly lint.
+- **[alta] Idempotência no Zapp (200 idempotent / 409 conflict)** — ids: MSG-017
+  - Evidência: Não existe a edge integration-messages no Zapp (listagem de supabase/functions com 96 pastas, sem integration-*). O Lalamove só gera o client_message_id (send-notification/message-id.ts).
+  - Falta: Implementar a deduplicação por (cliente, client_message_id) no Zapp, com teste.
+- **[alta] Zapp: escopos de integração** — ids: MSG-023
+  - Evidência: Não existe a camada M2M no Zapp (sem integration_clients e sem edge integration-*).
+  - Falta: Implementar os escopos messages:send/read, contacts:upsert e health:read e devolver 403 insufficient_scope.
+- **[alta] Zapp: restrição de conexão (forbidden_connection)** — ids: MSG-024
+  - Evidência: Não há integration_clients.allowed_connection_ids nem conexão de logística.
+  - Falta: Recusar outra instância com 403. Depende da Z1.
+- **[alta] Zapp: perfil de sistema 'Integração Lalamove'** — ids: MSG-027
+  - Evidência: Não há RPC enqueue_integration_message que o use. Perfil em profiles: NÃO VERIFICADO (não consultado).
+  - Falta: Criar o perfil não humano com send_messages.
+- **[alta] Zapp: segredo de callback no Vault** — ids: MSG-030
+  - Evidência: Não há integration_clients.callback_secret_id. Na produção do Lalamove também não há o secret ZAPP_CALLBACK_SECRET (list_secrets).
+  - Falta: Gerar o segredo, guardar no Vault e configurar o mesmo valor no Lalamove. · depende do dono
+- **[alta] Zapp: testes de segurança da autenticação** — ids: MSG-032
+  - Evidência: Não existe o código a testar.
+  - Falta: Suíte Deno no CI do Zapp.
+- **[alta] Zapp: resolução de contato (contact_type, tags lalamove)** — ids: MSG-034
+  - Evidência: Banco Zapp: 0 contatos com 'lalamove' em tags.
+  - Falta: Buscar ou criar o contato sem sobrescrever contato comercial.
+- **[alta] Zapp: núcleo de entrega reutilizável (deliverClaimedMessage)** — ids: MSG-038
+  - Evidência: message-delivery existe no Zapp, mas não há worker de integração que justifique ou prove a extração. Extração no código: NÃO VERIFICADO linha a linha.
+  - Falta: Extrair a função sem mudar o comportamento do inbox.
+- **[alta] Zapp: ritmo anti-banimento** — ids: MSG-046
+  - Evidência: Não há worker de integração.
+  - Falta: Intervalo de 10 s por número, teto por hora e presença 'digitando'.
+- **[alta] Zapp: instância pausada → instance_unavailable + callback** — ids: MSG-047
+  - Evidência: Não há worker nem callback de integração. O Lalamove já trata instance_unavailable como fallback (zapp.ts:26).
+  - Falta: Erro e callback no Zapp.
+- **[alta] Zapp: mapa de status da Evolution** — ids: MSG-053
+  - Evidência: Não há dispatcher.
+  - Falta: Mapear sent/delivered/read/failed para o contrato.
+- **[alta] Zapp: resultado ambíguo → uncertain** — ids: MSG-054
+  - Evidência: Não há dispatcher. O Lalamove aceita o status uncertain (CHECK de notification_messages.status).
+  - Falta: Emitir uncertain para receipt_unconfirmed.
+- **[alta] Zapp: callback channel.status (canal caído)** — ids: MSG-059
+  - Evidência: Não há emissor. O receptor Lalamove também não aceita channel.status: CALLBACK_EVENTS em zapp-callback/payload.ts:11-15 só tem message.status, message.inbound e message.outbound_manual.
+  - Falta: Emissor no Zapp e o evento correspondente no zapp-callback.
+- **[alta] Zapp: correlação do inbound (reply > última mensagem 24 h)** — ids: MSG-063
+  - Evidência: 0 contatos 'lalamove' no Zapp e nenhuma mensagem de integração para correlacionar.
+  - Falta: Lógica de correlação no whatsapp-webhook.
+- **[alta] Zapp: opt-out por palavra-chave + callback contact.optout** — ids: MSG-065
+  - Evidência: Não há emissor no Zapp. O Lalamove reconhece SAIR/PARAR no inbound (isOptOutKeyword em _shared/messaging/inbound.ts), mas não aceita o evento contact.optout (payload.ts:11-15). Divergência: o plano lista CANCELAR como opt-out e mensageria.md diz que CANCELAR não é opt-out.
+  - Falta: Implementar no Zapp, alinhar a lista de palavras (sem CANCELAR) e aceitar contact.optout ou documentar que o opt-out vem pelo inbound.
+- **[alta] Zapp: IA desligada para contatos lalamove** — ids: MSG-071
+  - Evidência: Não há contatos com tag lalamove. Exclusão em chatbot-l1/copilot-live: NÃO VERIFICADO no código.
+  - Falta: Excluir a tag lalamove das respostas automáticas.
+- **[alta] Edge sms-callback** — ids: MSG-126
+  - Evidência: Não existe supabase/functions/sms-callback (ls) e ela não aparece em list_edge_functions. parseDeliveryReport existe em sms.ts, mas sem consumidor.
+  - Falta: Criar a edge com verificação de assinatura, gravação do DLR no ledger e verify_jwt=false.
+- **[alta] Aba Comunicação no pedido** — ids: MSG-131
+  - Evidência: grep 'Comunica' em src/*.tsx não acha nada. notification_messages só é lido em useMessaging/useNotificationHistory.
+  - Falta: Timeline do ledger por pedido, com realtime, na tela de pedidos.
+- **[alta] Revisão de segurança** — ids: MSG-143
+  - Evidência: Não há checklist em PR. Achado concreto: zapp-callback com verify_jwt=true na produção, fora do config.toml (ver MSG-096).
+  - Falta: Checklist de HMAC nos dois sentidos, teste de rotação, MFA e VITE_*.
+- **[alta] F01/F02 do n8n como chamadas finas à lalamove-api, sem chave no n8n** — ids: AI-6.2
+  - Evidência: n8n/workflows/f01-cotacao.json e f02-pedido.json ainda chamam rest.lalamove.com direto (1 ocorrência cada) e assinam HMAC (n8n/README.md). O f03-rastreamento.json ainda usa x-llm-signature e os eventos ORDER_ACCEPTED/DRIVER_ARRIVED.
+  - Falta: Reescrever os flows para chamar a lalamove-api com JWT de serviço.
+- **[alta] driverId local (UUID) enviado à Lalamove e à UAPI como driverId/driver_fid** — ids: AI-B27
+  - Evidência: src/hooks/useRecentOrders.ts:69 faz driverId = order.driver_id (UUID de drivers). Esse UUID é enviado em change-driver (OrderDetailModal.tsx:326-328) e como driverFid na frota (:142). O comentário em :133-134 diz que os IDs são iguais (falso, segundo o doc). A coluna driver_lalamove_id existe, mas não é mapeada no front.
+  - Falta: Mapear driver_lalamove_id/drivers.lalamove_id; esconder a frota até haver driver_fid.
+- **[alta] Teste de restore mensal** — ids: SC-16
+  - Evidência: Nenhum doc ou script de restore drill (grep restore/PITR em docs sem procedimento). A auditoria de 09/2026 já apontava 'sem DR testado'.
+  - Falta: Procedimento documentado e um restore de teste num projeto descartável. · depende do dono
+- **[alta] Hook useCatalogoPim e comparador lendo o PIM** — ids: PIM-2.2
+  - Evidência: NÃO VERIFICADO (repo Promo_Supply_V2 inacessível). Depende de 1.1 e do secret.
+  - Falta: Implementar no Promo Supply depois da Fase 1.
+- **[alta] Compra grava a referência do PIM e congela o item** — ids: PIM-3.2
+  - Evidência: NÃO VERIFICADO (repo inacessível). As colunas já existem (PIM-3.1).
+  - Falta: Alterar process-solicitacao-neural, workflow-engine e os hooks para gravar pim_product_id e o congelamento.
+- **[media] Sentry / error tracking central no front e nas edges** — ids: P-14-SENTRY, AT-10, AI-12.7-sentry
+  - Evidência: grep -rli sentry em src/, supabase/functions/ e package.json: 0 ocorrências. Nenhum doc em docs/agentes ou docs/qa registra decisão de descartar.
+  - Falta: Decidir a ferramenta (Sentry ou equivalente, custo é decisão do dono). Integrar o SDK no front (src/main.tsx/ErrorBoundary) e nas edges (_shared). · depende do dono
+- **[media] Monitor de uptime externo** — ids: AT-26, SC-32
+  - Evidência: grep uptime/statuspage/healthchecks em docs, src e .github: nada.
+  - Falta: Configurar um monitor externo do front e de um endpoint de health das edges (decisão e custo do dono). · depende do dono
+- **[media] Teste de RBAC autenticado passa tanto se o usuário for barrado quanto se entrar** — ids: QA-185
+  - Evidência: e2e/rbac.e2e.ts:61-73 só verifica expect(page).not.toHaveURL(/\/auth/), e o comentário :68 diz 'ou acessa (é admin) ou é redirecionado'. O teste não exige /unauthorized para um papel conhecido. Nenhuma PR com esse escopo na lista de PRs.
+  - Falta: Injetar sessão de papel conhecido (viewer) e exigir toHaveURL(/unauthorized/) em /security. Incluir um caso positivo para admin.
+- **[media] refresh_geo_jobs enfileira 1-2 jobs por rastreio a cada 5 min contra dispatcher de 10/min** — ids: QA-219
+  - Evidência: Produção: pg_get_functiondef(refresh_geo_jobs) ainda enfileira eta_refresh por rastreio ativo e route_plan por slot de 5 min; cron 'geo-jobs-refresh' 1-59/5 e 'process-job-queue' com process_job_queue(10) por minuto. job_queue na produção: 678 FAILED route_plan e 2296 COMPLETED. Hoje não há rastreio ACTIVE (20 linhas 'ended'), então a saturação está latente.
+  - Falta: Subir a vazão do dispatcher (lote maior ou mais de uma chamada por minuto) ou reduzir o fan-out (ETA só com movimento, slot maior), por migration.
+- **[media] Aviso ao fornecedor reemitido a cada novo alerta de parada, sem teto por pedido** — ids: QA-220
+  - Evidência: supabase/functions/check-driver-alerts/index.ts:233-248: a cada newAlert com auto_notify_supplier, invoke('send-notification') do tipo SUPPLIER_DELAY_NOTICE sem dedup_key nem checagem de aviso anterior por pedido.
+  - Falta: Passar dedup_key por pedido com janela (ex.: supplier:<order_id>:<dia>) ou consultar alerts_sent antes de reenviar.
+- **[media] Teto de 6 mensagens/10 min por motorista lê alerts_sent sem filtro por destinatário** — ids: QA-221
+  - Evidência: supabase/functions/send-notification/index.ts:680-682: `.from("alerts_sent").select("sent_at, recipient").gte("sent_at", since)` continua sem .eq/.in por recipient e sem count, e o filtro é feito em memória.
+  - Falta: Filtrar por recipient no banco e usar count:'exact', head:true.
+- **[media] Fila de aprovações cortada em 50 sem paginação enquanto o contador mostra o total** — ids: QA-222
+  - Evidência: src/hooks/usePendingApprovals.ts:97-98 ainda tem `.eq('status','PENDING').order('requested_at',{ascending:false}).limit(50)` sem range nem paginação (só o cálculo de risco em :134 pagina).
+  - Falta: Paginar a lista de pendentes (range e 'carregar mais') ou avisar 'mostrando 50 de N' em ApprovalsPage.tsx.
+- **[media] useTrackingHistory sem guarda contra resposta atrasada** — ids: QA-224
+  - Evidência: grep por requestId/abort/latest/reqRef em src/hooks/useTrackingHistory.ts não encontra nada: o setHistory roda sem conferir se a requisição ainda é a mais recente.
+  - Falta: Contador de requisição ou AbortController e teste de chamadas concorrentes.
+- **[media] Jobs SQL do CI recortam a migration por faixas de linha fixas** — ids: QA-225
+  - Evidência: .github/workflows/ci.yml:341 `sed -n '277,345p' supabase/migrations/20261122130100_geo_foundation.sql` e :378 `for range in 277,341 347,387 389,533`, sem mudança. As PRs abertas #729 e #737 não tocam nisso.
+  - Falta: Recortar por sentinela ou CREATE FUNCTION e aplicar a versão vigente de geo_evaluate_tracking (20261122131000); mexe em CI, então precisa de aprovação. · depende do dono
+- **[media] Balão do motorista fecha sozinho a cada ciclo de atualização** — ids: QA-226
+  - Evidência: src/components/map/hooks/useMapMarkers.ts:238-239 continua `if (existingDriverMarker.getPopup()?.isOpen()) { existingDriverMarker.setPopup(createDriverPopup(tracking)); }`, e setPopup remove o popup aberto.
+  - Falta: Atualizar o conteúdo do popup existente (setHTML/setDOMContent) em vez de trocá-lo.
+- **[media] Troca de estilo/provedor recria o mapa Mapbox e cobra novo map load** — ids: QA-227
+  - Evidência: src/components/map/LiveMap.tsx:152 new mapboxgl.Map e :160 countMapLoad('mapbox') num efeito com deps (:216) que incluem mapStyle, isGoogleActive, showTraffic e preferredProvider: cada troca recria o mapa e cobra outro load.
+  - Falta: Usar map.setStyle() na troca de estilo, separar o efeito de criação do de estilo e preservar as rotas (cache de Directions).
+- **[media] Loop de animação a 60 fps roda sem parar no mapa ao vivo** — ids: QA-228
+  - Evidência: src/components/map/hooks/useMapMarkers.ts:179-198: requestAnimationFrame recursivo e incondicional (deps [mapRef]), sem parar quando os marcadores chegam ao alvo nem quando o provedor Google está ativo.
+  - Falta: Parar o loop quando |target-current| for menor que epsilon e retomar ao chegar nova posição; não rodar com o Google ativo.
+- **[media] Cartões de estatística de /orders misturam total geral com contagem da página** — ids: QA-230
+  - Evidência: src/pages/OrdersPage.tsx:143-148: total vem de totalCount (banco), enquanto inProgress, completed e cancelled vêm de orders.filter(...) sobre a página de 20.
+  - Falta: Contar os três status no banco (count exact por status, com o filtro atual) ou rotular como 'nesta página'.
+- **[media] Endereço do CRM ou de 'Já usados' entra no pedido sem a coordenada gravada** — ids: QA-231
+  - Evidência: src/components/orders/AddressAutocomplete.tsx:126-132 handleSelectCRM não chama onAddressSelected; :177-192 handleSelectFrequent só repassa a coordenada via onSelectMapbox/onCoordinatesChange, e NewOrderDialog.tsx:682-693 e :749-761 passam apenas onAddressSelected. onAddressSelected só é chamado no ramo Mapbox (:147). A coordenada de 'Já usados' e do CRM se perde.
+  - Falta: Em handleSelectFrequent e handleSelectCRM (quando houver lat/lng), montar um GeoAddress e chamar onAddressSelected.
+- **[media] Prova de entrega sem stopIndex sobrescreve todas as paradas do pedido (M-118)** — ids: QA-242
+  - Evidência: supabase/functions/lalamove-webhook/index.ts:796 `const stopIndex = typeof podData.stopIndex === 'number' ? podData.stopIndex : null;` e :811 `if (stopIndex !== null) q = q.eq('stop_index', stopIndex);`: sem stopIndex, o UPDATE vale para o pedido inteiro. O stopId (:797) nunca é usado para filtrar. Na produção, 0 linhas de lalamove_stops têm stop_id preenchido (SQL), então resolver a parada por st
+  - Falta: Resolver a parada antes do UPDATE (por stop_index, ou por stop_id quando ele vier) e, sem linha única, não gravar e deixar log. Cobrir também o upsert em lalamove_stop_proofs (:817). Preencher stop_id na criação das paradas, senão o fallback por stop_id não funciona.
+- **[media] Tema agendado só funciona com a tela de preferências aberta: dois hooks de tema com chaves diferentes (M-119)** — ids: QA-243
+  - Evidência: src/hooks/useTheme.ts:7 THEME_KEY='lalamove-guardian-theme' não tem modo 'scheduled'. src/hooks/useScheduledTheme.ts:4/:27/:126 usa a chave 'theme-settings'. src/pages/UserPreferencesPage.tsx:41 ainda consome useScheduledTheme.
+  - Falta: Unificar em useTheme (modo scheduled mais isInDarkModeSchedule, migrando o JSON de theme-settings), reexportar useScheduledTheme e fazer UserPreferencesPage usar o hook global. Manter o `theme` que o sonner.tsx usa e o atalho Ctrl+Shift+T.
+- **[media] Erro do Bitrix24 chega em HTTP 200 e é contado como sucesso em três pontos (M-120)** — ids: QA-244
+  - Evidência: supabase/functions/send-notification/index.ts:1531-1536 só testa `!response.ok` e devolve `{ success: true }` sem ler `result`/`error`. supabase/functions/bitrix24-sync/index.ts:361-362 `success: true, deal_updated: updateResult.result`. bitrix24-process-queue/index.ts:304 faz `processed++` mesmo quando o sync_status foi marcado como erro.
+  - Falta: Ler o JSON da resposta nos três pontos e devolver success:false com error_description truncado, sem registrar no log a URL com o token. Contar como erro em process-queue quando não houver updateResult.result.
+- **[media] Botão de renomear dispositivo não pergunta o nome e grava um rótulo automático (M-121)** — ids: QA-245
+  - Evidência: src/pages/ProfilePage.tsx:386-387 ainda tem `disabled={isRemoving}` e `onClick={() => renameDevice({ deviceId, name: `${device.os} (${device.browser})` })}`. src/hooks/useUserDevices.ts:106-108 não expõe isRenaming.
+  - Falta: Expor `isRenaming` em useUserDevices e abrir um diálogo com Input (no padrão da edição de nome da própria página) para enviar o texto digitado. Trocar o disabled para isRenaming.
+- **[media] 'Motoristas Ativos' conta linhas de rastreamento e de cache, não motoristas distintos** — ids: QA-248
+  - Evidência: src/hooks/useSLAMetrics.ts:175 `activeDrivers: activeTracking.length`. src/hooks/useCachedStats.ts:272 conta linhas de driverStats. Produção: active_tracking tem 20 linhas e 13 driver_id distintos (SQL), então o card mostra 20 em vez de 13.
+  - Falta: Contar `new Set(driver_id)` em useSLAMetrics e useCachedStats (useReportData:100 já faz isso) e ajustar os rótulos em SLADashboardPage e CacheStatusPage.
+- **[media] 'Pedidos (7d)' do Cache Status são as 7 linhas mais recentes, que podem cobrir meses** — ids: QA-249
+  - Evidência: src/hooks/useCachedStats.ts:276-279 continua com `deliveryMetrics.slice(0, 7)`. Produção: as 7 linhas mais recentes de delivery_metrics_cache vão de 18/08 a 27/08/2026, ou seja 10 dias de calendário com buracos (SQL).
+  - Falta: Filtrar por delivery_date >= hoje-7 em vez de slice(0,7) e ajustar o texto em CacheStatusPage.
+- **[media] Busca de erros monta o filtro do PostgREST por concatenação** — ids: QA-250
+  - Evidência: src/hooks/useErrorLogs.ts:65 `params.set('or', `(error_name.ilike.%${filters.search}%,error_message.ilike.%${filters.search}%)`)` interpola sem escape.
+  - Falta: Usar o mesmo helper de escape corrigido (valor entre aspas) em useErrorLogs.ts e testar o termo 'a,b' em /error-monitoring.
+- **[media] CSV de Relatórios traz 'Tempo Médio (min)' sempre zerado** — ids: QA-251
+  - Evidência: src/pages/reports/useReportData.ts:116 inicia avgTime em 0 e o laço em :118-126 nunca o preenche. src/pages/ReportsPage.tsx:80 exporta d.avgTime.
+  - Falta: Somar o tempo de entrega por dia no laço (como o driverStats já faz em :145-154) e calcular a média. Se não houver base, devolver null ou '—' no CSV e no JSON.
+- **[media] _linha-de-base.md desatualizada e em contradição com _ordem.md** — ids: QA-272
+  - Evidência: docs/pendencias/_linha-de-base.md:3 'Gerado em 2026-11-26'. :18 diz '83 em src/hooks', :19 '157 arquivos' (o repo tem 229), :34 'docs/contexto/supabase/ nunca foi gerado' e :20 'Sem MCP… NÃO VERIFICADO', mas hoje o MCP da produção responde. Último commit no arquivo: c222804.
+  - Falta: Reduzir o arquivo a comandos verificáveis, tirar o inventário numérico e os itens NÃO VERIFICADOS já resolvidos (P-05/P-06), e apontar para a branch contexto.
+- **[media] P-15 e P-16 registram a PR #119 como aberta, mas o trabalho dela já está na main** — ids: QA-273
+  - Evidência: P-15:3 diz 'Status: PR #119 aberta (regra 8)' e :73 pede para 'Autorizar o apply'. Porém a migration 20261121193000 está no ledger de produção (SELECT em schema_migrations) e AlertConfigurationsPage.tsx:3,56 usa useCreateAlertConfiguration. P-16:20 diz que 'a main ainda nao a recebeu'.
+  - Falta: Atualizar P-15 (status: aplicada) e P-16:20.
+- **[media] O deploy das edges em produção não depende da CI: contract test vermelho não impede o deploy** — ids: QA-278
+  - Evidência: .github/workflows/deploy-edges.yml:16-22 dispara em `on: push` na main, sem workflow_run e sem needs ligado ao ci.yml. O passo 'Deploy all functions' (:49-54) roda em paralelo à CI. Nenhuma PR encontrada para esta etapa (lista de PRs via gh api).
+  - Falta: Trocar o gatilho para workflow_run do CI/CD com conclusion==success, ou incluir um job de testes Deno como needs. A mudança de CI precisa de aprovação do dono no merge.
+- **[media] O workflow_dispatch do apply-migrations.yml interpola o input direto no bash, com o token de produção no ambiente** — ids: QA-279
+  - Evidência: .github/workflows/apply-migrations.yml:55 e :83 fazem `IFS=',' read -ra FILES <<< "${{ github.event.inputs.files }}"` dentro do run:, o que permite injeção de script. Nenhuma PR para esta etapa.
+  - Falta: Passar inputs.files por env: e validar cada nome contra a regex ^\d{14}_[a-z0-9_-]+\.sql$ antes de usar. A mudança de CI precisa de aprovação do dono no merge.
+- **[media] O retorno do OAuth do Bitrix24 é impossível: a URL de redirect aponta para uma edge com verify_jwt=true** — ids: QA-280
+  - Evidência: supabase/config.toml:78-79 tem `[functions.bitrix24-sync] verify_jwt = true`, e em produção bitrix24-sync está com verify_jwt=true (list_edge_functions). bitrix24-sync/index.ts:84 monta o redirect_uri para a própria edge. Na produção, `select count(*) from bitrix24_tokens` = 0.
+  - Falta: Separar o callback em uma edge (ou rota) sem JWT, protegida por state/nonce, e confirmar que grava uma linha em bitrix24_tokens.
+- **[media] Testes de integração I/O para as 18 edges** — ids: FE-038
+  - Evidência: CASES em _shared/contract.integration.test.ts:103-150 cobre só as 6 edges antigas (evaluate-driver, check-external-api, send-notification, new-device-alert, route-analyzer, test-notification). Nenhuma das 18 está lá.
+  - Falta: Acrescentar casos missing/wrongType para as 18 edges (≥60 casos).
+- **[media] Guard de CI: nenhuma edge sem contrato** — ids: FE-045
+  - Evidência: scripts/ci/check-edge-contracts.mjs não existe. contract.test.ts:783 só confere o número fixo 26. Prova de que falta: telemetry-csp-report e zapp-callback estão em produção sem _shared/contract.ts (grep -L).
+  - Falta: Criar o guard, o .unit.mjs e o step no lint-and-typecheck; pôr contrato nas 2 edges. · depende do dono
+- **[media] Virtualizar listas longas** — ids: FE-090
+  - Evidência: react-window está em package.json:90 mas não é usado em src (grep = 0). useContacts.ts:30 tem limit(500) sem range.
+  - Falta: Virtualizar OrdersTable, motoristas, contatos e histórico, com paginação via range().
+- **[media] i18n por idioma sob demanda (D8)** — ids: FE-096
+  - Evidência: src/i18n/index.ts:5-7 ainda importa en.json/es.json de forma estática; supportedLanguages (:15-19) ainda oferece en/es, embora a D8 (doc:73) tenha decidido 'só pt-BR'
+  - Falta: Tirar en/es do bundle inicial (import() sob demanda) ou removê-los do seletor, como a D8 decidiu
+- **[media] Suspense/ErrorBoundary granular por card do Dashboard** — ids: FE-103
+  - Evidência: grep Suspense|ErrorBoundary em src/pages/DashboardRedesigned.tsx e src/components/dashboard: 0 ocorrências
+  - Falta: ErrorBoundary e Suspense por card
+- **[media] Service Worker com estratégia explícita e versão por build** — ids: FE-105
+  - Evidência: public/sw.js:2 tem CACHE_NAME fixo 'lalamove-guardian-v3' (sem __BUILD_ID__); a lista de hosts continua duplicada (sw.js:6-19 × index.html:44-54); os assets usam networkFirst (:217-227), não stale-while-revalidate
+  - Falta: Versão por build, SWR para assets com hash, uma lista de hosts só, aviso de 'atualizar'
+- **[media] Evitar select('*') nas listas** — ids: FE-106
+  - Evidência: grep select('*') em src/hooks: 50 ocorrências (52 em src), inclusive useDrivers.ts:37-40
+  - Falta: Listar as colunas usadas nas listas
+- **[media] eslint-plugin-jsx-a11y ligado** — ids: FE-111
+  - Evidência: grep jsx-a11y em eslint.config.js e package.json: 0
+  - Falta: Instalar e ligar jsx-a11y/recommended
+- **[media] Labels associados nos campos** — ids: FE-114
+  - Evidência: NewOrderDialog.tsx: 23 <Label> e 0 htmlFor
+  - Falta: Ligar cada label ao campo com useId + htmlFor/id
+- **[media] Componente FormField padrão** — ids: FE-115
+  - Evidência: src/components/ui/form-field.tsx e form.tsx não existem
+  - Falta: Criar FormField com aria-describedby, aria-invalid e aria-required
+- **[media] Linhas e cards clicáveis acessíveis** — ids: FE-116
+  - Evidência: src/components/dashboard/OrdersTable.tsx:202-209 (<tr onClick> sem onKeyDown/tabIndex), PermissionsPage.tsx:196 (Card onClick), timeline-item.tsx:69 (div onClick)
+  - Falta: Usar role=button, tabIndex e Enter/Espaço, ou <button>
+- **[media] Fonte mínima de 12 px** — ids: FE-120
+  - Evidência: grep text-[7|8|9|10px] em src: 179 ocorrências (eram 185)
+  - Falta: Substituir e criar regra de lint que proíba
+- **[media] Contraste AA** — ids: FE-121
+  - Evidência: Não há axe nem auditoria de contraste no e2e. O contraste real dos tokens não foi medido (NÃO VERIFICADO)
+  - Falta: Auditar os tokens muted-foreground e badges para ≥ 4.5:1
+- **[media] NewOrderDialog com react-hook-form + zod** — ids: FE-136
+  - Evidência: NewOrderDialog.tsx: 0 useForm/zodResolver; src/components/ui/form.tsx não existe
+  - Falta: Migrar para RHF com schema compartilhado com a edge
+- **[media] Demais formulários em RHF + zod** — ids: FE-137
+  - Evidência: grep useForm( em src: 0; react-hook-form (package.json:84) segue sem uso
+  - Falta: Migrar os 7 formulários
+- **[media] Desfazer em ações de lote (sem confirm em loop)** — ids: FE-152
+  - Evidência: BatchActionsToolbar.tsx:38-56 ainda tem o comentário 'In a real app' e setTimeout(500*index) com confirm() em loop; não há toast 'Desfazer'
+  - Falta: Reescrever o fluxo do lote com undo
+- **[media] Ícones do PWA e assets faltantes** — ids: FE-156
+  - Evidência: public/ só tem favicon.ico, manifest.json, placeholder.svg, robots.txt e sw.js. index.html:31,39,67-70 e SystemHealthExpandedPage.tsx:231-245 apontam para arquivos que não existem (og-image.png, apple-touch-icon.png, lalamove-icon.svg…)
+  - Falta: Gerar os assets ou remover as referências
+- **[media] manifest.json completo** — ids: FE-157
+  - Evidência: public/manifest.json: o único ícone é /favicon.ico (sem 192/512/maskable); start_url '/'; theme_color #8b5cf6 ≠ index.html:8 #1a1a2e
+  - Falta: Ícones 192/512/maskable, theme_color igual, screenshots
+- **[media] Quebrar NewOrderDialog** — ids: FE-166
+  - Evidência: NewOrderDialog.tsx tem 1214 linhas (cresceu de 1171); useNewOrderForm não existe
+  - Falta: Extrair hook e steps até < 250 linhas
+- **[media] Quebrar OrderDetailModal** — ids: FE-167
+  - Evidência: OrderDetailModal.tsx tem 1070 linhas (era 1016); orders/OrderActions.tsx não existe
+  - Falta: Extrair OrderActions e as abas
+- **[media] Quebrar LiveMap** — ids: FE-168
+  - Evidência: LiveMap.tsx tem 715 linhas (era 674); useLiveMapState não existe
+  - Falta: Reducer e hooks de camadas/seleção
+- **[media] Testes das páginas críticas** — ids: FE-184
+  - Evidência: src/pages/__tests__ só tem GeoBlocking, PerformanceDashboard, ResetPassword, Roles e riskRuleFields; não há specs de Orders, Dashboard, Approvals, Alerts nem LiveMap
+  - Falta: 5 specs com loading/erro/vazio/dados
+- **[media] Playwright mobile e sessões por papel** — ids: FE-185
+  - Evidência: playwright.config.ts só tem o projeto 'chromium'; não há globalSetup/storageState; 8 test.skip em e2e
+  - Falta: Projetos Pixel 7/iPhone 14 e usuário de teste por papel
+- **[media] E2E dos fluxos de negócio** — ids: FE-186
+  - Evidência: e2e/ tem 7 specs de auth/autocomplete/livemap/rbac; nenhum de criar ou cancelar pedido, aprovar motorista, alerta, CSV, busca ou tema
+  - Falta: 7 specs novos
+- **[media] Contrato front↔edge com fixtures compartilhadas** — ids: FE-187
+  - Evidência: src/contracts não existe; as fixtures continuam só dentro de _shared/contract.test.ts:784-791
+  - Falta: Fixtures em src/contracts/fixtures lidas pelo Vitest e pelo Deno
+- **[media] Derivar rotas do App.tsx da config** — ids: UX-002
+  - Evidência: src/App.tsx tem 57 `path="` literais escritos à mão (App.tsx:145-215)
+  - Falta: Mapear ROUTES em <Route> com guard gerado
+- **[media] Menu desktop derivado da config** — ids: UX-006
+  - Evidência: sidebar-config.ts ainda lista itens à mão; existe só o teste de alinhamento src/components/layout/sidebar-config.test.ts (etapa 49 do FRONTEND_190), não a derivação
+  - Falta: menuCategories = SECTIONS × ROUTES.filter(menu==='sidebar')
+- **[media] parent explícito em toda rota filha** — ids: UX-009
+  - Evidência: Não há config de rotas (src/routes inexistente); nenhum campo parent em src
+  - Falta: Declarar parent das ~13 rotas filhas listadas
+- **[media] Validar a config em teste (ciclo, parent, role)** — ids: UX-010
+  - Evidência: src/routes/__tests__/route-config.test.ts não existe
+  - Falta: Teste de duplicidade/ciclo/parent/role/loader
+- **[media] Hook useRouteMeta()** — ids: UX-011
+  - Evidência: grep useRouteMeta em src = 0; pathname.split segue em smart-breadcrumbs.tsx:32,129
+  - Falta: Criar hook e consumir em Header/BackButton/Breadcrumbs/BottomNav
+- **[media] Persistir histórico próprio em sessionStorage** — ids: UX-013
+  - Evidência: grep 'nav-stack' em src = 0 (depende da UX-012)
+  - Falta: Persistência validada em sessionStorage
+- **[media] MFA preserva destino ao cancelar** — ids: UX-016
+  - Evidência: src/pages/MFAVerifyPage.tsx:18 `onCancel={() => navigate('/auth')}` (sem replace, sem histórico próprio)
+  - Falta: onCancel → última rota permitida com replace, mantendo state.from
+- **[media] Teste de inventário 55 rotas × 5 consumidores** — ids: UX-020
+  - Evidência: src/routes inexistente; só sidebar-config.test.ts cobre menu×rotas
+  - Falta: describe.each(ROUTES) com título/breadcrumb/parent/menu/loader
+- **[media] Rótulo do Voltar com nome do destino** — ids: UX-022
+  - Evidência: back-button.tsx:62 `aria-label="Voltar para a página anterior"` fixo
+  - Falta: aria-label/tooltip 'Voltar para <label>'
+- **[media] Visibilidade do Voltar por contexto** — ids: UX-023
+  - Evidência: back-button.tsx:27 isRootPath compara só '/' e '/dashboard' — aparece em /orders
+  - Falta: show = !isRoot && (parent ?? previous)
+- **[media] Remover Voltar da gaveta mobile (U2)** — ids: UX-025
+  - Evidência: src/components/layout/MobileSidebar.tsx:207 `<BackButton variant="ghost" size="icon" className="md:hidden" />` (N7 segue)
+  - Falta: Apagar o BackButton do SheetHeader · depende do dono
+- **[media] Voltar no wizard volta uma etapa** — ids: UX-029
+  - Evidência: Sem useOverlayStack; NewOrderDialog não registra onBack
+  - Falta: Wizard registra onBack no overlay stack
+- **[media] Fallback do Voltar (parent→previous→seção→'/')** — ids: UX-030
+  - Evidência: grep resolveBackTarget em src = 0
+  - Falta: Função resolveBackTarget com cascata
+- **[media] Voltar preserva filtros (path+search)** — ids: UX-034
+  - Evidência: Sem histórico próprio; BackButton usa navigate(-1)/'/'
+  - Falta: Pilha guarda search e restaura
+- **[media] Rotas públicas fora do histórico próprio** — ids: UX-035
+  - Evidência: Histórico próprio inexistente
+  - Falta: Filtro de layout/alias no push
+- **[media] Testes unitários resolveBackTarget/histórico** — ids: UX-039
+  - Evidência: Arquivos de teste citados não existem
+  - Falta: 9 casos da matriz 2.2
+- **[media] E2E do Voltar em 3 viewports** — ids: UX-040
+  - Evidência: ls e2e/ = autocomplete, livemap-route, login-lockout, mfa, new-order-autocomplete, password-reset, rbac — nenhuma de navegação
+  - Falta: e2e/navegacao-voltar.e2e.ts
+- **[media] Recentes sem alias e sem rota proibida** — ids: UX-047
+  - Evidência: breadcrumb-config.ts:97-104 saveRecentPage grava qualquer path, sem filtro de alias/papel
+  - Falta: Filtrar alias, públicas e rotas sem acesso
+- **[media] Breadcrumb mobile = seção + título** — ids: UX-049
+  - Evidência: smart-breadcrumbs.tsx:129-138 MobileBreadcrumbs ainda navega e usa motion.nav
+  - Falta: Remover botão e motion
+- **[media] aria-current só pelo React, sem varredura de DOM** — ids: UX-055
+  - Evidência: useAccessibility.tsx:41-51 ainda faz querySelectorAll('nav a') e reescreve aria-current; MobileSidebar/MobileBottomNav sem aria-current (grep = 0)
+  - Falta: Apagar o efeito e declarar aria-current nos 4 componentes
+- **[media] document.title com prefixo da seção** — ids: UX-056
+  - Evidência: grep useDocumentTitle em src = 0
+  - Falta: Título '<Tela> · <Seção> · Lalamove Hub'
+- **[media] Animação de rota em CSS/View Transitions (U9)** — ids: UX-060
+  - Evidência: AppLayout.tsx:20 importa framer-motion e anima a rota (:341-352); grep startViewTransition = 0. U9 sem decisão registrada
+  - Falta: Trocar por CSS + View Transitions; registrar U9 · depende do dono
+- **[media] Barra de progresso de navegação** — ids: UX-062
+  - Evidência: RouteProgressBar inexistente em src/components/layout
+  - Falta: Barra 2px com limiar 150 ms
+- **[media] Suspense por rota com skeleton próprio** — ids: UX-063
+  - Evidência: App.tsx:107-112 SuspenseWrapper único com `fallback={<PageLoader />}`
+  - Falta: Fallback por tipo de tela vindo da config
+- **[media] Restauração de scroll no POP** — ids: UX-068
+  - Evidência: grep ScrollRestoration/useScrollRestoration em src = 0; o código só deixa de zerar no POP, não restaura posição salva
+  - Falta: Mapa scrollTop por location.key + restauração
+- **[media] Loading de rota com timeout e erro navegável** — ids: UX-073
+  - Evidência: Existe lazyWithRetry (App.tsx:85, etapa 57 FRONTEND_190) e ErrorBoundary global, mas sem timeout de 10 s nem ErrorBoundary por rota com resetKeys
+  - Falta: ErrorBoundary por rota + timeout + Voltar
+- **[media] Transição respeita prefers-reduced-motion** — ids: UX-074
+  - Evidência: Só CSS @media (index.css:41) — não afeta framer-motion; grep useReducedMotion/MotionConfig em src = 0; AppLayout.tsx:342-348 anima sempre
+  - Falta: useReducedMotion/MotionConfig reducedMotion na transição de rota e breadcrumb
+- **[media] Atalho G+letra via config com checagem de papel** — ids: UX-076
+  - Evidência: AppLayout.tsx:83 navigationShortcuts em useMemo manual; :194-197 navega sem checar papel e anuncia via pageConfig
+  - Falta: shortcut na config + canAccess antes de navegar
+- **[media] PageHeader único** — ids: UX-079
+  - Evidência: src/components/layout/PageHeader.tsx inexistente; 14 páginas com <h1> próprio (grep -rln '<h1' src/pages)
+  - Falta: Criar PageHeader e usar no layout
+- **[media] Migrar páginas com cabeçalho próprio** — ids: UX-080
+  - Evidência: MapsSettingsPage.tsx:382-386 Voltar local + <h1>Provedores de mapa</h1>; AdvancedReportsPage.tsx:275 <h1> duplicando o Header
+  - Falta: Migrar 7 páginas
+- **[media] FAB mobile contextual ou removido** — ids: UX-082
+  - Evidência: MobileBottomNav.tsx:354 `onClick={() => navigate('/map')}` (N27 segue)
+  - Falta: FAB = ação primária da rota
+- **[media] Contraste AA na navegação** — ids: UX-085
+  - Evidência: MobileBottomNav.tsx:221 rótulo `text-[10px]` em muted-foreground; sem auditoria axe
+  - Falta: Subir para 11px/cor forte e auditar
+- **[media] Guia de atalhos só com atalhos que existem** — ids: UX-091
+  - Evidência: keyboard-shortcuts-help.tsx:38-52 ainda lista Ctrl+Shift+T, r, Ctrl+/, a, x, j/k, Ctrl+A, Ctrl+E, f; src/lib/shortcuts.ts inexistente
+  - Falta: Registro central de atalhos que alimenta guia e handler
+- **[media] Dois modais de atalhos viram um** — ids: UX-092
+  - Evidência: App.tsx:14,142 monta KeyboardShortcutsHelp e AppLayout.tsx:12,396 monta KeyboardShortcutsModal — ambos com '?'
+  - Falta: Manter só um
+- **[media] Links de navegação como <a>** — ids: UX-094
+  - Evidência: grep "onClick={() => navigate(" em src/components/layout e ui = 9; bottom nav usa <button> (MobileBottomNav.tsx:177)
+  - Falta: Trocar por <Link>
+- **[media] Skip links para as três regiões** — ids: UX-102
+  - Evidência: Só existe 'Pular para o conteúdo principal' (src/hooks/useAccessibility.tsx:108, montado em AppLayout.tsx:304); grep 'primary-nav|global-search' = 0
+  - Falta: Adicionar links para #primary-nav e #global-search e os ids nos alvos
+- **[media] Zoom 200% e fonte ajustável sem quebrar a navegação** — ids: UX-111
+  - Evidência: Header ainda com altura fixa h-14 md:h-16 (Header.tsx:113); bottom nav com text-[10px] (3 ocorrências em MobileBottomNav.tsx), que não escala com o font-size da raiz
+  - Falta: min-h no Header, text-xs/clamp no bottom nav, screenshots 320px/zoom 200%
+- **[media] Stepper com rótulos no wizard** — ids: UX-118
+  - Evidência: src/components/ui/stepper.tsx não existe; aria-current="step" = 0
+  - Falta: Componente Stepper reutilizável e uso no diálogo
+- **[media] Rascunho mínimo e apagado no logout** — ids: UX-121
+  - Evidência: Não há rascunho; signOut não limpa chaves *draft* (grep = 0)
+  - Falta: Limpeza das chaves lalamove:*draft* no signOut (depende de UX-120)
+- **[media] Esc no wizard respeita a confirmação** — ids: UX-124
+  - Evidência: Sem onEscapeKeyDown no DialogContent do NewOrderDialog (grep = 0)
+  - Falta: onEscapeKeyDown voltando um passo ou abrindo a confirmação
+- **[media] Ação destrutiva com consequência escrita** — ids: UX-130
+  - Evidência: Texto de consequência só existe dentro dos window.confirm (AlertConfigCard.tsx:194, ProfilePage.tsx:398); sem AlertDialog
+  - Falta: Corpo do AlertDialog com efeito concreto nos 6 casos (junto de UX-129)
+- **[media] Aprovação com próximo-da-fila explícito** — ids: UX-132
+  - Evidência: ApprovalsPage/approvals/* sem searchParams nem avanço para o próximo item (grep = 0)
+  - Falta: Avançar para o próximo item e guardar o item na URL
+- **[media] Fila de aprovação com atalhos reais (a/x/j/k)** — ids: UX-133
+  - Evidência: Guia ainda promete a, x, j/k (keyboard-shortcuts-help.tsx:44-47) e também Ctrl+A/Ctrl+E/f/r (:39,50-52); nenhum handler em src/pages/ApprovalsPage.tsx nem src/pages/approvals/*; src/lib/shortcuts.ts não existe
+  - Falta: Handlers por rota ou retirar do guia os atalhos sem handler
+- **[media] MapsSettingsPage sem cabeçalho concorrente e com guarda** — ids: UX-137
+  - Evidência: Ainda tem <Link to="/settings"> próprio (MapsSettingsPage.tsx:381) e <h1> próprio (:386); PageHeader não existe em src
+  - Falta: Migrar para PageHeader (etapa 79/80) e guarda de saída
+- **[media] Troca de motorista com confirmação específica** — ids: UX-138
+  - Evidência: OrderDetailModal.tsx:325 continua confirm('Confirmar solicitação de troca de motorista?') sem pedido/motorista/taxa
+  - Falta: AlertDialog com pedido, motorista, placa e aviso de taxa
+- **[media] Ações em lote com resumo antes de executar** — ids: UX-139
+  - Evidência: BatchActionsToolbar.tsx:51 ainda pergunta confirm(...) item por item dentro do loop
+  - Falta: Um AlertDialog com resumo e progresso cancelável
+- **[media] Contrato único de query params (helper)** — ids: UX-145
+  - Evidência: useUrlState = 0; OrdersPage.tsx:46-77 continua repetindo new URLSearchParams(searchParams) 3 vezes; nenhum doc do contrato
+  - Falta: Helper useUrlState e documentar q/status/severity/pedido/aba
+- **[media] Modal por URL busca o pedido fora da lista** — ids: UX-147
+  - Evidência: Sem leitura de id na URL (searchParams.get só q/status/page em OrdersPage.tsx:38-40)
+  - Falta: useQuery por id com skeleton (depende de UX-146)
+- **[media] NewOrderDialog por URL (?novo=1)** — ids: UX-148
+  - Evidência: Abertura só por setNewOrderDialogOpen(true) (OrdersPage.tsx:313); 'novo' não é lido
+  - Falta: Abrir pelo parâmetro novo=1
+- **[media] DriverProfileModal e demais detalhes por URL** — ids: UX-149
+  - Evidência: useOverlayParam = 0; só AlertsPage lê filtros (AlertsPage.tsx:121-124), nenhum overlay
+  - Falta: useOverlayParam genérico para motorista/alerta/incidente
+- **[media] Busca global preserva o termo na URL** — ids: UX-151
+  - Evidência: handleSelectResult só salva a busca recente e chama navigate(path) (useCommandPaletteSearch.ts:144-147); os paths usam ?highlight=, não ?q=
+  - Falta: Navegar com ?q=<termo> para resultados de lista
+- **[media] Estado entre abas com BroadcastChannel** — ids: UX-157
+  - Evidência: grep BroadcastChannel em src = 0; src/lib/uiChannel.ts não existe
+  - Falta: Canal lalamove-ui com order-created/tema/sidebar
+- **[media] Logout propaga para todas as abas** — ids: UX-158
+  - Evidência: Sem receptor 'signed-out' no AuthProvider; propagação depende só do supabase-js (NÃO VERIFICADO se limpa o cache do TanStack Query nas outras abas)
+  - Falta: Publicar no canal e limpar cache/rascunhos nas outras abas
+- **[media] Deep-link canônico de fora da app** — ids: UX-162
+  - Evidência: Links canônicos não existem (sem ?pedido=/?motorista=/?item=); nada em docs/agentes/regras-dominio.md
+  - Falta: Implementar os parâmetros, documentar e usar nas notificações
+- **[media] Anonimização da telemetria** — ids: UX-175
+  - Evidência: Não há telemetria de navegação
+  - Falta: Normalizar to_path (:id) antes de gravar
+- **[media] Suíte e2e navegacao.e2e.ts (desktop)** — ids: UX-183
+  - Evidência: ls e2e/: autocomplete, livemap-route, login-lockout, mfa, new-order-autocomplete, password-reset, rbac — nenhuma de navegação
+  - Falta: Spec 10 rotas × 5 asserções
+- **[media] Suíte e2e mobile 390×844** — ids: UX-184
+  - Evidência: Nenhuma spec com viewport mobile de navegação
+  - Falta: Spec mobile
+- **[media] Aceite Google-only** — ids: MB-094
+  - Evidência: geo_settings em produção não tem nenhuma função com provider=google. O geo_usage do Google tem só chamadas pontuais de 22/11 (40 routes_matrix, 6 geocoding etc.). Não há registro de aceite.
+  - Falta: Trocar todas as funções para google com pedido ativo e registrar o resultado.
+- **[media] Inventário de telefones de motorista** — ids: MSG-007
+  - Evidência: Não há tabela de qualidade em docs nem em PR. Medição feita agora (SELECT): drivers=20, todos em E.164 +55 e nenhum nulo. lalamove_orders=50, mas 0 com driver_phone preenchido: o telefone do motorista por pedido nunca é gravado.
+  - Falta: Registrar as contagens por categoria e a origem de cada telefone (webhook DRIVER_ASSIGNED vs UAPI). Investigar por que lalamove_orders.driver_phone está sempre nulo.
+- **[media] Mapa de responsabilidades por repositório (Lalamove e Zapp)** — ids: MSG-010
+  - Evidência: Não há seção de mapa no plano além das tags [L]/[Z]. O Zapp tem um plano concorrente (PLANO_GATEWAY_MENSAGENS_SMS_102_ETAPAS.md, primeiro cliente Promo Supply, SMSDev) que não cita este plano. AGENTS.md do Zapp: NÃO VERIFICADO.
+  - Falta: Escrever o mapa nos dois repositórios e reconciliar com o plano de gateway do Zapp.
+- **[media] Tipos suportados (text, media, location, contact, choice)** — ids: MSG-013
+  - Evidência: O Lalamove só chama /messages/send-text e /messages/send-media (zapp.ts:289,310). Nada de location/contact/choice em nenhum dos repositórios.
+  - Falta: Documentar e implementar os 5 tipos com exemplos e limites.
+- **[media] Testes de contrato compartilhados (JSON Schema com hash no CI)** — ids: MSG-019
+  - Evidência: _shared/contract.test.ts não tem schema do envelope Zapp. O CI só roda os testes unitários de zapp-callback (.github/workflows/ci.yml:214-215), sem comparar hash entre os repositórios.
+  - Falta: Copiar o schema nos dois repositórios e criar o teste que compara o hash.
+- **[media] Limites (4096 chars, 5 MB, 60 req/min, 1 msg/10 s)** — ids: MSG-020
+  - Evidência: Não há API no Zapp nem YAML.
+  - Falta: Definir os limites no YAML e aplicá-los nas etapas 26 e 46.
+- **[media] Zapp: origem permitida (sem CORS de navegador)** — ids: MSG-025
+  - Evidência: A edge integration-messages não existe.
+  - Falta: Lista de IPs/hosts e OPTIONS sem ACAO.
+- **[media] Zapp: rate limit por cliente** — ids: MSG-026
+  - Evidência: A edge de integração não existe.
+  - Falta: Chave integration:<client_id> em edge_rate_limits, com 429 na 61ª chamada.
+- **[media] Zapp: integration_audit_log** — ids: MSG-028
+  - Evidência: Banco Zapp: to_regclass('public.integration_audit_log') = null.
+  - Falta: Tabela de auditoria sem PII e gravação a cada chamada.
+- **[media] Zapp: tela de integrações (MFA)** — ids: MSG-029
+  - Evidência: Não há tabela-base. Tela no front do Zapp: NÃO VERIFICADO no código, mas sem integration_clients não teria dados.
+  - Falta: Tela para criar, revogar e rotacionar chaves e ver o uso, com rota protegida e entrada no menu.
+- **[media] Zapp: kill switch do cliente** — ids: MSG-031
+  - Evidência: Não há tabela nem worker.
+  - Falta: is_active=false deve gerar 403 e o worker deve parar de entregar.
+- **[media] Zapp: normalização de telefone BR** — ids: MSG-035
+  - Evidência: Não há edge de integração. O Lalamove só remove não dígitos (zapp.ts normalizeZappNumber).
+  - Falta: DDI, 9º dígito, LID legado e testes.
+- **[media] Zapp: checagem 'tem WhatsApp?' com cache de 7 dias** — ids: MSG-036
+  - Evidência: Não há edge de integração.
+  - Falta: Consultar a Evolution, devolver 422 invalid_number em menos de 2 s e guardar cache no contato.
+- **[media] Zapp: send-media (data URL do mapa)** — ids: MSG-041
+  - Evidência: A rota não existe no Zapp, embora o Lalamove a chame (zapp.ts:310).
+  - Falta: Upload no bucket whatsapp-media e envio da URL assinada.
+- **[media] Zapp: send-location** — ids: MSG-042
+  - Evidência: Não existe em nenhum dos dois repositórios.
+  - Falta: Rota no Zapp e método no canal zapp.ts do Lalamove (necessário para o M3).
+- **[media] Zapp: send-choice com fallback numerado** — ids: MSG-044
+  - Evidência: Não existe no Zapp. O Lalamove já manda texto numerado e traduz o dígito no retorno (_shared/messaging/inbound-event.ts, segundo mensageria.md:17-20).
+  - Falta: Rota com mapa opção→id em media_meta.integration.choices.
+- **[media] Zapp: expiração no claim** — ids: MSG-045
+  - Evidência: O Lalamove envia expires_at (zapp.ts:133). O Zapp não tem worker que respeite esse prazo.
+  - Falta: Não enviar mensagem vencida e devolver status expired.
+- **[media] Zapp: prefixo na primeira mensagem a número novo** — ids: MSG-048
+  - Evidência: Não há edge de integração.
+  - Falta: Prefixo 'Promo Brindes — Logística' com instrução 'SAIR' só no primeiro envio.
+- **[media] Zapp: bloqueios (blocked_at, talkx_blacklist)** — ids: MSG-049
+  - Evidência: Não há edge de integração.
+  - Falta: Devolver recipient_blocked sem enviar.
+- **[media] Zapp: GET /messages/{id} e /health** — ids: MSG-050
+  - Evidência: Existe uma edge 'health' genérica no Zapp, mas não a da integração.
+  - Falta: Endpoints de leitura e de saúde da conexão de logística.
+- **[media] Zapp: falha definitiva com code estável** — ids: MSG-055
+  - Evidência: Não há dispatcher.
+  - Falta: Callback failed com code fixo.
+- **[media] Zapp: sequence crescente por mensagem** — ids: MSG-056
+  - Evidência: O receptor Lalamove já ordena por provider_sequence (payload.ts:150 e coluna provider_sequence em produção). O emissor no Zapp não existe.
+  - Falta: Emitir sequence crescente.
+- **[media] Zapp: alerta de taxa de falha** — ids: MSG-058
+  - Evidência: Não há dispatcher nem métricas.
+  - Falta: Alerta para falha acima de 20 % em 15 min ou fila morta maior que 0.
+- **[media] Zapp: testes do dispatcher** — ids: MSG-061
+  - Evidência: Não existe o dispatcher.
+  - Falta: Suíte de assinatura, retry, fila morta e ordem.
+- **[media] Zapp: cartão de contexto do pedido no inbox** — ids: MSG-067
+  - Evidência: Não há correlação nem chamada de leitura ao Lalamove. zapp-callback/index.ts:53 tem uma leitura do ledger que poderia servir de base.
+  - Falta: Cartão lateral no inbox.
+- **[media] Zapp: resposta humana gera message.outbound_manual** — ids: MSG-068
+  - Evidência: O receptor Lalamove aceita o evento (payload.ts:13,202 e ledger.ts:326). O Zapp não emite.
+  - Falta: Emissor no Zapp.
+- **[media] Zapp: mídia do motorista com URL assinada** — ids: MSG-070
+  - Evidência: Não há emissor de inbound.
+  - Falta: URL assinada de 24 h no callback.
+- **[media] Zapp: E2E com a conexão de teste** — ids: MSG-072
+  - Evidência: Banco Zapp: '[E2E] Conexão WhatsApp Teste' com status=disconnected.
+  - Falta: Reconectar a conexão e escrever a spec envio→status→resposta→callback.
+- **[media] Resposta por SMS** — ids: MSG-127
+  - Evidência: parseInbound existe em sms.ts, mas não há edge que receba o inbound SMS.
+  - Falta: Ligar o inbound SMS ao classifyReply e ao executeInboundPlan (via sms-callback).
+- **[media] Mensagem manual ao motorista** — ids: MSG-132
+  - Evidência: Não há UI nem edge de envio manual. Só existe o callback outbound_manual do Zapp (zapp-callback/payload.ts:202).
+  - Falta: Tela com template ou texto livre, confirmação, RBAC de operator e gravação no ledger.
+- **[media] Métricas de mensageria** — ids: MSG-140
+  - Evidência: Não há painel de % entregue, tempo, fallback nem confirmação. Só os cards somados de useNotificationStats.
+  - Falta: Painel de métricas a partir de notification_messages.
+- **[media] Alertas operacionais de mensageria** — ids: MSG-141
+  - Evidência: Não há alerta de Zapp caído, falha >20%, teto 80/100% nem fila morta: grep em escalate-alerts/check-external-api sem 'zapp'.
+  - Falta: Criar os 4 alertas.
+- **[media] E2E ponta a ponta** — ids: MSG-146
+  - Evidência: Nenhum spec de mensageria em e2e/ (ls/grep sem resultado).
+  - Falta: Spec Playwright do fluxo pedido → M1 → resposta → timeline e harness SQL.
+- **[media] Liberação gradual** — ids: MSG-149
+  - Evidência: Depende das etapas 140 e 148.
+  - Falta: Ligar os eventos em 2 ondas olhando as métricas.
+- **[media] Cancelamento: regra de 5 min após ON_GOING e 409 ERR_CANCELLATION_FORBIDDEN** — ids: AI-B15
+  - Evidência: case 'cancel' (lalamove-api/index.ts:1000-1087) grava CANCELLED, mas não checa a regra de 5 min; grep ERR_CANCELLATION em functions não acha nada.
+  - Falta: Regra de 5 min na edge e na UI, com mensagem própria para o 409.
+- **[media] device_id fixo por sessão na UAPI** — ids: AI-B16
+  - Evidência: lalamove-uapi/index.ts:59-61 e :84 geram crypto.randomUUID() a cada requisição.
+  - Falta: Ler o device_id da sessão (com AI-1.6).
+- **[media] Ações UAPI bloqueadas pelo WAF expostas na UI** — ids: AI-B17
+  - Evidência: Os cases order-detail, cancel-order e cancel-eligibility continuam em lalamove-uapi/index.ts:937-980.
+  - Falta: Remover ou rotear via browser.
+- **[media] DRIVER_ASSIGNED com dados reais (placa, foto, serviceType do pedido)** — ids: AI-3.6
+  - Evidência: lalamove-webhook/index.ts:528-536 cria o motorista com vehicle_type 'MOTORCYCLE', risk_level 'HIGH' e risk_score 5.0. ORDER_CREATED externo também usa vehicle_type 'MOTORCYCLE' (:1040). A placa não é gravada.
+  - Falta: Usar service_type do pedido e gravar placa/foto.
+- **[media] Aceitar telefone fixo (o fixo da empresa como remetente)** — ids: AI-B33
+  - Evidência: src/lib/phone.ts:49-66 exige 11 dígitos e o nono dígito 9.
+  - Falta: Aceitar 10 dígitos até a Lalamove recusar de fato.
+- **[media] Remover a flag lalamove_configured do localStorage** — ids: AI-B34
+  - Evidência: src/lib/lalamove-config.ts:13 (LALAMOVE_CONFIGURED_KEY='lalamove_configured') continua.
+  - Falta: Habilitar os hooks por estado vindo do backend (check-external-api).
+- **[media] OrderDetailModal: ícones dos 14 serviços, WhatsApp real, AlertDialog** — ids: AI-B35
+  - Evidência: OrderDetailModal.tsx:90-97 tem os ícones MOTORCYCLE/MPV/TRUCK175. Em :325 usa confirm() nativo. Em :842-843 o 'Contatar via WhatsApp' só dispara um toast.
+  - Falta: Corrigir os três pontos.
+- **[media] Versão do portal UAPI defasada (5.37.0 vs 5.79.1)** — ids: AI-B46
+  - Evidência: lalamove-uapi/index.ts:34-35 tem APP_VERSION='5.37.0' e APP_REVISION='53700'.
+  - Falta: Ler a versão do bundle em runtime ou atualizar.
+- **[media] quotation persiste QUOTED com TTL e stops** — ids: AI-2.2
+  - Evidência: O enum tem QUOTED e a coluna quotation_expires_at existe, mas nenhum 'QUOTED' aparece em lalamove-api/index.ts. O case 'quotation' (:770-784) só repassa a resposta.
+  - Falta: Gravar a linha QUOTED com quotation_expires_at e stop_ids.
+- **[media] Importar o histórico de 7.740 pedidos (source='uapi_import')** — ids: AI-4.4r
+  - Evidência: SQL: lalamove_orders tem 50 linhas, todas source='painel', e 0 com uapi_import. O snapshot guarda só páginas de order_list_new.
+  - Falta: Import com cursor e mapeamento de veículo.
+- **[media] Runbook do worker/coletor UAPI** — ids: AI-4.8r
+  - Evidência: docs/RUNBOOK_LALAMOVE.md:50 manda rodar refresh-token e :81 manda 'alternar para o proxy secundário (LALAMOVE_UAPI_PROXY_URL)', um secret que não existe. O coletor não é mencionado.
+  - Falta: Reescrever o runbook com coletor, re-login, Argus e o webhook desativado.
+- **[media] Alertas de 502 auth, ret=10007, webhook desativado e saldo baixo** — ids: AI-7.2
+  - Evidência: Existem alertas UAPI (sessão/coleta), mas não há alerta de saldo baixo nem de 'sem evento há 6 h' (grep WALLET_LOW/low_balance sem ocorrência fora do webhook). NÃO VERIFICADO para 502 e ret=10007.
+  - Falta: Implementar os monitores.
+- **[media] Sincronizar o SECURITY_CHECKLIST com o estado real** — ids: AT-29
+  - Evidência: SECURITY_CHECKLIST.md tem os 38 itens como '[ ]', embora pelo menos 21 estejam comprovadamente feitos (.env no .gitignore em .gitignore:16, strict em tsconfig.app.json:25, RLS 100%, HSTS em vercel.json:18 etc.).
+  - Falta: Marcar os itens com evidência e deixar abertos só os pendentes listados aqui (SC-x).
+- **[media] Remover a camada de catálogo do front do Promo Supply** — ids: PIM-5.1a
+  - Evidência: As tabelas produtos e produto_fornecedores continuam no banco. O código está NÃO VERIFICADO.
+  - Falta: Fazer depois da Fase 2.
+- **[media] xbz-proxy sem catálogo/cores/ficha e MATRIZ regenerada** — ids: PIM-5.1b
+  - Evidência: NÃO VERIFICADO (repo inacessível).
+  - Falta: Fazer depois da Fase 2.
+- **[baixa] Logout apaga apenas 2 de ~8 chaves de preferência** — ids: QA-201
+  - Evidência: src/hooks/useAuth.tsx:24-36 (encerrarEstadoDaSessao) só remove achievements:<id> e achievement-points:<id>. Continuam no localStorage: theme (useTheme.ts:46), theme-settings (useScheduledTheme.ts:126), sound_settings (useSoundSettings.ts:73), map-settings-storage (useMapSettings.ts:49 persist), cache de região (useRegionResolver.ts:53) e push (usePushNotifications.ts:55).
+  - Falta: Decidir quais preferências são por usuário (decisão de produto) e limpá-las ou chaveá-las por userId em encerrarEstadoDaSessao.
+- **[baixa] Dois useWalletBalance; tela UAPI consulta a cada 30 s mesmo sem Lalamove configurado** — ids: QA-208
+  - Evidência: src/hooks/useUAPI.ts:35-50 ainda exporta useWalletBalance com refetchInterval 30_000 e sem enabled/isLalamoveConfigured. src/hooks/useLalamove.ts:247 ainda exporta 'useWallet as useWalletBalance'. src/pages/UAPISettingsPage.tsx:2,15 usa a versão do useUAPI. A PR #683 (branch chore-208-...) mexeu só em coverage/ no .gitignore e não tem relação com esta etapa.
+  - Falta: Unificar em um só hook com enabled: isLalamoveConfigured() e remover o export duplicado.
+- **[baixa] Download do comprovante abre a janela depois do await e falha calado com popup bloqueado** — ids: QA-212
+  - Evidência: src/components/lalamove/UapiOrderHistoryPanel.tsx:28-36 faz await receipt.mutateAsync() e só depois window.open(url, '_blank', 'noopener,noreferrer'). O retorno nulo não é checado e não há aviso.
+  - Falta: Abrir a janela de forma síncrona antes do await e atribuir location depois, ou checar o retorno de window.open e mostrar um toast com o link.
+- **[baixa] Auditoria da config de mapas grava resource_id aleatório** — ids: QA-233
+  - Evidência: Produção: o trigger geo_audit_config em geo_settings faz INSERT com gen_random_uuid() em resource_id; audit_log.resource_id é uuid NOT NULL; as 3 últimas linhas de geo_settings têm UUIDs aleatórios diferentes.
+  - Falta: Migration que grave um id determinístico (a PK da linha, ou uma coluna text para a function key), com aprovação do dono. · depende do dono
+- **[baixa] active_tracking.tracking_status sem CHECK e com caixas misturadas** — ids: QA-234
+  - Evidência: Produção: pg_constraint de active_tracking só tem os CHECKs de coordenada, velocidade, heading e ETA; não existe active_tracking_status_chk. Os dados atuais são 20 linhas com 'ended' em minúscula, enquanto refresh_geo_jobs e useSLAMetrics filtram 'ACTIVE'.
+  - Falta: Normalizar os valores para maiúscula, adicionar o CHECK e ajustar os pontos de escrita ('ended' → 'ENDED'), via migration com aprovação. · depende do dono
+- **[baixa] Canal de contingência dispara mesmo com mensagem já enviada ou barrada por opt-out** — ids: QA-236
+  - Evidência: supabase/functions/send-notification/index.ts:869-870: dispatchIfNew marca anyAttempted = true antes dos returns de dedup/opt-out; :1002 `needFallback = (anyAttempted && !anySucceeded) || (!anyAttempted)`, sem mudança. As PRs #710 e #711 (contingência) foram fechadas sem merge e tratavam de outro aspecto.
+  - Falta: Distinguir 'pulado por dedup/opt-out' de 'tentado e falhou', e não acionar o fallback quando o destino já recebeu ou recusou.
+- **[baixa] escalate-alerts escala uma vez por linha de configuração do tipo, sem dedup** — ids: QA-237
+  - Evidência: Produção: get_pending_escalations() ainda faz JOIN alerts × alert_configurations ON alert_type, sem DISTINCT nem dedup. Hoje não há tipo com mais de 1 linha em alert_configurations (consulta com HAVING count>1 voltou vazia), então o bug está latente.
+  - Falta: DISTINCT ON (a.id) ou agregação por alerta, com dedup_key na escalação, via migration com aprovação. · depende do dono
+- **[baixa] Cupons e frota da conta Lalamove mostram só a primeira página** — ids: QA-267
+  - Evidência: src/hooks/useLalamoveUapi.ts:318-325 `useUapiCoupons(page = 1)`, e src/components/lalamove/UapiCouponsPanel.tsx:19 chama sem página e sem controle de paginação. useUapiFleet (:384-389) está fixo em `{ page_no: 1, page_size: 50 }`. Não há 'carregar mais' nem aviso de que existem mais itens (grep vazio nos painéis).
+  - Falta: Paginação (ou 'carregar mais') nos dois painéis, no padrão do UapiStatementPanel, ou ao menos um aviso quando a página volta cheia.
+- **[baixa] Parâmetro de página da URL não é validado e vai direto para o range da consulta** — ids: QA-268
+  - Evidência: src/pages/OrdersPage.tsx:40 `parseInt(searchParams.get('page') || '1', 10)` não tem guarda contra NaN, valor menor que 1 ou valor acima de totalPages. src/hooks/useRecentOrders.ts:20 `const from = (page - 1) * PAGE_SIZE` usa o valor direto.
+  - Falta: Fazer clamp: NaN ou <1 vira 1 e valor acima de totalPages vira a última página, com o searchParams corrigido na URL.
+- **[baixa] Mesma nota de motorista aparece como 5,0 em uma tela e 0,0 em outra** — ids: QA-269
+  - Evidência: src/pages/reports/useReportData.ts:146 `rating: order.driver?.rating || 5` contra src/hooks/useAnalyticsData.ts:129 `rating: Number(d.rating) || 0`.
+  - Falta: Uma regra só para nota ausente: null exibido como '—' nos dois lugares (ReportDriversTab:37 e AnalyticsDashboardPage).
+- **[baixa] A doc e o teste de integração afirmam um gate de IP no lalamove-webhook que o código só registra em log** — ids: QA-294
+  - Evidência: docs/API_CONTRACTS.md:143 diz 'o gate de IP… (403 para origem não confiável)', e :155 diz o mesmo. supabase/functions/_shared/contract.integration.test.ts:291 ainda se chama 'gate de IP rejeita origem não confiável (403)'.
+  - Falta: Corrigir as 2 linhas do API_CONTRACTS, renomear o teste e fixar assertEquals 401. Comentar ou remover isIpTrusted.
+- **[baixa] Sucesso das edges via jsonResponse** — ids: FE-035
+  - Evidência: Contagem de jsonResponse( por edge: 0 em 26 de 28 edges (só geo-gateway=8 e new-device-alert=1). Exemplos de new Response(: lalamove-api=23, lalamove-uapi=25, bitrix24-sync=24.
+  - Falta: Trocar new Response(JSON.stringify) por jsonResponse nas 26 edges.
+- **[baixa] Rota de descoberta ?contract=schema** — ids: FE-041
+  - Evidência: grep describeContract|contract=schema|zod-to-json-schema em supabase/functions = 0.
+  - Falta: Helper describeContract e rota GET.
+- **[baixa] React.memo em linhas e cards** — ids: FE-091
+  - Evidência: grep 'React.memo|= memo(' em src/**/*.tsx = 0. animationDelay index*50ms continua em OrdersTable.tsx:208.
+  - Falta: memo + useCallback em OrdersTable row, DriverCard, ApprovalCard e AlertCard; limitar animationDelay.
+- **[baixa] Imagens com loading=lazy e dimensões** — ids: FE-094
+  - Evidência: rg '<img' sem loading=lazy encontra 10 casos, ex.: src/pages/drivers/DriverCard.tsx:71, src/pages/approvals/ApprovalCard.tsx:48, src/components/dashboard/ApprovalQueue.tsx:71, DriverProfileModal.tsx:75.
+  - Falta: loading=lazy, decoding=async e width/height (ou Avatar).
+- **[baixa] Fonte Inter removida ou usada** — ids: FE-095
+  - Evidência: index.html:76 e :78 ainda carregam Inter, e Inter só aparece como fallback depois de Plus Jakarta Sans (src/index.css:158).
+  - Falta: Remover os <link> da Inter.
+- **[baixa] Imagens de mapa estático com cache** — ids: FE-107
+  - Evidência: Nenhum uso de static-map no src (só um exemplo de texto em AlertConfigCard.tsx:86); só o geo-gateway e o send-notification geram mapa estático
+  - Falta: Preview de rota com cache/srcset/placeholder, ou descartar a etapa formalmente
+- **[baixa] Dividir Header para reduzir re-render** — ids: FE-108
+  - Evidência: src/components/layout/Header.tsx tem 438 linhas (eram 366 quando o plano foi escrito); não existe HeaderSearch/HeaderNotifications/HeaderUser
+  - Falta: Extrair os três subcomponentes
+- **[baixa] Lighthouse CI no preview** — ids: FE-110
+  - Evidência: grep lhci|lighthouse em .github/workflows e package.json: 0
+  - Falta: Job lhci (workflow fica para o dono) · depende do dono
+- **[baixa] MotionConfig reducedMotion=user** — ids: FE-117
+  - Evidência: grep MotionConfig/useReducedMotion em src: 0. Só existe a regra CSS prefers-reduced-motion (index.css:41), que não pega animação do framer-motion
+  - Falta: Envolver a app em MotionConfig e usar useReducedMotion no confete e no FAB
+- **[baixa] IDs ARIA estáveis** — ids: FE-118
+  - Evidência: src/components/ui/accessible-card.tsx:55,57 ainda gera o id com Math.random()
+  - Falta: Trocar por useId()
+- **[baixa] <html lang> acompanha o idioma** — ids: FE-119
+  - Evidência: grep documentElement.lang em src: 0
+  - Falta: i18n.on('languageChanged') atualiza o lang (ou some junto com en/es pela D8)
+- **[baixa] FAB com semântica de menu** — ids: FE-122
+  - Evidência: grep aria-expanded|aria-haspopup|role="menu em floating-action-button.tsx: 0
+  - Falta: aria-expanded, role=menu/menuitem e Esc fecha
+- **[baixa] Botões revelados só por hover também por foco** — ids: FE-125
+  - Evidência: AlertConfigCard.tsx:194 e Header.tsx:349 ainda usam 'opacity-0 group-hover:opacity-100', sem focus-visible
+  - Falta: Acrescentar focus-visible:opacity-100
+- **[baixa] Grids com breakpoints** — ids: FE-144
+  - Evidência: 12 grid-cols-[3-9] sem prefixo sm:/md:/lg:/xl:
+  - Falta: grid-cols-1 md:grid-cols-N
+- **[baixa] Dark mode sem cores fixas** — ids: FE-147
+  - Evidência: grep bg-white|text-black|#hex6 em src: 88 ocorrências
+  - Falta: Trocar por tokens
+- **[baixa] Preferências por usuário no servidor** — ids: FE-154
+  - Evidência: Na produção não existe tabela user_preferences (SQL em information_schema); lalamove-config.ts:17-28 e bitrix-config.ts:16-24 seguem com flags em localStorage
+  - Falta: Tabela com RLS (migration) e migrar tema/idioma/densidade
+- **[baixa] Textos truncados com title/tooltip** — ids: FE-155
+  - Evidência: 103 ocorrências de 'truncate' em .tsx e só 2 na mesma linha que title=
+  - Falta: title/Tooltip nos truncados
+- **[baixa] Meta sociais, canonical e robots** — ids: FE-158
+  - Evidência: index.html:24 canonical aponta para lalamove-guardian.lovable.app (não para o Vercel); og/twitter:image são relativas (:31,39); public/robots.txt tem 'Allow: /' para todos, o que contradiz o noindex (:20)
+  - Falta: Canonical do Vercel, imagens absolutas, robots só com Disallow
+- **[baixa] .env.example sincronizado + guard** — ids: FE-160
+  - Evidência: scripts/ci/check-env-example.mjs não existe
+  - Falta: Script e passo no CI
+- **[baixa] Sem dependências órfãs (depcheck)** — ids: FE-162
+  - Evidência: react-window (package.json:90), @types/react-window (:63) e react-hook-form (:84) seguem sem nenhum uso em src
+  - Falta: Remover ou usar
+- **[baixa] tsconfig estrito de verdade** — ids: FE-163
+  - Evidência: tsconfig.app.json: noUnusedLocals false e noUnusedParameters false; tsconfig.json:3 allowJs true
+  - Falta: Ligar as flags e corrigir o que aparecer
+- **[baixa] ESLint sem eslint-disable e no-explicit-any=error** — ids: FE-164
+  - Evidência: 57 eslint-disable em src (eram 60); eslint.config.js:26 'no-explicit-any': 'warn'
+  - Falta: Zerar os disables e subir para error
+- **[baixa] Unificar páginas duplicadas** — ids: FE-171
+  - Evidência: App.tsx:168-171 ainda tem /system-health e /system-health-expanded, /cache-status e /cache-monitoring; HeatmapPage e GeoHeatmap seguem separados
+  - Falta: Uma página por função, com redirects
+- **[baixa] Camada de serviços por domínio** — ids: FE-173
+  - Evidência: src/services só tem errorMonitoring.ts; 10 chamadas supabase.from em src/pages
+  - Falta: services/orders, drivers e alerts
+- **[baixa] Estrutura de pastas por domínio** — ids: FE-177
+  - Evidência: src/features não existe
+  - Falta: Reorganizar e atualizar mapa-repo.md
+- **[baixa] knip/ts-prune no CI** — ids: FE-179
+  - Evidência: Não há knip.json nem knip no package.json ou no ci.yml
+  - Falta: Job de CI (workflow fica para o dono) · depende do dono
+- **[baixa] ADRs das decisões de front (D1–D8)** — ids: FE-180
+  - Evidência: docs/adr só tem 001-rls-first-architecture.md e 002-driver-locations-partitioning.md
+  - Falta: 3 ADRs (rbac-mfa, contratos-edge-v2, bundle-e-lazy) linkados no ARCHITECTURE.md
+- **[baixa] Testes visuais** — ids: FE-188
+  - Evidência: grep toHaveScreenshot em e2e: 0
+  - Falta: Baselines de /auth, /dashboard e /orders
+- **[baixa] Comentário automático de preview/checklist na PR** — ids: FE-189
+  - Evidência: Nenhum workflow comenta preview/Lighthouse/bundle/axe na PR (os 6 workflows não têm esse passo)
+  - Falta: Workflow de comentário (fica para o dono) · depende do dono
+- **[baixa] Remover pageConfig do AppLayout** — ids: UX-004
+  - Evidência: AppLayout.tsx:23 `const pageConfig` ainda existe e é usado no anúncio do atalho G (AppLayout.tsx:197)
+  - Falta: Apagar pageConfig e usar label da config no announce
+- **[baixa] Prefetch derivado da config** — ids: UX-008
+  - Evidência: src/hooks/usePrefetch.ts:4 mantém mapa paralelo pageImports com 36 `import(`
+  - Falta: Usar ROUTES[].loader
+- **[baixa] Posição fixa do Voltar por dispositivo** — ids: UX-024
+  - Evidência: Header.tsx:117-131: botão de menu ainda antes do BackButton
+  - Falta: Reordenar e garantir 44×44 no mobile
+- **[baixa] Atalho Alt+← para voltar** — ids: UX-031
+  - Evidência: grep 'ArrowLeft' com altKey no handler de AppLayout.tsx = 0
+  - Falta: Registrar Alt+←/Cmd+[ no handler único
+- **[baixa] Nunca voltar para a rota atual** — ids: UX-032
+  - Evidência: Depende de resolveBackTarget, inexistente
+  - Falta: Guarda destino != pathname
+- **[baixa] Voltar não repete requisição (state.via)** — ids: UX-033
+  - Evidência: grep "via: 'back'" em src = 0
+  - Falta: Marcar navegação de volta e evitar refetch
+- **[baixa] Voltar com aria-keyshortcuts e tooltip consistente** — ids: UX-036
+  - Evidência: back-button.tsx:75-78 tooltip genérico 'Voltar para a página anterior'; sem aria-keyshortcuts
+  - Falta: Tooltip com destino + Alt+←
+- **[baixa] Estados do botão Voltar (disabled durante cotação)** — ids: UX-037
+  - Evidência: BackButton sem prop disabled/blocked
+  - Falta: Ligar disabled ao estado quoting/creating
+- **[baixa] Voltar como <a href> (Ctrl+clique)** — ids: UX-038
+  - Evidência: back-button.tsx:55 `onClick={handleBack}` em <Button>
+  - Falta: Button asChild + Link
+- **[baixa] Último item com aria-current e nav nomeado** — ids: UX-042
+  - Evidência: smart-breadcrumbs.tsx:66 nav aria-label="Navegação estrutural" (pré-existente); grep aria-current no arquivo = 0
+  - Falta: aria-current="page" no item atual
+- **[baixa] Breadcrumb oculto em telas de 1º nível** — ids: UX-043
+  - Evidência: smart-breadcrumbs.tsx:61 `if (breadcrumbs.length <= 1) return null;` (inalterado)
+  - Falta: Esconder quando ancestors vazio
+- **[baixa] Truncamento no meio do breadcrumb** — ids: UX-044
+  - Evidência: Sem lógica de colapso em smart-breadcrumbs.tsx (145 linhas)
+  - Falta: Colapsar intermediários com dropdown
+- **[baixa] Badge de seção só quando agrega** — ids: UX-045
+  - Evidência: Sem ancestors no componente
+  - Falta: Condição section != ancestors[0].section
+- **[baixa] Ações rápidas do breadcrumb derivadas** — ids: UX-046
+  - Evidência: breadcrumb-config.ts:82 `export const pageQuickActions: Record<...> = {` manual
+  - Falta: Função que devolve irmãs por parent
+- **[baixa] Favoritos validados contra a config** — ids: UX-048
+  - Evidência: breadcrumb-config.ts:106-108 getFavoritePages devolve JSON.parse cru sem validação
+  - Falta: Filtrar por matchRoute
+- **[baixa] Bottom nav ativo pela cadeia, não startsWith** — ids: UX-051
+  - Evidência: MobileBottomNav.tsx:132-134 `return location.pathname.startsWith(path)`
+  - Falta: matchPath + ancestors
+- **[baixa] isActive único compartilhado** — ids: UX-052
+  - Evidência: 3 implementações: Sidebar.tsx:37, MobileSidebar.tsx:184, MobileBottomNav.tsx:132; src/routes/active.ts inexistente
+  - Falta: Extrair isRouteActive
+- **[baixa] Categorias abertas persistidas** — ids: UX-053
+  - Evidência: Sidebar.tsx:29 e MobileSidebar.tsx:150 `useState<string[]>(['main'])` sem localStorage
+  - Falta: usePersistedState 'sidebar-open-categories'
+- **[baixa] Sidebar recolhida persistida** — ids: UX-054
+  - Evidência: Sidebar.tsx:28 `const [collapsed, setCollapsed] = useState(false);`
+  - Falta: Persistir e sincronizar entre abas
+- **[baixa] Teste hierarquia × menu × breadcrumb** — ids: UX-057
+  - Evidência: Sem config de parent
+  - Falta: Teste por rota
+- **[baixa] E2E de breadcrumb** — ids: UX-058
+  - Evidência: Nenhuma spec em e2e/ toca breadcrumb
+  - Falta: Spec com 3 cadeias
+- **[baixa] Tokens de duração/curva de animação** — ids: UX-061
+  - Evidência: grep '--motion-' em src/index.css = 0; durations à mão em AppLayout.tsx:347 (0.2), Header.tsx:135 (0.3)
+  - Falta: Criar --motion-fast/base/slow/ease e usar
+- **[baixa] Skeleton sem salto (CLS)** — ids: UX-064
+  - Evidência: Depende da UX-063; NÃO VERIFICADO CLS
+  - Falta: Skeletons com mesma grade do conteúdo
+- **[baixa] Reservar altura do breadcrumb** — ids: UX-065
+  - Evidência: Header.tsx:426-436 monta/desmonta o wrapper; grep 'min-h-\[32px\]' = 0
+  - Falta: Wrapper com min-h fixo
+- **[baixa] Prefetch dos dados da rota** — ids: UX-070
+  - Evidência: grep prefetchQuery em usePrefetch.ts = 0
+  - Falta: prefetchQuery declarado por rota
+- **[baixa] Saída não bloqueia entrada (transition por rota)** — ids: UX-071
+  - Evidência: AppLayout.tsx:341 mode="wait" para todas as rotas, inclusive /live-map
+  - Falta: transition:'none' em telas pesadas
+- **[baixa] Indicador de dados separado do de navegação** — ids: UX-072
+  - Evidência: Sem PageHeader/meta; grep useIsFetching em src/components/layout = 0
+  - Falta: Badge de isFetching no cabeçalho
+- **[baixa] Teste de transição e scroll** — ids: UX-077
+  - Evidência: Hooks alvo não existem
+  - Falta: Testes Vitest/Playwright
+- **[baixa] Métrica de duração de navegação no e2e** — ids: UX-078
+  - Evidência: Sem spec de navegação em e2e/
+  - Falta: Spec com limite de 1200 ms
+- **[baixa] useHeaderActions via contexto** — ids: UX-081
+  - Evidência: grep useHeaderActions em src = 0
+  - Falta: Contexto de ações do cabeçalho
+- **[baixa] Tokens de navegação** — ids: UX-083
+  - Evidência: grep '--nav-item-h|--header-h' em index.css = 0; 4 ocorrências 'w-7 h-7|h-5 w-5' em src/components/layout
+  - Falta: Definir e aplicar tokens
+- **[baixa] Indicador de item ativo unificado** — ids: UX-084
+  - Evidência: Sidebar.tsx:69 layoutId="activeIndicator", MobileBottomNav.tsx:189 layoutId="activeTab", MobileSidebar.tsx:274 layoutId="mobileActiveIndicator"
+  - Falta: Um tratamento visual único
+- **[baixa] Alvo de toque 44×44 na navegação mobile** — ids: UX-086
+  - Evidência: Só existe a classe utilitária .touch-target (index.css:51-53, pré-existente); sem auditoria nem aplicação na gaveta 'Mais'
+  - Falta: Auditar e ajustar alvos
+- **[baixa] Micro-interação de clique nos itens de navegação** — ids: UX-087
+  - Evidência: Sidebar.tsx:68 Link sem active:scale; só bottom nav tem active:scale-95 (pré-existente)
+  - Falta: Aplicar em Sidebar/MobileSidebar/breadcrumb
+- **[baixa] Hierarquia visual do h1 sem gradiente** — ids: UX-088
+  - Evidência: Header.tsx:142 `<h1 className="... bg-gradient-to-r ... bg-clip-text text-transparent">`
+  - Falta: Remover gradiente, tamanhos 20/16px
+- **[baixa] Reduzir ruído da faixa superior** — ids: UX-089
+  - Evidência: Header.tsx:139 Sparkles decorativo segue; smart-breadcrumbs.tsx:85 estrela solta segue
+  - Falta: Mover favorito/compartilhar para menu e tirar Sparkles
+- **[baixa] Teste de consistência de cabeçalho** — ids: UX-095
+  - Evidência: Sem spec em e2e/
+  - Falta: Spec com 12 rotas
+- **[baixa] Barra de progresso de navegação com role=progressbar** — ids: UX-101
+  - Evidência: grep 'role="progressbar"' em src = 0; nenhuma barra de navegação (useNavigation/NavigationProgress = 0); a etapa 62 de que depende também não existe
+  - Falta: Criar a barra da etapa 62 e inseri-la só com pending > 150 ms, com role=progressbar e aria-label
+- **[baixa] SkipLink sem scrollIntoView suave forçado** — ids: UX-103
+  - Evidência: src/hooks/useAccessibility.tsx:98 ainda chama main.scrollIntoView({ behavior: 'smooth' }) sempre
+  - Falta: Usar focus({preventScroll:true}) e respeitar reduced-motion
+- **[baixa] Swipe não concorre com o gesto do sistema** — ids: UX-110
+  - Evidência: Só há touch-action: manipulation e overscroll-behavior: none genéricos (src/index.css:663,704); nada ligado a swipe
+  - Falta: touch-action: pan-y e overscroll-behavior-x: contain no <main> junto do swipe (depende de UX-109)
+- **[baixa] forced-colors (alto contraste do Windows)** — ids: UX-113
+  - Evidência: grep 'forced-colors' em src = 0 (existe só o alto contraste próprio data-high-contrast, index.css:808)
+  - Falta: @media (forced-colors: active) com outline no aria-current e sem backdrop-blur
+- **[baixa] Teclado completo na gaveta e no bottom nav** — ids: UX-114
+  - Evidência: Sem roving tabindex/ArrowUp/Home/End no MobileSidebar; bottom nav são <button> com onClick (MobileBottomNav.tsx:177), não links
+  - Falta: Roving tabindex na gaveta e links reais no bottom nav, com teste de teclado
+- **[baixa] Testes de acessibilidade da navegação** — ids: UX-115
+  - Evidência: navigation-a11y.test.tsx não existe; @axe-core = 0 em src/e2e; src/components/layout/__tests__ só tem MobileBottomNav.rbac.test.tsx
+  - Falta: 8 testes Vitest (foco h1, aria-live, aria-current, aria-expanded) + axe nas regiões
+- **[baixa] Checklist WCAG 2.2 no template de PR (🔒)** — ids: UX-116
+  - Evidência: grep 'WCAG|2.4' em .github/PULL_REQUEST_TEMPLATE.md = 0; nenhuma PR aberta para isso
+  - Falta: PR em .github/ com o bloco WCAG, deixada aberta para o dono · depende do dono
+- **[baixa] Indicador 'rascunho salvo'** — ids: UX-122
+  - Evidência: Sem texto 'Rascunho salvo' em src (grep = 0)
+  - Falta: Rodapé aria-live com a hora do último salvamento
+- **[baixa] Guarda ignora navegação do próprio fluxo** — ids: UX-128
+  - Evidência: Não existe guarda; bypassGuard = 0
+  - Falta: state.bypassGuard após salvar (depende de UX-125)
+- **[baixa] Testes do wizard e da guarda** — ids: UX-142
+  - Evidência: useUnsavedChangesGuard.test.tsx não existe; hooks não existem
+  - Falta: 10 testes Vitest após UX-125/127
+- **[baixa] E2E de novo pedido com interrupção** — ids: UX-143
+  - Evidência: e2e/new-order-autocomplete.e2e.ts existe, mas sem rascunho/retomada (rascunho não existe)
+  - Falta: Estender a spec com fechar/reabrir/retomar
+- **[baixa] E2E das confirmações destrutivas** — ids: UX-144
+  - Evidência: Nenhuma spec com alertdialog em e2e/ (ls: 7 specs, nenhuma de confirmação)
+  - Falta: Spec percorrendo as 6 ações após UX-129
+- **[baixa] Esc fecha o overlay e limpa o parâmetro** — ids: UX-150
+  - Evidência: Não há parâmetro de overlay para limpar
+  - Falta: close() removendo o parâmetro (depende de UX-146)
+- **[baixa] Abas internas na URL** — ids: UX-154
+  - Evidência: grep get('tab')/get('aba') em src = 0
+  - Falta: ?aba= em OrderDetailModal, SettingsPage, SecurityDashboardPage
+- **[baixa] Abrir em nova aba em itens de lista** — ids: UX-155
+  - Evidência: Sem <a href> de detalhe nas linhas (depende de ?pedido=, inexistente)
+  - Falta: Links reais nas linhas com interceptação do clique normal
+- **[baixa] Fallback sem BroadcastChannel** — ids: UX-159
+  - Evidência: Não existe canal
+  - Falta: Fallback por evento storage
+- **[baixa] Mensagens do canal validadas com zod** — ids: UX-160
+  - Evidência: Não existe canal
+  - Falta: discriminatedUnion zod no receptor
+- **[baixa] Preferências de navegação sincronizadas entre abas** — ids: UX-161
+  - Evidência: usePersistedSyncedState = 0
+  - Falta: Hook de estado persistido e sincronizado
+- **[baixa] Testes de estado na URL** — ids: UX-163
+  - Evidência: useUrlState.test.tsx não existe
+  - Falta: 12 testes após UX-145
+- **[baixa] E2E multi-aba** — ids: UX-164
+  - Evidência: Nenhuma spec multi-aba em e2e/
+  - Falta: Spec com 2 páginas
+- **[baixa] trackNavigation() no cliente** — ids: UX-166
+  - Evidência: trackNavigation = 0; src/services/navigationTelemetry.ts não existe
+  - Falta: Serviço com buffer e sendBeacon (depende de UX-165)
+- **[baixa] Eventos mínimos instrumentados** — ids: UX-167
+  - Evidência: Sem eventos route_change/back_click em src
+  - Falta: Os 10 tipos de evento
+- **[baixa] KPI 1 — Voltar da app × do navegador** — ids: UX-168
+  - Evidência: AdminTelemetriaPage.tsx existe, mas sem aba/consulta de navegação (grep 'navega' = 0); tabela inexistente
+  - Falta: Painel após UX-165/167
+- **[baixa] KPI 2 — telas sem saída** — ids: UX-169
+  - Evidência: Sem evento dead_end
+  - Falta: Evento e lista no painel
+- **[baixa] KPI 3 — tempo de tarefa** — ids: UX-170
+  - Evidência: Sem task_start/task_end em src
+  - Falta: Instrumentar 4 tarefas
+- **[baixa] KPI 4 — abandono do wizard por passo** — ids: UX-171
+  - Evidência: Sem wizard por passos nem evento wizard_step
+  - Falta: Funil após UX-117/165
+- **[baixa] KPI 5 — rage clicks e cliques mortos** — ids: UX-172
+  - Evidência: data-track-id = 0 em src
+  - Falta: Listener global e data-track-id
+- **[baixa] KPI 6 — profundidade e largura** — ids: UX-173
+  - Evidência: Tabela inexistente
+  - Falta: Relatório mensal
+- **[baixa] Painel 'Navegação' em /telemetria** — ids: UX-174
+  - Evidência: AdminTelemetriaPage.tsx sem aba de navegação nem ?aba=
+  - Falta: Aba com os 6 KPIs
+- **[baixa] Heatmap de cliques próprio** — ids: UX-176
+  - Evidência: click_grid = 0
+  - Falta: Amostragem 5% em grade 20×20
+- **[baixa] Feedback in-app contextual (tabela ui_feedback) 🔒** — ids: UX-177
+  - Evidência: Produção sem tabela ui_feedback (consulta a information_schema); PageHeader inexistente
+  - Falta: Migration ui_feedback (PR para o dono) e botão no PageHeader · depende do dono
+- **[baixa] Experimento: rótulo do Voltar** — ids: UX-179
+  - Evidência: Sem A/B e sem telemetria
+  - Falta: Depende de UX-165/178 e da etapa 22
+- **[baixa] Experimento: FAB mobile contextual × ausente** — ids: UX-180
+  - Evidência: FAB ainda fixo para /map (MobileBottomNav.tsx:353)
+  - Falta: Depende de UX-178 e da etapa 82
+- **[baixa] Alerta de regressão de navegação 🔒** — ids: UX-181
+  - Evidência: Sem KPIs de navegação para comparar; nenhum alert_type de navegação
+  - Falta: Job pg_cron/escalate-alerts após UX-165 · depende do dono
+- **[baixa] Rotina de iteração mensal** — ids: UX-182
+  - Evidência: Seção Status (linha 1727-1731) só tem a linha de 22/11/2026 '0/200'; nenhuma ata
+  - Falta: Primeira ata após haver dado de telemetria · depende do dono
+- **[baixa] Suíte e2e tablet 820×1180** — ids: UX-185
+  - Evidência: Nenhuma spec tablet nem toHaveScreenshot
+  - Falta: Spec tablet com baselines
+- **[baixa] E2E do Voltar do navegador em 6 cenários** — ids: UX-187
+  - Evidência: Nenhum page.goBack() em e2e de navegação
+  - Falta: 6 cenários
+- **[baixa] E2E de deep-link em aba nova** — ids: UX-188
+  - Evidência: Nenhuma spec de deep-link com storageState de operador
+  - Falta: 8 rotas profundas
+- **[baixa] Regressão visual do cabeçalho e navegação** — ids: UX-189
+  - Evidência: toHaveScreenshot = 0 em e2e/
+  - Falta: 12 baselines
+- **[baixa] Teste de remontagem por navegação no CI** — ids: UX-190
+  - Evidência: Profiler = 0 em src; AppLayout.tsx:341-352 ainda tem AnimatePresence mode=wait com motion key={location.pathname}
+  - Falta: Teste com Profiler contando mounts
+- **[baixa] Guard de CI para a fonte única de rotas** — ids: UX-192
+  - Evidência: scripts/ci/check-route-config.mjs não existe; src/routes/route-config.ts (etapa 1) também não
+  - Falta: Script + teste, após o bloco 0; PR aberta para o dono (mexe em CI) · depende do dono
+- **[baixa] docs/agentes/navegacao.md** — ids: UX-194
+  - Evidência: ls docs/agentes: banco, deploy, github-ci, lalamove-api, mapa-repo, mensageria, pendencias-dono, regras-dominio — sem navegacao.md
+  - Falta: Criar e linkar em AGENTS.md (PR para o dono) · depende do dono
+- **[baixa] Rollout por etapas com flag nav-v2** — ids: UX-197
+  - Evidência: grep 'nav-v2' = 0; src/lib/flags.ts não existe (dá para reaproveitar public.feature_flags + useFeatureFlags.ts)
+  - Falta: Flag nav-v2 nas mudanças de maior percepção
+- **[baixa] Piloto com 3 operadores** — ids: UX-198
+  - Evidência: Sem flag, sem KPIs; nada a pilotar
+  - Falta: Depende de UX-165..175 e UX-197 · depende do dono
+- **[baixa] Liberar para 100% e fixar baselines** — ids: UX-199
+  - Evidência: Sem flag nem baselines
+  - Falta: Depende de UX-189/197/198 · depende do dono
+- **[baixa] Fechar o plano com antes/depois** — ids: UX-200
+  - Evidência: Status em 0/200 (linha 1731), sem tabela de KPIs
+  - Falta: Tudo acima · depende do dono
+- **[baixa] Aceite do modo auto** — ids: MB-095
+  - Evidência: O código existe (resolver.ts:115-120 e resolver.test.ts), mas nenhuma função usa 'auto' em produção e não há evidência de X-Geo-Provider mudando.
+  - Falta: Colocar uma função em auto, esgotar ou forçar a cota de um provedor e registrar a troca.
+- **[baixa] ADR 'Zapp como gateway único de WhatsApp'** — ids: MSG-009
+  - Evidência: docs/adr tem só 001-rls-first-architecture.md e 002-driver-locations-partitioning.md. regras-dominio.md:54-61 (Alertas e notificações) não cita o Zapp como gateway.
+  - Falta: Criar docs/adr/003-zapp-gateway-mensageria.md e citá-lo em regras-dominio.md.
+- **[baixa] Versionamento X-Api-Version** — ids: MSG-018
+  - Evidência: grep X-Api-Version em supabase/functions não acha nada. Não há YAML.
+  - Falta: Documentar e aceitar o header.
+- **[baixa] Zapp: send-contact** — ids: MSG-043
+  - Evidência: Não existe em nenhum dos dois repositórios.
+  - Falta: Rota no Zapp e método no canal Lalamove (M3).
+- **[baixa] Zapp: painel de entregas por integração** — ids: MSG-057
+  - Evidência: A tela base (etapa 29) não existe.
+  - Falta: Volume, %, falhas por código e fila morta.
+- **[baixa] Zapp: retenção da outbox (30 dias)** — ids: MSG-060
+  - Evidência: Não há callbacks de integração. Job no cron do Zapp: NÃO VERIFICADO.
+  - Falta: Job de expurgo.
+- **[baixa] Zapp: docs/integracoes/lalamove.md** — ids: MSG-062
+  - Evidência: docs/integracoes do Zapp só tem PLANO_GATEWAY_MENSAGENS_SMS_102_ETAPAS.md.
+  - Falta: Runbook do lado Zapp.
+- **[baixa] Registro no Bitrix24** — ids: MSG-118
+  - Evidência: bitrix24-sync e bitrix24-process-queue não leem notification_messages: grep sem resultado.
+  - Falta: Enfileirar a atividade em bitrix24_activities para cada mensagem enviada ou recebida.
+- **[baixa] Revisão de 30 dias** — ids: MSG-150
+  - Evidência: O plano não foi concluído.
+  - Falta: Revisão com dados reais e atualização do cabeçalho.
+- **[baixa] Cotação comparativa via price_calculate da UAPI** — ids: AI-4.7r
+  - Evidência: grep price_calculate em src, supabase/functions e scripts/uapi-collector não acha nada.
+  - Falta: Tudo.
+- **[baixa] Tela de Configurações mostra URL de webhook ativa, botão registrar e teste de assinatura** — ids: AI-5.4
+  - Evidência: Nenhum arquivo de src lê lalamove_webhook_config (só types.ts).
+  - Falta: Ler a config e expor registrar/selftest.
+- **[baixa] x-request-id do cliente limitado a UUID** — ids: AI-12.1-reqid
+  - Evidência: lalamove-gateway/index.ts:186 aceita qualquer string em req.headers.get('x-request-id').
+  - Falta: Validar o formato UUID.
+- **[baixa] Unificar runtime das edges (supabase-js, zod, std, deno.json)** — ids: AI-12.3-runtime
+  - Evidência: Há 25 imports pinados em supabase-js@2.39/2.49 ou esm.sh em supabase/functions, e não existe supabase/functions/deno.json.
+  - Falta: Criar deno.json com imports únicos.
+- **[baixa] ADR 003 (Supabase fonte de verdade) e ADR 004 (v3 escreve, UAPI lê/opera)** — ids: AI-12.8-adr
+  - Evidência: docs/adr tem só 001 e 002.
+  - Falta: Escrever as ADRs depois da decisão PE-8. · depende do dono
+- **[baixa] OpenAPI das edge functions** — ids: AT-17
+  - Evidência: find '*openapi*' (fora de node_modules) volta vazio. Só existe docs/API_CONTRACTS.md em tabela.
+  - Falta: Gerar um openapi.yaml a partir de _shared/schemas.ts (Zod para OpenAPI).
+- **[baixa] Ligar noUnusedLocals/noUnusedParameters** — ids: AT-20
+  - Evidência: tsconfig.app.json:17-18 e tsconfig.node.json:17-18 continuam com false.
+  - Falta: Ligar em tsconfig.app.json e limpar as variáveis não usadas (ou usar ratchet).
+- **[baixa] Consolidar as migrations duplicadas de saved_filters** — ids: AT-21
+  - Evidência: Os dois arquivos existem: supabase/migrations/20241231000000_saved_filters.sql e 20250102000001_saved_filters.sql (diff: um com schema public, outro sem; ambos CREATE TABLE IF NOT EXISTS).
+  - Falta: Aposentar a segunda migration (como na etapa 271) sem DDL em produção.
+- **[baixa] Validadores BR (CPF/CNPJ)** — ids: AT-24
+  - Evidência: grep cpf/cnpj em src/lib e src/utils: nenhum validador.
+  - Falta: Criar um validador se algum formulário receber CPF/CNPJ (necessidade NÃO VERIFICADA).
+- **[baixa] mcp_exec com 'exception when others then null'** — ids: AT-27
+  - Evidência: SQL: pg_get_functiondef(mcp_exec) ILIKE '%when others then null%' = true, prosecdef = true. Nenhuma referência em src/ ou supabase/functions (só types.ts e a migration 20260831204251). É função morta e latente em produção.
+  - Falta: Migration para dropar public.mcp_exec (DDL em produção, então o dono decide). · depende do dono
+- **[baixa] Testes de carga** — ids: AT-28
+  - Evidência: Não há k6/artillery/autocannon no package.json nem em scripts (NÃO VERIFICADO exaustivamente).
+  - Falta: Criar um cenário de carga para lalamove-gateway e geo-gateway em ambiente descartável.
+- **[baixa] Regras de segurança no ESLint** — ids: SC-5
+  - Evidência: grep security em eslint.config.js e package.json: não há eslint-plugin-security.
+  - Falta: Adicionar eslint-plugin-security (dependência nova, avisar na PR).
+- **[baixa] Contatos atualizados** — ids: SC-37
+  - Evidência: O único contato é security@promobrindes.com (docs/SECURITY.md:83); nenhuma lista de plantão.
+  - Falta: O dono informar os contatos e registrar no doc de incidentes. · depende do dono
+- **[baixa] Plano de comunicação de incidente** — ids: SC-38
+  - Evidência: Inexistente em docs/.
+  - Falta: Incluir no doc de incidentes. · depende do dono
+- **[baixa] Colunas Custo/sem e Falha (7 d) vazias ('—')** — ids: CI-2
+  - Evidência: Todas as 6 linhas da tabela mostram '—' nas duas colunas.
+  - Falta: render-workflow-docs.mjs preencher as colunas pela API de runs/usage do GitHub.
+- **[baixa] Matriz não cobre .rpc(), from(variável) e SQL cru** — ids: CI-5
+  - Evidência: Texto do próprio doc; escalate-alerts e check-external-api aparecem com '—' embora usem RPC.
+  - Falta: Estender o gerador para listar as RPCs por função.
+- **[baixa] Docs atualizadas após a saída do catálogo** — ids: PIM-5.3
+  - Evidência: NÃO VERIFICADO (repo inacessível).
+  - Falta: Depois da 5.2.
+- **[baixa] 8 lacunas de teste na allowlist da bridge** — ids: PIM-AUD-1
+  - Evidência: NÃO VERIFICADO (repo Promo_Supply_V2 inacessível).
+  - Falta: Adicionar os 8 casos em external-bridge-allowlist.test.ts.
+- **[baixa] Dead code: ramo operation === 'rpc' inalcançável** — ids: PIM-AUD-2
+  - Evidência: NÃO VERIFICADO.
+  - Falta: Remover o ramo.
+- **[baixa] Script de reconciliação acumula CSVs em docs/migracao/** — ids: PIM-AUD-3
+  - Evidência: NÃO VERIFICADO.
+  - Falta: Sobrescrever ou rotacionar a saída.
+- **[baixa] Dead Letter Queue para jobs que falharam 3x** — ids: DT-09
+  - Evidência: Nenhuma tabela *dead*/*dlq* em public (SQL information_schema); falhas ficam como status FAILED na própria job_queue (678 linhas).
+  - Falta: Tabela/status DLQ + tela de reprocessamento.
+- **[baixa] Priority lanes (filas separadas por prioridade)** — ids: DT-10
+  - Evidência: Fila única; só coluna priority e get_next_jobs(p_limit, p_types) — sem lanes.
+  - Falta: Definir se é necessário; hoje volume baixo.
+- **[baixa] Jobs agendados para o futuro** — ids: DT-11
+  - Evidência: add_job(p_type, p_payload, p_priority, p_max_attempts, p_dedup_key, p_metadata) sem parâmetro de execução futura; next_retry_at só usado em retry.
+  - Falta: Parâmetro p_run_at em add_job e filtro em get_next_jobs.
+- **[baixa] Webhooks de status de job** — ids: DT-12
+  - Evidência: Nenhum disparo de notificação em mark_job_completed/mark_job_failed (NÃO VERIFICADO corpo das funções; nada no front/edges).
+  - Falta: Notificar conclusão/falha de job.
+- **[baixa] ADR 002 particionamento mensal de driver_locations** — ids: DT-18
+  - Evidência: pg_class: driver_locations relkind='r', 0 partições, 0 linhas; nenhuma função *driver_locations_partition*; não há cron de cleanup de driver_locations que o ADR diz existir.
+  - Falta: Só faz sentido quando houver volume; manter Proposto ou marcar adiado.
+- **[baixa] Redis (Upstash) para cache** — ids: DT-20
+  - Evidência: Nenhuma dependência/env Redis/Upstash no repo; cache feito por MVs e geo_cache.
+  - Falta: Avaliar necessidade.
+- **[baixa] Multi-tenancy** — ids: DT-29
+  - Evidência: grep tenant_id/organization_id/company_id em migrations e src = 0.
+  - Falta: Decidir se ainda é objetivo (operação de uma empresa só). · depende do dono
+- **[baixa] API pública documentada** — ids: DT-30
+  - Evidência: Sem OpenAPI/swagger em docs; edges são internas (JWT de usuário ou service_role).
+  - Falta: Definir escopo antes de qualquer coisa. · depende do dono
