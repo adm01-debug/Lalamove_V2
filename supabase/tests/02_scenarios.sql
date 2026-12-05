@@ -744,6 +744,42 @@ BEGIN
 END;
 $test$;
 
+-- ===========================================================================
+-- Cenario 18 — etapa 241: primeiro ping no ponto de coleta nao aborta o rastreio
+-- Cobertura de regressao: em INSERT o trigger le OLD.near_stop_cycles. No Postgres
+-- OLD e legivel em BEFORE INSERT (todos os campos NULL), entao o caminho ja era
+-- seguro; o cenario garante que continue (se alguem trocar OLD por NEW, conta errado).
+-- ===========================================================================
+DO $test$
+DECLARE
+  v_order uuid := '77777777-0000-4000-8000-000000000018';
+  v_n integer;
+  v_cycles integer;
+BEGIN
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
+      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
+      scheduled_at)
+  VALUES (v_order, 'LM-INS-18', 'ON_GOING', 'ON_GOING',
+      -25.4295963, -49.2712724, -25.4433, -49.2288, now() + interval '2 hours');
+
+  INSERT INTO lalamove_stops (order_id, stop_index, latitude, longitude)
+  VALUES (v_order, 0, -25.4295963, -49.2712724), (v_order, 1, -25.4433, -49.2288);
+
+  -- Motorista ja parado exatamente na coleta no primeiro ping.
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status)
+  VALUES (v_order, '66666666-1111-4000-8000-000000000018', -25.4295963, -49.2712724, 1, 'ACTIVE');
+
+  SELECT count(*) INTO v_n FROM active_tracking WHERE order_id = v_order;
+  ASSERT v_n = 1, 'o INSERT do primeiro ping deveria ter passado';
+
+  SELECT near_stop_cycles INTO v_cycles FROM active_tracking WHERE order_id = v_order;
+  ASSERT v_cycles = 1, format('primeiro ping no ponto deveria contar 1 ciclo, veio %s', v_cycles);
+
+  RAISE NOTICE 'cenario 18 (etapa 241): primeiro ping no ponto de coleta nao aborta OK';
+END;
+$test$;
+
 \echo '================================================'
 \echo ' TUDO OK — todos os cenarios passaram'
 \echo '================================================'
