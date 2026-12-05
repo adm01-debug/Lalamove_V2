@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9de05fa4e6` · branch `main` · 2026-12-05 11:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `49955a9643` · branch `main` · 2026-12-05 12:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1435,13 +1435,13 @@ _nenhum item encontrado_
   ```
   valid: boolean; reason?: string
   ```
-- **computeIdempotencyKey(body: string)** — `supabase/functions/lalamove-webhook/index.ts`
-  ```
-  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));
-  ```
 - **applyOrderStatusUpdate(deps: OrderStatusUpdaterDeps, orderUuid: string, newStatus: string, metadata?: Record<string, unknown>,)** — `supabase/functions/lalamove-webhook/orderStatusUpdate.ts`
   ```
   oldStatus: string | null; applied: boolean
+  ```
+- **computeIdempotencyKey(body: string)** — `supabase/functions/lalamove-webhook/replay.ts`
+  ```
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));
   ```
 - **validateHmacSignature(body: string, signature: string | null, secret: string)** — `supabase/functions/lalamove-webhook/security.ts`
   ```
@@ -1669,10 +1669,10 @@ _nenhum item encontrado_
 | `TIMEOUT_MS` | `25` | `supabase/functions/lalamove-uapi/index.ts` |
 | `VERIFICATION_WINDOW_MS` | `2` | `supabase/functions/lalamove-uapi/session-health.ts` |
 | `STATEMENT_PAGE_SIZE` | `20` | `supabase/functions/lalamove-uapi/statement-history.ts` |
-| `RATE_LIMIT_WINDOW_MS` | `60000` | `supabase/functions/lalamove-webhook/index.ts` |
-| `RATE_LIMIT_MAX_REQUESTS` | `100` | `supabase/functions/lalamove-webhook/index.ts` |
-| `RATE_LIMIT_BLOCK_DURATION_MS` | `300000` | `supabase/functions/lalamove-webhook/index.ts` |
 | `WEBHOOK_MAX_AGE_MS` | `5` | `supabase/functions/lalamove-webhook/index.ts` |
+| `RATE_LIMIT_WINDOW_MS` | `60000` | `supabase/functions/lalamove-webhook/replay.ts` |
+| `RATE_LIMIT_MAX_REQUESTS` | `100` | `supabase/functions/lalamove-webhook/replay.ts` |
+| `RATE_LIMIT_BLOCK_DURATION_MS` | `300000` | `supabase/functions/lalamove-webhook/replay.ts` |
 | `AGGREGATE_WINDOW_MS` | `60` | `supabase/functions/lalamove-webhook/signatureAggregate.ts` |
 | `MAX_REASONS` | `10` | `supabase/functions/lalamove-webhook/signatureAggregate.ts` |
 | `MAX_SAMPLES` | `3` | `supabase/functions/lalamove-webhook/signatureAggregate.ts` |
@@ -2215,7 +2215,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2260 testes em 234 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2273 testes em 235 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2272,6 +2272,7 @@ _nenhum item encontrado_
 | `scripts/db-audit/database-identity.test.mjs` | 13 | fingerprint versionado corresponde ao projeto oficial documentado · extrai project-ref do host direto sem depender de senha · extrai project-ref do usuario do pooler · rejeita host parecido que nao e Supabase Cloud … |
 | `src/hooks/useAnalyticsData.test.ts` | 13 | analyticsChange (A-059) · nao devolve variacao inventada: sem base de comparacao = null · pedidos subindo 25% · alertas caindo pela metade … |
 | `supabase/functions/lalamove-api/geocode-fallback.test.ts` | 13 | geocodeAddress devolve coordenada e place_id do gateway · geocodeAddress marca revisao quando o endereco nao tem numero · geocodeAddress marca revisao com precisao baixa · geocodeAddress nao marca revisao com precisao exact e numero … |
+| `supabase/functions/lalamove-webhook/replay.test.ts` | 13 | [idempotencia] o mesmo corpo entregue duas vezes gera a mesma chave · [idempotencia] qualquer byte diferente muda a chave · [idempotencia] a chave e SHA-256 em hexadecimal (64 chars) · [idempotencia] corpo vazio e aceito e tem chave estavel … |
 | `supabase/functions/zapp-callback/ledger.test.ts` | 13 | status delivered atualiza a linha e grava delivered_at · status atrasado nao regride o ledger · status de mensagem desconhecida nao inventa linha · status failed grava failed_at e o codigo do erro … |
 | `supabase/functions/zapp-callback/security.test.ts` | 13 | parseSignatureHeader le t e v1 · parseSignatureHeader aceita espacos e ordem invertida · parseSignatureHeader rejeita header ausente ou malformado · timingSafeEqual compara conteudo e tamanho … |
 | `supabase/functions/_shared/template.test.ts` | 12 | renderTemplate: substitui as variaveis do template PT-BR de coleta · renderTemplate: placeholder sem valor e preservado, nunca vira undefined · renderTemplate: null e string vazia tambem preservam o placeholder · renderTemplate: aceita espacos dentro das chaves … |
@@ -2900,4 +2901,4 @@ _nenhum item encontrado_
 | ── 4. Chamada com deadline ──────────────────────────────────────────── | `supabase/functions/lalamove-gateway/index.ts` |
 | ── 5. Telemetria de rate limit (Etapa 14) ───────────────────────────── | `supabase/functions/lalamove-gateway/index.ts` |
 | * Ação conhecida mas que não pode ser atendida sem o proxy externo. */ | `supabase/functions/lalamove-gateway/route.ts` |
-| … +65 linhas — lista completa em `context.json` | |
+| … +67 linhas — lista completa em `context.json` | |

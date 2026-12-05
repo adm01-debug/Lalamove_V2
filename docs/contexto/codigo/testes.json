@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 287,
+ "total": 288,
  "por_tipo": {
   "contrato (deno)": 3,
   "e2e (playwright)": 9,
-  "edge (deno)": 87,
+  "edge (deno)": 88,
   "guard (node --test)": 36,
   "unit (vitest)": 145
  },
  "onde_ficam": [
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 89
+   "arquivos": 90
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -2383,6 +2383,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/lalamove-webhook/replay.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 121,
+   "testa": [
+    "supabase/functions/lalamove-webhook/replay.ts"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "supabase/functions/lalamove-webhook/security.test.ts",
    "tipo": "edge (deno)",
    "linhas": 273,
@@ -2833,6 +2842,7 @@
   "supabase/functions/lalamove-webhook/index.ts": 1,
   "supabase/functions/lalamove-webhook/normalize.ts": 1,
   "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": 1,
+  "supabase/functions/lalamove-webhook/replay.ts": 1,
   "supabase/functions/lalamove-webhook/security.ts": 1,
   "supabase/functions/lalamove-webhook/signatureAggregate.ts": 1,
   "supabase/functions/new-device-alert/authorize.ts": 1,

@@ -1432,9 +1432,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 105,
-   "testes": 89,
-   "linhas": 25563,
+   "arquivos": 106,
+   "testes": 90,
+   "linhas": 25622,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

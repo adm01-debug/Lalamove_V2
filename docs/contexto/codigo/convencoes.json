@@ -21,7 +21,7 @@
    "src/integrations (4)"
   ],
   "testes": [
-   "supabase/functions/<edge> (89)",
+   "supabase/functions/<edge> (90)",
    "co-localizado (__tests__) (85)",
    "guards em scripts/ (49)"
   ],
@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "test(webhook): cobrir replay, idempotencia e rate limit (etapa 186) (#775)",
    "docs(auditoria): pendências dos docs confrontadas com código e banco (#773)",
    "fix(webhook): recusa anonima deixa de gravar uma linha por tentativa (etapa 050) (#772)",
    "docs(qa): etapa 184 marcada — o lockout ja tem teste da implementacao real (#771)",
-   "fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)",
-   "fix(240): cadeia de migrations aplica do zero (21 bloqueios reais) (#758)"
+   "fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

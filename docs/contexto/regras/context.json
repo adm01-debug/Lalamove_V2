@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9de05fa4e6f46d2b47726561bc9e8a85602e0fba",
+  "sha": "49955a9643f746a9112633873ce7677ba7af6f06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 11:43 UTC",
-  "files_total": 1312,
-  "code_files": 1117,
-  "code_lines": 180958
+  "generated_at": "2026-12-05 12:48 UTC",
+  "files_total": 1314,
+  "code_files": 1119,
+  "code_lines": 181138
  },
  "version": "1.3.2",
- "facts_hash": "8d8e526b951a03ad",
+ "facts_hash": "64622232726cbfec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -190,7 +190,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 489,
+   ".ts": 491,
    ".tsx": 259,
    ".sql": 246,
    ".mjs": 113,
@@ -23524,8 +23524,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 194,
-   "lines": 37421,
+   "files": 196,
+   "lines": 37601,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -30212,6 +30212,10 @@
    },
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
+    "text": "Etapa 186: rate limit, IP confiavel e idempotencia eram privados aqui e"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/index.ts",
     "text": "regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING')."
    },
    {
@@ -30245,6 +30249,10 @@
    {
     "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
     "text": "(entregue/cancelado voltava a 'ON_GOING'). A regra fica em"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.ts",
+    "text": "* Etapa 186: continua devolvendo apenas booleano e NAO deve virar bloqueio."
    },
    {
     "file": "supabase/functions/lalamove-webhook/security.ts",
@@ -34304,23 +34312,23 @@
    },
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
+    "name": "WEBHOOK_MAX_AGE_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.ts",
     "name": "RATE_LIMIT_WINDOW_MS",
     "value": "60000"
    },
    {
-    "file": "supabase/functions/lalamove-webhook/index.ts",
+    "file": "supabase/functions/lalamove-webhook/replay.ts",
     "name": "RATE_LIMIT_MAX_REQUESTS",
     "value": "100"
    },
    {
-    "file": "supabase/functions/lalamove-webhook/index.ts",
+    "file": "supabase/functions/lalamove-webhook/replay.ts",
     "name": "RATE_LIMIT_BLOCK_DURATION_MS",
     "value": "300000"
-   },
-   {
-    "file": "supabase/functions/lalamove-webhook/index.ts",
-    "name": "WEBHOOK_MAX_AGE_MS",
-    "value": "5"
    },
    {
     "file": "supabase/functions/lalamove-webhook/signatureAggregate.ts",
@@ -39084,16 +39092,16 @@
     "body": "valid: boolean; reason?: string"
    },
    {
-    "file": "supabase/functions/lalamove-webhook/index.ts",
-    "name": "computeIdempotencyKey",
-    "params": "body: string",
-    "body": "const hash = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));"
-   },
-   {
     "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
     "name": "applyOrderStatusUpdate",
     "params": "deps: OrderStatusUpdaterDeps, orderUuid: string, newStatus: string, metadata?: Record<string, unknown>,",
     "body": "oldStatus: string | null; applied: boolean"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.ts",
+    "name": "computeIdempotencyKey",
+    "params": "body: string",
+    "body": "const hash = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));"
    },
    {
     "file": "supabase/functions/lalamove-webhook/security.ts",
@@ -47980,6 +47988,58 @@
    {
     "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
     "name": "etapa 068: transicao ignorada devolve applied=false e nao dispara efeito"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[idempotencia] o mesmo corpo entregue duas vezes gera a mesma chave"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[idempotencia] qualquer byte diferente muda a chave"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[idempotencia] a chave e SHA-256 em hexadecimal (64 chars)"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[idempotencia] corpo vazio e aceito e tem chave estavel"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[rate limit] a primeira requisicao de um IP novo e liberada"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[rate limit] a requisicao de numero MAX+1 bloqueia o IP"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[rate limit] o bloqueio dura BLOCK_DURATION e depois libera"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[rate limit] virar a janela de 1 min zera o contador"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[rate limit] o contador e por IP: um IP barrado nao barra outro"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[ip] os ranges da AWS usados pela Lalamove sao confiaveis"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[ip] IP fora dos ranges nao e confiavel (e mesmo assim o webhook responde)"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[ip] LALAMOVE_TRUSTED_IPS acrescenta ranges sem remover os padrao"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/replay.test.ts",
+    "name": "[ip] isIpInCidr acerta mascara /16 e /24"
    },
    {
     "file": "supabase/functions/lalamove-webhook/security.test.ts",
@@ -85177,7 +85237,7 @@
   },
   "supabase/functions/lalamove-webhook/index.ts": {
    "path": "supabase/functions/lalamove-webhook/index.ts",
-   "lines": 1251,
+   "lines": 1204,
    "exports": [
     "function validateTimestampFreshness"
    ],
@@ -85406,18 +85466,6 @@
    ],
    "params": [
     {
-     "name": "RATE_LIMIT_WINDOW_MS",
-     "value": "60000"
-    },
-    {
-     "name": "RATE_LIMIT_MAX_REQUESTS",
-     "value": "100"
-    },
-    {
-     "name": "RATE_LIMIT_BLOCK_DURATION_MS",
-     "value": "300000"
-    },
-    {
      "name": "WEBHOOK_MAX_AGE_MS",
      "value": "5"
     }
@@ -85450,6 +85498,7 @@
     }
    ],
    "rule_comments": [
+    "Etapa 186: rate limit, IP confiavel e idempotencia eram privados aqui e",
     "regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING').",
     "HMAC validation.",
     "funcoes locais chamadas pelos dois caminhos, sem duplicar regra.",
@@ -85461,11 +85510,6 @@
      "name": "validateTimestampFreshness",
      "params": "timestamp: string | null | undefined",
      "body": "valid: boolean; reason?: string"
-    },
-    {
-     "name": "computeIdempotencyKey",
-     "params": "body: string",
-     "body": "const hash = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));"
     }
    ],
    "temporal": [
@@ -85570,6 +85614,73 @@
      "name": "applyOrderStatusUpdate",
      "params": "deps: OrderStatusUpdaterDeps, orderUuid: string, newStatus: string, metadata?: Record<string, unknown>,",
      "body": "oldStatus: string | null; applied: boolean"
+    }
+   ]
+  },
+  "supabase/functions/lalamove-webhook/replay.test.ts": {
+   "path": "supabase/functions/lalamove-webhook/replay.test.ts",
+   "lines": 121,
+   "is_test": true,
+   "rule_comments": [
+    "* Etapa 186: replay, idempotencia, rate limit e confianca de IP do webhook da",
+    "\"\" Rate limit por IP \"\"",
+    "\"\" IP confiavel (apenas valor de retorno; NAO bloqueia) \"\""
+   ],
+   "doc": "Etapa 186: replay, idempotencia, rate limit e confianca de IP do webhook da Lalamove. Antes deste arquivo, essas defesas viviam privadas no `index.ts` e nenhum teste as exercitava \" so o HMAC era testado. Nenhum caso aqui altera politica: todos fixam o comportamento que ja esta em producao, para que …",
+   "tests": [
+    "[idempotencia] o mesmo corpo entregue duas vezes gera a mesma chave",
+    "[idempotencia] qualquer byte diferente muda a chave",
+    "[idempotencia] a chave e SHA-256 em hexadecimal (64 chars)",
+    "[idempotencia] corpo vazio e aceito e tem chave estavel",
+    "[rate limit] a primeira requisicao de um IP novo e liberada",
+    "[rate limit] a requisicao de numero MAX+1 bloqueia o IP",
+    "[rate limit] o bloqueio dura BLOCK_DURATION e depois libera",
+    "[rate limit] virar a janela de 1 min zera o contador",
+    "[rate limit] o contador e por IP: um IP barrado nao barra outro",
+    "[ip] os ranges da AWS usados pela Lalamove sao confiaveis",
+    "[ip] IP fora dos ranges nao e confiavel (e mesmo assim o webhook responde)",
+    "[ip] LALAMOVE_TRUSTED_IPS acrescenta ranges sem remover os padrao",
+    "[ip] isIpInCidr acerta mascara /16 e /24"
+   ]
+  },
+  "supabase/functions/lalamove-webhook/replay.ts": {
+   "path": "supabase/functions/lalamove-webhook/replay.ts",
+   "lines": 106,
+   "exports": [
+    "const RATE_LIMIT_WINDOW_MS",
+    "const RATE_LIMIT_MAX_REQUESTS",
+    "const RATE_LIMIT_BLOCK_DURATION_MS",
+    "const TRUSTED_IP_PATTERNS",
+    "interface RateLimitState",
+    "interface RateLimitDecision",
+    "function isIpInCidr",
+    "function isIpTrusted",
+    "function checkRateLimit",
+    "function computeIdempotencyKey"
+   ],
+   "params": [
+    {
+     "name": "RATE_LIMIT_WINDOW_MS",
+     "value": "60000"
+    },
+    {
+     "name": "RATE_LIMIT_MAX_REQUESTS",
+     "value": "100"
+    },
+    {
+     "name": "RATE_LIMIT_BLOCK_DURATION_MS",
+     "value": "300000"
+    }
+   ],
+   "rule_comments": [
+    "* Etapa 186: continua devolvendo apenas booleano e NAO deve virar bloqueio."
+   ],
+   "doc": "Etapa 186: defesas do webhook que viviam privadas dentro do `index.ts` de ~1000 linhas, inalcancaveis por teste. O comportamento e o MESMO de antes - aqui so se torna exportado e testavel. Mudanca de politica (ex.: recusar corpo que cairia em `ON_GOING`) e decisao do dono e fica fora deste modulo.",
+   "calc_fns": [
+    {
+     "name": "computeIdempotencyKey",
+     "params": "body: string",
+     "body": "const hash = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));"
     }
    ]
   },
@@ -88506,10 +88617,22 @@
   }
  },
  "git": {
-  "sha": "9de05fa4e6f46d2b47726561bc9e8a85602e0fba",
+  "sha": "49955a9643f746a9112633873ce7677ba7af6f06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "49955a9",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "test(webhook): cobrir replay, idempotencia e rate limit (etapa 186) (#775)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/replay.test.ts",
+     "supabase/functions/lalamove-webhook/replay.ts"
+    ]
+   },
    {
     "sha": "9de05fa",
     "date": "2026-12-05",
@@ -88840,15 +88963,6 @@
      "src/hooks/useLalamoveQuota.ts",
      "src/pages/LalamoveQuotaPage.tsx"
     ]
-   },
-   {
-    "sha": "e2bd1c2",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -88862,7 +88976,7 @@
    ],
    [
     "supabase/functions/lalamove-webhook/index.ts",
-    3
+    4
    ],
    [
     "supabase/functions/bitrix24-process-queue/index.ts",
@@ -88883,6 +88997,14 @@
    [
     "src/pages/OrdersPage.tsx",
     2
+   ],
+   [
+    "supabase/functions/lalamove-webhook/replay.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-webhook/replay.ts",
+    1
    ],
    [
     "docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md",
@@ -88922,14 +89044,6 @@
    ],
    [
     "supabase/migrations/20251226020000_create_materialized_views_cache.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20260828000003_comprehensive_rls_fix.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20260902000000_harden_revoke_anon_grants.sql",
     1
    ]
   ]

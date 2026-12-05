@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "9de05fa4e6f46d2b47726561bc9e8a85602e0fba",
+  "commit": "49955a9643f746a9112633873ce7677ba7af6f06",
   "branch": "main",
-  "data_commit": "2026-12-05T11:36:09Z",
+  "data_commit": "2026-12-05T09:33:27-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "49955a9",
+    "data": "2026-12-05",
+    "assunto": "test(webhook): cobrir replay, idempotencia e rate limit (etapa 186) (#775)"
+   },
    {
     "sha": "9de05fa",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "b99eeea",
     "data": "2026-12-05",
     "assunto": "docs(progresso): marca 027, 073, 215, 216 e 270 como resolvidas (#750)"
-   },
-   {
-    "sha": "11e146d",
-    "data": "2026-12-05",
-    "assunto": "docs(mensageria): runbook diz que ledger e zapp-callback nao existem, mas os dois estao na main (etapa 065) (#747)"
    }
   ],
-  "arquivos_mudados_7d": 470,
+  "arquivos_mudados_7d": 472,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 129
+    "mudancas": 130
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -168,6 +168,10 @@
     "mudancas": 27
    },
    {
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 25
+   },
+   {
     "pasta": "src/lib/__tests__",
     "mudancas": 24
    },
@@ -177,10 +181,6 @@
    },
    {
     "pasta": "supabase/functions/lalamove-uapi",
-    "mudancas": 22
-   },
-   {
-    "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 22
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 129
+    "mudancas": 130
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/external-companies/index.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1316,
-  "arquivos_codigo": 866,
-  "linhas_codigo": 157818,
+  "arquivos_total": 1318,
+  "arquivos_codigo": 868,
+  "linhas_codigo": 157998,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 92,
   "migrations": 232,
   "cron_jobs": 24,
-  "testes": 287,
+  "testes": 288,
   "workflows": 6,
   "scripts": 110,
   "docs_md": 118
@@ -571,8 +571,8 @@
    "linhas": 1073
   },
   "supabase/functions": {
-   "arquivos": 194,
-   "linhas": 37421
+   "arquivos": 196,
+   "linhas": 37601
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -605,12 +605,12 @@
    "linhas": 1395
   },
   {
-   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1251
-  },
-  {
    "arquivo": "src/components/orders/NewOrderDialog.tsx",
    "linhas": 1221
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+   "linhas": 1204
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
