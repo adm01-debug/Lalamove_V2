@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "216ab5cafcf3d222428a62598054622608644274",
+  "commit": "a66c8565a72ac6f0422ecbac96ac8b1d7dac3579",
   "branch": "main",
-  "data_commit": "2026-12-05T07:10:36-03:00",
+  "data_commit": "2026-12-05T07:30:09-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "a66c856",
+    "data": "2026-12-05",
+    "assunto": "fix(webhook): prova de entrega e gravada so na parada identificada (#768)"
+   },
    {
     "sha": "216ab5c",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "891b607",
     "data": "2026-12-04",
     "assunto": "chore(migrations): aposenta 3 migrations da modelagem antiga (etapa 271) (#736)"
-   },
-   {
-    "sha": "099e22c",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)"
    }
   ],
   "arquivos_mudados_7d": 458,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 122
+    "mudancas": 123
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 94
+    "mudancas": 92
    },
    {
     "pasta": "src/components/ui",
@@ -192,14 +192,14 @@
     "mudancas": 21
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 20
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 21
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 122
+    "mudancas": 123
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -238,11 +238,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
-    "mudancas": 8
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 8
    },
    {
@@ -251,10 +251,6 @@
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
     "mudancas": 7
    },
    {
@@ -286,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/new-device-alert/index.ts",
     "mudancas": 6
    },
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1311,
   "arquivos_codigo": 864,
-  "linhas_codigo": 157398,
+  "linhas_codigo": 157432,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -572,7 +572,7 @@
   },
   "supabase/functions": {
    "arquivos": 192,
-   "linhas": 37090
+   "linhas": 37124
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -613,12 +613,12 @@
    "linhas": 1199
   },
   {
-   "arquivo": "src/pages/MessagingSettingsPage.tsx",
-   "linhas": 1130
+   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+   "linhas": 1157
   },
   {
-   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1123
+   "arquivo": "src/pages/MessagingSettingsPage.tsx",
+   "linhas": 1130
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
