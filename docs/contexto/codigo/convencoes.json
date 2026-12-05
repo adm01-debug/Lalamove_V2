@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(pedidos): pagina invalida na URL nao derruba mais a tela (etapa 268) (#756)",
+   "docs(progresso): marca 098, 193, 195, 197 e 260 como resolvidas (#761)",
+   "docs(progresso): marca 232, 271 e 277 como resolvidas (#759)",
    "fix(lalamove): cupons paginam e frota avisa que mostra os 50 primeiros (etapa 267) (#757)",
-   "fix(uapi): saldo tem uma implementacao so, com um cache so (etapa 208) (#754)",
-   "docs(progresso): marca 150, 201, 202, 203 e 247 como resolvidas (#752)",
-   "fix(pedidos): cartoes de estatistica contam no banco, nao na pagina de 20 (etapa 230) (#751)",
-   "fix(paineis): totais vem de count exato no banco, nao da fatia de 1000 (etapa 215) (#748)"
+   "fix(uapi): saldo tem uma implementacao so, com um cache so (etapa 208) (#754)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

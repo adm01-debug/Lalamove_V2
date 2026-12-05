@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f11f760f2bb5eb1b8b31f113cbea3a392c3a9f78",
+  "sha": "bd45a8a75e464432e0b6532db3178a136e1dd633",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-05 08:26 UTC",
+  "generated_at": "2026-12-05 08:59 UTC",
   "files_total": 1305,
   "code_files": 1111,
-  "code_lines": 180156
+  "code_lines": 180195
  },
  "version": "1.3.2",
- "facts_hash": "d99e56ce815ac39b",
+ "facts_hash": "d26354676e6e43c0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22779,7 +22779,7 @@
   {
    "module": "src/hooks",
    "files": 134,
-   "lines": 21899,
+   "lines": 21936,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -23199,7 +23199,7 @@
   {
    "module": "src/pages",
    "files": 100,
-   "lines": 22741,
+   "lines": 22743,
    "tables": [
     "active_tracking",
     "driver_evaluations",
@@ -42870,6 +42870,14 @@
    {
     "file": "src/hooks/__tests__/useRecentOrders.test.ts",
     "name": "respeita o filtro de status da tela"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentOrders.test.ts",
+    "name": "useRecentOrders — página inválida na URL (etapa 268)"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecentOrders.test.ts",
+    "name": "não manda intervalo inválido para o banco quando a página é %s"
    },
    {
     "file": "src/hooks/__tests__/useRegionResolver.test.ts",
@@ -73763,7 +73771,7 @@
   },
   "src/hooks/useRecentOrders.ts": {
    "path": "src/hooks/useRecentOrders.ts",
-   "lines": 189,
+   "lines": 195,
    "exports": [
     "function fetchAllOrders",
     "interface OrderStats",
@@ -75249,7 +75257,7 @@
   },
   "src/hooks/__tests__/useRecentOrders.test.ts": {
    "path": "src/hooks/__tests__/useRecentOrders.test.ts",
-   "lines": 253,
+   "lines": 284,
    "is_test": true,
    "tests": [
     "useRecentOrders",
@@ -75263,7 +75271,9 @@
     "deve mapear todos os status de pedido",
     "fetchOrderStats (etapa 230)",
     "busca os quatro numeros com head/count, sem trafegar linhas",
-    "respeita o filtro de status da tela"
+    "respeita o filtro de status da tela",
+    "useRecentOrders — página inválida na URL (etapa 268)",
+    "não manda intervalo inválido para o banco quando a página é %s"
    ]
   },
   "src/hooks/__tests__/useRegionResolver.test.ts": {
@@ -78024,7 +78034,7 @@
   },
   "src/pages/OrdersPage.tsx": {
    "path": "src/pages/OrdersPage.tsx",
-   "lines": 344,
+   "lines": 346,
    "exports": [
     "function OrdersPage"
    ],
@@ -88191,10 +88201,41 @@
   }
  },
  "git": {
-  "sha": "f11f760f2bb5eb1b8b31f113cbea3a392c3a9f78",
+  "sha": "bd45a8a75e464432e0b6532db3178a136e1dd633",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "bd45a8a",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(pedidos): pagina invalida na URL nao derruba mais a tela (etapa 268) (#756)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useRecentOrders.test.ts",
+     "src/hooks/useRecentOrders.ts",
+     "src/pages/OrdersPage.tsx"
+    ]
+   },
+   {
+    "sha": "af56acd",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(progresso): marca 098, 193, 195, 197 e 260 como resolvidas (#761)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "b947acb",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(progresso): marca 232, 271 e 277 como resolvidas (#759)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "f11f760",
     "date": "2026-12-05",
@@ -88486,39 +88527,6 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/migrations/20261206090000_remover_indices_redundantes.sql"
     ]
-   },
-   {
-    "sha": "c0134cb",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ci): audit de seguranca no nivel high e fecha o CVE do dompurify (etapa 277) (#726)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "68d2df4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(ci): remove o job deploy que so imprimia uma frase (etapa 238) (#725)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "71f7f75",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guarda de settings recusa dizer \"tudo certo\" com token invalido (etapa 270) (#724)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/ci/github-settings-guard.mjs",
-     "scripts/ci/github-settings-guard.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -88528,11 +88536,19 @@
    ],
    [
     ".impeccable/hook.cache.json",
-    3
+    4
    ],
    [
-    ".github/workflows/ci.yml",
-    3
+    "src/hooks/__tests__/useRecentOrders.test.ts",
+    2
+   ],
+   [
+    "src/hooks/useRecentOrders.ts",
+    2
+   ],
+   [
+    "src/pages/OrdersPage.tsx",
+    2
    ],
    [
     "supabase/functions/_shared/auth.test.ts",
@@ -88540,14 +88556,6 @@
    ],
    [
     "supabase/functions/_shared/auth.ts",
-    2
-   ],
-   [
-    "scripts/ci/github-settings-guard.unit.mjs",
-    2
-   ],
-   [
-    "package-lock.json",
     2
    ],
    [
@@ -88587,19 +88595,19 @@
     1
    ],
    [
-    "src/hooks/__tests__/useRecentOrders.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useRecentOrders.ts",
-    1
-   ],
-   [
-    "src/pages/OrdersPage.tsx",
-    1
-   ],
-   [
     "src/hooks/__tests__/useDeliveryMetrics.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useAnalyticsData.ts",
+    1
+   ],
+   [
+    "src/hooks/useDeliveryMetrics.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-api/priority-fee.test.ts",
     1
    ]
   ]

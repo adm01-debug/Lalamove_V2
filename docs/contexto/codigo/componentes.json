@@ -3260,7 +3260,7 @@
     "OrdersPage"
    ],
    "export_default": null,
-   "linhas": 344,
+   "linhas": 346,
    "dominio": "pages",
    "hooks_locais": [
     "useOrderStats",

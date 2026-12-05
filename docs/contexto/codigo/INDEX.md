@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f11f760f2bb5eb1b8b31f113cbea3a392c3a9f78` (2026-12-05T05:20:13-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd45a8a75e464432e0b6532db3178a136e1dd633` (2026-12-05T05:59:20-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1309 |
 | arquivos_codigo | 862 |
-| linhas_codigo | 157188 |
+| linhas_codigo | 157227 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10705 nós · 22477 arestas · 756 comunidades · grafo do commit `f11f760f`
-- comunidades maiores: cn (251), badge.tsx (189), react (153), send-notification/index.ts (142), client.ts (110), notify-driver.ts (109), ref_node_url (100), AdvancedReportsPage.tsx (92), App.tsx (89), ref_https (82), DashboardRedesigned.tsx (79), generate.py (76)
+- 10706 nós · 22479 arestas · 745 comunidades · grafo do commit `bd45a8a7`
+- comunidades maiores: cn (273), vitest (170), lucide-react (153), geo-gateway/index.ts (116), useAuth (111), badge.tsx (110), button.tsx (106), App.tsx (104), ref_node_url (100), DashboardRedesigned.tsx (99), send-notification/index.ts (94), mapbox.ts (89)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (114)
+- docs/qa/05-PROGRESSO.md (117)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
@@ -307,12 +307,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/send-notification/index.ts (13)
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/_shared/schemas.ts (11)
-- supabase/functions/check-driver-alerts/index.ts (11)
+- supabase/functions/check-driver-alerts/index.ts (9)
 - supabase/functions/external-companies/index.ts (9)
-- supabase/functions/job-worker/index.ts (9)
-- supabase/functions/lalamove-webhook/index.ts (9)
 - supabase/functions/lalamove-token-refresh/index.ts (8)
+- supabase/functions/lalamove-webhook/index.ts (8)
 - src/pages/UAPISettingsPage.tsx (7)
+- supabase/functions/evaluate-driver/index.ts (7)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -395,6 +395,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `bd45a8a` fix(pedidos): pagina invalida na URL nao derruba mais a tela (etapa 268) (#756)
+- 2026-12-05 `af56acd` docs(progresso): marca 098, 193, 195, 197 e 260 como resolvidas (#761)
+- 2026-12-05 `b947acb` docs(progresso): marca 232, 271 e 277 como resolvidas (#759)
 - 2026-12-05 `f11f760` fix(lalamove): cupons paginam e frota avisa que mostra os 50 primeiros (etapa 267) (#757)
 - 2026-12-05 `0b39f16` fix(uapi): saldo tem uma implementacao so, com um cache so (etapa 208) (#754)
 - 2026-12-05 `ab53d79` docs(progresso): marca 150, 201, 202, 203 e 247 como resolvidas (#752)
@@ -407,9 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-05 `f5ccac8` fix(eta): tolerancia de atraso vem de geo_defaults, nao de min_interval_seconds (etapa 092) (#743)
 - 2026-12-05 `4d55959` fix: coordenada do endereco anterior sobrevivia ao preencher por CEP (etapa 239) (#742)
 - 2026-12-05 `1bd3946` fix(quota): painel mostrava 0,9% no lugar de 90% (etapa 095) + 072 no checklist (#741)
-- 2026-12-05 `e2bd1c2` docs: marcar 011, 014 e 015 como concluidas (ja resolvidas na main) (#740)
-- 2026-12-04 `147677a` fix: rotate-tokens quebrada desde a PR #427 e sem agendador (etapa 105) (#738)
-- 2026-12-04 `891b607` chore(migrations): aposenta 3 migrations da modelagem antiga (etapa 271) (#736)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
