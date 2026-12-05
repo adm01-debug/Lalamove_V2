@@ -79,7 +79,7 @@
    "servico": "Bitrix24",
    "entrada": "supabase/functions/bitrix24-process-queue/index.ts",
    "arquivos": 2,
-   "linhas": 426,
+   "linhas": 430,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -124,7 +124,7 @@
    "servico": "Bitrix24",
    "entrada": "supabase/functions/bitrix24-sync/index.ts",
    "arquivos": 1,
-   "linhas": 446,
+   "linhas": 449,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1137,7 +1137,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 7,
-   "linhas": 2070,
+   "linhas": 2081,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

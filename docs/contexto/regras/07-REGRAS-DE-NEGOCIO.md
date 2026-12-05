@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a66c8565a7` · branch `main` · 2026-12-05 10:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb8cc9d524` · branch `main` · 2026-12-05 10:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2805,6 +2805,7 @@ _nenhum item encontrado_
 | Etapa 183: prazo na chamada ao Bitrix. | `supabase/functions/bitrix24-process-queue/index.ts` |
 | registrada para o negócio (etapa 199: duas execuções sobrepostas liam | `supabase/functions/bitrix24-process-queue/index.ts` |
 | Etapa 183: prazo na chamada ao Bitrix. | `supabase/functions/bitrix24-sync/index.ts` |
+| Etapa 244: erro de negocio do Bitrix volta em HTTP 200 com | `supabase/functions/bitrix24-sync/index.ts` |
 | Parse configurations: a linha do canal da regra vence; sem ela, a | `supabase/functions/check-driver-alerts/index.ts` |
 | Tracking sem atualizacao recente nao pode virar alerta: os registros | `supabase/functions/check-driver-alerts/index.ts` |
 | If order is COMPLETED but no POD received after deadline | `supabase/functions/check-driver-alerts/index.ts` |
@@ -2892,5 +2893,4 @@ _nenhum item encontrado_
 | ── 5. Telemetria de rate limit (Etapa 14) ───────────────────────────── | `supabase/functions/lalamove-gateway/index.ts` |
 | * Ação conhecida mas que não pode ser atendida sem o proxy externo. */ | `supabase/functions/lalamove-gateway/route.ts` |
 | `max(updated_at)`. A regra por recurso nomeia qual tela parou de ser | `supabase/functions/lalamove-token-refresh/index.ts` |
-| Watchdog nao pode derrubar o worker de refresh. | `supabase/functions/lalamove-token-refresh/index.ts` |
-| … +60 linhas — lista completa em `context.json` | |
+| … +62 linhas — lista completa em `context.json` | |
