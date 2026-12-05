@@ -140,7 +140,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 5245,
+   "linhas": 5276,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1115,15 +1115,17 @@
    "arquivo": "src/lib/roleAssignment.ts",
    "camada": "lib",
    "exports": [
+    "isEmail",
     "isValidUserId",
     "knownUserIds",
     "normalizeUserId",
     "revokeSummary",
     "shortUserId",
-    "validateUserId"
+    "validateUserId",
+    "validateUserIdentifier"
    ],
    "export_default": null,
-   "linhas": 63,
+   "linhas": 80,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1132,8 +1134,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "hooks",
     "pages"
    ],
    "coberto_por_testes": 1,

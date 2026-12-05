@@ -78,11 +78,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)",
+   "fix(qa): repoe as 23 marcacoes que a #720 perdeu no rebase (#731)",
    "fix(ci): destrava os testes de integracao Deno e documenta o workflow de migrations (#732)",
    "docs(agentes): deploy de edge e automatico e as contagens saem de comando (etapas 063, 065, 100, 101) (#730)",
-   "infra(ci): avisa quando o merge traz migration sem aplicar em producao (etapa 111) (#727)",
-   "docs(ci): cabecalho do contexto diz a verdade e todo workflow declara seu bloco docs (etapa 235) (#722)",
-   "chore(docs): marca as 22 etapas que ja estavam implementadas na main (#720)"
+   "infra(ci): avisa quando o merge traz migration sem aplicar em producao (etapa 111) (#727)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

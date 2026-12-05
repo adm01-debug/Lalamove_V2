@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "40d60cc657c76acaf7b613193ab31edb93c9cf8e",
+  "commit": "15c3a886b413bacea7b6030dc992a8cd94167559",
   "branch": "main",
-  "data_commit": "2026-12-04T21:26:42-03:00",
+  "data_commit": "2026-12-04T22:07:01-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "15c3a88",
+    "data": "2026-12-04",
+    "assunto": "fix(papeis): gestao de papeis por RPC com gate de MFA e atribuicao por e-mail (etapa 014) (#600)"
+   },
+   {
+    "sha": "da806a6",
+    "data": "2026-12-04",
+    "assunto": "fix(qa): repoe as 23 marcacoes que a #720 perdeu no rebase (#731)"
+   },
    {
     "sha": "40d60cc",
     "data": "2026-12-04",
@@ -121,27 +131,17 @@
     "sha": "d4da57e",
     "data": "2026-12-04",
     "assunto": "feat(auth): MFA passa a ser exigido por padrão nas rotas (etapa 038) (#717)"
-   },
-   {
-    "sha": "e99e08f",
-    "data": "2026-12-04",
-    "assunto": "fix(mapa): botão Simular some em produção e 403 de ambiente não vira erro de permissão (etapa 261) (#708)"
-   },
-   {
-    "sha": "53becb6",
-    "data": "2026-12-04",
-    "assunto": "fix(nav): recorta paleta, sidebar e menu mobile por papel (etapas 256-258) (#705)"
    }
   ],
-  "arquivos_mudados_7d": 433,
+  "arquivos_mudados_7d": 434,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 100
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 102
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 100
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 101
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "pasta": "supabase/functions/send-notification",
@@ -180,16 +180,16 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 22
-   },
-   {
     "pasta": "src/lib/__tests__",
     "mudancas": 22
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 22
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 21
    },
    {
     "pasta": "package-lock.json",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -254,12 +254,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/LiveMapPage.tsx",
+    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
-    "mudancas": 8
+    "arquivo": "src/pages/LiveMapPage.tsx",
+    "mudancas": 7
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1302,
+  "arquivos_total": 1303,
   "arquivos_codigo": 858,
-  "linhas_codigo": 156237,
+  "linhas_codigo": 156409,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -322,7 +322,7 @@
   "hooks": 100,
   "edge_functions": 28,
   "tabelas": 95,
-  "migrations": 231,
+  "migrations": 232,
   "cron_jobs": 25,
   "testes": 280,
   "workflows": 6,
@@ -532,7 +532,7 @@
   },
   "src/hooks": {
    "arquivos": 132,
-   "linhas": 21505
+   "linhas": 21509
   },
   "src/i18n": {
    "arquivos": 1,
@@ -540,11 +540,11 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 5390
+   "linhas": 5421
   },
   "src/lib": {
    "arquivos": 83,
-   "linhas": 6542
+   "linhas": 6579
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -572,7 +572,7 @@
   },
   "supabase/functions": {
    "arquivos": 191,
-   "linhas": 36719
+   "linhas": 36819
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -590,7 +590,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 5245
+   "linhas": 5276
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",

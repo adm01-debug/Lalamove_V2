@@ -2160,12 +2160,16 @@
    "hooks_exportados": [
     "useRole"
    ],
-   "linhas": 157,
+   "linhas": 161,
    "dominio": "hooks",
    "tabelas": [
     "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "admin_assign_user_role",
+    "admin_list_user_roles",
+    "admin_revoke_user_role"
+   ],
    "edges": [],
    "hooks_internos": [
     "useAuth",

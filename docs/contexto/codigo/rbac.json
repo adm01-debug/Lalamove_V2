@@ -120,6 +120,9 @@
   }
  ],
  "rpcs_de_autorizacao": [
+  "admin_assign_user_role",
+  "admin_list_user_roles",
+  "admin_revoke_user_role",
   "can_run_db_diagnostics",
   "get_user_permissions",
   "is_known_device",

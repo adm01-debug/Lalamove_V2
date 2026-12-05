@@ -2662,6 +2662,9 @@
     "user_roles"
    ],
    "rpcs": [
+    "admin_assign_user_role",
+    "admin_list_user_roles",
+    "admin_revoke_user_role",
     "get_user_permissions"
    ],
    "edges": [],
@@ -2732,6 +2735,9 @@
     "webauthn_challenges"
    ],
    "rpcs": [
+    "admin_assign_user_role",
+    "admin_list_user_roles",
+    "admin_revoke_user_role",
     "get_user_permissions"
    ],
    "edges": [
@@ -2743,7 +2749,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "caminho": "/settings",
@@ -3821,6 +3827,9 @@
    ],
    "rpcs": [
     "acknowledge_alert",
+    "admin_assign_user_role",
+    "admin_list_user_roles",
+    "admin_revoke_user_role",
     "get_cron_jobs_health",
     "get_http_cron_health",
     "get_user_permissions",

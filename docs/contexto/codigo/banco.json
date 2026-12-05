@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 231,
+ "migrations": 232,
  "seeds": [],
  "avisos": [
   "20 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -124,6 +124,9 @@
  "funcoes": [
   "acknowledge_alert",
   "add_job",
+  "admin_assign_user_role",
+  "admin_list_user_roles",
+  "admin_revoke_user_role",
   "audit_driver_changes",
   "cache_status",
   "cache_view_count",
@@ -143,6 +146,7 @@
   "cleanup_processing_logs",
   "clear_login_attempts",
   "create_audit_log",
+  "current_aal2",
   "end_order_tracking",
   "ensure_single_default_filter",
   "ensure_tracking_events_partition",
@@ -12394,6 +12398,21 @@
  "rpcs_usadas_no_codigo": [
   {
    "nome": "acknowledge_alert",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "admin_assign_user_role",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "admin_list_user_roles",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "admin_revoke_user_role",
    "definida": true,
    "usada_em": 1
   },

@@ -1564,11 +1564,11 @@
   {
    "arquivo": "src/lib/roleAssignment.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 54,
+   "linhas": 74,
    "testa": [
     "src/lib/roleAssignment.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/lib/uapiSnapshot.test.ts",
@@ -1755,11 +1755,11 @@
   {
    "arquivo": "supabase/functions/_shared/auth.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 112,
+   "linhas": 176,
    "testa": [
     "supabase/functions/_shared/auth.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/bitrix24-domain.test.ts",

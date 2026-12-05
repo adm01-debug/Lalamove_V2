@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40d60cc657` · branch `main` · 2026-12-05 00:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15c3a886b4` · branch `main` · 2026-12-05 01:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -601,6 +601,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `invoke_edge` | invoke_edge: nome de funcao invalido: % | `supabase/migrations/20261128150000_cron_invoke_edge_vault.sql` |
 | `get_cron_jobs_status` | get_cron_jobs_status: acesso restrito a administradores | `supabase/migrations/20261128150000_cron_invoke_edge_vault.sql` |
 | `refresh_cache_view` | Acesso negado: refresh de cache requer papel manager ou admin | `supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql` |
+| `admin_list_user_roles` | gestao de papeis exige admin com MFA validada (aal2) | `supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql` |
+| `admin_assign_user_role` | gestao de papeis exige admin com MFA validada (aal2) | `supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql` |
+| `admin_assign_user_role` | usuario nao encontrado: informe uuid ou e-mail cadastrado | `supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql` |
+| `admin_revoke_user_role` | gestao de papeis exige admin com MFA validada (aal2) | `supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql` |
+| `admin_revoke_user_role` | papel % nao encontrado para o usuario | `supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql` |
 | `get_http_cron_health` | Acesso negado: requer papel de administrador | `supabase/migrations/20261204130000_http_cron_health.sql` |
 | `get_http_cron_health` | Janela invalida: use um intervalo positivo | `supabase/migrations/20261204130000_http_cron_health.sql` |
 | `get_http_cron_health` | Janela maxima de 6 horas: o pg_net purga net._http_response antes disso | `supabase/migrations/20261204130000_http_cron_health.sql` |
@@ -1338,6 +1343,10 @@ _nenhum item encontrado_
 - **validateUserId(value: string, knownUserIds?: string[] | null)** — `src/lib/roleAssignment.ts`
   ```
   const limpo = String(value ?? '').trim(); if (!limpo) return 'Informe o ID do usuario.'; if (!isValidUserId(limpo)) return 'O ID precisa ser um UUID (8-4-4-4-12 caracteres).'; if (knownUserIds && knownUserIds.length > 0) { const alvo = limpo.toLowerCase(); const conhecido = knownUserIds.some((id) => String(id).toLowerCase() === alvo); if (!conhecido) return 'Nenhum usuario com esse ID. Escolha um da lista.'; } return null;
+  ```
+- **validateUserIdentifier(value: string, knownUserIds?: string[] | null)** — `src/lib/roleAssignment.ts`
+  ```
+  const limpo = String(value ?? '').trim(); if (!limpo) return 'Informe o ID ou o e-mail do usuario.'; if (isEmail(limpo)) return null; return validateUserId(limpo, knownUserIds);
   ```
 - **validateLoginForm()** — `src/pages/AuthPage.tsx`
   ```
@@ -2192,7 +2201,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (2203 testes em 227 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2209 testes em 227 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2270,6 +2279,7 @@ _nenhum item encontrado_
 | `src/components/map/hooks/__tests__/useTrackingData.test.ts` | 10 | useTrackingData · faz o fetch inicial e popula trackingData/allTrackingData · filtra por tipo de veículo · filtra por status STOPPED … |
 | `src/hooks/__tests__/useRegionResolver.test.ts` | 10 | coordKey · arredonda para 3 casas decimais (~110m) · agrupa coordenadas muito próximas na mesma chave · gera chaves distintas para pontos distantes … |
 | `src/lib/edge-error.test.ts` | 10 | parseEdgeError · lê o formato único de erro do body do FunctionsHttpError · retorna null para erro que não é FunctionsHttpError · retorna null quando o body não traz nem  … |
+| `src/lib/roleAssignment.test.ts` | 10 | roleAssignment · aceita UUID canonico e recusa texto livre · explica cada motivo de recusa em PT-BR · normaliza o que foi colado … |
 | `src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts` | 10 | matriz de special requests: tela x edge · cobre exatamente as serviceTypes do catálogo · é idêntica, código por código, em todos os veículos · não contém os códigos inventados da matriz antiga da edge … |
 | `src/lib/__tests__/uapiErrors.test.ts` | 10 | uapiErrors · traduz os códigos da família de cupons (qp) · marca 10007 e 10001 como falhas críticas de autenticação · faz fallback seguro para códigos desconhecidos … |
 | `src/pages/MessagingSettingsPage.test.tsx` | 10 | MessagingSettingsPage (etapas 141-151 do plano de mensageria) · mostra carregamento enquanto a configuracao nao chegou · erro de leitura mostra o motivo e o botao de tentar novamente · config salva lista os bloqueios que impedem o envio real … |
@@ -2311,6 +2321,7 @@ _nenhum item encontrado_
 | `src/lib/onTimeRate.test.ts` | 8 | computeOnTimeRate · devolve null sem entrega concluida ou sem hora real · calcula sobre as entregas mensuraveis · onTimeRate … |
 | `src/lib/phone.test.ts` | 8 | validateBrazilianPhone — casos válidos · aceita %s (nacional cru) · aceita 55 sem + como código do país · validateBrazilianPhone — rejeições … |
 | `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 8 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar … |
+| `supabase/functions/_shared/auth.test.ts` | 8 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · admin reconhecido por user_roles mesmo sem claim de papel · app_metadata.role so decide quando vem da Auth API · getUser falhando nao derruba o admin: getClaims resolve o sub … |
 | `supabase/functions/bitrix24-process-queue/concurrency.test.ts` | 8 | atividade: primeira transicao cria · atividade: mesma transicao no mesmo deal NAO duplica · atividade: status diferente no mesmo deal cria · atividade: mesmo status em OUTRO deal cria (a chave e o par deal+status) … |
 | `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 8 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
@@ -2324,7 +2335,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useMapProviderPolicy.test.ts` | 7 | allowedProvidersFor · libera tudo quando a política é off (fail-open) · restrito a mapbox mantém raster gratuito e tira Google · restrito a google mantém raster gratuito e tira Mapbox … |
 | `src/hooks/__tests__/usePermissions.test.ts` | 7 | usePermissions · deve carregar roles e permissões do usuário · empurra o prazo do papel temporário para a consulta, e não para o JavaScript · deve retornar false para permissões inexistentes … |
 | `src/hooks/__tests__/useRiskRules.test.ts` | 7 | useRiskRules · deve buscar e mapear regras de risco · deve retornar lista vazia sem regras · deve propagar erro … |
-| `src/lib/roleAssignment.test.ts` | 7 | roleAssignment · aceita UUID canonico e recusa texto livre · explica cada motivo de recusa em PT-BR · normaliza o que foi colado … |
 | `src/lib/__tests__/html.test.ts` | 7 | escapeHtml · escapa as 5 entidades de HTML · escapa cada símbolo individualmente · não altera strings sem caracteres especiais … |
 | `supabase/functions/_shared/bitrix24-domain.test.ts` | 7 | normalizarHost aceita host puro e limpa esquema/caminho · normalizarHost rejeita esquema, porta, espaco interno e valores nao-string · secret vence o dominio gravado · dominio envenenado por sufixo e recusado quando o secret define o portal … |
 | `supabase/functions/_shared/contract.integration.test.ts` | 7 | [I/O][${c.fn}] campo ausente → 422 formato único · [I/O][${c.fn}] tipo incorreto → 422 no campo ${c.wrongTypeField} · [I/O][${c.fn}] compat: v1 e v2 rejeitam o inválido identicamente · [I/O][${c.fn}] compat: payload v1 válido é aceito sob header v2 (não-422) … |
@@ -2367,7 +2377,6 @@ _nenhum item encontrado_
 | `src/lib/alertRuleChannel.test.ts` | 5 | pickAlertRuleRows · devolve uma linha por tipo · a linha do canal da regra vence as outras, na ordem que vierem · sem linha do canal da regra, a primeira em ordem de canal representa o tipo … |
 | `src/lib/__tests__/statusPalette.test.ts` | 5 | statusColorCss · emite hsl legado com vírgulas para o Mapbox · não emite var() — o Mapbox não resolve variáveis CSS · aplica alfa com hsla … |
 | `src/pages/geo-ip-aviso.test.ts` | 5 | telas de IP/geobloqueio nao prometem protecao inexistente · GeoBlockingPage avisa que a lista ainda nao e aplicada · GeoBlockingPage nao afirma bloqueio automatico global · IPWhitelistPage nao afirma que os IPs listados tem acesso permitido … |
-| `supabase/functions/_shared/auth.test.ts` | 5 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · admin reconhecido por user_roles mesmo sem claim de papel · app_metadata.role so decide quando vem da Auth API · getUser falhando nao derruba o admin: getClaims resolve o sub … |
 | `supabase/functions/_shared/error-boundary-lalamove.test.ts` | 5 | lalamove-api: corpo fora do formato documentado vira rotulo por status · lalamove-api: formato {errors:[...]} continua produzindo a mensagem util · lalamove-api: o texto cru continua indo para o log · gateway: excecao nao prevista nao devolve err.message … |
 | `supabase/functions/_shared/http.test.ts` | 5 | http: postRaw aborta quando o provedor nao responde · http: postJson aborta quando o provedor nao responde · http: postRaw preserva headers do chamador e nao inventa Content-Type · http: postJson injeta Content-Type application/json … |
 | `supabase/functions/_shared/channels/whatsapp-test.test.ts` | 5 | teste whatsapp: usa Zapp quando ZAPP_API_URL/KEY existem · teste whatsapp: cai no Evolution quando so ele tem secrets · teste whatsapp: sem secrets devolve null e mensagem de configuracao · teste whatsapp: 401 do Evolution vira provider_rejected/give_up … |
@@ -2719,8 +2728,9 @@ _nenhum item encontrado_
 | Check if user has interacted with the page (required for audio) | `src/utils/alertSounds.ts` |
 | pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga | `supabase/functions/_shared/alert-rule.ts` |
 | * Uma linha por alert_type, de forma deterministica: a do canal da regra vence | `supabase/functions/_shared/alert-rule.ts` |
-| * Returns a 403 response when the caller lacks the required role. */ | `supabase/functions/_shared/auth.ts` |
+| * Returns a 403 response when the caller lacks the required role. `code` | `supabase/functions/_shared/auth.ts` |
 | * O role é resolvido em duas etapas, para não bloquear quem tem permissão: | `supabase/functions/_shared/auth.ts` |
+| regra da RLS: admin com MFA validada na sess?o (AAL2). | `supabase/functions/_shared/auth.ts` |
 | // A regra aqui e igualdade com valor configurado, nunca sufixo/regex: um dominio | `supabase/functions/_shared/bitrix24-domain.ts` |
 | Aceita apenas host puro (sem esquema, sem caminho, sem porta, sem espaco). | `supabase/functions/_shared/bitrix24-domain.ts` |
 | Contract Layer — Validação de schema + formato único de erro para todas as | `supabase/functions/_shared/contract.ts` |
@@ -2867,5 +2877,4 @@ _nenhum item encontrado_
 | Watchdog nao pode derrubar o worker de refresh. | `supabase/functions/lalamove-token-refresh/index.ts` |
 | * Regra do watchdog do snapshot UAPI, isolada do worker para poder ser testada | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
 | `max(updated_at)`) enquanto um destes parou de ser coletado — a regra por | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
-| Anti-WAF headers required for UAPI | `supabase/functions/lalamove-uapi/index.ts` |
-| … +57 linhas — lista completa em `context.json` | |
+| … +58 linhas — lista completa em `context.json` | |

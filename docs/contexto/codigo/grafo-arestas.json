@@ -1313,7 +1313,8 @@
   "src/hooks/useRole.ts": [
    "src/hooks/useAuth.tsx",
    "src/hooks/usePermissions.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/roleAssignment.ts"
   ],
   "src/hooks/useSLAMetrics.ts": [
    "src/hooks/useRealtimeSubscriptions.ts",
