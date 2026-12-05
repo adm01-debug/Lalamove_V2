@@ -140,7 +140,7 @@ Exercita cada função via HTTP contra o runtime real, validando:
 - **422** — campo obrigatório ausente retorna o formato único de erro;
 - **Tipos** — tipo/enum incorreto retorna 422 nomeando o campo;
 - **Compat retroativa** — o mesmo payload inválido é rejeitado de forma idêntica sob os headers `v1` e `v2` (superset estrito), e um payload v1 válido continua aceito sob `v2` (funções idempotentes/read-only);
-- **Segurança** — o gate de IP do `lalamove-webhook` precede o contrato (403 para origem não confiável);
+- **Segurança** — a validação HMAC da assinatura no `lalamove-webhook` precede o contrato (401 fail-closed para corpo sem assinatura válida). Não há bloqueio por IP: a origem fora das faixas conhecidas só gera warn no log, porque a Lalamove não publica os ranges do mercado BR e o 403 derrubava o registro da URL;
 - **CORS** — preflight `OPTIONS` responde em todas as funções.
 
 Efeitos colaterais são evitados: funções que disparam e-mail/IA/notificações recebem **apenas** payloads inválidos (falham antes do efeito). **27/27 passando.**
@@ -152,7 +152,7 @@ Efeitos colaterais são evitados: funções que disparam e-mail/IA/notificaçõe
 
 | Função | Integrada | Observação |
 | ------------------------- | :-------: | --------------------------------------------------------------- |
-| lalamove-webhook          |    ✅     | + validação HMAC e gate de IP antes do contrato                  |
+| lalamove-webhook          |    ✅     | + validação HMAC da assinatura antes do contrato; IP só em log   |
 | evaluate-driver           |    ✅     | —                                                                |
 | send-notification         |    ✅     | inclui `metadata` opcional no schema                             |
 | new-device-alert          |    ✅     | —                                                                |

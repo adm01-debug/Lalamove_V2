@@ -62,6 +62,12 @@ function checkRateLimit(clientIp: string) {
   return checkRateLimitShared(rateLimitStore, clientIp);
 }
 
+/**
+ * Observacao, nao bloqueio (etapa 294): o resultado so alimenta o warn de
+ * origem inesperada. `docs/API_CONTRACTS.md` dizia "gate de IP", o que dava a
+ * entender uma barreira que nao existe — quem autentica o aviso e a assinatura
+ * HMAC. Os testes de `replay.test.ts` cobrem a funcao pura.
+ */
 function isIpTrusted(ip: string): boolean {
   return isIpTrustedShared(ip, Deno.env.get("LALAMOVE_TRUSTED_IPS"));
 }
