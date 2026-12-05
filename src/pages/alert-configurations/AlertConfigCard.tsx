@@ -120,6 +120,15 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     setIsEditing(true);
   };
 
+  // Etapa 237: escalation_enabled existia no banco desde a migration de 21/11,
+  // mas nenhuma tela o expunha — o pipeline inteiro de escalonamento ficava
+  // desligado em producao (o seed grava false).
+  const handleToggleEscalation = () => {
+    updateMutation.mutate({
+      id: config.id,
+      updates: { escalation_enabled: !config.escalation_enabled },
+    });
+  };
   const handleToggleEnabled = () => { updateMutation.mutate({ id: config.id, updates: { is_enabled: !config.is_enabled } }); };
   const handleToggleChannel = (channel: string, currentValue: boolean | null) => {
     const fieldMap: Record<string, string> = { whatsapp: 'notify_whatsapp', email: 'notify_email', slack: 'notify_slack', bitrix24: 'notify_bitrix24_task', n8n: 'notify_n8n_webhook' };
@@ -215,6 +224,18 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
               })}
             </TooltipProvider>
           </div>
+        </div>
+        <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl border-2 border-transparent bg-secondary/50">
+          <div className="flex items-start gap-2">
+            <Zap className={cn("w-4 h-4 mt-0.5 shrink-0", config.escalation_enabled ? "text-warning" : "text-muted-foreground")} />
+            <div>
+              <p className="text-sm font-medium">Escalonar se ninguém reconhecer</p>
+              <p className="text-xs text-muted-foreground">
+                Reenvia o alerta {config.escalation_after_seconds > 0 ? `após ${Math.round(config.escalation_after_seconds / 60)} min` : 'sem espera'} sem abrir novo alerta.
+              </p>
+            </div>
+          </div>
+          <Switch aria-label="Escalonar se ninguém reconhecer" checked={config.escalation_enabled} onCheckedChange={handleToggleEscalation} disabled={updateMutation.isPending} />
         </div>
         {activeChannels.length > 0 && (
           <Accordion type="single" collapsible className="w-full"><AccordionItem value="recipients" className="border-none"><AccordionTrigger className="text-sm text-muted-foreground hover:no-underline py-2">Ver destinatários configurados ({activeChannels.length} canal(is) ativo(s))</AccordionTrigger><AccordionContent><div className="space-y-2 pt-2">{activeChannels.map((channel) => <div key={channel.key} className="flex items-start gap-2 text-sm"><span className="font-medium min-w-[80px]">{channelLabels[channel.key as keyof typeof channelLabels]}:</span><span className="text-muted-foreground">{channel.recipients?.join(', ') || 'Não configurado'}</span></div>)}</div></AccordionContent></AccordionItem></Accordion>

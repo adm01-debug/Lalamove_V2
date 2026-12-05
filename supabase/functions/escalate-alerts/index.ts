@@ -11,6 +11,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { dedupByAlertId } from "../_shared/escalationDedup.ts";
 
 interface PendingEscalation {
   alert_id: string;
@@ -65,7 +66,8 @@ serve(async (req) => {
       );
     }
 
-    const pending = (data ?? []) as PendingEscalation[];
+    // Etapa 237: uma linha por alerta, nao uma por configuracao do tipo.
+    const pending = dedupByAlertId((data ?? []) as PendingEscalation[]);
     logger.log(`[Escalate] ${pending.length} alert(s) pending escalation`);
 
     const results: Array<{ alert_id: string; escalated: boolean; error?: string }> = [];

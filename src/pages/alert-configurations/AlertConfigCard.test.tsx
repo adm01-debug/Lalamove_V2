@@ -138,3 +138,28 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
     expect(payload.updates.slack_channels).toEqual(['#alertas']);
   });
 });
+
+describe('AlertConfigCard — escalonamento (etapa 237)', () => {
+  beforeEach(() => mockMutate.mockReset());
+
+  it('permite ligar o escalonamento, que não tinha nenhuma entrada na UI', () => {
+    render(<AlertConfigCard config={makeConfig({ escalation_enabled: false })} index={0} />);
+
+    fireEvent.click(screen.getByRole('switch', { name: /Escalonar se ninguém reconhecer/i }));
+
+    expect(mockMutate).toHaveBeenCalledWith({ id: 'cfg-1', updates: { escalation_enabled: true } });
+  });
+
+  it('desliga o escalonamento já ligado', () => {
+    render(<AlertConfigCard config={makeConfig({ escalation_enabled: true })} index={0} />);
+
+    fireEvent.click(screen.getByRole('switch', { name: /Escalonar se ninguém reconhecer/i }));
+
+    expect(mockMutate).toHaveBeenCalledWith({ id: 'cfg-1', updates: { escalation_enabled: false } });
+  });
+
+  it('mostra o prazo em minutos vindo de escalation_after_seconds', () => {
+    render(<AlertConfigCard config={makeConfig({ escalation_after_seconds: 900 })} index={0} />);
+    expect(screen.getByText(/após 15 min/)).toBeTruthy();
+  });
+});
