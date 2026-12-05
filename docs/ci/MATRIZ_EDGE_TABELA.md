@@ -30,7 +30,9 @@
 | `lalamove-uapi` | `lalamove_orders`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `lalamove_uapi_statement_item` |
 | `lalamove-webhook` | `active_tracking`, `alerts`, `driver_locations`, `drivers`, `lalamove_order_replacements`, `lalamove_orders`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `tracking_events`, `webhook_events` |
 | `llm-wh` | — |
+| `login-guard` | — |
 | `mcp-query` | `query_telemetry` |
+| `mfa-session-log` | `mfa_sessions` |
 | `new-device-alert` | `auth_logs`, `new_device_alerts`, `user_devices` |
 | `passkey-login` | `user_passkeys`, `webauthn_challenges` |
 | `rotate-tokens` | `alerts`, `bitrix24_tokens` |
@@ -77,6 +79,7 @@
 | `lalamove_uapi_sessions` | `lalamove-token-refresh`, `lalamove-uapi` |
 | `lalamove_uapi_snapshot` | `lalamove-token-refresh`, `lalamove-uapi` |
 | `lalamove_uapi_statement_item` | `lalamove-uapi` |
+| `mfa_sessions` | `mfa-session-log` |
 | `new_device_alerts` | `new-device-alert` |
 | `notification_messages` | `zapp-callback` |
 | `notification_optouts` | `zapp-callback` |
