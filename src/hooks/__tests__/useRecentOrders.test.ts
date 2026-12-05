@@ -201,3 +201,52 @@ describe('useRecentOrders', () => {
     expect(result.current.data?.orders.map(o => o.status)).toEqual(statuses);
   });
 });
+
+describe('fetchOrderStats (etapa 230)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.resetModules();
+  });
+
+  it('busca os quatro numeros com head/count, sem trafegar linhas', async () => {
+    const counts = [500, 12, 460, 28];
+    let chamada = 0;
+    const chains: Record<string, unknown>[] = [];
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {
+      const c = chainable({ data: null, count: counts[chamada++] ?? 0, error: null });
+      chains.push(c);
+      return c;
+    });
+
+    const { fetchOrderStats } = await import('../useRecentOrders');
+    const stats = await fetchOrderStats('ALL', '');
+
+    // Com 500 pedidos a tela mostrava 'Total 500' e 'Concluidos 7' (a pagina).
+    // Agora os quatro vem do banco, no escopo do filtro inteiro.
+    expect(stats).toEqual({ total: 500, inProgress: 12, completed: 460, cancelled: 28 });
+    expect(stats.total).toBe(stats.inProgress + stats.completed + stats.cancelled);
+    for (const c of chains) {
+      expect(c.select).toHaveBeenCalledWith('id', { count: 'exact', head: true });
+      expect(c.range).not.toHaveBeenCalled();
+    }
+  });
+
+  it('respeita o filtro de status da tela', async () => {
+    const chains: Record<string, unknown>[] = [];
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {
+      const c = chainable({ data: null, count: 3, error: null });
+      chains.push(c);
+      return c;
+    });
+
+    const { fetchOrderStats } = await import('../useRecentOrders');
+    await fetchOrderStats('COMPLETED');
+
+    // total e 'concluidos' contam COMPLETED; os outros dois grupos nao tem
+    // status em comum com o filtro, entao nao filtram por status (0 linhas).
+    expect(chains[0].in).toHaveBeenCalledWith('status', ['COMPLETED']);
+    expect(chains[1].in).not.toHaveBeenCalled();
+    expect(chains[2].in).toHaveBeenCalledWith('status', ['COMPLETED']);
+    expect(chains[3].in).not.toHaveBeenCalled();
+  });
+});

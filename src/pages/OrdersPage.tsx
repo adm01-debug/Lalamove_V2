@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { useRecentOrders } from '@/hooks/useRecentOrders';
+import { useRecentOrders, useOrderStats } from '@/hooks/useRecentOrders';
 import { Order, OrderStatus } from '@/types';
 import { cn } from '@/lib/utils';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -85,6 +85,7 @@ export function OrdersPage() {
 
   const queryClient = useQueryClient();
   const { data: ordersData, isLoading, error, isFetching } = useRecentOrders(currentPage, statusFilter, q);
+  const { data: orderStats } = useOrderStats(statusFilter, q);
   const orders = useMemo(() => ordersData?.orders || [], [ordersData]);
   const totalPages = ordersData?.totalPages ?? 1;
   const totalCount = ordersData?.totalCount ?? 0;
@@ -140,12 +141,15 @@ export function OrdersPage() {
     }
   }, [statusFilter, q]);
 
+  // Etapa 230: os quatro numeros vem do banco (useOrderStats), no escopo do
+  // filtro inteiro — nao da pagina de 20. `totalCount` e o fallback enquanto a
+  // primeira contagem nao chega.
   const stats = useMemo(() => ({
-    total: totalCount,
-    inProgress: orders?.filter(o => ['ON_GOING', 'PICKED_UP', 'MATCHED'].includes(o.status)).length ?? 0,
-    completed: orders?.filter(o => o.status === 'COMPLETED').length ?? 0,
-    cancelled: orders?.filter(o => ['CANCELLED', 'REJECTED', 'EXPIRED'].includes(o.status)).length ?? 0,
-  }), [orders, totalCount]);
+    total: orderStats?.total ?? totalCount,
+    inProgress: orderStats?.inProgress ?? 0,
+    completed: orderStats?.completed ?? 0,
+    cancelled: orderStats?.cancelled ?? 0,
+  }), [orderStats, totalCount]);
 
   if (isLoading) {
     return (
