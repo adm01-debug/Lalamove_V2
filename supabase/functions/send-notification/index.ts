@@ -52,6 +52,7 @@ import {
 } from "./static-map.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { isFallbackChannelSuportado } from "./fallback-channels.ts";
 
 // verify_jwt=true so a valid JWT is required, but that includes ordinary
 // authenticated users, not just internal service_role callers. metadata.recipients
@@ -1001,7 +1002,25 @@ serve(async (req) => {
       const needFallback = (anyAttempted && !anySucceeded) || (!anyAttempted);
       if (needFallback && cfg.fallback_channel) {
         const fallbackRecipients = cfg.fallback_recipients ?? [];
-        if (fallbackRecipients.length > 0) {
+        // O CHECK de fallback_channel aceita 'bitrix24' (migration 20260712221144),
+        // mas o Bitrix24 precisa de bitrix24_user_ids numericos, nao de um
+        // destinatario em texto: `dispatch` cairia no default com
+        // "Unsupported channel". Recusa aqui, com motivo, e registra em alerts_sent
+        // para o alerta nao sumir sem rastro.
+        if (!isFallbackChannelSuportado(cfg.fallback_channel)) {
+          logger.error(
+            `[Notification] fallback_channel '${cfg.fallback_channel}' nao e valido como canal de contingencia ` +
+              `(use notify_bitrix24_task + bitrix24_user_ids); nenhum fallback enviado`,
+          );
+          await recordNotificationLog(
+            supabase,
+            alert_id,
+            cfg.fallback_channel,
+            (fallbackRecipients[0] ?? ""),
+            false,
+            `fallback_channel '${cfg.fallback_channel}' nao suportado como contingencia`,
+          );
+        } else if (fallbackRecipients.length > 0) {
           logger.log(
             `[Notification] Triggering fallback channel: ${cfg.fallback_channel}`,
           );
@@ -1205,7 +1224,9 @@ async function sendWhatsApp(
       : await zapp.sendText(number, text, options);
     if (zappResult.success) {
       logger.log(
-        `[WhatsApp] Sent via Zapp to ${number.replace(/\D/g, "")}${
+        `[WhatsApp] Sent via Zapp to ${
+          maskPhone(number) ?? "numero invalido"
+        }${
           mediaDataUrl ? " (com imagem)" : ""
         }` +
           (zappResult.providerMessageId
@@ -1496,10 +1517,12 @@ async function sendBitrix24Task(
     };
 
     const response = await postRaw(
-      `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add?auth=${token.access_token}`,
+      `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add.json`,
       {
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(taskData),
+        // O auth vai no corpo: na query string ele entra na URL, e a mensagem de
+        // erro do fetch no Deno inclui a URL (token vazaria para o log).
+        body: JSON.stringify({ auth: token.access_token, ...taskData }),
       },
       DEFAULT_TIMEOUT_MS,
       fetchImpl,
@@ -1512,7 +1535,7 @@ async function sendBitrix24Task(
     logger.log("[Bitrix24] Task created");
     return { success: true };
   } catch (error: any) {
-    logger.error("[Bitrix24] Error:", error);
+    logger.error("[Bitrix24] Error:", error?.message || "Unknown error");
     return { success: false, error: error?.message || "Unknown error" };
   }
 }
@@ -1545,7 +1568,7 @@ async function sendN8NWebhook(
     logger.log("[N8N] Webhook sent");
     return { success: true };
   } catch (error: any) {
-    logger.error("[N8N] Error:", error);
+    logger.error("[N8N] Error:", error?.message || "Unknown error");
     return { success: false, error: error?.message || "Unknown error" };
   }
 }

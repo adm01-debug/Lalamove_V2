@@ -125,24 +125,34 @@ test('a publicacao vem das migrations e inclui ADD TABLE dentro de bloco DO $$',
   assert.ok(publicacao.tabelas.includes('public.lalamove_orders'), 'lalamove_orders fora da lista');
 });
 
-// ACHADO REGISTRADO (nao e divida do porte): estas quatro tabelas sao assinadas
-// pelo front e nenhuma migration commitada as adiciona a publicacao
-// supabase_realtime. Ou foram adicionadas fora do fluxo de migration (painel
-// Supabase/Lovable) — o que so' da' para provar com DESTINO_URL — ou a
-// assinatura e' morta: o canal conecta, `subscribe()` devolve SUBSCRIBED e
-// nenhum evento chega. Corrigir e' decisao do dono (migration de ALTER
-// PUBLICATION ou remocao da assinatura). O teste trava o conjunto: se aparecer
-// UMA assinatura morta nova, ele falha.
-const ASSINATURAS_MORTAS_CONHECIDAS = [
-  'public.auth_logs',
-  'public.blocked_ips',
-  'public.mfa_sessions',
-  'public.new_device_alerts',
-];
+// AS QUATRO TABELAS DE SEGURANCA FORAM RESOLVIDAS pela migration
+// 20261109004100_add_security_tables_to_realtime.sql (92a54114), que as
+// adiciona a publicacao supabase_realtime. As assinaturas do front
+// (src/hooks/useSecurityPushNotifications.ts:116,139,161,186) passam.
+//
+// Este teste continua sendo o guard: se alguem criar UMA assinatura realtime
+// nova para tabela fora da publicacao, a tela parece ao vivo e fica parada.
+// Por isso o conjunto esperado e' vazio e nao mais a lista antiga - com a
+// lista antiga o guard ficava vermelho por motivo errado e nao podia ir
+// para a CI.
+const ASSINATURAS_MORTAS_CONHECIDAS = [];
 
 test('nenhuma assinatura dinamica e nenhuma assinatura morta nova no repositorio', () => {
   const publicacao = baselineDaPublicacao(path.join(RAIZ, 'supabase/migrations'));
   const result = evaluateRealtimeSubscriptions(path.join(RAIZ, 'src'), publicacao.tabelas);
   assert.deepEqual(result.unresolved, [], 'assinatura com tabela/schema dinamico (fail-closed)');
   assert.deepEqual(result.absentFromPublication, ASSINATURAS_MORTAS_CONHECIDAS);
+});
+
+test('o guard pega assinatura nova fora da publicacao', () => {
+  // Prova que o conjunto vazio nao desligou o guard: com a publicacao vazia,
+  // as assinaturas do front tem que aparecer em absentFromPublication.
+  const resultado = evaluateRealtimeSubscriptions(
+    path.join(RAIZ, 'src/hooks'),
+    [],
+  );
+  assert.ok(
+    resultado.absentFromPublication.length > 0,
+    'sem tabela publicada, o guard tem que acusar as assinaturas',
+  );
 });

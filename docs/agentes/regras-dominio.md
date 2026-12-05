@@ -12,16 +12,18 @@ Ler quando mexer em papéis/MFA, aprovações, score de risco, alertas, fila de 
   `requiredRole` explícito — sem isso a tela fica aberta para qualquer sessão autenticada — e no menu
   (`src/components/layout/sidebar-config.ts`, lido por `Sidebar.tsx` e `MobileSidebar.tsx`), senão a tela
   existe e ninguém chega nela.
-- `requireMFA` hoje está em **seis** rotas (`/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`,
-  `/settings/lalamove`, `/external-data`): sem fator verificado, o `ProtectedRoute` manda para
-  `/mfa-verify`. Quem mexe em segredo, webhook ou integração externa passa por MFA — mantenha a regra ao
+- `requireMFA` hoje está em **sete** rotas — `/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`,
+  `/settings/lalamove`, `/external-data` e `/settings/maps`. A lista viva sai de
+  `grep -c "requireMFA" src/App.tsx`; nao crave numero sem conferir. Sem fator verificado, o
+  `ProtectedRoute` manda para `/mfa-verify`. Quem mexe em segredo, webhook ou integração externa passa por MFA — mantenha a regra ao
   criar tela equivalente.
 - `/profile` só exige sessão; `/` e `/dashboard` renderizam o mesmo `DashboardRedesigned`.
 - Autorização de dado é **RLS**, não o front (`docs/adr/001-rls-first-architecture.md`). Tela nova sem
   policy correspondente = feature pela metade.
 - O fluxo pré-login (lockout de login, reset de senha, MFA) depende de RPCs `SECURITY DEFINER` com
-  `EXECUTE` para `anon` — ver `docs/agentes/banco.md`. Os quatro specs de E2E existentes cobrem exatamente
-  esse perímetro (`e2e/login-lockout.e2e.ts`, `mfa.e2e.ts`, `password-reset.e2e.ts`, `rbac.e2e.ts`).
+  `EXECUTE` para `anon` — ver `docs/agentes/banco.md`. Os specs em `e2e/*.e2e.ts` cobrem exatamente
+  esse perímetro (`login-lockout`, `mfa`, `password-reset`, `rbac` entre eles; a lista viva e
+  `ls e2e/*.e2e.ts`, nao um numero fixo).
 
 ## Score de risco do motorista
 
@@ -40,10 +42,11 @@ duplicados de propósito e travados por `risk.test.ts` nos dois lados: mude os d
 
 ## Fila de aprovações
 
-- A fila (`driver_approval_queue`) tem **contador de espera** com urgência progressiva — limites de
-  `WaitingTimeCounter`: < 5 min normal, 5–15 min atenção, 15–30 min urgente, > 30 min crítico
-  (`src/components/approvals/WaitingTimeCounter.tsx:37-49`; `CHANGELOG.md`, 1.5.0). Mexeu no limiar? Mexa
-  no texto e na cor junto, senão "crítico" na tela deixa de significar o mesmo que no alerta.
+- A fila (`driver_approval_queue`) tem **contador de espera** com urgência progressiva — < 5 min normal,
+  5–15 min atenção, 15–30 min urgente, > 30 min crítico (`CHANGELOG.md`, 1.5.0). A fonte única é
+  `src/lib/urgency.ts` (`getUrgencyLevel` + `URGENCY_THRESHOLDS`): `WaitingTimeCounter` e
+  `UrgencyIndicator` leem dela, então mexeu no limiar muda o texto e a cor dos dois juntos. Só existem
+  **quatro** faixas — não crie uma quinta, senão a mesma espera aparece com rótulos diferentes na tela.
 - Aprovação/rejeição tem realtime (`useApprovalRealtime`) e ações duplicadas em dois hooks
   (`useApprovalActions` e `useApprovalActionsEnhanced`) — confira **qual** a tela usa antes de corrigir
   comportamento; alterar o errado não muda nada na UI.

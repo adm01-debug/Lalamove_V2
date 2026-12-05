@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: push em main/develop e pull request para main
+#   prova: tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes e as suites SQL de geo passam; na main roda tambem o teste de I/O das edges e o deploy
+#   falha: o job fica vermelho e o required check da PR bloqueia o merge enquanto nao ficar verde
+#   avisa: o autor do push pelo PR e pelo e-mail do GitHub Actions; o dono, pelo run vermelho em main
 name: CI/CD
 
 on:
@@ -106,6 +111,22 @@ jobs:
           CLAUDE_MD_BASE=origin/main node scripts/ci/check-agents-md-integrity.mjs
       - name: Testa o lint de mensagem de commit
         run: node --test scripts/ci/*.unit.mjs
+      # Etapa 283 (M-145): 19 suites Node (`scripts/db-audit`, `scripts/lib`,
+      # `scripts/qa`, `scripts/ui-audit`, `scripts/vercel`) existiam no disco e
+      # nenhum workflow as executava. Sao os guards de schema, grants, drift,
+      # contraste, largura e build do Vercel - justamente os que avisam antes de
+      # um deploy errado. Roda junto do inventario para que teste novo sem
+      # passo de CI ja apareca vermelho.
+      - name: Suites Node de auditoria (db-audit, qa, ui-audit, vercel)
+        run: |
+          node --test \
+            scripts/db-audit/*.test.mjs \
+            scripts/lib/*.test.mjs \
+            scripts/qa/*.unit.mjs \
+            scripts/ui-audit/*.unit.mjs \
+            scripts/vercel/*.unit.mjs
+      - name: Inventario de testes (nenhum teste orfao)
+        run: node scripts/ci/check-test-inventory.mjs
       - name: Guarda de divida de lint (so falha em issue nova)
         env:
           # Em PR compara com a branch de destino; em push na main, com o commit anterior.
@@ -126,7 +147,11 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - run: npm audit --audit-level=critical
+      # high, nao critical: critical deixava passar CVE high em dependencia de
+      # producao com o selo verde. --omit=dev porque security e required check e
+      # um high em ferramenta de build (devDependency) nao pode travar o merge de
+      # PR que nao mexe em dependencia nenhuma.
+      - run: npm audit --audit-level=high --omit=dev
       # Nao depende de npm ci: roda em <1s e falha se alguma credencial de producao
       # (pk_prod_/sk_prod_ da Lalamove, sb_publishable_, tokens Mapbox, webhook Bitrix24)
       # voltar para um arquivo versionado.
@@ -163,7 +188,8 @@ jobs:
             supabase/functions/bitrix24-process-queue/concurrency.test.ts \
             supabase/functions/_shared/cors.test.ts \
             supabase/functions/_shared/lalamove-rate-limits.test.ts \
-            supabase/functions/_shared/cors-edges.test.ts
+            supabase/functions/_shared/cors-edges.test.ts \
+            supabase/functions/_shared/error-boundary-lalamove.test.ts
       # Coletor de CSP: parser, sanitizacao e rate limit sem rede. Se quebrar, o
       # report-uri do vercel.json aponta para uma funcao que nao responde.
       - name: Run CSP report collector tests
@@ -214,6 +240,20 @@ jobs:
       # congelado. Nenhum destes arquivos era executado por workflow nenhum.
       - name: Run lalamove-uapi tests (extrato, saude da sessao)
         run: deno test --allow-net --allow-env supabase/functions/lalamove-uapi/
+      # Etapa 283 (M-145): o inventario acusava 48 `.test.ts` de edge function
+      # no disco que nenhum workflow executava - "CI verde" dava a impressao de
+      # que eles passavam. O glob cobre os que rodam sem ambiente externo; os
+      # dois de integracao ficam de fora aqui e sao citados onde ja rodam:
+      # contract.integration e external-db-bridge no job edge-integration-tests
+      # (so na main, porque montam o .env com os secrets do ambiente).
+      - name: Run edge function unit tests (glob, etapa 283)
+        run: |
+          deno test --allow-all --no-check \
+            $(git ls-files 'supabase/functions/**/*.test.ts' \
+              | grep -v '^supabase/functions/_shared/contract.integration.test.ts$' \
+              | grep -v '^supabase/functions/external-db-bridge/index.test.ts$')
+      - name: Check test inventory (nenhum teste orfao, etapa 283)
+        run: node scripts/ci/check-test-inventory.mjs
 
   sql-geo-tests:
     timeout-minutes: 30
@@ -267,7 +307,10 @@ jobs:
           echo "SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}" >> .env
           echo "SUPABASE_SERVICE_ROLE_KEY=dummy-not-used-by-tests" >> .env
       - name: Run Edge Function I/O integration tests
-        run: deno test --allow-net --allow-env --allow-read supabase/functions/_shared/contract.integration.test.ts
+        run: |
+          deno test --allow-net --allow-env --allow-read \
+            supabase/functions/_shared/contract.integration.test.ts \
+            supabase/functions/external-db-bridge/index.test.ts
 
   geo-sql-tests:
     timeout-minutes: 30
@@ -340,14 +383,4 @@ jobs:
         env:
           PGPASSWORD: postgres
         run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_trigger.test.sql
-
-  deploy:
-    timeout-minutes: 15
-    needs: build
-    runs-on: ubuntu-24.04
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - uses: actions/checkout@v7
-      - name: Deploy Edge Functions
-        run: echo "Deploy automÃ¡tico via Lovable"
 

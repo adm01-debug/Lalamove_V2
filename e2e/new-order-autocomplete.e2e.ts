@@ -69,7 +69,10 @@ test.describe('Novo pedido — autocomplete preenche a coordenada da cotação',
 
     const pickup = await resolveAddress(page, PICKUP_ADDRESS);
     const delivery = await resolveAddress(page, DELIVERY_ADDRESS);
-    test.skip(!pickup || !delivery, 'O gateway não devolveu coordenada para os endereços de teste');
+    // "O gateway nao devolveu coordenada" e exatamente o defeito que este
+    // teste cobre (a entrega ia para 0,0), entao falha em vez de pular.
+    expect(pickup, 'gateway não devolveu coordenada para o endereço de coleta').not.toBeNull();
+    expect(delivery, 'gateway não devolveu coordenada para o endereço de entrega').not.toBeNull();
 
     const captured: CapturedQuotation[] = [];
     await page.route('**/functions/v1/lalamove-api', async (route: Route) => {

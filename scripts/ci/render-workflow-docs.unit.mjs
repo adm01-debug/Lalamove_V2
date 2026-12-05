@@ -76,8 +76,7 @@ test('bloco # nao-e-bug: vira seção própria; sem ele a seção não aparece',
   assert.doesNotMatch(projetar([{ arquivo: 'ci.yml', texto: COMPLETO }]).conteudo, /## O que NÃO é bug/);
 });
 
-test('rodando no repositório real: ci.yml ainda não tem bloco # docs: (achado registrado)', () => {
+test('rodando no repositório real: todos os workflows declaram # docs: e o README bate', () => {
   const r = spawnSync(process.execPath, [SCRIPT, '--check'], { cwd: RAIZ, encoding: 'utf8' });
-  assert.equal(r.status, 1, `esperado exit 1 enquanto ci.yml não declarar # docs:\n${r.stdout}${r.stderr}`);
-  assert.match(r.stderr, /ci\.yml: sem bloco '# docs:'/);
+  assert.equal(r.status, 0, `esperado exit 0 com todos os workflows documentados:\n${r.stdout}${r.stderr}`);
 });

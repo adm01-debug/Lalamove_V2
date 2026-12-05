@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: push em main que mexa em supabase/functions/** ou no config.toml; dispatch manual
+#   prova: cada edge alterada foi publicada no projeto iecgydonctmabiijadsf com o SUPABASE_ACCESS_TOKEN de secret e respondeu ao health check
+#   falha: a publicacao para na function que falhou e o run fica vermelho; as ja publicadas permanecem no ar
+#   avisa: o autor do push pelo run vermelho em main — o token do Supabase nunca aparece no log
 name: Deploy Edge Functions
 
 # Deploy automatico das edge functions do Supabase.
