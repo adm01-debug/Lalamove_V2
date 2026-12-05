@@ -146,6 +146,10 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > 9 testes Deno do helper (salto único, múltiplos saltos, espaços, precedência, IPv6, vazio → null).
   > Suíte do CI 270 passando; `deno check` e `tsc --noEmit` limpos; `actionlint` OK.
 - [x] 027 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao — onda 1 — Alta
+  > Parte segura entregue (redacao antes do upload + guarda `check-e2e-artifact-secrets` no job `e2e`).
+  > O que falta depende do dono: criar `LOVABLE_BROWSER_SUPABASE_STORAGE_KEY` e
+  > `LOVABLE_BROWSER_SUPABASE_SESSION_JSON` (usuario de TESTE, operador, sem MFA) e decidir onde o job
+  > autenticado roda — ver `docs/pendencias/P-05-e2e-autenticado-ci.md`.
 - [x] 028 — Renovação do token Bitrix24 quebrada em dois pontos — onda 1 — Alta — Integrações
   > (a) `sync_order` renovava por **HTTP contra a própria edge** sem `Authorization`; `verify_jwt = true`
   > respondia 401, o retorno nem era lido e a sincronização seguia com o `access_token` lido **antes**
