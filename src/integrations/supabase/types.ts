@@ -4710,6 +4710,22 @@ export type Database = {
         Args: { p_month: string }
         Returns: string
       }
+      get_sla_metrics: {
+        Args: { p_from: string; p_now?: string }
+        Returns: {
+          at_risk: number
+          avg_delivery_minutes: number | null
+          fastest_delivery: number | null
+          hourly_stats: Json
+          late: number
+          measured: number
+          on_time: number
+          slowest_delivery: number | null
+          status_breakdown: Json
+          total_active: number
+          total_orders: number
+        }[]
+      }
       geo_budget_status: {
         Args: never
         Returns: {

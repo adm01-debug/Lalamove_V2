@@ -94,8 +94,9 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     throw falha[1];
   }
 
-  // `rpc` devolve um array com a unica linha da funcao (SETOF de 1 linha).
-  const sla: SLAMetricsRow = (Array.isArray(slaResult.data) ? slaResult.data[0] : slaResult.data) ?? {
+  // `rpc` devolve um array com a unica linha da funcao (SETOF de 1 linha). As
+  // colunas jsonb chegam como `Json` nos tipos gerados; o cast recupera o shape.
+  const sla = ((Array.isArray(slaResult.data) ? slaResult.data[0] : slaResult.data) ?? {
     total_orders: 0,
     total_active: 0,
     on_time: 0,
@@ -107,7 +108,7 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     slowest_delivery: null,
     status_breakdown: [],
     hourly_stats: [],
-  };
+  }) as SLAMetricsRow;
 
   const activeTracking = activeTrackingResult.data || [];
   const alerts = alertsResult.data || [];
