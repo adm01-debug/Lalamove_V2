@@ -542,7 +542,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 228 — Loop de animação a 60 fps roda sem parar no mapa ao vivo, inclusive sem movimento e com provedor Google ativo — onda 6 — Média
 - [x] 229 — Mesma tabela active_tracking consultada por 2 a 3 pollings simultâneos e 2 canais realtime, e o kill-switch documentado não desliga o polling — onda 6 — Média
 - [x] 230 — Cartoes de estatistica da tela de pedidos misturam total geral com contagem da pagina atual — onda 6 — Média
-- [ ] 231 — Endereco escolhido no CRM ou em 'Ja usados' entra no pedido sem a coordenada que o sistema ja tinha gravada — onda 6 — Média
+- [x] 231 — Endereco escolhido no CRM ou em 'Ja usados' entra no pedido sem a coordenada que o sistema ja tinha gravada — onda 6 — Média
 - [x] 232 — Cinco índices redundantes: duplicam o prefixo de um índice único ou composto já existente — onda 6 — Baixa
 - [ ] 233 — Trigger de auditoria da configuração de mapas grava resource_id aleatório porque a coluna é uuid NOT NULL — onda 6 — Baixa
 - [ ] 234 — active_tracking.tracking_status sem CHECK e já gravado em caixas diferentes ('ACTIVE' e 'ended') — onda 6 — Baixa

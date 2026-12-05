@@ -127,6 +127,20 @@ export function AddressAutocomplete({
     const address = result.full_address || result.address || result.name;
     setInputValue(address);
     onChange(address);
+    /**
+     * Etapa 231: endereco escolhido no CRM so tem texto (a busca de CRM nao devolve
+     * coordenada), mas o texto e os componentes (cidade/UF/CEP) ja valem para a
+     * cotacao. Sem emitir, o formulario ficava com geo alguma e o pedido saia sem
+     * nenhum dado de localizacao alem do texto.
+     */
+    onAddressSelected?.({
+      formatted: address,
+      place_id: null,
+      location: null,
+      components: {},
+      precision: 'low',
+      provider: 'lalamove',
+    });
     onSelectRecord?.(result);
     setOpen(false);
   };
@@ -177,6 +191,22 @@ export function AddressAutocomplete({
   const handleSelectFrequent = (item: FrequentAddress) => {
     setInputValue(item.address);
     onChange(item.address);
+    /**
+     * Etapa 231: 'Ja usados' existe para reaproveitar o ponto exato que o sistema ja
+     * gravou e nao pagar nova consulta ao provedor. O dialogo de pedido nao passa
+     * onSelectMapbox/onCoordinatesChange, entao a coordenada era descartada e a
+     * Lalamove refazia a localizacao — podia cair em outro ponto da mesma rua.
+     * A emissao vem DEPOIS do onChange porque o consumidor compara o texto recebido
+     * com o `formatted` do geo e limpa o ponto quando diferem.
+     */
+    onAddressSelected?.({
+      formatted: item.address,
+      place_id: null,
+      location: { lat: item.latitude, lng: item.longitude },
+      components: {},
+      precision: 'high',
+      provider: 'lalamove',
+    });
     if (onSelectMapbox || onCoordinatesChange) {
       const feature: MapboxFeature = {
         id: `lalamove:${normalizeAddressKey(item.address)}`,
