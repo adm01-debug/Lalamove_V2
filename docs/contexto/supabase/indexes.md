@@ -69,7 +69,6 @@ Uso e tamanho em `stats.md`.
 | public.contract_version_usage | idx_contract_version_usage_version | btree | contract_version, usage_date | não | sim |  |
 | public.contract_version_usage_monthly | contract_version_usage_monthly_pkey | btree | id | sim | sim |  |
 | public.contract_version_usage_monthly | contract_version_usage_monthly_unique | btree | contract_name, contract_version, usage_month | sim | sim |  |
-| public.contract_version_usage_monthly | idx_contract_version_usage_monthly_month | btree | usage_month | não | sim |  |
 | public.contract_version_usage_monthly | idx_contract_version_usage_monthly_month_cover | btree | usage_month, contract_version, request_count | não | sim |  |
 | public.cron_job_logs | cron_job_logs_pkey | btree | id | sim | sim |  |
 | public.cron_job_logs | idx_cron_job_logs_created_at | btree | created_at | não | sim |  |
@@ -137,7 +136,6 @@ Uso e tamanho em `stats.md`.
 | public.job_queue_processing_log | job_queue_processing_log_pkey | btree | id | sim | sim |  |
 | public.lalamove_order_replacements | idx_order_replacements_new_id | btree | new_lalamove_id | não | sim |  |
 | public.lalamove_order_replacements | idx_order_replacements_order_id | btree | order_id | não | sim |  |
-| public.lalamove_order_replacements | idx_order_replacements_prev_id | btree | previous_lalamove_id | não | sim |  |
 | public.lalamove_order_replacements | lalamove_order_replacements_pair_unique | btree | previous_lalamove_id, new_lalamove_id | sim | sim |  |
 | public.lalamove_order_replacements | lalamove_order_replacements_pkey | btree | id | sim | sim |  |
 | public.lalamove_orders | idx_lalamove_orders_cancellation_reason | btree | cancellation_reason | não | sim | `(cancellation_reason IS NOT NULL)` |
@@ -328,5 +326,4 @@ Uso e tamanho em `stats.md`.
 | public.webhook_events | idx_webhooks_order | btree | lalamove_order_id | não | sim |  |
 | public.webhook_events | idx_webhooks_processed | btree | processed | não | sim | `(processed = false)` |
 | public.webhook_events | idx_webhooks_received | btree | received_at | não | sim |  |
-| public.webhook_events | idx_webhooks_type | btree | event_type | não | sim |  |
 | public.webhook_events | webhook_events_pkey | btree | id | sim | sim |  |

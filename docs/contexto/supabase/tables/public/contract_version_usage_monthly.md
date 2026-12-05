@@ -43,7 +43,6 @@
 |---|---|---|---|---|---|---|
 | contract_version_usage_monthly_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contract_version_usage_monthly_pkey ON public.contract_version_usage_monthly USING btree (id)` |
 | contract_version_usage_monthly_unique | btree | contract_name, contract_version, usage_month | sim | sim |  | `CREATE UNIQUE INDEX contract_version_usage_monthly_unique ON public.contract_version_usage_monthly USING btree (contract_name, contract_version, usage_month)` |
-| idx_contract_version_usage_monthly_month | btree | usage_month | não | sim |  | `CREATE INDEX idx_contract_version_usage_monthly_month ON public.contract_version_usage_monthly USING btree (usage_month)` |
 | idx_contract_version_usage_monthly_month_cover | btree | usage_month, contract_version, request_count | não | sim |  | `CREATE INDEX idx_contract_version_usage_monthly_month_cover ON public.contract_version_usage_monthly USING btree (usage_month) INCLUDE (contract_version, request_count)` |
 
 

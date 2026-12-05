@@ -43,7 +43,6 @@
 |---|---|---|---|---|---|---|
 | idx_order_replacements_new_id | btree | new_lalamove_id | não | sim |  | `CREATE INDEX idx_order_replacements_new_id ON public.lalamove_order_replacements USING btree (new_lalamove_id)` |
 | idx_order_replacements_order_id | btree | order_id | não | sim |  | `CREATE INDEX idx_order_replacements_order_id ON public.lalamove_order_replacements USING btree (order_id)` |
-| idx_order_replacements_prev_id | btree | previous_lalamove_id | não | sim |  | `CREATE INDEX idx_order_replacements_prev_id ON public.lalamove_order_replacements USING btree (previous_lalamove_id)` |
 | lalamove_order_replacements_pair_unique | btree | previous_lalamove_id, new_lalamove_id | sim | sim |  | `CREATE UNIQUE INDEX lalamove_order_replacements_pair_unique ON public.lalamove_order_replacements USING btree (previous_lalamove_id, new_lalamove_id)` |
 | lalamove_order_replacements_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lalamove_order_replacements_pkey ON public.lalamove_order_replacements USING btree (id)` |
 

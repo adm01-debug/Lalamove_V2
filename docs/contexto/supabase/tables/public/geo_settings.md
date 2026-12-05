@@ -34,7 +34,7 @@
 | geo_settings_function_check | CHECK | `CHECK (function = ANY (ARRAY['tiles'::text, 'autocomplete'::text, 'geocode'::text, 'reverse'::text, 'route'::text, 'matrix'::text, 'static'::text, 'snap'::text, 'validate'::text, 'isochrone'::text, 'optimization'::text, 'tilequery'::text]))` |  |  | sim |
 | geo_settings_pkey | PRIMARY KEY | `PRIMARY KEY (function)` |  |  | sim |
 | geo_settings_provider_check | CHECK | `CHECK (provider = ANY (ARRAY['google'::text, 'mapbox'::text, 'auto'::text, 'off'::text]))` |  |  | sim |
-| geo_settings_updated_by_fkey | FOREIGN KEY | `FOREIGN KEY (updated_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| geo_settings_updated_by_fkey | FOREIGN KEY | `FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
 ## Índices

@@ -38,7 +38,7 @@
 |---|---|---|---|---|---|
 | geo_defaults_id_check | CHECK | `CHECK (id)` |  |  | sim |
 | geo_defaults_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| geo_defaults_updated_by_fkey | FOREIGN KEY | `FOREIGN KEY (updated_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| geo_defaults_updated_by_fkey | FOREIGN KEY | `FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
 ## Índices

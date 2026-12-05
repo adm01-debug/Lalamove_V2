@@ -35,7 +35,7 @@
 | 14 | `estimated_delivery` | `timestamp with time zone` | sim |  |  |  |
 | 15 | `actual_delivery` | `timestamp with time zone` | sim |  |  |  |
 | 16 | `driver_id` | `uuid` | sim |  |  |  |
-| 17 | `vehicle_type` | `vehicle_type` | não | `'MOTORCYCLE'::vehicle_type` |  |  |
+| 17 | `vehicle_type` | `vehicle_type` | não | `'MOTORCYCLE'::vehicle_type` |  | Categoria de veiculo do enum (4 valores), derivada do service_type por supabase/functions/_shared/vehicleType.ts. O tipo comercial real fica em service_type. |
 | 18 | `total_cost` | `numeric(10,2)` | não | `0` |  |  |
 | 19 | `currency` | `text` | não | `'BRL'::text` |  |  |
 | 20 | `tags` | `text[]` | sim | `'{}'::text[]` |  |  |
@@ -68,7 +68,7 @@
 | 47 | `priority_fee` | `numeric(10,2)` | sim |  |  |  |
 | 48 | `priority_fee_currency` | `text` | sim |  |  |  |
 | 49 | `priority_fee_updated_at` | `timestamp with time zone` | sim |  |  |  |
-| 50 | `service_type` | `text` | sim |  |  | serviceType BR da v3 (14 valores). vehicle_type (enum de 4) passa a ser derivado deste. |
+| 50 | `service_type` | `text` | sim |  |  | serviceType BR da v3 (14 valores). vehicle_type (enum de 4) passa a ser derivado deste em supabase/functions/_shared/vehicleType.ts. |
 | 51 | `lalamove_status` | `text` | sim |  |  |  |
 | 52 | `quotation_expires_at` | `timestamp with time zone` | sim |  |  |  |
 | 53 | `driver_lalamove_id` | `text` | sim |  |  | ID do motorista NA Lalamove (driverId v3 numerico ou driver_fid UAPI) — nunca o UUID da tabela drivers. |

@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 02:23 UTC
+
+- **colunas** alterado (2): `public.lalamove_orders.service_type`, `public.lalamove_orders.vehicle_type`
+- **constraints** alterado (5): `public.geo_budget.geo_budget_updated_by_fkey`, `public.geo_defaults.geo_defaults_updated_by_fkey`, `public.geo_settings.geo_settings_updated_by_fkey`, `public.job_queue.job_queue_created_by_fkey`, `public.lalamove_webhook_config.lalamove_webhook_config_registered_by_fkey`
+- **functions** adicionado (4): `public.admin_assign_user_role(p_user_id uuid, p_role app_role, p_notes text, p_expires_at timestamp with time zone, p_email text)`, `public.admin_list_user_roles()`, `public.admin_revoke_user_role(p_user_id uuid, p_role app_role)`, `public.current_aal2()`
+- **functions** alterado (5): `public.cleanup_old_cron_logs()`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_aal2()`, `public.refresh_cache_view(p_view_name text, p_triggered_by text)`, `public.run_daily_cleanup_with_logging()`
+- **indexes** removido (3): `public.idx_contract_version_usage_monthly_month`, `public.idx_order_replacements_prev_id`, `public.idx_webhooks_type`
+- **migrations** adicionado (5): `20261203190000_user_roles_gestao_com_mfa`, `20261204200000_deduplica_crons_limpeza`, `20261204210000_fk_autoria_on_delete_set_null`, `20261205090000_documenta_service_type_vehicle_type`, `20261206090000_remover_indices_redundantes`
+
 ## 2026-12-04 19:42 UTC
 
 - **constraints** alterado (1): `public.driver_evaluations.driver_evaluations_failure_rate_range`

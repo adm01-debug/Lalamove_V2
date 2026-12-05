@@ -41,7 +41,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| job_queue_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| job_queue_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | job_queue_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | job_queue_priority_check | CHECK | `CHECK (priority >= 1 AND priority <= 10)` |  |  | sim |
 | job_queue_status_check | CHECK | `CHECK (status = ANY (ARRAY['PENDING'::text, 'PROCESSING'::text, 'COMPLETED'::text, 'FAILED'::text, 'CANCELLED'::text]))` |  |  | sim |

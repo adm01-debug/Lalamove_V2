@@ -35,7 +35,7 @@
 |---|---|---|---|---|---|
 | lalamove_webhook_config_environment_check | CHECK | `CHECK (environment = ANY (ARRAY['sandbox'::text, 'production'::text]))` |  |  | sim |
 | lalamove_webhook_config_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| lalamove_webhook_config_registered_by_fkey | FOREIGN KEY | `FOREIGN KEY (registered_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| lalamove_webhook_config_registered_by_fkey | FOREIGN KEY | `FOREIGN KEY (registered_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
 ## Índices

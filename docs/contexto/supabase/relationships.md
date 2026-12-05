@@ -21,10 +21,10 @@
 | public.driver_incidents | order_id | public.lalamove_orders | id | SET NULL | NO ACTION |
 | public.driver_locations | tracking_id | public.active_tracking | id | CASCADE | NO ACTION |
 | public.geo_blocks | blocked_by | auth.users | id | SET NULL | NO ACTION |
-| public.geo_budget | updated_by | auth.users | id | NO ACTION | NO ACTION |
-| public.geo_defaults | updated_by | auth.users | id | NO ACTION | NO ACTION |
-| public.geo_settings | updated_by | auth.users | id | NO ACTION | NO ACTION |
-| public.job_queue | created_by | auth.users | id | NO ACTION | NO ACTION |
+| public.geo_budget | updated_by | auth.users | id | SET NULL | NO ACTION |
+| public.geo_defaults | updated_by | auth.users | id | SET NULL | NO ACTION |
+| public.geo_settings | updated_by | auth.users | id | SET NULL | NO ACTION |
+| public.job_queue | created_by | auth.users | id | SET NULL | NO ACTION |
 | public.lalamove_order_replacements | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
 | public.lalamove_orders | cancelled_by | auth.users | id | SET NULL | NO ACTION |
 | public.lalamove_orders | driver_id | public.drivers | id | SET NULL | NO ACTION |
@@ -34,7 +34,7 @@
 | public.lalamove_stop_proofs | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
 | public.lalamove_stop_proofs | stop_id | public.lalamove_stops | id | CASCADE | NO ACTION |
 | public.lalamove_stops | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
-| public.lalamove_webhook_config | registered_by | auth.users | id | NO ACTION | NO ACTION |
+| public.lalamove_webhook_config | registered_by | auth.users | id | SET NULL | NO ACTION |
 | public.map_settings_overrides | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.message_templates | updated_by | auth.users | id | SET NULL | NO ACTION |
 | public.messaging_settings | updated_by | auth.users | id | SET NULL | NO ACTION |

@@ -45,7 +45,6 @@
 | idx_webhooks_order | btree | lalamove_order_id | não | sim |  | `CREATE INDEX idx_webhooks_order ON public.webhook_events USING btree (lalamove_order_id)` |
 | idx_webhooks_processed | btree | processed | não | sim | `(processed = false)` | `CREATE INDEX idx_webhooks_processed ON public.webhook_events USING btree (processed) WHERE (processed = false)` |
 | idx_webhooks_received | btree | received_at | não | sim |  | `CREATE INDEX idx_webhooks_received ON public.webhook_events USING btree (received_at DESC)` |
-| idx_webhooks_type | btree | event_type | não | sim |  | `CREATE INDEX idx_webhooks_type ON public.webhook_events USING btree (event_type)` |
 | webhook_events_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX webhook_events_pkey ON public.webhook_events USING btree (id)` |
 
 

@@ -6558,7 +6558,7 @@
         "type": "uuid"
       },
       {
-        "comment": null,
+        "comment": "Categoria de veiculo do enum (4 valores), derivada do service_type por supabase/functions/_shared/vehicleType.ts. O tipo comercial real fica em service_type.",
         "default": "'MOTORCYCLE'::vehicle_type",
         "generated": null,
         "identity": null,
@@ -6987,7 +6987,7 @@
         "type": "timestamp with time zone"
       },
       {
-        "comment": "serviceType BR da v3 (14 valores). vehicle_type (enum de 4) passa a ser derivado deste.",
+        "comment": "serviceType BR da v3 (14 valores). vehicle_type (enum de 4) passa a ser derivado deste em supabase/functions/_shared/vehicleType.ts.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -16257,9 +16257,9 @@
           "updated_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "geo_budget_updated_by_fkey",
-        "on_delete": "NO ACTION",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -16327,9 +16327,9 @@
           "updated_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "geo_defaults_updated_by_fkey",
-        "on_delete": "NO ACTION",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -16449,9 +16449,9 @@
           "updated_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "geo_settings_updated_by_fkey",
-        "on_delete": "NO ACTION",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -16522,9 +16522,9 @@
           "created_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "job_queue_created_by_fkey",
-        "on_delete": "NO ACTION",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -17462,9 +17462,9 @@
           "registered_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (registered_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (registered_by) REFERENCES auth.users(id) ON DELETE SET NULL",
         "name": "lalamove_webhook_config_registered_by_fkey",
-        "on_delete": "NO ACTION",
+        "on_delete": "SET NULL",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -20109,6 +20109,123 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_user_id uuid, p_role app_role, p_notes text, p_expires_at timestamp with time zone, p_email text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useRole.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, auth"
+        ],
+        "definition": null,
+        "definition_sha": "5419e1b889d333fe",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_assign_user_role",
+        "owner": "postgres",
+        "returns": "user_roles",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useRole.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, auth"
+        ],
+        "definition": null,
+        "definition_sha": "25afb678224399c3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_list_user_roles",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, user_id uuid, role app_role, is_active boolean, notes text, expires_at timestamp with time zone, assigned_by uuid, created_at timestamp with time zone, email text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid, p_role app_role",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useRole.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, auth"
+        ],
+        "definition": null,
+        "definition_sha": "83a54ffab599275d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_revoke_user_role",
+        "owner": "postgres",
+        "returns": "user_roles",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_view text",
         "callers": {
           "code": [
@@ -20452,9 +20569,13 @@
             {
               "file": "supabase/migrations/20260712210038_deb4d82e-1532-4439-9a20-077335b54d85.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "5:cleanup-old-cron-logs"
           ],
@@ -20749,6 +20870,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.admin_assign_user_role",
+            "public.admin_list_user_roles",
+            "public.admin_revoke_user_role"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "56af1db56bb3ba46",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "current_aal2",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_order_id uuid, p_reason text",
@@ -21748,10 +21906,13 @@
               "hits": 1
             }
           ],
-          "code_total_files": 61,
+          "code_total_files": 62,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
+            "public.admin_assign_user_role",
+            "public.admin_list_user_roles",
+            "public.admin_revoke_user_role",
             "public.can_run_db_diagnostics",
             "public.ensure_tracking_events_partition",
             "public.get_contract_v1_sunset_readiness",
@@ -21926,9 +22087,13 @@
             {
               "file": "supabase/migrations/20261128140000_harden_user_roles_rls.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203190000_user_roles_gestao_com_mfa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -22958,10 +23123,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20250102000002_cache_system_complete.sql",
-              "hits": 3
-            },
-            {
               "file": "supabase/migrations/20261122090000_cache_system_backend.sql",
               "hits": 1
             },
@@ -22982,7 +23143,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 6,
           "cron": [
             "26:refresh-cache-views"
           ],
@@ -23156,9 +23317,13 @@
             {
               "file": "supabase/migrations/20260712210038_deb4d82e-1532-4439-9a20-077335b54d85.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204200000_deduplica_crons_limpeza.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "4:daily-cleanup-with-logging"
           ],
@@ -23166,7 +23331,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Limpeza diaria de tokens expirados e tentativas de login antigas, com registro em cron_job_logs. Agendada por daily-cleanup-with-logging (03:45 UTC). O job antigo daily-cleanup-tokens-and-attempts foi removido na migration de deduplicacao (etapa 259).",
         "config": [
           "search_path=public"
         ],
@@ -26059,20 +26224,6 @@
       },
       {
         "columns": [
-          "usage_month"
-        ],
-        "definition": "CREATE INDEX idx_contract_version_usage_monthly_month ON public.contract_version_usage_monthly USING btree (usage_month)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_contract_version_usage_monthly_month",
-        "predicate": null,
-        "schema": "public",
-        "table": "contract_version_usage_monthly"
-      },
-      {
-        "columns": [
           "usage_month",
           "contract_version",
           "request_count"
@@ -27020,20 +27171,6 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_order_replacements_order_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "lalamove_order_replacements"
-      },
-      {
-        "columns": [
-          "previous_lalamove_id"
-        ],
-        "definition": "CREATE INDEX idx_order_replacements_prev_id ON public.lalamove_order_replacements USING btree (previous_lalamove_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_order_replacements_prev_id",
         "predicate": null,
         "schema": "public",
         "table": "lalamove_order_replacements"
@@ -29771,20 +29908,6 @@
       },
       {
         "columns": [
-          "event_type"
-        ],
-        "definition": "CREATE INDEX idx_webhooks_type ON public.webhook_events USING btree (event_type)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_webhooks_type",
-        "predicate": null,
-        "schema": "public",
-        "table": "webhook_events"
-      },
-      {
-        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX webhook_events_pkey ON public.webhook_events USING btree (id)",
@@ -30978,6 +31101,12 @@
         "version": "20261129090000"
       },
       {
+        "name": "user_roles_gestao_com_mfa",
+        "statements": 12,
+        "statements_sha": "382e51baa3f06e6e",
+        "version": "20261203190000"
+      },
+      {
         "name": "alertas_seguranca_enfileiram_entrega",
         "statements": 4,
         "statements_sha": "500d05a582f67d04",
@@ -31012,6 +31141,30 @@
         "statements": 2,
         "statements_sha": "15768acacc91f622",
         "version": "20261204190000"
+      },
+      {
+        "name": "deduplica_crons_limpeza",
+        "statements": 2,
+        "statements_sha": "bd67548a3d9211af",
+        "version": "20261204200000"
+      },
+      {
+        "name": "fk_autoria_on_delete_set_null",
+        "statements": 13,
+        "statements_sha": "6b7972e3817c321a",
+        "version": "20261204210000"
+      },
+      {
+        "name": "documenta_service_type_vehicle_type",
+        "statements": 2,
+        "statements_sha": "f690ffe206830883",
+        "version": "20261205090000"
+      },
+      {
+        "name": "remover_indices_redundantes",
+        "statements": 3,
+        "statements_sha": "87d77b33eae89e50",
+        "version": "20261206090000"
       }
     ],
     "policies": [

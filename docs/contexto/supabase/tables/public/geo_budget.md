@@ -35,7 +35,7 @@
 | geo_budget_alert_at_pct_check | CHECK | `CHECK (alert_at_pct >= 1 AND alert_at_pct <= 100)` |  |  | sim |
 | geo_budget_pkey | PRIMARY KEY | `PRIMARY KEY (provider)` |  |  | sim |
 | geo_budget_provider_check | CHECK | `CHECK (provider = ANY (ARRAY['google'::text, 'mapbox'::text]))` |  |  | sim |
-| geo_budget_updated_by_fkey | FOREIGN KEY | `FOREIGN KEY (updated_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| geo_budget_updated_by_fkey | FOREIGN KEY | `FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
 ## Índices

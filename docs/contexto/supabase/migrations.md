@@ -225,9 +225,14 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261128210000 | [refresh_cache_view_guarda_papel](migrations/20261128210000_refresh_cache_view_guarda_papel.sql) | 4 |
 | 20261128230000 | [geo_evaluate_tracking_notify_delivery](migrations/20261128230000_geo_evaluate_tracking_notify_delivery.sql) | 0 |
 | 20261129090000 | [optouts_indice_unico_normalizado](migrations/20261129090000_optouts_indice_unico_normalizado.sql) | 2 |
+| 20261203190000 | [user_roles_gestao_com_mfa](migrations/20261203190000_user_roles_gestao_com_mfa.sql) | 12 |
 | 20261203230000 | [alertas_seguranca_enfileiram_entrega](migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql) | 4 |
 | 20261203235000 | [job_queue_remove_policies_permissivas](migrations/20261203235000_job_queue_remove_policies_permissivas.sql) | 5 |
 | 20261204130000 | [http_cron_health](migrations/20261204130000_http_cron_health.sql) | 5 |
 | 20261204140000 | [schedule_processing_log_cleanup](migrations/20261204140000_schedule_processing_log_cleanup.sql) | 2 |
 | 20261204180000 | [risk_rules_campos_avaliador](migrations/20261204180000_risk_rules_campos_avaliador.sql) | 2 |
 | 20261204190000 | [driver_evaluations_failure_rate_percentual](migrations/20261204190000_driver_evaluations_failure_rate_percentual.sql) | 2 |
+| 20261204200000 | [deduplica_crons_limpeza](migrations/20261204200000_deduplica_crons_limpeza.sql) | 2 |
+| 20261204210000 | [fk_autoria_on_delete_set_null](migrations/20261204210000_fk_autoria_on_delete_set_null.sql) | 13 |
+| 20261205090000 | [documenta_service_type_vehicle_type](migrations/20261205090000_documenta_service_type_vehicle_type.sql) | 2 |
+| 20261206090000 | [remover_indices_redundantes](migrations/20261206090000_remover_indices_redundantes.sql) | 3 |
