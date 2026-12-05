@@ -123,6 +123,59 @@ export async function fetchAllOrders(status?: OrderStatusFilter, query?: string)
   return todos;
 }
 
+/**
+ * Etapa 230: os cartoes de estatistica contavam dentro do array da pagina (20
+ * itens), entao 'Total 500' aparecia ao lado de 'Concluidos 7' e os tres numeros
+ * mudavam de virar a pagina. Aqui os quatro vem do banco, com `head: true`
+ * (nao trafega linha nenhuma), respeitando os filtros de busca e status da tela.
+ */
+export interface OrderStats {
+  total: number;
+  inProgress: number;
+  completed: number;
+  cancelled: number;
+}
+
+async function countOrders(statuses?: OrderStatus[], query?: string): Promise<number> {
+  let q = supabase.from('lalamove_orders').select('id', { count: 'exact', head: true });
+  if (statuses && statuses.length > 0) q = q.in('status', statuses);
+  const searchFilter = buildOrdersFilter(query ?? '');
+  if (searchFilter) q = q.or(searchFilter);
+  const { count, error } = await q;
+  if (error) {
+    logger.error('Error counting orders:', error);
+    throw error;
+  }
+  return count ?? 0;
+}
+
+export async function fetchOrderStats(status?: OrderStatusFilter, query?: string): Promise<OrderStats> {
+  const porStatus = status && status !== 'ALL' ? [status] : undefined;
+  const [total, inProgress, completed, cancelled] = await Promise.all([
+    countOrders(porStatus, query),
+    countOrders(intersect(porStatus, ['ON_GOING', 'PICKED_UP', 'MATCHED']), query),
+    countOrders(intersect(porStatus, ['COMPLETED']), query),
+    countOrders(intersect(porStatus, ['CANCELLED', 'REJECTED', 'EXPIRED']), query),
+  ]);
+  return { total, inProgress, completed, cancelled };
+}
+
+function intersect(porStatus: OrderStatus[] | undefined, grupo: OrderStatus[]): OrderStatus[] | undefined {
+  if (!porStatus) return grupo;
+  return grupo.filter((s) => porStatus.includes(s));
+}
+
+export function useOrderStats(status?: OrderStatusFilter, query?: string) {
+  return useQuery({
+    queryKey: ['order-stats', status, query],
+    queryFn: () => fetchOrderStats(status, query),
+    placeholderData: keepPreviousData,
+    refetchInterval: 30000,
+    refetchIntervalInBackground: false,
+    staleTime: 10000,
+  });
+}
+
 export function useRecentOrders(page = 1, status?: OrderStatusFilter, query?: string) {
   return useQuery({
     queryKey: ['recent-orders', page, status, query],
