@@ -2,7 +2,7 @@ import { logger } from '@/utils/logger';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { startOfDay, endOfDay, subDays } from 'date-fns';
-import { averageDeliveryMinutes, deliveryDurationMinutes } from '@/lib/deliveryDuration';
+import { averageDeliveryMinutes, deliveryDurationMinutes, type DeliveryTimes } from '@/lib/deliveryDuration';
 import { onTimeRate } from '@/lib/onTimeRate';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -39,6 +39,33 @@ export interface VehicleDistribution {
   type: string;
   count: number;
   percentage: number;
+}
+
+/**
+ * Etapa 251: preenche `avgTime` de cada dia do `dailyMap`. A duracao usa a mesma
+ * regra dos demais paineis (`deliveryDurationMinutes` descarta horario invertido e
+ * outlier) e a media do dia divide so pelos pedidos com duracao mensuravel — usar
+ * a media do periodo em cada linha seria um valor repetido que parece diario.
+ */
+export function acumularAvgTimeDiario(
+  orders: Array<DeliveryTimes & { created_at: string }>,
+  dailyMap: Map<string, DailyStats>,
+): void {
+  const porDia = new Map<string, { soma: number; amostras: number }>();
+  for (const order of orders) {
+    const minutos = deliveryDurationMinutes(order);
+    if (minutos === null) continue;
+    const date = format(new Date(order.created_at), 'yyyy-MM-dd');
+    if (!dailyMap.has(date)) continue;
+    const acc = porDia.get(date) ?? { soma: 0, amostras: 0 };
+    acc.soma += minutos;
+    acc.amostras++;
+    porDia.set(date, acc);
+  }
+  for (const [date, acc] of porDia) {
+    const day = dailyMap.get(date);
+    if (day) day.avgTime = Math.round(acc.soma / acc.amostras);
+  }
 }
 
 export function useReportData(period: string) {
@@ -115,15 +142,10 @@ export function useReportData(period: string) {
         const date = format(subDays(new Date(), i), 'yyyy-MM-dd');
         dailyMap.set(date, { date: format(subDays(new Date(), i), 'dd/MM', { locale: ptBR }), deliveries: 0, completed: 0, cancelled: 0, avgTime: 0 });
       }
-      orders?.forEach(order => {
-        const date = format(new Date(order.created_at), 'yyyy-MM-dd');
-        if (dailyMap.has(date)) {
-          const day = dailyMap.get(date)!;
-          day.deliveries++;
-          if (order.status === 'COMPLETED') day.completed++;
-          if (order.status === 'CANCELLED') day.cancelled++;
-        }
-      });
+      // Etapa 251: avgTime saia sempre 0 no CSV/JSON. A duracao e acumulada aqui,
+      // no mesmo laco, com a mesma regra (deliveryDurationMinutes descarta horario
+      // invertido e outlier) e dividida so pelos dias com entrega mensuravel.
+      acumularAvgTimeDiario(orders ?? [], dailyMap);
       setDailyStats(Array.from(dailyMap.values()).reverse());
 
       // Vehicle distribution

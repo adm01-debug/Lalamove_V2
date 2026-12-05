@@ -8,6 +8,42 @@ interface LockoutStatus {
   attemptCount: number;
 }
 
+type GuardAction = 'check' | 'record' | 'clear';
+
+/**
+ * Etapa 123: o IP do login só existe no servidor.
+ *
+ * O navegador não conhece o próprio IP público, então o front pedia o lockout
+ * passando `p_ip_address: undefined` e o freio por IP (20 tentativas) e a
+ * detecção de "mesmo IP, muitos e-mails" nunca ligavam. A edge `login-guard`
+ * lê o IP do header `x-forwarded-for` e chama as RPCs v2 com ele; o valor vindo
+ * do browser é ignorado lá de propósito.
+ *
+ * Se a edge ainda não estiver publicada no projeto (function ausente ou
+ * projeto sem functions), cai na RPC direta, que continua protegendo por
+ * e-mail — exatamente o comportamento anterior, nunca menos.
+ */
+async function callGuard(action: GuardAction, email: string): Promise<Record<string, unknown> | null> {
+  const { data, error } = await supabase.functions.invoke('login-guard', {
+    body: { action, email },
+  });
+
+  if (!error && data && typeof data === 'object' && !(data as { error?: string }).error) {
+    return data as Record<string, unknown>;
+  }
+
+  return null;
+}
+
+function toStatus(raw: Record<string, unknown> | null, secondsKey: 'remaining_seconds' | 'lockout_seconds'): LockoutStatus {
+  if (!raw) return { isLocked: false, remainingSeconds: 0, attemptCount: 0 };
+  return {
+    isLocked: Boolean(raw.is_locked),
+    remainingSeconds: Number(raw[secondsKey] ?? 0),
+    attemptCount: Number(raw.attempt_count ?? 0),
+  };
+}
+
 export function useLoginLockout() {
   const [lockoutStatus, setLockoutStatus] = useState<LockoutStatus>({
     isLocked: false,
@@ -18,9 +54,15 @@ export function useLoginLockout() {
   const checkLockout = useCallback(async (email: string): Promise<LockoutStatus> => {
     try {
       // v2: além do lockout por e-mail, considera bloqueio/rate-limit por IP.
+      const guarded = await callGuard('check', email);
+      if (guarded) {
+        const status = toStatus(guarded, 'remaining_seconds');
+        setLockoutStatus(status);
+        return status;
+      }
+
       const { data, error } = await supabase.rpc('check_login_lockout_v2', {
         p_email: email,
-        p_ip_address: undefined,
       });
 
       if (error) {
@@ -29,11 +71,7 @@ export function useLoginLockout() {
       }
 
       const result = data?.[0] || { is_locked: false, remaining_seconds: 0, attempt_count: 0 };
-      const status: LockoutStatus = {
-        isLocked: result.is_locked,
-        remainingSeconds: result.remaining_seconds,
-        attemptCount: result.attempt_count,
-      };
+      const status = toStatus(result as Record<string, unknown>, 'remaining_seconds');
 
       setLockoutStatus(status);
       return status;
@@ -46,10 +84,15 @@ export function useLoginLockout() {
   const recordFailedAttempt = useCallback(async (email: string): Promise<LockoutStatus> => {
     try {
       // v2: rate-limit progressivo + detecção de atividade suspeita por IP.
+      const guarded = await callGuard('record', email);
+      if (guarded) {
+        const status = toStatus(guarded, 'lockout_seconds');
+        setLockoutStatus(status);
+        return status;
+      }
+
       const { data, error } = await supabase.rpc('record_failed_login_v2', {
         p_email: email,
-        p_ip_address: undefined, // IP capturado server-side quando disponível
-        p_user_agent: undefined,
       });
 
       if (error) {
@@ -58,11 +101,7 @@ export function useLoginLockout() {
       }
 
       const result = data?.[0] || { is_locked: false, lockout_seconds: 0, attempt_count: 0 };
-      const status: LockoutStatus = {
-        isLocked: result.is_locked,
-        remainingSeconds: result.lockout_seconds,
-        attemptCount: result.attempt_count,
-      };
+      const status = toStatus(result as Record<string, unknown>, 'lockout_seconds');
 
       setLockoutStatus(status);
       return status;
@@ -74,9 +113,12 @@ export function useLoginLockout() {
 
   const clearAttempts = useCallback(async (email: string): Promise<void> => {
     try {
-      await supabase.rpc('clear_login_attempts', {
-        p_email: email,
-      });
+      const guarded = await callGuard('clear', email);
+      if (!guarded) {
+        await supabase.rpc('clear_login_attempts', {
+          p_email: email,
+        });
+      }
       setLockoutStatus({ isLocked: false, remainingSeconds: 0, attemptCount: 0 });
     } catch (err) {
       logger.error('Error clearing attempts:', err);

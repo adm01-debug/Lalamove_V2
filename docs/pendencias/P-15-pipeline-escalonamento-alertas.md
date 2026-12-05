@@ -1,6 +1,6 @@
 # P-15 · Pipeline de escalonamento de alertas morto desde o início
 
-**Status:** PR #119 aberta (regra 8 — migration em produção). Dry-run validado em transação com `ROLLBACK`.
+**Status:** código na `main` (migration `20261121193000` em `0047f99`, tela em `1e2d9ce`). Apply em produção **NÃO VERIFICADO** — depende do dispatch de `.github/workflows/apply-migrations.yml` (ação do dono). Dry-run validado em transação com `ROLLBACK`.
 **Origem:** investigação do backlog de 1304 alertas não lidos em produção (2026-11-21).
 
 ## Sintoma

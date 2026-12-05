@@ -121,7 +121,10 @@ export async function lerPerimetro({ repo = REPO_PADRAO, token, adminToken, fetc
     squash_merge_commit_message: r.squash_merge_commit_message,
     has_issues: r.has_issues,
     has_wiki: r.has_wiki,
-    security_and_analysis: r.security_and_analysis ?? null,
+    // Sem `?? null`: quando o token nao tem escopo de administracao a API omite a
+    // secao inteira, e `undefined` vira PONTO CEGO. Coagir para `null` transformava
+    // falta de permissao em "a politica mudou" e derrubava o job de PR.
+    security_and_analysis: r.security_and_analysis,
   }));
   await bloco('branch_main', `/repos/${owner}/${nome}/branches/${'main'}`, token, (b) => ({
     protected: b.protected,

@@ -345,3 +345,42 @@ export function useGeoProviderHealth() {
     },
   });
 }
+
+/** O que `geo-admin` devolve ao cunhar/revogar token. */
+export interface GeoAdminTokenResult {
+  action: 'rotate-mapbox-token' | 'revoke-mapbox-token';
+  dry_run?: boolean;
+  would_change?: boolean;
+  token_id?: string;
+  token?: string;
+  revoked?: string[];
+  warnings?: string[];
+  message?: string;
+  error?: string;
+}
+
+/**
+ * Etapa 281: a rotacao de token da Mapbox existia na edge `geo-admin` mas nenhuma tela a
+ * chamava — o token vencia e o mapa parava sem ninguem conseguir agir pelo sistema.
+ * A edge exige papel admin; a tela so mostra o botao para admin (ver MapsSettingsPage).
+ */
+export function useRotateMapboxToken() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: {
+      action: 'rotate-mapbox-token' | 'revoke-mapbox-token';
+      dry_run?: boolean;
+      token_id?: string;
+      note?: string;
+    }): Promise<GeoAdminTokenResult> => {
+      const { data, error } = await supabase.functions.invoke('geo-admin', { body: input });
+      if (error) throw error;
+      const result = data as GeoAdminTokenResult;
+      if (result && result.error) throw new Error(result.error);
+      return result;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['geo'] });
+    },
+  });
+}

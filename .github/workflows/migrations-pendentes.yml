@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 concurrency:
@@ -34,7 +34,9 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       PROJECT_REF: iecgydonctmabiijadsf
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
 
       - name: Comparar repo com o ledger
         run: |
@@ -89,3 +91,33 @@ jobs:
             gh issue create --title "$titulo" --body "$corpo" --label migrations-pendentes >/dev/null
             echo "Issue criado."
           fi
+
+      # Etapa 111: mantem supabase/migrations-ledger.txt igual a producao. O gate
+      # migrations-gate do ci.yml roda em pull_request e nao pode receber o
+      # SUPABASE_ACCESS_TOKEN (check-pr-workflow-secrets.mjs), entao ele compara com
+      # este ledger. So este workflow, que roda em push na main, fala com a
+      # Management API. Sem alteracao = nenhum commit (o arquivo so muda de verdade
+      # quando alguem aplica migration).
+      - name: Versionar o ledger de producao
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp)
+          jq -n '{query: "SELECT version FROM supabase_migrations.schema_migrations ORDER BY version"}' \
+            | curl -sfS -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
+                -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @- \
+            | jq -r '.[].version' > "$tmp"
+          [ -s "$tmp" ] || { echo "::error::ledger de producao vazio ou inacessivel"; exit 1; }
+
+          if diff -q "$tmp" supabase/migrations-ledger.txt >/dev/null 2>&1; then
+            echo "Ledger versionado ja esta igual a producao." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          cp "$tmp" supabase/migrations-ledger.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add supabase/migrations-ledger.txt
+          git commit -q -m 'chore: sincroniza o ledger de migrations de producao'
+          git push origin HEAD:main
+          echo "Ledger versionado atualizado com $(wc -l < supabase/migrations-ledger.txt) migrations." >> "$GITHUB_STEP_SUMMARY"

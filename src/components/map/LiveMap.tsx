@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useMapSettings } from '@/hooks/useMapSettings';
 import { useEffectiveMapProvider } from '@/hooks/useMapProviderPolicy';
+import type { MapProvider } from '@/hooks/useMapSettings';
 import { MapSettingsPanel } from './MapSettingsPanel';
 import { type VehicleFilter, type StatusFilter } from './types';
 import { setupMapLayers, applyRasterOverlay, setExpectedRoute, setDriverTrail, type RasterProvider, type RoutePoint } from './mapLayers';
@@ -70,6 +71,10 @@ export function LiveMap({
   const historyLineRef = useRef<string | null>(null);
   const historyMarkersRef = useRef<mapboxgl.Marker[]>([]);
   const playbackMarkerRef = useRef<mapboxgl.Marker | null>(null);
+  // Etapa 227: o handler 'style.load' deixa de ser recriado a cada troca de estilo
+  // (o mapa nao e mais reinstanciado), entao ele le estes valores por ref.
+  const showTrafficRef = useRef(true);
+  const preferredProviderRef = useRef<MapProvider>('mapbox-dark');
 
   const [loading, setLoading] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -169,13 +174,16 @@ export function LiveMap({
       map.current.addControl(new mapboxgl.FullscreenControl(), 'top-right');
     }
 
+    // Etapa 227: le por ref. O mapa nao e mais reinstanciado ao trocar de estilo, entao o
+    // handler precisa do valor atual de trafego/overlay, nao o do momento da criacao.
     map.current.on('style.load', () => {
       if (!map.current) return;
-      setupMapLayers(map.current, showTraffic);
+      setupMapLayers(map.current, showTrafficRef.current);
       // Reaplica overlay raster (OSM/Esri) após qualquer troca de estilo base.
+      const atual = preferredProviderRef.current;
       const rasterProvider: RasterProvider =
-        preferredProvider === 'osm' ? 'osm'
-        : preferredProvider === 'esri-sat' ? 'esri-sat'
+        atual === 'osm' ? 'osm'
+        : atual === 'esri-sat' ? 'esri-sat'
         : null;
       applyRasterOverlay(map.current, rasterProvider, () => setRasterTileFailed(true));
     });
@@ -213,7 +221,27 @@ export function LiveMap({
       // rodam no ciclo seguinte e receberiam um mapa já destruído.
       map.current = null;
     };
-  }, [mapboxToken, tokenLoading, error, initialCenter, initialZoom, showControls, mapStyle, resetMarkers, isGoogleActive, showTraffic, preferredProvider]);
+    // Etapa 227: `mapStyle` fora das deps — trocar de estilo nao recria o mapa nem
+    // conta map load novo; o efeito seguinte aplica com setStyle.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapboxToken, tokenLoading, error, initialCenter, initialZoom, showControls, resetMarkers, isGoogleActive, showTraffic, preferredProvider]);
+
+  // Mantem as refs usadas pelo handler 'style.load' em dia (etapa 227).
+  useEffect(() => {
+    showTrafficRef.current = showTraffic;
+    preferredProviderRef.current = preferredProvider;
+  }, [showTraffic, preferredProvider]);
+
+  // Etapa 227: troca de estilo na propria instancia. As camadas/sources somem com o
+  // setStyle e voltam pelo handler 'style.load' do efeito de init.
+  const estiloInicial = useRef(mapStyle);
+  useEffect(() => {
+    if (mapStyle === estiloInicial.current) return;
+    estiloInicial.current = mapStyle;
+    const instancia = map.current;
+    if (!instancia || isGoogleActive) return;
+    instancia.setStyle(`mapbox://styles/mapbox/${mapStyle}`);
+  }, [mapStyle, isGoogleActive]);
 
   // Reactive raster overlay swap (OSM/Esri) sem reinstanciar o mapa.
   useEffect(() => {

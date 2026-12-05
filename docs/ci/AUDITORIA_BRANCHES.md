@@ -1,0 +1,94 @@
+# Auditoria de branches — nenhum trabalho de agente perdido
+
+Data: 2025-12-07 · Autor: sessão de execução do plano `docs/qa/04-PLANO.md`
+
+Este documento registra **como** se provou que as ~100 branches antigas não
+guarda trabalho pendente. Existe para que nenhuma sessão futura refaça a
+auditoria nem apague uma branch sem o mesmo critério.
+
+## O problema do critério errado
+
+`git rev-list origin/main..origin/<branch>` devolve **0** para *todas* as
+branches quando os merges foram por **squash** — o squash reescreve o commit,
+então nenhum commit da branch é ancestral da `main`, mesmo com o conteúdo já
+integrado. Por esse critério todas pareceriam "não absorvidas".
+
+O critério correto é **conteúdo**, não histórico.
+
+## Metodologia aplicada (3 filtros, em ordem)
+
+### Filtro 1 — `main` tem alguma linha que a branch não tem?
+
+```bash
+git diff "origin/main:$f" "origin/<branch>:$f" | grep -c '^+[^+]'
+```
+
+Conta as linhas que **existem na branch e não existem na `main`**. Zero
+significa que a `main` é superconjunto da branch em todos os arquivos tocados:
+nada a recuperar.
+
+Resultado: **3 branches** com zero linhas exclusivas.
+
+### Filtro 2 — a branch é uma versão mais antiga?
+
+Se, para todo arquivo tocado, a versão da `main` tem **linhas de tamanho igual ou
+maior** que a da branch, ela é uma fotografia do passado. As branches de
+"progresso" (`chore-progresso-*`, `docs-marca-*`) caem aqui: carregam o checklist
+com **menos** etapas marcadas que a `main`.
+
+| Branch | Etapas `[x]` |
+|---|---|
+| `main` | **253** |
+| `claude/chore-progresso-consolida-261204-2230` | 169 |
+| `copilot/chore-marca-etapa-011-260206-2030` | 161 |
+| `copilot/chore-progresso-onda5-261204-1330` | 135 |
+
+Resultado: **62 branches superadas** (a `main` tem a versão completa).
+
+### Filtro 3 — para os arquivos exclusivos, foi remoção proposital?
+
+Sobra o que existe na branch e **não existe** na `main`. Cada caso foi
+conferido no histórico de remoção:
+
+| Arquivo | Removido por | Por quê |
+|---|---|---|
+| `SwipeableApprovalCard.tsx` | #645 | sem nenhum consumidor |
+| `AuditReportGenerator.tsx` | #645 | sem nenhum consumidor |
+| `useApprovalActionsEnhanced.ts` | #645 | sem nenhum consumidor |
+| `useOfflineStorage.ts` | #645 | sem nenhum consumidor |
+| `circuitBreaker.ts` | #645 | sem nenhum consumidor |
+| `useDriverEvaluations.ts` | #682 (etapa 207) | cópia morta do cálculo de risco |
+| `apply-fixes/index.ts` | #598 (etapa 030) | edge de DDL destrutivo |
+| `seed-fix-rls/index.ts` | #598 (etapa 030) | edge de DDL destrutivo |
+| `20250102000002_cache_system_complete.sql` | #736 (etapa 271) | modelagem antiga aposentada |
+| `20251226000004_create_cache_views.sql` | #736 (etapa 271) | modelagem antiga aposentada |
+| `20261121201800_indices_alert_id_created_by.sql` | #736 (etapa 271) | modelagem antiga aposentada |
+
+Nenhum desses arquivos tem consumidor na `main` (conferido por `grep` do nome
+base em `src/` e `supabase/functions/`), e as 3 migrations aposentadas
+continuam **no ledger de produção** — ou seja, o histórico do banco está
+preservado.
+
+## Casos que exigiram leitura de código
+
+- **`fix-risk-rule-half-score`** e **`fix-avaliacao-failure-rate-percentual`**:
+  mexem no `evaluate-driver`. A `main` (linha 553) já **corrigiu e foi além** —
+  documenta "antes o motor aplicava metade" e agora soma o valor cheio da
+  regra (`riskAnalysis.score + ruleBonus`).
+- **`fix-mfa-auditoria`**: trazia `20261207120000_mfa_auditoria_corrigida.sql`
+  (etapa 096). A `main` tem `20261212090000_fix_mfa_sessions_contrato.sql`, que
+  corrige a mesma causa raiz de forma mais completa (superconjunto dos dois
+  contratos da tabela) e **já está aplicada em produção**.
+- **`fix-lockout-ip-server-side`** e **`feat-mfa-rotas-privilegio`**: os
+  arquivos exclusivos (`login-guard/*`) entraram pelo PR do próprio autor,
+  não por essas branches.
+
+## Veredito
+
+**Nenhuma branch contém trabalho de agente que não esteja na `main`.** As
+exclusões listadas são remoções deliberadas de código morto ou de risco,
+cobertas por PRs revisados.
+
+As branches não foram apagadas por esta sessão. Apagá-las é uma decisão de
+higiene separada e reversível (o GitHub mantém o SHA acessível por um tempo),
+mas o conteúdo já está íntegro na `main`.

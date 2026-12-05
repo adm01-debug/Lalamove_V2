@@ -260,23 +260,41 @@ export function useTopDrivers(
 // ============================================================================
 
 /**
+ * Etapa 249: a materialized view so tem linha para dia com movimento, entao
+ * `slice(0, 7)` pegava as sete linhas mais recentes — que podem cobrir semanas —
+ * e o card "Pedidos (7d)" somava um mes inteiro. O recorte tem de ser por data.
+ */
+export function janelaDeDias<T extends { date: string }>(
+  linhas: T[],
+  dias = 7,
+  hoje: Date = new Date(),
+): T[] {
+  const inicio = new TZDate(hoje, 'America/Sao_Paulo');
+  inicio.setDate(inicio.getDate() - (dias - 1));
+  const inicioISO = format(inicio, 'yyyy-MM-dd');
+  return linhas.filter((m) => (m.date ?? '') >= inicioISO);
+}
+
+/**
  * Hook para métricas agregadas do dashboard
  * Calcula totais e médias a partir dos dados cacheados
  */
 export function useDashboardSummary() {
   const { data } = useCachedStats();
   
+  const ultimos7 = janelaDeDias(data.deliveryMetrics, 7);
+
   const summary = {
     // Driver metrics
     totalDrivers: data.driverStats.length,
     activeDrivers: data.driverStats.filter(d => d.last_delivery_at).length,
     avgDriverRating: data.driverStats.reduce((acc, d) => acc + (d.avg_rating || 0), 0) / data.driverStats.length || 0,
     
-    // Delivery metrics (last 7 days)
-    last7Days: data.deliveryMetrics.slice(0, 7),
-    totalOrders: data.deliveryMetrics.slice(0, 7).reduce((acc, m) => acc + m.total_orders, 0),
-    completedOrders: data.deliveryMetrics.slice(0, 7).reduce((acc, m) => acc + m.completed_orders, 0),
-    totalRevenue: data.deliveryMetrics.slice(0, 7).reduce((acc, m) => acc + m.total_value, 0),
+    // Delivery metrics (last 7 days) — recorte por data, nao por quantidade de linhas
+    last7Days: ultimos7,
+    totalOrders: ultimos7.reduce((acc, m) => acc + m.total_orders, 0),
+    completedOrders: ultimos7.reduce((acc, m) => acc + m.completed_orders, 0),
+    totalRevenue: ultimos7.reduce((acc, m) => acc + m.total_value, 0),
     
     // Hourly trends (last 24h)
     last24Hours: data.hourlyMetrics,

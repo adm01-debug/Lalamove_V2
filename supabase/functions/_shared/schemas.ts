@@ -1020,6 +1020,23 @@ const geoAdminV1 = z.discriminatedUnion("action", [
 ]);
 const geoAdminV2 = geoAdminV1;
 
+// ── login-guard ──────────────────────────────────────────────────────
+
+// Etapa 123: o IP e lido na edge (nunca aceito do browser); o corpo so diz
+// qual acao de lockout executar e para qual e-mail. Espelha o `REQUEST` de
+// supabase/functions/login-guard/index.ts — mesmo discriminatedUnion, mesmo
+// trim/lowercase e mesmo teto de 320 caracteres do RFC 5321.
+const loginGuardEmail = z.string().trim().toLowerCase().email("email inválido").max(320);
+const LOGIN_GUARD_ACTIONS = ["check", "record", "clear"] as const;
+
+const loginGuardV1 = z.discriminatedUnion("action", [
+  z.object({ action: z.literal(LOGIN_GUARD_ACTIONS[0]), email: loginGuardEmail }),
+  z.object({ action: z.literal(LOGIN_GUARD_ACTIONS[1]), email: loginGuardEmail }),
+  z.object({ action: z.literal(LOGIN_GUARD_ACTIONS[2]), email: loginGuardEmail }),
+]);
+
+const loginGuardV2 = loginGuardV1;
+
 // ── Registro central de contratos ────────────────────────────────────────────
 
 export type ContractName =
@@ -1048,7 +1065,8 @@ export type ContractName =
   | "job-worker"
   | "lalamove-api"
   | "lalamove-uapi"
-  | "geo-admin";
+  | "geo-admin"
+  | "login-guard";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1088,6 +1106,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "lalamove-api": { v1: lalamoveApiV1, v2: lalamoveApiV2 },
   "lalamove-uapi": { v1: lalamoveUapiV1, v2: lalamoveUapiV2 },
   "geo-admin": { v1: geoAdminV1, v2: geoAdminV2 },
+  "login-guard": { v1: loginGuardV1, v2: loginGuardV2 },
 };
 
 /**

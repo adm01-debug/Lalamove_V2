@@ -78,6 +78,15 @@ verify_jwt = true
 [functions.bitrix24-sync]
 verify_jwt = true
 
+# bitrix24-oauth-callback: retorno do OAuth do Bitrix24 (etapa 280, M-142). O
+# Bitrix24 devolve o navegador com GET e sem header Authorization — com
+# verify_jwt = true o gateway respondia 401 e a integracao nunca conectava.
+# Publica por natureza; a autorizacao e o `state` HMAC emitido por get_auth_url
+# (que continua atras do verify_jwt de bitrix24-sync) e o dominio vem so do
+# secret BITRIX24_DOMAIN, nunca da requisicao.
+[functions.bitrix24-oauth-callback]
+verify_jwt = false
+
 # geo-gateway: camada única de acesso a provedores de mapa (Mapbox/Google) — lê geo_settings, mede
 # custo em geo_usage e usa o token Mapbox de servidor. Sem auth qualquer caller gastaria a cota paga.
 # O front chama via supabase.functions.invoke() (JWT da sessão); edges internas usam service_role.
@@ -99,5 +108,15 @@ verify_jwt = true
 # telemetry-csp-report: coletor do header Content-Security-Policy-Report-Only de vercel.json.
 # O navegador nao envia JWT em relatorio de CSP, entao a funcao e publica por natureza; o
 # limite de corpo (8 KB), o rate limit por IP e a ausencia de persistencia estao no codigo.
+# mfa-session-log: grava a sessao MFA verificada na trilha de auditoria
+# mfa_sessions (etapa 096). Exige JWT porque o user_id vem do token, nunca
+# do corpo — o front so avisa que a verificacao deu certo.
+[functions.mfa-session-log]
+verify_jwt = true
+# login-guard: le o IP real do header x-forwarded-for e chama as RPCs v2 de
+# lockout (etapa 123). Publica por natureza: roda enquanto o usuario ainda tenta
+# entrar, sem JWT. O corpo nunca escolhe o IP — so o header conta.
+[functions.login-guard]
+verify_jwt = false
 [functions.telemetry-csp-report]
 verify_jwt = false

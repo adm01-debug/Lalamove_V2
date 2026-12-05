@@ -27,6 +27,7 @@ import {
   useGeoLatency,
   useUpdateGeoBudget,
   useUpdateGeoSetting,
+  useRotateMapboxToken,
   type GeoBudgetRow,
   type GeoDefaultsRow,
   type GeoFunction,
@@ -167,6 +168,7 @@ export default function MapsSettingsPage() {
   const health = useGeoProviderHealth();
   const defaults = useGeoDefaults();
   const updateDefaults = useUpdateGeoDefaults();
+  const rotateToken = useRotateMapboxToken();
 
   /** Falha em qualquer consulta geo: painel de erro com retry evita tela vazia sem explicação. */
   const geoFailed =
@@ -922,6 +924,65 @@ export default function MapsSettingsPage() {
           )}
         </CardContent>
       </Card>
+
+      {/* Credencial da Mapbox (etapa 281) */}
+      {canWrite && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <ShieldAlert className="w-4 h-4" /> Credencial da Mapbox
+            </CardTitle>
+            <CardDescription>
+              O token de servidor que desenha o mapa e calcula rota tem validade. Cunhar um novo
+              substitui o antigo; revogar sem cunhar derruba o mapa na hora. Sempre rode a
+              simulação antes.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="text-xs text-muted-foreground">
+              O token novo é gravado como secret da função; a revogação do antigo acontece depois,
+              quando ele já foi substituído.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                disabled={rotateToken.isPending}
+                onClick={() =>
+                  rotateToken.mutate(
+                    { action: 'rotate-mapbox-token', dry_run: true },
+                    {
+                      onSuccess: (r) =>
+                        toast.success(
+                          r.would_change === false
+                            ? 'Nada a fazer: o token atual confere com a Mapbox.'
+                            : 'Simulação ok: há mudança a aplicar.',
+                        ),
+                      onError: (e: Error) => toast.error(`Simulação falhou: ${e.message}`),
+                    },
+                  )
+                }
+              >
+                {rotateToken.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                Simular rotação
+              </Button>
+              <Button
+                disabled={rotateToken.isPending}
+                onClick={() =>
+                  rotateToken.mutate(
+                    { action: 'rotate-mapbox-token' },
+                    {
+                      onSuccess: () => toast.success('Token rotacionado e gravado como secret.'),
+                      onError: (e: Error) => toast.error(`Rotação falhou: ${e.message}`),
+                    },
+                  )
+                }
+              >
+                Cunhar novo token
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Matriz de paridade (etapa 70) */}
       <Card>

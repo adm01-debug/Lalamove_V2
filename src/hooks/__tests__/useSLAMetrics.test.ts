@@ -53,6 +53,31 @@ function createWrapper() {
 }
 
 describe('useSLAMetrics', () => {
+
+  it('etapa 248: conta motoristas distintos, nao linhas de rastreamento', async () => {
+    // Um motorista com dois pedidos em curso: active_tracking tem duas linhas.
+    const tracking = [
+      { driver_id: 'd1', is_stopped: false, is_on_route: true, speed: 30 },
+      { driver_id: 'd1', is_stopped: false, is_on_route: true, speed: 25 },
+      { driver_id: 'd2', is_stopped: true, is_on_route: false, speed: 0 },
+    ];
+
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
+      if (table === 'active_tracking') return chainable({ data: tracking, error: null });
+      return chainable({ data: [], error: null });
+    });
+    mockRpc([slaRow()]);
+
+    const { useSLAMetrics } = await import('../useSLAMetrics');
+    const { result } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
+
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data!.activeDrivers).toBe(2);
+    // O card "parados" continua por pedido? Nao: segue o motorista parado (d2).
+    expect(result.current.data!.stoppedDrivers).toBe(1);
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     vi.resetModules();
@@ -60,8 +85,8 @@ describe('useSLAMetrics', () => {
 
   it('consome a agregacao do banco em vez de baixar as linhas', async () => {
     const tracking = [
-      { is_stopped: false, is_on_route: true, speed: 30 },
-      { is_stopped: true, is_on_route: false, speed: 0 },
+      { driver_id: 'd1', is_stopped: false, is_on_route: true, speed: 30 },
+      { driver_id: 'd2', is_stopped: true, is_on_route: false, speed: 0 },
     ];
     const alerts = [{ severity: 'CRITICAL' }, { severity: 'WARNING' }, { severity: 'WARNING' }];
 
@@ -174,5 +199,33 @@ describe('useSLAMetrics', () => {
     await vi.waitFor(() => expect(result.current.isError).toBe(true));
     expect(result.current.data).toBeUndefined();
     expect((result.current.error as { message: string }).message).toBe('permission denied');
+  });
+});
+
+describe('etapa 223 — canal realtime nao e recriado a cada render', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.resetModules();
+  });
+
+  it('entrega o mesmo callback ao canal em renders sucessivos', async () => {
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
+      chainable({ data: [], error: null }),
+    );
+    mockRpc([slaRow()]);
+
+    const realtime = await import('../useRealtimeSubscriptions');
+    const { useSLAMetrics } = await import('../useSLAMetrics');
+    const { result, rerender } = renderHook(() => useSLAMetrics(), { wrapper: createWrapper() });
+
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    rerender();
+    rerender();
+
+    const chamadas = vi.mocked(realtime.useSLAMetricsRealtime).mock.calls;
+    expect(chamadas.length).toBeGreaterThanOrEqual(3);
+    const primeiro = chamadas[0][0];
+    for (const [cb] of chamadas) expect(cb).toBe(primeiro);
   });
 });

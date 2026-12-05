@@ -17,7 +17,7 @@ Script PowerShell extraiu todos os `export function use*` de `src/hooks/*` e tes
 
 ## Coberto por outra PR aberta (nao tocar)
 
-- `useCreateAlertConfiguration` / `useDeleteAlertConfiguration` / `useUpdateAlertConfiguration` — a **PR #119** ja wireia na `AlertConfigurationsPage.tsx`. Aparecem como orfaos apenas porque a main ainda nao a recebeu.
+- `useCreateAlertConfiguration` / `useDeleteAlertConfiguration` / `useUpdateAlertConfiguration` — **já wireados na `main`** em `src/pages/AlertConfigurationsPage.tsx:3` (import) e `:56` (uso), recuperados pela PR #256 (`1e2d9ce`); o card da tela é `src/pages/alert-configurations/AlertConfigCard.tsx:96-97`.
 
 ## Adiado por decisao de produto (nao wirear)
 

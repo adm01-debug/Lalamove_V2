@@ -14,7 +14,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-vi.mock('@/lib/bitrix-config', () => ({ isBitrixConfigured: () => false }));
+const bitrixConfig = vi.hoisted(() => ({ on: false }));
+vi.mock('@/lib/bitrix-config', () => ({ isBitrixConfigured: () => bitrixConfig.on }));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), warning: vi.fn(), success: vi.fn() } }));
 
@@ -222,5 +223,116 @@ describe('AddressAutocomplete — origem do resultado (etapa 316 do plano Mapbox
     await waitFor(() => expect(screen.getByText('Rua Google')).toBeTruthy());
     expect(screen.getByText('GOOGLE')).toBeTruthy();
     expect(screen.getByText('MAPBOX')).toBeTruthy();
+  });
+});
+
+describe('AddressAutocomplete — endereco ja conhecido (etapa 231)', () => {
+  /** `useFrequentAddresses` le pedidos; o componente so mostra o bloco a partir de 3 caracteres. */
+  const linha = {
+    pickup_address: 'Rua XV de Novembro, 100',
+    pickup_latitude: -25.4284,
+    pickup_longitude: -49.2733,
+    delivery_address: null,
+    delivery_latitude: null,
+    delivery_longitude: null,
+  };
+
+  function pedidos(data: unknown[]) {
+    orderQueryMock.mockReturnValue({
+      select: () => ({
+        gte: () => ({
+          order: () => ({ limit: () => Promise.resolve({ data, error: null }) }),
+        }),
+      }),
+    });
+  }
+
+  async function digitar(texto: string) {
+    const campo = screen.getByRole('combobox');
+    fireEvent.focus(campo);
+    fireEvent.change(campo, { target: { value: texto } });
+  }
+
+  beforeEach(() => {
+    invokeMock.mockReset();
+    orderQueryMock.mockReset();
+    invokeMock.mockResolvedValue({ data: { results: [] }, error: null });
+  });
+
+  it('escolher em "Ja usados" entrega a coordenada ja gravada ao formulario', async () => {
+    pedidos([linha]);
+    const onAddressSelected = vi.fn();
+    render(
+      <AddressAutocomplete value="" onChange={() => {}} onAddressSelected={onAddressSelected} />,
+      { wrapper },
+    );
+
+    await digitar('Rua XV');
+    const opcao = await screen.findByRole('option', { name: /Rua XV de Novembro, 100/ });
+    fireEvent.click(opcao);
+
+    // Sem a coordenada o pedido sai so com texto e a Lalamove refaz a localizacao.
+    expect(onAddressSelected).toHaveBeenCalledWith(
+      expect.objectContaining({
+        formatted: 'Rua XV de Novembro, 100',
+        location: { lat: -25.4284, lng: -49.2733 },
+      }),
+    );
+  });
+
+  it('o ponto emitido nao e apagado pelo onChange do proprio campo', async () => {
+    // O dialogo de pedido zera o geo quando o texto recebido difere do `formatted`.
+    pedidos([linha]);
+    const recebido: { texto?: string; geo?: { formatted: string } } = {};
+    const onChange = vi.fn((v: string) => { recebido.texto = v; });
+    const onAddressSelected = vi.fn((g: { formatted: string }) => { recebido.geo = g; });
+    render(
+      <AddressAutocomplete value="" onChange={onChange} onAddressSelected={onAddressSelected} />,
+      { wrapper },
+    );
+
+    await digitar('Rua XV');
+    const opcao = await screen.findByRole('option', { name: /Rua XV de Novembro, 100/ });
+    fireEvent.click(opcao);
+
+    expect(recebido.geo?.formatted).toBe(recebido.texto);
+    expect(recebido.geo?.formatted).toBe('Rua XV de Novembro, 100');
+  });
+
+  it('escolher no CRM emite o endereco mesmo sem coordenada', async () => {
+    // A busca de CRM so roda com o Bitrix configurado.
+    bitrixConfig.on = true;
+    noOrders();
+    invokeMock.mockResolvedValue({
+      data: {
+        results: [
+          {
+            id: 'c1',
+            source_table: 'companies',
+            display_name: 'ACME Comercio Ltda',
+            address: 'Rua do CRM, 50',
+            full_address: 'Rua do CRM, 50 — São Paulo/SP',
+          },
+        ],
+      },
+      error: null,
+    });
+    const onAddressSelected = vi.fn();
+    render(
+      <AddressAutocomplete value="" onChange={() => {}} onAddressSelected={onAddressSelected} />,
+      { wrapper },
+    );
+
+    await digitar('ACME');
+    const opcao = await screen.findByRole('option', { name: /ACME Comercio Ltda/ });
+    fireEvent.click(opcao);
+
+    expect(onAddressSelected).toHaveBeenCalledWith(
+      expect.objectContaining({
+        formatted: 'Rua do CRM, 50 — São Paulo/SP',
+        location: null,
+      }),
+    );
+    bitrixConfig.on = false;
   });
 });

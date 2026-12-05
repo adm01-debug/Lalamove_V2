@@ -1,13 +1,13 @@
 import { useState, useMemo } from 'react';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
-import { HighlightText } from '@/components/ui/highlight-match';
+import { bucketsPorHora } from '@/hooks/rateLimitChart';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Shield, Ban, Check, Clock, Globe, Activity, 
   Plus, Search, Trash2, MoreVertical, AlertTriangle,
   Loader2
 } from 'lucide-react';
-import { formatDistanceToNow, format } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -48,6 +48,7 @@ import { QueryState } from '@/components/ui/query-state';
 export default function RateLimitDashboardPage() {
   const {
     rateLimitLogs,
+    rateLimitWindow,
     logsPage,
     page,
     pageSize,
@@ -75,11 +76,8 @@ export default function RateLimitDashboardPage() {
   const [whitelistData, setWhitelistData] = useState({ ip: '', description: '', cidrRange: '' });
 
   // Preparar dados para o gráfico
-  const chartData = rateLimitLogs?.slice(0, 24).reverse().map((log, index) => ({
-    time: format(new Date(log.created_at), 'HH:mm'),
-    requests: log.request_count,
-    blocked: log.blocked ? 1 : 0,
-  })) || [];
+  // Etapa 252: buckets horarios reais da janela de 24h, somando request_count.
+  const chartData = useMemo(() => bucketsPorHora(rateLimitWindow ?? []), [rateLimitWindow]);
 
   // Fuzzy search with Fuse.js for blocked IPs - with match highlighting
   const blockedIPSearchKeys = useMemo(() => ['ip_address', 'reason'], []);
@@ -248,7 +246,7 @@ export default function RateLimitDashboardPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                  <XAxis dataKey="time" className="text-xs" />
+                  <XAxis dataKey="label" className="text-xs" interval="preserveStartEnd" />
                   <YAxis className="text-xs" />
                   <Tooltip 
                     contentStyle={{ 

@@ -22,8 +22,8 @@ jobs:
     timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -41,8 +41,8 @@ jobs:
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -55,8 +55,8 @@ jobs:
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -69,9 +69,26 @@ jobs:
           CI: 'true'
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # Etapa 027 (1): redigir ANTES do upload. `playwright.config.ts` usa trace
+      # `on-first-retry` com retries 2 em CI, entao o trace do retry carrega o token; o
+      # relatorio HTML tambem embute o error-context com o valor digitado no campo de senha.
+      # Hoje a unica credencial do job e a chave publicavel (que vai no bundle de qualquer
+      # forma), mas o passo ja fica pronto para quando a sessao autenticada for injetada.
+      - name: Redigir segredos do relatorio do Playwright
+        if: ${{ !cancelled() && hashFiles('playwright-report/**') != '' }}
+        id: redigir
+        run: >-
+          node scripts/ci/redigir-relatorio.mjs playwright-report
+          --segredo-env=VITE_SUPABASE_PUBLISHABLE_KEY
+        env:
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # Etapa 027: a regra "injetou sessao, redija o relatorio" nao pode depender de
+      # memoria humana. Este guarda ja conhece os dois nomes de sessao do E2E.
+      - name: Report do Playwright so sobe redigido
+        run: node scripts/ci/check-e2e-artifact-secrets.mjs
       - name: Upload Playwright report
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.redigir.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report
           path: playwright-report/
@@ -84,8 +101,8 @@ jobs:
     runs-on: ubuntu-24.04
     needs: [test, contract-tests]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -97,10 +114,10 @@ jobs:
     name: Guarda AGENTS.md / docs/agentes
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -137,12 +154,160 @@ jobs:
       - name: Confere a quarentena de E2E (prazo e forma)
         run: node scripts/ci/check-quarantine.mjs
 
+  # Etapa 274 (M-138): os quatro guardas de seguranca existiam no disco e nenhum
+  # rodava aqui — so os testes unitarios deles, com fixtures sinteticas, o que
+  # passa mesmo quando o repositorio esta exposto. Agora cada um varre o repo de
+  # verdade. Um job separado (e nao um lote com os 28) porque
+  # check-test-inventory e check-workflow-pins falham hoje por motivo alheio ao
+  # PR e deixariam a main vermelha sem relacao com a mudanca.
+  # Reverter = remover este job e o check nao fica mais entre o merge e producao.
+  guards-seguranca:
+    timeout-minutes: 15
+    name: Guardas de seguranca (bundle, e2e, edge, workflow)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      # check-bundle-secrets varre o dist/: precisa do build.
+      - run: npm run build
+      - name: Bundle nao carrega segredo (service_role, .env de producao)
+        run: node scripts/ci/check-bundle-secrets.mjs
+      - name: Artefato de E2E nao publica credencial
+        run: node scripts/ci/check-e2e-artifact-secrets.mjs
+      - name: Edge nao expoe stack ou mensagem interna
+        run: node scripts/ci/check-edge-error-exposure.mjs
+      - name: Workflow de PR nao recebe secret privilegiado
+        run: node scripts/ci/check-pr-workflow-secrets.mjs
+
+  guards-perimetro:
+    timeout-minutes: 15
+    name: Guardas de perimetro (pins, invariantes, matriz edge, settings)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Jobs de gate e upload-artifact intactos
+        run: node scripts/ci/workflow-invariants.mjs
+      - name: Action de repositorio autorizado e fixada por SHA
+        run: node scripts/ci/check-workflow-pins.mjs
+      - name: Cada SHA fixado e o commit real da tag do comentario
+        run: node scripts/ci/check-workflow-pins-resolvem.mjs
+      - name: Matriz edge x tabela atualizada
+        run: node scripts/ci/gerar-matriz-edge-tabela.mjs --check
+      # Etapa 161: o inventario e o mapa que um agente le para saber o que existe.
+      # Sem este gate ele apontava 20 problemas ja corrigidos e escondia rotas novas.
+      - name: Inventario de rotas atualizado
+        run: node scripts/inventario/gerar-rotas.mjs --check
+      # O guard le process.env.GITHUB_TOKEN e sem ele sai fail-closed. Vem do
+      # contexto `github.token`, nao de `secrets.GITHUB_TOKEN`: o
+      # check-pr-workflow-secrets barra qualquer `secrets.*` fora da allowlist em
+      # workflow de PR (ele nao distingue o token efemero do run de uma credencial
+      # privilegiada) e passaria a barrar o proprio ci.yml. `github.token` e o
+      # mesmo valor, com a mesma permissao read-only padrao em pull_request.
+      - name: Perimetro do repositorio igual ao baseline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/github-settings-guard.mjs
+
+  guards-qualidade:
+    timeout-minutes: 25
+    name: Guardas de qualidade (lint, tipos, a11y, i18n, bundle)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      # bundle-budget le o dist/ medido; os ratchets so comparam codigo.
+      - run: npm run build
+      - name: Lint nao ganha divida nova
+        run: node scripts/ci/lint-ratchet.mjs --base origin/main
+      - name: Tipos nao ganham erro novo
+        run: node scripts/ci/typecheck-ratchet.mjs
+      - name: Nenhum any implicito novo
+        run: node scripts/ci/implicit-any-ratchet.mjs
+      - name: Nenhum botao sem nome acessivel novo
+        run: node scripts/ci/a11y-button-name-ratchet.mjs
+      - name: Locales em paridade de chaves
+        run: node scripts/ci/check-i18n-parity.mjs
+      - name: Bundle inicial dentro do budget
+        run: node scripts/ci/bundle-budget.mjs
+
+  # Etapa 111 (M-032): a migration era aplicada a mao, digitando o nome do arquivo,
+  # enquanto o codigo subia sozinho no merge. Esquecer nao dava erro: dava codigo novo
+  # rodando sobre tabela e funcao velhas em producao. Agora, se a PR traz migration que
+  # ainda nao esta no ledger de producao, este required check fica vermelho e diz o
+  # nome do arquivo e o caminho (Actions -> Apply Migrations). O ledger de producao e
+  # versionado em supabase/migrations-ledger.txt, e o workflow migrations-pendentes.yml
+  # (roda so em push na main, onde o token privilegiado e permitido) o mantem igual a
+  # tabela supabase_migrations.schema_migrations.
+  migrations-gate:
+    timeout-minutes: 5
+    name: Migrations da PR ja estao em producao
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Comparar migrations da PR com o ledger versionado
+        run: |
+          set -euo pipefail
+          # Este job roda em pull_request e NAO pode receber o SUPABASE_ACCESS_TOKEN
+          # (check-pr-workflow-secrets.mjs bloqueia secret privilegiado em PR). Por
+          # isso compara com o ledger versionado, nao com a Management API.
+          LEDGER=supabase/migrations-ledger.txt
+          if [ ! -f "$LEDGER" ]; then
+            echo "::error::$LEDGER ausente: sem ele o gate nao consegue comparar com a producao e nao pode passar em falso."
+            exit 1
+          fi
+          [ -s "$LEDGER" ] || { echo "::error::$LEDGER vazio"; exit 1; }
+
+          pendentes=""
+          for path in supabase/migrations/*.sql; do
+            [ -e "$path" ] || continue
+            base=$(basename "$path")
+            version="${base%%_*}"
+            grep -qx "$version" "$LEDGER" || pendentes="$pendentes $base"
+          done
+          pendentes=$(echo "$pendentes" | xargs)
+
+          if [ -z "$pendentes" ]; then
+            echo "Toda migration do repo esta no ledger de producao." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          qtd=$(echo "$pendentes" | wc -w)
+          {
+            echo "### $qtd migration(oes) nesta branch ainda nao estao em producao"
+            echo ""
+            for m in $pendentes; do
+              echo "- \`$m\` ($(wc -l < "supabase/migrations/$m") linhas)"
+            done
+            echo ""
+            echo "Aplicar com **Actions -> Apply Migrations (manual)**, informando os nomes acima nesta ordem. Depois rode este job de novo."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::$qtd migration(oes) sem registro no ledger de producao:$pendentes"
+          exit 1
   security:
     timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -163,9 +328,9 @@ jobs:
     name: Deno Contract Tests
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Deno
-        uses: denoland/setup-deno@v2
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: v1.x
       # Login por biometria: verifica assinatura ECDSA real, origin, rpId,
@@ -281,7 +446,7 @@ jobs:
       PGUSER: postgres
       PGPASSWORD: x
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run SQL geo trigger harness
         run: bash supabase/tests/run.sh
 
@@ -294,9 +459,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: contract-tests
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Deno
-        uses: denoland/setup-deno@v2
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: v1.x
       - name: Write .env for integration tests
@@ -314,6 +479,7 @@ jobs:
 
   geo-sql-tests:
     timeout-minutes: 30
+    # Nome fixado pelo required status check da main (branches/main/protection).
     name: Geo geometry SQL tests
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
@@ -331,22 +497,26 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v7
-      - name: Create geometry functions from the geo_foundation migration
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Rodar os asserts de geometria (haversine, ponto-segmento, polilinha)
         env:
           PGPASSWORD: postgres
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGDATABASE: geotest
+          GEO_ONLY: '1'
         run: |
-          # Só as funções puras de geometria: elas não dependem de auth/alert_type,
-          # então rodam num Postgres limpo. Etapa 17 do plano Google Maps.
-          sed -n '277,345p' supabase/migrations/20261122130100_geo_foundation.sql \
-            | psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1
-      - name: Run known-value asserts
-        env:
-          PGPASSWORD: postgres
-        run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_functions.test.sql
+          # O harness monta o schema minimo, regenera 01_functions.sql com o codigo
+          # literal das migrations (entao nunca fica defasado) e roda os cenarios.
+          # GEO_ONLY=1 roda so supabase/tests/geo_functions.test.sql, que era o job
+          # "Geo geometry SQL tests" da main. Os 7 asserts vieram preservados de la
+          # em vez de serem perdidos na consolidacao dos jobs geo.
+          bash supabase/tests/run.sh
 
   geo-trigger-sql-tests:
     timeout-minutes: 30
+    # Nome fixado pelo required status check da main (branches/main/protection).
     name: Geo trigger SQL tests
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
@@ -364,23 +534,13 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v7
-      - name: Create the schema the geo trigger depends on
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Rodar os cenarios do trigger geo_evaluate_tracking
         env:
           PGPASSWORD: postgres
-        run: |
-          # O trigger geo_evaluate_tracking toca lalamove_orders, active_tracking,
-          # alerts e job_queue, então precisa de um schema mínimo antes das
-          # funções da migration. Etapa 64 do plano Google Maps.
-          MIG=supabase/migrations/20261122130100_geo_foundation.sql
-          psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1 \
-            -f supabase/tests/fixtures/geo_trigger_schema.sql
-          for range in 277,341 347,387 389,533; do
-            sed -n "${range}p" "$MIG" \
-              | psql -h localhost -U postgres -d geotest -q -v ON_ERROR_STOP=1
-          done
-      - name: Run geo trigger behaviour asserts
-        env:
-          PGPASSWORD: postgres
-        run: psql -h localhost -U postgres -d geotest -v ON_ERROR_STOP=1 -f supabase/tests/geo_trigger.test.sql
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGDATABASE: geotest
+        run: bash supabase/tests/run.sh
 

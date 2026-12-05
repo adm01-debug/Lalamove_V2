@@ -5,6 +5,10 @@ import { toast } from 'sonner';
 
 export const RATE_LIMIT_PAGE_SIZE = 100;
 
+// Etapa 252: o grafico de 24h precisava da janela inteira, nao de 100 linhas.
+export const RATE_LIMIT_CHART_HOURS = 24;
+export const RATE_LIMIT_CHART_MAX_ROWS = 5000;
+
 export interface RateLimitPage {
   rows: RateLimitLog[];
   count: number;
@@ -35,6 +39,21 @@ async function fetchRateLimitLogs(page: number, pageSize: number): Promise<RateL
     count: rowsResult.count ?? 0,
     blockedCount: blockedResult.count ?? 0,
   };
+}
+
+// Etapa 252 (M-128): linhas das ultimas 24h para o grafico. Antes o grafico
+// pegava `slice(0, 24)` da pagina — os 24 registros mais recentes, rotulados
+// "ultimas 24 horas" — e lia `request_count` enquanto os KPIs liam linhas.
+async function fetchRateLimitWindow(): Promise<RateLimitLog[]> {
+  const inicio = new Date(Date.now() - RATE_LIMIT_CHART_HOURS * 3600 * 1000);
+  const { data, error } = await supabase
+    .from('rate_limit_logs')
+    .select('created_at, request_count, blocked')
+    .gte('created_at', inicio.toISOString())
+    .order('created_at', { ascending: true })
+    .limit(RATE_LIMIT_CHART_MAX_ROWS);
+  if (error) throw error;
+  return (data ?? []) as RateLimitLog[];
 }
 
 export interface RateLimitLog {
@@ -90,6 +109,12 @@ export function useRateLimiting() {
     queryFn: () => fetchRateLimitLogs(page, pageSize),
   });
   const rateLimitLogs = logsPage?.rows;
+
+  const { data: rateLimitWindow, isError: windowFailed } = useQuery({
+    queryKey: ['rate-limit-window', RATE_LIMIT_CHART_HOURS],
+    queryFn: fetchRateLimitWindow,
+    refetchInterval: 60 * 1000,
+  });
 
   // Buscar IPs bloqueados
   const { data: blockedIPs, isLoading: blockedLoading, isError: blockedFailed, error: blockedError, refetch: refetchBlocked } = useQuery({
@@ -256,6 +281,7 @@ export function useRateLimiting() {
   return {
     // Data
     rateLimitLogs,
+    rateLimitWindow,
     logsPage,
     page,
     pageSize,
@@ -264,7 +290,7 @@ export function useRateLimiting() {
     ipWhitelist,
     stats,
     isLoading: logsLoading || blockedLoading || whitelistLoading,
-    isError: logsFailed || blockedFailed || whitelistFailed,
+    isError: logsFailed || blockedFailed || whitelistFailed || windowFailed,
     error: logsError ?? blockedError ?? whitelistError,
     refetch: () => Promise.all([refetchLogs(), refetchBlocked(), refetchWhitelist()]),
 

@@ -268,7 +268,15 @@ export function createStoppedMarkerElement(tracking: TrackingData, durationMin: 
   return el;
 }
 
+/** Balao do motorista com instancia propria (criacao inicial do marcador). */
 export function createDriverPopup(tracking: TrackingData): mapboxgl.Popup {
+  const popup = new mapboxgl.Popup({ offset: 30, closeButton: true, className: 'custom-popup' });
+  popup.setDOMContent(criarConteudoDriverPopup(tracking));
+  return popup;
+}
+
+/** So o markup do balao. Usado tambem por `criarConteudoDriverPopup`. */
+export function createDriverPopupHTML(tracking: TrackingData): string {
   const driverName = tracking.driver?.name || 'Motorista';
   const vehicleType = tracking.driver?.vehicle_type || 'MOTORCYCLE';
   const orderId = tracking.order?.internal_order_id || tracking.order?.lalamove_id || tracking.order_id;
@@ -288,9 +296,17 @@ export function createDriverPopup(tracking: TrackingData): mapboxgl.Popup {
   // mapbox-gl so cria o container quando o popup entra no mapa — `getElement()`
   // devolvia `undefined`, o `if (!root) return` disparava, os dois botoes ficavam
   // sem listener e 'Trajeto'/'Google' nao faziam nada.
-  const popup = new mapboxgl.Popup({ offset: 30, closeButton: true, className: 'custom-popup' });
-  const root = document.createElement('div');
-  root.innerHTML = `
+  //
+  // Etapa 077: o conteudo vai como no DOM (setDOMContent) e os listeners sao anexados a
+  // ESSE no agora. Antes usavamos `popup.getElement()` depois de `setHTML`, mas o
+  // mapbox-gl so cria o container quando o popup entra no mapa — `getElement()`
+  // devolvia `undefined`, o `if (!root) return` disparava, os dois botoes ficavam
+  // sem listener e 'Trajeto'/'Google' nao faziam nada.
+  //
+  // Etapa 226: o markup fica aqui, isolado do no. Atualizar o balao aberto exige trocar
+  // so o conteudo (`setDOMContent`) e reconstruir a partir daqui — substituir a
+  // instancia com `setPopup` fechava o balao a cada 5 s.
+  return `
     <div style="background:linear-gradient(145deg,#1a1a2e,#16162a);color:white;padding:16px;border-radius:12px;min-width:280px;font-family:system-ui;box-shadow:0 8px 32px rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.1);">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1);">
         <div style="width:44px;height:44px;background:${vehicleColors[vehicleType] || '#00d9ff'};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;">${vehicleIcons[vehicleType] || '🚗'}</div>
@@ -325,9 +341,14 @@ export function createDriverPopup(tracking: TrackingData): mapboxgl.Popup {
 
     </div>
   `;
-  popup.setDOMContent(root);
+}
 
-  // Delegação num unico listener preso ao no: o popup e recriado a cada atualizacao de
+/** Conteudo (no DOM + listener de delegacao) do balao do motorista. */
+export function criarConteudoDriverPopup(tracking: TrackingData): HTMLDivElement {
+  const root = document.createElement('div');
+  root.innerHTML = createDriverPopupHTML(tracking);
+
+  // Delegacao num unico listener preso ao no: o popup e recriado a cada atualizacao de
   // posicao (`setPopup` em useMapMarkers), mas o no e novo junto — nao acumula listener.
   // Os dados continuam vindo de atributos `data-*`; nunca volta a `onclick` inline.
   root.addEventListener('click', (event) => {
@@ -348,5 +369,5 @@ export function createDriverPopup(tracking: TrackingData): mapboxgl.Popup {
     }
   });
 
-  return popup;
+  return root;
 }

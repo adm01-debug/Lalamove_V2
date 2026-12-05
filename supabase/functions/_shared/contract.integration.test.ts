@@ -283,12 +283,15 @@ for (const c of CASES) {
   });
 }
 
-// ── 4. lalamove-webhook: gate de segurança precede o contrato ─────────────────
-//        O IP do runner não é confiável → 403 antes da validação de payload.
+// ── 4. lalamove-webhook: assinatura precede o contrato ────────────────────────
+//        Corpo sem assinatura válida é rejeitado com 401 antes da validação de
+//        payload. Não há gate de IP: desde a etapa 294 o IP de origem só gera
+//        warn no log (a Lalamove não publica os ranges do mercado BR e o 403
+//        derrubava o registro da URL). 403 aqui seria mudança não planejada.
 //        A cobertura de 422/tipos/compat do webhook vive em contract.test.ts
-//        (validação em memória), pois o gate impede o I/O real de alcançá-la.
+//        (validação em memória), pois a assinatura impede o I/O real de alcançá-la.
 
-Deno.test("[I/O][lalamove-webhook] gate de IP rejeita origem não confiável (403)", async () => {
+Deno.test("[I/O][lalamove-webhook] corpo sem assinatura válida é rejeitado (401)", async () => {
   const res = await fetch(`${SUPABASE_URL}/functions/v1/lalamove-webhook`, {
     method: "POST",
     headers: {
@@ -300,9 +303,10 @@ Deno.test("[I/O][lalamove-webhook] gate de IP rejeita origem não confiável (40
     body: JSON.stringify({}),
   });
   const text = await res.text();
-  assert(
-    [401, 403].includes(res.status),
-    `esperado gate de segurança (401/403), recebido ${res.status}: ${text}`,
+  assertEquals(
+    res.status,
+    401,
+    `assinatura invalida deve dar 401 (decisao e da assinatura, nao do IP), recebido ${res.status}: ${text}`,
   );
 });
 

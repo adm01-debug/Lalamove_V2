@@ -1,5 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+// A pagina falsa de 1500 linhas custa ~3s; com a suite inteira em paralelo
+// passa dos 5s padrao do vitest.
+vi.setConfig({ testTimeout: 20_000 });
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: vi.fn() },
 }));

@@ -210,7 +210,8 @@ export default function CacheStatusPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Activity className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-sm">Motoristas Ativos</span>
+                  {/* Etapa 248: nao e "ativo" no sentido de em rota — e quem ja entregou alguma vez. */}
+                  <span className="text-sm">Motoristas com entregas no cache</span>
                 </div>
                 <span className="text-sm font-medium">{summary.activeDrivers}</span>
               </div>

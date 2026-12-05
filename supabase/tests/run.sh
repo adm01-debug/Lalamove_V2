@@ -48,6 +48,8 @@ JOBQUEUE = '20261122120200_job_queue_system.sql'
 ETA = '20261122131000_geo_eta_delay.sql'
 # Lockout de login (etapa 184): as duas RPCs que o front chama e o reset de sucesso.
 LOCKOUT = '20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql'
+# Etapa 234: versao canonica (ACTIVE/ENDED) do encerramento de tracking.
+OPTEND = '20261208140100_tracking_status_normalizacao.sql'
 CLEAR = '20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql'
 
 parts = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
@@ -58,6 +60,7 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
                 ('geo_emit_event', FOUNDATION),
                 ('add_job', JOBQUEUE),
                 ('geo_evaluate_tracking', ETA),
+                ('end_order_tracking', OPTEND),
                 ('check_login_lockout_v2', LOCKOUT),
                 ('record_failed_login_v2', LOCKOUT),
                 ('clear_login_attempts', CLEAR)]:
@@ -109,9 +112,23 @@ else
 fi
 
 # --- 4. roda stubs -> funcoes -> fixture -> cenarios ----------------------
+# geo_functions.test.sql vinha do job "Geo geometry SQL tests" da main; entrou
+# aqui para que a consolidacao dos jobs geo nao perca os 7 asserts de geometria.
 for f in 00_stubs.sql 01_functions.sql 03_fixture.sql 02_scenarios.sql; do
   echo "--- $f"
   run_sql < "$HERE/$f"
 done
+
+# Geo geometry: os 7 asserts que rodavam no job "Geo geometry SQL tests" da main.
+# GEO_ONLY=1 permite um job dedicado que roda so a geometria.
+if [ "${GEO_ONLY:-0}" = "1" ]; then
+  echo "--- geo_functions.test.sql (somente geometria)"
+  run_sql < "$HERE/geo_functions.test.sql"
+  echo "OK — geometria"
+  exit 0
+fi
+
+echo "--- geo_functions.test.sql"
+run_sql < "$HERE/geo_functions.test.sql"
 
 echo "OK — harness completo"

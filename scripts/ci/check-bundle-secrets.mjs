@@ -24,9 +24,8 @@
 // `role` encontrado.
 //
 // Fail-closed: dist ausente OU sem nenhum .js/.mjs/.cjs sai != 0 (varredura que
-// nao leu arquivo nenhum nao pode se declarar OK). E o estado de hoje: `vite build`
-// falha na main (postcss/tailwind v4 — ver bundle-budget.mjs), entao nao existe
-// dist/ para varrer.
+// nao leu arquivo nenhum nao pode se declarar OK). Na CI o job roda o build antes
+// (ci.yml "check-bundle-secrets varre o dist/"), entao dist/ sempre existe la.
 //
 // Uso:
 //   node scripts/ci/check-bundle-secrets.mjs [--dist dist] [--env .env.production]

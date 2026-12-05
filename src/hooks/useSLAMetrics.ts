@@ -68,7 +68,7 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     supabase.rpc('get_sla_metrics', { p_from: todayStart.toISOString() }),
     supabase
       .from('active_tracking')
-      .select('tracking_status, is_stopped, is_on_route, speed')
+      .select('driver_id, tracking_status, is_stopped, is_on_route, speed')
       .eq('tracking_status', 'ACTIVE'),
     supabase
       .from('alerts')
@@ -154,7 +154,10 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
     avgDeliveryTime: sla.avg_delivery_minutes ?? 0,
     fastestDelivery: sla.fastest_delivery ?? 0,
     slowestDelivery: sla.slowest_delivery ?? 0,
-    activeDrivers: activeTracking.length,
+    // Etapa 248: active_tracking tem uma linha por PEDIDO, entao o mesmo motorista
+    // com dois pedidos contava duas vezes. A query ja filtra tracking_status =
+    // 'ACTIVE' — sem esse filtro o Set arrastaria tambem quem ja encerrou.
+    activeDrivers: new Set(activeTracking.map(t => t.driver_id).filter(Boolean)).size,
     stoppedDrivers,
     offRouteDrivers,
     avgDriverSpeed,
@@ -176,9 +179,13 @@ export function useSLAMetrics() {
   });
 
   // Use centralized realtime subscription
+  // Etapa 223: `query` e objeto novo a cada render, entao dependia dele recriava
+  // o callback a cada refetch (15 s + cada evento realtime) e o canal era
+  // desmontado/remontado em loop, perdendo eventos. `refetch` e estavel no v5.
+  const { refetch } = query;
   const handleUpdate = useCallback(() => {
-    query.refetch();
-  }, [query]);
+    void refetch();
+  }, [refetch]);
 
   useSLAMetricsRealtime(handleUpdate);
 

@@ -12,18 +12,12 @@ Ler quando mexer em papéis/MFA, aprovações, score de risco, alertas, fila de 
   `requiredRole` explícito — sem isso a tela fica aberta para qualquer sessão autenticada — e no menu
   (`src/components/layout/sidebar-config.ts`, lido por `Sidebar.tsx` e `MobileSidebar.tsx`), senão a tela
   existe e ninguém chega nela.
-- `requireMFA` hoje está em **sete** rotas — `/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`,
-  `/settings/lalamove`, `/external-data` e `/settings/maps`. A lista viva sai de
-  `grep -c "requireMFA" src/App.tsx`; nao crave numero sem conferir. Sem fator verificado, o
-  `ProtectedRoute` manda para `/mfa-verify`. Quem mexe em segredo, webhook ou integração externa passa por MFA — mantenha a regra ao
-  criar tela equivalente.
-- `/profile` só exige sessão; `/` e `/dashboard` renderizam o mesmo `DashboardRedesigned`.
-- Autorização de dado é **RLS**, não o front (`docs/adr/001-rls-first-architecture.md`). Tela nova sem
-  policy correspondente = feature pela metade.
-- O fluxo pré-login (lockout de login, reset de senha, MFA) depende de RPCs `SECURITY DEFINER` com
-  `EXECUTE` para `anon` — ver `docs/agentes/banco.md`. Os specs em `e2e/*.e2e.ts` cobrem exatamente
-  esse perímetro (`login-lockout`, `mfa`, `password-reset`, `rbac` entre eles; a lista viva e
-  `ls e2e/*.e2e.ts`, nao um numero fixo).
+- `requireMFA` (fator obrigatorio) hoje esta em **17** rotas — `/security`, `/roles`, `/permissions`,
+  `/ip-whitelist`, `/rate-limiting`, `/geo-blocking`, `/password-reset-approvals`, `/telemetria`,
+  `/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`, `/settings/lalamove`, `/settings/maps`,
+  `/settings/messaging`, `/external-data` e `/lalamove-quota`. A lista viva sai de contar as ocorrencias
+  da forma curta (`requireMFA` ou `requireMFA>`) e descontar as 32 com `requireMFA={false}` —
+  `grep -c "requireMFA" src/App.tsx` conta as duas formas e engana. Nao crave numero sem conferir.
 
 ## Score de risco do motorista
 
@@ -35,6 +29,15 @@ Mudar peso ou faixa = mudar o cálculo (edge `evaluate-driver`), o que a UI most
 As mutations de incidente (`src/hooks/useIncidents.ts`) e as acoes de whitelist/blacklist chamam essa
 edge; nao reintroduza formula no navegador ? ela desconhece whitelist/blacklist e revertia o score 10 da
 blacklist a cada incidente editado.
+
+Cada entrada é um **sub-score 0–10** e o total é a soma ponderada com divisor constante — a fórmula vive em
+\supabase/functions/evaluate-driver/risk.ts\ (\RISK_WEIGHTS\ + ecencySubScore\), com testes em isk.test.ts\.
+Divisor variável (o antigo "soma ÷ número de fatores disparados") fazia mais fatores de risco **baixarem** o
+score: nunca reintroduza. A recência usa o \created_at\ do pedido mais recente em \lalamove_orders\ (não existe
+coluna de última entrega em \drivers\; \last_active_at\ é a data da última avaliação): 0 até 30 dias, cresce
+linear até 10 aos 60 dias, e sem pedido nenhum vale 0 — o motorista novo é penalizado pelo fator volume.
+Regras de \/risk-rules\ somam \score_impact\ ao total já calculado; o nível é recalculado pela mesma função de
+cortes (\_shared/risk.ts\), nunca por uma cópia local.
 
 Os cortes vivem em **um só lugar de cada lado**: `supabase/functions/_shared/risk.ts` (edge) e
 `src/lib/riskLevel.ts` (front) — o front não importa de `supabase/`, então os valores são
