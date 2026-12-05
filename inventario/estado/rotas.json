@@ -157,6 +157,8 @@
       ],
       "rpcs": [
         "acknowledge_alert",
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "classificar_motorista_da_fila",
         "get_user_permissions"
       ],
@@ -737,6 +739,8 @@
       ],
       "rpcs": [
         "acknowledge_alert",
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "classificar_motorista_da_fila",
         "get_user_permissions"
       ],
@@ -1178,6 +1182,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions"
       ],
       "tabelas": [
@@ -1861,6 +1867,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions"
       ],
       "tabelas": [
@@ -1958,6 +1966,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions"
       ],
       "tabelas": [
@@ -2011,6 +2021,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions"
       ],
       "tabelas": [
@@ -2509,6 +2521,8 @@
         "geo-gateway"
       ],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "geo_budget_status",
         "get_user_permissions"
       ],
