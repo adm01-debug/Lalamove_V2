@@ -29,36 +29,51 @@ interface AnalysisData {
 }
 
 async function fetchAnalysisData(): Promise<AnalysisData> {
-  const [driversResult, approvalsResult, ordersResult, incidentsResult] = await Promise.all([
+  const [driversResult, approvalsResult, ordersResult, incidentsResult, alertsResult] = await Promise.all([
     supabase.from("drivers").select("id, risk_score, risk_level, failure_rate").in("risk_level", ["HIGH", "CRITICAL"]).limit(50),
     supabase.from("driver_approval_queue").select("id, risk_score").eq("status", "PENDING").limit(50),
     supabase.from("lalamove_orders").select("*").in("status", ["ON_GOING", "PICKED_UP", "MATCHED"]).limit(100),
     supabase.from("driver_incidents").select("id, severity, created_at").eq("resolved", false).gte("created_at", new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()).limit(50),
+    // Fonte unica do estado real do motorista: o que a edge check-driver-alerts grava.
+    // O limiar cadastrado no pedido e tolerancia, nao a medicao.
+    supabase.from("alerts").select("id, type, order_id, driver_id, metadata, created_at").in("type", ["DRIVER_STOPPED", "ROUTE_DEVIATION"]).eq("is_dismissed", false).limit(100),
   ]);
 
   const orders = ordersResult.data || [];
   const avgDelay = orders.length > 0 ? orders.reduce((acc, o) => acc + (o.delay_minutes || 0), 0) / orders.length : 0;
 
-  // Analisar motoristas parados (usando os novos campos do sistema Guardian)
-  const stalledThreshold = 15; // 15 minutos parado
-  const stalledDrivers = orders
-    .filter(o => o.status === 'ON_GOING' && (o.delay_minutes || 0) >= stalledThreshold)
-    .map(o => ({
-      id: (o.driver_id as string) || 'unknown',
-      minutes: o.delay_minutes || 0,
-      orderId: o.id,
-      lalamoveId: (o.lalamove_id as string) || o.id
-    }));
+  // Motoristas parados e fora de rota vem dos alertas ABERTOS do Guardian: e a unica
+  // fonte que mede o estado real. Limiar cadastrado no pedido nao e medicao.
+  const porPedido = new Map(orders.map(o => [o.id as string, o]));
+  const alertas = alertsResult.data || [];
 
-  // Analisar desvios de rota (Guardian: Desvio de rota > 15 min de atraso acumulado ou flag no sistema)
-  const offRouteDrivers = orders
-    .filter(o => o.status === 'ON_GOING' && o.route_deviation_threshold_minutes && o.route_deviation_threshold_minutes > 15)
-    .map(o => ({
-      id: (o.driver_id as string) || 'unknown',
-      deviation: o.route_deviation_threshold_minutes || 0,
-      orderId: o.id,
-      lalamoveId: (o.lalamove_id as string) || o.id
-    }));
+  const stalledDrivers = alertas
+    .filter(a => a.type === 'DRIVER_STOPPED')
+    .map(a => {
+      const pedido = a.order_id ? porPedido.get(a.order_id) : undefined;
+      const meta = (a.metadata ?? {}) as Record<string, unknown>;
+      const minutos = typeof meta.stopped_minutes === 'number' ? meta.stopped_minutes : 0;
+      return {
+        id: (a.driver_id as string) || (pedido?.driver_id as string) || 'unknown',
+        minutes: minutos,
+        orderId: a.order_id ?? '',
+        lalamoveId: (pedido?.lalamove_id as string) || a.order_id || '',
+      };
+    });
+
+  const offRouteDrivers = alertas
+    .filter(a => a.type === 'ROUTE_DEVIATION')
+    .map(a => {
+      const pedido = a.order_id ? porPedido.get(a.order_id) : undefined;
+      const meta = (a.metadata ?? {}) as Record<string, unknown>;
+      const desvio = typeof meta.deviation_km === 'number' ? meta.deviation_km : 0;
+      return {
+        id: (a.driver_id as string) || (pedido?.driver_id as string) || 'unknown',
+        deviation: desvio,
+        orderId: a.order_id ?? '',
+        lalamoveId: (pedido?.lalamove_id as string) || a.order_id || '',
+      };
+    });
 
   return {
     driversAtRisk: (driversResult.data || []).length,
@@ -71,6 +86,8 @@ async function fetchAnalysisData(): Promise<AnalysisData> {
     offRouteDrivers
   };
 }
+
+export { fetchAnalysisData };
 
 function generatePredictions(data: AnalysisData): PredictiveAlert[] {
   const alerts: PredictiveAlert[] = [];
