@@ -72,6 +72,10 @@ dono), toda afirmação sobre tabelas, RLS, policies, funções, crons e ledger 
    supabase_migrations.schema_migrations`) antes de assumir que a produção está na mesma altura do repo.
 4. **Idempotência obrigatória:** `IF NOT EXISTS`, `OR REPLACE`, `DROP ... IF EXISTS`, `ON CONFLICT`. A
    cadeia é reaplicada do zero em todo `supabase db reset` local e em qualquer remix Lovable.
+   `CREATE OR REPLACE FUNCTION` não troca tipo de retorno (42P13): quando uma redefinição muda as
+   colunas do `RETURNS TABLE`, o arquivo precisa de `DROP FUNCTION IF EXISTS public.f(assinatura);`
+   imediatamente antes, **sem** `CASCADE`. Mesmo cuidado para `upper()` sobre enum — precisa de cast
+   explícito (`upper(status::text)`), porque o Postgres não tem overload de `upper` para enum.
 5. `CREATE INDEX CONCURRENTLY` e `VACUUM` não rodam dentro de transação — fora de migration.
 6. Migration que contenha segredo (URL + key para `pg_cron`/`pg_net`) **não entra no repo**: o agendamento
    é feito por inserção direta, como `docs/CRON_JOBS.md` registra ("o agendamento contém segredos … não via

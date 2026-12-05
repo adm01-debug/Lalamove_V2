@@ -51,7 +51,7 @@ AS $$
   cls AS (
     SELECT b.*,
            (b.actual_delivery IS NOT NULL
-            AND upper(b.status) IN ('COMPLETED', 'DELIVERED', 'FINISHED')) AS entregue,
+            AND upper(b.status::text) IN ('COMPLETED', 'DELIVERED', 'FINISHED')) AS entregue,
            COALESCE(b.estimated_delivery, b.scheduled_at) AS prazo
       FROM base b
   ),
@@ -81,12 +81,12 @@ AS $$
   totais AS (
     SELECT
       COUNT(*)                                                                     AS total_orders,
-      COUNT(*) FILTER (WHERE upper(status) IN ('ON_GOING', 'PICKED_UP', 'MATCHED')) AS total_active,
+      COUNT(*) FILTER (WHERE upper(status::text) IN ('ON_GOING', 'PICKED_UP', 'MATCHED')) AS total_active,
       COUNT(*) FILTER (WHERE mensuravel AND no_prazo)                               AS on_time,
       COUNT(*) FILTER (WHERE mensuravel AND NOT no_prazo)                           AS late,
       COUNT(*) FILTER (WHERE mensuravel)                                            AS measured,
       COUNT(*) FILTER (
-        WHERE upper(status) IN ('ON_GOING', 'PICKED_UP', 'MATCHED')
+        WHERE upper(status::text) IN ('ON_GOING', 'PICKED_UP', 'MATCHED')
           AND estimated_delivery IS NOT NULL
           AND estimated_delivery - interval '10 minutes' <= p_now
       )                                                                             AS at_risk,

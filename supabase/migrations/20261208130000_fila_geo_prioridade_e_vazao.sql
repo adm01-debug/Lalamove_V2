@@ -21,6 +21,10 @@ UPDATE public.job_queue
    AND status = 'PENDING'
    AND priority = 6;
 
+-- Etapa 240: mesma causa do process_job_queue abaixo — a geracao anterior
+-- desta funcao (so em producao) devolve outro conjunto de colunas e
+-- CREATE OR REPLACE nao troca tipo de retorno.
+DROP FUNCTION IF EXISTS public.refresh_geo_jobs();
 CREATE OR REPLACE FUNCTION public.refresh_geo_jobs()
 RETURNS TABLE(eta_jobs integer, route_jobs integer)
 LANGUAGE plpgsql
@@ -83,6 +87,12 @@ END;
 $function$;
 
 -- 2) Vazao reservada por tipo no dispatcher --------------------------------
+-- Etapa 240: a cadeia do zero abortava aqui com 42P13. Uma geracao anterior
+-- desta funcao (nao versionada neste repo, so em producao) devolve quatro
+-- colunas — processed/succeeded/failed/skipped — e CREATE OR REPLACE nao
+-- consegue trocar o tipo de retorno. Sem o DROP, o banco novo nunca chega ao
+-- fim da cadeia. IF EXISTS mantem o arquivo aplicavel onde ele ja rodou.
+DROP FUNCTION IF EXISTS public.process_job_queue(integer);
 CREATE OR REPLACE FUNCTION public.process_job_queue(p_limit integer DEFAULT 10)
 RETURNS TABLE(processed integer, requeued integer)
 LANGUAGE plpgsql
