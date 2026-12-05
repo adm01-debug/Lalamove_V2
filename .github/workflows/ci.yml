@@ -69,8 +69,25 @@ jobs:
           CI: 'true'
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # Etapa 027 (1): redigir ANTES do upload. `playwright.config.ts` usa trace
+      # `on-first-retry` com retries 2 em CI, entao o trace do retry carrega o token; o
+      # relatorio HTML tambem embute o error-context com o valor digitado no campo de senha.
+      # Hoje a unica credencial do job e a chave publicavel (que vai no bundle de qualquer
+      # forma), mas o passo ja fica pronto para quando a sessao autenticada for injetada.
+      - name: Redigir segredos do relatorio do Playwright
+        if: ${{ !cancelled() && hashFiles('playwright-report/**') != '' }}
+        id: redigir
+        run: |
+          node scripts/ci/redigir-relatorio.mjs playwright-report \
+            --segredo-env=VITE_SUPABASE_PUBLISHABLE_KEY
+        env:
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # Etapa 027: a regra "injetou sessao, redija o relatorio" nao pode depender de
+      # memoria humana. Este guarda ja conhece os dois nomes de sessao do E2E.
+      - name: Report do Playwright so sobe redigido
+        run: node scripts/ci/check-e2e-artifact-secrets.mjs
       - name: Upload Playwright report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.redigir.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
