@@ -28,11 +28,15 @@ function perimetroDoBaseline() {
   return JSON.parse(JSON.stringify(perimetro));
 }
 
-test('baseline versionado: campos que o repo realmente tem hoje (medido 2026-11-08)', () => {
-  assert.equal(BASELINE.repo.private, true, 'Lalamove_V2 e privado');
+test('baseline versionado: campos que o repo realmente tem hoje', () => {
+  // Etapa 114: o repositorio e publico e a main TEM branch protection. Este
+  // teste afirmava o contrario desde 2026-11-08 e travava a correcao, porque
+  // o guarda compara a realidade justamente contra este baseline.
+  assert.equal(BASELINE.repo.private, false, 'Lalamove_V2 e publico');
+  assert.equal(BASELINE.repo.visibility, 'public');
   assert.equal(BASELINE.repo.default_branch, 'main');
-  assert.equal(BASELINE.branch_main.protected, false, 'main NAO tem branch protection (AGENTS.md: o gate e o agente)');
-  assert.equal(BASELINE.rulesets_count, 0);
+  assert.equal(BASELINE.branch_main.protected, true, 'main TEM branch protection (10 required checks)');
+  assert.equal(BASELINE.rulesets_count, 0, 'toda a protecao vem da branch protection, nao de ruleset');
   assert.ok(
     BASELINE.nao_verificavel_automaticamente.branch_protection_main,
     'o detalhe da branch protection e ponto cego declarado (exige administration:read)',
@@ -179,11 +183,11 @@ test('main --entrada: OK no perimetro medido, 1 com divergencia, 2 em argumento 
   const diferente = path.join(dir, 'diferente.json');
   writeFileSync(igual, JSON.stringify({ perimetro: perimetroDoBaseline(), pontosCegos: [] }));
   const divergente = perimetroDoBaseline();
-  divergente.repo.private = false;
+  divergente.repo.visibility = 'private';
   writeFileSync(diferente, JSON.stringify({ perimetro: divergente, pontosCegos: [] }));
 
   assert.equal(await main(['--entrada', igual]), 0);
-  assert.equal(await main(['--entrada', diferente]), 1, 'repo virar publico e divergencia');
+  assert.equal(await main(['--entrada', diferente]), 1, 'repo trocar de visibilidade e divergencia');
   assert.equal(await main(['--argumento-que-nao-existe']), 2);
 });
 
