@@ -3277,7 +3277,7 @@
     "PasswordResetApprovalsPage"
    ],
    "export_default": "PasswordResetApprovalsPage",
-   "linhas": 245,
+   "linhas": 249,
    "dominio": "pages",
    "hooks_locais": [
     "useFuseSearchWithMatches",

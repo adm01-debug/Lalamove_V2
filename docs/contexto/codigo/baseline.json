@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "44eb4aef45bf527c82deec782bbea3af01962d82",
+  "commit": "216ab5cafcf3d222428a62598054622608644274",
   "branch": "main",
-  "data_commit": "2026-12-05T07:09:06-03:00",
+  "data_commit": "2026-12-05T07:10:36-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "216ab5c",
+    "data": "2026-12-05",
+    "assunto": "fix(reset-senha): contadores dos cartoes param de ficar parados (#766)"
+   },
    {
     "sha": "44eb4ae",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "099e22c",
     "data": "2026-12-04",
     "assunto": "fix(ci): baseline do GitHub reflete repo publico com branch protection (etapa 114) (#735)"
-   },
-   {
-    "sha": "8f0c662",
-    "data": "2026-12-04",
-    "assunto": "chore(deps-dev): Bump minimatch from 11.0.9 to 11.0.10 (#734)"
    }
   ],
-  "arquivos_mudados_7d": 457,
+  "arquivos_mudados_7d": 458,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 121
+    "mudancas": 122
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 121
+    "mudancas": 122
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -238,10 +238,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
     "mudancas": 8
    },
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "src/pages/UAPISettingsPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/check-driver-alerts/index.ts",
     "mudancas": 7
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1311,
   "arquivos_codigo": 864,
-  "linhas_codigo": 157388,
+  "linhas_codigo": 157398,
   "rotas": 57,
   "rotas_protegidas": 49,
   "rotas_com_mfa": 17,
@@ -532,7 +532,7 @@
   },
   "src/hooks": {
    "arquivos": 135,
-   "linhas": 21975
+   "linhas": 21981
   },
   "src/i18n": {
    "arquivos": 1,
@@ -552,7 +552,7 @@
   },
   "src/pages": {
    "arquivos": 100,
-   "linhas": 22744
+   "linhas": 22748
   },
   "src/services": {
    "arquivos": 1,

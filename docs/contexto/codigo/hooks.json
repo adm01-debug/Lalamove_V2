@@ -1814,7 +1814,7 @@
    "hooks_exportados": [
     "usePasswordResetActions"
    ],
-   "linhas": 87,
+   "linhas": 93,
    "dominio": "hooks",
    "tabelas": [
     "password_reset_requests"

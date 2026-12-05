@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `44eb4aef45bf527c82deec782bbea3af01962d82` (2026-12-05T07:09:06-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `216ab5cafcf3d222428a62598054622608644274` (2026-12-05T07:10:36-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 1311 |
 | arquivos_codigo | 864 |
-| linhas_codigo | 157388 |
+| linhas_codigo | 157398 |
 | rotas | 57 |
 | rotas_protegidas | 49 |
 | rotas_com_mfa | 17 |
@@ -293,12 +293,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 10712 nós · 22500 arestas · 759 comunidades · grafo do commit `44eb4aef`
+- 10712 nós · 22500 arestas · 759 comunidades · grafo do commit `216ab5ca`
 - comunidades maiores: cn (282), lucide-react (198), ref_https (143), react (130), framer-motion (116), send-notification/index.ts (115), RolesPage.tsx (107), badge.tsx (102), ref_node_url (91), lalamove-api/index.ts (85), package.json (76), dependencies (76)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), isLalamoveConfigured() (src/lib/lalamove-config.ts), usePermissions() (src/hooks/usePermissions.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), header() (scripts/regras_negocio/generate.py), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (121)
+- docs/qa/05-PROGRESSO.md (122)
 - .github/workflows/ci.yml (21)
 - package-lock.json (20)
 - package.json (18)
@@ -308,11 +308,11 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - scripts/uapi-collector/collect.mjs (11)
 - supabase/functions/_shared/schemas.ts (11)
 - supabase/functions/external-companies/index.ts (9)
-- supabase/functions/check-driver-alerts/index.ts (8)
 - supabase/functions/lalamove-token-refresh/index.ts (8)
 - supabase/functions/lalamove-webhook/index.ts (8)
 - src/hooks/useAnalyticsData.ts (7)
 - src/pages/UAPISettingsPage.tsx (7)
+- supabase/functions/check-driver-alerts/index.ts (7)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-05 `216ab5c` fix(reset-senha): contadores dos cartoes param de ficar parados (#766)
 - 2026-12-05 `44eb4ae` fix(busca): uma unica regra de escape para o filtro do PostgREST (#767)
 - 2026-12-05 `4d2770f` fix(comprovante): abre a aba no clique e avisa quando o navegador bloqueia (#764)
 - 2026-12-05 `c6f016e` docs(pendencias): linha de base vira comandos verificaveis (etapa 272) (#760)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-05 `f010daf` fix(pedidos): cartoes de estatistica contam no banco, nao na pagina de 20 (etapa 230) (#751)
 - 2026-12-05 `436a607` fix(paineis): totais vem de count exato no banco, nao da fatia de 1000 (etapa 215) (#748)
 - 2026-12-05 `43f75f1` test(priority-fee): protege a guarda que impede taxa fantasma quando a Lalamove recusa (etapa 073) (#749)
-- 2026-12-05 `b99eeea` docs(progresso): marca 027, 073, 215, 216 e 270 como resolvidas (#750)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
