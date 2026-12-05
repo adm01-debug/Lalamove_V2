@@ -315,6 +315,9 @@ export interface UapiCoupon {
   description?: string;
 }
 
+/** Tamanho da página de cupons — o painel usa para saber se há próxima página (etapa 267). */
+export const COUPONS_PAGE_SIZE = PAGE_SIZE;
+
 export function useUapiCoupons(page = 1) {
   return useQuery<UapiList<UapiCoupon>, UapiError>({
     queryKey: ['uapi', 'coupons', page],
@@ -380,13 +383,16 @@ export function fleetDriverMatches(driver: RawFleetDriver, search: string): bool
     .some((value) => (value ?? '').toLowerCase().includes(term));
 }
 
+/** Tamanho da página da frota — o painel avisa quando a lista vem cheia (etapa 267). */
+export const FLEET_PAGE_SIZE = 50;
+
 export function useUapiFleet(kind: FleetKind, search?: string) {
   return useQuery<UapiList<UapiFleetDriver>, UapiError>({
     queryKey: ['uapi', 'fleet', kind, search ?? ''],
     queryFn: async () => {
       const { data: raw, freshness } = await invokeUapiRaw<unknown>(
         kind === 'favorites' ? 'fleet-favorites' : 'fleet-blocked',
-        { page_no: 1, page_size: 50, ...(search ? { search } : {}) },
+        { page_no: 1, page_size: FLEET_PAGE_SIZE, ...(search ? { search } : {}) },
       );
       if (!raw || typeof raw !== 'object') return { items: [], freshness };
       const record = raw as Record<string, unknown>;

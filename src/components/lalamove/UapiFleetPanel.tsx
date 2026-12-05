@@ -10,6 +10,7 @@ import {
   useFleetMutation,
   useFleetSearch,
   UapiError,
+  FLEET_PAGE_SIZE,
   type FleetKind,
 } from '@/hooks/useLalamoveUapi';
 import { isUapiSessionMissing } from '@/lib/uapiErrors';
@@ -67,6 +68,12 @@ function FleetList({ kind, search }: FleetListProps) {
   return (
     <div className="space-y-2">
       <UapiSnapshotBadge info={data?.freshness} />
+      {/* Etapa 267 — o hook fixa page_no 1; sem o aviso o resto da frota ficava invisível. */}
+      {drivers.length >= FLEET_PAGE_SIZE && (
+        <p className="text-xs text-muted-foreground">
+          Mostrando os {FLEET_PAGE_SIZE} primeiros. Use a busca acima para encontrar outro motorista.
+        </p>
+      )}
       <ul className="space-y-2">
         {drivers.map((driver) => (
           <li

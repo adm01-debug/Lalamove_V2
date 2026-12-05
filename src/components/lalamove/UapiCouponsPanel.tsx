@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -6,7 +7,12 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Ticket, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { useUapiCoupons, useExchangeCoupon, UapiError } from '@/hooks/useLalamoveUapi';
+import {
+  useUapiCoupons,
+  useExchangeCoupon,
+  UapiError,
+  COUPONS_PAGE_SIZE,
+} from '@/hooks/useLalamoveUapi';
 import { formatFen, formatUapiTime } from '@/lib/uapiFormat';
 import { isUapiSessionMissing } from '@/lib/uapiErrors';
 import { UapiSessionRequired } from '@/components/lalamove/UapiSessionRequired';
@@ -16,10 +22,14 @@ import { DataErrorBanner } from '@/components/ui/data-error-banner';
 /** Etapa 22 — resgate e listagem de cupons com erros `qp` traduzidos. */
 export function UapiCouponsPanel() {
   const [code, setCode] = useState('');
-  const { data, isLoading, isError, error, isFetching, refetch } = useUapiCoupons();
+  // Etapa 267 — a UAPI pagina de 20 em 20; sem este estado o cupom da pagina 2
+  // ficava inacessivel e a tela nao avisava que havia mais.
+  const [page, setPage] = useState(1);
+  const { data, isLoading, isError, error, isFetching, refetch } = useUapiCoupons(page);
   const exchange = useExchangeCoupon();
 
   const coupons = data?.items ?? [];
+  const paginaCheia = coupons.length >= COUPONS_PAGE_SIZE;
 
   const handleExchange = async () => {
     if (!code.trim()) {
@@ -100,6 +110,30 @@ export function UapiCouponsPanel() {
             </li>
           ))}
         </ul>
+
+        {!isLoading && !isError && (page > 1 || paginaCheia) && (
+          <div className="flex items-center justify-between">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page === 1 || isFetching}
+            >
+              <ChevronLeft className="mr-1 h-4 w-4" />
+              Anterior
+            </Button>
+            <span className="text-xs text-muted-foreground">Página {page}</span>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setPage((p) => p + 1)}
+              disabled={!paginaCheia || isFetching}
+            >
+              Próxima
+              <ChevronRight className="ml-1 h-4 w-4" />
+            </Button>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
