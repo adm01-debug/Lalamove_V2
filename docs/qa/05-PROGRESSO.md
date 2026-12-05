@@ -33,7 +33,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
 - [x] 004 — Qualquer usuário autenticado pode se promover a admin (user_roles com INSERT/UPDATE WITH CHECK/USING true) — onda 1 — Crítica
   - **Implementada em 28/11/2026 — PR [#422](https://github.com/adm01-debug/Lalamove_V2/pull/422) aberta (DDL, aguarda o dono).** `supabase/migrations/20261128140000_harden_user_roles_rls.sql`: DROP das 3 policies permissivas, leitura volta a `auth.uid() = user_id OR has_role('admin')`, desfaz o auto-admin de 28/08 usando `assigned_by IS NULL` como âncora (com registro em `audit_log` antes do delete) e duas asserções finais que abortam a migration se sobrar policy permissiva ou se a tabela ficar sem admin.
   - Verificado em Postgres 16 real com `auth.uid()`/`has_role`/`audit_log` stubados, 3 cenários: só auto-admins → aborta e devolve as 3 policies (rollback atômico); admin legítimo + manager + viewer + auto-admin → remove só o automático e preserva os demais; segunda execução → idempotente. Telas `/roles` e `/security` são `requiredRole="admin"` (`src/App.tsx:159-160`), então a policy restrita não quebra usuário comum; `usePermissions.test.ts` 5/5.
-- [~] 005 — Nome, telefone e score de risco dos motoristas expostos sem login: materialized view driver_stats_cache com GRANT SELECT para anon — onda 1 — Crítica
+- [x] 005 — Nome, telefone e score de risco dos motoristas expostos sem login: materialized view driver_stats_cache com GRANT SELECT para anon — onda 1 — Crítica
   - **Não aplicável — já corrigido por outra migration em `main`.** `supabase/migrations/20261126160000_revoke_anon_metric_views.sql` revoga `SELECT` de `anon` nas 4 relações (`driver_stats_cache`, `delivery_metrics_cache`, `hourly_metrics_cache`, `cache_status`) e termina com um `DO` que aborta se `anon` ainda tiver `SELECT` em qualquer tabela/view/MV de `public`. O plano foi escrito antes dessa migration. Nada a fazer.
 - [x] 006 — bitrix24-sync entrega o BITRIX24_CLIENT_SECRET para um domínio escolhido pelo chamador, e o domínio fica salvo no banco — onda 1 — Crítica
   - **Implementada em 28/11/2026 — PR [#423](https://github.com/adm01-debug/Lalamove_V2/pull/423).** `supabase/functions/_shared/bitrix24-domain.ts` resolve o portal por **igualdade** com o secret `BITRIX24_DOMAIN` (nunca regex de sufixo: `evil.bitrix24.com.attacker.tld` passaria por "termina com bitrix24.com") e só cai no domínio já gravado quando o secret não existe. O `domain` da requisição deixou de ser lido em `get_auth_url`/`oauth_callback`; `bitrix24-process-queue` e `send-notification` passaram a usar o mesmo helper em vez de `https://${tokenData.domain}`.
@@ -60,7 +60,7 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
   - Verificação: `deno check --node-modules-dir=auto` limpo em `route-analyzer` e `geo-gateway`; `rotate-tokens` mantém os **2 erros de tipo pré-existentes** (confirmado por `git stash` no `main`: `index.ts:55` e `:198`, do tipo do cliente Supabase), nenhum introduzido aqui. `deno test _shared/` → **420 passed, 1 failed**, a falha sendo `contract.integration.test.ts` (`uncaught error` por falta de `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` reais no ambiente local — o arquivo faz HTTP real).
 
 - [ ] 011 — requireAdmin da lalamove-uapi aceita papel escrito pelo proprio usuario (escalonamento) e nunca reconhece o admin de verdade — onda 1 — Crítica
-- [~] 012 — `bitrix24-sync` action `oauth_callback` manda `BITRIX24_CLIENT_SECRET` para o domínio que vem na query — sem allowlist — onda 1 — Crítica
+- [x] 012 — `bitrix24-sync` action `oauth_callback` manda `BITRIX24_CLIENT_SECRET` para o domínio que vem na query — sem allowlist — onda 1 — Crítica
 
   - **Já resolvido por outro agente — não aplicável.** O `case "oauth_callback"` (`bitrix24-sync/index.ts:96-111`) não lê mais `domain` da query: chama `resolverDominioBitrix24(Deno.env, null)` e só usa o host do secret/do que já está gravado; a query de `oauth_callback` (`:53-56`) serve só para a validação de contrato. Foi o mesmo trabalho da etapa 006 (PR #423). Nada a fazer.
 
@@ -394,7 +394,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 109 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado — onda 3 — Média
 - [x] 110 — Recalculo de risco no navegador sobrescreve o score da edge com outra matemática e ignora whitelist/blacklist — onda 3 — Média
 - [~] 111 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge — onda 3 — Média
-- [~] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
+- [x] 112 — Quatro jobs de teste de banco nao estao entre os required checks: podem ficar vermelhos sem bloquear merge — onda 3 — Média
 - [~] 113 — Tres suites Deno existem no repo e nenhum job as executa — onda 3 — Média
 - [x] 114 — github-settings-baseline.json afirma que a main nao tem branch protection, e a API diz o contrario — varios workflows repetem a informacao errada — onda 3 — Média
 - [x] 115 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia — onda 3 — Média
