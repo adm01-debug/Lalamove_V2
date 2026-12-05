@@ -16,26 +16,30 @@ CREATE MATERIALIZED VIEW driver_stats_cache AS
 SELECT 
   d.id as driver_id,
   d.name,
-  d.lalamove_driver_id,
+  d.lalamove_id,
+  d.lalamove_id AS lalamove_driver_id,
   d.phone,
   d.vehicle_plate,
   d.vehicle_type,
   d.status,
   d.risk_score,
   d.risk_level,
-  d.is_whitelist,
-  d.is_blacklist,
-  
+
+  -- Na tabela drivers a whitelist/blacklist e o proprio status
+  -- (driver_status), nao colunas booleanas.
+  (d.status = 'WHITELIST') AS is_whitelist,
+  (d.status = 'BLACKLIST') AS is_blacklist,
+
   -- Stats de entregas
   COUNT(DISTINCT lo.id) as total_deliveries,
-  COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'DELIVERED') as successful_deliveries,
+  COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'COMPLETED') as successful_deliveries,
   COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'CANCELLED') as cancelled_deliveries,
-  COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'FAILED') as failed_deliveries,
+  COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'REJECTED') as failed_deliveries,
   
   -- Taxa de falha
   COALESCE(
     ROUND(
-      COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'FAILED')::NUMERIC / 
+      COUNT(DISTINCT lo.id) FILTER (WHERE lo.status = 'REJECTED')::NUMERIC / 
       NULLIF(COUNT(DISTINCT lo.id), 0) * 100,
       2
     ),
@@ -46,10 +50,11 @@ SELECT
   COALESCE(AVG(lo.delay_minutes) FILTER (WHERE lo.delay_minutes > 0), 0) as avg_delay_minutes,
   MAX(lo.delay_minutes) as max_delay_minutes,
   
-  -- Avaliação média
-  COALESCE(AVG(lo.rating), 0) as avg_rating,
-  COUNT(lo.id) FILTER (WHERE lo.rating >= 4) as good_ratings_count,
-  COUNT(lo.id) FILTER (WHERE lo.rating < 3) as bad_ratings_count,
+  -- Avaliacao media: lalamove_orders nao guarda rating por pedido; a nota do
+  -- motorista fica em drivers.rating (external_rating quando houver).
+  COALESCE(AVG(COALESCE(d.external_rating, d.rating)), 0) as avg_rating,
+  COUNT(lo.id) FILTER (WHERE COALESCE(d.external_rating, d.rating) >= 4) as good_ratings_count,
+  COUNT(lo.id) FILTER (WHERE COALESCE(d.external_rating, d.rating) < 3) as bad_ratings_count,
   
   -- Incidentes
   COUNT(DISTINCT di.id) as total_incidents,
@@ -60,11 +65,11 @@ SELECT
   -- Avaliações
   COUNT(DISTINCT de.id) as total_evaluations,
   COUNT(DISTINCT de.id) FILTER (WHERE de.approved = true) as approved_evaluations,
-  COUNT(DISTINCT de.id) FILTER (WHERE de.requires_manual_approval = true) as manual_approvals_count,
+  COUNT(DISTINCT de.id) FILTER (WHERE de.requires_manual = true) as manual_approvals_count,
   
   -- Datas
   MIN(lo.created_at) as first_delivery_at,
-  MAX(lo.delivered_at) as last_delivery_at,
+  MAX(lo.actual_delivery) as last_delivery_at,
   MAX(de.created_at) as last_evaluation_at,
   
   -- Metadata
@@ -76,9 +81,9 @@ FROM drivers d
 LEFT JOIN lalamove_orders lo ON lo.driver_id = d.id
 LEFT JOIN driver_incidents di ON di.driver_id = d.id
 LEFT JOIN driver_evaluations de ON de.driver_id = d.id
-GROUP BY d.id, d.name, d.lalamove_driver_id, d.phone, d.vehicle_plate, 
+GROUP BY d.id, d.name, d.lalamove_id, d.phone, d.vehicle_plate, 
          d.vehicle_type, d.status, d.risk_score, d.risk_level, 
-         d.is_whitelist, d.is_blacklist, d.created_at, d.updated_at;
+         d.created_at, d.updated_at;
 
 -- ============================================================================
 -- 2. ÍNDICES NA MATERIALIZED VIEW
@@ -121,18 +126,21 @@ DROP MATERIALIZED VIEW IF EXISTS delivery_hourly_stats_cache CASCADE;
 
 CREATE MATERIALIZED VIEW delivery_hourly_stats_cache AS
 SELECT 
-  DATE_TRUNC('hour', created_at) as hour,
+  DATE_TRUNC('hour', lo.created_at) as hour,
   COUNT(*) as total_orders,
-  COUNT(*) FILTER (WHERE status = 'DELIVERED') as delivered_count,
-  COUNT(*) FILTER (WHERE status = 'CANCELLED') as cancelled_count,
-  COUNT(*) FILTER (WHERE status = 'FAILED') as failed_count,
-  COALESCE(AVG(delay_minutes), 0) as avg_delay_minutes,
-  COALESCE(AVG(rating), 0) as avg_rating,
-  COUNT(DISTINCT driver_id) as unique_drivers,
+  COUNT(*) FILTER (WHERE lo.status = 'COMPLETED') as delivered_count,
+  COUNT(*) FILTER (WHERE lo.status = 'CANCELLED') as cancelled_count,
+  COUNT(*) FILTER (WHERE lo.status = 'REJECTED') as failed_count,
+  COALESCE(AVG(lo.delay_minutes), 0) as avg_delay_minutes,
+  -- lalamove_orders nao tem rating por pedido: usar a nota do motorista
+  -- (drivers.rating) dos pedidos daquela hora.
+  COALESCE(AVG(COALESCE(d.external_rating, d.rating)), 0) as avg_rating,
+  COUNT(DISTINCT lo.driver_id) as unique_drivers,
   NOW() as cached_at
-FROM lalamove_orders
-WHERE created_at > NOW() - INTERVAL '30 days'
-GROUP BY DATE_TRUNC('hour', created_at)
+FROM lalamove_orders lo
+LEFT JOIN drivers d ON d.id = lo.driver_id
+WHERE lo.created_at > NOW() - INTERVAL '30 days'
+GROUP BY DATE_TRUNC('hour', lo.created_at)
 ORDER BY hour DESC;
 
 CREATE INDEX idx_delivery_hourly_stats_hour 
@@ -153,8 +161,9 @@ SELECT
   MIN(risk_score) as min_risk_score,
   MAX(risk_score) as max_risk_score,
   NOW() as cached_at
+-- driver_status nao tem 'DELETED'; motorista bloqueado e o equivalente a inativo.
 FROM drivers
-WHERE status != 'DELETED'
+WHERE status != 'BLOCKED'
 GROUP BY risk_level
 ORDER BY 
   CASE risk_level
@@ -272,7 +281,7 @@ BEGIN
       failure_rate_percent,
       risk_level
     FROM driver_stats_cache
-    WHERE status != ''DELETED''
+    WHERE status != ''BLOCKED''
     ORDER BY %I DESC
     LIMIT %L
   ', p_order_by, p_limit);

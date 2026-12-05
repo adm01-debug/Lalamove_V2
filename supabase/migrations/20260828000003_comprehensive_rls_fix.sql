@@ -43,7 +43,10 @@ $$;
 -- 5. Tabelas auxiliares comuns em dashboards - garantir permissão para authenticated
 DO $$
 DECLARE
-  table_name TEXT;
+  -- Nome distinto de information_schema.tables.table_name: com o mesmo nome o
+  -- Postgres resolve 'table_name = table_name' como coluna x coluna e aborta
+  -- com 42702 (column reference "table_name" is ambiguous).
+  v_table_name TEXT;
   tables_to_check TEXT[] := ARRAY[
     'notification_history',
     'notification_preferences',
@@ -60,15 +63,15 @@ DECLARE
     'dashboard_widgets'
   ];
 BEGIN
-  FOREACH table_name IN ARRAY tables_to_check
+  FOREACH v_table_name IN ARRAY tables_to_check
   LOOP
     -- Verifica se a tabela existe antes de criar política
     IF EXISTS (
-      SELECT 1 FROM information_schema.tables
-      WHERE table_schema = 'public' AND table_name = table_name
+      SELECT 1 FROM information_schema.tables t
+      WHERE t.table_schema = 'public' AND t.table_name = v_table_name
     ) THEN
-      EXECUTE format('DROP POLICY IF EXISTS "Authenticated full access %I" ON public.%I', table_name, table_name);
-      EXECUTE format('CREATE POLICY "Authenticated full access %I" ON public.%I FOR ALL TO authenticated USING (true) WITH CHECK (true)', table_name, table_name);
+      EXECUTE format('DROP POLICY IF EXISTS "Authenticated full access %I" ON public.%I', v_table_name, v_table_name);
+      EXECUTE format('CREATE POLICY "Authenticated full access %I" ON public.%I FOR ALL TO authenticated USING (true) WITH CHECK (true)', v_table_name, v_table_name);
     END IF;
   END LOOP;
 END $$;
