@@ -404,7 +404,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 119 — Toda a camada de edge functions está fora do lint e de qualquer verificação de tipo na CI: 94 arquivos .ts sem análise estática, apesar dos 7 checks obrigatórios — onda 3 — Média
 - [x] 120 — A mesma faixa de risco está escrita com cortes diferentes em quatro lugares — onda 3 — Média
 - [x] 121 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco — onda 3 — Média
-- [ ] 122 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação — onda 3 — Média
+- [x] 122 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação — onda 3 — Média
 - [ ] 123 — Bloqueio e limite por IP no login nunca são acionados — o front sempre envia o IP como indefinido — onda 3 — Média
 - [x] 124 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio" — onda 3 — Média
 - [ ] 125 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido — onda 3 — Média
@@ -554,7 +554,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 ### Onda 7 — Experiência de uso e consistência
 
 - [x] 239 — Buscar o endereco pelo CEP depois de escolher no autocomplete deixa a coordenada antiga: a cotacao vai com o ponto do endereco anterior — onda 7 — Alta
-- [x] 240 — A cadeia de migrations não aplica do zero: quatro colisões abortam `supabase db reset` / recriação do banco — onda 7 — Média
+- [ ] 240 — A cadeia de migrations não aplica do zero: quatro colisões abortam `supabase db reset` / recriação do banco — onda 7 — Média
 - [ ] 241 — Trigger de geofence lê OLD em INSERT: o primeiro ponto do rastreio pode abortar o upsert e o rastreio nunca começa — onda 7 — Média
 - [x] 242 — Prova de entrega sem stopIndex sobrescreve TODAS as paradas do pedido com a mesma imagem e o mesmo status — onda 7 — Média
 - [ ] 243 — Tema agendado só funciona enquanto a tela de preferências está aberta: dois hooks de tema disputam a mesma classe com chaves diferentes — onda 7 — Média

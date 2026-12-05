@@ -4637,6 +4637,27 @@ export type Database = {
         Returns: string
       }
       cache_view_count: { Args: { p_view: string }; Returns: number }
+      aprovar_motorista_da_fila: {
+        Args: { p_approval_id: string; p_notes?: string | null }
+        Returns: boolean
+      }
+      rejeitar_motorista_da_fila: {
+        Args: { p_approval_id: string; p_notes?: string | null }
+        Returns: boolean
+      }
+      classificar_motorista_da_fila: {
+        Args: {
+          p_approval_id: string
+          p_queue_status: Database["public"]["Enums"]["approval_status"]
+          p_driver_status: Database["public"]["Enums"]["driver_status"]
+          p_risk_level: string
+          p_risk_score: number
+          p_notes?: string | null
+          p_blacklist_reason?: string | null
+          p_whitelisted?: boolean
+        }
+        Returns: boolean
+      }
       can_run_db_diagnostics: { Args: { _user_id: string }; Returns: boolean }
       cancel_job: { Args: { p_job_id: string }; Returns: boolean }
       check_login_lockout: {
