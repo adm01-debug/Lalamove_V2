@@ -1,0 +1,21 @@
+# `_superseded/` — migrations aposentadas
+
+Arquivos aqui **não** entram na cadeia de `supabase start` / `supabase db reset`
+nem no `scripts/db-audit/check-migration-drift.mjs`: o glob é
+`supabase/migrations/*.sql` e subdiretórios ficam fora.
+
+Eles referenciam objetos de uma modelagem antiga (`orders`, `delivery_value`,
+`completed_at`) que o schema real (`lalamove_orders`) nunca teve. Foram
+substituídos por versões corretas e **nenhum deles consta no ledger de
+produção**, então aposentá-los não muda nada em produção — só permite que a
+cadeia inteira rode do zero em banco descartável (etapas 240 e 271).
+
+| Arquivo aposentado | Substituído por |
+| --- | --- |
+| `20250102000002_cache_system_complete.sql` | `20261122090000_cache_system_backend.sql` |
+| `20251226000004_create_cache_views.sql` | `20261122090000_cache_system_backend.sql` |
+| `20261121201800_indices_alert_id_created_by.sql` | `20261123170000_indices_fk_faltantes.sql` |
+
+Não "conserte" as queries antigas trocando `orders` por `lalamove_orders`: isso
+recriaria as views com o shape velho. Não apague os arquivos: o conteúdo é a
+evidência do que existiu.
