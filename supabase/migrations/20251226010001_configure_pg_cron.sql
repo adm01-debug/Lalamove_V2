@@ -9,6 +9,14 @@
 -- 1. FUNÇÃO: PROCESSAR FILA DE JOBS
 -- ============================================================================
 
+-- A 20251226000003_create_job_queue define process_job_queue() com retorno
+-- (processed, errors); aqui o retorno passa a ser (processed, succeeded,
+-- failed, skipped). CREATE OR REPLACE nao aceita mudar colunas de retorno
+-- (42P13), entao a geracao anterior precisa sair antes. Em producao esta
+-- migration ja esta no ledger e nao reexecuta: o drop vale so para o reset
+-- local, que e o que quebrava.
+DROP FUNCTION IF EXISTS public.process_job_queue();
+
 CREATE OR REPLACE FUNCTION process_job_queue()
 RETURNS TABLE(
   processed INTEGER,

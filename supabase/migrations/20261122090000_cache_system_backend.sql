@@ -115,6 +115,15 @@ FROM (
 -- 5. FUNCAO DE REFRESH (view unica ou todas)
 -- ============================================================================
 
+-- A geracao anterior do cache (20251226000004_create_cache_views, hoje em
+-- _superseded/) assinava refresh_cache_view(text) e devolvia
+-- (view_refreshed, rows_affected, refreshed_at). O retorno aqui e outro
+-- (view_refreshed, duration_ms, row_count, status), e CREATE OR REPLACE
+-- nao aceita trocar tipo/colunas de retorno (42P13). Em producao esta
+-- migration ja esta no ledger e nao reexecuta: o drop vale para o reset
+-- local, que e o que quebrava.
+DROP FUNCTION IF EXISTS public.refresh_cache_view(text);
+
 CREATE OR REPLACE FUNCTION refresh_cache_view(p_view_name TEXT DEFAULT NULL)
 RETURNS TABLE (
   view_refreshed TEXT,
