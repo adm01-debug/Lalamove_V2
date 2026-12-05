@@ -173,3 +173,83 @@ Deno.test("sem requireMfa, aal1 continua autorizado", async () => {
     assertEquals(error, null);
   });
 });
+
+// --- Etapa 105: isServiceRoleCaller (chamada agendada x chamada externa) ---
+
+function jwtComRole(role: string, exp = Math.floor(Date.now() / 1000) + 600): string {
+  const b64 = (o: unknown) =>
+    btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ role, exp, sub: "cron" })}.assinatura`;
+}
+
+Deno.test("isServiceRoleCaller: Bearer igual ao secret entra sem consultar a Auth API", async () => {
+  let chamouFetch = false;
+  await withFetch(() => {
+    chamouFetch = true;
+    return new Response("{}", { status: 500 });
+  }, async () => {
+    const mod = await auth();
+    const req = new Request("https://x/f", { headers: { Authorization: `Bearer ${SERVICE}` } });
+    assertEquals(await mod.isServiceRoleCaller(req), true);
+  });
+  assertEquals(chamouFetch, false);
+});
+
+Deno.test("isServiceRoleCaller: JWT de cron (claim service_role) entra quando a Auth API aceita", async () => {
+  await withFetch(handlerFor({ user: { id: "cron" } }), async () => {
+    const mod = await auth();
+    const req = new Request("https://x/f", {
+      headers: { Authorization: `Bearer ${jwtComRole("service_role")}` },
+    });
+    assertEquals(await mod.isServiceRoleCaller(req), true);
+  });
+});
+
+Deno.test("isServiceRoleCaller: JWT de anon NAO entra, mesmo com JWT valido", async () => {
+  await withFetch(handlerFor({ user: { id: "u9" } }), async () => {
+    const mod = await auth();
+    const req = new Request("https://x/f", {
+      headers: { Authorization: `Bearer ${jwtComRole("anon")}` },
+    });
+    assertEquals(await mod.isServiceRoleCaller(req), false);
+  });
+});
+
+Deno.test("isServiceRoleCaller: claim service_role forjado e recusado quando a Auth API nega", async () => {
+  await withFetch(handlerFor({ user: null }), async () => {
+    const mod = await auth();
+    const req = new Request("https://x/f", {
+      headers: { Authorization: `Bearer ${jwtComRole("service_role")}` },
+    });
+    assertEquals(await mod.isServiceRoleCaller(req), false);
+  });
+});
+
+Deno.test("isServiceRoleCaller: JWT de cron expirado nao chega na Auth API", async () => {
+  let chamouFetch = false;
+  await withFetch(() => {
+    chamouFetch = true;
+    return new Response("{}", { status: 200 });
+  }, async () => {
+    const mod = await auth();
+    const req = new Request("https://x/f", {
+      headers: {
+        Authorization: `Bearer ${jwtComRole("service_role", Math.floor(Date.now() / 1000) - 60)}`,
+      },
+    });
+    assertEquals(await mod.isServiceRoleCaller(req), false);
+  });
+  assertEquals(chamouFetch, false);
+});
+
+Deno.test("isServiceRoleCaller: sem Authorization, false", async () => {
+  const mod = await auth();
+  assertEquals(await mod.isServiceRoleCaller(new Request("https://x/f")), false);
+});
+
+Deno.test("requireAdmin existe e devolve 401 sem Authorization (TS2305 corrigido)", async () => {
+  const mod = await auth();
+  assertEquals(typeof mod.requireAdmin, "function");
+  const out = await mod.requireAdmin(new Request("https://x/f"));
+  assertEquals(out.error?.status, 401);
+});
