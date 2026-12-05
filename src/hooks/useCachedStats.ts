@@ -264,7 +264,7 @@ export function useTopDrivers(
  * `slice(0, 7)` pegava as sete linhas mais recentes — que podem cobrir semanas —
  * e o card "Pedidos (7d)" somava um mes inteiro. O recorte tem de ser por data.
  */
-export function janelaDeDias<T extends { delivery_date: string }>(
+export function janelaDeDias<T extends { date: string }>(
   linhas: T[],
   dias = 7,
   hoje: Date = new Date(),
@@ -272,7 +272,7 @@ export function janelaDeDias<T extends { delivery_date: string }>(
   const inicio = new TZDate(hoje, 'America/Sao_Paulo');
   inicio.setDate(inicio.getDate() - (dias - 1));
   const inicioISO = format(inicio, 'yyyy-MM-dd');
-  return linhas.filter((m) => (m.delivery_date ?? '') >= inicioISO);
+  return linhas.filter((m) => (m.date ?? '') >= inicioISO);
 }
 
 /**

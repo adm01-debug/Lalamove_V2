@@ -8,6 +8,7 @@ import { assinarActiveDeliveries, carregarActiveDeliveries, type ActiveDelivery 
 import { toast } from 'sonner';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useFeatureFlag } from '@/hooks/useFeatureFlags';
+import { supabase } from '@/integrations/supabase/client';
 
 const SIMULATION_ENVIRONMENT_DISABLED = 'SIMULATION_DISABLED';
 

@@ -29,13 +29,13 @@ const selectMock = vi.fn(() => {
 const removeChannelMock = vi.fn();
 const onMock = vi.fn().mockReturnThis();
 const subscribeMock = vi.fn().mockReturnValue({ unsubscribe: vi.fn() });
-const channelMock = vi.fn(() => ({ on: onMock, subscribe: subscribeMock }));
+const channelMock = vi.fn((name: string) => ({ name, on: onMock, subscribe: subscribeMock }));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     // `select()` encadeia `.eq('tracking_status','ACTIVE')` antes do await.
-    from: vi.fn(() => ({ select: (...a: unknown[]) => selectMock(...a) })),
-    channel: (...args: unknown[]) => channelMock(...(args as [])),
+    from: vi.fn(() => ({ select: () => selectMock() })),
+    channel: (name: string) => channelMock(name),
     removeChannel: (...args: unknown[]) => removeChannelMock(...args),
   },
 }));

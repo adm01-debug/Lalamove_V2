@@ -167,6 +167,33 @@ jobs:
         run: node scripts/ci/check-edge-error-exposure.mjs
       - name: Workflow de PR nao recebe secret privilegiado
         run: node scripts/ci/check-pr-workflow-secrets.mjs
+  guards-qualidade:
+    timeout-minutes: 25
+    name: Guardas de qualidade (lint, tipos, a11y, i18n, bundle)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      # bundle-budget le o dist/ medido; os ratchets so comparam codigo.
+      - run: npm run build
+      - name: Lint nao ganha divida nova
+        run: node scripts/ci/lint-ratchet.mjs --base origin/main
+      - name: Tipos nao ganham erro novo
+        run: node scripts/ci/typecheck-ratchet.mjs
+      - name: Nenhum any implicito novo
+        run: node scripts/ci/implicit-any-ratchet.mjs
+      - name: Nenhum botao sem nome acessivel novo
+        run: node scripts/ci/a11y-button-name-ratchet.mjs
+      - name: Locales em paridade de chaves
+        run: node scripts/ci/check-i18n-parity.mjs
+      - name: Bundle inicial dentro do budget
+        run: node scripts/ci/bundle-budget.mjs
 
   security:
     timeout-minutes: 15

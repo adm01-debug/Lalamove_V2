@@ -158,7 +158,7 @@
     },
     {
       "path": "src/components/dashboard/OrdersTable.tsx",
-      "sha256": "799fd6feb20f38a35f592020c16795351b95892605e8463602d9a13cd63e988d"
+      "sha256": "87b6c883fed0095f07900c85ca59bf6c7f8cbf49e9c7956a210dbd20525e1d25"
     },
     {
       "path": "src/components/drivers/AdvancedFilters.tsx",
@@ -210,7 +210,7 @@
     },
     {
       "path": "src/components/map/LiveMap.tsx",
-      "sha256": "e02765b8d8e094c65db1cd4f14399372ad6fa4db24d345bbf7013f9f8e5162ae"
+      "sha256": "09f1e4e6210ceabb6f489f6534a424091420f5d653ed046af2959df1f152a2cc"
     },
     {
       "path": "src/components/map/MapHistoryPanel.tsx",
@@ -246,7 +246,7 @@
     },
     {
       "path": "src/components/orders/NewOrderDialog.tsx",
-      "sha256": "ea8bbd80c76b9f8f605023fe1c4996c5966f9f4461f76b4b49e29c2cf5bcb77c"
+      "sha256": "6b23fd27e039b788f61dac1b2a5de3739a9419afb595e082803a5e63f8873b1f"
     },
     {
       "path": "src/components/orders/OrderDetailModal.tsx",
@@ -370,7 +370,7 @@
     },
     {
       "path": "src/hooks/useDrivers.ts",
-      "sha256": "66b940ed86855d234410043d00a166d8dfd379502ca983b43ba1002b50f58b52"
+      "sha256": "8bf90a0e565914039d2d7cb770de9b37992dfa088cb39973d0e2bc029d1a1b79"
     },
     {
       "path": "src/hooks/useJobQueue.ts",
@@ -398,7 +398,7 @@
     },
     {
       "path": "src/pages/ApprovalsPage.tsx",
-      "sha256": "4955a6a7e1a7d866d9aaa9f0ddca94efb33cd82445354d8243a77fd7c1583dea"
+      "sha256": "a01e41c15daba9c09d8babe3fb2735d611eb503e03f109a5a8ef1d88f498e1fa"
     },
     {
       "path": "src/pages/AuthPage.tsx",
@@ -410,7 +410,7 @@
     },
     {
       "path": "src/pages/DashboardRedesigned.tsx",
-      "sha256": "1485d7766dfdfc3382de7ffcd6e0b2d463a3fa1127832587a9569d53763bdbf0"
+      "sha256": "cef737de7d8a463127faa599c81bc40c913cadf90372188536520e187712c6ee"
     },
     {
       "path": "src/pages/DeliveryMetricsPage.tsx",
@@ -462,7 +462,7 @@
     },
     {
       "path": "src/pages/LiveMapPage.tsx",
-      "sha256": "756fe423d0f1b1f37fe703d142a5131e2816f57b2ac532e3458f666cf80d3e1f"
+      "sha256": "a48723477008c9b13a45781d471f4ed277e950b22401bd18f6d68881bebdaed5"
     },
     {
       "path": "src/pages/map-tools/CoordinateInput.tsx",
@@ -478,7 +478,7 @@
     },
     {
       "path": "src/pages/PasswordResetApprovalsPage.tsx",
-      "sha256": "8c19a62e2064c98bc0eac45f167069ca721c6dde93ad14204c72714c619c552e"
+      "sha256": "614f616cfa8be4b9466d4c578769edb685bea6a29e28d34e5b65e776dce85533"
     },
     {
       "path": "src/pages/PerformanceDashboardPage.tsx",
@@ -494,11 +494,11 @@
     },
     {
       "path": "src/pages/ProfilePage.tsx",
-      "sha256": "9db128e0b701311a1501804d43c8c514032a7b076478e2c1467a44d2086ff2f6"
+      "sha256": "a9bd27f4c798032c4fced593964c8436cf42a93477e63f262d47c29338f87e45"
     },
     {
       "path": "src/pages/RateLimitDashboardPage.tsx",
-      "sha256": "eccd23ac0b3939ca24d27152dd715a79be9ee307f05a3ba4ce71bb86f0f2e840"
+      "sha256": "45ad25c66c6d4797bcaaff67d8511121f10ad572d99521bbf89ff71cf76c3c7b"
     },
     {
       "path": "src/pages/reports/ReportDistributionTab.tsx",
@@ -510,7 +510,7 @@
     },
     {
       "path": "src/pages/reports/useReportData.ts",
-      "sha256": "af08808e1142da4346a76be801414fed5b9d415a8384ab71bd32783b19343cb1"
+      "sha256": "b5485dc0d731d18ebdad7c9c6e8ac4d4f0863866051ccb97ab1262808576a272"
     },
     {
       "path": "src/pages/ReportsPage.tsx",
@@ -526,7 +526,7 @@
     },
     {
       "path": "src/pages/RolesPage.tsx",
-      "sha256": "949f4030e3ae8535f816e188e68ff6fd85786fb3a63618b4a10aad9b48445ef1"
+      "sha256": "8c778c6b1cea81469d057e028f5b49f93c9d74af7fbfa996720fea921813083d"
     },
     {
       "path": "src/pages/SecurityDashboardPage.tsx",
@@ -4364,7 +4364,7 @@
       "message": "'useEffect' is defined but never used.",
       "spanHash": "b6e70b1b405eb57370e5e306072a25c1eb49b94b04e1246eb388a66216efcc81",
       "lineHash": "56dd712a44656d9ead1b1f4622a1d90e426aaa29d0bfc37dcd40cf6719e94ef2",
-      "contextHash": "5526954fbfe03cc856ca5c42b1f60fef3fa5629f984d94291dd0e868f0814e1e"
+      "contextHash": "0b55409e59d6c1dbacbca1ac51cb7d76c4e79593d4a10019f59deb028ed9e9ab"
     },
     {
       "file": "src/components/drivers/AdvancedFilters.tsx",
@@ -4844,9 +4844,9 @@
     },
     {
       "file": "src/components/map/LiveMap.tsx",
-      "line": 84,
+      "line": 89,
       "column": 10,
-      "endLine": 84,
+      "endLine": 89,
       "endColumn": 24,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -4858,9 +4858,9 @@
     },
     {
       "file": "src/components/map/LiveMap.tsx",
-      "line": 84,
+      "line": 89,
       "column": 26,
-      "endLine": 84,
+      "endLine": 89,
       "endColumn": 43,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -4869,48 +4869,6 @@
       "spanHash": "b4a44c207d2d148b8055c3dca939ee4cc36a0ceabea0bbd5bdb9ce763dbcf7b3",
       "lineHash": "e757d0c768de97de60c215ff64a63261b6774bbe3a8fde645b4005f123f8923e",
       "contextHash": "a4e098db9d535ee76928016c91fb3a297d61720ec3b3874b225db4abc059051a"
-    },
-    {
-      "file": "src/components/map/LiveMap.tsx",
-      "line": 85,
-      "column": 10,
-      "endLine": 85,
-      "endColumn": 23,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'playbackIndex' is assigned a value but never used.",
-      "spanHash": "ca0cc0f234c33004b22b3e209f33975dab7087a430135d1be0d51ad39f953ee5",
-      "lineHash": "fb254bd7d627265fe235ad9ae283701bf832d812a8fac5ed0428cafadf8af5a7",
-      "contextHash": "7ccb14814773828ab40337513025b88c53876d95d706f91df5da90f67dcea22c"
-    },
-    {
-      "file": "src/components/map/LiveMap.tsx",
-      "line": 85,
-      "column": 25,
-      "endLine": 85,
-      "endColumn": 41,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'setPlaybackIndex' is assigned a value but never used.",
-      "spanHash": "9f0c54cdec685e7d043d5287a4359ed3c0f1a44c69cbd2dc7286e54c711ab079",
-      "lineHash": "fb254bd7d627265fe235ad9ae283701bf832d812a8fac5ed0428cafadf8af5a7",
-      "contextHash": "7ccb14814773828ab40337513025b88c53876d95d706f91df5da90f67dcea22c"
-    },
-    {
-      "file": "src/components/map/LiveMap.tsx",
-      "line": 86,
-      "column": 27,
-      "endLine": 86,
-      "endColumn": 45,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'setAutoZoomEnabled' is assigned a value but never used.",
-      "spanHash": "09b518b5d98dd0ae4c49cf2b76df2829c401822ca7ae4893777b0c0d8055bb20",
-      "lineHash": "6f764e8e9eb81a00f462c4e04e59faa9d6b676cab15460e41076323c05fe18aa",
-      "contextHash": "8fe635b4598ca28aea76e0b01951a1d8a2e9c8abefaef1914d01d409b19492de"
     },
     {
       "file": "src/components/map/LiveMap.tsx",
@@ -4925,6 +4883,48 @@
       "spanHash": "a7ace30e9a9d4966ce6e8b752deac4ef5e10d4384dbb884c066935243d649cf5",
       "lineHash": "37908a607ca7a185aaccf9405d6f9fae1f775301d51dbcce2a0ca42746702437",
       "contextHash": "8abf10f9a4d1845dc2f3d27daf1208b568a25c627586f6b45cdefc95a79d27c0"
+    },
+    {
+      "file": "src/components/map/LiveMap.tsx",
+      "line": 90,
+      "column": 10,
+      "endLine": 90,
+      "endColumn": 23,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "messageId": "unusedVar",
+      "message": "'playbackIndex' is assigned a value but never used.",
+      "spanHash": "ca0cc0f234c33004b22b3e209f33975dab7087a430135d1be0d51ad39f953ee5",
+      "lineHash": "fb254bd7d627265fe235ad9ae283701bf832d812a8fac5ed0428cafadf8af5a7",
+      "contextHash": "7ccb14814773828ab40337513025b88c53876d95d706f91df5da90f67dcea22c"
+    },
+    {
+      "file": "src/components/map/LiveMap.tsx",
+      "line": 90,
+      "column": 25,
+      "endLine": 90,
+      "endColumn": 41,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "messageId": "unusedVar",
+      "message": "'setPlaybackIndex' is assigned a value but never used.",
+      "spanHash": "9f0c54cdec685e7d043d5287a4359ed3c0f1a44c69cbd2dc7286e54c711ab079",
+      "lineHash": "fb254bd7d627265fe235ad9ae283701bf832d812a8fac5ed0428cafadf8af5a7",
+      "contextHash": "7ccb14814773828ab40337513025b88c53876d95d706f91df5da90f67dcea22c"
+    },
+    {
+      "file": "src/components/map/LiveMap.tsx",
+      "line": 91,
+      "column": 27,
+      "endLine": 91,
+      "endColumn": 45,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "messageId": "unusedVar",
+      "message": "'setAutoZoomEnabled' is assigned a value but never used.",
+      "spanHash": "09b518b5d98dd0ae4c49cf2b76df2829c401822ca7ae4893777b0c0d8055bb20",
+      "lineHash": "6f764e8e9eb81a00f462c4e04e59faa9d6b676cab15460e41076323c05fe18aa",
+      "contextHash": "8fe635b4598ca28aea76e0b01951a1d8a2e9c8abefaef1914d01d409b19492de"
     },
     {
       "file": "src/components/map/MapHistoryPanel.tsx",
@@ -6356,20 +6356,6 @@
     },
     {
       "file": "src/pages/ApprovalsPage.tsx",
-      "line": 11,
-      "column": 109,
-      "endLine": 11,
-      "endColumn": 117,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Sparkles' is defined but never used.",
-      "spanHash": "eafe5c6e492b408a8126b985cf74b973ea0a1311e4f7e5ab807c4ddf75df4b12",
-      "lineHash": "21ce6d1bf58bcae4e158c401690da6aedca3f55c05abdc998b0d28bd49da2d9b",
-      "contextHash": "da73b657c584520fe1346f28957bf632db488cb0d5721a48e3dee443dc4712ce"
-    },
-    {
-      "file": "src/pages/ApprovalsPage.tsx",
       "line": 7,
       "column": 29,
       "endLine": 7,
@@ -6454,9 +6440,9 @@
     },
     {
       "file": "src/pages/DashboardRedesigned.tsx",
-      "line": 174,
+      "line": 185,
       "column": 38,
-      "endLine": 174,
+      "endLine": 185,
       "endColumn": 39,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -6982,7 +6968,7 @@
       "message": "'SIMULATION_ENVIRONMENT_DISABLED' is assigned a value but never used.",
       "spanHash": "9a4840ac3192ba84e56b4d8c196167006bca216f7240e3e8e26bed627b4c148a",
       "lineHash": "00df8ab4461ffe97fbd874beb71444d129154fe3fb21380df4cd336c1faa2dc8",
-      "contextHash": "30269aae794e365aedf9985ffd626bfdfbb9fbd3489a956c8ca0ae8eda0136e1"
+      "contextHash": "10ae692ec99d3acf7d4233e091953fc44cdd503f33c168e06b9581abb8fdd5c9"
     },
     {
       "file": "src/pages/map-tools/CoordinateInput.tsx",
@@ -7210,9 +7196,9 @@
     },
     {
       "file": "src/pages/ProfilePage.tsx",
-      "line": 55,
+      "line": 74,
       "column": 6,
-      "endLine": 55,
+      "endLine": 74,
       "endColumn": 76,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -7347,20 +7333,6 @@
       "spanHash": "3b4f58e0bf312af2e4d4c328ddad8720f6e709ab54d6c5afb897d8b3acd0eb8e",
       "lineHash": "a468aa578180ab69a7cc951390fc08f38f0944348289b6a42a319ba72707c538",
       "contextHash": "e99ed8ba4dc94e624e58ff5d424050c2e16d0deef5b5af5749d88eb7c018f474"
-    },
-    {
-      "file": "src/pages/RateLimitDashboardPage.tsx",
-      "line": 3,
-      "column": 10,
-      "endLine": 3,
-      "endColumn": 23,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'HighlightText' is defined but never used.",
-      "spanHash": "0c531523ab22e37309f83d3d43e5a3a196e7b7226d7ed05e355a8b9d5f2be789",
-      "lineHash": "471bcda89a7c6ed74d098a55bdc0dbeb8e58fa8b94f5aaf66b142d6edb4a85ce",
-      "contextHash": "f9612deb186d4365aea8865977f611b6171aa2f73c2c061462a892eca9325787"
     },
     {
       "file": "src/pages/RateLimitDashboardPage.tsx",
@@ -7517,20 +7489,6 @@
       "contextHash": "97a207fae38486f9b3a1d4e0afdb6b33891b6d1e993af3a2d0ccf8e8a49db993"
     },
     {
-      "file": "src/pages/RateLimitDashboardPage.tsx",
-      "line": 78,
-      "column": 69,
-      "endLine": 78,
-      "endColumn": 74,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'index' is defined but never used.",
-      "spanHash": "1bc04b5291c26a46d918139138b992d2de976d6851d0893b0476b85bfbdfc6e6",
-      "lineHash": "483eb735b4837d4ce81fb7ba47a22c28efde7babc38d7276e288ab5f6be5b980",
-      "contextHash": "29d36358189519966cb60456c8708228579b462e859c5b420774bbcd0d2032bd"
-    },
-    {
       "file": "src/pages/reports/ReportDistributionTab.tsx",
       "line": 2,
       "column": 10,
@@ -7560,9 +7518,9 @@
     },
     {
       "file": "src/pages/reports/useReportData.ts",
-      "line": 181,
+      "line": 204,
       "column": 43,
-      "endLine": 181,
+      "endLine": 204,
       "endColumn": 51,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",

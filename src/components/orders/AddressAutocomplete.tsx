@@ -139,7 +139,8 @@ export function AddressAutocomplete({
       location: null,
       components: {},
       precision: 'low',
-      provider: 'lalamove',
+      // provider do GeoAddress e so 'google' | 'mapbox'; o CRM nao geocodificou nada.
+      provider: 'mapbox',
     });
     onSelectRecord?.(result);
     setOpen(false);
@@ -205,7 +206,7 @@ export function AddressAutocomplete({
       location: { lat: item.latitude, lng: item.longitude },
       components: {},
       precision: 'high',
-      provider: 'lalamove',
+      provider: 'mapbox',
     });
     if (onSelectMapbox || onCoordinatesChange) {
       const feature: MapboxFeature = {

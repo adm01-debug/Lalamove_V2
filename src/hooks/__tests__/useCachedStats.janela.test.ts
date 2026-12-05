@@ -2,8 +2,8 @@
 import { describe, it, expect } from 'vitest';
 import { janelaDeDias } from '../useCachedStats';
 
-function linha(delivery_date: string, total_orders: number) {
-  return { delivery_date, total_orders };
+function linha(date: string, total_orders: number) {
+  return { date, total_orders };
 }
 
 describe('etapa 249 — recorte por data em vez de por quantidade', () => {
@@ -15,7 +15,7 @@ describe('etapa 249 — recorte por data em vez de por quantidade', () => {
       linha('2026-10-31', 2),
     ];
     const janela = janelaDeDias(dados, 7, new Date('2026-12-10T12:00:00-03:00'));
-    expect(janela.map((m) => m.delivery_date)).toEqual(['2026-12-10']);
+    expect(janela.map((m) => m.date)).toEqual(['2026-12-10']);
     expect(janela.reduce((a, m) => a + m.total_orders, 0)).toBe(5);
   });
 
@@ -27,7 +27,7 @@ describe('etapa 249 — recorte por data em vez de por quantidade', () => {
       linha('2026-12-03', 10), // 7 dias antes: fica fora
     ];
     const janela = janelaDeDias(dados, 7, hoje);
-    expect(janela.map((m) => m.delivery_date)).toEqual(['2026-12-10', '2026-12-04']);
+    expect(janela.map((m) => m.date)).toEqual(['2026-12-10', '2026-12-04']);
   });
 
   it('lista vazia devolve vazio', () => {

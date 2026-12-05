@@ -1,14 +1,13 @@
 import { useState, useMemo } from 'react';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { bucketsPorHora } from '@/hooks/rateLimitChart';
-import { HighlightText } from '@/components/ui/highlight-match';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Shield, Ban, Check, Clock, Globe, Activity, 
   Plus, Search, Trash2, MoreVertical, AlertTriangle,
   Loader2
 } from 'lucide-react';
-import { formatDistanceToNow, format } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
