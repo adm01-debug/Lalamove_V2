@@ -479,7 +479,8 @@ jobs:
 
   geo-sql-tests:
     timeout-minutes: 30
-    name: Geo SQL (harness do trigger e das funcoes)
+    # Nome fixado pelo required status check da main (branches/main/protection).
+    name: Geo geometry SQL tests
     runs-on: ubuntu-24.04
     needs: lint-and-typecheck
     services:
@@ -497,17 +498,49 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Rodar o harness (stubs, funcoes reais, fixture, cenarios)
+      - name: Rodar os asserts de geometria (haversine, ponto-segmento, polilinha)
         env:
           PGPASSWORD: postgres
           PGHOST: localhost
           PGPORT: '5432'
           PGUSER: postgres
           PGDATABASE: geotest
+          GEO_ONLY: '1'
         run: |
           # O harness monta o schema minimo, regenera 01_functions.sql com o codigo
           # literal das migrations (entao nunca fica defasado) e roda os cenarios.
-          # Substitui os antigos recortes por numero de linha do ci.yml, que quebravam
-          # a cada edicao nas migrations e apontavam para arquivos ja removidos.
+          # GEO_ONLY=1 roda so supabase/tests/geo_functions.test.sql, que era o job
+          # "Geo geometry SQL tests" da main. Os 7 asserts vieram preservados de la
+          # em vez de serem perdidos na consolidacao dos jobs geo.
           bash supabase/tests/run.sh
+
+  geo-trigger-sql-tests:
+    timeout-minutes: 30
+    # Nome fixado pelo required status check da main (branches/main/protection).
+    name: Geo trigger SQL tests
+    runs-on: ubuntu-24.04
+    needs: lint-and-typecheck
+    services:
+      postgres:
+        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: geotest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Rodar os cenarios do trigger geo_evaluate_tracking
+        env:
+          PGPASSWORD: postgres
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGDATABASE: geotest
+        run: bash supabase/tests/run.sh
 

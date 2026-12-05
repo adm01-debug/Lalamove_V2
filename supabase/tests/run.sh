@@ -112,9 +112,23 @@ else
 fi
 
 # --- 4. roda stubs -> funcoes -> fixture -> cenarios ----------------------
+# geo_functions.test.sql vinha do job "Geo geometry SQL tests" da main; entrou
+# aqui para que a consolidacao dos jobs geo nao perca os 7 asserts de geometria.
 for f in 00_stubs.sql 01_functions.sql 03_fixture.sql 02_scenarios.sql; do
   echo "--- $f"
   run_sql < "$HERE/$f"
 done
+
+# Geo geometry: os 7 asserts que rodavam no job "Geo geometry SQL tests" da main.
+# GEO_ONLY=1 permite um job dedicado que roda so a geometria.
+if [ "${GEO_ONLY:-0}" = "1" ]; then
+  echo "--- geo_functions.test.sql (somente geometria)"
+  run_sql < "$HERE/geo_functions.test.sql"
+  echo "OK — geometria"
+  exit 0
+fi
+
+echo "--- geo_functions.test.sql"
+run_sql < "$HERE/geo_functions.test.sql"
 
 echo "OK — harness completo"
