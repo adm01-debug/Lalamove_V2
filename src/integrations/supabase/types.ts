@@ -2774,6 +2774,7 @@ export type Database = {
       }
       mfa_sessions: {
         Row: {
+          aal_level: string | null
           created_at: string | null
           expires_at: string
           factor_id: string
@@ -2785,9 +2786,10 @@ export type Database = {
           verified_at: string | null
         }
         Insert: {
+          aal_level?: string | null
           created_at?: string | null
-          expires_at: string
-          factor_id: string
+          expires_at?: string
+          factor_id?: string
           id?: string
           ip_address?: unknown
           user_agent?: string | null
@@ -2796,6 +2798,7 @@ export type Database = {
           verified_at?: string | null
         }
         Update: {
+          aal_level?: string | null
           created_at?: string | null
           expires_at?: string
           factor_id?: string
@@ -4593,6 +4596,10 @@ export type Database = {
       }
     }
     Functions: {
+      log_mfa_session: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       admin_assign_user_role: {
         Args: {
           p_user_id: string | null
