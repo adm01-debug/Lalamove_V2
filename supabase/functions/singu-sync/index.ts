@@ -18,6 +18,10 @@ import { corsFor } from "../_shared/cors.ts";
  */
 
 const PAGE = 1000;
+/** Paginas lidas em paralelo na origem. */
+const CONCORRENCIA = 8;
+/** Linhas por upsert no destino. */
+const LOTE = 1000;
 
 interface EmpresaRow {
   id: string;
@@ -107,7 +111,7 @@ async function fetchAll<T>(
 ): Promise<T[]> {
   const out: T[] = [];
   const filtro = softDelete ? "&deleted_at=is.null" : "";
-  for (let from = 0; ; from += PAGE) {
+  const pagina = async (from: number): Promise<T[]> => {
     const query = `${url}/rest/v1/${table}?select=${select}${filtro}&order=id&limit=${PAGE}&offset=${from}`;
     const res = await fetch(query, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
@@ -115,9 +119,15 @@ async function fetchAll<T>(
     if (!res.ok) {
       throw new Error(`${table}: ${res.status} ${await res.text()}`);
     }
-    const page = (await res.json()) as T[];
-    out.push(...page);
-    if (page.length < PAGE) return out;
+    return (await res.json()) as T[];
+  };
+  // Paginas em paralelo: `companies` tem 57 mil linhas e uma a uma a leitura
+  // sozinha ja consumia metade do tempo maximo da edge.
+  for (let lote = 0; ; lote += CONCORRENCIA) {
+    const offsets = Array.from({ length: CONCORRENCIA }, (_, i) => (lote + i) * PAGE);
+    const paginas = await Promise.all(offsets.map(pagina));
+    for (const page of paginas) out.push(...page);
+    if (paginas.some((page) => page.length < PAGE)) return out;
   }
 }
 
@@ -139,8 +149,12 @@ async function gravar<Row>(
     resultado[nome] = 0;
     return;
   }
-  const { error } = await tabela.upsert(rows as never, { onConflict: chave });
-  if (error) throw new Error(`${nome}: ${error.message}`);
+  // Lotes curtos: 57 mil empresas num POST só montavam 24 MB e o Postgres
+  // cancelavam com 57014 (statement timeout do PostgREST) em ~47 s.
+  for (let i = 0; i < rows.length; i += LOTE) {
+    const { error } = await tabela.upsert(rows.slice(i, i + LOTE) as never, { onConflict: chave });
+    if (error) throw new Error(`${nome}: ${error.message}`);
+  }
   resultado[nome] = rows.length;
 }
 
