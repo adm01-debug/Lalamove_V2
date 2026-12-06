@@ -31,8 +31,8 @@ cria/apaga dado real.
 | Dashboard | https://supabase.com/dashboard/project/iecgydonctmabiijadsf |
 | MCP para SQL | **nenhum nesta sessão** — ver abaixo |
 | Ledger | `supabase_migrations.schema_migrations` (registrado por `.github/workflows/apply-migrations.yml`) |
-| Migrations no repo | Contagem que envelhece a cada PR: rode `ls supabase/migrations/*.sql | wc -l`. Em 2026-12-05 eram 234 arquivos, de `20241231000000` a `20261208090000`. Não crave número aqui |
-| Edge functions no repo | 28 pastas em `supabase/functions/` (+ `_shared/`), saída de `ls -d supabase/functions/*/ | grep -v _shared | wc -l` |
+| Migrations no repo | Contagem que envelhece a cada PR: rode `ls supabase/migrations/*.sql | wc -l`. Em 2026-12-05 eram 230 arquivos, de `20241231000000` a `20261205090000`. Não crave número aqui |
+| Edge functions no repo | 27 pastas em `supabase/functions/` (+ `_shared/`) |
 
 ### Nenhum MCP desta sessão aponta para este banco
 
@@ -72,10 +72,6 @@ dono), toda afirmação sobre tabelas, RLS, policies, funções, crons e ledger 
    supabase_migrations.schema_migrations`) antes de assumir que a produção está na mesma altura do repo.
 4. **Idempotência obrigatória:** `IF NOT EXISTS`, `OR REPLACE`, `DROP ... IF EXISTS`, `ON CONFLICT`. A
    cadeia é reaplicada do zero em todo `supabase db reset` local e em qualquer remix Lovable.
-   `CREATE OR REPLACE FUNCTION` não troca tipo de retorno (42P13): quando uma redefinição muda as
-   colunas do `RETURNS TABLE`, o arquivo precisa de `DROP FUNCTION IF EXISTS public.f(assinatura);`
-   imediatamente antes, **sem** `CASCADE`. Mesmo cuidado para `upper()` sobre enum — precisa de cast
-   explícito (`upper(status::text)`), porque o Postgres não tem overload de `upper` para enum.
 5. `CREATE INDEX CONCURRENTLY` e `VACUUM` não rodam dentro de transação — fora de migration.
 6. Migration que contenha segredo (URL + key para `pg_cron`/`pg_net`) **não entra no repo**: o agendamento
    é feito por inserção direta, como `docs/CRON_JOBS.md` registra ("o agendamento contém segredos … não via
