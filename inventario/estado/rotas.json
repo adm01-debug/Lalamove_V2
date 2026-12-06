@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 59,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -319,7 +319,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAnalyticsData",
@@ -631,7 +631,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 59,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -1269,7 +1269,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useDownloadReceipt",
@@ -1683,7 +1683,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 49,
+      "arquivos_lidos": 50,
       "hooks": [
         {
           "nome": "useAddressSearch",
@@ -2099,7 +2099,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2751,7 +2751,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useSLOMetrics",
