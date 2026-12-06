@@ -27,6 +27,10 @@ import { RiskLevel, RISK_LEVEL_COLORS, RISK_LEVEL_LABELS } from '@/types/driver'
 import { useFuseSearchWithMatches, type WithMatches } from '@/hooks/useFuseSearch';
 import { HighlightText } from '@/components/ui/highlight-match';
 import { EvaluationDetailsPanel } from './evaluations/EvaluationDetails';
+import { useCreateEvaluation } from '@/hooks/useDriverEvaluations';
+import { DialogFooter } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Loader2, ShieldQuestion } from 'lucide-react';
 
 interface RiskFactor {
   factor: string;
@@ -99,6 +103,9 @@ export function EvaluationsPage() {
   const [driverFilter, setDriverFilter] = useState<string>('all');
   const [resultFilter, setResultFilter] = useState<string>('all');
   const [selectedEvaluation, setSelectedEvaluation] = useState<DriverEvaluation | null>(null);
+  const [novaAvaliacaoAberta, setNovaAvaliacaoAberta] = useState(false);
+  const [avaliarDriverId, setAvaliarDriverId] = useState('');
+  const criarAvaliacao = useCreateEvaluation();
 
   const { data: evaluations = [], isLoading, refetch, error } = useQuery({
     queryKey: ['driver-evaluations'],
@@ -181,6 +188,22 @@ export function EvaluationsPage() {
     return 'Pendente';
   };
 
+  const handleAvaliar = async () => {
+    const driver = drivers.find((d) => d.id === avaliarDriverId);
+    if (!driver) return;
+    try {
+      await criarAvaliacao.mutateAsync({
+        driverId: driver.id,
+        driverName: driver.name,
+      });
+      setNovaAvaliacaoAberta(false);
+      setAvaliarDriverId('');
+      refetch();
+    } catch {
+      // O toast de erro é emitido pelo próprio hook; o diálogo fica aberto para tentar de novo.
+    }
+  };
+
   return (
     <div className="space-y-6 p-6">
       {/* Header */}
@@ -191,10 +214,58 @@ export function EvaluationsPage() {
             Visualize todas as avaliações automáticas de motoristas
           </p>
         </div>
+        <div className="flex flex-wrap items-center gap-2">
         <Button onClick={() => refetch()} variant="outline" size="sm">
           <RefreshCw className="w-4 h-4 mr-2" />
           Atualizar
         </Button>
+        <Dialog open={novaAvaliacaoAberta} onOpenChange={setNovaAvaliacaoAberta}>
+          <DialogTrigger asChild>
+            <Button size="sm">
+              <ShieldQuestion className="w-4 h-4 mr-2" />
+              Avaliar motorista
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Nova avaliação de motorista</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <p className="text-sm text-muted-foreground">
+                A avaliação usa os últimos pedidos do motorista e o cadastro (whitelist ou
+                blacklist). Motorista novo pode criar o cadastro automaticamente.
+              </p>
+              <div className="space-y-2">
+                <Label htmlFor="eval-driver">Motorista</Label>
+                <Select value={avaliarDriverId} onValueChange={setAvaliarDriverId}>
+                  <SelectTrigger id="eval-driver" aria-label="Motorista a avaliar">
+                    <SelectValue placeholder="Selecione o motorista" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {drivers.map((driver) => (
+                      <SelectItem key={driver.id} value={driver.id}>
+                        {driver.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setNovaAvaliacaoAberta(false)}>
+                Cancelar
+              </Button>
+              <Button
+                onClick={handleAvaliar}
+                disabled={!avaliarDriverId || criarAvaliacao.isPending}
+              >
+                {criarAvaliacao.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                Avaliar agora
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+        </div>
       </div>
 
       {/* Stats Cards */}

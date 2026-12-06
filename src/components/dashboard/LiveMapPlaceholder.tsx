@@ -6,8 +6,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 
-// Etapa 299: o LiveMap importa o mapbox-gl (486 KB gzip). Este componente vive
-// no chunk do dashboard, que ja e pre-carregado; importar o mapa aqui
+// Etapa 299: `LiveMap` importa `mapbox-gl` (1,9 MB, 486 KB gzip). Este componente
+// vive no chunk do dashboard, que ja e pre-carregado; importar o mapa aqui
 // estaticamente fazia o mapbox-gl baixar no login de quem nunca abre o mapa.
 // Sob demanda, ele so desce quando o dashboard pinta.
 const LiveMap = lazy(() =>
