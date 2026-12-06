@@ -16,6 +16,7 @@
 | `bitrix24-sync` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens`, `lalamove_orders` |
 | `check-driver-alerts` | `active_tracking`, `alert_configurations`, `alerts` |
 | `check-external-api` | — |
+| `dp-sync` | `ext_cargos`, `ext_colaboradores`, `ext_departamentos` |
 | `escalate-alerts` | — |
 | `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `driver_incidents`, `drivers`, `lalamove_orders`, `risk_rules` |
 | `external-companies` | `vw_cadastros_externos` |
@@ -39,7 +40,7 @@
 | `route-analyzer` | `alerts`, `drivers`, `lalamove_orders`, `user_roles` |
 | `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `bitrix24_tokens`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` |
 | `simulate-driver-movement` | `active_tracking`, `tracking_events`, `user_roles` |
-| `singu-sync` | — |
+| `singu-sync` | `ext_contatos`, `ext_empresas`, `ext_fornecedores`, `ext_transportadoras` |
 | `telemetry-csp-report` | — |
 | `test-notification` | `alert_configurations`, `bitrix24_tokens` |
 | `zapp-callback` | `active_tracking`, `alerts`, `driver_incidents`, `drivers`, `lalamove_orders`, `notification_messages`, `notification_optouts`, `tracking_events` |
@@ -63,6 +64,13 @@
 | `driver_incidents` | `evaluate-driver`, `zapp-callback` |
 | `driver_locations` | `job-worker`, `lalamove-webhook` |
 | `drivers` | `evaluate-driver`, `lalamove-api`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
+| `ext_cargos` | `dp-sync` |
+| `ext_colaboradores` | `dp-sync` |
+| `ext_contatos` | `singu-sync` |
+| `ext_departamentos` | `dp-sync` |
+| `ext_empresas` | `singu-sync` |
+| `ext_fornecedores` | `singu-sync` |
+| `ext_transportadoras` | `singu-sync` |
 | `geo_budget` | `geo-gateway` |
 | `geo_cache` | `geo-gateway` |
 | `geo_defaults` | `job-worker`, `send-notification` |

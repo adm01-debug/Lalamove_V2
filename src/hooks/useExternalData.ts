@@ -9,7 +9,8 @@ export type ExternalTable =
   | 'suppliers'
   | 'carriers'
   | 'contacts'
-  | 'supplier_branches';
+  | 'supplier_branches'
+  | 'employees';
 
 export interface ExternalRecord {
   id: string;
@@ -40,6 +41,7 @@ const TABLE_LABELS: Record<ExternalTable, string> = {
   carriers: 'Transportadoras',
   contacts: 'Contatos',
   supplier_branches: 'Filiais',
+  employees: 'Colaboradores',
 };
 
 export function useExternalList(table: ExternalTable, search?: string, page = 1, pageSize = 50) {

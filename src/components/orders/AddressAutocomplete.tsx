@@ -35,7 +35,13 @@ interface AddressAutocompleteProps {
   className?: string;
 }
 
-const SOURCE_ICONS: Record<ExternalTable, React.ReactNode> = {
+/**
+ * Colaborador nao tem endereco cadastrado no espelho, entao `employees` fica
+ * fora da busca de endereco de proposito: os mapas abaixo sao exaustivos.
+ */
+type AddressSourceTable = Exclude<ExternalTable, 'employees'>;
+
+const SOURCE_ICONS: Record<AddressSourceTable, React.ReactNode> = {
   companies: <Building2 className="w-3 h-3" />,
   customers: <Users className="w-3 h-3" />,
   suppliers: <ShoppingBag className="w-3 h-3" />,
@@ -44,7 +50,7 @@ const SOURCE_ICONS: Record<ExternalTable, React.ReactNode> = {
   supplier_branches: <Warehouse className="w-3 h-3" />,
 };
 
-const SOURCE_LABELS: Record<ExternalTable, string> = {
+const SOURCE_LABELS: Record<AddressSourceTable, string> = {
   companies: 'Empresa',
   customers: 'Cliente',
   suppliers: 'Fornecedor',
@@ -313,8 +319,8 @@ export function AddressAutocomplete({
                       {result.display_name}
                     </span>
                     <Badge variant="outline" className="text-[10px] px-1.5 py-0 gap-1 flex-shrink-0">
-                      {SOURCE_ICONS[result.source_table]}
-                      {SOURCE_LABELS[result.source_table]}
+                      {SOURCE_ICONS[result.source_table as AddressSourceTable]}
+                      {SOURCE_LABELS[result.source_table as AddressSourceTable]}
                     </Badge>
                   </div>
                   {result.full_address && (

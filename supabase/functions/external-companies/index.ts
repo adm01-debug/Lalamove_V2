@@ -74,6 +74,17 @@ const EXTERNAL_TABLES: Record<string, ExternalTableConfig | undefined> = {
     searchFields: ["nome", "cargo", "departamento", "email"],
     addressFields: [],
   },
+  /**
+   * Colaboradores da propria Promo Brindes. Vem do Departamento_Pessoal_V3
+   * (ver `dp-sync` e `20261215090000_espelho_colaboradores_dp.sql`) — o
+   * Lalamove nao cadastra pessoa, so le o espelho.
+   */
+  employees: {
+    table: "vw_colaboradores",
+    fields: ["id", "nome_exibicao", "nome_social", "cargo", "departamento", "cbo", "email", "celular", "status", "data_admissao", "data_demissao", "foto_url"],
+    searchFields: ["nome_exibicao", "cargo", "departamento", "email"],
+    addressFields: [],
+  },
 };
 
 /** Papel correspondente na view, usado quando a tabela logica e a view. */
@@ -111,7 +122,7 @@ serve(async (req) => {
 
     const { action, ...params } = contract.data as { action: string } & Record<string, any>;
 
-    const ALLOWED_TABLES = ['companies', 'customers', 'suppliers', 'carriers', 'contacts', 'supplier_branches'] as const;
+    const ALLOWED_TABLES = ['companies', 'customers', 'suppliers', 'carriers', 'contacts', 'supplier_branches', 'employees'] as const;
     type AllowedTable = typeof ALLOWED_TABLES[number];
 
     switch (action) {

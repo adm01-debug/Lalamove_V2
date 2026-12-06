@@ -432,6 +432,7 @@ const externalCompaniesTable = z
     "carriers",
     "contacts",
     "supplier_branches",
+    "employees",
   ])
   .default("companies");
 
