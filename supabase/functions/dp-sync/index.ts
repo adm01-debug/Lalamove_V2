@@ -15,40 +15,47 @@ import { corsFor } from "../_shared/cors.ts";
  *
  * Variaveis esperadas no projeto Lalamove:
  *   DP_SUPABASE_URL                https://frjbfeamybqsejlvmqbl.supabase.co
- *   DP_SUPABASE_SERVICE_ROLE_KEY   chave secreta do projeto DP
+ *   DP_SUPABASE_SECRET_KEY         chave secreta do projeto DP
+ * Aceita tambem o nome legado DP_SUPABASE_SERVICE_ROLE_KEY.
  * Sem elas, a acao responde 503 explicito em vez de sincronizar vazio.
  */
 
 const PAGE = 1000;
 
+/**
+ * Colunas conforme o schema real de producao do DP. `cargo`/`departamento`/
+ * `cbo` sao texto denormalizado na propria tabela — nao ha embed PostgREST
+ * para `cargos`/`departamentos`, que sao apenas os catalogos.
+ */
 interface ColaboradorRow {
   id: string;
-  nome: string;
+  nome_completo: string;
   nome_social: string | null;
   email: string | null;
   telefone: string | null;
   celular: string | null;
+  cargo: string | null;
+  departamento: string | null;
+  cbo: string | null;
   data_admissao: string | null;
-  data_demissao: string | null;
+  data_desligamento: string | null;
   status: string | null;
   foto_url: string | null;
   updated_at: string | null;
-  cargos: { nome: string | null; cbo: string | null } | null;
-  departamentos: { nome: string | null } | null;
 }
 
 interface CargoRow {
   id: string;
   nome: string;
   cbo: string | null;
-  nivel: string | null;
+  nivel_hierarquico: string | null;
   ativo: boolean | null;
 }
 
 interface DepartamentoRow {
   id: string;
   nome: string;
-  codigo: string | null;
+  codigo_centro_custo: string | null;
   ativo: boolean | null;
 }
 
@@ -116,7 +123,8 @@ serve(async (req) => {
   if (authCheck.error) return authCheck.error;
 
   const dpUrl = (Deno.env.get("DP_SUPABASE_URL") ?? "").replace(/\/$/, "");
-  const dpKey = Deno.env.get("DP_SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const dpKey = Deno.env.get("DP_SUPABASE_SECRET_KEY") ??
+    Deno.env.get("DP_SUPABASE_SERVICE_ROLE_KEY") ?? "";
   if (!dpUrl || !dpKey) {
     return json(
       req,
@@ -136,27 +144,27 @@ serve(async (req) => {
         dpUrl,
         dpKey,
         "colaboradores",
-        "id,nome,nome_social,email,telefone,celular,data_admissao,data_demissao,status,foto_url,updated_at,cargos(nome,cbo),departamentos(nome)",
+        "id,nome_completo,nome_social,email,telefone,celular,cargo,departamento,cbo,data_admissao,data_desligamento,status,foto_url,updated_at",
         "id.asc",
       ),
-      fetchAll<CargoRow>(dpUrl, dpKey, "cargos", "id,nome,cbo,nivel,ativo", "id.asc"),
-      fetchAll<DepartamentoRow>(dpUrl, dpKey, "departamentos", "id,nome,codigo,ativo", "id.asc"),
+      fetchAll<CargoRow>(dpUrl, dpKey, "cargos", "id,nome,cbo,nivel_hierarquico,ativo", "id.asc"),
+      fetchAll<DepartamentoRow>(dpUrl, dpKey, "departamentos", "id,nome,codigo_centro_custo,ativo", "id.asc"),
     ]);
 
     const agora = new Date().toISOString();
 
     const colaboradoresUpsert = colaboradores.map((c) => ({
       id: c.id,
-      nome: c.nome,
+      nome: c.nome_completo,
       nome_social: c.nome_social,
       email: c.email,
       telefone: c.telefone,
       celular: c.celular,
-      cargo: c.cargos?.nome ?? null,
-      departamento: c.departamentos?.nome ?? null,
-      cbo: c.cargos?.cbo ?? null,
+      cargo: c.cargo,
+      departamento: c.departamento,
+      cbo: c.cbo,
       data_admissao: c.data_admissao,
-      data_demissao: c.data_demissao,
+      data_demissao: c.data_desligamento,
       status: c.status,
       foto_url: c.foto_url,
       sincronizado_em: agora,
@@ -167,7 +175,7 @@ serve(async (req) => {
       id: c.id,
       nome: c.nome,
       cbo: c.cbo,
-      nivel: c.nivel,
+      nivel: c.nivel_hierarquico,
       ativo: c.ativo ?? true,
       sincronizado_em: agora,
     }));
@@ -175,7 +183,7 @@ serve(async (req) => {
     const departamentosUpsert = departamentos.map((d) => ({
       id: d.id,
       nome: d.nome,
-      codigo: d.codigo,
+      codigo: d.codigo_centro_custo,
       ativo: d.ativo ?? true,
       sincronizado_em: agora,
     }));

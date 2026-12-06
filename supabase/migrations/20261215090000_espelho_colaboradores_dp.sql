@@ -5,12 +5,14 @@
 -- Departamento_Pessoal_V3 (frjbfeamybqsejlvmqbl). O Lalamove consome por
 -- espelho somente-leitura — nao ha cadastro de pessoa aqui.
 --
--- Estrutura real no DP (conferida nas migrations 001/002 em 2026-12-06):
---   colaboradores  - nome, nome_social, cpf, email, telefone, celular,
---                    data_admissao, data_demissao, cargo_id, departamento_id,
---                    status, foto_url, empresa_id.
---   cargos         - nome, cbo, nivel, ativo.
---   departamentos  - nome, codigo, ativo.
+-- Estrutura real no DP (conferida na OpenAPI do projeto de producao em
+-- 2026-12-06; as migrations 001/002 do repo estao defasadas):
+--   colaboradores  - nome_completo, nome_social, cpf, email, telefone, celular,
+--                    data_admissao, data_desligamento, cargo, departamento,
+--                    cbo, status, foto_url, empresa_id. Cargo e departamento
+--                    sao texto denormalizado: nao ha embed PostgREST.
+--   cargos         - nome, cbo, nivel_hierarquico, ativo.
+--   departamentos  - nome, codigo_centro_custo, ativo.
 --
 -- LGPD: cpf, salario, dados bancarios e endereco NAO entram no espelho. O
 -- Lalamove so precisa de identidade profissional (nome, contato corporativo,
