@@ -18,7 +18,7 @@
 | `check-external-api` | — |
 | `escalate-alerts` | — |
 | `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `driver_incidents`, `drivers`, `lalamove_orders`, `risk_rules` |
-| `external-companies` | `supplier_branches`, `suppliers` |
+| `external-companies` | `vw_cadastros_externos` |
 | `external-db-bridge` | `query_telemetry` |
 | `geo-admin` | `audit_log`, `user_roles` |
 | `geo-gateway` | `alerts`, `geo_budget`, `geo_cache`, `geo_price_list`, `geo_settings`, `geo_usage_month`, `query_telemetry` |
@@ -39,6 +39,7 @@
 | `route-analyzer` | `alerts`, `drivers`, `lalamove_orders`, `user_roles` |
 | `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `bitrix24_tokens`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` |
 | `simulate-driver-movement` | `active_tracking`, `tracking_events`, `user_roles` |
+| `singu-sync` | — |
 | `telemetry-csp-report` | — |
 | `test-notification` | `alert_configurations`, `bitrix24_tokens` |
 | `zapp-callback` | `active_tracking`, `alerts`, `driver_incidents`, `drivers`, `lalamove_orders`, `notification_messages`, `notification_optouts`, `tracking_events` |
@@ -86,11 +87,10 @@
 | `order_geo_events` | `send-notification` |
 | `query_telemetry` | `external-db-bridge`, `geo-gateway`, `lalamove-gateway`, `mcp-query` |
 | `risk_rules` | `evaluate-driver` |
-| `supplier_branches` | `external-companies` |
-| `suppliers` | `external-companies` |
 | `tracking_events` | `job-worker`, `lalamove-webhook`, `simulate-driver-movement`, `zapp-callback` |
 | `user_devices` | `new-device-alert` |
 | `user_passkeys` | `passkey-login` |
 | `user_roles` | `geo-admin`, `route-analyzer`, `simulate-driver-movement` |
+| `vw_cadastros_externos` | `external-companies` |
 | `webauthn_challenges` | `passkey-login` |
 | `webhook_events` | `lalamove-webhook` |
