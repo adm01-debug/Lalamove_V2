@@ -23,13 +23,23 @@ export default defineConfig(({ mode }) => ({
         codeSplitting: {
           groups: [
             { name: 'mapbox', test: /[\\/]node_modules[\\/]mapbox-gl[\\/]/ },
-            { name: 'charts', test: /[\\/]node_modules[\\/]recharts[\\/]/ },
+            // `recharts` depende de `react`; sem excluir o react, quem casasse
+            // primeiro colocava o react dentro do chunk `charts` e o rolldown
+            // resolvia o namespace do react como `import{y as t}from"./charts-*"`
+            // em 65 chunks — o que arrastava o recharts para o grafo do entry.
+            { name: 'charts', test: /[\\/]node_modules[\\/](recharts|d3-[a-z]+|victory-vendor)[\\/]/ },
             { name: 'motion', test: /[\\/]node_modules[\\/]framer-motion[\\/]/ },
             { name: 'supabase', test: /[\\/]node_modules[\\/]@supabase[\\/]/ },
-            { name: 'export', test: /[\\/]node_modules[\\/](xlsx|jspdf)[\\/]/ },
+            // `xlsx`/`jspdf` NAO tem grupo proprio de proposito: um grupo nomeado
+            // que carrega `__vite__mapDeps` (todo chunk que faz import() interno,
+            // como o xlsx com html2canvas) fazia o rolldown jogar o
+            // `__vitePreload` dentro dele, e o entry passava a importa-lo
+            // (`import{r as V}from"./export-*"`) — 126 KB gz no login.
+            // Sem grupo, o rolldown fatia o xlsx pelo minSize padrao.
             {
               name: 'react-vendor',
               test: /[\\/]node_modules[\\/](react|react-dom|scheduler|@radix-ui|react-router|react-hook-form|@tanstack|lucide-react|clsx|tailwind-merge|class-variance-authority)[\\/]/,
+              priority: 20,
             },
           ],
         },

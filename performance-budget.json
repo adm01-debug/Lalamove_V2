@@ -1,7 +1,7 @@
 {
   "budgets": {
     "initial-js": {
-      "maxKB": 647.2,
+      "maxKB": 388.4,
       "description": "Medido em 2026-12-06 (gzip, npm run build)."
     },
     "initial-css": {
@@ -13,7 +13,7 @@
       "description": "Medido em 2026-12-06 (gzip, inclui chunk lazy)."
     },
     "total-assets": {
-      "maxKB": 1888.5,
+      "maxKB": 1898.9,
       "description": "Medido em 2026-12-06 (gzip, sem sourcemaps)."
     }
   },

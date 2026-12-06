@@ -1,4 +1,7 @@
-import { lazy, type LazyExoticComponent, type ComponentType } from 'react';
+// Import de namespace: com import nomeado o rolldown emite `import{y as t}...` e
+// reusava o alias `t` do namespace como `e(t(),1)` — isso puxava o chunk de charts.
+import * as React from 'react';
+import type { LazyExoticComponent, ComponentType } from 'react';
 
 /**
  * Item 57 — retry de chunk após deploy.
@@ -12,7 +15,7 @@ const RETRY_FLAG = 'lazy-retry-flag';
 export function lazyWithRetry<T extends ComponentType<unknown>>(
   factory: () => Promise<{ default: T }>,
 ): LazyExoticComponent<T> {
-  return lazy(async () => {
+  return React.lazy(async () => {
     try {
       return await factory();
     } catch (err) {

@@ -109,7 +109,8 @@ export function OrdersPage() {
     setExporting(true);
     try {
       const { fetchAllOrders } = await import('@/hooks/useRecentOrders');
-      const { exportToCSV, exportToExcel } = await import('@/utils/exportUtils');
+      const { exportToCSV } = await import('@/lib/exportUtils');
+      const { exportToExcel } = await import('@/lib/exportExcel');
       const todos = await fetchAllOrders(statusFilter, q);
       if (todos.length === 0) {
         toast.info('Nada para exportar', { description: 'Nenhum pedido encontrado com os filtros atuais.' });

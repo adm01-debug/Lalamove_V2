@@ -9,7 +9,7 @@ import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { useWebhookSecurityMetrics } from '@/hooks/useWebhookSecurityMetrics';
 import { supabase } from '@/integrations/supabase/client';
-import { exportToCSV } from '@/utils/exportUtils';
+import { exportToCSV } from '@/lib/exportUtils';
 import { toast } from 'sonner';
 
 const WINDOWS: Array<{ label: string; hours: number }> = [

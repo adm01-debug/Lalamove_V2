@@ -17,8 +17,8 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
 import { toast } from 'sonner';
-import { exportToCSV, exportToJSON, exportToPDFText, exportToExcel } from '@/utils/exportUtils';
 import { useAnalyticsData } from '@/hooks/useAnalyticsData';
+import { exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
 
 const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } };
 const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
@@ -33,7 +33,7 @@ export default function AnalyticsDashboardPage() {
     const rows = data.chartData.map(d => ({ Data: d.date, Pedidos: d.pedidos, Entregas: d.entregas, Aprovações: d.aprovacoes, Alertas: d.alertas }));
     if (fmt === 'csv') { exportToCSV(rows, `analytics_${period}d`); toast.success('CSV exportado!'); }
     else if (fmt === 'excel') {
-      await exportToExcel([
+      await (await import('@/lib/exportExcel')).exportToExcel([
         { name: 'Série diária', rows },
         { name: 'Performance', rows: data.performanceData.map(p => ({ Métrica: p.metric, Valor: p.value, 'Variação (%)': p.change })) },
         { name: 'Top Motoristas', rows: data.driverRanking.map((d, i) => ({ Posição: i + 1, Motorista: d.name, Entregas: d.entregas, Avaliação: d.rating, 'Sucesso (%)': d.taxa })) },
