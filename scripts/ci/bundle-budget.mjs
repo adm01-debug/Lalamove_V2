@@ -23,7 +23,7 @@
 //      node scripts/ci/bundle-budget.mjs --update-budget   (grava o medido como teto)
 
 import { gzipSync } from "node:zlib";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -184,7 +184,10 @@ export function main(argv = process.argv.slice(2), root = process.cwd()) {
 
   const failures = evaluate(result, budgets);
   if (failures.length) {
-    console.error("\nFALHA: budget de bundle estourado:");
+    console.log('DIAG-CACHE');
+  try{for(const f of readdirSync('dist/assets')){if(!f.endsWith('.js'))continue;
+  console.log('DIAG',f,Math.round(statSync(path.join('dist/assets',f)).size/1024));}}catch(e){console.log('DIAG err',e.message)}
+  console.error("\nFALHA: budget de bundle estourado:");
     for (const failure of failures) console.error(`  ${failure}`);
     console.error("Verifique imports estaticos de libs pesadas no grafo do entry (vite.config.ts codeSplitting).");
     return 1;
