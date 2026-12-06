@@ -91,11 +91,24 @@ function nomeContato(row: ContatoRow): string {
   return joined || (row.full_name ?? "").trim() || "Contato sem nome";
 }
 
-/** Le a tabela inteira paginada, ignorando as linhas com soft delete. */
-async function fetchAll<T>(url: string, key: string, table: string, select: string): Promise<T[]> {
+/**
+ * Le a tabela inteira paginada, ignorando as linhas com soft delete.
+ *
+ * `deleted_at` so existe em `companies` e `contacts`; `carriers` e
+ * `suppliers` nao tem a coluna e o filtro fixo derrubava a sincronizacao
+ * inteira com 42703 (nenhuma tabela era gravada).
+ */
+async function fetchAll<T>(
+  url: string,
+  key: string,
+  table: string,
+  select: string,
+  softDelete = true,
+): Promise<T[]> {
   const out: T[] = [];
+  const filtro = softDelete ? "&deleted_at=is.null" : "";
   for (let from = 0; ; from += PAGE) {
-    const query = `${url}/rest/v1/${table}?select=${select}&deleted_at=is.null&order=id&limit=${PAGE}&offset=${from}`;
+    const query = `${url}/rest/v1/${table}?select=${select}${filtro}&order=id&limit=${PAGE}&offset=${from}`;
     const res = await fetch(query, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
     });
@@ -172,12 +185,14 @@ serve(async (req) => {
         singuKey,
         "carriers",
         "company_id,tipo_transporte,tipo_frete,estados_atendidos,cidades_atendidas,transportadora_validada,tabela_frete",
+        false,
       ),
       fetchAll<SupplierRow>(
         singuUrl,
         singuKey,
         "suppliers",
         "company_id,categoria,tipo_fornecedor,produtos,prazo_entrega_medio,tem_integracao",
+        false,
       ),
     ]);
 
