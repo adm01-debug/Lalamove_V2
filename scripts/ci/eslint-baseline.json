@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "command": "eslint . --format json",
-  "eslintVersion": "10.16.0",
+  "eslintVersion": "10.15.0",
   "eslintConfigSha256": "09102ff53c2360e783cab23aec3841f718d47023a7f5629b4c6efe17456ade2f",
   "files": [
     {
@@ -150,7 +150,7 @@
     },
     {
       "path": "src/components/dashboard/LiveMapPlaceholder.tsx",
-      "sha256": "59e115392b8f2121ab8ba1222b0e0a7dcb8844483a952c1cf22fd034fc23309f"
+      "sha256": "fe7bd2cd4c03456eeb9ff481a2bf1053e9799850c728bab27eb837dd043300a6"
     },
     {
       "path": "src/components/dashboard/MetricCard.tsx",
@@ -158,7 +158,7 @@
     },
     {
       "path": "src/components/dashboard/OrdersTable.tsx",
-      "sha256": "799fd6feb20f38a35f592020c16795351b95892605e8463602d9a13cd63e988d"
+      "sha256": "87b6c883fed0095f07900c85ca59bf6c7f8cbf49e9c7956a210dbd20525e1d25"
     },
     {
       "path": "src/components/drivers/AdvancedFilters.tsx",
@@ -174,11 +174,11 @@
     },
     {
       "path": "src/components/lalamove/UapiStatementPanel.tsx",
-      "sha256": "7ce4e0602f7a8441491f5cd733122a2f5859caef05a7e90120120875c3409fa9"
+      "sha256": "117a514d80ba44f67981a0be3aee02eb18c1d7e00043b5c3bd24d135d4e11c5b"
     },
     {
       "path": "src/components/layout/AppLayout.tsx",
-      "sha256": "b6494ba9104c269e8c631f3fdc0a5d21437ae234c59be9a291f79f806be40634"
+      "sha256": "814edf9adca42fe3d1c997e1dfe7a427784e50945dc912340837496454ff72a3"
     },
     {
       "path": "src/components/layout/Header.tsx",
@@ -389,10 +389,6 @@
       "sha256": "61559764ae9d4afd204c9079ab0024afa5582de323856d283427e342a321ddda"
     },
     {
-      "path": "src/lib/__tests__/exportUtils.test.ts",
-      "sha256": "467b49bc4d6c4934fdea1829a7afcd0edc2aa4e304820fdff8897f7d24513700"
-    },
-    {
       "path": "src/lib/__tests__/orderSearch.test.ts",
       "sha256": "1df12ea4208a4eae34e6df7eb06b7258531870a9444e43d141f4cb7c03f0193d"
     },
@@ -406,7 +402,7 @@
     },
     {
       "path": "src/pages/AuthPage.tsx",
-      "sha256": "68f492c21eaaab68cce25a23e386552f49f2e6f693c064ebf9f0decf6f3751b6"
+      "sha256": "b38e879effe33c24d581fc9a20df8d5899943e8334d210bc8eb70e1d631c3e5c"
     },
     {
       "path": "src/pages/ContactsPage.tsx",
@@ -414,7 +410,7 @@
     },
     {
       "path": "src/pages/DashboardRedesigned.tsx",
-      "sha256": "d906539f936662254e0ebda0eaf54a9809e8d677d9ebb2d488ca0f0a56f399d6"
+      "sha256": "cef737de7d8a463127faa599c81bc40c913cadf90372188536520e187712c6ee"
     },
     {
       "path": "src/pages/DeliveryMetricsPage.tsx",
@@ -434,7 +430,7 @@
     },
     {
       "path": "src/pages/EvaluationsPage.tsx",
-      "sha256": "29213b2df8bd8bd380c049dc01c866aa1de26f141e419bd76b8e3859e15e9110"
+      "sha256": "ff95f449011e936ccd0e031f6a9c3f1326c2733a1b3977138aa9363f80f8f123"
     },
     {
       "path": "src/pages/ExternalDataPage.tsx",
@@ -518,7 +514,7 @@
     },
     {
       "path": "src/pages/ReportsPage.tsx",
-      "sha256": "d5c8394e8eec74948c2f701d7d188a13d56a9adccfbce9ce184f9319898fa8f8"
+      "sha256": "2d6072cc03780761ed6afaaaced4ab873b49b8ac359bf9c2db3c940f8ecbc4e4"
     },
     {
       "path": "src/pages/RiskRulesPage.dialogs.tsx",
@@ -547,6 +543,10 @@
     {
       "path": "src/pages/WebhooksPage.tsx",
       "sha256": "b8f358ea6d6845c089f566d5ef34d7a4014337df4dd59b73860868bbcb9e6a97"
+    },
+    {
+      "path": "src/lib/__tests__/exportUtils.test.ts",
+      "sha256": "467b49bc4d6c4934fdea1829a7afcd0edc2aa4e304820fdff8897f7d24513700"
     },
     {
       "path": "src/utils/logger.ts",
@@ -4326,9 +4326,9 @@
     },
     {
       "file": "src/components/dashboard/LiveMapPlaceholder.tsx",
-      "line": 3,
+      "line": 2,
       "column": 10,
-      "endLine": 3,
+      "endLine": 2,
       "endColumn": 15,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -4364,7 +4364,7 @@
       "message": "'useEffect' is defined but never used.",
       "spanHash": "b6e70b1b405eb57370e5e306072a25c1eb49b94b04e1246eb388a66216efcc81",
       "lineHash": "56dd712a44656d9ead1b1f4622a1d90e426aaa29d0bfc37dcd40cf6719e94ef2",
-      "contextHash": "5526954fbfe03cc856ca5c42b1f60fef3fa5629f984d94291dd0e868f0814e1e"
+      "contextHash": "0b55409e59d6c1dbacbca1ac51cb7d76c4e79593d4a10019f59deb028ed9e9ab"
     },
     {
       "file": "src/components/drivers/AdvancedFilters.tsx",
@@ -4494,9 +4494,9 @@
     },
     {
       "file": "src/components/layout/AppLayout.tsx",
-      "line": 371,
+      "line": 368,
       "column": 75,
-      "endLine": 371,
+      "endLine": 368,
       "endColumn": 79,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -6299,34 +6299,6 @@
       "contextHash": "a9da1a60d585972b58e9f9fec0a52bfa537fe73af4fc4471a764a64e91ec9edb"
     },
     {
-      "file": "src/lib/__tests__/exportUtils.test.ts",
-      "line": 23,
-      "column": 7,
-      "endLine": 23,
-      "endColumn": 21,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'appendChildSpy' is assigned a value but never used.",
-      "spanHash": "bd81fad98cf4f4d52ae8c8bbe59e5e4d8a90afc469eba155fae7d40b672c12e5",
-      "lineHash": "543023ceddf744bb13e0e54ad9ea04dd3b3c7ff6059faf53b0e9896834979ba9",
-      "contextHash": "96673f7bf780621b3469101d6fd2f022d021871d4ba66e1a661ca5a3b9aa1a3a"
-    },
-    {
-      "file": "src/lib/__tests__/exportUtils.test.ts",
-      "line": 24,
-      "column": 7,
-      "endLine": 24,
-      "endColumn": 21,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'removeChildSpy' is assigned a value but never used.",
-      "spanHash": "bb73ed9e484a802a1d5979ea6c485f346138d7ef2a0cda26aa51df49d1ad0886",
-      "lineHash": "b42bef028e0af059157a09013da056523a9b323d65a5164aba63183077861d46",
-      "contextHash": "195b2ec304ed7d62af52cb4cd9b711424625e7e142423fa5b5337e8bb7aec6d8"
-    },
-    {
       "file": "src/lib/__tests__/orderSearch.test.ts",
       "line": 5,
       "column": 3,
@@ -6412,7 +6384,7 @@
     },
     {
       "file": "src/pages/AuthPage.tsx",
-      "line": 47,
+      "line": 46,
       "column": 5,
       "endLine": 0,
       "endColumn": 0,
@@ -6426,9 +6398,9 @@
     },
     {
       "file": "src/pages/AuthPage.tsx",
-      "line": 49,
+      "line": 48,
       "column": 6,
-      "endLine": 49,
+      "endLine": 48,
       "endColumn": 55,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -6468,9 +6440,9 @@
     },
     {
       "file": "src/pages/DashboardRedesigned.tsx",
-      "line": 219,
+      "line": 185,
       "column": 38,
-      "endLine": 219,
+      "endLine": 185,
       "endColumn": 39,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -7570,7 +7542,7 @@
       "message": "'Card' is defined but never used.",
       "spanHash": "be3702e3f1af559a8df03568294283934a2558521fd8895f68eda09e3ce4f8a3",
       "lineHash": "839a28ded3942934c7a1ab92054a3ee6439dae12e1fdc88e549c1a16499ccaad",
-      "contextHash": "2ee9b2bacaea125c0dd82c2a9b099c535defa8cb2821f94e2910f253da333362"
+      "contextHash": "23b92a31456afe632b9e4771bb0b774b725789d7f7bd9fffae4953b8cc9841d0"
     },
     {
       "file": "src/pages/ReportsPage.tsx",
@@ -7584,7 +7556,7 @@
       "message": "'CardContent' is defined but never used.",
       "spanHash": "f8c93dd9ec085afa20ea3e4f84820b5a23ec2ba41a8de3679150f26cbf1b234d",
       "lineHash": "839a28ded3942934c7a1ab92054a3ee6439dae12e1fdc88e549c1a16499ccaad",
-      "contextHash": "2ee9b2bacaea125c0dd82c2a9b099c535defa8cb2821f94e2910f253da333362"
+      "contextHash": "23b92a31456afe632b9e4771bb0b774b725789d7f7bd9fffae4953b8cc9841d0"
     },
     {
       "file": "src/pages/ReportsPage.tsx",
@@ -7598,7 +7570,7 @@
       "message": "'CardDescription' is defined but never used.",
       "spanHash": "08d8d673d4dae6e2a08f19dab87d6a2b5d653eaff3141a971587c8316ff07fb7",
       "lineHash": "839a28ded3942934c7a1ab92054a3ee6439dae12e1fdc88e549c1a16499ccaad",
-      "contextHash": "2ee9b2bacaea125c0dd82c2a9b099c535defa8cb2821f94e2910f253da333362"
+      "contextHash": "23b92a31456afe632b9e4771bb0b774b725789d7f7bd9fffae4953b8cc9841d0"
     },
     {
       "file": "src/pages/ReportsPage.tsx",
@@ -7612,7 +7584,7 @@
       "message": "'CardHeader' is defined but never used.",
       "spanHash": "be50e900a73e29c6befba6b65752799e9ddfd4159414b22fdb9e4832685690cf",
       "lineHash": "839a28ded3942934c7a1ab92054a3ee6439dae12e1fdc88e549c1a16499ccaad",
-      "contextHash": "2ee9b2bacaea125c0dd82c2a9b099c535defa8cb2821f94e2910f253da333362"
+      "contextHash": "23b92a31456afe632b9e4771bb0b774b725789d7f7bd9fffae4953b8cc9841d0"
     },
     {
       "file": "src/pages/ReportsPage.tsx",
@@ -7626,7 +7598,7 @@
       "message": "'CardTitle' is defined but never used.",
       "spanHash": "a683178436f997e766dbc7c84c3b653859b31b9c6271c28ebe876910a50d5800",
       "lineHash": "839a28ded3942934c7a1ab92054a3ee6439dae12e1fdc88e549c1a16499ccaad",
-      "contextHash": "2ee9b2bacaea125c0dd82c2a9b099c535defa8cb2821f94e2910f253da333362"
+      "contextHash": "23b92a31456afe632b9e4771bb0b774b725789d7f7bd9fffae4953b8cc9841d0"
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
@@ -8019,6 +7991,34 @@
       "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
       "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
       "contextHash": "c1d6a0d0f62f3c9c5bf2f9907a1fdcc8c5f62c0f6e2baa5fcb32e28da9997d44"
+    },
+    {
+      "file": "src/lib/__tests__/exportUtils.test.ts",
+      "line": 22,
+      "column": 7,
+      "endLine": 22,
+      "endColumn": 21,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "messageId": "unusedVar",
+      "message": "'appendChildSpy' is assigned a value but never used.",
+      "spanHash": "bd81fad98cf4f4d52ae8c8bbe59e5e4d8a90afc469eba155fae7d40b672c12e5",
+      "lineHash": "543023ceddf744bb13e0e54ad9ea04dd3b3c7ff6059faf53b0e9896834979ba9",
+      "contextHash": "96673f7bf780621b3469101d6fd2f022d021871d4ba66e1a661ca5a3b9aa1a3a"
+    },
+    {
+      "file": "src/lib/__tests__/exportUtils.test.ts",
+      "line": 23,
+      "column": 7,
+      "endLine": 23,
+      "endColumn": 21,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "messageId": "unusedVar",
+      "message": "'removeChildSpy' is assigned a value but never used.",
+      "spanHash": "bb73ed9e484a802a1d5979ea6c485f346138d7ef2a0cda26aa51df49d1ad0886",
+      "lineHash": "b42bef028e0af059157a09013da056523a9b323d65a5164aba63183077861d46",
+      "contextHash": "195b2ec304ed7d62af52cb4cd9b711424625e7e142423fa5b5337e8bb7aec6d8"
     },
     {
       "file": "src/utils/logger.ts",

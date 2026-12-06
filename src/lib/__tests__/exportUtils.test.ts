@@ -14,8 +14,7 @@ vi.mock('@e965/xlsx', () => ({
   writeFile: (...args: unknown[]) => mockWriteFile(...(args as [])),
 }));
 
-import { escapeHtml, exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
-import { exportToExcel } from '@/lib/exportExcel';
+import { escapeHtml, exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils'; import { exportToExcel } from '@/lib/exportExcel';
 
 describe('exportToCSV', () => {
   let createObjectURL: ReturnType<typeof vi.fn>;
