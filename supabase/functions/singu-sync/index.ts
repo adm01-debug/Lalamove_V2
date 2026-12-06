@@ -12,7 +12,8 @@ import { corsFor } from "../_shared/cors.ts";
  *
  * Variaveis esperadas no projeto Lalamove:
  *   SINGU_SUPABASE_URL                https://pgxfvjmuubtbowutlide.supabase.co
- *   SINGU_SUPABASE_SERVICE_ROLE_KEY   chave secreta do projeto Singu
+ *   SINGU_SUPABASE_SECRET_KEY         chave secreta do projeto Singu
+ * Aceita tambem o nome legado SINGU_SUPABASE_SERVICE_ROLE_KEY.
  * Sem elas, a acao responde 503 explicito em vez de sincronizar vazio.
  */
 
@@ -137,7 +138,8 @@ serve(async (req) => {
   if (authCheck.error) return authCheck.error;
 
   const singuUrl = (Deno.env.get("SINGU_SUPABASE_URL") ?? "").replace(/\/$/, "");
-  const singuKey = Deno.env.get("SINGU_SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const singuKey = Deno.env.get("SINGU_SUPABASE_SECRET_KEY") ??
+    Deno.env.get("SINGU_SUPABASE_SERVICE_ROLE_KEY") ?? "";
   if (!singuUrl || !singuKey) {
     return json(
       req,
