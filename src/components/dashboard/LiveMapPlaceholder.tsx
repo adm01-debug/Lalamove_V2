@@ -1,9 +1,18 @@
+import { Suspense, lazy } from 'react';
 import { Map } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import { LiveMap } from '@/components/map/LiveMap';
 import { useNavigate } from 'react-router-dom';
+
+// Etapa 299: o LiveMap importa o mapbox-gl (486 KB gzip). Este componente vive
+// no chunk do dashboard, que ja e pre-carregado; importar o mapa aqui
+// estaticamente fazia o mapbox-gl baixar no login de quem nunca abre o mapa.
+// Sob demanda, ele so desce quando o dashboard pinta.
+const LiveMap = lazy(() =>
+  import('@/components/map/LiveMap').then((modulo) => ({ default: modulo.LiveMap })),
+);
 
 interface LiveMapPlaceholderProps {
   className?: string;
@@ -38,11 +47,13 @@ export function LiveMapPlaceholder({ className }: LiveMapPlaceholderProps) {
       </div>
 
       {/* Live Map */}
-      <LiveMap 
-        className="h-full" 
-        showControls={false}
-        initialZoom={11}
-      />
+      <Suspense fallback={<Skeleton className="h-full w-full" aria-hidden="true" />}>
+        <LiveMap 
+          className="h-full" 
+          showControls={false}
+          initialZoom={11}
+        />
+      </Suspense>
     </div>
   );
 }
