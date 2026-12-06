@@ -6,7 +6,7 @@
     "rotas_protegidas": 49,
     "rotas_com_mfa": 49,
     "itens_de_menu": 50,
-    "hooks_distintos": 175,
+    "hooks_distintos": 176,
     "problemas": 0
   },
   "rotas": [
@@ -931,19 +931,26 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 9,
       "hooks": [
+        {
+          "nome": "useCreateEvaluation",
+          "arquivo": "src/hooks/useDriverEvaluations.ts"
+        },
         {
           "nome": "useFuseSearchWithMatches",
           "arquivo": "src/hooks/useFuseSearch.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "evaluate-driver"
+      ],
       "rpcs": [],
       "tabelas": [
         "driver_evaluations",
-        "drivers"
+        "drivers",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -3208,6 +3215,12 @@
       "arquivo": "src/hooks/useAlertConfigurations.ts",
       "rotas": [
         "/alert-configurations"
+      ]
+    },
+    "useCreateEvaluation": {
+      "arquivo": "src/hooks/useDriverEvaluations.ts",
+      "rotas": [
+        "/evaluations"
       ]
     },
     "useCreateIncident": {
