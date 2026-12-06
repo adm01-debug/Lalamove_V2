@@ -238,7 +238,7 @@ export function EvaluationsPage() {
               <div className="space-y-2">
                 <Label htmlFor="eval-driver">Motorista</Label>
                 <Select value={avaliarDriverId} onValueChange={setAvaliarDriverId}>
-                  <SelectTrigger id="eval-driver">
+                  <SelectTrigger id="eval-driver" aria-label="Motorista a avaliar">
                     <SelectValue placeholder="Selecione o motorista" />
                   </SelectTrigger>
                   <SelectContent>
