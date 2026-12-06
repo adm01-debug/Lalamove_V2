@@ -242,18 +242,24 @@ serve(async (req) => {
         sincronizado_em: agora,
       }));
 
-    const contatosUpsert = contatos.map((c) => ({
-      id: c.id,
-      empresa_id: c.company_id && idsEmpresa.has(c.company_id) ? c.company_id : null,
-      nome: nomeContato(c),
-      cargo: c.cargo,
-      departamento: c.departamento,
-      email: c.email,
-      telefone: c.phone,
-      whatsapp: c.whatsapp,
-      sincronizado_em: agora,
-      atualizado_origem: c.updated_at,
-    }));
+    // Contato cuja empresa nao veio na carga nao pode ser gravado: a FK
+    // `ext_contatos.empresa_id` recusaria o lote inteiro com 23503 e ninguem
+    // sincronizava (a edge respondia 502 desde sempre). Mesmo criterio das
+    // extensoes 1:1 acima — so entra o que tem empresa espelhada.
+    const contatosUpsert = contatos
+      .filter((c) => !c.company_id || idsEmpresa.has(c.company_id))
+      .map((c) => ({
+        id: c.id,
+        empresa_id: c.company_id ?? null,
+        nome: nomeContato(c),
+        cargo: c.cargo,
+        departamento: c.departamento,
+        email: c.email,
+        telefone: c.phone,
+        whatsapp: c.whatsapp,
+        sincronizado_em: agora,
+        atualizado_origem: c.updated_at,
+      }));
 
     // Ordem importa: as extensões têm FK para ext_empresas.
     const resultado: Record<string, number> = {};
