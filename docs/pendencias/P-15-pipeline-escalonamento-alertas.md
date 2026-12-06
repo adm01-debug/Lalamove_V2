@@ -1,6 +1,8 @@
 # P-15 · Pipeline de escalonamento de alertas morto desde o início
 
-**Status:** código na `main` (migration `20261121193000` em `0047f99`, tela em `1e2d9ce`). Apply em produção **NÃO VERIFICADO** — depende do dispatch de `.github/workflows/apply-migrations.yml` (ação do dono). Dry-run validado em transação com `ROLLBACK`.
+**Status:** **CONCLUÍDO e verificado em produção (2026-12-07).** Código na `main` (migration `20261121193000`
+em `0047f99`, tela em `1e2d9ce`). A migration **está aplicada** e o pipeline **está armado** — falta somente
+o operador preencher destinatários e ligar o escalonamento (decisão de negócio, não pendência técnica).
 **Origem:** investigação do backlog de 1304 alertas não lidos em produção (2026-11-21).
 
 ## Sintoma
@@ -67,6 +69,23 @@ Dry-run em produção, em transação com `ROLLBACK` (Management API):
 Local: `npx tsc --noEmit` exit 0 · `npm run lint` 0 erros (532 warnings pré-existentes) · `npm run build` 2.54s.
 CI da PR #119: 10/10 verde (lint-and-typecheck, build, test, E2E, Deno Contract, security, Guarda AGENTS.md,
 Vercel).
+
+### Verificação em produção (2026-12-07, Management API em `iecgydonctmabiijadsf`)
+
+| consulta | resultado | leitura |
+|---|---|---|
+| `supabase_migrations.schema_migrations` com `20261121193000` | **1** | migration aplicada |
+| `count(*) FROM alert_configurations` | **16** | seed presente (7 tipos × canais) |
+| `count(*) FROM alerts` | 1506 | 187 novos desde a investigação de 21/11 |
+| `count(*) FROM alerts WHERE escalated_at IS NOT NULL` | 0 | nada escalado ainda |
+| `count(*) FROM alert_configurations WHERE escalation_enabled` | **0** | **por desenho**: o seed nasce com escalonamento desligado |
+| `get_pending_escalations()` | 0 | correto: sem canal com destinatário, não há fila |
+
+**A tela permite armar o pipeline de ponta a ponta** (`src/pages/alert-configurations/AlertConfigCard.tsx`):
+botão **Editar** (L203) abre o diálogo com WhatsApp/Email/Slack/N8N (L251-256) e grava por
+`useUpdateAlertConfiguration` (L104); `Switch` de escalonamento na **L238** (`handleToggleEscalation`, L129).
+Não há nenhum passo faltando em código — o pipeline só não escalou porque nenhum operador preencheu
+destinatário e ligou o switch, que é decisão de negócio.
 
 ## Pendente do dono
 

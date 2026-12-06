@@ -9,7 +9,7 @@
 | P-01 | RLS de query_telemetry grant-only (PR #92) | CONCLUÍDO (2026-11-21, merge 41ba75b) |
 | P-02 | App Mobile para Motoristas (auditoria 5.1) | ADIADO PARA V3 (decisão dono 2026-11-21) |
 | P-03 | Chat em tempo real Cliente-Motorista (auditoria 5.2) | ADIADO PARA V3 (decisão dono 2026-11-21) |
-| P-04 | Rotacionar JWT_SECRET no painel Supabase | AGUARDANDO HUMANO (ação do dono) |
+| P-04 | Rotacionar JWT_SECRET no painel Supabase | AGUARDANDO HUMANO (ação do dono; rotação comprovadamente segura para crons/edges) |
 | P-05 | Snapshot do banco real (docs/contexto/supabase/) | CONCLUÍDO (2026-11-21, publicado na branch contexto) |
 | P-06 | Vulns npm restantes (4 moderate, fix = bump major) | CONCLUÍDO (2026-11-21, PR #99) |
 | P-07 | SECURITY DEFINER sem set search_path | OBSOLETO (verificado: 47/47 têm search_path) |
@@ -20,7 +20,7 @@
 | P-12 | Análise exaustiva funcionalidades planejadas vs. implementadas | CONCLUÍDO (2026-11-21 — veredito: 100% do planejado V2 implementado) |
 | P-13 | Documentar tabelas sem COMMENT ON TABLE | CONCLUÍDO (2026-11-21, PR #103, merge a614869; 55/55 tabelas no banco vivo) |
 | P-14 | Análise exaustiva plano **e** correções vs. implementado | CONCLUÍDO (2026-11-21 — 100% do planejado V2; o que restou era processo/infra: branch protection já resolvida, Sentry) |
-| P-15 | Pipeline de escalonamento de alertas | PARCIAL: código na `main`; apply em produção pendente (regra 8, PR #119) |
+| P-15 | Pipeline de escalonamento de alertas | CONCLUÍDO (verificado em produção 2026-12-07) |
 | P-16 | Hooks órfãos: triagem | CONCLUÍDO (2026-11-21, PR #125, merge 53b286b — 3 wireados; triagem completa no arquivo do item) |
 
 ## Trabalho de agentes JÁ incorporado a main (não perder, não reexecutar)

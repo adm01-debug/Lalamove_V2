@@ -6,9 +6,12 @@
 
 | # | Item | Por quê | Bloqueado por |
 |---|---|---|---|
-| 1 | P-04 Rotacionar JWT_SECRET no painel | único resíduo ativo da era pré-rotação; sem isso o gate 401 e login não se revalidam | ação do dono (sem MCP) |
-| 2 | P-15 Pipeline de escalonamento de alertas | cron rodou 2016x sem escalar nada: `alert_configurations` nunca teve seed e a funcao faz INNER JOIN nela. Codigo ja na `main` (migration `20261121193000` em `0047f99`, tela em `1e2d9ce`) | apply em producao **NAO VERIFICADO** — depende do dispatch de `.github/workflows/apply-migrations.yml` |
-| 3 | P-10 Scripts chaves legacy | decidido: manter; nada a executar | — |
+| 1 | P-04 Rotacionar JWT_SECRET no painel | único resíduo ativo da era pré-rotação: as chaves `anon`/`service_role` legacy ainda valem até **2036**. Rotacionar é **seguro** — crons e edges usam o `sb_secret` do Vault, nenhum dos 21 crons assina JWT (verificado 2026-12-07) | ação do dono (painel; sem endpoint na Management API) |
+| 2 | P-10 Scripts chaves legacy | decidido: manter; nada a executar | — |
+
+> **Fila técnica vazia.** P-15 fechado em 2026-12-07: migration aplicada, 16 configurações no banco, tela
+> com edição de destinatários e switch de escalonamento funcionando. O que falta é decisão de operação
+> (preencher destinatário e ligar o switch), não código.
 
 - **P-16** (2026-11-21): hooks orfaos triados — 51 encontrados, 3 wireados na PR #125 (squash `53b286b`: feature_flags como kill-switch + dados reais no perfil + secao Dispositivos), 3 cobertos pela PR #119, 1 adiado por decisao de produto (`useEvaluateDriverOnAssignment`, flag `driver_auto_evaluation` desligada), 3 descartados como cobertos por invoke direto, 41 declarados utilitarios nao adotados. Ver `P-16-hooks-orfaos-triagem.md`.
 ## Itens concluídos
@@ -20,6 +23,7 @@
 - **P-11** (2026-11-21): MFA/WebAuthn (auditoria 1.2) — já implementado de ponta a ponta (hooks useMFA/useWebAuthn, componentes MFAEnroll/MFASettings/MFAVerify/Passkey*, rota `/mfa-verify`, guards `requireMFA` em rotas sensíveis). Auditoria de 14/05/2026 desatualizada. Ver `P-11-mfa-webauthn.md`.
 - **P-13** (2026-11-21): COMMENT ON TABLE das tabelas sem comentário — PR #103 mergeada (squash `a614869`), migration aditiva aplicada em produção via Management API, **55/55 confirmados no banco vivo** (0 tabelas `public` restantes; só as 9 partitions mensais de `tracking_events` e 3 views seguras ficam de fora). CI 9/9 verde, Vercel produção READY. Ver `P-13-comment-on-table-faltantes.md`.
 - **P-14** (2026-11-21): análise exaustiva plano **e** correções vs. implementado — 100% do planejado V2 implementado; Top 10 por ROI (8/10 ✓), Roteiro 30 etapas (30/30 ✓), errata (3/3 ✓), riscos (4/5 ✓). Únicas pendências reais: **branch protection em `main`** (404 na API, rulesets `[]`) e **Sentry** (0 ocorrências) — ambas de processo/infra, não funcionais. Ver `P-14-analise-correcoes-planejadas.md`.
+- **P-15** (2026-12-07): pipeline de escalonamento de alertas — **verificado em produção**. Migration `20261121193000` aplicada, `alert_configurations` com 16 linhas, tela com switch + destinatários funcionando (`AlertConfigCard.tsx` L238/L251-256). `escalated_at` = 0 porque o seed nasce desligado — ligar é decisão de operação. Ver `P-15-pipeline-escalonamento-alertas.md`.
 
 ## Itens obsoletos (2026-11-20)
 - **P-07, P-08, P-09**: marcados OBSOLETOS após verificação no banco de produção (2026-11-20). As lacunas listadas no `docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md` já estavam resolvidas no schema real (search_path 47/47, RLS de geo_blocks com 5 policies, enums de status). Os arquivos individuais guardam a evidência da verificação.
