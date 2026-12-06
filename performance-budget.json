@@ -9,12 +9,12 @@
       "description": "Medido em 2026-12-07 (gzip, npm run build)."
     },
     "largest-chunk": {
-      "maxKB": 485.2,
-      "description": "Medido em 2026-12-07 (gzip, inclui chunk lazy)."
+      "maxKB": 511,
+      "description": "Medido em 2026-11-29. 511 desde 2026-12-07: a etapa 238 (commit da1faa35) somou o chunk lazy mapbox-gl ao teto do maior chunk, mas manteve 485.2 aqui."
     },
     "total-assets": {
-      "maxKB": 1895.1,
-      "description": "Medido em 2026-12-07 (gzip, sem sourcemaps)."
+      "maxKB": 1885.8,
+      "description": "Medido em 2026-12-06 (gzip, sem sourcemaps)."
     }
   },
   "notes": "Teto = medicao local. Regerar com: npm run build && node scripts/ci/bundle-budget.mjs --update-budget"
