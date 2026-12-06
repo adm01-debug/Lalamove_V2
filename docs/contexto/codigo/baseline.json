@@ -1,0 +1,833 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 1,
+ "git": {
+  "commit": "0e63fb13045781295e57b50005f4eff03953bd42",
+  "branch": "main",
+  "data_commit": "2026-12-05T20:44:02-03:00",
+  "remote": "https://github.com/adm01-debug/Lalamove_V2",
+  "ultimos_commits": [
+   {
+    "sha": "0e63fb1",
+    "data": "2026-12-05",
+    "assunto": "fix(ci): guard de segredos cobre .txt/.toml/.env e tela de papéis volta a salvar (#780)"
+   },
+   {
+    "sha": "17c0c88",
+    "data": "2026-12-05",
+    "assunto": "docs(qa): etapa 003 fechada — repositorio agora privado (#779)"
+   },
+   {
+    "sha": "98348c2",
+    "data": "2026-12-05",
+    "assunto": "fix(ci): testes de I/O da external-db-bridge comparavam com o formato errado (#778)"
+   },
+   {
+    "sha": "da1faa3",
+    "data": "2026-12-05",
+    "assunto": "fix(qa): etapas 231, 233, 234, 236, 237 e 241 (endereco com coordenada, escalonamento unico, tracking canonico) (#777)"
+   },
+   {
+    "sha": "0b1e572",
+    "data": "2026-12-05",
+    "assunto": "fix(pedidos): limiar cadastrado deixa de virar alerta de motorista parado (etapa 125) (#776)"
+   },
+   {
+    "sha": "2c4f92c",
+    "data": "2026-12-05",
+    "assunto": "feat(sla): painel SLA agrega no banco em vez de baixar so as primeiras 1000 linhas (etapa 216) (#746)"
+   },
+   {
+    "sha": "9b1fb11",
+    "data": "2026-12-05",
+    "assunto": "fix(aprovacao): decisao da fila de motorista em transacao unica e com autor (#763)"
+   },
+   {
+    "sha": "49955a9",
+    "data": "2026-12-05",
+    "assunto": "test(webhook): cobrir replay, idempotencia e rate limit (etapa 186) (#775)"
+   },
+   {
+    "sha": "9de05fa",
+    "data": "2026-12-05",
+    "assunto": "docs(auditoria): pendências dos docs confrontadas com código e banco (#773)"
+   },
+   {
+    "sha": "166ffe5",
+    "data": "2026-12-05",
+    "assunto": "fix(webhook): recusa anonima deixa de gravar uma linha por tentativa (etapa 050) (#772)"
+   },
+   {
+    "sha": "9c3b76b",
+    "data": "2026-12-05",
+    "assunto": "docs(qa): etapa 184 marcada — o lockout ja tem teste da implementacao real (#771)"
+   },
+   {
+    "sha": "4751ca4",
+    "data": "2026-12-05",
+    "assunto": "fix(perfil): renomear dispositivo pergunta o nome num dialogo (#765)"
+   },
+   {
+    "sha": "fac956c",
+    "data": "2026-12-05",
+    "assunto": "fix(240): cadeia de migrations aplica do zero (21 bloqueios reais) (#758)"
+   },
+   {
+    "sha": "963801e",
+    "data": "2026-12-05",
+    "assunto": "fix(lalamove): etapa do Bitrix não volta para \"Novo\" e histórico para de inventar transição (etapas 129 e 130) (#762)"
+   },
+   {
+    "sha": "bb8cc9d",
+    "data": "2026-12-05",
+    "assunto": "fix(bitrix): erro de negócio em corpo HTTP 200 deixa de virar sucesso (etapa 244) (#769)"
+   },
+   {
+    "sha": "a66c856",
+    "data": "2026-12-05",
+    "assunto": "fix(webhook): prova de entrega e gravada so na parada identificada (#768)"
+   },
+   {
+    "sha": "216ab5c",
+    "data": "2026-12-05",
+    "assunto": "fix(reset-senha): contadores dos cartoes param de ficar parados (#766)"
+   },
+   {
+    "sha": "44eb4ae",
+    "data": "2026-12-05",
+    "assunto": "fix(busca): uma unica regra de escape para o filtro do PostgREST (#767)"
+   },
+   {
+    "sha": "4d2770f",
+    "data": "2026-12-05",
+    "assunto": "fix(comprovante): abre a aba no clique e avisa quando o navegador bloqueia (#764)"
+   },
+   {
+    "sha": "c6f016e",
+    "data": "2026-12-05",
+    "assunto": "docs(pendencias): linha de base vira comandos verificaveis (etapa 272) (#760)"
+   },
+   {
+    "sha": "d78088d",
+    "data": "2026-12-05",
+    "assunto": "fix(relatorios): nota de motorista ausente fica null nas duas telas (etapa 269) (#755)"
+   },
+   {
+    "sha": "3b6b650",
+    "data": "2026-12-05",
+    "assunto": "fix(motoristas): detalhe do motorista deixa de mostrar dado velho apos aprovar ou bloquear (etapa 290) (#753)"
+   },
+   {
+    "sha": "bd45a8a",
+    "data": "2026-12-05",
+    "assunto": "fix(pedidos): pagina invalida na URL nao derruba mais a tela (etapa 268) (#756)"
+   },
+   {
+    "sha": "af56acd",
+    "data": "2026-12-05",
+    "assunto": "docs(progresso): marca 098, 193, 195, 197 e 260 como resolvidas (#761)"
+   },
+   {
+    "sha": "b947acb",
+    "data": "2026-12-05",
+    "assunto": "docs(progresso): marca 232, 271 e 277 como resolvidas (#759)"
+   }
+  ],
+  "arquivos_mudados_7d": 493,
+  "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 135
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 101
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 67
+   },
+   {
+    "pasta": "src/components/map",
+    "mudancas": 64
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 64
+   },
+   {
+    "pasta": "src/components/orders",
+    "mudancas": 30
+   },
+   {
+    "pasta": "supabase/functions/send-notification",
+    "mudancas": 29
+   },
+   {
+    "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 28
+   },
+   {
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 26
+   },
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 24
+   },
+   {
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 24
+   },
+   {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 22
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 22
+   },
+   {
+    "pasta": "supabase/functions/lalamove-uapi",
+    "mudancas": 21
+   },
+   {
+    "pasta": "package-lock.json",
+    "mudancas": 20
+   }
+  ],
+  "arquivos_mais_mudados_90d": [
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 135
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 22
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/_shared/schemas.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "scripts/uapi-collector/collect.mjs",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/external-companies/index.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/evaluate-driver/index.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/hooks/useAnalyticsData.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useSLAMetrics.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/UAPISettingsPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/bitrix24-process-queue/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/bitrix24-sync/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/agentes/regras-dominio.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useDrivers.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useLalamove.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/reports/useReportData.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/_shared/auth.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/_shared/contract.test.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/job-worker/index.ts",
+    "mudancas": 6
+   }
+  ],
+  "autores_30d": [
+   {
+    "autor": "adm01-debug",
+    "commits": 290
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 10
+   }
+  ]
+ },
+ "contagens": {
+  "arquivos_total": 1362,
+  "arquivos_codigo": 898,
+  "linhas_codigo": 160980,
+  "rotas": 57,
+  "rotas_protegidas": 49,
+  "rotas_com_mfa": 17,
+  "itens_menu": 51,
+  "modulos": 42,
+  "componentes": 223,
+  "hooks": 100,
+  "edge_functions": 31,
+  "tabelas": 92,
+  "migrations": 243,
+  "cron_jobs": 24,
+  "testes": 306,
+  "workflows": 6,
+  "scripts": 110,
+  "docs_md": 120
+ },
+ "por_pasta": {
+  "e2e/autocomplete.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 108
+  },
+  "e2e/helpers": {
+   "arquivos": 1,
+   "linhas": 55
+  },
+  "e2e/livemap-route.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 117
+  },
+  "e2e/login-lockout.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 213
+  },
+  "e2e/mfa.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 51
+  },
+  "e2e/new-order-autocomplete.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 151
+  },
+  "e2e/password-reset.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 94
+  },
+  "e2e/quarantine.js": {
+   "arquivos": 1,
+   "linhas": 10
+  },
+  "e2e/rbac.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 87
+  },
+  "eslint.config.js": {
+   "arquivos": 1,
+   "linhas": 34
+  },
+  "playwright.config.ts": {
+   "arquivos": 1,
+   "linhas": 45
+  },
+  "postcss.config.js": {
+   "arquivos": 1,
+   "linhas": 7
+  },
+  "public/sw.js": {
+   "arquivos": 1,
+   "linhas": 357
+  },
+  "scripts/add-security-manage.ts": {
+   "arquivos": 1,
+   "linhas": 55
+  },
+  "scripts/ai-context": {
+   "arquivos": 3,
+   "linhas": 1543
+  },
+  "scripts/apply-dashboard-fixes.ts": {
+   "arquivos": 1,
+   "linhas": 101
+  },
+  "scripts/apply-final-sql.ts": {
+   "arquivos": 1,
+   "linhas": 61
+  },
+  "scripts/apply-permissions-via-api.ts": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "scripts/apply-rls-fix.ts": {
+   "arquivos": 1,
+   "linhas": 111
+  },
+  "scripts/apply-rls-via-pg.ts": {
+   "arquivos": 1,
+   "linhas": 163
+  },
+  "scripts/apply-sql-via-management-api.ts": {
+   "arquivos": 1,
+   "linhas": 63
+  },
+  "scripts/apply-via-management-api.ts": {
+   "arquivos": 1,
+   "linhas": 84
+  },
+  "scripts/check-permissions.ts": {
+   "arquivos": 1,
+   "linhas": 72
+  },
+  "scripts/ci": {
+   "arquivos": 60,
+   "linhas": 11608
+  },
+  "scripts/db-audit": {
+   "arquivos": 29,
+   "linhas": 7029
+  },
+  "scripts/diagnose-rpc.ts": {
+   "arquivos": 1,
+   "linhas": 79
+  },
+  "scripts/docs": {
+   "arquivos": 1,
+   "linhas": 198
+  },
+  "scripts/ensure-admin-active.ts": {
+   "arquivos": 1,
+   "linhas": 51
+  },
+  "scripts/eslint": {
+   "arquivos": 1,
+   "linhas": 61
+  },
+  "scripts/fix-admin-role-active.ts": {
+   "arquivos": 1,
+   "linhas": 66
+  },
+  "scripts/fix-dashboard-via-api.ts": {
+   "arquivos": 1,
+   "linhas": 71
+  },
+  "scripts/fix-rpc-functions.ts": {
+   "arquivos": 1,
+   "linhas": 71
+  },
+  "scripts/generate-dashboard-sql.ts": {
+   "arquivos": 1,
+   "linhas": 22
+  },
+  "scripts/geo": {
+   "arquivos": 2,
+   "linhas": 241
+  },
+  "scripts/inventario": {
+   "arquivos": 4,
+   "linhas": 839
+  },
+  "scripts/lib": {
+   "arquivos": 2,
+   "linhas": 240
+  },
+  "scripts/list-tables-v2.ts": {
+   "arquivos": 1,
+   "linhas": 54
+  },
+  "scripts/list-tables.ts": {
+   "arquivos": 1,
+   "linhas": 56
+  },
+  "scripts/qa": {
+   "arquivos": 4,
+   "linhas": 992
+  },
+  "scripts/seed-contacts.ts": {
+   "arquivos": 1,
+   "linhas": 138
+  },
+  "scripts/seed-database.ts": {
+   "arquivos": 1,
+   "linhas": 535
+  },
+  "scripts/set-user-admin.ts": {
+   "arquivos": 1,
+   "linhas": 74
+  },
+  "scripts/test-after-fix.ts": {
+   "arquivos": 1,
+   "linhas": 40
+  },
+  "scripts/test-user-permissions.ts": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/uapi-collector": {
+   "arquivos": 1,
+   "linhas": 819
+  },
+  "scripts/ui-audit": {
+   "arquivos": 6,
+   "linhas": 992
+  },
+  "scripts/vercel": {
+   "arquivos": 5,
+   "linhas": 1037
+  },
+  "src/App.tsx": {
+   "arquivos": 1,
+   "linhas": 234
+  },
+  "src/__tests__": {
+   "arquivos": 1,
+   "linhas": 31
+  },
+  "src/components": {
+   "arquivos": 178,
+   "linhas": 32010
+  },
+  "src/hooks": {
+   "arquivos": 144,
+   "linhas": 23098
+  },
+  "src/i18n": {
+   "arquivos": 1,
+   "linhas": 37
+  },
+  "src/integrations": {
+   "arquivos": 4,
+   "linhas": 5461
+  },
+  "src/lib": {
+   "arquivos": 85,
+   "linhas": 6830
+  },
+  "src/main.tsx": {
+   "arquivos": 1,
+   "linhas": 28
+  },
+  "src/pages": {
+   "arquivos": 102,
+   "linhas": 23040
+  },
+  "src/services": {
+   "arquivos": 1,
+   "linhas": 216
+  },
+  "src/test": {
+   "arquivos": 1,
+   "linhas": 16
+  },
+  "src/types": {
+   "arquivos": 5,
+   "linhas": 1069
+  },
+  "src/utils": {
+   "arquivos": 7,
+   "linhas": 1073
+  },
+  "supabase/functions": {
+   "arquivos": 211,
+   "linhas": 38510
+  },
+  "tailwind.config.ts": {
+   "arquivos": 1,
+   "linhas": 230
+  },
+  "vite.config.ts": {
+   "arquivos": 1,
+   "linhas": 47
+  },
+  "vitest.config.ts": {
+   "arquivos": 1,
+   "linhas": 36
+  }
+ },
+ "maiores_arquivos": [
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "linhas": 5316
+  },
+  {
+   "arquivo": "supabase/functions/send-notification/index.ts",
+   "linhas": 1649
+  },
+  {
+   "arquivo": "supabase/functions/job-worker/index.ts",
+   "linhas": 1396
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/index.ts",
+   "linhas": 1395
+  },
+  {
+   "arquivo": "src/components/orders/NewOrderDialog.tsx",
+   "linhas": 1221
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+   "linhas": 1210
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+   "linhas": 1199
+  },
+  {
+   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "linhas": 1139
+  },
+  {
+   "arquivo": "src/pages/MessagingSettingsPage.tsx",
+   "linhas": 1130
+  },
+  {
+   "arquivo": "src/pages/MapsSettingsPage.tsx",
+   "linhas": 1094
+  },
+  {
+   "arquivo": "src/components/orders/OrderDetailModal.tsx",
+   "linhas": 1071
+  },
+  {
+   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+   "linhas": 1007
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linhas": 901
+  },
+  {
+   "arquivo": "scripts/uapi-collector/collect.mjs",
+   "linhas": 819
+  },
+  {
+   "arquivo": "src/pages/AdvancedReportsPage.tsx",
+   "linhas": 764
+  },
+  {
+   "arquivo": "src/components/map/LiveMap.tsx",
+   "linhas": 744
+  },
+  {
+   "arquivo": "supabase/functions/evaluate-driver/index.ts",
+   "linhas": 707
+  },
+  {
+   "arquivo": "scripts/ci/lint-ratchet.mjs",
+   "linhas": 680
+  },
+  {
+   "arquivo": "src/pages/AlertsPage.tsx",
+   "linhas": 619
+  },
+  {
+   "arquivo": "src/hooks/useAdvancedReports.ts",
+   "linhas": 583
+  },
+  {
+   "arquivo": "src/components/dashboard/OrdersTable.tsx",
+   "linhas": 559
+  },
+  {
+   "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+   "linhas": 547
+  },
+  {
+   "arquivo": "scripts/seed-database.ts",
+   "linhas": 535
+  },
+  {
+   "arquivo": "src/components/map/hooks/useMapMarkers.ts",
+   "linhas": 534
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/notify-driver.ts",
+   "linhas": 532
+  }
+ ],
+ "qualidade": {
+  "any": 155,
+  "console_log": 433,
+  "ts_ignore": 0,
+  "eslint_disable": 1,
+  "todos": 6,
+  "arquivos_acima_500_linhas": 28
+ },
+ "todos": [
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 176,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(line); if (m) todos.push({ linha: ln, tipo: m[1], text"
+  },
+  {
+   "arquivo": "scripts/docs/verificar-docs-realtime.mjs",
+   "linha": 61,
+   "tipo": "XXX",
+   "texto": "|\\.\\.\\.|<[^>]+>)/;"
+  },
+  {
+   "arquivo": "src/lib/statusPalette.ts",
+   "linha": 4,
+   "tipo": "TODO",
+   "texto": "indicador de status use"
+  },
+  {
+   "arquivo": "supabase/functions/_shared/guardian-freshness.ts",
+   "linha": 4,
+   "tipo": "TODO",
+   "texto": "registro de `active_tracking`,"
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
+   "linha": 355,
+   "tipo": "TODO",
+   "texto": "o resto de `p` (geometries, overview, steps,"
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/rate-limit.ts",
+   "linha": 10,
+   "tipo": "TODO",
+   "texto": "o trabalho de fila"
+  }
+ ],
+ "alertas": {
+  "rotas_sem_arquivo": [],
+  "rotas_sem_protecao": [
+   "/mfa-enroll"
+  ],
+  "menu_visivel_sem_acesso": [],
+  "componentes_ambiguos": [],
+  "menu_sem_destino": [],
+  "edges_orfas": [
+   "external-db-bridge",
+   "mfa-session-log",
+   "rotate-tokens",
+   "zapp-callback"
+  ],
+  "edges_chamadas_sem_pasta": [],
+  "edges_sem_verify_jwt": [
+   "bitrix24-oauth-callback",
+   "lalamove-webhook",
+   "llm-wh",
+   "login-guard",
+   "mcp-query",
+   "telemetry-csp-report"
+  ],
+  "tabelas_sem_rls": [],
+  "tabelas_usadas_sem_definicao": [
+   "supplier_branches",
+   "suppliers"
+  ],
+  "tabelas_com_drift_migration_vs_types": [
+   "audit_log",
+   "geo_budget",
+   "geo_cache",
+   "message_templates"
+  ],
+  "rpcs_sem_definicao": [],
+  "componentes_orfaos": [
+   "src/components/ui/chart.tsx",
+   "src/components/ui/hero-metric.tsx",
+   "src/components/ui/icon-button.tsx",
+   "src/hooks/useAchievementsSystem.tsx"
+  ],
+  "componentes_com_nome_duplicado": [
+   "ExtendedFAB",
+   "MiniFAB",
+   "QuickActionsPanel",
+   "SpeedDialFAB",
+   "WelcomeBanner"
+  ],
+  "scripts_orfaos": [
+   "scripts/deploy-gateway.ps1",
+   "scripts/fix_corrupted_imports.py",
+   "scripts/fix_logs.py"
+  ],
+  "scripts_soltos_na_raiz": [
+   "scripts/add-security-manage.ts",
+   "scripts/apply-dashboard-fixes.ts",
+   "scripts/apply-final-sql.ts",
+   "scripts/apply-permissions-via-api.ts",
+   "scripts/apply-rls-fix.ts",
+   "scripts/apply-rls-via-pg.ts",
+   "scripts/apply-sql-via-management-api.ts",
+   "scripts/apply-via-management-api.ts",
+   "scripts/backup.sh",
+   "scripts/check-permissions.ts",
+   "scripts/deploy-gateway.ps1",
+   "scripts/deploy.sh",
+   "scripts/diagnose-rpc.ts",
+   "scripts/ensure-admin-active.ts",
+   "scripts/fix-admin-role-active.ts",
+   "scripts/fix-dashboard-via-api.ts",
+   "scripts/fix-rpc-functions.ts",
+   "scripts/fix_corrupted_imports.py",
+   "scripts/fix_logs.py",
+   "scripts/generate-dashboard-sql.ts",
+   "scripts/health-check.sh",
+   "scripts/list-tables-v2.ts",
+   "scripts/list-tables.ts",
+   "scripts/pre-commit-secrets.sh",
+   "scripts/seed-contacts.ts",
+   "scripts/seed-database.ts",
+   "scripts/set-user-admin.ts",
+   "scripts/test-after-fix.ts",
+   "scripts/test-user-permissions.ts"
+  ],
+  "env_usadas_nao_declaradas": [
+   "DEV",
+   "PROD",
+   "VITE_APP_VERSION",
+   "VITE_GOOGLE_MAPS_BROWSER_KEY",
+   "VITE_GOOGLE_MAPS_MAP_ID"
+  ],
+  "ciclos_de_import": 2,
+  "possiveis_segredos_no_codigo": []
+ },
+ "erros_do_gerador": []
+}

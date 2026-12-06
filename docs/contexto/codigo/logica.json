@@ -1,0 +1,1848 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 1,
+ "total": 61,
+ "por_camada": {
+  "i18n": 1,
+  "integrations": 4,
+  "lib": 46,
+  "services": 1,
+  "types": 4,
+  "utils": 5
+ },
+ "arquivos": [
+  {
+   "arquivo": "src/i18n/index.ts",
+   "camada": "i18n",
+   "exports": [
+    "i18n",
+    "resources",
+    "supportedLanguages"
+   ],
+   "export_default": "i18n",
+   "linhas": 37,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "i18next",
+    "i18next-browser-languagedetector",
+    "react-i18next"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/ui",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/lovable/index.ts",
+   "camada": "integrations",
+   "exports": [
+    "lovable"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@lovable.dev/cloud-auth-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/client.ts",
+   "camada": "integrations",
+   "exports": [
+    "supabase"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 91,
+   "usado_por_modulos": [
+    "components/dashboard",
+    "components/map",
+    "components/orders",
+    "components/webhooks",
+    "hooks",
+    "integrations/lovable",
+    "lib",
+    "pages",
+    "pages/reports",
+    "services"
+   ],
+   "coberto_por_testes": 16,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/previewAuthStorage.ts",
+   "camada": "integrations",
+   "exports": [
+    "brokeredPreviewStorage"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "integrations/supabase"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "camada": "integrations",
+   "exports": [
+    "CompositeTypes",
+    "Constants",
+    "Database",
+    "Enums",
+    "Json",
+    "Tables",
+    "TablesInsert",
+    "TablesUpdate"
+   ],
+   "export_default": null,
+   "linhas": 5316,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 14,
+   "usado_por_modulos": [
+    "components/drivers",
+    "hooks",
+    "integrations/supabase",
+    "pages",
+    "pages/drivers",
+    "types"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/activeDeliveries.ts",
+   "camada": "lib",
+   "exports": [
+    "ActiveDelivery",
+    "assinarActiveDeliveries",
+    "carregarActiveDeliveries",
+    "resetActiveDeliveriesCache"
+   ],
+   "export_default": null,
+   "linhas": 113,
+   "tabelas": [
+    "active_tracking"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/map",
+    "pages"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/alertRuleChannel.ts",
+   "camada": "lib",
+   "exports": [
+    "ALERT_RULE_CHANNEL",
+    "AlertRowForRule",
+    "pickAlertRuleRows"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/approach.ts",
+   "camada": "lib",
+   "exports": [
+    "APPROACH_ETA_RANGE",
+    "APPROACH_RADIUS_RANGE",
+    "ApproachValidationResult",
+    "validateApproachEta",
+    "validateApproachRadius"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/authRedirect.ts",
+   "camada": "lib",
+   "exports": [
+    "resolveRedirectFrom"
+   ],
+   "export_default": null,
+   "linhas": 12,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/lib/bitrix-config.ts",
+   "camada": "lib",
+   "exports": [
+    "isBitrixConfigured",
+    "setBitrixConfigured"
+   ],
+   "export_default": null,
+   "linhas": 28,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/cep.ts",
+   "camada": "lib",
+   "exports": [
+    "CepValidation",
+    "ViaCepAddress",
+    "composeAddress",
+    "lookupCep",
+    "maskCep",
+    "sanitizeCep",
+    "validateCep"
+   ],
+   "export_default": null,
+   "linhas": 144,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/deliveryDuration.ts",
+   "camada": "lib",
+   "exports": [
+    "DeliveryTimes",
+    "MAX_DELIVERY_MINUTES",
+    "averageDeliveryMinutes",
+    "deliveryDurationMinutes"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "pages/reports"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/edge-error.ts",
+   "camada": "lib",
+   "exports": [
+    "EdgeErrorInfo",
+    "EdgeFieldError",
+    "formatEdgeError",
+    "parseEdgeError"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/format.ts",
+   "camada": "lib",
+   "exports": [
+    "FormatDateTimeOptions",
+    "LOCALE",
+    "formatCurrency",
+    "formatDateTime",
+    "formatDayMonth",
+    "formatTime"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/admin",
+    "components/dashboard",
+    "components/health",
+    "components/orders",
+    "components/reports",
+    "pages/orders"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/geo-gateway.ts",
+   "camada": "lib",
+   "exports": [
+    "GeoFieldError",
+    "GeoGatewayError",
+    "callGeo",
+    "countMapLoad"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "geo-gateway"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/map",
+    "components/reports",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 6,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/html.ts",
+   "camada": "lib",
+   "exports": [
+    "escapeHtml",
+    "openExternal"
+   ],
+   "export_default": null,
+   "linhas": 28,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/dashboard",
+    "components/map"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/ipValidation.ts",
+   "camada": "lib",
+   "exports": [
+    "IpValidationResult",
+    "ipWhitelistFormSchema",
+    "isValidIpv6",
+    "toStoredIp",
+    "validateIpOrCidr"
+   ],
+   "export_default": null,
+   "linhas": 112,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamove-api.ts",
+   "camada": "lib",
+   "exports": [
+    "LalamoveApiResponse",
+    "LalamoveGatewayError",
+    "LalamoveStatusResponse",
+    "LalamoveWalletHistoryResponse",
+    "QuoteParams",
+    "callLalamoveGateway",
+    "fetchV3KeysStatus",
+    "lalamove",
+    "setUapiSessionToken"
+   ],
+   "export_default": null,
+   "linhas": 224,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "lalamove-gateway",
+    "lalamove-uapi"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "lib",
+    "pages/lalamove"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamove-config.ts",
+   "camada": "lib",
+   "exports": [
+    "isLalamoveConfigured",
+    "setLalamoveConfigured"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamoveCatalog.ts",
+   "camada": "lib",
+   "exports": [
+    "CITY_LABELS",
+    "ITEM_WEIGHT_RANGES",
+    "SERVICE_CATALOG",
+    "SPECIAL_REQUESTS_BY_SERVICE",
+    "SPECIAL_REQUEST_CITY_RESTRICTIONS",
+    "ServiceSpec",
+    "filterValidSpecialRequests",
+    "getServiceDimensions",
+    "isCityCode",
+    "isServiceAvailableInCity",
+    "isServiceType",
+    "serviceAcceptsItem",
+    "serviceAvailableInCity",
+    "servicesForCity",
+    "validateItemWeight",
+    "validateSpecialRequest"
+   ],
+   "export_default": null,
+   "linhas": 289,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamoveErrors.ts",
+   "camada": "lib",
+   "exports": [
+    "LalamoveErrorInfo",
+    "UAPI_RET_MAP",
+    "V3_ERROR_MAP",
+    "requiresRequote",
+    "resolveUapiRet",
+    "resolveV3Error"
+   ],
+   "export_default": null,
+   "linhas": 142,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamoveGuards.ts",
+   "camada": "lib",
+   "exports": [
+    "extractCityServices",
+    "hasAssignedDriver",
+    "isCancellationSuccess",
+    "isTerminalStatus",
+    "normalizeDriverId",
+    "parseMoney",
+    "shouldApplyStatusTransition"
+   ],
+   "export_default": null,
+   "linhas": 86,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/lib/lalamoveLabels.ts",
+   "camada": "lib",
+   "exports": [
+    "HANDLING_LABELS",
+    "ITEM_CATEGORY_LABELS",
+    "SERVICE_EMOJI",
+    "SPECIAL_REQUEST_LABELS",
+    "WEIGHT_RANGE_LABELS",
+    "humanizeSpecialRequest",
+    "humanizeWeightRange"
+   ],
+   "export_default": null,
+   "linhas": 109,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamoveOrderEdit.ts",
+   "camada": "lib",
+   "exports": [
+    "MAX_PRIORITY_FEE_BRL",
+    "OperationVerdict",
+    "OrderEditContext",
+    "OrderOperation",
+    "PriorityFeeValidation",
+    "evaluateOrderOperation",
+    "isTerminalStatus",
+    "normalizeOrderStatus",
+    "validatePriorityFee"
+   ],
+   "export_default": null,
+   "linhas": 186,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamoveReasons.ts",
+   "camada": "lib",
+   "exports": [
+    "CANCEL_ORDER_REASONS",
+    "CHANGE_DRIVER_REASONS",
+    "CancelOrderReason",
+    "ChangeDriverReason",
+    "ReasonOption",
+    "cancelOrderReasonOptions",
+    "changeDriverReasonOptions",
+    "isCancelOrderReason",
+    "isChangeDriverReason",
+    "reasonLabel"
+   ],
+   "export_default": null,
+   "linhas": 82,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamoveTimeline.ts",
+   "camada": "lib",
+   "exports": [
+    "CANONICAL_STAGES",
+    "OrderTimeline",
+    "STATUS_LABEL_PT",
+    "StageState",
+    "TimelineEvent",
+    "TimelineEventInput",
+    "TimelineStage",
+    "buildOrderTimeline",
+    "formatDuration",
+    "normalizeOrderStatus"
+   ],
+   "export_default": null,
+   "linhas": 203,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamoveUapiPayload.ts",
+   "camada": "lib",
+   "exports": [
+    "LalamoveRawResponse",
+    "UapiServiceArea",
+    "UapiSnapshotMeta",
+    "UapiVehicle",
+    "WalletFlow",
+    "WalletFlowItem",
+    "WalletSummary",
+    "epochFromUapiDateTime",
+    "formatBRLFromFen",
+    "parseServiceAreas",
+    "parseSnapshotMeta",
+    "parseVehicles",
+    "parseWallet",
+    "parseWalletFlow",
+    "uapiData"
+   ],
+   "export_default": null,
+   "linhas": 259,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/lalamoveValidation.ts",
+   "camada": "lib",
+   "exports": [
+    "SPECIAL_REQUESTS_BY_VEHICLE",
+    "ScheduleAtValidation",
+    "SpecialRequestValidation",
+    "validateScheduleAt",
+    "validateSpecialRequests"
+   ],
+   "export_default": null,
+   "linhas": 104,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/lib/lazyWithRetry.ts",
+   "camada": "lib",
+   "exports": [
+    "lazyWithRetry"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/localDay.ts",
+   "camada": "lib",
+   "exports": [
+    "OPERATION_TIME_ZONE",
+    "localDayKey",
+    "localDayLabel"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@date-fns/tz",
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/money.ts",
+   "camada": "lib",
+   "exports": [
+    "cents",
+    "dominantCurrency",
+    "sumCents"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/onTimeRate.ts",
+   "camada": "lib",
+   "exports": [
+    "OnTimeOrder",
+    "OnTimeResult",
+    "computeOnTimeRate",
+    "isOnTime",
+    "isOnTimeMeasurable",
+    "onTimeRate"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks",
+    "pages/reports"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/orderErrors.ts",
+   "camada": "lib",
+   "exports": [
+    "OrderErrorField",
+    "ParsedOrderError",
+    "parseOrderError"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/orderSearch.ts",
+   "camada": "lib",
+   "exports": [
+    "UNSUPPORTED_OPERATORS",
+    "buildOrdersFilter",
+    "escapeFilterValue",
+    "splitSearchTerms",
+    "usesUnsupportedOperator"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "lib",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/phone.ts",
+   "camada": "lib",
+   "exports": [
+    "PhoneValidationResult",
+    "maskBrazilianPhone",
+    "toWhatsAppUrl",
+    "validateBrazilianPhone"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/dashboard",
+    "components/map",
+    "components/orders",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/postgrest.ts",
+   "camada": "lib",
+   "exports": [
+    "buildOrIlike",
+    "escapeIlike"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/postMessage.ts",
+   "camada": "lib",
+   "exports": [
+    "BITRIX24_CONNECTED",
+    "BITRIX24_ERROR",
+    "isTrustedBitrix24Origin"
+   ],
+   "export_default": null,
+   "linhas": 25,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/queryKeys.ts",
+   "camada": "lib",
+   "exports": [
+    "qk"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/lib/realtimeTopic.ts",
+   "camada": "lib",
+   "exports": [
+    "uniqueTopic"
+   ],
+   "export_default": null,
+   "linhas": 15,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/map",
+    "hooks",
+    "lib",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/riskLevel.ts",
+   "camada": "lib",
+   "exports": [
+    "RISK_CRITICAL_FROM",
+    "RISK_HIGH_FROM",
+    "RISK_MEDIUM_FROM",
+    "RiskLevel",
+    "riskLevelFromScore"
+   ],
+   "export_default": null,
+   "linhas": 16,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/dashboard",
+    "pages/approvals"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/roleAssignment.ts",
+   "camada": "lib",
+   "exports": [
+    "isEmail",
+    "isValidUserId",
+    "knownUserIds",
+    "normalizeUserId",
+    "revokeSummary",
+    "shortUserId",
+    "validateUserId",
+    "validateUserIdentifier"
+   ],
+   "export_default": null,
+   "linhas": 80,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/roles.ts",
+   "camada": "lib",
+   "exports": [
+    "AppRole",
+    "ROLE_ORDER",
+    "getHighestRole",
+    "getRoleColor",
+    "getRoleDisplayName",
+    "hasRole",
+    "meetsRole",
+    "roleHierarchy",
+    "roleLevel"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/auth",
+    "components/layout",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/statusPalette.ts",
+   "camada": "lib",
+   "exports": [
+    "STATUS_A11Y_LABEL",
+    "STATUS_GLYPH",
+    "STATUS_PALETTE",
+    "StatusLevel",
+    "statusColor",
+    "statusColorCss",
+    "statusGlyph"
+   ],
+   "export_default": null,
+   "linhas": 133,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/map"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/uapi-proxy.ts",
+   "camada": "lib",
+   "exports": [
+    "UAPIResponse",
+    "UAPISessionStatus",
+    "UAPIUserData",
+    "uapi"
+   ],
+   "export_default": null,
+   "linhas": 105,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/uapiErrors.ts",
+   "camada": "lib",
+   "exports": [
+    "UAPI_ERROR_MAP",
+    "UAPI_SESSION_MISSING_HINT",
+    "UAPI_SESSION_MISSING_MESSAGE",
+    "UapiErrorInfo",
+    "isUapiAuthFailure",
+    "isUapiSessionMissing",
+    "resolveUapiError"
+   ],
+   "export_default": null,
+   "linhas": 152,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/lalamove",
+    "hooks"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/uapiFormat.ts",
+   "camada": "lib",
+   "exports": [
+    "formatFen",
+    "formatUapiTime"
+   ],
+   "export_default": null,
+   "linhas": 15,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/lalamove"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/uapiSnapshot.ts",
+   "camada": "lib",
+   "exports": [
+    "SNAPSHOT_STALE_MINUTES",
+    "SnapshotDescription",
+    "SnapshotTone",
+    "UapiSnapshotInfo",
+    "describeSnapshotAge"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lalamove"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/uapiStatement.ts",
+   "camada": "lib",
+   "exports": [
+    "AccountingRow",
+    "fenToDecimal",
+    "summarizeAccountingRows",
+    "toAccountingRows",
+    "toIsoDate"
+   ],
+   "export_default": null,
+   "linhas": 80,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lalamove"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/urgency.ts",
+   "camada": "lib",
+   "exports": [
+    "URGENCY_THRESHOLDS",
+    "UrgencyLevel",
+    "getUrgencyLevel"
+   ],
+   "export_default": null,
+   "linhas": 15,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/approvals"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/user-display.ts",
+   "camada": "lib",
+   "exports": [
+    "getDisplayInitials",
+    "getDisplayName"
+   ],
+   "export_default": null,
+   "linhas": 51,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/layout",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/utils.ts",
+   "camada": "lib",
+   "exports": [
+    "cn"
+   ],
+   "export_default": null,
+   "linhas": 7,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "clsx",
+    "tailwind-merge"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 119,
+   "usado_por_modulos": [
+    "components",
+    "components/admin",
+    "components/alerts",
+    "components/approvals",
+    "components/auth",
+    "components/dashboard",
+    "components/drivers",
+    "components/health",
+    "components/lalamove",
+    "components/layout",
+    "components/notifications",
+    "components/orders",
+    "components/pwa",
+    "components/ui",
+    "components/webhooks",
+    "pages",
+    "pages/alert-configurations",
+    "pages/approvals",
+    "pages/drivers",
+    "pages/heatmap",
+    "pages/orders",
+    "pages/permissions"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/errorMonitoring.ts",
+   "camada": "services",
+   "exports": [
+    "captureError",
+    "initErrorMonitoring"
+   ],
+   "export_default": null,
+   "linhas": 216,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_APP_VERSION",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components",
+    "utils"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/types/driver.ts",
+   "camada": "types",
+   "exports": [
+    "ApprovalDecision",
+    "ApprovalPriority",
+    "ApprovalRequest",
+    "CreateEvaluationInput",
+    "DeliveryOutcome",
+    "DriverEvaluation",
+    "DriverEvaluationResult",
+    "DriverStats",
+    "DriverStatus",
+    "IncidentSeverity",
+    "IncidentType",
+    "OUTCOME_COLORS",
+    "OUTCOME_LABELS",
+    "PRIORITY_COLORS",
+    "RISK_LEVEL_COLORS",
+    "RISK_LEVEL_LABELS",
+    "RiskAnalysis",
+    "RiskFactor",
+    "RiskLevel"
+   ],
+   "export_default": null,
+   "linhas": 221,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages",
+    "pages/evaluations"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/types/geo.ts",
+   "camada": "types",
+   "exports": [
+    "GeoAddress",
+    "GeoAddressComponents",
+    "GeoAutocompleteRequest",
+    "GeoBias",
+    "GeoFunction",
+    "GeoGeocodeRequest",
+    "GeoMatrix",
+    "GeoMatrixRequest",
+    "GeoMode",
+    "GeoPlaceDetailsRequest",
+    "GeoPoint",
+    "GeoPrecision",
+    "GeoProfile",
+    "GeoRoute",
+    "GeoRouteLeg",
+    "GeoRouteRequest",
+    "GeoStaticImage",
+    "GeoStaticRequest",
+    "GeoSuggestion",
+    "ProviderName"
+   ],
+   "export_default": null,
+   "linhas": 176,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/types/index.ts",
+   "camada": "types",
+   "exports": [
+    "Alert",
+    "AlertType",
+    "ApprovalPriority",
+    "DashboardStats",
+    "Driver",
+    "DriverApproval",
+    "DriverIncident",
+    "DriverStatus",
+    "IncidentType",
+    "Order",
+    "OrderStatus",
+    "TrackingPoint",
+    "VehicleType"
+   ],
+   "export_default": null,
+   "linhas": 151,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 21,
+   "usado_por_modulos": [
+    "components/alerts",
+    "components/dashboard",
+    "components/orders",
+    "hooks",
+    "pages",
+    "pages/approvals",
+    "pages/orders"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/types/lalamove.ts",
+   "camada": "types",
+   "exports": [
+    "CITY_CODES",
+    "HANDLING_INSTRUCTIONS",
+    "ITEM_CATEGORIES",
+    "LalamoveCity",
+    "LalamoveCityCode",
+    "LalamoveCoordinates",
+    "LalamoveDelivery",
+    "LalamoveDeliveryRecipient",
+    "LalamoveDriver",
+    "LalamoveHandlingInstruction",
+    "LalamoveItemCategory",
+    "LalamoveItemSpecification",
+    "LalamoveOrder",
+    "LalamoveOrderStatus",
+    "LalamovePriceBreakdown",
+    "LalamoveQuotation",
+    "LalamoveServiceType",
+    "LalamoveStop",
+    "LalamoveV3Error",
+    "LalamoveV3ErrorEnvelope",
+    "ORDER_STATUSES",
+    "ORDER_STATUS_RANK",
+    "SERVICE_TYPES",
+    "TERMINAL_ORDER_STATUSES",
+    "UAPI_POD_STATUS",
+    "UapiAddrOpMode",
+    "UapiFleetType",
+    "UapiOrderPlan",
+    "UapiOrderStatus",
+    "UapiOrderType",
+    "UapiPayStatus",
+    "UapiPaymentChannel",
+    "UapiPaymentType",
+    "UapiPodFeedback",
+    "UapiPodStatus",
+    "UapiPostpaidWalletStatus",
+    "UapiPriorityLevel",
+    "UapiProfileType",
+    "UapiQuoteType",
+    "UapiSpecialRequestPriceType",
+    "UapiStaffRole",
+    "UapiTerminal",
+    "UapiVehicleWheel"
+   ],
+   "export_default": null,
+   "linhas": 315,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/orders",
+    "lib"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/alertSounds.ts",
+   "camada": "utils",
+   "exports": [
+    "enableAudioOnInteraction",
+    "isAudioEnabled",
+    "playAlertSound",
+    "playTestSound",
+    "playToneType",
+    "previewTone"
+   ],
+   "export_default": null,
+   "linhas": 182,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/layout",
+    "components/notifications",
+    "hooks",
+    "pages/settings"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/exportUtils.ts",
+   "camada": "utils",
+   "exports": [
+    "escapeHtml",
+    "exportToCSV",
+    "exportToExcel",
+    "exportToJSON",
+    "exportToPDFText"
+   ],
+   "export_default": null,
+   "linhas": 143,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@e965/xlsx"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/lalamove",
+    "components/webhooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/logger.ts",
+   "camada": "utils",
+   "exports": [
+    "logger"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 42,
+   "usado_por_modulos": [
+    "components",
+    "components/map",
+    "components/notifications",
+    "components/orders",
+    "hooks",
+    "lib",
+    "pages",
+    "pages/reports",
+    "services",
+    "utils"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/timeUtils.ts",
+   "camada": "utils",
+   "exports": [
+    "ElapsedTime",
+    "formatElapsedTimeCompact",
+    "formatElapsedTimeDetailed",
+    "getElapsedTime"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/approvals"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/webVitals.ts",
+   "camada": "utils",
+   "exports": [
+    "calculatePerformanceScore",
+    "getStoredMetrics",
+    "initWebVitals",
+    "useWebVitals"
+   ],
+   "export_default": null,
+   "linhas": 220,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV",
+    "PROD"
+   ],
+   "externos": [
+    "react",
+    "web-vitals"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  }
+ ]
+}

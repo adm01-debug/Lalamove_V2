@@ -1,0 +1,1214 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 1,
+ "stack": {
+  "linguagens": [
+   "TypeScript (779)",
+   "SQL (256)",
+   "JavaScript (120)",
+   "Markdown (120)",
+   "JSON (38)",
+   "Shell (10)",
+   "YAML (9)",
+   "Python (7)"
+  ],
+  "linguagem_principal": "TypeScript",
+  "framework": "React",
+  "bundler": "Vite",
+  "roteador": "react-router-dom (rotas declaradas em src/App.tsx)",
+  "banco": "Supabase Cloud (project_id em supabase/config.toml: iecgydonctmabiijadsf)",
+  "edge_runtime": "Deno (supabase/functions)",
+  "testes": [
+   "vitest",
+   "playwright",
+   "deno test (contratos das edges)"
+  ],
+  "ui": [
+   "tailwind",
+   "radix/shadcn",
+   "lucide",
+   "recharts",
+   "mapbox-gl"
+  ],
+  "estado": [
+   "react-query",
+   "zustand"
+  ],
+  "gerenciador_pacotes": "npm (package-lock.json; não há bun.lock)",
+  "node": null,
+  "deploy": [
+   "vercel",
+   "github actions"
+  ],
+  "pastas_fonte": [
+   "src"
+  ]
+ },
+ "package": {
+  "nome": "vite_react_shadcn_ts",
+  "versao": "0.0.0",
+  "scripts": {
+   "build": "vite build",
+   "build:dev": "vite build --mode development",
+   "dev": "vite",
+   "graph:setup": "bash scripts/graphify/setup.sh",
+   "graph:update": "graphify update .",
+   "lint": "eslint .",
+   "lint:a11y": "node scripts/ci/a11y-button-name-ratchet.mjs",
+   "lint:i18n": "node scripts/ci/check-i18n-parity.mjs",
+   "preview": "vite preview",
+   "seed": "tsx scripts/seed-database.ts",
+   "test": "vitest run",
+   "test:coverage": "vitest run --coverage",
+   "test:e2e": "playwright test",
+   "test:e2e:report": "playwright show-report",
+   "test:e2e:ui": "playwright test --ui"
+  },
+  "dependencias": 75,
+  "dev_dependencias": 27,
+  "principais": {
+   "@supabase/supabase-js": "^2.116.0",
+   "@tanstack/react-query": "^5.108.4",
+   "date-fns": "^4.4.0",
+   "framer-motion": "^12.23.26",
+   "i18next": "^27.2.10",
+   "i18next-browser-languagedetector": "^8.2.0",
+   "jspdf": "^4.2.1",
+   "jspdf-autotable": "^5.0.8",
+   "mapbox-gl": "^3.30.0",
+   "pg": "^8.23.1",
+   "react": "^19.3.1",
+   "react-day-picker": "^10.0.1",
+   "react-dom": "^19.3.1",
+   "react-hook-form": "^7.92.0",
+   "react-i18next": "^18.0.3",
+   "react-is": "^19.3.0",
+   "react-markdown": "^10.1.0",
+   "react-resizable-panels": "^2.1.9",
+   "react-router-dom": "^7.18.6",
+   "react-window": "^2.2.7",
+   "recharts": "^3.11.3",
+   "tailwindcss-animate": "^1.0.7",
+   "zod": "^4.4.3",
+   "zustand": "^5.1.0"
+  },
+  "engines": null,
+  "packageManager": null
+ },
+ "configs": [
+  ".github/PULL_REQUEST_TEMPLATE.md",
+  ".github/dependabot.yml",
+  ".graphifyignore",
+  ".prettierrc",
+  "Makefile",
+  "components.json",
+  "eslint.config.js",
+  "package.json",
+  "playwright.config.ts",
+  "postcss.config.js",
+  "supabase/config.toml",
+  "tailwind.config.ts",
+  "tsconfig.app.json",
+  "tsconfig.json",
+  "tsconfig.node.json",
+  "vercel.json",
+  "vite.config.ts",
+  "vitest.config.ts"
+ ],
+ "workflows": [
+  {
+   "arquivo": ".github/workflows/apply-migrations.yml",
+   "nome": "Apply Migrations (manual)",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "apply"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/ci.yml",
+   "nome": "CI/CD",
+   "gatilhos": [
+    "pull_request",
+    "push"
+   ],
+   "crons": [],
+   "branches": [
+    "develop",
+    "main"
+   ],
+   "jobs": [
+    "lint-and-typecheck",
+    "test",
+    "e2e",
+    "build",
+    "guard-agents-md",
+    "guards-seguranca",
+    "guards-perimetro",
+    "guards-qualidade",
+    "migrations-gate",
+    "security",
+    "contract-tests",
+    "sql-geo-tests",
+    "edge-integration-tests",
+    "geo-sql-tests",
+    "geo-trigger-sql-tests"
+   ],
+   "permissoes": [],
+   "scripts_usados": [
+    "scripts/ci/a11y-button-name-ratchet.mjs",
+    "scripts/ci/bundle-budget.mjs",
+    "scripts/ci/check-agents-md-integrity.mjs",
+    "scripts/ci/check-bundle-secrets.mjs",
+    "scripts/ci/check-e2e-artifact-secrets.mjs",
+    "scripts/ci/check-edge-error-exposure.mjs",
+    "scripts/ci/check-i18n-parity.mjs",
+    "scripts/ci/check-pr-workflow-secrets.mjs",
+    "scripts/ci/check-quarantine.mjs",
+    "scripts/ci/check-repo-secrets.mjs",
+    "scripts/ci/check-test-inventory.mjs",
+    "scripts/ci/check-workflow-pins-resolvem.mjs",
+    "scripts/ci/check-workflow-pins.mjs",
+    "scripts/ci/gerar-matriz-edge-tabela.mjs",
+    "scripts/ci/github-settings-guard.mjs",
+    "scripts/ci/implicit-any-ratchet.mjs",
+    "scripts/ci/lint-ratchet.mjs",
+    "scripts/ci/redigir-relatorio.mjs",
+    "scripts/ci/typecheck-ratchet.mjs",
+    "scripts/ci/workflow-invariants.mjs",
+    "scripts/inventario/gerar-rotas.mjs"
+   ],
+   "npm_scripts": [
+    "build",
+    "lint"
+   ],
+   "secrets": [
+    "GITHUB_TOKEN",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "mjs"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact",
+    "denoland/setup-deno"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/contexto.yml",
+   "nome": "Contexto para agentes de IA (10 min)",
+   "gatilhos": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "3 * * * *"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "gate",
+    "codigo",
+    "banco",
+    "regras",
+    "publicar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ai-context/gerar.mjs",
+    "scripts/regras_negocio/generate.py",
+    "scripts/regras_negocio/indice.py",
+    "scripts/regras_negocio/test_generate.py",
+    "scripts/supabase_snapshot/snapshot.py",
+    "scripts/supabase_snapshot/test_snapshot.py"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/cache",
+    "actions/checkout",
+    "actions/download-artifact",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/deploy-edges.yml",
+   "nome": "Deploy Edge Functions",
+   "gatilhos": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "deploy"
+   ],
+   "permissoes": [],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_SECRET_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "denoland/setup-deno",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+   "nome": "Inventário do estado real (semanal)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "37 9 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "gerar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/inventario/gerar-banco.mjs",
+    "scripts/inventario/gerar-repo.mjs",
+    "scripts/inventario/gerar-rotas.mjs",
+    "scripts/inventario/mudou-conteudo.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact",
+    "peter-evans/create-pull-request"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/migrations-pendentes.yml",
+   "nome": "Migrations pendentes (aviso no merge)",
+   "gatilhos": [
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "pendentes"
+   ],
+   "permissoes": [
+    "contents: write",
+    "issues: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN",
+    "SUPABASE_ACCESS_TOKEN",
+    "mjs"
+   ],
+   "actions": [
+    "actions/checkout"
+   ]
+  }
+ ],
+ "docs_raiz": [
+  {
+   "arquivo": ".github/PULL_REQUEST_TEMPLATE.md",
+   "titulo": null,
+   "linhas": 20
+  },
+  {
+   "arquivo": "AGENTS.md",
+   "titulo": "AGENTS.md — Lalamove V2",
+   "linhas": 152
+  },
+  {
+   "arquivo": "CHANGELOG.md",
+   "titulo": "Changelog",
+   "linhas": 486
+  },
+  {
+   "arquivo": "CLAUDE.md",
+   "titulo": null,
+   "linhas": 2
+  },
+  {
+   "arquivo": "README.md",
+   "titulo": "🚀 Lalamove Intelligence",
+   "linhas": 1461
+  },
+  {
+   "arquivo": "SECURITY_CHECKLIST.md",
+   "titulo": "Security Checklist - Lalamove Guardian",
+   "linhas": 77
+  },
+  {
+   "arquivo": "docs/ACHADO_GATEWAY_PROXY_2026-11.md",
+   "titulo": "Achado: o `lalamove-gateway` aponta para um proxy que não existe",
+   "linhas": 48
+  },
+  {
+   "arquivo": "docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md",
+   "titulo": "Lalamove V2 — Análise Exaustiva e Plano de Integração Completo",
+   "linhas": 709
+  },
+  {
+   "arquivo": "docs/API_CONTRACTS.md",
+   "titulo": "📑 Contratos de API — Webhooks & Edge Functions",
+   "linhas": 218
+  },
+  {
+   "arquivo": "docs/API_REFERENCE.md",
+   "titulo": "📘 API Reference - Lalamove Guardian",
+   "linhas": 948
+  },
+  {
+   "arquivo": "docs/ARCHITECTURE.md",
+   "titulo": "🏗️ Arquitetura - Lalamove Guardian",
+   "linhas": 968
+  },
+  {
+   "arquivo": "docs/AUDITORIA_PRS_FECHADAS_2026-11.md",
+   "titulo": "Auditoria das PRs fechadas sem merge — 2026-11-21 (byte a byte)",
+   "linhas": 67
+  },
+  {
+   "arquivo": "docs/AUDITORIA_TECNICA_2026-09.md",
+   "titulo": "🔬 Auditoria Técnica — Lalamove V2",
+   "linhas": 223
+  },
+  {
+   "arquivo": "docs/CACHE_SYSTEM.md",
+   "titulo": "📊 Sistema de Cache - Materialized Views",
+   "linhas": 47
+  },
+  {
+   "arquivo": "docs/CONTRIBUTING.md",
+   "titulo": "🤝 Contributing - Lalamove Guardian",
+   "linhas": 110
+  },
+  {
+   "arquivo": "docs/CRON_JOBS.md",
+   "titulo": "⏱️ Cron Jobs & Rotinas de Manutenção",
+   "linhas": 133
+  },
+  {
+   "arquivo": "docs/DATA_DICTIONARY.md",
+   "titulo": "📖 Dicionário de Dados — Lalamove Intelligence",
+   "linhas": 77
+  },
+  {
+   "arquivo": "docs/DEPLOYMENT.md",
+   "titulo": "🚀 Deployment - Lalamove Guardian",
+   "linhas": 114
+  },
+  {
+   "arquivo": "docs/EDGE_DEPLOY_PIPELINE.md",
+   "titulo": "Pipeline de deploy das edge functions — 2026-11",
+   "linhas": 49
+  },
+  {
+   "arquivo": "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+   "titulo": "📋 Levantamento Completo de Funcionalidades e Ferramentas",
+   "linhas": 725
+  },
+  {
+   "arquivo": "docs/GEO_CONTRACT.md",
+   "titulo": "Contrato de dados do motor geo",
+   "linhas": 312
+  },
+  {
+   "arquivo": "docs/GEO_PENDENCIAS.md",
+   "titulo": "O que ficou desligado ou para depois",
+   "linhas": 41
+  },
+  {
+   "arquivo": "docs/GEO_PROVIDERS.md",
+   "titulo": "Como adicionar um provedor de mapa (HERE, TomTom, …)",
+   "linhas": 59
+  },
+  {
+   "arquivo": "docs/GOOGLE_MAPS.md",
+   "titulo": "Google Maps na Lalamove V2",
+   "linhas": 157
+  },
+  {
+   "arquivo": "docs/JOB_QUEUE_SYSTEM.md",
+   "titulo": "📦 Sistema de Filas Assíncronas - Job Queue",
+   "linhas": 578
+  },
+  {
+   "arquivo": "docs/LALAMOVE_API_V3.md",
+   "titulo": "Lalamove API v3 — Documentação Técnica Completa (Brasil)",
+   "linhas": 639
+  },
+  {
+   "arquivo": "docs/LALAMOVE_FAILURE_SIMULATION.md",
+   "titulo": "Simulação exaustiva de cenários de falha — Lalamove (v3 + UAPI)",
+   "linhas": 70
+  },
+  {
+   "arquivo": "docs/LALAMOVE_MASTER_ANALYSIS.md",
+   "titulo": "🔬 Lalamove — Análise Mestra e Roteiro de Evolução",
+   "linhas": 476
+  },
+  {
+   "arquivo": "docs/LALAMOVE_SCORECARD.md",
+   "titulo": "Scorecard de Conformidade Lalamove — 22 dimensões",
+   "linhas": 39
+  },
+  {
+   "arquivo": "docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md",
+   "titulo": "📋 Levantamento Completo e Exaustivo de Funcionalidades",
+   "linhas": 928
+  },
+  {
+   "arquivo": "docs/LOGGING_AND_HEALTH.md",
+   "titulo": "📊 Logging & Health Checks",
+   "linhas": 529
+  },
+  {
+   "arquivo": "docs/MAPBOX.md",
+   "titulo": "MAPBOX — Inventário e Referência (21/11/2026)",
+   "linhas": 241
+  },
+  {
+   "arquivo": "docs/MIGRATION_RECONCILIATION_2026-11.md",
+   "titulo": "Reconciliação ledger × schema × repo — 2026-11-21",
+   "linhas": 70
+  },
+  {
+   "arquivo": "docs/PLANO_ESTADO_LALAMOVE_V2_2026-11-21.md",
+   "titulo": "Lalamove V2 — estado da sessão de 21/11/2026 (continuidade)",
+   "linhas": 197
+  },
+  {
+   "arquivo": "docs/QUEUE_SYSTEM.md",
+   "titulo": "🔄 Sistema de Filas Assíncronas",
+   "linhas": 612
+  },
+  {
+   "arquivo": "docs/RUNBOOK_GOOGLE_MAPS.md",
+   "titulo": "RUNBOOK — Google Maps Platform (operação)",
+   "linhas": 136
+  },
+  {
+   "arquivo": "docs/RUNBOOK_LALAMOVE.md",
+   "titulo": "Runbook — Integração Lalamove (v3 REST + UAPI)",
+   "linhas": 126
+  },
+  {
+   "arquivo": "docs/RUNBOOK_MAPBOX.md",
+   "titulo": "RUNBOOK — Mapbox (operação)",
+   "linhas": 78
+  },
+  {
+   "arquivo": "docs/SCREENING_SYSTEM.md",
+   "titulo": "🔍 Sistema de Screening - Lalamove Guardian",
+   "linhas": 717
+  },
+  {
+   "arquivo": "docs/SECURITY.md",
+   "titulo": "🔒 Security - Lalamove Guardian",
+   "linhas": 87
+  },
+  {
+   "arquivo": "docs/TROUBLESHOOTING.md",
+   "titulo": "🔧 Troubleshooting - Lalamove Guardian",
+   "linhas": 178
+  },
+  {
+   "arquivo": "docs/WEBHOOK_HANDLER.md",
+   "titulo": "📡 Webhook Handler - Lalamove Guardian",
+   "linhas": 142
+  },
+  {
+   "arquivo": "docs/audit_report.md",
+   "titulo": "🏆 Relatório de Auditoria Enterprise - Lalamove Guardian",
+   "linhas": 124
+  }
+ ],
+ "docs_em_subpastas": [
+  {
+   "pasta": "docs/pendencias",
+   "arquivos_md": 21
+  },
+  {
+   "pasta": "docs/agentes",
+   "arquivos_md": 8
+  },
+  {
+   "pasta": "docs/planos",
+   "arquivos_md": 7
+  },
+  {
+   "pasta": "docs/qa",
+   "arquivos_md": 6
+  },
+  {
+   "pasta": "docs/ci",
+   "arquivos_md": 3
+  },
+  {
+   "pasta": "docs/adr",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/auditorias",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/backups",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/contexto",
+   "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/integracoes",
+   "arquivos_md": 1
+  }
+ ],
+ "changelog_topo": "[1.6.0] - 2026-11-22",
+ "env": {
+  "declaradas_no_env_example": [
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL"
+  ],
+  "comentadas_no_env_example": [
+   "BITRIX24_CLIENT_ID",
+   "BITRIX24_CLIENT_SECRET",
+   "GOOGLE_MAPS_API_KEY",
+   "LALAMOVE_API_KEY",
+   "LALAMOVE_API_SECRET",
+   "LOVABLE_API_KEY",
+   "MAPBOX_ACCESS_TOKEN",
+   "MAPBOX_SERVER_TOKEN",
+   "MAPBOX_TOKENS_API_TOKEN",
+   "MAPBOX_USERNAME",
+   "VITE_GOOGLE_MAPS_BROWSER_KEY",
+   "VITE_GOOGLE_MAPS_MAP_ID"
+  ],
+  "usadas_no_front": [
+   "DEV",
+   "PROD",
+   "VITE_APP_VERSION",
+   "VITE_GOOGLE_MAPS_BROWSER_KEY",
+   "VITE_GOOGLE_MAPS_MAP_ID",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL"
+  ],
+  "usadas_nas_edges": [
+   "ALLOWED_ORIGINS",
+   "BITRIX24_CLIENT_ID",
+   "BITRIX24_CLIENT_SECRET",
+   "BITRIX24_OAUTH_STATE_SECRET",
+   "BITRIX24_WEBHOOK_URL",
+   "CORS_ALLOWED_ORIGIN",
+   "EMAIL_FROM",
+   "ENVIRONMENT",
+   "EVOLUTION_API_KEY",
+   "EVOLUTION_API_URL",
+   "EVOLUTION_INSTANCE_NAME",
+   "EXTERNAL_DB_ALLOWED_RPCS",
+   "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+   "EXTERNAL_SUPABASE_URL",
+   "GOOGLE_MAPS_SERVER_KEY",
+   "LALAMOVE_API_KEY",
+   "LALAMOVE_API_SECRET",
+   "LALAMOVE_BASE_URL",
+   "LALAMOVE_TRUSTED_IPS",
+   "LALAMOVE_UNIFIED_PROXY_KEY",
+   "LALAMOVE_UNIFIED_PROXY_URL",
+   "LOVABLE_API_KEY",
+   "MAPBOX_ACCESS_TOKEN",
+   "MAPBOX_SERVER_TOKEN",
+   "MAPBOX_TOKENS_API_TOKEN",
+   "MAPBOX_USERNAME",
+   "PASSKEY_EXPECTED_ORIGIN",
+   "RESEND_API_KEY",
+   "SLACK_WEBHOOK_URL",
+   "SUPABASE_ANON_KEY",
+   "SUPABASE_PROJECT_REF",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "TEST_ADMIN_EMAIL",
+   "TEST_ADMIN_PASSWORD",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "ZAPP_CALLBACK_SECRET"
+  ],
+  "usadas_mas_nao_declaradas": [
+   "DEV",
+   "PROD",
+   "VITE_APP_VERSION",
+   "VITE_GOOGLE_MAPS_BROWSER_KEY",
+   "VITE_GOOGLE_MAPS_MAP_ID"
+  ],
+  "secrets_em_workflows": [
+   "GITHUB_TOKEN",
+   "SUPABASE_ACCESS_TOKEN",
+   "SUPABASE_DB_URL",
+   "SUPABASE_SECRET_KEY",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "mjs"
+  ]
+ },
+ "deploy": {
+  "alvos": [
+   "vercel",
+   "github actions"
+  ],
+  "vercel": {
+   "framework": null,
+   "build": null,
+   "rewrites": 1,
+   "redirects": 0,
+   "headers": 2,
+   "crons": []
+  },
+  "nota": "Deploy real: Vercel (projeto lalamove-v2, team juca1) + Lovable — ver docs/agentes/deploy.md."
+ },
+ "integracoes": {
+  "sdks": [
+   {
+    "pacote": "papaparse",
+    "servico": "CSV (papaparse)",
+    "versao": "^5.7.1"
+   },
+   {
+    "pacote": "i18next",
+    "servico": "i18next",
+    "versao": "^27.2.10"
+   },
+   {
+    "pacote": "react-i18next",
+    "servico": "i18next",
+    "versao": "^18.0.3"
+   },
+   {
+    "pacote": "idb",
+    "servico": "IndexedDB (idb)",
+    "versao": "^8.0.3"
+   },
+   {
+    "pacote": "jspdf",
+    "servico": "jsPDF (export)",
+    "versao": "^4.2.1"
+   },
+   {
+    "pacote": "@lovable.dev/cloud-auth-js",
+    "servico": "Lovable Cloud",
+    "versao": "^1.0.0"
+   },
+   {
+    "pacote": "@types/mapbox-gl",
+    "servico": "Mapbox GL",
+    "versao": "^3.5.0"
+   },
+   {
+    "pacote": "mapbox-gl",
+    "servico": "Mapbox GL",
+    "versao": "^3.30.0"
+   },
+   {
+    "pacote": "pg",
+    "servico": "Postgres (pg, scripts)",
+    "versao": "^8.23.1"
+   },
+   {
+    "pacote": "@tanstack/react-query",
+    "servico": "react-query",
+    "versao": "^5.108.4"
+   },
+   {
+    "pacote": "recharts",
+    "servico": "Recharts",
+    "versao": "^3.11.3"
+   },
+   {
+    "pacote": "@supabase/supabase-js",
+    "servico": "Supabase",
+    "versao": "^2.116.0"
+   },
+   {
+    "pacote": "web-vitals",
+    "servico": "Web Vitals",
+    "versao": "^6.2.3"
+   },
+   {
+    "pacote": "zod",
+    "servico": "zod",
+    "versao": "^4.4.3"
+   },
+   {
+    "pacote": "zustand",
+    "servico": "zustand",
+    "versao": "^5.1.0"
+   }
+  ],
+  "servicos_por_edge": [
+   {
+    "servico": "Lalamove API v3",
+    "edges": [
+     "lalamove-api",
+     "lalamove-gateway",
+     "lalamove-token-refresh",
+     "lalamove-uapi",
+     "lalamove-webhook"
+    ],
+    "total": 5
+   },
+   {
+    "servico": "Notificações/Alertas",
+    "edges": [
+     "check-driver-alerts",
+     "escalate-alerts",
+     "new-device-alert",
+     "send-notification",
+     "test-notification"
+    ],
+    "total": 5
+   },
+   {
+    "servico": "Bitrix24",
+    "edges": [
+     "bitrix24-oauth-callback",
+     "bitrix24-process-queue",
+     "bitrix24-sync"
+    ],
+    "total": 3
+   },
+   {
+    "servico": "Dados externos",
+    "edges": [
+     "external-companies",
+     "external-db-bridge",
+     "llm-wh"
+    ],
+    "total": 3
+   },
+   {
+    "servico": "Motoristas",
+    "edges": [
+     "evaluate-driver",
+     "simulate-driver-movement"
+    ],
+    "total": 2
+   },
+   {
+    "servico": "Fila de jobs",
+    "edges": [
+     "job-worker"
+    ],
+    "total": 1
+   },
+   {
+    "servico": "Lovable AI (custo por token)",
+    "edges": [
+     "route-analyzer"
+    ],
+    "total": 1
+   },
+   {
+    "servico": "Mapbox",
+    "edges": [
+     "get-mapbox-token"
+    ],
+    "total": 1
+   },
+   {
+    "servico": "Segredos/token",
+    "edges": [
+     "rotate-tokens"
+    ],
+    "total": 1
+   }
+  ],
+  "hosts_externos": [
+   {
+    "host": "iecgydonctmabiijadsf.supabase.co",
+    "arquivos": 10
+   },
+   {
+    "host": "api.supabase.com",
+    "arquivos": 8
+   },
+   {
+    "host": "api.mapbox.com",
+    "arquivos": 5
+   },
+   {
+    "host": "www.google.com",
+    "arquivos": 5
+   },
+   {
+    "host": "br-uapi.lalamove.com",
+    "arquivos": 4
+   },
+   {
+    "host": "lalamove-v2.vercel.app",
+    "arquivos": 3
+   },
+   {
+    "host": "supabase.com",
+    "arquivos": 3
+   },
+   {
+    "host": "web.lalamove.com",
+    "arquivos": 3
+   },
+   {
+    "host": "api.resend.com",
+    "arquivos": 2
+   },
+   {
+    "host": "maps.googleapis.com",
+    "arquivos": 2
+   },
+   {
+    "host": "routes.googleapis.com",
+    "arquivos": 2
+   },
+   {
+    "host": "x.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "a.tile.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
+    "host": "abc.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "addressvalidation.googleapis.com",
+    "arquivos": 1
+   },
+   {
+    "host": "ai.gateway.lovable.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "api.comtele.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "api.invasor.example",
+    "arquivos": 1
+   },
+   {
+    "host": "api.pwnedpasswords.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.zenvia.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app-preview.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.lalamove.com",
+    "arquivos": 1
+   },
+   {
+    "host": "b.tile.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
+    "host": "c.tile.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
+    "host": "cdn.invasor.example",
+    "arquivos": 1
+   },
+   {
+    "host": "contratado.bitrix24.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "docs.mapbox.com",
+    "arquivos": 1
+   },
+   {
+    "host": "earth.google.com",
+    "arquivos": 1
+   },
+   {
+    "host": "empresa.bitrix24.com",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.example",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.tld",
+    "arquivos": 1
+   },
+   {
+    "host": "example.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.test",
+    "arquivos": 1
+   },
+   {
+    "host": "fixture.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "fonts.googleapis.com",
+    "arquivos": 1
+   },
+   {
+    "host": "geocode.googleapis.com",
+    "arquivos": 1
+   },
+   {
+    "host": "i.pravatar.cc",
+    "arquivos": 1
+   },
+   {
+    "host": "lalamo.ve",
+    "arquivos": 1
+   },
+   {
+    "host": "lalamove.test",
+    "arquivos": 1
+   },
+   {
+    "host": "lovable.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "malicioso.test",
+    "arquivos": 1
+   },
+   {
+    "host": "n8n.interno",
+    "arquivos": 1
+   },
+   {
+    "host": "origem-nao-permitida.example",
+    "arquivos": 1
+   },
+   {
+    "host": "painel.example",
+    "arquivos": 1
+   },
+   {
+    "host": "painel.lalamove.test",
+    "arquivos": 1
+   },
+   {
+    "host": "places.googleapis.com",
+    "arquivos": 1
+   },
+   {
+    "host": "projeto.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "provedor.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "rest.lalamove.com",
+    "arquivos": 1
+   },
+   {
+    "host": "server.arcgisonline.com",
+    "arquivos": 1
+   },
+   {
+    "host": "share.lalamove.com",
+    "arquivos": 1
+   },
+   {
+    "host": "site-de-teste.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "test.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "tinyurl.com",
+    "arquivos": 1
+   },
+   {
+    "host": "track.lalamove.com",
+    "arquivos": 1
+   },
+   {
+    "host": "viacep.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "wa.me",
+    "arquivos": 1
+   },
+   {
+    "host": "www.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
+    "host": "x.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "x.test",
+    "arquivos": 1
+   }
+  ],
+  "env_de_integracao": [
+   "BITRIX24_CLIENT_ID",
+   "BITRIX24_CLIENT_SECRET",
+   "BITRIX24_OAUTH_STATE_SECRET",
+   "BITRIX24_WEBHOOK_URL",
+   "EVOLUTION_API_KEY",
+   "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+   "EXTERNAL_SUPABASE_URL",
+   "GOOGLE_MAPS_API_KEY",
+   "LALAMOVE_API_KEY",
+   "LALAMOVE_API_SECRET",
+   "LALAMOVE_BASE_URL",
+   "LALAMOVE_TRUSTED_IPS",
+   "LALAMOVE_UNIFIED_PROXY_KEY",
+   "LALAMOVE_UNIFIED_PROXY_URL",
+   "LOVABLE_API_KEY",
+   "MAPBOX_ACCESS_TOKEN",
+   "MAPBOX_SERVER_TOKEN",
+   "MAPBOX_TOKENS_API_TOKEN",
+   "MAPBOX_USERNAME",
+   "RESEND_API_KEY",
+   "SLACK_WEBHOOK_URL",
+   "SUPABASE_ANON_KEY",
+   "SUPABASE_PROJECT_REF",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "SUPABASE_URL",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "ZAPP_CALLBACK_SECRET"
+  ],
+  "webhooks_recebidos": [
+   "bitrix24-oauth-callback",
+   "lalamove-webhook",
+   "llm-wh",
+   "login-guard",
+   "mcp-query",
+   "telemetry-csp-report"
+  ],
+  "realtime": []
+ },
+ "feature_flags": {
+  "total": 4,
+  "flags": [
+   {
+    "flag": "realtime_map_updates",
+    "arquivos": 2
+   },
+   {
+    "flag": "ai_route_optimization",
+    "arquivos": 1
+   },
+   {
+    "flag": "driver_auto_evaluation",
+    "arquivos": 1
+   },
+   {
+    "flag": "flag_inexistente",
+    "arquivos": 1
+   }
+  ],
+  "tabelas_de_flag": [
+   "feature_flags",
+   "geo_settings",
+   "map_settings_overrides",
+   "messaging_settings"
+  ]
+ },
+ "providers": {
+  "entrada": "src/main.tsx",
+  "providers": [
+   "AuthProvider",
+   "BrowserRouter",
+   "ErrorBoundary",
+   "HintProvider",
+   "QueryClientProvider",
+   "TooltipProvider"
+  ]
+ },
+ "i18n": {
+  "arquivos": 4,
+  "idiomas": [
+   "en",
+   "es",
+   "pt-BR"
+  ],
+  "lib": [
+   "i18next",
+   "react-i18next"
+  ]
+ }
+}

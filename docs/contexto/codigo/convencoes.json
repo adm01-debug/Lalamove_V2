@@ -1,0 +1,113 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 1,
+ "onde_ficam": {
+  "telas": [
+   "src/pages (55)"
+  ],
+  "componentes": [
+   "src/components (130)",
+   "src/pages (89)",
+   "src/hooks (3)"
+  ],
+  "hooks": [
+   "src/hooks (84)",
+   "src/components (13)",
+   "scripts/ai-context (1)"
+  ],
+  "servicos_logica": [
+   "src/lib (46)",
+   "src/utils (5)",
+   "src/integrations (4)"
+  ],
+  "testes": [
+   "co-localizado (__tests__) (96)",
+   "supabase/functions/<edge> (96)",
+   "guards em scripts/ (50)"
+  ],
+  "edge_functions": "supabase/functions",
+  "migrations": "supabase/migrations",
+  "scripts": [
+   "scripts/ci (30)",
+   "scripts/db-audit (20)",
+   "scripts/inventario (5)"
+  ],
+  "rotas": [
+   "src/App.tsx"
+  ],
+  "menu": [
+   "src/components/layout/MobileBottomNav.tsx",
+   "src/components/layout/sidebar-config.ts"
+  ],
+  "docs": [
+   "docs (37)",
+   "(raiz) (5)",
+   ".github (1)"
+  ]
+ },
+ "nomenclatura": {
+  "componentes": "PascalCase (71%)",
+  "hooks": "use + PascalCase",
+  "servicos": "camelCase (89%)",
+  "edge_functions": "kebab-case (100%)",
+  "tabelas": "snake_case (95%)"
+ },
+ "barrels_index": 4,
+ "extensao_componentes": [
+  ".tsx (223)"
+ ],
+ "alias_imports": {
+  "(raiz)": {
+   "@/": "src/"
+  }
+ },
+ "commits": {
+  "convencao": "conventional commits validados por scripts/ci/commit-msg-lint.mjs (sem hook commit-msg instalado)",
+  "tipos_aceitos": [
+   "build",
+   "chore",
+   "ci",
+   "docs",
+   "feat",
+   "fix",
+   "perf",
+   "refactor",
+   "revert",
+   "security",
+   "style",
+   "test"
+  ],
+  "exemplos": [
+   "fix(ci): guard de segredos cobre .txt/.toml/.env e tela de papéis volta a salvar (#780)",
+   "docs(qa): etapa 003 fechada — repositorio agora privado (#779)",
+   "fix(ci): testes de I/O da external-db-bridge comparavam com o formato errado (#778)",
+   "fix(qa): etapas 231, 233, 234, 236, 237 e 241 (endereco com coordenada, escalonamento unico, tracking canonico) (#777)",
+   "fix(pedidos): limiar cadastrado deixa de virar alerta de motorista parado (etapa 125) (#776)"
+  ]
+ },
+ "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+ "codeowners": null,
+ "contributing": "docs/CONTRIBUTING.md",
+ "instrucoes_agentes": [
+  ".hermes.md",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "docs/agentes/banco.md",
+  "docs/agentes/deploy.md",
+  "docs/agentes/github-ci.md",
+  "docs/agentes/lalamove-api.md",
+  "docs/agentes/mapa-repo.md",
+  "docs/agentes/mensageria.md",
+  "docs/agentes/pendencias-dono.md",
+  "docs/agentes/regras-dominio.md"
+ ],
+ "typescript": {
+  "strict": true,
+  "noImplicitAny": true,
+  "tsconfigs": [
+   "tsconfig.app.json",
+   "tsconfig.json",
+   "tsconfig.node.json"
+  ]
+ }
+}
