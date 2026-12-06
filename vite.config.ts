@@ -15,18 +15,33 @@ export default defineConfig(({ mode }) => ({
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        // Etapa 299: xlsx e jspdf casavam com `id.includes('xlsx')`, que tambem
-        // casa com `node_modules/.vite/deps/...xlsx` e com qualquer caminho que
-        // contenha "xlsx" — inclusive o proprio chunk de nome `export`. O escopo
-        // agora e o pacote exato. Nao usar `@e965/xlsx` (o nome mudou para
-        // `xlsx` e `@e965/xlsx` tambem casaria com outras entradas).
-        manualChunks(id) {
-          if (id.includes('react') || id.includes('react-dom') || id.includes('jsx-runtime')) return 'react-vendor';
-          if (id.includes('@supabase')) return 'supabase';
-          if (id.includes('mapbox-gl')) return 'mapbox';
-          if (id.includes('recharts')) return 'charts';
-          if (id.includes('framer-motion')) return 'motion';
-          if (id.includes('node_modules/xlsx/') || id.includes('node_modules/jspdf/')) return 'export';
+        // Etapa 299: `manualChunks` e do rollup; esta build usa rolldown
+        // (vite 8), que ignora a chave. O equivalente e `codeSplitting.groups`,
+        // com os mesmos nomes de chunk que o `manualChunks` pretendia criar.
+        // `test` usa caminho com separador: `id.includes('react')` apanhava
+        // `react-hook-form`, `@radix-ui/react-*` e afins.
+        codeSplitting: {
+          groups: [
+            { name: 'mapbox', test: /[\\/]node_modules[\\/]mapbox-gl[\\/]/ },
+            // `recharts` depende de `react`; sem excluir o react, quem casasse
+            // primeiro colocava o react dentro do chunk `charts` e o rolldown
+            // resolvia o namespace do react como `import{y as t}from"./charts-*"`
+            // em 65 chunks — o que arrastava o recharts para o grafo do entry.
+            { name: 'charts', test: /[\\/]node_modules[\\/](recharts|d3-[a-z]+|victory-vendor)[\\/]/ },
+            { name: 'motion', test: /[\\/]node_modules[\\/]framer-motion[\\/]/ },
+            { name: 'supabase', test: /[\\/]node_modules[\\/]@supabase[\\/]/ },
+            // `xlsx`/`jspdf` NAO tem grupo proprio de proposito: um grupo nomeado
+            // que carrega `__vite__mapDeps` (todo chunk que faz import() interno,
+            // como o xlsx com html2canvas) fazia o rolldown jogar o
+            // `__vitePreload` dentro dele, e o entry passava a importa-lo
+            // (`import{r as V}from"./export-*"`) — 126 KB gz no login.
+            // Sem grupo, o rolldown fatia o xlsx pelo minSize padrao.
+            {
+              name: 'react-vendor',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|@radix-ui|react-router|react-hook-form|@tanstack|lucide-react|clsx|tailwind-merge|class-variance-authority)[\\/]/,
+              priority: 20,
+            },
+          ],
         },
       },
     },

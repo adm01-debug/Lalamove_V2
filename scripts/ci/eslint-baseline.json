@@ -545,8 +545,8 @@
       "sha256": "b8f358ea6d6845c089f566d5ef34d7a4014337df4dd59b73860868bbcb9e6a97"
     },
     {
-      "path": "src/utils/__tests__/exportUtils.test.ts",
-      "sha256": "b5820fd9bab1ebd5990040b42e7bdbbdf8f8ff9bfb8243c535daaa2a6ba7cc86"
+      "path": "src/lib/__tests__/exportUtils.test.ts",
+      "sha256": "467b49bc4d6c4934fdea1829a7afcd0edc2aa4e304820fdff8897f7d24513700"
     },
     {
       "path": "src/utils/logger.ts",
@@ -7993,7 +7993,7 @@
       "contextHash": "c1d6a0d0f62f3c9c5bf2f9907a1fdcc8c5f62c0f6e2baa5fcb32e28da9997d44"
     },
     {
-      "file": "src/utils/__tests__/exportUtils.test.ts",
+      "file": "src/lib/__tests__/exportUtils.test.ts",
       "line": 22,
       "column": 7,
       "endLine": 22,
@@ -8007,7 +8007,7 @@
       "contextHash": "96673f7bf780621b3469101d6fd2f022d021871d4ba66e1a661ca5a3b9aa1a3a"
     },
     {
-      "file": "src/utils/__tests__/exportUtils.test.ts",
+      "file": "src/lib/__tests__/exportUtils.test.ts",
       "line": 23,
       "column": 7,
       "endLine": 23,

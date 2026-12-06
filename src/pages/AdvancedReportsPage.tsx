@@ -24,9 +24,9 @@ import {
 } from '@/hooks/useAdvancedReports';
 import { GeoHeatmap } from '@/components/reports/GeoHeatmap';
 import { useReportPresets } from '@/hooks/useReportPresets';
-import { exportToCSV, exportToJSON, exportToExcel, exportToPDFText } from '@/utils/exportUtils';
 import { cn } from '@/lib/utils';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
+import { exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
 
 const VEHICLE_LABELS: Record<string, string> = {
   MOTORCYCLE: 'Moto', CAR: 'Carro', VAN: 'Van', TRUCK: 'Caminhão', SEDAN: 'Sedan',
@@ -169,7 +169,7 @@ export default function AdvancedReportsPage() {
   };
 
   const handleExportExcel = async () => {
-    await exportToExcel(
+    await (await import('@/lib/exportExcel')).exportToExcel(
       [
         { name: 'Entregas', rows: buildDetailRows() },
         {

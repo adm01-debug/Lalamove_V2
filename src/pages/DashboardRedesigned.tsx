@@ -12,22 +12,12 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { AlertActionCard } from '@/components/dashboard/AlertActionCard';
-import { MetricCard } from '@/components/dashboard/MetricCard';
-import { LiveMapPlaceholder } from '@/components/dashboard/LiveMapPlaceholder';
-import { OrdersTable } from '@/components/dashboard/OrdersTable';
-import { ApprovalQueue } from '@/components/dashboard/ApprovalQueue';
-import { AlertsPanel } from '@/components/dashboard/AlertsPanel';
-import { AIRouteChatbot } from '@/components/dashboard/AIRouteChatbot';
-import { ActivityTimeline } from '@/components/ui/activity-timeline';
-import { PredictionCard } from '@/components/ui/prediction-card';
-import { PredictiveAlerts } from '@/components/alerts/PredictiveAlerts';
-import { DashboardHeroSection, WelcomeBanner } from '@/components/dashboard/DashboardHeroSection';
 import { UAPIStatusCards } from '@/components/dashboard/UAPIStatusCards';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { LiveRegion } from '@/components/ui/accessible-card';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { DashboardSkeleton } from '@/components/dashboard/DashboardSkeleton';
+
 import { useDashboardStats } from '@/hooks/useDashboardStats';
 import { useRecentOrders } from '@/hooks/useRecentOrders';
 import { usePendingApprovals, useApprovalActions } from '@/hooks/usePendingApprovals';
@@ -37,7 +27,51 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useAnnounce } from '@/hooks/useAccessibility';
 import { DriverApproval, Alert, DashboardStats } from '@/types';
 import { motion } from 'framer-motion';
-import { useCallback, useState, useMemo, useEffect } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazyWithRetry } from '@/lib/lazyWithRetry';
+import type { ComponentType, ComponentProps } from 'react';
+
+// Etapa 300: o dashboard e a primeira tela de quem entra. Os blocos pesados
+// (recharts, framer-motion, mapa, chatbot) vao para chunks proprios e descem
+// depois do primeiro paint — antes vinham no grafo estatico do entry e
+// inflavam o JS inicial.
+const AlertActionCard = lazyWithRetry(
+  () => import('@/components/dashboard/AlertActionCard').then((m) => ({ default: m.AlertActionCard as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/dashboard/AlertActionCard'))['AlertActionCard']>>;
+const MetricCard = lazyWithRetry(
+  () => import('@/components/dashboard/MetricCard').then((m) => ({ default: m.MetricCard as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/dashboard/MetricCard'))['MetricCard']>>;
+const LiveMapPlaceholder = lazyWithRetry(
+  () => import('@/components/dashboard/LiveMapPlaceholder').then((m) => ({ default: m.LiveMapPlaceholder as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/dashboard/LiveMapPlaceholder'))['LiveMapPlaceholder']>>;
+const OrdersTable = lazyWithRetry(
+  () => import('@/components/dashboard/OrdersTable').then((m) => ({ default: m.OrdersTable as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/dashboard/OrdersTable'))['OrdersTable']>>;
+const ApprovalQueue = lazyWithRetry(
+  () => import('@/components/dashboard/ApprovalQueue').then((m) => ({ default: m.ApprovalQueue as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/dashboard/ApprovalQueue'))['ApprovalQueue']>>;
+const AlertsPanel = lazyWithRetry(
+  () => import('@/components/dashboard/AlertsPanel').then((m) => ({ default: m.AlertsPanel as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/dashboard/AlertsPanel'))['AlertsPanel']>>;
+const AIRouteChatbot = lazyWithRetry(
+  () => import('@/components/dashboard/AIRouteChatbot').then((m) => ({ default: m.AIRouteChatbot as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/dashboard/AIRouteChatbot'))['AIRouteChatbot']>>;
+const ActivityTimeline = lazyWithRetry(
+  () => import('@/components/ui/activity-timeline').then((m) => ({ default: m.ActivityTimeline as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/ui/activity-timeline'))['ActivityTimeline']>>;
+const PredictionCard = lazyWithRetry(
+  () => import('@/components/ui/prediction-card').then((m) => ({ default: m.PredictionCard as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/ui/prediction-card'))['PredictionCard']>>;
+const PredictiveAlerts = lazyWithRetry(
+  () => import('@/components/alerts/PredictiveAlerts').then((m) => ({ default: m.PredictiveAlerts as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/alerts/PredictiveAlerts'))['PredictiveAlerts']>>;
+const DashboardHeroSection = lazyWithRetry(
+  () => import('@/components/dashboard/DashboardHeroSection').then((m) => ({ default: m.DashboardHeroSection as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/dashboard/DashboardHeroSection'))['DashboardHeroSection']>>;
+const WelcomeBanner = lazyWithRetry(
+  () => import('@/components/dashboard/DashboardHeroSection').then((m) => ({ default: m.WelcomeBanner as ComponentType<unknown> })),
+) as unknown as ComponentType<ComponentProps<(typeof import('@/components/dashboard/DashboardHeroSection'))['WelcomeBanner']>>;
+
 
 // Use displayStats after loading guard
 const defaultStats = {
@@ -267,6 +301,7 @@ export function DashboardRedesigned() {
   ].filter((area) => area.falhou);
 
   const dashboardContent = (
+    <Suspense fallback={<DashboardSkeleton />}>
     <div className="p-4 md:p-6 space-y-4 md:space-y-6">
       {/* Live region for screen reader announcements */}
       <LiveRegion>{liveMessage}</LiveRegion>
@@ -456,6 +491,7 @@ export function DashboardRedesigned() {
 
       <AIRouteChatbot />
     </div>
+    </Suspense>
   );
 
   // Wrap with pull-to-refresh on mobile

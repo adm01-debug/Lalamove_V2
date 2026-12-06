@@ -6,7 +6,7 @@
     "rotas_protegidas": 49,
     "rotas_com_mfa": 49,
     "itens_de_menu": 50,
-    "hooks_distintos": 175,
+    "hooks_distintos": 176,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 59,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -319,7 +319,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAnalyticsData",
@@ -409,7 +409,7 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -631,7 +631,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 59,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -931,19 +931,26 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 9,
       "hooks": [
+        {
+          "nome": "useCreateEvaluation",
+          "arquivo": "src/hooks/useDriverEvaluations.ts"
+        },
         {
           "nome": "useFuseSearchWithMatches",
           "arquivo": "src/hooks/useFuseSearch.ts"
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "evaluate-driver"
+      ],
       "rpcs": [],
       "tabelas": [
         "driver_evaluations",
-        "drivers"
+        "drivers",
+        "runtime_error_logs"
       ],
       "imports_quebrados": []
     },
@@ -1262,7 +1269,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useDownloadReceipt",
@@ -1676,7 +1683,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 49,
+      "arquivos_lidos": 50,
       "hooks": [
         {
           "nome": "useAddressSearch",
@@ -2092,7 +2099,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2744,7 +2751,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useSLOMetrics",
@@ -3208,6 +3215,12 @@
       "arquivo": "src/hooks/useAlertConfigurations.ts",
       "rotas": [
         "/alert-configurations"
+      ]
+    },
+    "useCreateEvaluation": {
+      "arquivo": "src/hooks/useDriverEvaluations.ts",
+      "rotas": [
+        "/evaluations"
       ]
     },
     "useCreateIncident": {

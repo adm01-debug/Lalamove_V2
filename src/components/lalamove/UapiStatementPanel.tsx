@@ -10,7 +10,7 @@ import { isUapiSessionMissing } from '@/lib/uapiErrors';
 import { UapiSessionRequired } from '@/components/lalamove/UapiSessionRequired';
 import { UapiSnapshotBadge } from '@/components/lalamove/UapiSnapshotBadge';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
-import { exportToCSV, exportToExcel } from '@/utils/exportUtils';
+import { exportToCSV } from '@/lib/exportUtils';
 
 /** Etapa 21 — extrato financeiro da carteira Lalamove. */
 export function UapiStatementPanel() {
@@ -109,12 +109,14 @@ export function UapiStatementPanel() {
                 variant="outline"
                 size="sm"
                 onClick={() =>
-                  void exportToExcel(
-                    [
-                      { name: 'Lançamentos', rows: accountingRows },
-                      { name: 'Resumo', rows: [{ ...totals }] },
-                    ],
-                    fileBase,
+                  void import('@/lib/exportExcel').then((m) =>
+                    m.exportToExcel(
+                      [
+                        { name: 'Lançamentos', rows: accountingRows },
+                        { name: 'Resumo', rows: [{ ...totals }] },
+                      ],
+                      fileBase,
+                    ),
                   )
                 }
               >

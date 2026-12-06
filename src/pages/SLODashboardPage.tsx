@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils';
 import {
   useSLOMetrics, WINDOW_LABELS, type SLOWindow, type SLOIndicator, type SLOStatus,
 } from '@/hooks/useSLOMetrics';
-import { exportToCSV, exportToExcel, exportToJSON } from '@/utils/exportUtils';
+import { exportToCSV, exportToJSON } from '@/lib/exportUtils';
 
 
 const STATUS_META: Record<SLOStatus, { label: string; text: string; bg: string; border: string; badge: 'default' | 'secondary' | 'destructive' }> = {
@@ -124,7 +124,7 @@ export default function SLODashboardPage() {
     const timelineRows = chartData;
     if (fmt === 'csv') { exportToCSV(indicatorRows, base); toast.success('CSV exportado!'); }
     else if (fmt === 'excel') {
-      await exportToExcel([
+      await (await import('@/lib/exportExcel')).exportToExcel([
         { name: 'Indicadores', rows: indicatorRows },
         { name: 'Série temporal', rows: timelineRows },
         { name: 'Latência', rows: [{ P50: data.latency.p50, P90: data.latency.p90, P95: data.latency.p95, P99: data.latency.p99, Média: data.latency.avg, Máx: data.latency.max }] },
