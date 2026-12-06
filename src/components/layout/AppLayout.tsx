@@ -295,7 +295,10 @@ export function AppLayout() {
   }
 
   if (!user) {
-    return <Navigate to="/auth" replace />;
+    // Guarda a rota de origem: o ProtectedRoute das rotas filhas nunca roda
+    // quando o AppLayout já redireciona, então `state.from` daqui é o único
+    // caminho que faz a AuthPage devolver o usuário à tela que ele pediu.
+    return <Navigate to="/auth" state={{ from: location }} replace />;
   }
 
   return (
