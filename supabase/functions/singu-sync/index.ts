@@ -107,6 +107,29 @@ async function fetchAll<T>(url: string, key: string, table: string, select: stri
   }
 }
 
+/**
+ * Upsert de um passo do espelho. A chamada de tabela vai por literal em cada
+ * passo, de proposito: scripts/ci/gerar-matriz-edge-tabela.mjs so enxerga a
+ * chamada com string literal; com o nome vindo de variavel a edge ficaria sem
+ * tabela na matriz.
+ */
+async function gravar<Row>(
+  // deno-lint-ignore no-explicit-any -- o builder do supabase-js nao e generico por tabela aqui.
+  tabela: any,
+  nome: string,
+  rows: Row[],
+  chave: string,
+  resultado: Record<string, number>,
+): Promise<void> {
+  if (!rows.length) {
+    resultado[nome] = 0;
+    return;
+  }
+  const { error } = await tabela.upsert(rows as never, { onConflict: chave });
+  if (error) throw new Error(`${nome}: ${error.message}`);
+  resultado[nome] = rows.length;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsFor(req) });
 
@@ -216,23 +239,11 @@ serve(async (req) => {
     }));
 
     // Ordem importa: as extensões têm FK para ext_empresas.
-    const passos: [string, Record<string, unknown>[], string][] = [
-      ["ext_empresas", empresasUpsert, "id"],
-      ["ext_transportadoras", carriersUpsert, "empresa_id"],
-      ["ext_fornecedores", fornecedoresUpsert, "empresa_id"],
-      ["ext_contatos", contatosUpsert, "id"],
-    ];
-
     const resultado: Record<string, number> = {};
-    for (const [tabela, rows, chave] of passos) {
-      if (!rows.length) {
-        resultado[tabela] = 0;
-        continue;
-      }
-      const { error } = await supabase.from(tabela).upsert(rows as never, { onConflict: chave });
-      if (error) throw new Error(`${tabela}: ${error.message}`);
-      resultado[tabela] = rows.length;
-    }
+    await gravar(supabase.from("ext_empresas"), "ext_empresas", empresasUpsert, "id", resultado);
+    await gravar(supabase.from("ext_transportadoras"), "ext_transportadoras", carriersUpsert, "empresa_id", resultado);
+    await gravar(supabase.from("ext_fornecedores"), "ext_fornecedores", fornecedoresUpsert, "empresa_id", resultado);
+    await gravar(supabase.from("ext_contatos"), "ext_contatos", contatosUpsert, "id", resultado);
 
     return json(req, { ok: true, sincronizado_em: agora, linhas: resultado });
   } catch (err) {

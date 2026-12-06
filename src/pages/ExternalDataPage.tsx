@@ -29,6 +29,7 @@ import {
   Mail,
   Database,
   Warehouse,
+  UserCog,
 } from 'lucide-react';
 import {
   useExternalList,
@@ -46,6 +47,7 @@ const TABLE_ICONS: Record<ExternalTable, React.ReactNode> = {
   carriers: <Truck className="w-4 h-4" />,
   contacts: <Contact className="w-4 h-4" />,
   supplier_branches: <Warehouse className="w-4 h-4" />,
+  employees: <UserCog className="w-4 h-4" />,
 };
 
 const PAGE_SIZE = 25;
@@ -176,6 +178,7 @@ export default function ExternalDataPage() {
                     <TableRow>
                       <TableHead>Nome</TableHead>
                       {activeTable === 'supplier_branches' && <TableHead>Fornecedor</TableHead>}
+                      {activeTable === 'employees' && <TableHead>Cargo / Departamento</TableHead>}
                       <TableHead>Endereço</TableHead>
                       <TableHead>Cidade/UF</TableHead>
                       <TableHead>Telefone</TableHead>
@@ -198,6 +201,11 @@ export default function ExternalDataPage() {
                         {activeTable === 'supplier_branches' && (
                           <TableCell className="max-w-[180px] truncate text-muted-foreground">
                             {record.supplier_name || '—'}
+                          </TableCell>
+                        )}
+                        {activeTable === 'employees' && (
+                          <TableCell className="max-w-[200px] truncate text-muted-foreground">
+                            {[record.cargo, record.departamento].filter(Boolean).join(' · ') || '—'}
                           </TableCell>
                         )}
                         <TableCell className="max-w-[250px] truncate text-muted-foreground">
