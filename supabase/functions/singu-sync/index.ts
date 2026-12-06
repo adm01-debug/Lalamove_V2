@@ -1,0 +1,243 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { requireRole } from "../_shared/auth.ts";
+import { corsFor } from "../_shared/cors.ts";
+
+/**
+ * Espelha os cadastros do Singu_V2 (empresas, contatos, transportadoras e
+ * fornecedores) nas tabelas `ext_*` do Lalamove.
+ *
+ * O Singu e a fonte unica. Este endpoint nunca grava la, so le e copia —
+ * e o Lalamove nunca edita `ext_*` pela aplicacao (RLS so libera SELECT).
+ *
+ * Variaveis esperadas no projeto Lalamove:
+ *   SINGU_SUPABASE_URL                https://pgxfvjmuubtbowutlide.supabase.co
+ *   SINGU_SUPABASE_SERVICE_ROLE_KEY   chave secreta do projeto Singu
+ * Sem elas, a acao responde 503 explicito em vez de sincronizar vazio.
+ */
+
+const PAGE = 1000;
+
+interface EmpresaRow {
+  id: string;
+  nome_crm: string | null;
+  razao_social: string | null;
+  nome_fantasia: string | null;
+  cnpj: string | null;
+  website: string | null;
+  ramo_atividade: string | null;
+  status: string | null;
+  is_customer: boolean | null;
+  is_supplier: boolean | null;
+  is_carrier: boolean | null;
+  updated_at: string | null;
+  deleted_at: string | null;
+}
+
+interface ContatoRow {
+  id: string;
+  company_id: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  full_name: string | null;
+  cargo: string | null;
+  departamento: string | null;
+  email: string | null;
+  phone: string | null;
+  whatsapp: string | null;
+  updated_at: string | null;
+  deleted_at: string | null;
+}
+
+interface CarrierRow {
+  company_id: string;
+  tipo_transporte: string | null;
+  tipo_frete: string | null;
+  estados_atendidos: string[] | null;
+  cidades_atendidas: string[] | null;
+  transportadora_validada: boolean | null;
+  tabela_frete: unknown;
+}
+
+interface SupplierRow {
+  company_id: string;
+  categoria: string | null;
+  tipo_fornecedor: string | null;
+  produtos: string[] | null;
+  prazo_entrega_medio: number | null;
+  tem_integracao: boolean | null;
+}
+
+function json(req: Request, body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsFor(req), "Content-Type": "application/json" },
+  });
+}
+
+/** Primeiro nome nao vazio, porque `nome_crm` tem registros em branco. */
+function nomeEmpresa(row: EmpresaRow): string {
+  for (const value of [row.nome_crm, row.nome_fantasia, row.razao_social]) {
+    const trimmed = (value ?? "").trim();
+    if (trimmed) return trimmed;
+  }
+  return "Empresa sem nome";
+}
+
+function nomeContato(row: ContatoRow): string {
+  const parts = [row.first_name, row.last_name].map((p) => (p ?? "").trim()).filter(Boolean);
+  const joined = parts.join(" ");
+  return joined || (row.full_name ?? "").trim() || "Contato sem nome";
+}
+
+/** Le a tabela inteira paginada, ignorando as linhas com soft delete. */
+async function fetchAll<T>(url: string, key: string, table: string, select: string): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const query = `${url}/rest/v1/${table}?select=${select}&deleted_at=is.null&order=id&limit=${PAGE}&offset=${from}`;
+    const res = await fetch(query, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!res.ok) {
+      throw new Error(`${table}: ${res.status} ${await res.text()}`);
+    }
+    const page = (await res.json()) as T[];
+    out.push(...page);
+    if (page.length < PAGE) return out;
+  }
+}
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsFor(req) });
+
+  const authCheck = await requireRole(req, ["admin", "manager"]);
+  if (authCheck.error) return authCheck.error;
+
+  const singuUrl = (Deno.env.get("SINGU_SUPABASE_URL") ?? "").replace(/\/$/, "");
+  const singuKey = Deno.env.get("SINGU_SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  if (!singuUrl || !singuKey) {
+    return json(
+      req,
+      { error: "Sincronizacao do Singu nao configurada", code: "SINGU_NOT_CONFIGURED" },
+      503,
+    );
+  }
+
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+
+  try {
+    const [empresas, contatos, carriers, suppliers] = await Promise.all([
+      fetchAll<EmpresaRow>(
+        singuUrl,
+        singuKey,
+        "companies",
+        "id,nome_crm,razao_social,nome_fantasia,cnpj,website,ramo_atividade,status,is_customer,is_supplier,is_carrier,updated_at,deleted_at",
+      ),
+      fetchAll<ContatoRow>(
+        singuUrl,
+        singuKey,
+        "contacts",
+        "id,company_id,first_name,last_name,full_name,cargo,departamento,email,phone,whatsapp,updated_at,deleted_at",
+      ),
+      fetchAll<CarrierRow>(
+        singuUrl,
+        singuKey,
+        "carriers",
+        "company_id,tipo_transporte,tipo_frete,estados_atendidos,cidades_atendidas,transportadora_validada,tabela_frete",
+      ),
+      fetchAll<SupplierRow>(
+        singuUrl,
+        singuKey,
+        "suppliers",
+        "company_id,categoria,tipo_fornecedor,produtos,prazo_entrega_medio,tem_integracao",
+      ),
+    ]);
+
+    const idsEmpresa = new Set(empresas.map((e) => e.id));
+    const agora = new Date().toISOString();
+
+    const empresasUpsert = empresas.map((e) => ({
+      id: e.id,
+      nome: nomeEmpresa(e),
+      razao_social: e.razao_social,
+      nome_fantasia: e.nome_fantasia,
+      cnpj: e.cnpj,
+      website: e.website,
+      ramo_atividade: e.ramo_atividade,
+      status: e.status,
+      is_customer: Boolean(e.is_customer),
+      is_supplier: Boolean(e.is_supplier),
+      is_carrier: Boolean(e.is_carrier),
+      sincronizado_em: agora,
+      atualizado_origem: e.updated_at,
+    }));
+
+    // Só sincroniza a extensão 1:1 das empresas que vieram na mesma carga;
+    // um órfão no Singu faria a FK falhar e derrubaria a transação inteira.
+    const carriersUpsert = carriers
+      .filter((c) => idsEmpresa.has(c.company_id))
+      .map((c) => ({
+        empresa_id: c.company_id,
+        tipo_transporte: c.tipo_transporte,
+        tipo_frete: c.tipo_frete,
+        estados_atendidos: c.estados_atendidos,
+        cidades_atendidas: c.cidades_atendidas,
+        transportadora_validada: c.transportadora_validada,
+        tabela_frete: c.tabela_frete,
+        sincronizado_em: agora,
+      }));
+
+    const fornecedoresUpsert = suppliers
+      .filter((s) => idsEmpresa.has(s.company_id))
+      .map((s) => ({
+        empresa_id: s.company_id,
+        categoria: s.categoria,
+        tipo_fornecedor: s.tipo_fornecedor,
+        produtos: s.produtos,
+        prazo_entrega_medio: s.prazo_entrega_medio,
+        tem_integracao: s.tem_integracao,
+        sincronizado_em: agora,
+      }));
+
+    const contatosUpsert = contatos.map((c) => ({
+      id: c.id,
+      empresa_id: c.company_id && idsEmpresa.has(c.company_id) ? c.company_id : null,
+      nome: nomeContato(c),
+      cargo: c.cargo,
+      departamento: c.departamento,
+      email: c.email,
+      telefone: c.phone,
+      whatsapp: c.whatsapp,
+      sincronizado_em: agora,
+      atualizado_origem: c.updated_at,
+    }));
+
+    // Ordem importa: as extensões têm FK para ext_empresas.
+    const passos: [string, Record<string, unknown>[], string][] = [
+      ["ext_empresas", empresasUpsert, "id"],
+      ["ext_transportadoras", carriersUpsert, "empresa_id"],
+      ["ext_fornecedores", fornecedoresUpsert, "empresa_id"],
+      ["ext_contatos", contatosUpsert, "id"],
+    ];
+
+    const resultado: Record<string, number> = {};
+    for (const [tabela, rows, chave] of passos) {
+      if (!rows.length) {
+        resultado[tabela] = 0;
+        continue;
+      }
+      const { error } = await supabase.from(tabela).upsert(rows as never, { onConflict: chave });
+      if (error) throw new Error(`${tabela}: ${error.message}`);
+      resultado[tabela] = rows.length;
+    }
+
+    return json(req, { ok: true, sincronizado_em: agora, linhas: resultado });
+  } catch (err) {
+    // Nunca devolve detalhe bruto do banco para o cliente.
+    console.error("singu-sync falhou:", err);
+    return json(req, { error: "Falha ao sincronizar cadastros do Singu", code: "SINGU_SYNC_FAILED" }, 502);
+  }
+});
