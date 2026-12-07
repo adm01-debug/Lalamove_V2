@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import i18n from '@/i18n';
+import i18n, { changeLanguage, loadLocale } from '@/i18n';
 import { MapHistoryPanel } from '../MapHistoryPanel';
 import { MapSearchPanel } from '../MapSearchPanel';
 import { MapHUD } from '../MapHUD';
@@ -36,7 +36,7 @@ describe('etapa 82 — aria-label dos controles de mapa vem do i18n', () => {
   });
 
   it('MapHistoryPanel: em inglês o aria-label muda de idioma', async () => {
-    await i18n.changeLanguage('en');
+    await changeLanguage('en');
     render(<MapHistoryPanel show driverName="Driver X" history={[]} loading={false} onClose={() => {}} />);
     expect(screen.getByRole('button', { name: 'Close driver history' })).toBeTruthy();
   });
@@ -63,7 +63,9 @@ describe('etapa 82 — aria-label dos controles de mapa vem do i18n', () => {
     expect(screen.getByRole('button', { name: 'Limpar busca' })).toBeTruthy();
   });
 
-  it('as chaves usadas existem e são diferentes nos três locales', () => {
+  it('as chaves usadas existem e são diferentes nos três locales', async () => {
+    await loadLocale('en');
+    await loadLocale('es');
     const chaves = [
       'map.actions.closeHistory',
       'map.actions.streetView',
