@@ -244,17 +244,23 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** 26/26 nomes em `CONTRACT_REGISTRY`; `grep -L "_shared/contract.ts" supabase/functions/*/index.ts` retorna só `_shared`.
 
 ### 32 — [T] Testes genéricos: campo ausente / tipo incorreto / valor vazio para TODOS os contratos
-- [ ] Em `_shared/contract.test.ts`: fixtures `VALID_PAYLOADS`, `WRONG_TYPE`, `EMPTY_VALUE`, `MISSING_FIELD` por contrato (`Record<ContractName, …>` força cobertura total) e loops genéricos que exigem 422 + `fields[].field` esperado.
-- [ ] Contratos sem campo obrigatório: `{}` aceito, `[]`/`"x"` → 422 (`(root)`).
+- [x] Em `_shared/contract.test.ts`: fixtures `VALID_PAYLOADS`, `WRONG_TYPE`, `EMPTY_VALUE`, `MISSING_FIELD` por contrato (`Record<ContractName, …>` força cobertura total) e loops genéricos que exigem 422 + `fields[].field` esperado.
+- [x] Contratos sem campo obrigatório: `{}` aceito, `[]`/`"x"` → 422 (`(root)`).
 - **Evidência:** `deno test supabase/functions/_shared/contract.test.ts` com ≥ 150 casos verdes; falha ao adicionar nome ao registro sem fixture (erro de tipo).
+- **Concluído (2026-12-08):** `contract.test.ts` tem `VALID_PAYLOADS`/`WRONG_TYPE`/`EMPTY_VALUE` como `Record<ContractName, …>` e loops genéricos por contrato; `OPTIONAL_BODY_CONTRACTS` cobre os de corpo opcional (`{}` aceito, `[]`/`"x"`/`42`/`true` → 422 com `(root)`). `deno test --no-lock supabase/functions/_shared/contract.test.ts` → **277 passed, 0 failed**.
+
 
 ### 33 — [T] Invariantes do formato único e do versionamento
-- [ ] Testes: todo erro tem `error.code ∈ ERROR_CODES`, `fields[]` com `field/message/code` string, `meta.contractVersion`, `meta.deprecation` só em v1; `Warning`/`Sunset`/`Deprecation`/`Link` nos headers via `jsonResponse` para v1 e ausentes em v2.
+- [x] Testes: todo erro tem `error.code ∈ ERROR_CODES`, `fields[]` com `field/message/code` string, `meta.contractVersion`, `meta.deprecation` só em v1; `Warning`/`Sunset`/`Deprecation`/`Link` nos headers via `jsonResponse` para v1 e ausentes em v2.
 - **Evidência:** testes `headers de deprecação` verdes.
+- **Concluído (2026-12-08):** novos loops em `contract.test.ts` — `[<nome>] erro sempre tem code conhecido e campos tipados` (todo `code` ∈ `ERROR_CODES`, `fields[]` com `field/message/code` string, `meta.contractVersion`) e `[<nome>] meta.deprecation só aparece em v1` (v1 tem `deprecation.deprecated === true`, v2 não tem). Mais 2 casos para `jsonResponse`: em v1 sai `x-contract-version`, `Warning: 299`, `Sunset` válido, `Deprecation: true` e `Link: rel="deprecation"`; em v2 nenhum deles aparece. Total **277 passed, 0 failed**.
+
 
 ### 34 — [T] Compatibilidade retroativa v1→v2 para os 26 contratos
-- [ ] Loop genérico: payload v1 válido aceito em v2; payload inválido rejeitado com os **mesmos** `fields` em v1 e v2; v2 aceita campos novos que v1 ignora.
+- [x] Loop genérico: payload v1 válido aceito em v2; payload inválido rejeitado com os **mesmos** `fields` em v1 e v2; v2 aceita campos novos que v1 ignora.
 - **Evidência:** `[<nome>] payload v1 válido continua válido em v2` para os 26.
+- **Concluído:** o loop `[<nome>] payload v1 válido continua válido em v2 (superset)` (`contract.test.ts:441`) e `[<nome>] payload inválido é rejeitado de forma idêntica em v1 e v2` existem para todos os contratos, mais `v2 aceita campos novos sem quebrar (lalamove-webhook.eventId)`.
+
 
 ### 35 — [E] Resposta de sucesso das 26 edges via `jsonResponse(..., version)`
 - [ ] Trocar `new Response(JSON.stringify(...))` por `jsonResponse` para que `x-contract-version` e headers de deprecação saiam também no 200 (hoje só nos erros; ex.: `new-device-alert/index.ts:102, 271`).
