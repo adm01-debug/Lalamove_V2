@@ -147,6 +147,10 @@ export function useServiceWorker() {
     return () => {
       if (intervalo !== undefined) window.clearInterval(intervalo);
     };
+    // `updateServiceWorker` é estável (useCallback com [waitingWorker]) e é
+    // chamado só no clique do toast: incluí-lo no array reiniciaria o registro
+    // e o intervalo de 60 s a cada mudança de `waitingWorker`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.isSupported]);
 
   // Online/offline status
