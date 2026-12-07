@@ -8,8 +8,6 @@ import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
 
 type AlertRow = Database['public']['Tables']['alerts']['Row'];
-type AlertSeverity = Database['public']['Enums']['alert_severity'];
-type AlertTypeEnum = Database['public']['Enums']['alert_type'];
 
 async function fetchActiveAlerts(): Promise<Alert[]> {
   const { data, error } = await supabase
@@ -91,7 +89,9 @@ export function useAlertActions() {
       if (context?.previousAlerts) {
         queryClient.setQueryData(['active-alerts'], context.previousAlerts);
       }
-      logger.error('Error dismissing alert:', error);
+      // O alerta tem de aparecer no log: sem o id, um chamado que diga
+      // "nao consigo dispensar" era impossivel de rastrear.
+      logger.error('Error dismissing alert:', { error, alertId });
       toast.error('Falha ao dispensar alerta.');
     },
     onSettled: () => {
@@ -118,10 +118,16 @@ export function useAlertActions() {
 
       return { previousAlerts };
     },
-    onError: (_error, _alertId, context) => {
+    onError: (error, alertId, context) => {
       if (context?.previousAlerts) {
         queryClient.setQueryData(['active-alerts'], context.previousAlerts);
       }
+      logger.error('Error marking alert as read:', { error, alertId });
+    },
+    // Sem invalidate, o poll de 30s podia repor `is_read: false` de um alerta
+    // que ja foi lido, e o sininho voltava a contar.
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['active-alerts'] });
     },
   });
 
