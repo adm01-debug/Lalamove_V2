@@ -27,6 +27,7 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -36,10 +37,8 @@ import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 const TOKENS_API = "https://api.mapbox.com/tokens/v2";
 
 function json(req: Request, body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsFor(req), "Content-Type": "application/json" },
-  });
+  // Etapa 35: o 200 também leva `x-contract-version`.
+  return jsonResponse(body, status, corsFor(req), resolveContractVersion(req));
 }
 
 // verify_jwt=true ja validou a assinatura; aqui so lemos o payload para saber

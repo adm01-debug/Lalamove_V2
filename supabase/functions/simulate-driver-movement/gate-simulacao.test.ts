@@ -13,7 +13,11 @@ Deno.test("edge: o 403 de ambiente traz o codigo SIMULATION_DISABLED", () => {
   assert(i > 0, "gate de ambiente removido — a simulacao nunca pode rodar em producao");
   const bloco = edge.slice(i, edge.indexOf("\n    }", i));
   assert(bloco.includes("code: 'SIMULATION_DISABLED'"), "403 de ambiente sem codigo — o app nao distingue de falta de permissao");
-  assert(bloco.includes("status: 403"), "o gate de ambiente precisa continuar sendo 403");
+  // Etapa 35: a resposta passou a usar jsonResponse, então o status é o 2º argumento.
+  assert(
+    bloco.includes(", 403, ") || bloco.includes("status: 403"),
+    "o gate de ambiente precisa continuar sendo 403",
+  );
 });
 
 Deno.test("edge: o 403 de papel continua sem codigo (mensagem de permissao)", () => {

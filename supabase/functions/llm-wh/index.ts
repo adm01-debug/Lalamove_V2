@@ -3,6 +3,7 @@ import {
   errorResponse,
   parseJsonText,
   resolveContractVersion,
+  jsonResponse,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -91,9 +92,12 @@ serve(async (req) => {
     });
   } catch (error) {
     console.error('[Webhook Proxy] Error:', error);
-    return new Response(
-      JSON.stringify({ error: 'Proxy error', message: error instanceof Error ? error.message : 'Unknown' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+    // Etapa 36: o detalhe interno não sai na resposta.
+    return jsonResponse(
+      { error: 'Proxy error' },
+      500,
+      { ...corsFor(req), 'Content-Type': 'application/json' },
+      resolveContractVersion(req),
     );
   }
 });

@@ -5,6 +5,9 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
+  buildErrorBody,
+  ERROR_CODES,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -378,10 +381,17 @@ serve(async (req) => {
       await supabase.from('alerts').insert(alertsToCreate);
     }
 
-    return new Response(JSON.stringify({ success: true, created: alertsToCreate.length, reminders: reminders.sent, confirmations: nudges.sent, noConfirmations: escalations.alerted, skippedStale }), { headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
+    // Etapa 35: o 200 também leva `x-contract-version`.
+    return jsonResponse({ success: true, created: alertsToCreate.length, reminders: reminders.sent, confirmations: nudges.sent, noConfirmations: escalations.alerted, skippedStale }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
 
   } catch (error: unknown) {
     logger.error('Guardian check error:', error);
-    return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
+    // Etapa 36: 500 sem detalhe interno; o stack já foi para o console.
+    return jsonResponse(
+      buildErrorBody(ERROR_CODES.INTERNAL_ERROR, 'Erro interno', [], contractVersion),
+      500,
+      { ...corsFor(req), 'Content-Type': 'application/json' },
+      contractVersion,
+    );
   }
 });

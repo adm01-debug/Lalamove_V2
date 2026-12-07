@@ -5,6 +5,7 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -68,13 +69,13 @@ serve(async (req) => {
     if (!isDev) {
       // `code` separa "recurso desligado por ambiente" de "sem permissão" — os dois
       // são 403 e o app precisa mostrar mensagens diferentes (item B-041).
-      return new Response(JSON.stringify({ error: 'Simulação disponível apenas em ambiente de desenvolvimento', code: 'SIMULATION_DISABLED' }), { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
+      return jsonResponse({ error: 'Simulação disponível apenas em ambiente de desenvolvimento', code: 'SIMULATION_DISABLED' }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     const { uid, isServiceRole } = getCaller(req);
     if (!isServiceRole) {
       if (!uid) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
+        return jsonResponse({ error: 'Unauthorized' }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
       // has_role() (migration 20260712210653) exige auth.uid() = _user_id, que é
       // null com o client service_role — a RPC sempre voltaria false e bloquearia
@@ -86,12 +87,12 @@ serve(async (req) => {
         .eq('user_id', uid)
         .in('role', ['admin', 'manager']);
       if (rolesError) {
-        return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
+        return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
       const now = Date.now();
       const hasAccess = (roles ?? []).some((r) => r.is_active === true && (!r.expires_at || new Date(r.expires_at).getTime() > now));
       if (!hasAccess) {
-        return new Response(JSON.stringify({ error: 'Forbidden: requires admin or manager role' }), { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } });
+        return jsonResponse({ error: 'Forbidden: requires admin or manager role' }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
     }
 

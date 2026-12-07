@@ -5,6 +5,7 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -852,9 +853,14 @@ serve(async (req) => {
         .single();
 
       if (error) {
-        return new Response(
-          JSON.stringify({ error: 'Failed to save token', detail: error.message }),
-          { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+        // Etapa 36: `error.message` do PostgREST pode citar coluna/constraint —
+        // fica no console, não na resposta.
+        console.error('lalamove-uapi: falha ao gravar token', error);
+        return jsonResponse(
+          { error: 'Failed to save token' },
+          500,
+          { ...corsFor(req), 'Content-Type': 'application/json' },
+          resolveContractVersion(req),
         );
       }
 

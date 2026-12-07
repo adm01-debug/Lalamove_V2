@@ -3,6 +3,9 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
+  buildErrorBody,
+  ERROR_CODES,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -222,10 +225,12 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsFor(req), "Content-Type": "application/json" },
-      });
+      return jsonResponse(
+        { error: "Unauthorized" },
+        401,
+        { ...corsFor(req), "Content-Type": "application/json" },
+        resolveContractVersion(req),
+      );
     }
 
     // Apenas administradores: leitura E escrita no banco externo rodam com a
@@ -323,16 +328,26 @@ Deno.serve(async (req) => {
       },
     };
 
-    return new Response(JSON.stringify(responseBody), {
-      status: result.error ? 422 : 200,
-      headers: { ...corsFor(req), "Content-Type": "application/json" },
-    });
+    return jsonResponse(
+      responseBody,
+      result.error ? 422 : 200,
+      { ...corsFor(req), "Content-Type": "application/json" },
+      resolveContractVersion(req),
+    );
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Internal server error";
     console.error("external-db-bridge error:", err);
-    return new Response(
-      JSON.stringify({ error: message }),
-      { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
+    // Etapa 36: o 500 nunca devolve a mensagem interna — ela vai para o log
+    // acima. O cliente recebe o código estável e o `requestId` para cruzar.
+    return jsonResponse(
+      buildErrorBody(
+        ERROR_CODES.INTERNAL_ERROR,
+        "Erro interno ao consultar o banco externo",
+        [],
+        resolveContractVersion(req),
+      ),
+      500,
+      { ...corsFor(req), "Content-Type": "application/json" },
+      resolveContractVersion(req),
     );
   }
 });

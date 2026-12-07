@@ -17,6 +17,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
+import { DEFAULT_VERSION, jsonResponse } from "../_shared/contract.ts";
 import { verifyCallbackSignature } from "./security.ts";
 import { parseCallback } from "./payload.ts";
 import { applyCallback, type LedgerClient } from "./ledger.ts";
@@ -24,7 +25,9 @@ import { applyCallback, type LedgerClient } from "./ledger.ts";
 const JSON_HEADERS = { ...corsHeaders, "Content-Type": "application/json" };
 
 function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
+  // Etapa 35: o 200 também leva `x-contract-version`. Callback de terceiro não
+  // manda header de versão, então sai a default (v1).
+  return jsonResponse(body, status, JSON_HEADERS, DEFAULT_VERSION);
 }
 
 serve(async (req: Request): Promise<Response> => {

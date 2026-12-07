@@ -109,10 +109,18 @@ const handler = async (req: Request): Promise<Response> => {
 
     const caller = authorizeCaller(bodyUserId, bodyUserEmail, authResult);
     if (!caller.ok) {
-      return new Response(JSON.stringify({ error: caller.error }), {
-        status: caller.status,
-        headers: { "Content-Type": "application/json", ...corsFor(req) },
-      });
+      // Etapa 35: o corpo de erro passou a carregar `x-contract-version`.
+      return jsonResponse(
+        buildErrorBody(
+          caller.status === 403 ? ERROR_CODES.FORBIDDEN : ERROR_CODES.UNAUTHORIZED,
+          caller.error,
+          [],
+          resolveContractVersion(req),
+        ),
+        caller.status,
+        { "Content-Type": "application/json", ...corsFor(req) },
+        resolveContractVersion(req),
+      );
     }
     const userId = caller.userId;
     // O destino do e-mail vem do JWT, nunca do corpo.

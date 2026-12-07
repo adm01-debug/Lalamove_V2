@@ -2,6 +2,10 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { requireRole } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
+import {
+  jsonResponse,
+  resolveContractVersion,
+} from "../_shared/contract.ts";
 
 /**
  * Espelha os cadastros do Singu_V2 (empresas, contatos, transportadoras e
@@ -74,10 +78,8 @@ interface SupplierRow {
 }
 
 function json(req: Request, body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsFor(req), "Content-Type": "application/json" },
-  });
+  // Etapa 35: o 200 também leva `x-contract-version`.
+  return jsonResponse(body, status, corsFor(req), resolveContractVersion(req));
 }
 
 /** Primeiro nome nao vazio, porque `nome_crm` tem registros em branco. */

@@ -145,14 +145,14 @@ test("jsonResponse com .message fora de 5xx NÃO é achado (2xx/4xx seguem liber
   assert.deepEqual(acharExposicoes("return jsonResponse({ error: err.message }, 400, req);"), []);
 });
 
-test("arquivo REAL com divida conhecida continua acusado (external-companies/index.ts)", () => {
-  // Este arquivo esta no baseline de divida conhecida (catch com .message num 500):
-  // a guarda tem de continuar enxergando o achado no codigo como ele esta hoje.
+test("arquivo REAL que era divida conhecida ficou limpo (external-companies/index.ts)", () => {
+  // Este arquivo estava na baseline (catch com .message num 500). A Etapa 36
+  // trocou a resposta por buildErrorBody e a baseline foi zerada — a guarda tem
+  // de continuar enxergando o arquivo como limpo.
   const rel = "supabase/functions/external-companies/index.ts";
   const fonte = readFileSync(fileURLToPath(new URL(`../../` + rel, import.meta.url)), "utf8");
-  const achados = acharExposicoes(fonte, rel);
-  assert.equal(achados.length, 1, "esperava 1 achado, veio " + JSON.stringify(achados));
-  assert.equal(achados[0].padrao, ".message em resposta 5xx");
+  assert.deepEqual(acharExposicoes(fonte, rel), [], `${rel} nao deveria expor detalhe interno`);
+  assert.ok(fonte.includes("console.error('External companies error:'"), `${rel} deveria ainda LOGAR o erro`);
 });
 
 test("arquivo REAL limpo nao da falso positivo (lalamove-webhook/index.ts)", () => {

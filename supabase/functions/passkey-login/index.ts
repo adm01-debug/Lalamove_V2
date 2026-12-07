@@ -4,6 +4,7 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -16,11 +17,14 @@ const allowedOrigins =
   ) ?? [];
 import { corsFor } from "../_shared/cors.ts";
 
+// Etapa 35: o 200 também leva `x-contract-version`.
 const json = (req: Request, body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
+  jsonResponse(
+    body,
     status,
-    headers: { ...corsFor(req), "Content-Type": "application/json" },
-  });
+    { ...corsFor(req), "Content-Type": "application/json" },
+    resolveContractVersion(req),
+  );
 
 /**
  * Origin/rpId esperados. Quando `PASSKEY_EXPECTED_ORIGIN` está definido, ele

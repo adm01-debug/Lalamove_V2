@@ -5,6 +5,9 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
+  buildErrorBody,
+  ERROR_CODES,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -139,9 +142,7 @@ serve(async (req) => {
         const listConfig = EXTERNAL_TABLES[table];
         // Tabela do contrato sem espelho no Singu: lista vazia em vez de 500.
         if (!listConfig) {
-          return new Response(JSON.stringify({ data: [], count: 0, table, unavailable: true }), {
-            headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-          });
+          return jsonResponse({ data: [], count: 0, table, unavailable: true }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
         }
         let query = supabase
           .from(listConfig.table)
@@ -161,9 +162,7 @@ serve(async (req) => {
         const { data, error, count } = await query;
         if (error) throw error;
 
-        return new Response(JSON.stringify({ data: (data ?? []).map(normalizeRow), count, table }), {
-          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-        });
+        return jsonResponse({ data: (data ?? []).map(normalizeRow), count, table }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
       }
 
       case 'get': {
@@ -185,9 +184,7 @@ serve(async (req) => {
 
         const getConfig = EXTERNAL_TABLES[table];
         if (!getConfig) {
-          return new Response(JSON.stringify({ data: null, unavailable: true }), {
-            headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-          });
+          return jsonResponse({ data: null, unavailable: true }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
         }
         const { data, error } = await supabase
           .from(getConfig.table)
@@ -197,9 +194,7 @@ serve(async (req) => {
 
         if (error) throw error;
 
-        return new Response(JSON.stringify({ data: normalizeRow(data) }), {
-          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-        });
+        return jsonResponse({ data: normalizeRow(data) }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
       }
 
       case 'search_address': {
@@ -209,9 +204,7 @@ serve(async (req) => {
         const { search, limit = 20 } = params;
 
         if (!search || search.length < 2) {
-          return new Response(JSON.stringify({ results: [] }), {
-            headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-          });
+          return jsonResponse({ results: [] }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
         }
 
         const terms = tokenizeSearch(search);
@@ -238,9 +231,7 @@ serve(async (req) => {
           if (results.length >= limit) break;
         }
 
-        return new Response(JSON.stringify({ results }), {
-          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-        });
+        return jsonResponse({ results }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
       }
 
       case 'schema': {
@@ -261,9 +252,7 @@ serve(async (req) => {
         if (error) throw error;
 
         const columns = data && data.length > 0 ? Object.keys(data[0]) : [];
-        return new Response(JSON.stringify({ columns, sample: data, table }), {
-          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-        });
+        return jsonResponse({ columns, sample: data, table }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
       }
 
       case 'stats': {
@@ -288,9 +277,7 @@ serve(async (req) => {
           counts[table] = count ?? 0;
         }
 
-        return new Response(JSON.stringify({ counts, unavailable }), {
-          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-        });
+        return jsonResponse({ counts, unavailable }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
       }
 
       default:
@@ -301,9 +288,13 @@ serve(async (req) => {
     }
   } catch (error) {
     console.error('External companies error:', error);
-    return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : 'Unknown error' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+    // Etapa 36: a mensagem interna fica no console acima; o cliente recebe
+    // só o código estável.
+    return jsonResponse(
+      buildErrorBody(ERROR_CODES.INTERNAL_ERROR, 'Erro interno ao consultar empresas externas', [], contractVersion),
+      500,
+      { ...corsFor(req), 'Content-Type': 'application/json' },
+      contractVersion,
     );
   }
 });

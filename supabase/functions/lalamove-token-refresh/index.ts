@@ -4,6 +4,9 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
+  DEFAULT_VERSION,
+  type ContractVersion,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -53,10 +56,9 @@ interface ActiveToken {
 type Admin = SupabaseClient;
 
 function json(payload: unknown, status = 200): Response {
-  return new Response(JSON.stringify(payload), {
-    status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-  });
+  // Etapa 35: o 200 também leva `x-contract-version`. A edge é chamada por
+  // cron, sem header — `resolveContractVersion` devolve a default (v1).
+  return jsonResponse(payload, status, corsHeaders, DEFAULT_VERSION);
 }
 
 // Repeticao de uma condicao ja avisada nao abre alerta novo: incrementa o
