@@ -19,6 +19,7 @@ import { Badge } from '@/components/ui/badge';
 import { menuCategories } from '@/components/layout/sidebar-config';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { NAVEGACAO_POR_LETRA } from '@/lib/shortcuts';
 
 const pageConfig: Record<string, { title: string; subtitle?: string }> = {
   '/': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
@@ -80,17 +81,14 @@ export function AppLayout() {
   const gKeyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   
   // Navigation shortcuts map (G + letter) - memoized to avoid re-renders
-  const navigationShortcuts = useMemo<Record<string, string>>(() => ({
-    'd': '/',           // Dashboard
-    'o': '/orders',     // Orders (Pedidos)
-    'm': '/drivers',    // Motoristas
-    'a': '/approvals',  // Aprovações
-    'l': '/alerts',     // Alertas
-    'p': '/map',        // Mapa ao vivo (Live map)
-    'r': '/reports',    // Relatórios
-    'i': '/incidents',  // Incidentes
-    's': '/settings',   // Settings
-  }), []);
+  // Etapa 133: a tabela de destinos vem do registro unico que alimenta a ajuda.
+  const navigationShortcuts = useMemo<Record<string, string>>(
+    () =>
+      Object.fromEntries(
+        Object.entries(NAVEGACAO_POR_LETRA).map(([letra, destino]) => [letra, destino.path]),
+      ),
+    [],
+  );
   
   // Initialize accessibility and contextual hints
   useAccessibility();

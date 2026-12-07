@@ -697,7 +697,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** axe sem "aria-valid-attr-value"; leitor de tela lê o erro ao focar.
 
 ### 133 — [F] Atalhos de teclado documentados e sem conflito
-- [ ] `keyboard-shortcuts-help.tsx`: lista gerada a partir de um registro único (`src/lib/shortcuts.ts`); `?` abre a ajuda; sem `Ctrl+K` duplicado (etapa 47).
+- [x] `keyboard-shortcuts-help.tsx`: lista gerada a partir de um registro único (`src/lib/shortcuts.ts`); `?` abre a ajuda; sem `Ctrl+K` duplicado (etapa 47).
+    **Entregue:** `src/lib/shortcuts.ts` com `SHORTCUTS`, `NAVEGACAO_POR_LETRA` e `validarAtalhos()`; a ajuda, o modal e a navegação `G + letra` do `AppLayout` leem o mesmo registro (antes eram 3 listas divergentes: a ajuda prometia `Ctrl+K`, que nenhum handler tratava, e `?` abria dois diálogos ao mesmo tempo). `validarAtalhos()` recusa id repetido, combinação repetida (sem caixa/espaço/ordem), descrição vazia e categoria fora da lista. Testes: `src/lib/__tests__/shortcuts.test.ts` (7 casos).
 - **Evidência:** teste que falha ao registrar duas vezes o mesmo atalho.
 
 ### 134 — [T] axe no e2e

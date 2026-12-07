@@ -15,81 +15,31 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 
-interface KeyboardShortcut {
-  id: string;
-  keys: string[];
-  description: string;
-  category: string;
-  action?: () => void;
-}
-
-const shortcuts: KeyboardShortcut[] = [
-  // Navigation
-  { id: 'goto-dashboard', keys: ['g', 'd'], description: 'Ir para Dashboard', category: 'Navegação' },
-  { id: 'goto-orders', keys: ['g', 'o'], description: 'Ir para Pedidos', category: 'Navegação' },
-  { id: 'goto-drivers', keys: ['g', 'm'], description: 'Ir para Motoristas', category: 'Navegação' },
-  { id: 'goto-approvals', keys: ['g', 'a'], description: 'Ir para Aprovações', category: 'Navegação' },
-  { id: 'goto-alerts', keys: ['g', 'l'], description: 'Ir para Alertas', category: 'Navegação' },
-  { id: 'goto-map', keys: ['g', 'p'], description: 'Ir para Mapa', category: 'Navegação' },
-  { id: 'goto-settings', keys: ['g', 's'], description: 'Ir para Configurações', category: 'Navegação' },
-  
-  // Actions
-  { id: 'open-search', keys: ['/', 'Ctrl+K'], description: 'Abrir busca global', category: 'Ações' },
-  { id: 'toggle-theme', keys: ['Ctrl+Shift+T'], description: 'Alternar tema', category: 'Ações' },
-  { id: 'refresh-data', keys: ['r'], description: 'Atualizar dados', category: 'Ações' },
-  { id: 'show-shortcuts', keys: ['?', 'Ctrl+/'], description: 'Mostrar atalhos', category: 'Ações' },
-  { id: 'escape', keys: ['Esc'], description: 'Fechar modal/menu', category: 'Ações' },
-  
-  // Approvals
-  { id: 'approve-first', keys: ['a'], description: 'Aprovar primeiro da fila', category: 'Aprovações' },
-  { id: 'reject-first', keys: ['x'], description: 'Rejeitar primeiro da fila', category: 'Aprovações' },
-  { id: 'next-approval', keys: ['j', '↓'], description: 'Próxima aprovação', category: 'Aprovações' },
-  { id: 'prev-approval', keys: ['k', '↑'], description: 'Aprovação anterior', category: 'Aprovações' },
-  
-  // Table
-  { id: 'select-all', keys: ['Ctrl+A'], description: 'Selecionar todos', category: 'Tabela' },
-  { id: 'export-data', keys: ['Ctrl+E'], description: 'Exportar dados', category: 'Tabela' },
-  { id: 'filter-toggle', keys: ['f'], description: 'Abrir/fechar filtros', category: 'Tabela' },
-];
-
-const categoryOrder = ['Navegação', 'Ações', 'Aprovações', 'Tabela'];
+import { SHORTCUTS, SHORTCUT_CATEGORY_ORDER, type ShortcutEntry } from '@/lib/shortcuts';
 
 export const KeyboardShortcutsHelp = forwardRef<HTMLDivElement>(function KeyboardShortcutsHelp(_props, _ref) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
 
-  // Open with ? or Ctrl+/
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Ignore if typing in input
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
-        return;
-      }
-
-      if (e.key === '?' || (e.ctrlKey && e.key === '/')) {
-        e.preventDefault();
-        setOpen(true);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  // Etapa 133: o atalho `?` e tratado num lugar so (AppLayout, que abre o
+  // KeyboardShortcutsModal). Antes este componente tambem escutava `?` e as
+  // duas ajudas abriam ao mesmo tempo.
 
   // Fuzzy search with Fuse.js - with match highlighting
   const shortcutSearchKeys = useMemo(() => ['description', 'category'], []);
-  const shortcutSearchResults = useFuseSearchWithMatches(shortcuts, shortcutSearchKeys, search);
-  const filteredShortcuts = search.trim() 
+  const listaRegistro = useMemo(() => [...SHORTCUTS], []);
+  const shortcutSearchResults = useFuseSearchWithMatches(listaRegistro, shortcutSearchKeys, search);
+  const filteredShortcuts: ShortcutEntry[] = search.trim()
     ? shortcutSearchResults.map(r => ({ ...r.item, _matches: r.matches }))
-    : shortcuts;
+    : [...SHORTCUTS];
 
-  const groupedShortcuts = categoryOrder.reduce((acc, category) => {
+  const groupedShortcuts = SHORTCUT_CATEGORY_ORDER.reduce((acc, category) => {
     const items = filteredShortcuts.filter(s => s.category === category);
     if (items.length > 0) {
       acc[category] = items;
     }
     return acc;
-  }, {} as Record<string, KeyboardShortcut[]>);
+  }, {} as Record<string, ShortcutEntry[]>);
 
   return (
     <>
@@ -144,7 +94,7 @@ export const KeyboardShortcutsHelp = forwardRef<HTMLDivElement>(function Keyboar
           <ScrollArea className="max-h-[50vh]">
             <div className="p-6 space-y-6">
               <AnimatePresence mode="popLayout">
-                {Object.entries(groupedShortcuts).map(([category, items]) => (
+                {(Object.entries(groupedShortcuts) as [string, ShortcutEntry[]][]).map(([category, items]) => (
                   <motion.div
                     key={category}
                     initial={{ opacity: 0, y: 10 }}
