@@ -2,7 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const src = readFileSync(join(process.cwd(), 'src/components/orders/OrderDetailModal.tsx'), 'utf8');
+// Etapa 167: a consulta e o aviso de erro sairam do modal e vivem nos arquivos
+// abaixo; a guarda passa a ler de la.
+const src = readFileSync(
+  join(process.cwd(), 'src/components/orders/orderDetail/useOrderDetailData.ts'),
+  'utf8',
+);
+const ui = readFileSync(
+  join(process.cwd(), 'src/components/orders/orderDetail/DeliveryCodesSection.tsx'),
+  'utf8',
+);
 
 /**
  * Etapa 157 / achado M-075: a queryFn de lalamove_stops engolia o erro do
@@ -22,8 +31,8 @@ describe('OrderDetailModal — consulta de paradas propaga a falha', () => {
   });
 
   it('o aviso de erro cobre as secoes de codigos e de POD/POP', () => {
-    expect(src).toMatch(/stopsError &&/);
-    expect(src).toMatch(/códigos de entrega e as\s+provas \(POD\/POP\)/);
-    expect(src).toMatch(/refetchStops\(\)/);
+    expect(ui).toMatch(/stopsError &&/);
+    expect(ui).toMatch(/códigos de entrega e as provas\s+\(POD\/POP\)/);
+    expect(ui).toMatch(/refetchStops\(\)/);
   });
 });
