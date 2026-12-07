@@ -576,9 +576,12 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] Preview de rota (`static-map`) com `Cache-Control` e `srcset`; placeholder enquanto carrega.
 - **Evidência:** segunda abertura do pedido não refaz o request da imagem.
 
-### 108 — [F] Reduzir re-render do `Header`
-- [ ] `Header.tsx` (366 linhas): dividir em `HeaderSearch`, `HeaderNotifications`, `HeaderUser`; notificações com `useQuery` próprio.
-- **Evidência:** Profiler: digitar na busca não re-renderiza o avatar/menu.
+### 108 — [F] Reduzir re-render do `Header` ✅
+- [x] `Header.tsx` (366 linhas): dividir em `HeaderSearch`, `HeaderNotifications`, `HeaderUser`; notificações com `useQuery` próprio.
+- [x] O `Header.tsx` tinha **437** linhas, não 366. Extraídos para `src/components/layout/header/`: `HeaderSearch.tsx` (gatilho da busca + símbolo do atalho), `HeaderNotifications.tsx` (popover com `useActiveAlerts`/`useAlertActions`) e `HeaderUser.tsx` (nome, e-mail, avatar e "Sair"). Helpers puros (`getShortcutSymbol`, `getSeverityConfig`) foram para `header-utils.ts` — deixá-los num arquivo de componente quebrava o Fast Refresh. `Header.tsx` ficou com **~180** linhas e nenhum `useAuth`/`useActiveAlerts`.
+  **Verificado:** `src/components/layout/__tests__/Header.split.test.tsx` conta as chamadas de `useAuth` (proxy para os renders do bloco do usuário). Com o `Header` antigo o teste reprova (`expected 2 to be 1`: o `Header` também chamava `useAuth`); com a quebra, atualizar a lista de alertas re-renderiza só o sino e a contagem fica em 1.
+  Todas as `aria-label` que o E2E usa ("Abrir busca e navegação rápida…", "Notificações", "Alterar tema", "Abrir menu") continuam idênticas.
+- **Evidência:** `vitest run` 185 arquivos / 1964 testes verdes; `tsc --noEmit` 0; `lint-ratchet` sem divida nova; `gerar-rotas.mjs --check` em dia.
 
 ### 109 — [F] `useEffect` com `setInterval` sempre limpos
 - [x] Auditar `rg -n "setInterval" src` e garantir `clearInterval` no cleanup (ex.: `AuthPage.tsx:46`, `LiveMapPage.tsx:147`).
@@ -1004,3 +1007,4 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
 | 08/12/2026 | 106/190 | Etapa 135 (alto contraste pedido pelo SO) entregue: `@media (prefers-contrast: more)` com os mesmos tokens do modo manual, mais guarda de contraste (7:1 no texto secundario, 3:1 nos contornos). Etapa 121 (contraste AA dos tokens) mergeada na `main`. 113 (IconButton acessivel) mergeada. 116, 124, 127, 132, 133 e 114 em PR aberta. |
+| 09/12/2026 | 107/190 | Etapa 108 entregue: o `Header` (437 linhas) foi quebrado em `src/components/layout/header/` (`HeaderSearch`, `HeaderNotifications`, `HeaderUser` + `header-utils.ts`). Um alerta novo nao re-renderiza mais o bloco do usuario e digitar na busca nao arrasta o cabecalho inteiro. Guardado por `Header.split.test.tsx` (reprova no `Header` antigo). |
