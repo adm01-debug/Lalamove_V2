@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: push em main e dispatch manual — roda onde secret privilegiado é permitido
+#   prova: o RBAC autenticado funciona por papel (admin e viewer); sem as credenciais E2E_* o passo de conferência falha, nunca passa em falso
+#   falha: o run fica vermelho; verde aqui significa que a suíte autenticada rodou de fato
+#   avisa: o autor do push em main pelo run vermelho
 name: E2E autenticado por papel
 
 # Etapa 185: o RBAC autenticado precisa de credencial real de usuário de teste.
