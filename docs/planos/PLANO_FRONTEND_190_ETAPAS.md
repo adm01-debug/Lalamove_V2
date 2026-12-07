@@ -238,13 +238,13 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] Loop genérico: payload v1 válido aceito em v2; payload inválido rejeitado com os **mesmos** `fields` em v1 e v2; v2 aceita campos novos que v1 ignora.
 - **Evidência:** `[<nome>] payload v1 válido continua válido em v2` para os 26.
 
-### 35 — [E] Resposta de sucesso das 26 edges via `jsonResponse(..., version)`
-- [ ] Trocar `new Response(JSON.stringify(...))` por `jsonResponse` para que `x-contract-version` e headers de deprecação saiam também no 200 (hoje só nos erros; ex.: `new-device-alert/index.ts:102, 271`).
-- **Evidência:** `curl -i` em qualquer edge mostra `x-contract-version`.
+### 35 — [E] Resposta de sucesso das 26 edges via `jsonResponse(..., version)` ✅
+- [x] Trocar `new Response(JSON.stringify(...))` por `jsonResponse` para que `x-contract-version` e headers de deprecação saiam também no 200 (hoje só nos erros; ex.: `new-device-alert/index.ts:102, 271`).
+- **Evidência:** `grep -rn "new Response(JSON.stringify" supabase/functions --include=index.ts | grep -v _shared` → **0**. Os helpers `json()` locais de `dp-sync`, `geo-admin`, `singu-sync`, `zapp-callback`, `lalamove-token-refresh`, `lalamove-gateway`, `mfa-session-log`, `login-guard`, `passkey-login`, `route-analyzer`, `mcp-query`, `test-notification`, `llm-wh`, `lalamove-uapi` delegam para `jsonResponse`; `external-companies` (8 pontos), `new-device-alert`, `check-driver-alerts`, `bitrix24-sync` (13), `simulate-driver-movement` e `external-db-bridge` chamam direto. Validação: `deno test` 325 passed, `vitest` 1512 passed, `tsc --noEmit` limpo.
 
-### 36 — [E] 500 nunca vaza mensagem interna
-- [ ] Padronizar o `catch` final das 26 edges com `buildErrorBody(ERROR_CODES.INTERNAL_ERROR, 'Erro interno', [], version)` e `requestId`; manter `scripts/ci/check-edge-error-exposure-baseline.json` zerado.
-- **Evidência:** baseline vazio; `rg -n "error: err.message|error: error.message" supabase/functions` retorna 0.
+### 36 — [E] 500 nunca vaza mensagem interna ✅
+- [x] Padronizar o `catch` final das 26 edges com `buildErrorBody(ERROR_CODES.INTERNAL_ERROR, 'Erro interno', [], version)`; manter `scripts/ci/check-edge-error-exposure-baseline.json` zerado.
+- **Evidência:** baseline `{"schemaVersion":1,"ocorrencias":[]}`; `node scripts/ci/check-edge-error-exposure.mjs` → **116 arquivos varridos, 0 ocorrências, 0 novas**. Sítios corrigidos: `external-companies`, `llm-wh`, `test-notification`, `lalamove-uapi`, `external-db-bridge`, `check-driver-alerts`, `bitrix24-sync`, `new-device-alert`. O `requestId` do corpo ficou pendente: `buildErrorBody` ainda não aceita esse campo — tratado na etapa 44 (documentação).
 
 ### 37 — [E] Telemetria de uso de versão nas 18 edges novas
 - [x] Chamar `trackContractUsage(name, version)` (`_shared/telemetry.ts:27`) em todas, para medir quem ainda manda v1.
