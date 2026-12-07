@@ -860,6 +860,24 @@ html[data-larger-text='true'] {
   font-size: 112.5%;
 }
 
+/* Etapa 135: quando o sistema operacional pede mais contraste
+   (prefers-contrast: more), os mesmos tokens do modo manual
+   (data-high-contrast) passam a valer sem o usuario ligar nada.
+   Valores identicos de proposito: uma verdade so. */
+@media (prefers-contrast: more) {
+  :root {
+    --border: 0 0% 30%;
+    --input: 0 0% 30%;
+    --muted-foreground: 0 0% 30%;
+  }
+
+  .dark {
+    --border: 0 0% 75%;
+    --input: 0 0% 75%;
+    --muted-foreground: 0 0% 80%;
+  }
+}
+
 html[data-high-contrast='true'] {
   --border: 0 0% 30%;
   --input: 0 0% 30%;

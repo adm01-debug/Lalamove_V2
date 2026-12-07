@@ -32,6 +32,26 @@ const badge = readFileSync(BADGE_TSX, 'utf8');
 const button = readFileSync(BUTTON_TSX, 'utf8');
 const highlight = readFileSync(HIGHLIGHT_TSX, 'utf8');
 
+/** Corpo balanceado do bloco que começa em `abre` (com a chave do seletor). */
+function faixa(abre) {
+  const i = css.indexOf(abre);
+  assert.ok(i >= 0, `bloco ${abre} ausente`);
+  const abreChave = css.indexOf('{', i);
+  let profundidade = 0;
+  for (let k = abreChave; k < css.length; k++) {
+    if (css[k] === '{') profundidade++;
+    else if (css[k] === '}' && --profundidade === 0) return css.slice(abreChave + 1, k);
+  }
+  throw new Error(`bloco ${abre} sem fechamento`);
+}
+
+/** `--token: H S% L%;` do trecho, na ordem do arquivo, como `token=valor`. */
+function declaracoes(texto) {
+  return [...texto.matchAll(/--([a-z0-9-]+):\s*([0-9.]+\s+[0-9.]+%\s+[0-9.]+%)/g)].map(
+    ([, nome, valor]) => `${nome}=${valor}`,
+  );
+}
+
 test('contrast() respeita a escala WCAG', () => {
   const branco = hslToRgb([0, 0, 100]);
   const preto = hslToRgb([0, 0, 0]);
@@ -48,8 +68,18 @@ test('parseTemas junta os blocos :root de @layer base, não o de @media', () => 
   assert.ok(temas.claro.card, '--card ausente no tema claro');
   assert.ok(temas.escuro.foreground, '--foreground ausente no tema escuro');
   assert.notDeepEqual(temas.claro.background, temas.escuro.background);
-  // Nenhum token MEDIDO é redefinido dentro de @media hoje (só --border/--ring).
-  assert.deepEqual(condicionais, []);
+  // Um token MEDIDO é redefinido dentro de @media: `--muted-foreground`, no
+  // bloco `prefers-contrast: more` da etapa 135. A guarda exige a lista exata
+  // (token novo não passa despercebido) e prova que o valor é o MESMO do modo
+  // manual — se divergirem, existem duas verdades sobre o alto contraste.
+  assert.deepEqual(condicionais, [
+    { seletor: ':root', tokens: ['muted-foreground'] },
+    { seletor: '.dark', tokens: ['muted-foreground'] },
+  ]);
+  assert.deepEqual(
+    declaracoes(faixa('@media (prefers-contrast: more)')),
+    declaracoes(faixa("html[data-high-contrast='true'] {") + faixa("html.dark[data-high-contrast='true'] {")),
+  );
 });
 
 test('piso de texto corrido continua AA nos dois temas', () => {
