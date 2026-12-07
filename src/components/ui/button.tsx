@@ -39,7 +39,7 @@ const buttonVariants = cva(
       },
       size: {
         default: 'h-10 px-5 py-2',
-        sm: 'h-9 rounded-lg px-3.5',
+        sm: 'h-9 rounded-lg px-3.5 max-sm:min-h-11',
         lg: 'h-12 rounded-xl px-8 text-base',
         xl: 'h-14 rounded-2xl px-10 text-lg',
         icon: 'h-10 w-10 max-sm:h-11 max-sm:w-11',

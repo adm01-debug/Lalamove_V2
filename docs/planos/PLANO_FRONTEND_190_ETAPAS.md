@@ -702,8 +702,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** corrigido na raiz, em `src/components/ui/dialog.tsx:39` e `alert-dialog.tsx:37` — todo diálogo do sistema herda `p-4 sm:p-6` (em 360 px o `p-6` comia 48 px dos 360) e `max-h-[90dvh] overflow-y-auto` (antes um diálogo alto, como o de novo pedido em 360×640, saía da tela e o botão de confirmar ficava inalcançável). `MapsSettingsPage` não usa diálogo — as configurações dele são `Card` na própria página. Os dois diálogos citados já reduziam a largura sozinhos. 147 arquivos / 1525 testes, tsc 0, `eslint .` 0 erros.
 
 ### 146 — [F] Alvos de toque ≥ 44 px
-- [ ] Botões `size="sm"`/`icon` em telas touch com `min-h-11 min-w-11` (classe utilitária `touch-target`).
-- **Evidência:** Lighthouse "tap targets" verde.
+- [x] Botões `size="sm"`/`icon` em telas touch com `min-h-11 min-w-11` (classe utilitária `touch-target`).
+- **Evidência:** `size="icon"` e `icon-sm` já forçavam 44 px no mobile (`max-sm:h-11 max-sm:w-11`); faltava `size="sm"`, com 36 px e presente em 264 botões — passou a `max-sm:min-h-11` num único ponto (`button.tsx:42`). Os `<button>` nativos pequenos que restavam ganharam o mesmo tratamento: sugestões de endereço (`AddressAutocomplete`, 3), olho de mostrar senha (`ResetPasswordPage`, 2), excluir preset de relatório (`AdvancedReportsPage`) e setas/remover canal (`MessagingSettingsPage`, 3). tsc 0, `eslint .` 0 erros, 147 arquivos / 1525 testes.
 
 ### 147 — [F] Dark mode sem cores fixas
 - [x] `rg -n "bg-white|text-black|#[0-9a-fA-F]{6}" src --glob '!**/*.test.*'` → trocar por tokens (`bg-background`, `text-foreground`, `hsl(var(--…))`).
@@ -714,8 +714,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `npm run lint:i18n` → `i18n: 3 locales em paridade (232 chaves cada)`, sem achados. O CI roda o mesmo script no job "Guardas de qualidade".
 
 ### 149 — [F] Estados vazios com ação
-- [ ] `EmptyState` (`icon`, `title`, `description`, `action`) nas listas de pedidos, motoristas, alertas, aprovações, notificações.
-- **Evidência:** lista vazia mostra "Nenhum pedido hoje · Criar pedido".
+- [x] `EmptyState` (`icon`, `title`, `description`, `action`) nas listas de pedidos, motoristas, alertas, aprovações, notificações.
+- **Evidência:** componente em `src/components/ui/empty-state.tsx`; usado em pedidos (ação "Novo pedido"), motoristas, alertas e aprovações. As duas telas sem ação útil ganharam uma: alertas vazios com pendências oferecem "Marcar todos como lidos", e o histórico de notificações saiu do `<div>` improvisado para o `EmptyState`, com "Limpar filtros" quando o vazio vem de filtro — antes o operador não sabia se não havia envio ou se o filtro escondia tudo. `DriversPage` fica sem ação de propósito: motorista não é cadastrado no sistema, vem da Lalamove.
 
 ### 150 — [F] Paginação server-side nas listas
 - [ ] Pedidos, motoristas, contatos, histórico: `range()` + `count`, controles de página e tamanho (25/50/100) persistidos na URL (`?page=`).

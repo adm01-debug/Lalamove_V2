@@ -282,7 +282,7 @@ export function AddressAutocomplete({
                 <button
                   key={`freq-${item.address}`}
                   type="button"
-                  className="w-full text-left px-3 py-2.5 hover:bg-accent/50 transition-colors border-b border-border/30"
+                  className="w-full text-left px-3 py-2.5 max-sm:min-h-11 hover:bg-accent/50 transition-colors border-b border-border/30"
                   role="option"
                   aria-selected={false}
                   onClick={() => handleSelectFrequent(item)}
@@ -309,7 +309,7 @@ export function AddressAutocomplete({
                 <button
                   key={`${result.source_table}-${result.id}`}
                   type="button"
-                  className="w-full text-left px-3 py-2.5 hover:bg-accent/50 transition-colors border-b border-border/30"
+                  className="w-full text-left px-3 py-2.5 max-sm:min-h-11 hover:bg-accent/50 transition-colors border-b border-border/30"
                   role="option"
                   aria-selected={false}
                   onClick={() => handleSelectCRM(result)}
@@ -344,7 +344,7 @@ export function AddressAutocomplete({
                 <button
                   key={suggestion.id}
                   type="button"
-                  className="w-full text-left px-3 py-2.5 hover:bg-accent/50 transition-colors border-b border-border/30 last:border-0"
+                  className="w-full text-left px-3 py-2.5 max-sm:min-h-11 hover:bg-accent/50 transition-colors border-b border-border/30 last:border-0"
                   role="option"
                   aria-selected={false}
                   onClick={() => handleSelectMapbox(suggestion)}

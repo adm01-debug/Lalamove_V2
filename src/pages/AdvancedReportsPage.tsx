@@ -584,7 +584,7 @@ export default function AdvancedReportsPage() {
                     type="button"
                     onClick={() => deletePreset(p.id)}
                     aria-label={`Excluir preset ${p.name}`}
-                    className="rounded-full p-0.5 hover:bg-destructive/20 hover:text-destructive transition-colors"
+                    className="rounded-full p-0.5 max-sm:min-h-11 max-sm:min-w-11 max-sm:flex max-sm:items-center max-sm:justify-center hover:bg-destructive/20 hover:text-destructive transition-colors"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>

@@ -489,6 +489,14 @@ export function AlertsPage() {
                   icon={<Bell className="w-6 h-6 text-success" />}
                   title="Tudo tranquilo"
                   description="Nenhum alerta nesta categoria"
+                  action={
+                    unreadCount > 0
+                      ? {
+                          label: 'Marcar todos como lidos',
+                          onClick: handleMarkAllRead,
+                        }
+                      : undefined
+                  }
                 />
               ) : (
                 <div className="p-4 space-y-3">
