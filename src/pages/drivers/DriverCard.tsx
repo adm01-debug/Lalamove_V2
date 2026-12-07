@@ -15,7 +15,7 @@ import {
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { forwardRef } from 'react';
+import { forwardRef, memo } from 'react';
 
 
 const statusConfig: Record<DriverStatus, { label: string; variant: 'success' | 'warning' | 'destructive' | 'info' | 'muted' | 'glow-success' | 'glow-destructive'; icon: typeof Shield }> = {
@@ -47,7 +47,7 @@ interface DriverCardProps {
   onSelectedChange?: (selected: boolean) => void;
 }
 
-export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function DriverCard({
+export const DriverCard = memo(forwardRef<HTMLDivElement, DriverCardProps>(function DriverCard({
   driver, index, leftActions, rightActions,
   onApprove, onOpenDialog, onRemoveWhitelist, onRemoveBlacklist, onViewProfile, isApproving,
   selected, onSelectedChange,
@@ -186,4 +186,4 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
       </SwipeableListItem>
     </motion.div>
   );
-});
+}));

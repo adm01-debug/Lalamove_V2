@@ -319,7 +319,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
         'animate-fade-up group relative overflow-hidden',
         !config.is_enabled && 'opacity-60',
       )}
-      style={{ animationDelay: `${index * 100}ms` }}
+      style={{ animationDelay: `${Math.min(index, 19) * 100}ms` }}
     >
       <div
         className={cn(
