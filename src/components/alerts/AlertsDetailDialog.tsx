@@ -24,6 +24,12 @@ import {
 } from '@/components/ui/dialog';
 import type { Alert, AlertType } from '@/types';
 
+const severityStyles: Record<Alert['severity'], { badge: 'destructive' | 'warning' | 'info' }> = {
+  CRITICAL: { badge: 'destructive' },
+  WARNING: { badge: 'warning' },
+  INFO: { badge: 'info' },
+};
+
 const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   DRIVER_BLOCKED: Shield,
   ROUTE_DEVIATION: MapPin,
@@ -64,7 +70,7 @@ export function AlertsDetailDialog({ alert, onClose, onAcknowledge, onDismiss }:
                   const DetailIcon = alertIcons[alert.type] || AlertCircle;
                   return <DetailIcon className="w-4 h-4 shrink-0" />;
                 })()}
-                <span className="truncate">{alert.title}</span>
+                <span title={alert.title} className="truncate">{alert.title}</span>
               </>
             )}
           </DialogTitle>
@@ -75,11 +81,7 @@ export function AlertsDetailDialog({ alert, onClose, onAcknowledge, onDismiss }:
           <div className="space-y-3 py-2">
             <p className="text-sm text-muted-foreground">{alert.message}</p>
             <div className="flex items-center gap-2 flex-wrap">
-              <Badge
-                variant={
-                  alert.severity === 'CRITICAL' ? 'destructive' : alert.severity === 'WARNING' ? 'warning' : 'info'
-                }
-              >
+              <Badge variant={severityStyles[alert.severity].badge}>
                 {alert.severity}
               </Badge>
               <Badge variant="secondary">{alert.type}</Badge>

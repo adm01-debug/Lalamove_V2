@@ -1,37 +1,19 @@
 import { useState, useCallback, useMemo } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
-import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
 import { useUndoableAction } from '@/components/ui/undo-toast';
 import { QueryState } from '@/components/ui/query-state';
-import { 
-  Bell, 
-  CheckCheck, 
-  AlertTriangle,
-  AlertCircle,
-  Info,
-  MapPin,
-  Shield,
-  Clock,
-  X,
-  Settings,
-  Sparkles,
-  ChevronRight,
-  PlugZap,
-  BadgeCheck,
-  Loader2,
-  Navigation,
-  FileWarning,
-  Wallet
-} from 'lucide-react';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Bell, ChevronRight, Loader2, Sparkles } from 'lucide-react';
 import { useActiveAlerts, useAlertActions } from '@/hooks/useActiveAlerts';
-import { Alert, AlertType } from '@/types';
-import { cn } from '@/lib/utils';
+import { useAlertsUrlState } from '@/hooks/useAlertsUrlState';
+import { AlertsHeader } from '@/components/alerts/AlertsHeader';
+import { AlertsStatsCards } from '@/components/alerts/AlertsStatsCards';
+import { AlertsDetailDialog } from '@/components/alerts/AlertsDetailDialog';
+import { Alert } from '@/types';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';
@@ -45,26 +27,6 @@ import {
 } from '@/components/alerts/AlertsAdvanced';
 import { useQueryClient } from '@tanstack/react-query';
 import { qk } from '@/lib/queryKeys';
-
-const alertIcons: Record<AlertType, typeof AlertTriangle> = {
-  DRIVER_BLOCKED: Shield,
-  ROUTE_DEVIATION: MapPin,
-  DRIVER_STOPPED: Clock,
-  LATE_DELIVERY: AlertCircle,
-  APPROVAL_REQUIRED: AlertTriangle,
-  ORDER_CANCELLED: X,
-  INTEGRATION_FAILURE: PlugZap,
-  DRIVER_APPROACHING_PICKUP: Navigation,
-  DRIVER_ARRIVED_PICKUP: MapPin,
-  DRIVER_APPROACHING_DELIVERY: Navigation,
-  DRIVER_ARRIVED_DELIVERY: MapPin,
-  ETA_DELAY: Clock,
-  SUPPLIER_DELAY_NOTICE: Clock,
-  MISSING_POD: FileWarning,
-  GEO_BUDGET_WARNING: Wallet,
-  DRIVER_ASSIGNED: Bell,
-  DRIVER_NO_CONFIRMATION: Clock,
-};
 
 const severityStyles = {
   INFO: {
@@ -93,63 +55,22 @@ const severityStyles = {
   },
 };
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.05 }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.3 } }
-};
-
-type GroupBy = 'none' | 'severity' | 'type' | 'time';
-type SortBy = 'newest' | 'oldest' | 'severity';
-type ViewMode = 'list' | 'compact';
-
 export function AlertsPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { data: alerts = [], isLoading, isFetching, isError, refetch } = useActiveAlerts();
   const { dismissMutation, markAsReadMutation, markAllAsReadMutation, acknowledgeMutation } = useAlertActions();
   
-  const [searchParams, setSearchParams] = useSearchParams();
-  
-  const severityFilter = (searchParams.get('severity') as 'ALL' | 'CRITICAL' | 'WARNING' | 'INFO') || 'ALL';
-  const groupBy = (searchParams.get('groupBy') as GroupBy) || 'severity';
-  const sortBy = (searchParams.get('sortBy') as SortBy) || 'newest';
-  const viewMode = (searchParams.get('viewMode') as ViewMode) || 'list';
-
-  const setSeverityFilter = useCallback((severity: string) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (severity !== 'ALL') newParams.set('severity', severity);
-    else newParams.delete('severity');
-    setSearchParams(newParams);
-  }, [searchParams, setSearchParams]);
-
-  const setGroupBy = useCallback((val: GroupBy) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (val !== 'severity') newParams.set('groupBy', val);
-    else newParams.delete('groupBy');
-    setSearchParams(newParams);
-  }, [searchParams, setSearchParams]);
-
-  const setSortBy = useCallback((val: SortBy) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (val !== 'newest') newParams.set('sortBy', val);
-    else newParams.delete('sortBy');
-    setSearchParams(newParams);
-  }, [searchParams, setSearchParams]);
-
-  const setViewMode = useCallback((val: ViewMode) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (val !== 'list') newParams.set('viewMode', val);
-    else newParams.delete('viewMode');
-    setSearchParams(newParams);
-  }, [searchParams, setSearchParams]);
+  const {
+    severityFilter,
+    groupBy,
+    sortBy,
+    viewMode,
+    setSeverityFilter,
+    setGroupBy,
+    setSortBy,
+    setViewMode,
+  } = useAlertsUrlState();
 
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -174,7 +95,7 @@ export function AlertsPage() {
   const groupedAlerts = useAlertGrouping(filteredAlerts, groupBy, sortBy);
 
   const handleRefresh = useCallback(async () => {
-    await queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
+    await queryClient.invalidateQueries({ queryKey: qk.alerts.active() });
     setLastUpdated(new Date());
   }, [queryClient]);
 
@@ -261,49 +182,6 @@ export function AlertsPage() {
     });
   };
 
-  const statsCards = [
-    { 
-      key: 'ALL', 
-      label: 'Total', 
-      fullLabel: 'Total de alertas',
-      value: alerts.length, 
-      icon: Bell, 
-      color: 'text-foreground',
-      bg: 'bg-secondary/50',
-      border: 'border-border/50',
-    },
-    { 
-      key: 'CRITICAL', 
-      label: 'Críticos', 
-      fullLabel: 'Alertas críticos',
-      value: criticalCount, 
-      icon: AlertCircle, 
-      color: 'text-destructive',
-      bg: 'bg-destructive/10',
-      border: 'border-destructive/30',
-    },
-    { 
-      key: 'WARNING', 
-      label: 'Avisos', 
-      fullLabel: 'Avisos',
-      value: warningCount, 
-      icon: AlertTriangle, 
-      color: 'text-warning',
-      bg: 'bg-warning/10',
-      border: 'border-warning/30',
-    },
-    { 
-      key: 'INFO', 
-      label: 'Info', 
-      fullLabel: 'Informativos',
-      value: infoCount, 
-      icon: Info, 
-      color: 'text-info',
-      bg: 'bg-info/10',
-      border: 'border-info/30',
-    },
-  ];
-
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
@@ -323,114 +201,23 @@ export function AlertsPage() {
   return (
     <PullToRefresh onRefresh={handleRefresh} className="h-full">
       <div className="p-4 md:p-6 space-y-4 md:space-y-6">
-        {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-xl blur-xl opacity-50 animate-pulse" />
-              <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/25">
-                <Bell className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
-              </div>
-            </div>
-            <div>
-              <h2 className="text-lg sm:text-xl md:text-2xl font-bold">
-                <span className="gradient-text">Central de Alertas</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground hidden sm:flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3 text-accent" />
-                Monitore eventos críticos em tempo real
-              </p>
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-2">
-            <DataRefreshIndicator
-              lastUpdated={lastUpdated}
-              isRefreshing={isFetching}
-              onRefresh={handleRefresh}
-              variant="minimal"
-            />
-            <Button 
-              variant="outline" 
-              size="sm"
-              onClick={handleMarkAllRead} 
-              disabled={unreadCount === 0 || markAllAsReadMutation.isPending}
-              className="bg-background/50 backdrop-blur-sm"
-            >
-              {markAllAsReadMutation.isPending ? (
-                <Loader2 className="w-4 h-4 sm:mr-2 animate-spin" />
-              ) : (
-                <CheckCheck className="w-4 h-4 sm:mr-2" />
-              )}
-              <span className="hidden sm:inline">Marcar todos</span>
-            </Button>
-            <Button 
-              variant="outline"
-              size="sm"
-              className="bg-background/50 backdrop-blur-sm"
-            >
-              <Settings className="w-4 h-4 sm:mr-2" />
-              <span className="hidden sm:inline">Configurar</span>
-            </Button>
-          </div>
-        </motion.div>
+        <AlertsHeader
+          lastUpdated={lastUpdated}
+          isFetching={isFetching}
+          onRefresh={handleRefresh}
+          onMarkAllRead={handleMarkAllRead}
+          unreadCount={unreadCount}
+          isMarkingAllRead={markAllAsReadMutation.isPending}
+        />
 
-        {/* Stats Cards */}
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-4 gap-2 sm:gap-4"
-        >
-          {statsCards.map((stat) => (
-            <motion.div key={stat.key} variants={itemVariants}>
-              <Card 
-                variant={severityFilter === stat.key 
-                  ? (stat.key === 'CRITICAL' ? 'gradientDestructive' : 
-                     stat.key === 'WARNING' ? 'gradientWarning' : 
-                     stat.key === 'INFO' ? 'gradientSuccess' : 'gradientPrimary')
-                  : 'glass'
-                }
-                hover="lift"
-                className={cn(
-                  "cursor-pointer transition-all duration-300 touch-manipulation active:scale-[0.98]",
-                  severityFilter === stat.key && "ring-2 ring-offset-2 ring-offset-background"
-                )}
-                onClick={() => setSeverityFilter(stat.key)}
-              >
-                <CardContent className="p-2 sm:p-4">
-                  <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-3">
-                    <div className={cn(
-                      "p-1.5 sm:p-2.5 rounded-lg border flex-shrink-0 transition-colors",
-                      severityFilter === stat.key 
-                        ? "bg-white/20 border-white/10" 
-                        : cn(stat.bg, stat.border)
-                    )}>
-                      <stat.icon className={cn(
-                        "w-3.5 h-3.5 sm:w-5 sm:h-5", 
-                        severityFilter === stat.key ? "text-white" : stat.color
-                      )} />
-                    </div>
-                    <div className="text-center sm:text-left">
-                      <p className={cn(
-                        "text-lg sm:text-2xl font-bold", 
-                        severityFilter === stat.key ? "text-white" : stat.color
-                      )}>{stat.value}</p>
-                      <p className="text-[9px] sm:text-xs text-muted-foreground">
-                        <span className="sm:hidden">{stat.label}</span>
-                        <span className="hidden sm:inline">{stat.fullLabel}</span>
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
+        <AlertsStatsCards
+          total={alerts.length}
+          critical={criticalCount}
+          warning={warningCount}
+          info={infoCount}
+          severityFilter={severityFilter}
+          onSelect={setSeverityFilter}
+        />
 
         {/* Toolbar */}
         <motion.div
