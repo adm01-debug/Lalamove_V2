@@ -94,9 +94,9 @@ export function MatrixTab() {
               <table className="w-full text-xs">
                 <thead>
                   <tr>
-                    <th className="p-2 text-left text-muted-foreground">De \ Para</th>
+                    <th scope="col" className="p-2 text-left text-muted-foreground">De \ Para</th>
                     {result.destinations?.map((_, j) => (
-                      <th key={j} className="p-2 text-center">
+                      <th scope="col" key={j} className="p-2 text-center">
                         <Badge variant="outline">{String.fromCharCode(65 + j)}</Badge>
                       </th>
                     ))}
@@ -105,9 +105,9 @@ export function MatrixTab() {
                 <tbody>
                   {result.durations.map((row, i) => (
                     <tr key={i} className="border-t border-border/30">
-                      <td className="p-2">
+                      <th scope="row" className="p-2 text-left font-normal">
                         <Badge variant="outline">{String.fromCharCode(65 + i)}</Badge>
-                      </td>
+                      </th>
                       {row.map((dur, j) => (
                         <td key={j} className="p-2 text-center">
                           <div className="font-medium text-foreground">

@@ -292,12 +292,12 @@ export function WebhooksPage() {
           <table className="w-full tabela-responsiva">
             <thead>
               <tr className="border-b border-border/50">
-                <th className="text-left p-4 text-sm font-medium text-muted-foreground">Recebido</th>
-                <th className="text-left p-4 text-sm font-medium text-muted-foreground">Tipo</th>
-                <th className="text-left p-4 text-sm font-medium text-muted-foreground">Order ID</th>
-                <th className="text-left p-4 text-sm font-medium text-muted-foreground">Status</th>
-                <th className="text-left p-4 text-sm font-medium text-muted-foreground">Processado em</th>
-                <th className="text-right p-4 text-sm font-medium text-muted-foreground">Ações</th>
+                <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground">Recebido</th>
+                <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground">Tipo</th>
+                <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground">Order ID</th>
+                <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground">Status</th>
+                <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground">Processado em</th>
+                <th scope="col" className="text-right p-4 text-sm font-medium text-muted-foreground">Ações</th>
               </tr>
             </thead>
             <tbody>

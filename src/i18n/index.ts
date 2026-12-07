@@ -33,4 +33,15 @@ i18n
     },
   });
 
+// Etapa 119: <html lang> acompanha o idioma ativo. Leitores de tela e
+// auditorias de acessibilidade usam o atributo para escolher a pronuncia.
+const syncDocumentLang = (lng: string) => {
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = lng;
+  }
+};
+
+syncDocumentLang(i18n.language ?? "pt-BR");
+i18n.on("languageChanged", syncDocumentLang);
+
 export default i18n;

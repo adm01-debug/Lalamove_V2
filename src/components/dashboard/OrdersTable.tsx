@@ -187,20 +187,20 @@ function OrdersTableDesktop({
       <table className="w-full">
         <thead>
           <tr className="border-b border-border bg-secondary/30">
-            <th className="p-4 w-[40px]">
+            <th scope="col" className="p-4 w-[40px]">
               <Checkbox 
                 checked={isAllSelected}
                 onCheckedChange={(checked) => onToggleAll(checked as boolean)}
                 className="rounded-md border-primary/20"
               />
             </th>
-            <th className="text-left p-4 text-sm font-medium text-muted-foreground">Pedido</th>
-            <th className="text-left p-4 text-sm font-medium text-muted-foreground">Status</th>
-            <th className="text-left p-4 text-sm font-medium text-muted-foreground hidden lg:table-cell">Motorista</th>
-            <th className="text-left p-4 text-sm font-medium text-muted-foreground hidden xl:table-cell">Destino</th>
-            <th className="text-left p-4 text-sm font-medium text-muted-foreground">ETA</th>
-            <th className="text-left p-4 text-sm font-medium text-muted-foreground">Valor</th>
-            <th className="text-right p-4 text-sm font-medium text-muted-foreground">Ações</th>
+            <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground">Pedido</th>
+            <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground">Status</th>
+            <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground hidden lg:table-cell">Motorista</th>
+            <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground hidden xl:table-cell">Destino</th>
+            <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground">ETA</th>
+            <th scope="col" className="text-left p-4 text-sm font-medium text-muted-foreground">Valor</th>
+            <th scope="col" className="text-right p-4 text-sm font-medium text-muted-foreground">Ações</th>
           </tr>
         </thead>
         <tbody>

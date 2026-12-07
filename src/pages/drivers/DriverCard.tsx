@@ -113,7 +113,7 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
                 <RiskScoreGauge score={driver.riskScore} size="sm" showLabel={false} />
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon-sm" aria-label="Mais opções" className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"><MoreVertical className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon-sm" aria-label="Mais opções" className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 sm:group-focus-within:opacity-100 transition-opacity"><MoreVertical className="h-4 w-4" /></Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="bg-popover/95 backdrop-blur-xl">
                     <DropdownMenuItem onClick={() => onViewProfile(driver)}><Activity className="w-4 h-4 mr-2" />Ver perfil</DropdownMenuItem>
