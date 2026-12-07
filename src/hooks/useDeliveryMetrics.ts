@@ -2,9 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { TZDate } from '@date-fns/tz';
 import { format, subDays } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
+import type { OrderStatus } from '@/types';
 import { deliveryDurationMinutes } from '@/lib/deliveryDuration';
-
-type OrderStatus = 'PENDING' | 'REJECTED' | 'MATCHED' | 'ON_GOING' | 'PICKED_UP' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED' | 'QUOTED' | 'ASSIGNING_DRIVER' | 'DELIVERING';
 
 export interface DeliveryMetrics {
   totalOrders: number;

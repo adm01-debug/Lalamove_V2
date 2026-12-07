@@ -2,62 +2,21 @@
 // DRIVER TYPES - Baseado no projeto Claude
 // =============================================
 
-// Enums de Status
-export enum DriverStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-  SUSPENDED = 'SUSPENDED',
-  BANNED = 'BANNED',
-  // Compatibilidade com sistema atual
-  APPROVED = 'APPROVED',
-  PENDING_APPROVAL = 'PENDING_APPROVAL',
-  BLOCKED = 'BLOCKED',
-  WHITELIST = 'WHITELIST',
-  BLACKLIST = 'BLACKLIST'
-}
+// Etapa 176: status/prioridade/severidade/tipo de incidente tem uma unica definicao, em
+// @/types (derivadas dos enums do banco). Os enums locais tinham valores que o banco nunca
+// devolve (ACTIVE, INACTIVE, SUSPENDED, BANNED, DELAY, THEFT, RUDE_BEHAVIOR, WRONG_DELIVERY,
+// NO_SHOW, UNSAFE_DRIVING) e eram reexportados como se fossem validos.
+import type {
+  ApprovalPriority,
+  DeliveryOutcome,
+  DriverStatus,
+  IncidentSeverity,
+  IncidentType
+} from '@/types';
+
+export type { ApprovalPriority, DeliveryOutcome, DriverStatus, IncidentSeverity, IncidentType };
 
 export enum RiskLevel {
-  LOW = 'LOW',
-  MEDIUM = 'MEDIUM',
-  HIGH = 'HIGH',
-  CRITICAL = 'CRITICAL'
-}
-
-export enum DeliveryOutcome {
-  SUCCESS = 'SUCCESS',
-  FAILED = 'FAILED',
-  DAMAGED = 'DAMAGED',
-  STOLEN = 'STOLEN',
-  LATE = 'LATE',
-  WRONG_ADDRESS = 'WRONG_ADDRESS',
-  CUSTOMER_UNAVAILABLE = 'CUSTOMER_UNAVAILABLE'
-}
-
-export enum ApprovalPriority {
-  LOW = 'LOW',
-  MEDIUM = 'MEDIUM',
-  HIGH = 'HIGH',
-  URGENT = 'URGENT',
-  CRITICAL = 'CRITICAL'
-}
-
-export enum IncidentType {
-  DELAY = 'DELAY',
-  DAMAGE = 'DAMAGE',
-  THEFT = 'THEFT',
-  RUDE_BEHAVIOR = 'RUDE_BEHAVIOR',
-  WRONG_DELIVERY = 'WRONG_DELIVERY',
-  NO_SHOW = 'NO_SHOW',
-  UNSAFE_DRIVING = 'UNSAFE_DRIVING',
-  // Compatibilidade com sistema atual
-  ROUTE_DEVIATION = 'ROUTE_DEVIATION',
-  LONG_STOP = 'LONG_STOP',
-  LATE_DELIVERY = 'LATE_DELIVERY',
-  CUSTOMER_COMPLAINT = 'CUSTOMER_COMPLAINT',
-  OTHER = 'OTHER'
-}
-
-export enum IncidentSeverity {
   LOW = 'LOW',
   MEDIUM = 'MEDIUM',
   HIGH = 'HIGH',
@@ -192,29 +151,29 @@ export const RISK_LEVEL_LABELS: Record<RiskLevel, string> = {
 };
 
 export const PRIORITY_COLORS: Record<ApprovalPriority, string> = {
-  [ApprovalPriority.LOW]: 'bg-slate-100 text-slate-800',
-  [ApprovalPriority.MEDIUM]: 'bg-blue-100 text-blue-800',
-  [ApprovalPriority.HIGH]: 'bg-yellow-100 text-yellow-800',
-  [ApprovalPriority.URGENT]: 'bg-orange-100 text-orange-800',
-  [ApprovalPriority.CRITICAL]: 'bg-red-100 text-red-800'
+  LOW: 'bg-slate-100 text-slate-800',
+  MEDIUM: 'bg-blue-100 text-blue-800',
+  HIGH: 'bg-yellow-100 text-yellow-800',
+  URGENT: 'bg-orange-100 text-orange-800',
+  CRITICAL: 'bg-red-100 text-red-800'
 };
 
 export const OUTCOME_LABELS: Record<DeliveryOutcome, string> = {
-  [DeliveryOutcome.SUCCESS]: 'Sucesso',
-  [DeliveryOutcome.FAILED]: 'Falhou',
-  [DeliveryOutcome.DAMAGED]: 'Danificado',
-  [DeliveryOutcome.STOLEN]: 'Roubado',
-  [DeliveryOutcome.LATE]: 'Atrasado',
-  [DeliveryOutcome.WRONG_ADDRESS]: 'Endereço Errado',
-  [DeliveryOutcome.CUSTOMER_UNAVAILABLE]: 'Cliente Indisponível'
+  SUCCESS: 'Sucesso',
+  FAILED: 'Falhou',
+  DAMAGED: 'Danificado',
+  STOLEN: 'Roubado',
+  LATE: 'Atrasado',
+  WRONG_ADDRESS: 'Endereço Errado',
+  CUSTOMER_UNAVAILABLE: 'Cliente Indisponível'
 };
 
 export const OUTCOME_COLORS: Record<DeliveryOutcome, string> = {
-  [DeliveryOutcome.SUCCESS]: 'bg-green-100 text-green-800',
-  [DeliveryOutcome.FAILED]: 'bg-red-100 text-red-800',
-  [DeliveryOutcome.DAMAGED]: 'bg-orange-100 text-orange-800',
-  [DeliveryOutcome.STOLEN]: 'bg-red-100 text-red-800',
-  [DeliveryOutcome.LATE]: 'bg-yellow-100 text-yellow-800',
-  [DeliveryOutcome.WRONG_ADDRESS]: 'bg-orange-100 text-orange-800',
-  [DeliveryOutcome.CUSTOMER_UNAVAILABLE]: 'bg-yellow-100 text-yellow-800'
+  SUCCESS: 'bg-green-100 text-green-800',
+  FAILED: 'bg-red-100 text-red-800',
+  DAMAGED: 'bg-orange-100 text-orange-800',
+  STOLEN: 'bg-red-100 text-red-800',
+  LATE: 'bg-yellow-100 text-yellow-800',
+  WRONG_ADDRESS: 'bg-orange-100 text-orange-800',
+  CUSTOMER_UNAVAILABLE: 'bg-yellow-100 text-yellow-800'
 };

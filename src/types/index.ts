@@ -30,24 +30,13 @@ export interface Order {
   updatedAt: Date;
 }
 
-export type OrderStatus =
-  | 'PENDING'
-  | 'MATCHED'
-  | 'ON_GOING'
-  | 'PICKED_UP'
-  | 'COMPLETED'
-  | 'CANCELLED'
-  | 'REJECTED'
-  | 'EXPIRED'
-  | 'QUOTED'
-  | 'ASSIGNING_DRIVER'
-  | 'DELIVERING';
+// Etapa 176: enums da entidade vem do schema gerado (fonte unica). Antes eram uniões
+// manuais: qualquer valor novo no banco ficava de fora destes tipos sem aviso.
+type Enums = Database['public']['Enums'];
 
-export type VehicleType = 
-  | 'MOTORCYCLE'
-  | 'CAR'
-  | 'VAN'
-  | 'TRUCK';
+export type OrderStatus = Enums['order_status'];
+
+export type VehicleType = Enums['vehicle_type'];
 
 export interface Driver {
   id: string;
@@ -67,32 +56,27 @@ export interface Driver {
   createdAt: Date;
 }
 
-export type DriverStatus = 
-  | 'APPROVED'
-  | 'PENDING_APPROVAL'
-  | 'BLOCKED'
-  | 'WHITELIST'
-  | 'BLACKLIST';
+export type DriverStatus = Enums['driver_status'];
 
 export interface DriverIncident {
   id: string;
   driverId: string;
   type: IncidentType;
   description: string;
-  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  severity: IncidentSeverity;
   orderId?: string;
   createdAt: Date;
 }
 
-export type IncidentType = 
-  | 'ROUTE_DEVIATION'
-  | 'LONG_STOP'
-  | 'LATE_DELIVERY'
-  | 'CUSTOMER_COMPLAINT'
-  | 'DAMAGE'
-  | 'OTHER';
+export type IncidentType = Enums['incident_type'];
 
-export type ApprovalPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT' | 'CRITICAL';
+export type IncidentSeverity = Enums['incident_severity'];
+
+export type AlertSeverity = Enums['alert_severity'];
+
+export type DeliveryOutcome = Enums['delivery_outcome'];
+
+export type ApprovalPriority = Enums['approval_priority'];
 
 export interface DriverApproval {
   id: string;
@@ -113,7 +97,7 @@ export interface DriverApproval {
 export interface Alert {
   id: string;
   type: AlertType;
-  severity: 'INFO' | 'WARNING' | 'CRITICAL';
+  severity: AlertSeverity;
   title: string;
   message: string;
   orderId?: string;
@@ -126,7 +110,7 @@ export interface Alert {
 // Espelha o enum `alert_type` do banco (src/integrations/supabase/types.ts). Antes era uma
 // lista local de 7 valores e ficou defasado: alertas reais de produção (MISSING_POD,
 // DRIVER_APPROACHING_PICKUP, DRIVER_NO_CONFIRMATION...) chegavam sem rótulo e sem ícone.
-export type AlertType = Database['public']['Enums']['alert_type'];
+export type AlertType = Enums['alert_type'];
 
 export interface TrackingPoint {
   orderId: string;

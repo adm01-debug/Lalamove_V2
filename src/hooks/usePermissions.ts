@@ -3,8 +3,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { qk } from '@/lib/queryKeys';
+import type { AppRole } from '@/lib/roles';
 
-export type AppRole = 'admin' | 'manager' | 'operator' | 'viewer';
+// Etapa 176: o papel tem uma unica definicao (src/lib/roles.ts); aqui apenas reexporta.
+export type { AppRole } from '@/lib/roles';
 
 export interface Permission {
   id: string;

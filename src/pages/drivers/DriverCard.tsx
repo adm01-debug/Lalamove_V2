@@ -7,7 +7,7 @@ import { SwipeableListItem, createSwipeAction } from '@/components/ui/swipeable-
 import { RiskScoreGauge } from '@/components/dashboard/RiskScoreGauge';
 import { cn } from '@/lib/utils';
 import type { DriverWithIncidents } from '@/hooks/useDrivers';
-import type { Database } from '@/integrations/supabase/types';
+import type { DriverStatus } from '@/types';
 import {
   Star, Package, Shield, Ban, CheckCircle2, Clock, AlertTriangle, Loader2,
   ShieldCheck, ShieldX, MoreVertical, TrendingUp, Activity,
@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { forwardRef } from 'react';
 
-type DriverStatus = Database['public']['Enums']['driver_status'];
 
 const statusConfig: Record<DriverStatus, { label: string; variant: 'success' | 'warning' | 'destructive' | 'info' | 'muted' | 'glow-success' | 'glow-destructive'; icon: typeof Shield }> = {
   APPROVED: { label: 'Aprovado', variant: 'success', icon: CheckCircle2 },

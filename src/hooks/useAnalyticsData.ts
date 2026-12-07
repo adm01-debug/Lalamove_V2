@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import type { OrderStatus } from '@/types';
 import { format, subDays, eachDayOfInterval, startOfDay, endOfDay } from 'date-fns';
 import { averageDeliveryMinutes } from '@/lib/deliveryDuration';
 import { localDayKey } from '@/lib/localDay';
@@ -51,8 +52,6 @@ export function previousWindow(days: number, now: Date = new Date()): { prevStar
  * Contagem exata de pedidos na janela, por recorte de status. `head: true` nao
  * baixa linha nenhuma: o teto de 1000 do PostgREST nao encosta no numero.
  */
-type OrderStatus = 'PENDING' | 'REJECTED' | 'MATCHED' | 'ON_GOING' | 'PICKED_UP' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED' | 'QUOTED' | 'ASSIGNING_DRIVER' | 'DELIVERING';
-
 async function countOrders(startDate: string, endDate: string, status?: OrderStatus[]): Promise<number> {
   let query = supabase
     .from('lalamove_orders')

@@ -2,11 +2,10 @@ import { logger } from '@/utils/logger';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import type { Database, TablesUpdate } from '@/integrations/supabase/types';
+import type { IncidentType, IncidentSeverity } from '@/types';
+import type { TablesUpdate } from '@/integrations/supabase/types';
 import { qk } from '@/lib/queryKeys';
 
-type IncidentType = Database['public']['Enums']['incident_type'];
-type IncidentSeverity = Database['public']['Enums']['incident_severity'];
 
 export interface Incident {
   id: string;

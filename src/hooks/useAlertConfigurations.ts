@@ -3,8 +3,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { Database, Json } from '@/integrations/supabase/types';
 import { qk } from '@/lib/queryKeys';
+import type { AlertType } from '@/types';
 
-type AlertType = Database['public']['Enums']['alert_type'];
 type AlertConfigInsert = Database['public']['Tables']['alert_configurations']['Insert'];
 type AlertConfigUpdate = Database['public']['Tables']['alert_configurations']['Update'];
 
