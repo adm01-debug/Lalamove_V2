@@ -113,7 +113,7 @@ const MetricCard = ({
           </div>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-6 w-6">
+              <Button aria-label="Sobre esta métrica" variant="ghost" size="icon" className="h-6 w-6">
                 <Info className="h-3 w-3" />
               </Button>
             </TooltipTrigger>

@@ -371,7 +371,7 @@ export default function AdminTelemetriaPage() {
       {/* Filters */}
       <div className="flex items-center gap-3 flex-wrap">
         <Select value={severityFilter} onValueChange={(v) => setSeverityFilter(v as SeverityFilter)}>
-          <SelectTrigger className="w-44">
+          <SelectTrigger aria-label="Severidade" className="w-44">
             <SelectValue placeholder="Severidade" />
           </SelectTrigger>
           <SelectContent>
@@ -382,7 +382,7 @@ export default function AdminTelemetriaPage() {
           </SelectContent>
         </Select>
         <Select value={timeFilter} onValueChange={(v) => setTimeFilter(v as TimeFilter)}>
-          <SelectTrigger className="w-36">
+          <SelectTrigger aria-label="Período" className="w-36">
             <SelectValue placeholder="Período" />
           </SelectTrigger>
           <SelectContent>

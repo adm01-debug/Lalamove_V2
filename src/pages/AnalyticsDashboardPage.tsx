@@ -177,7 +177,7 @@ export default function AnalyticsDashboardPage() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Select value={period} onValueChange={setPeriod}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger aria-label="Período" className="w-[140px]">
               <Calendar className="w-4 h-4 mr-2" />
               <SelectValue />
             </SelectTrigger>

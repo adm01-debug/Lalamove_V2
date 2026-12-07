@@ -241,7 +241,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
                     {orderIds.length} IDs de corrida encontrados
                   </p>
                 </div>
-                <Button variant="ghost" size="icon" className="ml-2" disabled={importing} onClick={(e) => { e.stopPropagation(); reset(); }}>
+                <Button aria-label="Limpar arquivo selecionado" variant="ghost" size="icon" className="ml-2" disabled={importing} onClick={(e) => { e.stopPropagation(); reset(); }}>
                   <X className="w-4 h-4" />
                 </Button>
               </div>

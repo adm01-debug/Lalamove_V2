@@ -96,7 +96,7 @@ export function ReportsPage() {
         </div>
         <div className="flex items-center gap-3">
           <Select value={period} onValueChange={setPeriod}>
-            <SelectTrigger className="w-[180px] backdrop-blur-xl bg-card/50 border-border/50">
+            <SelectTrigger aria-label="Período" className="w-[180px] backdrop-blur-xl bg-card/50 border-border/50">
               <Calendar className="w-4 h-4 mr-2 text-primary" />
               <SelectValue />
             </SelectTrigger>
@@ -109,7 +109,7 @@ export function ReportsPage() {
             </SelectContent>
           </Select>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button
+            <Button aria-label="Atualizar relatório"
               variant="outline"
               size="icon"
               onClick={fetchReportData}

@@ -118,7 +118,7 @@ export function SpeedDialFAB({ actions, position = "bottom-right", className }: 
       </AnimatePresence>
 
       <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-        <Button size="icon" onClick={() => setIsOpen(!isOpen)} className="w-14 h-14 rounded-full shadow-2xl relative z-10 bg-gradient-to-br from-primary to-accent">
+        <Button aria-label="Alternar ações rápidas" size="icon" onClick={() => setIsOpen(!isOpen)} className="w-14 h-14 rounded-full shadow-2xl relative z-10 bg-gradient-to-br from-primary to-accent">
           <motion.div animate={{ rotate: isOpen ? 45 : 0 }} transition={{ type: "spring", stiffness: 300 }}>
             <Plus className="w-6 h-6" />
           </motion.div>

@@ -447,7 +447,7 @@ export function NotificationHistoryPage() {
           <div className="flex flex-wrap gap-4">
             <div className="w-48">
               <Select value={channelFilter} onValueChange={setChannelFilter}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Canal">
                   <SelectValue placeholder="Canal" />
                 </SelectTrigger>
                 <SelectContent>
@@ -463,7 +463,7 @@ export function NotificationHistoryPage() {
             </div>
             <div className="w-48">
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Status">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>

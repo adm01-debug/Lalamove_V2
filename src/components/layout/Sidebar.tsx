@@ -282,7 +282,7 @@ export function Sidebar() {
             <div className="p-3 flex justify-center">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="relative h-10 w-10 rounded-full">
+                  <Button aria-label="Menu da conta" variant="ghost" size="icon" className="relative h-10 w-10 rounded-full">
                     <Avatar className="h-10 w-10 border-2 border-primary/20">
                       <AvatarImage src="" alt={user?.email || 'User'} />
                       <AvatarFallback className="bg-primary/10 text-primary font-semibold text-sm">

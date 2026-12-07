@@ -191,7 +191,7 @@ export function PasskeySettings() {
                               if (e.key === 'Escape') setEditingId(null);
                             }}
                           />
-                          <Button
+                          <Button aria-label="Salvar novo nome da passkey"
                             size="icon"
                             variant="ghost"
                             className="h-8 w-8"
@@ -200,7 +200,7 @@ export function PasskeySettings() {
                           >
                             <Check className="h-4 w-4" />
                           </Button>
-                          <Button
+                          <Button aria-label="Cancelar renomeação"
                             size="icon"
                             variant="ghost"
                             className="h-8 w-8"
@@ -238,7 +238,7 @@ export function PasskeySettings() {
                           Sincronizada
                         </Badge>
                       )}
-                      <Button
+                      <Button aria-label="Renomear passkey"
                         size="icon"
                         variant="ghost"
                         className="h-8 w-8"
@@ -248,7 +248,7 @@ export function PasskeySettings() {
                       </Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button
+                          <Button aria-label="Remover passkey"
                             size="icon"
                             variant="ghost"
                             className="h-8 w-8 text-destructive hover:text-destructive"

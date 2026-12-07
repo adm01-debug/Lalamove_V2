@@ -248,7 +248,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
         >
           <div className="relative">
             {(pulse || glowColor) && <GlowEffect color={glowColor || 'primary'} pulse={pulse} />}
-            <Button
+            <Button aria-label={action.label}
               size="icon"
               onClick={action.onClick}
               disabled={action.disabled}
@@ -411,7 +411,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
             {(pulse || glowColor) && !isOpen && (
               <GlowEffect color={glowColor || 'primary'} pulse={pulse} />
             )}
-            <Button
+            <Button aria-label={isOpen ? 'Abrir menu de ações' : 'Fechar menu de ações'}
               size="icon"
               onClick={handleClick}
               className={cn(

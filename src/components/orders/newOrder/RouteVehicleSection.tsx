@@ -22,7 +22,7 @@ export function RouteVehicleSection({ form, setField, availableVehicleTypes }: R
           Cidade da coleta
         </Label>
         <Select value={form.city} onValueChange={v => setField('city', v)}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Cidade da coleta">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -44,7 +44,7 @@ export function RouteVehicleSection({ form, setField, availableVehicleTypes }: R
           Tipo de Veículo
         </Label>
         <Select value={form.vehicleType} onValueChange={v => setField('vehicleType', v)}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Tipo de veículo">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

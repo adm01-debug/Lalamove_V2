@@ -45,19 +45,19 @@ export function CreateIncidentDialog({
         </DialogHeader>
         <div className="space-y-4 py-4">
           <Select value={formDriverId} onValueChange={onDriverChange}>
-            <SelectTrigger className="bg-secondary/30 border-border/50"><SelectValue placeholder="Selecione o motorista" /></SelectTrigger>
+            <SelectTrigger aria-label="Motorista" className="bg-secondary/30 border-border/50"><SelectValue placeholder="Selecione o motorista" /></SelectTrigger>
             <SelectContent className="bg-background/95 backdrop-blur-xl border-border/50">
               {drivers.map(d => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={formType} onValueChange={onTypeChange}>
-            <SelectTrigger className="bg-secondary/30 border-border/50"><SelectValue placeholder="Tipo de incidente" /></SelectTrigger>
+            <SelectTrigger aria-label="Tipo de incidente" className="bg-secondary/30 border-border/50"><SelectValue placeholder="Tipo de incidente" /></SelectTrigger>
             <SelectContent className="bg-background/95 backdrop-blur-xl border-border/50">
               {Object.entries(typeLabels).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={formSeverity} onValueChange={onSeverityChange}>
-            <SelectTrigger className="bg-secondary/30 border-border/50"><SelectValue placeholder="Severidade" /></SelectTrigger>
+            <SelectTrigger aria-label="Severidade" className="bg-secondary/30 border-border/50"><SelectValue placeholder="Severidade" /></SelectTrigger>
             <SelectContent className="bg-background/95 backdrop-blur-xl border-border/50">
               {Object.entries(severityLabels).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
             </SelectContent>

@@ -127,7 +127,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
 
             <div className="h-6 w-px bg-border mx-1 hidden sm:block" />
 
-            <Button 
+            <Button aria-label="Limpar seleção" 
               variant="ghost" 
               size="icon" 
               className="h-9 w-9 text-muted-foreground hover:text-foreground"

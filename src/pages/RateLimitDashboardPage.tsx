@@ -302,7 +302,7 @@ export default function RateLimitDashboardPage() {
                           <Badge variant={ip.is_permanent ? 'destructive' : 'secondary'}>
                             {ip.is_permanent ? 'Permanente' : `Expira em ${formatDistanceToNow(new Date(ip.expires_at!), { locale: ptBR })}`}
                           </Badge>
-                          <Button
+                          <Button aria-label="Desbloquear IP"
                             variant="ghost"
                             size="icon"
                             onClick={() => unblockIP(ip.id)}
@@ -367,7 +367,7 @@ export default function RateLimitDashboardPage() {
                             checked={ip.is_active}
                             onCheckedChange={(checked) => toggleWhitelist({ id: ip.id, isActive: checked })}
                           />
-                          <Button
+                          <Button aria-label="Remover da whitelist"
                             variant="ghost"
                             size="icon"
                             onClick={() => removeFromWhitelist(ip.id)}

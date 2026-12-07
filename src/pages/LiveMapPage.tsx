@@ -245,7 +245,7 @@ export function LiveMapPage() {
             <List className="w-4 h-4 mr-2" />
             {showList ? 'Ocultar lista' : 'Mostrar lista'}
           </Button>
-          <Button 
+          <Button aria-label="Atualizar entregas" 
             variant="outline" 
             size="icon"
             onClick={fetchDeliveries}

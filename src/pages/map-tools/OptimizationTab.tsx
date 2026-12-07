@@ -91,7 +91,7 @@ export function OptimizationTab() {
             <div className="space-y-1">
               <Label className="text-xs">Perfil</Label>
               <Select value={profile} onValueChange={setProfile}>
-                <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Perfil" className="w-40"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="driving">Dirigindo</SelectItem>
                   <SelectItem value="driving-traffic">Com Tráfego</SelectItem>
@@ -103,7 +103,7 @@ export function OptimizationTab() {
             <div className="space-y-1">
               <Label className="text-xs">Ida e volta</Label>
               <Select value={roundtrip ? 'true' : 'false'} onValueChange={(v) => setRoundtrip(v === 'true')}>
-                <SelectTrigger className="w-28"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Ida e volta" className="w-28"><SelectValue /></SelectTrigger>
                 <SelectContent><SelectItem value="false">Não</SelectItem><SelectItem value="true">Sim</SelectItem></SelectContent>
               </Select>
             </div>

@@ -54,7 +54,7 @@ export function ReportsFilters({
   </CardHeader>
   <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
     <Select value={filters.period} onValueChange={(v) => setFilter('period', v)}>
-      <SelectTrigger><Calendar className="w-4 h-4 mr-2 text-primary" /><SelectValue /></SelectTrigger>
+      <SelectTrigger aria-label="Período"><Calendar className="w-4 h-4 mr-2 text-primary" /><SelectValue /></SelectTrigger>
       <SelectContent>
         <SelectItem value="7">Últimos 7 dias</SelectItem>
         <SelectItem value="14">Últimos 14 dias</SelectItem>
@@ -65,7 +65,7 @@ export function ReportsFilters({
     </Select>
 
     <Select value={filters.status} onValueChange={(v) => setFilter('status', v)}>
-      <SelectTrigger><SelectValue placeholder="Status" /></SelectTrigger>
+      <SelectTrigger aria-label="Status"><SelectValue placeholder="Status" /></SelectTrigger>
       <SelectContent>
         <SelectItem value="all">Todos os status</SelectItem>
         {filterOptions.statuses.map((s) => (
@@ -75,7 +75,7 @@ export function ReportsFilters({
     </Select>
 
     <Select value={filters.vehicleType} onValueChange={(v) => setFilter('vehicleType', v)}>
-      <SelectTrigger><SelectValue placeholder="Veículo" /></SelectTrigger>
+      <SelectTrigger aria-label="Veículo"><SelectValue placeholder="Veículo" /></SelectTrigger>
       <SelectContent>
         <SelectItem value="all">Todos os veículos</SelectItem>
         {filterOptions.vehicles.map((v) => (
@@ -85,7 +85,7 @@ export function ReportsFilters({
     </Select>
 
     <Select value={filters.department} onValueChange={(v) => setFilter('department', v)}>
-      <SelectTrigger><SelectValue placeholder="Departamento" /></SelectTrigger>
+      <SelectTrigger aria-label="Departamento"><SelectValue placeholder="Departamento" /></SelectTrigger>
       <SelectContent>
         <SelectItem value="all">Todos os departamentos</SelectItem>
         {filterOptions.departments.map((d) => (
@@ -95,7 +95,7 @@ export function ReportsFilters({
     </Select>
 
     <Select value={filters.costCenter} onValueChange={(v) => setFilter('costCenter', v)}>
-      <SelectTrigger><SelectValue placeholder="Centro de custo" /></SelectTrigger>
+      <SelectTrigger aria-label="Centro de custo"><SelectValue placeholder="Centro de custo" /></SelectTrigger>
       <SelectContent>
         <SelectItem value="all">Todos os centros</SelectItem>
         {filterOptions.costCenters.map((c) => (
@@ -105,7 +105,7 @@ export function ReportsFilters({
     </Select>
 
     <Select value={filters.urgency} onValueChange={(v) => setFilter('urgency', v as AdvancedReportFilters['urgency'])}>
-      <SelectTrigger><SelectValue placeholder="Urgência" /></SelectTrigger>
+      <SelectTrigger aria-label="Urgência"><SelectValue placeholder="Urgência" /></SelectTrigger>
       <SelectContent>
         <SelectItem value="all">Urgentes e normais</SelectItem>
         <SelectItem value="urgent">Somente urgentes</SelectItem>
@@ -114,7 +114,7 @@ export function ReportsFilters({
     </Select>
 
     <Select value={filters.driver} onValueChange={(v) => setFilter('driver', v)}>
-      <SelectTrigger><User className="w-4 h-4 mr-2 text-primary" /><SelectValue placeholder="Motorista" /></SelectTrigger>
+      <SelectTrigger aria-label="Motorista"><User className="w-4 h-4 mr-2 text-primary" /><SelectValue placeholder="Motorista" /></SelectTrigger>
       <SelectContent>
         <SelectItem value="all">Todos os motoristas</SelectItem>
         {filterOptions.drivers.map((d) => (

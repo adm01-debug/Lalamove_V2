@@ -134,7 +134,7 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
               <code className="flex-1 p-3 rounded-lg bg-muted font-mono text-sm break-all">
                 {secret}
               </code>
-              <Button
+              <Button aria-label="Copiar código secreto"
                 variant="outline"
                 size="icon"
                 onClick={handleCopySecret}

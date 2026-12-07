@@ -107,7 +107,7 @@ const AlertCard = forwardRef<HTMLDivElement, {
         </div>
 
         {showDismiss && (
-          <Button 
+          <Button aria-label="Dispensar alerta" 
             variant="ghost" 
             size="icon" 
             className="flex-shrink-0 h-8 w-8 text-muted-foreground hover:text-foreground"

@@ -83,11 +83,11 @@ export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, 
             <Label>Condição</Label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <Select value={formData.condition.field} onValueChange={(value) => setFormData({ ...formData, condition: { ...formData.condition, field: value } })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Campo da condição"><SelectValue /></SelectTrigger>
                 <SelectContent>{FIELD_OPTIONS.map(opt => <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>)}</SelectContent>
               </Select>
               <Select value={formData.condition.operator} onValueChange={(value) => setFormData({ ...formData, condition: { ...formData.condition, operator: value } })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Operador da condição"><SelectValue /></SelectTrigger>
                 <SelectContent>{OPERATOR_OPTIONS.map(opt => <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>)}</SelectContent>
               </Select>
               <Input type="number" value={formData.condition.value} onChange={(e) => setFormData({ ...formData, condition: { ...formData.condition, value: Number(e.target.value) } })} placeholder="Valor" min={0} step={0.1} />

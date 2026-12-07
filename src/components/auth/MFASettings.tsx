@@ -109,7 +109,7 @@ export function MFASettings() {
                       >
                         {factor.status === 'verified' ? 'Verificado' : 'Pendente'}
                       </Badge>
-                      <Button
+                      <Button aria-label="Remover fator de autenticação"
                         variant="ghost"
                         size="icon"
                         className="text-destructive hover:text-destructive"

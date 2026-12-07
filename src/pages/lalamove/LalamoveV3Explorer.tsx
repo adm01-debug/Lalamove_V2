@@ -51,7 +51,7 @@ export function LalamoveV3Explorer() {
       <CardContent className="space-y-4">
         <div className="flex gap-2">
           <Select value={v3Method} onValueChange={setV3Method}>
-            <SelectTrigger className="w-[120px]">
+            <SelectTrigger aria-label="Método HTTP" className="w-[120px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -88,7 +88,7 @@ export function LalamoveV3Explorer() {
 
         {v3Result && (
           <div className="relative">
-            <Button
+            <Button aria-label="Copiar JSON da resposta"
               variant="ghost"
               size="icon"
               className="absolute top-2 right-2 h-7 w-7"

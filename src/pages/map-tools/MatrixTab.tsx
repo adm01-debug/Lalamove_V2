@@ -63,7 +63,7 @@ export function MatrixTab() {
             <div className="space-y-1">
               <Label className="text-xs">Perfil</Label>
               <Select value={profile} onValueChange={setProfile}>
-                <SelectTrigger className="w-40">
+                <SelectTrigger aria-label="Perfil" className="w-40">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
