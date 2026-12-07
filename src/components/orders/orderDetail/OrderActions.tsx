@@ -286,7 +286,7 @@ export function OrderActions({
             <div className="flex flex-wrap items-center gap-2">
               <User className="w-4 h-4 text-muted-foreground shrink-0" />
               <Select value={changeDriverReason} onValueChange={setChangeDriverReason}>
-                <SelectTrigger className="w-64">
+                <SelectTrigger aria-label="Motivo da troca de motorista" className="w-64">
                   <SelectValue placeholder="Selecione o motivo" />
                 </SelectTrigger>
                 <SelectContent>
@@ -410,7 +410,7 @@ export function OrderActions({
         <div className="space-y-2 rounded-md border border-destructive/40 bg-destructive/5 p-3">
           <p className="text-sm font-medium text-foreground">Motivo do cancelamento</p>
           <Select value={cancelReason} onValueChange={setCancelReason}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger aria-label="Motivo do cancelamento" className="w-full">
               <SelectValue placeholder="Selecione o motivo" />
             </SelectTrigger>
             <SelectContent>

@@ -296,7 +296,7 @@ export function AlertConfigurationsPage() {
             <div className="space-y-2">
               <Label>Tipo de alerta</Label>
               <Select value={newType} onValueChange={setNewType}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Tipo de alerta">
                   <SelectValue placeholder="Selecione o tipo" />
                 </SelectTrigger>
                 <SelectContent>

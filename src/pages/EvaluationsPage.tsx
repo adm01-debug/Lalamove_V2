@@ -290,7 +290,7 @@ export function EvaluationsPage() {
             />
             
             <Select value={driverFilter} onValueChange={setDriverFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Motorista">
                 <SelectValue placeholder="Motorista" />
               </SelectTrigger>
               <SelectContent>
@@ -304,7 +304,7 @@ export function EvaluationsPage() {
             </Select>
 
             <Select value={riskLevelFilter} onValueChange={setRiskLevelFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Nível de Risco">
                 <SelectValue placeholder="Nível de Risco" />
               </SelectTrigger>
               <SelectContent>
@@ -317,7 +317,7 @@ export function EvaluationsPage() {
             </Select>
 
             <Select value={resultFilter} onValueChange={setResultFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Resultado">
                 <SelectValue placeholder="Resultado" />
               </SelectTrigger>
               <SelectContent>

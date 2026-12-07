@@ -47,7 +47,7 @@ export function HeatmapStatsPanel({
                   <span className="text-sm font-semibold">Estatísticas</span>
                 </div>
                 <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                  <Button
+                  <Button aria-label="Recolher estatísticas"
                     variant="ghost"
                     size="icon"
                     className="h-6 w-6"

@@ -248,7 +248,7 @@ export default function ErrorMonitoringPage() {
                 />
               </div>
               <Select value={severity} onValueChange={setSeverity}>
-                <SelectTrigger className="h-9 w-32">
+                <SelectTrigger aria-label="Severidade" className="h-9 w-32">
                   <SelectValue placeholder="Severidade" />
                 </SelectTrigger>
                 <SelectContent>
@@ -259,7 +259,7 @@ export default function ErrorMonitoringPage() {
                 </SelectContent>
               </Select>
               <Select value={source} onValueChange={setSource}>
-                <SelectTrigger className="h-9 w-40">
+                <SelectTrigger aria-label="Fonte" className="h-9 w-40">
                   <SelectValue placeholder="Fonte" />
                 </SelectTrigger>
                 <SelectContent>

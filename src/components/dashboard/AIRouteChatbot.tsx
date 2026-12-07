@@ -121,7 +121,7 @@ export function AIRouteChatbot() {
 
   if (!isOpen) {
     return (
-      <Button
+      <Button aria-label="Abrir chat de rotas com IA"
         onClick={() => setIsOpen(true)}
         className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg bg-primary hover:bg-primary/90 z-50"
         size="icon"
@@ -144,7 +144,7 @@ export function AIRouteChatbot() {
               <p className="text-xs text-muted-foreground">Powered by AI</p>
             </div>
           </div>
-          <Button
+          <Button aria-label="Fechar chat"
             variant="ghost"
             size="icon"
             className="h-8 w-8"
@@ -244,7 +244,7 @@ export function AIRouteChatbot() {
               disabled={isLoading}
               className="flex-1 text-sm"
             />
-            <Button 
+            <Button aria-label="Enviar mensagem" 
               type="submit" 
               size="icon" 
               disabled={!input.trim() || isLoading}

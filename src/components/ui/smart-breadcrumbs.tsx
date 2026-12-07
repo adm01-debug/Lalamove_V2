@@ -185,7 +185,7 @@ export function SmartBreadcrumbs({
         {showFavorites && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
+              <Button aria-label={isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
                 variant="ghost"
                 size="icon"
                 className="h-7 w-7"

@@ -87,7 +87,7 @@ export function SoundSettingsCard({
                     <span className={`text-sm font-semibold ${priorityLabels[priority].colorClass}`}>{priorityLabels[priority].label}</span>
                   </div>
                   <Select value={priorityTones[priority]} onValueChange={(value: ToneType) => setPriorityTone(priority, value)}>
-                    <SelectTrigger className="flex-1 bg-background/50"><SelectValue /></SelectTrigger>
+                    <SelectTrigger aria-label={`Tom de ${priorityLabels[priority].label}`} className="flex-1 bg-background/50"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {AVAILABLE_TONES.map((tone) => (
                         <SelectItem key={tone.type} value={tone.type}>
@@ -99,7 +99,7 @@ export function SoundSettingsCard({
                       ))}
                     </SelectContent>
                   </Select>
-                  <Button variant="ghost" size="icon" onClick={() => previewTone(priorityTones[priority])} disabled={priorityTones[priority] === 'silent'} className="flex-shrink-0 hover:bg-background/50">
+                  <Button aria-label="Ouvir tom de alerta" variant="ghost" size="icon" onClick={() => previewTone(priorityTones[priority])} disabled={priorityTones[priority] === 'silent'} className="flex-shrink-0 hover:bg-background/50">
                     <Play className="w-4 h-4" />
                   </Button>
                 </motion.div>

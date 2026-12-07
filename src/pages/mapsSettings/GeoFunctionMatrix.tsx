@@ -63,7 +63,7 @@ export function GeoFunctionMatrix({
                           onValueChange={(value) => onChangeProvider(fn, value)}
                           disabled={!canWrite}
                         >
-                          <SelectTrigger className="h-8">
+                          <SelectTrigger aria-label={`Provedor de ${FUNCTION_LABEL[fn].label}`} className="h-8">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -91,7 +91,7 @@ export function GeoFunctionMatrix({
                           onValueChange={(value) => onChangeFallback(fn, value)}
                           disabled={!canWrite || (current?.provider ?? 'off') === 'off'}
                         >
-                          <SelectTrigger className="h-8">
+                          <SelectTrigger aria-label={`Fallback de ${FUNCTION_LABEL[fn].label}`} className="h-8">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>

@@ -30,7 +30,7 @@ export function TilequeryTab() {
             <div className="space-y-1"><Label className="text-xs">Longitude</Label><Input type="number" step="any" value={lng} onChange={(e) => setLng(parseFloat(e.target.value) || 0)} className="font-mono text-xs" /></div>
             <div className="space-y-1"><Label className="text-xs">Raio (metros)</Label><Input type="number" value={radius} onChange={(e) => setRadius(parseInt(e.target.value) || 100)} className="text-xs" /></div>
             <div className="space-y-1"><Label className="text-xs">Limite</Label><Input type="number" value={limit} onChange={(e) => setLimit(parseInt(e.target.value) || 5)} className="text-xs" /></div>
-            <div className="space-y-1 col-span-2"><Label className="text-xs">Tileset</Label><Select value={tileset} onValueChange={setTileset}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="mapbox.mapbox-streets-v8">Streets v8</SelectItem><SelectItem value="mapbox.mapbox-terrain-v2">Terrain v2</SelectItem></SelectContent></Select></div>
+            <div className="space-y-1 col-span-2"><Label className="text-xs">Tileset</Label><Select value={tileset} onValueChange={setTileset}><SelectTrigger aria-label="Tileset"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="mapbox.mapbox-streets-v8">Streets v8</SelectItem><SelectItem value="mapbox.mapbox-terrain-v2">Terrain v2</SelectItem></SelectContent></Select></div>
           </div>
           <Button onClick={handleRun} disabled={mutation.isPending} className="gap-2">{mutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}Consultar Features</Button>
         </CardContent>

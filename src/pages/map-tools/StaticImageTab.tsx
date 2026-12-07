@@ -107,7 +107,7 @@ export function StaticImageTab() {
             <div className="space-y-1">
               <Label className="text-xs">Estilo</Label>
               <Select value={style} onValueChange={setStyle}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Estilo">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

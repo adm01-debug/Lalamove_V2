@@ -185,7 +185,7 @@ export function BulkActions({
             <div className="w-px h-8 bg-border" />
 
             {/* Clear Selection */}
-            <Button
+            <Button aria-label="Desmarcar todos os motoristas"
               variant="ghost"
               size="icon-sm"
               onClick={onClearSelection}

@@ -24,7 +24,7 @@ export function HeatmapFiltersPanel({ days, setDays, heatmapType, setHeatmapType
         <div>
           <label className="text-xs text-muted-foreground mb-1.5 block">Período</label>
           <Select value={days.toString()} onValueChange={(v) => setDays(Number(v))}>
-            <SelectTrigger className="w-full h-9 bg-muted/50 border-border/50 hover:bg-muted transition-colors"><Calendar className="w-3.5 h-3.5 mr-2 text-muted-foreground" /><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Período" className="w-full h-9 bg-muted/50 border-border/50 hover:bg-muted transition-colors"><Calendar className="w-3.5 h-3.5 mr-2 text-muted-foreground" /><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="7">Últimos 7 dias</SelectItem>
               <SelectItem value="14">Últimos 14 dias</SelectItem>
@@ -37,7 +37,7 @@ export function HeatmapFiltersPanel({ days, setDays, heatmapType, setHeatmapType
         <div>
           <label className="text-xs text-muted-foreground mb-1.5 block">Visualização</label>
           <Select value={heatmapType} onValueChange={(v) => setHeatmapType(v as HeatmapType)}>
-            <SelectTrigger className="w-full h-9 bg-muted/50 border-border/50 hover:bg-muted transition-colors"><Flame className="w-3.5 h-3.5 mr-2 text-muted-foreground" /><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Visualização" className="w-full h-9 bg-muted/50 border-border/50 hover:bg-muted transition-colors"><Flame className="w-3.5 h-3.5 mr-2 text-muted-foreground" /><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="both">Coletas + Entregas</SelectItem>
               <SelectItem value="pickup">Apenas Coletas</SelectItem>

@@ -233,7 +233,7 @@ export function WebhooksPage() {
               value={filters.eventType}
               onValueChange={(value) => setFilters({ ...filters, eventType: value })}
             >
-              <SelectTrigger className="bg-background/50">
+              <SelectTrigger aria-label="Tipo de evento" className="bg-background/50">
                 <SelectValue placeholder="Tipo de evento" />
               </SelectTrigger>
               <SelectContent>
@@ -253,7 +253,7 @@ export function WebhooksPage() {
                 processed: value === 'ALL' ? null : value === 'true'
               })}
             >
-              <SelectTrigger className="bg-background/50">
+              <SelectTrigger aria-label="Status" className="bg-background/50">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
               <SelectContent>

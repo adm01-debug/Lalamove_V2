@@ -165,7 +165,7 @@ export function GeoBlockingPage() {
             <div className="py-4">
               <Label>País</Label>
               <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-                <SelectTrigger className="mt-2">
+                <SelectTrigger aria-label="País" className="mt-2">
                   <SelectValue placeholder="Selecione um país" />
                 </SelectTrigger>
                 <SelectContent>
@@ -322,7 +322,7 @@ export function GeoBlockingPage() {
                       </Badge>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                          <Button aria-label="Remover país da whitelist" variant="ghost" size="icon" className="text-destructive hover:text-destructive">
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </AlertDialogTrigger>

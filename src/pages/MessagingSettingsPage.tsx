@@ -272,7 +272,7 @@ function ProvidersTab() {
               value={form.whatsapp_provider}
               onValueChange={(value) => setDraft({ ...form, whatsapp_provider: value })}
             >
-              <SelectTrigger id="whatsapp-provider">
+              <SelectTrigger aria-label="Provider de WhatsApp" id="whatsapp-provider">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -291,7 +291,7 @@ function ProvidersTab() {
               value={form.sms_provider}
               onValueChange={(value) => setDraft({ ...form, sms_provider: value })}
             >
-              <SelectTrigger id="sms-provider">
+              <SelectTrigger aria-label="Provider de SMS" id="sms-provider">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

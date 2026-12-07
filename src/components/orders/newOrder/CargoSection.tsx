@@ -33,7 +33,7 @@ export function CargoSection({ form, setField, weightOptions }: CargoSectionProp
         <div className="space-y-1">
           <Label className="text-xs flex items-center gap-1"><Weight className="w-3 h-3" /> Peso</Label>
           <Select value={form.itemWeight} onValueChange={v => setField('itemWeight', v)}>
-            <SelectTrigger><SelectValue placeholder="Selecione a faixa" /></SelectTrigger>
+            <SelectTrigger aria-label="Peso"><SelectValue placeholder="Selecione a faixa" /></SelectTrigger>
             <SelectContent>
               {weightOptions.map(w => (
                 <SelectItem key={w.value} value={w.value}>{w.label}</SelectItem>

@@ -284,14 +284,14 @@ export function RiskRulesPage() {
                       onCheckedChange={() => handleToggleActive(rule)}
                       disabled={updateMutation.isPending}
                     />
-                    <Button
+                    <Button aria-label="Editar regra"
                       variant="ghost"
                       size="icon"
                       onClick={() => handleOpenEdit(rule)}
                     >
                       <Pencil className="w-4 h-4" />
                     </Button>
-                    <Button
+                    <Button aria-label="Excluir regra"
                       variant="ghost"
                       size="icon"
                       onClick={() => handleOpenDelete(rule.id)}

@@ -201,7 +201,7 @@ const HintCard = forwardRef<HTMLDivElement, { hint: Hint; onDismiss: () => void 
               <h4 className="font-semibold text-sm text-foreground">
                 {hint.title}
               </h4>
-              <Button
+              <Button aria-label="Dispensar dica"
                 variant="ghost"
                 size="icon-sm"
                 onClick={onDismiss}
@@ -325,7 +325,7 @@ export function InlineHint({
                 <p className="text-xs font-medium text-foreground">{hint.title}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{hint.description}</p>
               </div>
-              <Button
+              <Button aria-label="Dispensar dica"
                 variant="ghost"
                 size="icon-sm"
                 onClick={handleDismiss}

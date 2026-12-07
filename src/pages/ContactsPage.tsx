@@ -283,7 +283,7 @@ function EditContactDialog({ contact, onClose, onSave, busy }: EditContactDialog
           <div>
             <Label htmlFor="edit-kind">Tipo</Label>
             <Select value={kind} onValueChange={(v) => setKind(v as ContactKind)}>
-              <SelectTrigger id="edit-kind">
+              <SelectTrigger aria-label="Tipo" id="edit-kind">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

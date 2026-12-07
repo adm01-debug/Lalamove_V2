@@ -470,7 +470,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
                     {channel.enabled && (
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <Button
+                          <Button aria-label="Testar canal de notificação"
                             variant="ghost"
                             size="icon-sm"
                             className="h-6 w-6 shrink-0"

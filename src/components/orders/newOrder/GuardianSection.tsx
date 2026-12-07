@@ -69,7 +69,7 @@ export function GuardianSection({
             value={form.stalledThreshold.toString()}
             onValueChange={(v) => setField('stalledThreshold', parseInt(v))}
           >
-            <SelectTrigger className="h-8 text-xs">
+            <SelectTrigger aria-label="Alerta de motorista parado (minutos)" className="h-8 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -123,7 +123,7 @@ export function GuardianSection({
             value={form.notifyDeliveryContact}
             onValueChange={(v) => setField('notifyDeliveryContact', v)}
           >
-            <SelectTrigger className="h-8 text-xs">
+            <SelectTrigger aria-label="Avisar contato de entrega" className="h-8 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

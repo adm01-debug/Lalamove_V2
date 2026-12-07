@@ -74,7 +74,7 @@ export function BlockIPDialog({ open, onOpenChange, blockData, setBlockData, onS
                 value={blockData.duration}
                 onValueChange={(value) => setBlockData({ ...blockData, duration: value })}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Duração do bloqueio">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
