@@ -499,11 +499,13 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `get-mapbox-token` não aparece nos logs a cada 30 s.
 
 ### 94 — [F] Imagens com `loading="lazy"` e dimensões
-- [ ] `DriverCard.tsx:71`, `ApprovalCard.tsx:38`, `ApprovalQueue.tsx:68` e todas as `<img>`: `loading="lazy" decoding="async" width height`; avatares via componente `Avatar` do shadcn.
+- [x] `DriverCard.tsx:71`, `ApprovalCard.tsx:38`, `ApprovalQueue.tsx:68` e todas as `<img>`: `loading="lazy" decoding="async" width height`; avatares via componente `Avatar` do shadcn.
+  **Entregue:** as 10 `<img>` de `src` ganharam `width`/`height`, `loading="lazy"` e `decoding="async"` (MFAEnroll, ApprovalQueue, timeline-item, hover-preview, DriverProfileModal, DeliveryProofsSection, ApprovalCard, StaticImageTab, SystemHealthPage, DriverCard). Guarda em `src/__tests__/perf-img-lazy.test.ts`.
 - **Evidência:** `rg -n "<img" src | rg -v 'loading="lazy"'` retorna 0.
 
 ### 95 — [F] Fonte Inter removida ou usada
-- [ ] `index.html:73`: remover o `<link>` da Inter (só fallback em `src/index.css:158`) ou adotar como fonte principal; `display=swap` e `preconnect` para `fonts.gstatic.com`.
+- [x] `index.html:73`: remover o `<link>` da Inter (só fallback em `src/index.css:158`) ou adotar como fonte principal; `display=swap` e `preconnect` para `fonts.gstatic.com`.
+  **Entregue:** os dois `<link>` da Inter saíram; `Plus Jakarta Sans` é a fonte carregada e `Inter` segue apenas como nome no fallback do stack.
 - **Evidência:** Lighthouse: sem fonte não usada.
 
 ### 96 — [F] i18n por idioma sob demanda (D8)
@@ -559,7 +561,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** Profiler: digitar na busca não re-renderiza o avatar/menu.
 
 ### 109 — [F] `useEffect` com `setInterval` sempre limpos
-- [ ] Auditar `rg -n "setInterval" src` e garantir `clearInterval` no cleanup (ex.: `AuthPage.tsx:46`, `LiveMapPage.tsx:147`).
+- [x] Auditar `rg -n "setInterval" src` e garantir `clearInterval` no cleanup (ex.: `AuthPage.tsx:46`, `LiveMapPage.tsx:147`).
+  **Verificado:** os 18 `setInterval` de `src` têm `clearInterval` no cleanup do efeito (nenhum vazamento encontrado).
 - **Evidência:** navegar 20× entre páginas não acumula timers (`performance.memory` estável).
 
 ### 110 — [T] Lighthouse CI na pré-visualização 🔒

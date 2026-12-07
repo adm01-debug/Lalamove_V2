@@ -115,6 +115,10 @@ export function ApprovalCard({
                 <img
                   src={approval.driver.photoUrl}
                   alt={approval.driver.name}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
                   className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border-2 border-border/50 shadow-lg"
                 />
               ) : (

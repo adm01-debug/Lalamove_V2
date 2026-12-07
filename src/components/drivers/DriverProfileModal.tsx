@@ -67,7 +67,7 @@ export function DriverProfileModal({ driver, open, onOpenChange, onApprove, onBl
             <div className="flex items-start gap-5">
               <motion.div className="relative" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.1 }}>
                 {driver.photoUrl ? (
-                  <img src={driver.photoUrl} alt={driver.name} className="w-20 h-20 rounded-2xl object-cover border-3 border-border/50 shadow-xl" />
+                  <img src={driver.photoUrl} alt={driver.name} width={80} height={80} loading="lazy" decoding="async" className="w-20 h-20 rounded-2xl object-cover border-3 border-border/50 shadow-xl" />
                 ) : (
                   <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-secondary to-muted flex items-center justify-center text-2xl font-bold text-foreground/70 shadow-xl border border-border/50">
                     {driver.name.split(' ').map(n => n[0]).join('').slice(0, 2)}

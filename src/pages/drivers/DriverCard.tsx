@@ -80,7 +80,7 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
               )}
               <div className="relative">
                 {driver.photoUrl ? (
-                  <img src={driver.photoUrl} alt={driver.name} className="w-16 h-16 rounded-xl object-cover border-2 border-border shadow-lg" />
+                  <img src={driver.photoUrl} alt={driver.name} width={64} height={64} loading="lazy" decoding="async" className="w-16 h-16 rounded-xl object-cover border-2 border-border shadow-lg" />
                 ) : (
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-secondary to-muted flex items-center justify-center text-xl font-bold text-foreground/70 shadow-lg">
                     {driver.name.split(' ').map(n => n[0]).join('').slice(0, 2)}

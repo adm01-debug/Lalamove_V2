@@ -121,7 +121,7 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
               className="flex justify-center"
             >
               <div className="p-4 bg-card rounded-xl border border-border/50">
-                <img src={qrCode} alt="QR Code MFA" className="w-48 h-48" />
+                <img src={qrCode} alt="QR Code MFA" width={192} height={192} loading="lazy" decoding="async" className="w-48 h-48" />
               </div>
             </motion.div>
           )}

@@ -46,6 +46,9 @@ export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
                         alt={`Prova - Parada ${stop.stop_index}`}
                         className="w-full h-32 object-cover rounded-lg border border-border/50 hover:opacity-80 transition-opacity cursor-pointer"
                         loading="lazy"
+                        decoding="async"
+                        width={320}
+                        height={128}
                       />
                     </a>
                     {timestamp && (
