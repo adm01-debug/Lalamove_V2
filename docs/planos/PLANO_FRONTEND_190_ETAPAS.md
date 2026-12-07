@@ -643,8 +643,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] Conferir `DialogTitle`/`DialogDescription` em todos os `Dialog`/`Sheet` (`rg -n "<DialogContent" src -l`); após excluir item, foco vai para o próximo/heading.
 - **Evidência:** console sem aviso "DialogContent requires a DialogTitle".
 
-### 128 — [F] `aria-live` para toasts e loaders
-- [ ] `Toaster` com `aria-live="polite"`; loaders de página com `role="status"` e texto `sr-only` "Carregando".
+### 128 — [x] [F] `aria-live` para toasts e loaders
+- [x] `Toaster` (sonner) já anuncia com `aria-live="polite"`; `PageLoader`, `InlineLoader` e os overlays de `GoogleMapsCanvas`/`Google3DCanvas` ganharam `role="status"` + `aria-live="polite"` e texto `sr-only`.
+  **Entregue:** teste em `src/components/ui/__tests__/page-loader.test.tsx`; spinner e brilho marcados `aria-hidden`.
 - **Evidência:** leitor de tela anuncia "Pedido criado".
 
 ### 129 — [F] Textos alternativos

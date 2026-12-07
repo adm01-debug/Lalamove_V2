@@ -9,10 +9,11 @@ interface PageLoaderProps {
 
 export function PageLoader({ className, message = 'Carregando...' }: PageLoaderProps) {
   return (
-    <div className={cn(
-      'flex flex-col items-center justify-center min-h-[50vh] gap-4',
-      className
-    )}>
+    <div
+      role="status"
+      aria-live="polite"
+      className={cn('flex flex-col items-center justify-center min-h-[50vh] gap-4', className)}
+    >
       {/* Animated background glow */}
       <div className="relative">
         <motion.div
@@ -35,7 +36,7 @@ export function PageLoader({ className, message = 'Carregando...' }: PageLoaderP
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.3 }}
         >
-          <Loader2 className="w-8 h-8 text-primary animate-spin" />
+          <Loader2 aria-hidden="true" className="w-8 h-8 text-primary animate-spin" />
         </motion.div>
       </div>
 
@@ -50,7 +51,7 @@ export function PageLoader({ className, message = 'Carregando...' }: PageLoaderP
       </motion.p>
 
       {/* Progress dots */}
-      <div className="flex gap-1.5">
+      <div aria-hidden="true" className="flex gap-1.5">
         {[0, 1, 2].map((i) => (
           <motion.div
             key={i}
@@ -74,8 +75,9 @@ export function PageLoader({ className, message = 'Carregando...' }: PageLoaderP
 // Minimal inline loader for smaller sections
 export function InlineLoader({ className }: { className?: string }) {
   return (
-    <div className={cn('flex items-center justify-center p-8', className)}>
-      <Loader2 className="w-6 h-6 text-primary animate-spin" />
+    <div role="status" aria-live="polite" className={cn('flex items-center justify-center p-8', className)}>
+      <Loader2 aria-hidden="true" className="w-6 h-6 text-primary animate-spin" />
+      <span className="sr-only">Carregando...</span>
     </div>
   );
 }
