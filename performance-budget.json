@@ -13,8 +13,8 @@
       "description": "Medido em 2026-12-07 (485,2 KB gzip, inclui chunk lazy) + 1 KB de folga."
     },
     "total-assets": {
-      "maxKB": 2003.5,
-      "description": "Medido em 2026-12-07 (2002,2 KB gzip, sem sourcemaps) + 1 KB de folga."
+      "maxKB": 2005,
+      "description": "Medido em 2026-12-07 (2004,0 KB gzip, sem sourcemaps) + 1 KB de folga. Subiu 0,9 KB na etapa 105 (hosts de preview em modulo compartilhado)."
     }
   },
   "notes": "Teto = medicao local + 1 KB de folga (o teto exato reprovava com 0,1 KB de ruido entre builds). Regerar com: npm run build && node scripts/ci/bundle-budget.mjs --update-budget"

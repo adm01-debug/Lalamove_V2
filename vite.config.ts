@@ -3,6 +3,15 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { readFileSync } from "node:fs";
 import { componentTagger } from "lovable-tagger";
+import {
+  serviceWorkerBuildPlugin,
+  serviceWorkerPlugin,
+} from "./scripts/lib/build-service-worker.mjs";
+import {
+  PREVIEW_HOSTS_EXATOS,
+  PREVIEW_HOSTS_SUFIXOS,
+  PREVIEW_HOSTS_PREFIXOS,
+} from "./src/lib/previewHosts";
 
 // https://vitejs.dev/config/
 // Etapa 165: versao e build entram no bundle por `define`, nao por env var.
@@ -10,6 +19,19 @@ import { componentTagger } from "lovable-tagger";
 // no build da Vercel ninguem exporta, entao todo relatorio de erro saia como
 // "1.0.0". Lendo do package.json o valor e sempre o da build que gerou o erro.
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf-8"));
+
+// Etapa 105: o mesmo id vai para o bundle (`globalThis.__BUILD_ID__`) e para o
+// `sw.js`. Se divergissem, o worker publicado nao mudaria entre deploys e o
+// navegador nunca dispararia `updatefound` — sem prompt de "nova versao".
+const BUILD_ID =
+  process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? new Date().toISOString().slice(0, 19);
+
+const HOSTS_PREVIEW = {
+  buildId: BUILD_ID,
+  hostsExatos: PREVIEW_HOSTS_EXATOS,
+  hostsSufixos: PREVIEW_HOSTS_SUFIXOS,
+  hostsPrefixos: PREVIEW_HOSTS_PREFIXOS,
+};
 
 export default defineConfig(({ mode }) => ({
   // Publicado em `globalThis` e nao em constante solta: constante injetada por
@@ -20,9 +42,7 @@ export default defineConfig(({ mode }) => ({
     "globalThis.__APP_VERSION__": JSON.stringify(pkg.version),
     // Identifica a build em si (nao so a versao): dois deploys da mesma
     // versao precisam ser distinguiveis ao investigar um erro.
-    "globalThis.__BUILD_ID__": JSON.stringify(
-      process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? new Date().toISOString().slice(0, 19),
-    ),
+    "globalThis.__BUILD_ID__": JSON.stringify(BUILD_ID),
   },
   server: {
     host: "::",
@@ -72,7 +92,15 @@ export default defineConfig(({ mode }) => ({
     environment: "jsdom",
     globals: true,
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [
+    react(),
+    mode === "development" && componentTagger(),
+    // Etapa 105: serve o sw.js com build id/hosts ja substituidos (em dev os
+    // placeholders crus chegariam ao navegador) e regrava o dist/sw.js no build,
+    // porque o Vite copia public/ sem processar.
+    serviceWorkerPlugin(HOSTS_PREVIEW),
+    serviceWorkerBuildPlugin(HOSTS_PREVIEW),
+  ].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
