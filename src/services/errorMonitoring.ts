@@ -1,5 +1,6 @@
 import { logger } from '@/utils/logger';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 
 interface ErrorPayload {
   errorId: string;
@@ -70,7 +71,9 @@ async function rpcInsertError(
     p_url: payload.url,
     p_user_agent: payload.userAgent,
     p_app_version: payload.appVersion,
-    p_metadata: payload.metadata ?? {},
+    // A coluna é `jsonb` (tipo `Json` no client): o cast é o que garante que
+    // só JSON serializável chega — o payload vem de `window.onerror`.
+    p_metadata: (payload.metadata ?? {}) as Json,
   });
 
   if (error) {

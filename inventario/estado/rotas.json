@@ -24,10 +24,10 @@
       "hooks": [],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
-      "tabelas": [
-        "runtime_error_logs"
+      "rpcs": [
+        "upsert_runtime_error"
       ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -160,7 +160,8 @@
         "admin_assign_user_role",
         "admin_revoke_user_role",
         "classificar_motorista_da_fila",
-        "get_user_permissions"
+        "get_user_permissions",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "alerts",
@@ -173,7 +174,6 @@
         "map_settings_overrides",
         "permissions",
         "role_permissions",
-        "runtime_error_logs",
         "tracking_events",
         "user_roles"
       ],
@@ -292,11 +292,11 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "acknowledge_alert"
+        "acknowledge_alert",
+        "upsert_runtime_error"
       ],
       "tabelas": [
-        "alerts",
-        "runtime_error_logs"
+        "alerts"
       ],
       "imports_quebrados": []
     },
@@ -390,12 +390,12 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "classificar_motorista_da_fila"
+        "classificar_motorista_da_fila",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "driver_approval_queue",
-        "drivers",
-        "runtime_error_logs"
+        "drivers"
       ],
       "imports_quebrados": []
     },
@@ -431,11 +431,10 @@
       ],
       "rpcs": [
         "check_login_lockout_v2",
-        "clear_login_attempts",
-        "record_failed_login_v2"
+        "record_failed_login_v2",
+        "upsert_runtime_error"
       ],
       "tabelas": [
-        "runtime_error_logs",
         "user_passkeys",
         "webauthn_challenges"
       ],
@@ -518,11 +517,11 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "refresh_cache_view"
+        "refresh_cache_view",
+        "upsert_runtime_error"
       ],
       "tabelas": [
-        "cache_status",
-        "runtime_error_logs"
+        "cache_status"
       ],
       "imports_quebrados": []
     },
@@ -567,14 +566,14 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "refresh_cache_view"
+        "refresh_cache_view",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "cache_status",
         "delivery_metrics_cache",
         "driver_stats_cache",
-        "hourly_metrics_cache",
-        "runtime_error_logs"
+        "hourly_metrics_cache"
       ],
       "imports_quebrados": []
     },
@@ -742,7 +741,8 @@
         "admin_assign_user_role",
         "admin_revoke_user_role",
         "classificar_motorista_da_fila",
-        "get_user_permissions"
+        "get_user_permissions",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "alerts",
@@ -755,7 +755,6 @@
         "map_settings_overrides",
         "permissions",
         "role_permissions",
-        "runtime_error_logs",
         "tracking_events",
         "user_roles"
       ],
@@ -864,11 +863,12 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
         "driver_incidents",
-        "drivers",
-        "runtime_error_logs"
+        "drivers"
       ],
       "imports_quebrados": []
     },
@@ -946,11 +946,12 @@
       "edges": [
         "evaluate-driver"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
         "driver_evaluations",
-        "drivers",
-        "runtime_error_logs"
+        "drivers"
       ],
       "imports_quebrados": []
     },
@@ -1083,10 +1084,11 @@
         "geo-gateway",
         "get-mapbox-token"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
-        "lalamove_orders",
-        "runtime_error_logs"
+        "lalamove_orders"
       ],
       "imports_quebrados": []
     },
@@ -1144,11 +1146,12 @@
       "edges": [
         "evaluate-driver"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
         "driver_incidents",
-        "drivers",
-        "runtime_error_logs"
+        "drivers"
       ],
       "imports_quebrados": []
     },
@@ -1191,13 +1194,13 @@
       "rpcs": [
         "admin_assign_user_role",
         "admin_revoke_user_role",
-        "get_user_permissions"
+        "get_user_permissions",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "ip_whitelist",
         "permissions",
         "role_permissions",
-        "runtime_error_logs",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -1418,13 +1421,14 @@
         "get-mapbox-token",
         "simulate-driver-movement"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
         "active_tracking",
         "feature_flags",
         "geo_settings",
         "map_settings_overrides",
-        "runtime_error_logs",
         "tracking_events"
       ],
       "imports_quebrados": []
@@ -1583,10 +1587,10 @@
       "edges": [
         "mfa-session-log"
       ],
-      "rpcs": [],
-      "tabelas": [
-        "runtime_error_logs"
+      "rpcs": [
+        "upsert_runtime_error"
       ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -1614,10 +1618,10 @@
       "edges": [
         "mfa-session-log"
       ],
-      "rpcs": [],
-      "tabelas": [
-        "runtime_error_logs"
+      "rpcs": [
+        "upsert_runtime_error"
       ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -1751,7 +1755,9 @@
         "lalamove-uapi",
         "send-notification"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
         "active_tracking",
         "contacts",
@@ -1760,8 +1766,7 @@
         "lalamove_status_history",
         "lalamove_stops",
         "map_settings_overrides",
-        "order_geo_events",
-        "runtime_error_logs"
+        "order_geo_events"
       ],
       "imports_quebrados": []
     },
@@ -1831,10 +1836,10 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
-      "tabelas": [
-        "runtime_error_logs"
+      "rpcs": [
+        "upsert_runtime_error"
       ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -1876,12 +1881,12 @@
       "rpcs": [
         "admin_assign_user_role",
         "admin_revoke_user_role",
-        "get_user_permissions"
+        "get_user_permissions",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "permissions",
         "role_permissions",
-        "runtime_error_logs",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -1926,10 +1931,10 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
-      "tabelas": [
-        "runtime_error_logs"
+      "rpcs": [
+        "upsert_runtime_error"
       ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -1975,13 +1980,13 @@
       "rpcs": [
         "admin_assign_user_role",
         "admin_revoke_user_role",
-        "get_user_permissions"
+        "get_user_permissions",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "auth_logs",
         "permissions",
         "role_permissions",
-        "runtime_error_logs",
         "user_devices",
         "user_roles"
       ],
@@ -2030,7 +2035,8 @@
       "rpcs": [
         "admin_assign_user_role",
         "admin_revoke_user_role",
-        "get_user_permissions"
+        "get_user_permissions",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "blocked_ips",
@@ -2038,7 +2044,6 @@
         "permissions",
         "rate_limit_logs",
         "role_permissions",
-        "runtime_error_logs",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -2071,12 +2076,13 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
         "driver_incidents",
         "drivers",
-        "lalamove_orders",
-        "runtime_error_logs"
+        "lalamove_orders"
       ],
       "imports_quebrados": []
     },
@@ -2123,12 +2129,13 @@
         "geo-gateway",
         "get-mapbox-token"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
         "lalamove_orders",
         "region_cache",
-        "report_presets",
-        "runtime_error_logs"
+        "report_presets"
       ],
       "imports_quebrados": []
     },
@@ -2240,12 +2247,12 @@
         "admin_assign_user_role",
         "admin_list_user_roles",
         "admin_revoke_user_role",
-        "get_user_permissions"
+        "get_user_permissions",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "permissions",
         "role_permissions",
-        "runtime_error_logs",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -2313,7 +2320,8 @@
         "admin_assign_user_role",
         "admin_list_user_roles",
         "admin_revoke_user_role",
-        "get_user_permissions"
+        "get_user_permissions",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "auth_logs",
@@ -2322,7 +2330,6 @@
         "permissions",
         "rate_limit_logs",
         "role_permissions",
-        "runtime_error_logs",
         "user_passkeys",
         "user_roles",
         "webauthn_challenges"
@@ -2365,10 +2372,11 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
-        "alert_configurations",
-        "runtime_error_logs"
+        "alert_configurations"
       ],
       "imports_quebrados": []
     },
@@ -2531,7 +2539,8 @@
         "admin_assign_user_role",
         "admin_revoke_user_role",
         "geo_budget_status",
-        "get_user_permissions"
+        "get_user_permissions",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "geo_budget",
@@ -2542,7 +2551,6 @@
         "permissions",
         "query_telemetry",
         "role_permissions",
-        "runtime_error_logs",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -2722,13 +2730,13 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "get_sla_metrics"
+        "get_sla_metrics",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "active_tracking",
         "alerts",
-        "driver_approval_queue",
-        "runtime_error_logs"
+        "driver_approval_queue"
       ],
       "imports_quebrados": []
     },
@@ -2853,13 +2861,14 @@
         "check-external-api",
         "get-mapbox-token"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [
         "bitrix24_sync",
         "cache_status",
         "drivers",
         "lalamove_orders",
-        "runtime_error_logs",
         "webhook_events"
       ],
       "imports_quebrados": []
@@ -2901,13 +2910,13 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "get_contract_v1_sunset_readiness"
+        "get_contract_v1_sunset_readiness",
+        "upsert_runtime_error"
       ],
       "tabelas": [
         "contract_version_usage",
         "contract_version_usage_monthly",
-        "query_telemetry",
-        "runtime_error_logs"
+        "query_telemetry"
       ],
       "imports_quebrados": []
     },
