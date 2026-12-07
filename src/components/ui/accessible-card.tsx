@@ -127,7 +127,6 @@ export function AccessibleCardList({
     <div
       role="list"
       aria-label={ariaLabel}
-      aria-orientation={orientation}
       className={cn(
         'space-y-3',
         orientation === 'horizontal' && 'flex flex-row gap-3 space-y-0 overflow-x-auto',

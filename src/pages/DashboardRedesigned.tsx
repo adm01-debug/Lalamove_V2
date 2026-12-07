@@ -508,7 +508,7 @@ export function DashboardRedesigned() {
         pullText="Puxe para atualizar"
         releaseText="Solte para atualizar"
       >
-        <section role="region" aria-label="Dashboard principal">
+        <section aria-label="Dashboard principal">
           {dashboardContent}
         </section>
       </PullToRefresh>
@@ -516,7 +516,7 @@ export function DashboardRedesigned() {
   }
 
   return (
-    <section role="region" aria-label="Dashboard principal">
+    <section aria-label="Dashboard principal">
       {dashboardContent}
     </section>
   );

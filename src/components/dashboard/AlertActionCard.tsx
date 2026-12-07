@@ -92,9 +92,10 @@ export function AlertActionCard({
       {/* Items */}
       <div className="space-y-2 mb-4">
         {items.map((item, index) => (
-          <div
+          <button
+            type="button"
             key={item.id ?? `${cardId ?? title}-${index}`}
-            className="flex items-center justify-between p-3 rounded-lg bg-background/50 hover:bg-background/80 transition-colors cursor-pointer group"
+            className="flex w-full items-center justify-between p-3 rounded-lg bg-background/50 hover:bg-background/80 transition-colors cursor-pointer group text-left"
             onClick={item.onClick}
           >
             <div className="flex items-center gap-2">
@@ -112,7 +113,7 @@ export function AlertActionCard({
             <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">
               {item.action} →
             </span>
-          </div>
+          </button>
         ))}
       </div>
       

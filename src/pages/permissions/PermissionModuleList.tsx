@@ -55,7 +55,18 @@ export function PermissionModuleList({
           <Collapsible key={module} open={isExpanded} onOpenChange={() => toggleModule(module)}>
             <div className="rounded-lg border bg-card overflow-hidden">
               <CollapsibleTrigger asChild>
-                <div className="flex items-center gap-3 p-3 hover:bg-muted/50 cursor-pointer transition-colors">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  className="flex items-center gap-3 p-3 hover:bg-muted/50 cursor-pointer transition-colors"
+                  onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return;
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleModule(module);
+                    }
+                  }}
+                >
                   <div className="p-2 rounded-lg bg-secondary">
                     <Icon className="h-4 w-4 text-muted-foreground" />
                   </div>
@@ -66,6 +77,9 @@ export function PermissionModuleList({
                     </h4>
                   </div>
                   {selectedRole !== 'admin' && (
+                    // Wrapper sem acao propria: so impede que o clique no checkbox
+                    // ou em "Todos" abra/feche o modulo.
+                    // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events
                     <div className="flex items-center gap-2" onClick={e => e.stopPropagation()}>
                       <Checkbox
                         checked={allEnabled}

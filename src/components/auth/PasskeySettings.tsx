@@ -312,10 +312,11 @@ export function PasskeySettings() {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <div className="py-4">
-              <label className="text-sm font-medium">
+              <label htmlFor="passkey-name" className="text-sm font-medium">
                 Nome da passkey (opcional)
               </label>
               <Input
+                id="passkey-name"
                 value={newPasskeyName}
                 onChange={(e) => setNewPasskeyName(e.target.value)}
                 placeholder="Ex: MacBook Pro, iPhone"

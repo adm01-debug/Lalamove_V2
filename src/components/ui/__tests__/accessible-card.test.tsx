@@ -149,7 +149,8 @@ describe('AccessibleCardList e AccessibleCardListItem', () => {
     );
     const lista = screen.getByRole('list');
     expect(lista.getAttribute('aria-label')).toBe('Resultados');
-    expect(lista.getAttribute('aria-orientation')).toBe('vertical');
+    // Etapa 111: `role="list"` nao suporta `aria-orientation` (jsx-a11y/role-supports-aria-props).
+    expect(lista.getAttribute('aria-orientation')).toBeNull();
     expect(screen.getByRole('listitem')).toBeTruthy();
   });
 
@@ -160,7 +161,7 @@ describe('AccessibleCardList e AccessibleCardListItem', () => {
       </AccessibleCardList>
     );
     const lista = screen.getByRole('list');
-    expect(lista.getAttribute('aria-orientation')).toBe('horizontal');
+    expect(lista.getAttribute('aria-orientation')).toBeNull();
     expect(lista.className).toContain('flex-row');
   });
 });
