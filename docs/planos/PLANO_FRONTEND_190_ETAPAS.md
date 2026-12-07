@@ -919,8 +919,10 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** 0 `test.skip` por falta de sessão no relatório.
 
 ### 186 — [T] E2E dos fluxos de negócio
-- [ ] Criar pedido (cotação → pedido), cancelar pedido, aprovar motorista, configurar alerta, importar CSV, buscar global, trocar tema/idioma.
-- **Evidência:** 7 specs novos em `e2e/`, verdes no CI.
+- [x] Criar pedido, cancelar pedido, aprovar motorista, configurar alerta, importar CSV, buscar global, trocar tema. Idioma ainda não tem spec (i18n é por `LanguageToggle` no Header; entra na 188 junto das capturas por locale).
+- **Evidência:** `e2e/helpers/fluxo.ts` + `e2e/fluxo-{pedidos,aprovacoes,alertas,importar-csv,busca-global,tema}.e2e.ts` — 6 arquivos, 7 casos, **7 passed / 0 skipped** (`npx playwright test "fluxo-"`). O caso de cancelamento usa um pedido em `ON_GOING` na fixture, que é o último estado cancelável pela matriz da v3 (`src/lib/lalamoveOrderEdit.ts:115`).
+- **Como os specs são determinísticos:** todas as chamadas ao Supabase são interceptadas por `page.route` em `e2e/helpers/fluxo.ts` — `user_roles` concede `admin` com `is_active: true` (sem isso o `ProtectedRoute` cai em `/unauthorized`), `get_user_permissions` devolve `[]` e as tabelas de leitura devolvem `[]` com `content-range: 0-0/0`, que é de onde o `head: true` + `count: 'exact'` lê o total. Nenhuma escrita é liberada, então rodar contra um projeto real não altera dado.
+- **Achado (etapa 89):** rodar o spec de `/approvals` no navegador de verdade expôs que a página caía no ErrorBoundary — `useAchievementsSystem` sem `AchievementsProvider` montado em `App.tsx`. O teste unitário existente mocka o hook e mascarava o defeito. Corrigido na etapa 89 (PR #806).
 
 ### 187 — [T] Testes de contrato front ↔ edge (consumer-driven)
 - [ ] Fixtures em `src/contracts/fixtures/*.json` usadas pelo Vitest (front) e pelo Deno (`_shared/contract.test.ts`) — a mesma fixture inválida tem de falhar nos dois.

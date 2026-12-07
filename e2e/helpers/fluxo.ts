@@ -1,0 +1,125 @@
+import { Page, expect, test } from '@playwright/test';
+import { getInjectedSession, restoreSession } from './auth';
+
+/**
+ * Abertura de uma rota de negócio para os specs de fluxo (etapa 186).
+ *
+ * Os fluxos de UI (abrir diálogo, validar formulário, ler CSV, abrir paleta,
+ * trocar tema) não precisam de dados reais. Para rodarem de forma determinística
+ * em qualquer ambiente — inclusive CI sem conta de teste — a página sobe com:
+ *   - sessão sintética, quando o ambiente não injeta `LOVABLE_BROWSER_SUPABASE_*`;
+ *   - permissões liberadas por fixture (`user_roles` / `get_user_permissions`);
+ *   - tabelas de leitura respondendo lista vazia.
+ *
+ * Nenhuma escrita acontece: nenhum POST/PATCH/DELETE é liberado por estas rotas.
+ */
+
+const REF_PROJETO_PADRAO = 'iecgydonctmabiijadsf';
+const USUARIO_FIXTURE = '00000000-0000-4000-8000-000000000001';
+
+const TABELAS_VAZIAS = [
+  'driver_approval_queue',
+  'lalamove_orders',
+  'alert_configurations',
+  'permissions',
+  'role_permissions',
+  'drivers',
+];
+
+function sessaoSintetica(): { storageKey: string; sessionJson: string } {
+  const expiraEm = Math.floor(Date.now() / 1000) + 7200;
+  const payload = {
+    sub: USUARIO_FIXTURE,
+    role: 'authenticated',
+    aud: 'authenticated',
+    email: 'fluxo-e2e@exemplo.test',
+    exp: expiraEm,
+    iat: expiraEm - 7200,
+  };
+  const base64url = (valor: object) =>
+    Buffer.from(JSON.stringify(valor)).toString('base64url');
+  const sessao = {
+    access_token: `${base64url({ alg: 'HS256', typ: 'JWT' })}.${base64url(payload)}.fixture`,
+    token_type: 'bearer',
+    expires_in: 7200,
+    expires_at: expiraEm,
+    refresh_token: 'fixture',
+    user: {
+      id: payload.sub,
+      aud: 'authenticated',
+      role: 'authenticated',
+      email: payload.email,
+      app_metadata: { provider: 'email', providers: ['email'] },
+      user_metadata: {},
+      created_at: '2026-01-01T00:00:00.000Z',
+    },
+  };
+  return {
+    storageKey: `sb-${process.env.VITE_SUPABASE_PROJECT_ID ?? REF_PROJETO_PADRAO}-auth-token`,
+    sessionJson: JSON.stringify(sessao),
+  };
+}
+
+/** Linhas devolvidas por tabela nas fixtures. Tabela ausente continua vazia. */
+export type LinhasFixture = Record<string, unknown[]>;
+
+async function instalarFixtures(page: Page, linhas: LinhasFixture = {}): Promise<void> {
+  await page.route(/\/rest\/v1\/rpc\/get_user_permissions/, (rota) =>
+    rota.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  // Sem papel o ProtectedRoute cai em /unauthorized: a fixture precisa conceder
+  // o papel que a rota exige (admin passa em todas as rotas do app).
+  await page.route(/\/rest\/v1\/user_roles(\?|$)/, (rota) =>
+    rota.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        { user_id: USUARIO_FIXTURE, role: 'admin', is_active: true, expires_at: null },
+      ]),
+    }),
+  );
+  const regexTabelas = new RegExp(`/rest/v1/(${TABELAS_VAZIAS.join('|')})(\\?|$)`);
+  await page.route(regexTabelas, (rota) => {
+    const tabela = rota.request().url().match(/\/rest\/v1\/([a-z_]+)/)?.[1] ?? '';
+    const corpo = linhas[tabela] ?? [];
+    // `count: 'exact'` (head:true) le o total do Content-Range, nao do corpo.
+    const faixa = corpo.length === 0 ? '0-0/0' : `0-${corpo.length - 1}/${corpo.length}`;
+    return rota.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'content-range': faixa },
+      body: JSON.stringify(corpo),
+    });
+  });
+  await page.route(/\/auth\/v1\/user(\?|$)/, (rota) =>
+    rota.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ id: USUARIO_FIXTURE, factors: [], aud: 'authenticated' }),
+    }),
+  );
+}
+
+/**
+ * Abre a rota com sessão (real, se injetada; sintética caso contrário).
+ * Devolve `false` só quando a autenticação não pode ser estabelecida.
+ */
+export async function abrirFluxo(
+  page: Page,
+  rota: string,
+  linhas: LinhasFixture = {},
+): Promise<boolean> {
+  await instalarFixtures(page, linhas);
+  const sessao = getInjectedSession() ?? sessaoSintetica();
+  await restoreSession(page, sessao);
+  await page.goto(rota);
+  await expect(page.getByText('Verificando autenticação...')).toHaveCount(0, { timeout: 30_000 });
+  return !page.url().includes('/auth');
+}
+
+export const MOTIVO_SEM_ACESSO =
+  'A rota de negócio não abriu autenticada neste ambiente (redirecionou para /auth).';
+
+export function exigirAcesso(abriu: boolean): void {
+  test.skip(!abriu, MOTIVO_SEM_ACESSO);
+}
