@@ -7,6 +7,7 @@ import { uniqueTopic } from '@/lib/realtimeTopic';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
+import { QueryState } from '@/components/ui/query-state';
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { format, formatDistanceToNow } from "date-fns";
@@ -149,17 +150,17 @@ export function PasswordResetApprovalsPage() {
           </div>
         </CardHeader>
         <CardContent>
-          {isLoading ? (
-            <div className="text-center py-8 text-muted-foreground">Carregando...</div>
-          ) : error ? (
-            <div className="text-center py-12">
-              <AlertTriangle className="h-12 w-12 text-destructive mx-auto mb-4" />
-              <h3 className="font-semibold text-lg">Não foi possível carregar as solicitações</h3>
-              <p className="text-sm text-muted-foreground mt-1">{error.message}</p>
-              <Button variant="outline" size="sm" className="mt-4" onClick={() => refetch()}><RefreshCw className="h-4 w-4 mr-2" />Tentar novamente</Button>
-            </div>
-          ) : filteredRequests.length === 0 ? (
-            <div className="text-center py-12"><KeyRound className="h-12 w-12 text-muted-foreground mx-auto mb-4" /><h3 className="font-semibold text-lg">Nenhuma solicitação</h3></div>
+          {isLoading || error || filteredRequests.length === 0 ? (
+            <QueryState
+              isLoading={isLoading}
+              isError={!!error}
+              isEmpty={filteredRequests.length === 0}
+              error={error}
+              onRetry={() => { void refetch(); }}
+              loadingText="Carregando solicitações..."
+              errorText="Não foi possível carregar as solicitações"
+              emptyText="Nenhuma solicitação de redefinição de senha"
+            />
           ) : (
             <div className="rounded-md border">
               <Table>

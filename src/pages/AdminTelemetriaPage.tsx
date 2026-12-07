@@ -13,9 +13,9 @@ import {
   Activity, AlertTriangle, Clock, Database, RefreshCw,
   Zap, Trash2, Download, FileText, CalendarIcon,
 } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { ContractVersionUsagePanel } from "@/components/admin/telemetry/ContractVersionUsagePanel";
+import { QueryState } from '@/components/ui/query-state';
 import { toast } from "sonner";
 import { DayPicker } from "react-day-picker";
 import { cn } from "@/lib/utils";
@@ -442,25 +442,17 @@ export default function AdminTelemetriaPage() {
       {/* Table */}
       <Card>
         <CardContent className="p-0">
-          {isLoading ? (
-            <div className="p-4 space-y-3">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <Skeleton key={i} className="h-12 w-full" />
-              ))}
-            </div>
-          ) : error ? (
-            <div className="text-center py-16">
-              <AlertTriangle className="h-10 w-10 mx-auto mb-3 text-destructive" />
-              <p className="font-medium text-foreground">Não foi possível carregar a telemetria</p>
-              <p className="text-sm text-muted-foreground mt-1">{error.message}</p>
-              <Button variant="outline" size="sm" className="mt-4" onClick={() => refetch()}>Tentar novamente</Button>
-            </div>
-          ) : rows.length === 0 ? (
-            <div className="text-center py-16 text-muted-foreground">
-              <Activity className="h-12 w-12 mx-auto mb-3 opacity-30" />
-              <p className="font-medium">Nenhuma query lenta registrada</p>
-              <p className="text-sm mt-1">Isso é bom! O sistema está performando bem.</p>
-            </div>
+          {isLoading || error || rows.length === 0 ? (
+            <QueryState
+              isLoading={isLoading}
+              isError={!!error}
+              isEmpty={rows.length === 0}
+              error={error}
+              onRetry={() => { void refetch(); }}
+              loadingText="Carregando telemetria..."
+              errorText="Não foi possível carregar a telemetria"
+              emptyText="Nenhuma query lenta registrada — o sistema está performando bem."
+            />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm tabela-responsiva">

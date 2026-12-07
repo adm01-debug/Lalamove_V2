@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { QueryState } from '@/components/ui/query-state';
 import {
   Bug, AlertTriangle, AlertOctagon, Search, CheckCircle2,
   XCircle, Clock, Eye, EyeOff, RefreshCw, BarChart3, Layers
@@ -285,18 +286,14 @@ export default function ErrorMonitoringPage() {
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <div className="space-y-3">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Skeleton key={i} className="h-20" />
-              ))}
-            </div>
+            <QueryState isLoading loadingText="Carregando erros..." />
           ) : logsError ? (
-            <div className="flex flex-col items-center justify-center py-16">
-              <AlertTriangle className="h-12 w-12 mb-3 text-destructive" />
-              <p className="text-lg font-medium">Não foi possível carregar os erros</p>
-              <p className="text-sm text-muted-foreground mt-1">{logsError.message}</p>
-              <Button variant="outline" size="sm" className="mt-4" onClick={() => refetch()}>Tentar novamente</Button>
-            </div>
+            <QueryState
+              isError
+              error={logsError}
+              onRetry={() => { void refetch(); }}
+              errorText="Não foi possível carregar os erros"
+            />
           ) : errors?.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
               <CheckCircle2 className="h-12 w-12 mb-3 text-primary" />

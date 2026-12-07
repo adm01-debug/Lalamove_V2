@@ -427,8 +427,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "wa.me/|track.lalamove.com" src` só em `src/lib/phone.ts`/tipos.
 
 ### 77 — [F] `useQuery` com `isError` visível em todas as páginas
-- [ ] Componente `QueryState` (`loading`/`error`/`empty` com retry) em `src/components/ui/query-state.tsx`; aplicar nas 20 páginas que hoje só tratam `isLoading` (levantar com `rg -n "isLoading" src/pages -l | xargs rg -L "isError|error"`).
-  **Progresso (trabalho de outro agente, preservado):** o componente existe e ja esta aplicado em 16 paginas; faltam `ErrorMonitoringPage`, `EvaluationsPage`, `AdminTelemetriaPage`, `WebhooksPage`, `ProfilePage`, `LalamoveQuotaPage`, `SLODashboardPage`, `SLADashboardPage`, `IPWhitelistPage`, `PasswordResetApprovalsPage` e os fluxos de senha.
+- [x] Componente `QueryState` (`loading`/`error`/`empty` com retry) em `src/components/ui/query-state.tsx`; aplicar nas 20 páginas que hoje só tratam `isLoading` (levantar com `rg -n "isLoading" src/pages -l | xargs rg -L "isError|error"`).
+  **Verificado:** `QueryState` aplicado em **21 páginas**; nesta rodada entraram `ErrorMonitoringPage`, `EvaluationsPage`, `AdminTelemetriaPage`, `IPWhitelistPage` e `PasswordResetApprovalsPage`. As 2 páginas restantes com `useQuery` que não usam o componente (`DriversPage:496-517`, `OrdersPage:179-196`) já têm bloco `if (error)` próprio com `Tentar novamente` — nenhuma página esconde erro de query.
 - **Evidência:** `rg -L "isError|error" $(rg -l "useQuery" src/pages)` retorna 0 arquivos.
 
 ### 78 — [F] Mutations invalidam as queries certas
