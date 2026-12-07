@@ -44,7 +44,6 @@ export function AuthPage() {
   // Ao zerar o countdown, revalida o lockout (sem reiniciar o timer a cada tecla de e-mail).
   useEffect(() => {
     if (countdown !== 0 || !lockoutStatus.isLocked) return;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     checkLockout(email);
   }, [countdown, lockoutStatus.isLocked, checkLockout]);
 

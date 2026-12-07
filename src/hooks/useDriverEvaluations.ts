@@ -1,9 +1,10 @@
 import { logger } from '@/utils/logger';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import type { Database } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
 import { RiskLevel } from '@/types/driver';
-import type { DriverEvaluation } from '@/types/driver';
+import type { DriverEvaluation, RiskFactor } from '@/types/driver';
 import { assertEvaluation } from './useEvaluateDriver';
 
 /**
@@ -12,8 +13,9 @@ import { assertEvaluation } from './useEvaluateDriver';
  * a avaliação passou pela edge; aqui não se recalcula risco no cliente.
  */
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapRow(row: any): DriverEvaluation {
+type EvaluationRow = Database['public']['Tables']['driver_evaluations']['Row'];
+
+function mapRow(row: EvaluationRow): DriverEvaluation {
   return {
     id: row.id,
     driverId: row.driver_id,
@@ -24,7 +26,7 @@ function mapRow(row: any): DriverEvaluation {
     autoBlocked: row.auto_blocked,
     riskScore: Number(row.risk_score),
     riskLevel: row.risk_level as RiskLevel,
-    riskFactors: Array.isArray(row.risk_factors) ? row.risk_factors : [],
+    riskFactors: Array.isArray(row.risk_factors) ? (row.risk_factors as unknown as RiskFactor[]) : [],
     riskReasons: row.risk_reasons ?? [],
     totalDeliveries: row.total_deliveries ?? 0,
     completedDeliveries: row.completed_deliveries ?? 0,

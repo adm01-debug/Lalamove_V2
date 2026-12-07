@@ -171,6 +171,7 @@ export default function ContactsPage() {
       </div>
 
       <EditContactDialog
+        key={editing?.id ?? 'closed'}
         contact={editing}
         onClose={() => setEditing(null)}
         onSave={async (patch) => {
@@ -236,21 +237,11 @@ interface EditContactDialogProps {
 }
 
 function EditContactDialog({ contact, onClose, onSave, busy }: EditContactDialogProps) {
-  const [name, setName] = useState('');
-  const [address, setAddress] = useState('');
-  const [kind, setKind] = useState<ContactKind>('both');
-
-  // Sincroniza quando abre com novo contato
-  useEffect(() => {
-    if (contact) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setName(contact.name);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setAddress(contact.address ?? '');
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setKind(contact.kind);
-    }
-  }, [contact]);
+  // Estado inicial vem do contato; o pai remonta via `key={contact.id}`, entao nao
+  // e preciso sincronizar com useEffect.
+  const [name, setName] = useState(contact?.name ?? '');
+  const [address, setAddress] = useState(contact?.address ?? '');
+  const [kind, setKind] = useState<ContactKind>(contact?.kind ?? 'both');
 
   const canSave = name.trim().length > 0 && !busy;
 

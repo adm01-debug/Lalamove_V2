@@ -1,4 +1,4 @@
-import { forwardRef, ReactNode, KeyboardEvent } from 'react';
+import { forwardRef, useId, ReactNode, KeyboardEvent } from 'react';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './card';
 
@@ -43,6 +43,8 @@ export const AccessibleCard = forwardRef<HTMLDivElement, AccessibleCardProps>(
     },
     ref
   ) => {
+    const baseId = useId();
+
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
       if (onClick && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
@@ -51,10 +53,8 @@ export const AccessibleCard = forwardRef<HTMLDivElement, AccessibleCardProps>(
       onKeyDown?.(e);
     };
 
-    // eslint-disable-next-line react-hooks/purity
-    const titleId = title ? `card-title-${Math.random().toString(36).substr(2, 9)}` : undefined;
-    // eslint-disable-next-line react-hooks/purity
-    const descId = description ? `card-desc-${Math.random().toString(36).substr(2, 9)}` : undefined;
+    const titleId = title ? `card-title-${baseId}` : undefined;
+    const descId = description ? `card-desc-${baseId}` : undefined;
 
     return (
       <Card

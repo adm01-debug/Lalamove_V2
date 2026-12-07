@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Battery, Wifi, Navigation, Shield, Clock, Zap, Sun, ExternalLink, Eye, MessageSquare, AlertTriangle } from 'lucide-react';
@@ -37,13 +38,12 @@ export function MapHUD({
   trend = 'stable'
 }: MapHUDProps) {
   const { t } = useTranslation();
+  // Simulated real-time metrics for "Excellence" — sorteados por pedido e nao a
+  // cada render (antes os valores piscavam a cada re-render).
+  const [batteryLevel] = useState(() => Math.floor(Math.random() * 20) + 75);
+  const [signalStrength] = useState(() => Math.floor(Math.random() * 15) + 85);
   if (!selectedTracking) return null;
 
-  // Simulated real-time metrics for "Excellence"
-  // eslint-disable-next-line react-hooks/purity
-  const batteryLevel = Math.floor(Math.random() * 20) + 75;
-  // eslint-disable-next-line react-hooks/purity
-  const signalStrength = Math.floor(Math.random() * 15) + 85;
   const temperature = 24;
   const riskLevel = selectedTracking.is_on_route ? 'Baixo' : 'Alto';
   // Etapa 77: badge de ETA + distancia ate a proxima parada. `--` quando o

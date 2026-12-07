@@ -97,6 +97,13 @@ export function DashboardRedesigned() {
   const isMobile = useIsMobile();
   const { announce } = useAnnounce();
   const [liveMessage, setLiveMessage] = useState('');
+  // Relogio estavel por render: `Date.now()` direto no useMemo e impuro (a sparkline
+  // recalculava a janela a cada re-render sem o dado mudar).
+  const [nowTick, setNowTick] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNowTick(Date.now()), 60_000);
+    return () => clearInterval(id);
+  }, []);
   
   const { data: stats, isLoading: statsLoading, isError: statsError, refetch: refetchStats } = useDashboardStats();
   const { data: ordersData, isLoading: ordersLoading, isError: ordersError, refetch: refetchOrders } = useRecentOrders();
@@ -134,8 +141,7 @@ export function DashboardRedesigned() {
   const ordersSparkline = useMemo(() => {
     const orders = ordersData?.orders ?? [];
     if (orders.length === 0) return [0, 0, 0, 0, 0];
-    // eslint-disable-next-line react-hooks/purity
-    const now = Date.now();
+    const now = nowTick;
     return [4, 3, 2, 1, 0].map(hoursAgo => {
       const from = now - (hoursAgo + 1) * 3600000;
       const to = now - hoursAgo * 3600000;
@@ -144,13 +150,12 @@ export function DashboardRedesigned() {
         return t >= from && t < to;
       }).length;
     });
-  }, [ordersData]);
+  }, [ordersData, nowTick]);
 
   const completionSparkline = useMemo(() => {
     const orders = ordersData?.orders ?? [];
     if (orders.length === 0) return [0, 0, 0, 0, 0];
-    // eslint-disable-next-line react-hooks/purity
-    const now = Date.now();
+    const now = nowTick;
     return [4, 3, 2, 1, 0].map(hoursAgo => {
       const from = now - (hoursAgo + 1) * 3600000;
       const to = now - hoursAgo * 3600000;
@@ -159,7 +164,7 @@ export function DashboardRedesigned() {
         return t >= from && t < to && o.status === 'COMPLETED';
       }).length;
     });
-  }, [ordersData]);
+  }, [ordersData, nowTick]);
 
   // Compute dynamic counts from real data
   const highRiskDriversCount = useMemo(() => {
@@ -172,14 +177,13 @@ export function DashboardRedesigned() {
     const activeOrders = ordersData?.orders?.filter(o => 
       ['ON_GOING', 'PICKED_UP'].includes(o.status) && o.estimatedDelivery
     ) ?? [];
-    // eslint-disable-next-line react-hooks/purity
-    const now = Date.now();
+    const now = nowTick;
     return activeOrders.filter(o => {
       const eta = new Date(o.estimatedDelivery!).getTime();
       const remaining = eta - now;
       return remaining > 0 && remaining < 30 * 60 * 1000; // within 30 min
     }).length;
-  }, [ordersData]);
+  }, [ordersData, nowTick]);
 
   // Dynamic prediction based on current data
   const s = stats ?? defaultStats;
