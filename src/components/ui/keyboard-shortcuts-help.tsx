@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, forwardRef } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 // HighlightText removed
 import { motion, AnimatePresence } from 'framer-motion';
@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 
 import { SHORTCUTS, SHORTCUT_CATEGORY_ORDER, type ShortcutEntry } from '@/lib/shortcuts';
 
-export const KeyboardShortcutsHelp = forwardRef<HTMLDivElement>(function KeyboardShortcutsHelp(_props, _ref) {
+export function KeyboardShortcutsHelp() {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
 
@@ -155,7 +155,7 @@ export const KeyboardShortcutsHelp = forwardRef<HTMLDivElement>(function Keyboar
       </Dialog>
     </>
   );
-});
+}
 
 interface KeyComboProps {
   keys: string;
