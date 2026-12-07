@@ -141,6 +141,10 @@ export function StaticImageTab() {
             <img
               src={result.image}
               alt="Mapa estático"
+              width={640}
+              height={400}
+              loading="lazy"
+              decoding="async"
               className="w-full rounded-lg border border-border/50"
               style={{ maxHeight: 500 }}
             />

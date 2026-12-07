@@ -255,21 +255,21 @@ export function SystemHealthPage() {
           {renderComponentCard(
             'Lalamove',
             health.externalAPIs.lalamove,
-            <img src="/lalamove-icon.svg" className="w-5 h-5" alt="Lalamove" />,
+            <img src="/lalamove-icon.svg" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" alt="Lalamove" />,
             'Delivery API'
           )}
 
           {renderComponentCard(
             'Bitrix24',
             health.externalAPIs.bitrix24,
-            <img src="/bitrix24-icon.svg" className="w-5 h-5" alt="Bitrix24" />,
+            <img src="/bitrix24-icon.svg" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" alt="Bitrix24" />,
             'CRM Integration'
           )}
 
           {renderComponentCard(
             'Evolution API',
             health.externalAPIs.evolutionApi,
-            <img src="/whatsapp-icon.svg" className="w-5 h-5" alt="WhatsApp" />,
+            <img src="/whatsapp-icon.svg" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" alt="WhatsApp" />,
             'WhatsApp Gateway'
           )}
 

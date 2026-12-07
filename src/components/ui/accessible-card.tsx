@@ -56,6 +56,7 @@ export const AccessibleCard = forwardRef<HTMLDivElement, AccessibleCardProps>(
     const titleId = title ? `card-title-${baseId}` : undefined;
     const descId = description ? `card-desc-${baseId}` : undefined;
 
+
     return (
       <Card
         ref={ref}

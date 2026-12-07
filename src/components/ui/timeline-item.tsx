@@ -256,6 +256,10 @@ export function TimelineItem({
                   <img
                     src={event.user.avatar}
                     alt={event.user.name}
+                    width={16}
+                    height={16}
+                    loading="lazy"
+                    decoding="async"
                     className="w-4 h-4 rounded-full"
                   />
                 ) : (
