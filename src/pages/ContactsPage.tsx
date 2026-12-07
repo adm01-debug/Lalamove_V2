@@ -31,7 +31,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { toast } from 'sonner';
-import { maskBrazilianPhone } from '@/lib/phone';
+import { maskBrazilianPhone } from '@/lib/masks';
 import { QueryState } from '@/components/ui/query-state';
 import { mensagemDeErro } from '@/lib/edge-error';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';

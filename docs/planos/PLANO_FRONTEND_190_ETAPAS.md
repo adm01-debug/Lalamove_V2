@@ -722,7 +722,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "useForm\\(" src | wc -l` ≥ 8; `react-hook-form` deixa de ser dependência sem uso.
 
 ### 138 — [F] Máscaras e validação de telefone, CEP e moeda
-- [ ] `src/lib/masks.ts` (telefone E.164 via `src/lib/phone.ts`, CEP, BRL) usados nos campos de contato/remetente/destinatário.
+- [x] `src/lib/masks.ts` (telefone E.164 via `src/lib/phone.ts`, CEP, BRL) usados nos campos de contato/remetente/destinatário.
+    **Entregue:** `src/lib/masks.ts` é a fachada única das três máscaras — reexporta `phone.ts` e `cep.ts` (que continuam sendo a implementação) e expõe `maskBRLInput`/`parseBRLInput`, que nascem em `money.ts` porque é a mesma unidade que arredonda centavos no resto do sistema. Os campos de remetente, destinatário, contato e CEP passaram a importar `@/lib/masks`, então ninguém reimplementa formatação. O bônus de prioridade (`OrderActions.tsx`) deixou de ser `type="number"`: em teclado pt-BR a vírgula é valor inválido e o campo chegava **vazio** ao backend; agora digitar `5` forma `R$ 0,05` e `parseBRLInput` entrega `"5.00"` para a Edge Function. Testes: 4 casos novos em `money.test.ts` (formação da esquerda, letra descartada, corte em 9 dígitos, ida-e-volta do número).
 - **Evidência:** `(11) 9…` salva como `+5511…`; letra em CEP é rejeitada.
 
 ### 139 — [x] [F] Ações destrutivas com `AlertDialog` (sem `confirm()`)
@@ -994,4 +995,5 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 22/11/2026 | 0/190 | Plano criado. |
 | 22/11/2026 | 12/190 | Bloco 1: **as 26 Edge Functions com entrada passaram a validar payload** (etapas 21–31 e 37). `job-worker` valida só o envelope de propósito (um 422 antes de `processJob` deixaria o job preso na fila) e `lalamove-api`/`lalamove-uapi` validam o input mesclado query+corpo, porque é assim que o gateway chama. 213 testes de contrato verdes. Faltam 32–36 e 38–45. |
 | 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
+| 08/12/2026 | 106/190 | Etapa 133 (registro unico dos atalhos, sem `Ctrl+K` fantasma) e 138 (fachada `src/lib/masks.ts` + mascara de moeda no bonus de prioridade) entregues. Em revisao: 135 (alto contraste pedido pelo SO) e 116/132/114 (autofocus, tabela de atalhos, formularios). Restam os blocos de formularios (136-137), paginacao (106) e a quebra dos componentes grandes (166-169). |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
