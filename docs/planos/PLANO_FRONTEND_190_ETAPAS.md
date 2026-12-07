@@ -280,8 +280,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `grep -c "✅" docs/API_CONTRACTS.md` = 27; a tabela bate 1-a-1 com `CONTRACT_REGISTRY` (diff de nomes vazio). Ao conferir, achei duas divergências que a doc escondia: `apply-fixes` e `seed-fix-rls` apareciam como ✅ sem usar a camada (`grep -c "validateContract\|getSchema"` = 0) e `login-guard`/`passkey-login`, que usam, estavam fora. A tabela foi corrigida e as 4 edges sem contrato foram documentadas numa nota com o motivo. `login-guard` tinha schema no registro desde a etapa 123 mas seguia validando com uma cópia local e respondendo `400 {error:"invalid_request"}`; passou a usar `parseJsonBody` + `validateContract` + `errorResponse` (422 no formato único). `contract.test.ts` 221/221, `tsc --noEmit` 0, `deno lint` 0.
 
 ### 45 — [C] Guard de CI: nenhuma edge nova sem contrato 🔒
-- [ ] `scripts/ci/check-edge-contracts.mjs`: falha se existir `supabase/functions/<x>/index.ts` sem `_shared/contract.ts` ou sem entrada em `CONTRACT_REGISTRY`; teste `.unit.mjs`; ligado no job `lint-and-typecheck`.
-- **Evidência:** criar edge de teste sem contrato → CI vermelha.
+- [x] `scripts/ci/check-edge-contracts.mjs`: falha se existir `supabase/functions/<x>/index.ts` sem `_shared/contract.ts` ou sem entrada em `CONTRACT_REGISTRY`; teste `.unit.mjs`; ligado no job `lint-and-typecheck`.
+- **Evidência:** `node scripts/ci/check-edge-contracts.mjs` → `OK — 33 edges, 27 contratos no registro, nenhum orfao`; `node --test scripts/ci/check-edge-contracts.unit.mjs` → 9/9 (inclui o caso "edge nova que le JSON e nao esta no registro e acusada", que e o vermelho pedido, montado em disco temporario); `actionlint` 0 erros. O guard tambem pega o sentido inverso (`registro-orfao`) e revoga sozinho qualquer dispensa no dia em que a edge passar a interpretar o corpo como JSON (`dispensa-invalida`).
 
 ## Bloco 2 — Rotas, RBAC e navegação (46–60)
 

@@ -248,6 +248,10 @@ jobs:
         run: node scripts/ci/check-i18n-parity.mjs
       - name: Bundle inicial dentro do budget
         run: node scripts/ci/bundle-budget.mjs
+      # Etapa 45: o teste de contrato parte do REGISTRO, entao uma edge nova que
+      # nunca foi registrada passava liso. Esta guarda comeca pelo disco.
+      - name: Nenhuma Edge Function nova sem contrato
+        run: node scripts/ci/check-edge-contracts.mjs
 
   # Etapa 111 (M-032): a migration era aplicada a mao, digitando o nome do arquivo,
   # enquanto o codigo subia sozinho no merge. Esquecer nao dava erro: dava codigo novo
