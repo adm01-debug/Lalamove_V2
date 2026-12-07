@@ -81,7 +81,7 @@ export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, 
           </div>
           <div className="space-y-2">
             <Label>Condição</Label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <Select value={formData.condition.field} onValueChange={(value) => setFormData({ ...formData, condition: { ...formData.condition, field: value } })}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>{FIELD_OPTIONS.map(opt => <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>)}</SelectContent>

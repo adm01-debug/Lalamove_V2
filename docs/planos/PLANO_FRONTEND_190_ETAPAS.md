@@ -694,8 +694,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** o `<Table>` do shadcn (`src/components/ui/table.tsx:7`) já embrulha a tabela em `overflow-auto`, então as 12 telas que usam o componente nunca estouram a página. `OrdersTable` e `DriversPage` já tinham versão em cards no mobile. Faltavam as duas tabelas HTML cruas — `WebhooksPage` e `AdminTelemetriaPage` — que exigiam rolagem lateral no celular. Em vez de duplicar o markup de cada linha numa versão mobile, criei a classe `.tabela-responsiva` em `src/index.css`: abaixo de 768 px a tabela vira lista de cards e cada `<td>` mostra o próprio cabeçalho via `data-label`, sem mudar o HTML do desktop. Confirmado no CSS compilado que as regras saem dentro de `@media (max-width:767px)`. 147 arquivos / 1525 testes, tsc 0, `eslint .` 0 erros, `vite build` ok.
 
 ### 144 — [F] Grids com breakpoints
-- [ ] `rg -n "grid-cols-[3-9]" src | rg -v "md:|lg:"` → adicionar `grid-cols-1 md:grid-cols-N`.
-- **Evidência:** comando retorna 0.
+- [x] `rg -n "grid-cols-[3-9]" src | rg -v "md:|lg:"` → adicionar `grid-cols-1 md:grid-cols-N`.
+- **Evidência:** eram 12 ocorrências; 10 ganharam breakpoint — abas em 2×2 (`UserPreferencesPage`) e empilhadas (`NotificationPreferences`), esqueletos de cartão (`PermissionsPage`, `IPWhitelistPage`), formulário de 3 campos (`RiskRulesPage.dialogs`, `CepQuickFill`) e blocos de métricas (`EvaluationDetails`, `MapMatchingTab`, `SLADashboardPage`, `ImportCSVDialog`). Sobram 2, ambas intencionais: `MobileBottomNav.tsx:278` e `MapHUD.tsx:107` são componentes desenhados para tela estreita, onde 3 colunas cabem. tsc 0, `eslint .` 0 erros, 147 arquivos / 1525 testes.
 
 ### 145 — [F] Diálogos que cabem em 360 px
 - [ ] `NewOrderDialog`, `OrderDetailModal`, `MapsSettingsPage` dialogs: `max-h-[90dvh] overflow-y-auto`, `w-[calc(100vw-2rem)] sm:max-w-lg`; footer fixo.

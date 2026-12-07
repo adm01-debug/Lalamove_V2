@@ -93,7 +93,7 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
             {base.bairro ? `${base.bairro}, ` : ''}
             {base.cidade} - {base.uf}
           </p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div className="space-y-1">
               <Label className="text-[11px]">Número</Label>
               <Input

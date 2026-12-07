@@ -356,7 +356,7 @@ export const NotificationPreferences = ({ trigger }: NotificationPreferencesProp
         </div>
 
         <Tabs defaultValue="sounds" className="mt-6">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto gap-1">
             <TabsTrigger value="sounds" className="gap-1.5">
               <Volume2 className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Sons</span>

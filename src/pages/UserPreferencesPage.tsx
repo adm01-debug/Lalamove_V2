@@ -80,7 +80,7 @@ export default function UserPreferencesPage() {
       </motion.div>
 
       <Tabs defaultValue="appearance" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto gap-1">
           <TabsTrigger value="appearance" className="gap-2">
             <Palette className="w-4 h-4" />
             <span className="hidden sm:inline">{t('settings.appearance', 'Aparência')}</span>

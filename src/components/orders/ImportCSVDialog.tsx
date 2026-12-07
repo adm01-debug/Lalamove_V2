@@ -298,7 +298,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
               <p className="font-medium text-foreground">
                 Resultado da importação{cancelled ? ' (interrompida)' : ''}
               </p>
-              <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                 <div className="p-2 rounded-lg bg-muted/50">
                   <p className="text-lg font-bold text-foreground">{result.total}</p>
                   <p className="text-xs text-muted-foreground">Total</p>

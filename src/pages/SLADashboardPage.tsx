@@ -123,7 +123,7 @@ export function SLADashboardPage() {
                 </Badge>
               </div>
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
               <div>
                 <p className="text-2xl font-bold text-success">{metrics.onTimeDeliveries}</p>
                 <p className="text-xs text-muted-foreground">No Prazo</p>
