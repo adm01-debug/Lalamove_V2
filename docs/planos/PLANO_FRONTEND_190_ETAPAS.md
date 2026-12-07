@@ -855,16 +855,16 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `src/pages/*` só compõem features; mapa-repo descreve a árvore nova.
 
 ### 178 — [F] Comentários "MVP"/"simulated" eliminados
-- [ ] `BatchActionsToolbar.tsx:36-37`, `MapHUD.tsx:45`: implementar ou remover o trecho.
-- **Evidência:** `rg -in "in a real app|simulated|mock" src/components src/pages` retorna 0.
+- [x] `BatchActionsToolbar.tsx`, `MapHUD.tsx`: trechos fabricados removidos ou implementados de verdade.
+- **Evidência (`d057db1c`):** `rg -in "in a real app|simulated|mock" src/components src/pages` retorna 0. O `MapHUD` exibia bateria e sinal gerados por `Math.random()` (persistidos por pedido, então pareciam reais) e clima fixo — trocado por "Último sinal de GPS", a idade de `last_updated` com alerta acima de 120 s. O envio em lote do WhatsApp agendava `setTimeout` que continuavam vivos após fechar a barra e abria um `confirm()` por pedido — agora os timers são cancelados ao limpar a seleção e o envio é sequencial sem diálogo bloqueante.
 
 ### 179 — [C] `knip`/`ts-prune` no CI 🔒
 - [ ] Job que falha em export/arquivo/dependência não usada.
 - **Evidência:** CI vermelha ao adicionar hook sem uso.
 
 ### 180 — [F] ADR das decisões de front
-- [ ] `docs/adr/00XX-frontend-rbac-mfa.md`, `00XX-contratos-edge-v2.md`, `00XX-bundle-e-lazy.md` registrando D1–D8.
-- **Evidência:** 3 ADRs linkados em `docs/ARCHITECTURE.md`.
+- [x] `docs/adr/003-frontend-rbac-mfa.md`, `004-contratos-edge-v2.md`, `005-bundle-e-lazy.md` registrando D1–D8.
+- **Evidência:** 3 ADRs linkados em `docs/ARCHITECTURE.md`; cada afirmativa foi conferida no código (`is_aal2()` em `20260516112923_*.sql:2`, `x-contract-version` em `_shared/contract.ts:72`, `sourcemap: false` em `vite.config.ts:36`, 56 rotas por `lazyWithRetry` em `App.tsx`).
 
 ## Bloco 9 — Testes e qualidade contínua (181–190)
 

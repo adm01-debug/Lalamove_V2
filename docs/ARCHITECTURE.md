@@ -812,6 +812,14 @@ sequenceDiagram
 
 ## 🧠 Decisões de Arquitetura
 
+Os registros formais ficam em [`docs/adr/`](./adr/):
+
+- [ADR 001 — Arquitetura de segurança RLS-First](./adr/001-rls-first-architecture.md)
+- [ADR 002 — Particionamento de `driver_locations`](./adr/002-driver-locations-partitioning.md)
+- [ADR 003 — RBAC no front-end subordinado ao MFA (AAL2)](./adr/003-frontend-rbac-mfa.md)
+- [ADR 004 — Contrato de erro versionado nas Edge Functions](./adr/004-contratos-edge-v2.md)
+- [ADR 005 — Bundle fatiado e rotas sempre lazy](./adr/005-bundle-e-lazy.md)
+
 ### Por que Supabase?
 
 **Vantagens:**
