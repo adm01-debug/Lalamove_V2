@@ -27,8 +27,14 @@ import {
   assertEquals,
   assertExists,
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { ERROR_CODES } from "./contract.ts";
-import type { ContractName } from "./schemas.ts";
+import { ERROR_CODES, validateContract } from "./contract.ts";
+import { WRONG_TYPE } from "./contract.test.ts";
+import {
+  CONTRACT_REGISTRY,
+  type ContractName,
+  getSchema,
+  OPTIONAL_BODY_CONTRACTS,
+} from "./schemas.ts";
 
 const SUPABASE_URL = Deno.env.get("VITE_SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("VITE_SUPABASE_PUBLISHABLE_KEY")!;
@@ -98,59 +104,25 @@ interface FnCase {
   needsLovableKey?: boolean;
 }
 
-const CASES: FnCase[] = [
-  {
-    fn: "evaluate-driver",
-    missing: {},
-    wrongType: { driverId: "d1", rating: "cinco" },
-    wrongTypeField: "rating",
-    validSafe: { driverId: "__inexistente_integration_test__" },
-  },
-  {
-    fn: "check-external-api",
-    missing: {},
-    wrongType: { service: 12345 },
-    wrongTypeField: "service",
-    validSafe: { service: "mapbox" },
-  },
-  {
-    fn: "send-notification",
-    missing: {},
-    wrongType: {
-      alert_id: "a1",
-      type: "STOP",
-      severity: "FATAL", // enum inválido
-      title: "t",
-      message: "m",
-    },
-    wrongTypeField: "severity",
-  },
-  {
-    fn: "new-device-alert",
-    missing: {},
-    wrongType: {
-      userId: "u1",
-      userEmail: "nao-e-email",
-      deviceFingerprint: "fp",
-      ipAddress: "1.2.3.4",
-      userAgent: "UA",
-    },
-    wrongTypeField: "userEmail",
-  },
-  {
-    fn: "route-analyzer",
-    missing: {},
-    wrongType: { action: "acao-inexistente" },
-    wrongTypeField: "action",
-    needsLovableKey: true, // LOVABLE_API_KEY precisa estar configurada na Edge Function
-  },
-  {
-    fn: "test-notification",
-    missing: {},
-    wrongType: { channel: "sms", alertType: "STOP" }, // canal fora do enum
-    wrongTypeField: "channel",
-  },
-];
+// Etapa 38: os casos derivam do REGISTRO (`CONTRACT_REGISTRY`), nao de uma
+// lista escrita a mao. Antes eram 6 contratos cobertos de 27 — uma edge nova
+// entrava no registro e nunca era exercitada por I/O. `wrongType` vem de
+// `WRONG_TYPE` (contract.test.ts): fonte unica, sem fixture duplicada.
+const VALID_SAFE: Partial<Record<ContractName, unknown>> = {
+  "evaluate-driver": { driverId: "__inexistente_integration_test__" },
+  "check-external-api": { service: "mapbox" },
+};
+
+const CASES: FnCase[] = (Object.keys(CONTRACT_REGISTRY) as ContractName[]).map((fn) => ({
+  fn,
+  // Contrato de corpo opcional nao tem campo obrigatorio: o caso equivalente e
+  // um corpo que nao e objeto (mesma regra de OPTIONAL_BODY_CONTRACTS).
+  missing: OPTIONAL_BODY_CONTRACTS.includes(fn) ? "nao-e-objeto" : {},
+  wrongType: WRONG_TYPE[fn].payload,
+  wrongTypeField: WRONG_TYPE[fn].field,
+  validSafe: VALID_SAFE[fn],
+  needsLovableKey: fn === "route-analyzer",
+}));
 
 // ── Autenticação de teste ─────────────────────────────────────────────────────
 // A chave anônima NÃO passa pelo gate de papel, e desde a etapa C-003 as edges de
@@ -191,6 +163,35 @@ function semAuth(c: FnCase): string | null {
 
 /** Headers da sessão de teste, preservando os que o caso já pediu. */
 const comSessao = { Authorization: `Bearer ${adminToken}` };
+
+// ── 0. Paridade: todo contrato do registro tem caso, e o caso e valido ────────
+//        (em memoria, sem rede: roda em qualquer ambiente, inclusive offline)
+
+Deno.test("[I/O] todo contrato do registro tem caso missing e wrongType validos", () => {
+  const nomes = Object.keys(CONTRACT_REGISTRY) as ContractName[];
+  assertEquals(CASES.length, nomes.length, "um caso por contrato do registro");
+
+  const semCaso = nomes.filter((n) => !CASES.some((c) => c.fn === n));
+  assertEquals(semCaso, [], "contratos sem caso de integracao");
+
+  const quebrados: string[] = [];
+  for (const c of CASES) {
+    // O caso tem de produzir 422 LOCALMENTE; se nao produz, ele nao testa nada
+    // e a integracao passaria verde sem provar a rejeicao.
+    const rMissing = validateContract(getSchema(c.fn, "v1"), c.missing, "v1");
+    if (rMissing.ok) quebrados.push(`${c.fn}: missing deveria falhar`);
+    const rTipo = validateContract(getSchema(c.fn, "v1"), c.wrongType, "v1");
+    if (rTipo.ok) {
+      quebrados.push(`${c.fn}: wrongType deveria falhar`);
+    } else {
+      const campos = (rTipo.body.error.fields ?? []).map((f) => f.field);
+      if (!campos.includes(c.wrongTypeField)) {
+        quebrados.push(`${c.fn}: wrongType deveria acusar '${c.wrongTypeField}', acusou ${campos.join(",")}`);
+      }
+    }
+  }
+  assertEquals(quebrados, []);
+});
 
 // ── 1. Campo ausente → 422 no formato único ───────────────────────────────────
 
