@@ -10,6 +10,7 @@ import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shield, AlertTriangle, CheckCircle2, XCircle, Clock, History, Loader2, RefreshCw, Zap, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
 import { usePendingApprovals, useApprovalHistory, useApprovalStats, useApprovalActions } from '@/hooks/usePendingApprovals';
+import { useApprovalAchievements } from '@/hooks/useAchievementsSystem';
 import { useApprovalRealtime } from '@/hooks/useApprovalRealtime';
 import { DriverApproval } from '@/types';
 import { cn } from '@/lib/utils';
@@ -40,6 +41,7 @@ export function ApprovalsPage() {
   const { data: historyApprovals = [], isLoading: historyLoading, isError: historyError, refetch: refetchHistory } = useApprovalHistory();
   const { data: stats } = useApprovalStats();
   const { approveMutation, rejectMutation, whitelistMutation, blacklistMutation } = useApprovalActions();
+  const { onApprovalSuccess, onRejectionSuccess } = useApprovalAchievements();
   useApprovalRealtime();
 
   const isProcessing = approveMutation.isPending || rejectMutation.isPending || whitelistMutation.isPending || blacklistMutation.isPending;
@@ -49,8 +51,17 @@ export function ApprovalsPage() {
     ? Math.max(1, Math.min(page - 1, totalPages))
     : page;
   const handleRefresh = useCallback(async () => { await queryClient.invalidateQueries({ queryKey: ['pending-approvals'] }); await queryClient.invalidateQueries({ queryKey: ['approval-history'] }); setLastUpdated(new Date()); }, [queryClient]);
-  const handleApprove = (approval: DriverApproval, notes?: string) => { approveMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }); };
-  const handleReject = (approval: DriverApproval, notes?: string) => { rejectMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }); };
+  // Conquistas (etapa 170): riskScore do pedido vai de 0-100 e o hook espera 0-10.
+  const handleApprove = (approval: DriverApproval, notes?: string) => {
+    approveMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }, {
+      onSuccess: () => onApprovalSuccess(approval.riskScore / 10),
+    });
+  };
+  const handleReject = (approval: DriverApproval, notes?: string) => {
+    rejectMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }, {
+      onSuccess: () => onRejectionSuccess(approval.riskScore / 10),
+    });
+  };
   const handleWhitelist = (approval: DriverApproval) => { setPermanent({ kind: 'whitelist', approval }); };
   const handleBlacklist = (approval: DriverApproval) => { setPermanent({ kind: 'blacklist', approval }); };
   const confirmPermanent = (reason: string) => {

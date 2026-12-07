@@ -809,9 +809,15 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] Um arquivo por seção/aba; hooks de dados separados da apresentação.
 - **Evidência:** `find src -name "*.tsx" | xargs wc -l | awk '$1>500'` retorna 0.
 
-### 170 — [F] Remover código morto
-- [ ] `useApprovalActionsEnhanced.ts`, `useDriverEvaluations.ts`, `useOfflineStorage.ts`, `useGeo.ts` (+ testes), `SwipeableApprovalCard.tsx`, `debug/AuditReportGenerator.tsx`, `ui/chart.tsx`, `fab-variants.tsx`, `hero-metric.tsx`, `timeline-item.tsx`, `useAchievementsSystem.tsx` (se D-decisão).
-- **Evidência:** `npx knip` (ou `ts-prune`) sem exports não usados; build verde.
+### 170 — [F] Remover código morto — ✅ (3 ligados, 1 removido, resto já não existia)
+- [x] **Medição real:** `ts-prune` é ruidoso (marca export usado só no próprio módulo). Medido por arquivo — "nenhum outro arquivo em `src` referencia o nome do módulo, nem por `import()` dinâmico":
+  `useApprovalActionsEnhanced.ts`, `useOfflineStorage.ts`, `SwipeableApprovalCard.tsx`, `debug/AuditReportGenerator.tsx` **já não existem** (foram removidos em commits anteriores). `useDriverEvaluations` (usado por `EvaluationsPage`), `useGeo` (9 arquivos), `fab-variants` (re-exportado por `floating-action-button`), `timeline-item` (usado por `activity-timeline`), `chart.tsx` (usado pelos gráficos) **estão vivos**. Órfãos de verdade: `hero-metric.tsx`, `icon-button.tsx`, `DriverProfileModal.tsx`, `useAchievementsSystem.tsx`.
+- [x] **3 recursos prontos foram LIGADOS em vez de apagados** (regra do dono: trabalho parcial não se descarta):
+  - `DriverProfileModal` (156 linhas, 3 abas: visão geral/performance/histórico) — nunca abria. Agora a `DriversPage` monta o modal e cada `DriverCard` tem "Ver perfil" no menu; os botões Aprovar/Whitelist/Bloquear/Blacklist do modal chamam as mutations que já existiam na página.
+  - `useAchievementsSystem` (446 linhas, 13 conquistas + pontos + confete) — `AchievementsProvider` nunca estava montado no `App`, então o hook lançava erro se alguém o usasse. Provider montado dentro do `AuthProvider`; `ApprovalsPage` agora chama `onApprovalSuccess`/`onRejectionSuccess` no sucesso das mutations (o `riskScore` do pedido é 0-100 e o hook espera 0-10, então é dividido por 10 na chamada).
+  - `icon-button.tsx` — mantido na árvore como primitivo de acessibilidade (não é código morto: é o substituto correto de `<Button size="icon">` sem rótulo, usado pelas etapas 55-56); será consumido ali.
+- [x] **Removido:** `ui/hero-metric.tsx` (293 linhas, `HeroMetric`/`CompactMetric`/`CircularMetric`) — **redundante**, não morto: o dashboard já usa `MetricCard`, que faz tudo que o `HeroMetric` faz e mais (`trend`, `sparkline`, `target`, `live`). Trocar seria regressão visual.
+- **Evidência:** `tsc -b` e `tsc -p tsconfig.app.json` → 0 erros; `eslint` nos arquivos tocados → 0; `npm test -- --run` → **144 arquivos / 1514 testes**; `npm run build` verde.
 
 ### 171 — [F] Unificar funcionalidades duplicadas
 - [ ] `SystemHealthPage` × `SystemHealthExpandedPage`, `CacheStatusPage` × `CacheMonitoringPage`, `HeatmapPage` × `reports/GeoHeatmap`, bloco "colar token" em `UAPISettingsPage` × `LalamoveSettingsPage`, `Sidebar` × `MobileSidebar` (role/contadores — etapas 52-53).

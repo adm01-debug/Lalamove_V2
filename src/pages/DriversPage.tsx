@@ -25,6 +25,7 @@ import type { Database } from '@/integrations/supabase/types';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { DriverCard } from './drivers/DriverCard';
+import { DriverProfileModal } from '@/components/drivers/DriverProfileModal';
 import { DriverConfirmDialog } from './drivers/DriverConfirmDialog';
 import { DriverStatsCards } from './drivers/DriverStatsCards';
 
@@ -49,6 +50,7 @@ export function DriversPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<DriverStatus | 'ALL'>('ALL');
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [profileDriver, setProfileDriver] = useState<DriverWithIncidents | null>(null);
   const [dialogType, setDialogType] = useState<'whitelist' | 'blacklist' | 'block'>('whitelist');
   const [selectedDriver, setSelectedDriver] = useState<DriverWithIncidents | null>(null);
   const [reasonText, setReasonText] = useState('');
@@ -357,6 +359,7 @@ export function DriversPage() {
                   onOpenDialog={openDialog}
                   onRemoveWhitelist={(id) => removeWhitelistMutation.mutate(id)}
                   onRemoveBlacklist={(id) => removeBlacklistMutation.mutate(id)}
+                  onViewProfile={setProfileDriver}
                   isApproving={approveMutation.isPending}
                   selected={selectedIds.has(driver.id)}
                   onSelectedChange={(checked) => toggleSelected(driver.id, checked)}
@@ -374,6 +377,16 @@ export function DriversPage() {
             className="flex-1 animate-fade-in"
           />
         )}
+
+        <DriverProfileModal
+          driver={profileDriver}
+          open={profileDriver !== null}
+          onOpenChange={(open) => { if (!open) setProfileDriver(null); }}
+          onApprove={(id) => { approveMutation.mutate(id); setProfileDriver(null); }}
+          onBlock={(id) => { blockMutation.mutate({ id, reason: 'Bloqueio pelo perfil do motorista' }); setProfileDriver(null); }}
+          onWhitelist={(id) => { addWhitelistMutation.mutate({ id, reason: 'Whitelist pelo perfil do motorista' }); setProfileDriver(null); }}
+          onBlacklist={(id) => { addBlacklistMutation.mutate({ id, reason: 'Blacklist pelo perfil do motorista' }); setProfileDriver(null); }}
+        />
 
         <DriverConfirmDialog open={dialogOpen} onOpenChange={setDialogOpen} dialogType={dialogType} selectedDriver={selectedDriver} reasonText={reasonText} onReasonChange={setReasonText} onConfirm={handleDialogConfirm} />
       </div>

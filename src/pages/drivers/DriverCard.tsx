@@ -10,7 +10,7 @@ import type { DriverWithIncidents } from '@/hooks/useDrivers';
 import type { Database } from '@/integrations/supabase/types';
 import {
   Star, Package, Shield, Ban, CheckCircle2, Clock, AlertTriangle, Loader2,
-  ShieldCheck, ShieldX, MoreVertical, TrendingUp,
+  ShieldCheck, ShieldX, MoreVertical, TrendingUp, Activity,
 } from 'lucide-react';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
@@ -40,6 +40,8 @@ interface DriverCardProps {
   onOpenDialog: (type: 'whitelist' | 'blacklist' | 'block', driver: DriverWithIncidents) => void;
   onRemoveWhitelist: (id: string) => void;
   onRemoveBlacklist: (id: string) => void;
+  /** Abre o DriverProfileModal com abas de visao geral, performance e historico. */
+  onViewProfile: (driver: DriverWithIncidents) => void;
   isApproving?: boolean;
   /** Selecao para acao em massa (BulkActions da DriversPage). */
   selected?: boolean;
@@ -48,7 +50,7 @@ interface DriverCardProps {
 
 export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function DriverCard({
   driver, index, leftActions, rightActions,
-  onApprove, onOpenDialog, onRemoveWhitelist, onRemoveBlacklist, isApproving,
+  onApprove, onOpenDialog, onRemoveWhitelist, onRemoveBlacklist, onViewProfile, isApproving,
   selected, onSelectedChange,
 }, ref) {
   const status = statusConfig[driver.status];
@@ -115,6 +117,8 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
                     <Button variant="ghost" size="icon-sm" aria-label="Mais opções" className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"><MoreVertical className="h-4 w-4" /></Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="bg-popover/95 backdrop-blur-xl">
+                    <DropdownMenuItem onClick={() => onViewProfile(driver)}><Activity className="w-4 h-4 mr-2" />Ver perfil</DropdownMenuItem>
+                    <DropdownMenuSeparator />
                     {driver.status === 'PENDING_APPROVAL' && <DropdownMenuItem onClick={() => onApprove(driver.id)}><CheckCircle2 className="w-4 h-4 mr-2" />Aprovar</DropdownMenuItem>}
                     {driver.status !== 'WHITELIST' && driver.status !== 'BLACKLIST' && <DropdownMenuItem onClick={() => onOpenDialog('whitelist', driver)}><ShieldCheck className="w-4 h-4 mr-2" />Adicionar à Whitelist</DropdownMenuItem>}
                     {driver.status === 'WHITELIST' && <DropdownMenuItem onClick={() => onRemoveWhitelist(driver.id)}><Shield className="w-4 h-4 mr-2" />Remover da Whitelist</DropdownMenuItem>}
