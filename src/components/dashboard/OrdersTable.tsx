@@ -214,7 +214,7 @@ function OrdersTableDesktop({
                   "border-b border-border/50 hover:bg-secondary/20 transition-colors animate-fade-in cursor-pointer",
                   isSelected && "bg-primary/5 hover:bg-primary/10"
                 )}
-                style={{ animationDelay: `${index * 50}ms` }}
+                style={{ animationDelay: `${Math.min(index, 19) * 50}ms` }}
                 onClick={() => onToggleSelect(order.id, !isSelected)}
               >
                 <td className="p-4" onClick={(e) => e.stopPropagation()}>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { RiskScoreGauge } from '@/components/dashboard/RiskScoreGauge';
 import { WaitingTimeCounter } from '@/components/approvals/WaitingTimeCounter';
@@ -56,7 +56,7 @@ const STAT_TONES: Record<
   },
 };
 
-export function ApprovalCard({
+export const ApprovalCard = memo(function ApprovalCard({
   approval,
   onApprove,
   onReject,
@@ -115,6 +115,10 @@ export function ApprovalCard({
                 <img
                   src={approval.driver.photoUrl}
                   alt={approval.driver.name}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
                   className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border-2 border-border/50 shadow-lg"
                 />
               ) : (
@@ -336,7 +340,7 @@ export function ApprovalCard({
       </CardContent>
     </Card>
   );
-}
+});
 
 export function HistoryCard({ approval }: { approval: DriverApproval }) {
   const isApproved = approval.status === 'APPROVED';

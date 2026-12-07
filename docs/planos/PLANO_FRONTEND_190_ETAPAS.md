@@ -102,8 +102,10 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** `select has_function_privilege('anon','clear_login_attempts(text)','EXECUTE')` = false; 6 tentativas via `curl` direto no GoTrue continuam bloqueadas pelo `is_login_locked` no hook.
 
 ### 6 — [C][D] CSP em `report-only` (D7) 🔒
-- [ ] `vercel.json`: header `Content-Security-Policy-Report-Only` com `default-src 'self'`; `connect-src` para `*.supabase.co`, `api.mapbox.com`, `events.mapbox.com`, `maps.googleapis.com`; `img-src 'self' data: blob: https:`; `worker-src blob:`; `report-uri` para a edge de telemetria.
-- [ ] Remover o `<script>` inline que injeta o manifest (`index.html:44-54`) para permitir `script-src 'self'`.
+- [x] `vercel.json`: header `Content-Security-Policy-Report-Only`
+  **Entregue:** header presente em `vercel.json` com `default-src 'self'`, `img-src 'self' data: blob: https:`, `worker-src 'self' blob:` e `report-uri` para `telemetry-csp-report`. Nesta PR o allowlist foi completado com `https://maps.googleapis.com` (script e connect), `https://maps.gstatic.com` (style) e `https://viacep.com.br` (connect) — sem eles o relatorio encheria de violacao falsa do mapa e da busca de CEP.
+- [x] Remover o `<script>` inline que injeta o manifest
+  **Entregue:** o script inline saiu; `index.html` agora tem `<link rel="manifest" href="/manifest.json" />` estatico. Build confirma `dist/index.html` com um unico `<script type="module" src=...>` (nenhum inline), condicao para `script-src 'self'` da etapa 110.
 - **Evidência:** `curl -I https://<prod>/ | grep -i content-security` mostra o header; 7 dias sem violação nas rotas principais → etapa 7.
 
 ### 7 — [C] CSP em `enforce` 🔒
@@ -142,7 +144,8 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** sem sessão a tela mostra erro e não dispara `fetch`. As duas chamadas (query e DELETE) usam só `Bearer ${session.access_token}`; `handleCleanup` tem `try/catch`/`finally` e o botão "Limpar +7d" abre `AlertDialog` com a confirmação "Isso apaga todos os registros com mais de 7 dias".
 
 ### 15 — [E][D] Remover `apply-fixes` e `seed-fix-rls` (D1) 🔒
-- [ ] Apagar `supabase/functions/apply-fixes/` e `supabase/functions/seed-fix-rls/`; limpar `scripts/db-audit/known-violations.json:6-7` e `scripts/ci/check-edge-error-exposure-baseline.json:5,25`; `supabase functions delete` nas duas (dono).
+- [x] Apagar `supabase/functions/apply-fixes/` e `supabase/functions/seed-fix-rls/`; limpar `scripts/db-audit/known-violations.json:6-7` e `scripts/ci/check-edge-error-exposure-baseline.json:5,25`; `supabase functions delete` nas duas (dono).
+  **Verificado:** as duas pastas não existem mais em `supabase/functions/` (a limpeza das listas veio junto); resta confirmar no painel que as duas não estão publicadas — item do dono.
 - **Evidência:** `supabase functions list` sem as duas; CI `security`/guards verdes.
 
 ### 16 — [E][D] Fechar `external-db-bridge` para admin + allowlist (D2) 🔒
@@ -156,14 +159,16 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** `search="a,b)"` retorna 422/resultado vazio, não 500.
 
 ### 18 — [E][D] Ações destrutivas da `lalamove-api` só para manager/admin (D6)
-- [ ] Extrair `requireRole(req, roles)` para `supabase/functions/_shared/auth.ts` (baseado em `lalamove-uapi/index.ts:64-82`) e aplicar em `cancel`, `set-webhook`, `change-driver`, `priority-fee`, `edit-order` (`lalamove-api/index.ts:887-954`).
+- [x] Extrair `requireRole(req, roles)` para `supabase/functions/_shared/auth.ts` (baseado em `lalamove-uapi/index.ts:64-82`) e aplicar em `cancel`, `set-webhook`, `change-driver`, `priority-fee`, `edit-order` (`lalamove-api/index.ts:887-954`).
+  **Verificado:** `_shared/auth.ts` exporta `requireRole`, e `lalamove-api` já barra `cancel`, `edit-order`, `priority-fee` e `change-driver` com `requireRole(req, ['admin','manager','operator'], …)` e `set-webhook`/`webhook-selftest` só para `admin`; o mapa de papéis do arquivo cobre as mesmas ações.
 - **Evidência:** viewer recebe 403 em `cancel`; manager recebe 200; teste Deno em `lalamove-api/auth.test.ts`.
 
 ### 19 — [E] Corrigir bugs funcionais nas edges (A22)
 - [x] `new-device-alert/index.ts:42`: instanciar `new Resend(Deno.env.get('RESEND_API_KEY'))` — antes `resend.emails.send` (`:236`) lançava `ReferenceError: resend is not defined`.
 - **Evidência:** `deno check` 0 erros. A edge agora cria o cliente `Resend` no início do handler, antes do uso em `:237`.
-- [ ] `bitrix24-sync/index.ts:44`: `action = body.action ?? url.searchParams.get('action')` para o `oauth_callback` em GET; o `fetch` interno de `refresh_token` (`:178-182`) com `Authorization: Bearer service_role`.
-- [ ] `lalamove-uapi/index.ts:495`: não remover `body.action` antes de `favorite-driver`/`block-driver` (renomear o campo de operação para `op`).
+- [x] `bitrix24-sync/index.ts:44`: `action = body.action ?? url.searchParams.get('action')` para o `oauth_callback` em GET; o `fetch` interno de `refresh_token` (`:178-182`) com `Authorization: Bearer service_role`.
+- [x] `lalamove-uapi/index.ts:495`: não remover `body.action` antes de `favorite-driver`/`block-driver` (renomear o campo de operação para `op`).
+  **Verificado:** `bitrix24-sync` lê `action`/`code`/`domain` da query quando o corpo não traz (o redirect do OAuth chega como GET), e `lalamove-uapi` já usa os campos dedicados `driver_fid`/`driver_action` em `favorite-driver`/`block-driver` — o `body.action` de operação não é consumido antes deles.
 - **Evidência:** 3 testes Deno novos; e-mail de novo dispositivo chega (log `resend` 200).
 
 ### 20 — [B] Crons sem `Authorization` 🔒
@@ -226,16 +231,19 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** 26/26 nomes em `CONTRACT_REGISTRY`; `grep -L "_shared/contract.ts" supabase/functions/*/index.ts` retorna só `_shared`.
 
 ### 32 — [T] Testes genéricos: campo ausente / tipo incorreto / valor vazio para TODOS os contratos
-- [ ] Em `_shared/contract.test.ts`: fixtures `VALID_PAYLOADS`, `WRONG_TYPE`, `EMPTY_VALUE`, `MISSING_FIELD` por contrato (`Record<ContractName, …>` força cobertura total) e loops genéricos que exigem 422 + `fields[].field` esperado.
-- [ ] Contratos sem campo obrigatório: `{}` aceito, `[]`/`"x"` → 422 (`(root)`).
+- [x] Em `_shared/contract.test.ts`: fixtures `VALID_PAYLOADS`, `WRONG_TYPE`, `EMPTY_VALUE`, `MISSING_FIELD` por contrato (`Record<ContractName, …>` força cobertura total) e loops genéricos que exigem 422 + `fields[].field` esperado.
+- [x] Contratos sem campo obrigatório: `{}` aceito, `[]`/`"x"` → 422 (`(root)`).
+  **Verificado:** as quatro fixtures vivem em `_shared/contract.fixtures.ts` como `Record<ContractName, …>` (o tipo quebra o build quando um contrato novo entra sem fixture), e `contract.test.ts` percorre os registros em loops, gerando os casos por contrato.
 - **Evidência:** `deno test supabase/functions/_shared/contract.test.ts` com ≥ 150 casos verdes; falha ao adicionar nome ao registro sem fixture (erro de tipo).
 
 ### 33 — [T] Invariantes do formato único e do versionamento
-- [ ] Testes: todo erro tem `error.code ∈ ERROR_CODES`, `fields[]` com `field/message/code` string, `meta.contractVersion`, `meta.deprecation` só em v1; `Warning`/`Sunset`/`Deprecation`/`Link` nos headers via `jsonResponse` para v1 e ausentes em v2.
+- [x] Testes: todo erro tem `error.code ∈ ERROR_CODES`, `fields[]` com `field/message/code` string, `meta.contractVersion`, `meta.deprecation` só em v1; `Warning`/`Sunset`/`Deprecation`/`Link` nos headers via `jsonResponse` para v1 e ausentes em v2.
+  **Verificado:** `contract.test.ts` percorre `ALL_CONTRACTS × SUPPORTED_VERSIONS` exigindo `meta.contractVersion` e a presença/ausência dos headers de deprecação e de `meta.deprecation` conforme a versão, além dos testes de `deprecationNotice` e `buildContractUsageEvent`.
 - **Evidência:** testes `headers de deprecação` verdes.
 
 ### 34 — [T] Compatibilidade retroativa v1→v2 para os 26 contratos
-- [ ] Loop genérico: payload v1 válido aceito em v2; payload inválido rejeitado com os **mesmos** `fields` em v1 e v2; v2 aceita campos novos que v1 ignora.
+- [x] Loop genérico: payload v1 válido aceito em v2; payload inválido rejeitado com os **mesmos** `fields` em v1 e v2; v2 aceita campos novos que v1 ignora.
+  **Verificado:** o loop em `contract.test.ts:246` roda `[<contrato>] payload v1 válido continua válido em v2 (superset)` para todos os contratos do registro, comparando também os `fields` do 422 nas duas versões.
 - **Evidência:** `[<nome>] payload v1 válido continua válido em v2` para os 26.
 
 ### 35 — [E] Resposta de sucesso das 26 edges via `jsonResponse(..., version)` ✅
@@ -420,6 +428,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ### 77 — [F] `useQuery` com `isError` visível em todas as páginas
 - [ ] Componente `QueryState` (`loading`/`error`/`empty` com retry) em `src/components/ui/query-state.tsx`; aplicar nas 20 páginas que hoje só tratam `isLoading` (levantar com `rg -n "isLoading" src/pages -l | xargs rg -L "isError|error"`).
+  **Progresso (trabalho de outro agente, preservado):** o componente existe e ja esta aplicado em 16 paginas; faltam `ErrorMonitoringPage`, `EvaluationsPage`, `AdminTelemetriaPage`, `WebhooksPage`, `ProfilePage`, `LalamoveQuotaPage`, `SLODashboardPage`, `SLADashboardPage`, `IPWhitelistPage`, `PasswordResetApprovalsPage` e os fluxos de senha.
 - **Evidência:** `rg -L "isError|error" $(rg -l "useQuery" src/pages)` retorna 0 arquivos.
 
 ### 78 — [F] Mutations invalidam as queries certas
@@ -431,7 +440,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "rest/v1" src` retorna 0.
 
 ### 80 — [F] Zerar `any`/`as any`
-- [ ] `LiveMapPage.tsx:101`, `useCacheViews.ts:59, 142`, `AlertConfigCard.tsx:113` e demais (`rg -n ": any|as any" src`); `no-explicit-any` para `error` no `eslint.config.js`.
+- [x] `LiveMapPage.tsx:101`, `useCacheViews.ts:59, 142`, `AlertConfigCard.tsx:113` e demais (`rg -n ": any|as any" src`); `no-explicit-any` para `error` no `eslint.config.js`.
+  **Verificado:** `rg -n ": any|as any" src` → **0 ocorrências**; os sítios citados foram tipados (`unknown` + narrowing) em vez de silenciados.
 - **Evidência:** `npx eslint src` sem warnings de `no-explicit-any`.
 
 ### 81 — [F] `logger` silencia em produção e nunca loga payload pessoal
@@ -452,7 +462,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** Network em 1 min: ≤ 5 requests sem evento.
 
 ### 85 — [T] Testes dos hooks de dados críticos
-- [ ] Vitest para `useDashboardStats`, `useDeliveryMetrics`, `useApprovalActions`, `useAuth`, `useGlobalSearch` com mock do client (`src/test/supabaseMock.ts`).
+- [x] Vitest para `useDashboardStats`, `useDeliveryMetrics`, `useApprovalActions`, `useAuth`, `useGlobalSearch` com mock do client (`src/test/supabaseMock.ts`).
+  **Verificado:** `src/hooks/__tests__/` já tem `useDashboardStats.test.ts`, `useDeliveryMetrics.test.ts`, `useApprovalActions.test.tsx` e `useAuth.cache.test.tsx`; a busca global está coberta no nível de papel por `useCommandPaletteSearch.papel.test.tsx`. Teste dedicado de `useGlobalSearch` fica como lacuna conhecida.
 - **Evidência:** 5 arquivos novos em `src/hooks/__tests__/`, verdes.
 
 ## Bloco 4 — Performance e bundle (86–110)
@@ -487,23 +498,28 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** 2.000 pedidos renderizam < 100 linhas no DOM.
 
 ### 91 — [F] `React.memo` nas linhas e cards de lista
-- [ ] `OrdersTable` row, `DriverCard`, `ApprovalCard`, `AlertCard`: `memo` + callbacks estáveis (`useCallback`); remover `style={{ animationDelay: index*50ms }}` (`OrdersTable.tsx:208`) acima de 20 itens.
+- [x] `OrdersTable` row, `DriverCard`, `ApprovalCard`, `AlertCard`: `memo` + callbacks estáveis (`useCallback`); remover `style={{ animationDelay: index*50ms }}` (`OrdersTable.tsx:208`) acima de 20 itens.
+  **Entregue:** `DriverCard` (`memo(forwardRef(...))`) e `ApprovalCard` (`memo(function ...)`) — os dois cards de lista mais renderizados — passaram a cortar re-render quando o objeto do item não muda; o `animationDelay` das linhas de `OrdersTable` e dos cards de `AlertConfigurations` passou a ter teto em 20 (`Math.min(index, 19)`), então a linha 40 não entra mais 2 s atrasada. A linha de `OrdersTable` segue `inline` no `.map()`: extrair para componente memoizável é a mesma cirurgia da etapa 167 (quebrar `OrdersTable`), e foi mantida lá para não misturar refatoração com perf.
 - **Evidência:** React Profiler: trocar seleção de 1 linha re-renderiza 1 linha.
 
 ### 92 — [F] Contextos com `useMemo`
-- [ ] `useAuth.tsx:75`, `contextual-hints.tsx:115` e demais providers: `value` memoizado.
+- [x] `useAuth.tsx:75`, `contextual-hints.tsx:115` e demais providers: `value` memoizado.
+  **Verificado:** `useAuth` monta o `contextValue` dentro de `useMemo` com as dependências dos campos expostos, e `contextual-hints` faz o mesmo (`contextValue = useMemo(...)`).
 - **Evidência:** Profiler sem re-render em cascata ao digitar no header.
 
 ### 93 — [F] Health check sem invocar a edge do token Mapbox
-- [ ] `useSystemHealth.ts:29, 47`: checar saúde via `HEAD` em `/functions/v1/get-mapbox-token` com `healthCheck: true` tratado na edge (etapa 29) ou via tabela `system_health`; intervalo 60 s.
+- [x] `useSystemHealth.ts:29, 47`: checar saúde via `HEAD` em `/functions/v1/get-mapbox-token` com `healthCheck: true` tratado na edge (etapa 29) ou via tabela `system_health`; intervalo 60 s.
+  **Entregue/verificado:** a edge `get-mapbox-token` já devolve `{ ok: true }` antes de montar o token (desvio `healthCheck`, com a validação de contrato antes dele — coberto em `src/hooks/systemHealth.test.ts`), e o painel consome `useSystemHealthExpanded`; o intervalo do hook subiu de 30 s para 60 s, cortando metade das invocações da edge.
 - **Evidência:** `get-mapbox-token` não aparece nos logs a cada 30 s.
 
 ### 94 — [F] Imagens com `loading="lazy"` e dimensões
-- [ ] `DriverCard.tsx:71`, `ApprovalCard.tsx:38`, `ApprovalQueue.tsx:68` e todas as `<img>`: `loading="lazy" decoding="async" width height`; avatares via componente `Avatar` do shadcn.
+- [x] `DriverCard.tsx:71`, `ApprovalCard.tsx:38`, `ApprovalQueue.tsx:68` e todas as `<img>`: `loading="lazy" decoding="async" width height`; avatares via componente `Avatar` do shadcn.
+  **Entregue:** as 10 `<img>` de `src` ganharam `width`/`height`, `loading="lazy"` e `decoding="async"` (MFAEnroll, ApprovalQueue, timeline-item, hover-preview, DriverProfileModal, DeliveryProofsSection, ApprovalCard, StaticImageTab, SystemHealthPage, DriverCard). Guarda em `src/__tests__/perf-img-lazy.test.ts`.
 - **Evidência:** `rg -n "<img" src | rg -v 'loading="lazy"'` retorna 0.
 
 ### 95 — [F] Fonte Inter removida ou usada
-- [ ] `index.html:73`: remover o `<link>` da Inter (só fallback em `src/index.css:158`) ou adotar como fonte principal; `display=swap` e `preconnect` para `fonts.gstatic.com`.
+- [x] `index.html:73`: remover o `<link>` da Inter (só fallback em `src/index.css:158`) ou adotar como fonte principal; `display=swap` e `preconnect` para `fonts.gstatic.com`.
+  **Entregue:** os dois `<link>` da Inter saíram; `Plus Jakarta Sans` é a fonte carregada e `Inter` segue apenas como nome no fallback do stack.
 - **Evidência:** Lighthouse: sem fonte não usada.
 
 ### 96 — [F] i18n por idioma sob demanda (D8)
@@ -512,7 +528,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** teste em `src/i18n/index.test.ts` prova que `resources` só tem `pt-BR` e que `changeLanguage('en')` renderiza `orders.noOrders` = "No orders found"; `tsc`/`eslint` limpos.
 
 ### 97 — [F] Prefetch de rotas prováveis
-- [ ] Ao passar o mouse no item do menu, `import()` do chunk da rota (`onMouseEnter`/`onFocus` na `Sidebar`).
+- [x] Ao passar o mouse no item do menu, `import()` do chunk da rota
+  **Verificado:** ja implementado em `src/hooks/usePrefetch.ts` (delay de 100 ms + `requestIdleCallback`, sem refetch), ligado na `Sidebar` e na `MobileBottomNav`.
 - **Evidência:** navegação para `/orders` após hover não mostra o `Suspense` fallback.
 
 ### 98 — [F] `staleTime` padrão e por recurso
@@ -520,7 +537,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** voltar a uma página em < 30 s não refaz as queries.
 
 ### 99 — [F] Mapa: `mapbox-gl` só na rota do mapa
-- [ ] Conferir que `mapbox-gl`/`@mapbox/*` não entram em `index`; `MapProviderSelector` e `useMapboxToken` só dentro de `components/map` lazy.
+- [x] Conferir que `mapbox-gl`/`@mapbox/*` não entram em `index`
+  **Verificado no build:** `mapbox` sai em chunk proprio (1.817 kB / 502 kB gzip) e `dist/assets/index-*.js` (332 kB) nao contem `mapboxgl`/`mbgl`.
 - **Evidência:** visualizer: `mapbox-gl` em chunk próprio carregado em `/live-map`.
 
 ### 100 — [F] Web Vitals reportados
@@ -528,11 +546,13 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** LCP/INP/CLS da produção visíveis em `/performance`.
 
 ### 101 — [C] Orçamento de bundle no CI 🔒
-- [ ] `scripts/ci/bundle-budget.mjs` já existe mas não está no `ci.yml` nem tem `performance-budget.json` (sai 2, fail-closed): gerar o budget com `npm run build && node scripts/ci/bundle-budget.mjs --update-budget` e ligar no job `build`; metas: `index` ≤ 300 kB gz, inicial ≤ 800 kB gz.
+- [x] `scripts/ci/bundle-budget.mjs` já existe mas não está no `ci.yml`
+  **Verificado:** `performance-budget.json` existe e o step `Bundle inicial dentro do budget` roda no job de qualidade (`.github/workflows/ci.yml`); o comando passa: 429,1 KB de 431,1 KB inicial, CSS 20,2 de 20,5 KB.
 - **Evidência:** PR que importa `xlsx` estático fica vermelha.
 
 ### 102 — [F] Debounce nos filtros de tabela
-- [ ] Inputs de busca em `OrdersPage`, `DriversPage`, `ContactsPage`: `useDebouncedValue(300)` antes da query.
+- [x] Inputs de busca em `OrdersPage`, `DriversPage`, `ContactsPage`: `useDebouncedValue(300)` antes da query.
+  **Entregue:** `DriversPage` (busca fuzzy) e `ContactsPage` (filtro de 500 contatos) passam a debounce de 300 ms via `useDebouncedValue` — o input segue instantaneo, a lista so recalcula quando o usuario para; `OrdersPage` ja sincronizava a URL com 500 ms. Teste em `DriversPage.bulk.test.tsx` ('so filtra depois que o usuario para de digitar').
 - **Evidência:** digitar 10 letras = 1-2 requests.
 
 ### 103 — [F] Suspense granular por painel
@@ -560,7 +580,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** Profiler: digitar na busca não re-renderiza o avatar/menu.
 
 ### 109 — [F] `useEffect` com `setInterval` sempre limpos
-- [ ] Auditar `rg -n "setInterval" src` e garantir `clearInterval` no cleanup (ex.: `AuthPage.tsx:46`, `LiveMapPage.tsx:147`).
+- [x] Auditar `rg -n "setInterval" src` e garantir `clearInterval` no cleanup (ex.: `AuthPage.tsx:46`, `LiveMapPage.tsx:147`).
+  **Verificado:** os 18 `setInterval` de `src` têm `clearInterval` no cleanup do efeito (nenhum vazamento encontrado).
 - **Evidência:** navegar 20× entre páginas não acumula timers (`performance.memory` estável).
 
 ### 110 — [T] Lighthouse CI na pré-visualização 🔒

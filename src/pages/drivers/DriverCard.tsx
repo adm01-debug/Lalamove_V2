@@ -15,7 +15,7 @@ import {
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { forwardRef } from 'react';
+import { forwardRef, memo } from 'react';
 
 
 const statusConfig: Record<DriverStatus, { label: string; variant: 'success' | 'warning' | 'destructive' | 'info' | 'muted' | 'glow-success' | 'glow-destructive'; icon: typeof Shield }> = {
@@ -47,7 +47,7 @@ interface DriverCardProps {
   onSelectedChange?: (selected: boolean) => void;
 }
 
-export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function DriverCard({
+export const DriverCard = memo(forwardRef<HTMLDivElement, DriverCardProps>(function DriverCard({
   driver, index, leftActions, rightActions,
   onApprove, onOpenDialog, onRemoveWhitelist, onRemoveBlacklist, onViewProfile, isApproving,
   selected, onSelectedChange,
@@ -80,7 +80,7 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
               )}
               <div className="relative">
                 {driver.photoUrl ? (
-                  <img src={driver.photoUrl} alt={driver.name} className="w-16 h-16 rounded-xl object-cover border-2 border-border shadow-lg" />
+                  <img src={driver.photoUrl} alt={driver.name} width={64} height={64} loading="lazy" decoding="async" className="w-16 h-16 rounded-xl object-cover border-2 border-border shadow-lg" />
                 ) : (
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-secondary to-muted flex items-center justify-center text-xl font-bold text-foreground/70 shadow-lg">
                     {driver.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
@@ -186,4 +186,4 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
       </SwipeableListItem>
     </motion.div>
   );
-});
+}));
