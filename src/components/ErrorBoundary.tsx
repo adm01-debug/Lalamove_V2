@@ -18,6 +18,8 @@ interface Props {
   children: ReactNode;
   fallback?: ReactNode;
   onError?: (error: Error, errorInfo: ErrorInfo) => void;
+  /** Etapa 175: identificador da rota que o boundary protege (vai no relatorio). */
+  scope?: string;
 }
 
 interface State {
@@ -69,6 +71,10 @@ export class ErrorBoundary extends Component<Props, State> {
       source: 'react-boundary',
       severity: 'critical',
       componentStack: errorInfo.componentStack ?? undefined,
+      metadata: {
+        scope: this.props.scope ?? 'app',
+        path: typeof window !== 'undefined' ? window.location.pathname : undefined,
+      },
     });
   }
 
@@ -119,6 +125,67 @@ ${errorInfo?.componentStack || "N/A"}
       }
 
       const { error, errorInfo, errorId, copied, showDetails } = this.state;
+
+      // Etapa 175: boundary de rota mostra um cartao no lugar do conteudo, sem
+      // derrubar o layout (sidebar/menu continuam utilizaveis).
+      if (this.props.scope) {
+        return (
+          <div className="flex min-h-[60vh] items-center justify-center p-4">
+            <div className="w-full max-w-lg rounded-2xl border border-border/50 bg-card/95 p-6 shadow-lg">
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-destructive/20 bg-destructive/10">
+                  <AlertTriangle className="h-6 w-6 text-destructive" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    Esta tela falhou
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    O restante do sistema continua funcionando
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center gap-2">
+                <span className="rounded-full bg-muted px-3 py-1.5 font-mono text-xs text-muted-foreground">
+                  {errorId}
+                </span>
+                <Button variant="ghost" size="sm" className="h-7 gap-1 px-2" onClick={this.handleCopyError}>
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-green-500" />
+                      <span className="text-xs">Copiado!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span className="text-xs">Copiar erro</span>
+                    </>
+                  )}
+                </Button>
+              </div>
+
+              <div className="mt-3 rounded-xl border border-destructive/10 bg-destructive/5 p-3">
+                <p className="text-sm font-medium text-destructive">{error?.name || 'Error'}</p>
+                <p className="mt-1 break-words text-sm text-muted-foreground">
+                  {error?.message || 'Um erro desconhecido ocorreu'}
+                </p>
+              </div>
+
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <Button onClick={this.handleReload} className="flex-1 gap-2">
+                  <RefreshCw className="h-4 w-4" />
+                  Recarregar
+                </Button>
+                <Button variant="outline" onClick={this.handleGoHome} className="flex-1 gap-2">
+                  <Home className="h-4 w-4" />
+                  Ir para início
+                </Button>
+              </div>
+            </div>
+          </div>
+        );
+      }
 
       // Use pure CSS animations instead of framer-motion to avoid hook issues at root level
       return (

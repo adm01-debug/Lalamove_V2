@@ -105,11 +105,16 @@ function getQueryClient() {
 }
 
 // Suspense wrapper component
+// Etapa 175: cada rota tem seu proprio ErrorBoundary. Sem ele, um erro em
+// qualquer pagina sobe ate o boundary da app inteira e derruba o layout.
 function SuspenseWrapper({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
   return (
-    <Suspense fallback={<PageLoader />}>
-      {children}
-    </Suspense>
+    <ErrorBoundary scope={location.pathname}>
+      <Suspense fallback={<PageLoader />}>
+        {children}
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 
