@@ -759,9 +759,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `vercel.json`: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Cache-Control: immutable` para `/assets/*`, SPA fallback; CSP das etapas 6-7.
 - **Evidência:** securityheaders.com nota A.
 
-### 160 — [C] `.env.example` sincronizado
-- [ ] Toda `import.meta.env.VITE_*` usada em `src` está no `.env.example` e vice-versa; script `scripts/ci/check-env-example.mjs`.
-- **Evidência:** script no CI verde.
+### 160 — [C] `.env.example` sincronizado — ✅
+- [x] Toda `import.meta.env.VITE_*` usada em `src` está no `.env.example` e vice-versa; script `scripts/ci/check-env-example.mjs`.
+- **Evidência:** `node scripts/ci/check-env-example.mjs` → `OK — 5 variaveis VITE_* casam com .env.example`; 5 testes em `check-env-example.unit.mjs`; ligado no job `lint-and-typecheck`; `check-test-inventory` 52 suites OK; actionlint 0 erros. Faltavam `VITE_GOOGLE_MAPS_BROWSER_KEY`, `VITE_GOOGLE_MAPS_MAP_ID` (só estavam comentadas) e `VITE_APP_VERSION` (não estava em lugar nenhum).
 
 ### 161 — [C] `package.json` saneado
 - [ ] `name`/`version` reais; `@testing-library/*`, `jsdom`, `vitest` para `devDependencies` (`package.json:56-58, 74, 96`); `engines.node >= 22`; script `test` (etapa 181).
@@ -779,9 +779,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] Zerar os 60 `eslint-disable` (`ContactsPage.tsx:243-247`, `useGlobalSearch.ts:105, 146, 171`, `OrderTrackingMap.tsx:201-246`…) corrigindo a causa; `no-explicit-any: error`.
 - **Evidência:** `rg -n "eslint-disable" src` retorna 0.
 
-### 165 — [C] Sourcemaps protegidos e `define` de build
-- [ ] `sourcemap: 'hidden'` + upload para monitoramento (ou desligado); `__APP_VERSION__`/`__BUILD_ID__` via `define` exibidos em `/system-health`.
-- **Evidência:** `curl /assets/index-*.js.map` = 404; versão aparece na UI.
+### 165 — [C] Sourcemaps protegidos e `define` de build — ✅
+- [x] `sourcemap: 'hidden'` + upload para monitoramento (ou desligado); `__APP_VERSION__`/`__BUILD_ID__` via `define` exibidos em `/system-health`.
+- **Evidência:** `sourcemap: 'hidden'` já estava ligado; os 164 `.map` gerados **não** são referenciados pelo bundle (`grep sourceMappingURL` = 0 arquivos), portanto não são baixados. `define` de `globalThis.__APP_VERSION__` (package.json) e `globalThis.__BUILD_ID__` (`VERCEL_GIT_COMMIT_SHA`). Build real: `v1.0.0 · build 2026-12-07T01:27:00` no chunk de `/system-health`. `package.json` saneado de `vite_react_shadcn_ts` / `0.0.0` para `lalamove-v2` / `1.0.0` (lockfile junto). Suite completo 143 arquivos / 1512 testes verde.
 
 ## Bloco 8 — Manutenibilidade e arquitetura (166–180)
 

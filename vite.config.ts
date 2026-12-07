@@ -1,10 +1,29 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { readFileSync } from "node:fs";
 import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
+// Etapa 165: versao e build entram no bundle por `define`, nao por env var.
+// `VITE_APP_VERSION` depende de alguem exportar a variavel antes do build -- e
+// no build da Vercel ninguem exporta, entao todo relatorio de erro saia como
+// "1.0.0". Lendo do package.json o valor e sempre o da build que gerou o erro.
+const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf-8"));
+
 export default defineConfig(({ mode }) => ({
+  // Publicado em `globalThis` e nao em constante solta: constante injetada por
+  // `define` nao existe quando o modulo e carregado nativamente (vitest 5 nao
+  // aplica o define em import de ESM), e o erro vira "_ is not defined" no
+  // teste. `globalThis` funciona nos dois caminhos.
+  define: {
+    "globalThis.__APP_VERSION__": JSON.stringify(pkg.version),
+    // Identifica a build em si (nao so a versao): dois deploys da mesma
+    // versao precisam ser distinguiveis ao investigar um erro.
+    "globalThis.__BUILD_ID__": JSON.stringify(
+      process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? new Date().toISOString().slice(0, 19),
+    ),
+  },
   server: {
     host: "::",
     port: 8080,

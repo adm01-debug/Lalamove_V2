@@ -129,6 +129,12 @@ export default function SystemHealthExpandedPage() {
           <p className="text-muted-foreground mt-1">
             Complete system monitoring with external APIs
           </p>
+          {/* Etapa 165: sem isto nao dava para dizer qual build estava no ar
+              ao abrir um chamado -- a versao do package.json nao aparecia em
+              lugar nenhum da tela. */}
+          <p className="text-xs text-muted-foreground font-mono mt-1" data-testid="build-info">
+            v{globalThis.__APP_VERSION__ ?? 'dev'} · build {globalThis.__BUILD_ID__ ?? 'dev'}
+          </p>
         </div>
         <Button onClick={() => refetch()} disabled={isFetching}>
           {isFetching ? (
