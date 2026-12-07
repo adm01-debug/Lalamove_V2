@@ -347,8 +347,13 @@ export function GoogleMapsCanvas({
   return (
     <div className={`relative w-full h-full ${className}`}>
       {!ready && (
-        <div className="absolute inset-0 z-10 bg-background/80 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="absolute inset-0 z-10 bg-background/80 flex items-center justify-center"
+        >
+          <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
+          <span className="sr-only">Carregando mapa...</span>
         </div>
       )}
       <div ref={containerRef} className="w-full h-full" style={{ minHeight: '600px' }} />
