@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
+import { AchievementsProvider } from "@/hooks/useAchievementsSystem";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { DeviceDetector } from "@/components/auth/DeviceDetector";
 import { CommandPaletteEnhanced } from "@/components/CommandPaletteEnhanced";
@@ -130,6 +131,7 @@ const AppContent = () => {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
+          <AchievementsProvider>
             <TooltipProvider>
               <HintProvider>
                 <Toaster />
@@ -214,6 +216,7 @@ const AppContent = () => {
                   </Routes>
               </HintProvider>
             </TooltipProvider>
+          </AchievementsProvider>
         </AuthProvider>
       </QueryClientProvider>
     </ErrorBoundary>
