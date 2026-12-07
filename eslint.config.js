@@ -27,7 +27,26 @@ export default tseslint.config(
       // Empty catch blocks are used deliberately to ignore localStorage/clipboard/share
       // failures that must never break the UI flow.
       "no-empty": ["error", { "allowEmptyCatch": true }],
-      "no-console": ["warn", { "allow": ["warn", "error"] }]
+      // Etapa 81: no codigo do app nada imprime no console direto -- `src/utils/logger`
+      // silencia em producao e manda o erro para `errorMonitoring`. Em `warn` a regra
+      // deixava passar `console.warn`/`console.error` com payload pessoal.
+      "no-console": "error"
+    },
+  },
+  {
+    // Etapa 81: quem pode falar no console e o proprio logger, os testes e as
+    // ferramentas de linha de comando (`scripts`, `e2e`) -- essas rodam no terminal,
+    // nunca no navegador do usuario.
+    files: [
+      "src/utils/logger.ts",
+      "src/test/**/*.{ts,tsx}",
+      "**/*.test.{ts,tsx}",
+      "**/__tests__/**/*.{ts,tsx}",
+      "scripts/**/*.ts",
+      "e2e/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "no-console": "off",
     },
   },
   {

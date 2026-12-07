@@ -435,8 +435,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `npx eslint src` sem warnings de `no-explicit-any`.
 
 ### 81 — [F] `logger` silencia em produção e nunca loga payload pessoal
-- [ ] `src/utils/logger.ts:12`: `error` em produção envia para `errorMonitoring` e não imprime payload; remover `console.error` diretos (`ProfilePage.tsx:94`, `useMapSettings.ts:86, 112`); regra ESLint `no-console`.
+- [x] `src/utils/logger.ts:12`: `error` em produção envia para `errorMonitoring` e não imprime payload; remover `console.error` diretos (`ProfilePage.tsx:94`, `useMapSettings.ts:86, 112`); regra ESLint `no-console`.
 - **Evidência:** `rg -n "console\\.(log|error|warn)" src --glob '!**/logger.ts'` retorna 0.
+- **Feito:** o `logger` já silenciava em produção e mandava para `errorMonitoring`, e os `console.error` diretos de `ProfilePage`/`useMapSettings` já não existiam — `rg -c "console\." src` retorna **só `src/utils/logger.ts:5`**. O que faltava era a regra: `no-console` estava em **`warn`** com `warn`/`error` liberados, então qualquer `console.error('...', cliente)` novo passaria como aviso. Agora é **`error`**, com `off` só para `src/utils/logger.ts`, testes e as ferramentas de terminal (`scripts`, `e2e`). Efeito colateral medido: os avisos do eslint caíram de 329 para 117.
 
 ### 82 — [F] Realtime com debounce e um canal por recurso
 - [ ] `useTrackingData.ts:93-97`: `postgres_changes` com debounce 1 s e atualização incremental do item alterado (não refetch completo com joins); `useRealtimeSubscriptions.ts` (464 linhas) com registro central de canais.
