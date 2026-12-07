@@ -4,7 +4,11 @@
     "lib": ["ES2022", "DOM"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "types": ["node"],
+    // Os specs importam o gateway dentro de `page.evaluate` por caminho absoluto
+    // (`/src/lib/geo-gateway.ts`), que e como o Vite serve o modulo no browser.
+    "allowImportingTsExtensions": true,
+    "paths": { "/src/*": ["./src/*"], "@/*": ["./src/*"] },
+    "types": ["node", "vite/client"],
     "strict": true,
     "noEmit": true,
     "allowJs": true,
