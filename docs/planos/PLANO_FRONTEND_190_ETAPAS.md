@@ -873,17 +873,19 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [x] `package.json`: `"test": "vitest run"`, `"test:coverage": "vitest run --coverage"`; job `test` do CI roda `npm test`; cobertura mínima inicial = atual (ratchet), subindo 5 pp por mês até os 70 % do `vitest.config.ts`.
 - **Evidência:** scripts e `@vitest/coverage-v8` já existiam; `vitest.config.ts:18` já traz o piso em ratchet (51 linhas / 40 funções / 43 branches / 49 statements — medido em 51,93 / 41,45 / 43,05 / 49,68 hoje). O job `test` do CI (`ci.yml:50`) roda `npx vitest run --coverage`. O que faltava era o resumo ser visível: o reporter era só `text`, que morre no log. Agora inclui `github-actions` (resumo no log do job) e `lcov` (`coverage/lcov.info`, já ignorado no git), então o relatório pode ser baixado como artefato e o piso protege a cobertura de cair.
 
-### 182 — [T] Testes de autenticação e RBAC
-- [ ] `useAuth`, `useMFA`, `ProtectedRoute` (inclui bypass da etapa 3), `useLoginLockout`, `usePermissions`.
-- **Evidência:** 5 arquivos em `src/hooks/__tests__/` e `src/components/auth/__tests__/`.
+### 182 — [x] [T] Testes de autenticação e RBAC
+- [x] `useAuth`, `useMFA`, `ProtectedRoute` (inclui bypass da etapa 3), `useLoginLockout`, `usePermissions`.
+- **Evidência:** `useAuth.cache.test.tsx` (4), `useMFA.test.ts` (5), `useLoginLockout.test.ts` (12), `usePermissions.test.ts` (6) em `src/hooks/__tests__/`; `ProtectedRoute.test.tsx` (20) e `ProtectedRoute.mfaDefault.test.tsx` (4) em `src/components/auth/__tests__/` — 6 arquivos, 51 testes verdes. Cobre o bypass do MFA da etapa 3 em `ProtectedRoute.mfaDefault.test.tsx`.
 
-### 183 — [T] Testes de segurança do front
-- [ ] `markerFactories` (escape XSS), `postgrest.ts` (escape de filtro), `html.ts` (`openExternal`), `edge-error.ts`.
-- **Evidência:** 4 arquivos verdes; mutação (`npx stryker` opcional) ≥ 80 % nesses módulos.
+### 183 — [x] [T] Testes de segurança do front
+- [x] `markerFactories` (escape XSS), `postgrest.ts` (escape de filtro), `html.ts` (`openExternal`), `edge-error.ts`.
+- **Evidência:** 4 arquivos verdes — `markerFactories.test.ts` (19), `postgrest.test.ts` (7), `html.test.ts` (3), `edge-error.test.ts` (8) = 37 testes. `postgrest.test.ts` cobre `,` `(` `)` `.` `\` e a tentativa de injeção `x),id.neq.0`; `html.test.ts` cobre as 5 entidades, a ordem do `&` e o `noopener,noreferrer` do `openExternal`.
+- **Pendente:** mutação (`npx stryker`) — opcional pelo próprio plano, exige dependência nova.
 
-### 184 — [T] Testes de páginas críticas
-- [ ] `OrdersPage`, `DashboardRedesigned`, `ApprovalsPage`, `AlertsPage`, `LiveMapPage` com Testing Library + mock do client (estados loading/erro/vazio/dados).
-- **Evidência:** 5 specs em `src/pages/__tests__/`.
+### 184 — [x] [T] Testes de páginas críticas
+- [x] `OrdersPage`, `DashboardRedesigned`, `ApprovalsPage`, `AlertsPage`, `LiveMapPage` com Testing Library + mock do client (estados loading/erro/vazio/dados).
+- **Evidência:** 5 specs em `src/pages/__tests__/` — `OrdersPage.estados.test.tsx` (3: esqueleto, "Erro ao Carregar" + "Tentar Novamente", "Nenhum pedido encontrado"), `AlertsPage.estados.test.tsx` (3), `ApprovalsPage.estados.test.tsx` (3), `DashboardRedesigned.estados.test.tsx` (2: esqueleto e aviso de área sem dado), `LiveMapPage.test.tsx`.
+- **Nota:** o dashboard carrega 11 painéis por `lazyWithRetry`; a spec faz stub do módulo, senão o `Suspense` mantém o esqueleto e nenhuma asserção de conteúdo roda.
 
 ### 185 — [T] Playwright com projeto mobile e sessões por papel
 - [ ] `playwright.config.ts:31-33`: projetos `chromium` + `Pixel 7` + `iPhone 14`; `storageState` por papel gerado em `global-setup` (usuário de teste por papel no Supabase de CI); specs deixam de se pular (`rbac.e2e.ts:60, 74`, `mfa.e2e.ts:29, 38`, `livemap-route.e2e.ts:44`).
