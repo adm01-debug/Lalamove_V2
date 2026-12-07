@@ -45,207 +45,11 @@ import {
   OPTIONAL_BODY_CONTRACTS,
 } from "./schemas.ts";
 
-// ── Fixtures: payloads válidos mínimos por contrato ───────────────────────────
-
-const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
-  "geo-admin": { action: "rotate-mapbox-token", dry_run: true },
-  "login-guard": { action: "check", email: "user@example.com" },
-  "lalamove-webhook": { event: "ORDER_STATUS_CHANGED", orderId: "ORD-1" },
-  "evaluate-driver": { driverId: "DRV-1" },
-  "send-notification": {
-    alert_id: "a1",
-    type: "STOP",
-    severity: "WARNING",
-    title: "t",
-    message: "m",
-  },
-  "new-device-alert": {
-    userId: "u1",
-    userEmail: "user@example.com",
-    deviceFingerprint: "fp",
-    ipAddress: "1.2.3.4",
-    userAgent: "UA",
-  },
-  "passkey-login": {
-    action: "login",
-    credentialId: "cred",
-    clientDataJSON: "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0In0",
-    authenticatorData: "AAAA",
-    signature: "AAA",
-  },
-  "route-analyzer": { action: "analyze-routes" },
-  "check-external-api": { service: "lalamove" },
-  "test-notification": { channel: "email", alertType: "STOP" },
-  "geo-gateway": { action: "provider-status" },
-  // Contratos de corpo opcional: a Edge Function não lê a entrada, então `{}`
-  // é o payload mínimo válido (ver OPTIONAL_BODY_CONTRACTS em schemas.ts).
-  "bitrix24-process-queue": {},
-  "check-driver-alerts": {},
-  "escalate-alerts": {},
-  "get-mapbox-token": {},
-  "lalamove-token-refresh": {},
-  "rotate-tokens": {},
-  "simulate-driver-movement": {},
-  "llm-wh": {
-    eventType: "ORDER_STATUS_CHANGED",
-    eventId: "evt-1",
-    data: { order: { orderId: "ORD-1", status: "ON_GOING" } },
-  },
-  "bitrix24-sync": { action: "get_connection_status" },
-  "external-companies": { action: "stats" },
-  "external-db-bridge": { operation: "select", table: "drivers" },
-  "lalamove-gateway": { action: "cities" },
-  "mcp-query": { operation: "list_tables" },
-  "job-worker": {
-    jobId: "9c1f6e2a-3b4d-4e5f-8a9b-0c1d2e3f4a5b",
-    type: "lalamove_sync",
-    payload: {},
-  },
-  // `action` pode chegar pela query: o payload validado é o input MESCLADO.
-  "lalamove-api": { action: "fetch-order", orderId: "1234567890" },
-  "lalamove-uapi": { action: "list-orders", limit: 20, last_id: "" },
-};
-
-/** Caso de falha por contrato: payload + campo que deve aparecer em `error.fields`. */
-export interface FieldCase {
-  payload: unknown;
-  field: string;
-}
-
-/** TIPO INCORRETO (número onde se espera string, enum inválido, etc.).
- * Exportado: o teste de integração I/O usa a MESMA fixture, para que um caso
- * novo no registro não precise ser escrito duas vezes (e não divirja). */
-export const WRONG_TYPE: Record<ContractName, FieldCase> = {
-  "geo-admin": { payload: { action: "rotate-mapbox-token", note: 42 }, field: "note" },
-  "login-guard": { payload: { action: "check", email: 42 }, field: "email" },
-  "lalamove-webhook": { payload: { event: 123 }, field: "event" },
-  "evaluate-driver": {
-    payload: { driverId: "d1", rating: "cinco" },
-    field: "rating",
-  },
-  "send-notification": {
-    payload: { ...VALID_PAYLOADS["send-notification"], severity: "FATAL" },
-    field: "severity",
-  },
-  "new-device-alert": {
-    payload: { ...VALID_PAYLOADS["new-device-alert"], userEmail: 42 },
-    field: "userEmail",
-  },
-  "passkey-login": { payload: { action: 123 }, field: "action" },
-  "route-analyzer": { payload: { action: 123 }, field: "action" },
-  "check-external-api": { payload: { service: 123 }, field: "service" },
-  "test-notification": {
-    payload: { channel: "pombo-correio", alertType: "STOP" },
-    field: "channel",
-  },
-  "geo-gateway": {
-    payload: { action: "place-details", place_id: 123 },
-    field: "place_id",
-  },
-  "bitrix24-process-queue": { payload: { time: 123 }, field: "time" },
-  "check-driver-alerts": { payload: { time: 123 }, field: "time" },
-  "escalate-alerts": { payload: { time: 123 }, field: "time" },
-  "get-mapbox-token": {
-    payload: { healthCheck: "true" },
-    field: "healthCheck",
-  },
-  "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
-  "rotate-tokens": { payload: { source: 123 }, field: "source" },
-  "simulate-driver-movement": { payload: { cursor: "1" }, field: "cursor" },
-  "llm-wh": { payload: { event: 123 }, field: "event" },
-  "bitrix24-sync": {
-    payload: { action: "sync_order", orderId: 123, dealId: 42 },
-    field: "orderId",
-  },
-  "external-companies": {
-    payload: { action: "list", table: "companies", limit: "cinquenta" },
-    field: "limit",
-  },
-  "external-db-bridge": {
-    payload: { operation: "select", table: "drivers", limit: "50" },
-    field: "limit",
-  },
-  "lalamove-gateway": { payload: { action: 123 }, field: "action" },
-  "mcp-query": { payload: { operation: 123 }, field: "operation" },
-  "job-worker": {
-    payload: { jobId: 123, type: "webhook", payload: {} },
-    field: "jobId",
-  },
-  "lalamove-api": {
-    payload: { action: "fetch-orders-bulk", orderIds: "1234567890" },
-    field: "orderIds",
-  },
-  "lalamove-uapi": {
-    payload: { action: "list-orders", limit: "20" },
-    field: "limit",
-  },
-};
-
-/**
- * VALOR VAZIO (string vazia, `null` em campo não-nulável, zero onde se exige
- * positivo). `null` quando o contrato não tem campo cujo vazio seja inválido.
- */
-const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
-  "geo-admin": { payload: { action: "revoke-mapbox-token", token_id: "" }, field: "token_id" },
-  "login-guard": { payload: { action: "check", email: "" }, field: "email" },
-  "lalamove-webhook": { payload: { event: "" }, field: "event" },
-  "evaluate-driver": { payload: { driverId: "" }, field: "driverId" },
-  "send-notification": {
-    payload: { ...VALID_PAYLOADS["send-notification"], title: "" },
-    field: "title",
-  },
-  "new-device-alert": {
-    payload: { ...VALID_PAYLOADS["new-device-alert"], userEmail: "" },
-    field: "userEmail",
-  },
-  "passkey-login": { payload: { action: "" }, field: "action" },
-  "route-analyzer": { payload: { action: "" }, field: "action" },
-  "check-external-api": { payload: { service: "" }, field: "service" },
-  "test-notification": {
-    payload: { channel: "", alertType: "STOP" },
-    field: "channel",
-  },
-  "geo-gateway": {
-    payload: { action: "place-details", place_id: "" },
-    field: "place_id",
-  },
-  // Contratos de corpo opcional não leem campo nenhum: `null` em campo tipado
-  // é o único "vazio" que o contrato rejeita.
-  "bitrix24-process-queue": { payload: { time: 123 }, field: "time" },
-  "check-driver-alerts": { payload: { time: 123 }, field: "time" },
-  "escalate-alerts": { payload: { time: 123 }, field: "time" },
-  "get-mapbox-token": { payload: { healthCheck: null }, field: "healthCheck" },
-  "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
-  "rotate-tokens": { payload: { source: 123 }, field: "source" },
-  "simulate-driver-movement": { payload: { steps: 0 }, field: "steps" },
-  "llm-wh": { payload: { event: "" }, field: "event" },
-  "bitrix24-sync": {
-    payload: { action: "sync_order", orderId: "", dealId: 42 },
-    field: "orderId",
-  },
-  "external-companies": {
-    payload: { action: "get", table: "companies", id: "" },
-    field: "id",
-  },
-  "external-db-bridge": {
-    payload: { operation: "select", table: "" },
-    field: "table",
-  },
-  "lalamove-gateway": { payload: { action: "   " }, field: "action" },
-  "mcp-query": { payload: { operation: "" }, field: "operation" },
-  "job-worker": {
-    payload: { jobId: "", type: "webhook", payload: {} },
-    field: "jobId",
-  },
-  "lalamove-api": {
-    payload: { action: "fetch-order", orderId: "" },
-    field: "orderId",
-  },
-  "lalamove-uapi": {
-    payload: { action: "order-detail", order_uuid: "" },
-    field: "order_uuid",
-  },
-};
+// Fixtures reexportadas: `contract.integration.test.ts` importa `WRONG_TYPE`
+// daqui do teste desde antes da extracao.
+export { EMPTY_VALUE, VALID_PAYLOADS, WRONG_TYPE } from "./contract.fixtures.ts";
+export type { FieldCase } from "./contract.fixtures.ts";
+import { EMPTY_VALUE, VALID_PAYLOADS, WRONG_TYPE } from "./contract.fixtures.ts";
 
 const ALL_CONTRACTS = Object.keys(CONTRACT_REGISTRY) as ContractName[];
 
@@ -1009,4 +813,59 @@ Deno.test("[external-companies] tabela fora do contrato continua 422", () => {
     "v1",
   );
   assert(!result.ok);
+});
+
+// ── Fixtures compartilhadas com o front (etapa 187) ─────────────────────────
+//
+// `src/contracts/fixtures/contratos.json` e lido tambem pelo Vitest do front
+// (`src/contracts/fixtures.test.ts`). O teste abaixo garante duas coisas: o JSON
+// commitado corresponde exatamente ao gerado a partir daqui, e cada caso tem o
+// desfecho que o front espera — payload valido passa, invalido acusa o campo.
+
+import {
+  type CasoFixture,
+  serializar,
+} from "../../../scripts/contratos/gerar-fixtures.ts";
+
+const CAMINHO_FIXTURES = new URL(
+  "../../../src/contracts/fixtures/contratos.json",
+  import.meta.url,
+);
+
+async function lerCasos(): Promise<CasoFixture[]> {
+  const bruto = await Deno.readTextFile(CAMINHO_FIXTURES);
+  return (JSON.parse(bruto) as { casos: CasoFixture[] }).casos;
+}
+
+Deno.test("fixtures compartilhadas: JSON commitado bate com a fonte", async () => {
+  const bruto = await Deno.readTextFile(CAMINHO_FIXTURES);
+  assertEquals(
+    bruto,
+    serializar(),
+    "rode `deno run --allow-read --allow-write scripts/contratos/gerar-fixtures.ts`",
+  );
+});
+
+Deno.test("fixtures compartilhadas: validos passam e invalidos acusam o campo", async () => {
+  const casos = await lerCasos();
+  assert(casos.length > 0, "fixtures de contrato vazias");
+  for (const caso of casos) {
+    const resultado = validateContract(getSchema(caso.contrato as ContractName, caso.versao), caso.payload, caso.versao);
+    if (caso.tipo === "valido") {
+      assertEquals(
+        resultado.ok,
+        true,
+        `${caso.contrato}: payload marcado como valido foi rejeitado`,
+      );
+      continue;
+    }
+    assertEquals(resultado.ok, false, `${caso.contrato}: payload ${caso.tipo} foi aceito`);
+    if (caso.campo && !resultado.ok) {
+      const campos = resultado.body.error.fields.map((f) => f.field);
+      assert(
+        campos.includes(caso.campo),
+        `${caso.contrato}: esperava erro em "${caso.campo}", veio ${JSON.stringify(campos)}`,
+      );
+    }
+  }
 });
