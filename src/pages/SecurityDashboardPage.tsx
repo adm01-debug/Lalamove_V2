@@ -19,7 +19,7 @@ import { PasskeySettings } from '@/components/auth/PasskeySettings';
 export default function SecurityDashboardPage() {
   const { userRoles, isAdmin } = usePermissions();
   const { roleStats } = useRole();
-  const { stats: rateLimitStats, blockedIPs } = useRateLimiting();
+  const { stats: rateLimitStats } = useRateLimiting();
   const { isMFAEnabled, factors } = useMFA();
   const { stats: authStats, authLogs } = useAuthLogs({ limit: 10 });
   const { hasPasskeys } = useWebAuthn();
@@ -115,12 +115,26 @@ export default function SecurityDashboardPage() {
                 )}
               </div>
               <div className="flex items-center justify-between">
+                <span className="text-muted-foreground">Fatores MFA</span>
+                {factors && factors.length > 0 ? (
+                  <Badge variant="default" className="bg-success">
+                    {factors.filter(f => f.status === 'verified').length} verificado(s)
+                  </Badge>
+                ) : (
+                  <Badge variant="secondary">0</Badge>
+                )}
+              </div>
+              <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Role Atribuída</span>
                 {userRoles && userRoles.length > 0 ? (
                   <Badge variant="default">{userRoles[0].role}</Badge>
                 ) : (
                   <Badge variant="secondary">Nenhuma</Badge>
                 )}
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground">Acesso Administrativo</span>
+                <Badge variant={isAdmin() ? 'success' : 'secondary'}>{isAdmin() ? 'Sim' : 'Não'}</Badge>
               </div>
             </div>
           </CardContent>

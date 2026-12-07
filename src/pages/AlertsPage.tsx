@@ -584,7 +584,7 @@ export function AlertsPage() {
               <div className="space-y-3 py-2">
                 <p className="text-sm text-muted-foreground">{detailAlert.message}</p>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge variant={detailAlert.severity === 'CRITICAL' ? 'destructive' : detailAlert.severity === 'WARNING' ? 'warning' : 'info'}>{detailAlert.severity}</Badge>
+                  <Badge variant={severityStyles[detailAlert.severity].badge}>{detailAlert.severity}</Badge>
                   <Badge variant="secondary">{detailAlert.type}</Badge>
                   {detailAlert.acknowledgedAt && <Badge variant="success" className="gap-1"><BadgeCheck className="w-3 h-3" />Reconhecido</Badge>}
                 </div>

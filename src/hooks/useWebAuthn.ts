@@ -215,7 +215,9 @@ export function useWebAuthn() {
   // `webauthn_challenges` nem para ler `user_passkeys`, e aceitar {success:true}
   // do cliente sem conferir a assinatura permitia entrar como qualquer usuario.
   const authenticateMutation = useMutation({
-    mutationFn: async (email?: string) => {
+    // O e-mail nao e enviado: o desafio e descoberto pelo credentialId do
+    // navegador (allowCredentials vazio), o que evita enumeracao de contas.
+    mutationFn: async (_email?: string) => {
       if (!isSupported) {
         throw new Error('WebAuthn nao e suportado neste navegador');
       }

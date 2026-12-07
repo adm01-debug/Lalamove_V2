@@ -31,15 +31,6 @@ function getRiskBg(score: number): string {
   return 'bg-success/20';
 }
 
-function formatTimeAgoValue(date: Date): string {
-  const minutes = Math.floor((Date.now() - date.getTime()) / 60000);
-  if (minutes < 1) return 'Agora';
-  if (minutes < 60) return `${minutes}min`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h`;
-  return `${Math.floor(hours / 24)}d`;
-}
-
 // Approval Card Component
 function ApprovalCard({ 
   approval, 

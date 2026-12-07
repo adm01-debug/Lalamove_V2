@@ -10,8 +10,8 @@ import { createSwipeAction } from '@/components/ui/swipeable-list';
 import { CheckCircle2 as ApproveIcon, Ban as BlockIcon, Shield as ShieldIcon, Trash2 as TrashIcon } from 'lucide-react';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
-import { defaultFilters, type DriverFilters } from '@/components/drivers/AdvancedFilters';
-import { BulkActions, SelectionCheckbox, SelectAllHeader } from '@/components/drivers/BulkActions';
+import { defaultFilters, AdvancedFilters, type DriverFilters } from '@/components/drivers/AdvancedFilters';
+import { BulkActions, SelectAllHeader } from '@/components/drivers/BulkActions';
 import { Users, AlertTriangle, Sparkles, RefreshCw } from 'lucide-react';
 import {
   useDrivers, useApproveDriver, useBlockDriver,
@@ -167,6 +167,21 @@ export function DriversPage() {
     });
   }, [drivers, driverSearchResults, searchQuery, statusFilter, advancedFilters]);
 
+  // Quantos filtros avançados saíram do padrão — alimenta o badge do card.
+  const activeFilterCount = useMemo(() => {
+    const d = defaultFilters;
+    let n = 0;
+    if (advancedFilters.riskScoreRange[0] !== d.riskScoreRange[0] || advancedFilters.riskScoreRange[1] !== d.riskScoreRange[1]) n++;
+    if (advancedFilters.ratingRange[0] !== d.ratingRange[0] || advancedFilters.ratingRange[1] !== d.ratingRange[1]) n++;
+    if (advancedFilters.minDeliveries !== d.minDeliveries) n++;
+    if (advancedFilters.maxDeliveries !== d.maxDeliveries) n++;
+    if (advancedFilters.vehicleTypes.length > 0) n++;
+    if (advancedFilters.hasIncidents !== null) n++;
+    if (advancedFilters.isWhitelisted !== null) n++;
+    if (advancedFilters.isBlacklisted !== null) n++;
+    return n;
+  }, [advancedFilters]);
+
   const stats = useMemo(() => ({
     total: drivers?.length || 0,
     approved: drivers?.filter(d => d.status === 'APPROVED').length || 0,
@@ -288,6 +303,16 @@ export function DriversPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Filtros avançados: o card filtra `filteredDrivers`, mas nunca esteve
+            montado na página — o usuário não tinha como restringir por faixa de
+            risco/nota, entregas, veículo, incidentes ou listas. */}
+        <AdvancedFilters
+          filters={advancedFilters}
+          onFiltersChange={setAdvancedFilters}
+          onReset={() => setAdvancedFilters(defaultFilters)}
+          activeFilterCount={activeFilterCount}
+        />
 
         {filteredDrivers.length > 0 && (
           <>

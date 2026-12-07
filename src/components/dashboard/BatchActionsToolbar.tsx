@@ -10,10 +10,9 @@ import { toast } from 'sonner';
 interface BatchActionsToolbarProps {
   selectedOrders: Order[];
   onClear: () => void;
-  onStatusUpdate?: (status: Order['status']) => void;
 }
 
-export function BatchActionsToolbar({ selectedOrders, onClear, onStatusUpdate }: BatchActionsToolbarProps) {
+export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToolbarProps) {
   const count = selectedOrders.length;
   if (count === 0) return null;
 

@@ -253,7 +253,7 @@ export function createDeliveryMarkerElement(tracking: TrackingData): HTMLDivElem
   return el;
 }
 
-export function createStoppedMarkerElement(tracking: TrackingData, durationMin: number): HTMLDivElement {
+export function createStoppedMarkerElement(_tracking: TrackingData, durationMin: number): HTMLDivElement {
   const el = document.createElement('div');
   el.className = 'stopped-warning-marker';
   el.innerHTML = `

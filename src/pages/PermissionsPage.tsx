@@ -236,7 +236,7 @@ export default function PermissionsPage() {
                 moduleIcons={moduleIcons} getEffectivePermission={getEffectivePermission}
                 getModuleStats={getModuleStats} handleTogglePermission={handleTogglePermission}
                 handleToggleModuleAll={handleToggleModuleAll} toggleModule={toggleModule}
-                pendingChanges={pendingChanges} permissionMatrix={permissionMatrix}
+                pendingChanges={pendingChanges}
                 searchedPermissions={searchedPermissions} searchTerm={searchTerm}
               />
             </CardContent>

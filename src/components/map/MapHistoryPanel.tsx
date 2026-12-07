@@ -254,7 +254,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                   <div className="space-y-3 relative">
                     <div className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-primary/60 via-primary/20 to-transparent" />
                     
-                    {history.slice(0, 100).map((event, i) => (
+                    {history.slice(0, 100).map((event) => (
                       <div key={event.id} className="relative pl-8 group">
                         <div className={`absolute left-1.5 top-1.5 w-2.5 h-2.5 rounded-full border-2 bg-background group-hover:scale-150 transition-all z-10 ${
                           (event.speed !== undefined && event.speed !== null && event.speed > 60) ? 'border-destructive' : 'border-primary'

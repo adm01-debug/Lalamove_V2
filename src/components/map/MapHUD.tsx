@@ -288,9 +288,9 @@ export function MapHUD({
                   <Wifi className="w-3 h-3" />
                   <span className="uppercase tracking-tighter">Sinal GPS/LTE (Ping: 42ms)</span>
                 </div>
-                <div className="flex gap-0.5">
+                <div className="flex gap-0.5" aria-label={`Sinal ${signalStrength}%`}>
                   {[1, 2, 3, 4, 5].map(i => (
-                    <div key={i} className={`w-1 h-2 rounded-sm ${i <= 4 ? 'bg-success' : 'bg-secondary'}`} />
+                    <div key={i} className={`w-1 h-2 rounded-sm ${i <= Math.round((signalStrength / 100) * 5) ? 'bg-success' : 'bg-secondary'}`} />
                   ))}
                 </div>
               </div>

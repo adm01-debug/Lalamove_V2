@@ -216,7 +216,7 @@ export function DashboardRedesigned() {
 
     // Add recent orders as delivery events
     const recentOrdersList = ordersData?.orders?.slice(0, 2) ?? [];
-    recentOrdersList.forEach((order, i) => {
+    recentOrdersList.forEach((order) => {
       events.push({
         id: `order-${order.id}`,
         time: new Date(order.updatedAt || order.createdAt),

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
-import type mapboxgl from 'mapbox-gl';
 import { useMapMarkers } from '../useMapMarkers';
 import type { TrackingData } from '../useTrackingData';
 

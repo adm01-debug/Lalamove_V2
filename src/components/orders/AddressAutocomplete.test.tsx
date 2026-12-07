@@ -130,7 +130,7 @@ describe('AddressAutocomplete — onAddressSelected (etapa 34)', () => {
   });
 
   it('entrega o endereço resolvido com place_id, componentes e precisão', async () => {
-    invokeMock.mockImplementation((fn: string, opts: { body: { action: string } }) => {
+    invokeMock.mockImplementation((_fn: string, opts: { body: { action: string } }) => {
       if (opts.body.action === 'autocomplete') return Promise.resolve({ data: suggestion, error: null });
       return Promise.resolve({
         data: {
@@ -165,7 +165,7 @@ describe('AddressAutocomplete — onAddressSelected (etapa 34)', () => {
   });
 
   it('emite o endereço mesmo sem coordenada, deixando o consumidor decidir', async () => {
-    invokeMock.mockImplementation((fn: string, opts: { body: { action: string } }) => {
+    invokeMock.mockImplementation((_fn: string, opts: { body: { action: string } }) => {
       if (opts.body.action === 'autocomplete') return Promise.resolve({ data: suggestion, error: null });
       return Promise.resolve({
         data: {

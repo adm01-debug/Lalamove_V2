@@ -42,8 +42,6 @@ describe('useDashboardStats', () => {
   });
 
   it('deve retornar stats padrão quando supabase retorna zeros', async () => {
-    const tables = ['lalamove_orders', 'lalamove_orders', 'lalamove_orders',
-                    'driver_approval_queue', 'alerts', 'drivers', 'lalamove_orders'];
     let callIdx = 0;
 
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {

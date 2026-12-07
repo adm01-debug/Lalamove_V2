@@ -47,8 +47,7 @@ export function SwipeableListItem({
   const rightScale = useTransform(x, [-threshold, 0], [1, 0.8]);
 
   const handleDragEnd = useCallback(
-    (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-      const velocity = info.velocity.x;
+    (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
       const offset = info.offset.x;
 
       if (offset > threshold && leftActions.length > 0) {

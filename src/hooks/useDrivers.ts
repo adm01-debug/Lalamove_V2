@@ -4,7 +4,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { Database } from '@/integrations/supabase/types';
 
-type DriverRow = Database['public']['Tables']['drivers']['Row'];
 type DriverStatus = Database['public']['Enums']['driver_status'];
 type VehicleType = Database['public']['Enums']['vehicle_type'];
 

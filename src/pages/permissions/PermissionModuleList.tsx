@@ -18,7 +18,6 @@ interface ModuleListProps {
   handleToggleModuleAll: (module: string, value: boolean) => void;
   toggleModule: (module: string) => void;
   pendingChanges: Record<string, boolean>;
-  permissionMatrix: Record<string, Record<string, boolean>>;
   searchedPermissions?: Permission[];
   searchTerm?: string;
 }
@@ -27,7 +26,7 @@ export function PermissionModuleList({
   filteredModules, groupedPermissions, expandedModules, selectedRole,
   moduleIcons, getEffectivePermission, getModuleStats,
   handleTogglePermission, handleToggleModuleAll, toggleModule,
-  pendingChanges, permissionMatrix, searchedPermissions, searchTerm,
+  pendingChanges, searchedPermissions, searchTerm,
 }: ModuleListProps) {
   return (
     <>

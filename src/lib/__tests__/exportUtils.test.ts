@@ -19,16 +19,14 @@ import { escapeHtml, exportToCSV, exportToJSON, exportToPDFText } from '@/lib/ex
 describe('exportToCSV', () => {
   let createObjectURL: ReturnType<typeof vi.fn>;
   let revokeObjectURL: ReturnType<typeof vi.fn>;
-  let appendChildSpy: ReturnType<typeof vi.fn>;
-  let removeChildSpy: ReturnType<typeof vi.fn>;
   let clickSpy: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     createObjectURL = vi.fn().mockReturnValue('blob:test');
     revokeObjectURL = vi.fn();
     clickSpy = vi.fn();
-    appendChildSpy = vi.spyOn(document.body, 'appendChild').mockImplementation((node) => node as Node);
-    removeChildSpy = vi.spyOn(document.body, 'removeChild').mockImplementation((node) => node as Node);
+    vi.spyOn(document.body, 'appendChild').mockImplementation((node) => node as Node);
+    vi.spyOn(document.body, 'removeChild').mockImplementation((node) => node as Node);
     
     vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
     vi.spyOn(document, 'createElement').mockReturnValue({

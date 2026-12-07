@@ -5,8 +5,6 @@ import { createElement } from 'react';
 
 // Mock supabase
 const mockSelect = vi.fn();
-const mockOrder = vi.fn();
-const mockEq = vi.fn();
 const mockUpdate = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({

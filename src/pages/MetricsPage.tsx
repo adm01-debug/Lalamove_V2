@@ -105,11 +105,11 @@ export function MetricsPage() {
   ].filter(d => d.value > 0) : [];
 
   const statusData = driverMetrics ? [
-    { name: 'Aprovado', value: driverMetrics.byStatus.approved },
-    { name: 'Pendente', value: driverMetrics.byStatus.pending },
-    { name: 'Bloqueado', value: driverMetrics.byStatus.blocked },
-    { name: 'Whitelist', value: driverMetrics.byStatus.whitelist },
-    { name: 'Blacklist', value: driverMetrics.byStatus.blacklist },
+    { name: 'Aprovado', value: driverMetrics.byStatus.approved, color: STATUS_COLORS.approved },
+    { name: 'Pendente', value: driverMetrics.byStatus.pending, color: STATUS_COLORS.pending },
+    { name: 'Bloqueado', value: driverMetrics.byStatus.blocked, color: STATUS_COLORS.blocked },
+    { name: 'Whitelist', value: driverMetrics.byStatus.whitelist, color: STATUS_COLORS.whitelist },
+    { name: 'Blacklist', value: driverMetrics.byStatus.blacklist, color: STATUS_COLORS.blacklist },
   ].filter(d => d.value > 0) : [];
 
   const incidentTypeData = incidentMetrics 

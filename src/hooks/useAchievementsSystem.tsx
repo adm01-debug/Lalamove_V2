@@ -207,6 +207,7 @@ const AchievementNotification = forwardRef<
 
   return (
     <motion.div
+      ref={ref}
       initial={{ x: 400, opacity: 0, scale: 0.8 }}
       animate={{ x: 0, opacity: 1, scale: 1 }}
       exit={{ x: 400, opacity: 0, scale: 0.8 }}
@@ -398,7 +399,10 @@ export function useApprovalAchievements() {
     if (hour < 7) unlockAchievement('early_bird');
     if (hour >= 22) unlockAchievement('night_owl');
 
-    // Increment streak
+    // `riskScore` faz parte da assinatura pública do hook (o chamador sempre o
+    // envia), mas aprovar não depende dele: as conquistas de risco alto ficam
+    // em onRejectionSuccess, onde a rejeição é o comportamento correto.
+    void riskScore;
     incrementStreak();
 
     // Trigger mini confetti for approvals

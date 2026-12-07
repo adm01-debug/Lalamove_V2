@@ -368,7 +368,7 @@ export function AppLayout() {
             <Badge variant="secondary" className="font-mono">G</Badge>
             <span className="text-sm text-muted-foreground">+ tecla para navegar</span>
             <div className="flex gap-1 ml-2">
-              {Object.entries(navigationShortcuts).slice(0, 5).map(([key, path]) => (
+              {Object.entries(navigationShortcuts).slice(0, 5).map(([key]) => (
                 <span key={key} className="text-xs text-muted-foreground font-mono bg-secondary px-1.5 py-0.5 rounded">
                   {key.toUpperCase()}
                 </span>
