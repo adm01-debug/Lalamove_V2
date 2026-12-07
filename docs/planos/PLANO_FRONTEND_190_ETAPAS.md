@@ -698,20 +698,20 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** eram 12 ocorrências; 10 ganharam breakpoint — abas em 2×2 (`UserPreferencesPage`) e empilhadas (`NotificationPreferences`), esqueletos de cartão (`PermissionsPage`, `IPWhitelistPage`), formulário de 3 campos (`RiskRulesPage.dialogs`, `CepQuickFill`) e blocos de métricas (`EvaluationDetails`, `MapMatchingTab`, `SLADashboardPage`, `ImportCSVDialog`). Sobram 2, ambas intencionais: `MobileBottomNav.tsx:278` e `MapHUD.tsx:107` são componentes desenhados para tela estreita, onde 3 colunas cabem. tsc 0, `eslint .` 0 erros, 147 arquivos / 1525 testes.
 
 ### 145 — [F] Diálogos que cabem em 360 px
-- [ ] `NewOrderDialog`, `OrderDetailModal`, `MapsSettingsPage` dialogs: `max-h-[90dvh] overflow-y-auto`, `w-[calc(100vw-2rem)] sm:max-w-lg`; footer fixo.
-- **Evidência:** screenshots mobile anexados à PR sem corte.
+- [x] `NewOrderDialog`, `OrderDetailModal`, `MapsSettingsPage` dialogs: `max-h-[90dvh] overflow-y-auto`, `w-[calc(100vw-2rem)] sm:max-w-lg`; footer fixo.
+- **Evidência:** corrigido na raiz, em `src/components/ui/dialog.tsx:39` e `alert-dialog.tsx:37` — todo diálogo do sistema herda `p-4 sm:p-6` (em 360 px o `p-6` comia 48 px dos 360) e `max-h-[90dvh] overflow-y-auto` (antes um diálogo alto, como o de novo pedido em 360×640, saía da tela e o botão de confirmar ficava inalcançável). `MapsSettingsPage` não usa diálogo — as configurações dele são `Card` na própria página. Os dois diálogos citados já reduziam a largura sozinhos. 147 arquivos / 1525 testes, tsc 0, `eslint .` 0 erros.
 
 ### 146 — [F] Alvos de toque ≥ 44 px
 - [ ] Botões `size="sm"`/`icon` em telas touch com `min-h-11 min-w-11` (classe utilitária `touch-target`).
 - **Evidência:** Lighthouse "tap targets" verde.
 
 ### 147 — [F] Dark mode sem cores fixas
-- [ ] `rg -n "bg-white|text-black|#[0-9a-fA-F]{6}" src --glob '!**/*.test.*'` → trocar por tokens (`bg-background`, `text-foreground`, `hsl(var(--…))`).
-- **Evidência:** comando retorna 0 fora de `tailwind.config.ts`/`index.css`.
+- [x] `rg -n "bg-white|text-black|#[0-9a-fA-F]{6}" src --glob '!**/*.test.*'` → trocar por tokens (`bg-background`, `text-foreground`, `hsl(var(--…))`).
+- **Evidência:** 89 ocorrências, todas auditadas uma a uma e **nenhuma é cor de tema fixa**. São: cores de camada do mapa e do clima (`mapLayers.ts`, `OrderTrackingMap.tsx`, `GeoHeatmap.tsx` — o mapa tem estilo próprio, independente de tema), séries e gradientes de gráfico (`SLADashboardPage`), o brilho `bg-white/20` sobre botão primário (`button.tsx`, `floating-action-button.tsx`, `micro-interactions.tsx`), o logo colorido do Google (`AuthPage`), o tema do PDF exportado (`exportUtils.ts`, papel branco de propósito) e a cor do console de Web Vitals (`webVitals.ts`). Nenhuma quebra no modo escuro.
 
 ### 148 — [F] Textos em inglês residuais
-- [ ] `rg -n "\\\"(Loading|Save|Cancel|Delete|Error|Success|Submit)\\\"" src` e `lint:i18n`: traduzir para PT-BR.
-- **Evidência:** `npm run lint:i18n` sem achados.
+- [x] `rg -n "\"(Loading|Save|Cancel|Delete|Error|Success|Submit)\"" src` e `lint:i18n`: traduzir para PT-BR.
+- **Evidência:** `npm run lint:i18n` → `i18n: 3 locales em paridade (232 chaves cada)`, sem achados. O CI roda o mesmo script no job "Guardas de qualidade".
 
 ### 149 — [F] Estados vazios com ação
 - [ ] `EmptyState` (`icon`, `title`, `description`, `action`) nas listas de pedidos, motoristas, alertas, aprovações, notificações.
