@@ -1,6 +1,7 @@
 import { logger } from '@/utils/logger';
 import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'sonner';
+import { isPreviewHost } from '@/lib/previewHosts';
 
 
 interface ServiceWorkerState {
@@ -18,18 +19,13 @@ function shouldDisableAppServiceWorker(): boolean {
   const { hostname, search } = window.location;
   const isEmbeddedPreview = window.self !== window.top;
 
+  // Etapa 105: a lista de hosts de preview vive em `src/lib/previewHosts.ts` e é a
+  // mesma injetada no `sw.js` no build — antes eram duas cópias que divergiam.
   return (
     search.includes('__lovable_token=') ||
     search.includes('sw=off') ||
     isEmbeddedPreview ||
-    hostname.startsWith('id-preview--') ||
-    hostname.startsWith('preview--') ||
-    hostname === 'lovableproject.com' ||
-    hostname.endsWith('.lovableproject.com') ||
-    hostname === 'lovableproject-dev.com' ||
-    hostname.endsWith('.lovableproject-dev.com') ||
-    hostname === 'beta.lovable.dev' ||
-    hostname.endsWith('.beta.lovable.dev')
+    isPreviewHost(hostname)
   );
 }
 
@@ -65,7 +61,7 @@ export function useServiceWorker() {
           const cacheNames = await caches.keys();
           await Promise.all(
             cacheNames
-              .filter((name) => name.startsWith('lalamove-guardian-') || name.startsWith('runtime-cache-') || name === 'pending-actions')
+              .filter((name) => name.startsWith('lalamove-guardian-') || name.startsWith('lalamove-runtime-') || name.startsWith('runtime-cache-') || name === 'pending-actions')
               .map((name) => caches.delete(name))
           );
 
@@ -126,12 +122,31 @@ export function useServiceWorker() {
           setState(prev => ({ ...prev, hasUpdate: true }));
         }
 
+        // Etapa 105: sem isso o navegador só procurava versão nova ao abrir uma
+        // aba, então quem deixava o app aberto (o caso de quem opera o dia todo)
+        // nunca via o aviso de "nova versão" — o SW novo só entrava no próximo
+        // F5. `update()` a cada minuto cumpre o "prompt em menos de 1 min".
+        const intervaloAtualizacao = window.setInterval(() => {
+          if (navigator.onLine) {
+            registration.update().catch((error) => {
+              if (import.meta.env.DEV) logger.warn('[SW Hook] Update check failed:', error);
+            });
+          }
+        }, 60_000);
+
+        return intervaloAtualizacao;
       } catch (error) {
         logger.error('[SW Hook] Registration failed:', error);
+        return undefined;
       }
     };
 
-    registerSW();
+    let intervalo: number | undefined;
+    registerSW().then((id) => { intervalo = id; });
+
+    return () => {
+      if (intervalo !== undefined) window.clearInterval(intervalo);
+    };
   }, [state.isSupported]);
 
   // Online/offline status
