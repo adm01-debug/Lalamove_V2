@@ -97,9 +97,11 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** `src/hooks/useMFA.ts` expõe `needsMFAEnrollment` (`currentLevel === 'aal1' && nextLevel !== 'aal2'`); `src/components/auth/ProtectedRoute.tsx:49-52` redireciona para `/mfa-enroll` antes da checagem de `/mfa-verify`; `src/pages/MFAEnrollPage.tsx` reutiliza `MFAEnroll` com `state.from`; rota registrada em `src/App.tsx:145`. Teste `src/components/auth/ProtectedRoute.test.tsx` (4 casos) verde.
 
 ### 5 — [B][F] Bloqueio de login no servidor 🔒
-- [ ] Migration: `record_failed_login(p_email)` e `is_login_locked(p_email)` como `SECURITY DEFINER`; revogar `EXECUTE` de `clear_login_attempts` para `anon`/`authenticated` (só trigger/edge).
-- [ ] Front (`src/hooks/useLoginLockout.ts:77`): tratar `error` da RPC; `AuthPage.tsx:95-104` passa a consultar `is_login_locked` antes do `signIn` e nunca chama `clear_*`.
-- **Evidência:** `select has_function_privilege('anon','clear_login_attempts(text)','EXECUTE')` = false; 6 tentativas via `curl` direto no GoTrue continuam bloqueadas pelo `is_login_locked` no hook.
+- [x] Migration `20261218090000_login_lockout_sem_sessao.sql`: `REVOKE EXECUTE ON clear_login_attempts(text) FROM authenticated, anon` (só `service_role`, isto é, a edge `login-guard`, zera o histórico).
+- [x] IP deixa de ser argumento: nova sobrecarga `check_login_lockout_v2()` (zero parâmetros) lê o IP de `request.headers` via `login_attempt_ip_from_headers()`; a variante antiga fica só para chamada de dentro do banco, onde o header não existe.
+- [x] Front (`src/hooks/useLoginLockout.ts`): `clearAttempts` não chama mais a RPC direta quando a edge falha — só loga e avisa que o histórico não foi zerado no servidor.
+- **Evidência:** testado em transação com ROLLBACK no projeto `iecgydonctmabiijadsf`: `authenticated_zera = false`, `service_role_zera = true`, `helper_escondido = false`, `anon_pode_checar = true`, `ip_extraido = '198.51.100.77/32'` a partir de `x-forwarded-for: 198.51.100.77, 10.0.0.1`. Teste `useLoginLockout.test.ts` (12 casos) verde, incluindo "não chama a RPC de limpeza com a sessão do usuário quando a edge falha".
+- **Risco aceito:** `check_login_lockout_v2(text, inet)` e `record_failed_login_v2(text, inet, text)` continuam abertas para `anon` com IP no argumento. A `login-guard` (`verify_jwt = false`) respondeu 200 em 89/89 dos disparos das últimas 2 horas, e o front prefere a edge; revogar a variante com IP é a próxima volta, depois de confirmar que nenhum cliente antigo ainda a chama.
 
 ### 6 — [C][D] CSP em `report-only` (D7) 🔒
 - [ ] `vercel.json`: header `Content-Security-Policy-Report-Only` com `default-src 'self'`; `connect-src` para `*.supabase.co`, `api.mapbox.com`, `events.mapbox.com`, `maps.googleapis.com`; `img-src 'self' data: blob: https:`; `worker-src blob:`; `report-uri` para a edge de telemetria.
