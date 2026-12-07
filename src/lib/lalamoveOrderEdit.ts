@@ -10,6 +10,7 @@
  */
 
 import type { LalamoveOrderStatus } from '@/types/lalamove';
+import { formatCurrency } from '@/lib/format';
 
 /** Operações pós-criação suportadas pelo hub. */
 export type OrderOperation = 'edit' | 'cancel' | 'priorityFee' | 'changeDriver';
@@ -170,14 +171,14 @@ export function validatePriorityFee(raw: string, currentFee = 0): PriorityFeeVal
     return {
       valid: false,
       amount: null,
-      error: `O bônus só pode ser aumentado. Valor atual: R$ ${currentFee.toFixed(2)}.`,
+      error: `O bônus só pode ser aumentado. Valor atual: ${formatCurrency(currentFee)}.`,
     };
   }
   if (amount > MAX_PRIORITY_FEE_BRL) {
     return {
       valid: false,
       amount: null,
-      error: `O bônus máximo permitido é R$ ${MAX_PRIORITY_FEE_BRL.toFixed(2)}.`,
+      error: `O bônus máximo permitido é ${formatCurrency(MAX_PRIORITY_FEE_BRL)}.`,
     };
   }
 

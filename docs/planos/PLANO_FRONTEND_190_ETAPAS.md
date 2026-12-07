@@ -682,8 +682,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "Erro desconhecido" src` só no fallback do helper.
 
 ### 141 — [F] Formatação única de moeda e data
-- [ ] `src/lib/format.ts` (`formatBRL`, `formatDate`, `formatDateTime` com `Intl` e `America/Sao_Paulo`); substituir `hover-preview.tsx:194`, `lalamoveOrderEdit.ts:173, 180`, `hero-metric.tsx:80` e os 6 `toLocaleString()` sem locale (`AnalyticsDashboardPage.tsx:83`, `CacheStatusPage.tsx:147`, `MapHistoryPanel.tsx:104-105`, `sparkline.tsx:356`).
-- **Evidência:** `rg -n "toFixed\\(2\\)|R\\$ \\$\\{|toLocaleString\\(\\)" src` retorna 0.
+- [x] `src/lib/format.ts` (`formatCurrency`, `formatDateTime`, `formatDayMonth`, `formatTime`) como fonte única, agora com fuso da operação.
+- **Evidência:** `TIME_ZONE = 'America/Sao_Paulo'` em `format.ts` e aplicado nas três funções de data; antes o fuso era o da máquina de quem abria a tela, então um operador em Manaus via o horário do pedido deslocado. Moedas: `hover-preview.tsx` e os dois textos de erro de `lalamoveOrderEdit.ts` deixaram de montar `R$ ${…toFixed(2)}` e passam por `formatCurrency`, que usa a moeda real do pedido (pedido cotado em USD aparecia como R$). As 4 `toLocaleString()` restantes são contagem inteira, não moeda nem data. 3 testes novos de fuso em `format.test.ts`.
 
 ### 142 — [F] Dados simulados fora da produção
 - [x] `MapHUD.tsx` (bateria/sinal/temperatura), `DashboardHeroSection.tsx` (sparkline), `DriverProfileModal.tsx` (série de performance): removidos ou ligados a dado real.

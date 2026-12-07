@@ -39,6 +39,25 @@ describe('formatDateTime', () => {
   });
 });
 
+describe('fuso da operacao (etapa 141)', () => {
+  // 2026-01-02T01:30:00Z = 22:30 de 01/01 em Sao Paulo (UTC-3). Uma maquina em
+  // UTC mostraria "02/01 01:30" -- data e hora erradas para a operacao.
+  const instante = '2026-01-02T01:30:00Z';
+
+  it('mostra a data de Sao Paulo, nao a do fuso da maquina', () => {
+    expect(formatDateTime(instante)).toContain('01/01/2026');
+    expect(formatDateTime(instante)).toContain('22:30');
+  });
+
+  it('o dia sozinho tambem segue Sao Paulo', () => {
+    expect(formatDayMonth(instante)).toBe('01/01');
+  });
+
+  it('a hora sozinha tambem segue Sao Paulo', () => {
+    expect(formatTime(instante)).toBe('22:30');
+  });
+});
+
 describe('formatDayMonth / formatTime', () => {
   const data = new Date(2026, 2, 5, 9, 7).toISOString();
 

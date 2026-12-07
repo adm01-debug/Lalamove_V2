@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { TrackingEvent } from '@/hooks/useTrackingHistory';
+import { formatDateTime, formatTime } from '@/lib/format';
 
 interface MapHistoryPanelProps {
   show: boolean;
@@ -101,8 +102,10 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
     doc.text(`Relatório de Trajetória - ${driverName}`, 14, 20);
     
     doc.setFontSize(10);
-    doc.text(`Gerado em: ${new Date().toLocaleString()}`, 14, 30);
-    doc.text(`Período: ${startTime ? startTime.toLocaleTimeString() : 'N/A'} - ${endTime ? endTime.toLocaleTimeString() : 'N/A'} (${durationMin} min)`, 14, 35);
+    // O relatorio sai do navegador de quem clicou; sem fuso explicito, o horario
+    // gravado dependia da maquina. Agora segue a convencao da operacao.
+    doc.text(`Gerado em: ${formatDateTime(new Date())}`, 14, 30);
+    doc.text(`Período: ${formatTime(startTime)} - ${formatTime(endTime)} (${durationMin} min)`, 14, 35);
     doc.text(`Velocidade Máxima: ${maxSpeed} km/h | Média: ${avgSpeed.toFixed(1)} km/h`, 14, 40);
     doc.text(`Total de eventos: ${history.length}`, 14, 45);
 
