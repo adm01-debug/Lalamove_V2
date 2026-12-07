@@ -1,0 +1,102 @@
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { MapPin, Phone, User } from 'lucide-react';
+import type { GeoAddress } from '@/hooks/useGeoSearch';
+import type { Contact } from '@/hooks/useContacts';
+import { maskBrazilianPhone } from '@/lib/phone';
+import { AddressAutocomplete } from '../AddressAutocomplete';
+import { CepQuickFill } from '../CepQuickFill';
+import { ContactPicker } from '../ContactPicker';
+import type { FormFieldUpdater, NewOrderFormState, ServerFieldError } from './tipos';
+import type { PhoneValidation } from './useNewOrderForm';
+
+interface SenderSectionProps {
+  form: NewOrderFormState;
+  setField: FormFieldUpdater;
+  validation: PhoneValidation;
+  serverFieldError: ServerFieldError | null;
+  pickupGeo: GeoAddress | null;
+  setPickupGeo: (value: GeoAddress | null) => void;
+  onApplyContact: (which: 'sender' | 'recipient', contact: Contact) => void;
+}
+
+export function SenderSection({
+  form,
+  setField,
+  validation,
+  serverFieldError,
+  pickupGeo,
+  setPickupGeo,
+  onApplyContact,
+}: SenderSectionProps) {
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+          <User className="w-3.5 h-3.5 text-info" />
+          Remetente (Coleta)
+        </p>
+        <ContactPicker
+          kind="sender"
+          label="Buscar remetente"
+          onSelect={contact => onApplyContact('sender', contact)}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-1">
+          <Label className="text-xs">Nome *</Label>
+          <Input
+            placeholder="Nome do remetente"
+            value={form.senderName}
+            onChange={e => setField('senderName', e.target.value)}
+          />
+        </div>
+        <div className="space-y-1">
+          <Label className="text-xs flex items-center gap-1"><Phone className="w-3 h-3" /> Telefone *</Label>
+          <Input
+            placeholder="(11) 99999-9999"
+            inputMode="tel"
+            maxLength={16}
+            value={form.senderPhone}
+            onChange={e => setField('senderPhone', maskBrazilianPhone(e.target.value))}
+            aria-invalid={
+              (form.senderPhone.length > 0 && !validation.valid) ||
+              serverFieldError?.field === 'senderPhone'
+            }
+          />
+          {form.senderPhone.length > 0 && !validation.valid && (
+            <p className="text-[11px] text-destructive">{validation.error}</p>
+          )}
+          {serverFieldError?.field === 'senderPhone' && (
+            <p className="text-[11px] text-destructive" role="alert">
+              Servidor rejeitou este número: {serverFieldError.message}
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="space-y-1">
+        <Label className="text-xs flex items-center gap-1"><MapPin className="w-3 h-3 text-info" /> Endereço de Coleta *</Label>
+        <CepQuickFill
+          accent="info"
+          label="CEP da coleta"
+          onResolved={(formatted) => {
+            setField('pickupAddress', formatted);
+            setPickupGeo(null);
+          }}
+        />
+        <AddressAutocomplete
+          value={form.pickupAddress}
+          onChange={val => {
+            setField('pickupAddress', val);
+            // Texto editado à mão invalida a coordenada que veio do provedor:
+            // manter o ponto antigo faria a cotação usar outro endereço.
+            if (pickupGeo && val !== pickupGeo.formatted) setPickupGeo(null);
+          }}
+          onAddressSelected={setPickupGeo}
+          customerPhone={form.senderPhone || null}
+          placeholder="Endereço de coleta"
+        />
+      </div>
+    </div>
+  );
+}

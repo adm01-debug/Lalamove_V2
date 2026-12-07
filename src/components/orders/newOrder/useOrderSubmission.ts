@@ -1,0 +1,311 @@
+import { useRef, useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
+import { useContacts } from '@/hooks/useContacts';
+import type { GeoAddress } from '@/hooks/useGeoSearch';
+import { parseOrderError } from '@/lib/orderErrors';
+import { stopCoordinates } from './constantes';
+import type {
+  NewOrderFormState,
+  PriceChange,
+  QuotationResult,
+  ScheduleValidation,
+  ServerFieldError,
+  Step,
+} from './tipos';
+import type { ApproachValidation, PhoneValidation } from './useNewOrderForm';
+
+// Etapa 10 — margem mínima de validade antes de enviar o pedido.
+// Cotações Lalamove v3 duram ~5 min; abaixo desta margem revalidamos.
+const QUOTE_SAFETY_MARGIN_MS = 45_000;
+
+interface UseOrderSubmissionArgs {
+  form: NewOrderFormState;
+  pickupGeo: GeoAddress | null;
+  deliveryGeo: GeoAddress | null;
+  senderPhoneValidation: PhoneValidation;
+  recipientPhoneValidation: PhoneValidation;
+  scheduleValidation: ScheduleValidation;
+  approachRadiusValidation: ApproachValidation;
+  approachEtaValidation: ApproachValidation;
+  acceptsItem: boolean;
+  isValid: boolean;
+  setServerFieldError: (value: ServerFieldError | null) => void;
+  resetForm: () => void;
+  onOpenChange: (open: boolean) => void;
+  onSuccess: () => void;
+}
+
+/**
+ * Cotação e criação do pedido na Lalamove: passos `quoting`/`quoted`/`creating`/`done`,
+ * revalidação automática da cotação (Etapa 10), idempotência contra duplo clique e
+ * aproveitamento de contatos (destinatário/remetente) após o sucesso.
+ */
+export function useOrderSubmission({
+  form,
+  pickupGeo,
+  deliveryGeo,
+  senderPhoneValidation,
+  recipientPhoneValidation,
+  scheduleValidation,
+  approachRadiusValidation,
+  approachEtaValidation,
+  acceptsItem,
+  isValid,
+  setServerFieldError,
+  resetForm,
+  onOpenChange,
+  onSuccess,
+}: UseOrderSubmissionArgs) {
+  const [step, setStep] = useState<Step>('form');
+  const [quotation, setQuotation] = useState<QuotationResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [priceChange, setPriceChange] = useState<PriceChange | null>(null);
+  // Guarda de idempotência contra duplo clique em "Confirmar Pedido".
+  const submittingRef = useRef(false);
+  const { upsertContact } = useContacts();
+
+  const isQuotationFresh = (q: QuotationResult | null): boolean => {
+    if (!q) return false;
+    if (!q.expiresAt) return false;
+    const target = Date.parse(q.expiresAt);
+    if (Number.isNaN(target)) return false;
+    return target - Date.now() > QUOTE_SAFETY_MARGIN_MS;
+  };
+
+  // Cotação bruta — usada tanto pelo passo 1 quanto pela revalidação automática.
+  const requestQuotation = async (): Promise<QuotationResult> => {
+    const { data, error: fnError } = await supabase.functions.invoke('lalamove-api', {
+      body: {
+        action: 'quotation',
+        serviceType: form.vehicleType,
+        language: 'pt_BR',
+        // NUNCA enviar coordenadas placeholder: a Lalamove responde 422
+        // ERR_OUT_OF_SERVICE_AREA para lat/lng 0,0 (verificado em producao
+        // 21/11/2026) e nenhuma cotacao da interface era concluida. Sem
+        // geocodificacao no formulario, enviamos apenas o endereco — a API
+        // resolve e devolve as coordenadas reais na cotacao.
+        stops: [
+          { address: form.pickupAddress.trim(), ...stopCoordinates(pickupGeo) },
+          { address: form.deliveryAddress.trim(), ...stopCoordinates(deliveryGeo) },
+        ],
+        ...(form.specialRequests.length > 0 && { specialRequests: form.specialRequests }),
+        ...(scheduleValidation.iso && { scheduleAt: scheduleValidation.iso }),
+        // Errata BR: `item` só é processado pelos serviços do catálogo.
+        ...(acceptsItem && {
+          item: {
+            quantity: form.itemQuantity || '1',
+            ...(form.itemWeight ? { weight: form.itemWeight } : {}),
+            ...(form.itemCategories.length > 0 && { categories: form.itemCategories }),
+            ...(form.itemHandling.length > 0 && { handlingInstructions: form.itemHandling }),
+          },
+        }),
+      },
+    });
+
+    if (fnError) throw new Error(fnError.message);
+
+    const response = typeof data === 'string' ? JSON.parse(data) : data;
+    if (response.error) throw new Error(response.error);
+
+    const quotData = response.data?.data || response.data;
+    if (!quotData?.quotationId) throw new Error('Resposta inválida da cotação');
+
+    const stops = quotData.stops || [];
+    return {
+      quotationId: quotData.quotationId,
+      stopIds: stops.map((s: { stopId: string }) => s.stopId),
+      totalFee: quotData.priceBreakdown?.total || '0',
+      totalFeeCurrency: quotData.priceBreakdown?.currency || 'BRL',
+      expiresAt: quotData.expiresAt || '',
+    };
+  };
+
+  const resetAll = () => {
+    setStep('form');
+    setQuotation(null);
+    setError(null);
+    setPriceChange(null);
+    resetForm();
+  };
+
+  // Step 1: Get quotation from Lalamove
+  const handleGetQuotation = async () => {
+    if (!isValid) return;
+    setStep('quoting');
+    setError(null);
+    setPriceChange(null);
+
+    try {
+      const result = await requestQuotation();
+      setQuotation(result);
+      setStep('quoted');
+      toast.success('Cotação recebida!');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro na cotação';
+      const parsed = parseOrderError(msg);
+      setError(parsed.description);
+      setServerFieldError({ field: parsed.field, message: parsed.description });
+      setStep('form');
+      toast.error(parsed.title, { description: parsed.description });
+    }
+  };
+
+  // Step 2: Create order from quotation
+  const handleCreateOrder = async () => {
+    if (!quotation) return;
+    // Guarda de idempotência: evita duplo clique criando dois pedidos.
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setStep('creating');
+    setError(null);
+
+    try {
+      // Etapa 10 — revalidação automática da cotação antes de criar o pedido.
+      let activeQuotation = quotation;
+      if (!isQuotationFresh(activeQuotation)) {
+        const refreshed = await requestQuotation();
+        setQuotation(refreshed);
+
+        const previousFee = Number.parseFloat(activeQuotation.totalFee);
+        const newFee = Number.parseFloat(refreshed.totalFee);
+        const feeChanged =
+          Number.isFinite(previousFee) && Number.isFinite(newFee) && previousFee !== newFee;
+
+        if (feeChanged) {
+          // Preço mudou: exige confirmação explícita do novo valor.
+          setPriceChange({ from: activeQuotation.totalFee, to: refreshed.totalFee });
+          setStep('quoted');
+          toast.warning('O preço da cotação mudou', {
+            description: 'Revise o novo valor e confirme novamente para criar o pedido.',
+          });
+          submittingRef.current = false;
+          return;
+        }
+
+        setPriceChange(null);
+        activeQuotation = refreshed;
+      }
+
+      const { data, error: fnError } = await supabase.functions.invoke('lalamove-api', {
+        body: {
+          action: 'order',
+          quotationId: activeQuotation.quotationId,
+          isPODEnabled: form.isPODEnabled,
+          sender: {
+            stopId: activeQuotation.stopIds[0],
+            name: form.senderName.trim(),
+            phone: senderPhoneValidation.valid ? senderPhoneValidation.e164 : '',
+          },
+          recipients: [{
+            stopId: activeQuotation.stopIds[1],
+            name: form.recipientName.trim(),
+            phone: recipientPhoneValidation.valid ? recipientPhoneValidation.e164 : '',
+            ...(form.remarks.trim() && { remarks: form.remarks.trim() }),
+          }],
+          serviceType: form.vehicleType,
+          metadata: {
+            ...(form.internalOrderId.trim() && { internalOrderId: form.internalOrderId.trim() }),
+            // Etapa 13/36: o que o autocomplete resolveu (place_id, componentes,
+            // precisão, provedor) não tem como a edge redescobrir — o endereço
+            // chega lá como texto livre, e geocodificar de novo gastaria chamada
+            // paga e poderia cair em outro ponto. Vai junto, só quando existe.
+            ...(pickupGeo?.place_id && { pickupPlaceId: pickupGeo.place_id }),
+            ...(deliveryGeo?.place_id && { deliveryPlaceId: deliveryGeo.place_id }),
+            ...(pickupGeo?.components && { pickupAddressComponents: pickupGeo.components }),
+            ...(deliveryGeo?.components && { deliveryAddressComponents: deliveryGeo.components }),
+            ...(pickupGeo?.precision && { pickupGeocodePrecision: pickupGeo.precision }),
+            ...(deliveryGeo?.precision && { deliveryGeocodePrecision: deliveryGeo.precision }),
+            ...(pickupGeo?.provider && { geocodeProvider: pickupGeo.provider }),
+            // Guardian Metadata
+            autoNotifySupplier: form.autoNotifySupplier,
+            supplierContact: form.supplierContact.trim(),
+            stalledThresholdMinutes: form.stalledThreshold,
+            requiresPod: form.requiresPod,
+            // Etapa 90: o backend grava estes em lalamove_orders; o trigger
+            // geo_evaluate_tracking usa o valor do pedido e cai em geo_defaults
+            // quando vem null. Vazio = herda o padrão global.
+            ...(approachRadiusValidation.valid && approachRadiusValidation.value !== null
+              && { approachRadiusM: approachRadiusValidation.value }),
+            ...(approachEtaValidation.valid && approachEtaValidation.value !== null
+              && { approachEtaMin: approachEtaValidation.value }),
+            ...(form.notifyDeliveryContact !== 'inherit' && {
+              notifyDeliveryContact: form.notifyDeliveryContact === 'yes',
+            }),
+          },
+        },
+      });
+
+      const response = typeof data === 'string' ? JSON.parse(data) : data;
+
+      // Etapa 015: a Lalamove pode aceitar o pedido e a gravacao local falhar. O
+      // operador NAO pode ver "sucesso" — o pedido existe, foi cobrado e nao esta
+      // na lista. O ID vai na mensagem para ele conseguir localizar o chamado.
+      if (response?.code === 'ORDER_NOT_PERSISTED') {
+        throw new Error(
+          `O pedido ${response.orderId} foi criado e cobrado na Lalamove, mas nao foi gravado aqui. ` +
+            'Avise o suporte com este ID antes de fechar a tela.'
+        );
+      }
+
+      if (fnError) throw new Error(fnError.message);
+
+      if (response.error) {
+        throw new Error(response.error);
+      }
+
+      setStep('done');
+      setPriceChange(null);
+      toast.success('Pedido criado com sucesso na Lalamove!');
+
+      // Salva/atualiza contatos reutilizáveis (dedup por telefone E.164).
+      if (senderPhoneValidation.valid && form.senderName.trim()) {
+        void upsertContact({
+          name: form.senderName.trim(),
+          phoneE164: senderPhoneValidation.e164,
+          address: form.pickupAddress.trim() || null,
+          kind: 'sender',
+        }).catch(() => {/* silencioso: não deve bloquear o fluxo do pedido */});
+      }
+      if (recipientPhoneValidation.valid && form.recipientName.trim()) {
+        void upsertContact({
+          name: form.recipientName.trim(),
+          phoneE164: recipientPhoneValidation.e164,
+          address: form.deliveryAddress.trim() || null,
+          kind: 'recipient',
+        }).catch(() => {/* silencioso */});
+      }
+
+      // Reset after delay
+      setTimeout(() => {
+        resetAll();
+        onOpenChange(false);
+        onSuccess();
+      }, 1500);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro ao criar pedido';
+      const parsed = parseOrderError(msg);
+      setError(parsed.description);
+      setServerFieldError({ field: parsed.field, message: parsed.description });
+      // Se o problema for corrigível no formulário, volta para o form; caso contrário mantém no quoted.
+      const backToForm = parsed.field === 'senderPhone' || parsed.field === 'recipientPhone' || parsed.field === 'schedule' || parsed.field === 'address';
+      setStep(backToForm ? 'form' : 'quoted');
+      toast.error(parsed.title, { description: parsed.description });
+    } finally {
+      submittingRef.current = false;
+    }
+  };
+
+  return {
+    step,
+    setStep,
+    quotation,
+    setQuotation,
+    error,
+    setError,
+    priceChange,
+    handleGetQuotation,
+    handleCreateOrder,
+    resetAll,
+  };
+}

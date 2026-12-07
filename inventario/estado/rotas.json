@@ -6,7 +6,7 @@
     "rotas_protegidas": 49,
     "rotas_com_mfa": 49,
     "itens_de_menu": 50,
-    "hooks_distintos": 181,
+    "hooks_distintos": 180,
     "problemas": 0
   },
   "rotas": [
@@ -1707,28 +1707,8 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 52,
+      "arquivos_lidos": 40,
       "hooks": [
-        {
-          "nome": "useAddressSearch",
-          "arquivo": "src/hooks/useExternalData.ts"
-        },
-        {
-          "nome": "useAddressSearchBox",
-          "arquivo": "src/hooks/useGeoSearch.ts"
-        },
-        {
-          "nome": "useContacts",
-          "arquivo": "src/hooks/useContacts.ts"
-        },
-        {
-          "nome": "useCustomerSearchBias",
-          "arquivo": "src/hooks/useGeoSearch.ts"
-        },
-        {
-          "nome": "useDebouncedValue",
-          "arquivo": "src/hooks/useDebouncedValue.ts"
-        },
         {
           "nome": "useDriverEvaluation",
           "arquivo": "src/components/orders/orderDetail/useDriverEvaluation.ts"
@@ -1738,8 +1718,12 @@
           "arquivo": "src/hooks/useLalamoveUapi.ts"
         },
         {
-          "nome": "useFrequentAddresses",
-          "arquivo": "src/hooks/useGeoSearch.ts"
+          "nome": "useNewOrderController",
+          "arquivo": "src/components/orders/newOrder/useNewOrderController.ts"
+        },
+        {
+          "nome": "useNewOrderForm",
+          "arquivo": "src/components/orders/newOrder/useNewOrderForm.ts"
         },
         {
           "nome": "useOrderDetailData",
@@ -1748,6 +1732,10 @@
         {
           "nome": "useOrderStats",
           "arquivo": "src/hooks/useRecentOrders.ts"
+        },
+        {
+          "nome": "useOrderSubmission",
+          "arquivo": "src/components/orders/newOrder/useOrderSubmission.ts"
         },
         {
           "nome": "useQuotationExpiry",
@@ -1760,15 +1748,12 @@
       ],
       "buckets": [],
       "edges": [
-        "external-companies",
-        "geo-gateway",
         "lalamove-api",
         "lalamove-uapi"
       ],
       "rpcs": [],
       "tabelas": [
         "active_tracking",
-        "contacts",
         "lalamove_orders",
         "lalamove_stops",
         "runtime_error_logs"
@@ -3034,18 +3019,6 @@
         "/drivers"
       ]
     },
-    "useAddressSearch": {
-      "arquivo": "src/hooks/useExternalData.ts",
-      "rotas": [
-        "/orders"
-      ]
-    },
-    "useAddressSearchBox": {
-      "arquivo": "src/hooks/useGeoSearch.ts",
-      "rotas": [
-        "/orders"
-      ]
-    },
     "useAdvancedReports": {
       "arquivo": "src/hooks/useAdvancedReports.ts",
       "rotas": [
@@ -3215,8 +3188,7 @@
     "useContacts": {
       "arquivo": "src/hooks/useContacts.ts",
       "rotas": [
-        "/contacts",
-        "/orders"
+        "/contacts"
       ]
     },
     "useContractV1SunsetReadiness": {
@@ -3267,12 +3239,6 @@
         "/system-health"
       ]
     },
-    "useCustomerSearchBias": {
-      "arquivo": "src/hooks/useGeoSearch.ts",
-      "rotas": [
-        "/orders"
-      ]
-    },
     "useDashboardStats": {
       "arquivo": "src/hooks/useDashboardStats.ts",
       "rotas": [
@@ -3289,8 +3255,7 @@
     "useDebouncedValue": {
       "arquivo": "src/hooks/useDebouncedValue.ts",
       "rotas": [
-        "/external-data",
-        "/orders"
+        "/external-data"
       ]
     },
     "useDeleteAlertConfiguration": {
@@ -3429,12 +3394,6 @@
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
         "/lalamove-operacoes"
-      ]
-    },
-    "useFrequentAddresses": {
-      "arquivo": "src/hooks/useGeoSearch.ts",
-      "rotas": [
-        "/orders"
       ]
     },
     "useFuseSearchWithMatches": {
@@ -3683,6 +3642,18 @@
         "/settings/messaging"
       ]
     },
+    "useNewOrderController": {
+      "arquivo": "src/components/orders/newOrder/useNewOrderController.ts",
+      "rotas": [
+        "/orders"
+      ]
+    },
+    "useNewOrderForm": {
+      "arquivo": "src/components/orders/newOrder/useNewOrderForm.ts",
+      "rotas": [
+        "/orders"
+      ]
+    },
     "useNotificationHistory": {
       "arquivo": "src/hooks/useNotificationHistory.ts",
       "rotas": [
@@ -3721,6 +3692,12 @@
     },
     "useOrderStats": {
       "arquivo": "src/hooks/useRecentOrders.ts",
+      "rotas": [
+        "/orders"
+      ]
+    },
+    "useOrderSubmission": {
+      "arquivo": "src/components/orders/newOrder/useOrderSubmission.ts",
       "rotas": [
         "/orders"
       ]
