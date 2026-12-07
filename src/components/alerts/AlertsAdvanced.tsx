@@ -321,7 +321,7 @@ export const AlertListItem = forwardRef<HTMLDivElement, AlertListItemProps>(func
           )}
         </div>
       </div>
-      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity shrink-0">
         {!alert.acknowledgedAt && (
           <Button
             variant="ghost"

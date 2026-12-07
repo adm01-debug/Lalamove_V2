@@ -373,7 +373,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
               size="icon-sm"
               onClick={handleEdit}
               aria-label="Editar configuração"
-              className="opacity-0 group-hover:opacity-100 transition-opacity"
+              className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity"
             >
               <Edit className="w-4 h-4" />
             </Button>
@@ -384,7 +384,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
                   size="icon-sm"
                   disabled={deleteMutation.isPending}
                   title="Excluir configuração"
-                  className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive"
+                  className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity text-destructive hover:text-destructive"
                 >
                   <Trash2 className="w-4 h-4" />
                 </Button>

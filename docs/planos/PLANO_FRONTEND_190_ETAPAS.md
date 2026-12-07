@@ -597,12 +597,14 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [x] Envolver a app em `<MotionConfig reducedMotion="user">`; `useReducedMotion` no confete (`useAchievementsSystem.tsx:144-175`), FAB (`floating-action-button.tsx:142`) e `animate-pulse` (`MapHUD.tsx:156`).
 - **Evidência:** com "reduzir movimento" no SO, nenhuma animação JS roda (teste e2e com `reducedMotion: 'reduce'`).
 
-### 118 — [F] IDs ARIA estáveis
-- [ ] `accessible-card.tsx:55-57`: `useId()` em vez de `Math.random()`.
+### 118 — [x] [F] IDs ARIA estáveis
+- [x] `accessible-card.tsx:46`: `useId()` em vez de `Math.random()`.
+  **Entregue:** `baseId` vem de `useId()` e `aria-labelledby` e' estavel entre renders.
 - **Evidência:** `aria-labelledby` não muda entre renders (teste).
 
-### 119 — [F] `<html lang>` acompanha o idioma
-- [ ] `i18n/index.ts`: `i18n.on('languageChanged', l => document.documentElement.lang = l)`.
+### 119 — [x] [F] `<html lang>` acompanha o idioma
+- [x] `i18n/index.ts`: `i18n.on('languageChanged', ...)` sincroniza `document.documentElement.lang`.
+  **Entregue:** `syncDocumentLang` roda no boot e em cada troca de idioma.
 - **Evidência:** trocar para `en` muda `document.documentElement.lang`.
 
 ### 120 — [F] Tamanho mínimo de fonte 12 px
@@ -617,16 +619,18 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `floating-action-button.tsx:203`: `aria-expanded`, `aria-haspopup="menu"`, `role="menu"`/`menuitem`, foco preso e `Esc` fecha.
 - **Evidência:** teclado abre, navega e fecha o menu.
 
-### 123 — [F] Cabeçalhos de tabela com `scope`
-- [ ] `WebhooksPage.tsx:281-286`, `AdminTelemetriaPage.tsx:443-445`, `MatrixTab.tsx:38-39` (`scope="row"` na 1ª coluna) e componente `Table` do shadcn com `scope="col"` padrão.
+### 123 — [x] [F] Cabeçalhos de tabela com `scope`
+- [x] `WebhooksPage`, `AdminTelemetriaPage`, `OrdersTable`, `MatrixTab` (`scope="row"` na 1ª coluna) e `TableHead` do shadcn com `scope="col"` padrão.
+  **Entregue:** 25 `<th>` rotulados + `TableHead` com `scope="col"` por padrao; `grep -rn "<th " src | grep -v scope` = 0.
 - **Evidência:** `rg -n "<th(?![^>]*scope)" src` retorna 0.
 
 ### 124 — [F] Popups e marcadores do mapa acessíveis por teclado
 - [ ] `markerFactories.ts:98` (cluster `aria-hidden`), `:324-325` (`onclick` inline): marcador como `<button aria-label="Motorista X, pedido Y">`, popup com botões reais e foco ao abrir.
 - **Evidência:** Tab percorre os marcadores; Enter abre o popup.
 
-### 125 — [F] Botões revelados só por hover também por foco
-- [ ] `AlertConfigCard.tsx:138`, `Header.tsx:348`: `focus-visible:opacity-100 focus-within:opacity-100`.
+### 125 — [x] [F] Botões revelados só por hover também por foco
+- [x] `AlertConfigCard.tsx:376,387`, `Header.tsx:348`, `CommandPaletteEnhanced.tsx:122,185`, `AlertsAdvanced.tsx:324`, `DriverCard.tsx:116`, `Sidebar.tsx:330`: `focus-visible:opacity-100` / `group-focus-within:opacity-100`.
+  **Entregue:** Tab ate o controle o torna visivel (antes so o mouse revelava).
 - **Evidência:** Tab até o botão o torna visível.
 
 ### 126 — [F] Skip-link e landmarks

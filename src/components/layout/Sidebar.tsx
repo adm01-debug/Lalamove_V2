@@ -327,7 +327,7 @@ export function Sidebar() {
                         </p>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ChevronRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" side="right" className="w-56">
