@@ -6,7 +6,7 @@
     "rotas_protegidas": 49,
     "rotas_com_mfa": 49,
     "itens_de_menu": 50,
-    "hooks_distintos": 178,
+    "hooks_distintos": 180,
     "problemas": 0
   },
   "rotas": [
@@ -250,7 +250,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -271,6 +271,10 @@
         {
           "nome": "useAlertsRealtime",
           "arquivo": "src/hooks/useRealtimeSubscriptions.ts"
+        },
+        {
+          "nome": "useAlertsUrlState",
+          "arquivo": "src/hooks/useAlertsUrlState.ts"
         },
         {
           "nome": "useAuth",
@@ -2119,7 +2123,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2140,8 +2144,7 @@
       ],
       "buckets": [],
       "edges": [
-        "geo-gateway",
-        "get-mapbox-token"
+        "geo-gateway"
       ],
       "rpcs": [],
       "tabelas": [
@@ -2482,7 +2485,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2519,6 +2522,10 @@
         {
           "nome": "useGeoUsageMonth",
           "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useMapsSettingsController",
+          "arquivo": "src/pages/mapsSettings/useMapsSettingsController.ts"
         },
         {
           "nome": "usePermissions",
@@ -3099,6 +3106,12 @@
         "/dashboard"
       ]
     },
+    "useAlertsUrlState": {
+      "arquivo": "src/hooks/useAlertsUrlState.ts",
+      "rotas": [
+        "/alerts"
+      ]
+    },
     "useAnalyticsData": {
       "arquivo": "src/hooks/useAnalyticsData.ts",
       "rotas": [
@@ -3655,6 +3668,12 @@
         "/live-map",
         "/orders",
         "/reports/advanced"
+      ]
+    },
+    "useMapsSettingsController": {
+      "arquivo": "src/pages/mapsSettings/useMapsSettingsController.ts",
+      "rotas": [
+        "/settings/maps"
       ]
     },
     "useMarkWebhookProcessed": {
