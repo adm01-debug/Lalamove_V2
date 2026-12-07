@@ -726,8 +726,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** hook em `src/hooks/useSearchParamsState.ts` (valor igual ao padrão não suja a URL e valor fora da lista é descartado). `OrdersPage` (`?q=`, `?status=`, `?page=`, `?size=`) e `AlertsPage` (`?severity=`, `?groupBy=`, `?sortBy=`, `?viewMode=`) já faziam isso antes; passaram a usar o hook: `ContactsPage` (`?tipo=`), `NotificationHistoryPage` (`?canal=`, `?status=`) e `DriversPage` (`?status=` e `?filtros=`). Os filtros avançados de motorista viram uma string compacta (`risco:2-7;veic:CAR,VAN;inc:1`) por `src/lib/driverFiltersUrl.ts`, módulo puro com 3 testes de ida-e-volta e de entrada inválida (`src/hooks/__tests__/driverFiltersUrl.test.ts`). Os 3 testes de página que renderizavam sem Router ganharam `MemoryRouter`, como em produção.
 
 ### 152 — [F] Desfazer em ações de lote
-- [ ] `BatchActionsToolbar`: toast com "Desfazer" (10 s) para arquivar/cancelar em lote; sem `confirm()` em loop.
-- **Evidência:** desfazer restaura os pedidos (teste).
+- [x] `BatchActionsToolbar`: toast com "Desfazer" (10 s) para arquivar/cancelar em lote; sem `confirm()` em loop.
+- **Evidência:** o `confirm()` em loop já não existia — `BatchActionsToolbar` foi reescrito antes. O desfazer individual já vinha do `showUndoToast` em `useApprovalActions` (aprovar/rejeitar/whitelist/blacklist de 1 motorista). O buraco era o **lote**: aprovar, bloquear, whitelist ou blacklist 60 motoristas de uma vez não tinha volta. `runBulk` agora guarda os motoristas alterados e registra `showUndoToast` de 10 s; desfazer chama `restaurarEstadoMotorista` (`src/hooks/useDrivers.ts`), que grava de volta `status`, `whitelisted`, `blacklisted`, `blacklist_reason` e `notes` — só os campos que a ação mexe. Teste em `DriversPage.bulk.test.tsx` ("desfazer devolve cada motorista ao estado anterior").
 
 ### 153 — [F] Importação CSV com validação
 - [ ] `ImportCSVDialog.tsx`: limite 5 MB, tipo `text/csv`, schema zod por linha, pré-visualização com erros por linha antes de enviar.

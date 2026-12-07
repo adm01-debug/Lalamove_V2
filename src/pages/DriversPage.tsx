@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useUndoableAction } from '@/components/ui/undo-toast';
 import { toast } from 'sonner';
+import { showUndoToast } from '@/hooks/useGlobalUndo';
 import { exportToCSV } from '@/lib/exportUtils';
 import { createSwipeAction } from '@/components/ui/swipeable-list';
 import {
@@ -33,6 +34,7 @@ import {
   useRemoveFromWhitelist,
   useRemoveFromBlacklist,
   DriverWithIncidents,
+  restaurarEstadoMotorista,
 } from '@/hooks/useDrivers';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -153,12 +155,14 @@ export function DriversPage() {
   // esvaziava `selectedDrivers` no meio e as restantes nunca eram processadas.
   const runBulk = useCallback(
     async (acao: (id: string) => Promise<unknown>, rotulo: string) => {
-      const alvos = selectedDrivers.map((d) => d.id);
+      const alvos = [...selectedDrivers];
       setBulkProcessing(true);
+      const aplicados: DriverWithIncidents[] = [];
       let falhas = 0;
-      for (const id of alvos) {
+      for (const d of alvos) {
         try {
-          await acao(id);
+          await acao(d.id);
+          aplicados.push(d);
         } catch {
           falhas += 1;
         }
@@ -172,8 +176,22 @@ export function DriversPage() {
       } else {
         toast.success(`${alvos.length} motorista(s) ${rotulo}.`);
       }
+      // Etapa 152: um lote de 60 motoristas e destrutivo demais para nao ter volta.
+      if (aplicados.length > 0) {
+        showUndoToast(
+          `lote-${aplicados[0].id}-${Date.now()}`,
+          `${aplicados.length} motorista(s) ${rotulo}`,
+          async () => {
+            for (const d of aplicados) await restaurarEstadoMotorista(d);
+            await queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
+            toast.success(`${aplicados.length} alteração(ões) desfeita(s).`);
+          },
+          undefined,
+          10000,
+        );
+      }
     },
-    [selectedDrivers],
+    [selectedDrivers, queryClient],
   );
 
   const handleBulkApprove = useCallback(

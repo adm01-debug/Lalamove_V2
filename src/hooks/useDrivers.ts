@@ -248,6 +248,25 @@ async function blockDriver(id: string, reason?: string): Promise<void> {
   if (error) throw error;
 }
 
+/**
+ * Etapa 152: devolve o motorista ao estado que tinha antes de uma acao em lote.
+ * Grava so os campos que a acao mexe, para nao sobrescrever o resto.
+ */
+export async function restaurarEstadoMotorista(d: DriverWithIncidents): Promise<void> {
+  const { error } = await supabase
+    .from('drivers')
+    .update({
+      status: d.status,
+      whitelisted: d.whitelisted,
+      blacklisted: d.blacklisted,
+      blacklist_reason: d.blacklistReason,
+      notes: d.notes,
+    })
+    .eq('id', d.id);
+
+  if (error) throw error;
+}
+
 // Hooks
 export function useDrivers() {
   return useQuery({
