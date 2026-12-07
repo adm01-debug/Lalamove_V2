@@ -593,8 +593,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `OrdersTable.tsx:202-209` (`<tr onClick>`): checkbox real + botão "abrir"; `PermissionsPage.tsx:171`, `PasswordResetApprovalsPage.tsx:99`, `GlobalSearchAdvanced.tsx:84, 127`, `AlertsAdvanced.tsx:88, 100`, `timeline-item.tsx:69`: `role="button"`, `tabIndex=0`, `onKeyDown` Enter/Espaço (ou `<button>`).
 - **Evidência:** `jsx-a11y/click-events-have-key-events` = 0; navegação por Tab abre o pedido.
 
-### 117 — [F] `MotionConfig reducedMotion="user"`
-- [ ] Envolver a app em `<MotionConfig reducedMotion="user">`; `useReducedMotion` no confete (`useAchievementsSystem.tsx:144-175`), FAB (`floating-action-button.tsx:142`) e `animate-pulse` (`MapHUD.tsx:156`).
+### 117 — [x] [F] `MotionConfig reducedMotion="user"`
+- [x] Envolver a app em `<MotionConfig reducedMotion="user">`; `useReducedMotion` no confete (`useAchievementsSystem.tsx:144-175`), FAB (`floating-action-button.tsx:142`) e `animate-pulse` (`MapHUD.tsx:156`).
 - **Evidência:** com "reduzir movimento" no SO, nenhuma animação JS roda (teste e2e com `reducedMotion: 'reduce'`).
 
 ### 118 — [F] IDs ARIA estáveis
@@ -683,8 +683,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `src/lib/masks.ts` (telefone E.164 via `src/lib/phone.ts`, CEP, BRL) usados nos campos de contato/remetente/destinatário.
 - **Evidência:** `(11) 9…` salva como `+5511…`; letra em CEP é rejeitada.
 
-### 139 — [F] Ações destrutivas com `AlertDialog` (sem `confirm()`)
-- [ ] `ProfilePage.tsx:389`, `AlertConfigCard.tsx:138`, `MapSettingsPanel.tsx:83, 92`, `OrderDetailModal.tsx:312`, `BatchActionsToolbar.tsx:48` (dentro de `setTimeout` em loop!), `AuditReportGenerator.tsx:19` (`alert`).
+### 139 — [x] [F] Ações destrutivas com `AlertDialog` (sem `confirm()`)
+- [x] `ProfilePage.tsx:389`, `AlertConfigCard.tsx:138`, `MapSettingsPanel.tsx:83, 92`, `OrderDetailModal.tsx:312`, `BatchActionsToolbar.tsx:48` (dentro de `setTimeout` em loop!), `AuditReportGenerator.tsx:19` (`alert`).
 - **Evidência:** `rg -n "confirm\\(|alert\\(" src` retorna 0.
 
 ### 140 — [F] Toasts com causa e ação
@@ -951,4 +951,5 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 |---|---|---|
 | 22/11/2026 | 0/190 | Plano criado. |
 | 22/11/2026 | 12/190 | Bloco 1: **as 26 Edge Functions com entrada passaram a validar payload** (etapas 21–31 e 37). `job-worker` valida só o envelope de propósito (um 422 antes de `processJob` deixaria o job preso na fila) e `lalamove-api`/`lalamove-uapi` validam o input mesclado query+corpo, porque é assim que o gateway chama. 213 testes de contrato verdes. Faltam 32–36 e 38–45. |
+| 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
