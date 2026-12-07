@@ -924,9 +924,12 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Como os specs são determinísticos:** todas as chamadas ao Supabase são interceptadas por `page.route` em `e2e/helpers/fluxo.ts` — `user_roles` concede `admin` com `is_active: true` (sem isso o `ProtectedRoute` cai em `/unauthorized`), `get_user_permissions` devolve `[]` e as tabelas de leitura devolvem `[]` com `content-range: 0-0/0`, que é de onde o `head: true` + `count: 'exact'` lê o total. Nenhuma escrita é liberada, então rodar contra um projeto real não altera dado.
 - **Achado (etapa 89):** rodar o spec de `/approvals` no navegador de verdade expôs que a página caía no ErrorBoundary — `useAchievementsSystem` sem `AchievementsProvider` montado em `App.tsx`. O teste unitário existente mocka o hook e mascarava o defeito. Corrigido na etapa 89 (PR #806).
 
-### 187 — [T] Testes de contrato front ↔ edge (consumer-driven)
-- [ ] Fixtures em `src/contracts/fixtures/*.json` usadas pelo Vitest (front) e pelo Deno (`_shared/contract.test.ts`) — a mesma fixture inválida tem de falhar nos dois.
-- **Evidência:** job `contract-tests` lê as fixtures do front.
+### 187 — [T] Testes de contrato front ↔ edge (consumer-driven) ✅
+- [x] Fixtures em `src/contracts/fixtures/contratos.json` (81 casos: 27 contratos × válido / tipo-errado / valor-vazio), geradas de `supabase/functions/_shared/contract.fixtures.ts` por `scripts/contratos/gerar-fixtures.ts` — uma fonte, duas pontas.
+- [x] Lado Deno: `_shared/contract.test.ts` ganhou 2 testes — o JSON commitado bate byte a byte com a fonte, e cada caso tem o desfecho esperado (`validateContract`), conferindo o `campo` acusado.
+- [x] Lado front: `src/contracts/schemas.generated.ts` (cópia do registro de contratos do Deno via `scripts/ci/gerar-esquemas-contrato.mjs`, com sha256 da fonte no cabeçalho) + `src/contracts/fixtures.test.ts` roda as mesmas 81 fixtures com o zod do front (`83 passed`) e falha se o registro ficou para trás do Deno.
+- [x] Cobertura de CI já existente: o Vitest roda no job `test`, o Deno no job `contract-tests` — nenhuma mudança em `.github/workflows/ci.yml` foi necessária.
+- **Evidência:** `deno test supabase/functions/_shared/contract.test.ts` → 223 passed; `npx vitest run src/contracts/fixtures.test.ts` → 83 passed; `tsc -p tsconfig.app.json --noEmit` limpo; paridade medida antes do teste: 81/81 casos com o mesmo desfecho nas duas pontas (zod v3 Deno × zod v4 front).
 
 ### 188 — [T] Testes visuais das telas principais
 - [ ] `toHaveScreenshot` em `/auth`, `/dashboard`, `/orders` (desktop + mobile, claro + escuro) com threshold 0.2 %.

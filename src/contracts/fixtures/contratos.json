@@ -1,0 +1,766 @@
+{
+  "versao": 1,
+  "casos": [
+    {
+      "contrato": "bitrix24-process-queue",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "bitrix24-process-queue",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "bitrix24-process-queue",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "bitrix24-sync",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "get_connection_status"
+      }
+    },
+    {
+      "contrato": "bitrix24-sync",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "orderId",
+      "payload": {
+        "action": "sync_order",
+        "orderId": 123,
+        "dealId": 42
+      }
+    },
+    {
+      "contrato": "bitrix24-sync",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "orderId",
+      "payload": {
+        "action": "sync_order",
+        "orderId": "",
+        "dealId": 42
+      }
+    },
+    {
+      "contrato": "check-driver-alerts",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "check-driver-alerts",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "check-driver-alerts",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "check-external-api",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "service": "lalamove"
+      }
+    },
+    {
+      "contrato": "check-external-api",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "service",
+      "payload": {
+        "service": 123
+      }
+    },
+    {
+      "contrato": "check-external-api",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "service",
+      "payload": {
+        "service": ""
+      }
+    },
+    {
+      "contrato": "escalate-alerts",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "escalate-alerts",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "escalate-alerts",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "evaluate-driver",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "driverId": "DRV-1"
+      }
+    },
+    {
+      "contrato": "evaluate-driver",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "rating",
+      "payload": {
+        "driverId": "d1",
+        "rating": "cinco"
+      }
+    },
+    {
+      "contrato": "evaluate-driver",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "driverId",
+      "payload": {
+        "driverId": ""
+      }
+    },
+    {
+      "contrato": "external-companies",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "stats"
+      }
+    },
+    {
+      "contrato": "external-companies",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "limit",
+      "payload": {
+        "action": "list",
+        "table": "companies",
+        "limit": "cinquenta"
+      }
+    },
+    {
+      "contrato": "external-companies",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "id",
+      "payload": {
+        "action": "get",
+        "table": "companies",
+        "id": ""
+      }
+    },
+    {
+      "contrato": "external-db-bridge",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "operation": "select",
+        "table": "drivers"
+      }
+    },
+    {
+      "contrato": "external-db-bridge",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "limit",
+      "payload": {
+        "operation": "select",
+        "table": "drivers",
+        "limit": "50"
+      }
+    },
+    {
+      "contrato": "external-db-bridge",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "table",
+      "payload": {
+        "operation": "select",
+        "table": ""
+      }
+    },
+    {
+      "contrato": "geo-admin",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "rotate-mapbox-token",
+        "dry_run": true
+      }
+    },
+    {
+      "contrato": "geo-admin",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "note",
+      "payload": {
+        "action": "rotate-mapbox-token",
+        "note": 42
+      }
+    },
+    {
+      "contrato": "geo-admin",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "token_id",
+      "payload": {
+        "action": "revoke-mapbox-token",
+        "token_id": ""
+      }
+    },
+    {
+      "contrato": "geo-gateway",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "provider-status"
+      }
+    },
+    {
+      "contrato": "geo-gateway",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "place_id",
+      "payload": {
+        "action": "place-details",
+        "place_id": 123
+      }
+    },
+    {
+      "contrato": "geo-gateway",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "place_id",
+      "payload": {
+        "action": "place-details",
+        "place_id": ""
+      }
+    },
+    {
+      "contrato": "get-mapbox-token",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "get-mapbox-token",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "healthCheck",
+      "payload": {
+        "healthCheck": "true"
+      }
+    },
+    {
+      "contrato": "get-mapbox-token",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "healthCheck",
+      "payload": {
+        "healthCheck": null
+      }
+    },
+    {
+      "contrato": "job-worker",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "jobId": "9c1f6e2a-3b4d-4e5f-8a9b-0c1d2e3f4a5b",
+        "type": "lalamove_sync",
+        "payload": {}
+      }
+    },
+    {
+      "contrato": "job-worker",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "jobId",
+      "payload": {
+        "jobId": 123,
+        "type": "webhook",
+        "payload": {}
+      }
+    },
+    {
+      "contrato": "job-worker",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "jobId",
+      "payload": {
+        "jobId": "",
+        "type": "webhook",
+        "payload": {}
+      }
+    },
+    {
+      "contrato": "lalamove-api",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "fetch-order",
+        "orderId": "1234567890"
+      }
+    },
+    {
+      "contrato": "lalamove-api",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "orderIds",
+      "payload": {
+        "action": "fetch-orders-bulk",
+        "orderIds": "1234567890"
+      }
+    },
+    {
+      "contrato": "lalamove-api",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "orderId",
+      "payload": {
+        "action": "fetch-order",
+        "orderId": ""
+      }
+    },
+    {
+      "contrato": "lalamove-gateway",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "cities"
+      }
+    },
+    {
+      "contrato": "lalamove-gateway",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "action",
+      "payload": {
+        "action": 123
+      }
+    },
+    {
+      "contrato": "lalamove-gateway",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "action",
+      "payload": {
+        "action": "   "
+      }
+    },
+    {
+      "contrato": "lalamove-token-refresh",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "lalamove-token-refresh",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "lalamove-token-refresh",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "lalamove-uapi",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "list-orders",
+        "limit": 20,
+        "last_id": ""
+      }
+    },
+    {
+      "contrato": "lalamove-uapi",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "limit",
+      "payload": {
+        "action": "list-orders",
+        "limit": "20"
+      }
+    },
+    {
+      "contrato": "lalamove-uapi",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "order_uuid",
+      "payload": {
+        "action": "order-detail",
+        "order_uuid": ""
+      }
+    },
+    {
+      "contrato": "lalamove-webhook",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "event": "ORDER_STATUS_CHANGED",
+        "orderId": "ORD-1"
+      }
+    },
+    {
+      "contrato": "lalamove-webhook",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "event",
+      "payload": {
+        "event": 123
+      }
+    },
+    {
+      "contrato": "lalamove-webhook",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "event",
+      "payload": {
+        "event": ""
+      }
+    },
+    {
+      "contrato": "llm-wh",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "eventType": "ORDER_STATUS_CHANGED",
+        "eventId": "evt-1",
+        "data": {
+          "order": {
+            "orderId": "ORD-1",
+            "status": "ON_GOING"
+          }
+        }
+      }
+    },
+    {
+      "contrato": "llm-wh",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "event",
+      "payload": {
+        "event": 123
+      }
+    },
+    {
+      "contrato": "llm-wh",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "event",
+      "payload": {
+        "event": ""
+      }
+    },
+    {
+      "contrato": "login-guard",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "check",
+        "email": "user@example.com"
+      }
+    },
+    {
+      "contrato": "login-guard",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "email",
+      "payload": {
+        "action": "check",
+        "email": 42
+      }
+    },
+    {
+      "contrato": "login-guard",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "email",
+      "payload": {
+        "action": "check",
+        "email": ""
+      }
+    },
+    {
+      "contrato": "mcp-query",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "operation": "list_tables"
+      }
+    },
+    {
+      "contrato": "mcp-query",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "operation",
+      "payload": {
+        "operation": 123
+      }
+    },
+    {
+      "contrato": "mcp-query",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "operation",
+      "payload": {
+        "operation": ""
+      }
+    },
+    {
+      "contrato": "new-device-alert",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "userId": "u1",
+        "userEmail": "user@example.com",
+        "deviceFingerprint": "fp",
+        "ipAddress": "1.2.3.4",
+        "userAgent": "UA"
+      }
+    },
+    {
+      "contrato": "new-device-alert",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "userEmail",
+      "payload": {
+        "userId": "u1",
+        "userEmail": 42,
+        "deviceFingerprint": "fp",
+        "ipAddress": "1.2.3.4",
+        "userAgent": "UA"
+      }
+    },
+    {
+      "contrato": "new-device-alert",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "userEmail",
+      "payload": {
+        "userId": "u1",
+        "userEmail": "",
+        "deviceFingerprint": "fp",
+        "ipAddress": "1.2.3.4",
+        "userAgent": "UA"
+      }
+    },
+    {
+      "contrato": "passkey-login",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "login",
+        "credentialId": "cred",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0In0",
+        "authenticatorData": "AAAA",
+        "signature": "AAA"
+      }
+    },
+    {
+      "contrato": "passkey-login",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "action",
+      "payload": {
+        "action": 123
+      }
+    },
+    {
+      "contrato": "passkey-login",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "action",
+      "payload": {
+        "action": ""
+      }
+    },
+    {
+      "contrato": "rotate-tokens",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "rotate-tokens",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "source",
+      "payload": {
+        "source": 123
+      }
+    },
+    {
+      "contrato": "rotate-tokens",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "source",
+      "payload": {
+        "source": 123
+      }
+    },
+    {
+      "contrato": "route-analyzer",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "analyze-routes"
+      }
+    },
+    {
+      "contrato": "route-analyzer",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "action",
+      "payload": {
+        "action": 123
+      }
+    },
+    {
+      "contrato": "route-analyzer",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "action",
+      "payload": {
+        "action": ""
+      }
+    },
+    {
+      "contrato": "send-notification",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "alert_id": "a1",
+        "type": "STOP",
+        "severity": "WARNING",
+        "title": "t",
+        "message": "m"
+      }
+    },
+    {
+      "contrato": "send-notification",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "severity",
+      "payload": {
+        "alert_id": "a1",
+        "type": "STOP",
+        "severity": "FATAL",
+        "title": "t",
+        "message": "m"
+      }
+    },
+    {
+      "contrato": "send-notification",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "title",
+      "payload": {
+        "alert_id": "a1",
+        "type": "STOP",
+        "severity": "WARNING",
+        "title": "",
+        "message": "m"
+      }
+    },
+    {
+      "contrato": "simulate-driver-movement",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "simulate-driver-movement",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "cursor",
+      "payload": {
+        "cursor": "1"
+      }
+    },
+    {
+      "contrato": "simulate-driver-movement",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "steps",
+      "payload": {
+        "steps": 0
+      }
+    },
+    {
+      "contrato": "test-notification",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "channel": "email",
+        "alertType": "STOP"
+      }
+    },
+    {
+      "contrato": "test-notification",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "channel",
+      "payload": {
+        "channel": "pombo-correio",
+        "alertType": "STOP"
+      }
+    },
+    {
+      "contrato": "test-notification",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "channel",
+      "payload": {
+        "channel": "",
+        "alertType": "STOP"
+      }
+    }
+  ]
+}
