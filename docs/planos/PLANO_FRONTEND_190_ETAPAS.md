@@ -744,16 +744,16 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 ## Bloco 7 — SEO, PWA e configuração (156–165)
 
 ### 156 — [F] Ícones do PWA e assets faltantes
-- [ ] Gerar `public/icons/icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`, `favicon-32x32.png`, `favicon-16x16.png`, `safari-pinned-tab.svg`, `og-image.png`, `browserconfig.xml`, `lalamove-icon.svg`, `bitrix24-icon.svg`, `whatsapp-icon.svg` (ou remover as referências em `index.html:15, 30, 40, 65-68` e `SystemHealthExpandedPage.tsx:226-240`).
-- **Evidência:** `curl -I` em cada asset = 200; Chrome oferece "Instalar app".
+- [x] Gerar `public/icons/icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`, `favicon-32x32.png`, `favicon-16x16.png`, `safari-pinned-tab.svg`, `og-image.png`, `browserconfig.xml`, `lalamove-icon.svg`, `bitrix24-icon.svg`, `whatsapp-icon.svg`.
+- **Evidência:** os 12 assets gerados (`public/icons/` + `public/`); `node scripts/ci/check-pwa-metatags.mjs` → `OK`; `dist/` contém os 11 arquivos. Descoberta: `curl -I` nos 6 assets antigos retornava **200 com HTML do SPA** (o rewrite do `vercel.json` engole qualquer caminho), então "200" não provava nada — o navegador baixava 1 KB de HTML no lugar do PNG. Os 3 `<img>` de `SystemHealthExpandedPage.tsx:237,244,251` estavam quebrados.
 
 ### 157 — [F] `manifest.json` completo
-- [ ] `icons` 192/512 + maskable, `theme_color` igual ao `index.html:8`, `start_url: /dashboard`, `display: standalone`, `shortcuts` (Pedidos, Mapa), `screenshots`.
-- **Evidência:** Lighthouse PWA instalável.
+- [x] `icons` 192/512 + maskable, `theme_color` igual ao `index.html:8`, `start_url: /dashboard`, `display: standalone`, `shortcuts` (Pedidos, Mapa, Alertas, Aprovações), `screenshots`.
+- **Evidência:** só existia `favicon.ico` (16–64 px), o que reprova em instalar PWA no Chrome (exige 192 e 512). Corrigido, `start_url` mudou de `/` para `/dashboard`, atalho de mapa de `/map` (redirect) para `/live-map`. `problemasDoManifest()` no guard cobre cada exigência (9 testes).
 
 ### 158 — [F] Meta sociais e canonical corretos
-- [ ] `index.html:23`: canonical para o domínio de produção (Vercel); `og:image`/`twitter:image` absolutas (`:30, 40`); remover JSON-LD/keywords redundantes com `noindex` (`:20, 82-104`); `robots.txt` só `Disallow: /`.
-- **Evidência:** validador OG mostra a imagem; `robots.txt` com 2 linhas.
+- [x] canonical para o domínio de produção (Vercel); `og:image`/`twitter:image` absolutas; remover JSON-LD/keywords redundantes com `noindex`; `robots.txt` só `Disallow: /`.
+- **Evidência:** canonical apontava para `https://lalamove-guardian.lovable.app` (domínio morto) e `og:image` era relativa. Produção real confirmada: `https://lalamove-v2.vercel.app` responde 200. JSON-LD `WebApplication` e `keywords` removidos (contradizem `noindex`). `robots.txt` de 13 linhas de `Allow` para 2. Adicionado `X-Robots-Tag: noindex` no `vercel.json` — `robots.txt` sozinho não bloqueia nada. `imagemSocialRelativa()` no guard.
 
 ### 159 — [C] Headers de segurança e cache no Vercel 🔒
 - [ ] `vercel.json`: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Cache-Control: immutable` para `/assets/*`, SPA fallback; CSP das etapas 6-7.
@@ -764,12 +764,12 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `node scripts/ci/check-env-example.mjs` → `OK — 5 variaveis VITE_* casam com .env.example`; 5 testes em `check-env-example.unit.mjs`; ligado no job `lint-and-typecheck`; `check-test-inventory` 52 suites OK; actionlint 0 erros. Faltavam `VITE_GOOGLE_MAPS_BROWSER_KEY`, `VITE_GOOGLE_MAPS_MAP_ID` (só estavam comentadas) e `VITE_APP_VERSION` (não estava em lugar nenhum).
 
 ### 161 — [C] `package.json` saneado
-- [ ] `name`/`version` reais; `@testing-library/*`, `jsdom`, `vitest` para `devDependencies` (`package.json:56-58, 74, 96`); `engines.node >= 22`; script `test` (etapa 181).
-- **Evidência:** `npm ls --omit=dev` sem libs de teste.
+- [x] `name`/`version` reais; `@testing-library/*`, `jsdom`, `vitest` para `devDependencies`; `engines.node >= 22`; script `test` (etapa 181).
+- **Evidência:** `name`/`version` já saneados na 165 (`lalamove-v2` / `1.0.0`). `@testing-library/*`, `jsdom` e `vitest` **já estavam** em devDependencies; o que estava em `dependencies` eram 4 pacotes `@types/*` (`mapbox-gl`, `papaparse`, `pg`, `geojson`) — movidos. `engines.node: ">=22"`, igual ao `node-version: '22'` do CI. `node -e` conferindo `dependencies` → `nenhuma` lib de teste ou de tipos.
 
 ### 162 — [C] `depcheck` sem dependências órfãs
-- [ ] Remover ou usar `react-window` (etapa 90), `react-hook-form` (136), outras apontadas por `npx depcheck`.
-- **Evidência:** `npx depcheck` sem "Unused dependencies".
+- [x] Remover ou usar `react-window` (etapa 90), `react-hook-form` (136), outras apontadas por `npx depcheck`.
+- **Evidência:** medido por `grep` no `src` (o `depcheck` não vê uso indireto e dá falso positivo). Removidos 7 órfãos reais: `react-is`, `idb`, `input-otp`, `embla-carousel-react`, `react-markdown`, `react-resizable-panels`, `react-hook-form` — 0 imports em `src`. **`react-window` fica**: está reservada para virtualizar as listas na etapa 90, e `vaul`/`cmdk`/`tailwindcss-animate` são usados de forma indireta (`ui/drawer.tsx`, `ui/command.tsx`, `tailwind.config.ts`). Build, `tsc` e 144 arquivos / 1514 testes verdes.
 
 ### 163 — [C] `tsconfig` estrito de verdade
 - [ ] `tsconfig.app.json:17-18`: `noUnusedLocals: true`, `noUnusedParameters: true`; `tsconfig.json:3`: `allowJs: false`; corrigir o que aparecer.

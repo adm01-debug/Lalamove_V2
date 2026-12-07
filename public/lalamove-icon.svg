@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Lalamove">
+  <rect width="24" height="24" rx="6" fill="#F57F29"/>
+  <path d="M4.6 16.2h8.1v-3.4H4.6z" fill="#fff"/>
+  <path d="M13.4 9.2h3.1l3 3.1v3.9h-6.1z" fill="#fff"/>
+  <circle cx="8.1" cy="17.6" r="1.7" fill="#fff"/>
+  <circle cx="16.6" cy="17.6" r="1.7" fill="#fff"/>
+  <path d="M4.6 11.2h6.5v2H4.6z" fill="#fff" opacity=".75"/>
+</svg>

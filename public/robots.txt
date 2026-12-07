@@ -1,14 +1,5 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Aplicativo interno: nada deve ser indexado.
+# robots.txt nao protege nada, so pede educadamente. O bloqueio real e o
+# header X-Robots-Tag: noindex (vercel.json) + meta robots no index.html.
 User-agent: *
-Allow: /
+Disallow: /

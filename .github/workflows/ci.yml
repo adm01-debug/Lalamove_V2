@@ -260,6 +260,9 @@ jobs:
       - name: Nenhum sourcemap no que vai para o ar
         run: node scripts/ci/check-sourcemap-publico.mjs
 
+      - name: PWA e metatags existem de verdade (etapas 156-158)
+        run: node scripts/ci/check-pwa-metatags.mjs
+
   # Etapa 111 (M-032): a migration era aplicada a mao, digitando o nome do arquivo,
   # enquanto o codigo subia sozinho no merge. Esquecer nao dava erro: dava codigo novo
   # rodando sobre tabela e funcao velhas em producao. Agora, se a PR traz migration que
