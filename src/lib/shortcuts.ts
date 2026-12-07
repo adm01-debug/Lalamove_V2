@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 /**
  * Etapa 133 do PLANO_FRONTEND_190_ETAPAS: registro unico dos atalhos de teclado.
  * A ajuda (`KeyboardShortcutsHelp`, `KeyboardShortcutsModal`) e a navegacao por
@@ -58,12 +56,18 @@ export const SHORTCUTS: readonly ShortcutEntry[] = [
   { id: "ativar-botao", keys: ["Space"], description: "Ativar o botão focado", category: "Acessibilidade" },
 ];
 
-const entradaSchema = z.object({
-  id: z.string().min(1),
-  keys: z.array(z.string().min(1)).min(1),
-  description: z.string().min(1),
-  category: z.enum(CATEGORIAS),
-});
+const CATEGORIAS_VALIDAS = new Set<string>(CATEGORIAS);
+
+/** O que esta errado numa entrada isolada (vazio = entrada valida). */
+function problemasDaEntrada(entry: ShortcutEntry): string[] {
+  const problemas: string[] = [];
+  if (!entry.id) problemas.push("id vazio");
+  if (!Array.isArray(entry.keys) || entry.keys.length === 0) problemas.push("sem tecla");
+  else if (entry.keys.some((tecla) => !tecla)) problemas.push("tecla vazia");
+  if (!entry.description) problemas.push("sem descricao");
+  if (!CATEGORIAS_VALIDAS.has(entry.category)) problemas.push(`categoria invalida: ${entry.category}`);
+  return problemas;
+}
 
 /** Lista o que esta errado no registro (vazio = registro valido). */
 export function validarAtalhos(entries: readonly ShortcutEntry[] = SHORTCUTS): string[] {
@@ -72,9 +76,9 @@ export function validarAtalhos(entries: readonly ShortcutEntry[] = SHORTCUTS): s
   const combos = new Map<string, string>();
 
   for (const entry of entries) {
-    const parsed = entradaSchema.safeParse(entry);
-    if (!parsed.success) {
-      problemas.push(`${entry.id}: ${parsed.error.issues.map((i) => i.message).join(", ")}`);
+    const faltas = problemasDaEntrada(entry);
+    if (faltas.length > 0) {
+      problemas.push(`${entry.id}: ${faltas.join(", ")}`);
       continue;
     }
     if (ids.has(entry.id)) problemas.push(`atalho duplicado por id: ${entry.id}`);
