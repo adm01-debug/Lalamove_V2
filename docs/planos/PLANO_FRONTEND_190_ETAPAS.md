@@ -639,9 +639,10 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
   **Entregue:** 217 ocorrências de `text-[7px]` a `text-[11px]` em 53 arquivos viraram `text-xs` (a maioria no mapa: HUD, painel de configurações, legenda, métricas). Também subiram para 12 px os eixos/legendas de recharts (`tick={{ fontSize: 10 }}`, `fontSize={10}`, `wrapperStyle={{ fontSize: 11 }}`) em 12 telas de relatório/telemetria, e o `font-size: 0.7rem` do rótulo de tabela em card (`index.css:740`) foi para `0.75rem`. Exceções conscientes: `fontSize: 7` da tabela exportada em PDF (`AdminTelemetriaPage`) e os rótulos de anotação do `sparkline` (SVG de ~40 px, com o mesmo número escrito no cartão).
 - **Evidência:** `rg -n "text-\\[(7|8|9|10|11)px\\]" src` retorna 0; guardas em `src/__tests__/a11y-estatica.test.ts` (classe Tailwind e `fontSize` de gráfico) — falham se voltar fonte abaixo de 12 px. `vitest src/components src/pages src/__tests__` = 71 arquivos / 547 testes verdes.
 
-### 121 — [F] Contraste AA
-- [ ] Auditar `text-muted-foreground` em fundo claro/escuro (`tailwind.config.ts` tokens) e badges coloridas; ajustar tokens para ≥ 4.5:1.
-- **Evidência:** axe sem "color-contrast" nas 10 páginas principais.
+### 121 — [x] [F] Contraste AA
+- [x] Auditar `text-muted-foreground` em fundo claro/escuro (`tailwind.config.ts` tokens) e badges coloridas; ajustar tokens para ≥ 4.5:1.
+  **Entregue:** a auditoria foi feita sobre os 15 pares texto/fundo que o produto realmente usa (não só `text-muted-foreground`): um script converte HSL → sRGB → luminância relativa → razão WCAG, e roda nos dois temas. Light já passava em tudo menos `destructive-foreground` sobre `destructive` (3.78); dark falhava em `primary-foreground` sobre `primary` (3.63), `success-foreground` sobre `success` (2.30) e `info-foreground` sobre `info` (2.85). Quatro tokens corrigidos em `src/index.css`: light `--destructive` de `0 84% 60%` para `0 72% 48%` (5.24 com branco, tom de erro um pouco mais escuro e legível); dark `--primary-foreground` de branco para `222 47% 11%` (4.93 sobre o azul claro do tema escuro — o azul do dark é claro, então texto escuro em cima é o correto); dark `--success` de `142 71% 45%` para `142 71% 31%` (4.58) e dark `--info` de `199 89% 48%` para `199 89% 37%` (4.57), ambos alinhados ao valor já usado no tema claro. Dois `text-white` escritos à mão que ignoravam o token viraram o token certo: `MapHistoryPanel.tsx:205` (`text-primary-foreground`) e o contador de badge de `Sidebar.tsx:145` (`text-destructive-foreground`) — sem isso o ajuste do token não teria efeito nesses dois pontos. Nenhum dos pares ficou abaixo do mínimo depois da mudança.
+- **Evidência:** `src/__tests__/contraste-tokens.test.ts` (novo, 32 casos) lê o `src/index.css` de verdade, recalcula a razão de cada par em cada tema e reprova abaixo de 4.5:1 — quebra o build se alguém voltar com um token ilegível. `vitest src/__tests__ src/components/layout src/components/map` = 24 arquivos / 183 testes verdes; `tsc` 0 erros; `eslint` 0 erros (1 aviso `exhaustive-deps` herdado em `Sidebar.tsx:70`); build e `bundle-budget.mjs` dentro do teto (JS 426.6/428 KB, CSS 20.2/20.6 KB, assets 2002.1/2003.5 KB).
 
 ### 122 — [F] FAB com semântica de menu
 - [x] `floating-action-button.tsx:203`: `aria-expanded`, `aria-haspopup="menu"`, `role="menu"`/`menuitem`, foco preso e `Esc` fecha.
@@ -654,8 +655,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "<th(?![^>]*scope)" src` retorna 0.
 
 ### 124 — [F] Popups e marcadores do mapa acessíveis por teclado
-- [ ] `markerFactories.ts:98` (cluster `aria-hidden`), `:324-325` (`onclick` inline): marcador como `<button aria-label="Motorista X, pedido Y">`, popup com botões reais e foco ao abrir.
-- **Evidência:** Tab percorre os marcadores; Enter abre o popup.
+- [x] `markerFactories.ts:98` (cluster `aria-hidden`), `:324-325` (`onclick` inline): marcador como `<button aria-label="Motorista X, pedido Y">`, popup com botões reais e foco ao abrir.
+  **Entregue:** o marcador do motorista virou `<button type="button">` com `aria-label="Motorista, pedido N — status"` (antes só dizia o status) e o cluster virou `<button>` com a contagem no nome (antes `role="img"`); coleta, entrega e parada ganharam `role="img"` + nome. O balão abre com foco na primeira ação (`popup.on('open')`), devolve o foco ao botão em uso quando a posição atualiza (`setDOMContent` recria os nós) e a janela do Google foca o "Selecionar".
+- **Evidência:** 5 casos novos em `src/components/map/__tests__/markerFactories.test.ts` (nome do marcador, cluster como botão, clique do botão chega ao listener do marker — o que o Enter dispara, foco na primeira ação do balão, nomes de coleta/entrega/parada); `src/components/map` 16 arquivos / 132 testes verdes; `tsc` 0 erro.
 
 ### 125 — [x] [F] Botões revelados só por hover também por foco
 - [x] `AlertConfigCard.tsx:376,387`, `Header.tsx:348`, `CommandPaletteEnhanced.tsx:122,185`, `AlertsAdvanced.tsx:324`, `DriverCard.tsx:116`, `Sidebar.tsx:330`: `focus-visible:opacity-100` / `group-focus-within:opacity-100`.
@@ -668,8 +670,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** 1º Tab na página mostra o skip-link.
 
 ### 127 — [F] Foco gerenciado em diálogos e após ações
-- [ ] Conferir `DialogTitle`/`DialogDescription` em todos os `Dialog`/`Sheet` (`rg -n "<DialogContent" src -l`); após excluir item, foco vai para o próximo/heading.
-- **Evidência:** console sem aviso "DialogContent requires a DialogTitle".
+- [x] Conferir `DialogTitle`/`DialogDescription` em todos os `Dialog`/`Sheet` (`rg -n "<DialogContent" src -l`); após excluir item, foco vai para o próximo/heading.
+  **Entregue:** `CommandDialog` (`command.tsx`) era o único `DialogContent` sem `DialogTitle` — a paleta de comandos usada no topo de todas as telas; ganhou `DialogTitle`/`DialogDescription` em `sr-only` (com `title`/`description` sobrescrevíveis). Para o foco pós-exclusão, `AlertDialogContent` passou a checar o foco devolvido pelo Radix: se o gatilho era a linha excluída e o foco caiu no `<body>`, ele vai para o `h1`/`h2` da página.
+- **Evidência:** testes `src/components/ui/__tests__/command-dialog-title.test.tsx` (2 casos, o diálogo tem nome acessível) e `alert-dialog-focus.test.tsx` (2 casos: gatilho removido → foco no `h1`; gatilho presente → foco volta nele). `OrderDetailModal` já usava `DialogTitle` dentro de `OrderDetailHeader`; os demais 24 `DialogContent` e todos os `AlertDialogContent`/`SheetContent` têm título.
 
 ### 128 — [x] [F] `aria-live` para toasts e loaders
 - [x] `Toaster` (sonner) já anuncia com `aria-live="polite"`; `PageLoader`, `InlineLoader` e os overlays de `GoogleMapsCanvas`/`Google3DCanvas` ganharam `role="status"` + `aria-live="polite"` e texto `sr-only`.
@@ -697,16 +700,25 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** axe sem "aria-valid-attr-value"; leitor de tela lê o erro ao focar.
 
 ### 133 — [F] Atalhos de teclado documentados e sem conflito
-- [ ] `keyboard-shortcuts-help.tsx`: lista gerada a partir de um registro único (`src/lib/shortcuts.ts`); `?` abre a ajuda; sem `Ctrl+K` duplicado (etapa 47).
+- [x] `keyboard-shortcuts-help.tsx`: lista gerada a partir de um registro único (`src/lib/shortcuts.ts`); `?` abre a ajuda; sem `Ctrl+K` duplicado (etapa 47).
+    **Entregue:** `src/lib/shortcuts.ts` com `SHORTCUTS`, `NAVEGACAO_POR_LETRA` e `validarAtalhos()`; a ajuda, o modal e a navegação `G + letra` do `AppLayout` leem o mesmo registro (antes eram 3 listas divergentes: a ajuda prometia `Ctrl+K`, que nenhum handler tratava, e `?` abria dois diálogos ao mesmo tempo). `validarAtalhos()` recusa id repetido, combinação repetida (sem caixa/espaço/ordem), descrição vazia e categoria fora da lista. Testes: `src/lib/__tests__/shortcuts.test.ts` (7 casos).
 - **Evidência:** teste que falha ao registrar duas vezes o mesmo atalho.
 
 ### 134 — [T] axe no e2e
 - [ ] `@axe-core/playwright` em `e2e/a11y.e2e.ts` para `/auth`, `/dashboard`, `/orders`, `/live-map`, `/approvals`, `/settings`; falha em violações `serious`/`critical`.
 - **Evidência:** spec verde no CI.
 
-### 135 — [F] Modo alto contraste e tema respeitam o SO
-- [ ] `prefers-contrast: more` → tokens de borda/texto reforçados; `prefers-color-scheme` como padrão inicial do tema.
+### 135 — [x] [F] Modo alto contraste e tema respeitam o SO
+- [x] `prefers-contrast: more` → tokens de borda/texto reforçados; `prefers-color-scheme` como padrão inicial do tema.
 - **Evidência:** alternar no SO muda a app sem reload.
+
+**Entregue**
+- `src/index.css`: novo bloco `@media (prefers-contrast: more)` que aplica, no tema claro (`:root`) e escuro (`.dark`), `--border: 0 0% 30%` / `--input: 0 0% 30%` / `--muted-foreground: 0 0% 30%` (claro) e `0 0% 75%` / `0 0% 75%` / `0 0% 80%` (escuro) — **mesmos valores** do modo manual `html[data-high-contrast='true']`, então não existe segunda verdade de cor.
+- `prefers-color-scheme` já era o padrão inicial do tema (`src/hooks/useTheme.ts`, `mode: 'auto'` + listener `matchMedia('(prefers-color-scheme: dark)')`): nada a fazer, e nada sobrescreve a escolha manual do usuário.
+- `src/lib/wcag.ts`: cálculo de contraste WCAG a partir dos tokens HSL (`hslParaRgb`, `luminancia`, `contraste`, `parseTokens`, `bloco`) — reaproveitável por qualquer guarda de cor.
+- `src/__tests__/contraste-alto.test.ts`: 16 casos. Falha se o bloco `@media (prefers-contrast: more)` desaparecer, se algum dos três tokens faltar em claro ou escuro, ou se os valores divergirem do modo manual. Mede: `muted-foreground` sobre `background`/`muted`/`card` ≥ **7:1** (AAA) nos dois temas; `border`/`input` sobre `background`/`card` ≥ **3:1** (contorno de componente).
+- Medido: claro `muted-foreground` 7.4–8.5:1 e borda 7.9–8.5:1; escuro `muted-foreground` 8.1–12.1:1 e borda 8.1–10.6:1.
+- `npx tsc` 0 erros; `eslint` 0 nos dois arquivos; `vitest src/__tests__ src/lib` = **49 arquivos / 910 testes verdes**; `npm run build` OK; `bundle-budget.mjs` OK (JS 426.6/428, CSS 20.2/20.6, maior chunk 485.2/486.5, assets 2002.1/2003.5).
 
 ## Bloco 6 — UX, formulários e responsividade (136–155)
 
@@ -992,3 +1004,4 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 22/11/2026 | 12/190 | Bloco 1: **as 26 Edge Functions com entrada passaram a validar payload** (etapas 21–31 e 37). `job-worker` valida só o envelope de propósito (um 422 antes de `processJob` deixaria o job preso na fila) e `lalamove-api`/`lalamove-uapi` validam o input mesclado query+corpo, porque é assim que o gateway chama. 213 testes de contrato verdes. Faltam 32–36 e 38–45. |
 | 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
+| 08/12/2026 | 106/190 | Etapa 135 (alto contraste pedido pelo SO) entregue: `@media (prefers-contrast: more)` com os mesmos tokens do modo manual, mais guarda de contraste (7:1 no texto secundario, 3:1 nos contornos). Etapa 121 (contraste AA dos tokens) mergeada na `main`. 113 (IconButton acessivel) mergeada. 116, 124, 127, 132, 133 e 114 em PR aberta. |

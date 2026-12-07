@@ -116,7 +116,7 @@ export function createClusterMarkerElement(info: ClusterInfo): HTMLDivElement {
   const el = document.createElement('div');
   el.className = 'live-map-cluster-marker';
   el.innerHTML = `
-    <div role="img" aria-label="${escapeHtml(a11y + vehicleA11y)}" title="${escapeHtml(a11y + vehicleA11y)}" style="position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <button type="button" aria-label="${escapeHtml(a11y + vehicleA11y)}" title="${escapeHtml(a11y + vehicleA11y)}" style="position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;">
       ${tooltipHtml}
       <div style="position:relative;display:flex;align-items:center;justify-content:center;">
         <div style="position:absolute;inset:-8px;border-radius:50%;background:${statusHsl(level, 0.22)};animation:pulse-glow 2.5s infinite;z-index:-1;"></div>
@@ -126,7 +126,7 @@ export function createClusterMarkerElement(info: ClusterInfo): HTMLDivElement {
         </div>
       </div>
       ${badgesHtml}
-    </div>`;
+    </button>`;
 
   // Toggle do tooltip no hover — anima via opacity/visibility.
   const tooltip = el.querySelector<HTMLDivElement>('.live-map-cluster-tooltip');
@@ -197,6 +197,13 @@ export function createDriverMarkerElement(
   const speed = tracking.speed || 0;
   const heading = tracking.heading || 0;
 
+  // Etapa 124: nome acessível com quem é e qual pedido, não só o status — antes o
+  // marcador se chamava apenas "Operacional" e não dava para saber qual entrega era.
+  const nomeMotorista = tracking.driver?.name || 'Motorista';
+  const pedidoId =
+    tracking.order?.internal_order_id || tracking.order?.lalamove_id || tracking.order_id || '-';
+  const a11yMarcador = `${nomeMotorista}, pedido ${pedidoId} — ${statusA11y}`;
+
   // Predictive Arrow Length based on speed
   const arrowLength = Math.min(speed * 0.8, 60);
 
@@ -215,7 +222,7 @@ export function createDriverMarkerElement(
       <div class="marker-pulse" style="position:absolute;inset:-10px;border-radius:50%;background:${fade(pulseColor, 0.19)};animation:${animation};z-index:-1;"></div>
       
       <!-- Main Marker Stage 7: Backdrop filter and dynamic shadows -->
-      <div class="marker-core-wrapper" style="position:relative;display:flex;flex-direction:column;align-items:center;" role="img" aria-label="${escapeHtml(statusA11y)}" title="${escapeHtml(statusA11y)}">
+      <button type="button" class="marker-core-wrapper" style="position:relative;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;" aria-label="${escapeHtml(a11yMarcador)}" title="${escapeHtml(a11yMarcador)}">
         <div class="marker-core" style="width:${coreSize}px;height:${coreSize}px;background:linear-gradient(135deg,${statusColor},${fade(statusColor, 0.87)});border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px ${fade(statusColor, 0.5)}, 0 0 0 ${isSelected ? '6px' : '3px'} rgba(255,255,255,0.95);border:2.5px solid white;font-size:${iconFont}px;transform:${isSelected ? 'scale(1.2)' : 'scale(1)'};transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);overflow:hidden;backdrop-filter:blur(4px);">
           <div style="transform: rotate(${heading}deg); transition: transform 0.4s ease;">${icon}</div>
           ${
@@ -261,7 +268,7 @@ export function createDriverMarkerElement(
           }
         </div>`
         }
-      </div>
+      </button>
     </div>`;
 
   return el;
@@ -272,7 +279,7 @@ export function createPickupMarkerElement(tracking: TrackingData): HTMLDivElemen
   el.className = 'pickup-marker';
   const locationName = tracking.order?.pickup_address?.split(',')[0] || 'Coleta';
   el.innerHTML = `
-    <div style="position:relative;cursor:pointer;">
+    <div role="img" aria-label="Coleta: ${escapeHtml(locationName)}" style="position:relative;cursor:pointer;">
       <div style="width:36px;height:36px;background:linear-gradient(135deg,${statusHsl('operational')},${statusHsl('operational', 0.85)});border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px ${statusHsl('operational', 0.4)};border:2px solid white;">
         <span style="transform:rotate(45deg);font-size:16px;">📦</span>
       </div>
@@ -286,7 +293,7 @@ export function createDeliveryMarkerElement(tracking: TrackingData): HTMLDivElem
   el.className = 'delivery-marker';
   const locationName = tracking.order?.delivery_address?.split(',')[0] || 'Entrega';
   el.innerHTML = `
-    <div style="position:relative;cursor:pointer;">
+    <div role="img" aria-label="Entrega: ${escapeHtml(locationName)}" style="position:relative;cursor:pointer;">
       <!-- Delivery Geofence Visual (Stage 13) -->
       <div class="delivery-geofence-pulse" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;background:${statusHsl('critical', 0.1)};border:2px dashed ${statusHsl('critical', 0.3)};border-radius:50%;z-index:-1;animation:geofence-pulse 4s infinite;"></div>
       
@@ -305,7 +312,7 @@ export function createStoppedMarkerElement(
   const el = document.createElement('div');
   el.className = 'stopped-warning-marker';
   el.innerHTML = `
-    <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
+    <div role="img" aria-label="Motorista parado há ${durationMin} minutos" style="position:relative;display:flex;flex-direction:column;align-items:center;">
       <div style="width:40px;height:40px;background:${statusHsl('critical')};border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px ${statusHsl('critical', 0.6)};border:3px solid white;animation:marker-bounce 1s infinite alternate;">
         <span style="font-size:20px;">🛑</span>
       </div>
@@ -320,6 +327,13 @@ export function createStoppedMarkerElement(
 export function createDriverPopup(tracking: TrackingData): mapboxgl.Popup {
   const popup = new mapboxgl.Popup({ offset: 30, closeButton: true, className: 'custom-popup' });
   popup.setDOMContent(criarConteudoDriverPopup(tracking));
+  // Etapa 124: aberto pelo teclado, o balao precisa receber o foco; sem isso o Enter
+  // abre um painel que o Tab seguinte ignora (o foco continua no marcador).
+  popup.on('open', () => {
+    requestAnimationFrame(() => {
+      popup.getElement()?.querySelector<HTMLButtonElement>('button')?.focus();
+    });
+  });
   return popup;
 }
 

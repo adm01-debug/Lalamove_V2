@@ -209,7 +209,11 @@ export function GoogleMapsCanvas({
             infoRef.current.open(mapRef.current, marker as unknown);
             setTimeout(() => {
               const btn = document.getElementById(`lm-sel-${t.id}`);
-              if (btn) btn.onclick = () => onSelect?.(t.id);
+              if (btn) {
+                btn.onclick = () => onSelect?.(t.id);
+                // Etapa 124: a janela abre por teclado; o foco vai para o botão de ação.
+                btn.focus();
+              }
             }, 60);
           }
         };
