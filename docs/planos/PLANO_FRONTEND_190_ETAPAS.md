@@ -608,6 +608,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ### 114 — [F] Labels associados nos 72 campos
 - [ ] `useId()` + `htmlFor`/`id` em `NewOrderDialog.tsx:610-998` (12 campos), `WebhooksPage.tsx:256`, `LalamoveSettingsPage.tsx:250`, `UAPISettingsPage.tsx:143`, `ProfilePage.tsx:130`, `AlertConfigurationsPage.tsx:156-164`, `RolesPage.tsx:198, 342, 371` e demais.
+    **Progresso:** `jsx-a11y/label-has-associated-control` = 0 em `src` (rodado com a regra forcada em `error`). O furo real eram campos so-com-placeholder: os dois tokens de `UapiTokenPairForm.tsx` (usado por `/lalamove-settings` e `/uapi-settings`) agora tem rotulo associado. Pendente: os 12 campos de `NewOrderDialog.tsx` (entram na quebra da etapa 166).
 - **Evidência:** `jsx-a11y/label-has-associated-control` = 0; axe sem "label".
 
 ### 115 — [x] [F] Campo de formulário padrão (`FormField`)
@@ -692,7 +693,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ### 132 — [F] Mensagens de erro ligadas ao campo
 - [ ] `aria-describedby` + `aria-invalid` via `FormField` (etapa 115) em `AuthPage`, `NewOrderDialog`, settings.
-    **Progresso:** `FormField` pronto (etapa 115) e ja aplicado em `IPWhitelistDialogs.tsx`; faltam `AuthPage`, `NewOrderDialog` e os demais `settings`.
+    **Progresso:** `FormField` pronto (etapa 115) e ja aplicado em `IPWhitelistDialogs.tsx`, `AuthPage.tsx` (erro de login por campo, `role="alert"` e limpeza ao digitar) e no par de tokens das settings (`UapiTokenPairForm.tsx`, usado por `/lalamove-settings` e `/uapi-settings`). Resta `NewOrderDialog.tsx`, que a etapa 166 vai quebrar em 3 antes de migrar.
 - **Evidência:** axe sem "aria-valid-attr-value"; leitor de tela lê o erro ao focar.
 
 ### 133 — [F] Atalhos de teclado documentados e sem conflito

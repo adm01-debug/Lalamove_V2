@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useLoginLockout } from '@/hooks/useLoginLockout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { FormField } from '@/components/ui/form-field';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Truck, Mail, Lock, Loader2, Eye, EyeOff, ShieldAlert, Radar, Navigation, Activity, ShieldCheck, MapPin } from 'lucide-react';
@@ -19,6 +19,8 @@ const loginSchema = z.object({
   password: z.string().min(1, 'Senha é obrigatória'),
 });
 
+type FieldErrors = Partial<Record<'email' | 'password', string>>;
+
 export function AuthPage() {
   const { user, loading, signIn } = useAuth();
   const location = useLocation();
@@ -26,6 +28,7 @@ export function AuthPage() {
   const { lockoutStatus, checkLockout, recordFailedAttempt, clearAttempts, formatRemainingTime } = useLoginLockout();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [countdown, setCountdown] = useState(0);
@@ -55,10 +58,15 @@ export function AuthPage() {
   const validateLoginForm = () => {
     const result = loginSchema.safeParse({ email, password });
     if (!result.success) {
-      const firstError = result.error.issues[0];
-      toast.error(firstError.message);
+      const porCampo: FieldErrors = {};
+      for (const issue of result.error.issues) {
+        const campo = issue.path[0];
+        if (campo === 'email' || campo === 'password') porCampo[campo] ??= issue.message;
+      }
+      setFieldErrors(porCampo);
       return false;
     }
+    setFieldErrors({});
     return true;
   };
 
@@ -196,37 +204,42 @@ export function AuthPage() {
                     </div>
                   )}
                   
-                  <div className="space-y-2">
-                    <Label htmlFor="login-email">Email</Label>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input
-                        id="login-email"
-                        type="email"
-                        placeholder="seu@email.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="pl-10"
-                        required
-                        disabled={lockoutStatus.isLocked && countdown > 0}
-                      />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <Label htmlFor="login-password">Senha</Label>
+                  <FormField label="Email" required error={fieldErrors.email}>
+                    {(props) => (
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+                        <Input
+                          {...props}
+                          type="email"
+                          placeholder="seu@email.com"
+                          value={email}
+                          onChange={(e) => { setEmail(e.target.value); setFieldErrors((atual) => ({ ...atual, email: undefined })); }}
+                          className="pl-10"
+                          required
+                          disabled={lockoutStatus.isLocked && countdown > 0}
+                        />
+                      </div>
+                    )}
+                  </FormField>
+                  <FormField
+                    label="Senha"
+                    required
+                    error={fieldErrors.password}
+                    action={
                       <Link to="/forgot-password" className="text-xs text-primary hover:underline">
                         Esqueceu a senha?
                       </Link>
-                    </div>
+                    }
+                  >
+                    {(props) => (
                     <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
                       <Input
-                        id="login-password"
+                        {...props}
                         type={showPassword ? 'text' : 'password'}
                         placeholder="••••••••"
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}
+                        onChange={(e) => { setPassword(e.target.value); setFieldErrors((atual) => ({ ...atual, password: undefined })); }}
                         className="pl-10 pr-10"
                         required
                         disabled={lockoutStatus.isLocked && countdown > 0}
@@ -241,7 +254,8 @@ export function AuthPage() {
                         {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
                       </button>
                     </div>
-                  </div>
+                    )}
+                  </FormField>
                   <Button 
                     type="submit" 
                     className="w-full" 

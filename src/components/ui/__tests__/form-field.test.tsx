@@ -81,6 +81,17 @@ describe("FormField (etapa 115)", () => {
     expect(screen.getByLabelText("IP").id).toBe(first);
   });
 
+  it("renderiza o slot action ao lado do rotulo sem quebrar a associacao", () => {
+    render(
+      <FormField label="Senha" action={<a href="/recuperar">Esqueceu a senha?</a>}>
+        {(field) => <Input {...field} defaultValue="" />}
+      </FormField>,
+    );
+
+    expect(screen.getByRole("link", { name: "Esqueceu a senha?" })).toBeTruthy();
+    expect(screen.getByLabelText("Senha").tagName).toBe("INPUT");
+  });
+
   it("controle responde a digitacao chegando pelo render-prop", () => {
     render(
       <FormField label="IP">{(field) => <Input {...field} defaultValue="" />}</FormField>,

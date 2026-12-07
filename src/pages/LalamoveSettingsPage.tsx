@@ -32,6 +32,7 @@ export default function LalamoveSettingsPage() {
   const refreshToken = useRefreshUapiToken();
   const [newToken, setNewToken] = useState('');
   const [newRefreshToken, setNewRefreshToken] = useState('');
+  const [tokenErrors, setTokenErrors] = useState<{ access?: string; refresh?: string }>({});
   const [walletPage, setWalletPage] = useState(1);
   const { data: walletHistory, isLoading: historyLoading, isError: historyError, error: historyErrorObj, refetch: refetchHistory } = useWalletHistory(walletPage);
   const { data: vehiclesData, isLoading: vehiclesLoading, isError: vehiclesError, refetch: refetchVehicles } = useVehicles();
@@ -43,8 +44,15 @@ export default function LalamoveSettingsPage() {
   const uapiOk = status?.uapi?.ok;
 
   const handleUpdateToken = async () => {
-    if (!newToken.trim()) return toast.error('Access token não pode ser vazio');
-    if (!newRefreshToken.trim()) return toast.error('Refresh token não pode ser vazio');
+    const erros = {
+      access: newToken.trim() ? undefined : 'Access token não pode ser vazio',
+      refresh: newRefreshToken.trim() ? undefined : 'Refresh token não pode ser vazio',
+    };
+    if (erros.access || erros.refresh) {
+      setTokenErrors(erros);
+      return;
+    }
+    setTokenErrors({});
     try {
       const result = await updateToken.mutateAsync({ token: newToken.trim(), refreshToken: newRefreshToken.trim() });
       if (result.ok) {
@@ -226,9 +234,11 @@ export default function LalamoveSettingsPage() {
             <UapiTokenPairForm
               accessToken={newToken}
               refreshToken={newRefreshToken}
-              onAccessTokenChange={setNewToken}
-              onRefreshTokenChange={setNewRefreshToken}
+              onAccessTokenChange={(v) => { setNewToken(v); setTokenErrors((atual) => ({ ...atual, access: undefined })); }}
+              onRefreshTokenChange={(v) => { setNewRefreshToken(v); setTokenErrors((atual) => ({ ...atual, refresh: undefined })); }}
               onSubmit={handleUpdateToken}
+              accessError={tokenErrors.access}
+              refreshError={tokenErrors.refresh}
               isPending={updateToken.isPending}
               accessPlaceholder="Cole o novo access token aqui..."
               submitLabel="Atualizar"
