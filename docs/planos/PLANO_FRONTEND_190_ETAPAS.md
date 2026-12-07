@@ -869,8 +869,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 ## Bloco 9 — Testes e qualidade contínua (181–190)
 
 ### 181 — [C] Script `test` e cobertura reais
-- [ ] `package.json`: `"test": "vitest run"`, `"test:coverage": "vitest run --coverage"`; job `test` do CI roda `npm test`; cobertura mínima inicial = atual (ratchet), subindo 5 pp por mês até os 70 % do `vitest.config.ts`.
-- **Evidência:** `npm test` existe; job `test` publica o resumo de cobertura.
+- [x] `package.json`: `"test": "vitest run"`, `"test:coverage": "vitest run --coverage"`; job `test` do CI roda `npm test`; cobertura mínima inicial = atual (ratchet), subindo 5 pp por mês até os 70 % do `vitest.config.ts`.
+- **Evidência:** scripts e `@vitest/coverage-v8` já existiam; `vitest.config.ts:18` já traz o piso em ratchet (51 linhas / 40 funções / 43 branches / 49 statements — medido em 51,93 / 41,45 / 43,05 / 49,68 hoje). O job `test` do CI (`ci.yml:50`) roda `npx vitest run --coverage`. O que faltava era o resumo ser visível: o reporter era só `text`, que morre no log. Agora inclui `github-actions` (resumo no log do job) e `lcov` (`coverage/lcov.info`, já ignorado no git), então o relatório pode ser baixado como artefato e o piso protege a cobertura de cair.
 
 ### 182 — [T] Testes de autenticação e RBAC
 - [ ] `useAuth`, `useMFA`, `ProtectedRoute` (inclui bypass da etapa 3), `useLoginLockout`, `usePermissions`.

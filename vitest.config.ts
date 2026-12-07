@@ -11,7 +11,9 @@ export default defineConfig({
     environment: "jsdom",
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'json', 'html'],
+      // `github-actions` imprime o resumo no log do job test; `lcov` deixa o
+      // relatorio pronto para ser baixado como artefato.
+      reporter: ['text', 'json', 'html', 'lcov', 'github-actions'],
       // Piso medido em 05/12/2026 com o suite atual (51,46 / 40,19 / 43,46 /
       // 49). Ratchet: so sobe. Deixar 70 aqui deixava o bloco decorativo — o
       // vitest ignora thresholds quando a cobertura nao e coletada.
