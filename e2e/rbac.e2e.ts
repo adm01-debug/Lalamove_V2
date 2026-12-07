@@ -60,7 +60,7 @@ test.describe('RBAC — acesso não autenticado', () => {
 test.describe('RBAC — usuário autenticado', () => {
   test('usuário sem papel de admin é barrado em rota de admin', async ({ page }) => {
     const session = getInjectedSession();
-    test.skip(!session, 'Requer sessão autenticada injetada para validar hierarquia de papéis.');
+    test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
 
     await restoreSession(page, session!);
     await page.goto('/security');
@@ -74,7 +74,7 @@ test.describe('RBAC — usuário autenticado', () => {
 
   test('usuário autenticado acessa o dashboard', async ({ page }) => {
     const session = getInjectedSession();
-    test.skip(!session, 'Requer sessão autenticada injetada.');
+    test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
 
     await restoreSession(page, session!);
     await page.goto('/');

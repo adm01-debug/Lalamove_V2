@@ -63,12 +63,25 @@ jobs:
       - run: npm ci
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
+      # Etapa 185: sem credencial de papel o job FALHA em vez de passar com specs
+      # pulados — "verde" não pode significar "RBAC autenticado nunca rodou".
+      - name: Confere credenciais do E2E autenticado
+        run: node scripts/ci/check-e2e-credenciais.mjs
+        env:
+          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+          E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
+          E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
       - name: Run E2E tests
         run: npx playwright test
         env:
           CI: 'true'
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+          E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
+          E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
       # Etapa 027 (1): redigir ANTES do upload. `playwright.config.ts` usa trace
       # `on-first-retry` com retries 2 em CI, entao o trace do retry carrega o token; o
       # relatorio HTML tambem embute o error-context com o valor digitado no campo de senha.
