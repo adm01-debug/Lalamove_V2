@@ -289,7 +289,7 @@ export function WebhooksPage() {
       {/* Webhooks List */}
       <Card className="glass-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full">
+          <table className="w-full tabela-responsiva">
             <thead>
               <tr className="border-b border-border/50">
                 <th className="text-left p-4 text-sm font-medium text-muted-foreground">Recebido</th>
@@ -317,7 +317,7 @@ export function WebhooksPage() {
                       webhook.error_message && "bg-destructive/5"
                     )}
                   >
-                    <td className="p-4">
+                    <td data-label="Recebido" className="p-4">
                       <div className="flex items-center gap-2">
                         <Calendar className="w-4 h-4 text-muted-foreground" />
                         <div>
@@ -330,20 +330,20 @@ export function WebhooksPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="p-4">
+                    <td data-label="Tipo" className="p-4">
                       <Badge variant="outline" className="font-mono text-xs">
                         {webhook.event_type}
                       </Badge>
                     </td>
-                    <td className="p-4">
+                    <td data-label="Order ID" className="p-4">
                       <span className="text-sm font-mono text-foreground">
                         {webhook.lalamove_order_id || '-'}
                       </span>
                     </td>
-                    <td className="p-4">
+                    <td data-label="Status" className="p-4">
                       {getStatusBadge(webhook)}
                     </td>
-                    <td className="p-4">
+                    <td data-label="Processado em" className="p-4">
                       {webhook.processed_at ? (
                         <span className="text-sm text-muted-foreground">
                           {format(new Date(webhook.processed_at), 'dd/MM HH:mm')}
@@ -352,7 +352,7 @@ export function WebhooksPage() {
                         <span className="text-sm text-muted-foreground">-</span>
                       )}
                     </td>
-                    <td className="p-4">
+                    <td className="p-4 tabela-card-acoes">
                       <div className="flex items-center justify-end gap-1">
                         <Button
                           variant="ghost"

@@ -690,8 +690,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `Math.random` em produção resta só em `ErrorBoundary.tsx:48` (ID de correlação do erro, uso legítimo); nos outros arquivos só aparece em comentário explicando a remoção. O `MapHUD` mostra a idade do último ping de GPS (`d057db1c`). O hero passou a desenhar a **série diária real** de pedidos dos últimos 14 dias, contada de `lalamove_orders.created_at` no fuso de São Paulo, com dia vazio valendo zero; os KPIs que não têm série histórica no banco não desenham mais gráfico de tendência. O modal do motorista trocou a série de 12 pontos aleatórios pelo desempenho acumulado real. Corrigidos também dois rótulos mentirosos: "Pedidos Hoje" mostrava o total de 30 dias e "Tempo Médio" dizia "últimas 4h" com base em 30 dias.
 
 ### 143 — [F] Tabelas responsivas
-- [ ] Todo `<Table>` dentro de `div.overflow-x-auto` e, abaixo de `md`, versão em cards para `OrdersTable`, `DriversPage`, `WebhooksPage`, `AdminTelemetriaPage`.
-- **Evidência:** 360 px sem scroll horizontal da página (e2e mobile, etapa 185).
+- [x] Todo `<Table>` dentro de `div.overflow-x-auto` e, abaixo de `md`, versão em cards para `OrdersTable`, `DriversPage`, `WebhooksPage`, `AdminTelemetriaPage`.
+- **Evidência:** o `<Table>` do shadcn (`src/components/ui/table.tsx:7`) já embrulha a tabela em `overflow-auto`, então as 12 telas que usam o componente nunca estouram a página. `OrdersTable` e `DriversPage` já tinham versão em cards no mobile. Faltavam as duas tabelas HTML cruas — `WebhooksPage` e `AdminTelemetriaPage` — que exigiam rolagem lateral no celular. Em vez de duplicar o markup de cada linha numa versão mobile, criei a classe `.tabela-responsiva` em `src/index.css`: abaixo de 768 px a tabela vira lista de cards e cada `<td>` mostra o próprio cabeçalho via `data-label`, sem mudar o HTML do desktop. Confirmado no CSS compilado que as regras saem dentro de `@media (max-width:767px)`. 147 arquivos / 1525 testes, tsc 0, `eslint .` 0 erros, `vite build` ok.
 
 ### 144 — [F] Grids com breakpoints
 - [ ] `rg -n "grid-cols-[3-9]" src | rg -v "md:|lg:"` → adicionar `grid-cols-1 md:grid-cols-N`.

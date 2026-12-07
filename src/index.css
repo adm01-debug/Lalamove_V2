@@ -699,6 +699,61 @@
     background-color: hsl(var(--muted-foreground));
   }
 
+  /*
+   * Tabela que vira lista de cards abaixo de 768px.
+   * Cada <td> precisa de data-label="Título da coluna"; a célula de ações
+   * pode ficar sem rótulo usando class="tabela-card-acoes".
+   * Evita duplicar o markup de cada tabela numa versão mobile.
+   */
+  .tabela-responsiva {
+    @media (max-width: 767px) {
+      &,
+      & > thead,
+      & > tbody,
+      & > tbody > tr,
+      & > tbody > tr > td {
+        display: block;
+        width: 100%;
+      }
+
+      & > thead {
+        display: none;
+      }
+
+      & > tbody > tr {
+        border: 1px solid hsl(var(--border) / 0.5);
+        border-radius: 0.75rem;
+        margin-bottom: 0.75rem;
+        padding: 0.25rem 0.75rem;
+        background: hsl(var(--card) / 0.4);
+      }
+
+      & > tbody > tr > td {
+        padding: 0.5rem 0;
+        border: 0;
+        text-align: left;
+      }
+
+      & > tbody > tr > td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: hsl(var(--muted-foreground));
+        margin-bottom: 0.15rem;
+      }
+
+      & > tbody > tr > td.tabela-card-acoes {
+        display: flex;
+        justify-content: flex-end;
+        border-top: 1px solid hsl(var(--border) / 0.4);
+        margin-top: 0.25rem;
+        padding-top: 0.5rem;
+      }
+    }
+  }
+
   /* Prevent pull-to-refresh on mobile when not needed */
   .no-overscroll {
     overscroll-behavior: none;
