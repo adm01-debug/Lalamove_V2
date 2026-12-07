@@ -574,11 +574,15 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useContacts",
           "arquivo": "src/hooks/useContacts.ts"
+        },
+        {
+          "nome": "useDebouncedValue",
+          "arquivo": "src/hooks/useDebouncedValue.ts"
         },
         {
           "nome": "useSearchParamsState",
@@ -792,7 +796,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -809,6 +813,10 @@
         {
           "nome": "useBlockDriver",
           "arquivo": "src/hooks/useDrivers.ts"
+        },
+        {
+          "nome": "useDebouncedValue",
+          "arquivo": "src/hooks/useDebouncedValue.ts"
         },
         {
           "nome": "useDrivers",
@@ -3198,6 +3206,8 @@
     "useDebouncedValue": {
       "arquivo": "src/hooks/useDebouncedValue.ts",
       "rotas": [
+        "/contacts",
+        "/drivers",
         "/external-data"
       ]
     },

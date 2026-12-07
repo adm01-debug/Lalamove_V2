@@ -420,6 +420,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ### 77 — [F] `useQuery` com `isError` visível em todas as páginas
 - [ ] Componente `QueryState` (`loading`/`error`/`empty` com retry) em `src/components/ui/query-state.tsx`; aplicar nas 20 páginas que hoje só tratam `isLoading` (levantar com `rg -n "isLoading" src/pages -l | xargs rg -L "isError|error"`).
+  **Progresso (trabalho de outro agente, preservado):** o componente existe e ja esta aplicado em 16 paginas; faltam `ErrorMonitoringPage`, `EvaluationsPage`, `AdminTelemetriaPage`, `WebhooksPage`, `ProfilePage`, `LalamoveQuotaPage`, `SLODashboardPage`, `SLADashboardPage`, `IPWhitelistPage`, `PasswordResetApprovalsPage` e os fluxos de senha.
 - **Evidência:** `rg -L "isError|error" $(rg -l "useQuery" src/pages)` retorna 0 arquivos.
 
 ### 78 — [F] Mutations invalidam as queries certas
@@ -533,7 +534,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** PR que importa `xlsx` estático fica vermelha.
 
 ### 102 — [F] Debounce nos filtros de tabela
-- [ ] Inputs de busca em `OrdersPage`, `DriversPage`, `ContactsPage`: `useDebouncedValue(300)` antes da query.
+- [x] Inputs de busca em `OrdersPage`, `DriversPage`, `ContactsPage`: `useDebouncedValue(300)` antes da query.
+  **Entregue:** `DriversPage` (busca fuzzy) e `ContactsPage` (filtro de 500 contatos) passam a debounce de 300 ms via `useDebouncedValue` — o input segue instantaneo, a lista so recalcula quando o usuario para; `OrdersPage` ja sincronizava a URL com 500 ms. Teste em `DriversPage.bulk.test.tsx` ('so filtra depois que o usuario para de digitar').
 - **Evidência:** digitar 10 letras = 1-2 requests.
 
 ### 103 — [F] Suspense granular por painel
