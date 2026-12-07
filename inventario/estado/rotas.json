@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 179,
+    "hooks_distintos": 182,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 60,
+      "arquivos_lidos": 56,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -80,10 +80,6 @@
           "arquivo": "src/hooks/useDashboardStats.ts"
         },
         {
-          "nome": "useEffectiveMapProvider",
-          "arquivo": "src/hooks/useMapProviderPolicy.ts"
-        },
-        {
           "nome": "useFeatureFlag",
           "arquivo": "src/hooks/useFeatureFlags.ts"
         },
@@ -96,20 +92,24 @@
           "arquivo": "src/hooks/useLalamove.ts"
         },
         {
-          "nome": "useMapAlerts",
-          "arquivo": "src/components/map/hooks/useMapAlerts.ts"
+          "nome": "useLiveMapHandlers",
+          "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts"
         },
         {
-          "nome": "useMapboxToken",
-          "arquivo": "src/components/map/hooks/useMapboxToken.ts"
+          "nome": "useLiveMapState",
+          "arquivo": "src/components/map/liveMap/useLiveMapState.ts"
         },
         {
-          "nome": "useMapMarkers",
-          "arquivo": "src/components/map/hooks/useMapMarkers.ts"
+          "nome": "useLiveMapView",
+          "arquivo": "src/components/map/liveMap/useLiveMapView.ts"
         },
         {
-          "nome": "useMapSettings",
-          "arquivo": "src/hooks/useMapSettings.ts"
+          "nome": "useMapLayers",
+          "arquivo": "src/components/map/liveMap/useMapLayers.ts"
+        },
+        {
+          "nome": "useMapSelection",
+          "arquivo": "src/components/map/liveMap/useMapSelection.ts"
         },
         {
           "nome": "usePendingApprovals",
@@ -136,21 +136,12 @@
           "arquivo": "src/hooks/useSoundSettings.ts"
         },
         {
-          "nome": "useTrackingData",
-          "arquivo": "src/components/map/hooks/useTrackingData.ts"
-        },
-        {
-          "nome": "useTrackingHistory",
-          "arquivo": "src/hooks/useTrackingHistory.ts"
-        },
-        {
           "nome": "useWallet",
           "arquivo": "src/hooks/useLalamove.ts"
         }
       ],
       "buckets": [],
       "edges": [
-        "geo-gateway",
         "lalamove-gateway",
         "lalamove-uapi",
         "route-analyzer"
@@ -168,13 +159,10 @@
         "driver_incidents",
         "drivers",
         "feature_flags",
-        "geo_settings",
         "lalamove_orders",
-        "map_settings_overrides",
         "permissions",
         "role_permissions",
         "runtime_error_logs",
-        "tracking_events",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -624,7 +612,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 60,
+      "arquivos_lidos": 56,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -655,10 +643,6 @@
           "arquivo": "src/hooks/useDashboardStats.ts"
         },
         {
-          "nome": "useEffectiveMapProvider",
-          "arquivo": "src/hooks/useMapProviderPolicy.ts"
-        },
-        {
           "nome": "useFeatureFlag",
           "arquivo": "src/hooks/useFeatureFlags.ts"
         },
@@ -671,20 +655,24 @@
           "arquivo": "src/hooks/useLalamove.ts"
         },
         {
-          "nome": "useMapAlerts",
-          "arquivo": "src/components/map/hooks/useMapAlerts.ts"
+          "nome": "useLiveMapHandlers",
+          "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts"
         },
         {
-          "nome": "useMapboxToken",
-          "arquivo": "src/components/map/hooks/useMapboxToken.ts"
+          "nome": "useLiveMapState",
+          "arquivo": "src/components/map/liveMap/useLiveMapState.ts"
         },
         {
-          "nome": "useMapMarkers",
-          "arquivo": "src/components/map/hooks/useMapMarkers.ts"
+          "nome": "useLiveMapView",
+          "arquivo": "src/components/map/liveMap/useLiveMapView.ts"
         },
         {
-          "nome": "useMapSettings",
-          "arquivo": "src/hooks/useMapSettings.ts"
+          "nome": "useMapLayers",
+          "arquivo": "src/components/map/liveMap/useMapLayers.ts"
+        },
+        {
+          "nome": "useMapSelection",
+          "arquivo": "src/components/map/liveMap/useMapSelection.ts"
         },
         {
           "nome": "usePendingApprovals",
@@ -711,21 +699,12 @@
           "arquivo": "src/hooks/useSoundSettings.ts"
         },
         {
-          "nome": "useTrackingData",
-          "arquivo": "src/components/map/hooks/useTrackingData.ts"
-        },
-        {
-          "nome": "useTrackingHistory",
-          "arquivo": "src/hooks/useTrackingHistory.ts"
-        },
-        {
           "nome": "useWallet",
           "arquivo": "src/hooks/useLalamove.ts"
         }
       ],
       "buckets": [],
       "edges": [
-        "geo-gateway",
         "lalamove-gateway",
         "lalamove-uapi",
         "route-analyzer"
@@ -743,13 +722,10 @@
         "driver_incidents",
         "drivers",
         "feature_flags",
-        "geo_settings",
         "lalamove_orders",
-        "map_settings_overrides",
         "permissions",
         "role_permissions",
         "runtime_error_logs",
-        "tracking_events",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -1377,8 +1353,16 @@
           "arquivo": "src/hooks/useFuseSearch.ts"
         },
         {
-          "nome": "useGoogleMapsLoader",
-          "arquivo": "src/components/map/hooks/useGoogleMapsLoader.ts"
+          "nome": "useLiveMapHandlers",
+          "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts"
+        },
+        {
+          "nome": "useLiveMapState",
+          "arquivo": "src/components/map/liveMap/useLiveMapState.ts"
+        },
+        {
+          "nome": "useLiveMapView",
+          "arquivo": "src/components/map/liveMap/useLiveMapView.ts"
         },
         {
           "nome": "useMapAlerts",
@@ -1389,8 +1373,16 @@
           "arquivo": "src/components/map/hooks/useMapboxToken.ts"
         },
         {
+          "nome": "useMapLayers",
+          "arquivo": "src/components/map/liveMap/useMapLayers.ts"
+        },
+        {
           "nome": "useMapMarkers",
           "arquivo": "src/components/map/hooks/useMapMarkers.ts"
+        },
+        {
+          "nome": "useMapSelection",
+          "arquivo": "src/components/map/liveMap/useMapSelection.ts"
         },
         {
           "nome": "useMapSettings",
@@ -1403,16 +1395,11 @@
         {
           "nome": "useTrackingHistory",
           "arquivo": "src/hooks/useTrackingHistory.ts"
-        },
-        {
-          "nome": "useTrackingTrails",
-          "arquivo": "src/components/map/hooks/useTrackingTrails.ts"
         }
       ],
       "buckets": [],
       "edges": [
         "geo-gateway",
-        "get-mapbox-token",
         "simulate-driver-movement"
       ],
       "rpcs": [],
@@ -3290,8 +3277,6 @@
     "useEffectiveMapProvider": {
       "arquivo": "src/hooks/useMapProviderPolicy.ts",
       "rotas": [
-        "/",
-        "/dashboard",
         "/live-map"
       ]
     },
@@ -3415,12 +3400,6 @@
         "/settings/maps"
       ]
     },
-    "useGoogleMapsLoader": {
-      "arquivo": "src/components/map/hooks/useGoogleMapsLoader.ts",
-      "rotas": [
-        "/live-map"
-      ]
-    },
     "useHttpCronHealth": {
       "arquivo": "src/hooks/useCronJobsHealth.ts",
       "rotas": [
@@ -3478,6 +3457,30 @@
         "/settings/lalamove"
       ]
     },
+    "useLiveMapHandlers": {
+      "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts",
+      "rotas": [
+        "/",
+        "/dashboard",
+        "/live-map"
+      ]
+    },
+    "useLiveMapState": {
+      "arquivo": "src/components/map/liveMap/useLiveMapState.ts",
+      "rotas": [
+        "/",
+        "/dashboard",
+        "/live-map"
+      ]
+    },
+    "useLiveMapView": {
+      "arquivo": "src/components/map/liveMap/useLiveMapView.ts",
+      "rotas": [
+        "/",
+        "/dashboard",
+        "/live-map"
+      ]
+    },
     "useLoginLockout": {
       "arquivo": "src/hooks/useLoginLockout.ts",
       "rotas": [
@@ -3495,6 +3498,12 @@
     "useMapAlerts": {
       "arquivo": "src/components/map/hooks/useMapAlerts.ts",
       "rotas": [
+        "/live-map"
+      ]
+    },
+    "useMapLayers": {
+      "arquivo": "src/components/map/liveMap/useMapLayers.ts",
+      "rotas": [
         "/",
         "/dashboard",
         "/live-map"
@@ -3502,6 +3511,12 @@
     },
     "useMapMarkers": {
       "arquivo": "src/components/map/hooks/useMapMarkers.ts",
+      "rotas": [
+        "/live-map"
+      ]
+    },
+    "useMapSelection": {
+      "arquivo": "src/components/map/liveMap/useMapSelection.ts",
       "rotas": [
         "/",
         "/dashboard",
@@ -3511,8 +3526,6 @@
     "useMapSettings": {
       "arquivo": "src/hooks/useMapSettings.ts",
       "rotas": [
-        "/",
-        "/dashboard",
         "/live-map"
       ]
     },
@@ -3561,8 +3574,6 @@
     "useMapboxToken": {
       "arquivo": "src/components/map/hooks/useMapboxToken.ts",
       "rotas": [
-        "/",
-        "/dashboard",
         "/heatmap",
         "/live-map",
         "/reports/advanced"
@@ -3919,21 +3930,11 @@
     "useTrackingData": {
       "arquivo": "src/components/map/hooks/useTrackingData.ts",
       "rotas": [
-        "/",
-        "/dashboard",
         "/live-map"
       ]
     },
     "useTrackingHistory": {
       "arquivo": "src/hooks/useTrackingHistory.ts",
-      "rotas": [
-        "/",
-        "/dashboard",
-        "/live-map"
-      ]
-    },
-    "useTrackingTrails": {
-      "arquivo": "src/components/map/hooks/useTrackingTrails.ts",
       "rotas": [
         "/live-map"
       ]
