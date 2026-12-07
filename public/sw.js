@@ -1,21 +1,27 @@
 // Lalamove Guardian Service Worker
-const CACHE_NAME = 'lalamove-guardian-v3';
-const RUNTIME_CACHE = 'runtime-cache-v3';
+//
+// Etapa 105: a versão do worker é a build, injetada por `scripts/lib/build-service-worker.mjs`
+// no build (`__BUILD_ID__`) — antes era `-v3` fixo e, como o `sw.js` publicado saía idêntico
+// byte a byte, o navegador nunca detectava deploy novo e o prompt "atualizar" não aparecia.
+const BUILD_ID = '__BUILD_ID__';
+const CACHE_NAME = `lalamove-guardian-${BUILD_ID}`;
+const RUNTIME_CACHE = `lalamove-runtime-${BUILD_ID}`;
 const MANAGED_CACHES = [CACHE_NAME, RUNTIME_CACHE, 'pending-actions'];
 
+// Lista de hosts de preview injetada do mesmo módulo que o app usa
+// (`src/lib/previewHosts.ts`) — fonte única, sem duas cópias divergindo.
+const PREVIEW_HOSTS_EXATOS = __PREVIEW_HOSTS_EXATOS__;
+const PREVIEW_HOSTS_SUFIXOS = __PREVIEW_HOSTS_SUFIXOS__;
+const PREVIEW_HOSTS_PREFIXOS = __PREVIEW_HOSTS_PREFIXOS__;
+
 const isPreviewOrDevHost = () => {
-  const hostname = self.location.hostname;
+  const hostname = self.location.hostname.toLowerCase();
   return (
     hostname === 'localhost' ||
     hostname === '127.0.0.1' ||
-    hostname.startsWith('id-preview--') ||
-    hostname.startsWith('preview--') ||
-    hostname === 'lovableproject.com' ||
-    hostname.endsWith('.lovableproject.com') ||
-    hostname === 'lovableproject-dev.com' ||
-    hostname.endsWith('.lovableproject-dev.com') ||
-    hostname === 'beta.lovable.dev' ||
-    hostname.endsWith('.beta.lovable.dev')
+    PREVIEW_HOSTS_EXATOS.includes(hostname) ||
+    PREVIEW_HOSTS_SUFIXOS.some((sufixo) => hostname.endsWith(sufixo)) ||
+    PREVIEW_HOSTS_PREFIXOS.some((prefixo) => hostname.startsWith(prefixo))
   );
 };
 
@@ -134,6 +140,25 @@ const CACHE_STRATEGIES = {
 
     return cachedResponse || fetchPromise || buildSyntheticResponse(request);
   },
+
+  // Etapa 105: API nunca é servida do cache. Antes `/api/` usava `networkFirst`, que
+  // grava a resposta no cache e a devolve quando a rede falha — ou seja, o operador
+  // podia ver pedido/driver desatualizado sem nenhum aviso. Aqui a resposta não entra
+  // no cache e, offline, o erro é explícito.
+  networkOnly: async (request) => {
+    try {
+      return await fetch(request);
+    } catch (error) {
+      return new Response(
+        JSON.stringify({ message: 'Sem conexão: dados da API não ficam em cache.' }),
+        {
+          status: 503,
+          statusText: 'Service Unavailable',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        },
+      );
+    }
+  },
 };
 
 // Install event - cache static assets
@@ -208,9 +233,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // API requests - network first
+  // API requests - nunca do cache (etapa 105)
   if (url.pathname.startsWith('/api/') || url.pathname.includes('/rest/') || url.pathname.includes('/functions/')) {
-    event.respondWith(CACHE_STRATEGIES.networkFirst(request));
+    event.respondWith(CACHE_STRATEGIES.networkOnly(request));
+    return;
+  }
+
+  // Etapa 105: asset com hash de conteúdo (`/assets/app-8f3c1d2e.js`) é imutável —
+  // serve do cache na hora e revalida em background. Sem hash (chunk de dev,
+  // `/src/`, `/node_modules/.vite/`) continua network-first para não casar com
+  // runtime antigo.
+  const assetComHash = url.pathname.startsWith('/assets/') && /-[A-Za-z0-9_-]{8,}\.(js|css|mjs)$/.test(url.pathname);
+  if (assetComHash) {
+    event.respondWith(CACHE_STRATEGIES.staleWhileRevalidate(request));
     return;
   }
 
