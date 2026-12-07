@@ -1,0 +1,77 @@
+import { Badge } from '@/components/ui/badge';
+import { Camera } from 'lucide-react';
+import type { Stop } from './tipos';
+
+interface DeliveryProofsData {
+  stopsData: Stop[] | undefined;
+}
+
+export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
+  return (
+    <>
+      {/* POD/POP - Provas de Entrega */}
+      {stopsData &&
+        stopsData.length > 0 &&
+        (stopsData as Stop[]).some(
+          (s) =>
+            s.pod_image_url ||
+            s.lalamove_stop_proofs?.[0]?.pod_image_url ||
+            s.lalamove_stop_proofs?.[0]?.pop_image_url,
+        ) && (
+          <div className="glass-card p-4 rounded-lg">
+            <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
+              <Camera className="w-4 h-4" />
+              Provas de Entrega
+            </h3>
+            <div className="grid grid-cols-2 gap-3">
+              {(stopsData as Stop[]).map((stop) => {
+                const proof = stop.lalamove_stop_proofs?.[0];
+                const imgUrl = proof?.pod_image_url ?? proof?.pop_image_url ?? stop.pod_image_url;
+                if (!imgUrl) return null;
+                const isPickup = stop.stop_index === 0 || !!proof?.pop_image_url;
+                const status = isPickup
+                  ? proof?.pop_status
+                  : (proof?.pod_status ?? stop.pod_status);
+                const timestamp = isPickup
+                  ? proof?.pop_picked_up_at
+                  : (proof?.pod_delivered_at ?? stop.pod_delivered_at);
+                return (
+                  <div key={stop.id} className="space-y-1.5">
+                    <Badge variant="secondary" size="sm">
+                      {isPickup ? 'Coleta (POP)' : `Entrega ${stop.stop_index} (POD)`}
+                    </Badge>
+                    <a href={imgUrl} target="_blank" rel="noopener noreferrer">
+                      <img
+                        src={imgUrl}
+                        alt={`Prova - Parada ${stop.stop_index}`}
+                        className="w-full h-32 object-cover rounded-lg border border-border/50 hover:opacity-80 transition-opacity cursor-pointer"
+                        loading="lazy"
+                      />
+                    </a>
+                    {timestamp && (
+                      <p className="text-xs text-muted-foreground">
+                        {new Date(timestamp).toLocaleString('pt-BR')}
+                      </p>
+                    )}
+                    {status && (
+                      <Badge
+                        variant={
+                          status.toLowerCase() === 'delivered' ||
+                          status.toLowerCase() === 'picked_up'
+                            ? 'success'
+                            : 'muted'
+                        }
+                        size="sm"
+                      >
+                        {status}
+                      </Badge>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+    </>
+  );
+}
