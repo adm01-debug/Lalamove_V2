@@ -669,8 +669,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** 1º Tab na página mostra o skip-link.
 
 ### 127 — [F] Foco gerenciado em diálogos e após ações
-- [ ] Conferir `DialogTitle`/`DialogDescription` em todos os `Dialog`/`Sheet` (`rg -n "<DialogContent" src -l`); após excluir item, foco vai para o próximo/heading.
-- **Evidência:** console sem aviso "DialogContent requires a DialogTitle".
+- [x] Conferir `DialogTitle`/`DialogDescription` em todos os `Dialog`/`Sheet` (`rg -n "<DialogContent" src -l`); após excluir item, foco vai para o próximo/heading.
+  **Entregue:** `CommandDialog` (`command.tsx`) era o único `DialogContent` sem `DialogTitle` — a paleta de comandos usada no topo de todas as telas; ganhou `DialogTitle`/`DialogDescription` em `sr-only` (com `title`/`description` sobrescrevíveis). Para o foco pós-exclusão, `AlertDialogContent` passou a checar o foco devolvido pelo Radix: se o gatilho era a linha excluída e o foco caiu no `<body>`, ele vai para o `h1`/`h2` da página.
+- **Evidência:** testes `src/components/ui/__tests__/command-dialog-title.test.tsx` (2 casos, o diálogo tem nome acessível) e `alert-dialog-focus.test.tsx` (2 casos: gatilho removido → foco no `h1`; gatilho presente → foco volta nele). `OrderDetailModal` já usava `DialogTitle` dentro de `OrderDetailHeader`; os demais 24 `DialogContent` e todos os `AlertDialogContent`/`SheetContent` têm título.
 
 ### 128 — [x] [F] `aria-live` para toasts e loaders
 - [x] `Toaster` (sonner) já anuncia com `aria-live="polite"`; `PageLoader`, `InlineLoader` e os overlays de `GoogleMapsCanvas`/`Google3DCanvas` ganharam `role="status"` + `aria-live="polite"` e texto `sr-only`.
