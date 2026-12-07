@@ -4,14 +4,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useUndoableAction } from '@/components/ui/undo-toast';
+import { toast } from 'sonner';
+import { exportToCSV } from '@/lib/exportUtils';
 import { createSwipeAction } from '@/components/ui/swipeable-list';
 import { CheckCircle2 as ApproveIcon, Ban as BlockIcon, Shield as ShieldIcon, Trash2 as TrashIcon } from 'lucide-react';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
-import { DriverProfileModal } from '@/components/drivers/DriverProfileModal';
-import { AdvancedFilters, defaultFilters, getActiveFilterCount, type DriverFilters } from '@/components/drivers/AdvancedFilters';
+import { defaultFilters, type DriverFilters } from '@/components/drivers/AdvancedFilters';
 import { BulkActions, SelectionCheckbox, SelectAllHeader } from '@/components/drivers/BulkActions';
-import { Search, Users, AlertTriangle, Loader2, Sparkles, RefreshCw } from 'lucide-react';
+import { Users, AlertTriangle, Sparkles, RefreshCw } from 'lucide-react';
 import {
   useDrivers, useApproveDriver, useBlockDriver,
   useAddToWhitelist, useAddToBlacklist, useRemoveFromWhitelist, useRemoveFromBlacklist,
@@ -54,6 +55,7 @@ export function DriversPage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [advancedFilters, setAdvancedFilters] = useState<DriverFilters>(defaultFilters);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkProcessing, setBulkProcessing] = useState(false);
 
   const queryClient = useQueryClient();
   const { data: drivers, isLoading, error, isFetching, refetch } = useDrivers();
@@ -65,6 +67,86 @@ export function DriversPage() {
   const removeBlacklistMutation = useRemoveFromBlacklist();
 
   const handleRefresh = useCallback(async () => { await queryClient.invalidateQueries({ queryKey: ['drivers'] }); setLastUpdated(new Date()); }, [queryClient]);
+
+  // Acao em massa (BulkActions). A selecao sobrevive a troca de filtro de
+  // proposito: quem marca 30 e depois filtra por status nao perde a escolha.
+  const toggleSelected = useCallback((id: string, checked: boolean) => {
+    setSelectedIds(prev => {
+      const next = new Set(prev);
+      if (checked) next.add(id); else next.delete(id);
+      return next;
+    });
+  }, []);
+
+  const selectedDrivers = useMemo(
+    () => (drivers || []).filter(d => selectedIds.has(d.id)),
+    [drivers, selectedIds],
+  );
+
+  // Roda as mutations em sequencia e so limpa a selecao no fim: limpar antes
+  // esvaziava `selectedDrivers` no meio e as restantes nunca eram processadas.
+  const runBulk = useCallback(async (
+    acao: (id: string) => Promise<unknown>,
+    rotulo: string,
+  ) => {
+    const alvos = selectedDrivers.map(d => d.id);
+    setBulkProcessing(true);
+    let falhas = 0;
+    for (const id of alvos) {
+      try { await acao(id); } catch { falhas += 1; }
+    }
+    setBulkProcessing(false);
+    setSelectedIds(new Set());
+    if (falhas > 0) {
+      toast.warning(`${alvos.length - falhas} de ${alvos.length} motorista(s) ${rotulo}; ${falhas} falharam.`);
+    } else {
+      toast.success(`${alvos.length} motorista(s) ${rotulo}.`);
+    }
+  }, [selectedDrivers]);
+
+  const handleBulkApprove = useCallback(
+    () => runBulk(id => approveMutation.mutateAsync(id), 'aprovado(s)'),
+    [runBulk, approveMutation],
+  );
+
+  const handleBulkBlock = useCallback(
+    (reason: string) => runBulk(
+      id => blockMutation.mutateAsync({ id, reason: reason || 'Bloqueio em massa' }),
+      'bloqueado(s)',
+    ),
+    [runBulk, blockMutation],
+  );
+
+  const handleBulkWhitelist = useCallback(
+    (reason: string) => runBulk(
+      id => addWhitelistMutation.mutateAsync({ id, reason: reason || 'Whitelist em massa' }),
+      'adicionado(s) à whitelist',
+    ),
+    [runBulk, addWhitelistMutation],
+  );
+
+  const handleBulkBlacklist = useCallback(
+    (reason: string) => runBulk(
+      id => addBlacklistMutation.mutateAsync({ id, reason: reason || 'Blacklist em massa' }),
+      'adicionado(s) à blacklist',
+    ),
+    [runBulk, addBlacklistMutation],
+  );
+
+  const handleBulkExport = useCallback(() => {
+    exportToCSV(
+      selectedDrivers.map(d => ({
+        id: d.id,
+        nome: d.name,
+        telefone: d.phone ?? '',
+        placa: d.vehiclePlate ?? '',
+        status: d.status,
+        entregas: d.totalDeliveries,
+        concluidas: d.completedDeliveries,
+      })),
+      'motoristas-selecionados',
+    );
+  }, [selectedDrivers]);
 
   const driverSearchKeys = useMemo(() => ['name', 'phone', 'vehiclePlate'], []);
   const driverSearchResults = useFuseSearchWithMatches(drivers || [], driverSearchKeys, searchQuery);
@@ -207,6 +289,31 @@ export function DriversPage() {
           </CardContent>
         </Card>
 
+        {filteredDrivers.length > 0 && (
+          <>
+            <SelectAllHeader
+              allSelected={filteredDrivers.length > 0 && filteredDrivers.every(d => selectedIds.has(d.id))}
+              someSelected={filteredDrivers.some(d => selectedIds.has(d.id))}
+              onSelectAll={(checked) => {
+                const ids = filteredDrivers.map(d => d.id);
+                setSelectedIds(checked ? new Set(ids) : new Set());
+              }}
+              totalCount={filteredDrivers.length}
+              selectedCount={filteredDrivers.filter(d => selectedIds.has(d.id)).length}
+            />
+            <BulkActions
+              selectedCount={selectedIds.size}
+              onApprove={handleBulkApprove}
+              onBlock={handleBulkBlock}
+              onWhitelist={handleBulkWhitelist}
+              onBlacklist={handleBulkBlacklist}
+              onExport={handleBulkExport}
+              onClearSelection={() => setSelectedIds(new Set())}
+              isProcessing={bulkProcessing}
+            />
+          </>
+        )}
+
         {filteredDrivers.length > 0 && <div className="text-xs text-muted-foreground text-center py-2 animate-pulse">💡 Dica: Deslize os cards para ações rápidas (aprovar, bloquear, etc.)</div>}
 
         {/* Drivers Grid */}
@@ -226,6 +333,8 @@ export function DriversPage() {
                   onRemoveWhitelist={(id) => removeWhitelistMutation.mutate(id)}
                   onRemoveBlacklist={(id) => removeBlacklistMutation.mutate(id)}
                   isApproving={approveMutation.isPending}
+                  selected={selectedIds.has(driver.id)}
+                  onSelectedChange={(checked) => toggleSelected(driver.id, checked)}
                 />
               );
             })}
