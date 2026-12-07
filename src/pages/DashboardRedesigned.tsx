@@ -17,6 +17,7 @@ import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { LiveRegion } from '@/components/ui/accessible-card';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { DashboardSkeleton } from '@/components/dashboard/DashboardSkeleton';
+import { CardBoundary } from '@/components/dashboard/CardBoundary';
 
 import { useDashboardStats } from '@/hooks/useDashboardStats';
 import { useRecentOrders } from '@/hooks/useRecentOrders';
@@ -27,7 +28,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useAnnounce } from '@/hooks/useAccessibility';
 import { DriverApproval, Alert, DashboardStats } from '@/types';
 import { motion } from 'framer-motion';
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import type { ComponentType, ComponentProps } from 'react';
 
@@ -292,6 +293,68 @@ export function DashboardRedesigned() {
   const kpi = useCallback((field: keyof DashboardStats, value: number | string): string | number =>
     metricError[field] ? '—' : value, [metricError]);
 
+  // Etapa 103: os cartoes viram dados para o boundary poder ser por cartao.
+  const metricasPrincipais: ComponentProps<typeof MetricCard>[] = [
+    {
+      value: kpi('totalOrders', displayStats.totalOrders),
+      label: 'Total Pedidos',
+      icon: Package,
+      sparkline: ordersSparkline,
+      variant: 'primary',
+      size: 'default',
+    },
+    {
+      value: kpi('activeDeliveries', displayStats.activeDeliveries),
+      label: 'Ativas',
+      icon: Truck,
+      variant: 'warning',
+      live: true,
+    },
+    {
+      value: kpi('completedToday', displayStats.completedToday),
+      label: 'Concluídas',
+      icon: CheckCircle2,
+      sparkline: completionSparkline,
+      comparison: metricError['onTimeRate'] ? undefined : `${displayStats.onTimeRate}% no prazo`,
+      variant: 'success',
+    },
+    {
+      value: kpi('pendingApprovals', displayStats.pendingApprovals),
+      label: 'Pendentes',
+      icon: Shield,
+      variant: displayStats.pendingApprovals > 0 ? 'warning' : 'default',
+      onClick: () => navigate('/approvals'),
+    },
+  ];
+
+  const metricasSecundarias: ComponentProps<typeof MetricCard>[] = [
+    {
+      value: kpi('alertsCount', displayStats.alertsCount),
+      label: 'Alertas',
+      icon: Bell,
+      variant: displayStats.alertsCount > 0 ? 'destructive' : 'default',
+      onClick: () => navigate('/alerts'),
+    },
+    {
+      value: kpi('avgDeliveryTime', `${displayStats.avgDeliveryTime}min`),
+      label: 'Tempo Médio',
+      icon: Clock,
+    },
+    {
+      value: kpi('onTimeRate', `${displayStats.onTimeRate}%`),
+      label: 'No Prazo',
+      icon: TrendingUp,
+      variant: 'success',
+    },
+    {
+      value: kpi('activeDrivers', displayStats.activeDrivers),
+      label: 'Motoristas',
+      icon: Users,
+      variant: 'primary',
+      onClick: () => navigate('/drivers'),
+    },
+  ];
+
   if (isLoading) {
     return <DashboardSkeleton />;
   }
@@ -305,7 +368,6 @@ export function DashboardRedesigned() {
   ].filter((area) => area.falhou);
 
   const dashboardContent = (
-    <Suspense fallback={<DashboardSkeleton />}>
     <div className="p-4 md:p-6 space-y-4 md:space-y-6">
       {/* Live region for screen reader announcements */}
       <LiveRegion>{liveMessage}</LiveRegion>
@@ -318,22 +380,27 @@ export function DashboardRedesigned() {
         />
       )}
       
-      {/* Welcome Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        <WelcomeBanner userName={user?.email} />
-      </motion.div>
+      {/* Etapa 103: cada painel tem Suspense e ErrorBoundary proprios */}
+      <CardBoundary name="boas-vindas" height="h-32">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <WelcomeBanner userName={user?.email} />
+        </motion.div>
+      </CardBoundary>
 
-      {/* UAPI Wallet & Status */}
-      <UAPIStatusCards />
+      <CardBoundary name="carteira UAPI" height="h-32">
+        <UAPIStatusCards />
+      </CardBoundary>
 
-      {/* Hero Metrics Section */}
-      <DashboardHeroSection stats={displayStats} ordersByDay={stats?.ordersByDay} />
+      <CardBoundary name="indicadores do dia" height="h-40">
+        <DashboardHeroSection stats={displayStats} ordersByDay={stats?.ordersByDay} />
+      </CardBoundary>
 
       {/* HERO SECTION - Critical Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-4">
+        <CardBoundary name="atenção necessária" height="h-40">
         <AlertActionCard
           severity="critical"
           icon={AlertTriangle}
@@ -356,7 +423,9 @@ export function DashboardRedesigned() {
           primaryAction={() => navigate('/approvals')}
           primaryLabel="Revisar Agora"
         />
+        </CardBoundary>
 
+        <CardBoundary name="ação rápida" height="h-40">
         <AlertActionCard
           severity="warning"
           icon={Zap}
@@ -379,123 +448,91 @@ export function DashboardRedesigned() {
           primaryAction={() => navigate('/live-map')}
           primaryLabel="Ver Mapa"
         />
+        </CardBoundary>
       </div>
 
       {/* Main Metrics with Sparklines */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-        <MetricCard
-          value={kpi('totalOrders', displayStats.totalOrders)}
-          label="Total Pedidos"
-          icon={Package}
-          sparkline={ordersSparkline}
-          variant="primary"
-          size="default"
-        />
-        
-        <MetricCard
-          value={kpi('activeDeliveries', displayStats.activeDeliveries)}
-          label="Ativas"
-          icon={Truck}
-          variant="warning"
-          live
-        />
-        
-        <MetricCard
-          value={kpi('completedToday', displayStats.completedToday)}
-          label="Concluídas"
-          icon={CheckCircle2}
-          sparkline={completionSparkline}
-          comparison={metricError['onTimeRate'] ? undefined : `${displayStats.onTimeRate}% no prazo`}
-          variant="success"
-        />
-        
-        <MetricCard
-          value={kpi('pendingApprovals', displayStats.pendingApprovals)}
-          label="Pendentes"
-          icon={Shield}
-          variant={displayStats.pendingApprovals > 0 ? 'warning' : 'default'}
-          onClick={() => navigate('/approvals')}
-        />
+        {metricasPrincipais.map((cartao) => (
+          <CardBoundary key={cartao.label} name={String(cartao.label)} height="h-32">
+            <MetricCard {...cartao} />
+          </CardBoundary>
+        ))}
       </div>
 
       {/* Secondary Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-        <MetricCard
-          value={kpi('alertsCount', displayStats.alertsCount)}
-          label="Alertas"
-          icon={Bell}
-          variant={displayStats.alertsCount > 0 ? 'destructive' : 'default'}
-          onClick={() => navigate('/alerts')}
-        />
-        <MetricCard
-          value={kpi('avgDeliveryTime', `${displayStats.avgDeliveryTime}min`)}
-          label="Tempo Médio"
-          icon={Clock}
-        />
-        <MetricCard
-          value={kpi('onTimeRate', `${displayStats.onTimeRate}%`)}
-          label="No Prazo"
-          icon={TrendingUp}
-          variant="success"
-        />
-        <MetricCard
-          value={kpi('activeDrivers', displayStats.activeDrivers)}
-          label="Motoristas"
-          icon={Users}
-          variant="primary"
-          onClick={() => navigate('/drivers')}
-        />
+        {metricasSecundarias.map((cartao) => (
+          <CardBoundary key={cartao.label} name={String(cartao.label)} height="h-32">
+            <MetricCard {...cartao} />
+          </CardBoundary>
+        ))}
       </div>
 
       {/* Prediction Card - dynamic based on current stats */}
-      <PredictionCard
-        prediction={predictionText}
-        confidence={predictionConfidence}
-        trend={displayStats.activeDeliveries > 5 ? "up" : "stable"}
-        impact={displayStats.activeDeliveries > 10 ? "high" : "medium"}
-        timeframe="Próximas 2 horas"
-        recommendation={predictionRecommendation}
-      />
+      <CardBoundary name="previsão" height="h-32">
+        <PredictionCard
+          prediction={predictionText}
+          confidence={predictionConfidence}
+          trend={displayStats.activeDeliveries > 5 ? "up" : "stable"}
+          impact={displayStats.activeDeliveries > 10 ? "high" : "medium"}
+          timeframe="Próximas 2 horas"
+          recommendation={predictionRecommendation}
+        />
+      </CardBoundary>
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-6">
         {/* Left Column - Map (HERO SIZE) */}
         <div className="xl:col-span-2 space-y-4 md:space-y-6">
-          <LiveMapPlaceholder 
-            className="h-[300px] sm:h-[400px] lg:h-[500px] xl:h-[600px]"
-          />
-          <OrdersTable orders={ordersData?.orders ?? []} />
+          <CardBoundary name="mapa ao vivo" height="h-[300px]">
+            <LiveMapPlaceholder
+              className="h-[300px] sm:h-[400px] lg:h-[500px] xl:h-[600px]"
+            />
+          </CardBoundary>
+          <CardBoundary name="pedidos recentes" height="h-[300px]">
+            <OrdersTable orders={ordersData?.orders ?? []} />
+          </CardBoundary>
         </div>
 
         {/* Right Column - Activity & Approvals */}
         <div className="space-y-4 md:space-y-6">
           {/* Predictive Alerts - AI-powered */}
-          <PredictiveAlerts maxItems={3} />
+          <CardBoundary name="alertas preditivos" height="h-40">
+            <PredictiveAlerts maxItems={3} />
+          </CardBoundary>
           
           {/* Activity Timeline */}
-          <div className="glass-card rounded-xl p-4 md:p-6">
-            <h3 className="text-base md:text-lg font-semibold text-foreground mb-3 md:mb-4">
-              Atividade Recente
-            </h3>
-            <ActivityTimeline events={recentEvents} maxItems={5} />
-          </div>
+          <CardBoundary name="atividade recente" height="h-64">
+            <div className="glass-card rounded-xl p-4 md:p-6">
+              <h3 className="text-base md:text-lg font-semibold text-foreground mb-3 md:mb-4">
+                Atividade Recente
+              </h3>
+              <ActivityTimeline events={recentEvents} maxItems={5} />
+            </div>
+          </CardBoundary>
           
-          <ApprovalQueue 
-            approvals={approvals} 
-            onApprove={handleApprove}
-            onReject={handleReject}
-          />
+          <CardBoundary name="fila de aprovações" height="h-64">
+            <ApprovalQueue
+              approvals={approvals}
+              onApprove={handleApprove}
+              onReject={handleReject}
+            />
+          </CardBoundary>
           
-          <AlertsPanel 
-            alerts={alerts ?? []} 
-            onDismiss={handleDismissAlert}
-          />
+          <CardBoundary name="alertas ativos" height="h-64">
+            <AlertsPanel
+              alerts={alerts ?? []}
+              onDismiss={handleDismissAlert}
+            />
+          </CardBoundary>
         </div>
       </div>
 
-      <AIRouteChatbot />
+      <CardBoundary name="assistente de rotas" height="h-24">
+        <AIRouteChatbot />
+      </CardBoundary>
     </div>
-    </Suspense>
   );
 
   // Wrap with pull-to-refresh on mobile
