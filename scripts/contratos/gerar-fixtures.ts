@@ -74,9 +74,9 @@ if (import.meta.main) {
       );
       Deno.exit(1);
     }
-    console.log("Fixtures de contrato em dia.");
+    console.warn("Fixtures de contrato em dia.");
   } else {
     await Deno.writeTextFile(DESTINO, conteudo);
-    console.log(`Fixtures de contrato gravadas em ${new URL(DESTINO).pathname}`);
+    console.warn(`Fixtures de contrato gravadas em ${new URL(DESTINO).pathname}`);
   }
 }

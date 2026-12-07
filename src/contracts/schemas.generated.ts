@@ -1,9 +1,8 @@
 // ARQUIVO GERADO — nao edite a mao.
 // Fonte: supabase/functions/_shared/schemas.ts (sha256 79ec3441577dc876706571f3f35c3779bea5e5fe9109bbac33a7608c4fd4589f)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
-// @ts-nocheck — copia literal do Deno: o zod do front (v4) diverge de tipo do zod
-// das Edge Functions (v3). O comportamento e coberto pelo teste de paridade em
-// src/contracts/fixtures.test.ts, que roda as mesmas 81 fixtures dos dois lados.
+// O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
+// mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
 // ============================================================================
 // Schemas de Contrato — Fonte única de verdade para os payloads de TODOS os
 // webhooks e Edge Functions. Versionados (v1/v2) para permitir evolução com
@@ -63,7 +62,7 @@ const sendNotificationV1 = z.object({
   message: z.string().min(1, "message é obrigatório"),
   order_id: z.string().optional().nullable(),
   driver_id: z.string().optional().nullable(),
-  metadata: z.record(z.unknown()).optional().nullable(),
+  metadata: z.record(z.string(), z.unknown()).optional().nullable(),
   // Deduplication & escalation controls (multi-channel alerting)
   dedup_key: z.string().optional().nullable(),
   skip_dedup: z.boolean().optional().nullable(),
@@ -476,8 +475,8 @@ const externalCompaniesV2 = externalCompaniesV1;
 // `operation` é o discriminador (index.ts:245-248). Os campos opcionais usam
 // `.nullish()` porque o handler trata `null` como ausente (index.ts:138-153), e
 // `update`/`delete` exigem `filters` não vazio para não varrer a tabela inteira.
-const externalDbBridgeRow = z.record(z.unknown());
-const externalDbBridgeFilters = z.record(z.unknown());
+const externalDbBridgeRow = z.record(z.string(), z.unknown());
+const externalDbBridgeFilters = z.record(z.string(), z.unknown());
 const externalDbBridgeRequiredFilters = externalDbBridgeFilters.refine(
   (f) => Object.keys(f).length > 0,
   "filters é obrigatório e não pode ser vazio",
@@ -583,7 +582,7 @@ const lalamoveGatewayV1 = z.object({
     .min(1, "action é obrigatório")
     .max(64, "action deve ter no máximo 64 caracteres"),
   target: z.enum(["unified", "uapi"]).optional(),
-  params: z.record(z.string()).optional(),
+  params: z.record(z.string(), z.string()).optional(),
   body: z.unknown().optional(),
   method: z.enum(["GET", "POST"]).optional(),
 });
@@ -640,9 +639,7 @@ const jobWorkerPayload = z.union(
   ],
   // o invalid_union do zod viraria "Invalid input" no 422; a fila precisa do motivo legível.
   {
-    errorMap: () => ({
-      message: "payload é obrigatório (qualquer valor JSON)",
-    }),
+    error: () => "payload é obrigatório (qualquer valor JSON)",
   },
 );
 
@@ -688,7 +685,7 @@ const jobWorkerV2 = jobWorkerV1; // envelope fixado por process_job_queue() no b
 //    'add'/'remove'/'block'/'unblock' foram removidos no mesmo fix.
 const uapiId = z.union(
   [z.string().min(1, "order_uuid é obrigatório"), z.number()],
-  { errorMap: () => ({ message: "order_uuid é obrigatório" }) },
+  { error: () => "order_uuid é obrigatório" },
 );
 const uapiCursor = z.union([z.string(), z.number()]).optional();
 const uapiFid = z.string().min(1, "driver_fid é obrigatório");
@@ -899,8 +896,8 @@ const lalamoveApiV1 = z
           requiresPod: z.boolean().optional(),
           pickupPlaceId: z.string().optional(),
           deliveryPlaceId: z.string().optional(),
-          pickupAddressComponents: z.record(z.unknown()).optional(),
-          deliveryAddressComponents: z.record(z.unknown()).optional(),
+          pickupAddressComponents: z.record(z.string(), z.unknown()).optional(),
+          deliveryAddressComponents: z.record(z.string(), z.unknown()).optional(),
           pickupGeocodePrecision: z.string().optional(),
           deliveryGeocodePrecision: z.string().optional(),
           geocodeProvider: z.string().optional(),
