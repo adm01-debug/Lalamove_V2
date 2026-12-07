@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CSV_MAX_ROWS, detectIdColumn, extractOrderIds, looksLikeLalamoveId } from '@/components/orders/csvImport';
+import { CSV_MAX_BYTES, CSV_MAX_ROWS, detectIdColumn, extractOrderIds, linhasInvalidas, looksLikeLalamoveId, validarArquivo } from '@/components/orders/csvImport';
 
 /**
  * Etapa 158 / M-076: sem coluna reconhecida o importador usava a PRIMEIRA coluna
@@ -76,5 +76,39 @@ describe('dialogo nao permite importacao sem coluna escolhida (etapa 158)', () =
 
   it('o lote checa o cancelamento entre lotes', () => {
     expect(src).toContain('if (importAbort.current) { stopped = true; break; }');
+  });
+});
+
+describe('etapa 153: validacao antes de chamar a edge', () => {
+  it('recusa arquivo acima de 5 MB antes de ler', () => {
+    expect(validarArquivo({ name: 'historico.csv', type: 'text/csv', size: CSV_MAX_BYTES + 1 })).toBe('grande');
+    expect(validarArquivo({ name: 'historico.csv', type: 'text/csv', size: 1024 })).toBeNull();
+  });
+
+  it('aceita csv do Windows e recusa planilha/foto', () => {
+    expect(validarArquivo({ name: 'x.csv', type: 'application/vnd.ms-excel', size: 10 })).toBeNull();
+    expect(validarArquivo({ name: 'x.csv', type: '', size: 10 })).toBeNull();
+    expect(validarArquivo({ name: 'x.xls', type: 'application/vnd.ms-excel', size: 10 })).toBe('tipo');
+    expect(validarArquivo({ name: 'x.csv', type: 'image/png', size: 10 })).toBe('tipo');
+  });
+
+  it('aponta a linha do Excel, contando o cabecalho', () => {
+    const rows = [
+      { ID: '1234567890123' },
+      { ID: '' },
+      { ID: 'PEDIDO-INTERNO-9' },
+    ];
+    const { invalidas, quantidade } = linhasInvalidas(rows, 'ID');
+    // Cabecalho = linha 1, entao a linha vazia e a 3 do arquivo.
+    expect(quantidade).toBe(2);
+    expect(invalidas[0]).toEqual({ linha: 3, id: '', motivo: 'ID vazio' });
+    expect(invalidas[1]).toEqual({ linha: 4, id: 'PEDIDO-INTERNO-9', motivo: 'Não parece número de corrida' });
+  });
+
+  it('limita a amostra mas informa o total', () => {
+    const rows = Array.from({ length: 9 }, () => ({ ID: '' }));
+    const { invalidas, quantidade } = linhasInvalidas(rows, 'ID');
+    expect(invalidas).toHaveLength(5);
+    expect(quantidade).toBe(9);
   });
 });

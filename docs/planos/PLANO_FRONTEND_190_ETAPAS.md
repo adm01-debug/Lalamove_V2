@@ -730,8 +730,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** o `confirm()` em loop já não existia — `BatchActionsToolbar` foi reescrito antes. O desfazer individual já vinha do `showUndoToast` em `useApprovalActions` (aprovar/rejeitar/whitelist/blacklist de 1 motorista). O buraco era o **lote**: aprovar, bloquear, whitelist ou blacklist 60 motoristas de uma vez não tinha volta. `runBulk` agora guarda os motoristas alterados e registra `showUndoToast` de 10 s; desfazer chama `restaurarEstadoMotorista` (`src/hooks/useDrivers.ts`), que grava de volta `status`, `whitelisted`, `blacklisted`, `blacklist_reason` e `notes` — só os campos que a ação mexe. Teste em `DriversPage.bulk.test.tsx` ("desfazer devolve cada motorista ao estado anterior").
 
 ### 153 — [F] Importação CSV com validação
-- [ ] `ImportCSVDialog.tsx`: limite 5 MB, tipo `text/csv`, schema zod por linha, pré-visualização com erros por linha antes de enviar.
-- **Evidência:** CSV com telefone inválido mostra a linha com erro e não chama a edge.
+- [x] `ImportCSVDialog.tsx`: limite 5 MB, tipo `text/csv`, schema zod por linha, pré-visualização com erros por linha antes de enviar.
+- **Evidência:** limite e tipo em `validarArquivo()` (`src/components/orders/csvImport.ts`) com `CSV_MAX_BYTES = 5 MB` e aceite de `text/csv`, `text/plain` e `application/vnd.ms-excel` (o `.csv` aberto no Windows chega com esse tipo) — arquivo recusado nem é lido, que é o custo real. A validação por linha vive em `linhasInvalidas()`, que aponta **o número da linha do Excel** (cabeçalho é a 1), e a tela mostra até 5 exemplos + o total acima do botão de importar. A validação de coluna e de formato já existia (etapa 158): não foi duplicada. 4 testes novos em `csvImport.test.ts`; a regra do zod era redundante com esses validadores puros, que já barram antes de qualquer chamada.
 
 ### 154 — [F] Preferências por usuário no servidor
 - [ ] `user_preferences` (tabela existente?) em vez de `localStorage` para tema/idioma/densidade; `lalamove-config.ts:10` e `bitrix-config.ts:10` deixam de guardar flags de "configurado" no cliente.

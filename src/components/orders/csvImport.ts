@@ -61,3 +61,51 @@ export function extractOrderIds(
     offFormat: ids.filter(id => !looksLikeLalamoveId(id)).length,
   };
 }
+
+/** Teto de tamanho do arquivo: 5 MB cobre com folga o limite de 500 IDs. */
+export const CSV_MAX_BYTES = 5 * 1024 * 1024;
+
+/** Tipo aceito. `application/vnd.ms-excel` vem de arquivo .csv no Windows. */
+export const CSV_MIME_TIPOS = ['text/csv', 'text/plain', 'application/vnd.ms-excel'] as const;
+
+export type ArquivoRejeitado = 'grande' | 'tipo' | null;
+
+/**
+ * Recusa antes de ler: arquivo acima do teto trava o navegador e o de tipo
+ * errado (`.xls`, foto) nunca teria os IDs.
+ */
+export function validarArquivo(arquivo: { name: string; type: string; size: number }): ArquivoRejeitado {
+  if (arquivo.size > CSV_MAX_BYTES) return 'grande';
+  const ehCsv = /\.csv$/i.test(arquivo.name);
+  const tipoOk = !arquivo.type || (CSV_MIME_TIPOS as readonly string[]).includes(arquivo.type);
+  return ehCsv && tipoOk ? null : 'tipo';
+}
+
+export interface LinhaInvalida {
+  /** Numero da linha no arquivo, contando o cabecalho (linha 2 = 1o dado). */
+  linha: number;
+  id: string;
+  motivo: string;
+}
+
+/**
+ * Pre-visualizacao antes de gastar consulta paga: lista as linhas cujo ID nao
+ * serve. `linha` e 1-based incluindo o cabecalho, igual ao que o operador ve no
+ * Excel — sem isso ele procura o erro na linha errada.
+ */
+export function linhasInvalidas(
+  rows: Record<string, string>[],
+  column: string,
+  maxAmostra = 5,
+): { invalidas: LinhaInvalida[]; quantidade: number } {
+  const todas: LinhaInvalida[] = [];
+  rows.forEach((row, i) => {
+    const id = row[column]?.toString().trim() ?? '';
+    const linha = i + 2;
+    if (!id) todas.push({ linha, id: '', motivo: 'ID vazio' });
+    else if (id.length > 5 && !looksLikeLalamoveId(id)) {
+      todas.push({ linha, id, motivo: 'Não parece número de corrida' });
+    }
+  });
+  return { invalidas: todas.slice(0, maxAmostra), quantidade: todas.length };
+}
