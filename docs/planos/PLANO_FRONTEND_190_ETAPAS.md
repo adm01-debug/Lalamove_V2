@@ -556,8 +556,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** digitar 10 letras = 1-2 requests.
 
 ### 103 — [F] Suspense granular por painel
-- [ ] Dashboard: cada card com `Suspense` próprio e `ErrorBoundary` local (um card quebrado não derruba a página).
-- **Evidência:** erro em `DashboardHeroSection` mantém os outros cards.
+- [x] Dashboard: cada card com `Suspense` próprio e `ErrorBoundary` local (um card quebrado não derruba a página).
+  **Entregue:** o `Suspense` único da página saiu. `src/components/dashboard/CardBoundary.tsx` dá a cada painel um `Suspense` com esqueleto na altura do card e um `ErrorBoundary` com `scope` de monitoramento; 15 painéis passaram a ser isolados (boas-vindas, carteira UAPI, indicadores do dia, os 2 cartões de ação, os 8 cartões de métrica — que viraram `metricasPrincipais`/`metricasSecundarias` para o boundary ser por cartão —, previsão, mapa ao vivo, pedidos recentes, alertas preditivos, atividade recente, fila de aprovações, alertas ativos e assistente de rotas). A falha mostra o nome do painel e um botão "Tentar novamente" que remonta só aquele painel.
+- **Evidência:** `src/components/dashboard/__tests__/CardBoundary.test.tsx` (3 casos: vizinho continua na tela, painel nomeado com nova tentativa, nova tentativa remonta) + `DashboardRedesigned.estados.test.tsx` segue verde.
 
 ### 104 — [F] `OrderDetailModal` carregado sob demanda
 - [ ] `OrderDetailModal.tsx` (1016 linhas) e `NewOrderDialog.tsx` (1171) via `lazy()` abertos pelo botão; `Suspense` com skeleton do dialog.
