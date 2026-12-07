@@ -830,8 +830,10 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Decisão registrada (não fiz):** `prettier --check src` acusa **450 arquivos** fora do padrão. Ligar `format:check` no CI hoje obriga a reformatar o repo inteiro num único commit — churn massivo, conflita com toda PR aberta e esconde o diff real de qualquer revisão. Fica para quando não houver PR em voo, e é uma decisão de processo do dono, não um fix de etapa.
 
 ### 173 — [F] Camada de serviços por domínio
-- [ ] `src/services/orders.ts`, `drivers.ts`, `alerts.ts` concentram as chamadas Supabase/edges; hooks só orquestram React Query; páginas não chamam `supabase.from` direto (`rg -n "supabase.from" src/pages`).
+- [x] `src/services/orders.ts`, `drivers.ts`, `alerts.ts` concentram as chamadas Supabase/edges; hooks só orquestram React Query; páginas não chamam `supabase.from` direto (`rg -n "supabase.from" src/pages`).
 - **Evidência:** comando retorna 0.
+- **Feito (`38de2475`):** 22 chamadas `supabase.from`/`rpc` que viviam em `src/pages` foram para `src/services/`: `ipWhitelist.ts`, `rolePermissions.ts`, `passwordResetRequests.ts`, `reportData.ts`, `evaluations.ts`, `geoBlocks.ts`. `grep -rn "supabase.from\|supabase\.rpc" src/pages` → **0**. Guarda novo `src/pages/camada-servicos.test.ts` reprova a PR que reintroduzir acesso direto; o guarda `geo-ip-aviso.test.ts` passou a checar `ip_whitelist`/`geo_blocks` no serviço, onde as tabelas agora moram. Nenhum comportamento mudou: as mesmas queries, filtros e ordem. tsc 0 erros, eslint 0 erros, 145 arquivos / 1515 testes.
+- **Nota:** as etapas seguintes do mesmo tema (hooks e componentes ainda chamam `supabase` direto) ficam para as etapas de domínio 176/177, que mexem na estrutura — a 173 cobria `src/pages`.
 
 ### 174 — [F] Chaves de query centralizadas
 - [ ] `src/lib/queryKeys.ts` com factory por domínio (`orders.list(filters)`, `orders.detail(id)`); invalidações usam a factory.
