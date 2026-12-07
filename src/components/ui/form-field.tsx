@@ -53,14 +53,14 @@ export function FormField({ label, children, error, hint, required, className, i
   return (
     <div className={cn("space-y-2", className)}>
       <div className="flex items-center justify-between gap-2">
-        <Label htmlFor={fieldId}>
-          {label}
+        <div className="flex items-center gap-0.5">
+          <Label htmlFor={fieldId}>{label}</Label>
           {required && (
-            <span aria-hidden="true" className="ml-0.5 text-destructive">
+            <span aria-hidden="true" className="text-destructive">
               *
             </span>
           )}
-        </Label>
+        </div>
         {action}
       </div>
       {children(controlProps)}

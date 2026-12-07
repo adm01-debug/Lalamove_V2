@@ -55,8 +55,12 @@ describe("FormField (etapa 115)", () => {
       </FormField>,
     );
 
-    const input = screen.getByLabelText(/Motivo/);
+    // O asterisco fica FORA do <label>: nome acessivel e rotulo tem que ser
+    // exatamente "Motivo" (com o "*" dentro, vira "Motivo*" e o campo deixa de
+    // ser encontravel por nome exato).
+    const input = screen.getByLabelText("Motivo");
     expect(input.getAttribute("aria-required")).toBe("true");
+    expect(screen.getByText("Motivo").textContent).toBe("Motivo");
     expect(screen.getByText("*").getAttribute("aria-hidden")).toBe("true");
   });
 
