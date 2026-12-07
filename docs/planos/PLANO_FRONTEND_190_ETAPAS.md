@@ -707,9 +707,17 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `@axe-core/playwright` em `e2e/a11y.e2e.ts` para `/auth`, `/dashboard`, `/orders`, `/live-map`, `/approvals`, `/settings`; falha em violações `serious`/`critical`.
 - **Evidência:** spec verde no CI.
 
-### 135 — [F] Modo alto contraste e tema respeitam o SO
-- [ ] `prefers-contrast: more` → tokens de borda/texto reforçados; `prefers-color-scheme` como padrão inicial do tema.
+### 135 — [x] [F] Modo alto contraste e tema respeitam o SO
+- [x] `prefers-contrast: more` → tokens de borda/texto reforçados; `prefers-color-scheme` como padrão inicial do tema.
 - **Evidência:** alternar no SO muda a app sem reload.
+
+**Entregue**
+- `src/index.css`: novo bloco `@media (prefers-contrast: more)` que aplica, no tema claro (`:root`) e escuro (`.dark`), `--border: 0 0% 30%` / `--input: 0 0% 30%` / `--muted-foreground: 0 0% 30%` (claro) e `0 0% 75%` / `0 0% 75%` / `0 0% 80%` (escuro) — **mesmos valores** do modo manual `html[data-high-contrast='true']`, então não existe segunda verdade de cor.
+- `prefers-color-scheme` já era o padrão inicial do tema (`src/hooks/useTheme.ts`, `mode: 'auto'` + listener `matchMedia('(prefers-color-scheme: dark)')`): nada a fazer, e nada sobrescreve a escolha manual do usuário.
+- `src/lib/wcag.ts`: cálculo de contraste WCAG a partir dos tokens HSL (`hslParaRgb`, `luminancia`, `contraste`, `parseTokens`, `bloco`) — reaproveitável por qualquer guarda de cor.
+- `src/__tests__/contraste-alto.test.ts`: 16 casos. Falha se o bloco `@media (prefers-contrast: more)` desaparecer, se algum dos três tokens faltar em claro ou escuro, ou se os valores divergirem do modo manual. Mede: `muted-foreground` sobre `background`/`muted`/`card` ≥ **7:1** (AAA) nos dois temas; `border`/`input` sobre `background`/`card` ≥ **3:1** (contorno de componente).
+- Medido: claro `muted-foreground` 7.4–8.5:1 e borda 7.9–8.5:1; escuro `muted-foreground` 8.1–12.1:1 e borda 8.1–10.6:1.
+- `npx tsc` 0 erros; `eslint` 0 nos dois arquivos; `vitest src/__tests__ src/lib` = **49 arquivos / 910 testes verdes**; `npm run build` OK; `bundle-budget.mjs` OK (JS 426.6/428, CSS 20.2/20.6, maior chunk 485.2/486.5, assets 2002.1/2003.5).
 
 ## Bloco 6 — UX, formulários e responsividade (136–155)
 
@@ -997,3 +1005,4 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
 | 08/12/2026 | 106/190 | Etapa 133 (registro unico dos atalhos, sem `Ctrl+K` fantasma) e 138 (fachada `src/lib/masks.ts` + mascara de moeda no bonus de prioridade) entregues. Em revisao: 135 (alto contraste pedido pelo SO) e 116/132/114 (autofocus, tabela de atalhos, formularios). Restam os blocos de formularios (136-137), paginacao (106) e a quebra dos componentes grandes (166-169). |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
+| 08/12/2026 | 106/190 | Etapa 135 (alto contraste pedido pelo SO) entregue: `@media (prefers-contrast: more)` com os mesmos tokens do modo manual, mais guarda de contraste (7:1 no texto secundario, 3:1 nos contornos). Etapa 121 (contraste AA dos tokens) mergeada na `main`. 113 (IconButton acessivel) mergeada. 116, 124, 127, 132, 133 e 114 em PR aberta. |
