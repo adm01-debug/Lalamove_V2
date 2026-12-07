@@ -755,9 +755,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [x] canonical para o domínio de produção (Vercel); `og:image`/`twitter:image` absolutas; remover JSON-LD/keywords redundantes com `noindex`; `robots.txt` só `Disallow: /`.
 - **Evidência:** canonical apontava para `https://lalamove-guardian.lovable.app` (domínio morto) e `og:image` era relativa. Produção real confirmada: `https://lalamove-v2.vercel.app` responde 200. JSON-LD `WebApplication` e `keywords` removidos (contradizem `noindex`). `robots.txt` de 13 linhas de `Allow` para 2. Adicionado `X-Robots-Tag: noindex` no `vercel.json` — `robots.txt` sozinho não bloqueia nada. `imagemSocialRelativa()` no guard.
 
-### 159 — [C] Headers de segurança e cache no Vercel 🔒
-- [ ] `vercel.json`: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Cache-Control: immutable` para `/assets/*`, SPA fallback; CSP das etapas 6-7.
-- **Evidência:** securityheaders.com nota A.
+### 159 — [C] Headers de segurança e cache no Vercel 🔒 — ✅
+- [x] `vercel.json`: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Cache-Control: immutable` para `/assets/*`, SPA fallback; CSP das etapas 6-7.
+- **Evidência (medida no domínio de produção, não no arquivo):** `curl -I https://lalamove-v2.vercel.app/` devolve `HTTP 200` com `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=()` e `Content-Security-Policy-Report-Only` com `report-uri` apontando para `telemetry-csp-report`. O asset real (`/assets/index-BggvPxH-.js`) devolve `Cache-Control: public, max-age=31536000, immutable` — a regra de `/assets/(.*)` vence a do catch-all. O HTML principal fica `max-age=0, must-revalidate`, que é o correto para SPA (senão o usuário fica preso numa versão antiga). SPA fallback via `rewrites` mantido. Tudo já estava configurado; a etapa fecha por verificação, não por código novo.
 
 ### 160 — [C] `.env.example` sincronizado — ✅
 - [x] Toda `import.meta.env.VITE_*` usada em `src` está no `.env.example` e vice-versa; script `scripts/ci/check-env-example.mjs`.
