@@ -585,8 +585,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `useId()` + `htmlFor`/`id` em `NewOrderDialog.tsx:610-998` (12 campos), `WebhooksPage.tsx:256`, `LalamoveSettingsPage.tsx:250`, `UAPISettingsPage.tsx:143`, `ProfilePage.tsx:130`, `AlertConfigurationsPage.tsx:156-164`, `RolesPage.tsx:198, 342, 371` e demais.
 - **Evidência:** `jsx-a11y/label-has-associated-control` = 0; axe sem "label".
 
-### 115 — [F] Campo de formulário padrão (`FormField`)
-- [ ] `src/components/ui/form-field.tsx`: `Label` + controle + mensagem de erro (`aria-describedby`, `aria-invalid`) + `required`/`aria-required`; usado pelas etapas 114 e 136.
+### 115 — [x] [F] Campo de formulário padrão (`FormField`)
+- [x] `src/components/ui/form-field.tsx`: `Label` + controle + mensagem de erro (`aria-describedby`, `aria-invalid`) + `required`/`aria-required`; usado pelas etapas 114 e 136.
+  **Entregue:** `FormField` com `useId` e render-prop de controle (`id`, `aria-invalid`, `aria-describedby`, `aria-required`); ja adotado em `IPWhitelistDialogs.tsx` (3 campos, incluindo o caso hint+erro). Testes: `src/components/ui/__tests__/form-field.test.tsx` (7 casos) e `src/pages/ip-whitelist/__tests__/IPWhitelistDialogs.test.tsx` (3 casos).
 - **Evidência:** erro de validação é lido pelo leitor de tela (NVDA/VoiceOver, registro na PR).
 
 ### 116 — [F] Linhas e cards clicáveis acessíveis
@@ -655,6 +656,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ### 132 — [F] Mensagens de erro ligadas ao campo
 - [ ] `aria-describedby` + `aria-invalid` via `FormField` (etapa 115) em `AuthPage`, `NewOrderDialog`, settings.
+    **Progresso:** `FormField` pronto (etapa 115) e ja aplicado em `IPWhitelistDialogs.tsx`; faltam `AuthPage`, `NewOrderDialog` e os demais `settings`.
 - **Evidência:** axe sem "aria-valid-attr-value"; leitor de tela lê o erro ao focar.
 
 ### 133 — [F] Atalhos de teclado documentados e sem conflito
