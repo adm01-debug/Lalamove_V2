@@ -16,24 +16,19 @@
 // ============================================================================
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { clientIp, clientUserAgent } from "./request.ts";
 import {
   DEFAULT_VERSION,
+  errorResponse,
   jsonResponse,
+  parseJsonBody,
   resolveContractVersion,
+  validateContract,
   type ContractVersion,
 } from "../_shared/contract.ts";
+import { getSchema } from "../_shared/schemas.ts";
 
-const EMAIL = z.string().trim().toLowerCase().email().max(320);
-
-const REQUEST = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("check"), email: EMAIL }),
-  z.object({ action: z.literal("record"), email: EMAIL }),
-  z.object({ action: z.literal("clear"), email: EMAIL }),
-]);
-
-export type LoginGuardAction = z.infer<typeof REQUEST>["action"];
+export type LoginGuardAction = "check" | "record" | "clear";
 
 
 
@@ -47,6 +42,8 @@ const json = (body: unknown, status = 200, version: ContractVersion = DEFAULT_VE
     version,
   );
 
+const CORS = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+
 const NO_LOCK = { is_locked: false, remaining_seconds: 0, attempt_count: 0 };
 
 Deno.serve(async (req: Request): Promise<Response> => {
@@ -54,18 +51,21 @@ Deno.serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, version);
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return json({ error: "invalid_json" }, 400, version);
-  }
+  // Etapa 44: o schema saiu daqui para o registro central (etapa 123 já o
+  // tinha adicionado em `_shared/schemas.ts`, mas a edge seguia com a cópia
+  // local e respondia 400 `{error}`, fora do formato único). Agora a falha é
+  // 422 com `error.code`/`error.fields`, igual às outras edges.
+  const parsedBody = await parseJsonBody(req, version);
+  if (!parsedBody.ok) return errorResponse(parsedBody, CORS);
 
-  const parsed = REQUEST.safeParse(body);
-  // 400 e não 422: o front só precisa saber que a chamada não valeu.
-  if (!parsed.success) return json({ error: "invalid_request" }, 400, version);
+  const contract = validateContract(
+    getSchema("login-guard", version),
+    parsedBody.value,
+    version,
+  );
+  if (!contract.ok) return errorResponse(contract, CORS);
 
-  const { action, email } = parsed.data;
+  const { action, email } = contract.data as { action: LoginGuardAction; email: string };
   const ip = clientIp(req.headers);
 
   const supabase = createClient(

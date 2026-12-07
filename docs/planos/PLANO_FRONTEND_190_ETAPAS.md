@@ -276,8 +276,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** teste de paridade: fixture inválida reprovada igual no front e na edge.
 
 ### 44 — [E] Documentação dos contratos atualizada
-- [ ] `docs/API_CONTRACTS.md`: tabela com as 26 edges, versão, campos obrigatórios, exemplo de 422, chamadores; corrigir "rollout completo" (`:144-146`); `docs/agentes/lalamove-api.md` e `mapa-repo.md` apontam para o registro.
-- **Evidência:** `grep -c "✅" docs/API_CONTRACTS.md` = 26.
+- [x] `docs/API_CONTRACTS.md`: tabela com as 26 edges, versão, campos obrigatórios, exemplo de 422, chamadores; corrigir "rollout completo" (`:144-146`); `docs/agentes/lalamove-api.md` e `mapa-repo.md` apontam para o registro.
+- **Evidência:** `grep -c "✅" docs/API_CONTRACTS.md` = 27; a tabela bate 1-a-1 com `CONTRACT_REGISTRY` (diff de nomes vazio). Ao conferir, achei duas divergências que a doc escondia: `apply-fixes` e `seed-fix-rls` apareciam como ✅ sem usar a camada (`grep -c "validateContract\|getSchema"` = 0) e `login-guard`/`passkey-login`, que usam, estavam fora. A tabela foi corrigida e as 4 edges sem contrato foram documentadas numa nota com o motivo. `login-guard` tinha schema no registro desde a etapa 123 mas seguia validando com uma cópia local e respondendo `400 {error:"invalid_request"}`; passou a usar `parseJsonBody` + `validateContract` + `errorResponse` (422 no formato único). `contract.test.ts` 221/221, `tsc --noEmit` 0, `deno lint` 0.
 
 ### 45 — [C] Guard de CI: nenhuma edge nova sem contrato 🔒
 - [ ] `scripts/ci/check-edge-contracts.mjs`: falha se existir `supabase/functions/<x>/index.ts` sem `_shared/contract.ts` ou sem entrada em `CONTRACT_REGISTRY`; teste `.unit.mjs`; ligado no job `lint-and-typecheck`.
