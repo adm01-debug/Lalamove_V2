@@ -20,6 +20,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { getDisplayName } from '@/lib/user-display';
 import { toast } from 'sonner';
+import { useFocusOnMount } from '@/hooks/useFocusOnMount';
 
 const ROLE_LABELS: Record<AppRole, string> = {
   admin: 'Administrador',
@@ -48,6 +49,8 @@ function ProfilePage() {
   // "<SO> (<navegador>)" direto, sem o usuario digitar nada.
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
   const renameInputId = useId();
+  const nameInputRef = useFocusOnMount<HTMLInputElement>();
+  const renameInputRef = useFocusOnMount<HTMLInputElement>();
 
   const confirmRename = () => {
     if (!renaming) return;
@@ -155,7 +158,7 @@ function ProfilePage() {
                         onChange={(e) => setEditName(e.target.value)}
                         disabled={isSaving}
                         maxLength={80}
-                        autoFocus
+                        ref={nameInputRef}
                         placeholder="Digite seu nome"
                         className="h-9"
                         onKeyDown={(e) => {
@@ -461,7 +464,7 @@ function ProfilePage() {
             onKeyDown={(e) => { if (e.key === 'Enter' && !isRenaming) confirmRename(); }}
             disabled={isRenaming}
             maxLength={80}
-            autoFocus
+            ref={renameInputRef}
             placeholder="Ex.: Notebook da operação"
           />
           <DialogFooter>

@@ -616,8 +616,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** erro de validação é lido pelo leitor de tela (NVDA/VoiceOver, registro na PR).
 
 ### 116 — [F] Linhas e cards clicáveis acessíveis
-- [ ] `OrdersTable.tsx:202-209` (`<tr onClick>`): checkbox real + botão "abrir"; `PermissionsPage.tsx:171`, `PasswordResetApprovalsPage.tsx:99`, `GlobalSearchAdvanced.tsx:84, 127`, `AlertsAdvanced.tsx:88, 100`, `timeline-item.tsx:69`: `role="button"`, `tabIndex=0`, `onKeyDown` Enter/Espaço (ou `<button>`).
-- **Evidência:** `jsx-a11y/click-events-have-key-events` = 0; navegação por Tab abre o pedido.
+- [x] `OrdersTable.tsx:97-106` e `timeline-item.tsx:162-180` já tinham `role="button"` + `tabIndex=0` + `onKeyDown` Enter/Espaço; `click-events-have-key-events` roda em **0 ocorrências**. Os 8 `autoFocus` (MFAEnroll, MFAVerify, PasskeySettings, ForgotPasswordPage, ResetPasswordPage, ProfilePage ×2) viraram foco programático via `src/hooks/useFocusOnMount.ts`; `no-autofocus` agora é **error** no `eslint.config.js` e há guarda estática em `src/__tests__/a11y-estatica.test.ts`.
+- **Evidência:** `rg -n "autoFocus" src` → 0; `jsx-a11y/no-autofocus` em `error` e lint limpo.
 
 ### 117 — [x] [F] `MotionConfig reducedMotion="user"`
 - [x] Envolver a app em `<MotionConfig reducedMotion="user">`; `useReducedMotion` no confete (`useAchievementsSystem.tsx:144-175`), FAB (`floating-action-button.tsx:142`) e `animate-pulse` (`MapHUD.tsx:156`).
