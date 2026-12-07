@@ -1,4 +1,4 @@
-import { useQuery, useMutation } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { callGeo, GeoGatewayError } from '@/lib/geo-gateway';
 
 // ── Types ──
@@ -391,6 +391,9 @@ export function useMapboxMapMatching() {
 }
 
 /** Static Map Image */
+/** Etapa 107: TTL da imagem estática no cliente — igual ao `CACHE_TTL_S.static` do gateway. */
+const STATIC_IMAGE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 export interface StaticImageResult {
   image: string; // data URL PNG
   width: number;
@@ -398,6 +401,7 @@ export interface StaticImageResult {
 }
 
 export function useMapboxStaticImage() {
+  const queryClient = useQueryClient();
   return useMutation<StaticImageResult, Error, {
     lng: number;
     lat: number;
@@ -413,7 +417,10 @@ export function useMapboxStaticImage() {
     overlay?: string;
   }>({
     mutationFn: async (params) => {
-      const img = await geoGateway<GeoStaticImage>({
+      // Etapa 107: a mesma imagem (mesmos parâmetros) não é pedida duas vezes. O
+      // `queryClient` guarda por 7 dias — o mesmo TTL do `geo_cache` no gateway —, então
+      // reabrir o preview do pedido reusa o bitmap em vez de pagar edge + provedor de novo.
+      const body = {
         action: 'static',
         width: params.width,
         height: params.height,
@@ -422,6 +429,12 @@ export function useMapboxStaticImage() {
         zoom: params.zoom,
         markers: params.markers?.map((m) => ({ lat: m.lat, lng: m.lng, color: m.color, label: m.label })),
         path: params.path ? toPoints(params.path) : undefined,
+      };
+      const img = await queryClient.fetchQuery<GeoStaticImage>({
+        queryKey: ['geo', 'static-image', body],
+        queryFn: () => geoGateway<GeoStaticImage>(body),
+        staleTime: STATIC_IMAGE_TTL_MS,
+        gcTime: STATIC_IMAGE_TTL_MS,
       });
       return { image: img.image, width: img.width, height: img.height };
     },

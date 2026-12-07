@@ -13,6 +13,7 @@ import {
 import { toast } from 'sonner';
 import { Image, Loader2, Download, Copy } from 'lucide-react';
 import { useMapboxStaticImage } from '@/hooks/useMapbox';
+import { StaticMapImage } from '@/components/map/StaticMapImage';
 
 export function StaticImageTab() {
   const mutation = useMapboxStaticImage();
@@ -130,42 +131,44 @@ export function StaticImageTab() {
           </Button>
         </CardContent>
       </Card>
-      {result?.image && (
+      {(result?.image || mutation.isPending) && (
         <Card className="border-primary/30">
           <CardHeader>
             <CardTitle className="text-base">
-              Imagem Gerada ({result.width}×{result.height})
+              {mutation.isPending
+                ? "Gerando imagem…"
+                : `Imagem Gerada (${result?.width}×${result?.height})`}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <img
-              src={result.image}
+            <StaticMapImage
+              image={result?.image}
+              width={result?.width ?? width}
+              height={result?.height ?? height}
               alt="Mapa estático"
-              width={640}
-              height={400}
-              loading="lazy"
-              decoding="async"
-              className="w-full rounded-lg border border-border/50"
-              style={{ maxHeight: 500 }}
+              carregando={mutation.isPending}
+              className="border-border/50"
             />
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" className="gap-1" asChild>
-                <a href={result.image} download="map-image.png">
-                  <Download className="w-3.5 h-3.5" /> Download PNG
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-1"
-                onClick={() => {
-                  navigator.clipboard.writeText(result.image);
-                  toast.success('Base64 copiado!');
-                }}
-              >
-                <Copy className="w-3.5 h-3.5" /> Copiar Base64
-              </Button>
-            </div>
+            {result?.image && (
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" className="gap-1" asChild>
+                  <a href={result.image} download="map-image.png">
+                    <Download className="w-3.5 h-3.5" /> Download PNG
+                  </a>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-1"
+                  onClick={() => {
+                    navigator.clipboard.writeText(result.image);
+                    toast.success('Base64 copiado!');
+                  }}
+                >
+                  <Copy className="w-3.5 h-3.5" /> Copiar Base64
+                </Button>
+              </div>
+            )}
           </CardContent>
         </Card>
       )}
