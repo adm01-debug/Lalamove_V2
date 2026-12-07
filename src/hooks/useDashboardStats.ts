@@ -4,6 +4,7 @@ import { startOfDay, subDays } from 'date-fns';
 import { TZDate } from '@date-fns/tz';
 import { DashboardStats } from '@/types';
 import { onTimeRate as onTimeRateOf } from '@/lib/onTimeRate';
+import { qk } from '@/lib/queryKeys';
 
 export type { DashboardStats } from '@/types';
 
@@ -140,7 +141,7 @@ const QUERY_NAMES = [
 
 export function useDashboardStats() {
   return useQuery({
-    queryKey: ['dashboard-stats'],
+    queryKey: qk.dashboardStats.all(),
     queryFn: fetchDashboardStats,
     refetchInterval: 30000,
     refetchIntervalInBackground: false, // Refresh every 30 seconds

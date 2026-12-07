@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/utils/logger';
+import { qk } from '@/lib/queryKeys';
 
 export interface FeatureFlag {
   id: string;
@@ -12,7 +13,7 @@ export interface FeatureFlag {
 
 export function useFeatureFlags() {
   return useQuery({
-    queryKey: ['feature-flags'],
+    queryKey: qk.featureFlags.all(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from('feature_flags')

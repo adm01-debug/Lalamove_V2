@@ -15,6 +15,7 @@ import { KeyRound, Check, X, Clock, Mail, Shield, AlertTriangle, Globe, Monitor,
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { usePasswordResetActions, type PasswordResetRequest } from "@/hooks/usePasswordResetActions";
+import { qk } from '@/lib/queryKeys';
 
 const PASSWORD_RESET_PAGE_SIZE = 50;
 
@@ -44,7 +45,7 @@ export function PasswordResetApprovalsPage() {
   const totalPages = Math.max(1, Math.ceil((requestsPage?.count ?? 0) / pageSize));
 
   const { data: requestCounts } = useQuery({
-    queryKey: ["password-reset-request-counts"],
+    queryKey: qk.passwordResetRequestCounts.all(),
     queryFn: async () => {
       return countPasswordResetRequests();
     },
@@ -55,7 +56,7 @@ export function PasswordResetApprovalsPage() {
       .channel(uniqueTopic("password-reset-changes"))
       .on("postgres_changes", { event: "*", schema: "public", table: "password_reset_requests" }, () => {
         void refetch();
-        void queryClient.invalidateQueries({ queryKey: ["password-reset-request-counts"] });
+        void queryClient.invalidateQueries({ queryKey: qk.passwordResetRequestCounts.all() });
       })
       .subscribe();
     return () => { supabase.removeChannel(channel); };

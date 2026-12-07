@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { qk } from '@/lib/queryKeys';
 
 export interface PasswordResetRequest {
   id: string;
@@ -51,8 +52,8 @@ export function usePasswordResetActions() {
     onSuccess: () => {
       // Etapa 246: os cartoes contam por consulta propria; sem invalidar a
       // chave deles os numeros ficariam parados em "Aprovadas: 0".
-      queryClient.invalidateQueries({ queryKey: ["password-reset-requests"] });
-      queryClient.invalidateQueries({ queryKey: ["password-reset-request-counts"] });
+      queryClient.invalidateQueries({ queryKey: qk.passwordResetRequests.all() });
+      queryClient.invalidateQueries({ queryKey: qk.passwordResetRequestCounts.all() });
       toast.success("Solicitação aprovada! Email de reset enviado.");
     },
     onError: (error: Error) => {
@@ -79,8 +80,8 @@ export function usePasswordResetActions() {
     onSuccess: () => {
       // Etapa 246: os cartoes contam por consulta propria; sem invalidar a
       // chave deles os numeros ficariam parados em "Aprovadas: 0".
-      queryClient.invalidateQueries({ queryKey: ["password-reset-requests"] });
-      queryClient.invalidateQueries({ queryKey: ["password-reset-request-counts"] });
+      queryClient.invalidateQueries({ queryKey: qk.passwordResetRequests.all() });
+      queryClient.invalidateQueries({ queryKey: qk.passwordResetRequestCounts.all() });
       toast.success("Solicitação rejeitada");
     },
     onError: (error: Error) => {

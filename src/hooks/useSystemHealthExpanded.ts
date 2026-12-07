@@ -14,12 +14,13 @@ import {
   checkMapboxAPI,
   getOverallStatus,
 } from './healthChecks';
+import { qk } from '@/lib/queryKeys';
 
 export type { HealthStatus, ComponentHealth, ExternalAPIHealth, SystemHealth } from './healthChecks';
 
 export const useSystemHealthExpanded = (refetchInterval = 30000) => {
   return useQuery({
-    queryKey: ['system-health-expanded'],
+    queryKey: qk.systemHealthExpanded.all(),
     queryFn: async (): Promise<SystemHealth> => {
       logger.debug('Running system health check');
       

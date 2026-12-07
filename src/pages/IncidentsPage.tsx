@@ -45,6 +45,7 @@ import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
 import { QueryState } from '@/components/ui/query-state';
 import { CreateIncidentDialog, ResolveIncidentDialog } from './incidents/IncidentDialogs';
+import { qk } from '@/lib/queryKeys';
 
 const typeLabels: Record<string, string> = {
   ROUTE_DEVIATION: 'Desvio de Rota',
@@ -126,8 +127,8 @@ export function IncidentsPage() {
 
   const handleRefresh = useCallback(async () => {
     setIsRefreshing(true);
-    await queryClient.invalidateQueries({ queryKey: ['incidents'] });
-    await queryClient.invalidateQueries({ queryKey: ['drivers'] });
+    await queryClient.invalidateQueries({ queryKey: qk.incidents.all() });
+    await queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
     setLastRefreshed(new Date());
     setIsRefreshing(false);
   }, [queryClient]);

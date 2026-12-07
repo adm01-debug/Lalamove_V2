@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { TZDate } from '@date-fns/tz';
 import { format } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
+import { qk } from '@/lib/queryKeys';
 
 // ============================================================================
 // TYPES
@@ -90,7 +91,7 @@ export function useCachedStats() {
  */
 export function useDriverStatsCache() {
   return useQuery({
-    queryKey: ['driver-stats-cache'],
+    queryKey: qk.driverStatsCache.all(),
     queryFn: async (): Promise<DriverStatsCached[]> => {
       // Materialized view `driver_stats_cache` criada na migration
       // 20261122090000_cache_system_backend.sql (adapta a RPC planejada ao schema real).

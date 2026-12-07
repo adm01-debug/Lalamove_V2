@@ -17,6 +17,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { z } from 'zod';
 import { ipWhitelistFormSchema, toStoredIp } from '@/lib/ipValidation';
 import { AddEditIPDialog, DeleteIPDialog } from './ip-whitelist/IPWhitelistDialogs';
+import { qk } from '@/lib/queryKeys';
 
 const ipSchema = ipWhitelistFormSchema;
 
@@ -38,7 +39,7 @@ export default function IPWhitelistPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const { data: entries, isLoading, refetch, error } = useQuery({
-    queryKey: ['ip-whitelist'],
+    queryKey: qk.ipWhitelist.all(),
     queryFn: async () => {
       return listIpWhitelist();
     },
@@ -48,7 +49,7 @@ export default function IPWhitelistPage() {
     mutationFn: async (data: typeof formData) => {
       await addIpWhitelist({ ip_address: toStoredIp(data.ip_address), description: data.description, cidr_range: data.cidr_range || null, added_by: user?.id });
     },
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] }); toast.success('IP adicionado à whitelist'); setShowAddDialog(false); resetForm(); },
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: qk.ipWhitelist.all() }); toast.success('IP adicionado à whitelist'); setShowAddDialog(false); resetForm(); },
     onError: (error: Error) => { toast.error(`Erro: ${error.message}`); },
   });
 
@@ -56,7 +57,7 @@ export default function IPWhitelistPage() {
     mutationFn: async ({ id, data }: { id: string; data: Partial<IPWhitelistEntry> }) => {
       await updateIpWhitelist(id, data);
     },
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] }); toast.success('IP atualizado'); },
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: qk.ipWhitelist.all() }); toast.success('IP atualizado'); },
     onError: (error: Error) => { toast.error(`Erro: ${error.message}`); },
   });
 
@@ -64,7 +65,7 @@ export default function IPWhitelistPage() {
     mutationFn: async (id: string) => {
       await removeIpWhitelist(id);
     },
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] }); toast.success('IP removido'); setShowDeleteDialog(false); setSelectedEntry(null); },
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: qk.ipWhitelist.all() }); toast.success('IP removido'); setShowDeleteDialog(false); setSelectedEntry(null); },
     onError: (error: Error) => { toast.error(`Erro: ${error.message}`); },
   });
 

@@ -6,6 +6,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
+import { qk } from '@/lib/queryKeys';
 
 interface QueueStatistics {
   totalPending: number;
@@ -46,7 +47,7 @@ type JobPayload = {
  */
 export const useQueueStatistics = () => {
   return useQuery({
-    queryKey: ['queue-statistics'],
+    queryKey: qk.queueStatistics.all(),
     queryFn: async (): Promise<QueueStatistics> => {
       const now = new Date();
       const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString();
@@ -182,8 +183,8 @@ export const useAddJob = () => {
 
     if (error) throw error;
 
-    queryClient.invalidateQueries({ queryKey: ['job-queue'] });
-    queryClient.invalidateQueries({ queryKey: ['queue-statistics'] });
+    queryClient.invalidateQueries({ queryKey: qk.jobQueue.all() });
+    queryClient.invalidateQueries({ queryKey: qk.queueStatistics.all() });
 
     return data.id;
   };
@@ -216,8 +217,8 @@ export const useRetryJob = () => {
       );
     }
 
-    queryClient.invalidateQueries({ queryKey: ['job-queue'] });
-    queryClient.invalidateQueries({ queryKey: ['queue-statistics'] });
+    queryClient.invalidateQueries({ queryKey: qk.jobQueue.all() });
+    queryClient.invalidateQueries({ queryKey: qk.queueStatistics.all() });
   };
 
   return { retryJob };
@@ -235,9 +236,9 @@ export const useProcessQueue = () => {
 
   const processQueue = async (): Promise<void> => {
     // Invalida todos os caches relacionados
-    await queryClient.invalidateQueries({ queryKey: ['job-queue'] });
-    await queryClient.invalidateQueries({ queryKey: ['queue-statistics'] });
-    await queryClient.invalidateQueries({ queryKey: ['webhook-events'] });
+    await queryClient.invalidateQueries({ queryKey: qk.jobQueue.all() });
+    await queryClient.invalidateQueries({ queryKey: qk.queueStatistics.all() });
+    await queryClient.invalidateQueries({ queryKey: qk.webhookEvents.all() });
   };
 
   return { processQueue };

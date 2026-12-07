@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { qk } from '@/lib/queryKeys';
 
 export type GeoProviderName = 'mapbox' | 'google';
 
@@ -164,7 +165,7 @@ export function useUpdateGeoDefaults() {
       if (error) throw error;
     },
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['geo', 'defaults'] });
+      void qc.invalidateQueries({ queryKey: qk.geo.all() });
     },
   });
 }
@@ -279,7 +280,7 @@ export function useUpdateGeoSetting() {
       if (error) throw error;
     },
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['geo', 'provider-status'] });
+      void qc.invalidateQueries({ queryKey: qk.geo.all() });
     },
   });
 }
@@ -309,8 +310,8 @@ export function useUpdateGeoBudget() {
       if (error) throw error;
     },
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['geo', 'budget'] });
-      void qc.invalidateQueries({ queryKey: ['geo', 'budget-status'] });
+      void qc.invalidateQueries({ queryKey: qk.geo.all() });
+      void qc.invalidateQueries({ queryKey: qk.geo.all() });
     },
   });
 }
@@ -380,7 +381,7 @@ export function useRotateMapboxToken() {
       return result;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['geo'] });
+      qc.invalidateQueries({ queryKey: qk.geo.all() });
     },
   });
 }

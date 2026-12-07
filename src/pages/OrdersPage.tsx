@@ -31,6 +31,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Input } from '@/components/ui/input';
 import { usesUnsupportedOperator } from '@/lib/orderSearch';
 import { OrderCard, statusConfig } from './orders/OrderCard';
+import { qk } from '@/lib/queryKeys';
 
 export function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -93,7 +94,7 @@ export function OrdersPage() {
   const totalCount = ordersData?.totalCount ?? 0;
 
   const handleRefresh = useCallback(async () => {
-    await queryClient.invalidateQueries({ queryKey: ['recent-orders'] });
+    await queryClient.invalidateQueries({ queryKey: qk.recentOrders.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
 

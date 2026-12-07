@@ -36,6 +36,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { qk } from '@/lib/queryKeys';
 
 // Lista de países com códigos ISO
 const COUNTRIES = [
@@ -78,7 +79,7 @@ export function GeoBlockingPage() {
 
   // Buscar países na whitelist (is_blocked = false significa que está permitido)
   const { data: allowedCountries = [], isLoading, error, refetch } = useQuery({
-    queryKey: ["geo-whitelist"],
+    queryKey: qk.geoWhitelist.all(),
     queryFn: async () => {
       return listGeoWhitelist();
     },
@@ -91,7 +92,7 @@ export function GeoBlockingPage() {
       await allowCountry(countryCode, countryInfo.name);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["geo-whitelist"] });
+      queryClient.invalidateQueries({ queryKey: qk.geoWhitelist.all() });
       toast.success("País adicionado à whitelist");
       setIsAddDialogOpen(false);
       setSelectedCountry("");
@@ -107,7 +108,7 @@ export function GeoBlockingPage() {
       await removeGeoBlock(id);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["geo-whitelist"] });
+      queryClient.invalidateQueries({ queryKey: qk.geoWhitelist.all() });
       toast.success("País removido da whitelist");
     },
     onError: (error) => {

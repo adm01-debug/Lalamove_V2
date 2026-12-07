@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { DriverApproval } from '@/types';
 import { toast } from 'sonner';
 import { showUndoToast } from './useGlobalUndo';
+import { qk } from '@/lib/queryKeys';
 
 /**
  * Etapa 094 (A-055): a decisao vale so para a solicitacao ainda pendente.
@@ -80,11 +81,11 @@ export function useApprovalActions() {
   const queryClient = useQueryClient();
 
   const invalidateAll = () => {
-    queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
-    queryClient.invalidateQueries({ queryKey: ['approval-history'] });
-    queryClient.invalidateQueries({ queryKey: ['approval-stats'] });
-    queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
-    queryClient.invalidateQueries({ queryKey: ['drivers'] });
+    queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
+    queryClient.invalidateQueries({ queryKey: qk.approvalHistory.all() });
+    queryClient.invalidateQueries({ queryKey: qk.approvalStats.all() });
+    queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
+    queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
   };
 
   /**
@@ -123,7 +124,7 @@ export function useApprovalActions() {
   };
 
   const optimisticRemove = async (approvalId: string) => {
-    await queryClient.cancelQueries({ queryKey: ['pending-approvals'] });
+    await queryClient.cancelQueries({ queryKey: qk.pendingApprovals.all() });
     const previousApprovals = queryClient.getQueryData<DriverApproval[]>(['pending-approvals']);
     queryClient.setQueryData<DriverApproval[]>(['pending-approvals'], (old = []) => old.filter(a => a.id !== approvalId));
     return { previousApprovals };
@@ -157,7 +158,7 @@ export function useApprovalActions() {
             .eq('id', data.driverId)
             .eq('status', 'APPROVED');
         }
-        queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
+        queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
       });
     },
     onError: (error, _, context) => {
@@ -191,7 +192,7 @@ export function useApprovalActions() {
             .eq('id', data.driverId)
             .eq('status', 'BLOCKED');
         }
-        queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
+        queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
       });
     },
     onError: (error, _, context) => {

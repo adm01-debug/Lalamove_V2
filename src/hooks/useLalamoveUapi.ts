@@ -11,6 +11,7 @@ import { resolveUapiError, isUapiSessionMissing, UAPI_SESSION_MISSING_HINT, UAPI
 import { isLalamoveConfigured } from '@/lib/lalamove-config';
 import { parseWalletFlow } from '@/lib/lalamoveUapiPayload';
 import { parseEdgeError } from '@/lib/edge-error';
+import { qk } from '@/lib/queryKeys';
 
 /**
  * Camada de acesso às operações UAPI já expostas pela Edge Function
@@ -345,8 +346,8 @@ export function useExchangeCoupon() {
   return useMutation<unknown, UapiError, string>({
     mutationFn: (code: string) => invokeUapi('exchange-coupon', { code: code.trim() }),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['uapi', 'coupons'] });
-      void qc.invalidateQueries({ queryKey: ['uapi', 'wallet'] });
+      void qc.invalidateQueries({ queryKey: qk.uapi.all() });
+      void qc.invalidateQueries({ queryKey: qk.uapi.all() });
     },
   });
 }
@@ -442,7 +443,7 @@ export function useFleetMutation() {
         driver_action: action,
       }),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['uapi', 'fleet'] });
+      void qc.invalidateQueries({ queryKey: qk.uapi.all() });
     },
   });
 }

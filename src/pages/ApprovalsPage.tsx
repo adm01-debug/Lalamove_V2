@@ -35,6 +35,7 @@ import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
 import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
+import { qk } from '@/lib/queryKeys';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -113,8 +114,8 @@ export function ApprovalsPage() {
       ? Math.max(1, Math.min(page - 1, totalPages))
       : page;
   const handleRefresh = useCallback(async () => {
-    await queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
-    await queryClient.invalidateQueries({ queryKey: ['approval-history'] });
+    await queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
+    await queryClient.invalidateQueries({ queryKey: qk.approvalHistory.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
   // Conquistas (etapa 170): riskScore do pedido vai de 0-100 e o hook espera 0-10.

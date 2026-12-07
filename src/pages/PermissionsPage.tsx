@@ -19,6 +19,7 @@ import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { PermissionModuleList } from './permissions/PermissionModuleList';
+import { qk } from '@/lib/queryKeys';
 
 const moduleIcons: Record<string, React.ElementType> = {
   dashboard: BarChart3, drivers: Users, orders: Package, alerts: Bell,
@@ -129,7 +130,7 @@ export default function PermissionsPage() {
         throw new Error(`${falhas.length} de ${Object.keys(pendingChanges).length} alteração(ões) não foram gravadas`);
       }
       setPendingChanges({});
-      queryClient.invalidateQueries({ queryKey: ['role-permissions'] });
+      queryClient.invalidateQueries({ queryKey: qk.rolePermissions.all() });
       toast.success('Permissões salvas com sucesso!');
     } catch (error) {
       toast.error(`Erro ao salvar: ${error instanceof Error ? error.message : 'Erro desconhecido'}`);

@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { RiskLevel } from '@/types/driver';
 import type { DriverEvaluation, RiskFactor } from '@/types/driver';
 import { assertEvaluation } from './useEvaluateDriver';
+import { qk } from '@/lib/queryKeys';
 
 /**
  * Espelho do INSERT de `driver_evaluations` feito por
@@ -112,10 +113,10 @@ export function useCreateEvaluation() {
       return assertEvaluation(data);
     },
     onSuccess: (result, input) => {
-      queryClient.invalidateQueries({ queryKey: ['driver-evaluations'] });
+      queryClient.invalidateQueries({ queryKey: qk.driverEvaluations.all() });
       queryClient.invalidateQueries({ queryKey: ['driver-evaluation-latest', input.driverId] });
-      queryClient.invalidateQueries({ queryKey: ['drivers'] });
-      queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
+      queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
+      queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
 
       const score = result.riskScore.toFixed(1);
       if (result.autoBlocked) {

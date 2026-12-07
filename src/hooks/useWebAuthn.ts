@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
+import { qk } from '@/lib/queryKeys';
 
 // WebAuthn utilities
 function bufferToBase64URL(buffer: ArrayBuffer): string {
@@ -193,7 +194,7 @@ export function useWebAuthn() {
       return { credentialId: bufferToBase64URL(credential.rawId) };
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['passkeys'] });
+      queryClient.invalidateQueries({ queryKey: qk.passkeys.all() });
       toast.success('Passkey registrada com sucesso!');
     },
     onError: (error: Error) => {
@@ -300,7 +301,7 @@ export function useWebAuthn() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['passkeys'] });
+      queryClient.invalidateQueries({ queryKey: qk.passkeys.all() });
       toast.success('Passkey removida');
     },
     onError: (error: Error) => {
@@ -320,7 +321,7 @@ export function useWebAuthn() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['passkeys'] });
+      queryClient.invalidateQueries({ queryKey: qk.passkeys.all() });
       toast.success('Passkey renomeada');
     },
     onError: (error: Error) => {

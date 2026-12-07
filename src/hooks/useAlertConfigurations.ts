@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { Database, Json } from '@/integrations/supabase/types';
+import { qk } from '@/lib/queryKeys';
 
 type AlertType = Database['public']['Enums']['alert_type'];
 type AlertConfigInsert = Database['public']['Tables']['alert_configurations']['Insert'];
@@ -134,7 +135,7 @@ async function deleteAlertConfiguration(id: string): Promise<void> {
 
 export function useAlertConfigurations() {
   return useQuery({
-    queryKey: ['alert-configurations'],
+    queryKey: qk.alertConfigurations.all(),
     queryFn: fetchAlertConfigurations,
     staleTime: 60 * 60 * 1000, // 1 hour
   });
@@ -150,7 +151,7 @@ export function useUpdateAlertConfiguration() {
       esperadoUpdatedAt?: string | null;
     }) => updateAlertConfiguration(id, updates, esperadoUpdatedAt),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alert-configurations'] });
+      queryClient.invalidateQueries({ queryKey: qk.alertConfigurations.all() });
       toast.success('Configuração atualizada', {
         description: 'A configuração de alerta foi salva com sucesso.',
       });
@@ -158,7 +159,7 @@ export function useUpdateAlertConfiguration() {
     onError: (error) => {
       if (error instanceof AlertConfigConflictError) {
         // Recarrega para o gestor ver o que a outra aba salvou antes de tentar de novo.
-        queryClient.invalidateQueries({ queryKey: ['alert-configurations'] });
+        queryClient.invalidateQueries({ queryKey: qk.alertConfigurations.all() });
         toast.error('Outra pessoa alterou esta configuração', {
           description: 'Os dados na tela foram atualizados. Confira e salve de novo se necessário.',
         });
@@ -177,7 +178,7 @@ export function useCreateAlertConfiguration() {
   return useMutation({
     mutationFn: createAlertConfiguration,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alert-configurations'] });
+      queryClient.invalidateQueries({ queryKey: qk.alertConfigurations.all() });
       toast.success('Configuração criada', {
         description: 'Nova configuração de alerta criada com sucesso.',
       });
@@ -196,7 +197,7 @@ export function useDeleteAlertConfiguration() {
   return useMutation({
     mutationFn: deleteAlertConfiguration,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alert-configurations'] });
+      queryClient.invalidateQueries({ queryKey: qk.alertConfigurations.all() });
       toast.success('Configuração excluída', {
         description: 'A configuração foi removida com sucesso.',
       });

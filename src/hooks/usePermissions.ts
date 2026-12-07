@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
+import { qk } from '@/lib/queryKeys';
 
 export type AppRole = 'admin' | 'manager' | 'operator' | 'viewer';
 
@@ -78,7 +79,7 @@ export function usePermissions() {
 
   // Buscar todas as permissões do sistema
   const { data: allPermissions, isError: allPermissionsError, refetch: refetchAllPermissions } = useQuery({
-    queryKey: ['all-permissions'],
+    queryKey: qk.allPermissions.all(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from('permissions')
@@ -92,7 +93,7 @@ export function usePermissions() {
 
   // Buscar permissões por role
   const { data: rolePermissions, isError: rolePermissionsError, refetch: refetchRolePermissions } = useQuery({
-    queryKey: ['role-permissions'],
+    queryKey: qk.rolePermissions.all(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from('role_permissions')
@@ -143,9 +144,9 @@ export function usePermissions() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['user-roles'] });
-      queryClient.invalidateQueries({ queryKey: ['user-permissions'] });
-      queryClient.invalidateQueries({ queryKey: ['role-permissions'] });
+      queryClient.invalidateQueries({ queryKey: qk.userRoles.all() });
+      queryClient.invalidateQueries({ queryKey: qk.userPermissions.all() });
+      queryClient.invalidateQueries({ queryKey: qk.rolePermissions.all() });
       toast.success('Role atribuída com sucesso');
     },
     onError: (error: Error) => {
@@ -164,9 +165,9 @@ export function usePermissions() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['user-roles'] });
-      queryClient.invalidateQueries({ queryKey: ['user-permissions'] });
-      queryClient.invalidateQueries({ queryKey: ['role-permissions'] });
+      queryClient.invalidateQueries({ queryKey: qk.userRoles.all() });
+      queryClient.invalidateQueries({ queryKey: qk.userPermissions.all() });
+      queryClient.invalidateQueries({ queryKey: qk.rolePermissions.all() });
       toast.success('Role revogada com sucesso');
     },
     onError: (error: Error) => {

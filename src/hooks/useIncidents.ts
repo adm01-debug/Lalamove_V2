@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { Database, TablesUpdate } from '@/integrations/supabase/types';
+import { qk } from '@/lib/queryKeys';
 
 type IncidentType = Database['public']['Enums']['incident_type'];
 type IncidentSeverity = Database['public']['Enums']['incident_severity'];
@@ -276,7 +277,7 @@ async function recalculateDriverRiskScore(driverId: string): Promise<void> {
 // Hooks
 export function useIncidents() {
   return useQuery({
-    queryKey: ['incidents'],
+    queryKey: qk.incidents.all(),
     queryFn: fetchIncidents,
     staleTime: 30000,
   });
@@ -303,8 +304,8 @@ export function useCreateIncident() {
   return useMutation({
     mutationFn: createIncident,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['incidents'] });
-      queryClient.invalidateQueries({ queryKey: ['drivers'] });
+      queryClient.invalidateQueries({ queryKey: qk.incidents.all() });
+      queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
       toast.success('Incidente registrado com sucesso.');
     },
     onError: (error) => {
@@ -321,8 +322,8 @@ export function useUpdateIncident() {
     mutationFn: ({ id, data }: { id: string; data: UpdateIncidentInput }) =>
       updateIncident(id, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['incidents'] });
-      queryClient.invalidateQueries({ queryKey: ['drivers'] });
+      queryClient.invalidateQueries({ queryKey: qk.incidents.all() });
+      queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
       toast.success('Incidente atualizado com sucesso.');
     },
     onError: (error) => {
@@ -338,8 +339,8 @@ export function useDeleteIncident() {
   return useMutation({
     mutationFn: deleteIncident,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['incidents'] });
-      queryClient.invalidateQueries({ queryKey: ['drivers'] });
+      queryClient.invalidateQueries({ queryKey: qk.incidents.all() });
+      queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
       toast.success('Incidente excluído com sucesso.');
     },
     onError: (error) => {
@@ -356,8 +357,8 @@ export function useResolveIncident() {
     mutationFn: ({ id, notes }: { id: string; notes: string }) =>
       resolveIncident(id, notes),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['incidents'] });
-      queryClient.invalidateQueries({ queryKey: ['drivers'] });
+      queryClient.invalidateQueries({ queryKey: qk.incidents.all() });
+      queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
       toast.success('Incidente resolvido com sucesso.');
     },
     onError: (error) => {

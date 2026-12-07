@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import type { AppRole, UserRole } from './usePermissions';
 import { useAuth } from './useAuth';
 import { isValidUserId as isUuid } from '@/lib/roleAssignment';
+import { qk } from '@/lib/queryKeys';
 
 export interface RoleWithUsers {
   role: AppRole;
@@ -101,8 +102,8 @@ export function useRole() {
       }
     },
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['all-user-roles'] });
-      queryClient.invalidateQueries({ queryKey: ['user-roles'] });
+      queryClient.invalidateQueries({ queryKey: qk.allUserRoles.all() });
+      queryClient.invalidateQueries({ queryKey: qk.userRoles.all() });
       toast.success(
         variables.action === 'assign' 
           ? `Role ${variables.role} atribuída com sucesso` 
@@ -116,7 +117,7 @@ export function useRole() {
 
   // Buscar estatísticas de roles
   const { data: roleStats } = useQuery({
-    queryKey: ['role-stats'],
+    queryKey: qk.roleStats.all(),
     queryFn: async () => {
       const { data: roles, error: rolesError } = await supabase
         .from('user_roles')

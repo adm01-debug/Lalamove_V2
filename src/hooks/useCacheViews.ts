@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useEffect } from 'react';
+import { qk } from '@/lib/queryKeys';
 
 // ============================================================================
 // TYPES
@@ -42,7 +43,7 @@ export interface RefreshResult {
  */
 export function useCacheStats() {
   return useQuery({
-    queryKey: ['cache-stats'],
+    queryKey: qk.cacheStats.all(),
     queryFn: async (): Promise<CacheStats[]> => {
       // View materializada `cache_status` criada no banco (migration
       // 20261122090000_cache_system_backend.sql) - retorna 3 views com status real.
@@ -164,13 +165,13 @@ export function useRefreshCache() {
     },
     onSuccess: (data) => {
       // Invalidar queries relacionadas ao cache
-      queryClient.invalidateQueries({ queryKey: ['cache-stats'] });
-      queryClient.invalidateQueries({ queryKey: ['cache-refresh-history'] });
+      queryClient.invalidateQueries({ queryKey: qk.cacheStats.all() });
+      queryClient.invalidateQueries({ queryKey: qk.cacheRefreshHistory.all() });
       
       // Invalidar dados cacheados para forçar re-fetch
-      queryClient.invalidateQueries({ queryKey: ['driver-stats-cache'] });
-      queryClient.invalidateQueries({ queryKey: ['delivery-metrics-cache'] });
-      queryClient.invalidateQueries({ queryKey: ['hourly-metrics-cache'] });
+      queryClient.invalidateQueries({ queryKey: qk.driverStatsCache.all() });
+      queryClient.invalidateQueries({ queryKey: qk.deliveryMetricsCache.all() });
+      queryClient.invalidateQueries({ queryKey: qk.hourlyMetricsCache.all() });
       
       const successCount = data.filter(r => r.status === 'success').length;
       const failedCount = data.filter(r => r.status === 'failed').length;

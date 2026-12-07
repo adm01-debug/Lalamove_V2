@@ -42,6 +42,7 @@ import { DriverCard } from './drivers/DriverCard';
 import { DriverProfileModal } from '@/components/drivers/DriverProfileModal';
 import { DriverConfirmDialog } from './drivers/DriverConfirmDialog';
 import { DriverStatsCards } from './drivers/DriverStatsCards';
+import { qk } from '@/lib/queryKeys';
 
 type DriverStatus = Database['public']['Enums']['driver_status'];
 
@@ -120,7 +121,7 @@ export function DriversPage() {
   const removeBlacklistMutation = useRemoveFromBlacklist();
 
   const handleRefresh = useCallback(async () => {
-    await queryClient.invalidateQueries({ queryKey: ['drivers'] });
+    await queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
 

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { qk } from '@/lib/queryKeys';
 
 interface SystemHealth {
   frontend: 'ok' | 'down';
@@ -12,7 +13,7 @@ interface SystemHealth {
 
 export const useSystemHealth = () => {
   return useQuery({
-    queryKey: ['system-health'],
+    queryKey: qk.systemHealth.all(),
     queryFn: async (): Promise<SystemHealth> => {
       const frontendStatus = 'ok';
       

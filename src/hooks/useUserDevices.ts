@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
+import { qk } from '@/lib/queryKeys';
 
 export interface UserDevice {
   id: string;
@@ -50,7 +51,7 @@ export function useUserDevices() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['user-devices'] });
+      queryClient.invalidateQueries({ queryKey: qk.userDevices.all() });
       toast.success('Dispositivo marcado como confiável');
     },
     onError: (error: Error) => {
@@ -69,7 +70,7 @@ export function useUserDevices() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['user-devices'] });
+      queryClient.invalidateQueries({ queryKey: qk.userDevices.all() });
       toast.success('Dispositivo removido');
     },
     onError: (error: Error) => {
@@ -88,7 +89,7 @@ export function useUserDevices() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['user-devices'] });
+      queryClient.invalidateQueries({ queryKey: qk.userDevices.all() });
       toast.success('Dispositivo renomeado');
     },
     onError: (error: Error) => {

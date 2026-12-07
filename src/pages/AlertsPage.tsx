@@ -44,6 +44,7 @@ import {
   useAlertSelection,
 } from '@/components/alerts/AlertsAdvanced';
 import { useQueryClient } from '@tanstack/react-query';
+import { qk } from '@/lib/queryKeys';
 
 const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   DRIVER_BLOCKED: Shield,
@@ -173,7 +174,7 @@ export function AlertsPage() {
   const groupedAlerts = useAlertGrouping(filteredAlerts, groupBy, sortBy);
 
   const handleRefresh = useCallback(async () => {
-    await queryClient.invalidateQueries({ queryKey: ['active-alerts'] });
+    await queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
 

@@ -20,6 +20,7 @@ import { useCreateEvaluation } from '@/hooks/useDriverEvaluations';
 import { DialogFooter } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Loader2, ShieldQuestion } from 'lucide-react';
+import { qk } from '@/lib/queryKeys';
 
 interface RiskFactor {
   factor: string;
@@ -66,13 +67,13 @@ export function EvaluationsPage() {
   const criarAvaliacao = useCreateEvaluation();
 
   const { data: evaluations = [], isLoading, refetch, error } = useQuery({
-    queryKey: ['driver-evaluations'],
+    queryKey: qk.driverEvaluations.all(),
     queryFn: fetchEvaluations as () => Promise<DriverEvaluation[]>,
     refetchInterval: 30000
   });
 
   const { data: drivers = [] } = useQuery({
-    queryKey: ['drivers-list'],
+    queryKey: qk.driversList.all(),
     queryFn: fetchEvaluationDrivers
   });
 

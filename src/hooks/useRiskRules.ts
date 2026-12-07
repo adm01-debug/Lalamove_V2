@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { TablesUpdate } from '@/integrations/supabase/types';
+import { qk } from '@/lib/queryKeys';
 
 export interface RiskRule {
   id: string;
@@ -92,7 +93,7 @@ async function deleteRiskRule(id: string): Promise<void> {
 
 export function useRiskRules() {
   return useQuery({
-    queryKey: ['risk-rules'],
+    queryKey: qk.riskRules.all(),
     queryFn: fetchRiskRules,
     staleTime: 60 * 60 * 1000, // 1 hour
   });
@@ -104,7 +105,7 @@ export function useCreateRiskRule() {
   return useMutation({
     mutationFn: createRiskRule,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['risk-rules'] });
+      queryClient.invalidateQueries({ queryKey: qk.riskRules.all() });
     },
   });
 }
@@ -116,7 +117,7 @@ export function useUpdateRiskRule() {
     mutationFn: ({ id, data }: { id: string; data: Partial<RiskRuleInput> }) => 
       updateRiskRule(id, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['risk-rules'] });
+      queryClient.invalidateQueries({ queryKey: qk.riskRules.all() });
     },
   });
 }
@@ -127,7 +128,7 @@ export function useDeleteRiskRule() {
   return useMutation({
     mutationFn: deleteRiskRule,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['risk-rules'] });
+      queryClient.invalidateQueries({ queryKey: qk.riskRules.all() });
     },
   });
 }

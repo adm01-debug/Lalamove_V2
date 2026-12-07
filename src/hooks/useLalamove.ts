@@ -3,6 +3,7 @@ import { lalamove, type QuoteParams, type LalamoveStatusResponse, type LalamoveA
 import { parseServiceAreas, parseSnapshotMeta, parseVehicles, parseWallet, parseWalletFlow, uapiData, type LalamoveRawResponse } from '@/lib/lalamoveUapiPayload';
 import { isLalamoveConfigured } from '@/lib/lalamove-config';
 import { uapi } from '@/lib/uapi-proxy';
+import { qk } from '@/lib/queryKeys';
 
 // ── Status & Test ──
 
@@ -147,7 +148,7 @@ export function useOrderCreate() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: lalamove.orderCreate,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['llm', 'wallet'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.llm.all() }),
   });
 }
 
@@ -162,7 +163,7 @@ export function useUpdateUapiToken() {
   return useMutation({
     mutationFn: (params: { token: string; refreshToken: string }) =>
       lalamove.updateUapiToken(params.token, params.refreshToken),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['llm'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.llm.all() }),
   });
 }
 
@@ -182,7 +183,7 @@ export function useRefreshUapiToken() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: () => lalamove.refreshToken(),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['llm'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.llm.all() }),
   });
 }
 
