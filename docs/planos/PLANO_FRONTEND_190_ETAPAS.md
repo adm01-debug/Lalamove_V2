@@ -794,6 +794,11 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ## Bloco 8 — Manutenibilidade e arquitetura (166–180)
 
+### 169b — [F] Quebrar `src/integrations/supabase/types.ts` (5315 linhas) — ✅
+- [x] **Feito:** arquivo dividido em `src/integrations/supabase/types/` por domínio — 16 arquivos (14 originais + `lalamove_api`, `lalamove_pedido`, `credenciais`), todos < 500 linhas. O índice `types.ts` ficou com 282 linhas e continua exportando `Json`, `Database`, `Tables<>`, `TablesInsert<>`, `TablesUpdate<>`, `Enums<>`, `CompositeTypes<>` e `Constants` com a mesma assinatura pública — nenhum import do resto do app mudou.
+- **Cobertura conferida contra o original (`git show HEAD:src/integrations/supabase/types.ts`):** 83 tabelas, 8 views, 75 funções RPC — nenhuma entidade perdida. `Tables` é a união `acesso_t & alerts_t & bitrix24_t & contrato_t & credenciais_t & drivers_t & geo_t & lalamove_t & lalamove_api_t & lalamove_pedido_t & mensageria_t & pedidos_t & risco_t & sistema_t & tracking_t`.
+- **Evidência:** `tsc -b` → 0 erros; `eslint .` → 0 erros / 337 warnings (baseline); `vitest run` → 154 arquivos / **1554 testes**; `npm run build` verde.
+
 ### 166 — [F] Quebrar `NewOrderDialog` (1171 linhas)
 - [ ] Extrair `useNewOrderForm` (estado/validação), `SenderStep`, `StopsStep`, `ScheduleStep`, `QuoteSummary`; o dialog fica < 250 linhas.
 - **Evidência:** `wc -l src/components/orders/NewOrderDialog.tsx` < 250; e2e `new-order-autocomplete` verde.
