@@ -142,7 +142,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-xs md:text-sm text-muted-foreground truncate hidden sm:block">{subtitle}</p>
+                <p title={subtitle} className="text-xs md:text-sm text-muted-foreground truncate hidden sm:block">{subtitle}</p>
               )}
             </div>
             </motion.div>
@@ -402,7 +402,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 bg-background/95 backdrop-blur-xl border-border/50">
               <div className="px-3 py-2 border-b border-border/30">
-                <p className="text-sm font-medium truncate">{getDisplayName(user) ?? user?.email ?? 'Usuário'}</p>
+                <p title={getDisplayName(user) ?? user?.email ?? 'Usuário'} className="text-sm font-medium truncate">{getDisplayName(user) ?? user?.email ?? 'Usuário'}</p>
                 <div className="flex items-center gap-1.5 mt-1">
                   <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
                   <p className="text-xs text-muted-foreground">Conta ativa</p>

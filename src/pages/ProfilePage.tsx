@@ -189,7 +189,7 @@ function ProfilePage() {
                     </div>
                   ) : (
                     <div className="flex items-center gap-2 mt-1">
-                      <p className="text-sm font-medium truncate">{displayName}</p>
+                      <p title={displayName} className="text-sm font-medium truncate">{displayName}</p>
                       <Button
                         size="sm"
                         variant="ghost"

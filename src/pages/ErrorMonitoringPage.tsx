@@ -98,7 +98,7 @@ function ErrorRow({ error, onResolve }: { error: RuntimeErrorLog; onResolve: (id
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-semibold text-sm text-foreground truncate">{error.error_name}</span>
+            <span title={error.error_name} className="font-semibold text-sm text-foreground truncate">{error.error_name}</span>
             <Badge variant="outline" className="text-[10px] px-1.5">
               {sourceLabels[error.source] ?? error.source}
             </Badge>
@@ -122,7 +122,7 @@ function ErrorRow({ error, onResolve }: { error: RuntimeErrorLog; onResolve: (id
               Visto {formatDistanceToNow(new Date(error.last_seen_at), { addSuffix: true, locale: ptBR })}
             </span>
             {error.url && (
-              <span className="truncate max-w-[200px]">{new URL(error.url).pathname}</span>
+              <span title={new URL(error.url).pathname} className="truncate max-w-[200px]">{new URL(error.url).pathname}</span>
             )}
             {error.app_version && <span>v{error.app_version}</span>}
           </div>

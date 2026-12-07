@@ -271,7 +271,7 @@ export function OrdersPage() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-xl sm:text-3xl font-bold text-foreground">{stat.value}</p>
-                    <p className="text-[10px] sm:text-xs text-muted-foreground font-medium truncate">{stat.label}</p>
+                    <p title={stat.label} className="text-[10px] sm:text-xs text-muted-foreground font-medium truncate">{stat.label}</p>
                   </div>
                 </div>
               </CardContent>

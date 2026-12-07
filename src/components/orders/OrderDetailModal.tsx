@@ -962,7 +962,7 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
                             )}
                           </div>
                           {c.address && (
-                            <p className="text-xs text-muted-foreground mt-1 truncate">{c.address}</p>
+                            <p title={c.address} className="text-xs text-muted-foreground mt-1 truncate">{c.address}</p>
                           )}
                         </div>
                         <div className="flex items-center gap-2">

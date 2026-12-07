@@ -298,7 +298,7 @@ export default function SecurityDashboardPage() {
                       <ShieldAlert className="h-4 w-4 text-destructive" />
                     )}
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">{log.event_type}</p>
+                      <p title={log.event_type} className="text-sm font-medium truncate">{log.event_type}</p>
                       <p className="text-xs text-muted-foreground truncate">
                         {log.ip_address || 'IP desconhecido'}
                       </p>

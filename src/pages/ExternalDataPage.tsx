@@ -189,7 +189,7 @@ export default function ExternalDataPage() {
                       <TableRow key={record.id}>
                         <TableCell className="font-medium max-w-[200px]">
                           <span className="flex items-center gap-2">
-                            <span className="truncate">{record.name || '—'}</span>
+                            <span title={record.name || '—'} className="truncate">{record.name || '—'}</span>
                             {record.is_active === false && (
                               <Badge variant="secondary" className="shrink-0">
                                 Inativa

@@ -31,7 +31,7 @@ export function ReportDriversTab({ driverPerformance }: ReportDriversTabProps) {
                   }`}>{index + 1}</div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-foreground truncate">{driver.name}</span>
+                      <span title={driver.name} className="font-semibold text-foreground truncate">{driver.name}</span>
                       <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning/10">
                         <Star className="w-3 h-3 fill-warning text-warning" />
                         <span className="text-xs font-medium text-warning">{driver.rating === null ? '—' : driver.rating.toFixed(1)}</span>

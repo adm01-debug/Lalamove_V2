@@ -81,7 +81,7 @@ function FleetList({ kind, search }: FleetListProps) {
             className="flex items-center justify-between rounded-md border border-border p-3"
           >
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-foreground">{driver.name || driver.driver_fid}</p>
+              <p title={driver.name || driver.driver_fid} className="truncate text-sm font-medium text-foreground">{driver.name || driver.driver_fid}</p>
               <p className="truncate text-xs text-muted-foreground">
                 {driver.vehicle_type || '—'}
                 {typeof driver.rating === 'number' ? ` · nota ${driver.rating.toFixed(2)}` : ''}

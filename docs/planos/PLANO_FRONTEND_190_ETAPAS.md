@@ -738,8 +738,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** preferências seguem o usuário em outro navegador.
 
 ### 155 — [F] Textos truncados com `title`/tooltip
-- [ ] `truncate` sempre acompanhado de `title` ou `Tooltip` (ex.: endereços em `OrdersTable`, nomes em `Sidebar`).
-- **Evidência:** hover mostra o texto completo.
+- [x] `truncate` sempre acompanhado de `title` ou `Tooltip` (ex.: endereços em `OrdersTable`, nomes em `Sidebar`).
+- **Evidência:** havia 102 elementos com `truncate` sem `title`. 39 deles mostram dado dinâmico (endereço, nome de motorista, telefone, motivo, nome de arquivo) e ganharam `title` com a mesma expressão do conteúdo — passaram a revelar o texto completo no hover, sem tooltip novo por elemento. Os outros 63 já resolvem de outra forma (tooltip existente, `<Link>` com `title` no pai) ou mostram rótulo fixo, que não precisa. 29 arquivos alterados; `tsc -b` limpo e os 1525 testes seguem verdes.
 
 ## Bloco 7 — SEO, PWA e configuração (156–165)
 

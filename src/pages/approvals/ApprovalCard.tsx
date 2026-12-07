@@ -136,7 +136,7 @@ export function ApprovalCard({
               </h3>
               <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-muted-foreground flex-wrap">
                 <Truck className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
-                <span className="truncate">{approval.driver?.vehicleType}</span>
+                <span title={approval.driver?.vehicleType} className="truncate">{approval.driver?.vehicleType}</span>
                 {approval.driver?.vehiclePlate && (
                   <>
                     <span className="text-border hidden sm:inline">•</span>

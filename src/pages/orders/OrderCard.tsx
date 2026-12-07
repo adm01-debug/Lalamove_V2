@@ -110,7 +110,7 @@ export const OrderCard = forwardRef<HTMLDivElement, OrderCardProps>(function Ord
                     order.driverName
                   )}
                 </p>
-                <p className="text-xs text-muted-foreground truncate">{order.driverPhone}</p>
+                <p title={order.driverPhone} className="text-xs text-muted-foreground truncate">{order.driverPhone}</p>
               </div>
             </div>
           )}

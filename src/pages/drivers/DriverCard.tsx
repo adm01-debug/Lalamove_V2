@@ -101,7 +101,7 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-semibold text-foreground truncate">{driver.name}</h3>
+                  <h3 title={driver.name} className="font-semibold text-foreground truncate">{driver.name}</h3>
                 </div>
                 <Badge variant={status.variant} size="sm">{status.label}</Badge>
                 <p className="text-sm text-muted-foreground mt-1">{driver.phone || 'Sem telefone'}</p>

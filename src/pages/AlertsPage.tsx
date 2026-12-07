@@ -582,7 +582,7 @@ export function AlertsPage() {
                 {detailAlert && (
                   <>
                     {(() => { const DetailIcon = alertIcons[detailAlert.type] || AlertCircle; return <DetailIcon className="w-4 h-4 shrink-0" />; })()}
-                    <span className="truncate">{detailAlert.title}</span>
+                    <span title={detailAlert.title} className="truncate">{detailAlert.title}</span>
                   </>
                 )}
               </DialogTitle>

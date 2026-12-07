@@ -566,7 +566,7 @@ export function IncidentsPage() {
                             </Badge>
                           </TableCell>
                           <TableCell className="max-w-[200px]">
-                            <p className="truncate text-muted-foreground">{incident.description}</p>
+                            <p title={incident.description} className="truncate text-muted-foreground">{incident.description}</p>
                           </TableCell>
                           <TableCell className="text-muted-foreground">
                             <div className="flex items-center gap-1">

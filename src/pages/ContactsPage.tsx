@@ -132,7 +132,7 @@ export default function ContactsPage() {
                   <li key={c.id} className="flex items-center justify-between gap-3 px-4 py-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-medium text-foreground truncate">{c.name}</span>
+                        <span title={c.name} className="font-medium text-foreground truncate">{c.name}</span>
                         <Badge variant="secondary" className="text-[10px]">
                           {KIND_LABEL[c.kind]}
                         </Badge>

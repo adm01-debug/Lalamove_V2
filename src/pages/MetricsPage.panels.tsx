@@ -147,7 +147,7 @@ export function IncidentTypePanel({ data }: { data: Array<{ name: string; value:
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.05 }}
               >
-                <span className="text-sm truncate">{item.name}</span>
+                <span title={item.name} className="text-sm truncate">{item.name}</span>
                 <Badge variant="secondary" className="shadow-sm">{item.value}</Badge>
               </motion.div>
             ))

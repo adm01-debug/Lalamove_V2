@@ -288,7 +288,7 @@ export function AddressAutocomplete({
                   onClick={() => handleSelectFrequent(item)}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-sm text-foreground truncate">{item.address}</span>
+                    <span title={item.address} className="font-medium text-sm text-foreground truncate">{item.address}</span>
                     <Badge variant="outline" className="text-[10px] px-1.5 py-0 gap-1 flex-shrink-0">
                       <MapPin className="w-3 h-3" />
                       {item.hits}x

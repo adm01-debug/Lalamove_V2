@@ -141,8 +141,8 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
                       <CommandItem key={result.id} value={`${result.type}-${result.id}-${result.title}`} onSelect={() => handleSelectResult(result.path, query)} className="cursor-pointer">
                         <Icon className={cn("mr-2 h-4 w-4", getResultColor(result.type))} />
                         <div className="flex flex-col flex-1 min-w-0">
-                          <span className="truncate font-medium">{result.title}</span>
-                          {result.subtitle && <span className="text-xs text-muted-foreground truncate">{result.subtitle}</span>}
+                          <span title={result.title} className="truncate font-medium">{result.title}</span>
+                          {result.subtitle && <span title={result.subtitle} className="text-xs text-muted-foreground truncate">{result.subtitle}</span>}
                         </div>
                         {result.badge && <Badge variant={result.badge.variant} className="ml-2 text-[10px]">{result.badge.label}</Badge>}
                         <ArrowRight className="ml-2 h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />

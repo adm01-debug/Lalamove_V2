@@ -132,7 +132,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
           <div className="bg-primary/5 rounded-lg p-2 border border-primary/10 mb-4 flex justify-between items-center">
             <div>
               <div className="text-[8px] font-black uppercase text-primary/60 tracking-tighter">Contexto Ativo</div>
-              <div className="text-[10px] font-bold truncate uppercase max-w-[150px]">{activeContext}</div>
+              <div title={activeContext} className="text-[10px] font-bold truncate uppercase max-w-[150px]">{activeContext}</div>
             </div>
             {loading && <RefreshCw className="w-3 h-3 animate-spin text-primary" />}
           </div>

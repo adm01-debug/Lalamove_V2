@@ -214,7 +214,7 @@ export function MetricsPage() {
               <Card variant="glass" hover="lift" className="overflow-hidden">
                 <div className={cn("h-1 bg-gradient-to-r", `from-${kpi.color} to-${kpi.color}/50`)} />
                 <CardHeader className="flex flex-row items-center justify-between p-3 md:p-4 pb-1 md:pb-2">
-                  <CardTitle className="text-[10px] md:text-sm font-medium text-muted-foreground truncate">{kpi.title}</CardTitle>
+                  <CardTitle title={kpi.title} className="text-[10px] md:text-sm font-medium text-muted-foreground truncate">{kpi.title}</CardTitle>
                   <div className={cn("p-1.5 md:p-2 rounded-lg shrink-0", `bg-${kpi.color}/10`)}>
                     <kpi.icon className={cn("h-3.5 w-3.5 md:h-4 md:w-4", `text-${kpi.color}`)} />
                   </div>
@@ -228,7 +228,7 @@ export function MetricsPage() {
                   >
                     {kpi.value}
                   </motion.div>
-                  <p className="text-[10px] md:text-xs text-muted-foreground mt-0.5 md:mt-1 truncate">{kpi.subtitle}</p>
+                  <p title={kpi.subtitle} className="text-[10px] md:text-xs text-muted-foreground mt-0.5 md:mt-1 truncate">{kpi.subtitle}</p>
                 </CardContent>
               </Card>
             </motion.div>

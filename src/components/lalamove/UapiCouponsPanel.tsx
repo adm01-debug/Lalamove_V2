@@ -101,7 +101,7 @@ export function UapiCouponsPanel() {
               className="flex items-center justify-between rounded-md border border-border p-3"
             >
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-foreground">{coupon.name || 'Cupom'}</p>
+                <p title={coupon.name || 'Cupom'} className="truncate text-sm font-medium text-foreground">{coupon.name || 'Cupom'}</p>
                 <p className="truncate text-xs text-muted-foreground">
                   {coupon.description || 'Sem descrição'} · expira em {formatUapiTime(coupon.expire_time)}
                 </p>

@@ -378,7 +378,7 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
             {sectionInfo.label}
           </Badge>
         )}
-        <span className="font-medium truncate">{currentPage}</span>
+        <span title={currentPage} className="font-medium truncate">{currentPage}</span>
       </motion.nav>
     );
   },

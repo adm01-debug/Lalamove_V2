@@ -94,7 +94,7 @@ export function MapHUD({
                   <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
                   <span className="text-[10px] font-bold uppercase tracking-widest text-primary/80">Guardian Intelligence</span>
                 </div>
-                <h3 className="text-lg font-black tracking-tighter uppercase truncate max-w-[140px]">{driverName}</h3>
+                <h3 title={driverName} className="text-lg font-black tracking-tighter uppercase truncate max-w-[140px]">{driverName}</h3>
               </div>
               <div className="flex flex-col items-end gap-1">
                 <Badge variant={selectedTracking.is_on_route ? 'success' : 'destructive'} className="text-[9px] h-4 font-black">
