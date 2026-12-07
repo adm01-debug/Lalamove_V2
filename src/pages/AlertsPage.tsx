@@ -575,51 +575,12 @@ export function AlertsPage() {
           />
         </AnimatePresence>
 
-        <Dialog open={Boolean(detailAlert)} onOpenChange={(open) => { if (!open) setDetailAlert(null); }}>
-          <DialogContent className="max-w-lg">
-            <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 pr-6">
-                {detailAlert && (
-                  <>
-                    {(() => { const DetailIcon = alertIcons[detailAlert.type] || AlertCircle; return <DetailIcon className="w-4 h-4 shrink-0" />; })()}
-                    <span title={detailAlert.title} className="truncate">{detailAlert.title}</span>
-                  </>
-                )}
-              </DialogTitle>
-              <DialogDescription>Detalhes do alerta selecionado.</DialogDescription>
-            </DialogHeader>
-
-            {detailAlert && (
-              <div className="space-y-3 py-2">
-                <p className="text-sm text-muted-foreground">{detailAlert.message}</p>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <Badge variant={severityStyles[detailAlert.severity].badge}>{detailAlert.severity}</Badge>
-                  <Badge variant="secondary">{detailAlert.type}</Badge>
-                  {detailAlert.acknowledgedAt && <Badge variant="success" className="gap-1"><BadgeCheck className="w-3 h-3" />Reconhecido</Badge>}
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
-                  <span>Recebido: {detailAlert.createdAt.toLocaleString('pt-BR')}</span>
-                  {detailAlert.orderId && <span className="font-mono">Pedido: {detailAlert.orderId}</span>}
-                  {detailAlert.driverId && <span className="font-mono">Motorista: {detailAlert.driverId}</span>}
-                </div>
-              </div>
-            )}
-
-            <DialogFooter className="gap-2 sm:gap-2">
-              <Button variant="outline" onClick={() => setDetailAlert(null)}>Fechar</Button>
-              {detailAlert && !detailAlert.acknowledgedAt && (
-                <Button variant="default" onClick={() => { handleAcknowledge(detailAlert.id); setDetailAlert(null); }}>
-                  <BadgeCheck className="w-4 h-4 mr-1.5" />Reconhecer
-                </Button>
-              )}
-              {detailAlert && (
-                <Button variant="destructive" onClick={() => { handleDismiss(detailAlert.id); setDetailAlert(null); }}>
-                  <X className="w-4 h-4 mr-1.5" />Dispensar
-                </Button>
-              )}
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <AlertsDetailDialog
+          alert={detailAlert}
+          onClose={() => setDetailAlert(null)}
+          onAcknowledge={handleAcknowledge}
+          onDismiss={handleDismiss}
+        />
       </div>
     </PullToRefresh>
   );
