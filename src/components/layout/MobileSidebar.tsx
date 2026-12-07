@@ -87,7 +87,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
 
         {/* Navigation */}
         <ScrollArea className="flex-1 h-[calc(100vh-80px)]">
-          <nav className="p-3 space-y-1">
+          <nav aria-label="Navegação principal (mobile)" className="p-3 space-y-1">
             {filteredCategories.map((category) => {
               const isOpen = openCategories.includes(category.id);
               const hasActiveItem = category.items.some(item => isActive(item.path));
