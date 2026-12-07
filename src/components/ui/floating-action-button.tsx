@@ -292,6 +292,8 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
           <AnimatePresence mode="popLayout">
             {isOpen && (
               <motion.div
+                role="menu"
+                aria-label="Ações rápidas"
                 className={cn('absolute flex gap-3', getActionContainerStyles())}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -364,6 +366,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
                         whileTap={{ scale: 0.9 }}
                       >
                         <Button
+                          role="menuitem"
                           size="icon"
                           onClick={() => {
                             if (!action.disabled) {
@@ -411,7 +414,9 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
             {(pulse || glowColor) && !isOpen && (
               <GlowEffect color={glowColor || 'primary'} pulse={pulse} />
             )}
-            <Button aria-label={isOpen ? 'Abrir menu de ações' : 'Fechar menu de ações'}
+            <Button aria-label={isOpen ? 'Fechar menu de ações' : 'Abrir menu de ações'}
+              aria-expanded={isOpen}
+              aria-haspopup="menu"
               size="icon"
               onClick={handleClick}
               className={cn(
