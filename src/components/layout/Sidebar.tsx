@@ -142,7 +142,7 @@ export function Sidebar() {
           <BounceBadge count={badgeCount} variant={getBadgeVariant(item.badgeType)} />
         )}
         {collapsed && badgeCount > 0 && (
-          <span className="absolute -top-1 -right-1 w-4 h-4 flex items-center justify-center text-xs font-bold rounded-full bg-destructive text-white">
+          <span className="absolute -top-1 -right-1 w-4 h-4 flex items-center justify-center text-xs font-bold rounded-full bg-destructive text-destructive-foreground">
             {badgeCount > 9 ? '9+' : badgeCount}
           </span>
         )}

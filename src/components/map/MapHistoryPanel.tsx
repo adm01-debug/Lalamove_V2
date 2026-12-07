@@ -202,7 +202,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                       <button 
                         key={speed}
                         onClick={() => setPlaybackSpeed(speed)}
-                        className={`text-xs px-1.5 py-0.5 rounded border ${playbackSpeed === speed ? 'bg-primary border-primary text-white' : 'border-white/10 text-muted-foreground'}`}
+                        className={`text-xs px-1.5 py-0.5 rounded border ${playbackSpeed === speed ? 'bg-primary border-primary text-primary-foreground' : 'border-white/10 text-muted-foreground'}`}
                       >
                         {i === 0 ? '0.5x' : i === 1 ? '1x' : i === 2 ? '4x' : '8x'}
                       </button>
