@@ -47,7 +47,7 @@ async function suggestFor(page: Page, input: string): Promise<Suggestion[]> {
 
 test.describe('Autocomplete — retrieve do mapbox_id', () => {
   const session = getInjectedSession();
-  test.skip(!session, 'Sessão Supabase não injetada neste ambiente');
+  test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
 
   test('sugestões reais expõem id utilizável e o retrieve devolve coordenada', async ({ page }) => {
     await restoreSession(page, session!);
