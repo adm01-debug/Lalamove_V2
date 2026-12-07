@@ -91,7 +91,7 @@ export function useMapSelection({
         bearing: heading,
       });
     }
-  }, [isFollowing, selectedTracking, autoZoomEnabled]);
+  }, [isFollowing, selectedTracking, autoZoomEnabled, mapRef]);
 
   // Update Geofence visualizer
   useEffect(() => {
@@ -136,7 +136,7 @@ export function useMapSelection({
       mapRef.current.setLayoutProperty('geofence-fill', 'visibility', 'none');
       mapRef.current.setLayoutProperty('geofence-outline', 'visibility', 'none');
     }
-  }, [selectedTracking, geofenceRadius]);
+  }, [selectedTracking, geofenceRadius, mapRef]);
 
   // Focus on search result
   /**
@@ -169,7 +169,7 @@ export function useMapSelection({
     }
 
     mapRef.current.easeTo({ center: [lng, lat], duration: 400, zoom: 16 });
-  }, []);
+  }, [mapRef, playbackMarkerRef]);
 
   const focusOnTracking = useCallback(
     (tracking: TrackingData) => {
@@ -183,7 +183,7 @@ export function useMapSelection({
       });
       togglePopup(tracking.id);
     },
-    [togglePopup],
+    [togglePopup, mapRef, setSelectedId],
   );
 
   // Handle show history event
@@ -197,7 +197,7 @@ export function useMapSelection({
     window.addEventListener('show-driver-history', handleShowHistory as EventListener);
     return () =>
       window.removeEventListener('show-driver-history', handleShowHistory as EventListener);
-  }, [fetchHistory]);
+  }, [fetchHistory, setShowHistoryFor]);
 
   const clearHistoryFromMap = useCallback(() => {
     if (mapRef.current && historyLineRef.current) {
@@ -209,7 +209,7 @@ export function useMapSelection({
     }
     historyMarkersRef.current.forEach((marker) => marker.remove());
     historyMarkersRef.current = [];
-  }, []);
+  }, [mapRef, historyLineRef, historyMarkersRef]);
 
   // Reconciliação de markers, rotas, clustering e animação foram extraídos para `useMapMarkers`.
 
@@ -224,7 +224,7 @@ export function useMapSelection({
     };
     if (m.isStyleLoaded()) apply();
     else m.once('style.load', apply);
-  }, [selectedTracking, loading, mapStyle]);
+  }, [selectedTracking, loading, mapStyle, mapRef]);
 
   useEffect(() => {
     const m = mapRef.current;
@@ -237,7 +237,7 @@ export function useMapSelection({
     };
     if (m.isStyleLoaded()) apply();
     else m.once('style.load', apply);
-  }, [history, loading, mapStyle]);
+  }, [history, loading, mapStyle, mapRef]);
 
   return { handlePlaybackUpdate, focusOnTracking, clearHistoryFromMap };
 }

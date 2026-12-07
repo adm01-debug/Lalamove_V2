@@ -156,7 +156,7 @@ export function useMapLayers({
   useEffect(() => {
     showTrafficRef.current = showTraffic;
     preferredProviderRef.current = preferredProvider;
-  }, [showTraffic, preferredProvider]);
+  }, [showTraffic, preferredProvider, showTrafficRef, preferredProviderRef]);
 
   // Etapa 227: troca de estilo na propria instancia. As camadas/sources somem com o
   // setStyle e voltam pelo handler 'style.load' do efeito de init.
@@ -167,7 +167,7 @@ export function useMapLayers({
     const instancia = mapRef.current;
     if (!instancia || isGoogleActive) return;
     instancia.setStyle(`mapbox://styles/mapbox/${mapStyle}`);
-  }, [mapStyle, isGoogleActive]);
+  }, [mapStyle, isGoogleActive, mapRef]);
 
   // Reactive raster overlay swap (OSM/Esri) sem reinstanciar o mapa.
   useEffect(() => {
@@ -182,7 +182,7 @@ export function useMapLayers({
     if (!mapRef.current) return;
     if (mapRef.current.isStyleLoaded()) apply();
     else mapRef.current.once('style.load', apply);
-  }, [preferredProvider]);
+  }, [preferredProvider, mapRef, setRasterTileFailed]);
 
   // Toggle traffic
   useEffect(() => {
@@ -194,5 +194,5 @@ export function useMapLayers({
       if (mapRef.current.getLayer('traffic-layer'))
         mapRef.current.setLayoutProperty('traffic-layer', 'visibility', 'none');
     }
-  }, [showTraffic]);
+  }, [showTraffic, mapRef]);
 }
