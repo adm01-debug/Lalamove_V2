@@ -1,0 +1,41 @@
+import { supabase } from '@/integrations/supabase/client';
+
+export interface IPWhitelistEntry {
+  id: string;
+  ip_address: string;
+  description: string;
+  cidr_range: string | null;
+  is_active: boolean;
+  added_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export async function listIpWhitelist(): Promise<IPWhitelistEntry[]> {
+  const { data, error } = await supabase
+    .from('ip_whitelist')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as IPWhitelistEntry[];
+}
+
+export async function addIpWhitelist(entry: {
+  ip_address: string;
+  description: string;
+  cidr_range: string | null;
+  added_by: string | undefined;
+}): Promise<void> {
+  const { error } = await supabase.from('ip_whitelist').insert({ ...entry, is_active: true });
+  if (error) throw error;
+}
+
+export async function updateIpWhitelist(id: string, data: Partial<IPWhitelistEntry>): Promise<void> {
+  const { error } = await supabase.from('ip_whitelist').update(data).eq('id', id);
+  if (error) throw error;
+}
+
+export async function removeIpWhitelist(id: string): Promise<void> {
+  const { error } = await supabase.from('ip_whitelist').delete().eq('id', id);
+  if (error) throw error;
+}

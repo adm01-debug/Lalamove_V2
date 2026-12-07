@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { listIpWhitelist, addIpWhitelist, updateIpWhitelist, removeIpWhitelist, type IPWhitelistEntry } from '@/services/ipWhitelist';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -27,11 +27,6 @@ const STAT_TONES: Record<string, { background: string; text: string }> = {
   muted: { background: 'bg-muted-foreground/10', text: 'text-muted-foreground' },
 };
 
-interface IPWhitelistEntry {
-  id: string; ip_address: string; description: string; cidr_range: string | null;
-  is_active: boolean; added_by: string | null; created_at: string; updated_at: string;
-}
-
 export default function IPWhitelistPage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -45,16 +40,13 @@ export default function IPWhitelistPage() {
   const { data: entries, isLoading, refetch, error } = useQuery({
     queryKey: ['ip-whitelist'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('ip_whitelist').select('*').order('created_at', { ascending: false });
-      if (error) throw error;
-      return data as IPWhitelistEntry[];
+      return listIpWhitelist();
     },
   });
 
   const addMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
-      const { error } = await supabase.from('ip_whitelist').insert({ ip_address: toStoredIp(data.ip_address), description: data.description, cidr_range: data.cidr_range || null, added_by: user?.id, is_active: true });
-      if (error) throw error;
+      await addIpWhitelist({ ip_address: toStoredIp(data.ip_address), description: data.description, cidr_range: data.cidr_range || null, added_by: user?.id });
     },
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] }); toast.success('IP adicionado à whitelist'); setShowAddDialog(false); resetForm(); },
     onError: (error: Error) => { toast.error(`Erro: ${error.message}`); },
@@ -62,8 +54,7 @@ export default function IPWhitelistPage() {
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, data }: { id: string; data: Partial<IPWhitelistEntry> }) => {
-      const { error } = await supabase.from('ip_whitelist').update(data).eq('id', id);
-      if (error) throw error;
+      await updateIpWhitelist(id, data);
     },
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] }); toast.success('IP atualizado'); },
     onError: (error: Error) => { toast.error(`Erro: ${error.message}`); },
@@ -71,8 +62,7 @@ export default function IPWhitelistPage() {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('ip_whitelist').delete().eq('id', id);
-      if (error) throw error;
+      await removeIpWhitelist(id);
     },
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] }); toast.success('IP removido'); setShowDeleteDialog(false); setSelectedEntry(null); },
     onError: (error: Error) => { toast.error(`Erro: ${error.message}`); },

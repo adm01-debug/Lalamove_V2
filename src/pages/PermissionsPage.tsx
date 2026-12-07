@@ -14,7 +14,7 @@ import { PermissionGate } from '@/components/auth/PermissionGate';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { cn } from '@/lib/utils';
-import { supabase } from '@/integrations/supabase/client';
+import { grantRolePermission, revokeRolePermission } from '@/services/rolePermissions';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -117,10 +117,12 @@ export default function PermissionsPage() {
         if (value !== current) {
           // O PostgREST devolve erro no corpo, não por exceção: sem checar aqui o
           // laço seguia e o toast dizia "salvo" com nada gravado.
-          const { error } = value
-            ? await supabase.from('role_permissions').insert({ role, permission_id: permissionId })
-            : await supabase.from('role_permissions').delete().eq('role', role).eq('permission_id', permissionId);
-          if (error) falhas.push(permissionId);
+          try {
+            if (value) await grantRolePermission(role, permissionId);
+            else await revokeRolePermission(role, permissionId);
+          } catch {
+            falhas.push(permissionId);
+          }
         }
       }
       if (falhas.length > 0) {
