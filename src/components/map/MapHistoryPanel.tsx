@@ -139,7 +139,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                 <History className="w-4 h-4 text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground leading-none mb-1">Time Travel</span>
+                <span className="text-xs font-black uppercase tracking-widest text-muted-foreground leading-none mb-1">Time Travel</span>
                 <span className="text-sm font-black tracking-tight text-foreground truncate max-w-[160px]">
                   {driverName}
                 </span>
@@ -155,7 +155,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
             {!loading && history.length > 0 && (
               <div className="bg-primary/5 border border-primary/20 rounded-xl p-3 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-primary">Simulação de Trajetória</span>
+                  <span className="text-xs font-black uppercase tracking-widest text-primary">Simulação de Trajetória</span>
                   <div className="flex items-center gap-1">
                     <Button 
                       size="sm" 
@@ -173,7 +173,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                     <Button 
                       size="sm" 
                       variant="secondary" 
-                      className="h-7 px-3 text-[9px] font-black uppercase bg-primary/20 hover:bg-primary/30"
+                      className="h-7 px-3 text-xs font-black uppercase bg-primary/20 hover:bg-primary/30"
                       onClick={() => setPlaybackActive(!playbackActive)}
                     >
                       {playbackActive ? <Pause className="w-3 h-3 mr-1" /> : <Play className="w-3 h-3 mr-1" />}
@@ -196,13 +196,13 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                 </div>
                 
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[8px] font-bold text-muted-foreground uppercase">Velocidade:</span>
+                  <span className="text-xs font-bold text-muted-foreground uppercase">Velocidade:</span>
                   <div className="flex gap-1">
                     {[2000, 800, 200, 100].map((speed, i) => (
                       <button 
                         key={speed}
                         onClick={() => setPlaybackSpeed(speed)}
-                        className={`text-[8px] px-1.5 py-0.5 rounded border ${playbackSpeed === speed ? 'bg-primary border-primary text-white' : 'border-white/10 text-muted-foreground'}`}
+                        className={`text-xs px-1.5 py-0.5 rounded border ${playbackSpeed === speed ? 'bg-primary border-primary text-white' : 'border-white/10 text-muted-foreground'}`}
                       >
                         {i === 0 ? '0.5x' : i === 1 ? '1x' : i === 2 ? '4x' : '8x'}
                       </button>
@@ -226,7 +226,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                     }}
                     className="w-full h-1.5 bg-primary/20 rounded-lg appearance-none cursor-pointer accent-primary hover:accent-primary/80 transition-all"
                   />
-                  <div className="flex justify-between text-[9px] font-black font-mono text-muted-foreground bg-black/20 px-2 py-0.5 rounded">
+                  <div className="flex justify-between text-xs font-black font-mono text-muted-foreground bg-black/20 px-2 py-0.5 rounded">
                     <span>{history[0]?.created_at ? new Date(history[0].created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--:--'}</span>
                     <span className="text-primary italic">EVENTO {playbackIndex + 1}/{history.length}</span>
                     <span>{history[history.length-1]?.created_at ? new Date(history[history.length-1].created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--:--'}</span>
@@ -238,18 +238,18 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
             {loading ? (
               <div className="flex flex-col items-center justify-center py-10 gap-3">
                 <Loader2 className="w-6 h-6 animate-spin text-primary" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground animate-pulse">Recuperando Histórico</span>
+                <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground animate-pulse">Recuperando Histórico</span>
               </div>
             ) : history.length > 0 ? (
               <>
                 <div className="grid grid-cols-2 gap-2 mb-4">
                   <div className="bg-primary/5 p-2 rounded-lg border border-primary/10">
-                    <div className="text-[9px] font-bold text-primary uppercase opacity-70">Pontos</div>
+                    <div className="text-xs font-bold text-primary uppercase opacity-70">Pontos</div>
                     <div className="text-lg font-black italic text-primary">{history.length}</div>
                   </div>
                   <div className="bg-secondary/20 p-2 rounded-lg border border-white/5">
-                    <div className="text-[9px] font-bold text-muted-foreground uppercase opacity-70">Duração</div>
-                    <div className="text-lg font-black italic">~{Math.floor(history.length * 0.5)} <span className="text-[10px] font-normal not-italic">MIN</span></div>
+                    <div className="text-xs font-bold text-muted-foreground uppercase opacity-70">Duração</div>
+                    <div className="text-lg font-black italic">~{Math.floor(history.length * 0.5)} <span className="text-xs font-normal not-italic">MIN</span></div>
                   </div>
                 </div>
 
@@ -264,17 +264,17 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                         }`} />
                         <div className="bg-white/5 p-2.5 rounded-xl border border-white/5 group-hover:bg-white/10 transition-all group-hover:border-primary/20">
                           <div className="flex items-center justify-between mb-1.5">
-                            <span className="text-[10px] font-black font-mono text-primary/90 flex items-center gap-1.5">
+                            <span className="text-xs font-black font-mono text-primary/90 flex items-center gap-1.5">
                               <Clock className="w-2.5 h-2.5" />
                                {event.created_at ? new Date(event.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'N/A'}
                             </span>
                             {(event.speed !== undefined && event.speed !== null) && (
-                              <span className={`text-[9px] font-black font-mono ${event.speed > 60 ? 'text-destructive' : 'text-muted-foreground'}`}>
+                              <span className={`text-xs font-black font-mono ${event.speed > 60 ? 'text-destructive' : 'text-muted-foreground'}`}>
                                 {event.speed} KM/H
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center gap-2 text-[9px] text-muted-foreground font-mono bg-black/20 p-1 rounded">
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono bg-black/20 p-1 rounded">
                             <MapPin className="w-2.5 h-2.5 text-primary/60" />
                             <span className="truncate">{typeof event.latitude === 'number' ? event.latitude.toFixed(6) : '0.000000'}, {typeof event.longitude === 'number' ? event.longitude.toFixed(6) : '0.000000'}</span>
                           </div>
@@ -283,7 +283,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                     ))}
                     
                     {history.length > 50 && (
-                      <div className="text-[10px] text-center text-muted-foreground font-bold uppercase py-2">
+                      <div className="text-xs text-center text-muted-foreground font-bold uppercase py-2">
                         + {history.length - 50} eventos adicionais
                       </div>
                     )}
@@ -293,7 +293,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                 <div className="grid grid-cols-2 gap-2">
                   <Button 
                     variant="outline" 
-                    className="h-8 text-[10px] font-black uppercase tracking-widest bg-white/5 border-white/10 hover:bg-white/10"
+                    className="h-8 text-xs font-black uppercase tracking-widest bg-white/5 border-white/10 hover:bg-white/10"
                     onClick={exportToCSV}
                   >
                     <Download className="w-3 h-3 mr-1.5" />
@@ -301,7 +301,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                   </Button>
                   <Button 
                     variant="outline" 
-                    className="h-8 text-[10px] font-black uppercase tracking-widest bg-white/5 border-white/10 hover:bg-white/10"
+                    className="h-8 text-xs font-black uppercase tracking-widest bg-white/5 border-white/10 hover:bg-white/10"
                     onClick={exportToPDF}
                   >
                     <FileText className="w-3 h-3 mr-1.5" />
@@ -312,7 +312,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
             ) : (
               <div className="flex flex-col items-center justify-center py-10 gap-2 opacity-50">
                 <History className="w-8 h-8 text-muted-foreground" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground text-center">Nenhum histórico encontrado para este período</span>
+                <span className="text-xs font-black uppercase tracking-widest text-muted-foreground text-center">Nenhum histórico encontrado para este período</span>
               </div>
             )}
           </div>

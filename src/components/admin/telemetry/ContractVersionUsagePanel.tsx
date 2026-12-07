@@ -216,13 +216,13 @@ export function ContractVersionUsagePanel() {
                   <XAxis
                     dataKey="date"
                     tickFormatter={(v: string) => formatDayMonth(`${v}T00:00:00`)}
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 12 }}
                     className="text-muted-foreground"
                   />
                   <YAxis
                     domain={[0, 100]}
                     unit="%"
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 12 }}
                     className="text-muted-foreground"
                   />
                   <Tooltip

@@ -103,8 +103,8 @@ export function PermissionModuleList({
                         <div className="flex-1">
                           <div className="flex items-center gap-2">
                             <span className="font-medium text-sm">{permission.name}</span>
-                            <Badge variant="outline" className="text-[10px]">{permission.action}</Badge>
-                            {hasChanged && <Badge variant="secondary" className="text-[10px] bg-warning/20 text-warning">Alterado</Badge>}
+                            <Badge variant="outline" className="text-xs">{permission.action}</Badge>
+                            {hasChanged && <Badge variant="secondary" className="text-xs bg-warning/20 text-warning">Alterado</Badge>}
                           </div>
                           <p className="text-xs text-muted-foreground mt-0.5">{permission.description}</p>
                         </div>

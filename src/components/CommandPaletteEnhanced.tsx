@@ -75,8 +75,8 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
         <Command className="h-4 w-4 mr-2 text-muted-foreground" />
         <span className="text-xs text-muted-foreground">Command Palette</span>
         <div className="ml-auto flex items-center gap-1">
-          <kbd className="px-1.5 py-0.5 text-[10px] font-medium bg-muted rounded">⌘</kbd>
-          <kbd className="px-1.5 py-0.5 text-[10px] font-medium bg-muted rounded">K</kbd>
+          <kbd className="px-1.5 py-0.5 text-xs font-medium bg-muted rounded">⌘</kbd>
+          <kbd className="px-1.5 py-0.5 text-xs font-medium bg-muted rounded">K</kbd>
         </div>
       </div>
 
@@ -105,7 +105,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
               {favoriteItems.map(item => (
                 <CommandItem key={`fav-${item.id}`} value={`fav-${item.id}-${item.label}`} onSelect={() => navigateTo(item.path)} className="cursor-pointer group">
                   <item.icon className="mr-2 h-4 w-4 text-amber-500" /><span className="flex-1">{item.label}</span>
-                  {item.shortcut && <kbd className="ml-auto text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded">{item.shortcut}</kbd>}
+                  {item.shortcut && <kbd className="ml-auto text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded">{item.shortcut}</kbd>}
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -144,7 +144,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
                           <span title={result.title} className="truncate font-medium">{result.title}</span>
                           {result.subtitle && <span title={result.subtitle} className="text-xs text-muted-foreground truncate">{result.subtitle}</span>}
                         </div>
-                        {result.badge && <Badge variant={result.badge.variant} className="ml-2 text-[10px]">{result.badge.label}</Badge>}
+                        {result.badge && <Badge variant={result.badge.variant} className="ml-2 text-xs">{result.badge.label}</Badge>}
                         <ArrowRight className="ml-2 h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />
                       </CommandItem>
                     );
@@ -163,7 +163,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
                 <CommandItem key={action.id} value={`action-${action.id}-${action.label}`} onSelect={action.action} className="cursor-pointer">
                   <action.icon className="mr-2 h-4 w-4" />
                   <div className="flex flex-col flex-1"><span>{action.label}</span>{action.description && <span className="text-xs text-muted-foreground">{action.description}</span>}</div>
-                  {action.shortcut && <kbd className="ml-auto text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded">{action.shortcut}</kbd>}
+                  {action.shortcut && <kbd className="ml-auto text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded">{action.shortcut}</kbd>}
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -185,8 +185,8 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
                     <Button variant="ghost" size="icon" aria-label={isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"} className={cn("h-5 w-5 transition-opacity", isFavorite ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100")} onClick={(e) => handleToggleFavorite(e, item.path)}>
                       <Star className={cn("h-3 w-3", isFavorite ? "fill-amber-500 text-amber-500" : "text-muted-foreground")} />
                     </Button>
-                    {item.shortcut && <kbd className="ml-1 text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded">{item.shortcut}</kbd>}
-                    {isCurrentPage && <Badge variant="outline" className="ml-1 text-[10px]">atual</Badge>}
+                    {item.shortcut && <kbd className="ml-1 text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded">{item.shortcut}</kbd>}
+                    {isCurrentPage && <Badge variant="outline" className="ml-1 text-xs">atual</Badge>}
                   </CommandItem>
                 );
               })}
@@ -197,9 +197,9 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
 
       <div className="flex items-center justify-between border-t px-3 py-2 text-xs text-muted-foreground bg-muted/30">
         <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-background rounded text-[10px]">↑↓</kbd>navegar</span>
-          <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-background rounded text-[10px]">↵</kbd>selecionar</span>
-          <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-background rounded text-[10px]">esc</kbd>fechar</span>
+          <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-background rounded text-xs">↑↓</kbd>navegar</span>
+          <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-background rounded text-xs">↵</kbd>selecionar</span>
+          <span className="flex items-center gap-1"><kbd className="px-1 py-0.5 bg-background rounded text-xs">esc</kbd>fechar</span>
         </div>
         {user && <span className="text-muted-foreground/70">{user.email}</span>}
       </div>

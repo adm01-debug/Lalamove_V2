@@ -86,7 +86,7 @@ export function ContactPicker({ kind, onSelect, label }: ContactPickerProps) {
                     <div className="flex items-center gap-1.5 text-sm font-medium">
                       <User className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
                       {contact.name}
-                      <span className="ml-auto text-[10px] text-muted-foreground">
+                      <span className="ml-auto text-xs text-muted-foreground">
                         {contact.usage_count}× uso
                       </span>
                     </div>
@@ -95,7 +95,7 @@ export function ContactPicker({ kind, onSelect, label }: ContactPickerProps) {
                       {maskBrazilianPhone(contact.phone_e164.replace(/^\+55/, ''))}
                     </div>
                     {contact.address && (
-                      <div className="flex items-start gap-1.5 text-[11px] text-muted-foreground">
+                      <div className="flex items-start gap-1.5 text-xs text-muted-foreground">
                         <MapPin className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
                         <span className="line-clamp-1">{contact.address}</span>
                       </div>

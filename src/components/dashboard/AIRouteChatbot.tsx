@@ -207,7 +207,7 @@ export function AIRouteChatbot() {
                   >
                     <p className="whitespace-pre-wrap">{message.content}</p>
                     <p className={cn(
-                      'text-[10px] mt-1',
+                      'text-xs mt-1',
                       message.role === 'user' ? 'text-primary-foreground/70' : 'text-muted-foreground'
                     )}>
                       {message.timestamp.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}

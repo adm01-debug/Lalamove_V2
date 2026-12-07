@@ -273,7 +273,7 @@ export function ApprovalsPage() {
                         >
                           {stat.value}
                         </motion.p>
-                        <p className="text-[10px] sm:text-xs text-muted-foreground truncate">
+                        <p className="text-xs sm:text-xs text-muted-foreground truncate">
                           <span className="sm:hidden">{stat.label}</span>
                           <span className="hidden sm:inline">{stat.fullLabel}</span>
                         </p>

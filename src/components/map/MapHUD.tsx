@@ -92,12 +92,12 @@ export function MapHUD({
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-primary/80">Guardian Intelligence</span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-primary/80">Guardian Intelligence</span>
                 </div>
                 <h3 title={driverName} className="text-lg font-black tracking-tighter uppercase truncate max-w-[140px]">{driverName}</h3>
               </div>
               <div className="flex flex-col items-end gap-1">
-                <Badge variant={selectedTracking.is_on_route ? 'success' : 'destructive'} className="text-[9px] h-4 font-black">
+                <Badge variant={selectedTracking.is_on_route ? 'success' : 'destructive'} className="text-xs h-4 font-black">
                   {selectedTracking.is_on_route ? 'ON ROUTE' : 'OFF ROUTE'}
                 </Badge>
               </div>
@@ -154,20 +154,20 @@ export function MapHUD({
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-black text-destructive uppercase block">Alerta Crítico Guardian</span>
+                      <span className="text-xs font-black text-destructive uppercase block">Alerta Crítico Guardian</span>
                       {stoppedTime && stoppedTime > (stoppedThreshold * 60) && (
-                        <Badge variant="destructive" className="h-4 text-[8px] animate-pulse px-1 font-mono">
+                        <Badge variant="destructive" className="h-4 text-xs animate-pulse px-1 font-mono">
                           {Math.floor(stoppedTime / 60)}:{(stoppedTime % 60).toString().padStart(2, '0')}
                         </Badge>
                       )}
                     </div>
-                    <p className="text-[11px] font-black text-foreground tracking-tight leading-tight uppercase italic">
+                    <p className="text-xs font-black text-foreground tracking-tight leading-tight uppercase italic">
                       {offRoute ? `DESVIO DE ROTA CRÍTICO (>${offRouteThreshold}M)` : `MOTORISTA PARADO HÁ ${Math.floor(stoppedTime! / 60)} MINUTOS`}
                     </p>
                   </div>
                 </div>
                 {offRoute && (
-                  <div className="text-[9px] font-bold text-destructive/80 uppercase tracking-widest pl-8 relative z-10 italic">
+                  <div className="text-xs font-bold text-destructive/80 uppercase tracking-widest pl-8 relative z-10 italic">
                     Protocolo de segurança ativado
                   </div>
                 )}
@@ -193,8 +193,8 @@ export function MapHUD({
                       <Shield className="w-4 h-4 text-success" />
                     </div>
                     <div>
-                      <span className="text-[9px] font-black text-success uppercase block">Geofence de Entrega</span>
-                      <p className="text-[10px] font-bold text-foreground">MOTORISTA DENTRO DO RAIO DE ENTREGA</p>
+                      <span className="text-xs font-black text-success uppercase block">Geofence de Entrega</span>
+                      <p className="text-xs font-bold text-foreground">MOTORISTA DENTRO DO RAIO DE ENTREGA</p>
                     </div>
                   </motion.div>
                 );
@@ -207,7 +207,7 @@ export function MapHUD({
               <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 border border-primary/30">
                 <Navigation className="w-5 h-5 text-primary" />
               </div>
-              <p className="text-[11px] leading-tight text-foreground/90 font-medium">
+              <p className="text-xs leading-tight text-foreground/90 font-medium">
                 <span className="font-black text-primary uppercase block mb-0.5">Relatório Guardian AI:</span> 
                 {offRoute 
                   ? "Anomalia de trajetória detectada. Alerta enviado ao centro de comando."
@@ -225,11 +225,11 @@ export function MapHUD({
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground mb-1">
                   <Zap className="w-3.5 h-3.5 text-yellow-500" />
-                  <span className="text-[10px] font-black tracking-widest uppercase opacity-70">Velocidade</span>
+                  <span className="text-xs font-black tracking-widest uppercase opacity-70">Velocidade</span>
                 </div>
                 <div className="text-3xl font-black italic flex items-baseline gap-1 text-foreground">
                   {selectedTracking.speed || 0} 
-                  <span className="text-[11px] font-bold not-italic opacity-40">KM/H</span>
+                  <span className="text-xs font-bold not-italic opacity-40">KM/H</span>
                 </div>
               </div>
               
@@ -239,28 +239,28 @@ export function MapHUD({
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground mb-1">
                   <Clock className="w-3.5 h-3.5 text-primary" />
-                  <span className="text-[10px] font-black tracking-widest uppercase opacity-70">Estimativa</span>
+                  <span className="text-xs font-black tracking-widest uppercase opacity-70">Estimativa</span>
                 </div>
                 <div className="text-3xl font-black italic text-primary flex items-baseline gap-1">
                   {selectedTracking.eta_minutes || '--'} 
-                  <span className="text-[11px] font-bold not-italic opacity-40 text-muted-foreground">MIN</span>
+                  <span className="text-xs font-bold not-italic opacity-40 text-muted-foreground">MIN</span>
                   <span
-                    className="ml-auto text-[10px] font-black not-italic tracking-tight text-muted-foreground/80"
+                    className="ml-auto text-xs font-black not-italic tracking-tight text-muted-foreground/80"
                     title="Distancia ate a proxima parada"
                   >
                     {routeBadge.distance}
                   </span>
                   {selectedTracking.eta_minutes && etaOriginal && (
                     <div className="flex flex-col ml-2">
-                      <Badge variant={selectedTracking.eta_minutes > etaOriginal ? "destructive" : "success"} className="text-[8px] h-4 px-1 animate-pulse">
+                      <Badge variant={selectedTracking.eta_minutes > etaOriginal ? "destructive" : "success"} className="text-xs h-4 px-1 animate-pulse">
                         {selectedTracking.eta_minutes > etaOriginal ? `+${selectedTracking.eta_minutes - etaOriginal}M ATRASO` : `${etaOriginal - selectedTracking.eta_minutes}M ADIANTO`}
                         {trend === 'worsening' ? ' ↗' : trend === 'improving' ? ' ↘' : ''}
                       </Badge>
                       <div className="flex items-center gap-1">
-                        <span className={`text-[7px] font-black uppercase ${trend === 'improving' ? 'text-success' : trend === 'worsening' ? 'text-destructive' : 'text-muted-foreground'}`}>
+                        <span className={`text-xs font-black uppercase ${trend === 'improving' ? 'text-success' : trend === 'worsening' ? 'text-destructive' : 'text-muted-foreground'}`}>
                           Trend: {trend === 'improving' ? 'MELHORANDO' : trend === 'worsening' ? 'PIORANDO' : 'ESTÁVEL'}
                         </span>
-                        <span className={`text-[7px] font-black ${selectedTracking.eta_minutes > etaOriginal ? 'text-destructive' : 'text-success'}`}>
+                        <span className={`text-xs font-black ${selectedTracking.eta_minutes > etaOriginal ? 'text-destructive' : 'text-success'}`}>
                           ({Math.abs(Math.round(((selectedTracking.eta_minutes - etaOriginal) / etaOriginal) * 100))}%)
                         </span>
                       </div>
@@ -273,7 +273,7 @@ export function MapHUD({
             {/* Health Indicators */}
             <div className="space-y-3 bg-black/20 p-3 rounded-lg border border-white/5">
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-[10px] font-bold">
+                <div className="flex items-center justify-between text-xs font-bold">
                   <div className="flex items-center gap-2 text-muted-foreground">
                     {pingParado ? <AlertTriangle className="w-3 h-3" /> : <Wifi className="w-3 h-3" />}
                     <span className="uppercase tracking-tighter">Ultimo sinal de GPS</span>
@@ -283,7 +283,7 @@ export function MapHUD({
                   </span>
                 </div>
                 {pingParado && (
-                  <p className="text-[9px] leading-tight text-destructive">
+                  <p className="text-xs leading-tight text-destructive">
                     Sem atualizacao ha mais de {Math.floor(PING_ALERTA_S / 60)} minutos — a posicao em tela pode estar atrasada.
                   </p>
                 )}
@@ -294,9 +294,9 @@ export function MapHUD({
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <Shield className={`w-3 h-3 ${riskLevel === 'Baixo' ? 'text-success' : 'text-destructive'}`} />
-                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">Nível de Risco Contextual</span>
+                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-tighter">Nível de Risco Contextual</span>
                   </div>
-                  <span className={`text-[10px] font-black ${riskLevel === 'Baixo' ? 'text-success' : 'text-destructive'}`}>
+                  <span className={`text-xs font-black ${riskLevel === 'Baixo' ? 'text-success' : 'text-destructive'}`}>
                     {riskLevel.toUpperCase()}
                   </span>
                 </div>
@@ -319,27 +319,27 @@ export function MapHUD({
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-4">
                 <div className="flex flex-col">
-                  <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">Latência</span>
-                  <span className="text-[10px] font-black font-mono text-success">14MS</span>
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Latência</span>
+                  <span className="text-xs font-black font-mono text-success">14MS</span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">Bearing</span>
-                  <span className="text-[10px] font-black font-mono">{selectedTracking.heading || 0}°</span>
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Bearing</span>
+                  <span className="text-xs font-black font-mono">{selectedTracking.heading || 0}°</span>
                 </div>
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">Last Update</span>
-                <span className="text-[10px] font-black font-mono">AGORA</span>
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Last Update</span>
+                <span className="text-xs font-black font-mono">AGORA</span>
               </div>
             </div>
 
             {/* Coordinates Footer */}
             <div className="pt-1 flex items-center justify-between">
-              <div className="flex items-center gap-1 font-mono text-[9px] text-muted-foreground bg-black/30 px-2 py-1 rounded border border-white/5">
+              <div className="flex items-center gap-1 font-mono text-xs text-muted-foreground bg-black/30 px-2 py-1 rounded border border-white/5">
                 <Navigation className="w-2 h-2" />
                 {selectedTracking.current_latitude.toFixed(6)}, {selectedTracking.current_longitude.toFixed(6)}
               </div>
-              <Button variant="ghost" size="sm" className="h-6 text-[9px] font-bold uppercase hover:bg-white/5" onClick={() => openExternal(`https://www.google.com/maps/search/?api=1&query=${selectedTracking.current_latitude},${selectedTracking.current_longitude}`)}>
+              <Button variant="ghost" size="sm" className="h-6 text-xs font-bold uppercase hover:bg-white/5" onClick={() => openExternal(`https://www.google.com/maps/search/?api=1&query=${selectedTracking.current_latitude},${selectedTracking.current_longitude}`)}>
                 Maps <ExternalLink className="w-2 h-2 ml-1" />
               </Button>
             </div>

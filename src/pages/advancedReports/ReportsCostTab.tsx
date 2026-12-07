@@ -45,7 +45,7 @@ export function ReportsCostTab({ cost, daily }: ReportsCostTabProps) {
           <BarChart data={cost.byGroup.slice(0, 8)} layout="vertical">
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
             <XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-            <YAxis type="category" dataKey="label" width={110} stroke="hsl(var(--muted-foreground))" fontSize={11} />
+            <YAxis type="category" dataKey="label" width={110} stroke="hsl(var(--muted-foreground))" fontSize={12} />
             <Tooltip formatter={(v) => fmtCurrency(Number(v), cost.currency)} contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8 }} />
             <Bar dataKey="total" name="Custo" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
           </BarChart>

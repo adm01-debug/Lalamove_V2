@@ -99,16 +99,16 @@ function ErrorRow({ error, onResolve }: { error: RuntimeErrorLog; onResolve: (id
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span title={error.error_name} className="font-semibold text-sm text-foreground truncate">{error.error_name}</span>
-            <Badge variant="outline" className="text-[10px] px-1.5">
+            <Badge variant="outline" className="text-xs px-1.5">
               {sourceLabels[error.source] ?? error.source}
             </Badge>
             {error.occurrence_count > 1 && (
-              <Badge variant="secondary" className="text-[10px] px-1.5">
+              <Badge variant="secondary" className="text-xs px-1.5">
                 ×{error.occurrence_count}
               </Badge>
             )}
             {error.resolved && (
-              <Badge className="bg-accent/50 text-accent-foreground border-accent/30 text-[10px]">
+              <Badge className="bg-accent/50 text-accent-foreground border-accent/30 text-xs">
                 <CheckCircle2 className="h-3 w-3 mr-1" />
                 Resolvido
               </Badge>
@@ -117,7 +117,7 @@ function ErrorRow({ error, onResolve }: { error: RuntimeErrorLog; onResolve: (id
 
           <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{error.error_message}</p>
 
-          <div className="flex items-center gap-4 mt-2 text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
             <span>
               Visto {formatDistanceToNow(new Date(error.last_seen_at), { addSuffix: true, locale: ptBR })}
             </span>
@@ -159,21 +159,21 @@ function ErrorRow({ error, onResolve }: { error: RuntimeErrorLog; onResolve: (id
             <div className="mt-3 pt-3 border-t border-border/50 space-y-2">
               {error.stack_trace && (
                 <div>
-                  <p className="text-[11px] font-medium text-muted-foreground mb-1">Stack Trace</p>
-                  <pre className="text-[10px] bg-muted/50 p-2 rounded overflow-x-auto max-h-40 text-foreground/80">
+                  <p className="text-xs font-medium text-muted-foreground mb-1">Stack Trace</p>
+                  <pre className="text-xs bg-muted/50 p-2 rounded overflow-x-auto max-h-40 text-foreground/80">
                     {error.stack_trace}
                   </pre>
                 </div>
               )}
               {error.component_stack && (
                 <div>
-                  <p className="text-[11px] font-medium text-muted-foreground mb-1">Component Stack</p>
-                  <pre className="text-[10px] bg-muted/50 p-2 rounded overflow-x-auto max-h-32 text-foreground/80">
+                  <p className="text-xs font-medium text-muted-foreground mb-1">Component Stack</p>
+                  <pre className="text-xs bg-muted/50 p-2 rounded overflow-x-auto max-h-32 text-foreground/80">
                     {error.component_stack}
                   </pre>
                 </div>
               )}
-              <div className="flex gap-4 text-[11px] text-muted-foreground">
+              <div className="flex gap-4 text-xs text-muted-foreground">
                 <span>ID: {error.error_id}</span>
                 <span>Fingerprint: {error.fingerprint}</span>
                 <span>Primeiro: {format(new Date(error.first_seen_at), 'dd/MM HH:mm', { locale: ptBR })}</span>

@@ -348,7 +348,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
                             {action.badge && action.badge > 0 && (
                               <span
                                 className={cn(
-                                  'min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold rounded-full',
+                                  'min-w-[18px] h-[18px] px-1 flex items-center justify-center text-xs font-bold rounded-full',
                                   action.variant === 'destructive'
                                     ? 'bg-destructive text-destructive-foreground'
                                     : 'bg-primary text-primary-foreground',

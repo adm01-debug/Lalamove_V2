@@ -340,7 +340,7 @@ function CompactVariant({
             : `Atualizado ${timeAgo}`}
       </span>
       {showCountdown && autoRefreshInterval && !isRefreshing && !paused && (
-        <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4">
+        <Badge variant="outline" className="text-xs px-1.5 py-0 h-4">
           {countdown}s
         </Badge>
       )}
@@ -589,7 +589,7 @@ function FullVariant({
               {error ? 'Falha na sincronização' : isOnline ? 'Conectado' : 'Modo offline'}
             </span>
             {paused && (
-              <Badge variant="secondary" className="text-[10px]">
+              <Badge variant="secondary" className="text-xs">
                 <Pause className="w-2.5 h-2.5 mr-1" />
                 Pausado
               </Badge>
@@ -641,7 +641,7 @@ function FullVariant({
                 value={((autoRefreshInterval - countdown) / autoRefreshInterval) * 100}
                 className="h-1.5 flex-1 max-w-32"
               />
-              <span className="text-[10px] text-muted-foreground tabular-nums">{countdown}s</span>
+              <span className="text-xs text-muted-foreground tabular-nums">{countdown}s</span>
             </div>
           )}
         </div>

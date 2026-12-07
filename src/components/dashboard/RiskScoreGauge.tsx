@@ -17,7 +17,7 @@ function getRiskLevel(score: number): { label: string; color: string } {
 }
 
 const sizeStyles = {
-  sm: { container: 'w-12 h-12', text: 'text-sm', label: 'text-[10px]' },
+  sm: { container: 'w-12 h-12', text: 'text-sm', label: 'text-xs' },
   md: { container: 'w-16 h-16', text: 'text-lg', label: 'text-xs' },
   lg: { container: 'w-24 h-24', text: 'text-2xl', label: 'text-sm' },
 };

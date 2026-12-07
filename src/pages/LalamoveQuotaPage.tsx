@@ -185,7 +185,7 @@ export default function LalamoveQuotaPage() {
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={endpoints.slice(0, 8)}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                  <XAxis dataKey="endpoint" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
+                  <XAxis dataKey="endpoint" tick={{ fontSize: 12 }} stroke="hsl(var(--muted-foreground))" />
                   <YAxis stroke="hsl(var(--muted-foreground))" />
                   <Tooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }} />
                   <Legend />

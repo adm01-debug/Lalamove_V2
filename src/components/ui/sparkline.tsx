@@ -230,7 +230,7 @@ export function TrendIndicator({
   const colorNegative = invertColors ? 'success' : 'destructive';
   
   const sizeClasses = {
-    xs: 'text-[10px] px-1 py-0.5 gap-0.5',
+    xs: 'text-xs px-1 py-0.5 gap-0.5',
     sm: 'text-xs px-1.5 py-0.5 gap-0.5',
     md: 'text-sm px-2 py-1 gap-1',
     lg: 'text-base px-3 py-1.5 gap-1.5',

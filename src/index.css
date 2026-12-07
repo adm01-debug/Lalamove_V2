@@ -737,7 +737,7 @@
       & > tbody > tr > td[data-label]::before {
         content: attr(data-label);
         display: block;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: hsl(var(--muted-foreground));

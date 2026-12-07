@@ -199,7 +199,7 @@ export function MobileBottomNav() {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       className={cn(
-                        "absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-[10px] font-bold",
+                        "absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-xs font-bold",
                         item.critical 
                           ? "bg-destructive text-destructive-foreground animate-pulse" 
                           : "bg-primary text-primary-foreground"
@@ -212,7 +212,7 @@ export function MobileBottomNav() {
                 
                 {/* Label */}
                 <span className={cn(
-                  "text-[10px] mt-0.5 font-medium truncate w-full text-center",
+                  "text-xs mt-0.5 font-medium truncate w-full text-center",
                   (active || isMoreActive) && "text-primary font-semibold"
                 )}>
                   {item.label}
@@ -293,7 +293,7 @@ export function MobileBottomNav() {
                         )}
                       >
                         <item.icon className="h-5 w-5 mb-1" />
-                        <span className="text-[10px] font-medium text-center leading-tight">
+                        <span className="text-xs font-medium text-center leading-tight">
                           {item.label}
                         </span>
                       </button>

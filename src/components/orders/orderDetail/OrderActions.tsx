@@ -179,16 +179,16 @@ export function OrderActions({
             Operações indisponíveis neste status
           </p>
           {!editVerdict.allowed && (
-            <p className="text-[11px] text-muted-foreground">Editar: {editVerdict.reason}</p>
+            <p className="text-xs text-muted-foreground">Editar: {editVerdict.reason}</p>
           )}
           {!canCancel && (
-            <p className="text-[11px] text-muted-foreground">Cancelar: {cancelVerdict.reason}</p>
+            <p className="text-xs text-muted-foreground">Cancelar: {cancelVerdict.reason}</p>
           )}
           {!canAddPriority && (
-            <p className="text-[11px] text-muted-foreground">Bônus: {priorityVerdict.reason}</p>
+            <p className="text-xs text-muted-foreground">Bônus: {priorityVerdict.reason}</p>
           )}
           {!canChangeDriver && (
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Trocar motorista: {changeDriverVerdict.reason}
             </p>
           )}

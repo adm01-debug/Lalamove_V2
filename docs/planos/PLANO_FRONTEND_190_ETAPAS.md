@@ -633,8 +633,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** trocar para `en` muda `document.documentElement.lang`.
 
 ### 120 — [F] Tamanho mínimo de fonte 12 px
-- [ ] Substituir as 185 ocorrências de `text-[7-10px]` por `text-xs` (12 px) — `MapHUD.tsx:156`, `AlertsPage.tsx:400`, `OrdersTable.tsx:144`…; regra ESLint/Stylelint que proíbe `text-[<12px]`.
-- **Evidência:** `rg -n "text-\\[(7|8|9|10)px\\]" src` retorna 0.
+- [x] Substituir as 185 ocorrências de `text-[7-10px]` por `text-xs` (12 px) — `MapHUD.tsx:156`, `AlertsPage.tsx:400`, `OrdersTable.tsx:144`…; regra ESLint/Stylelint que proíbe `text-[<12px]`.
+  **Entregue:** 217 ocorrências de `text-[7px]` a `text-[11px]` em 53 arquivos viraram `text-xs` (a maioria no mapa: HUD, painel de configurações, legenda, métricas). Também subiram para 12 px os eixos/legendas de recharts (`tick={{ fontSize: 10 }}`, `fontSize={10}`, `wrapperStyle={{ fontSize: 11 }}`) em 12 telas de relatório/telemetria, e o `font-size: 0.7rem` do rótulo de tabela em card (`index.css:740`) foi para `0.75rem`. Exceções conscientes: `fontSize: 7` da tabela exportada em PDF (`AdminTelemetriaPage`) e os rótulos de anotação do `sparkline` (SVG de ~40 px, com o mesmo número escrito no cartão).
+- **Evidência:** `rg -n "text-\\[(7|8|9|10|11)px\\]" src` retorna 0; guardas em `src/__tests__/a11y-estatica.test.ts` (classe Tailwind e `fontSize` de gráfico) — falham se voltar fonte abaixo de 12 px. `vitest src/components src/pages src/__tests__` = 71 arquivos / 547 testes verdes.
 
 ### 121 — [F] Contraste AA
 - [ ] Auditar `text-muted-foreground` em fundo claro/escuro (`tailwind.config.ts` tokens) e badges coloridas; ajustar tokens para ≥ 4.5:1.
