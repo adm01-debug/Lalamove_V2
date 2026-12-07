@@ -252,6 +252,10 @@ jobs:
       # nunca foi registrada passava liso. Esta guarda comeca pelo disco.
       - name: Nenhuma Edge Function nova sem contrato
         run: node scripts/ci/check-edge-contracts.mjs
+      # Etapa 160: VITE_* lida em src e ausente do .env.example (ou o inverso)
+      # deixa quem clona sem saber qual variavel falta.
+      - name: .env.example em dia com o src
+        run: node scripts/ci/check-env-example.mjs
 
   # Etapa 111 (M-032): a migration era aplicada a mao, digitando o nome do arquivo,
   # enquanto o codigo subia sozinho no merge. Esquecer nao dava erro: dava codigo novo
