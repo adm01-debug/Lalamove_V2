@@ -28,33 +28,6 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { qk } from '@/lib/queryKeys';
 
-const severityStyles = {
-  INFO: {
-    bg: 'bg-info/10',
-    border: 'border-info/30',
-    icon: 'text-info',
-    badge: 'info' as const,
-    gradient: 'from-info/20 via-info/10 to-transparent',
-    glow: 'shadow-info/20',
-  },
-  WARNING: {
-    bg: 'bg-warning/10',
-    border: 'border-warning/30',
-    icon: 'text-warning',
-    badge: 'warning' as const,
-    gradient: 'from-warning/20 via-warning/10 to-transparent',
-    glow: 'shadow-warning/20',
-  },
-  CRITICAL: {
-    bg: 'bg-destructive/10',
-    border: 'border-destructive/30',
-    icon: 'text-destructive',
-    badge: 'destructive' as const,
-    gradient: 'from-destructive/20 via-destructive/10 to-transparent',
-    glow: 'shadow-destructive/20',
-  },
-};
-
 export function AlertsPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
