@@ -280,7 +280,16 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
         // que estava lendo. Atualiza o conteudo da instancia aberta no lugar.
         const popupAberto = existingDriverMarker.getPopup();
         if (popupAberto?.isOpen()) {
+          // Etapa 124: `setDOMContent` troca os nós e o foco cai no body; devolve ao
+          // botão que estava em uso para quem navega por teclado não perder a posição.
+          const acaoEmFoco = (document.activeElement as HTMLElement | null)?.dataset?.action;
           popupAberto.setDOMContent(criarConteudoDriverPopup(tracking));
+          if (acaoEmFoco) {
+            popupAberto
+              .getElement()
+              ?.querySelector<HTMLButtonElement>(`[data-action="${acaoEmFoco}"]`)
+              ?.focus();
+          }
         }
       } else {
         const el = createDriverMarkerElement(tracking, isSelected, effectiveDensity);
