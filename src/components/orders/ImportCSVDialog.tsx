@@ -211,8 +211,18 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
         <div className="space-y-4">
           {/* File Upload */}
           <div 
+            role="button"
+            tabIndex={importing ? -1 : 0}
+            aria-disabled={importing}
             className="border-2 border-dashed border-border/50 rounded-xl p-6 text-center hover:border-primary/50 transition-colors cursor-pointer"
             onClick={() => { if (!importing) fileInputRef.current?.click(); }}
+            onKeyDown={(e) => {
+              if (e.target !== e.currentTarget) return;
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (!importing) fileInputRef.current?.click();
+              }
+            }}
           >
             <input
               ref={fileInputRef}

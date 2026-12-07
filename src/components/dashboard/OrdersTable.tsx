@@ -95,10 +95,19 @@ function OrderCard({
         isSelected && "ring-2 ring-primary border-primary/50 bg-primary/5 shadow-lg"
       )}
       onClick={() => onViewDetails?.(order)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          onViewDetails?.(order);
+        }
+      }}
     >
-      <div className="absolute top-3 left-3 z-10" onClick={(e) => e.stopPropagation()}>
+      <div className="absolute top-3 left-3 z-10">
         <Checkbox 
           checked={isSelected} 
+          onClick={(e) => e.stopPropagation()}
           onCheckedChange={(checked) => onSelect(checked as boolean)}
           className="rounded-md border-primary/20 data-[state=checked]:bg-primary"
         />

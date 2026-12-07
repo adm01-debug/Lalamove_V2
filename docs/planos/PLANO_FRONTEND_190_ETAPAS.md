@@ -568,9 +568,10 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ## Bloco 5 — Acessibilidade (111–135)
 
-### 111 — [C] `eslint-plugin-jsx-a11y` ligado
-- [ ] `eslint.config.js`: `jsx-a11y/recommended` (como `warn` na 1ª PR, `error` após zerar); `lint:a11y` do `package.json:12` passa a ser o lint normal.
-- **Evidência:** `npx eslint src` lista as regras `jsx-a11y/*`.
+### 111 — [C] `eslint-plugin-jsx-a11y` ligado ✅
+- [x] `eslint.config.js`: `jsx-a11y/recommended` (como `warn` na 1ª PR, `error` após zerar); `lint:a11y` do `package.json:12` passa a ser o lint normal.
+- [x] Zeradas as 30 violacoes iniciais (18 corrigidas no codigo, 12 de `no-autofocus` mantidas em `warn` porque o foco no primeiro campo de dialogo/codigo 2FA e o fluxo esperado).
+- **Evidência:** `npx eslint src` lista as regras `jsx-a11y/*`; rodada final: 0 erro, 111 warnings pre-existentes + 7 `jsx-a11y/no-autofocus` em `warn`.
 
 ### 112 — [F] Nome acessível nos 44 botões só com ícone
 - [ ] `aria-label` (ou `<span className="sr-only">`) em `RiskRulesPage.tsx:305, 312`, `HeatmapControls.tsx:101-107`, `LiveMapPage.tsx:253`, `ReportsPage.tsx:75`, `GeoBlockingPage.tsx:367`, `RolesPage.tsx:243`, `RateLimitDashboardPage.tsx:323, 388`, `DriversPage.tsx:178`, `DriverCard.tsx:104`, `CoordinateInput.tsx:28`, `Header.tsx:345`, `Sidebar.tsx:159`, `MobileBottomNav.tsx:201`, `PasskeySettings.tsx:194-251`, `MFASettings.tsx:112`, `MFAEnroll.tsx:137`, `AIRouteChatbot.tsx:120-243`, `floating-action-button.tsx:145, 192`, `keyboard-shortcuts-help.tsx:132`.

@@ -46,21 +46,21 @@ export function EvaluationDetailsPanel({ evaluation }: { evaluation: DriverEvalu
         {/* Header Info */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="text-sm text-muted-foreground">Motorista</label>
+            <span className="text-sm text-muted-foreground">Motorista</span>
             <p className="font-medium">{evaluation.drivers?.name || 'Desconhecido'}</p>
           </div>
           <div>
-            <label className="text-sm text-muted-foreground">Data da Avaliação</label>
+            <span className="text-sm text-muted-foreground">Data da Avaliação</span>
             <p className="font-medium">
               {format(new Date(evaluation.evaluated_at), "dd/MM/yyyy HH:mm:ss", { locale: ptBR })}
             </p>
           </div>
           <div>
-            <label className="text-sm text-muted-foreground">Order ID</label>
+            <span className="text-sm text-muted-foreground">Order ID</span>
             <p className="font-mono text-sm">{evaluation.order_id || '-'}</p>
           </div>
           <div>
-            <label className="text-sm text-muted-foreground">Trigger</label>
+            <span className="text-sm text-muted-foreground">Trigger</span>
             <Badge variant="outline">{evaluation.triggered_by}</Badge>
           </div>
         </div>

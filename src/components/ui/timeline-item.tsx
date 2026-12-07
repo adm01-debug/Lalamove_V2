@@ -168,6 +168,19 @@ export function TimelineItem({
         isLast && 'pb-0',
       )}
       onClick={event.onClick}
+      role={event.onClick ? 'button' : undefined}
+      tabIndex={event.onClick ? 0 : undefined}
+      onKeyDown={
+        event.onClick
+          ? (e) => {
+              if (e.target !== e.currentTarget) return;
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                event.onClick?.();
+              }
+            }
+          : undefined
+      }
     >
       {!isLast && (
         <div

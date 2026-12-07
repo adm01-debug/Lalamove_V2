@@ -200,7 +200,6 @@ export function Sidebar() {
         'relative flex flex-col h-screen border-r border-border/30 transition-all duration-300',
         collapsed ? 'w-20' : 'w-64',
       )}
-      aria-expanded={!collapsed}
       aria-label="Menu lateral de navegação"
     >
       <div className="absolute inset-0 bg-background/80 backdrop-blur-xl" />
@@ -346,6 +345,7 @@ export function Sidebar() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setCollapsed(!collapsed)}
+                aria-expanded={!collapsed}
                 aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
                 className="w-full justify-center bg-secondary/30 hover:bg-secondary/50 rounded-lg"
               >
