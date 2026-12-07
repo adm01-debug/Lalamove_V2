@@ -24,18 +24,8 @@ export { QuickActionsPanel, WelcomeBanner } from './DashboardQuickActions';
 interface DashboardHeroSectionProps {
   stats: DashboardStats | null;
   isLoading?: boolean;
-}
-
-function generateSparklineData(currentValue: number, variance: number = 0.2, points: number = 12): number[] {
-  const data: number[] = [];
-  let value = currentValue * (1 - variance);
-  for (let i = 0; i < points - 1; i++) {
-    const change = (Math.random() - 0.5) * currentValue * variance * 0.5;
-    value = Math.max(0, value + change);
-    data.push(Math.round(value));
-  }
-  data.push(currentValue);
-  return data;
+  /** Etapa 142: serie diaria real de pedidos (hooks/useDashboardStats). */
+  ordersByDay?: { dia: string; pedidos: number; entregues: number }[];
 }
 
 function calculateTrend(data: number[]): { direction: 'up' | 'down' | 'neutral'; percentage: number } {
@@ -132,18 +122,18 @@ function EnhancedMetricCard({
   );
 }
 
-export function DashboardHeroSection({ stats, isLoading }: DashboardHeroSectionProps) {
+export function DashboardHeroSection({ stats, isLoading, ordersByDay }: DashboardHeroSectionProps) {
   const navigate = useNavigate();
+  // So a serie de pedidos tem historico real no banco. Entregas ativas, on-time e
+  // tempo medio nao tem serie diaria armazenada -- antes inventavam uma com
+  // Math.random(), o que desenhava uma tendencia que nunca existiu.
   const sparklines = useMemo(() => {
-    if (!stats) return null;
+    if (!ordersByDay || ordersByDay.length < 2) return null;
     return {
-      orders: generateSparklineData(stats.totalOrders, 0.3, 12),
-      deliveries: generateSparklineData(stats.activeDeliveries, 0.4, 12),
-      onTime: generateSparklineData(stats.onTimeRate, 0.1, 12),
-      avgTime: generateSparklineData(stats.avgDeliveryTime, 0.2, 12),
-      completed: generateSparklineData(stats.completedToday, 0.25, 8),
+      orders: ordersByDay.map((ponto) => ponto.pedidos),
+      completed: ordersByDay.map((ponto) => ponto.entregues),
     };
-  }, [stats]);
+  }, [ordersByDay]);
 
   if (isLoading || !stats) {
     return (
@@ -156,10 +146,10 @@ export function DashboardHeroSection({ stats, isLoading }: DashboardHeroSectionP
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <EnhancedMetricCard title="Pedidos Hoje" value={stats.totalOrders} icon={Package} color="primary" sparklineData={sparklines?.orders} onClick={() => navigate('/orders')} comparison="vs. ontem" index={0} />
-        <EnhancedMetricCard title="Entregas Ativas" value={stats.activeDeliveries} icon={Truck} color="info" sparklineData={sparklines?.deliveries} onClick={() => navigate('/map')} comparison="em tempo real" index={1} />
-        <EnhancedMetricCard title="Taxa On-Time" value={stats.onTimeRate} format="percentage" icon={Target} color={stats.onTimeRate >= 90 ? 'success' : stats.onTimeRate >= 70 ? 'warning' : 'destructive'} sparklineData={sparklines?.onTime} onClick={() => navigate('/sla')} comparison="meta: 95%" index={2} />
-        <EnhancedMetricCard title="Tempo Médio" value={stats.avgDeliveryTime} format="time" icon={Clock} color="success" sparklineData={sparklines?.avgTime} onClick={() => navigate('/delivery-metrics')} comparison="últimas 4h" index={3} />
+        <EnhancedMetricCard title="Pedidos (30d)" value={stats.totalOrders} icon={Package} color="primary" sparklineData={sparklines?.orders} onClick={() => navigate('/orders')} comparison="últimos 14 dias" index={0} />
+        <EnhancedMetricCard title="Entregas Ativas" value={stats.activeDeliveries} icon={Truck} color="info" onClick={() => navigate('/map')} comparison="em tempo real" index={1} />
+        <EnhancedMetricCard title="Taxa On-Time" value={stats.onTimeRate} format="percentage" icon={Target} color={stats.onTimeRate >= 90 ? 'success' : stats.onTimeRate >= 70 ? 'warning' : 'destructive'} onClick={() => navigate('/sla')} comparison="meta: 95%" index={2} />
+        <EnhancedMetricCard title="Tempo Médio" value={stats.avgDeliveryTime} format="time" icon={Clock} color="success" onClick={() => navigate('/delivery-metrics')} comparison="30 dias" index={3} />
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

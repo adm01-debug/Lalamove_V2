@@ -39,9 +39,6 @@ const vehicleLabels: Record<string, string> = {
   MOTORCYCLE: 'Moto', CAR: 'Carro', VAN: 'Van', TRUCK: 'Caminhão',
 };
 
-const generatePerformanceData = (base: number): number[] =>
-  Array.from({ length: 12 }, () => Math.max(0, Math.min(100, base + (Math.random() - 0.5) * 20)));
-
 export function DriverProfileModal({ driver, open, onOpenChange, onApprove, onBlock, onWhitelist, onBlacklist }: DriverProfileModalProps) {
   const [activeTab, setActiveTab] = useState('overview');
   if (!driver) return null;
@@ -50,7 +47,6 @@ export function DriverProfileModal({ driver, open, onOpenChange, onApprove, onBl
   const completionRate = driver.totalDeliveries > 0 ? (driver.completedDeliveries / driver.totalDeliveries) * 100 : 0;
   const failedDeliveries = driver.totalDeliveries - driver.completedDeliveries;
   const failureRate = driver.totalDeliveries > 0 ? (failedDeliveries / driver.totalDeliveries) * 100 : 0;
-  const performanceData = generatePerformanceData(completionRate);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -122,10 +118,10 @@ export function DriverProfileModal({ driver, open, onOpenChange, onApprove, onBl
           </div>
           <div className="overflow-y-auto max-h-[calc(90vh-280px)] p-6">
             <TabsContent value="overview" className="mt-0">
-              <OverviewTab driver={driver} completionRate={completionRate} failureRate={failureRate} failedDeliveries={failedDeliveries} performanceData={performanceData} />
+              <OverviewTab driver={driver} completionRate={completionRate} failureRate={failureRate} failedDeliveries={failedDeliveries} />
             </TabsContent>
             <TabsContent value="performance" className="mt-0">
-              <PerformanceTab driver={driver} completionRate={completionRate} failureRate={failureRate} failedDeliveries={failedDeliveries} performanceData={performanceData} />
+              <PerformanceTab driver={driver} completionRate={completionRate} failureRate={failureRate} failedDeliveries={failedDeliveries} />
             </TabsContent>
             <TabsContent value="history" className="mt-0">
               <HistoryTab driver={driver} />

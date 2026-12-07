@@ -330,7 +330,7 @@ export function DashboardRedesigned() {
       <UAPIStatusCards />
 
       {/* Hero Metrics Section */}
-      <DashboardHeroSection stats={displayStats} />
+      <DashboardHeroSection stats={displayStats} ordersByDay={stats?.ordersByDay} />
 
       {/* HERO SECTION - Critical Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-4">

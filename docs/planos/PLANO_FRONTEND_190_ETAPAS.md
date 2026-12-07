@@ -686,8 +686,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "toFixed\\(2\\)|R\\$ \\$\\{|toLocaleString\\(\\)" src` retorna 0.
 
 ### 142 — [F] Dados simulados fora da produção
-- [ ] `MapHUD.tsx:46-49` (bateria/sinal/temperatura), `DashboardHeroSection.tsx:29-38` (sparkline), `DriverProfileModal.tsx:42-43`: remover ou ligar a dado real (telemetria do motorista, série de pedidos por dia, avaliações); nunca `Math.random()` em componente de produção.
-- **Evidência:** `rg -n "Math.random" src/components src/pages` retorna 0.
+- [x] `MapHUD.tsx` (bateria/sinal/temperatura), `DashboardHeroSection.tsx` (sparkline), `DriverProfileModal.tsx` (série de performance): removidos ou ligados a dado real.
+- **Evidência:** `Math.random` em produção resta só em `ErrorBoundary.tsx:48` (ID de correlação do erro, uso legítimo); nos outros arquivos só aparece em comentário explicando a remoção. O `MapHUD` mostra a idade do último ping de GPS (`d057db1c`). O hero passou a desenhar a **série diária real** de pedidos dos últimos 14 dias, contada de `lalamove_orders.created_at` no fuso de São Paulo, com dia vazio valendo zero; os KPIs que não têm série histórica no banco não desenham mais gráfico de tendência. O modal do motorista trocou a série de 12 pontos aleatórios pelo desempenho acumulado real. Corrigidos também dois rótulos mentirosos: "Pedidos Hoje" mostrava o total de 30 dias e "Tempo Médio" dizia "últimas 4h" com base em 30 dias.
 
 ### 143 — [F] Tabelas responsivas
 - [ ] Todo `<Table>` dentro de `div.overflow-x-auto` e, abaixo de `md`, versão em cards para `OrdersTable`, `DriversPage`, `WebhooksPage`, `AdminTelemetriaPage`.
