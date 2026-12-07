@@ -1,0 +1,55 @@
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+// Etapas 129, 130 e 131: guardas para o que nao pode voltar.
+// - toda <img> precisa de alt (significativo ou vazio quando decorativa);
+// - nada de tabIndex positivo (quebra a ordem natural de tabulacao);
+// - nada de maximum-scale/user-scalable=no (impede o zoom por pinca).
+
+const SRC = join(process.cwd(), "src");
+
+function listarTsx(dir: string): string[] {
+  return readdirSync(dir).flatMap((nome) => {
+    const caminho = join(dir, nome);
+    if (statSync(caminho).isDirectory()) return listarTsx(caminho);
+    return caminho.endsWith(".tsx") ? [caminho] : [];
+  });
+}
+
+function linhasCom(regex: RegExp): string[] {
+  return listarTsx(SRC).flatMap((caminho) => {
+    const conteudo = readFileSync(caminho, "utf8");
+    return conteudo
+      .split("\n")
+      .map((linha, indice) => ({ linha, numero: indice + 1 }))
+      .filter(({ linha }) => regex.test(linha))
+      .map(({ linha, numero }) => `${caminho.replace(SRC, "src")}:${numero} ${linha.trim()}`);
+  });
+}
+
+describe("etapas 129/130/131 - guardas de acessibilidade estatica", () => {
+  it("nenhum tabIndex positivo em src", () => {
+    expect(linhasCom(/tabIndex=\{[1-9]/)).toEqual([]);
+  });
+
+  it("toda <img> tem alt, inclusive multilinha", () => {
+    const semAlt = listarTsx(SRC).flatMap((caminho) => {
+      const conteudo = readFileSync(caminho, "utf8");
+      return [...conteudo.matchAll(/<img\b((?:[^<>{}]|\{[^{}]*\})*)>/g)]
+        .filter((ocorrencia) => !/alt=/.test(ocorrencia[1]))
+        .map((ocorrencia) => {
+          const numero = conteudo.slice(0, ocorrencia.index).split("\n").length;
+          return `${caminho.replace(SRC, "src")}:${numero}`;
+        });
+    });
+    expect(semAlt).toEqual([]);
+  });
+
+  it("index.html permite zoom no celular", () => {
+    const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
+    expect(html).not.toMatch(/maximum-scale/);
+    expect(html).not.toMatch(/user-scalable\s*=\s*no/);
+  });
+});

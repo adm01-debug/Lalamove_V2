@@ -641,16 +641,19 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `Toaster` com `aria-live="polite"`; loaders de página com `role="status"` e texto `sr-only` "Carregando".
 - **Evidência:** leitor de tela anuncia "Pedido criado".
 
-### 129 — [F] Textos alternativos
-- [ ] Todas as `<img>` com `alt` significativo ou `alt=""` decorativo; ícones Lucide decorativos com `aria-hidden`.
+### 129 — [x] [F] Textos alternativos
+- [x] Todas as `<img>` com `alt` significativo ou `alt=""` decorativo; ícones Lucide decorativos com `aria-hidden`.
+  **Entregue:** auditoria das 10 `<img>` de `src` = 0 sem `alt` (inclusive multilinha); guarda em `src/__tests__/a11y-estatica.test.ts`.
 - **Evidência:** axe sem "image-alt".
 
-### 130 — [F] Zoom e viewport
-- [ ] `index.html:5`: remover `maximum-scale`; nada de `user-scalable=no`.
+### 130 — [x] [F] Zoom e viewport
+- [x] `index.html:5`: `maximum-scale` removido; sem `user-scalable=no`.
+  **Entregue:** `content="width=device-width, initial-scale=1.0"` + guarda que falha se `maximum-scale` voltar.
 - **Evidência:** pinça dá zoom no celular.
 
-### 131 — [F] Ordem de tabulação e `tabIndex` positivos
-- [ ] `rg -n "tabIndex=\\{[1-9]" src` → 0; ordem visual = ordem DOM nas sidebars.
+### 131 — [x] [F] Ordem de tabulação e `tabIndex` positivos
+- [x] `rg -n "tabIndex=\\{[1-9]" src` → 0; ordem visual = ordem DOM nas sidebars.
+  **Entregue:** varredura = 0 ocorrencia; guarda no mesmo teste estatico.
 - **Evidência:** `jsx-a11y/tabindex-no-positive` = 0.
 
 ### 132 — [F] Mensagens de erro ligadas ao campo
