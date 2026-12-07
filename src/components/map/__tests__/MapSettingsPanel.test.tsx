@@ -156,7 +156,14 @@ describe('MapSettingsPanel Integration', () => {
       fireEvent.click(resetOffRoute);
     });
 
-    expect(global.window.confirm).toHaveBeenCalled();
+    // Etapa 139: a confirmacao e um AlertDialog acessivel, nao window.confirm.
+    expect(global.window.confirm).not.toHaveBeenCalled();
+
+    const confirmar = await result.findByRole('button', { name: 'Confirmar' });
+    await act(async () => {
+      fireEvent.click(confirmar);
+    });
+
     expect(mockSetOffRouteThreshold).toHaveBeenCalledWith(500);
   });
 

@@ -25,6 +25,17 @@ import {
   FileWarning,
   Wallet,
 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { cn } from '@/lib/utils';
 import {
   useUpdateAlertConfiguration,
@@ -366,23 +377,33 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
             >
               <Edit className="w-4 h-4" />
             </Button>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => {
-                if (
-                  window.confirm(
-                    `Excluir a configuração de ${alertTypeLabels[config.alert_type] || config.alert_type}? O alerta para de ser notificado.`,
-                  )
-                )
-                  deleteMutation.mutate(config.id);
-              }}
-              disabled={deleteMutation.isPending}
-              title="Excluir configuração"
-              className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive"
-            >
-              <Trash2 className="w-4 h-4" />
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  disabled={deleteMutation.isPending}
+                  title="Excluir configuração"
+                  className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Excluir configuração</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    {`Excluir a configuração de ${alertTypeLabels[config.alert_type] || config.alert_type}? O alerta para de ser notificado.`}
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                  <AlertDialogAction onClick={() => deleteMutation.mutate(config.id)}>
+                    Excluir
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
             <Button
               variant={config.is_enabled ? 'outline' : 'gradient'}
               size="sm"

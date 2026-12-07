@@ -5,6 +5,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useMapSettings } from '@/hooks/useMapSettings';
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 interface MapSettingsPanelProps {
   show: boolean;
@@ -30,6 +40,8 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
   
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Etapa 139: confirmacao destrutiva em AlertDialog acessivel, no lugar de window.confirm.
+  const [confirmacao, setConfirmacao] = useState<{ titulo: string; descricao: string; acao: () => void } | null>(null);
 
   // O contexto 'default' usa o que o usuario escolheu; override so existe por contexto
   useEffect(() => {
@@ -88,24 +100,32 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
   };
   
   const handleReset = () => {
-    if (window.confirm("Deseja resetar para os valores padrão do Guardian?")) {
-      resetToDefaults();
-      toast.success("Valores Restaurados", {
-        description: "Os limites foram resetados para o padrão de fábrica.",
-      });
-    }
+    setConfirmacao({
+      titulo: "Resetar configuracoes",
+      descricao: "Deseja resetar para os valores padrao do Guardian?",
+      acao: () => {
+        resetToDefaults();
+        toast.success("Valores Restaurados", {
+          description: "Os limites foram resetados para o padrão de fábrica.",
+        });
+      },
+    });
   };
 
   const handleResetItem = (item: 'threshold' | 'stop' | 'geofence') => {
-    if (window.confirm(`Deseja resetar este item para o padrão?`)) {
-      if (item === 'threshold') setOffRouteThreshold(500);
-      if (item === 'stop') setStoppedThreshold(15);
-      if (item === 'geofence') setGeofenceRadius(300);
-      
-      toast.success("Valor Restaurado", {
-        description: "O limite individual foi resetado.",
-      });
-    }
+    setConfirmacao({
+      titulo: "Resetar limite",
+      descricao: "Deseja resetar este item para o padrao?",
+      acao: () => {
+        if (item === 'threshold') setOffRouteThreshold(500);
+        if (item === 'stop') setStoppedThreshold(15);
+        if (item === 'geofence') setGeofenceRadius(300);
+
+        toast.success("Valor Restaurado", {
+          description: "O limite individual foi resetado.",
+        });
+      },
+    });
   };
 
   if (!show) return null;
@@ -300,6 +320,26 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
           </div>
         </div>
       </motion.div>
+
+      <AlertDialog open={confirmacao !== null} onOpenChange={(aberto) => { if (!aberto) setConfirmacao(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirmacao?.titulo ?? 'Confirmar'}</AlertDialogTitle>
+            <AlertDialogDescription>{confirmacao?.descricao ?? ''}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                confirmacao?.acao();
+                setConfirmacao(null);
+              }}
+            >
+              Confirmar
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </AnimatePresence>
   );
 }

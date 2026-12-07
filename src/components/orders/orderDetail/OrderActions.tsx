@@ -9,6 +9,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
+  AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -296,27 +297,44 @@ export function OrderActions({
                   ))}
                 </SelectContent>
               </Select>
-              <Button
-                size="sm"
-                variant="destructive"
-                onClick={() => {
-                  if (!order.driverId || !changeDriverReason) return;
-                  if (confirm('Confirmar solicitação de troca de motorista?')) {
-                    changeDriverMutation.mutate({
-                      orderId: order.lalamoveId,
-                      driverId: order.driverId,
-                      reason: changeDriverReason,
-                    });
-                  }
-                }}
-                disabled={changeDriverMutation.isPending || !changeDriverReason}
-              >
-                {changeDriverMutation.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  'Confirmar Troca'
-                )}
-              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    disabled={changeDriverMutation.isPending || !changeDriverReason}
+                  >
+                    {changeDriverMutation.isPending ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      'Confirmar Troca'
+                    )}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Trocar motorista</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Confirmar solicitação de troca de motorista?
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => {
+                        if (!order.driverId || !changeDriverReason) return;
+                        changeDriverMutation.mutate({
+                          orderId: order.lalamoveId,
+                          driverId: order.driverId,
+                          reason: changeDriverReason,
+                        });
+                      }}
+                    >
+                      Confirmar Troca
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
               <Button size="sm" variant="ghost" onClick={() => setShowChangeDriver(false)}>
                 Cancelar
               </Button>

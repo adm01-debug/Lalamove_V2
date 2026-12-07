@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, createContext, useContext, ReactNode, forwardRef } from 'react';
 import { Trophy, Star, Zap, Shield, Clock, TrendingUp, CheckCircle2, Award, Medal, Target } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useAuth } from '@/hooks/useAuth';
 
 // Achievement types
@@ -289,10 +289,14 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
     }
   }, [totalPoints, pointsKey]);
 
+  // Etapa 117: com "reduzir movimento" ligado no SO, nenhuma animacao JS roda.
+  const reduzirMovimento = useReducedMotion();
+
   const triggerConfetti = useCallback(() => {
+    if (reduzirMovimento) return;
     setShowConfetti(true);
     setTimeout(() => setShowConfetti(false), 3000);
-  }, []);
+  }, [reduzirMovimento]);
 
   const unlockAchievement = useCallback((id: AchievementId) => {
     if (unlockedAchievements.has(id)) return;
