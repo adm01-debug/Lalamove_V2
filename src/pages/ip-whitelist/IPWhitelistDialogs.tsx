@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { FormField } from '@/components/ui/form-field';
 import { Textarea } from '@/components/ui/textarea';
 import { Shield, AlertTriangle } from 'lucide-react';
 import {
@@ -46,43 +46,45 @@ export function AddEditIPDialog({
         </DialogHeader>
 
         <div className="space-y-4 py-4">
-          <div className="space-y-2">
-            <Label htmlFor="ip_address">Endereço IP *</Label>
-            <Input
-              id="ip_address"
-              placeholder="192.168.1.1 ou 2001:db8::1"
-              value={formData.ip_address}
-              onChange={(e) => setFormData(prev => ({ ...prev, ip_address: e.target.value }))}
-              className={errors.ip_address ? 'border-destructive' : ''}
-            />
-            {errors.ip_address && <p className="text-xs text-destructive">{errors.ip_address}</p>}
-          </div>
+          <FormField label="Endereço IP" error={errors.ip_address} required>
+            {(field) => (
+              <Input
+                {...field}
+                placeholder="192.168.1.1 ou 2001:db8::1"
+                value={formData.ip_address}
+                onChange={(e) => setFormData(prev => ({ ...prev, ip_address: e.target.value }))}
+                className={errors.ip_address ? 'border-destructive' : ''}
+              />
+            )}
+          </FormField>
 
-          <div className="space-y-2">
-            <Label htmlFor="description">Descrição *</Label>
-            <Textarea
-              id="description"
-              placeholder="Ex: Escritório principal, VPN corporativa..."
-              value={formData.description}
-              onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
-              className={errors.description ? 'border-destructive' : ''}
-            />
-            {errors.description && <p className="text-xs text-destructive">{errors.description}</p>}
-          </div>
+          <FormField label="Descrição" error={errors.description} required>
+            {(field) => (
+              <Textarea
+                {...field}
+                placeholder="Ex: Escritório principal, VPN corporativa..."
+                value={formData.description}
+                onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
+                className={errors.description ? 'border-destructive' : ''}
+              />
+            )}
+          </FormField>
 
-          <div className="space-y-2">
-            <Label htmlFor="cidr_range">CIDR Range (opcional)</Label>
-            <Input
-              id="cidr_range"
-              placeholder="Ex: 192.168.1.0/24"
-              value={formData.cidr_range}
-              onChange={(e) => setFormData(prev => ({ ...prev, cidr_range: e.target.value }))}
-              className={errors.cidr_range ? 'border-destructive' : ''}
-            />
-            {errors.cidr_range
-              ? <p className="text-xs text-destructive">{errors.cidr_range}</p>
-              : <p className="text-xs text-muted-foreground">Para permitir uma faixa de IPs, use notação CIDR</p>}
-          </div>
+          <FormField
+            label="CIDR Range (opcional)"
+            error={errors.cidr_range}
+            hint="Para permitir uma faixa de IPs, use notação CIDR"
+          >
+            {(field) => (
+              <Input
+                {...field}
+                placeholder="Ex: 192.168.1.0/24"
+                value={formData.cidr_range}
+                onChange={(e) => setFormData(prev => ({ ...prev, cidr_range: e.target.value }))}
+                className={errors.cidr_range ? 'border-destructive' : ''}
+              />
+            )}
+          </FormField>
         </div>
 
         <DialogFooter>
