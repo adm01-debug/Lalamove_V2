@@ -112,8 +112,8 @@ describe('componentes e hooks da etapa 168 (LiveMap)', () => {
       />,
     );
     expect(screen.getAllByText('02')).toHaveLength(2);
-    expect(screen.getByText('01 PARADOS')).toBeInTheDocument();
-    expect(screen.getByText('40 KM/H')).toBeInTheDocument();
+    expect(screen.getByText('01 PARADOS')).toBeTruthy();
+    expect(screen.getByText('40 KM/H')).toBeTruthy();
   });
 
   it('LiveMapMetricsHud usa travessao quando nao ha veiculo em movimento', () => {
@@ -124,7 +124,7 @@ describe('componentes e hooks da etapa 168 (LiveMap)', () => {
         stoppedAlerts={new Map()}
       />,
     );
-    expect(screen.getByText('—')).toBeInTheDocument();
+    expect(screen.getByText('—')).toBeTruthy();
   });
 
   it('LiveMapControlBar dispara cada alternancia', () => {
@@ -169,7 +169,7 @@ describe('componentes e hooks da etapa 168 (LiveMap)', () => {
   it('LiveMapRasterWarning fecha ao acionar o botao', () => {
     const onDismiss = vi.fn();
     const { container, rerender } = render(<LiveMapRasterWarning show onDismiss={onDismiss} />);
-    expect(screen.getByText('Provedor de mapa indisponível')).toBeInTheDocument();
+    expect(screen.getByText('Provedor de mapa indisponível')).toBeTruthy();
     fireEvent.click(container.querySelector('button')!);
     expect(onDismiss).toHaveBeenCalled();
     rerender(<LiveMapRasterWarning show={false} onDismiss={onDismiss} />);
@@ -178,8 +178,8 @@ describe('componentes e hooks da etapa 168 (LiveMap)', () => {
 
   it('LiveMapTokenError exibe o motivo e a instrucao de configuracao', () => {
     render(<LiveMapTokenError error="Token ausente" className="minha-classe" />);
-    expect(screen.getByText('Token ausente')).toBeInTheDocument();
-    expect(screen.getByText('Configure MAPBOX_ACCESS_TOKEN')).toBeInTheDocument();
+    expect(screen.getByText('Token ausente')).toBeTruthy();
+    expect(screen.getByText('Configure MAPBOX_ACCESS_TOKEN')).toBeTruthy();
     expect(document.querySelector('.minha-classe')).not.toBeNull();
   });
 
