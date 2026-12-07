@@ -708,9 +708,17 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `@axe-core/playwright` em `e2e/a11y.e2e.ts` para `/auth`, `/dashboard`, `/orders`, `/live-map`, `/approvals`, `/settings`; falha em violações `serious`/`critical`.
 - **Evidência:** spec verde no CI.
 
-### 135 — [F] Modo alto contraste e tema respeitam o SO
-- [ ] `prefers-contrast: more` → tokens de borda/texto reforçados; `prefers-color-scheme` como padrão inicial do tema.
+### 135 — [x] [F] Modo alto contraste e tema respeitam o SO
+- [x] `prefers-contrast: more` → tokens de borda/texto reforçados; `prefers-color-scheme` como padrão inicial do tema.
 - **Evidência:** alternar no SO muda a app sem reload.
+
+**Entregue**
+- `src/index.css`: novo bloco `@media (prefers-contrast: more)` que aplica, no tema claro (`:root`) e escuro (`.dark`), `--border: 0 0% 30%` / `--input: 0 0% 30%` / `--muted-foreground: 0 0% 30%` (claro) e `0 0% 75%` / `0 0% 75%` / `0 0% 80%` (escuro) — **mesmos valores** do modo manual `html[data-high-contrast='true']`, então não existe segunda verdade de cor.
+- `prefers-color-scheme` já era o padrão inicial do tema (`src/hooks/useTheme.ts`, `mode: 'auto'` + listener `matchMedia('(prefers-color-scheme: dark)')`): nada a fazer, e nada sobrescreve a escolha manual do usuário.
+- `src/lib/wcag.ts`: cálculo de contraste WCAG a partir dos tokens HSL (`hslParaRgb`, `luminancia`, `contraste`, `parseTokens`, `bloco`) — reaproveitável por qualquer guarda de cor.
+- `src/__tests__/contraste-alto.test.ts`: 16 casos. Falha se o bloco `@media (prefers-contrast: more)` desaparecer, se algum dos três tokens faltar em claro ou escuro, ou se os valores divergirem do modo manual. Mede: `muted-foreground` sobre `background`/`muted`/`card` ≥ **7:1** (AAA) nos dois temas; `border`/`input` sobre `background`/`card` ≥ **3:1** (contorno de componente).
+- Medido: claro `muted-foreground` 7.4–8.5:1 e borda 7.9–8.5:1; escuro `muted-foreground` 8.1–12.1:1 e borda 8.1–10.6:1.
+- `npx tsc` 0 erros; `eslint` 0 nos dois arquivos; `vitest src/__tests__ src/lib` = **49 arquivos / 910 testes verdes**; `npm run build` OK; `bundle-budget.mjs` OK (JS 426.6/428, CSS 20.2/20.6, maior chunk 485.2/486.5, assets 2002.1/2003.5).
 
 ## Bloco 6 — UX, formulários e responsividade (136–155)
 
@@ -996,4 +1004,5 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 22/11/2026 | 12/190 | Bloco 1: **as 26 Edge Functions com entrada passaram a validar payload** (etapas 21–31 e 37). `job-worker` valida só o envelope de propósito (um 422 antes de `processJob` deixaria o job preso na fila) e `lalamove-api`/`lalamove-uapi` validam o input mesclado query+corpo, porque é assim que o gateway chama. 213 testes de contrato verdes. Faltam 32–36 e 38–45. |
 | 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
+| 08/12/2026 | 106/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 107, 134, 138 em PR aberta. |
 | 08/12/2026 | 106/190 | Etapa 106 entregue: 35 consultas com `select('*')` de `src/hooks` e `src/services` passaram a colunas explicitas, com poda real em `lalamove_orders` (72 -> 8 colunas) e no relatorio de motoristas (36 -> 1). Guarda `scripts/db-audit/select-star.test.mjs` impede reintroducao; `vitest` completo 182 arquivos / 1941 testes verdes. Restam os blocos de formularios (136-137), service worker (105) e a quebra dos componentes grandes (166-169). |
