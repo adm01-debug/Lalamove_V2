@@ -91,7 +91,7 @@ async function criarEstado(papel: PapelE2E): Promise<boolean> {
       2,
     ),
   );
-  console.log(`[e2e] ${papel}: sessão gerada`);
+  console.warn(`[e2e] ${papel}: sessão gerada`);
   return true;
 }
 
@@ -101,6 +101,6 @@ export default async function globalSetup(): Promise<void> {
     if (await criarEstado(papel)) gerados.push(papel);
   }
   if (gerados.length === 0) {
-    console.log('[e2e] nenhuma sessão por papel gerada — specs autenticados ficam pulados');
+    console.warn('[e2e] nenhuma sessão por papel gerada — specs autenticados ficam pulados');
   }
 }
