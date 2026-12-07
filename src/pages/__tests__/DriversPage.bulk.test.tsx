@@ -156,3 +156,32 @@ describe('DriversPage — acao em massa', () => {
     expect(ids).toEqual(['d1', 'd2']);
   });
 });
+
+describe('DriversPage — busca com debounce (etapa 534)', () => {
+  beforeEach(() => {
+    undoRegistrado.fn = null;
+    restaurarSpy.mockClear();
+    approveSpy.mockClear();
+    mockDrivers.mockReturnValue({
+      data: [driver('d1', 'Ana Souza'), driver('d2', 'Bruno Lima')],
+      isLoading: false,
+      error: null,
+      isFetching: false,
+      refetch: vi.fn(),
+    });
+  });
+
+  it('so filtra depois que o usuario para de digitar', async () => {
+    montar();
+    await screen.findByText('Ana Souza');
+    const campo = screen.getByPlaceholderText(/Buscar por nome/) as HTMLInputElement;
+
+    fireEvent.change(campo, { target: { value: 'Ana' } });
+    // O input responde na hora, mas a lista so muda depois do debounce.
+    expect(campo.value).toBe('Ana');
+    expect(screen.getByText('Bruno Lima')).toBeTruthy();
+
+    await waitFor(() => expect(screen.queryByText('Bruno Lima')).toBeNull(), { timeout: 2000 });
+    expect(screen.getByText('Ana Souza')).toBeTruthy();
+  });
+});

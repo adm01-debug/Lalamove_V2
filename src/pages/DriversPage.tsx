@@ -25,6 +25,7 @@ import { BulkActions, SelectAllHeader } from '@/components/drivers/BulkActions';
 import { Users, AlertTriangle, Sparkles, RefreshCw } from 'lucide-react';
 import { filtrosDaUrl, filtrosParaUrl } from '@/lib/driverFiltersUrl';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import {
   useDrivers,
   useApproveDriver,
@@ -103,6 +104,8 @@ function LoadingSkeleton() {
 
 export function DriversPage() {
   const [searchQuery, setSearchQuery] = useState('');
+  // Etapa 534: a busca fuzzy roda 300 ms depois da ultima tecla.
+  const debouncedSearchQuery = useDebouncedValue(searchQuery, 300);
   const [statusFilter, setStatusFilter] = useSearchParamsState<DriverStatus | 'ALL'>('status', 'ALL');
   const [dialogOpen, setDialogOpen] = useState(false);
   const [profileDriver, setProfileDriver] = useState<DriverWithIncidents | null>(null);
@@ -244,11 +247,11 @@ export function DriversPage() {
   const driverSearchResults = useFuseSearchWithMatches(
     drivers || [],
     driverSearchKeys,
-    searchQuery,
+    debouncedSearchQuery,
   );
 
   const filteredDrivers = useMemo(() => {
-    const driversToFilter = searchQuery.trim()
+    const driversToFilter = debouncedSearchQuery.trim()
       ? driverSearchResults.map((r) => ({ ...r.item, _matches: r.matches }))
       : drivers || [];
     return driversToFilter.filter((driver) => {
@@ -287,7 +290,7 @@ export function DriversPage() {
         matchesBlacklist
       );
     });
-  }, [drivers, driverSearchResults, searchQuery, statusFilter, advancedFilters]);
+  }, [drivers, driverSearchResults, debouncedSearchQuery, statusFilter, advancedFilters]);
 
   // Quantos filtros avançados saíram do padrão — alimenta o badge do card.
   const activeFilterCount = useMemo(() => {

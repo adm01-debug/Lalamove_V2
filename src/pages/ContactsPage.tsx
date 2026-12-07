@@ -35,6 +35,7 @@ import { maskBrazilianPhone } from '@/lib/phone';
 import { QueryState } from '@/components/ui/query-state';
 import { mensagemDeErro } from '@/lib/edge-error';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 
 const KIND_LABEL: Record<ContactKind, string> = {
   sender: 'Remetente',
@@ -50,16 +51,18 @@ function formatPhoneDisplay(e164: string): string {
 export default function ContactsPage() {
   const { contacts, isLoading, isError, error, refetch, search, updateContact, deleteContact, isMutating } = useContacts();
   const [term, setTerm] = useState('');
+  // Etapa 534: o filtro roda 300 ms depois da ultima tecla; o input segue instantaneo.
+  const debouncedTerm = useDebouncedValue(term, 300);
   const [kindFilter, setKindFilter] = useSearchParamsState<'all' | ContactKind>('tipo', 'all');
   const [editing, setEditing] = useState<Contact | null>(null);
   const [deleting, setDeleting] = useState<Contact | null>(null);
 
   const list = useMemo(() => {
-    const base = term.trim() || kindFilter !== 'all'
-      ? search(term, kindFilter === 'all' ? undefined : kindFilter, 500)
+    const base = debouncedTerm.trim() || kindFilter !== 'all'
+      ? search(debouncedTerm, kindFilter === 'all' ? undefined : kindFilter, 500)
       : contacts;
     return base;
-  }, [term, kindFilter, search, contacts]);
+  }, [debouncedTerm, kindFilter, search, contacts]);
 
   useEffect(() => {
     document.title = 'Contatos salvos | Lalamove Intelligence Hub';
