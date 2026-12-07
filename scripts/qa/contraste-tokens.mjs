@@ -17,10 +17,13 @@
  *    `variant: { nome: "bg-x/15 text-x ..." }` — mesma ideia: se a receita mudar
  *    de forma, o parser lança em vez de medir silenciosamente o que não existe.
  *  - o Zapp tem um 3º tema (`.high-contrast` em `src/styles/accessibility.css`).
- *    Aqui não existe classe de alto contraste: os dois blocos
- *    `@media (prefers-contrast: high)` (src/index.css:29 e :289) só mexem em
- *    `--border`/`--ring`, que não entram em contraste de texto. Por isso são
- *    dois temas, não quatro.
+ *    Aqui o alto contraste é o atributo `data-high-contrast` (etapa 121), que a
+ *    etapa 135 espelhou em `@media (prefers-contrast: more)`: mesmo token, mesmo
+ *    valor, para o SO ligar sem o usuário clicar em nada. Os blocos legados
+ *    `@media (prefers-contrast: high)` (src/index.css:33 e :298) só mexem em
+ *    `--border`/`--ring`, que não entram em contraste de texto. A medição segue
+ *    em dois temas; o bloco condicional novo é conferido por
+ *    `contraste-auditores.unit.mjs` (valores idênticos ao modo manual).
  *
  * Fundos com alpha (`bg-x/15`) são compostos sobre `--card`, que é onde badges e
  * botões aparecem na maior parte das telas (ex.: src/pages/ContactsPage.tsx).
