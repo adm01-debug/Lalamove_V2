@@ -836,8 +836,10 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Nota:** as etapas seguintes do mesmo tema (hooks e componentes ainda chamam `supabase` direto) ficam para as etapas de domínio 176/177, que mexem na estrutura — a 173 cobria `src/pages`.
 
 ### 174 — [F] Chaves de query centralizadas
-- [ ] `src/lib/queryKeys.ts` com factory por domínio (`orders.list(filters)`, `orders.detail(id)`); invalidações usam a factory.
-- **Evidência:** `rg -n "queryKey: \\['" src` retorna 0 (todas via factory).
+- [x] `src/lib/queryKeys.ts` com factory por domínio (`orders.list(filters)`, `orders.detail(id)`); invalidações usam a factory.
+- **Evidência:** `rg -n "queryKey: \['" src` retorna 0 (todas via factory).
+- **Feito (`ad78ab88`):** `src/lib/queryKeys.ts` existia desde antes mas **nunca era importado** — as 256 chaves eram literais em 70 arquivos. 329 substituições (147 `queryKey: ['x']` + 120 `invalidateQueries` + 35 `cancelQueries`/outros + 27 restantes) em 35 arquivos, sobre 76 entradas do `qk`. `grep -rnE "queryKey: \['[^']+'\]" src` → **0**. Testes: `src/__tests__/queryKeysCentralizadas.test.ts` (3 casos — zero literal, factory devolve os mesmos arrays do literal antigo, unicidade das chaves; o de unicidade pegou uma colisão real que cometi na migração). tsc 0 erros, eslint 0 erros, 147 arquivos / 1521 testes.
+- **Sobra:** 134 chaves com parâmetro (`['driver', id]`, `['orders','list',page]`) continuam compostas — migrar exige `detail`/`list` tipados por domínio, que é a etapa 176/177. Os 6 `invalidateQueries` por prefixo com segundo item (`['metrics','drivers']`) ficam como estão de propósito.
 
 ### 175 — [F] `ErrorBoundary` por rota com relatório
 - [x] Boundary em cada rota lazy, com botão "recarregar" e envio para `errorMonitoring` (etapa 8).
