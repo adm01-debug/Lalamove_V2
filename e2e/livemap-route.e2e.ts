@@ -112,7 +112,7 @@ test.describe('LiveMap — camada expected-route', () => {
           coordinates: [[-46.63, -23.55], [-46.64, -23.56]],
         },
       });
-      const data = m.getSource('expected-route').serialize().data;
+      const data = m!.getSource('expected-route')!.serialize().data;
       return {
         ok: data.geometry.type === 'LineString',
         reason: null,
