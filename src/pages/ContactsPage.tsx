@@ -34,6 +34,7 @@ import { toast } from 'sonner';
 import { maskBrazilianPhone } from '@/lib/phone';
 import { QueryState } from '@/components/ui/query-state';
 import { mensagemDeErro } from '@/lib/edge-error';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 
 const KIND_LABEL: Record<ContactKind, string> = {
   sender: 'Remetente',
@@ -49,7 +50,7 @@ function formatPhoneDisplay(e164: string): string {
 export default function ContactsPage() {
   const { contacts, isLoading, isError, error, refetch, search, updateContact, deleteContact, isMutating } = useContacts();
   const [term, setTerm] = useState('');
-  const [kindFilter, setKindFilter] = useState<'all' | ContactKind>('all');
+  const [kindFilter, setKindFilter] = useSearchParamsState<'all' | ContactKind>('tipo', 'all');
   const [editing, setEditing] = useState<Contact | null>(null);
   const [deleting, setDeleting] = useState<Contact | null>(null);
 

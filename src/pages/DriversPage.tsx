@@ -22,6 +22,8 @@ import {
 } from '@/components/drivers/AdvancedFilters';
 import { BulkActions, SelectAllHeader } from '@/components/drivers/BulkActions';
 import { Users, AlertTriangle, Sparkles, RefreshCw } from 'lucide-react';
+import { filtrosDaUrl, filtrosParaUrl } from '@/lib/driverFiltersUrl';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import {
   useDrivers,
   useApproveDriver,
@@ -100,14 +102,20 @@ function LoadingSkeleton() {
 
 export function DriversPage() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<DriverStatus | 'ALL'>('ALL');
+  const [statusFilter, setStatusFilter] = useSearchParamsState<DriverStatus | 'ALL'>('status', 'ALL');
   const [dialogOpen, setDialogOpen] = useState(false);
   const [profileDriver, setProfileDriver] = useState<DriverWithIncidents | null>(null);
   const [dialogType, setDialogType] = useState<'whitelist' | 'blacklist' | 'block'>('whitelist');
   const [selectedDriver, setSelectedDriver] = useState<DriverWithIncidents | null>(null);
   const [reasonText, setReasonText] = useState('');
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  const [advancedFilters, setAdvancedFilters] = useState<DriverFilters>(defaultFilters);
+  // Os filtros avancados tambem vao para a URL: link copiado abre a mesma visao.
+  const [filtrosUrl, setFiltrosUrl] = useSearchParamsState<string>('filtros', '');
+  const advancedFilters = useMemo(() => filtrosDaUrl(filtrosUrl), [filtrosUrl]);
+  const setAdvancedFilters = useCallback(
+    (proximo: DriverFilters) => setFiltrosUrl(filtrosParaUrl(proximo)),
+    [setFiltrosUrl],
+  );
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkProcessing, setBulkProcessing] = useState(false);
 

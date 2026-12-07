@@ -27,6 +27,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useNotificationHistory, useNotificationStats, usePendingGeoEvents, NotificationSent } from '@/hooks/useNotificationHistory';
 import { alertTypeLabels } from '@/hooks/useAlertGrouping';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Badge } from '@/components/ui/badge';
@@ -396,9 +397,12 @@ function PendingGeoEventsCard({ orderId }: { orderId?: string }) {
   );
 }
 
+const CANAIS = ['ALL', 'whatsapp', 'sms', 'email', 'slack', 'bitrix24', 'n8n'] as const;
+const STATUS_ENVIO = ['ALL', 'pending', 'sent', 'delivered', 'failed', 'queued', 'read', 'uncertain', 'expired', 'suppressed'] as const;
+
 export function NotificationHistoryPage() {
-  const [channelFilter, setChannelFilter] = useState('ALL');
-  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [channelFilter, setChannelFilter] = useSearchParamsState('canal', 'ALL', CANAIS);
+  const [statusFilter, setStatusFilter] = useSearchParamsState('status', 'ALL', STATUS_ENVIO);
   
   const { data: notifications, isLoading, error, refetch } = useNotificationHistory({
     channel: channelFilter,
