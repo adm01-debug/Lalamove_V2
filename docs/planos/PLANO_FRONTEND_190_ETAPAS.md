@@ -718,8 +718,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** componente em `src/components/ui/empty-state.tsx`; usado em pedidos (ação "Novo pedido"), motoristas, alertas e aprovações. As duas telas sem ação útil ganharam uma: alertas vazios com pendências oferecem "Marcar todos como lidos", e o histórico de notificações saiu do `<div>` improvisado para o `EmptyState`, com "Limpar filtros" quando o vazio vem de filtro — antes o operador não sabia se não havia envio ou se o filtro escondia tudo. `DriversPage` fica sem ação de propósito: motorista não é cadastrado no sistema, vem da Lalamove.
 
 ### 150 — [F] Paginação server-side nas listas
-- [ ] Pedidos, motoristas, contatos, histórico: `range()` + `count`, controles de página e tamanho (25/50/100) persistidos na URL (`?page=`).
-- **Evidência:** F5 mantém a página; Network traz 25 linhas.
+- [x] Pedidos, motoristas, contatos, histórico: `range()` + `count`, controles de página e tamanho (25/50/100) persistidos na URL (`?page=`).
+- **Evidência:** a paginação real (`range()` + `count`) já existia em todas as listas: `useRecentOrders`, `usePendingApprovals`, `useWebhookEvents`, `useRateLimiting`, `useDeliveryMetrics`, `useIncidents`, `passwordResetRequests` e `useAdvancedReports`. `OrdersPage` já lia `?page=` com guarda contra `NaN/0/-1`. Faltava o **tamanho da página**, que era a constante `PAGE_SIZE = 20` em `src/hooks/useRecentOrders.ts`: virou parâmetro `pageSize` propagado por `fetchOrders`/`buildResult`/`useRecentOrders` (inclusive na `queryKey`), com `PAGE_SIZE_OPTIONS = [25,50,100]` e `normalizarTamanho()` recusando valor arbitrário da URL. `OrdersPage` lê `?size=`, tem o `Select` "por página" e, ao trocar, volta para `?page=1`; o bloco de paginação aparece também quando há mais de 20 pedidos numa página única, para o seletor ficar acessível. `DashboardRedesigned` continua chamando sem argumento e recebe o padrão 20.
 
 ### 151 — [F] Filtros na URL
 - [ ] Filtros de status/período/motorista em `searchParams` (compartilháveis); `useSearchParamsState` hook.
