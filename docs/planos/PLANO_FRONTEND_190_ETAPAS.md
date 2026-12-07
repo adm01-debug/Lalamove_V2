@@ -653,8 +653,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "<th(?![^>]*scope)" src` retorna 0.
 
 ### 124 — [F] Popups e marcadores do mapa acessíveis por teclado
-- [ ] `markerFactories.ts:98` (cluster `aria-hidden`), `:324-325` (`onclick` inline): marcador como `<button aria-label="Motorista X, pedido Y">`, popup com botões reais e foco ao abrir.
-- **Evidência:** Tab percorre os marcadores; Enter abre o popup.
+- [x] `markerFactories.ts:98` (cluster `aria-hidden`), `:324-325` (`onclick` inline): marcador como `<button aria-label="Motorista X, pedido Y">`, popup com botões reais e foco ao abrir.
+  **Entregue:** o marcador do motorista virou `<button type="button">` com `aria-label="Motorista, pedido N — status"` (antes só dizia o status) e o cluster virou `<button>` com a contagem no nome (antes `role="img"`); coleta, entrega e parada ganharam `role="img"` + nome. O balão abre com foco na primeira ação (`popup.on('open')`), devolve o foco ao botão em uso quando a posição atualiza (`setDOMContent` recria os nós) e a janela do Google foca o "Selecionar".
+- **Evidência:** 5 casos novos em `src/components/map/__tests__/markerFactories.test.ts` (nome do marcador, cluster como botão, clique do botão chega ao listener do marker — o que o Enter dispara, foco na primeira ação do balão, nomes de coleta/entrega/parada); `src/components/map` 16 arquivos / 132 testes verdes; `tsc` 0 erro.
 
 ### 125 — [x] [F] Botões revelados só por hover também por foco
 - [x] `AlertConfigCard.tsx:376,387`, `Header.tsx:348`, `CommandPaletteEnhanced.tsx:122,185`, `AlertsAdvanced.tsx:324`, `DriverCard.tsx:116`, `Sidebar.tsx:330`: `focus-visible:opacity-100` / `group-focus-within:opacity-100`.

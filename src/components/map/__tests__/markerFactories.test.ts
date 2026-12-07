@@ -19,16 +19,32 @@ vi.mock('mapbox-gl', () => {
   const PopupStub = class {
     private _container: HTMLDivElement | null = null;
     private _content: { html?: string; node?: Node } | null = null;
+    private _handlers: Record<string, Array<() => void>> = {};
+    private _open = false;
     setHTML(html: string) { this._content = { html }; return this; }
-    setDOMContent(node: Node) { this._content = { node }; return this; }
+    setDOMContent(node: Node) {
+      this._content = { node };
+      // Fiel ao mapbox-gl: com o popup aberto, trocar o conteudo substitui os nos.
+      if (this._open && this._container) {
+        this._container.innerHTML = '';
+        this._container.appendChild(node);
+      }
+      return this;
+    }
     getElement() { return this._container ?? undefined; }
+    isOpen() { return this._open; }
+    on(type: string, cb: () => void) { (this._handlers[type] ||= []).push(cb); return this; }
+    _emit(type: string) { (this._handlers[type] || []).forEach((cb) => cb()); }
     addTo(map: unknown) {
       void map;
       this._container = document.createElement('div');
       if (this._content?.node) this._container.appendChild(this._content.node);
       else if (this._content?.html) this._container.innerHTML = this._content.html;
+      this._open = true;
+      this._emit('open');
       return this;
     }
+    remove() { this._open = false; this._emit('close'); return this; }
   };
   return { default: { Popup: PopupStub }, Popup: PopupStub };
 });
@@ -65,7 +81,7 @@ describe('markerFactories', () => {
       expect(el.className).toContain('live-map-cluster-marker');
       expect(el.innerHTML).toContain('12 entregas agrupadas');
       // 3 críticos → label a11y de "Crítico"
-      const img = el.querySelector('[role="img"]');
+      const img = el.querySelector('button');
       expect(img?.getAttribute('aria-label')).toMatch(/12 entregas agrupadas/);
     });
 
@@ -158,6 +174,57 @@ describe('markerFactories', () => {
       const el = createStoppedMarkerElement(baseTracking, 17);
       expect(el.className).toBe('stopped-warning-marker');
       expect(el.innerHTML).toContain('PARADO +17M');
+    });
+  });
+
+  // Etapa 124: marcadores e balão precisam ser alcançáveis e acionáveis pelo teclado.
+  describe('etapa 124 — marcadores e balão acessíveis por teclado', () => {
+    it('o marcador do motorista é um <button> com nome que diz quem e qual pedido', () => {
+      const el = createDriverMarkerElement(baseTracking);
+      const botao = el.querySelector('button');
+      expect(botao).not.toBeNull();
+      expect(botao!.getAttribute('type')).toBe('button');
+      expect(botao!.getAttribute('aria-label')).toBe('João Silva, pedido ORD-42 — Operacional (em rota)');
+    });
+
+    it('o cluster é um <button> com a contagem no nome, em vez de aria-hidden', () => {
+      const el = createClusterMarkerElement({
+        count: 3,
+        critical: 1,
+        attention: 0,
+        operational: 2,
+        byVehicle: { MOTORCYCLE: 3 },
+      });
+      const botao = el.querySelector('button');
+      expect(botao).not.toBeNull();
+      expect(botao!.getAttribute('aria-label')).toContain('3 entregas agrupadas');
+      expect(el.querySelector('[aria-hidden="true"][role="button"]')).toBeNull();
+    });
+
+    it('o clique no botão do marcador chega ao listener do marker (o que o Enter dispara)', () => {
+      const el = createDriverMarkerElement(baseTracking);
+      const acao = vi.fn();
+      el.addEventListener('click', acao);
+      el.querySelector('button')!.click();
+      expect(acao).toHaveBeenCalledTimes(1);
+    });
+
+    it('ao abrir, o balão leva o foco para a primeira ação', async () => {
+      const popup = createDriverPopup(baseTracking);
+      const el = popup.addTo(null as never)!.getElement()!;
+      document.body.appendChild(el);
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+      expect(document.activeElement?.getAttribute('data-action')).toBe('show-driver-history');
+      el.remove();
+    });
+
+    it('os marcadores de coleta, entrega e parada têm nome acessível', () => {
+      const coleta = createPickupMarkerElement(baseTracking).querySelector('[role="img"]');
+      const entrega = createDeliveryMarkerElement(baseTracking).querySelector('[role="img"]');
+      const parada = createStoppedMarkerElement(baseTracking, 12).querySelector('[role="img"]');
+      expect(coleta?.getAttribute('aria-label')).toBe('Coleta: Av. Paulista');
+      expect(entrega?.getAttribute('aria-label')).toBe('Entrega: Rua Augusta');
+      expect(parada?.getAttribute('aria-label')).toBe('Motorista parado há 12 minutos');
     });
   });
 
