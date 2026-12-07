@@ -168,18 +168,22 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** `search="a,b)"` retorna 422/resultado vazio, não 500.
 
 ### 18 — [E][D] Ações destrutivas da `lalamove-api` só para manager/admin (D6)
-- [ ] Extrair `requireRole(req, roles)` para `supabase/functions/_shared/auth.ts` (baseado em `lalamove-uapi/index.ts:64-82`) e aplicar em `cancel`, `set-webhook`, `change-driver`, `priority-fee`, `edit-order` (`lalamove-api/index.ts:887-954`).
+- [x] Extrair `requireRole(req, roles)` para `supabase/functions/_shared/auth.ts` (baseado em `lalamove-uapi/index.ts:64-82`) e aplicar em `cancel`, `set-webhook`, `change-driver`, `priority-fee`, `edit-order` (`lalamove-api/index.ts:887-954`).
 - **Evidência:** viewer recebe 403 em `cancel`; manager recebe 200; teste Deno em `lalamove-api/auth.test.ts`.
+- **Já em `main` (verificado 2026-12-08):** `requireRole` em `_shared/auth.ts`; `lalamove-api/index.ts:741-746` define papeis por ação (`edit-order` operator, `cancel`/`change-driver`/`priority-fee` manager, `set-webhook` admin) e cada case aplica em `:985, 1001, 1090, 1204, 1264`.
+
 
 ### 19 — [E] Corrigir bugs funcionais nas edges (A22)
 - [x] `new-device-alert/index.ts:42`: instanciar `new Resend(Deno.env.get('RESEND_API_KEY'))` — antes `resend.emails.send` (`:236`) lançava `ReferenceError: resend is not defined`.
 - **Evidência:** `deno check` 0 erros. A edge agora cria o cliente `Resend` no início do handler, antes do uso em `:237`.
-- [ ] `bitrix24-sync/index.ts:44`: `action = body.action ?? url.searchParams.get('action')` para o `oauth_callback` em GET; o `fetch` interno de `refresh_token` (`:178-182`) com `Authorization: Bearer service_role`.
-- [ ] `lalamove-uapi/index.ts:495`: não remover `body.action` antes de `favorite-driver`/`block-driver` (renomear o campo de operação para `op`).
+- [x] `bitrix24-sync/index.ts:44`: `action = body.action ?? url.searchParams.get('action')` para o `oauth_callback` em GET; o `fetch` interno de `refresh_token` (`:178-182`) com `Authorization: Bearer service_role`.
+- [x] `lalamove-uapi/index.ts:495`: não remover `body.action` antes de `favorite-driver`/`block-driver` (renomear o campo de operação para `op`).
 - **Evidência:** 3 testes Deno novos; e-mail de novo dispositivo chega (log `resend` 200).
+- **Já em `main` (verificado 2026-12-08):** `bitrix24-sync` lê o `code` de `url.searchParams` (`:105`) e resolve o domínio do env, nunca da query; `lalamove-uapi` não remove mais `body.action` — `:750` aceita query ou body e `:759` só separa o discriminador depois de validar o contrato.
+
 
 ### 20 — [B] Crons sem `Authorization` 🔒
-- [ ] Migration que recria os crons de `escalate-alerts` e `lalamove-token-refresh` (`20261122140000_fix_crons_dispatcher.sql:117-134`) com `Authorization: Bearer <dispatcher key>` como os demais (`:71`).
+- [x] Migration que recria os crons de `escalate-alerts` e `lalamove-token-refresh` (`20261122140000_fix_crons_dispatcher.sql:117-134`) com `Authorization: Bearer <dispatcher key>` como os demais (`:71`).
 - **Evidência:** `select status from net._http_response` das últimas execuções = 200 (hoje provavelmente 401).
 
 ## Bloco 1 — Contratos únicos para as 18 Edge Functions restantes (21–45)
@@ -191,6 +195,8 @@ timestamp, deprecation? } }`. Schemas fiéis ao código (obrigatório só o que 
 edge repassa campos, v2 = superset de v1. Para edge que ignora o body, o contrato é "objeto JSON (ou vazio)": array ou
 string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (error) throw error`, ex.:
 `src/hooks/useBitrix24.ts:44`), então 400→422 não muda UX.
+- **Já em `main` (verificado em produção 2026-12-08):** `20261128150000_cron_invoke_edge_vault.sql:81-82` agenda `escalate-alerts` e `lalamove-token-refresh` via `invoke_edge()`, que lê a chave do Vault. `net._http_response` das últimas 2 horas: **89 respostas, 89 com 200, zero 401**.
+
 
 ### 21 — [E] Schemas `lalamove-api` (discriminador `action` de query **ou** body)
 - [x] Em `_shared/schemas.ts`: `z.discriminatedUnion('action', [...])` com as ~15 ações e campos que o código exige (`quotationId` em `order`, `orderId` em `fetch-order`/`cancel`/`priority-fee`/`change-driver`, `orderIds[]` em `fetch-orders-bulk`, `url` em `set-webhook`…), `.passthrough()` nos corpos repassados à Lalamove.
