@@ -469,8 +469,17 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** chunks `xlsx-*.js`/`jspdf-*.js` carregados só ao exportar.
 
 ### 89 — [F] `AchievementsProvider` fora da raiz
-- [ ] `App.tsx:128`: remover o provider (consumidor único `useApprovalActionsEnhanced.ts` é código morto — etapa 170).
-- **Evidência:** `rg -n "AchievementsProvider" src` retorna 0 ou só em rota lazy.
+- [x] `src/App.tsx`: montar `AchievementsProvider` dentro de `AuthProvider` (o provider usa `useAuth`).
+  O plano pedia remover o provider porque o consumidor seria código morto; a etapa 170
+  ligou `useApprovalAchievements` na `ApprovalsPage`, então o consumidor passou a ser vivo
+  e a página quebrava (ErrorBoundary "Ops! Algo deu errado") para qualquer usuário.
+- **Feito:** `src/App.tsx:8` importa o provider e `src/App.tsx:135/219` o monta em volta do
+  `TooltipProvider`. Verificado no navegador: `npx playwright test fluxo-aprovacoes` em `/approvals`
+  antes do fix caía no ErrorBoundary (`useAchievementsSystem must be used within AchievementsProvider`);
+  depois do fix o teste passa (1 passed) e a tela renderiza.
+- **Evidência:** `npx tsc -p tsconfig.app.json --noEmit` sem erros; `vitest run
+  src/pages/__tests__/ApprovalsPage.estados.test.tsx` 3/3. O teste existente mascarava o defeito
+  porque mocka `useAchievementsSystem` — a suíte E2E de fluxo (etapa 186) cobre o caso real.
 
 ### 90 — [F] Virtualizar listas longas
 - [ ] `OrdersTable.tsx:200-210`, lista de motoristas (`useDrivers.ts:37-40` sem paginação), contatos (`useContacts.ts:30`, `limit(500)`), histórico de notificações (`useNotificationHistory.ts:40`, `limit(200)`): `react-window` (já instalado, `package.json:90`) ou `@tanstack/react-virtual`; paginação server-side com `range()`.
