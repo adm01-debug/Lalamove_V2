@@ -704,7 +704,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** teste que falha ao registrar duas vezes o mesmo atalho.
 
 ### 134 — [T] axe no e2e
-- [ ] `@axe-core/playwright` em `e2e/a11y.e2e.ts` para `/auth`, `/dashboard`, `/orders`, `/live-map`, `/approvals`, `/settings`; falha em violações `serious`/`critical`.
+- [x] `@axe-core/playwright` em `e2e/a11y.e2e.ts` para `/auth`, `/dashboard`, `/orders`, `/live-map`, `/approvals`, `/settings`; falha em violações `serious`/`critical`.
+    **Entregue:** `e2e/a11y.e2e.ts` — `@axe-core/playwright@^4.13.0` já estava no `package.json` e instalado, mas nenhum spec o usava. Auditoria com `withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa'])` nas 6 rotas, reprovando só `serious`/`critical` (impactos menores são anexados, não quebram o build), com `aguardarTela()` (espera `role=main` visível e nenhum `.skeleton`/`[data-loading="true"]`) e o JSON das violações anexado ao relatório do Playwright. Rotas autenticadas usam `abrirFluxo`/`exigirAcesso` de `e2e/helpers/fluxo.ts` (sessão sintética); sem acesso ao tenant o teste é `skip`, não falso verde.
+    **Verificado:** 6/6 verdes localmente. Controle negativo: injetando `<img>` sem `alt` e `<button>` vazio no `main`, o mesmo builder acusa `image-alt` e `button-name` — prova que a auditoria lê o DOM real e não passa por vacuidade (22 regras passavam, 0 violações, antes da injeção).
 - **Evidência:** spec verde no CI.
 
 ### 135 — [F] Modo alto contraste e tema respeitam o SO
@@ -995,3 +997,4 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 22/11/2026 | 12/190 | Bloco 1: **as 26 Edge Functions com entrada passaram a validar payload** (etapas 21–31 e 37). `job-worker` valida só o envelope de propósito (um 422 antes de `processJob` deixaria o job preso na fila) e `lalamove-api`/`lalamove-uapi` validam o input mesclado query+corpo, porque é assim que o gateway chama. 213 testes de contrato verdes. Faltam 32–36 e 38–45. |
 | 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
+| 08/12/2026 | 134/190 | axe no e2e: `e2e/a11y.e2e.ts` audita 6 rotas e falha em `serious`/`critical` (etapa 134) |
