@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo, useEffect } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -7,7 +7,6 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
 import { useUndoableAction } from '@/components/ui/undo-toast';
-import { TrendIndicator } from '@/components/ui/sparkline';
 import { QueryState } from '@/components/ui/query-state';
 import { 
   Bell, 
@@ -45,6 +44,7 @@ import {
   useAlertSelection,
 } from '@/components/alerts/AlertsAdvanced';
 import { useQueryClient } from '@tanstack/react-query';
+import { qk } from '@/lib/queryKeys';
 
 const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   DRIVER_BLOCKED: Shield,
@@ -174,7 +174,7 @@ export function AlertsPage() {
   const groupedAlerts = useAlertGrouping(filteredAlerts, groupBy, sortBy);
 
   const handleRefresh = useCallback(async () => {
-    await queryClient.invalidateQueries({ queryKey: ['active-alerts'] });
+    await queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
 
@@ -489,6 +489,14 @@ export function AlertsPage() {
                   icon={<Bell className="w-6 h-6 text-success" />}
                   title="Tudo tranquilo"
                   description="Nenhum alerta nesta categoria"
+                  action={
+                    unreadCount > 0
+                      ? {
+                          label: 'Marcar todos como lidos',
+                          onClick: handleMarkAllRead,
+                        }
+                      : undefined
+                  }
                 />
               ) : (
                 <div className="p-4 space-y-3">
@@ -574,7 +582,7 @@ export function AlertsPage() {
                 {detailAlert && (
                   <>
                     {(() => { const DetailIcon = alertIcons[detailAlert.type] || AlertCircle; return <DetailIcon className="w-4 h-4 shrink-0" />; })()}
-                    <span className="truncate">{detailAlert.title}</span>
+                    <span title={detailAlert.title} className="truncate">{detailAlert.title}</span>
                   </>
                 )}
               </DialogTitle>
@@ -585,7 +593,7 @@ export function AlertsPage() {
               <div className="space-y-3 py-2">
                 <p className="text-sm text-muted-foreground">{detailAlert.message}</p>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge variant={detailAlert.severity === 'CRITICAL' ? 'destructive' : detailAlert.severity === 'WARNING' ? 'warning' : 'info'}>{detailAlert.severity}</Badge>
+                  <Badge variant={severityStyles[detailAlert.severity].badge}>{detailAlert.severity}</Badge>
                   <Badge variant="secondary">{detailAlert.type}</Badge>
                   {detailAlert.acknowledgedAt && <Badge variant="success" className="gap-1"><BadgeCheck className="w-3 h-3" />Reconhecido</Badge>}
                 </div>

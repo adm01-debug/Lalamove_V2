@@ -1,10 +1,7 @@
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { 
-  Activity, Battery, Wifi, Navigation, Shield, Clock, Zap, 
-  Map as MapIcon, Cloud, Sun, Thermometer, ExternalLink, 
-  Eye, MessageSquare, AlertTriangle 
-} from 'lucide-react';
+import { Wifi, Navigation, Shield, Clock, Zap, ExternalLink, Eye, MessageSquare, AlertTriangle } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,6 +15,9 @@ import {
 } from "@/components/ui/tooltip";
 import type { TrackingData } from './hooks/useTrackingData';
 import { formatRouteBadge } from './googleLayers';
+
+/** Acima disso o GPS para de atualizar e o operador precisa saber. */
+const PING_ALERTA_S = 120;
 
 interface MapHUDProps {
   selectedTracking: TrackingData | null;
@@ -41,14 +41,20 @@ export function MapHUD({
   trend = 'stable'
 }: MapHUDProps) {
   const { t } = useTranslation();
+  // Etapa 178: bateria, sinal e clima eram fabricados (sorteio e constante); o
+  // sistema nao tem sensor de dispositivo, entao mostra a idade do ultimo ping
+  // de GPS, que e o dado real que existe e que o operador precisa ver.
+  const [agora, setAgora] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setAgora(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
   if (!selectedTracking) return null;
 
-  // Simulated real-time metrics for "Excellence"
-  // eslint-disable-next-line react-hooks/purity
-  const batteryLevel = Math.floor(Math.random() * 20) + 75;
-  // eslint-disable-next-line react-hooks/purity
-  const signalStrength = Math.floor(Math.random() * 15) + 85;
-  const temperature = 24;
+  const idadePingS = selectedTracking.last_updated
+    ? Math.max(0, Math.round((agora - new Date(selectedTracking.last_updated).getTime()) / 1000))
+    : null;
+  const pingParado = idadePingS !== null && idadePingS > PING_ALERTA_S;
   const riskLevel = selectedTracking.is_on_route ? 'Baixo' : 'Alto';
   // Etapa 77: badge de ETA + distancia ate a proxima parada. `--` quando o
   // backend ainda nao calculou (pedido sem geocodificacao completa).
@@ -88,16 +94,12 @@ export function MapHUD({
                   <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
                   <span className="text-[10px] font-bold uppercase tracking-widest text-primary/80">Guardian Intelligence</span>
                 </div>
-                <h3 className="text-lg font-black tracking-tighter uppercase truncate max-w-[140px]">{driverName}</h3>
+                <h3 title={driverName} className="text-lg font-black tracking-tighter uppercase truncate max-w-[140px]">{driverName}</h3>
               </div>
               <div className="flex flex-col items-end gap-1">
                 <Badge variant={selectedTracking.is_on_route ? 'success' : 'destructive'} className="text-[9px] h-4 font-black">
                   {selectedTracking.is_on_route ? 'ON ROUTE' : 'OFF ROUTE'}
                 </Badge>
-                <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-mono">
-                  <Sun className="w-3 h-3 text-yellow-500" />
-                  <span>{temperature}°C ENSOLARADO</span>
-                </div>
               </div>
             </div>
 
@@ -273,30 +275,18 @@ export function MapHUD({
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-[10px] font-bold">
                   <div className="flex items-center gap-2 text-muted-foreground">
-                    <Battery className="w-3 h-3" />
-                    <span className="uppercase tracking-tighter">Energia do Dispositivo</span>
+                    {pingParado ? <AlertTriangle className="w-3 h-3" /> : <Wifi className="w-3 h-3" />}
+                    <span className="uppercase tracking-tighter">Ultimo sinal de GPS</span>
                   </div>
-                  <span className={batteryLevel < 20 ? 'text-destructive' : 'text-success'}>{batteryLevel}%</span>
+                  <span className={pingParado ? 'text-destructive' : 'text-success'}>
+                    {idadePingS === null ? '--' : idadePingS < 60 ? `${idadePingS}s` : `${Math.floor(idadePingS / 60)}min`}
+                  </span>
                 </div>
-                <div className="w-full h-1 bg-secondary rounded-full overflow-hidden">
-                  <motion.div 
-                    initial={{ width: 0 }}
-                    animate={{ width: `${batteryLevel}%` }}
-                    className={`h-full ${batteryLevel < 20 ? 'bg-destructive' : 'bg-success'}`}
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between text-[10px] font-bold">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Wifi className="w-3 h-3" />
-                  <span className="uppercase tracking-tighter">Sinal GPS/LTE (Ping: 42ms)</span>
-                </div>
-                <div className="flex gap-0.5">
-                  {[1, 2, 3, 4, 5].map(i => (
-                    <div key={i} className={`w-1 h-2 rounded-sm ${i <= 4 ? 'bg-success' : 'bg-secondary'}`} />
-                  ))}
-                </div>
+                {pingParado && (
+                  <p className="text-[9px] leading-tight text-destructive">
+                    Sem atualizacao ha mais de {Math.floor(PING_ALERTA_S / 60)} minutos — a posicao em tela pode estar atrasada.
+                  </p>
+                )}
               </div>
               
               {/* Risk Analysis (Stage 4/6) */}

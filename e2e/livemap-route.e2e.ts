@@ -27,10 +27,33 @@ async function waitForMap(page: Page) {
  * de a instância existir. Esperar só pela instância faz o teste ler um mapa ainda
  * sem estilo; aguardamos a camada para exercitar o caminho real.
  */
+/**
+ * Handle exposto pela propria tela em `window.__livemap` para inspecao. Os metodos e
+ * campos sao os do mapbox-gl que o teste usa; tipar evita `any` dentro de
+ * `page.evaluate`, que roda no navegador (o tipo fica so no teste, nao e empacotado).
+ */
+interface LivemapLayer {
+  id: string;
+  type: string;
+  paint?: Record<string, unknown>;
+}
+
+interface LivemapSource {
+  setData(data: unknown): void;
+  serialize(): { data: { geometry: { type: string; coordinates: number[][] } } };
+}
+
+interface LivemapProbe {
+  getLayer(id: string): LivemapLayer | undefined;
+  getSource(id: string): LivemapSource | undefined;
+  isStyleLoaded(): boolean;
+  resize(): void;
+}
+
 async function waitForRouteLayer(page: Page) {
   await page.waitForFunction(
     () => {
-      const m = (window as unknown as { __livemap?: any }).__livemap;
+      const m = (window as unknown as { __livemap?: LivemapProbe }).__livemap;
       return Boolean(m?.getLayer?.('expected-route'));
     },
     undefined,
@@ -51,7 +74,7 @@ test.describe('LiveMap — camada expected-route', () => {
     await waitForRouteLayer(page);
 
     const layer = await page.evaluate(() => {
-      const m = (window as unknown as { __livemap?: any }).__livemap;
+      const m = (window as unknown as { __livemap?: LivemapProbe }).__livemap;
       if (!m) return null;
       m.resize?.();
       return {
@@ -76,7 +99,7 @@ test.describe('LiveMap — camada expected-route', () => {
     await waitForRouteLayer(page);
 
     const geom = await page.evaluate(() => {
-      const m = (window as unknown as { __livemap?: any }).__livemap;
+      const m = (window as unknown as { __livemap?: LivemapProbe }).__livemap;
       const source = m?.getSource?.('expected-route');
       if (!source) return { ok: false, reason: 'source-ausente' as const };
       // Escreve direto na source para isolar a camada de dados da camada de rede

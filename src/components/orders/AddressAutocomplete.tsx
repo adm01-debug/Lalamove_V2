@@ -282,13 +282,13 @@ export function AddressAutocomplete({
                 <button
                   key={`freq-${item.address}`}
                   type="button"
-                  className="w-full text-left px-3 py-2.5 hover:bg-accent/50 transition-colors border-b border-border/30"
+                  className="w-full text-left px-3 py-2.5 max-sm:min-h-11 hover:bg-accent/50 transition-colors border-b border-border/30"
                   role="option"
                   aria-selected={false}
                   onClick={() => handleSelectFrequent(item)}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-sm text-foreground truncate">{item.address}</span>
+                    <span title={item.address} className="font-medium text-sm text-foreground truncate">{item.address}</span>
                     <Badge variant="outline" className="text-[10px] px-1.5 py-0 gap-1 flex-shrink-0">
                       <MapPin className="w-3 h-3" />
                       {item.hits}x
@@ -309,7 +309,7 @@ export function AddressAutocomplete({
                 <button
                   key={`${result.source_table}-${result.id}`}
                   type="button"
-                  className="w-full text-left px-3 py-2.5 hover:bg-accent/50 transition-colors border-b border-border/30"
+                  className="w-full text-left px-3 py-2.5 max-sm:min-h-11 hover:bg-accent/50 transition-colors border-b border-border/30"
                   role="option"
                   aria-selected={false}
                   onClick={() => handleSelectCRM(result)}
@@ -344,7 +344,7 @@ export function AddressAutocomplete({
                 <button
                   key={suggestion.id}
                   type="button"
-                  className="w-full text-left px-3 py-2.5 hover:bg-accent/50 transition-colors border-b border-border/30 last:border-0"
+                  className="w-full text-left px-3 py-2.5 max-sm:min-h-11 hover:bg-accent/50 transition-colors border-b border-border/30 last:border-0"
                   role="option"
                   aria-selected={false}
                   onClick={() => handleSelectMapbox(suggestion)}

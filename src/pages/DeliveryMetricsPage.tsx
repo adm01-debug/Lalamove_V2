@@ -1,7 +1,4 @@
-import { 
-  Package, CheckCircle2, XCircle, TrendingUp, TrendingDown,
-  Loader2, Truck, User, Timer, BarChart3, Activity, Clock
-} from 'lucide-react';
+import { Package, CheckCircle2, XCircle, TrendingUp, TrendingDown, Truck, User, Timer, BarChart3, Activity, Clock } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';

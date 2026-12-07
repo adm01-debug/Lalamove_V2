@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { uniqueTopic } from '@/lib/realtimeTopic';
+import { qk } from '@/lib/queryKeys';
 
 export interface RuntimeErrorLog {
   id: string;
@@ -94,7 +95,7 @@ export function useErrorLogs(filters: ErrorLogFilters = {}) {
     const channel = supabase
       .channel(uniqueTopic('runtime-error-logs-realtime'))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'runtime_error_logs' }, () => {
-        queryClient.invalidateQueries({ queryKey: ['runtime-error-logs'] });
+        queryClient.invalidateQueries({ queryKey: qk.runtimeErrorLogs.all() });
       })
       .subscribe();
     return () => { supabase.removeChannel(channel); };
@@ -120,7 +121,7 @@ export function useResolveError() {
       if (!res.ok) throw new Error(body);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['runtime-error-logs'] });
+      queryClient.invalidateQueries({ queryKey: qk.runtimeErrorLogs.all() });
     },
   });
 }
@@ -138,14 +139,14 @@ export function useDeleteErrorLog() {
       if (!res.ok) throw new Error(body);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['runtime-error-logs'] });
+      queryClient.invalidateQueries({ queryKey: qk.runtimeErrorLogs.all() });
     },
   });
 }
 
 export function useErrorStats() {
   return useQuery({
-    queryKey: ['runtime-error-stats'],
+    queryKey: qk.runtimeErrorStats.all(),
     queryFn: async () => {
       const headers = await getAuthHeaders();
       const res = await fetch(

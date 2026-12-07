@@ -31,7 +31,9 @@ function generateErrorId(): string {
   return `ERR-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
 }
 
-const APP_VERSION = import.meta.env.VITE_APP_VERSION ?? '1.0.0';
+// Etapa 165: vem do `define` do vite (package.json), nao de env var -- a env
+// var nunca era exportada no build e todo erro saia como 1.0.0.
+const APP_VERSION = globalThis.__APP_VERSION__ ?? '1.0.0';
 
 // Deduplication: track recently sent fingerprints
 const recentErrors = new Map<string, number>();

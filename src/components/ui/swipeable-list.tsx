@@ -1,7 +1,7 @@
 import { useState, useRef, ReactNode, useCallback } from 'react';
-import { motion, useMotionValue, useTransform, AnimatePresence, PanInfo } from 'framer-motion';
+import { motion, useMotionValue, useTransform, PanInfo } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Check, X, Trash2, Eye, Edit, Archive, MoreHorizontal } from 'lucide-react';
+import { Check, X, Trash2, Eye, Edit, Archive } from 'lucide-react';
 
 interface SwipeAction {
   id: string;
@@ -47,8 +47,7 @@ export function SwipeableListItem({
   const rightScale = useTransform(x, [-threshold, 0], [1, 0.8]);
 
   const handleDragEnd = useCallback(
-    (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-      const velocity = info.velocity.x;
+    (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
       const offset = info.offset.x;
 
       if (offset > threshold && leftActions.length > 0) {

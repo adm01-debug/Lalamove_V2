@@ -5,7 +5,6 @@ import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { Wallet, Wifi, WifiOff, User, RefreshCw, Key, Clock, Shield, Zap, CheckCircle2, XCircle, History, ChevronLeft, ChevronRight, Truck, MapPin, Eye, EyeOff } from 'lucide-react';
 import { LalamoveV3Explorer } from './lalamove/LalamoveV3Explorer';
@@ -412,7 +411,7 @@ export default function LalamoveSettingsPage() {
                 <div key={vehicle.id} className="flex items-center gap-3 p-2.5 rounded-lg border border-border/50 hover:bg-muted/30 transition-colors">
                   <div className="h-8 w-8 rounded-md bg-primary/10 flex items-center justify-center text-sm">🚗</div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-foreground truncate">{vehicle.name}</p>
+                    <p title={vehicle.name} className="text-sm font-medium text-foreground truncate">{vehicle.name}</p>
                     <p className="text-xs text-muted-foreground truncate">
                       {vehicle.description || `ID: ${vehicle.id}`}
                     </p>
@@ -448,7 +447,7 @@ export default function LalamoveSettingsPage() {
                 <div key={area.id} className="flex items-center gap-2 p-2 rounded-lg border border-border/50">
                   <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-foreground truncate">{area.name}</p>
+                    <p title={area.name} className="text-sm font-medium text-foreground truncate">{area.name}</p>
                     <p className="text-xs text-muted-foreground">ID: {area.id}</p>
                   </div>
                 </div>

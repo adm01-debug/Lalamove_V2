@@ -1,4 +1,3 @@
-import type mapboxgl from 'mapbox-gl';
 import { statusColorCss as statusHsl } from '@/lib/statusPalette';
 
 /**

@@ -3,8 +3,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { Database } from '@/integrations/supabase/types';
+import { qk } from '@/lib/queryKeys';
 
-type DriverRow = Database['public']['Tables']['drivers']['Row'];
 type DriverStatus = Database['public']['Enums']['driver_status'];
 type VehicleType = Database['public']['Enums']['vehicle_type'];
 
@@ -248,10 +248,29 @@ async function blockDriver(id: string, reason?: string): Promise<void> {
   if (error) throw error;
 }
 
+/**
+ * Etapa 152: devolve o motorista ao estado que tinha antes de uma acao em lote.
+ * Grava so os campos que a acao mexe, para nao sobrescrever o resto.
+ */
+export async function restaurarEstadoMotorista(d: DriverWithIncidents): Promise<void> {
+  const { error } = await supabase
+    .from('drivers')
+    .update({
+      status: d.status,
+      whitelisted: d.whitelisted,
+      blacklisted: d.blacklisted,
+      blacklist_reason: d.blacklistReason,
+      notes: d.notes,
+    })
+    .eq('id', d.id);
+
+  if (error) throw error;
+}
+
 // Hooks
 export function useDrivers() {
   return useQuery({
-    queryKey: ['drivers'],
+    queryKey: qk.drivers.all(),
     queryFn: fetchDrivers,
     staleTime: 30000,
   });
@@ -272,7 +291,7 @@ export function useDriver(id: string) {
  * chave dele (`['incidents','driver',id]`) já é coberta pelo prefixo `['incidents']`.
  */
 function invalidarMotorista(queryClient: ReturnType<typeof useQueryClient>, id: string) {
-  queryClient.invalidateQueries({ queryKey: ['drivers'] });
+  queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
   queryClient.invalidateQueries({ queryKey: ['driver', id] });
 }
 
@@ -366,8 +385,8 @@ export function useApproveDriver() {
     mutationFn: (id: string) => approveDriver(id),
     onSuccess: (_data, id) => {
       invalidarMotorista(queryClient, id);
-      queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
-      queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+      queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
+      queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
       toast.success('Motorista aprovado.');
     },
     onError: (error) => {

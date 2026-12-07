@@ -3,7 +3,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Plus, CheckCircle2, Loader2 } from 'lucide-react';
-import type { Incident, CreateIncidentInput } from '@/hooks/useIncidents';
 import type { DriverWithIncidents } from '@/hooks/useDrivers';
 
 const typeLabels: Record<string, string> = {

@@ -1,6 +1,5 @@
 import { Suspense, lazy } from 'react';
 import { Map } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';

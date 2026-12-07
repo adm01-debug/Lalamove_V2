@@ -1,5 +1,4 @@
 import { describe, it, expect, vi } from 'vitest';
-import type mapboxgl from 'mapbox-gl';
 import { setupMapLayers, setExpectedRoute, setDriverTrail, setRiskZones, applyRasterOverlay } from '../mapLayers';
 
 /**

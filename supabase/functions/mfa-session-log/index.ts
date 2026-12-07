@@ -16,20 +16,31 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { clientIp } from "../login-guard/request.ts";
 import { aalFromClaim } from "./aal.ts";
+import {
+  DEFAULT_VERSION,
+  jsonResponse,
+  resolveContractVersion,
+  type ContractVersion,
+} from "../_shared/contract.ts";
 
-const json = (body: unknown, status = 200): Response =>
-  new Response(JSON.stringify(body), {
+// Etapa 35: o 200 também leva `x-contract-version`. `login-guard` roda com
+// `verify_jwt=false`, então a versão vem do header quando o cliente manda.
+const json = (body: unknown, status = 200, version: ContractVersion = DEFAULT_VERSION): Response =>
+  jsonResponse(
+    body,
     status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
-  });
+    { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    version,
+  );
 
 
 Deno.serve(async (req: Request): Promise<Response> => {
+  const version = resolveContractVersion(req);
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, version);
 
   const authHeader = req.headers.get("Authorization") ?? "";
-  if (!authHeader.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
+  if (!authHeader.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401, version);
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
@@ -41,7 +52,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   const { data: auth, error: authError } = await supabase.auth.getUser(
     authHeader.slice("Bearer ".length),
   );
-  if (authError || !auth?.user) return json({ error: "unauthorized" }, 401);
+  if (authError || !auth?.user) return json({ error: "unauthorized" }, 401, version);
 
   const token = authHeader.slice("Bearer ".length);
   let aalClaim: string | undefined;
@@ -69,8 +80,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
     // da etapa 096 fora do ar): o login ja aconteceu, o registro e secundario.
     const pendente = error.code === "42703" || error.code === "23502";
     console.error(`[mfa_session_log] insert falhou: ${error.code ?? ""} ${error.message}`);
-    return json({ ok: false, pending_migration: pendente }, pendente ? 202 : 500);
+    return json({ ok: false, pending_migration: pendente }, pendente ? 202 : 500, version);
   }
 
-  return json({ ok: true, id: data.id });
+  return json({ ok: true, id: data.id }, 200, version);
 });

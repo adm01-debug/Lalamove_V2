@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import {
   resolveContractVersion,
+  jsonResponse,
   parseJsonBody,
   validateContract,
   errorResponse,
@@ -110,11 +111,14 @@ serve(async (req) => {
       JSON.stringify(result),
       { headers: { ...corsFor(req), "Content-Type": "application/json" } }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Test] Error:", error);
-    return new Response(
-      JSON.stringify({ success: false, message: error.message }),
-      { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } }
+    // Etapa 36: o erro interno fica no console acima.
+    return jsonResponse(
+      { success: false, message: "Falha ao enviar a notificação de teste" },
+      500,
+      { ...corsFor(req), "Content-Type": "application/json" },
+      resolveContractVersion(req),
     );
   }
 });

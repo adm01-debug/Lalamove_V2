@@ -2,6 +2,10 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { requireRole } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
+import {
+  jsonResponse,
+  resolveContractVersion,
+} from "../_shared/contract.ts";
 
 /**
  * Espelha os colaboradores da Promo Brindes do Departamento_Pessoal_V3 nas
@@ -60,10 +64,9 @@ interface DepartamentoRow {
 }
 
 function json(req: Request, body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsFor(req), "Content-Type": "application/json" },
-  });
+  // Etapa 35: o 200 também leva `x-contract-version` (e os headers de
+  // deprecação em v1). Antes só o corpo de erro carregava a versão.
+  return jsonResponse(body, status, corsFor(req), resolveContractVersion(req));
 }
 
 async function fetchAll<T>(

@@ -1,19 +1,7 @@
 import { Alert } from '@/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Bell,
-  AlertTriangle,
-  AlertCircle,
-  Info,
-  X,
-  MapPin,
-  Shield,
-  Clock,
-  Hand,
-  Archive,
-  Eye
-} from 'lucide-react';
+import { Bell, AlertTriangle, AlertCircle, X, MapPin, Shield, Clock, Hand, Archive, Eye } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SwipeableListItem, createSwipeAction } from '@/components/ui/swipeable-list';
 import { useIsMobile } from '@/hooks/use-mobile';

@@ -46,7 +46,7 @@ export function DriverStatsCards({ stats }: DriverStatsCardsProps) {
                   <TrendIndicator value={stat.trend} size="xs" invertColors={stat.invertColors} className="hidden sm:flex" />
                 </div>
                 <div className="flex items-center gap-2 justify-between">
-                  <p className="text-[10px] sm:text-xs text-muted-foreground font-medium truncate">{stat.label}</p>
+                  <p title={stat.label} className="text-[10px] sm:text-xs text-muted-foreground font-medium truncate">{stat.label}</p>
                   <TrendIndicator value={stat.trend} size="xs" showValue={false} invertColors={stat.invertColors} className="sm:hidden" />
                 </div>
               </div>

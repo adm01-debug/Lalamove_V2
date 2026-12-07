@@ -1,27 +1,28 @@
 
+import { useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { 
-  MessageSquare, 
-  CheckCircle2, 
-  XCircle, 
-  Share2, 
-  MoreHorizontal,
-  X
-} from 'lucide-react';
+import { MessageSquare, Share2, X } from 'lucide-react';
 import { Order } from '@/types';
 import { openExternal } from '@/lib/html';
 import { toWhatsAppUrl } from '@/lib/phone';
-import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 
 interface BatchActionsToolbarProps {
   selectedOrders: Order[];
   onClear: () => void;
-  onStatusUpdate?: (status: Order['status']) => void;
 }
 
-export function BatchActionsToolbar({ selectedOrders, onClear, onStatusUpdate }: BatchActionsToolbarProps) {
+export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToolbarProps) {
+  // Etapa 178: o envio em lote abria o WhatsApp de um pedido de cada vez por
+  // `setTimeout` + `confirm()`. Os timers seguiam vivos depois de fechar a
+  // barra ou trocar a selecao, e cada `confirm` travava a thread.
+  const pendentesRef = useRef<number[]>([]);
+  const cancelarPendentes = () => {
+    pendentesRef.current.forEach((id) => window.clearTimeout(id));
+    pendentesRef.current = [];
+  };
+
   const count = selectedOrders.length;
   if (count === 0) return null;
 
@@ -33,26 +34,39 @@ export function BatchActionsToolbar({ selectedOrders, onClear, onStatusUpdate }:
       return;
     }
 
-    toast.info(`Preparando comunicações para ${ordersWithContact.length} contatos...`);
-    
-    // In a real app, this would open a multi-tab or use a WhatsApp API
-    // For this MVP improvement, we'll open the first one and show a list for others
+    cancelarPendentes();
+    toast.info(`Abrindo conversa de ${ordersWithContact.length} contato(s)...`);
+
+    let abertos = 0;
+    let invalidos = 0;
     ordersWithContact.forEach((order, index) => {
       const phone = order.supplier_contact || order.customerPhone;
       const message = `Olá! O motorista ${order.driverName || 'atribuído'} está a caminho para a coleta do pedido ${order.internalOrderId || order.lalamoveId}.`;
       const link = toWhatsAppUrl(phone, message);
 
+      if (!link) {
+        invalidos += 1;
+        toast.error(`Telefone inválido para o pedido ${order.internalOrderId || order.lalamoveId}.`);
+        return;
+      }
+
+      // O primeiro abre direto; os demais em sequencia, porque o navegador
+      // bloqueia varias janelas no mesmo clique.
+      const abrir = () => {
+        openExternal(link);
+        abertos += 1;
+      };
       if (index === 0) {
-        if (link) openExternal(link);
-        else toast.error(`Telefone inválido para o pedido ${order.internalOrderId || order.lalamoveId}.`);
+        abrir();
       } else {
-        // Delay others or use a different approach
-        setTimeout(() => {
-          if (confirm(`Deseja enviar mensagem para o próximo pedido (${order.internalOrderId || order.lalamoveId})?`)) {
-            if (link) openExternal(link);
-            else toast.error(`Telefone inválido para o pedido ${order.internalOrderId || order.lalamoveId}.`);
+        const timer = window.setTimeout(() => {
+          pendentesRef.current = pendentesRef.current.filter((id) => id !== timer);
+          abrir();
+          if (abertos + invalidos === ordersWithContact.length) {
+            toast.success(`Conversas abertas: ${abertos}. Pedidos sem telefone: ${invalidos}.`);
           }
         }, 500 * index);
+        pendentesRef.current.push(timer);
       }
     });
   };
@@ -64,6 +78,11 @@ export function BatchActionsToolbar({ selectedOrders, onClear, onStatusUpdate }:
     navigator.clipboard.writeText(trackingLinks).then(
       () => toast.success('Links de rastreamento copiados para a área de transferência!'),
     ).catch(() => toast.error('Não foi possível copiar: permissão de clipboard negada.'));
+  };
+
+  const handleClear = () => {
+    cancelarPendentes();
+    onClear();
   };
 
   return (
@@ -112,7 +131,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear, onStatusUpdate }:
               variant="ghost" 
               size="icon" 
               className="h-9 w-9 text-muted-foreground hover:text-foreground"
-              onClick={onClear}
+              onClick={handleClear}
             >
               <X className="w-4 h-4" />
             </Button>

@@ -5,6 +5,9 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
+  buildErrorBody,
+  ERROR_CODES,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -68,17 +71,31 @@ serve(async (req) => {
         // O dominio nunca vem da requisicao: so do secret ou do que ja esta gravado.
         const dominio = resolverDominioBitrix24(Deno.env, null);
         if (!dominio.ok) {
-          return new Response(
-            JSON.stringify({ error: dominio.motivo }),
-            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              dominio.motivo,
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
           );
         }
         const domain = dominio.domain;
 
         if (!clientId) {
-          return new Response(
-            JSON.stringify({ error: "BITRIX24_CLIENT_ID not configured" }),
-            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              "BITRIX24_CLIENT_ID not configured",
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
           );
         }
 
@@ -108,10 +125,17 @@ serve(async (req) => {
         // chamador e o valor envenenado era gravado em bitrix24_tokens.domain.
         const dominio = resolverDominioBitrix24(Deno.env, null);
         if (!dominio.ok) {
-          return new Response(JSON.stringify({ error: dominio.motivo }), {
-            status: 400,
-            headers: { ...corsFor(req), "Content-Type": "application/json" },
-          });
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              dominio.motivo,
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
+          );
         }
         const domain = dominio.domain;
 
@@ -138,10 +162,17 @@ serve(async (req) => {
         const tokens = await tokenResponse.json();
         
         if (tokens.error) {
-          return new Response(JSON.stringify({ error: tokens.error }), {
-            status: 400,
-            headers: { ...corsFor(req), "Content-Type": "application/json" },
-          });
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              tokens.error,
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
+          );
         }
 
         const expiresAt = new Date(Date.now() + tokens.expires_in * 1000).toISOString();
@@ -166,18 +197,32 @@ serve(async (req) => {
           .single();
 
         if (!tokenData) {
-          return new Response(
-            JSON.stringify({ error: "No tokens found" }),
-            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              "No tokens found",
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
           );
         }
 
         const dominioRefresh = resolverDominioBitrix24(Deno.env, tokenData.domain);
         if (!dominioRefresh.ok) {
-          return new Response(JSON.stringify({ error: dominioRefresh.motivo }), {
-            status: 400,
-            headers: { ...corsFor(req), "Content-Type": "application/json" },
-          });
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              dominioRefresh.motivo,
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
+          );
         }
 
         // Recusa do provedor vira 400/502 com o codigo dele, nao 500 generico.
@@ -220,9 +265,16 @@ serve(async (req) => {
           .single();
 
         if (!tokenData) {
-          return new Response(
-            JSON.stringify({ error: "Bitrix24 not connected" }),
-            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              "Bitrix24 not connected",
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
           );
         }
 
@@ -230,9 +282,16 @@ serve(async (req) => {
         // por um callback antigo, entao o secret tem precedencia.
         const dominioSync = resolverDominioBitrix24(Deno.env, tokenData.domain);
         if (!dominioSync.ok) {
-          return new Response(
-            JSON.stringify({ error: dominioSync.motivo }),
-            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              dominioSync.motivo,
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
           );
         }
 
@@ -279,9 +338,16 @@ serve(async (req) => {
           .single();
 
         if (!order) {
-          return new Response(
-            JSON.stringify({ error: "Order not found" }),
-            { status: 404, headers: { ...corsFor(req), "Content-Type": "application/json" } }
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              "Order not found",
+              [],
+              resolveContractVersion(req),
+            ),
+            404,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
           );
         }
 
@@ -400,17 +466,31 @@ serve(async (req) => {
           .single();
 
         if (!tokenData) {
-          return new Response(
-            JSON.stringify({ error: "Bitrix24 not connected" }),
-            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              "Bitrix24 not connected",
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
           );
         }
 
         const dominioLista = resolverDominioBitrix24(Deno.env, tokenData.domain);
         if (!dominioLista.ok) {
-          return new Response(
-            JSON.stringify({ error: dominioLista.motivo }),
-            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
+          return jsonResponse(
+            buildErrorBody(
+              ERROR_CODES.INVALID_REQUEST,
+              dominioLista.motivo,
+              [],
+              resolveContractVersion(req),
+            ),
+            400,
+            { ...corsFor(req), "Content-Type": "application/json" },
+            resolveContractVersion(req),
           );
         }
 
@@ -441,16 +521,30 @@ serve(async (req) => {
       }
 
       default:
-        return new Response(
-          JSON.stringify({ error: "Unknown action" }),
-          { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
+        return jsonResponse(
+          buildErrorBody(
+            ERROR_CODES.INVALID_REQUEST,
+            "Unknown action",
+            [],
+            resolveContractVersion(req),
+          ),
+          400,
+          { ...corsFor(req), "Content-Type": "application/json" },
+          resolveContractVersion(req),
         );
     }
   } catch (error: unknown) {
     logger.error("Bitrix24 sync error:", error);
-    return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } }
+    return jsonResponse(
+      buildErrorBody(
+        ERROR_CODES.INVALID_REQUEST,
+        "Internal server error",
+        [],
+        resolveContractVersion(req),
+      ),
+      500,
+      { ...corsFor(req), "Content-Type": "application/json" },
+      resolveContractVersion(req),
     );
   }
 });

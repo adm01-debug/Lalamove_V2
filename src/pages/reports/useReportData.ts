@@ -1,6 +1,6 @@
 import { logger } from '@/utils/logger';
 import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { fetchReportOrders, fetchReportDrivers, fetchReportIncidentDriverIds } from '@/services/reportData';
 import { startOfDay, endOfDay, subDays } from 'date-fns';
 import { averageDeliveryMinutes, deliveryDurationMinutes, type DeliveryTimes } from '@/lib/deliveryDuration';
 import { onTimeRate } from '@/lib/onTimeRate';
@@ -98,24 +98,11 @@ export function useReportData(period: string) {
     const endDate = endOfDay(new Date());
 
     try {
-      const { data: orders, error: ordersError } = await supabase
-        .from('lalamove_orders')
-        .select('*, driver:drivers(name, rating)')
-        .gte('created_at', startDate.toISOString())
-        .lte('created_at', endDate.toISOString())
-        .order('created_at', { ascending: false });
-      if (ordersError) throw ordersError;
-
-      const { data: drivers, error: driversError } = await supabase.from('drivers').select('*');
-      if (driversError) throw driversError;
-
-      const INCIDENT_SCAN_LIMIT = 5000;
-      const { data: incidents, error: incidentsError } = await supabase
-        .from('driver_incidents').select('driver_id').gte('created_at', startDate.toISOString())
-        // Etapa 175: sem teto explicito o PostgREST corta em silencio e o
-        // ranking de motoristas abaixo conta menos incidentes que o real.
-        .limit(INCIDENT_SCAN_LIMIT);
-      if (incidentsError) throw incidentsError;
+      const [orders, drivers, incidents] = await Promise.all([
+        fetchReportOrders(startDate, endDate),
+        fetchReportDrivers(),
+        fetchReportIncidentDriverIds(startDate),
+      ]);
 
       const completedOrders = orders?.filter(o => o.status === 'COMPLETED') || [];
       const cancelledOrders = orders?.filter(o => o.status === 'CANCELLED') || [];

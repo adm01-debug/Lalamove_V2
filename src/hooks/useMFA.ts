@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
+import { qk } from '@/lib/queryKeys';
 
 export interface MFAFactor {
   id: string;
@@ -140,8 +141,8 @@ export function useMFA() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['mfa-factors'] });
-      queryClient.invalidateQueries({ queryKey: ['mfa-aal'] });
+      queryClient.invalidateQueries({ queryKey: qk.mfaFactors.all() });
+      queryClient.invalidateQueries({ queryKey: qk.mfaAal.all() });
       toast.success('MFA configurado com sucesso!');
     },
     onError: (error: Error) => {
@@ -194,7 +195,7 @@ export function useMFA() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['mfa-aal'] });
+      queryClient.invalidateQueries({ queryKey: qk.mfaAal.all() });
       toast.success('Verificação MFA concluída!');
     },
     onError: (error: Error) => {
@@ -212,8 +213,8 @@ export function useMFA() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['mfa-factors'] });
-      queryClient.invalidateQueries({ queryKey: ['mfa-aal'] });
+      queryClient.invalidateQueries({ queryKey: qk.mfaFactors.all() });
+      queryClient.invalidateQueries({ queryKey: qk.mfaAal.all() });
       toast.success('MFA desabilitado com sucesso');
     },
     onError: (error: Error) => {

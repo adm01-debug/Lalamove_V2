@@ -14,11 +14,13 @@ import { PermissionGate } from '@/components/auth/PermissionGate';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { cn } from '@/lib/utils';
-import { supabase } from '@/integrations/supabase/client';
+import { grantRolePermission, revokeRolePermission } from '@/services/rolePermissions';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { PermissionModuleList } from './permissions/PermissionModuleList';
+import { qk } from '@/lib/queryKeys';
+import { mensagemDeErro } from '@/lib/edge-error';
 
 const moduleIcons: Record<string, React.ElementType> = {
   dashboard: BarChart3, drivers: Users, orders: Package, alerts: Bell,
@@ -117,20 +119,22 @@ export default function PermissionsPage() {
         if (value !== current) {
           // O PostgREST devolve erro no corpo, não por exceção: sem checar aqui o
           // laço seguia e o toast dizia "salvo" com nada gravado.
-          const { error } = value
-            ? await supabase.from('role_permissions').insert({ role, permission_id: permissionId })
-            : await supabase.from('role_permissions').delete().eq('role', role).eq('permission_id', permissionId);
-          if (error) falhas.push(permissionId);
+          try {
+            if (value) await grantRolePermission(role, permissionId);
+            else await revokeRolePermission(role, permissionId);
+          } catch {
+            falhas.push(permissionId);
+          }
         }
       }
       if (falhas.length > 0) {
         throw new Error(`${falhas.length} de ${Object.keys(pendingChanges).length} alteração(ões) não foram gravadas`);
       }
       setPendingChanges({});
-      queryClient.invalidateQueries({ queryKey: ['role-permissions'] });
+      queryClient.invalidateQueries({ queryKey: qk.rolePermissions.all() });
       toast.success('Permissões salvas com sucesso!');
     } catch (error) {
-      toast.error(`Erro ao salvar: ${error instanceof Error ? error.message : 'Erro desconhecido'}`);
+      toast.error(`Erro ao salvar: ${await mensagemDeErro(error)}`);
     } finally { setSaving(false); }
   };
 
@@ -140,7 +144,7 @@ export default function PermissionsPage() {
     return (
       <div className="container mx-auto p-6 space-y-6">
         <Skeleton className="h-10 w-64" />
-        <div className="grid grid-cols-4 gap-4">{[1,2,3,4].map(i => <Skeleton key={i} className="h-32" />)}</div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">{[1,2,3,4].map(i => <Skeleton key={i} className="h-32" />)}</div>
         <Skeleton className="h-96 w-full" />
       </div>
     );
@@ -236,7 +240,7 @@ export default function PermissionsPage() {
                 moduleIcons={moduleIcons} getEffectivePermission={getEffectivePermission}
                 getModuleStats={getModuleStats} handleTogglePermission={handleTogglePermission}
                 handleToggleModuleAll={handleToggleModuleAll} toggleModule={toggleModule}
-                pendingChanges={pendingChanges} permissionMatrix={permissionMatrix}
+                pendingChanges={pendingChanges}
                 searchedPermissions={searchedPermissions} searchTerm={searchTerm}
               />
             </CardContent>

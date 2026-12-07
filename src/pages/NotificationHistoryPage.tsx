@@ -27,7 +27,9 @@ import {
 import { cn } from '@/lib/utils';
 import { useNotificationHistory, useNotificationStats, usePendingGeoEvents, NotificationSent } from '@/hooks/useNotificationHistory';
 import { alertTypeLabels } from '@/hooks/useAlertGrouping';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -395,9 +397,12 @@ function PendingGeoEventsCard({ orderId }: { orderId?: string }) {
   );
 }
 
+const CANAIS = ['ALL', 'whatsapp', 'sms', 'email', 'slack', 'bitrix24', 'n8n'] as const;
+const STATUS_ENVIO = ['ALL', 'pending', 'sent', 'delivered', 'failed', 'queued', 'read', 'uncertain', 'expired', 'suppressed'] as const;
+
 export function NotificationHistoryPage() {
-  const [channelFilter, setChannelFilter] = useState('ALL');
-  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [channelFilter, setChannelFilter] = useSearchParamsState('canal', 'ALL', CANAIS);
+  const [statusFilter, setStatusFilter] = useSearchParamsState('status', 'ALL', STATUS_ENVIO);
   
   const { data: notifications, isLoading, error, refetch } = useNotificationHistory({
     channel: channelFilter,
@@ -494,13 +499,26 @@ export function NotificationHistoryPage() {
               <p className="text-destructive">Erro ao carregar histórico: {error.message}</p>
             </div>
           ) : notifications?.length === 0 ? (
-            <div className="p-12 text-center">
-              <Bell className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-              <p className="text-muted-foreground">Nenhuma notificação encontrada</p>
-              <p className="text-sm text-muted-foreground mt-1">
-                As notificações enviadas aparecerão aqui
-              </p>
-            </div>
+            <EmptyState
+              icon={<Bell className="w-6 h-6" />}
+              title="Nenhuma notificação encontrada"
+              description={
+                channelFilter !== 'ALL' || statusFilter !== 'ALL'
+                  ? 'Nenhum envio corresponde aos filtros selecionados.'
+                  : 'As notificações enviadas aparecerão aqui.'
+              }
+              action={
+                channelFilter !== 'ALL' || statusFilter !== 'ALL'
+                  ? {
+                      label: 'Limpar filtros',
+                      onClick: () => {
+                        setChannelFilter('ALL');
+                        setStatusFilter('ALL');
+                      },
+                    }
+                  : undefined
+              }
+            />
           ) : (
             <Table>
               <TableHeader>

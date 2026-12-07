@@ -76,7 +76,7 @@ export const PredictiveAlerts = forwardRef<HTMLDivElement, PredictiveAlertsProps
   const displayPredictions = predictions.slice(0, maxItems);
 
   return (
-    <Card className={cn("overflow-hidden", className)}>
+    <Card ref={ref} className={cn("overflow-hidden", className)}>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">

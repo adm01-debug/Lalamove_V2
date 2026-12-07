@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { uapi, type UAPIResponse, type UAPIUserData } from '@/lib/uapi-proxy';
 import { uapiData } from '@/lib/lalamoveUapiPayload';
+import { qk } from '@/lib/queryKeys';
 
 export function useUAPIStatus() {
   return useQuery({
@@ -59,7 +60,7 @@ export function useUpdateToken() {
     mutationFn: (params: { token: string; refreshToken: string }) =>
       uapi.updateToken(params.token, params.refreshToken),
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['uapi'] });
+      qc.invalidateQueries({ queryKey: qk.uapi.all() });
     },
   });
 }

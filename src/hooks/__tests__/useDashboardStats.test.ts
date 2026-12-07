@@ -42,8 +42,6 @@ describe('useDashboardStats', () => {
   });
 
   it('deve retornar stats padrão quando supabase retorna zeros', async () => {
-    const tables = ['lalamove_orders', 'lalamove_orders', 'lalamove_orders',
-                    'driver_approval_queue', 'alerts', 'drivers', 'lalamove_orders'];
     let callIdx = 0;
 
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {
@@ -134,6 +132,17 @@ describe('useDashboardStats', () => {
         ) as ReturnType<typeof vi.fn>;
         return failing;
       }
+      // A 1a query (totalOrders) deixou de ser `head: true` na etapa 142: agora traz
+      // as linhas para montar a serie diaria, e o total e contado em memoria.
+      if (callIdx === 1) {
+        return chainable({
+          data: Array.from({ length: 7 }, () => ({
+            created_at: new Date().toISOString(),
+            status: 'COMPLETED',
+          })),
+          error: null,
+        });
+      }
       if (callIdx <= 6) return chainable({ count: 7, error: null });
       return chainable({ data: [], error: null });
     });
@@ -152,6 +161,41 @@ describe('useDashboardStats', () => {
     // Só o KPI que falhou cai no fallback, e o nome dele fica registrado.
     expect(data.alertsCount).toBe(0);
     expect(data.errors.map((e) => e.name)).toEqual(['alertsCount']);
+  });
+
+  it('monta a serie diaria a partir dos pedidos reais, com o dia de hoje no fim', async () => {
+    const hoje = new Date();
+    const ontem = new Date(hoje.getTime() - 24 * 60 * 60 * 1000);
+
+    let callIdx = 0;
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {
+      callIdx++;
+      if (callIdx === 1) {
+        return chainable({
+          data: [
+            { created_at: hoje.toISOString(), status: 'COMPLETED' },
+            { created_at: hoje.toISOString(), status: 'ON_GOING' },
+            { created_at: ontem.toISOString(), status: 'COMPLETED' },
+          ],
+          error: null,
+        });
+      }
+      if (callIdx <= 6) return chainable({ count: 0, error: null });
+      return chainable({ data: [], error: null });
+    });
+
+    const { result } = renderHook(() => useDashboardStats(), { wrapper: createWrapper() });
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const data = result.current.data as DashboardStatsResult;
+    expect(data.ordersByDay).toHaveLength(14);
+    // Total = soma da serie, nao um numero paralelo que pode divergir.
+    expect(data.totalOrders).toBe(3);
+    const ultimo = data.ordersByDay[data.ordersByDay.length - 1];
+    expect(ultimo.pedidos).toBe(2);
+    expect(ultimo.entregues).toBe(1);
+    // Dia sem pedido entra com zero, para o grafico nao fingir queda.
+    expect(data.ordersByDay[0]).toEqual({ dia: data.ordersByDay[0].dia, pedidos: 0, entregues: 0 });
   });
 
   it('limita "hoje" ao dia de São Paulo, não ao fuso da máquina', async () => {

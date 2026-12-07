@@ -1,23 +1,9 @@
 import { useState, useCallback } from 'react';
-import { 
-  Users, 
-  ShieldCheck, 
-  ShieldX,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
-  Clock,
-  TrendingUp,
-  BarChart3,
-  Loader2,
-  Activity,
-  Target
-} from 'lucide-react';
+import { Users, AlertTriangle, Clock, TrendingUp, BarChart3, Loader2, Activity, Target } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { useDriverMetrics, useApprovalMetrics, useIncidentMetrics } from '@/hooks/useMetrics';
-import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
@@ -119,11 +105,11 @@ export function MetricsPage() {
   ].filter(d => d.value > 0) : [];
 
   const statusData = driverMetrics ? [
-    { name: 'Aprovado', value: driverMetrics.byStatus.approved },
-    { name: 'Pendente', value: driverMetrics.byStatus.pending },
-    { name: 'Bloqueado', value: driverMetrics.byStatus.blocked },
-    { name: 'Whitelist', value: driverMetrics.byStatus.whitelist },
-    { name: 'Blacklist', value: driverMetrics.byStatus.blacklist },
+    { name: 'Aprovado', value: driverMetrics.byStatus.approved, color: STATUS_COLORS.approved },
+    { name: 'Pendente', value: driverMetrics.byStatus.pending, color: STATUS_COLORS.pending },
+    { name: 'Bloqueado', value: driverMetrics.byStatus.blocked, color: STATUS_COLORS.blocked },
+    { name: 'Whitelist', value: driverMetrics.byStatus.whitelist, color: STATUS_COLORS.whitelist },
+    { name: 'Blacklist', value: driverMetrics.byStatus.blacklist, color: STATUS_COLORS.blacklist },
   ].filter(d => d.value > 0) : [];
 
   const incidentTypeData = incidentMetrics 
@@ -228,7 +214,7 @@ export function MetricsPage() {
               <Card variant="glass" hover="lift" className="overflow-hidden">
                 <div className={cn("h-1 bg-gradient-to-r", `from-${kpi.color} to-${kpi.color}/50`)} />
                 <CardHeader className="flex flex-row items-center justify-between p-3 md:p-4 pb-1 md:pb-2">
-                  <CardTitle className="text-[10px] md:text-sm font-medium text-muted-foreground truncate">{kpi.title}</CardTitle>
+                  <CardTitle title={kpi.title} className="text-[10px] md:text-sm font-medium text-muted-foreground truncate">{kpi.title}</CardTitle>
                   <div className={cn("p-1.5 md:p-2 rounded-lg shrink-0", `bg-${kpi.color}/10`)}>
                     <kpi.icon className={cn("h-3.5 w-3.5 md:h-4 md:w-4", `text-${kpi.color}`)} />
                   </div>
@@ -242,7 +228,7 @@ export function MetricsPage() {
                   >
                     {kpi.value}
                   </motion.div>
-                  <p className="text-[10px] md:text-xs text-muted-foreground mt-0.5 md:mt-1 truncate">{kpi.subtitle}</p>
+                  <p title={kpi.subtitle} className="text-[10px] md:text-xs text-muted-foreground mt-0.5 md:mt-1 truncate">{kpi.subtitle}</p>
                 </CardContent>
               </Card>
             </motion.div>

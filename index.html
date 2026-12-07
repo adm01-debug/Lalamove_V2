@@ -18,25 +18,28 @@
     <title>Lalamove Guardian - Monitoramento de Entregas</title>
     <meta name="description" content="Sistema avançado de monitoramento e gestão de entregas Lalamove com rastreamento em tempo real, avaliação de motoristas e alertas inteligentes.">
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="keywords" content="lalamove, entregas, monitoramento, rastreamento, motoristas, logística" />
     
-    <!-- Canonical -->
-    <link rel="canonical" href="https://lalamove-guardian.lovable.app" />
+    <!-- Canonical: dominio de producao (Vercel). O dominio antigo .lovable.app nao responde mais. -->
+    <link rel="canonical" href="https://lalamove-v2.vercel.app" />
     
-    <!-- Open Graph -->
-    
-    
+    <!-- Open Graph: og:image e twitter:image precisam ser absolutas, senao o
+         validador do Facebook/WhatsApp/LinkedIn nao resolve a URL. -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://lalamove-guardian.lovable.app" />
-    <meta property="og:image" content="/og-image.png">
+    <meta property="og:url" content="https://lalamove-v2.vercel.app" />
+    <meta property="og:title" content="Lalamove Guardian - Monitoramento de Entregas">
+    <meta property="og:description" content="Sistema avançado de monitoramento e gestão de entregas Lalamove com rastreamento em tempo real, avaliação de motoristas e alertas inteligentes." />
+    <meta property="og:image" content="https://lalamove-v2.vercel.app/og-image.png">
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lalamove Guardian - Monitoramento de entregas em tempo real" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Lalamove Guardian" />
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    
-    
-    <meta name="twitter:image" content="/og-image.png">
+    <meta name="twitter:title" content="Lalamove Guardian - Monitoramento de Entregas">
+    <meta name="twitter:description" content="Sistema avançado de monitoramento e gestão de entregas Lalamove com rastreamento em tempo real, avaliação de motoristas e alertas inteligentes." />
+    <meta name="twitter:image" content="https://lalamove-v2.vercel.app/og-image.png">
     
     <!-- PWA Manifest: carregado apenas fora do preview/editor para evitar 401 do proxy -->
     <script>
@@ -80,34 +83,6 @@
     <!-- DNS Prefetch -->
     <link rel="dns-prefetch" href="//api.mapbox.com" />
     
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Lalamove Guardian",
-        "description": "Sistema avançado de monitoramento e gestão de entregas Lalamove",
-        "url": "https://lalamove-guardian.lovable.app",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Any",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "BRL"
-        },
-        "featureList": [
-          "Rastreamento em tempo real",
-          "Avaliação de motoristas",
-          "Alertas inteligentes",
-          "Relatórios e métricas",
-          "Integração com Bitrix24"
-        ]
-      }
-    </script>
-    <meta property="og:title" content="Lalamove Guardian - Monitoramento de Entregas">
-  <meta name="twitter:title" content="Lalamove Guardian - Monitoramento de Entregas">
-  <meta property="og:description" content="Sistema avançado de monitoramento e gestão de entregas Lalamove com rastreamento em tempo real, avaliação de motoristas e alertas inteligentes.">
-  <meta name="twitter:description" content="Sistema avançado de monitoramento e gestão de entregas Lalamove com rastreamento em tempo real, avaliação de motoristas e alertas inteligentes.">
 </head>
 
   <body>

@@ -1,6 +1,6 @@
 import { useState, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Search, X, Package, Radio, Target } from 'lucide-react';
+import { Search, X, Radio, Target } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';

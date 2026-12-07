@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { History, X, Loader2, MapPin, Clock, Play, Pause, ChevronLeft, ChevronRight, FastForward, Download, FileText } from 'lucide-react';
+import { History, X, Loader2, MapPin, Clock, Play, Pause, ChevronLeft, ChevronRight, Download, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { TrackingEvent } from '@/hooks/useTrackingHistory';
+import { formatDateTime, formatTime } from '@/lib/format';
 
 interface MapHistoryPanelProps {
   show: boolean;
@@ -101,8 +102,10 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
     doc.text(`Relatório de Trajetória - ${driverName}`, 14, 20);
     
     doc.setFontSize(10);
-    doc.text(`Gerado em: ${new Date().toLocaleString()}`, 14, 30);
-    doc.text(`Período: ${startTime ? startTime.toLocaleTimeString() : 'N/A'} - ${endTime ? endTime.toLocaleTimeString() : 'N/A'} (${durationMin} min)`, 14, 35);
+    // O relatorio sai do navegador de quem clicou; sem fuso explicito, o horario
+    // gravado dependia da maquina. Agora segue a convencao da operacao.
+    doc.text(`Gerado em: ${formatDateTime(new Date())}`, 14, 30);
+    doc.text(`Período: ${formatTime(startTime)} - ${formatTime(endTime)} (${durationMin} min)`, 14, 35);
     doc.text(`Velocidade Máxima: ${maxSpeed} km/h | Média: ${avgSpeed.toFixed(1)} km/h`, 14, 40);
     doc.text(`Total de eventos: ${history.length}`, 14, 45);
 
@@ -254,7 +257,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                   <div className="space-y-3 relative">
                     <div className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-primary/60 via-primary/20 to-transparent" />
                     
-                    {history.slice(0, 100).map((event, i) => (
+                    {history.slice(0, 100).map((event) => (
                       <div key={event.id} className="relative pl-8 group">
                         <div className={`absolute left-1.5 top-1.5 w-2.5 h-2.5 rounded-full border-2 bg-background group-hover:scale-150 transition-all z-10 ${
                           (event.speed !== undefined && event.speed !== null && event.speed > 60) ? 'border-destructive' : 'border-primary'

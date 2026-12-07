@@ -3,7 +3,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { BITRIX24_CONNECTED, BITRIX24_ERROR, isTrustedBitrix24Origin } from "@/lib/postMessage";
-import { parseEdgeError, formatEdgeError } from "@/lib/edge-error";
+import { parseEdgeError, formatEdgeError, mensagemDeErro } from "@/lib/edge-error";
+import { qk } from '@/lib/queryKeys';
 
 interface ConnectionStatus {
   connected: boolean;
@@ -38,7 +39,7 @@ export function useBitrix24() {
   const [isConnecting, setIsConnecting] = useState(false);
 
   const connectionQuery = useQuery({
-    queryKey: ["bitrix24-connection"],
+    queryKey: qk.bitrix24Connection.all(),
     queryFn: async (): Promise<ConnectionStatus> => {
       const { data, error } = await supabase.functions.invoke("bitrix24-sync", {
         body: { action: "get_connection_status" },
@@ -49,7 +50,7 @@ export function useBitrix24() {
   });
 
   const stageMappingsQuery = useQuery({
-    queryKey: ["bitrix24-stage-mappings"],
+    queryKey: qk.bitrix24StageMappings.all(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("bitrix24_stage_mappings")
@@ -61,7 +62,7 @@ export function useBitrix24() {
   });
 
   const syncHistoryQuery = useQuery({
-    queryKey: ["bitrix24-sync-history"],
+    queryKey: qk.bitrix24SyncHistory.all(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("bitrix24_sync")
@@ -74,7 +75,7 @@ export function useBitrix24() {
   });
 
   const unlinkedOrdersQuery = useQuery({
-    queryKey: ["bitrix24-unlinked-orders"],
+    queryKey: qk.bitrix24UnlinkedOrders.all(),
     queryFn: async () => {
       // Get orders that don't have a bitrix24_sync record and no bitrix24_deal_id
       const { data: linkedOrderIds } = await supabase
@@ -133,7 +134,7 @@ export function useBitrix24() {
           clearTimeout(timeoutId);
           return;
         }
-        queryClient.invalidateQueries({ queryKey: ["bitrix24-connection"] });
+        queryClient.invalidateQueries({ queryKey: qk.bitrix24Connection.all() });
         toast.success("Bitrix24 conectado com sucesso!");
         window.removeEventListener("message", handleMessage);
         clearTimeout(timeoutId);
@@ -150,7 +151,7 @@ export function useBitrix24() {
     } catch (error) {
       const edge = await parseEdgeError(error);
       toast.error("Erro ao conectar", {
-        description: edge ? formatEdgeError(edge) : error instanceof Error ? error.message : 'Erro desconhecido',
+        description: edge ? formatEdgeError(edge) : await mensagemDeErro(error),
       });
       setIsConnecting(false);
     }
@@ -164,7 +165,7 @@ export function useBitrix24() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["bitrix24-connection"] });
+      queryClient.invalidateQueries({ queryKey: qk.bitrix24Connection.all() });
       toast.success("Bitrix24 desconectado");
     },
   });
@@ -178,12 +179,12 @@ export function useBitrix24() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["bitrix24-sync-history"] });
+      queryClient.invalidateQueries({ queryKey: qk.bitrix24SyncHistory.all() });
       toast.success("Pedido sincronizado com sucesso!");
     },
     onError: async (error: unknown) => {
       const edge = await parseEdgeError(error);
-      const errorMessage = edge ? formatEdgeError(edge) : error instanceof Error ? error.message : "Erro desconhecido";
+      const errorMessage = edge ? formatEdgeError(edge) : await mensagemDeErro(error);
       toast.error("Erro ao sincronizar", {
         description: errorMessage,
       });
@@ -214,12 +215,12 @@ export function useBitrix24() {
       return { orderId, dealId };
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["bitrix24-unlinked-orders"] });
-      queryClient.invalidateQueries({ queryKey: ["bitrix24-sync-history"] });
+      queryClient.invalidateQueries({ queryKey: qk.bitrix24UnlinkedOrders.all() });
+      queryClient.invalidateQueries({ queryKey: qk.bitrix24SyncHistory.all() });
       toast.success("Pedido vinculado com sucesso!");
     },
-    onError: (error: unknown) => {
-      const errorMessage = error instanceof Error ? error.message : "Erro desconhecido";
+    onError: async (error: unknown) => {
+      const errorMessage = await mensagemDeErro(error);
       toast.error("Erro ao vincular", { 
         description: errorMessage
       });
@@ -246,7 +247,7 @@ export function useBitrix24() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["bitrix24-stage-mappings"] });
+      queryClient.invalidateQueries({ queryKey: qk.bitrix24StageMappings.all() });
       toast.success("Mapeamento atualizado");
     },
   });

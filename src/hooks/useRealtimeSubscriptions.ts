@@ -16,6 +16,7 @@ import { playAlertSound, enableAudioOnInteraction } from '@/utils/alertSounds';
 import { uniqueTopic } from '@/lib/realtimeTopic';
 import { showNotification, showCriticalAlertNotification, getNotificationPermission, getPushSettings } from '@/hooks/usePushNotifications';
 import { isInQuietHours, isTypeEnabled } from '@/components/notifications/NotificationPreferences';
+import { qk } from '@/lib/queryKeys';
 
 
 type TableName = 'alerts' | 'driver_approval_queue' | 'driver_incidents' | 'lalamove_orders' | 'active_tracking';
@@ -237,7 +238,7 @@ export function useAlertsRealtime(enabled = true) {
             }
           }
 
-          queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+          queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
         }
       )
       .on(
@@ -337,8 +338,8 @@ export function useApprovalsRealtime() {
             }
           }
 
-          queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
-          queryClient.invalidateQueries({ queryKey: ['approval-stats'] });
+          queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
+          queryClient.invalidateQueries({ queryKey: qk.approvalStats.all() });
         }
       )
       .on(
@@ -348,9 +349,9 @@ export function useApprovalsRealtime() {
           const updated = payload.new as { status: string };
 
           if (updated.status === 'APPROVED' || updated.status === 'REJECTED') {
-            queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
-            queryClient.invalidateQueries({ queryKey: ['approval-history'] });
-            queryClient.invalidateQueries({ queryKey: ['approval-stats'] });
+            queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
+            queryClient.invalidateQueries({ queryKey: qk.approvalHistory.all() });
+            queryClient.invalidateQueries({ queryKey: qk.approvalStats.all() });
           }
         }
       );

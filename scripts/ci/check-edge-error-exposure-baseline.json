@@ -1,25 +1,4 @@
 {
   "schemaVersion": 1,
-  "ocorrencias": [
-    {
-      "arquivo": "supabase/functions/external-companies/index.ts",
-      "padrao": ".message em resposta 5xx",
-      "trecho": "return new Response("
-    },
-    {
-      "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-      "padrao": ".message em resposta 5xx",
-      "trecho": "return new Response("
-    },
-    {
-      "arquivo": "supabase/functions/llm-wh/index.ts",
-      "padrao": ".message em resposta 5xx",
-      "trecho": "return new Response("
-    },
-    {
-      "arquivo": "supabase/functions/test-notification/index.ts",
-      "padrao": ".message em resposta 5xx",
-      "trecho": "return new Response("
-    }
-  ]
+  "ocorrencias": []
 }

@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { qk } from '@/lib/queryKeys';
 
 export const RATE_LIMIT_PAGE_SIZE = 100;
 
@@ -118,7 +119,7 @@ export function useRateLimiting() {
 
   // Buscar IPs bloqueados
   const { data: blockedIPs, isLoading: blockedLoading, isError: blockedFailed, error: blockedError, refetch: refetchBlocked } = useQuery({
-    queryKey: ['blocked-ips'],
+    queryKey: qk.blockedIps.all(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from('blocked_ips')
@@ -132,7 +133,7 @@ export function useRateLimiting() {
 
   // Buscar whitelist
   const { data: ipWhitelist, isLoading: whitelistLoading, isError: whitelistFailed, error: whitelistError, refetch: refetchWhitelist } = useQuery({
-    queryKey: ['ip-whitelist'],
+    queryKey: qk.ipWhitelist.all(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from('ip_whitelist')
@@ -184,7 +185,7 @@ export function useRateLimiting() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['blocked-ips'] });
+      queryClient.invalidateQueries({ queryKey: qk.blockedIps.all() });
       toast.success('IP bloqueado com sucesso');
     },
     onError: (error: Error) => {
@@ -203,7 +204,7 @@ export function useRateLimiting() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['blocked-ips'] });
+      queryClient.invalidateQueries({ queryKey: qk.blockedIps.all() });
       toast.success('IP desbloqueado com sucesso');
     },
     onError: (error: Error) => {
@@ -236,7 +237,7 @@ export function useRateLimiting() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] });
+      queryClient.invalidateQueries({ queryKey: qk.ipWhitelist.all() });
       toast.success('IP adicionado à whitelist');
     },
     onError: (error: Error) => {
@@ -255,7 +256,7 @@ export function useRateLimiting() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] });
+      queryClient.invalidateQueries({ queryKey: qk.ipWhitelist.all() });
       toast.success('IP removido da whitelist');
     },
     onError: (error: Error) => {
@@ -274,7 +275,7 @@ export function useRateLimiting() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['ip-whitelist'] });
+      queryClient.invalidateQueries({ queryKey: qk.ipWhitelist.all() });
     },
   });
 

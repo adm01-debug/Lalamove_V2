@@ -116,6 +116,12 @@ test('resolverCaminhoPermitido recusa alvo inexistente sob diretorio symlink que
 
 test('RAIZ_REPO aponta para o pacote deste repo e esta entre as raizes permitidas', () => {
   const pacote = JSON.parse(fs.readFileSync(path.join(RAIZ_REPO, 'package.json'), 'utf8'));
-  assert.equal(pacote.name, 'vite_react_shadcn_ts');
+  // O nome deixou de ser o do scaffold Lovable quando o package.json foi
+  // renomeado; o que prova a raiz e ele existir ao lado dos marcadores do repo.
+  assert.equal(pacote.private, true, 'package.json lido nao e do app');
+  assert.equal(typeof pacote.name, 'string');
+  for (const marcador of ['AGENTS.md', 'tailwind.config.ts', 'src']) {
+    assert.equal(fs.existsSync(path.join(RAIZ_REPO, marcador)), true, `${marcador} ausente`);
+  }
   assert.equal(RAIZES_PERMITIDAS.includes(RAIZ_REPO), true);
 });

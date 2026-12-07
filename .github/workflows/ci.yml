@@ -248,6 +248,20 @@ jobs:
         run: node scripts/ci/check-i18n-parity.mjs
       - name: Bundle inicial dentro do budget
         run: node scripts/ci/bundle-budget.mjs
+      # Etapa 45: o teste de contrato parte do REGISTRO, entao uma edge nova que
+      # nunca foi registrada passava liso. Esta guarda comeca pelo disco.
+      - name: Nenhuma Edge Function nova sem contrato
+        run: node scripts/ci/check-edge-contracts.mjs
+      # Etapa 160: VITE_* lida em src e ausente do .env.example (ou o inverso)
+      # deixa quem clona sem saber qual variavel falta.
+      - name: .env.example em dia com o src
+        run: node scripts/ci/check-env-example.mjs
+      # Etapa 165: 'hidden' gerava .map que o Vercel publica em /assets/*.js.map.
+      - name: Nenhum sourcemap no que vai para o ar
+        run: node scripts/ci/check-sourcemap-publico.mjs
+
+      - name: PWA e metatags existem de verdade (etapas 156-158)
+        run: node scripts/ci/check-pwa-metatags.mjs
 
   # Etapa 111 (M-032): a migration era aplicada a mao, digitando o nome do arquivo,
   # enquanto o codigo subia sozinho no merge. Esquecer nao dava erro: dava codigo novo

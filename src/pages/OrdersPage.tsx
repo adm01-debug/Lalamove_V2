@@ -15,7 +15,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { useRecentOrders, useOrderStats } from '@/hooks/useRecentOrders';
+import { useRecentOrders, useOrderStats, PAGE_SIZE_OPTIONS, normalizarTamanho, type PageSize } from '@/hooks/useRecentOrders';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Order, OrderStatus } from '@/types';
 import { cn } from '@/lib/utils';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -31,6 +32,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Input } from '@/components/ui/input';
 import { usesUnsupportedOperator } from '@/lib/orderSearch';
 import { OrderCard, statusConfig } from './orders/OrderCard';
+import { qk } from '@/lib/queryKeys';
 
 export function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -40,6 +42,7 @@ export function OrdersPage() {
   // ?page=abc/0/-3 virava NaN/-20 no .range() e derrubava a tela inteira em "Erro ao Carregar".
   const parsedPage = Number.parseInt(searchParams.get('page') ?? '1', 10);
   const currentPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const pageSize = normalizarTamanho(searchParams.get('size'));
 
   const [searchQuery, setSearchQuery] = useState(q);
   
@@ -78,6 +81,15 @@ export function OrdersPage() {
     setSearchParams(newParams);
   }, [currentPage, searchParams, setSearchParams]);
 
+  /** Trocar o tamanho da pagina invalida a posicao atual: volta para a 1a. */
+  const setPageSize = useCallback((size: PageSize) => {
+    const newParams = new URLSearchParams(searchParams);
+    if (size !== 20) newParams.set('size', String(size));
+    else newParams.delete('size');
+    newParams.set('page', '1');
+    setSearchParams(newParams);
+  }, [searchParams, setSearchParams]);
+
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [fetchDialogOpen, setFetchDialogOpen] = useState(false);
@@ -86,14 +98,14 @@ export function OrdersPage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   const queryClient = useQueryClient();
-  const { data: ordersData, isLoading, error, isFetching } = useRecentOrders(currentPage, statusFilter, q);
+  const { data: ordersData, isLoading, error, isFetching } = useRecentOrders(currentPage, statusFilter, q, pageSize);
   const { data: orderStats } = useOrderStats(statusFilter, q);
   const orders = useMemo(() => ordersData?.orders || [], [ordersData]);
   const totalPages = ordersData?.totalPages ?? 1;
   const totalCount = ordersData?.totalCount ?? 0;
 
   const handleRefresh = useCallback(async () => {
-    await queryClient.invalidateQueries({ queryKey: ['recent-orders'] });
+    await queryClient.invalidateQueries({ queryKey: qk.recentOrders.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
 
@@ -259,7 +271,7 @@ export function OrdersPage() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-xl sm:text-3xl font-bold text-foreground">{stat.value}</p>
-                    <p className="text-[10px] sm:text-xs text-muted-foreground font-medium truncate">{stat.label}</p>
+                    <p title={stat.label} className="text-[10px] sm:text-xs text-muted-foreground font-medium truncate">{stat.label}</p>
                   </div>
                 </div>
               </CardContent>
@@ -322,10 +334,21 @@ export function OrdersPage() {
           />
         )}
 
-        {totalPages > 1 && (
-          <div className="flex items-center justify-between py-2">
+        {(totalPages > 1 || totalCount > 20) && (
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between py-2">
             <p className="text-sm text-muted-foreground">Página {currentPage} de {totalPages} · {totalCount} pedidos</p>
             <div className="flex items-center gap-2">
+              <Select value={String(pageSize)} onValueChange={(v) => setPageSize(Number(v) as PageSize)}>
+                <SelectTrigger className="h-9 w-[130px]" aria-label="Pedidos por página">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="20">20 por página</SelectItem>
+                  {PAGE_SIZE_OPTIONS.map((n) => (
+                    <SelectItem key={n} value={String(n)}>{n} por página</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <Button variant="outline" size="sm" disabled={currentPage <= 1 || isFetching} onClick={() => setCurrentPage(p => p - 1)} className="h-9"><ChevronLeft className="w-4 h-4 mr-1" />Anterior</Button>
               <Button variant="outline" size="sm" disabled={currentPage >= totalPages || isFetching} onClick={() => setCurrentPage(p => p + 1)} className="h-9">Próxima<ChevronRight className="w-4 h-4 ml-1" /></Button>
             </div>

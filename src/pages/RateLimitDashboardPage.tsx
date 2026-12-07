@@ -2,43 +2,15 @@ import { useState, useMemo } from 'react';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { bucketsPorHora } from '@/hooks/rateLimitChart';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Shield, Ban, Check, Clock, Globe, Activity, 
-  Plus, Search, Trash2, MoreVertical, AlertTriangle,
-  Loader2
-} from 'lucide-react';
+import { Shield, Ban, Check, Clock, Globe, Activity, Plus, Trash2, AlertTriangle, Loader2 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { useRateLimiting } from '@/hooks/useRateLimiting';
 import { PermissionGate } from '@/components/auth/PermissionGate';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';

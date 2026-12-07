@@ -23,7 +23,9 @@ describe('formatCurrency', () => {
 });
 
 describe('formatDateTime', () => {
-  const data = new Date(2026, 2, 12, 14, 5);
+  // Instante explicito: 12/03/2026 14:05 em Sao Paulo (UTC-3), independente do
+  // fuso da maquina que roda o teste (o CI roda em UTC).
+  const data = new Date('2026-03-12T17:05:00Z');
 
   it('mostra data e hora por padrao', () => {
     expect(formatDateTime(data)).toMatch(/^12\/03\/2026,? 14:05$/);
@@ -39,15 +41,34 @@ describe('formatDateTime', () => {
   });
 });
 
+describe('fuso da operacao (etapa 141)', () => {
+  // 2026-01-02T01:30:00Z = 22:30 de 01/01 em Sao Paulo (UTC-3). Uma maquina em
+  // UTC mostraria "02/01 01:30" -- data e hora erradas para a operacao.
+  const instante = '2026-01-02T01:30:00Z';
+
+  it('mostra a data de Sao Paulo, nao a do fuso da maquina', () => {
+    expect(formatDateTime(instante)).toContain('01/01/2026');
+    expect(formatDateTime(instante)).toContain('22:30');
+  });
+
+  it('o dia sozinho tambem segue Sao Paulo', () => {
+    expect(formatDayMonth(instante)).toBe('01/01');
+  });
+
+  it('a hora sozinha tambem segue Sao Paulo', () => {
+    expect(formatTime(instante)).toBe('22:30');
+  });
+});
+
 describe('formatDayMonth / formatTime', () => {
-  const data = new Date(2026, 2, 5, 9, 7).toISOString();
+  const data = '2026-03-05T12:07:00Z'; // 09:07 em Sao Paulo
 
   it('dia e mes sem ano', () => {
     expect(formatDayMonth(data)).toBe('05/03');
   });
 
   it('hora local sem data', () => {
-    expect(formatTime(new Date(2026, 2, 5, 9, 7))).toBe('09:07');
+    expect(formatTime(new Date('2026-03-05T12:07:00Z'))).toBe('09:07');
     expect(formatTime(null)).toBe('\u2014');
   });
 });

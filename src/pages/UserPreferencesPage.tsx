@@ -1,17 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { 
-  Settings, Moon, Sun, Monitor, Clock, Bell, Volume2, VolumeX, 
-  Globe, Eye, Accessibility, Palette, Check, RotateCcw, Sparkles,
-  Languages, Keyboard, MousePointer2
-} from 'lucide-react';
+import { Settings, Moon, Sun, Monitor, Clock, Bell, Volume2, VolumeX, Globe, Eye, Accessibility, Palette, Check, RotateCcw, Sparkles, Languages, Keyboard } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
 import { Separator } from '@/components/ui/separator';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
@@ -85,7 +80,7 @@ export default function UserPreferencesPage() {
       </motion.div>
 
       <Tabs defaultValue="appearance" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto gap-1">
           <TabsTrigger value="appearance" className="gap-2">
             <Palette className="w-4 h-4" />
             <span className="hidden sm:inline">{t('settings.appearance', 'Aparência')}</span>

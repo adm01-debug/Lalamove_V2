@@ -279,13 +279,6 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
     return { valid: true as const, iso: dt.toISOString(), error: '' };
   })();
 
-  // Converte uma Date para o valor do <input type="datetime-local"> no fuso local do usuário.
-  // `toISOString()` é UTC e deslocaria a hora exibida no campo.
-  const toLocalInputValue = (date: Date): string => {
-    const tzOffset = date.getTimezoneOffset() * 60000;
-    return new Date(date.getTime() - tzOffset).toISOString().slice(0, 16);
-  };
-
   // Validação E.164 dos telefones (Lalamove v3 exige celular BR válido).
   // O gatilho de aviso "motorista chegando" compara a distancia com o raio; um
   // valor negativo torna a condicao impossivel e o aviso nunca sai.

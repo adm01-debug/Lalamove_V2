@@ -19,6 +19,8 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
+  DEFAULT_VERSION,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -72,11 +74,15 @@ interface RequestBody {
 const SLOW_MS = 3000;
 const VERY_SLOW_MS = 8000;
 
-function json(payload: unknown, status = 200): Response {
-  return new Response(JSON.stringify(payload), {
+function json(payload: unknown, status = 200, req?: Request): Response {
+  // Etapa 35: o 200 também leva `x-contract-version`. Sem `req` (chamada do
+  // cron) sai a versão default.
+  return jsonResponse(
+    payload,
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
+    { ...corsHeaders, "Content-Type": "application/json" },
+    req ? resolveContractVersion(req) : DEFAULT_VERSION,
+  );
 }
 
 function isOperation(value: unknown): value is Operation {

@@ -3,11 +3,7 @@ import { useTranslation } from 'react-i18next';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import './liveMap.css';
-import {
-  Loader2, Target, Eye, EyeOff, Layers, Map as MapIcon,
-  TrafficCone, Crosshair, Zap, Shield, Activity,
-  MapPin, Compass, Settings
-} from 'lucide-react';
+import { Loader2, Target, EyeOff, Layers, Map as MapIcon, TrafficCone, Crosshair, Zap, Shield, Activity, Compass, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { countMapLoad } from '@/lib/geo-gateway';
 import { useTrackingHistory } from '@/hooks/useTrackingHistory';
@@ -19,14 +15,6 @@ import { MapSearchPanel } from './MapSearchPanel';
 import { MapHistoryPanel } from './MapHistoryPanel';
 import { MapLegend } from './MapLegend';
 import { MapHUD } from './MapHUD';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuSeparator,
-  DropdownMenuLabel
-} from "@/components/ui/dropdown-menu";
 import { useMapSettings } from '@/hooks/useMapSettings';
 import { useEffectiveMapProvider } from '@/hooks/useMapProviderPolicy';
 import type { MapProvider } from '@/hooks/useMapSettings';
@@ -85,10 +73,10 @@ export function LiveMap({
   const [showHistoryFor, setShowHistoryFor] = useState<{ driverId: string; orderId: string; driverName: string } | null>(null);
   const [showSettings, setShowSettings] = useState(false);
 
-  // States for requested features
-  const [playbackActive, setPlaybackActive] = useState(false);
-  const [playbackIndex, setPlaybackIndex] = useState(0);
-  const [autoZoomEnabled, setAutoZoomEnabled] = useState(true);
+  // O playback da trajetoria vive no MapHistoryPanel, que ja controla indice,
+  // velocidade e loop. Aqui (LiveMap) so o resultado chega, via onPlaybackUpdate.
+  // Auto-zoom segue o motorista selecionado enquanto o mapa esta em "seguir".
+  const [autoZoomEnabled] = useState(true);
   // Densidade adaptativa por zoom: em visão afastada, força marcadores compactos
   // (reduz poluição visual / colisão de rótulos — clustering leve, sem alterar dados).
   const [isFarZoom, setIsFarZoom] = useState(false);

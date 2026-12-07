@@ -199,12 +199,14 @@ export function parseReceitas(source, arquivo) {
   const varBloco = source.match(/variant:\s*\{([\s\S]*?)\n {6}\}/);
   if (!varBloco) throw new Error(`bloco variant não encontrado em ${arquivo}`);
   const entradas = [
-    ...varBloco[1].matchAll(/["']?([a-zA-Z][\w-]*)["']?:\s*((?:"[^"]*"|\s|\+)+)/g),
+    ...varBloco[1].matchAll(/["']?([a-zA-Z][\w-]*)["']?:\s*((?:"[^"]*"|'[^']*'|\s|\+)+)/g),
   ];
   if (entradas.length === 0) throw new Error(`nenhuma variante lida em ${arquivo}`);
 
   return entradas.map(([, nome, bruto]) => {
-    const classes = [...bruto.matchAll(/"([^"]*)"/g)].map((m) => m[1]).join(' ');
+  // Aspas simples ou duplas: o arquivo passou a usar aspas simples (etapa 172) e
+  // comparar so com as duplas deixava `classes` vazio.
+  const classes = [...bruto.matchAll(/"([^"]*)"|'([^']*)'/g)].map((m) => m[1] ?? m[2]).join(' ');
     const base = { arquivo, nome, classes };
     if (/\bbg-gradient-to-/.test(classes)) {
       return { ...base, motivo: 'gradiente: sem razão de contraste única' };

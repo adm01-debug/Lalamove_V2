@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { 
   Activity, 
@@ -16,7 +15,7 @@ import {
   Minus,
   Info
 } from 'lucide-react';
-import { useWebVitals, calculatePerformanceScore, getStoredMetrics } from '@/utils/webVitals';
+import { useWebVitals, calculatePerformanceScore } from '@/utils/webVitals';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import type { Metric } from 'web-vitals';

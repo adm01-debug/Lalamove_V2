@@ -1,6 +1,6 @@
 import { LucideIcon, TrendingUp, TrendingDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Sparkline, TrendIndicator } from '@/components/ui/sparkline';
+import { Sparkline } from '@/components/ui/sparkline';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 

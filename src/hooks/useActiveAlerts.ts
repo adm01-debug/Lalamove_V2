@@ -6,10 +6,9 @@ import { toast } from 'sonner';
 import { useAlertsRealtime } from './useRealtimeSubscriptions';
 import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
+import { qk } from '@/lib/queryKeys';
 
 type AlertRow = Database['public']['Tables']['alerts']['Row'];
-type AlertSeverity = Database['public']['Enums']['alert_severity'];
-type AlertTypeEnum = Database['public']['Enums']['alert_type'];
 
 async function fetchActiveAlerts(): Promise<Alert[]> {
   const { data, error } = await supabase
@@ -52,7 +51,7 @@ export function useActiveAlerts(options?: { enabled?: boolean }) {
   const isAuthenticated = Boolean(user);
 
   const query = useQuery({
-    queryKey: ['active-alerts'],
+    queryKey: qk.activeAlerts.all(),
     queryFn: fetchActiveAlerts,
     enabled: isAuthenticated && (options?.enabled ?? true),
     refetchInterval: 30000,
@@ -77,7 +76,7 @@ export function useAlertActions() {
     },
     onMutate: async (alertId) => {
       // Optimistic update
-      await queryClient.cancelQueries({ queryKey: ['active-alerts'] });
+      await queryClient.cancelQueries({ queryKey: qk.activeAlerts.all() });
       const previousAlerts = queryClient.getQueryData<Alert[]>(['active-alerts']);
       
       queryClient.setQueryData<Alert[]>(['active-alerts'], (old = []) => {
@@ -91,11 +90,13 @@ export function useAlertActions() {
       if (context?.previousAlerts) {
         queryClient.setQueryData(['active-alerts'], context.previousAlerts);
       }
-      logger.error('Error dismissing alert:', error);
+      // O alerta tem de aparecer no log: sem o id, um chamado que diga
+      // "nao consigo dispensar" era impossivel de rastrear.
+      logger.error('Error dismissing alert:', { error, alertId });
       toast.error('Falha ao dispensar alerta.');
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+      queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
     },
   });
 
@@ -109,7 +110,7 @@ export function useAlertActions() {
       if (error) throw error;
     },
     onMutate: async (alertId) => {
-      await queryClient.cancelQueries({ queryKey: ['active-alerts'] });
+      await queryClient.cancelQueries({ queryKey: qk.activeAlerts.all() });
       const previousAlerts = queryClient.getQueryData<Alert[]>(['active-alerts']);
       
       queryClient.setQueryData<Alert[]>(['active-alerts'], (old = []) => {
@@ -118,10 +119,16 @@ export function useAlertActions() {
 
       return { previousAlerts };
     },
-    onError: (_error, _alertId, context) => {
+    onError: (error, alertId, context) => {
       if (context?.previousAlerts) {
         queryClient.setQueryData(['active-alerts'], context.previousAlerts);
       }
+      logger.error('Error marking alert as read:', { error, alertId });
+    },
+    // Sem invalidate, o poll de 30s podia repor `is_read: false` de um alerta
+    // que ja foi lido, e o sininho voltava a contar.
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
     },
   });
 
@@ -136,7 +143,7 @@ export function useAlertActions() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['active-alerts'] });
+      queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
       toast.success('Todos os alertas marcados como lidos.');
     },
     onError: (error) => {
@@ -156,7 +163,7 @@ export function useAlertActions() {
       return data as boolean;
     },
     onSuccess: (alreadyAcknowledged) => {
-      queryClient.invalidateQueries({ queryKey: ['active-alerts'] });
+      queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
       if (alreadyAcknowledged === false) {
         toast.info('Este alerta já havia sido reconhecido.');
         return;

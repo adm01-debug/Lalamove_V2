@@ -1,4 +1,4 @@
-import { forwardRef, useState, useMemo, useEffect } from 'react';
+import { forwardRef, useState, useMemo } from 'react';
 import { Order } from '@/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -144,7 +144,7 @@ function OrderCard({
                 <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary flex items-center justify-center text-[9px] sm:text-[10px] font-medium shrink-0">
                   {order.driverName.split(' ').map(n => n[0]).join('').slice(0, 2)}
                 </div>
-                <span className="truncate max-w-[60px] sm:max-w-[80px]">{order.driverName.split(' ')[0]}</span>
+                <span title={order.driverName.split(' ')[0]} className="truncate max-w-[60px] sm:max-w-[80px]">{order.driverName.split(' ')[0]}</span>
               </div>
             )}
           </div>
@@ -275,7 +275,7 @@ function OrdersTableDesktop({
                 <td className="p-4 hidden xl:table-cell">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <MapPin className="w-4 h-4 flex-shrink-0" />
-                    <span className="truncate max-w-[200px]">{order.deliveryAddress}</span>
+                    <span title={order.deliveryAddress} className="truncate max-w-[200px]">{order.deliveryAddress}</span>
                   </div>
                 </td>
                 <td className="p-4">
@@ -346,7 +346,7 @@ function OrderPreviewCard({ order, status }: { order: Order; status: { label: st
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-muted-foreground">Origem</p>
-            <p className="text-sm text-foreground truncate">{order.pickupAddress}</p>
+            <p title={order.pickupAddress} className="text-sm text-foreground truncate">{order.pickupAddress}</p>
           </div>
         </div>
         <div className="flex items-start gap-2">
@@ -355,7 +355,7 @@ function OrderPreviewCard({ order, status }: { order: Order; status: { label: st
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-muted-foreground">Destino</p>
-            <p className="text-sm text-foreground truncate">{order.deliveryAddress}</p>
+            <p title={order.deliveryAddress} className="text-sm text-foreground truncate">{order.deliveryAddress}</p>
           </div>
         </div>
       </div>

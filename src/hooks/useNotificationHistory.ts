@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { qk } from '@/lib/queryKeys';
 
 export interface NotificationSent {
   id: string;
@@ -246,7 +247,7 @@ export function useNotificationHistory(filters: NotificationFilters) {
 
 export function useNotificationStats() {
   return useQuery({
-    queryKey: ['notification-stats'],
+    queryKey: qk.notificationStats.all(),
     queryFn: fetchNotificationStats,
     refetchInterval: 60000,
     refetchIntervalInBackground: false,

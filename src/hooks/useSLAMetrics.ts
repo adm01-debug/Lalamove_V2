@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useCallback } from 'react';
 import { useSLAMetricsRealtime } from './useRealtimeSubscriptions';
 import { logger } from '@/utils/logger';
+import { qk } from '@/lib/queryKeys';
 
 export interface SLAMetrics {
   // Delivery metrics
@@ -171,7 +172,7 @@ async function fetchSLAMetrics(): Promise<SLAMetrics> {
 
 export function useSLAMetrics() {
   const query = useQuery({
-    queryKey: ['sla-metrics'],
+    queryKey: qk.slaMetrics.all(),
     queryFn: fetchSLAMetrics,
     refetchInterval: 15000,
     refetchIntervalInBackground: false,

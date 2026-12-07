@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RiskRuleFormDialog, DeleteRuleConfirm, getFieldLabel, getOperatorLabel, FIELD_OPTIONS, OPERATOR_OPTIONS } from './RiskRulesPage.dialogs';
+import { RiskRuleFormDialog, DeleteRuleConfirm, FIELD_OPTIONS, OPERATOR_OPTIONS } from './RiskRulesPage.dialogs';
 import { 
   useRiskRules, 
   useCreateRiskRule, 
@@ -236,7 +236,7 @@ export function RiskRulesPage() {
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="font-semibold text-foreground truncate">{rule.name}</h3>
+                      <h3 title={rule.name} className="font-semibold text-foreground truncate">{rule.name}</h3>
                       <Badge 
                         variant={rule.is_active ? "default" : "secondary"}
                         className={cn(

@@ -1,57 +1,40 @@
 {
-  "name": "Lalamove Guardian",
+  "id": "/?source=pwa",
+  "name": "Lalamove Guardian - Monitoramento de Entregas",
   "short_name": "Guardian",
-  "description": "Sistema avançado de monitoramento e gestão de entregas Lalamove",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#0a0a0f",
-  "theme_color": "#8b5cf6",
-  "orientation": "any",
+  "description": "Sistema avançado de monitoramento e gestão de entregas Lalamove com rastreamento em tempo real, avaliação de motoristas e alertas inteligentes.",
+  "start_url": "/dashboard",
   "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
   "lang": "pt-BR",
+  "dir": "ltr",
   "categories": ["business", "productivity"],
   "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "screenshots": [
     {
-      "src": "/favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon",
-      "purpose": "any"
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Painel de monitoramento de entregas em tempo real"
     }
   ],
   "shortcuts": [
-    {
-      "name": "Dashboard",
-      "short_name": "Dashboard",
-      "description": "Ver dashboard principal",
-      "url": "/",
-      "icons": [{ "src": "/favicon.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon" }]
-    },
-    {
-      "name": "Aprovações",
-      "short_name": "Aprovações",
-      "description": "Fila de aprovação",
-      "url": "/approvals",
-      "icons": [{ "src": "/favicon.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon" }]
-    },
-    {
-      "name": "Mapa ao Vivo",
-      "short_name": "Mapa",
-      "description": "Rastreamento em tempo real",
-      "url": "/map",
-      "icons": [{ "src": "/favicon.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon" }]
-    },
-    {
-      "name": "Alertas",
-      "short_name": "Alertas",
-      "description": "Central de alertas",
-      "url": "/alerts",
-      "icons": [{ "src": "/favicon.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon" }]
-    }
+    { "name": "Pedidos", "short_name": "Pedidos", "description": "Lista e criação de pedidos", "url": "/orders", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Mapa ao Vivo", "short_name": "Mapa", "description": "Rastreamento em tempo real", "url": "/live-map", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Alertas", "short_name": "Alertas", "description": "Central de alertas", "url": "/alerts", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Aprovações", "short_name": "Aprovações", "description": "Fila de aprovação", "url": "/approvals", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ],
   "related_applications": [],
   "prefer_related_applications": false,
-  "handle_links": "preferred",
-  "launch_handler": {
-    "client_mode": "navigate-existing"
-  }
+  "launch_handler": { "client_mode": "navigate-existing" }
 }

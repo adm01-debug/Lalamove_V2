@@ -175,7 +175,7 @@ export default function CacheStatusPage() {
             <div className="space-y-2">
               {cachedData.driverStats.slice(0, 5).map((driver) => (
                 <div key={driver.id} className="flex justify-between text-sm">
-                  <span className="truncate flex-1">{driver.name}</span>
+                  <span title={driver.name} className="truncate flex-1">{driver.name}</span>
                   <span className="text-muted-foreground">{driver.total_deliveries} entregas</span>
                 </div>
               ))}

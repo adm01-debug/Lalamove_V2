@@ -2,11 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Sparkline } from '@/components/ui/sparkline';
-import {
-  Package, CheckCircle2, Star, Target, Zap, AlertTriangle, Ban,
-  TrendingUp, TrendingDown, Award, Activity, History, User, Clock
-} from 'lucide-react';
+import { Package, CheckCircle2, Star, Target, Zap, AlertTriangle, Ban, TrendingUp, TrendingDown, Award, Activity, History, User } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
@@ -17,10 +13,9 @@ interface TabContentProps {
   completionRate: number;
   failureRate: number;
   failedDeliveries: number;
-  performanceData: number[];
 }
 
-export function OverviewTab({ driver, completionRate, failureRate, performanceData }: TabContentProps) {
+export function OverviewTab({ driver, completionRate, failureRate }: TabContentProps) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -49,9 +44,11 @@ export function OverviewTab({ driver, completionRate, failureRate, performanceDa
       <Card variant="glass">
         <CardContent className="p-4 space-y-4">
           <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
-            <Zap className="w-4 h-4 text-primary" />Performance Recente
+            <Zap className="w-4 h-4 text-primary" />Desempenho Acumulado
           </h4>
-          <div className="h-20"><Sparkline data={performanceData} color="hsl(var(--primary))" height={80} /></div>
+          {/* Etapa 142: aqui havia um sparkline de 12 pontos gerado por Math.random().
+              Nao existe serie historica de performance por motorista no banco, entao o
+              grafico saiu em vez de ser inventado; os numeros reais ficam abaixo. */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between text-sm">

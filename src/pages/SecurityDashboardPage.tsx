@@ -5,9 +5,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useRole } from '@/hooks/useRole';
 import { useRateLimiting } from '@/hooks/useRateLimiting';
@@ -21,7 +19,7 @@ import { PasskeySettings } from '@/components/auth/PasskeySettings';
 export default function SecurityDashboardPage() {
   const { userRoles, isAdmin } = usePermissions();
   const { roleStats } = useRole();
-  const { stats: rateLimitStats, blockedIPs } = useRateLimiting();
+  const { stats: rateLimitStats } = useRateLimiting();
   const { isMFAEnabled, factors } = useMFA();
   const { stats: authStats, authLogs } = useAuthLogs({ limit: 10 });
   const { hasPasskeys } = useWebAuthn();
@@ -117,12 +115,26 @@ export default function SecurityDashboardPage() {
                 )}
               </div>
               <div className="flex items-center justify-between">
+                <span className="text-muted-foreground">Fatores MFA</span>
+                {factors && factors.length > 0 ? (
+                  <Badge variant="default" className="bg-success">
+                    {factors.filter(f => f.status === 'verified').length} verificado(s)
+                  </Badge>
+                ) : (
+                  <Badge variant="secondary">0</Badge>
+                )}
+              </div>
+              <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Role Atribuída</span>
                 {userRoles && userRoles.length > 0 ? (
                   <Badge variant="default">{userRoles[0].role}</Badge>
                 ) : (
                   <Badge variant="secondary">Nenhuma</Badge>
                 )}
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground">Acesso Administrativo</span>
+                <Badge variant={isAdmin() ? 'success' : 'secondary'}>{isAdmin() ? 'Sim' : 'Não'}</Badge>
               </div>
             </div>
           </CardContent>
@@ -286,7 +298,7 @@ export default function SecurityDashboardPage() {
                       <ShieldAlert className="h-4 w-4 text-destructive" />
                     )}
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">{log.event_type}</p>
+                      <p title={log.event_type} className="text-sm font-medium truncate">{log.event_type}</p>
                       <p className="text-xs text-muted-foreground truncate">
                         {log.ip_address || 'IP desconhecido'}
                       </p>

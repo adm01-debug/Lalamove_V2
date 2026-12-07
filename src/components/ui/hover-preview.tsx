@@ -2,6 +2,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "./card";
+import { formatCurrency } from "@/lib/format";
 
 interface HoverPreviewProps {
   trigger: React.ReactNode;
@@ -191,7 +192,7 @@ export function OrderPreview({
           variant: status === "Entregue" ? "success" : status === "Em trânsito" ? "warning" : "default",
         },
         fields: [
-          { label: "Valor", value: `R$ ${amount.toFixed(2)}` },
+          { label: "Valor", value: formatCurrency(amount) },
           { label: "Itens", value: items },
           { label: "Previsão", value: estimatedDelivery },
         ],

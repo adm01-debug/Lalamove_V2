@@ -3,11 +3,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Upload, FileText, Loader2, CheckCircle2, AlertTriangle, X } from 'lucide-react';
+import { Upload, FileText, Loader2, AlertTriangle, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import Papa from 'papaparse';
-import { CSV_MAX_ROWS, extractOrderIds, detectIdColumn } from './csvImport';
+import { CSV_MAX_ROWS, CSV_MAX_BYTES, extractOrderIds, detectIdColumn, linhasInvalidas, validarArquivo } from './csvImport';
 
 const BATCH_SIZE = 20;
 
@@ -65,6 +65,21 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
     if (!selectedFile) return;
+
+    // Etapa 153: recusa antes de ler. Cada ID vira consulta paga, entao arquivo
+    // de 30 MB ou planilha .xls nunca deveria chegar ao parser.
+    const recusa = validarArquivo(selectedFile);
+    if (recusa) {
+      toast.error(
+        recusa === 'grande'
+          ? `Arquivo acima de ${CSV_MAX_BYTES / 1024 / 1024} MB`
+          : 'Formato não aceito',
+        { description: recusa === 'grande' ? 'Divida o CSV e importe em partes.' : 'Envie um arquivo .csv.' },
+      );
+      e.target.value = '';
+      return;
+    }
+    e.target.value = '';
 
     setFile(selectedFile);
     setResult(null);
@@ -258,6 +273,11 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
             </div>
           )}
 
+          {/* Etapa 153: linhas que vao gastar consulta sem trazer nada */}
+          {idColumn && !result && (
+            <PreviewLinhasInvalidas rows={rows} idColumn={idColumn} />
+          )}
+
           {/* Preview */}
           {orderIds.length > 0 && !result && (
             <div className="space-y-2">
@@ -298,7 +318,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
               <p className="font-medium text-foreground">
                 Resultado da importação{cancelled ? ' (interrompida)' : ''}
               </p>
-              <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                 <div className="p-2 rounded-lg bg-muted/50">
                   <p className="text-lg font-bold text-foreground">{result.total}</p>
                   <p className="text-xs text-muted-foreground">Total</p>
@@ -352,5 +372,28 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** Mostra as linhas ruins ANTES do importe, com o numero que aparece no Excel. */
+function PreviewLinhasInvalidas({ rows, idColumn }: { rows: Record<string, string>[]; idColumn: string }) {
+  const { invalidas, quantidade } = useMemo(() => linhasInvalidas(rows, idColumn), [rows, idColumn]);
+  if (quantidade === 0) return null;
+  return (
+    <div className="space-y-1 p-3 rounded-lg border border-destructive/40 bg-destructive/5">
+      <p className="text-xs font-medium text-foreground flex items-center gap-1.5">
+        <AlertTriangle className="w-3.5 h-3.5 text-destructive" />
+        {quantidade} linha{quantidade > 1 ? 's' : ''} com problema
+      </p>
+      <ul className="text-xs text-muted-foreground space-y-0.5">
+        {invalidas.map((l) => (
+          <li key={l.linha}>
+            Linha {l.linha}: {l.motivo}
+            {l.id && <> (<span className="font-mono">{l.id}</span>)</>}
+          </li>
+        ))}
+        {quantidade > invalidas.length && <li>+{quantidade - invalidas.length} outra(s)</li>}
+      </ul>
+    </div>
   );
 }

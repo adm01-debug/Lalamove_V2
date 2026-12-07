@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Eye, Clock } from 'lucide-react';
 import { Order, OrderStatus } from '@/types';
-import { cn } from '@/lib/utils';
 import { HighlightText } from '@/components/ui/highlight-match';
 import type { WithMatches } from '@/hooks/useFuseSearch';
 import { forwardRef } from 'react';
@@ -111,7 +110,7 @@ export const OrderCard = forwardRef<HTMLDivElement, OrderCardProps>(function Ord
                     order.driverName
                   )}
                 </p>
-                <p className="text-xs text-muted-foreground truncate">{order.driverPhone}</p>
+                <p title={order.driverPhone} className="text-xs text-muted-foreground truncate">{order.driverPhone}</p>
               </div>
             </div>
           )}

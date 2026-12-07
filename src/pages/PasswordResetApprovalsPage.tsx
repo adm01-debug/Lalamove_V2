@@ -2,19 +2,20 @@ import { useState, useEffect, useMemo } from "react";
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { countPasswordResetRequests, listPasswordResetRequests } from "@/services/passwordResetRequests";
 import { uniqueTopic } from '@/lib/realtimeTopic';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
-import { toast } from "sonner";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { KeyRound, Check, X, Clock, Mail, Shield, AlertTriangle, Globe, Monitor, RefreshCw } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { usePasswordResetActions, type PasswordResetRequest } from "@/hooks/usePasswordResetActions";
+import { qk } from '@/lib/queryKeys';
 
 const PASSWORD_RESET_PAGE_SIZE = 50;
 
@@ -37,33 +38,16 @@ export function PasswordResetApprovalsPage() {
   const { data: requestsPage, isLoading, refetch, error } = useQuery({
     queryKey: ["password-reset-requests", statusFilter, page, pageSize],
     queryFn: async () => {
-      const from = page * pageSize;
-      let query = supabase
-        .from("password_reset_requests")
-        .select("*", { count: "exact" })
-        .order("requested_at", { ascending: false })
-        .range(from, from + pageSize - 1);
-      if (statusFilter !== "all") query = query.eq("status", statusFilter);
-      const { data, error, count } = await query;
-      if (error) throw error;
-      return { rows: data as PasswordResetRequest[], count: count ?? 0 };
+      return listPasswordResetRequests({ page, pageSize, status: statusFilter });
     },
   });
   const requests = useMemo(() => requestsPage?.rows ?? [], [requestsPage]);
   const totalPages = Math.max(1, Math.ceil((requestsPage?.count ?? 0) / pageSize));
 
   const { data: requestCounts } = useQuery({
-    queryKey: ["password-reset-request-counts"],
+    queryKey: qk.passwordResetRequestCounts.all(),
     queryFn: async () => {
-      const head = { count: "exact" as const, head: true };
-      const [pending, approved, rejected] = await Promise.all([
-        supabase.from("password_reset_requests").select("*", head).eq("status", "pending"),
-        supabase.from("password_reset_requests").select("*", head).eq("status", "approved"),
-        supabase.from("password_reset_requests").select("*", head).eq("status", "rejected"),
-      ]);
-      const firstError = pending.error ?? approved.error ?? rejected.error;
-      if (firstError) throw firstError;
-      return { pending: pending.count ?? 0, approved: approved.count ?? 0, rejected: rejected.count ?? 0 };
+      return countPasswordResetRequests();
     },
   });
 
@@ -72,7 +56,7 @@ export function PasswordResetApprovalsPage() {
       .channel(uniqueTopic("password-reset-changes"))
       .on("postgres_changes", { event: "*", schema: "public", table: "password_reset_requests" }, () => {
         void refetch();
-        void queryClient.invalidateQueries({ queryKey: ["password-reset-request-counts"] });
+        void queryClient.invalidateQueries({ queryKey: qk.passwordResetRequestCounts.all() });
       })
       .subscribe();
     return () => { supabase.removeChannel(channel); };

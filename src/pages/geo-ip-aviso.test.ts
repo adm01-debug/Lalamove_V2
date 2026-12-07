@@ -30,7 +30,11 @@ describe('telas de IP/geobloqueio nao prometem protecao inexistente', () => {
   });
 
   it('as telas continuam cadastrando (a lista nao foi removida)', () => {
-    expect(read('src/pages/GeoBlockingPage.tsx')).toContain('geo_blocks');
-    expect(read('src/pages/IPWhitelistPage.tsx')).toContain('ip_whitelist');
+    // Etapa 173: as consultas sairam da pagina para src/services/geoBlocks.ts.
+    expect(read('src/pages/GeoBlockingPage.tsx')).toContain('listGeoWhitelist');
+    expect(read('src/services/geoBlocks.ts')).toContain('geo_blocks');
+    // Etapa 173: as consultas sairam da pagina para src/services/ipWhitelist.ts.
+    expect(read('src/pages/IPWhitelistPage.tsx')).toContain('listIpWhitelist');
+    expect(read('src/services/ipWhitelist.ts')).toContain("from('ip_whitelist')");
   });
 });

@@ -1,8 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Layers, Calendar, Flame, MapPin, RefreshCw, Maximize2, Navigation } from 'lucide-react';
+import { Layers, Calendar, Flame, MapPin, RefreshCw, Maximize2, Minimize2, Navigation } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { panelVariants } from '@/components/ui/motion';
 import { cn } from '@/lib/utils';
 
 type HeatmapType = 'pickup' | 'delivery' | 'both';
@@ -94,17 +93,19 @@ export function HeatmapLegendPanel({ heatmapType }: { heatmapType: HeatmapType }
   );
 }
 
-export function HeatmapActionButtons({ onRefresh, onResetView, onToggleFullscreen, isRefreshing }: { onRefresh: () => void; onResetView: () => void; onToggleFullscreen: () => void; isRefreshing: boolean }) {
+export function HeatmapActionButtons({ onRefresh, onResetView, onToggleFullscreen, isRefreshing, isFullscreen = false }: { onRefresh: () => void; onResetView: () => void; onToggleFullscreen: () => void; isRefreshing: boolean; isFullscreen?: boolean }) {
   return (
     <motion.div className="absolute top-4 right-16 z-20 flex gap-2" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, type: 'spring' }}>
       <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-        <Button variant="outline" size="icon" onClick={onRefresh} disabled={isRefreshing} className="h-9 w-9 bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted"><RefreshCw className={cn("w-4 h-4", isRefreshing && "animate-spin")} /></Button>
+        <Button variant="outline" size="icon" onClick={onRefresh} disabled={isRefreshing} title="Atualizar dados" aria-label="Atualizar dados" className="h-9 w-9 bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted"><RefreshCw className={cn("w-4 h-4", isRefreshing && "animate-spin")} /></Button>
       </motion.div>
       <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-        <Button variant="outline" size="icon" onClick={onResetView} className="h-9 w-9 bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted"><Navigation className="w-4 h-4" /></Button>
+        <Button variant="outline" size="icon" onClick={onResetView} title="Recentralizar mapa" aria-label="Recentralizar mapa" className="h-9 w-9 bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted"><Navigation className="w-4 h-4" /></Button>
       </motion.div>
       <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-        <Button variant="outline" size="icon" onClick={onToggleFullscreen} className="h-9 w-9 bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted"><Maximize2 className="w-4 h-4" /></Button>
+        <Button variant="outline" size="icon" onClick={onToggleFullscreen} title={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'} aria-label={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'} aria-pressed={isFullscreen} className="h-9 w-9 bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted">
+          {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+        </Button>
       </motion.div>
     </motion.div>
   );

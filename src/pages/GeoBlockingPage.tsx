@@ -1,29 +1,14 @@
 import { useState, useMemo } from "react";
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
-import { HighlightText } from '@/components/ui/highlight-match';
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { listGeoWhitelist, allowCountry, removeGeoBlock } from "@/services/geoBlocks";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { 
-  Globe, 
-  Search, 
-  Plus, 
-  Trash2, 
-  Shield, 
-  ShieldCheck,
-  ShieldX,
-  MapPin,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  RefreshCw
-} from "lucide-react";
+import { Globe, Plus, Trash2, Shield, ShieldCheck, ShieldX, CheckCircle2, AlertTriangle, RefreshCw } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -51,6 +36,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { qk } from '@/lib/queryKeys';
 
 // Lista de países com códigos ISO
 const COUNTRIES = [
@@ -93,16 +79,9 @@ export function GeoBlockingPage() {
 
   // Buscar países na whitelist (is_blocked = false significa que está permitido)
   const { data: allowedCountries = [], isLoading, error, refetch } = useQuery({
-    queryKey: ["geo-whitelist"],
+    queryKey: qk.geoWhitelist.all(),
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("geo_blocks")
-        .select("*")
-        .eq("is_blocked", false)
-        .order("country_name", { ascending: true });
-
-      if (error) throw error;
-      return data || [];
+      return listGeoWhitelist();
     },
   });
 
@@ -110,37 +89,10 @@ export function GeoBlockingPage() {
   const addCountryMutation = useMutation({
     mutationFn: async (countryCode: string) => {
       const countryInfo = getCountryInfo(countryCode);
-      
-      // Verificar se já existe
-      const { data: existing } = await supabase
-        .from("geo_blocks")
-        .select("id")
-        .eq("country_code", countryCode)
-        .maybeSingle();
-
-      if (existing) {
-        // Atualizar para permitido
-        const { error } = await supabase
-          .from("geo_blocks")
-          .update({ is_blocked: false, reason: "Permitido via whitelist" })
-          .eq("id", existing.id);
-        if (error) throw error;
-      } else {
-        // Inserir novo
-        const { error } = await supabase
-          .from("geo_blocks")
-          .insert({
-            country_code: countryCode,
-            country_name: countryInfo.name,
-            is_blocked: false,
-            block_type: "whitelist",
-            reason: "Permitido via whitelist",
-          });
-        if (error) throw error;
-      }
+      await allowCountry(countryCode, countryInfo.name);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["geo-whitelist"] });
+      queryClient.invalidateQueries({ queryKey: qk.geoWhitelist.all() });
       toast.success("País adicionado à whitelist");
       setIsAddDialogOpen(false);
       setSelectedCountry("");
@@ -153,14 +105,10 @@ export function GeoBlockingPage() {
   // Remover país da whitelist
   const removeCountryMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from("geo_blocks")
-        .delete()
-        .eq("id", id);
-      if (error) throw error;
+      await removeGeoBlock(id);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["geo-whitelist"] });
+      queryClient.invalidateQueries({ queryKey: qk.geoWhitelist.all() });
       toast.success("País removido da whitelist");
     },
     onError: (error) => {

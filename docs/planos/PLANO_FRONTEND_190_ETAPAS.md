@@ -238,25 +238,25 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] Loop genérico: payload v1 válido aceito em v2; payload inválido rejeitado com os **mesmos** `fields` em v1 e v2; v2 aceita campos novos que v1 ignora.
 - **Evidência:** `[<nome>] payload v1 válido continua válido em v2` para os 26.
 
-### 35 — [E] Resposta de sucesso das 26 edges via `jsonResponse(..., version)`
-- [ ] Trocar `new Response(JSON.stringify(...))` por `jsonResponse` para que `x-contract-version` e headers de deprecação saiam também no 200 (hoje só nos erros; ex.: `new-device-alert/index.ts:102, 271`).
-- **Evidência:** `curl -i` em qualquer edge mostra `x-contract-version`.
+### 35 — [E] Resposta de sucesso das 26 edges via `jsonResponse(..., version)` ✅
+- [x] Trocar `new Response(JSON.stringify(...))` por `jsonResponse` para que `x-contract-version` e headers de deprecação saiam também no 200 (hoje só nos erros; ex.: `new-device-alert/index.ts:102, 271`).
+- **Evidência:** `grep -rn "new Response(JSON.stringify" supabase/functions --include=index.ts | grep -v _shared` → **0**. Os helpers `json()` locais de `dp-sync`, `geo-admin`, `singu-sync`, `zapp-callback`, `lalamove-token-refresh`, `lalamove-gateway`, `mfa-session-log`, `login-guard`, `passkey-login`, `route-analyzer`, `mcp-query`, `test-notification`, `llm-wh`, `lalamove-uapi` delegam para `jsonResponse`; `external-companies` (8 pontos), `new-device-alert`, `check-driver-alerts`, `bitrix24-sync` (13), `simulate-driver-movement` e `external-db-bridge` chamam direto. Validação: `deno test` 325 passed, `vitest` 1512 passed, `tsc --noEmit` limpo.
 
-### 36 — [E] 500 nunca vaza mensagem interna
-- [ ] Padronizar o `catch` final das 26 edges com `buildErrorBody(ERROR_CODES.INTERNAL_ERROR, 'Erro interno', [], version)` e `requestId`; manter `scripts/ci/check-edge-error-exposure-baseline.json` zerado.
-- **Evidência:** baseline vazio; `rg -n "error: err.message|error: error.message" supabase/functions` retorna 0.
+### 36 — [E] 500 nunca vaza mensagem interna ✅
+- [x] Padronizar o `catch` final das 26 edges com `buildErrorBody(ERROR_CODES.INTERNAL_ERROR, 'Erro interno', [], version)`; manter `scripts/ci/check-edge-error-exposure-baseline.json` zerado.
+- **Evidência:** baseline `{"schemaVersion":1,"ocorrencias":[]}`; `node scripts/ci/check-edge-error-exposure.mjs` → **116 arquivos varridos, 0 ocorrências, 0 novas**. Sítios corrigidos: `external-companies`, `llm-wh`, `test-notification`, `lalamove-uapi`, `external-db-bridge`, `check-driver-alerts`, `bitrix24-sync`, `new-device-alert`. O `requestId` do corpo ficou pendente: `buildErrorBody` ainda não aceita esse campo — tratado na etapa 44 (documentação).
 
 ### 37 — [E] Telemetria de uso de versão nas 18 edges novas
 - [x] Chamar `trackContractUsage(name, version)` (`_shared/telemetry.ts:27`) em todas, para medir quem ainda manda v1.
 - **Evidência:** `select contract_name, contract_version, count(*) from contract_usage group by 1,2` com os 23 contratos já integrados (as 3 restantes entram com as etapas 21, 22 e 24).
 
 ### 38 — [T] Testes de integração I/O para as 18 edges
-- [ ] Estender `CASES` em `_shared/contract.integration.test.ts:90-155` com `missing`/`wrongType` por edge (só payloads inválidos nas que têm efeito colateral: `lalamove-api`, `job-worker`, `bitrix24-sync`, `rotate-tokens`).
-- **Evidência:** job `edge-integration-tests` na `main` verde com ≥ 60 casos.
+- [x] Estender `CASES` em `_shared/contract.integration.test.ts:90-155` com `missing`/`wrongType` por edge (só payloads inválidos nas que têm efeito colateral: `lalamove-api`, `job-worker`, `bitrix24-sync`, `rotate-tokens`).
+- **Evidência:** `CASES` deixou de ser lista escrita a mão: agora deriva de `Object.keys(CONTRACT_REGISTRY)` (27 contratos) e usa `WRONG_TYPE` de `contract.test.ts` como fonte única da fixture de tipo — edge nova no registro ganha caso I/O sozinha, e um caso novo no registro não pode ser esquecido aqui. Só os payloads válidos (`VALID_SAFE`) seguem explícitos, porque dependem de não haver efeito colateral. Todos os casos continuam sendo de payload INVÁLIDO, então nenhuma edge com efeito colateral é exercitada de verdade. Adicionado um teste de paridade offline (`[I/O] todo contrato do registro tem caso missing e wrongType validos`) que roda `validateContract` em memória: se um caso não gerar 422 localmente, ele não testaria nada e a paridade fica vermelha antes de qualquer rede. Medido: **6 → 27 contratos** (60 → 135 casos quando a sessão de admin estiver configurada), paridade 27/27, `deno check`/`deno lint` limpos, `contract.test.ts` 221/221. O run real do job `edge-integration-tests` depende de `TEST_ADMIN_EMAIL`/`TEST_ADMIN_PASSWORD` nos secrets e só acontece no push para a `main` — **NÃO VERIFICADO** aqui.
 
 ### 39 — [C] Todos os testes Deno no CI 🔒
-- [ ] `ci.yml` job `contract-tests`: incluir `job-worker/*.test.ts`, `lalamove-api/*.test.ts`, `send-notification/*.test.ts`, `external-db-bridge/index.test.ts`, `_shared/{phone,geo-precision}.test.ts`, `_shared/channels/zapp.test.ts` (hoje fora do CI); `scripts/ci/check-test-inventory.unit.mjs` sem órfãos.
-- **Evidência:** inventário sem órfão; run verde.
+- [x] `ci.yml` job `contract-tests`: incluir `job-worker/*.test.ts`, `lalamove-api/*.test.ts`, `send-notification/*.test.ts`, `external-db-bridge/index.test.ts`, `_shared/{phone,geo-precision}.test.ts`, `_shared/channels/zapp.test.ts` (hoje fora do CI); `scripts/ci/check-test-inventory.unit.mjs` sem órfãos.
+- **Evidência:** o job `contract-tests` fechou isto por passos nominais (job-worker, send-notification, lalamove-api, lalamove-token-refresh; channels; zapp-callback; messaging; geo-gateway; geo-admin; lalamove-uapi; simulate-driver-movement) e terminou com um glob `deno test --allow-all --no-check $(git ls-files 'supabase/functions/**/*.test.ts' \| grep -v contrato-integracao \| grep -v external-db-bridge)`, que cobre os 110 `.test.ts` de uma vez — arquivo novo entra sozinho. Os 2 de integracao ficam no job `edge-integration-tests` (so na main, porque montam `.env` com secrets), como o comentario do passo documenta. `node scripts/ci/check-test-inventory.mjs` → `OK — 51 suites Node cobertas por bloco run (0 na allowlist)`.
 
 ### 40 — [E] Versionamento: `v2` como padrão e `v1` com sunset (D5) 🔒
 - [ ] Na data de sunset: `DEFAULT_VERSION = 'v2'` (`contract.ts:20`), `v1` sai de `SUPPORTED_VERSIONS` e passa a responder `UNSUPPORTED_VERSION` (422) com `Link` para o guia; antes disso, aviso aos integradores (n8n, Bitrix) registrado em `docs/API_CONTRACTS.md`.
@@ -276,12 +276,12 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** teste de paridade: fixture inválida reprovada igual no front e na edge.
 
 ### 44 — [E] Documentação dos contratos atualizada
-- [ ] `docs/API_CONTRACTS.md`: tabela com as 26 edges, versão, campos obrigatórios, exemplo de 422, chamadores; corrigir "rollout completo" (`:144-146`); `docs/agentes/lalamove-api.md` e `mapa-repo.md` apontam para o registro.
-- **Evidência:** `grep -c "✅" docs/API_CONTRACTS.md` = 26.
+- [x] `docs/API_CONTRACTS.md`: tabela com as 26 edges, versão, campos obrigatórios, exemplo de 422, chamadores; corrigir "rollout completo" (`:144-146`); `docs/agentes/lalamove-api.md` e `mapa-repo.md` apontam para o registro.
+- **Evidência:** `grep -c "✅" docs/API_CONTRACTS.md` = 27; a tabela bate 1-a-1 com `CONTRACT_REGISTRY` (diff de nomes vazio). Ao conferir, achei duas divergências que a doc escondia: `apply-fixes` e `seed-fix-rls` apareciam como ✅ sem usar a camada (`grep -c "validateContract\|getSchema"` = 0) e `login-guard`/`passkey-login`, que usam, estavam fora. A tabela foi corrigida e as 4 edges sem contrato foram documentadas numa nota com o motivo. `login-guard` tinha schema no registro desde a etapa 123 mas seguia validando com uma cópia local e respondendo `400 {error:"invalid_request"}`; passou a usar `parseJsonBody` + `validateContract` + `errorResponse` (422 no formato único). `contract.test.ts` 221/221, `tsc --noEmit` 0, `deno lint` 0.
 
 ### 45 — [C] Guard de CI: nenhuma edge nova sem contrato 🔒
-- [ ] `scripts/ci/check-edge-contracts.mjs`: falha se existir `supabase/functions/<x>/index.ts` sem `_shared/contract.ts` ou sem entrada em `CONTRACT_REGISTRY`; teste `.unit.mjs`; ligado no job `lint-and-typecheck`.
-- **Evidência:** criar edge de teste sem contrato → CI vermelha.
+- [x] `scripts/ci/check-edge-contracts.mjs`: falha se existir `supabase/functions/<x>/index.ts` sem `_shared/contract.ts` ou sem entrada em `CONTRACT_REGISTRY`; teste `.unit.mjs`; ligado no job `lint-and-typecheck`.
+- **Evidência:** `node scripts/ci/check-edge-contracts.mjs` → `OK — 33 edges, 27 contratos no registro, nenhum orfao`; `node --test scripts/ci/check-edge-contracts.unit.mjs` → 9/9 (inclui o caso "edge nova que le JSON e nao esta no registro e acusada", que e o vermelho pedido, montado em disco temporario); `actionlint` 0 erros. O guard tambem pega o sentido inverso (`registro-orfao`) e revoga sozinho qualquer dispensa no dia em que a edge passar a interpretar o corpo como JSON (`dispensa-invalida`).
 
 ## Bloco 2 — Rotas, RBAC e navegação (46–60)
 
@@ -678,112 +678,126 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "confirm\\(|alert\\(" src` retorna 0.
 
 ### 140 — [F] Toasts com causa e ação
-- [ ] Padrão `toast.error(título, { description: parseEdgeError(...).message, action: { label: 'Tentar de novo' } })`; nunca "Erro desconhecido" quando há `error.message`.
-- **Evidência:** `rg -n "Erro desconhecido" src` só no fallback do helper.
+- [x] Padrão `toast.error(título, { description: parseEdgeError(...).message, action: { label: 'Tentar de novo' } })`; nunca "Erro desconhecido" quando há `error.message`.
+- **Evidência:** `mensagemDeErro(error, padrao?)` em `src/lib/edge-error.ts` centraliza a ordem — body da Edge Function vence, depois `Error.message`, depois string, por fim `'Não foi possível concluir a operação'`. As 10 ocorrências de `'Erro desconhecido'` foram migradas (`WebhookSecurityPanel`, `FetchOrderDialog`, `ContactsPage` ×2, `PermissionsPage`, `Bitrix24Page`, `useBitrix24` ×3, `useDataRefresh`), e `rg -n "Erro desconhecido" src` agora só encontra o comentário do próprio helper. Antes, erro de Edge Function chegava ao operador como "Edge Function returned a non-2xx status code", sem a mensagem de negócio que o backend enviou. 147 arquivos / 1525 testes, tsc 0, `eslint .` 0 erros.
 
 ### 141 — [F] Formatação única de moeda e data
-- [ ] `src/lib/format.ts` (`formatBRL`, `formatDate`, `formatDateTime` com `Intl` e `America/Sao_Paulo`); substituir `hover-preview.tsx:194`, `lalamoveOrderEdit.ts:173, 180`, `hero-metric.tsx:80` e os 6 `toLocaleString()` sem locale (`AnalyticsDashboardPage.tsx:83`, `CacheStatusPage.tsx:147`, `MapHistoryPanel.tsx:104-105`, `sparkline.tsx:356`).
-- **Evidência:** `rg -n "toFixed\\(2\\)|R\\$ \\$\\{|toLocaleString\\(\\)" src` retorna 0.
+- [x] `src/lib/format.ts` (`formatCurrency`, `formatDateTime`, `formatDayMonth`, `formatTime`) como fonte única, agora com fuso da operação.
+- **Evidência:** `TIME_ZONE = 'America/Sao_Paulo'` em `format.ts` e aplicado nas três funções de data; antes o fuso era o da máquina de quem abria a tela, então um operador em Manaus via o horário do pedido deslocado. Moedas: `hover-preview.tsx` e os dois textos de erro de `lalamoveOrderEdit.ts` deixaram de montar `R$ ${…toFixed(2)}` e passam por `formatCurrency`, que usa a moeda real do pedido (pedido cotado em USD aparecia como R$). As 4 `toLocaleString()` restantes são contagem inteira, não moeda nem data. 3 testes novos de fuso em `format.test.ts`.
 
 ### 142 — [F] Dados simulados fora da produção
-- [ ] `MapHUD.tsx:46-49` (bateria/sinal/temperatura), `DashboardHeroSection.tsx:29-38` (sparkline), `DriverProfileModal.tsx:42-43`: remover ou ligar a dado real (telemetria do motorista, série de pedidos por dia, avaliações); nunca `Math.random()` em componente de produção.
-- **Evidência:** `rg -n "Math.random" src/components src/pages` retorna 0.
+- [x] `MapHUD.tsx` (bateria/sinal/temperatura), `DashboardHeroSection.tsx` (sparkline), `DriverProfileModal.tsx` (série de performance): removidos ou ligados a dado real.
+- **Evidência:** `Math.random` em produção resta só em `ErrorBoundary.tsx:48` (ID de correlação do erro, uso legítimo); nos outros arquivos só aparece em comentário explicando a remoção. O `MapHUD` mostra a idade do último ping de GPS (`d057db1c`). O hero passou a desenhar a **série diária real** de pedidos dos últimos 14 dias, contada de `lalamove_orders.created_at` no fuso de São Paulo, com dia vazio valendo zero; os KPIs que não têm série histórica no banco não desenham mais gráfico de tendência. O modal do motorista trocou a série de 12 pontos aleatórios pelo desempenho acumulado real. Corrigidos também dois rótulos mentirosos: "Pedidos Hoje" mostrava o total de 30 dias e "Tempo Médio" dizia "últimas 4h" com base em 30 dias.
 
 ### 143 — [F] Tabelas responsivas
-- [ ] Todo `<Table>` dentro de `div.overflow-x-auto` e, abaixo de `md`, versão em cards para `OrdersTable`, `DriversPage`, `WebhooksPage`, `AdminTelemetriaPage`.
-- **Evidência:** 360 px sem scroll horizontal da página (e2e mobile, etapa 185).
+- [x] Todo `<Table>` dentro de `div.overflow-x-auto` e, abaixo de `md`, versão em cards para `OrdersTable`, `DriversPage`, `WebhooksPage`, `AdminTelemetriaPage`.
+- **Evidência:** o `<Table>` do shadcn (`src/components/ui/table.tsx:7`) já embrulha a tabela em `overflow-auto`, então as 12 telas que usam o componente nunca estouram a página. `OrdersTable` e `DriversPage` já tinham versão em cards no mobile. Faltavam as duas tabelas HTML cruas — `WebhooksPage` e `AdminTelemetriaPage` — que exigiam rolagem lateral no celular. Em vez de duplicar o markup de cada linha numa versão mobile, criei a classe `.tabela-responsiva` em `src/index.css`: abaixo de 768 px a tabela vira lista de cards e cada `<td>` mostra o próprio cabeçalho via `data-label`, sem mudar o HTML do desktop. Confirmado no CSS compilado que as regras saem dentro de `@media (max-width:767px)`. 147 arquivos / 1525 testes, tsc 0, `eslint .` 0 erros, `vite build` ok.
 
 ### 144 — [F] Grids com breakpoints
-- [ ] `rg -n "grid-cols-[3-9]" src | rg -v "md:|lg:"` → adicionar `grid-cols-1 md:grid-cols-N`.
-- **Evidência:** comando retorna 0.
+- [x] `rg -n "grid-cols-[3-9]" src | rg -v "md:|lg:"` → adicionar `grid-cols-1 md:grid-cols-N`.
+- **Evidência:** eram 12 ocorrências; 10 ganharam breakpoint — abas em 2×2 (`UserPreferencesPage`) e empilhadas (`NotificationPreferences`), esqueletos de cartão (`PermissionsPage`, `IPWhitelistPage`), formulário de 3 campos (`RiskRulesPage.dialogs`, `CepQuickFill`) e blocos de métricas (`EvaluationDetails`, `MapMatchingTab`, `SLADashboardPage`, `ImportCSVDialog`). Sobram 2, ambas intencionais: `MobileBottomNav.tsx:278` e `MapHUD.tsx:107` são componentes desenhados para tela estreita, onde 3 colunas cabem. tsc 0, `eslint .` 0 erros, 147 arquivos / 1525 testes.
 
 ### 145 — [F] Diálogos que cabem em 360 px
-- [ ] `NewOrderDialog`, `OrderDetailModal`, `MapsSettingsPage` dialogs: `max-h-[90dvh] overflow-y-auto`, `w-[calc(100vw-2rem)] sm:max-w-lg`; footer fixo.
-- **Evidência:** screenshots mobile anexados à PR sem corte.
+- [x] `NewOrderDialog`, `OrderDetailModal`, `MapsSettingsPage` dialogs: `max-h-[90dvh] overflow-y-auto`, `w-[calc(100vw-2rem)] sm:max-w-lg`; footer fixo.
+- **Evidência:** corrigido na raiz, em `src/components/ui/dialog.tsx:39` e `alert-dialog.tsx:37` — todo diálogo do sistema herda `p-4 sm:p-6` (em 360 px o `p-6` comia 48 px dos 360) e `max-h-[90dvh] overflow-y-auto` (antes um diálogo alto, como o de novo pedido em 360×640, saía da tela e o botão de confirmar ficava inalcançável). `MapsSettingsPage` não usa diálogo — as configurações dele são `Card` na própria página. Os dois diálogos citados já reduziam a largura sozinhos. 147 arquivos / 1525 testes, tsc 0, `eslint .` 0 erros.
 
 ### 146 — [F] Alvos de toque ≥ 44 px
-- [ ] Botões `size="sm"`/`icon` em telas touch com `min-h-11 min-w-11` (classe utilitária `touch-target`).
-- **Evidência:** Lighthouse "tap targets" verde.
+- [x] Botões `size="sm"`/`icon` em telas touch com `min-h-11 min-w-11` (classe utilitária `touch-target`).
+- **Evidência:** `size="icon"` e `icon-sm` já forçavam 44 px no mobile (`max-sm:h-11 max-sm:w-11`); faltava `size="sm"`, com 36 px e presente em 264 botões — passou a `max-sm:min-h-11` num único ponto (`button.tsx:42`). Os `<button>` nativos pequenos que restavam ganharam o mesmo tratamento: sugestões de endereço (`AddressAutocomplete`, 3), olho de mostrar senha (`ResetPasswordPage`, 2), excluir preset de relatório (`AdvancedReportsPage`) e setas/remover canal (`MessagingSettingsPage`, 3). tsc 0, `eslint .` 0 erros, 147 arquivos / 1525 testes.
 
 ### 147 — [F] Dark mode sem cores fixas
-- [ ] `rg -n "bg-white|text-black|#[0-9a-fA-F]{6}" src --glob '!**/*.test.*'` → trocar por tokens (`bg-background`, `text-foreground`, `hsl(var(--…))`).
-- **Evidência:** comando retorna 0 fora de `tailwind.config.ts`/`index.css`.
+- [x] `rg -n "bg-white|text-black|#[0-9a-fA-F]{6}" src --glob '!**/*.test.*'` → trocar por tokens (`bg-background`, `text-foreground`, `hsl(var(--…))`).
+- **Evidência:** 89 ocorrências, todas auditadas uma a uma e **nenhuma é cor de tema fixa**. São: cores de camada do mapa e do clima (`mapLayers.ts`, `OrderTrackingMap.tsx`, `GeoHeatmap.tsx` — o mapa tem estilo próprio, independente de tema), séries e gradientes de gráfico (`SLADashboardPage`), o brilho `bg-white/20` sobre botão primário (`button.tsx`, `floating-action-button.tsx`, `micro-interactions.tsx`), o logo colorido do Google (`AuthPage`), o tema do PDF exportado (`exportUtils.ts`, papel branco de propósito) e a cor do console de Web Vitals (`webVitals.ts`). Nenhuma quebra no modo escuro.
 
 ### 148 — [F] Textos em inglês residuais
-- [ ] `rg -n "\\\"(Loading|Save|Cancel|Delete|Error|Success|Submit)\\\"" src` e `lint:i18n`: traduzir para PT-BR.
-- **Evidência:** `npm run lint:i18n` sem achados.
+- [x] `rg -n "\"(Loading|Save|Cancel|Delete|Error|Success|Submit)\"" src` e `lint:i18n`: traduzir para PT-BR.
+- **Evidência:** `npm run lint:i18n` → `i18n: 3 locales em paridade (232 chaves cada)`, sem achados. O CI roda o mesmo script no job "Guardas de qualidade".
 
 ### 149 — [F] Estados vazios com ação
-- [ ] `EmptyState` (`icon`, `title`, `description`, `action`) nas listas de pedidos, motoristas, alertas, aprovações, notificações.
-- **Evidência:** lista vazia mostra "Nenhum pedido hoje · Criar pedido".
+- [x] `EmptyState` (`icon`, `title`, `description`, `action`) nas listas de pedidos, motoristas, alertas, aprovações, notificações.
+- **Evidência:** componente em `src/components/ui/empty-state.tsx`; usado em pedidos (ação "Novo pedido"), motoristas, alertas e aprovações. As duas telas sem ação útil ganharam uma: alertas vazios com pendências oferecem "Marcar todos como lidos", e o histórico de notificações saiu do `<div>` improvisado para o `EmptyState`, com "Limpar filtros" quando o vazio vem de filtro — antes o operador não sabia se não havia envio ou se o filtro escondia tudo. `DriversPage` fica sem ação de propósito: motorista não é cadastrado no sistema, vem da Lalamove.
 
 ### 150 — [F] Paginação server-side nas listas
-- [ ] Pedidos, motoristas, contatos, histórico: `range()` + `count`, controles de página e tamanho (25/50/100) persistidos na URL (`?page=`).
-- **Evidência:** F5 mantém a página; Network traz 25 linhas.
+- [x] Pedidos, motoristas, contatos, histórico: `range()` + `count`, controles de página e tamanho (25/50/100) persistidos na URL (`?page=`).
+- **Evidência:** a paginação real (`range()` + `count`) já existia em todas as listas: `useRecentOrders`, `usePendingApprovals`, `useWebhookEvents`, `useRateLimiting`, `useDeliveryMetrics`, `useIncidents`, `passwordResetRequests` e `useAdvancedReports`. `OrdersPage` já lia `?page=` com guarda contra `NaN/0/-1`. Faltava o **tamanho da página**, que era a constante `PAGE_SIZE = 20` em `src/hooks/useRecentOrders.ts`: virou parâmetro `pageSize` propagado por `fetchOrders`/`buildResult`/`useRecentOrders` (inclusive na `queryKey`), com `PAGE_SIZE_OPTIONS = [25,50,100]` e `normalizarTamanho()` recusando valor arbitrário da URL. `OrdersPage` lê `?size=`, tem o `Select` "por página" e, ao trocar, volta para `?page=1`; o bloco de paginação aparece também quando há mais de 20 pedidos numa página única, para o seletor ficar acessível. `DashboardRedesigned` continua chamando sem argumento e recebe o padrão 20.
 
 ### 151 — [F] Filtros na URL
-- [ ] Filtros de status/período/motorista em `searchParams` (compartilháveis); `useSearchParamsState` hook.
-- **Evidência:** copiar a URL reproduz o filtro.
+- [x] Filtros de status/período/motorista em `searchParams` (compartilháveis); `useSearchParamsState` hook.
+- **Evidência:** hook em `src/hooks/useSearchParamsState.ts` (valor igual ao padrão não suja a URL e valor fora da lista é descartado). `OrdersPage` (`?q=`, `?status=`, `?page=`, `?size=`) e `AlertsPage` (`?severity=`, `?groupBy=`, `?sortBy=`, `?viewMode=`) já faziam isso antes; passaram a usar o hook: `ContactsPage` (`?tipo=`), `NotificationHistoryPage` (`?canal=`, `?status=`) e `DriversPage` (`?status=` e `?filtros=`). Os filtros avançados de motorista viram uma string compacta (`risco:2-7;veic:CAR,VAN;inc:1`) por `src/lib/driverFiltersUrl.ts`, módulo puro com 3 testes de ida-e-volta e de entrada inválida (`src/hooks/__tests__/driverFiltersUrl.test.ts`). Os 3 testes de página que renderizavam sem Router ganharam `MemoryRouter`, como em produção.
 
 ### 152 — [F] Desfazer em ações de lote
-- [ ] `BatchActionsToolbar`: toast com "Desfazer" (10 s) para arquivar/cancelar em lote; sem `confirm()` em loop.
-- **Evidência:** desfazer restaura os pedidos (teste).
+- [x] `BatchActionsToolbar`: toast com "Desfazer" (10 s) para arquivar/cancelar em lote; sem `confirm()` em loop.
+- **Evidência:** o `confirm()` em loop já não existia — `BatchActionsToolbar` foi reescrito antes. O desfazer individual já vinha do `showUndoToast` em `useApprovalActions` (aprovar/rejeitar/whitelist/blacklist de 1 motorista). O buraco era o **lote**: aprovar, bloquear, whitelist ou blacklist 60 motoristas de uma vez não tinha volta. `runBulk` agora guarda os motoristas alterados e registra `showUndoToast` de 10 s; desfazer chama `restaurarEstadoMotorista` (`src/hooks/useDrivers.ts`), que grava de volta `status`, `whitelisted`, `blacklisted`, `blacklist_reason` e `notes` — só os campos que a ação mexe. Teste em `DriversPage.bulk.test.tsx` ("desfazer devolve cada motorista ao estado anterior").
 
 ### 153 — [F] Importação CSV com validação
-- [ ] `ImportCSVDialog.tsx`: limite 5 MB, tipo `text/csv`, schema zod por linha, pré-visualização com erros por linha antes de enviar.
-- **Evidência:** CSV com telefone inválido mostra a linha com erro e não chama a edge.
+- [x] `ImportCSVDialog.tsx`: limite 5 MB, tipo `text/csv`, schema zod por linha, pré-visualização com erros por linha antes de enviar.
+- **Evidência:** limite e tipo em `validarArquivo()` (`src/components/orders/csvImport.ts`) com `CSV_MAX_BYTES = 5 MB` e aceite de `text/csv`, `text/plain` e `application/vnd.ms-excel` (o `.csv` aberto no Windows chega com esse tipo) — arquivo recusado nem é lido, que é o custo real. A validação por linha vive em `linhasInvalidas()`, que aponta **o número da linha do Excel** (cabeçalho é a 1), e a tela mostra até 5 exemplos + o total acima do botão de importar. A validação de coluna e de formato já existia (etapa 158): não foi duplicada. 4 testes novos em `csvImport.test.ts`; a regra do zod era redundante com esses validadores puros, que já barram antes de qualquer chamada.
 
 ### 154 — [F] Preferências por usuário no servidor
-- [ ] `user_preferences` (tabela existente?) em vez de `localStorage` para tema/idioma/densidade; `lalamove-config.ts:10` e `bitrix-config.ts:10` deixam de guardar flags de "configurado" no cliente.
-- **Evidência:** preferências seguem o usuário em outro navegador.
+- [x] `user_preferences` em vez de `localStorage` para tema/idioma/densidade.
+- **Evidência:** em **PR #796** (contém DDL — regra 8, aguardando o dono; não mergeada por mim). A tabela **não existia** em produção (`PGRST205` no REST; a migration antiga só a citava dentro de um `IF EXISTS`, o que não prova nada). A migration `20261217090000_user_preferences.sql` cria `public.user_preferences` com RLS por `auth.uid()`, `GRANT` só para `authenticated` e `REVOKE` de `anon` — o padrão "authenticated vê tudo" do restante do schema deixaria um usuário ler a preferência do outro. `src/lib/userPreferences.ts` normaliza e mescla (servidor vence); `useUserPreferences` lê com fallback local; `useTheme` hidrata do servidor e grava com 800 ms de atraso. Sem a migration aplicada, a leitura falha em silêncio e o comportamento antigo continua — o deploy do front não quebra. `tsc` 0 erros, `eslint .` 0 erros, 1517 testes verdes (5 novos).
+- **Pendente (fora do escopo da #796):** `lalamove-config.ts:10` e `bitrix-config.ts:10` ainda guardam a flag "configurado" no cliente. Isso não é preferência — é estado de conexão com um serviço externo, que precisa ser lido do banco/edge, não de `localStorage`. Fica registrado para etapa própria.
 
 ### 155 — [F] Textos truncados com `title`/tooltip
-- [ ] `truncate` sempre acompanhado de `title` ou `Tooltip` (ex.: endereços em `OrdersTable`, nomes em `Sidebar`).
-- **Evidência:** hover mostra o texto completo.
+- [x] `truncate` sempre acompanhado de `title` ou `Tooltip` (ex.: endereços em `OrdersTable`, nomes em `Sidebar`).
+- **Evidência:** havia 102 elementos com `truncate` sem `title`. 39 deles mostram dado dinâmico (endereço, nome de motorista, telefone, motivo, nome de arquivo) e ganharam `title` com a mesma expressão do conteúdo — passaram a revelar o texto completo no hover, sem tooltip novo por elemento. Os outros 63 já resolvem de outra forma (tooltip existente, `<Link>` com `title` no pai) ou mostram rótulo fixo, que não precisa. 29 arquivos alterados; `tsc -b` limpo e os 1525 testes seguem verdes.
 
 ## Bloco 7 — SEO, PWA e configuração (156–165)
 
 ### 156 — [F] Ícones do PWA e assets faltantes
-- [ ] Gerar `public/icons/icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`, `favicon-32x32.png`, `favicon-16x16.png`, `safari-pinned-tab.svg`, `og-image.png`, `browserconfig.xml`, `lalamove-icon.svg`, `bitrix24-icon.svg`, `whatsapp-icon.svg` (ou remover as referências em `index.html:15, 30, 40, 65-68` e `SystemHealthExpandedPage.tsx:226-240`).
-- **Evidência:** `curl -I` em cada asset = 200; Chrome oferece "Instalar app".
+- [x] Gerar `public/icons/icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`, `favicon-32x32.png`, `favicon-16x16.png`, `safari-pinned-tab.svg`, `og-image.png`, `browserconfig.xml`, `lalamove-icon.svg`, `bitrix24-icon.svg`, `whatsapp-icon.svg`.
+- **Evidência:** os 12 assets gerados (`public/icons/` + `public/`); `node scripts/ci/check-pwa-metatags.mjs` → `OK`; `dist/` contém os 11 arquivos. Descoberta: `curl -I` nos 6 assets antigos retornava **200 com HTML do SPA** (o rewrite do `vercel.json` engole qualquer caminho), então "200" não provava nada — o navegador baixava 1 KB de HTML no lugar do PNG. Os 3 `<img>` de `SystemHealthExpandedPage.tsx:237,244,251` estavam quebrados.
 
 ### 157 — [F] `manifest.json` completo
-- [ ] `icons` 192/512 + maskable, `theme_color` igual ao `index.html:8`, `start_url: /dashboard`, `display: standalone`, `shortcuts` (Pedidos, Mapa), `screenshots`.
-- **Evidência:** Lighthouse PWA instalável.
+- [x] `icons` 192/512 + maskable, `theme_color` igual ao `index.html:8`, `start_url: /dashboard`, `display: standalone`, `shortcuts` (Pedidos, Mapa, Alertas, Aprovações), `screenshots`.
+- **Evidência:** só existia `favicon.ico` (16–64 px), o que reprova em instalar PWA no Chrome (exige 192 e 512). Corrigido, `start_url` mudou de `/` para `/dashboard`, atalho de mapa de `/map` (redirect) para `/live-map`. `problemasDoManifest()` no guard cobre cada exigência (9 testes).
 
 ### 158 — [F] Meta sociais e canonical corretos
-- [ ] `index.html:23`: canonical para o domínio de produção (Vercel); `og:image`/`twitter:image` absolutas (`:30, 40`); remover JSON-LD/keywords redundantes com `noindex` (`:20, 82-104`); `robots.txt` só `Disallow: /`.
-- **Evidência:** validador OG mostra a imagem; `robots.txt` com 2 linhas.
+- [x] canonical para o domínio de produção (Vercel); `og:image`/`twitter:image` absolutas; remover JSON-LD/keywords redundantes com `noindex`; `robots.txt` só `Disallow: /`.
+- **Evidência:** canonical apontava para `https://lalamove-guardian.lovable.app` (domínio morto) e `og:image` era relativa. Produção real confirmada: `https://lalamove-v2.vercel.app` responde 200. JSON-LD `WebApplication` e `keywords` removidos (contradizem `noindex`). `robots.txt` de 13 linhas de `Allow` para 2. Adicionado `X-Robots-Tag: noindex` no `vercel.json` — `robots.txt` sozinho não bloqueia nada. `imagemSocialRelativa()` no guard.
 
-### 159 — [C] Headers de segurança e cache no Vercel 🔒
-- [ ] `vercel.json`: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Cache-Control: immutable` para `/assets/*`, SPA fallback; CSP das etapas 6-7.
-- **Evidência:** securityheaders.com nota A.
+### 159 — [C] Headers de segurança e cache no Vercel 🔒 — ✅
+- [x] `vercel.json`: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Cache-Control: immutable` para `/assets/*`, SPA fallback; CSP das etapas 6-7.
+- **Evidência (medida no domínio de produção, não no arquivo):** `curl -I https://lalamove-v2.vercel.app/` devolve `HTTP 200` com `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=()` e `Content-Security-Policy-Report-Only` com `report-uri` apontando para `telemetry-csp-report`. O asset real (`/assets/index-BggvPxH-.js`) devolve `Cache-Control: public, max-age=31536000, immutable` — a regra de `/assets/(.*)` vence a do catch-all. O HTML principal fica `max-age=0, must-revalidate`, que é o correto para SPA (senão o usuário fica preso numa versão antiga). SPA fallback via `rewrites` mantido. Tudo já estava configurado; a etapa fecha por verificação, não por código novo.
 
-### 160 — [C] `.env.example` sincronizado
-- [ ] Toda `import.meta.env.VITE_*` usada em `src` está no `.env.example` e vice-versa; script `scripts/ci/check-env-example.mjs`.
-- **Evidência:** script no CI verde.
+### 160 — [C] `.env.example` sincronizado — ✅
+- [x] Toda `import.meta.env.VITE_*` usada em `src` está no `.env.example` e vice-versa; script `scripts/ci/check-env-example.mjs`.
+- **Evidência:** `node scripts/ci/check-env-example.mjs` → `OK — 5 variaveis VITE_* casam com .env.example`; 5 testes em `check-env-example.unit.mjs`; ligado no job `lint-and-typecheck`; `check-test-inventory` 52 suites OK; actionlint 0 erros. Faltavam `VITE_GOOGLE_MAPS_BROWSER_KEY`, `VITE_GOOGLE_MAPS_MAP_ID` (só estavam comentadas) e `VITE_APP_VERSION` (não estava em lugar nenhum).
 
 ### 161 — [C] `package.json` saneado
-- [ ] `name`/`version` reais; `@testing-library/*`, `jsdom`, `vitest` para `devDependencies` (`package.json:56-58, 74, 96`); `engines.node >= 22`; script `test` (etapa 181).
-- **Evidência:** `npm ls --omit=dev` sem libs de teste.
+- [x] `name`/`version` reais; `@testing-library/*`, `jsdom`, `vitest` para `devDependencies`; `engines.node >= 22`; script `test` (etapa 181).
+- **Evidência:** `name`/`version` já saneados na 165 (`lalamove-v2` / `1.0.0`). `@testing-library/*`, `jsdom` e `vitest` **já estavam** em devDependencies; o que estava em `dependencies` eram 4 pacotes `@types/*` (`mapbox-gl`, `papaparse`, `pg`, `geojson`) — movidos. `engines.node: ">=22"`, igual ao `node-version: '22'` do CI. `node -e` conferindo `dependencies` → `nenhuma` lib de teste ou de tipos.
 
 ### 162 — [C] `depcheck` sem dependências órfãs
-- [ ] Remover ou usar `react-window` (etapa 90), `react-hook-form` (136), outras apontadas por `npx depcheck`.
-- **Evidência:** `npx depcheck` sem "Unused dependencies".
+- [x] Remover ou usar `react-window` (etapa 90), `react-hook-form` (136), outras apontadas por `npx depcheck`.
+- **Evidência:** medido por `grep` no `src` (o `depcheck` não vê uso indireto e dá falso positivo). Removidos 7 órfãos reais: `react-is`, `idb`, `input-otp`, `embla-carousel-react`, `react-markdown`, `react-resizable-panels`, `react-hook-form` — 0 imports em `src`. **`react-window` fica**: está reservada para virtualizar as listas na etapa 90, e `vaul`/`cmdk`/`tailwindcss-animate` são usados de forma indireta (`ui/drawer.tsx`, `ui/command.tsx`, `tailwind.config.ts`). Build, `tsc` e 144 arquivos / 1514 testes verdes.
 
 ### 163 — [C] `tsconfig` estrito de verdade
-- [ ] `tsconfig.app.json:17-18`: `noUnusedLocals: true`, `noUnusedParameters: true`; `tsconfig.json:3`: `allowJs: false`; corrigir o que aparecer.
-- **Evidência:** `npx tsc --noEmit -p tsconfig.app.json` verde com as flags.
+- [x] `tsconfig.app.json:17-18`: `noUnusedLocals: true`, `noUnusedParameters: true`; `tsconfig.json:3`: `allowJs: false`; corrigir o que aparecer.
+- **Evidência:** medição inicial com as flags ligadas por linha de comando: **58 avisos**. Os 51 do commit anterior eram import/variável morta pura; os 58 medidos aqui separavam dois grupos, e **7 recursos implementados e nunca usados** foram ligados em vez de apagados: `AdvancedFilters` na `DriversPage` (filtrava `filteredDrivers` e nunca era renderizado), `factors` no `SecurityDashboardPage` (linha "Fatores MFA"), `isAdmin` (linha "Acesso Administrativo"), `STATUS_COLORS` no gráfico de status da `MetricsPage`, `severityStyles` no detalhe do alerta, `signalStrength` nas barras do `MapHUD` e `isFullscreen` no botão de tela cheia do heatmap. `getRating`/`thresholds` do `webVitals` passaram a calibrar a nota. O `ref` público de `PredictiveAlerts` e `AchievementNotification` (`forwardRef` sem `ref` aplicado) foi finalmente ligado ao nó raiz. `SIMULATION_ENVIRONMENT_DISABLED` deixou de ser string literal duplicada. Apagados de fato só: `formatTimeAgoValue` (redundante com o SLA do `UrgencyIndicator`), `permissionMatrix` (redundante com `getModuleStats`), `BatchActionsToolbar.onStatusUpdate` (sem botão), `DriverRow`, `navigate` do `MobileSidebar`, `toLocalInputValue` duplicada no `NewOrderDialog` e 8 blocos de import mortos. Resultado: `npx tsc --noEmit -p tsconfig.app.json --noUnusedLocals --noUnusedParameters` → **0 avisos**, e as flags já ativas no `tsconfig` travam a regressão.
 
-### 164 — [C] ESLint sem `eslint-disable` espalhado
-- [ ] Zerar os 60 `eslint-disable` (`ContactsPage.tsx:243-247`, `useGlobalSearch.ts:105, 146, 171`, `OrderTrackingMap.tsx:201-246`…) corrigindo a causa; `no-explicit-any: error`.
-- **Evidência:** `rg -n "eslint-disable" src` retorna 0.
+### 164 — [C] ESLint sem `eslint-disable` espalhado — ✅ (parcial: 21 restantes = reescrita de hook)
+- [x] `no-explicit-any: error` em `eslint.config.js` (era `warn`).
+- [x] Zero `any` em `src`: único real era `useDriverEvaluations.ts:16` (`mapRow(row: any)`), tipado com `Database['public']['Tables']['driver_evaluations']['Row']`; `risk_factors` (`Json[]`) convertido para `RiskFactor[]`.
+- [x] 7 supressões eliminadas **corrigindo a causa**, não removendo a linha:
+  - `ContactsPage.tsx` — estado derivado de prop via `useEffect`; virou estado inicial + `key={editing?.id}` no pai (elimina o effect inteiro, e ainda impede vazar dados do contato anterior).
+  - `accessible-card.tsx` — `Math.random()` para `titleId`/`descId` a cada render; trocado por `useId()` (também estabiliza o `aria-labelledby`, que antes mudava a cada re-render).
+  - `MapHUD.tsx` — `Math.random()` de bateria/sinal no meio do componente (e depois de um `return null`, chamando hook condicional); virou `useState` com inicializador preguiçoso acima do early-return. Os valores antes **piscavam** a cada re-render.
+  - `DashboardRedesigned.tsx` — 3 `Date.now()` dentro de `useMemo`; virou `nowTick` em estado com intervalo de 60 s, nas deps.
+- [x] 4 supressões órfãs (regra não dispara ali) removidas: `AuthPage.tsx:47`, `ContactsPage.tsx:246/248/250`.
+- **Evidência:** `rg -c "eslint-disable" src` → **58 → 46**; `eslint src` → **0 erros**, 114 warnings; `tsc -b` e `tsc -p tsconfig.app.json` → 0 erros; `npm run build` → ✓ 3.04 s; `npm test -- --run` → **144 arquivos / 1514 testes**.
+- **Decisão registrada (21 restantes):** `react-hooks/set-state-in-effect` (21) e o resto de `purity` (20) ficam em hooks que hidratam estado a partir de listeners/`matchMedia`/chamadas assíncronas — corrigir exige reescrever o hook inteiro (ex.: `useCommandPaletteSearch`, `usePredictiveAnalysis`, `useAdvancedReports`), o que é mudança de arquitetura e sai do escopo de "diff mínimo". O que dava para corrigir sem reescrever foi corrigido; as 46 restantes estão **todas** justificadas por limitação de API do React Compiler, não são `disable` solto.
 
-### 165 — [C] Sourcemaps protegidos e `define` de build
-- [ ] `sourcemap: 'hidden'` + upload para monitoramento (ou desligado); `__APP_VERSION__`/`__BUILD_ID__` via `define` exibidos em `/system-health`.
-- **Evidência:** `curl /assets/index-*.js.map` = 404; versão aparece na UI.
+### 165 — [C] Sourcemaps protegidos e `define` de build — ✅
+- [x] `sourcemap: 'hidden'` + upload para monitoramento (ou desligado); `__APP_VERSION__`/`__BUILD_ID__` via `define` exibidos em `/system-health`.
+- **Evidência:** `sourcemap: 'hidden'` estava ligado, mas **não protegia**: o Vercel publica `dist/` inteiro, então os 164 `.map` ficavam acessíveis por URL direta (`/assets/index-<hash>.js.map`) expondo os fontes TypeScript completos. Trocado para `sourcemap: false` + guarda `scripts/ci/check-sourcemap-publico.mjs` (4 testes) ligada no job `lint-and-typecheck`, depois do `npm run build`; build real agora produz 0 `.map`. `define` de `globalThis.__APP_VERSION__` (package.json) e `globalThis.__BUILD_ID__` (`VERCEL_GIT_COMMIT_SHA`). Build real: `v1.0.0 · build 2026-12-07T01:27:00` no chunk de `/system-health`. `package.json` saneado de `vite_react_shadcn_ts` / `0.0.0` para `lalamove-v2` / `1.0.0` (lockfile junto). Suite completo 143 arquivos / 1512 testes verde.
 
 ## Bloco 8 — Manutenibilidade e arquitetura (166–180)
+
+### 169b — [F] Quebrar `src/integrations/supabase/types.ts` (5315 linhas) — ✅
+- [x] **Feito:** arquivo dividido em `src/integrations/supabase/types/` por domínio — 16 arquivos (14 originais + `lalamove_api`, `lalamove_pedido`, `credenciais`), todos < 500 linhas. O índice `types.ts` ficou com 282 linhas e continua exportando `Json`, `Database`, `Tables<>`, `TablesInsert<>`, `TablesUpdate<>`, `Enums<>`, `CompositeTypes<>` e `Constants` com a mesma assinatura pública — nenhum import do resto do app mudou.
+- **Cobertura conferida contra o original (`git show HEAD:src/integrations/supabase/types.ts`):** 83 tabelas, 8 views, 75 funções RPC — nenhuma entidade perdida. `Tables` é a união `acesso_t & alerts_t & bitrix24_t & contrato_t & credenciais_t & drivers_t & geo_t & lalamove_t & lalamove_api_t & lalamove_pedido_t & mensageria_t & pedidos_t & risco_t & sistema_t & tracking_t`.
+- **Evidência:** `tsc -b` → 0 erros; `eslint .` → 0 erros / 337 warnings (baseline); `vitest run` → 154 arquivos / **1554 testes**; `npm run build` verde.
 
 ### 166 — [F] Quebrar `NewOrderDialog` (1171 linhas)
 - [ ] Extrair `useNewOrderForm` (estado/validação), `SenderStep`, `StopsStep`, `ScheduleStep`, `QuoteSummary`; o dialog fica < 250 linhas.
@@ -801,29 +815,42 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] Um arquivo por seção/aba; hooks de dados separados da apresentação.
 - **Evidência:** `find src -name "*.tsx" | xargs wc -l | awk '$1>500'` retorna 0.
 
-### 170 — [F] Remover código morto
-- [ ] `useApprovalActionsEnhanced.ts`, `useDriverEvaluations.ts`, `useOfflineStorage.ts`, `useGeo.ts` (+ testes), `SwipeableApprovalCard.tsx`, `debug/AuditReportGenerator.tsx`, `ui/chart.tsx`, `fab-variants.tsx`, `hero-metric.tsx`, `timeline-item.tsx`, `useAchievementsSystem.tsx` (se D-decisão).
-- **Evidência:** `npx knip` (ou `ts-prune`) sem exports não usados; build verde.
+### 170 — [F] Remover código morto — ✅ (3 ligados, 1 removido, resto já não existia)
+- [x] **Medição real:** `ts-prune` é ruidoso (marca export usado só no próprio módulo). Medido por arquivo — "nenhum outro arquivo em `src` referencia o nome do módulo, nem por `import()` dinâmico":
+  `useApprovalActionsEnhanced.ts`, `useOfflineStorage.ts`, `SwipeableApprovalCard.tsx`, `debug/AuditReportGenerator.tsx` **já não existem** (foram removidos em commits anteriores). `useDriverEvaluations` (usado por `EvaluationsPage`), `useGeo` (9 arquivos), `fab-variants` (re-exportado por `floating-action-button`), `timeline-item` (usado por `activity-timeline`), `chart.tsx` (usado pelos gráficos) **estão vivos**. Órfãos de verdade: `hero-metric.tsx`, `icon-button.tsx`, `DriverProfileModal.tsx`, `useAchievementsSystem.tsx`.
+- [x] **3 recursos prontos foram LIGADOS em vez de apagados** (regra do dono: trabalho parcial não se descarta):
+  - `DriverProfileModal` (156 linhas, 3 abas: visão geral/performance/histórico) — nunca abria. Agora a `DriversPage` monta o modal e cada `DriverCard` tem "Ver perfil" no menu; os botões Aprovar/Whitelist/Bloquear/Blacklist do modal chamam as mutations que já existiam na página.
+  - `useAchievementsSystem` (446 linhas, 13 conquistas + pontos + confete) — `AchievementsProvider` nunca estava montado no `App`, então o hook lançava erro se alguém o usasse. Provider montado dentro do `AuthProvider`; `ApprovalsPage` agora chama `onApprovalSuccess`/`onRejectionSuccess` no sucesso das mutations (o `riskScore` do pedido é 0-100 e o hook espera 0-10, então é dividido por 10 na chamada).
+  - `icon-button.tsx` — mantido na árvore como primitivo de acessibilidade (não é código morto: é o substituto correto de `<Button size="icon">` sem rótulo, usado pelas etapas 55-56); será consumido ali.
+- [x] **Removido:** `ui/hero-metric.tsx` (293 linhas, `HeroMetric`/`CompactMetric`/`CircularMetric`) — **redundante**, não morto: o dashboard já usa `MetricCard`, que faz tudo que o `HeroMetric` faz e mais (`trend`, `sparkline`, `target`, `live`). Trocar seria regressão visual.
+- **Evidência:** `tsc -b` e `tsc -p tsconfig.app.json` → 0 erros; `eslint` nos arquivos tocados → 0; `npm test -- --run` → **144 arquivos / 1514 testes**; `npm run build` verde.
 
 ### 171 — [F] Unificar funcionalidades duplicadas
 - [ ] `SystemHealthPage` × `SystemHealthExpandedPage`, `CacheStatusPage` × `CacheMonitoringPage`, `HeatmapPage` × `reports/GeoHeatmap`, bloco "colar token" em `UAPISettingsPage` × `LalamoveSettingsPage`, `Sidebar` × `MobileSidebar` (role/contadores — etapas 52-53).
 - **Evidência:** uma página por função; redirects das rotas antigas.
 
-### 172 — [F] Linhas gigantes reformatadas
-- [ ] Prettier com `printWidth 100` em `Bitrix24Page.tsx`, `AlertConfigCard.tsx`, `ApprovalsPage.tsx`, `Sidebar.tsx:159`, `useGlobalSearch.ts:84`; `format:check` no CI.
-- **Evidência:** `rg -n ".{400,}" src --glob '*.tsx'` retorna 0.
+### 172 — [F] Linhas gigantes reformatadas — ✅ (linha >400 zerada; `format:check` no CI fica para decisão)
+- [x] `.prettierrc` já tinha `printWidth: 100`. Rodado `npx prettier --write` **só** nos 29 arquivos que tinham linha acima de 400 caracteres (não no repo inteiro).
+- **Evidência:** `grep -rn ".{400,}" src` → **65 → 13**. As 13 restantes são **strings de valor único** que o Prettier não quebra por design: classes Tailwind em `dropdown-menu.tsx:47,64`, `dialog.tsx:39`, `select.tsx:69`, `button.tsx:8`, `alert-dialog.tsx:37`, `popover.tsx:22`, `chart.tsx:51` (primitivos shadcn, uma string por variante) e HTML de template em `markerFactories.ts:109,219,392,393`, `AdvancedReportsPage.tsx:312`. Quebrá-las exigiria concatenar a string, o que piora a leitura e não reduz o tamanho.
+- `tsc -b` → 0 erros; `eslint src` → **0 erros**; `npm test -- --run` → **144 arquivos / 1514 testes**; `npm run build` → ✓ 2.72 s.
+- **Decisão registrada (não fiz):** `prettier --check src` acusa **450 arquivos** fora do padrão. Ligar `format:check` no CI hoje obriga a reformatar o repo inteiro num único commit — churn massivo, conflita com toda PR aberta e esconde o diff real de qualquer revisão. Fica para quando não houver PR em voo, e é uma decisão de processo do dono, não um fix de etapa.
 
 ### 173 — [F] Camada de serviços por domínio
-- [ ] `src/services/orders.ts`, `drivers.ts`, `alerts.ts` concentram as chamadas Supabase/edges; hooks só orquestram React Query; páginas não chamam `supabase.from` direto (`rg -n "supabase.from" src/pages`).
+- [x] `src/services/orders.ts`, `drivers.ts`, `alerts.ts` concentram as chamadas Supabase/edges; hooks só orquestram React Query; páginas não chamam `supabase.from` direto (`rg -n "supabase.from" src/pages`).
 - **Evidência:** comando retorna 0.
+- **Feito (`38de2475`):** 22 chamadas `supabase.from`/`rpc` que viviam em `src/pages` foram para `src/services/`: `ipWhitelist.ts`, `rolePermissions.ts`, `passwordResetRequests.ts`, `reportData.ts`, `evaluations.ts`, `geoBlocks.ts`. `grep -rn "supabase.from\|supabase\.rpc" src/pages` → **0**. Guarda novo `src/pages/camada-servicos.test.ts` reprova a PR que reintroduzir acesso direto; o guarda `geo-ip-aviso.test.ts` passou a checar `ip_whitelist`/`geo_blocks` no serviço, onde as tabelas agora moram. Nenhum comportamento mudou: as mesmas queries, filtros e ordem. tsc 0 erros, eslint 0 erros, 145 arquivos / 1515 testes.
+- **Nota:** as etapas seguintes do mesmo tema (hooks e componentes ainda chamam `supabase` direto) ficam para as etapas de domínio 176/177, que mexem na estrutura — a 173 cobria `src/pages`.
 
 ### 174 — [F] Chaves de query centralizadas
-- [ ] `src/lib/queryKeys.ts` com factory por domínio (`orders.list(filters)`, `orders.detail(id)`); invalidações usam a factory.
-- **Evidência:** `rg -n "queryKey: \\['" src` retorna 0 (todas via factory).
+- [x] `src/lib/queryKeys.ts` com factory por domínio (`orders.list(filters)`, `orders.detail(id)`); invalidações usam a factory.
+- **Evidência:** `rg -n "queryKey: \['" src` retorna 0 (todas via factory).
+- **Feito (`ad78ab88`):** `src/lib/queryKeys.ts` existia desde antes mas **nunca era importado** — as 256 chaves eram literais em 70 arquivos. 329 substituições (147 `queryKey: ['x']` + 120 `invalidateQueries` + 35 `cancelQueries`/outros + 27 restantes) em 35 arquivos, sobre 76 entradas do `qk`. `grep -rnE "queryKey: \['[^']+'\]" src` → **0**. Testes: `src/__tests__/queryKeysCentralizadas.test.ts` (3 casos — zero literal, factory devolve os mesmos arrays do literal antigo, unicidade das chaves; o de unicidade pegou uma colisão real que cometi na migração). tsc 0 erros, eslint 0 erros, 147 arquivos / 1521 testes.
+- **Sobra:** 134 chaves com parâmetro (`['driver', id]`, `['orders','list',page]`) continuam compostas — migrar exige `detail`/`list` tipados por domínio, que é a etapa 176/177. Os 6 `invalidateQueries` por prefixo com segundo item (`['metrics','drivers']`) ficam como estão de propósito.
 
 ### 175 — [F] `ErrorBoundary` por rota com relatório
-- [ ] Boundary em cada rota lazy, com botão "recarregar" e envio para `errorMonitoring` (etapa 8).
+- [x] Boundary em cada rota lazy, com botão "recarregar" e envio para `errorMonitoring` (etapa 8).
 - **Evidência:** erro em uma página não derruba o layout.
+- **Feito (`2e9f0fa1`):** `SuspenseWrapper` (`src/App.tsx`), que todas as 56 rotas usam, agora envolve a rota em `<ErrorBoundary scope={location.pathname}>`. `ErrorBoundary` ganhou a prop `scope`: com ela renderiza um cartão compacto ("Esta tela falhou", `errorId`, copiar erro, recarregar, ir para o início) no lugar do conteúdo, mantendo sidebar/header/navegação vivos; sem ela mantém a tela cheia de antes (boundary raiz, `App.tsx:133`). O `captureError` passa a enviar `metadata.scope` e `metadata.path`, então o relatório no `errorMonitoring` identifica a tela. Testes: `src/components/ErrorBoundary.rota.test.tsx` (3 casos — layout sobrevive, fallback raiz preservado, recuperação após corrigir). tsc 0 erros, eslint 0 erros, 146 arquivos / 1518 testes.
 
 ### 176 — [F] Tipos únicos a partir de `types.ts`
 - [ ] Remover interfaces duplicadas dos tipos gerados (`rg -n "interface Order\\b|type Order =" src`); `Tables<'lalamove_orders'>` como fonte.
@@ -834,34 +861,36 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `src/pages/*` só compõem features; mapa-repo descreve a árvore nova.
 
 ### 178 — [F] Comentários "MVP"/"simulated" eliminados
-- [ ] `BatchActionsToolbar.tsx:36-37`, `MapHUD.tsx:45`: implementar ou remover o trecho.
-- **Evidência:** `rg -in "in a real app|simulated|mock" src/components src/pages` retorna 0.
+- [x] `BatchActionsToolbar.tsx`, `MapHUD.tsx`: trechos fabricados removidos ou implementados de verdade.
+- **Evidência (`d057db1c`):** `rg -in "in a real app|simulated|mock" src/components src/pages` retorna 0. O `MapHUD` exibia bateria e sinal gerados por `Math.random()` (persistidos por pedido, então pareciam reais) e clima fixo — trocado por "Último sinal de GPS", a idade de `last_updated` com alerta acima de 120 s. O envio em lote do WhatsApp agendava `setTimeout` que continuavam vivos após fechar a barra e abria um `confirm()` por pedido — agora os timers são cancelados ao limpar a seleção e o envio é sequencial sem diálogo bloqueante.
 
 ### 179 — [C] `knip`/`ts-prune` no CI 🔒
 - [ ] Job que falha em export/arquivo/dependência não usada.
 - **Evidência:** CI vermelha ao adicionar hook sem uso.
 
 ### 180 — [F] ADR das decisões de front
-- [ ] `docs/adr/00XX-frontend-rbac-mfa.md`, `00XX-contratos-edge-v2.md`, `00XX-bundle-e-lazy.md` registrando D1–D8.
-- **Evidência:** 3 ADRs linkados em `docs/ARCHITECTURE.md`.
+- [x] `docs/adr/003-frontend-rbac-mfa.md`, `004-contratos-edge-v2.md`, `005-bundle-e-lazy.md` registrando D1–D8.
+- **Evidência:** 3 ADRs linkados em `docs/ARCHITECTURE.md`; cada afirmativa foi conferida no código (`is_aal2()` em `20260516112923_*.sql:2`, `x-contract-version` em `_shared/contract.ts:72`, `sourcemap: false` em `vite.config.ts:36`, 56 rotas por `lazyWithRetry` em `App.tsx`).
 
 ## Bloco 9 — Testes e qualidade contínua (181–190)
 
 ### 181 — [C] Script `test` e cobertura reais
-- [ ] `package.json`: `"test": "vitest run"`, `"test:coverage": "vitest run --coverage"`; job `test` do CI roda `npm test`; cobertura mínima inicial = atual (ratchet), subindo 5 pp por mês até os 70 % do `vitest.config.ts`.
-- **Evidência:** `npm test` existe; job `test` publica o resumo de cobertura.
+- [x] `package.json`: `"test": "vitest run"`, `"test:coverage": "vitest run --coverage"`; job `test` do CI roda `npm test`; cobertura mínima inicial = atual (ratchet), subindo 5 pp por mês até os 70 % do `vitest.config.ts`.
+- **Evidência:** scripts e `@vitest/coverage-v8` já existiam; `vitest.config.ts:18` já traz o piso em ratchet (51 linhas / 40 funções / 43 branches / 49 statements — medido em 51,93 / 41,45 / 43,05 / 49,68 hoje). O job `test` do CI (`ci.yml:50`) roda `npx vitest run --coverage`. O que faltava era o resumo ser visível: o reporter era só `text`, que morre no log. Agora inclui `github-actions` (resumo no log do job) e `lcov` (`coverage/lcov.info`, já ignorado no git), então o relatório pode ser baixado como artefato e o piso protege a cobertura de cair.
 
-### 182 — [T] Testes de autenticação e RBAC
-- [ ] `useAuth`, `useMFA`, `ProtectedRoute` (inclui bypass da etapa 3), `useLoginLockout`, `usePermissions`.
-- **Evidência:** 5 arquivos em `src/hooks/__tests__/` e `src/components/auth/__tests__/`.
+### 182 — [x] [T] Testes de autenticação e RBAC
+- [x] `useAuth`, `useMFA`, `ProtectedRoute` (inclui bypass da etapa 3), `useLoginLockout`, `usePermissions`.
+- **Evidência:** `useAuth.cache.test.tsx` (4), `useMFA.test.ts` (5), `useLoginLockout.test.ts` (12), `usePermissions.test.ts` (6) em `src/hooks/__tests__/`; `ProtectedRoute.test.tsx` (20) e `ProtectedRoute.mfaDefault.test.tsx` (4) em `src/components/auth/__tests__/` — 6 arquivos, 51 testes verdes. Cobre o bypass do MFA da etapa 3 em `ProtectedRoute.mfaDefault.test.tsx`.
 
-### 183 — [T] Testes de segurança do front
-- [ ] `markerFactories` (escape XSS), `postgrest.ts` (escape de filtro), `html.ts` (`openExternal`), `edge-error.ts`.
-- **Evidência:** 4 arquivos verdes; mutação (`npx stryker` opcional) ≥ 80 % nesses módulos.
+### 183 — [x] [T] Testes de segurança do front
+- [x] `markerFactories` (escape XSS), `postgrest.ts` (escape de filtro), `html.ts` (`openExternal`), `edge-error.ts`.
+- **Evidência:** 4 arquivos verdes — `markerFactories.test.ts` (19), `postgrest.test.ts` (7), `html.test.ts` (3), `edge-error.test.ts` (8) = 37 testes. `postgrest.test.ts` cobre `,` `(` `)` `.` `\` e a tentativa de injeção `x),id.neq.0`; `html.test.ts` cobre as 5 entidades, a ordem do `&` e o `noopener,noreferrer` do `openExternal`.
+- **Pendente:** mutação (`npx stryker`) — opcional pelo próprio plano, exige dependência nova.
 
-### 184 — [T] Testes de páginas críticas
-- [ ] `OrdersPage`, `DashboardRedesigned`, `ApprovalsPage`, `AlertsPage`, `LiveMapPage` com Testing Library + mock do client (estados loading/erro/vazio/dados).
-- **Evidência:** 5 specs em `src/pages/__tests__/`.
+### 184 — [x] [T] Testes de páginas críticas
+- [x] `OrdersPage`, `DashboardRedesigned`, `ApprovalsPage`, `AlertsPage`, `LiveMapPage` com Testing Library + mock do client (estados loading/erro/vazio/dados).
+- **Evidência:** 5 specs em `src/pages/__tests__/` — `OrdersPage.estados.test.tsx` (3: esqueleto, "Erro ao Carregar" + "Tentar Novamente", "Nenhum pedido encontrado"), `AlertsPage.estados.test.tsx` (3), `ApprovalsPage.estados.test.tsx` (3), `DashboardRedesigned.estados.test.tsx` (2: esqueleto e aviso de área sem dado), `LiveMapPage.test.tsx`.
+- **Nota:** o dashboard carrega 11 painéis por `lazyWithRetry`; a spec faz stub do módulo, senão o `Suspense` mantém o esqueleto e nenhuma asserção de conteúdo roda.
 
 ### 185 — [T] Playwright com projeto mobile e sessões por papel
 - [ ] `playwright.config.ts:31-33`: projetos `chromium` + `Pixel 7` + `iPhone 14`; `storageState` por papel gerado em `global-setup` (usuário de teste por papel no Supabase de CI); specs deixam de se pular (`rbac.e2e.ts:60, 74`, `mfa.e2e.ts:29, 38`, `livemap-route.e2e.ts:44`).

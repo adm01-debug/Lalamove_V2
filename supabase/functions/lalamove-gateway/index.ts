@@ -5,6 +5,8 @@ import {
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
+  jsonResponse,
+  type ContractVersion,
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
@@ -166,15 +168,17 @@ function extractUapiRet(parsed: unknown): number | null {
   return typeof ret === 'number' ? ret : null;
 }
 
-function json(payload: unknown, status = 200, requestId?: string): Response {
-  return new Response(JSON.stringify(payload), {
+function json(payload: unknown, status = 200, requestId?: string, version?: ContractVersion): Response {
+  // Etapa 35: o 200 também leva `x-contract-version`, além do `x-request-id`.
+  return jsonResponse(
+    payload,
     status,
-    headers: {
+    {
       ...corsHeaders,
-      'Content-Type': 'application/json',
       ...(requestId ? { 'x-request-id': requestId } : {}),
     },
-  });
+    version,
+  );
 }
 
 

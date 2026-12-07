@@ -7,6 +7,17 @@ import { buildOrdersFilter } from '@/lib/orderSearch';
 type OrderStatusFilter = OrderStatus | 'ALL';
 
 const PAGE_SIZE = 20;
+/** Tamanhos oferecidos no seletor da lista de pedidos. */
+export const PAGE_SIZE_OPTIONS = [25, 50, 100] as const;
+export type PageSize = typeof PAGE_SIZE | (typeof PAGE_SIZE_OPTIONS)[number];
+
+/** `?size=abc/7` cai no padrao; valor fora da lista tambem. */
+export function normalizarTamanho(valor: string | null | undefined): PageSize {
+  if (valor === null || valor === undefined || valor === '') return PAGE_SIZE;
+  const n = Number.parseInt(valor, 10);
+  if (n === PAGE_SIZE || (PAGE_SIZE_OPTIONS as readonly number[]).includes(n)) return n as PageSize;
+  return PAGE_SIZE;
+}
 
 interface OrdersResult {
   orders: Order[];
@@ -21,10 +32,15 @@ function normalizarPagina(page: number): number {
   return Number.isFinite(page) ? Math.max(1, Math.trunc(page)) : 1;
 }
 
-async function fetchOrders(page: number, status?: OrderStatusFilter, query?: string): Promise<OrdersResult> {
+async function fetchOrders(
+  page: number,
+  status?: OrderStatusFilter,
+  query?: string,
+  pageSize: number = PAGE_SIZE,
+): Promise<OrdersResult> {
   const safePage = normalizarPagina(page);
-  const from = (safePage - 1) * PAGE_SIZE;
-  const to = from + PAGE_SIZE - 1;
+  const from = (safePage - 1) * pageSize;
+  const to = from + pageSize - 1;
 
   let supabaseQuery = supabase
     .from('lalamove_orders')
@@ -54,7 +70,7 @@ async function fetchOrders(page: number, status?: OrderStatusFilter, query?: str
     throw error;
   }
 
-  return buildResult(data, count, safePage);
+  return buildResult(data, count, safePage, pageSize);
 }
 
 function mapOrder(order: Record<string, unknown>): Order {
@@ -85,7 +101,12 @@ function mapOrder(order: Record<string, unknown>): Order {
   };
 }
 
-function buildResult(data: unknown[] | null, count: number | null, page: number): OrdersResult {
+function buildResult(
+  data: unknown[] | null,
+  count: number | null,
+  page: number,
+  pageSize: number = PAGE_SIZE,
+): OrdersResult {
   const totalCount = count ?? 0;
   const orders = (data || []).map((order) => mapOrder(order as Record<string, unknown>));
 
@@ -93,8 +114,8 @@ function buildResult(data: unknown[] | null, count: number | null, page: number)
     orders,
     totalCount,
     page,
-    pageSize: PAGE_SIZE,
-    totalPages: Math.ceil(totalCount / PAGE_SIZE),
+    pageSize,
+    totalPages: Math.ceil(totalCount / pageSize),
   };
 }
 
@@ -182,10 +203,15 @@ export function useOrderStats(status?: OrderStatusFilter, query?: string) {
   });
 }
 
-export function useRecentOrders(page = 1, status?: OrderStatusFilter, query?: string) {
+export function useRecentOrders(
+  page = 1,
+  status?: OrderStatusFilter,
+  query?: string,
+  pageSize: number = PAGE_SIZE,
+) {
   return useQuery({
-    queryKey: ['recent-orders', page, status, query],
-    queryFn: () => fetchOrders(page, status, query),
+    queryKey: ['recent-orders', page, status, query, pageSize],
+    queryFn: () => fetchOrders(page, status, query, pageSize),
     placeholderData: keepPreviousData,
     refetchInterval: 30000,
     refetchIntervalInBackground: false,

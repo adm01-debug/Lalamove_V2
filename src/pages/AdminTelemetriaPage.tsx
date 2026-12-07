@@ -463,7 +463,7 @@ export default function AdminTelemetriaPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="w-full text-sm tabela-responsiva">
                 <thead>
                   <tr className="border-b bg-muted/30">
                     <th className="text-left p-3 font-medium text-muted-foreground">Quando</th>
@@ -480,35 +480,35 @@ export default function AdminTelemetriaPage() {
                 <tbody>
                   {rows.map((row) => (
                     <tr key={row.id} className="border-b border-border/30 hover:bg-muted/20 transition-colors">
-                      <td className="p-3 text-xs text-muted-foreground whitespace-nowrap font-mono">
+                      <td data-label="Quando" className="p-3 text-xs text-muted-foreground whitespace-nowrap font-mono">
                         {formatTime(row.created_at)}
                       </td>
-                      <td className="p-3">
+                      <td data-label="Operação" className="p-3">
                         <Badge variant="outline" className="text-[10px] font-mono">
                           {row.operation}
                         </Badge>
                       </td>
-                      <td className="p-3 font-mono text-xs font-medium">
+                      <td data-label="Tabela/RPC" className="p-3 font-mono text-xs font-medium">
                         {row.rpc_name || row.table_name || "-"}
                       </td>
-                      <td className="p-3 text-right font-mono font-bold tabular-nums">
+                      <td data-label="Duração" className="p-3 text-right font-mono font-bold tabular-nums">
                         <span className={row.duration_ms >= 8000 ? "text-destructive" : row.duration_ms >= 3000 ? "text-yellow-600" : ""}>
                           {formatDuration(row.duration_ms)}
                         </span>
                       </td>
-                      <td className="p-3 text-right font-mono text-xs tabular-nums">
+                      <td data-label="Records" className="p-3 text-right font-mono text-xs tabular-nums">
                         {row.record_count ?? "-"}
                       </td>
-                      <td className="p-3 text-right font-mono text-xs tabular-nums text-muted-foreground">
+                      <td data-label="Limit" className="p-3 text-right font-mono text-xs tabular-nums text-muted-foreground">
                         {row.query_limit ?? "-"}
                       </td>
-                      <td className="p-3 text-right font-mono text-xs tabular-nums text-muted-foreground">
+                      <td data-label="Offset" className="p-3 text-right font-mono text-xs tabular-nums text-muted-foreground">
                         {row.query_offset ?? "-"}
                       </td>
-                      <td className="p-3 text-xs text-muted-foreground">
+                      <td data-label="Count" className="p-3 text-xs text-muted-foreground">
                         {row.count_mode || "-"}
                       </td>
-                      <td className="p-3">
+                      <td data-label="Severidade" className="p-3">
                         {getSeverityBadge(row.severity)}
                       </td>
                     </tr>

@@ -52,7 +52,11 @@ export const getStoredMetrics = () => {
 
 const createMetricHandler = (config: WebVitalsConfig): MetricHandler => {
   return (metric: Metric) => {
-    const { name, value, id, rating } = metric;
+    const { name, value, id } = metric;
+    // A escala (good/needs-improvement/poor) e calibrada aqui pelas recomendacoes
+    // do Google, e nao herdada de `metric.rating`: assim vale tambem para
+    // qualquer metrica que o web-vitals devolva sem `rating`.
+    const rating = getRating(name as MetricName, value);
     
     // Store the metric
     metricsStore.set(name, metric);

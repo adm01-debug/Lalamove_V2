@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { qk } from '@/lib/queryKeys';
 
 export interface WebhookEvent {
   id: string;
@@ -173,7 +174,7 @@ export function useWebhookCounts(filters: WebhookFilters) {
 
 export function useEventTypes() {
   return useQuery({
-    queryKey: ['webhook-event-types'],
+    queryKey: qk.webhookEventTypes.all(),
     queryFn: fetchEventTypes,
   });
 }
@@ -184,7 +185,7 @@ export function useReprocessWebhook() {
   return useMutation({
     mutationFn: reprocessWebhook,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['webhook-events'] });
+      queryClient.invalidateQueries({ queryKey: qk.webhookEvents.all() });
     },
   });
 }
@@ -195,7 +196,7 @@ export function useMarkWebhookProcessed() {
   return useMutation({
     mutationFn: markAsProcessed,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['webhook-events'] });
+      queryClient.invalidateQueries({ queryKey: qk.webhookEvents.all() });
     },
   });
 }
@@ -206,7 +207,7 @@ export function useDeleteWebhook() {
   return useMutation({
     mutationFn: deleteWebhook,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['webhook-events'] });
+      queryClient.invalidateQueries({ queryKey: qk.webhookEvents.all() });
     },
   });
 }

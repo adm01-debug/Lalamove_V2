@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { qk } from '@/lib/queryKeys';
 
 interface EvaluateDriverInput {
   driverId: string;
@@ -65,10 +66,10 @@ export function useEvaluateDriver() {
       const score = evaluation.riskScore.toFixed(1);
 
       // Invalidate related queries
-      queryClient.invalidateQueries({ queryKey: ['driver-evaluations'] });
-      queryClient.invalidateQueries({ queryKey: ['drivers'] });
-      queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
-      queryClient.invalidateQueries({ queryKey: ['active-alerts'] });
+      queryClient.invalidateQueries({ queryKey: qk.driverEvaluations.all() });
+      queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
+      queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
+      queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
 
       // Show appropriate toast based on result
       if (evaluation.autoBlocked) {

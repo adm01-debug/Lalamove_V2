@@ -33,6 +33,8 @@ import {
 import { toast } from 'sonner';
 import { maskBrazilianPhone } from '@/lib/phone';
 import { QueryState } from '@/components/ui/query-state';
+import { mensagemDeErro } from '@/lib/edge-error';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 
 const KIND_LABEL: Record<ContactKind, string> = {
   sender: 'Remetente',
@@ -48,7 +50,7 @@ function formatPhoneDisplay(e164: string): string {
 export default function ContactsPage() {
   const { contacts, isLoading, isError, error, refetch, search, updateContact, deleteContact, isMutating } = useContacts();
   const [term, setTerm] = useState('');
-  const [kindFilter, setKindFilter] = useState<'all' | ContactKind>('all');
+  const [kindFilter, setKindFilter] = useSearchParamsState<'all' | ContactKind>('tipo', 'all');
   const [editing, setEditing] = useState<Contact | null>(null);
   const [deleting, setDeleting] = useState<Contact | null>(null);
 
@@ -130,7 +132,7 @@ export default function ContactsPage() {
                   <li key={c.id} className="flex items-center justify-between gap-3 px-4 py-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-medium text-foreground truncate">{c.name}</span>
+                        <span title={c.name} className="font-medium text-foreground truncate">{c.name}</span>
                         <Badge variant="secondary" className="text-[10px]">
                           {KIND_LABEL[c.kind]}
                         </Badge>
@@ -171,6 +173,7 @@ export default function ContactsPage() {
       </div>
 
       <EditContactDialog
+        key={editing?.id ?? 'closed'}
         contact={editing}
         onClose={() => setEditing(null)}
         onSave={async (patch) => {
@@ -181,7 +184,7 @@ export default function ContactsPage() {
             setEditing(null);
           } catch (err) {
             toast.error('Falha ao atualizar', {
-              description: err instanceof Error ? err.message : 'Erro desconhecido',
+              description: await mensagemDeErro(err),
             });
           }
         }}
@@ -207,7 +210,7 @@ export default function ContactsPage() {
                   setDeleting(null);
                 } catch (err) {
                   toast.error('Falha ao remover', {
-                    description: err instanceof Error ? err.message : 'Erro desconhecido',
+                    description: await mensagemDeErro(err),
                   });
                 }
               }}
@@ -236,21 +239,11 @@ interface EditContactDialogProps {
 }
 
 function EditContactDialog({ contact, onClose, onSave, busy }: EditContactDialogProps) {
-  const [name, setName] = useState('');
-  const [address, setAddress] = useState('');
-  const [kind, setKind] = useState<ContactKind>('both');
-
-  // Sincroniza quando abre com novo contato
-  useEffect(() => {
-    if (contact) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setName(contact.name);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setAddress(contact.address ?? '');
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setKind(contact.kind);
-    }
-  }, [contact]);
+  // Estado inicial vem do contato; o pai remonta via `key={contact.id}`, entao nao
+  // e preciso sincronizar com useEffect.
+  const [name, setName] = useState(contact?.name ?? '');
+  const [address, setAddress] = useState(contact?.address ?? '');
+  const [kind, setKind] = useState<ContactKind>(contact?.kind ?? 'both');
 
   const canSave = name.trim().length > 0 && !busy;
 

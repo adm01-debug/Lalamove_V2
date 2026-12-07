@@ -693,7 +693,7 @@ function RouteRow({ route }: { route: NotificationRouteRow }) {
                 type="button"
                 aria-label={`remover ${channel}`}
                 onClick={() => edit({ channels: channels.filter((item) => item !== channel) })}
-                className="text-destructive"
+                className="text-destructive max-sm:min-h-11 max-sm:min-w-11 max-sm:flex max-sm:items-center max-sm:justify-center"
               >
                 <X className="h-3 w-3" />
               </button>

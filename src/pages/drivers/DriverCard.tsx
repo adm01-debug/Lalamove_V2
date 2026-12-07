@@ -2,15 +2,15 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
+import { SelectionCheckbox } from '@/components/drivers/BulkActions';
 import { SwipeableListItem, createSwipeAction } from '@/components/ui/swipeable-list';
-import { TrendIndicator } from '@/components/ui/sparkline';
 import { RiskScoreGauge } from '@/components/dashboard/RiskScoreGauge';
 import { cn } from '@/lib/utils';
 import type { DriverWithIncidents } from '@/hooks/useDrivers';
 import type { Database } from '@/integrations/supabase/types';
 import {
   Star, Package, Shield, Ban, CheckCircle2, Clock, AlertTriangle, Loader2,
-  ShieldCheck, ShieldX, MoreVertical, TrendingUp,
+  ShieldCheck, ShieldX, MoreVertical, TrendingUp, Activity,
 } from 'lucide-react';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
@@ -40,12 +40,18 @@ interface DriverCardProps {
   onOpenDialog: (type: 'whitelist' | 'blacklist' | 'block', driver: DriverWithIncidents) => void;
   onRemoveWhitelist: (id: string) => void;
   onRemoveBlacklist: (id: string) => void;
+  /** Abre o DriverProfileModal com abas de visao geral, performance e historico. */
+  onViewProfile: (driver: DriverWithIncidents) => void;
   isApproving?: boolean;
+  /** Selecao para acao em massa (BulkActions da DriversPage). */
+  selected?: boolean;
+  onSelectedChange?: (selected: boolean) => void;
 }
 
 export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function DriverCard({
   driver, index, leftActions, rightActions,
-  onApprove, onOpenDialog, onRemoveWhitelist, onRemoveBlacklist, isApproving,
+  onApprove, onOpenDialog, onRemoveWhitelist, onRemoveBlacklist, onViewProfile, isApproving,
+  selected, onSelectedChange,
 }, ref) {
   const status = statusConfig[driver.status];
   const StatusIcon = status.icon;
@@ -56,7 +62,7 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
   return (
     <motion.div ref={ref} key={driver.id} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ delay: index * 0.05 }}>
       <SwipeableListItem leftActions={leftActions} rightActions={rightActions} threshold={80}>
-        <Card variant="glass" hover="lift" className={cn("overflow-hidden group", driver.status === 'BLACKLIST' && "border-destructive/40", driver.status === 'WHITELIST' && "border-success/40")}>
+        <Card variant="glass" hover="lift" className={cn("overflow-hidden group", selected && "ring-2 ring-primary", driver.status === 'BLACKLIST' && "border-destructive/40", driver.status === 'WHITELIST' && "border-success/40")}>
           <div className={cn("h-1 w-full",
             driver.status === 'WHITELIST' && "bg-gradient-to-r from-success to-emerald",
             driver.status === 'BLACKLIST' && "bg-gradient-to-r from-destructive to-rose",
@@ -66,6 +72,13 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
           )} />
           <CardContent className="p-4">
             <div className="flex items-start gap-4 mb-4">
+              {onSelectedChange && (
+                <SelectionCheckbox
+                  checked={Boolean(selected)}
+                  onCheckedChange={onSelectedChange}
+                  className="mt-1 shrink-0"
+                />
+              )}
               <div className="relative">
                 {driver.photoUrl ? (
                   <img src={driver.photoUrl} alt={driver.name} className="w-16 h-16 rounded-xl object-cover border-2 border-border shadow-lg" />
@@ -88,7 +101,7 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-semibold text-foreground truncate">{driver.name}</h3>
+                  <h3 title={driver.name} className="font-semibold text-foreground truncate">{driver.name}</h3>
                 </div>
                 <Badge variant={status.variant} size="sm">{status.label}</Badge>
                 <p className="text-sm text-muted-foreground mt-1">{driver.phone || 'Sem telefone'}</p>
@@ -104,6 +117,8 @@ export const DriverCard = forwardRef<HTMLDivElement, DriverCardProps>(function D
                     <Button variant="ghost" size="icon-sm" aria-label="Mais opções" className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"><MoreVertical className="h-4 w-4" /></Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="bg-popover/95 backdrop-blur-xl">
+                    <DropdownMenuItem onClick={() => onViewProfile(driver)}><Activity className="w-4 h-4 mr-2" />Ver perfil</DropdownMenuItem>
+                    <DropdownMenuSeparator />
                     {driver.status === 'PENDING_APPROVAL' && <DropdownMenuItem onClick={() => onApprove(driver.id)}><CheckCircle2 className="w-4 h-4 mr-2" />Aprovar</DropdownMenuItem>}
                     {driver.status !== 'WHITELIST' && driver.status !== 'BLACKLIST' && <DropdownMenuItem onClick={() => onOpenDialog('whitelist', driver)}><ShieldCheck className="w-4 h-4 mr-2" />Adicionar à Whitelist</DropdownMenuItem>}
                     {driver.status === 'WHITELIST' && <DropdownMenuItem onClick={() => onRemoveWhitelist(driver.id)}><Shield className="w-4 h-4 mr-2" />Remover da Whitelist</DropdownMenuItem>}

@@ -5,6 +5,7 @@ import {
   parseJsonBody,
   validateContract,
   errorResponse,
+  jsonResponse,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
@@ -15,11 +16,14 @@ import { requireManagerOrServiceRole } from "./gate.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_LONGO_MS } from "../_shared/httpTimeout.ts";
 
+// Etapa 35: o 200 também leva `x-contract-version`.
 const json = (req: Request, body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
+  jsonResponse(
+    body,
     status,
-    headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-  });
+    { ...corsFor(req), 'Content-Type': 'application/json' },
+    resolveContractVersion(req),
+  );
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -204,21 +208,11 @@ ${contextData}`;
       console.error('AI Gateway error:', response.status, errorText);
       
       if (response.status === 429) {
-        return new Response(JSON.stringify({ 
-          error: 'Rate limit exceeded. Please try again in a moment.' 
-        }), {
-          status: 429,
-          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-        });
+        return json(req, { error: 'Rate limit exceeded. Please try again in a moment.' }, 429);
       }
       
       if (response.status === 402) {
-        return new Response(JSON.stringify({ 
-          error: 'AI credits exhausted. Please add more credits to continue.' 
-        }), {
-          status: 402,
-          headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-        });
+        return json(req, { error: 'AI credits exhausted. Please add more credits to continue.' }, 402);
       }
       
       throw new Error(`AI Gateway error: ${response.status}`);
@@ -235,21 +229,10 @@ ${contextData}`;
 
     console.log('AI response received successfully');
 
-    return new Response(JSON.stringify({ 
-      response: aiResponse,
-      action,
-      timestamp: new Date().toISOString()
-    }), {
-      headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-    });
+    return json(req, { response: aiResponse, action, timestamp: new Date().toISOString() }, 200);
 
   } catch (error) {
     console.error('Error in route-analyzer:', error);
-    return new Response(JSON.stringify({ 
-      error: 'An internal error occurred during analysis' 
-    }), {
-      status: 500,
-      headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-    });
+    return json(req, { error: 'An internal error occurred during analysis' }, 500);
   }
 });

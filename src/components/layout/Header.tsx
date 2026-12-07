@@ -1,4 +1,4 @@
-import { Bell, User, Sun, Moon, Monitor, Check, Sparkles, AlertTriangle, Clock, CheckCircle, XCircle, ChevronRight, Trash2, Menu, Search, LogOut, ArrowLeft } from 'lucide-react';
+import { Bell, User, Sun, Moon, Monitor, Check, Sparkles, AlertTriangle, Clock, CheckCircle, XCircle, ChevronRight, Trash2, Menu, Search, LogOut } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
@@ -12,7 +12,6 @@ import { ptBR } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { SmartBreadcrumbs, MobileBreadcrumbs } from '@/components/ui/smart-breadcrumbs';
-import { useIsMobile } from '@/hooks/use-mobile';
 import { LanguageSelector } from '@/components/ui/language-selector';
 import { BackButton } from '@/components/ui/back-button';
 import {
@@ -143,7 +142,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-xs md:text-sm text-muted-foreground truncate hidden sm:block">{subtitle}</p>
+                <p title={subtitle} className="text-xs md:text-sm text-muted-foreground truncate hidden sm:block">{subtitle}</p>
               )}
             </div>
             </motion.div>
@@ -403,7 +402,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 bg-background/95 backdrop-blur-xl border-border/50">
               <div className="px-3 py-2 border-b border-border/30">
-                <p className="text-sm font-medium truncate">{getDisplayName(user) ?? user?.email ?? 'Usuário'}</p>
+                <p title={getDisplayName(user) ?? user?.email ?? 'Usuário'} className="text-sm font-medium truncate">{getDisplayName(user) ?? user?.email ?? 'Usuário'}</p>
                 <div className="flex items-center gap-1.5 mt-1">
                   <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
                   <p className="text-xs text-muted-foreground">Conta ativa</p>

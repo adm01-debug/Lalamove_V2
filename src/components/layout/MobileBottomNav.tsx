@@ -17,13 +17,7 @@ import { useActiveAlerts } from '@/hooks/useActiveAlerts';
 import { useApprovalStats } from '@/hooks/usePendingApprovals';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useCallback } from 'react';
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from '@/components/ui/drawer';
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer';
 import { usePrefetch } from '@/hooks/usePrefetch';
 import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';

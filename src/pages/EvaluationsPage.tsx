@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { fetchEvaluations, fetchEvaluationDrivers } from '@/services/evaluations';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -8,21 +8,10 @@ import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
-import { 
-  Search, 
-  Filter, 
-  RefreshCw, 
-  AlertTriangle,
-  Clock,
-  ShieldCheck,
-  ShieldX,
-  ShieldAlert,
-  Eye
-} from 'lucide-react';
+import { Filter, RefreshCw, AlertTriangle, Clock, ShieldCheck, ShieldX, ShieldAlert, Eye } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { RiskLevel, RISK_LEVEL_COLORS, RISK_LEVEL_LABELS } from '@/types/driver';
 import { useFuseSearchWithMatches, type WithMatches } from '@/hooks/useFuseSearch';
 import { HighlightText } from '@/components/ui/highlight-match';
@@ -31,6 +20,7 @@ import { useCreateEvaluation } from '@/hooks/useDriverEvaluations';
 import { DialogFooter } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Loader2, ShieldQuestion } from 'lucide-react';
+import { qk } from '@/lib/queryKeys';
 
 interface RiskFactor {
   factor: string;
@@ -66,37 +56,6 @@ interface DriverEvaluation {
   };
 }
 
-const fetchEvaluations = async (): Promise<DriverEvaluation[]> => {
-  const { data, error } = await supabase
-    .from('driver_evaluations')
-    .select(`
-      *,
-      drivers (id, name)
-    `)
-    .order('evaluated_at', { ascending: false })
-    .limit(500);
-
-  if (error) throw error;
-  
-  // Map the data with proper type handling for risk_factors
-  return (data || []).map(item => ({
-    ...item,
-    risk_factors: Array.isArray(item.risk_factors) 
-      ? item.risk_factors as unknown as RiskFactor[]
-      : [],
-  })) as DriverEvaluation[];
-};
-
-const fetchDrivers = async () => {
-  const { data, error } = await supabase
-    .from('drivers')
-    .select('id, name')
-    .order('name');
-  
-  if (error) throw error;
-  return data || [];
-};
-
 export function EvaluationsPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [riskLevelFilter, setRiskLevelFilter] = useState<string>('all');
@@ -108,14 +67,14 @@ export function EvaluationsPage() {
   const criarAvaliacao = useCreateEvaluation();
 
   const { data: evaluations = [], isLoading, refetch, error } = useQuery({
-    queryKey: ['driver-evaluations'],
-    queryFn: fetchEvaluations,
+    queryKey: qk.driverEvaluations.all(),
+    queryFn: fetchEvaluations as () => Promise<DriverEvaluation[]>,
     refetchInterval: 30000
   });
 
   const { data: drivers = [] } = useQuery({
-    queryKey: ['drivers-list'],
-    queryFn: fetchDrivers
+    queryKey: qk.driversList.all(),
+    queryFn: fetchEvaluationDrivers
   });
 
   // Fuzzy search with Fuse.js - with match highlighting

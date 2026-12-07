@@ -107,13 +107,15 @@ const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
 };
 
 /** Caso de falha por contrato: payload + campo que deve aparecer em `error.fields`. */
-interface FieldCase {
+export interface FieldCase {
   payload: unknown;
   field: string;
 }
 
-/** TIPO INCORRETO (número onde se espera string, enum inválido, etc.). */
-const WRONG_TYPE: Record<ContractName, FieldCase> = {
+/** TIPO INCORRETO (número onde se espera string, enum inválido, etc.).
+ * Exportado: o teste de integração I/O usa a MESMA fixture, para que um caso
+ * novo no registro não precise ser escrito duas vezes (e não divirja). */
+export const WRONG_TYPE: Record<ContractName, FieldCase> = {
   "geo-admin": { payload: { action: "rotate-mapbox-token", note: 42 }, field: "note" },
   "login-guard": { payload: { action: "check", email: 42 }, field: "email" },
   "lalamove-webhook": { payload: { event: 123 }, field: "event" },

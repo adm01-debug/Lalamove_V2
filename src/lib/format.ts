@@ -7,6 +7,12 @@
  */
 
 export const LOCALE = 'pt-BR';
+/**
+ * Etapa 141: a data e sempre a da operacao, nao a do fuso da maquina de quem abre
+ * a tela. Antes um operador em Manaus via o horario do pedido deslocado em 1h em
+ * relacao ao painel de Sao Paulo. Ponto unico: quem formata passa por aqui.
+ */
+export const TIME_ZONE = 'America/Sao_Paulo';
 const FALLBACK_CURRENCY = 'BRL';
 
 /** `formatCurrency(10, 'USD')` -> `US$ 10,00`; `formatCurrency(10)` -> `R$ 10,00`. */
@@ -39,20 +45,20 @@ export function formatDateTime(
   const d = toDate(value);
   if (!d) return empty;
   return comHora
-    ? d.toLocaleString(LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-    : d.toLocaleDateString(LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric' });
+    ? d.toLocaleString(LOCALE, { timeZone: TIME_ZONE, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+    : d.toLocaleDateString(LOCALE, { timeZone: TIME_ZONE, day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
 /** `12/03` — usado nos graficos de serie diaria. */
 export function formatDayMonth(value: Date | string | number | null | undefined, empty = '—'): string {
   const d = toDate(value);
   if (!d) return empty;
-  return d.toLocaleDateString(LOCALE, { day: '2-digit', month: '2-digit' });
+  return d.toLocaleDateString(LOCALE, { timeZone: TIME_ZONE, day: '2-digit', month: '2-digit' });
 }
 
 /** `14:05` — hora local sem data. */
 export function formatTime(value: Date | string | number | null | undefined, empty = '—'): string {
   const d = toDate(value);
   if (!d) return empty;
-  return d.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleTimeString(LOCALE, { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit' });
 }

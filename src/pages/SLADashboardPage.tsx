@@ -2,24 +2,8 @@ import { useSLAMetrics } from '@/hooks/useSLAMetrics';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { 
-  Activity, 
-  Clock, 
-  AlertTriangle, 
-  CheckCircle2, 
-  XCircle, 
-  Truck,
-  Gauge,
-  Timer,
-  TrendingUp,
-  TrendingDown,
-  Zap,
-  AlertCircle,
-  Users,
-  MapPin,
-  Loader2
-} from 'lucide-react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, PieChart, Pie } from 'recharts';
+import { Activity, Clock, AlertTriangle, CheckCircle2, Truck, Gauge, Timer, TrendingUp, TrendingDown, Zap, AlertCircle, Users, MapPin, Loader2 } from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart, Pie } from 'recharts';
 import { cn } from '@/lib/utils';
 
 const statusColors: Record<string, string> = {
@@ -139,7 +123,7 @@ export function SLADashboardPage() {
                 </Badge>
               </div>
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
               <div>
                 <p className="text-2xl font-bold text-success">{metrics.onTimeDeliveries}</p>
                 <p className="text-xs text-muted-foreground">No Prazo</p>

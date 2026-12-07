@@ -35,7 +35,7 @@ export function MapMatchingTab() {
         <Card className="border-primary/30">
           <CardHeader><CardTitle className="text-base">Resultado — Map Matching</CardTitle></CardHeader>
           <CardContent className="space-y-3">
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-lg bg-primary/10 text-center"><p className="text-xl font-bold text-foreground">{(result.matchings[0].confidence * 100).toFixed(0)}%</p><p className="text-xs text-muted-foreground">Confiança</p></div>
               <div className="p-3 rounded-lg bg-primary/10 text-center"><p className="text-xl font-bold text-foreground">{(result.matchings[0].distance / 1000).toFixed(2)} km</p><p className="text-xs text-muted-foreground">Distância Corrigida</p></div>
               <div className="p-3 rounded-lg bg-primary/10 text-center"><p className="text-xl font-bold text-foreground">{Math.round(result.matchings[0].duration / 60)} min</p><p className="text-xs text-muted-foreground">Duração</p></div>

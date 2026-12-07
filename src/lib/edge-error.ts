@@ -61,6 +61,24 @@ export async function parseEdgeError(error: unknown): Promise<EdgeErrorInfo | nu
 }
 
 /**
+ * Etapa 140: mensagem de erro para toast, em um lugar so.
+ *
+ * Antes cada tela repetia `err instanceof Error ? err.message : 'Erro desconhecido'`,
+ * e quando a causa era uma Edge Function o operador via so "Edge Function returned a
+ * non-2xx status code" -- sem o motivo que a funcao devolveu no body. Aqui o body da
+ * edge vence, depois a mensagem do `Error`, e o texto generico e o ultimo recurso.
+ *
+ * Fonte unica: quem precisa de mensagem para o operador chama esta funcao.
+ */
+export async function mensagemDeErro(error: unknown, padrao = 'Não foi possível concluir a operação'): Promise<string> {
+  const edge = await parseEdgeError(error);
+  if (edge) return formatEdgeError(edge);
+  if (error instanceof Error && error.message.trim()) return error.message;
+  if (typeof error === 'string' && error.trim()) return error;
+  return padrao;
+}
+
+/**
  * Gera a mensagem de erro para toast a partir de um `EdgeErrorInfo`.
  * Se houver `fields`, destaca o primeiro campo (`field: message`); senão usa `message`.
  */

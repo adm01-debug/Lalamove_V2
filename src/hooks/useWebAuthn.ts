@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
+import { qk } from '@/lib/queryKeys';
 
 // WebAuthn utilities
 function bufferToBase64URL(buffer: ArrayBuffer): string {
@@ -193,7 +194,7 @@ export function useWebAuthn() {
       return { credentialId: bufferToBase64URL(credential.rawId) };
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['passkeys'] });
+      queryClient.invalidateQueries({ queryKey: qk.passkeys.all() });
       toast.success('Passkey registrada com sucesso!');
     },
     onError: (error: Error) => {
@@ -215,7 +216,9 @@ export function useWebAuthn() {
   // `webauthn_challenges` nem para ler `user_passkeys`, e aceitar {success:true}
   // do cliente sem conferir a assinatura permitia entrar como qualquer usuario.
   const authenticateMutation = useMutation({
-    mutationFn: async (email?: string) => {
+    // O e-mail nao e enviado: o desafio e descoberto pelo credentialId do
+    // navegador (allowCredentials vazio), o que evita enumeracao de contas.
+    mutationFn: async (_email?: string) => {
       if (!isSupported) {
         throw new Error('WebAuthn nao e suportado neste navegador');
       }
@@ -298,7 +301,7 @@ export function useWebAuthn() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['passkeys'] });
+      queryClient.invalidateQueries({ queryKey: qk.passkeys.all() });
       toast.success('Passkey removida');
     },
     onError: (error: Error) => {
@@ -318,7 +321,7 @@ export function useWebAuthn() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['passkeys'] });
+      queryClient.invalidateQueries({ queryKey: qk.passkeys.all() });
       toast.success('Passkey renomeada');
     },
     onError: (error: Error) => {

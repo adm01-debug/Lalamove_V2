@@ -4,7 +4,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { QueryState } from '@/components/ui/query-state';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import {
@@ -190,7 +189,7 @@ export default function ExternalDataPage() {
                       <TableRow key={record.id}>
                         <TableCell className="font-medium max-w-[200px]">
                           <span className="flex items-center gap-2">
-                            <span className="truncate">{record.name || '—'}</span>
+                            <span title={record.name || '—'} className="truncate">{record.name || '—'}</span>
                             {record.is_active === false && (
                               <Badge variant="secondary" className="shrink-0">
                                 Inativa

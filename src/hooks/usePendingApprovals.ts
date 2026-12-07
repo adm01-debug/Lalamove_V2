@@ -2,6 +2,7 @@ import { logger } from '@/utils/logger';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { DriverApproval, Order, Driver, VehicleType, DriverStatus, OrderStatus } from '@/types';
+import { qk } from '@/lib/queryKeys';
 
 export { useApprovalActions } from './useApprovalActions';
 
@@ -212,10 +213,10 @@ export function usePendingApprovals(page = 1) {
 }
 
 export function useApprovalHistory() {
-  return useQuery({ queryKey: ['approval-history'], queryFn: fetchApprovalHistory, staleTime: 30000 });
+  return useQuery({ queryKey: qk.approvalHistory.all(), queryFn: fetchApprovalHistory, staleTime: 30000 });
 }
 
 export function useApprovalStats(options?: { enabled?: boolean }) {
-  return useQuery({ queryKey: ['approval-stats'], queryFn: fetchApprovalStats, refetchInterval: 30000,
+  return useQuery({ queryKey: qk.approvalStats.all(), queryFn: fetchApprovalStats, refetchInterval: 30000,
     refetchIntervalInBackground: false, staleTime: 10000, enabled: options?.enabled ?? true });
 }
