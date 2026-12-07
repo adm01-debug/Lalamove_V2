@@ -21,6 +21,8 @@ export interface TrackingData {
   driver_id: string;
   current_latitude: number;
   current_longitude: number;
+  /** Etapa 178: horario do ultimo ping de GPS — o HUD mostra a idade do dado. */
+  last_updated?: string | null;
   heading: number | null;
   speed: number | null;
   is_on_route: boolean | null;
