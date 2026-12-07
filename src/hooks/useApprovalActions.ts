@@ -1,7 +1,7 @@
 import { logger } from '@/utils/logger';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { DriverApproval } from '@/types';
+import { DriverApproval, type DriverStatus } from '@/types';
 import { toast } from 'sonner';
 import { showUndoToast } from './useGlobalUndo';
 import { qk } from '@/lib/queryKeys';
@@ -56,8 +56,6 @@ async function classificarFila(params: ClassificacaoParams) {
  * Capturado ANTES do update, porque o proprio update sobrescreve esses campos
  * (inclusive o risk score calculado pelo evaluate-driver).
  */
-type DriverStatus = 'APPROVED' | 'PENDING_APPROVAL' | 'BLOCKED' | 'WHITELIST' | 'BLACKLIST';
-
 type RiskState = {
   status: DriverStatus | null;
   blacklisted: boolean | null;

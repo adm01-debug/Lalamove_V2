@@ -1,4 +1,7 @@
-export type VehicleFilter = 'ALL' | 'MOTORCYCLE' | 'CAR' | 'VAN' | 'TRUCK';
+import type { VehicleType } from '@/types';
+
+// Etapa 176: os tipos de veiculo vem do schema gerado; aqui so existe o "todos".
+export type VehicleFilter = 'ALL' | VehicleType;
 export type StatusFilter = 'ALL' | 'IN_TRANSIT' | 'STOPPED' | 'OFF_ROUTE';
 
 export const vehicleIcons: Record<string, string> = {

@@ -39,7 +39,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useQueryClient } from '@tanstack/react-query';
-import type { Database } from '@/integrations/supabase/types';
+import type { DriverStatus } from '@/types';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { DriverCard } from './drivers/DriverCard';
@@ -48,7 +48,6 @@ import { DriverConfirmDialog } from './drivers/DriverConfirmDialog';
 import { DriverStatsCards } from './drivers/DriverStatsCards';
 import { qk } from '@/lib/queryKeys';
 
-type DriverStatus = Database['public']['Enums']['driver_status'];
 
 const statusLabels: Record<DriverStatus, string> = {
   APPROVED: 'Aprovado',

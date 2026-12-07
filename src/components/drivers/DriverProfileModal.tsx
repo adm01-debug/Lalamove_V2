@@ -12,10 +12,9 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import type { DriverWithIncidents } from '@/hooks/useDrivers';
-import type { Database } from '@/integrations/supabase/types';
+import type { DriverStatus } from '@/types';
 import { OverviewTab, PerformanceTab, HistoryTab } from './DriverProfileTabs';
 
-type DriverStatus = Database['public']['Enums']['driver_status'];
 
 interface DriverProfileModalProps {
   driver: DriverWithIncidents | null;

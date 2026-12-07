@@ -3,7 +3,9 @@ import { useState, useEffect, useCallback } from 'react';
 
 
 export type NotificationPermission = 'default' | 'granted' | 'denied';
-export type AlertSeverity = 'CRITICAL' | 'WARNING' | 'INFO';
+// Etapa 176: severidade tem uma unica definicao, em @/types (derivada de alert_severity).
+import type { AlertSeverity } from '@/types';
+export type { AlertSeverity };
 
 interface NotificationOptions {
   title: string;
