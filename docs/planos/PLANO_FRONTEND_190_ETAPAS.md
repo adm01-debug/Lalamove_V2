@@ -104,18 +104,24 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Risco aceito:** `check_login_lockout_v2(text, inet)` e `record_failed_login_v2(text, inet, text)` continuam abertas para `anon` com IP no argumento. A `login-guard` (`verify_jwt = false`) respondeu 200 em 89/89 dos disparos das últimas 2 horas, e o front prefere a edge; revogar a variante com IP é a próxima volta, depois de confirmar que nenhum cliente antigo ainda a chama.
 
 ### 6 — [C][D] CSP em `report-only` (D7) 🔒
-- [ ] `vercel.json`: header `Content-Security-Policy-Report-Only` com `default-src 'self'`; `connect-src` para `*.supabase.co`, `api.mapbox.com`, `events.mapbox.com`, `maps.googleapis.com`; `img-src 'self' data: blob: https:`; `worker-src blob:`; `report-uri` para a edge de telemetria.
-- [ ] Remover o `<script>` inline que injeta o manifest (`index.html:44-54`) para permitir `script-src 'self'`.
+- [x] `vercel.json`: header `Content-Security-Policy-Report-Only` com `default-src 'self'`; `connect-src` para `*.supabase.co`, `api.mapbox.com`, `events.mapbox.com`, `maps.googleapis.com`; `img-src 'self' data: blob: https:`; `worker-src blob:`; `report-uri` para a edge de telemetria.
+- [x] Remover o `<script>` inline que injeta o manifest (`index.html:44-54`) para permitir `script-src 'self'`.
 - **Evidência:** `curl -I https://<prod>/ | grep -i content-security` mostra o header; 7 dias sem violação nas rotas principais → etapa 7.
+- **Já em `main` (verificado 2026-12-08):** `vercel.json` tem `Content-Security-Policy` (já em `enforce`) e `index.html` não injeta manifest por `<script>` inline. Nada a fazer.
+
 
 ### 7 — [C] CSP em `enforce` 🔒
-- [ ] Trocar `-Report-Only` por `Content-Security-Policy` mantendo `report-uri`.
+- [x] Trocar `-Report-Only` por `Content-Security-Policy` mantendo `report-uri`.
 - **Evidência:** mapa, gráficos e login funcionam em produção com o header ativo (teste manual registrado na PR).
+- **Já em `main`:** `vercel.json` entrega `Content-Security-Policy` (sem `-Report-Only`).
+
 
 ### 8 — [F][B] `errorMonitoring` sem escrita anônima 🔒
-- [ ] `src/services/errorMonitoring.ts:64-121`: usar `supabase.from('runtime_error_logs')` com a sessão do usuário e RPC `upsert_runtime_error(fingerprint, payload)` que incrementa `occurrence_count` no servidor (sem ler-somar-gravar) e preenche `user_id = auth.uid()`.
-- [ ] Migration: RPC + política RLS `INSERT` para `authenticated`; remover UPDATE/SELECT de `anon`.
+- [x] `src/services/errorMonitoring.ts:64-121`: usar `supabase.from('runtime_error_logs')` com a sessão do usuário e RPC `upsert_runtime_error(fingerprint, payload)` que incrementa `occurrence_count` no servidor (sem ler-somar-gravar) e preenche `user_id = auth.uid()`.
+- [x] Migration: RPC + política RLS `INSERT` para `authenticated`; remover UPDATE/SELECT de `anon`.
 - **Evidência:** `select policyname from pg_policies where tablename='runtime_error_logs'` sem `anon`; erro forçado no front aparece na tabela com `user_id` do usuário logado.
+- **Resolvido em PR #794** (branch `claude/fix-runtime-error-logs-rpc-261206-2130`): `upsert_runtime_error(...)` `SECURITY DEFINER`, autor/data do servidor, `REVOKE` de `anon`.
+
 
 ### 9 — [F][D] Desligar o auto-cadastro (D3)
 - [x] `src/pages/AuthPage.tsx:132`: remover a aba "Cadastrar" e `signUp` do `useAuth`; texto de sucesso "Você já está logado" sai junto.
@@ -144,13 +150,17 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** sem sessão a tela mostra erro e não dispara `fetch`. As duas chamadas (query e DELETE) usam só `Bearer ${session.access_token}`; `handleCleanup` tem `try/catch`/`finally` e o botão "Limpar +7d" abre `AlertDialog` com a confirmação "Isso apaga todos os registros com mais de 7 dias".
 
 ### 15 — [E][D] Remover `apply-fixes` e `seed-fix-rls` (D1) 🔒
-- [ ] Apagar `supabase/functions/apply-fixes/` e `supabase/functions/seed-fix-rls/`; limpar `scripts/db-audit/known-violations.json:6-7` e `scripts/ci/check-edge-error-exposure-baseline.json:5,25`; `supabase functions delete` nas duas (dono).
+- [x] Apagar `supabase/functions/apply-fixes/` e `supabase/functions/seed-fix-rls/`; limpar `scripts/db-audit/known-violations.json:6-7` e `scripts/ci/check-edge-error-exposure-baseline.json:5,25`; `supabase functions delete` nas duas (dono).
 - **Evidência:** `supabase functions list` sem as duas; CI `security`/guards verdes.
+- **Já em `main` (verificado 2026-12-08):** os dois diretórios não existem mais e nenhum dos dois baselines os cita (`grep` vazio em `known-violations.json` e `check-edge-error-exposure-baseline.json`).
+
 
 ### 16 — [E][D] Fechar `external-db-bridge` para admin + allowlist (D2) 🔒
-- [ ] `supabase/functions/external-db-bridge/index.ts:218-239`: após `getUser`, exigir `app_metadata.role === 'admin'`; `table` e `rpc_name` numa allowlist explícita; `delete` só com `filters` não vazio.
-- [ ] Atualizar `external-db-bridge/index.test.ts` e incluí-lo no CI (`ci.yml` job `contract-tests`).
+- [x] `supabase/functions/external-db-bridge/index.ts:218-239`: após `getUser`, exigir `app_metadata.role === 'admin'`; `table` e `rpc_name` numa allowlist explícita; `delete` só com `filters` não vazio.
+- [x] Atualizar `external-db-bridge/index.test.ts` e incluí-lo no CI (`ci.yml` job `contract-tests`).
 - **Evidência:** chamada com JWT de operator → 403; teste no CI.
+- **Já em `main` (verificado 2026-12-08):** `index.ts:237` usa `requireRole(req, ["admin"], ...)`; `ALLOWED_TABLES` (`:263`) e `ALLOWED_RPCS` por env (`:264`); `update`/`delete` exigem `filters` não vazio (`:181`, `:199`); `index.test.ts` está no job `edge-integration-tests` do `ci.yml` (`:478`).
+
 
 ### 17 — [E] `external-companies` com papel e busca escapada
 - [x] `supabase/functions/external-companies/index.ts`: exigir JWT + papel ≥ operator (`requireOperator` via `getClaims`, `ROLE_PRIORITY` admin>manager>operator>viewer); escapar `search` antes do `.or(ilike)` (`escapeIlike`, `:161`, `:309`, `:315`); `limit` máximo 200 (já no schema `schemas.ts:404`).
