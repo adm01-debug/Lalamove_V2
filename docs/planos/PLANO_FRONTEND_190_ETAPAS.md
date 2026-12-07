@@ -602,9 +602,11 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `npm run lint:a11y` = 0 ((baseline rebaixada de 79 para 0); 79 controles rotulados — 27 botões só com ícone (inclusive `<Button>` multilinha que o detector antigo não via) e 52 `SelectTrigger` de filtro/formulário; `tsc`, `eslint` e `vitest` verdes.
 - **Evidência:** baseline = 0; `jsx-a11y/control-has-associated-label` = 0; axe no e2e sem "button-name".
 
-### 113 — [F] Componente `IconButton` com `label` obrigatório
-- [ ] `src/components/ui/icon-button.tsx`: prop `label: string` (TS obriga) → `aria-label` + tooltip; migrar os botões da etapa 112.
-- **Evidência:** `rg -n "<Button[^>]*size=\"icon\"" src` retorna 0 fora de `icon-button.tsx`.
+### 113 — [x] [F] Componente `IconButton` com `label` obrigatório
+- [x] `src/components/ui/icon-button.tsx`: prop `label: string` (TS obriga) → `aria-label` + tooltip; migrar os botões da etapa 112.
+  **Entregue:** o componente existia mas nenhum arquivo o importava (código morto de outro agente) e o `Tooltip` estourava com "must be used within `TooltipProvider`" fora do `App`. Agora ele carrega o proprio `TooltipProvider` e esta em uso em 10 botoes: `SLODashboardPage.tsx` (4 exportar/atualizar), `HeatmapControls.tsx` (3: atualizar, recentralizar, tela cheia), `IPWhitelistPage.tsx` (2: editar, excluir) e `OrdersPage.tsx` (1: atualizar pedidos). Testes em `src/components/ui/__tests__/icon-button.test.tsx` (4 casos, incluindo tooltip ao focar e `tooltip={false}`).
+  **Pendente:** os outros 22 `<Button size="icon">` de linha unica seguem com `aria-label` direto (acessiveis, sem tooltip). Entram na quebra de componente das etapas 166/167 para nao misturar refatoracao com acessibilidade.
+- **Evidência:** `npm run lint:a11y` = 0 (baseline 0); `tsc` 0 erro; `eslint` nos 4 arquivos = 0 problema; `vitest run src/pages src/components/ui` = verdes.
 
 ### 114 — [F] Labels associados nos 72 campos
 - [ ] `useId()` + `htmlFor`/`id` em `NewOrderDialog.tsx:610-998` (12 campos), `WebhooksPage.tsx:256`, `LalamoveSettingsPage.tsx:250`, `UAPISettingsPage.tsx:143`, `ProfilePage.tsx:130`, `AlertConfigurationsPage.tsx:156-164`, `RolesPage.tsx:198, 342, 371` e demais.
