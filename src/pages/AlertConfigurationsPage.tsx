@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Bell, Webhook, X, Plus, Loader2 } from 'lucide-react';
-import { useAlertConfigurations, useCreateAlertConfiguration } from '@/hooks/useAlertConfigurations';
+import {
+  useAlertConfigurations,
+  useCreateAlertConfiguration,
+} from '@/hooks/useAlertConfigurations';
 import type { Database } from '@/integrations/supabase/types';
 
 type AlertConfigurationDbType = Database['public']['Enums']['alert_type'];
@@ -10,8 +13,21 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { AlertConfigCard } from './alert-configurations/AlertConfigCard';
 
 // O par (alert_type, channel) e unico no banco. Alertas sem configuracao nao
@@ -43,8 +59,18 @@ function LoadingSkeleton() {
     <div className="space-y-4">
       {[1, 2, 3].map((i) => (
         <Card key={i} variant="glass" className="animate-pulse">
-          <div className="p-6"><div className="flex items-center gap-3"><Skeleton className="h-10 w-10 rounded-xl" /><div className="space-y-2"><Skeleton className="h-5 w-48" /><Skeleton className="h-4 w-72" /></div></div></div>
-          <div className="px-6 pb-6"><Skeleton className="h-12 w-full rounded-xl" /></div>
+          <div className="p-6">
+            <div className="flex items-center gap-3">
+              <Skeleton className="h-10 w-10 rounded-xl" />
+              <div className="space-y-2">
+                <Skeleton className="h-5 w-48" />
+                <Skeleton className="h-4 w-72" />
+              </div>
+            </div>
+          </div>
+          <div className="px-6 pb-6">
+            <Skeleton className="h-12 w-full rounded-xl" />
+          </div>
         </Card>
       ))}
     </div>
@@ -63,18 +89,27 @@ export function AlertConfigurationsPage() {
   // a notificacao nao sai. E o estado real, lido dos proprios dados da tela.
   const pendingChannels = useMemo(() => {
     const defs = [
-      { key: 'whatsapp', label: 'WhatsApp', secret: 'EVOLUTION_API_KEY', enabled: 'notify_whatsapp' },
+      {
+        key: 'whatsapp',
+        label: 'WhatsApp',
+        secret: 'EVOLUTION_API_KEY',
+        enabled: 'notify_whatsapp',
+      },
       { key: 'email', label: 'E-mail', secret: 'RESEND_API_KEY', enabled: 'notify_email' },
       { key: 'slack', label: 'Slack', secret: 'SLACK_WEBHOOK_URL', enabled: 'notify_slack' },
     ] as const;
     type Config = NonNullable<typeof configs>[number];
     const comDestino = (c: Config, key: string) =>
-      key === 'slack' ? (c.slack_channels?.length ?? 0) > 0
-        : key === 'email' ? (c.email_addresses?.length ?? 0) > 0
+      key === 'slack'
+        ? (c.slack_channels?.length ?? 0) > 0
+        : key === 'email'
+          ? (c.email_addresses?.length ?? 0) > 0
           : (c.whatsapp_numbers?.length ?? 0) > 0;
     return defs
       .filter((d) =>
-        (configs ?? []).some((c) => Boolean(c[d.enabled as keyof typeof c]) && !comDestino(c, d.key)),
+        (configs ?? []).some(
+          (c) => Boolean(c[d.enabled as keyof typeof c]) && !comDestino(c, d.key),
+        ),
       )
       .map((d) => ({ key: d.key, label: d.label, secret: d.secret }));
   }, [configs]);
@@ -101,9 +136,24 @@ export function AlertConfigurationsPage() {
         notify_slack: newSlack.trim().length > 0,
         notify_bitrix24_task: false,
         notify_n8n_webhook: false,
-        whatsapp_numbers: newWhatsapp ? newWhatsapp.split(',').map((s) => s.trim()).filter(Boolean) : [],
-        email_addresses: newEmails ? newEmails.split(',').map((s) => s.trim()).filter(Boolean) : [],
-        slack_channels: newSlack ? newSlack.split(',').map((s) => s.trim()).filter(Boolean) : [],
+        whatsapp_numbers: newWhatsapp
+          ? newWhatsapp
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [],
+        email_addresses: newEmails
+          ? newEmails
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [],
+        slack_channels: newSlack
+          ? newSlack
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [],
         bitrix24_user_ids: [],
         n8n_webhook_url: null,
         min_interval_seconds: 300,
@@ -132,10 +182,29 @@ export function AlertConfigurationsPage() {
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-3xl font-bold tracking-tight"><span className="gradient-text">Configurações</span> de Alertas</h2>
-          <p className="text-muted-foreground">Gerencie os canais de notificação e templates para cada tipo de alerta</p>
+          <h2 className="text-3xl font-bold tracking-tight">
+            <span className="gradient-text">Configurações</span> de Alertas
+          </h2>
+          <p className="text-muted-foreground">
+            Gerencie os canais de notificação e templates para cada tipo de alerta
+          </p>
         </div>
-        <div className="flex items-center gap-3"><Badge variant="gradient" size="lg" className="gap-1.5"><Bell className="w-4 h-4" />{configs?.filter(c => c.is_enabled).length || 0} ativos</Badge><Button variant="gradient" size="sm" className="gap-1.5" onClick={() => setIsCreating(true)} disabled={availableTypes.length === 0}><Plus className="w-4 h-4" />Nova config.</Button></div>
+        <div className="flex items-center gap-3">
+          <Badge variant="gradient" size="lg" className="gap-1.5">
+            <Bell className="w-4 h-4" />
+            {configs?.filter((c) => c.is_enabled).length || 0} ativos
+          </Badge>
+          <Button
+            variant="gradient"
+            size="sm"
+            className="gap-1.5"
+            onClick={() => setIsCreating(true)}
+            disabled={availableTypes.length === 0}
+          >
+            <Plus className="w-4 h-4" />
+            Nova config.
+          </Button>
+        </div>
       </div>
 
       {/* O aviso so aparece para canais ligados sem destino cadastrado. */}
@@ -143,7 +212,9 @@ export function AlertConfigurationsPage() {
         <Card variant="glass" className="border-warning/40 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-r from-warning/5 to-amber/5" />
           <CardContent className="flex items-center gap-4 py-5 relative">
-            <div className="p-3 rounded-xl bg-gradient-to-br from-warning/20 to-amber/20 shadow-lg shadow-warning/10"><Webhook className="w-6 h-6 text-warning" /></div>
+            <div className="p-3 rounded-xl bg-gradient-to-br from-warning/20 to-amber/20 shadow-lg shadow-warning/10">
+              <Webhook className="w-6 h-6 text-warning" />
+            </div>
             <div className="flex-1">
               <p className="text-sm font-semibold text-foreground">Canais ligados sem destino</p>
               <p className="text-sm text-muted-foreground mt-0.5">
@@ -151,7 +222,9 @@ export function AlertConfigurationsPage() {
                   <span key={c.key}>
                     {i > 0 ? ', ' : ''}
                     {c.label}{' '}
-                    <code className="text-xs bg-secondary px-1.5 py-0.5 rounded font-mono">{c.secret}</code>
+                    <code className="text-xs bg-secondary px-1.5 py-0.5 rounded font-mono">
+                      {c.secret}
+                    </code>
                   </span>
                 ))}{' '}
                 — ligados sem nenhum destinatário. Cadastre ao menos um destino no cartão do alerta.
@@ -164,48 +237,122 @@ export function AlertConfigurationsPage() {
         </Card>
       )}
 
-      {isLoading ? <LoadingSkeleton /> : error ? (
-        <Card variant="glass" className="border-destructive/40"><CardContent className="py-8 text-center"><div className="p-4 rounded-full bg-destructive/10 w-fit mx-auto mb-4"><X className="w-8 h-8 text-destructive" /></div><p className="text-destructive font-medium">Erro ao carregar configurações</p><p className="text-sm text-muted-foreground mt-1">{error.message}</p><Button variant="outline" size="sm" className="mt-4" onClick={() => void refetch()}>Tentar novamente</Button></CardContent></Card>
+      {isLoading ? (
+        <LoadingSkeleton />
+      ) : error ? (
+        <Card variant="glass" className="border-destructive/40">
+          <CardContent className="py-8 text-center">
+            <div className="p-4 rounded-full bg-destructive/10 w-fit mx-auto mb-4">
+              <X className="w-8 h-8 text-destructive" />
+            </div>
+            <p className="text-destructive font-medium">Erro ao carregar configurações</p>
+            <p className="text-sm text-muted-foreground mt-1">{error.message}</p>
+            <Button variant="outline" size="sm" className="mt-4" onClick={() => void refetch()}>
+              Tentar novamente
+            </Button>
+          </CardContent>
+        </Card>
       ) : configs?.length === 0 ? (
-        <Card variant="gradient" className="border-dashed"><CardContent className="py-16 text-center"><div className="p-4 rounded-2xl bg-primary/10 w-fit mx-auto mb-4"><Bell className="w-12 h-12 text-primary" /></div><p className="text-lg font-medium text-foreground">Nenhuma configuração encontrada</p><p className="text-muted-foreground mt-1">As configurações de alerta aparecerão aqui</p><Button variant="gradient" className="mt-5 gap-1.5" onClick={() => setIsCreating(true)} disabled={availableTypes.length === 0}><Plus className="w-4 h-4" />Criar primeira config.</Button></CardContent></Card>
+        <Card variant="gradient" className="border-dashed">
+          <CardContent className="py-16 text-center">
+            <div className="p-4 rounded-2xl bg-primary/10 w-fit mx-auto mb-4">
+              <Bell className="w-12 h-12 text-primary" />
+            </div>
+            <p className="text-lg font-medium text-foreground">Nenhuma configuração encontrada</p>
+            <p className="text-muted-foreground mt-1">As configurações de alerta aparecerão aqui</p>
+            <Button
+              variant="gradient"
+              className="mt-5 gap-1.5"
+              onClick={() => setIsCreating(true)}
+              disabled={availableTypes.length === 0}
+            >
+              <Plus className="w-4 h-4" />
+              Criar primeira config.
+            </Button>
+          </CardContent>
+        </Card>
       ) : (
-        <div className="space-y-4">{configs?.map((config, index) => <AlertConfigCard key={config.id} config={config} index={index} />)}</div>
+        <div className="space-y-4">
+          {configs?.map((config, index) => (
+            <AlertConfigCard key={config.id} config={config} index={index} />
+          ))}
+        </div>
       )}
 
       <Dialog open={isCreating} onOpenChange={setIsCreating}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2"><div className="p-2 rounded-lg bg-primary/10"><Bell className="w-5 h-5 text-primary" /></div>Nova configuração de alerta</DialogTitle>
-            <DialogDescription>Escolha o tipo de alerta e os destinatários iniciais. Você pode ajustar tudo depois.</DialogDescription>
+            <DialogTitle className="flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-primary/10">
+                <Bell className="w-5 h-5 text-primary" />
+              </div>
+              Nova configuração de alerta
+            </DialogTitle>
+            <DialogDescription>
+              Escolha o tipo de alerta e os destinatários iniciais. Você pode ajustar tudo depois.
+            </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
               <Label>Tipo de alerta</Label>
               <Select value={newType} onValueChange={setNewType}>
-                <SelectTrigger><SelectValue placeholder="Selecione o tipo" /></SelectTrigger>
+                <SelectTrigger>
+                  <SelectValue placeholder="Selecione o tipo" />
+                </SelectTrigger>
                 <SelectContent>
-                  {availableTypes.map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
+                  {availableTypes.map((t) => (
+                    <SelectItem key={t.value} value={t.value}>
+                      {t.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-2">
               <Label>WhatsApp (números, separados por vírgula)</Label>
-              <Input value={newWhatsapp} onChange={(e) => setNewWhatsapp(e.target.value)} placeholder="5511999999999" />
+              <Input
+                value={newWhatsapp}
+                onChange={(e) => setNewWhatsapp(e.target.value)}
+                placeholder="5511999999999"
+              />
             </div>
             <div className="space-y-2">
               <Label>Email (endereços, separados por vírgula)</Label>
-              <Input value={newEmails} onChange={(e) => setNewEmails(e.target.value)} placeholder="operacoes@empresa.com" />
+              <Input
+                value={newEmails}
+                onChange={(e) => setNewEmails(e.target.value)}
+                placeholder="operacoes@empresa.com"
+              />
             </div>
             <div className="space-y-2">
               <Label>Slack (canais, separados por vírgula)</Label>
-              <Input value={newSlack} onChange={(e) => setNewSlack(e.target.value)} placeholder="#alertas" />
+              <Input
+                value={newSlack}
+                onChange={(e) => setNewSlack(e.target.value)}
+                placeholder="#alertas"
+              />
             </div>
-            <p className="text-xs text-muted-foreground">O escalonamento automático começa desligado. Ative por configuração depois de validar os canais.</p>
+            <p className="text-xs text-muted-foreground">
+              O escalonamento automático começa desligado. Ative por configuração depois de validar
+              os canais.
+            </p>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsCreating(false)}><X className="w-4 h-4 mr-1" />Cancelar</Button>
-            <Button variant="gradient" onClick={handleCreate} disabled={!newType || createMutation.isPending}>
-              {createMutation.isPending ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Plus className="w-4 h-4 mr-1" />}Criar
+            <Button variant="outline" onClick={() => setIsCreating(false)}>
+              <X className="w-4 h-4 mr-1" />
+              Cancelar
+            </Button>
+            <Button
+              variant="gradient"
+              onClick={handleCreate}
+              disabled={!newType || createMutation.isPending}
+            >
+              {createMutation.isPending ? (
+                <Loader2 className="w-4 h-4 mr-1 animate-spin" />
+              ) : (
+                <Plus className="w-4 h-4 mr-1" />
+              )}
+              Criar
             </Button>
           </DialogFooter>
         </DialogContent>

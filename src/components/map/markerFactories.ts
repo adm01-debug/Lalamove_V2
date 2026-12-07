@@ -1,6 +1,11 @@
 import mapboxgl from 'mapbox-gl';
 import { vehicleIcons, vehicleColors } from './types';
-import { statusColor as statusHsl, statusGlyph, STATUS_A11Y_LABEL, type StatusLevel } from '@/lib/statusPalette';
+import {
+  statusColor as statusHsl,
+  statusGlyph,
+  STATUS_A11Y_LABEL,
+  type StatusLevel,
+} from '@/lib/statusPalette';
 import { escapeHtml, openExternal } from '@/lib/html';
 import type { TrackingData } from './hooks/useTrackingData';
 
@@ -34,7 +39,8 @@ const VEHICLE_LABELS: Record<string, string> = {
  */
 export function createClusterMarkerElement(info: ClusterInfo): HTMLDivElement {
   const { count, critical, attention, operational, byVehicle } = info;
-  const level: StatusLevel = critical > 0 ? 'critical' : attention > 0 ? 'attention' : 'operational';
+  const level: StatusLevel =
+    critical > 0 ? 'critical' : attention > 0 ? 'attention' : 'operational';
   const color = statusHsl(level);
   const glyph = statusGlyph(level);
   const a11y = `${count} entregas agrupadas — ${STATUS_A11Y_LABEL[level]}`;
@@ -49,41 +55,54 @@ export function createClusterMarkerElement(info: ClusterInfo): HTMLDivElement {
     .sort((a, b) => b[1] - a[1]);
   const vehicleEntries = allVehicleEntries.slice(0, 3);
   const vehicleA11y = vehicleEntries.length
-    ? ' — ' + vehicleEntries.map(([type, n]) => `${n} ${(VEHICLE_LABELS[type] || type).toLowerCase()}`).join(', ')
+    ? ' — ' +
+      vehicleEntries
+        .map(([type, n]) => `${n} ${(VEHICLE_LABELS[type] || type).toLowerCase()}`)
+        .join(', ')
     : '';
 
   const badgesHtml = vehicleEntries.length
     ? `<div aria-hidden="true" style="display:flex;gap:3px;margin-top:5px;flex-wrap:wrap;justify-content:center;max-width:96px;">
-        ${vehicleEntries.map(([type, n]) => `
+        ${vehicleEntries
+          .map(
+            ([type, n]) => `
           <span style="display:inline-flex;align-items:center;gap:2px;background:rgba(15,23,42,0.92);color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:9px;border:1px solid rgba(255,255,255,0.18);line-height:1.4;box-shadow:0 2px 6px rgba(0,0,0,0.3);">
             <span style="font-size:10px;">${vehicleIcons[type] || '🚗'}</span>${n}
-          </span>`).join('')}
+          </span>`,
+          )
+          .join('')}
       </div>`
     : '';
 
   // Linhas de status para o tooltip — só exibe as que têm ocorrências.
-  const statusRows = ([
-    ['critical', critical],
-    ['attention', attention],
-    ['operational', operational],
-  ] as const)
+  const statusRows = (
+    [
+      ['critical', critical],
+      ['attention', attention],
+      ['operational', operational],
+    ] as const
+  )
     .filter(([, n]) => (n ?? 0) > 0)
-    .map(([lvl, n]) => `
+    .map(
+      ([lvl, n]) => `
       <div style="display:flex;align-items:center;gap:6px;">
         <span style="width:8px;height:8px;border-radius:50%;background:${statusHsl(lvl as StatusLevel)};flex:0 0 auto;"></span>
         <span style="flex:1 1 auto;">${escapeHtml(STATUS_A11Y_LABEL[lvl as StatusLevel])}</span>
         <span style="font-weight:800;">${n}</span>
-      </div>`)
+      </div>`,
+    )
     .join('');
 
   // Lista completa de veículos no tooltip (sem limite de 3).
   const vehicleRows = allVehicleEntries
-    .map(([type, n]) => `
+    .map(
+      ([type, n]) => `
       <div style="display:flex;align-items:center;gap:6px;">
         <span style="font-size:12px;flex:0 0 auto;">${vehicleIcons[type] || '🚗'}</span>
         <span style="flex:1 1 auto;">${escapeHtml(VEHICLE_LABELS[type] || type)}</span>
         <span style="font-weight:800;">${n}</span>
-      </div>`)
+      </div>`,
+    )
     .join('');
 
   const tooltipHtml = `
@@ -129,9 +148,11 @@ export function createClusterMarkerElement(info: ClusterInfo): HTMLDivElement {
   return el;
 }
 
-
-
-export function createDriverMarkerElement(tracking: TrackingData, isSelected: boolean = false, density: MarkerDensity = 'comfortable'): HTMLDivElement {
+export function createDriverMarkerElement(
+  tracking: TrackingData,
+  isSelected: boolean = false,
+  density: MarkerDensity = 'comfortable',
+): HTMLDivElement {
   const isCompact = density === 'compact';
   const coreSize = isCompact ? 38 : 52;
   const iconFont = isCompact ? 18 : 24;
@@ -139,7 +160,7 @@ export function createDriverMarkerElement(tracking: TrackingData, isSelected: bo
   el.className = `live-map-driver-marker group ${isSelected ? 'is-selected' : ''}`;
   const vehicleType = tracking.driver?.vehicle_type || 'MOTORCYCLE';
   const baseColor = vehicleColors[vehicleType] || '#00d9ff';
-  
+
   let statusColor = baseColor;
   let pulseColor = baseColor;
   let animation = 'pulse-glow 2s infinite';
@@ -182,9 +203,13 @@ export function createDriverMarkerElement(tracking: TrackingData, isSelected: bo
   el.innerHTML = `
     <div class="driver-marker-container" style="position:relative;cursor:pointer;transition:all 0.5s cubic-bezier(0.23, 1, 0.32, 1);z-index:${isSelected ? 100 : 1}">
       <!-- Predictive Path Arrow -->
-      ${speed > 5 ? `
+      ${
+        speed > 5
+          ? `
       <div class="predictive-arrow" style="position:absolute;top:50%;left:50%;width:2px;height:${arrowLength}px;background:linear-gradient(to top, transparent, ${statusColor});transform-origin:top;transform:translateX(-50%) rotate(${heading + 180}deg);opacity:0.6;filter:blur(1px);"></div>
-      ` : ''}
+      `
+          : ''
+      }
       
       <!-- Ghost Pulse -->
       <div class="marker-pulse" style="position:absolute;inset:-10px;border-radius:50%;background:${fade(pulseColor, 0.19)};animation:${animation};z-index:-1;"></div>
@@ -193,32 +218,52 @@ export function createDriverMarkerElement(tracking: TrackingData, isSelected: bo
       <div class="marker-core-wrapper" style="position:relative;display:flex;flex-direction:column;align-items:center;" role="img" aria-label="${escapeHtml(statusA11y)}" title="${escapeHtml(statusA11y)}">
         <div class="marker-core" style="width:${coreSize}px;height:${coreSize}px;background:linear-gradient(135deg,${statusColor},${fade(statusColor, 0.87)});border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px ${fade(statusColor, 0.5)}, 0 0 0 ${isSelected ? '6px' : '3px'} rgba(255,255,255,0.95);border:2.5px solid white;font-size:${iconFont}px;transform:${isSelected ? 'scale(1.2)' : 'scale(1)'};transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);overflow:hidden;backdrop-filter:blur(4px);">
           <div style="transform: rotate(${heading}deg); transition: transform 0.4s ease;">${icon}</div>
-          ${statusLevel !== 'operational' ? `
+          ${
+            statusLevel !== 'operational'
+              ? `
           <!-- Reforço color-blind-safe: símbolo de status (não depende de cor) -->
           <div aria-hidden="true" style="position:absolute;top:-2px;right:-2px;width:18px;height:18px;background:${statusColor};color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;line-height:1;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.4);z-index:2;">${glyph}</div>
-          ` : ''}
+          `
+              : ''
+          }
           
           <!-- Speed Overlay (Stage 5: High Precision HUD) -->
-          ${isCompact ? '' : `<div style="position:absolute;bottom:0;width:100%;background:rgba(0,0,0,0.8);font-size:9px;color:white;text-align:center;font-weight:900;letter-spacing:-0.5px;padding-bottom:2px;font-family:monospace;border-top:1px solid rgba(255,255,255,0.2);">
+          ${
+            isCompact
+              ? ''
+              : `<div style="position:absolute;bottom:0;width:100%;background:rgba(0,0,0,0.8);font-size:9px;color:white;text-align:center;font-weight:900;letter-spacing:-0.5px;padding-bottom:2px;font-family:monospace;border-top:1px solid rgba(255,255,255,0.2);">
             ${speed}<span style="font-size:7px;opacity:0.7;margin-left:1px;">KM/H</span>
-          </div>`}
+          </div>`
+          }
         </div>
 
         <!-- Label with Status Indicator -->
-        ${isCompact ? '' : `<div class="marker-label-container" style="margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:2px;">
+        ${
+          isCompact
+            ? ''
+            : `<div class="marker-label-container" style="margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:2px;">
           <div class="marker-label" style="background:rgba(15,23,42,0.9);backdrop-filter:blur(8px);color:white;padding:2px 12px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.15);transition:all 0.3s ease;">
             ${escapeHtml((tracking.driver?.name?.split(' ')[0] || 'DRIVER').toUpperCase())}
           </div>
-          ${tracking.is_stopped ? `
-            <div style="font-size:9px;color:${statusHsl('attention')};font-weight:900;background:${statusHsl('attention',0.1)};padding:1px 6px;border-radius:4px;border:1px solid ${statusHsl('attention',0.2)};"><span aria-hidden="true">${statusGlyph('attention')}</span> PARADO</div>
-          ` : ''}
-          ${tracking.is_on_route === false ? `
-            <div style="font-size:9px;color:${statusHsl('critical')};font-weight:900;background:${statusHsl('critical',0.1)};padding:1px 6px;border-radius:4px;border:1px solid ${statusHsl('critical',0.2)};"><span aria-hidden="true">${statusGlyph('critical')}</span> FORA DE ROTA</div>
-          ` : ''}
-        </div>`}
+          ${
+            tracking.is_stopped
+              ? `
+            <div style="font-size:9px;color:${statusHsl('attention')};font-weight:900;background:${statusHsl('attention', 0.1)};padding:1px 6px;border-radius:4px;border:1px solid ${statusHsl('attention', 0.2)};"><span aria-hidden="true">${statusGlyph('attention')}</span> PARADO</div>
+          `
+              : ''
+          }
+          ${
+            tracking.is_on_route === false
+              ? `
+            <div style="font-size:9px;color:${statusHsl('critical')};font-weight:900;background:${statusHsl('critical', 0.1)};padding:1px 6px;border-radius:4px;border:1px solid ${statusHsl('critical', 0.2)};"><span aria-hidden="true">${statusGlyph('critical')}</span> FORA DE ROTA</div>
+          `
+              : ''
+          }
+        </div>`
+        }
       </div>
     </div>`;
-  
+
   return el;
 }
 
@@ -228,7 +273,7 @@ export function createPickupMarkerElement(tracking: TrackingData): HTMLDivElemen
   const locationName = tracking.order?.pickup_address?.split(',')[0] || 'Coleta';
   el.innerHTML = `
     <div style="position:relative;cursor:pointer;">
-      <div style="width:36px;height:36px;background:linear-gradient(135deg,${statusHsl('operational')},${statusHsl('operational',0.85)});border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px ${statusHsl('operational',0.4)};border:2px solid white;">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,${statusHsl('operational')},${statusHsl('operational', 0.85)});border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px ${statusHsl('operational', 0.4)};border:2px solid white;">
         <span style="transform:rotate(45deg);font-size:16px;">📦</span>
       </div>
       <div style="position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:${statusHsl('operational')};color:white;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,0.2);">${escapeHtml(locationName)}</div>
@@ -243,9 +288,9 @@ export function createDeliveryMarkerElement(tracking: TrackingData): HTMLDivElem
   el.innerHTML = `
     <div style="position:relative;cursor:pointer;">
       <!-- Delivery Geofence Visual (Stage 13) -->
-      <div class="delivery-geofence-pulse" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;background:${statusHsl('critical',0.1)};border:2px dashed ${statusHsl('critical',0.3)};border-radius:50%;z-index:-1;animation:geofence-pulse 4s infinite;"></div>
+      <div class="delivery-geofence-pulse" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;background:${statusHsl('critical', 0.1)};border:2px dashed ${statusHsl('critical', 0.3)};border-radius:50%;z-index:-1;animation:geofence-pulse 4s infinite;"></div>
       
-      <div style="width:36px;height:36px;background:linear-gradient(135deg,${statusHsl('critical')},${statusHsl('critical',0.85)});border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px ${statusHsl('critical',0.4)};border:2px solid white;">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,${statusHsl('critical')},${statusHsl('critical', 0.85)});border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px ${statusHsl('critical', 0.4)};border:2px solid white;">
         <span style="transform:rotate(45deg);font-size:16px;">📍</span>
       </div>
       <div style="position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:${statusHsl('critical')};color:white;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,0.2);">${escapeHtml(locationName)}</div>
@@ -253,12 +298,15 @@ export function createDeliveryMarkerElement(tracking: TrackingData): HTMLDivElem
   return el;
 }
 
-export function createStoppedMarkerElement(_tracking: TrackingData, durationMin: number): HTMLDivElement {
+export function createStoppedMarkerElement(
+  _tracking: TrackingData,
+  durationMin: number,
+): HTMLDivElement {
   const el = document.createElement('div');
   el.className = 'stopped-warning-marker';
   el.innerHTML = `
     <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
-      <div style="width:40px;height:40px;background:${statusHsl('critical')};border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px ${statusHsl('critical',0.6)};border:3px solid white;animation:marker-bounce 1s infinite alternate;">
+      <div style="width:40px;height:40px;background:${statusHsl('critical')};border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px ${statusHsl('critical', 0.6)};border:3px solid white;animation:marker-bounce 1s infinite alternate;">
         <span style="font-size:20px;">🛑</span>
       </div>
       <div style="background:${statusHsl('critical')};color:white;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:900;margin-top:4px;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
@@ -279,7 +327,8 @@ export function createDriverPopup(tracking: TrackingData): mapboxgl.Popup {
 export function createDriverPopupHTML(tracking: TrackingData): string {
   const driverName = tracking.driver?.name || 'Motorista';
   const vehicleType = tracking.driver?.vehicle_type || 'MOTORCYCLE';
-  const orderId = tracking.order?.internal_order_id || tracking.order?.lalamove_id || tracking.order_id;
+  const orderId =
+    tracking.order?.internal_order_id || tracking.order?.lalamove_id || tracking.order_id;
   const customerName = tracking.order?.customer_name || '-';
   const pickupAddress = tracking.order?.pickup_address || '-';
   const deliveryAddress = tracking.order?.delivery_address || '-';
@@ -288,8 +337,13 @@ export function createDriverPopupHTML(tracking: TrackingData): string {
 
   let statusText = 'Em trânsito';
   let statusColor = statusHsl('operational');
-  if (tracking.is_stopped) { statusText = 'Parado'; statusColor = statusHsl('attention'); }
-  else if (!tracking.is_on_route) { statusText = 'Fora da rota'; statusColor = statusHsl('critical'); }
+  if (tracking.is_stopped) {
+    statusText = 'Parado';
+    statusColor = statusHsl('attention');
+  } else if (!tracking.is_on_route) {
+    statusText = 'Fora da rota';
+    statusColor = statusHsl('critical');
+  }
 
   // Etapa 077: o conteudo vai como no DOM (setDOMContent) e os listeners sao anexados a
   // ESSE no agora. Antes usavamos `popup.getElement()` depois de `setHTML`, mas o
@@ -358,9 +412,11 @@ export function criarConteudoDriverPopup(tracking: TrackingData): HTMLDivElement
 
     if (btn.dataset.action === 'show-driver-history') {
       const { driverId, orderId, driverName: name } = btn.dataset;
-      window.dispatchEvent(new CustomEvent('show-driver-history', {
-        detail: { driverId, orderId, driverName: name },
-      }));
+      window.dispatchEvent(
+        new CustomEvent('show-driver-history', {
+          detail: { driverId, orderId, driverName: name },
+        }),
+      );
       return;
     }
     if (btn.dataset.action === 'open-google-maps') {

@@ -8,8 +8,26 @@ import { Card, CardContent } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Shield, AlertTriangle, CheckCircle2, XCircle, Clock, History, Loader2, RefreshCw, Zap, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
-import { usePendingApprovals, useApprovalHistory, useApprovalStats, useApprovalActions } from '@/hooks/usePendingApprovals';
+import {
+  Shield,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  Clock,
+  History,
+  Loader2,
+  RefreshCw,
+  Zap,
+  TrendingUp,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
+import {
+  usePendingApprovals,
+  useApprovalHistory,
+  useApprovalStats,
+  useApprovalActions,
+} from '@/hooks/usePendingApprovals';
 import { useApprovalAchievements } from '@/hooks/useAchievementsSystem';
 import { useApprovalRealtime } from '@/hooks/useApprovalRealtime';
 import { DriverApproval } from '@/types';
@@ -18,85 +36,206 @@ import { useQueryClient } from '@tanstack/react-query';
 import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
 import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
 
-const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.08 } } };
-const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }, exit: { opacity: 0, x: -50, transition: { duration: 0.3 } } };
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+};
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+  exit: { opacity: 0, x: -50, transition: { duration: 0.3 } },
+};
 
 /** Classes literais por tom — interpolação `text-${cor}` não gera CSS no Tailwind. */
-const STAT_TONES: Record<string, { gradient: string; background: string; border: string; text: string }> = {
-  warning: { gradient: 'from-warning to-warning/50', background: 'bg-warning/10', border: 'border-warning/30', text: 'text-warning' },
-  success: { gradient: 'from-success to-success/50', background: 'bg-success/10', border: 'border-success/30', text: 'text-success' },
-  destructive: { gradient: 'from-destructive to-destructive/50', background: 'bg-destructive/10', border: 'border-destructive/30', text: 'text-destructive' },
-  accent: { gradient: 'from-accent to-accent/50', background: 'bg-accent/10', border: 'border-accent/30', text: 'text-accent' },
+const STAT_TONES: Record<
+  string,
+  { gradient: string; background: string; border: string; text: string }
+> = {
+  warning: {
+    gradient: 'from-warning to-warning/50',
+    background: 'bg-warning/10',
+    border: 'border-warning/30',
+    text: 'text-warning',
+  },
+  success: {
+    gradient: 'from-success to-success/50',
+    background: 'bg-success/10',
+    border: 'border-success/30',
+    text: 'text-success',
+  },
+  destructive: {
+    gradient: 'from-destructive to-destructive/50',
+    background: 'bg-destructive/10',
+    border: 'border-destructive/30',
+    text: 'text-destructive',
+  },
+  accent: {
+    gradient: 'from-accent to-accent/50',
+    background: 'bg-accent/10',
+    border: 'border-accent/30',
+    text: 'text-accent',
+  },
 };
 
 export function ApprovalsPage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  const [permanent, setPermanent] = useState<{ kind: 'whitelist' | 'blacklist'; approval: DriverApproval } | null>(null);
+  const [permanent, setPermanent] = useState<{
+    kind: 'whitelist' | 'blacklist';
+    approval: DriverApproval;
+  } | null>(null);
   const [page, setPage] = useState(1);
   const queryClient = useQueryClient();
   const { data: pendingData, isLoading, error, refetch, isFetching } = usePendingApprovals(page);
   const pendingApprovals = pendingData?.approvals ?? [];
   const totalPending = pendingData?.totalCount ?? 0;
   const totalPages = pendingData?.totalPages ?? 1;
-  const { data: historyApprovals = [], isLoading: historyLoading, isError: historyError, refetch: refetchHistory } = useApprovalHistory();
+  const {
+    data: historyApprovals = [],
+    isLoading: historyLoading,
+    isError: historyError,
+    refetch: refetchHistory,
+  } = useApprovalHistory();
   const { data: stats } = useApprovalStats();
-  const { approveMutation, rejectMutation, whitelistMutation, blacklistMutation } = useApprovalActions();
+  const { approveMutation, rejectMutation, whitelistMutation, blacklistMutation } =
+    useApprovalActions();
   const { onApprovalSuccess, onRejectionSuccess } = useApprovalAchievements();
   useApprovalRealtime();
 
-  const isProcessing = approveMutation.isPending || rejectMutation.isPending || whitelistMutation.isPending || blacklistMutation.isPending;
+  const isProcessing =
+    approveMutation.isPending ||
+    rejectMutation.isPending ||
+    whitelistMutation.isPending ||
+    blacklistMutation.isPending;
   // Decidir a última linha da página a deixa vazia: recua uma página em vez de
   // mostrar "nenhuma pendente" com o contador ainda cheio.
-  const paginaExibida = pendingData && pendingData.approvals.length === 0 && totalPending > 0
-    ? Math.max(1, Math.min(page - 1, totalPages))
-    : page;
-  const handleRefresh = useCallback(async () => { await queryClient.invalidateQueries({ queryKey: ['pending-approvals'] }); await queryClient.invalidateQueries({ queryKey: ['approval-history'] }); setLastUpdated(new Date()); }, [queryClient]);
+  const paginaExibida =
+    pendingData && pendingData.approvals.length === 0 && totalPending > 0
+      ? Math.max(1, Math.min(page - 1, totalPages))
+      : page;
+  const handleRefresh = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ['pending-approvals'] });
+    await queryClient.invalidateQueries({ queryKey: ['approval-history'] });
+    setLastUpdated(new Date());
+  }, [queryClient]);
   // Conquistas (etapa 170): riskScore do pedido vai de 0-100 e o hook espera 0-10.
   const handleApprove = (approval: DriverApproval, notes?: string) => {
-    approveMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }, {
-      onSuccess: () => onApprovalSuccess(approval.riskScore / 10),
-    });
+    approveMutation.mutate(
+      { approvalId: approval.id, driverId: approval.driverId, notes },
+      {
+        onSuccess: () => onApprovalSuccess(approval.riskScore / 10),
+      },
+    );
   };
   const handleReject = (approval: DriverApproval, notes?: string) => {
-    rejectMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, notes }, {
-      onSuccess: () => onRejectionSuccess(approval.riskScore / 10),
-    });
+    rejectMutation.mutate(
+      { approvalId: approval.id, driverId: approval.driverId, notes },
+      {
+        onSuccess: () => onRejectionSuccess(approval.riskScore / 10),
+      },
+    );
   };
-  const handleWhitelist = (approval: DriverApproval) => { setPermanent({ kind: 'whitelist', approval }); };
-  const handleBlacklist = (approval: DriverApproval) => { setPermanent({ kind: 'blacklist', approval }); };
+  const handleWhitelist = (approval: DriverApproval) => {
+    setPermanent({ kind: 'whitelist', approval });
+  };
+  const handleBlacklist = (approval: DriverApproval) => {
+    setPermanent({ kind: 'blacklist', approval });
+  };
   const confirmPermanent = (reason: string) => {
     if (!permanent) return;
     const { kind, approval } = permanent;
     setPermanent(null);
-    if (kind === 'whitelist') whitelistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId });
+    if (kind === 'whitelist')
+      whitelistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId });
     else blacklistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, reason });
   };
 
   const statsCards = [
-    { icon: Clock, tone: 'warning', value: stats?.pending || totalPending, label: 'Pend.', fullLabel: 'Pendentes' },
-    { icon: CheckCircle2, tone: 'success', value: stats?.approvedToday || 0, label: 'Aprov.', fullLabel: 'Aprovados hoje' },
-    { icon: XCircle, tone: 'destructive', value: stats?.rejectedToday || 0, label: 'Rej.', fullLabel: 'Rejeitados hoje' },
-    { icon: TrendingUp, tone: 'accent', value: stats?.avgRiskScore ? stats.avgRiskScore.toFixed(1) : '--', label: 'Score', fullLabel: 'Score médio' }
+    {
+      icon: Clock,
+      tone: 'warning',
+      value: stats?.pending || totalPending,
+      label: 'Pend.',
+      fullLabel: 'Pendentes',
+    },
+    {
+      icon: CheckCircle2,
+      tone: 'success',
+      value: stats?.approvedToday || 0,
+      label: 'Aprov.',
+      fullLabel: 'Aprovados hoje',
+    },
+    {
+      icon: XCircle,
+      tone: 'destructive',
+      value: stats?.rejectedToday || 0,
+      label: 'Rej.',
+      fullLabel: 'Rejeitados hoje',
+    },
+    {
+      icon: TrendingUp,
+      tone: 'accent',
+      value: stats?.avgRiskScore ? stats.avgRiskScore.toFixed(1) : '--',
+      label: 'Score',
+      fullLabel: 'Score médio',
+    },
   ];
 
   return (
     <PullToRefresh onRefresh={handleRefresh} className="h-full">
-      <motion.div className="h-full flex flex-col gap-4 sm:gap-6 p-4 sm:p-6" initial="hidden" animate="visible" variants={containerVariants}>
+      <motion.div
+        className="h-full flex flex-col gap-4 sm:gap-6 p-4 sm:p-6"
+        initial="hidden"
+        animate="visible"
+        variants={containerVariants}
+      >
         {/* Header */}
-        <motion.div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4" variants={itemVariants}>
+        <motion.div
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
+          variants={itemVariants}
+        >
           <div className="flex items-center gap-3 sm:gap-4">
-            <motion.div className="relative flex-shrink-0" whileHover={{ scale: 1.05, rotate: 5 }} transition={{ type: 'spring', stiffness: 400 }}>
+            <motion.div
+              className="relative flex-shrink-0"
+              whileHover={{ scale: 1.05, rotate: 5 }}
+              transition={{ type: 'spring', stiffness: 400 }}
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-warning to-warning/50 rounded-xl sm:rounded-2xl blur-xl opacity-50" />
-              <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-warning/20 via-accent/20 to-info/20 flex items-center justify-center border border-warning/20 shadow-lg shadow-warning/10"><Shield className="w-5 h-5 sm:w-6 sm:h-6 text-warning" /></div>
+              <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-warning/20 via-accent/20 to-info/20 flex items-center justify-center border border-warning/20 shadow-lg shadow-warning/10">
+                <Shield className="w-5 h-5 sm:w-6 sm:h-6 text-warning" />
+              </div>
             </motion.div>
             <div className="min-w-0">
-              <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent truncate">Fila de Aprovação</h2>
-              <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 sm:gap-2"><Zap className="w-3 h-3 text-warning flex-shrink-0" /><span className="truncate">Motoristas aguardando aprovação</span></p>
+              <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent truncate">
+                Fila de Aprovação
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 sm:gap-2">
+                <Zap className="w-3 h-3 text-warning flex-shrink-0" />
+                <span className="truncate">Motoristas aguardando aprovação</span>
+              </p>
             </div>
           </div>
-          <div className="sm:hidden"><DataRefreshIndicator lastUpdated={lastUpdated} isRefreshing={isFetching} onRefresh={handleRefresh} variant="minimal" /></div>
-          <motion.div className="hidden sm:block" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <Button variant="outline" onClick={() => refetch()} disabled={isFetching} className="bg-background/50 backdrop-blur-sm border-border/50 hover:bg-secondary/50 hover:border-primary/30"><RefreshCw className={cn("w-4 h-4 mr-2", isFetching && "animate-spin")} />Atualizar</Button>
+          <div className="sm:hidden">
+            <DataRefreshIndicator
+              lastUpdated={lastUpdated}
+              isRefreshing={isFetching}
+              onRefresh={handleRefresh}
+              variant="minimal"
+            />
+          </div>
+          <motion.div
+            className="hidden sm:block"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <Button
+              variant="outline"
+              onClick={() => refetch()}
+              disabled={isFetching}
+              className="bg-background/50 backdrop-blur-sm border-border/50 hover:bg-secondary/50 hover:border-primary/30"
+            >
+              <RefreshCw className={cn('w-4 h-4 mr-2', isFetching && 'animate-spin')} />
+              Atualizar
+            </Button>
           </motion.div>
         </motion.div>
 
@@ -105,20 +244,43 @@ export function ApprovalsPage() {
           {statsCards.map((stat, index) => {
             const tone = STAT_TONES[stat.tone] ?? STAT_TONES.warning;
             return (
-            <motion.div key={stat.fullLabel} variants={itemVariants} whileHover={{ scale: 1.03, y: -2 }} transition={{ type: 'spring', stiffness: 400 }}>
-              <Card variant="glass" hover="lift" className="overflow-hidden">
-                <div className={cn("h-0.5 sm:h-1 bg-gradient-to-r", tone.gradient)} />
-                <CardContent className="p-2 sm:p-4">
-                  <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-3">
-                    <div className={cn("p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border", tone.background, tone.border)}><stat.icon className={cn("w-4 h-4 sm:w-5 sm:h-5", tone.text)} /></div>
-                    <div className="text-center sm:text-left">
-                      <motion.p className={cn("text-lg sm:text-2xl font-bold", tone.text)} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 + index * 0.1 }}>{stat.value}</motion.p>
-                      <p className="text-[10px] sm:text-xs text-muted-foreground truncate"><span className="sm:hidden">{stat.label}</span><span className="hidden sm:inline">{stat.fullLabel}</span></p>
+              <motion.div
+                key={stat.fullLabel}
+                variants={itemVariants}
+                whileHover={{ scale: 1.03, y: -2 }}
+                transition={{ type: 'spring', stiffness: 400 }}
+              >
+                <Card variant="glass" hover="lift" className="overflow-hidden">
+                  <div className={cn('h-0.5 sm:h-1 bg-gradient-to-r', tone.gradient)} />
+                  <CardContent className="p-2 sm:p-4">
+                    <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-3">
+                      <div
+                        className={cn(
+                          'p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl border',
+                          tone.background,
+                          tone.border,
+                        )}
+                      >
+                        <stat.icon className={cn('w-4 h-4 sm:w-5 sm:h-5', tone.text)} />
+                      </div>
+                      <div className="text-center sm:text-left">
+                        <motion.p
+                          className={cn('text-lg sm:text-2xl font-bold', tone.text)}
+                          initial={{ opacity: 0, scale: 0.5 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 0.2 + index * 0.1 }}
+                        >
+                          {stat.value}
+                        </motion.p>
+                        <p className="text-[10px] sm:text-xs text-muted-foreground truncate">
+                          <span className="sm:hidden">{stat.label}</span>
+                          <span className="hidden sm:inline">{stat.fullLabel}</span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+                  </CardContent>
+                </Card>
+              </motion.div>
             );
           })}
         </motion.div>
@@ -127,8 +289,25 @@ export function ApprovalsPage() {
         <motion.div variants={itemVariants} className="flex-1 flex flex-col">
           <Tabs defaultValue="pending" className="flex-1 flex flex-col">
             <TabsList className="bg-background/80 backdrop-blur-sm border border-border/50 p-1 w-fit">
-              <TabsTrigger value="pending" className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-primary/80 data-[state=active]:text-primary-foreground"><Clock className="w-4 h-4" />Pendentes{totalPending > 0 && <Badge variant="secondary" className="ml-1 text-xs px-1.5">{totalPending}</Badge>}</TabsTrigger>
-              <TabsTrigger value="history" className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-primary/80 data-[state=active]:text-primary-foreground"><History className="w-4 h-4" />Histórico</TabsTrigger>
+              <TabsTrigger
+                value="pending"
+                className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-primary/80 data-[state=active]:text-primary-foreground"
+              >
+                <Clock className="w-4 h-4" />
+                Pendentes
+                {totalPending > 0 && (
+                  <Badge variant="secondary" className="ml-1 text-xs px-1.5">
+                    {totalPending}
+                  </Badge>
+                )}
+              </TabsTrigger>
+              <TabsTrigger
+                value="history"
+                className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-primary/80 data-[state=active]:text-primary-foreground"
+              >
+                <History className="w-4 h-4" />
+                Histórico
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="pending" className="flex-1 space-y-4 mt-4">
@@ -136,16 +315,50 @@ export function ApprovalsPage() {
                 <div className="h-1 bg-gradient-to-r from-warning via-warning/70 to-warning/30" />
                 <CardContent className="p-4">
                   <div className="flex items-start gap-3">
-                    <div className="p-2 rounded-lg bg-warning/20 border border-warning/30"><AlertTriangle className="w-4 h-4 text-warning" /></div>
-                    <div><h3 className="font-semibold text-foreground mb-1">Sobre o Score de Risco</h3><p className="text-sm text-muted-foreground">Motoristas com score acima de 5.0 ou na primeira entrega são automaticamente encaminhados para aprovação manual. Use <strong className="text-success">Whitelist</strong> para confiar permanentemente ou <strong className="text-destructive">Blacklist</strong> para bloquear permanentemente.</p></div>
+                    <div className="p-2 rounded-lg bg-warning/20 border border-warning/30">
+                      <AlertTriangle className="w-4 h-4 text-warning" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground mb-1">Sobre o Score de Risco</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Motoristas com score acima de 5.0 ou na primeira entrega são automaticamente
+                        encaminhados para aprovação manual. Use{' '}
+                        <strong className="text-success">Whitelist</strong> para confiar
+                        permanentemente ou <strong className="text-destructive">Blacklist</strong>{' '}
+                        para bloquear permanentemente.
+                      </p>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
 
               {isLoading ? (
-                <div className="flex-1 flex items-center justify-center py-12"><motion.div className="text-center" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}><div className="relative inline-block"><div className="absolute inset-0 bg-gradient-to-br from-primary to-primary/50 rounded-full blur-xl opacity-50 animate-pulse" /><Loader2 className="w-12 h-12 text-primary animate-spin relative" /></div><p className="text-muted-foreground mt-4">Carregando aprovações...</p></motion.div></div>
+                <div className="flex-1 flex items-center justify-center py-12">
+                  <motion.div
+                    className="text-center"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                  >
+                    <div className="relative inline-block">
+                      <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary/50 rounded-full blur-xl opacity-50 animate-pulse" />
+                      <Loader2 className="w-12 h-12 text-primary animate-spin relative" />
+                    </div>
+                    <p className="text-muted-foreground mt-4">Carregando aprovações...</p>
+                  </motion.div>
+                </div>
               ) : error ? (
-                <motion.div className="flex-1 flex items-center justify-center" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}><Card variant="glass" className="p-8 text-center border-destructive/30"><div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4 border border-destructive/20"><XCircle className="w-8 h-8 text-destructive" /></div><p className="text-muted-foreground">Erro ao carregar aprovações pendentes</p></Card></motion.div>
+                <motion.div
+                  className="flex-1 flex items-center justify-center"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                >
+                  <Card variant="glass" className="p-8 text-center border-destructive/30">
+                    <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4 border border-destructive/20">
+                      <XCircle className="w-8 h-8 text-destructive" />
+                    </div>
+                    <p className="text-muted-foreground">Erro ao carregar aprovações pendentes</p>
+                  </Card>
+                </motion.div>
               ) : pendingApprovals.length === 0 ? (
                 <EmptyState
                   icon={<CheckCircle2 className="w-6 h-6 text-success" />}
@@ -154,18 +367,54 @@ export function ApprovalsPage() {
                   className="flex-1"
                 />
               ) : (
-                <motion.div className="space-y-4 overflow-y-auto" variants={containerVariants} initial="hidden" animate="visible">
+                <motion.div
+                  className="space-y-4 overflow-y-auto"
+                  variants={containerVariants}
+                  initial="hidden"
+                  animate="visible"
+                >
                   <AnimatePresence mode="popLayout">
-                    {pendingApprovals.map((approval) => <motion.div key={approval.id} variants={itemVariants} layout exit={{ opacity: 0, x: -50, transition: { duration: 0.3 } }}><ApprovalCard approval={approval} onApprove={handleApprove} onReject={handleReject} onWhitelist={handleWhitelist} onBlacklist={handleBlacklist} isProcessing={isProcessing} /></motion.div>)}
+                    {pendingApprovals.map((approval) => (
+                      <motion.div
+                        key={approval.id}
+                        variants={itemVariants}
+                        layout
+                        exit={{ opacity: 0, x: -50, transition: { duration: 0.3 } }}
+                      >
+                        <ApprovalCard
+                          approval={approval}
+                          onApprove={handleApprove}
+                          onReject={handleReject}
+                          onWhitelist={handleWhitelist}
+                          onBlacklist={handleBlacklist}
+                          isProcessing={isProcessing}
+                        />
+                      </motion.div>
+                    ))}
                   </AnimatePresence>
                   {totalPages > 1 && (
                     <div className="flex items-center justify-between gap-2 pt-2">
-                      <Button variant="outline" size="sm" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={paginaExibida <= 1 || isFetching}>
-                        <ChevronLeft className="w-4 h-4 mr-1" />Anterior
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setPage((p) => Math.max(1, p - 1))}
+                        disabled={paginaExibida <= 1 || isFetching}
+                      >
+                        <ChevronLeft className="w-4 h-4 mr-1" />
+                        Anterior
                       </Button>
-                      <span className="text-xs text-muted-foreground">Página {paginaExibida} de {totalPages} · {totalPending} pendente{totalPending === 1 ? '' : 's'}</span>
-                      <Button variant="outline" size="sm" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={paginaExibida >= totalPages || isFetching}>
-                        Próxima<ChevronRight className="w-4 h-4 ml-1" />
+                      <span className="text-xs text-muted-foreground">
+                        Página {paginaExibida} de {totalPages} · {totalPending} pendente
+                        {totalPending === 1 ? '' : 's'}
+                      </span>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                        disabled={paginaExibida >= totalPages || isFetching}
+                      >
+                        Próxima
+                        <ChevronRight className="w-4 h-4 ml-1" />
                       </Button>
                     </div>
                   )}
@@ -175,9 +424,21 @@ export function ApprovalsPage() {
 
             <TabsContent value="history" className="flex-1 space-y-4 mt-4 overflow-y-auto">
               {historyLoading ? (
-                <div className="flex-1 flex items-center justify-center py-12"><motion.div className="text-center" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}><Loader2 className="w-12 h-12 text-primary animate-spin mx-auto" /><p className="text-muted-foreground mt-4">Carregando histórico...</p></motion.div></div>
+                <div className="flex-1 flex items-center justify-center py-12">
+                  <motion.div
+                    className="text-center"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                  >
+                    <Loader2 className="w-12 h-12 text-primary animate-spin mx-auto" />
+                    <p className="text-muted-foreground mt-4">Carregando histórico...</p>
+                  </motion.div>
+                </div>
               ) : historyError ? (
-                <DataErrorBanner message="Não foi possível carregar o histórico de aprovações." onRetry={() => refetchHistory()} />
+                <DataErrorBanner
+                  message="Não foi possível carregar o histórico de aprovações."
+                  onRetry={() => refetchHistory()}
+                />
               ) : historyApprovals.length === 0 ? (
                 <EmptyState
                   icon={<History className="w-6 h-6" />}
@@ -186,8 +447,19 @@ export function ApprovalsPage() {
                   className="flex-1"
                 />
               ) : (
-                <motion.div className="space-y-3" variants={containerVariants} initial="hidden" animate="visible">
-                  <AnimatePresence>{historyApprovals.map((approval) => <motion.div key={approval.id} variants={itemVariants}><HistoryCard approval={approval} /></motion.div>)}</AnimatePresence>
+                <motion.div
+                  className="space-y-3"
+                  variants={containerVariants}
+                  initial="hidden"
+                  animate="visible"
+                >
+                  <AnimatePresence>
+                    {historyApprovals.map((approval) => (
+                      <motion.div key={approval.id} variants={itemVariants}>
+                        <HistoryCard approval={approval} />
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
                 </motion.div>
               )}
             </TabsContent>
@@ -196,8 +468,16 @@ export function ApprovalsPage() {
       </motion.div>
 
       <PermanentDecisionDialog
-        decision={permanent ? { kind: permanent.kind, driverName: permanent.approval.driver?.name ?? 'Motorista' } : null}
-        isProcessing={permanent?.kind === 'blacklist' ? blacklistMutation.isPending : whitelistMutation.isPending}
+        decision={
+          permanent
+            ? { kind: permanent.kind, driverName: permanent.approval.driver?.name ?? 'Motorista' }
+            : null
+        }
+        isProcessing={
+          permanent?.kind === 'blacklist'
+            ? blacklistMutation.isPending
+            : whitelistMutation.isPending
+        }
         onCancel={() => setPermanent(null)}
         onConfirm={confirmPermanent}
       />

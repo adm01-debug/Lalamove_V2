@@ -823,9 +823,11 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `SystemHealthPage` × `SystemHealthExpandedPage`, `CacheStatusPage` × `CacheMonitoringPage`, `HeatmapPage` × `reports/GeoHeatmap`, bloco "colar token" em `UAPISettingsPage` × `LalamoveSettingsPage`, `Sidebar` × `MobileSidebar` (role/contadores — etapas 52-53).
 - **Evidência:** uma página por função; redirects das rotas antigas.
 
-### 172 — [F] Linhas gigantes reformatadas
-- [ ] Prettier com `printWidth 100` em `Bitrix24Page.tsx`, `AlertConfigCard.tsx`, `ApprovalsPage.tsx`, `Sidebar.tsx:159`, `useGlobalSearch.ts:84`; `format:check` no CI.
-- **Evidência:** `rg -n ".{400,}" src --glob '*.tsx'` retorna 0.
+### 172 — [F] Linhas gigantes reformatadas — ✅ (linha >400 zerada; `format:check` no CI fica para decisão)
+- [x] `.prettierrc` já tinha `printWidth: 100`. Rodado `npx prettier --write` **só** nos 29 arquivos que tinham linha acima de 400 caracteres (não no repo inteiro).
+- **Evidência:** `grep -rn ".{400,}" src` → **65 → 13**. As 13 restantes são **strings de valor único** que o Prettier não quebra por design: classes Tailwind em `dropdown-menu.tsx:47,64`, `dialog.tsx:39`, `select.tsx:69`, `button.tsx:8`, `alert-dialog.tsx:37`, `popover.tsx:22`, `chart.tsx:51` (primitivos shadcn, uma string por variante) e HTML de template em `markerFactories.ts:109,219,392,393`, `AdvancedReportsPage.tsx:312`. Quebrá-las exigiria concatenar a string, o que piora a leitura e não reduz o tamanho.
+- `tsc -b` → 0 erros; `eslint src` → **0 erros**; `npm test -- --run` → **144 arquivos / 1514 testes**; `npm run build` → ✓ 2.72 s.
+- **Decisão registrada (não fiz):** `prettier --check src` acusa **450 arquivos** fora do padrão. Ligar `format:check` no CI hoje obriga a reformatar o repo inteiro num único commit — churn massivo, conflita com toda PR aberta e esconde o diff real de qualquer revisão. Fica para quando não houver PR em voo, e é uma decisão de processo do dono, não um fix de etapa.
 
 ### 173 — [F] Camada de serviços por domínio
 - [ ] `src/services/orders.ts`, `drivers.ts`, `alerts.ts` concentram as chamadas Supabase/edges; hooks só orquestram React Query; páginas não chamam `supabase.from` direto (`rg -n "supabase.from" src/pages`).
