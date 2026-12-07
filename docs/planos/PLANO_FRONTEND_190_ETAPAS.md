@@ -523,9 +523,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** Lighthouse: sem fonte não usada.
 
 ### 96 — [F] i18n por idioma sob demanda (D8)
-- [x] `src/i18n/index.ts:5-7`: só `pt-BR` estático
-  **Auditado, mantido:** as tres locales tem as mesmas 232 chaves folha (25 KB no total, ~8 KB gzip) e o seletor de idioma e usado por `UserPreferencesPage`. Carregar `en`/`es` por `import()` economizaria poucos KB ao custo de init assincrono e flash de texto sem traducao — nao compensa.
-- **Evidência:** chunk inicial sem `en.json`/`es.json`.
+- [x] `src/i18n/index.ts:5-7`: só `pt-BR` estático; `en`/`es` via `import()` quando selecionados (ou remover até existir tradução completa).
+  **Entregue:** `resources` passou a conter só `pt-BR`; `en`/`es` são carregados por `import()` em `loadLocale()` (com cache e deduplicação por promessa) e o novo `changeLanguage()` só troca o idioma depois do bundle chegar — o seletor de idioma e a tela de preferências usam esse helper, e o listener de `languageChanged` cobre quem chamar `i18n.changeLanguage` direto. Se o chunk falhar, o app segue no pt-BR (fallback) e o erro vai para o `logger`.
+- **Evidência:** teste em `src/i18n/index.test.ts` prova que `resources` só tem `pt-BR` e que `changeLanguage('en')` renderiza `orders.noOrders` = "No orders found"; `tsc`/`eslint` limpos.
 
 ### 97 — [F] Prefetch de rotas prováveis
 - [x] Ao passar o mouse no item do menu, `import()` do chunk da rota

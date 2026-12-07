@@ -12,7 +12,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import { supportedLanguages } from '@/i18n';
+import { supportedLanguages, changeLanguage } from '@/i18n';
 import { useScheduledTheme } from '@/hooks/useScheduledTheme';
 import { useSoundSettings } from '@/hooks/useSoundSettings';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
@@ -40,7 +40,7 @@ export default function UserPreferencesPage() {
   const accessibility = useAccessibilitySettings();
 
   const handleLanguageChange = (lang: string) => {
-    i18n.changeLanguage(lang);
+    void changeLanguage(lang);
     toast.success(t('settings.languageChanged', 'Idioma alterado com sucesso!'));
   };
 
