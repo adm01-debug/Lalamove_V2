@@ -80,10 +80,10 @@ export function MapSearchPanel({ allTrackingData, trackingCount, onFocusTracking
                         {vehicleIcons[result.driver?.vehicle_type || 'MOTORCYCLE']}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-[11px] font-black text-foreground truncate uppercase tracking-tighter">
+                        <div className="text-xs font-black text-foreground truncate uppercase tracking-tighter">
                           {result.driver?.name || 'Motorista'}
                         </div>
-                        <div className="text-[10px] font-mono text-muted-foreground truncate uppercase opacity-60">
+                        <div className="text-xs font-mono text-muted-foreground truncate uppercase opacity-60">
                           {result.order?.internal_order_id || result.order?.lalamove_id || 'SEM ID'}
                         </div>
                       </div>
@@ -95,7 +95,7 @@ export function MapSearchPanel({ allTrackingData, trackingCount, onFocusTracking
                 </div>
               ) : (
                 <div className="px-4 py-6 text-center">
-                  <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-50">
+                  <div className="text-xs font-black uppercase tracking-widest text-muted-foreground opacity-50">
                     Nenhum sinal encontrado
                   </div>
                 </div>
@@ -118,11 +118,11 @@ export function MapSearchPanel({ allTrackingData, trackingCount, onFocusTracking
         <div className="flex flex-col">
           <div className="flex items-baseline gap-1.5">
             <span className="text-xl font-black italic text-foreground tracking-tighter">{trackingCount}</span>
-            <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-80">Drivers</span>
+            <span className="text-xs font-black text-muted-foreground uppercase tracking-widest opacity-80">Drivers</span>
           </div>
           <div className="flex items-center gap-1.5">
             <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-            <span className="text-[9px] font-bold text-success/80 uppercase tracking-tighter italic">Rede Estável</span>
+            <span className="text-xs font-bold text-success/80 uppercase tracking-tighter italic">Rede Estável</span>
           </div>
         </div>
         <div className="h-8 w-px bg-white/5 mx-1" />

@@ -13,9 +13,9 @@ import {
   Activity, AlertTriangle, Clock, Database, RefreshCw,
   Zap, Trash2, Download, FileText, CalendarIcon,
 } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { ContractVersionUsagePanel } from "@/components/admin/telemetry/ContractVersionUsagePanel";
+import { QueryState } from '@/components/ui/query-state';
 import { toast } from "sonner";
 import { DayPicker } from "react-day-picker";
 import { cn } from "@/lib/utils";
@@ -244,13 +244,13 @@ export default function AdminTelemetriaPage() {
   const getSeverityBadge = (severity: string) => {
     switch (severity) {
       case "very_slow":
-        return <Badge variant="destructive" className="text-[10px]">🔴 Muito Lenta</Badge>;
+        return <Badge variant="destructive" className="text-xs">🔴 Muito Lenta</Badge>;
       case "slow":
-        return <Badge variant="outline" className="text-[10px] border-yellow-500/50 text-yellow-600 bg-yellow-500/10">🟡 Lenta</Badge>;
+        return <Badge variant="outline" className="text-xs border-yellow-500/50 text-yellow-600 bg-yellow-500/10">🟡 Lenta</Badge>;
       case "error":
-        return <Badge variant="destructive" className="text-[10px]">❌ Erro</Badge>;
+        return <Badge variant="destructive" className="text-xs">❌ Erro</Badge>;
       default:
-        return <Badge variant="secondary" className="text-[10px]">{severity}</Badge>;
+        return <Badge variant="secondary" className="text-xs">{severity}</Badge>;
     }
   };
 
@@ -294,7 +294,7 @@ export default function AdminTelemetriaPage() {
             </div>
             <div>
               <p className="text-2xl font-bold">{verySlow}</p>
-              <p className="text-[11px] text-muted-foreground">Muito Lentas (&gt;8s)</p>
+              <p className="text-xs text-muted-foreground">Muito Lentas (&gt;8s)</p>
             </div>
           </CardContent>
         </Card>
@@ -305,7 +305,7 @@ export default function AdminTelemetriaPage() {
             </div>
             <div>
               <p className="text-2xl font-bold">{slow}</p>
-              <p className="text-[11px] text-muted-foreground">Lentas (&gt;3s)</p>
+              <p className="text-xs text-muted-foreground">Lentas (&gt;3s)</p>
             </div>
           </CardContent>
         </Card>
@@ -316,7 +316,7 @@ export default function AdminTelemetriaPage() {
             </div>
             <div>
               <p className="text-2xl font-bold">{errors}</p>
-              <p className="text-[11px] text-muted-foreground">Erros</p>
+              <p className="text-xs text-muted-foreground">Erros</p>
             </div>
           </CardContent>
         </Card>
@@ -327,7 +327,7 @@ export default function AdminTelemetriaPage() {
             </div>
             <div>
               <p className="text-2xl font-bold">{formatDuration(avgDuration)}</p>
-              <p className="text-[11px] text-muted-foreground">Média de duração</p>
+              <p className="text-xs text-muted-foreground">Média de duração</p>
             </div>
           </CardContent>
         </Card>
@@ -351,7 +351,7 @@ export default function AdminTelemetriaPage() {
                     <span className="text-xs text-muted-foreground">{stats.count}× alertas</span>
                     <span className="text-xs text-destructive">max {formatDuration(stats.maxMs)}</span>
                   </div>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     média: {formatDuration(Math.round(stats.totalMs / stats.count))}
                   </p>
                 </div>
@@ -442,25 +442,17 @@ export default function AdminTelemetriaPage() {
       {/* Table */}
       <Card>
         <CardContent className="p-0">
-          {isLoading ? (
-            <div className="p-4 space-y-3">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <Skeleton key={i} className="h-12 w-full" />
-              ))}
-            </div>
-          ) : error ? (
-            <div className="text-center py-16">
-              <AlertTriangle className="h-10 w-10 mx-auto mb-3 text-destructive" />
-              <p className="font-medium text-foreground">Não foi possível carregar a telemetria</p>
-              <p className="text-sm text-muted-foreground mt-1">{error.message}</p>
-              <Button variant="outline" size="sm" className="mt-4" onClick={() => refetch()}>Tentar novamente</Button>
-            </div>
-          ) : rows.length === 0 ? (
-            <div className="text-center py-16 text-muted-foreground">
-              <Activity className="h-12 w-12 mx-auto mb-3 opacity-30" />
-              <p className="font-medium">Nenhuma query lenta registrada</p>
-              <p className="text-sm mt-1">Isso é bom! O sistema está performando bem.</p>
-            </div>
+          {isLoading || error || rows.length === 0 ? (
+            <QueryState
+              isLoading={isLoading}
+              isError={!!error}
+              isEmpty={rows.length === 0}
+              error={error}
+              onRetry={() => { void refetch(); }}
+              loadingText="Carregando telemetria..."
+              errorText="Não foi possível carregar a telemetria"
+              emptyText="Nenhuma query lenta registrada — o sistema está performando bem."
+            />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm tabela-responsiva">
@@ -484,7 +476,7 @@ export default function AdminTelemetriaPage() {
                         {formatTime(row.created_at)}
                       </td>
                       <td data-label="Operação" className="p-3">
-                        <Badge variant="outline" className="text-[10px] font-mono">
+                        <Badge variant="outline" className="text-xs font-mono">
                           {row.operation}
                         </Badge>
                       </td>

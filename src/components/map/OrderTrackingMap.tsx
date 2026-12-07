@@ -300,7 +300,7 @@ export function OrderTrackingMap({ pickup, delivery, driver, expectedRoute, clas
           a atribuição é renderizada como texto fixo no canto. Com o canvas
           Google o provedor desenha a própria atribuição. */}
       {!useGoogle && (
-        <span className="pointer-events-none absolute bottom-0 right-0 rounded-tl bg-background/70 px-1 py-0.5 text-[10px] leading-none text-muted-foreground">
+        <span className="pointer-events-none absolute bottom-0 right-0 rounded-tl bg-background/70 px-1 py-0.5 text-xs leading-none text-muted-foreground">
           © Mapbox © OpenStreetMap
         </span>
       )}

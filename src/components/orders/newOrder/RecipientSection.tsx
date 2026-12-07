@@ -67,10 +67,10 @@ export function RecipientSection({
             }
           />
           {form.recipientPhone.length > 0 && !validation.valid && (
-            <p className="text-[11px] text-destructive">{validation.error}</p>
+            <p className="text-xs text-destructive">{validation.error}</p>
           )}
           {serverFieldError?.field === 'recipientPhone' && (
-            <p className="text-[11px] text-destructive" role="alert">
+            <p className="text-xs text-destructive" role="alert">
               Servidor rejeitou este número: {serverFieldError.message}
             </p>
           )}

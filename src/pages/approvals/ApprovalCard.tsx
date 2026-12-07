@@ -207,7 +207,7 @@ export const ApprovalCard = memo(function ApprovalCard({
                   )}
                   <p className={cn('text-base sm:text-xl font-bold', tone.text)}>{stat.value}</p>
                 </div>
-                <p className="text-[10px] sm:text-xs text-muted-foreground truncate">
+                <p className="text-xs sm:text-xs text-muted-foreground truncate">
                   <span className="sm:hidden">{stat.label}</span>
                   <span className="hidden sm:inline">{stat.fullLabel}</span>
                 </p>

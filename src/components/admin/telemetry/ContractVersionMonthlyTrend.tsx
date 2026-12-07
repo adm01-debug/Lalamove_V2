@@ -57,13 +57,13 @@ export function ContractVersionMonthlyTrend() {
               <XAxis
                 dataKey="month"
                 tickFormatter={formatMonth}
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 12 }}
                 className="text-muted-foreground"
               />
               <YAxis
                 domain={[0, 100]}
                 unit="%"
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 12 }}
                 className="text-muted-foreground"
               />
               <Tooltip

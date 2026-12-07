@@ -319,7 +319,7 @@ export function IncidentsPage() {
                       <p className={cn('text-lg md:text-2xl font-bold', `text-${stat.color}`)}>
                         {stat.value}
                       </p>
-                      <p className="text-[10px] md:text-xs text-muted-foreground truncate">
+                      <p className="text-xs md:text-xs text-muted-foreground truncate">
                         {stat.label}
                       </p>
                     </div>
@@ -428,7 +428,7 @@ export function IncidentsPage() {
                         </div>
                         <Badge
                           variant={severity.variant}
-                          className="shadow-sm text-[10px] px-1.5 shrink-0"
+                          className="shadow-sm text-xs px-1.5 shrink-0"
                         >
                           {severity.label}
                         </Badge>
@@ -447,19 +447,19 @@ export function IncidentsPage() {
                       </p>
                       <div className="flex items-center justify-between pt-1">
                         <div className="flex items-center gap-2">
-                          <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                          <div className="flex items-center gap-1 text-xs text-muted-foreground">
                             <Clock className="w-3 h-3" />
                             {format(incident.createdAt, 'dd/MM HH:mm', { locale: ptBR })}
                           </div>
                           {incident.resolved ? (
-                            <Badge variant="success" className="shadow-sm text-[10px] px-1.5">
+                            <Badge variant="success" className="shadow-sm text-xs px-1.5">
                               <CheckCircle2 className="w-3 h-3 mr-0.5" />
                               Resolvido
                             </Badge>
                           ) : (
                             <Badge
                               variant="warning"
-                              className="shadow-sm text-[10px] px-1.5 animate-pulse"
+                              className="shadow-sm text-xs px-1.5 animate-pulse"
                             >
                               <Clock className="w-3 h-3 mr-0.5" />
                               Aberto

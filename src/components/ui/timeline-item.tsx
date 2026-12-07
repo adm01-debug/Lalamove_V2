@@ -220,7 +220,7 @@ export function TimelineItem({
               {event.priority && event.priority !== 'low' && (
                 <Badge
                   variant="secondary"
-                  className={cn('text-[10px] px-1.5 py-0', priorityStyles[event.priority])}
+                  className={cn('text-xs px-1.5 py-0', priorityStyles[event.priority])}
                 >
                   {event.priority === 'critical'
                     ? '🔴 Crítico'
@@ -233,7 +233,7 @@ export function TimelineItem({
                 <Badge
                   variant="outline"
                   className={cn(
-                    'text-[10px] px-1.5 py-0',
+                    'text-xs px-1.5 py-0',
                     event.status === 'completed' && 'border-emerald-500 text-emerald-600',
                     event.status === 'failed' && 'border-red-500 text-red-600',
                     event.status === 'in_progress' && 'border-blue-500 text-blue-600',
@@ -263,7 +263,7 @@ export function TimelineItem({
                     className="w-4 h-4 rounded-full"
                   />
                 ) : (
-                  <div className="w-4 h-4 rounded-full bg-muted flex items-center justify-center text-[10px] font-medium">
+                  <div className="w-4 h-4 rounded-full bg-muted flex items-center justify-center text-xs font-medium">
                     {event.user.name.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -328,7 +328,7 @@ export function TimelineItem({
         {event.tags && event.tags.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {event.tags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="text-[10px] px-1.5 py-0">
+              <Badge key={tag} variant="secondary" className="text-xs px-1.5 py-0">
                 #{tag}
               </Badge>
             ))}

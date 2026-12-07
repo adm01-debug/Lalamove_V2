@@ -261,12 +261,12 @@ export function SLADashboardPage() {
                 <XAxis 
                   dataKey="hour" 
                   stroke="hsl(var(--muted-foreground))"
-                  fontSize={10}
+                  fontSize={12}
                   tickLine={false}
                 />
                 <YAxis 
                   stroke="hsl(var(--muted-foreground))"
-                  fontSize={10}
+                  fontSize={12}
                   tickLine={false}
                   axisLine={false}
                 />

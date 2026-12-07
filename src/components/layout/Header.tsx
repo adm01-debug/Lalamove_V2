@@ -170,7 +170,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
             </button>
             <kbd
               aria-hidden="true"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center gap-0.5 rounded-md border border-border/50 bg-background/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center gap-0.5 rounded-md border border-border/50 bg-background/60 px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground"
             >
               {shortcutSymbol}K
             </kbd>
@@ -328,7 +328,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                                   </h4>
                                   <Badge 
                                     variant={alert.severity === 'CRITICAL' ? 'destructive' : alert.severity === 'WARNING' ? 'default' : 'secondary'}
-                                    className="text-[10px] px-1.5 py-0 flex-shrink-0"
+                                    className="text-xs px-1.5 py-0 flex-shrink-0"
                                   >
                                     {alert.severity}
                                   </Badge>
@@ -337,7 +337,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                                   {alert.message}
                                 </p>
                                 <div className="flex items-center justify-between mt-2">
-                                  <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                                  <div className="flex items-center gap-1 text-xs text-muted-foreground">
                                     <Clock className="w-3 h-3" />
                                     {formatDistanceToNow(alert.createdAt, { addSuffix: true, locale: ptBR })}
                                   </div>

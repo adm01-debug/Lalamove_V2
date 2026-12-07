@@ -22,7 +22,7 @@ export function LiveMapMetricsHud({
             <Activity className="w-5 h-5 text-primary animate-pulse" />
           </div>
           <div>
-            <p className="text-[10px] font-black text-primary/60 uppercase tracking-widest">
+            <p className="text-xs font-black text-primary/60 uppercase tracking-widest">
               Global Status
             </p>
             <h4 className="text-sm font-black text-foreground tracking-tighter uppercase italic">
@@ -32,13 +32,13 @@ export function LiveMapMetricsHud({
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <p className="text-[9px] font-bold text-muted-foreground uppercase mb-1">Ativos</p>
+            <p className="text-xs font-bold text-muted-foreground uppercase mb-1">Ativos</p>
             <p className="text-xl font-black italic">
               {String(trackingData.length).padStart(2, '0')}
             </p>
           </div>
           <div>
-            <p className="text-[9px] font-bold text-muted-foreground uppercase mb-1">Alertas</p>
+            <p className="text-xs font-bold text-muted-foreground uppercase mb-1">Alertas</p>
             <p className="text-xl font-black italic text-destructive">
               {String(offRouteAlerts.size + stoppedAlerts.size).padStart(2, '0')}
             </p>
@@ -49,7 +49,7 @@ export function LiveMapMetricsHud({
       <div className="bg-background/40 backdrop-blur-xl border border-white/10 p-3 rounded-xl shadow-2xl pointer-events-auto flex items-center gap-4">
         <div className="flex items-center gap-2" title="Velocidade média da frota ativa">
           <Zap className="w-4 h-4 text-sky-400" />
-          <span className="text-[11px] font-black italic tracking-tighter">
+          <span className="text-xs font-black italic tracking-tighter">
             {(() => {
               const moving = trackingData.filter((t) => (t.speed ?? 0) > 0);
               if (moving.length === 0) return '—';
@@ -61,7 +61,7 @@ export function LiveMapMetricsHud({
         <div className="w-px h-4 bg-white/10" />
         <div className="flex items-center gap-2" title="Motoristas parados no momento">
           <Compass className="w-4 h-4 text-slate-300" />
-          <span className="text-[11px] font-black italic tracking-tighter">
+          <span className="text-xs font-black italic tracking-tighter">
             {String(stoppedAlerts.size).padStart(2, '0')} PARADOS
           </span>
         </div>

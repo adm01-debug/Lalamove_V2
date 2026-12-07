@@ -275,7 +275,7 @@ export function AddressAutocomplete({
           {/* Endereços já usados (etapa 41) — zero chamada ao provedor */}
           {frequentMatches.length > 0 && (
             <>
-              <div className="px-3 py-1.5 text-[10px] uppercase tracking-wider text-muted-foreground font-semibold bg-muted/30 border-b border-border/30">
+              <div className="px-3 py-1.5 text-xs uppercase tracking-wider text-muted-foreground font-semibold bg-muted/30 border-b border-border/30">
                 Já usados ({frequentMatches.length})
               </div>
               {frequentMatches.map((item) => (
@@ -289,7 +289,7 @@ export function AddressAutocomplete({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span title={item.address} className="font-medium text-sm text-foreground truncate">{item.address}</span>
-                    <Badge variant="outline" className="text-[10px] px-1.5 py-0 gap-1 flex-shrink-0">
+                    <Badge variant="outline" className="text-xs px-1.5 py-0 gap-1 flex-shrink-0">
                       <MapPin className="w-3 h-3" />
                       {item.hits}x
                     </Badge>
@@ -302,7 +302,7 @@ export function AddressAutocomplete({
           {/* CRM Results */}
           {crmResults.length > 0 && (
             <>
-              <div className="px-3 py-1.5 text-[10px] uppercase tracking-wider text-muted-foreground font-semibold bg-muted/30 border-b border-border/30">
+              <div className="px-3 py-1.5 text-xs uppercase tracking-wider text-muted-foreground font-semibold bg-muted/30 border-b border-border/30">
                 CRM / Cadastro
               </div>
               {crmResults.map((result) => (
@@ -318,7 +318,7 @@ export function AddressAutocomplete({
                     <span className="font-medium text-sm text-foreground truncate">
                       {result.display_name}
                     </span>
-                    <Badge variant="outline" className="text-[10px] px-1.5 py-0 gap-1 flex-shrink-0">
+                    <Badge variant="outline" className="text-xs px-1.5 py-0 gap-1 flex-shrink-0">
                       {SOURCE_ICONS[result.source_table as AddressSourceTable]}
                       {SOURCE_LABELS[result.source_table as AddressSourceTable]}
                     </Badge>
@@ -337,7 +337,7 @@ export function AddressAutocomplete({
           {/* Mapbox Search Box Results */}
           {mapboxResults.length > 0 && (
             <>
-              <div className="px-3 py-1.5 text-[10px] uppercase tracking-wider text-muted-foreground font-semibold bg-muted/30 border-b border-border/30">
+              <div className="px-3 py-1.5 text-xs uppercase tracking-wider text-muted-foreground font-semibold bg-muted/30 border-b border-border/30">
                 Mapbox Search Box
               </div>
               {mapboxResults.map((suggestion) => (
@@ -359,7 +359,7 @@ export function AddressAutocomplete({
                         {suggestion.secondary_text}
                       </p>
                     </div>
-                    <Badge variant="outline" className="text-[10px] px-1.5 py-0 flex-shrink-0">
+                    <Badge variant="outline" className="text-xs px-1.5 py-0 flex-shrink-0">
                       {suggestion.type || 'local'}
                     </Badge>
                     {/* Etapa 316 do plano Mapbox: a origem do resultado precisa
@@ -368,7 +368,7 @@ export function AddressAutocomplete({
                         provedor respondeu (nem conferir a fatura). */}
                     <Badge
                       variant="secondary"
-                      className="text-[10px] px-1.5 py-0 flex-shrink-0 uppercase"
+                      className="text-xs px-1.5 py-0 flex-shrink-0 uppercase"
                       title={suggestion.provider === 'google' ? 'Google Maps' : 'Mapbox'}
                     >
                       {suggestion.provider === 'google' ? 'GOOGLE' : 'MAPBOX'}
@@ -380,7 +380,7 @@ export function AddressAutocomplete({
           )}
         </div>
           {mapboxResults.length > 0 && (
-            <p className="px-3 py-1 text-[10px] text-muted-foreground/70 bg-muted/20 border-t border-border/30">
+            <p className="px-3 py-1 text-xs text-muted-foreground/70 bg-muted/20 border-t border-border/30">
               © Mapbox © OpenStreetMap
             </p>
           )}

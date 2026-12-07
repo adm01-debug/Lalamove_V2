@@ -205,7 +205,7 @@ function MetricCard({ icon, label, value, hint, tone }: MetricCardProps) {
         <span>{label}</span>
       </div>
       <p className="text-2xl font-bold text-foreground tabular-nums">{value}</p>
-      <p className="text-[11px] text-muted-foreground">{hint}</p>
+      <p className="text-xs text-muted-foreground">{hint}</p>
     </div>
   );
 }

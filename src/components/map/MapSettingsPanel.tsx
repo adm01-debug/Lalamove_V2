@@ -151,8 +151,8 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
 
           <div className="bg-primary/5 rounded-lg p-2 border border-primary/10 mb-4 flex justify-between items-center">
             <div>
-              <div className="text-[8px] font-black uppercase text-primary/60 tracking-tighter">Contexto Ativo</div>
-              <div title={activeContext} className="text-[10px] font-bold truncate uppercase max-w-[150px]">{activeContext}</div>
+              <div className="text-xs font-black uppercase text-primary/60 tracking-tighter">Contexto Ativo</div>
+              <div title={activeContext} className="text-xs font-bold truncate uppercase max-w-[150px]">{activeContext}</div>
             </div>
             {loading && <RefreshCw className="w-3 h-3 animate-spin text-primary" />}
           </div>
@@ -160,12 +160,12 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
           <div className="space-y-4">
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase">
+                <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase">
                   <Ruler className="w-3 h-3" />
                   Desvio de Rota (m)
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-black text-primary font-mono">{offRouteThreshold}M</span>
+                  <span className="text-xs font-black text-primary font-mono">{offRouteThreshold}M</span>
                   <Button 
                     variant="ghost" 
                     size="icon" 
@@ -185,7 +185,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
                 step={50} 
                 onValueChange={(val) => setOffRouteThreshold(val[0])}
               />
-              <div className="flex justify-between text-[8px] text-muted-foreground font-mono">
+              <div className="flex justify-between text-xs text-muted-foreground font-mono">
                 <span>100M</span>
                 <span>2000M</span>
               </div>
@@ -193,12 +193,12 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
 
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase">
+                <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase">
                   <Clock className="w-3 h-3" />
                   Tempo de Parada (min)
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-black text-primary font-mono">{stoppedThreshold}MIN</span>
+                  <span className="text-xs font-black text-primary font-mono">{stoppedThreshold}MIN</span>
                   <Button 
                     variant="ghost" 
                     size="icon" 
@@ -218,7 +218,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
                 step={1} 
                 onValueChange={(val) => setStoppedThreshold(val[0])}
               />
-              <div className="flex justify-between text-[8px] text-muted-foreground font-mono">
+              <div className="flex justify-between text-xs text-muted-foreground font-mono">
                 <span>5MIN</span>
                 <span>60MIN</span>
               </div>
@@ -226,12 +226,12 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
 
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase">
+                <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase">
                   <ShieldCheck className="w-3 h-3" />
                   Raio Geofence Entrega (m)
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-black text-primary font-mono">{geofenceRadius}M</span>
+                  <span className="text-xs font-black text-primary font-mono">{geofenceRadius}M</span>
                   <Button 
                     variant="ghost" 
                     size="icon" 
@@ -251,14 +251,14 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
                 step={50} 
                 onValueChange={(val) => setGeofenceRadius(val[0])}
               />
-              <div className="flex justify-between text-[8px] text-muted-foreground font-mono">
+              <div className="flex justify-between text-xs text-muted-foreground font-mono">
                 <span>50M</span>
                 <span>2000M</span>
               </div>
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase">
+              <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase">
                 <Settings className="w-3 h-3" />
                 Densidade dos Marcadores
               </div>
@@ -273,14 +273,14 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
                     role="radio"
                     aria-checked={markerDensity === value}
                     variant={markerDensity === value ? 'default' : 'outline'}
-                    className="h-7 text-[9px] font-black uppercase tracking-widest"
+                    className="h-7 text-xs font-black uppercase tracking-widest"
                     onClick={() => setMarkerDensity(value)}
                   >
                     {label}
                   </Button>
                 ))}
               </div>
-              <p className="text-[8px] text-muted-foreground leading-tight">
+              <p className="text-xs text-muted-foreground leading-tight">
                 O modo compacto reduz rótulos e o tamanho dos ícones para melhor leitura com muitos motoristas.
               </p>
             </div>
@@ -289,7 +289,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
           
           <div className="flex gap-2 pt-2">
             <Button 
-              className="flex-1 h-8 text-[9px] font-black uppercase tracking-widest gap-2"
+              className="flex-1 h-8 text-xs font-black uppercase tracking-widest gap-2"
               onClick={handleSave}
               disabled={saving || loading}
             >
@@ -315,7 +315,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
             </Button>
           </div>
 
-          <div className="pt-2 border-t border-white/5 text-[8px] font-bold text-muted-foreground text-center uppercase tracking-widest">
+          <div className="pt-2 border-t border-white/5 text-xs font-bold text-muted-foreground text-center uppercase tracking-widest">
             Ajustes de Precisão Guardian 10/10
           </div>
         </div>

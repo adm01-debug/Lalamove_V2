@@ -45,12 +45,12 @@ export function TilequeryTab() {
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-foreground">{f.properties?.tilequery?.layer || f.properties?.class || 'Feature'}</p>
                   <div className="flex flex-wrap gap-2 mt-1">
-                    {f.properties?.tilequery?.distance != null && <Badge variant="secondary" className="text-[10px]">{Math.round(f.properties.tilequery.distance)}m</Badge>}
-                    {f.properties?.type && <Badge variant="outline" className="text-[10px]">{f.properties.type}</Badge>}
+                    {f.properties?.tilequery?.distance != null && <Badge variant="secondary" className="text-xs">{Math.round(f.properties.tilequery.distance)}m</Badge>}
+                    {f.properties?.type && <Badge variant="outline" className="text-xs">{f.properties.type}</Badge>}
                     {f.properties?.name && <span className="text-xs text-muted-foreground">{f.properties.name}</span>}
                   </div>
                   {f.geometry?.coordinates && !Array.isArray(f.geometry.coordinates[0]) && (
-                    <p className="text-[10px] text-muted-foreground mt-1 font-mono">[{(f.geometry.coordinates as [number, number])[0]?.toFixed(5)}, {(f.geometry.coordinates as [number, number])[1]?.toFixed(5)}]</p>
+                    <p className="text-xs text-muted-foreground mt-1 font-mono">[{(f.geometry.coordinates as [number, number])[0]?.toFixed(5)}, {(f.geometry.coordinates as [number, number])[1]?.toFixed(5)}]</p>
                   )}
                 </div>
               </div>

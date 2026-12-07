@@ -136,7 +136,7 @@ export default function ContactsPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span title={c.name} className="font-medium text-foreground truncate">{c.name}</span>
-                        <Badge variant="secondary" className="text-[10px]">
+                        <Badge variant="secondary" className="text-xs">
                           {KIND_LABEL[c.kind]}
                         </Badge>
                         <span className="text-xs text-muted-foreground">

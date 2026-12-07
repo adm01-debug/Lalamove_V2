@@ -206,7 +206,7 @@ export function UrgencyIndicator({
           variant={
             urgencyLevel === 'attention' ? 'warning' : urgencyLevel === 'urgent' ? 'info' : 'destructive'
           } 
-          className="ml-1 text-[10px] px-1.5 py-0"
+          className="ml-1 text-xs px-1.5 py-0"
         >
           {config.shortLabel}
         </Badge>
@@ -235,7 +235,7 @@ export function PriorityBadge({ priority, className, size = 'md' }: PriorityBadg
   const isCritical = priority === 'CRITICAL' || priority === 'URGENT';
 
   const sizeClasses = {
-    sm: 'text-[10px] px-1.5 py-0.5',
+    sm: 'text-xs px-1.5 py-0.5',
     md: 'text-xs px-2 py-1',
     lg: 'text-sm px-3 py-1.5',
   };

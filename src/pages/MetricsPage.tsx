@@ -214,7 +214,7 @@ export function MetricsPage() {
               <Card variant="glass" hover="lift" className="overflow-hidden">
                 <div className={cn("h-1 bg-gradient-to-r", `from-${kpi.color} to-${kpi.color}/50`)} />
                 <CardHeader className="flex flex-row items-center justify-between p-3 md:p-4 pb-1 md:pb-2">
-                  <CardTitle title={kpi.title} className="text-[10px] md:text-sm font-medium text-muted-foreground truncate">{kpi.title}</CardTitle>
+                  <CardTitle title={kpi.title} className="text-xs md:text-sm font-medium text-muted-foreground truncate">{kpi.title}</CardTitle>
                   <div className={cn("p-1.5 md:p-2 rounded-lg shrink-0", `bg-${kpi.color}/10`)}>
                     <kpi.icon className={cn("h-3.5 w-3.5 md:h-4 md:w-4", `text-${kpi.color}`)} />
                   </div>
@@ -228,7 +228,7 @@ export function MetricsPage() {
                   >
                     {kpi.value}
                   </motion.div>
-                  <p title={kpi.subtitle} className="text-[10px] md:text-xs text-muted-foreground mt-0.5 md:mt-1 truncate">{kpi.subtitle}</p>
+                  <p title={kpi.subtitle} className="text-xs md:text-xs text-muted-foreground mt-0.5 md:mt-1 truncate">{kpi.subtitle}</p>
                 </CardContent>
               </Card>
             </motion.div>
@@ -293,7 +293,7 @@ export function MetricsPage() {
                 </div>
                 <div className="flex flex-wrap gap-1.5 md:gap-2 mt-3 md:mt-4 justify-center">
                   {riskData.map((item) => (
-                    <Badge key={item.name} style={{ backgroundColor: item.color }} className="text-white shadow-sm text-[10px] md:text-xs">
+                    <Badge key={item.name} style={{ backgroundColor: item.color }} className="text-white shadow-sm text-xs md:text-xs">
                       {item.name}: {item.value}
                     </Badge>
                   ))}
@@ -319,8 +319,8 @@ export function MetricsPage() {
                   {statusData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={statusData} layout="vertical">
-                        <XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={10} />
-                        <YAxis type="category" dataKey="name" width={60} stroke="hsl(var(--muted-foreground))" fontSize={10} />
+                        <XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                        <YAxis type="category" dataKey="name" width={60} stroke="hsl(var(--muted-foreground))" fontSize={12} />
                         <Tooltip 
                           contentStyle={{ 
                             backgroundColor: 'hsl(var(--background))', 

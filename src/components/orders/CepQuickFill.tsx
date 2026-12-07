@@ -85,17 +85,17 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
         </Button>
       </div>
-      {error && <p className="text-[11px] text-destructive">{error}</p>}
+      {error && <p className="text-xs text-destructive">{error}</p>}
       {base && (
         <div className="space-y-2">
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {base.logradouro ? `${base.logradouro}, ` : ''}
             {base.bairro ? `${base.bairro}, ` : ''}
             {base.cidade} - {base.uf}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div className="space-y-1">
-              <Label className="text-[11px]">Número</Label>
+              <Label className="text-xs">Número</Label>
               <Input
                 value={number}
                 onChange={(e) => handleDetails(e.target.value.replace(/[^\w\s\-/]/g, '').slice(0, 10), complement)}
@@ -104,7 +104,7 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
               />
             </div>
             <div className="space-y-1 col-span-2">
-              <Label className="text-[11px]">Complemento (opcional)</Label>
+              <Label className="text-xs">Complemento (opcional)</Label>
               <Input
                 value={complement}
                 onChange={(e) => handleDetails(number, e.target.value.slice(0, 60))}

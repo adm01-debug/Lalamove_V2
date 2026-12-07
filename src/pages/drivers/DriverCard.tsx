@@ -133,17 +133,17 @@ export const DriverCard = memo(forwardRef<HTMLDivElement, DriverCardProps>(funct
               <div className="text-center">
                 <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1"><Package className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" /></div>
                 <p className="text-base sm:text-lg font-bold text-foreground">{driver.totalDeliveries}</p>
-                <p className="text-[10px] sm:text-xs text-muted-foreground">Entregas</p>
+                <p className="text-xs sm:text-xs text-muted-foreground">Entregas</p>
               </div>
               <div className="text-center border-x border-border/50">
                 <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1"><Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-warning fill-warning" /></div>
                 <p className="text-base sm:text-lg font-bold text-foreground">{driver.rating.toFixed(1)}</p>
-                <p className="text-[10px] sm:text-xs text-muted-foreground">Nota</p>
+                <p className="text-xs sm:text-xs text-muted-foreground">Nota</p>
               </div>
               <div className="text-center">
                 <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1"><TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-success" /></div>
                 <p className="text-base sm:text-lg font-bold text-success">{completionRate}%</p>
-                <p className="text-[10px] sm:text-xs text-muted-foreground">Taxa</p>
+                <p className="text-xs sm:text-xs text-muted-foreground">Taxa</p>
               </div>
             </div>
             <AnimatePresence>

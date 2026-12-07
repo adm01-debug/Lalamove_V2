@@ -172,7 +172,7 @@ export function DashboardHeroSection({ stats, isLoading, ordersByDay }: Dashboar
             <p className="text-xs text-muted-foreground truncate">Aprovações</p>
             <div className="flex items-center gap-2">
               <span className="text-lg font-bold">{stats.pendingApprovals}</span>
-              {stats.pendingApprovals > 5 && <Badge variant="warning" className="text-[10px] px-1.5">urgente</Badge>}
+              {stats.pendingApprovals > 5 && <Badge variant="warning" className="text-xs px-1.5">urgente</Badge>}
             </div>
           </div>
         </motion.div>
@@ -196,7 +196,7 @@ export function DashboardHeroSection({ stats, isLoading, ordersByDay }: Dashboar
             <p className="text-xs text-muted-foreground truncate">Motoristas</p>
             <div className="flex items-center gap-2">
               <span className="text-lg font-bold">{stats.activeDrivers}</span>
-              <Badge variant="success" className="text-[10px] px-1.5">online</Badge>
+              <Badge variant="success" className="text-xs px-1.5">online</Badge>
             </div>
           </div>
         </motion.div>

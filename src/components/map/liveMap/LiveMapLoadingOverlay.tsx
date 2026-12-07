@@ -13,7 +13,7 @@ export function LiveMapLoadingOverlay({ show }: { show: boolean }) {
           <Loader2 className="w-8 h-8 text-primary animate-spin" />
         </div>
       </div>
-      <p className="mt-4 text-[10px] font-black uppercase tracking-[0.3em] text-primary/60 animate-pulse">
+      <p className="mt-4 text-xs font-black uppercase tracking-[0.3em] text-primary/60 animate-pulse">
         Establishing Satellite Link...
       </p>
     </div>

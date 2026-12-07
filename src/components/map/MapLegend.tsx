@@ -21,11 +21,11 @@ export function MapLegend({ vehicleCounts }: MapLegendProps) {
             <div key={level} className="flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className={`flex items-center justify-center w-3.5 h-3.5 text-[9px] leading-none font-black ${status.text} ${level !== 'operational' ? 'animate-pulse' : ''}`}
+                className={`flex items-center justify-center w-3.5 h-3.5 text-xs leading-none font-black ${status.text} ${level !== 'operational' ? 'animate-pulse' : ''}`}
               >
                 {STATUS_GLYPH[level]}
               </span>
-              <span className="text-[10px] font-black uppercase tracking-widest text-foreground/80">
+              <span className="text-xs font-black uppercase tracking-widest text-foreground/80">
                 {status.label}
               </span>
             </div>
@@ -39,7 +39,7 @@ export function MapLegend({ vehicleCounts }: MapLegendProps) {
         animate={{ opacity: 1, x: 0 }}
         className="absolute bottom-28 left-6 z-10 glass-card p-4 rounded-xl border-primary/20 bg-background/40 backdrop-blur-xl shadow-2xl min-w-[160px]"
       >
-        <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-3 border-b border-white/5 pb-2">Frota Ativa</div>
+        <div className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-3 border-b border-white/5 pb-2">Frota Ativa</div>
         <div className="space-y-3">
           {Object.entries(vehicleCounts).map(([type, count]) => (
             <div key={type} className="flex items-center justify-between group">
@@ -50,7 +50,7 @@ export function MapLegend({ vehicleCounts }: MapLegendProps) {
                 >
                   {vehicleIcons[type]}
                 </div>
-                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-tighter">
                   {type === 'MOTORCYCLE' ? 'Motos' : type === 'CAR' ? 'Carros' : type === 'VAN' ? 'Vans' : type === 'TRUCK' ? 'Caminhões' : type}
                 </span>
               </div>
@@ -58,21 +58,21 @@ export function MapLegend({ vehicleCounts }: MapLegendProps) {
             </div>
           ))}
           {Object.keys(vehicleCounts).length === 0 && (
-            <span className="text-[10px] font-bold text-muted-foreground uppercase italic opacity-50">Nenhum veículo em operação</span>
+            <span className="text-xs font-bold text-muted-foreground uppercase italic opacity-50">Nenhum veículo em operação</span>
           )}
         </div>
 
         <div className="mt-4 pt-3 border-t border-white/5 space-y-2">
-          <div className="flex items-center justify-between text-[10px] font-bold text-muted-foreground">
+          <div className="flex items-center justify-between text-xs font-bold text-muted-foreground">
             <div className="flex items-center gap-2">
-              <div className="w-5 h-5 bg-success/20 rounded flex items-center justify-center text-[10px]">📦</div>
+              <div className="w-5 h-5 bg-success/20 rounded flex items-center justify-center text-xs">📦</div>
               <span>COLETAS</span>
             </div>
             <span className="text-success">OK</span>
           </div>
-          <div className="flex items-center justify-between text-[10px] font-bold text-muted-foreground">
+          <div className="flex items-center justify-between text-xs font-bold text-muted-foreground">
             <div className="flex items-center gap-2">
-              <div className="w-5 h-5 bg-destructive/20 rounded flex items-center justify-center text-[10px]">📍</div>
+              <div className="w-5 h-5 bg-destructive/20 rounded flex items-center justify-center text-xs">📍</div>
               <span>ENTREGAS</span>
             </div>
             <span className="text-destructive">LIVE</span>

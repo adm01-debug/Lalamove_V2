@@ -47,6 +47,28 @@ describe("etapas 129/130/131 - guardas de acessibilidade estatica", () => {
     expect(semAlt).toEqual([]);
   });
 
+  it("nenhuma fonte abaixo de 12 px via classe Tailwind", () => {
+    // Etapa 120: abaixo de 12 px o texto deixa de ser legivel no celular.
+    // Excecao documentada: os rotulos de anotacao do `sparkline` sao SVG de um
+    // grafico de ~40 px de altura, com o mesmo numero escrito no cartao.
+    expect(linhasCom(/text-\[(?:[0-9]|1[01])px\]/)).toEqual([]);
+  });
+
+  it("nenhuma fonte abaixo de 12 px via fontSize de grafico", () => {
+    // Excecoes: rotulos do `sparkline` (SVG de ~40 px) e o `fontSize: 7` da
+    // tabela exportada em PDF (`cellPadding`), que nao e tela.
+    const pequenas = listarTsx(SRC).flatMap((caminho) => {
+      const conteudo = readFileSync(caminho, "utf8");
+      return conteudo
+        .split("\n")
+        .map((linha, indice) => ({ linha, numero: indice + 1 }))
+        .filter(({ linha }) => /fontSize: (?:[0-9]|1[01])(?=[\s,}])/.test(linha) || /fontSize=\{(?:[0-9]|1[01])\}/.test(linha))
+        .filter(({ linha }) => !/cellPadding/.test(linha) && !/fontSize="(?:[0-9]|1[01])"/.test(linha))
+        .map(({ linha, numero }) => `${caminho.replace(SRC, "src")}:${numero} ${linha.trim()}`);
+    });
+    expect(pequenas).toEqual([]);
+  });
+
   it("index.html permite zoom no celular", () => {
     const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
     expect(html).not.toMatch(/maximum-scale/);

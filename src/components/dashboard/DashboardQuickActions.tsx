@@ -92,7 +92,7 @@ export function QuickActionsPanel({ pendingApprovals, activeAlerts, className }:
                   {action.count !== undefined && action.count > 0 && (
                     <Badge 
                       variant={action.urgent ? "destructive" : "secondary"} 
-                      className="ml-auto text-[10px] px-1.5"
+                      className="ml-auto text-xs px-1.5"
                     >
                       {action.count}
                     </Badge>

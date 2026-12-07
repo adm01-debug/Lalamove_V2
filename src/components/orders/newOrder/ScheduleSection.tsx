@@ -24,10 +24,10 @@ export function ScheduleSection({ form, setField, scheduleValidation }: Schedule
         max={toLocalInputValue(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000))}
       />
       {form.scheduleAt && !scheduleValidation.valid && (
-        <p className="text-[11px] text-destructive">{scheduleValidation.error}</p>
+        <p className="text-xs text-destructive">{scheduleValidation.error}</p>
       )}
       {form.scheduleAt && scheduleValidation.valid && (
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           Coleta agendada para {new Date(form.scheduleAt).toLocaleString('pt-BR')} — enviado como UTC ISO-8601 à Lalamove.
         </p>
       )}

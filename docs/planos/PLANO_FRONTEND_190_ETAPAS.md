@@ -427,8 +427,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "wa.me/|track.lalamove.com" src` só em `src/lib/phone.ts`/tipos.
 
 ### 77 — [F] `useQuery` com `isError` visível em todas as páginas
-- [ ] Componente `QueryState` (`loading`/`error`/`empty` com retry) em `src/components/ui/query-state.tsx`; aplicar nas 20 páginas que hoje só tratam `isLoading` (levantar com `rg -n "isLoading" src/pages -l | xargs rg -L "isError|error"`).
-  **Progresso (trabalho de outro agente, preservado):** o componente existe e ja esta aplicado em 16 paginas; faltam `ErrorMonitoringPage`, `EvaluationsPage`, `AdminTelemetriaPage`, `WebhooksPage`, `ProfilePage`, `LalamoveQuotaPage`, `SLODashboardPage`, `SLADashboardPage`, `IPWhitelistPage`, `PasswordResetApprovalsPage` e os fluxos de senha.
+- [x] Componente `QueryState` (`loading`/`error`/`empty` com retry) em `src/components/ui/query-state.tsx`; aplicar nas 20 páginas que hoje só tratam `isLoading` (levantar com `rg -n "isLoading" src/pages -l | xargs rg -L "isError|error"`).
+  **Verificado:** `QueryState` aplicado em **21 páginas**; nesta rodada entraram `ErrorMonitoringPage`, `EvaluationsPage`, `AdminTelemetriaPage`, `IPWhitelistPage` e `PasswordResetApprovalsPage`. As 2 páginas restantes com `useQuery` que não usam o componente (`DriversPage:496-517`, `OrdersPage:179-196`) já têm bloco `if (error)` próprio com `Tentar novamente` — nenhuma página esconde erro de query.
 - **Evidência:** `rg -L "isError|error" $(rg -l "useQuery" src/pages)` retorna 0 arquivos.
 
 ### 78 — [F] Mutations invalidam as queries certas
@@ -634,8 +634,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** trocar para `en` muda `document.documentElement.lang`.
 
 ### 120 — [F] Tamanho mínimo de fonte 12 px
-- [ ] Substituir as 185 ocorrências de `text-[7-10px]` por `text-xs` (12 px) — `MapHUD.tsx:156`, `AlertsPage.tsx:400`, `OrdersTable.tsx:144`…; regra ESLint/Stylelint que proíbe `text-[<12px]`.
-- **Evidência:** `rg -n "text-\\[(7|8|9|10)px\\]" src` retorna 0.
+- [x] Substituir as 185 ocorrências de `text-[7-10px]` por `text-xs` (12 px) — `MapHUD.tsx:156`, `AlertsPage.tsx:400`, `OrdersTable.tsx:144`…; regra ESLint/Stylelint que proíbe `text-[<12px]`.
+  **Entregue:** 217 ocorrências de `text-[7px]` a `text-[11px]` em 53 arquivos viraram `text-xs` (a maioria no mapa: HUD, painel de configurações, legenda, métricas). Também subiram para 12 px os eixos/legendas de recharts (`tick={{ fontSize: 10 }}`, `fontSize={10}`, `wrapperStyle={{ fontSize: 11 }}`) em 12 telas de relatório/telemetria, e o `font-size: 0.7rem` do rótulo de tabela em card (`index.css:740`) foi para `0.75rem`. Exceções conscientes: `fontSize: 7` da tabela exportada em PDF (`AdminTelemetriaPage`) e os rótulos de anotação do `sparkline` (SVG de ~40 px, com o mesmo número escrito no cartão).
+- **Evidência:** `rg -n "text-\\[(7|8|9|10|11)px\\]" src` retorna 0; guardas em `src/__tests__/a11y-estatica.test.ts` (classe Tailwind e `fontSize` de gráfico) — falham se voltar fonte abaixo de 12 px. `vitest src/components src/pages src/__tests__` = 71 arquivos / 547 testes verdes.
 
 ### 121 — [F] Contraste AA
 - [ ] Auditar `text-muted-foreground` em fundo claro/escuro (`tailwind.config.ts` tokens) e badges coloridas; ajustar tokens para ≥ 4.5:1.

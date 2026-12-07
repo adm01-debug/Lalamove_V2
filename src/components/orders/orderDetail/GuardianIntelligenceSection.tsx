@@ -29,7 +29,7 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
                       : ' Notificação manual configurada.'}
                   </p>
                 </div>
-                <Badge variant="outline" className="text-[10px] uppercase tracking-wider">
+                <Badge variant="outline" className="text-xs uppercase tracking-wider">
                   Ativo
                 </Badge>
               </div>
@@ -60,7 +60,7 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-6 text-[10px] px-2"
+                  className="h-6 text-xs px-2"
                   onClick={() => toast.info(`Contatando fornecedor: ${order.supplier_contact}`)}
                 >
                   Contatar via WhatsApp

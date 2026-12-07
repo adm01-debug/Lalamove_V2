@@ -122,17 +122,17 @@ function OrderCard({
                   {order.internalOrderId || order.lalamoveId}
                 </p>
                 <div className="flex gap-1">
-                  <Badge variant={status.variant} size="sm" dot={order.status === 'ON_GOING'} pulse={order.status === 'ON_GOING'} className="text-[10px] sm:text-xs">
+                  <Badge variant={status.variant} size="sm" dot={order.status === 'ON_GOING'} pulse={order.status === 'ON_GOING'} className="text-xs sm:text-xs">
                     {status.label}
                   </Badge>
                   {getGuardianAlert(order) && (
-                    <Badge variant={getGuardianAlert(order)!.variant} size="sm" pulse className="text-[10px] sm:text-xs">
+                    <Badge variant={getGuardianAlert(order)!.variant} size="sm" pulse className="text-xs sm:text-xs">
                       {getGuardianAlert(order)!.label}
                     </Badge>
                   )}
                 </div>
               </div>
-              <p className="text-[11px] sm:text-xs text-muted-foreground truncate mt-0.5">
+              <p className="text-xs sm:text-xs text-muted-foreground truncate mt-0.5">
                 {order.customerName}
               </p>
             </div>
@@ -140,7 +140,7 @@ function OrderCard({
           <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground flex-shrink-0" />
         </div>
         
-        <div className="mt-2.5 sm:mt-3 pt-2.5 sm:pt-3 border-t border-border/30 flex items-center justify-between text-[11px] sm:text-xs text-muted-foreground gap-2">
+        <div className="mt-2.5 sm:mt-3 pt-2.5 sm:pt-3 border-t border-border/30 flex items-center justify-between text-xs sm:text-xs text-muted-foreground gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             {order.estimatedDelivery && (
               <div className="flex items-center gap-1 shrink-0">
@@ -150,7 +150,7 @@ function OrderCard({
             )}
             {order.driverName && (
               <div className="flex items-center gap-1 min-w-0">
-                <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary flex items-center justify-center text-[9px] sm:text-[10px] font-medium shrink-0">
+                <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary flex items-center justify-center text-xs sm:text-xs font-medium shrink-0">
                   {order.driverName.split(' ').map(n => n[0]).join('').slice(0, 2)}
                 </div>
                 <span title={order.driverName.split(' ')[0]} className="truncate max-w-[60px] sm:max-w-[80px]">{order.driverName.split(' ')[0]}</span>

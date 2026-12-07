@@ -165,7 +165,7 @@ export function OrderGeoEvents({ orderId, driverId }: OrderGeoEventsProps) {
                 <span className="text-sm font-medium text-foreground">
                   {eventLabels[event.event_type] ?? event.event_type}
                 </span>
-                <Badge variant="outline" className={cn('text-[10px]', cfg.className)}>
+                <Badge variant="outline" className={cn('text-xs', cfg.className)}>
                   {cfg.label}
                 </Badge>
               </div>

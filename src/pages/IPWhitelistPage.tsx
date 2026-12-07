@@ -7,10 +7,9 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
-import { Shield, Plus, Trash2, Globe, Check, X, Network, RefreshCw, Edit2, AlertTriangle } from 'lucide-react';
+import { Shield, Plus, Trash2, Globe, Check, X, Network, RefreshCw, Edit2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PermissionGate } from '@/components/auth/PermissionGate';
-import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
@@ -18,6 +17,7 @@ import { z } from 'zod';
 import { ipWhitelistFormSchema, toStoredIp } from '@/lib/ipValidation';
 import { AddEditIPDialog, DeleteIPDialog } from './ip-whitelist/IPWhitelistDialogs';
 import { qk } from '@/lib/queryKeys';
+import { QueryState } from '@/components/ui/query-state';
 
 const ipSchema = ipWhitelistFormSchema;
 
@@ -104,9 +104,7 @@ export default function IPWhitelistPage() {
   if (isLoading) {
     return (
       <div className="container mx-auto p-6 space-y-6">
-        <Skeleton className="h-10 w-64" />
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">{[1, 2, 3].map(i => <Skeleton key={i} className="h-24" />)}</div>
-        <Skeleton className="h-96 w-full" />
+        <QueryState isLoading loadingText="Carregando whitelist de IPs..." />
       </div>
     );
   }
@@ -115,11 +113,13 @@ export default function IPWhitelistPage() {
     return (
       <div className="container mx-auto p-6 space-y-6">
         <Card>
-          <CardContent className="p-12 text-center">
-            <AlertTriangle className="h-12 w-12 mx-auto mb-4 text-destructive" />
-            <h3 className="font-semibold text-lg">Não foi possível carregar a whitelist de IPs</h3>
-            <p className="text-sm text-muted-foreground mt-1">{error.message}</p>
-            <Button variant="outline" size="sm" className="mt-4" onClick={() => refetch()}><RefreshCw className="h-4 w-4 mr-2" />Tentar novamente</Button>
+          <CardContent className="p-6">
+            <QueryState
+              isError
+              error={error}
+              onRetry={() => { void refetch(); }}
+              errorText="Não foi possível carregar a whitelist de IPs"
+            />
           </CardContent>
         </Card>
       </div>

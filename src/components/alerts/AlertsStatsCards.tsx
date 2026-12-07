@@ -130,7 +130,7 @@ export function AlertsStatsCards({
                   >
                     {stat.value}
                   </p>
-                  <p className="text-[9px] sm:text-xs text-muted-foreground">
+                  <p className="text-xs sm:text-xs text-muted-foreground">
                     <span className="sm:hidden">{stat.label}</span>
                     <span className="hidden sm:inline">{stat.fullLabel}</span>
                   </p>

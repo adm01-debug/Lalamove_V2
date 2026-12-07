@@ -32,7 +32,7 @@ export function GuardianSection({
         <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-background/50 border border-border/50">
           <div className="space-y-0.5">
             <Label className="text-sm font-medium">Notificar Fornecedor</Label>
-            <p className="text-[10px] text-muted-foreground">Aviso automático via WhatsApp/Bitrix</p>
+            <p className="text-xs text-muted-foreground">Aviso automático via WhatsApp/Bitrix</p>
           </div>
           <Checkbox
             checked={form.autoNotifySupplier}
@@ -55,7 +55,7 @@ export function GuardianSection({
         <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-background/50 border border-border/50">
           <div className="space-y-0.5">
             <Label className="text-sm font-medium">Foto Obrigatória (POD)</Label>
-            <p className="text-[10px] text-muted-foreground">Alerta crítico se não houver foto</p>
+            <p className="text-xs text-muted-foreground">Alerta crítico se não houver foto</p>
           </div>
           <Checkbox
             checked={form.requiresPod}
@@ -84,7 +84,7 @@ export function GuardianSection({
 
       {/* Etapa 90: override dos padrões globais de aviso por pedido. */}
       <div className="pt-2 border-t border-border/50 space-y-3">
-        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Avisos de aproximação</p>
+        <p className="text-xs uppercase tracking-wide text-muted-foreground">Avisos de aproximação</p>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
             <Label className="text-xs">Raio de aproximação (m)</Label>
@@ -98,7 +98,7 @@ export function GuardianSection({
               className={cn('h-8 text-xs', !approachRadiusValidation.valid && 'border-destructive')}
             />
             {!approachRadiusValidation.valid && (
-              <p className="text-[11px] text-destructive" role="alert">{approachRadiusValidation.error}</p>
+              <p className="text-xs text-destructive" role="alert">{approachRadiusValidation.error}</p>
             )}
           </div>
           <div className="space-y-1">
@@ -113,7 +113,7 @@ export function GuardianSection({
               className={cn('h-8 text-xs', !approachEtaValidation.valid && 'border-destructive')}
             />
             {!approachEtaValidation.valid && (
-              <p className="text-[11px] text-destructive" role="alert">{approachEtaValidation.error}</p>
+              <p className="text-xs text-destructive" role="alert">{approachEtaValidation.error}</p>
             )}
           </div>
         </div>
@@ -133,7 +133,7 @@ export function GuardianSection({
             </SelectContent>
           </Select>
         </div>
-        <p className="text-[10px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           Em branco, o pedido herda o padrão global configurado em Provedores de mapa.
         </p>
       </div>

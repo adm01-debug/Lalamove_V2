@@ -100,10 +100,10 @@ export function TelemetryCharts({ rows, timeFilter }: Props) {
           <ResponsiveContainer width="100%" height={220}>
             <AreaChart data={timelineData}>
               <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-              <XAxis dataKey="time" tick={{ fontSize: 10 }} />
-              <YAxis tick={{ fontSize: 10 }} allowDecimals={false} />
+              <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+              <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
               <Tooltip />
-              <Legend iconSize={10} wrapperStyle={{ fontSize: 11 }} />
+              <Legend iconSize={10} wrapperStyle={{ fontSize: 12 }} />
               <Area
                 type="monotone"
                 dataKey="muitoLentas"
@@ -145,10 +145,10 @@ export function TelemetryCharts({ rows, timeFilter }: Props) {
           <ResponsiveContainer width="100%" height={220}>
             <AreaChart data={durationData}>
               <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-              <XAxis dataKey="time" tick={{ fontSize: 10 }} />
-              <YAxis tick={{ fontSize: 10 }} tickFormatter={formatMs} />
+              <XAxis dataKey="time" tick={{ fontSize: 12 }} />
+              <YAxis tick={{ fontSize: 12 }} tickFormatter={formatMs} />
               <Tooltip formatter={(v) => formatMs(Number(v))} />
-              <Legend iconSize={10} wrapperStyle={{ fontSize: 11 }} />
+              <Legend iconSize={10} wrapperStyle={{ fontSize: 12 }} />
               <Area
                 type="monotone"
                 dataKey="maxMs"
@@ -180,8 +180,8 @@ export function TelemetryCharts({ rows, timeFilter }: Props) {
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={alertsByTable} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis type="number" tick={{ fontSize: 10 }} allowDecimals={false} />
-                <YAxis dataKey="name" type="category" tick={{ fontSize: 10 }} width={100} />
+                <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
+                <YAxis dataKey="name" type="category" tick={{ fontSize: 12 }} width={100} />
                 <Tooltip formatter={(v) => [`${Number(v)} alertas`, "Quantidade"]} />
                 <Bar dataKey="count" fill="hsl(var(--destructive))" radius={[0, 4, 4, 0]} />
               </BarChart>

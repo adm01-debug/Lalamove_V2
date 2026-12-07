@@ -60,7 +60,7 @@ export function ActivityTimeline({ events, maxItems = 10, className, onLoadMore,
           {(['all', 'delivery', 'alert', 'approval', 'incident', 'info'] as const).map((type) => (
             <Button key={type} variant={filter === type ? "secondary" : "ghost"} size="sm" className="h-7 text-xs whitespace-nowrap" onClick={() => onFilterChange(type)}>
               {type === 'all' ? 'Todos' : type === 'delivery' ? '🚚 Entregas' : type === 'alert' ? '🔔 Alertas' : type === 'approval' ? '✋ Aprovações' : type === 'incident' ? '⚠️ Incidentes' : 'ℹ️ Info'}
-              {type !== 'all' && <Badge variant="outline" className="ml-1 h-4 px-1 text-[10px]">{events.filter(e => e.type === type).length}</Badge>}
+              {type !== 'all' && <Badge variant="outline" className="ml-1 h-4 px-1 text-xs">{events.filter(e => e.type === type).length}</Badge>}
             </Button>
           ))}
         </div>
@@ -100,7 +100,7 @@ export function CompactTimeline({ events, className, animated = true }: { events
             <div className={cn("mt-1.5 w-2 h-2 rounded-full flex-shrink-0 transition-transform group-hover:scale-125", style.dot)} />
             <div className="flex-1 min-w-0">
               <p className="text-xs text-foreground leading-relaxed">{event.text}</p>
-              <time className="text-[10px] text-muted-foreground">{formatEventTime(event.time)}</time>
+              <time className="text-xs text-muted-foreground">{formatEventTime(event.time)}</time>
             </div>
           </div>
         );
@@ -122,7 +122,7 @@ export function HorizontalTimeline({ events, className }: { events: TimelineEven
           const Icon = event.icon || style.icon;
           return (
             <motion.div key={event.id} className="flex flex-col items-center gap-2 flex-shrink-0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }}>
-              <time className="text-[10px] text-muted-foreground whitespace-nowrap">{formatEventTime(event.time)}</time>
+              <time className="text-xs text-muted-foreground whitespace-nowrap">{formatEventTime(event.time)}</time>
               <div className={cn("relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2", style.border, style.iconBg, "bg-background shadow-sm")}><Icon className={cn("w-5 h-5", style.iconColor)} /></div>
               <div className="text-center max-w-[100px]"><p className="text-xs font-medium text-foreground line-clamp-2">{event.title}</p></div>
             </motion.div>

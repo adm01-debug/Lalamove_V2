@@ -81,13 +81,13 @@ export function MapProviderSelector({ externalCoords, className = '' }: MapProvi
                 <Icon className="w-4 h-4 mr-2" />
                 <span className="flex-1">{opt.label}</span>
                 {opt.hint && (
-                  <span className="text-[10px] text-muted-foreground ml-2">{opt.hint}</span>
+                  <span className="text-xs text-muted-foreground ml-2">{opt.hint}</span>
                 )}
               </DropdownMenuItem>
             );
           })}
           <DropdownMenuSeparator />
-          <p className="px-2 py-1.5 text-[10px] leading-tight text-muted-foreground">
+          <p className="px-2 py-1.5 text-xs leading-tight text-muted-foreground">
             As opções grátis usam servidores públicos (OpenStreetMap/Esri) sem contrato de
             disponibilidade: em caso de bloqueio, o mapa volta ao estilo Mapbox.
           </p>

@@ -22,12 +22,12 @@ export function SpecialRequestsSection({
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <Label className="text-xs font-semibold">Solicitações Especiais</Label>
-        <span className="text-[10px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           {availableSpecialRequests.length} disponíveis para {SERVICE_CATALOG[activeService].label}
         </span>
       </div>
       {availableSpecialRequests.length === 0 ? (
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           Nenhuma solicitação especial disponível para este veículo.
         </p>
       ) : (
@@ -44,7 +44,7 @@ export function SpecialRequestsSection({
               <span className="flex flex-col">
                 {sr.label}
                 {sr.restriction && (
-                  <span className="text-[10px] text-muted-foreground">{sr.restriction}</span>
+                  <span className="text-xs text-muted-foreground">{sr.restriction}</span>
                 )}
               </span>
             </label>

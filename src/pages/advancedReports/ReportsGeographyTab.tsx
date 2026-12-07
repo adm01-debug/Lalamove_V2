@@ -72,7 +72,7 @@ export function ReportsGeographyTab({
         <BarChart data={geography} layout="vertical">
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
           <XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-          <YAxis type="category" dataKey="region" width={140} stroke="hsl(var(--muted-foreground))" fontSize={11} />
+          <YAxis type="category" dataKey="region" width={140} stroke="hsl(var(--muted-foreground))" fontSize={12} />
           <Tooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8 }} />
           <Bar dataKey="count" name="Entregas" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
         </BarChart>

@@ -161,7 +161,7 @@ export function AlertGroupHeader({
           <div className="text-left">
             <span className="font-semibold text-sm">{group.label}</span>
             <div className="flex items-center gap-2">
-              <Badge variant="secondary" className="text-[10px] h-4">
+              <Badge variant="secondary" className="text-xs h-4">
                 {group.count} alerta{group.count !== 1 ? 's' : ''}
               </Badge>
               {hasUnread && <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />}
@@ -170,7 +170,7 @@ export function AlertGroupHeader({
         </div>
         <div className="flex items-center gap-2">
           {selectedCount > 0 && (
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-xs">
               {selectedCount} selecionado{selectedCount !== 1 ? 's' : ''}
             </Badge>
           )}
@@ -236,7 +236,7 @@ export const AlertListItem = forwardRef<HTMLDivElement, AlertListItemProps>(func
             {alert.title}
           </p>
         </div>
-        <span className="text-[10px] text-muted-foreground shrink-0">
+        <span className="text-xs text-muted-foreground shrink-0">
           {formatTimeAgo(alert.createdAt)}
         </span>
         {alert.acknowledgedAt && (
@@ -290,7 +290,7 @@ export const AlertListItem = forwardRef<HTMLDivElement, AlertListItemProps>(func
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse shrink-0" />
           )}
           {alert.acknowledgedAt && (
-            <Badge variant="success" className="text-[10px] gap-1">
+            <Badge variant="success" className="text-xs gap-1">
               <BadgeCheck className="w-3 h-3" />
               Reconhecido
             </Badge>
@@ -306,16 +306,16 @@ export const AlertListItem = forwardRef<HTMLDivElement, AlertListItemProps>(func
                   ? 'warning'
                   : 'info'
             }
-            className="text-[10px]"
+            className="text-xs"
           >
             {alertTypeLabels[alert.type]}
           </Badge>
-          <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+          <span className="text-xs text-muted-foreground flex items-center gap-1">
             <Clock className="w-3 h-3" />
             {formatTimeAgo(alert.createdAt)}
           </span>
           {alert.orderId && (
-            <span className="text-[10px] font-mono bg-secondary/50 px-1.5 py-0.5 rounded">
+            <span className="text-xs font-mono bg-secondary/50 px-1.5 py-0.5 rounded">
               {alert.orderId}
             </span>
           )}

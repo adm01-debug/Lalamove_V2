@@ -64,10 +64,10 @@ export function UAPIStatusCards() {
               <Skeleton className="h-5 w-20 mt-0.5" />
             ) : (
               <div className="flex items-center gap-1.5 mt-0.5">
-                <Badge variant={v3Ok ? 'default' : 'destructive'} className="text-[10px] px-1.5 py-0">
+                <Badge variant={v3Ok ? 'default' : 'destructive'} className="text-xs px-1.5 py-0">
                   <Zap className="w-3 h-3 mr-0.5" />V3
                 </Badge>
-                <Badge variant={uapiOk ? 'default' : 'destructive'} className="text-[10px] px-1.5 py-0">
+                <Badge variant={uapiOk ? 'default' : 'destructive'} className="text-xs px-1.5 py-0">
                   UAPI
                 </Badge>
               </div>
