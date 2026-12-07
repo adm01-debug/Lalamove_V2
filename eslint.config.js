@@ -30,4 +30,14 @@ export default tseslint.config(
       "no-console": ["warn", { "allow": ["warn", "error"] }]
     },
   },
+  {
+    // Etapa 164: a regra de `any` vale para o codigo do app (`src`, `e2e`), nao
+    // para os scripts operacionais em `scripts/` -- eles falam com o PostgREST e
+    // com o pg sem tipos gerados e usam `any` de proposito para inspecionar o
+    // banco. Com a regra ligada aqui, o job do CI quebrava em 27 linhas.
+    files: ["scripts/**/*.ts"],
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",
+    },
+  },
 );
