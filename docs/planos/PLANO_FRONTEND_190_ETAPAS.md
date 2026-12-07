@@ -816,9 +816,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] `OrderActions` (336 linhas em `:90`) para `orders/OrderActions.tsx`; abas `Resumo`, `Paradas`, `Rastreamento`, `POD` em arquivos próprios.
 - **Evidência:** cada arquivo < 300 linhas.
 
-### 168 — [F] Quebrar `LiveMap` (674 linhas, 14 `useState`/12 `useEffect`)
-- [ ] `useLiveMapState` (reducer), `useMapLayers`, `useMapSelection`; o componente só compõe.
-- **Evidência:** `LiveMap.tsx` < 200 linhas; testes de `components/map` verdes.
+### 168 — [F] Quebrar `LiveMap` (674 linhas, 14 `useState`/12 `useEffect`) ✅
+- [x] `liveMap/useLiveMapState` (refs e estados), `useLiveMapView` (token, frota, alertas, histórico, markers, derivados), `useMapLayers` (Mapbox, estilo, raster, trâfego), `useMapSelection` (follow, geofence, playback, rota, rastro), `useLiveMapHandlers` + 7 componentes de camada; o componente só compõe.
+- **Evidência:** `LiveMap.tsx` caiu de 731 para **178 linhas** (`wc -l`); `npx vitest run src/components/map` → **127 passed / 16 arquivos**; `tsc -p tsconfig.app.json --noEmit` limpo; `node scripts/inventario/gerar-rotas.mjs --check` → "em dia".
 
 ### 169 — [F] Quebrar `MapsSettingsPage` (963), `AdvancedReportsPage` (749), `AlertsPage` (601), `useAdvancedReports` (538)
 - [ ] Um arquivo por seção/aba; hooks de dados separados da apresentação.
