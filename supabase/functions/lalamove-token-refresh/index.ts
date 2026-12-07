@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { corsFor } from "../_shared/cors.ts";
 import {
   errorResponse,
   parseJsonBody,
@@ -54,12 +54,6 @@ interface ActiveToken {
 }
 
 type Admin = SupabaseClient;
-
-function json(payload: unknown, status = 200): Response {
-  // Etapa 35: o 200 também leva `x-contract-version`. A edge é chamada por
-  // cron, sem header — `resolveContractVersion` devolve a default (v1).
-  return jsonResponse(payload, status, corsHeaders, DEFAULT_VERSION);
-}
 
 // Repeticao de uma condicao ja avisada nao abre alerta novo: incrementa o
 // contador do aviso em aberto para o painel mostrar "1 alerta, N repeticoes".
@@ -195,8 +189,15 @@ async function checkSnapshotFreshness(admin: Admin): Promise<number | null> {
 }
 
 Deno.serve(async (req) => {
+  // Etapa 058: origem decidida por requisição — antes era o `*` fixo do helper
+  // do supabase-js, que liberava qualquer site a chamar a função.
+  const json = (payload: unknown, status = 200): Response =>
+    // Etapa 35: o 200 também leva `x-contract-version`. A edge é chamada por
+    // cron, sem header — `resolveContractVersion` devolve a default (v1).
+    jsonResponse(payload, status, corsFor(req), DEFAULT_VERSION);
+
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders });
+    return new Response('ok', { headers: corsFor(req) });
   }
 
   const admin = createClient(
@@ -210,13 +211,13 @@ Deno.serve(async (req) => {
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("lalamove-token-refresh", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
-    if (!parsedBody.ok) return errorResponse(parsedBody, corsHeaders);
+    if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
     const contract = validateContract(
       getSchema("lalamove-token-refresh", contractVersion),
       parsedBody.value,
       contractVersion,
     );
-    if (!contract.ok) return errorResponse(contract, corsHeaders);
+    if (!contract.ok) return errorResponse(contract, corsFor(req));
 
     // ── 0. Watchdog do snapshot (independe da sessão) ──────────────────────
     const snapshotAgeMinutes = await checkSnapshotFreshness(admin);

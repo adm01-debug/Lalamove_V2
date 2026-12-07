@@ -10,6 +10,14 @@ const EDGES = [
   "lalamove-webhook/index.ts",
   "llm-wh/index.ts",
   "job-worker/index.ts",
+  // Etapa 058 (2026-12-07): estas três ficaram com o `*` fixo do helper do
+  // supabase-js (`lalamove-gateway`, `lalamove-token-refresh`) ou sem nenhum
+  // cabeçalho de CORS no preflight (`login-guard`), e o job de integração vivia
+  // vermelho na main por isso. Ficam travadas aqui pelo mesmo motivo das três
+  // acima.
+  "lalamove-gateway/index.ts",
+  "lalamove-token-refresh/index.ts",
+  "login-guard/index.ts",
 ];
 
 async function ler(edge: string): Promise<string> {
