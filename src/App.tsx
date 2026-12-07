@@ -5,7 +5,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
-import { AchievementsProvider } from "@/hooks/useAchievementsSystem";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { DeviceDetector } from "@/components/auth/DeviceDetector";
 import { CommandPaletteEnhanced } from "@/components/CommandPaletteEnhanced";
@@ -105,16 +104,11 @@ function getQueryClient() {
 }
 
 // Suspense wrapper component
-// Etapa 175: cada rota tem seu proprio ErrorBoundary. Sem ele, um erro em
-// qualquer pagina sobe ate o boundary da app inteira e derruba o layout.
 function SuspenseWrapper({ children }: { children: React.ReactNode }) {
-  const location = useLocation();
   return (
-    <ErrorBoundary scope={location.pathname}>
-      <Suspense fallback={<PageLoader />}>
-        {children}
-      </Suspense>
-    </ErrorBoundary>
+    <Suspense fallback={<PageLoader />}>
+      {children}
+    </Suspense>
   );
 }
 
@@ -138,7 +132,6 @@ const AppContent = () => {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <AchievementsProvider>
             <TooltipProvider>
               <HintProvider>
                 <Toaster />
@@ -223,7 +216,6 @@ const AppContent = () => {
                   </Routes>
               </HintProvider>
             </TooltipProvider>
-          </AchievementsProvider>
         </AuthProvider>
       </QueryClientProvider>
     </ErrorBoundary>

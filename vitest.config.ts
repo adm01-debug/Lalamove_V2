@@ -11,9 +11,13 @@ export default defineConfig({
     environment: "jsdom",
     coverage: {
       provider: 'v8',
-      // `github-actions` imprime o resumo no log do job test; `lcov` deixa o
-      // relatorio pronto para ser baixado como artefato.
-      reporter: ['text', 'json', 'html', 'lcov', 'github-actions'],
+      // `lcov` deixa o relatorio pronto para ser baixado como artefato.
+      // `github-actions` NAO entra aqui: nesta versao do vitest ele e reporter
+      // de *execucao* (`--reporter=github-actions`), nao de cobertura — listado
+      // em `coverage.reporter` o vitest tenta importar o pacote npm
+      // `github-actions` e a suite cai com ERR_MODULE_NOT_FOUND depois de
+      // todos os testes passarem.
+      reporter: ['text', 'json', 'html', 'lcov'],
       // Piso medido em 05/12/2026 com o suite atual (51,46 / 40,19 / 43,46 /
       // 49). Ratchet: so sobe. Deixar 70 aqui deixava o bloco decorativo — o
       // vitest ignora thresholds quando a cobertura nao e coletada.
