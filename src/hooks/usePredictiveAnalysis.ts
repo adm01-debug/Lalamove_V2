@@ -32,7 +32,9 @@ async function fetchAnalysisData(): Promise<AnalysisData> {
   const [driversResult, approvalsResult, ordersResult, incidentsResult, alertsResult] = await Promise.all([
     supabase.from("drivers").select("id, risk_score, risk_level, failure_rate").in("risk_level", ["HIGH", "CRITICAL"]).limit(50),
     supabase.from("driver_approval_queue").select("id, risk_score").eq("status", "PENDING").limit(50),
-    supabase.from("lalamove_orders").select("*").in("status", ["ON_GOING", "PICKED_UP", "MATCHED"]).limit(100),
+    // Etapa 106: so as colunas que o calculo de pontualidade e o cruzamento com
+    // os alertas usam — a tabela tem 72 colunas e aqui trafegavam todas.
+    supabase.from("lalamove_orders").select("id, status, actual_delivery, estimated_delivery, scheduled_at, delay_minutes, driver_id, lalamove_id").in("status", ["ON_GOING", "PICKED_UP", "MATCHED"]).limit(100),
     supabase.from("driver_incidents").select("id, severity, created_at").eq("resolved", false).gte("created_at", new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()).limit(50),
     // Fonte unica do estado real do motorista: o que a edge check-driver-alerts grava.
     // O limiar cadastrado no pedido e tolerancia, nao a medicao.

@@ -43,7 +43,7 @@ export function useTrackingHistory(): UseTrackingHistoryReturn {
     try {
       let query = supabase
         .from('tracking_events')
-        .select('*')
+        .select('created_at,driver_id,event_type,heading,id,latitude,longitude,metadata,order_id,speed')
         .eq('driver_id', driverId)
         .order('created_at', { ascending: true })
         .limit(limit);

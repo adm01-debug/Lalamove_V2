@@ -14,7 +14,9 @@ export async function fetchReportOrders(startDate: Date, endDate: Date) {
 }
 
 export async function fetchReportDrivers() {
-  const { data, error } = await supabase.from('drivers').select('*');
+  // Etapa 106: o relatorio so conta motoristas (`drivers?.length`), entao so a
+  // chave primaria trafega.
+  const { data, error } = await supabase.from('drivers').select('id');
   if (error) throw error;
   return data ?? [];
 }

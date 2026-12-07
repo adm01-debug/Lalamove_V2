@@ -43,7 +43,7 @@ function mapRow(row: EvaluationRow): DriverEvaluation {
 async function fetchDriverEvaluations(driverId?: string): Promise<DriverEvaluation[]> {
   let query = supabase
     .from('driver_evaluations')
-    .select('*')
+    .select('action_required,approved,auto_blocked,completed_deliveries,created_at,driver_id,evaluated_at,failure_rate,id,incident_count,order_id,recommendation,requires_manual,risk_factors,risk_level,risk_reasons,risk_score,total_deliveries,triggered_by')
     .order('evaluated_at', { ascending: false })
     .limit(100);
 
@@ -57,7 +57,7 @@ async function fetchDriverEvaluations(driverId?: string): Promise<DriverEvaluati
 async function fetchLatestEvaluation(driverId: string): Promise<DriverEvaluation | null> {
   const { data, error } = await supabase
     .from('driver_evaluations')
-    .select('*')
+    .select('action_required,approved,auto_blocked,completed_deliveries,created_at,driver_id,evaluated_at,failure_rate,id,incident_count,order_id,recommendation,requires_manual,risk_factors,risk_level,risk_reasons,risk_score,total_deliveries,triggered_by')
     .eq('driver_id', driverId)
     .order('evaluated_at', { ascending: false })
     .limit(1)

@@ -132,7 +132,7 @@ export const useJobQueue = (status?: string, limit = 50) => {
     queryFn: async (): Promise<JobQueueItem[]> => {
       let query = supabase
         .from('job_queue')
-        .select('*')
+        .select('attempts,completed_at,created_at,created_by,dedup_key,error_message,error_stack,id,max_attempts,metadata,next_retry_at,payload,priority,started_at,status,type,updated_at')
         .order('created_at', { ascending: false })
         .limit(limit);
 

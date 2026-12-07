@@ -58,7 +58,7 @@ export function useAlertSettings() {
       // uma linha por canal exibia o toggle da linha errada.
       const { data, error } = await supabase
         .from('alert_configurations')
-        .select('*')
+        .select('alert_type,bitrix24_user_ids,channel,conditions,config,created_at,created_by,dedup_window_seconds,email_addresses,escalation_after_seconds,escalation_email_addresses,escalation_enabled,escalation_slack_channels,escalation_whatsapp_numbers,fallback_channel,fallback_recipients,id,is_enabled,message_template,min_interval_seconds,n8n_webhook_url,name,notify_bitrix24_task,notify_email,notify_n8n_webhook,notify_slack,notify_sms,notify_whatsapp,recipients,slack_channels,sms_numbers,updated_at,whatsapp_numbers')
         .eq('channel', ALERT_RULE_CHANNEL);
 
       if (error) throw error;

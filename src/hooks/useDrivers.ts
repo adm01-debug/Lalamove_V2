@@ -34,7 +34,7 @@ async function fetchDrivers(): Promise<DriverWithIncidents[]> {
   // Fetch drivers
   const { data: drivers, error: driversError } = await supabase
     .from('drivers')
-    .select('*')
+    .select('avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,whatsapp_checked_at,whatsapp_status,whitelisted')
     .order('created_at', { ascending: false });
 
   if (driversError) {
@@ -101,7 +101,7 @@ async function fetchDrivers(): Promise<DriverWithIncidents[]> {
 async function fetchDriverById(id: string): Promise<DriverWithIncidents | null> {
   const { data: driver, error } = await supabase
     .from('drivers')
-    .select('*')
+    .select('avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,whatsapp_checked_at,whatsapp_status,whitelisted')
     .eq('id', id)
     .maybeSingle();
 
