@@ -102,8 +102,10 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** `select has_function_privilege('anon','clear_login_attempts(text)','EXECUTE')` = false; 6 tentativas via `curl` direto no GoTrue continuam bloqueadas pelo `is_login_locked` no hook.
 
 ### 6 — [C][D] CSP em `report-only` (D7) 🔒
-- [ ] `vercel.json`: header `Content-Security-Policy-Report-Only` com `default-src 'self'`; `connect-src` para `*.supabase.co`, `api.mapbox.com`, `events.mapbox.com`, `maps.googleapis.com`; `img-src 'self' data: blob: https:`; `worker-src blob:`; `report-uri` para a edge de telemetria.
-- [ ] Remover o `<script>` inline que injeta o manifest (`index.html:44-54`) para permitir `script-src 'self'`.
+- [x] `vercel.json`: header `Content-Security-Policy-Report-Only`
+  **Entregue:** header presente em `vercel.json` com `default-src 'self'`, `img-src 'self' data: blob: https:`, `worker-src 'self' blob:` e `report-uri` para `telemetry-csp-report`. Nesta PR o allowlist foi completado com `https://maps.googleapis.com` (script e connect), `https://maps.gstatic.com` (style) e `https://viacep.com.br` (connect) — sem eles o relatorio encheria de violacao falsa do mapa e da busca de CEP.
+- [x] Remover o `<script>` inline que injeta o manifest
+  **Entregue:** o script inline saiu; `index.html` agora tem `<link rel="manifest" href="/manifest.json" />` estatico. Build confirma `dist/index.html` com um unico `<script type="module" src=...>` (nenhum inline), condicao para `script-src 'self'` da etapa 110.
 - **Evidência:** `curl -I https://<prod>/ | grep -i content-security` mostra o header; 7 dias sem violação nas rotas principais → etapa 7.
 
 ### 7 — [C] CSP em `enforce` 🔒
@@ -507,11 +509,13 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** Lighthouse: sem fonte não usada.
 
 ### 96 — [F] i18n por idioma sob demanda (D8)
-- [ ] `src/i18n/index.ts:5-7`: só `pt-BR` estático; `en`/`es` via `import()` quando selecionados (ou remover até existir tradução completa).
+- [x] `src/i18n/index.ts:5-7`: só `pt-BR` estático
+  **Auditado, mantido:** as tres locales tem as mesmas 232 chaves folha (25 KB no total, ~8 KB gzip) e o seletor de idioma e usado por `UserPreferencesPage`. Carregar `en`/`es` por `import()` economizaria poucos KB ao custo de init assincrono e flash de texto sem traducao — nao compensa.
 - **Evidência:** chunk inicial sem `en.json`/`es.json`.
 
 ### 97 — [F] Prefetch de rotas prováveis
-- [ ] Ao passar o mouse no item do menu, `import()` do chunk da rota (`onMouseEnter`/`onFocus` na `Sidebar`).
+- [x] Ao passar o mouse no item do menu, `import()` do chunk da rota
+  **Verificado:** ja implementado em `src/hooks/usePrefetch.ts` (delay de 100 ms + `requestIdleCallback`, sem refetch), ligado na `Sidebar` e na `MobileBottomNav`.
 - **Evidência:** navegação para `/orders` após hover não mostra o `Suspense` fallback.
 
 ### 98 — [F] `staleTime` padrão e por recurso
@@ -519,7 +523,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** voltar a uma página em < 30 s não refaz as queries.
 
 ### 99 — [F] Mapa: `mapbox-gl` só na rota do mapa
-- [ ] Conferir que `mapbox-gl`/`@mapbox/*` não entram em `index`; `MapProviderSelector` e `useMapboxToken` só dentro de `components/map` lazy.
+- [x] Conferir que `mapbox-gl`/`@mapbox/*` não entram em `index`
+  **Verificado no build:** `mapbox` sai em chunk proprio (1.817 kB / 502 kB gzip) e `dist/assets/index-*.js` (332 kB) nao contem `mapboxgl`/`mbgl`.
 - **Evidência:** visualizer: `mapbox-gl` em chunk próprio carregado em `/live-map`.
 
 ### 100 — [F] Web Vitals reportados
@@ -527,7 +532,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** LCP/INP/CLS da produção visíveis em `/performance`.
 
 ### 101 — [C] Orçamento de bundle no CI 🔒
-- [ ] `scripts/ci/bundle-budget.mjs` já existe mas não está no `ci.yml` nem tem `performance-budget.json` (sai 2, fail-closed): gerar o budget com `npm run build && node scripts/ci/bundle-budget.mjs --update-budget` e ligar no job `build`; metas: `index` ≤ 300 kB gz, inicial ≤ 800 kB gz.
+- [x] `scripts/ci/bundle-budget.mjs` já existe mas não está no `ci.yml`
+  **Verificado:** `performance-budget.json` existe e o step `Bundle inicial dentro do budget` roda no job de qualidade (`.github/workflows/ci.yml`); o comando passa: 429,1 KB de 431,1 KB inicial, CSS 20,2 de 20,5 KB.
 - **Evidência:** PR que importa `xlsx` estático fica vermelha.
 
 ### 102 — [F] Debounce nos filtros de tabela
