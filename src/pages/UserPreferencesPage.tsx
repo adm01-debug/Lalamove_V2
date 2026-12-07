@@ -1,10 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { 
-  Settings, Moon, Sun, Monitor, Clock, Bell, Volume2, VolumeX, 
-  Globe, Eye, Accessibility, Palette, Check, RotateCcw, Sparkles,
-  Languages, Keyboard, MousePointer2
-} from 'lucide-react';
+import { Settings, Moon, Sun, Monitor, Clock, Bell, Volume2, VolumeX, Globe, Eye, Accessibility, Palette, Check, RotateCcw, Sparkles, Languages, Keyboard } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';

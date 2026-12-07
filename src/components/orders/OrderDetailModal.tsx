@@ -1,5 +1,5 @@
 import { logger } from '@/utils/logger';
-import { useState, forwardRef, useEffect } from 'react';
+import { useState, forwardRef } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import {
   Dialog,

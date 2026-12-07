@@ -7,7 +7,6 @@ import {
   MoreVertical, Trash2, Clock, Check, X, Loader2
 } from 'lucide-react';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
-import { HighlightText } from '@/components/ui/highlight-match';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';

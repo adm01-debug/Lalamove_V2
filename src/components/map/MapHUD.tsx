@@ -1,10 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { 
-  Activity, Battery, Wifi, Navigation, Shield, Clock, Zap, 
-  Map as MapIcon, Cloud, Sun, Thermometer, ExternalLink, 
-  Eye, MessageSquare, AlertTriangle 
-} from 'lucide-react';
+import { Battery, Wifi, Navigation, Shield, Clock, Zap, Sun, ExternalLink, Eye, MessageSquare, AlertTriangle } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

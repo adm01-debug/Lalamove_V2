@@ -8,21 +8,10 @@ import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
-import { 
-  Search, 
-  Filter, 
-  RefreshCw, 
-  AlertTriangle,
-  Clock,
-  ShieldCheck,
-  ShieldX,
-  ShieldAlert,
-  Eye
-} from 'lucide-react';
+import { Filter, RefreshCw, AlertTriangle, Clock, ShieldCheck, ShieldX, ShieldAlert, Eye } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { RiskLevel, RISK_LEVEL_COLORS, RISK_LEVEL_LABELS } from '@/types/driver';
 import { useFuseSearchWithMatches, type WithMatches } from '@/hooks/useFuseSearch';
 import { HighlightText } from '@/components/ui/highlight-match';

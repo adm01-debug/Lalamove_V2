@@ -3,7 +3,7 @@
 // pendente, processando ou falhando. job_queue_processing_log guarda o historico
 // de cada rodada do worker.
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 

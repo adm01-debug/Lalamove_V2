@@ -1,5 +1,4 @@
 import { useState, useCallback, useEffect, createContext, useContext, ReactNode, forwardRef } from 'react';
-import { toast } from 'sonner';
 import { Trophy, Star, Zap, Shield, Clock, TrendingUp, CheckCircle2, Award, Medal, Target } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/hooks/useAuth';

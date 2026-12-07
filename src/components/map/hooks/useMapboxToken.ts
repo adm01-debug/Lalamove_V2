@@ -1,4 +1,3 @@
-import { logger } from '@/utils/logger';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 

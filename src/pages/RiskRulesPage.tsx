@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RiskRuleFormDialog, DeleteRuleConfirm, getFieldLabel, getOperatorLabel, FIELD_OPTIONS, OPERATOR_OPTIONS } from './RiskRulesPage.dialogs';
+import { RiskRuleFormDialog, DeleteRuleConfirm, FIELD_OPTIONS, OPERATOR_OPTIONS } from './RiskRulesPage.dialogs';
 import { 
   useRiskRules, 
   useCreateRiskRule, 

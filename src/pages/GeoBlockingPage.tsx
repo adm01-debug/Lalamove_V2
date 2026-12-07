@@ -1,29 +1,14 @@
 import { useState, useMemo } from "react";
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
-import { HighlightText } from '@/components/ui/highlight-match';
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { 
-  Globe, 
-  Search, 
-  Plus, 
-  Trash2, 
-  Shield, 
-  ShieldCheck,
-  ShieldX,
-  MapPin,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  RefreshCw
-} from "lucide-react";
+import { Globe, Plus, Trash2, Shield, ShieldCheck, ShieldX, CheckCircle2, AlertTriangle, RefreshCw } from "lucide-react";
 import {
   Dialog,
   DialogContent,

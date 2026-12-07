@@ -10,7 +10,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { getElapsedTime, formatElapsedTimeCompact, type ElapsedTime } from '@/utils/timeUtils';
+import { getElapsedTime, formatElapsedTimeCompact } from '@/utils/timeUtils';
 
 import { getUrgencyLevel, type UrgencyLevel } from '@/lib/urgency';
 

@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
-import { toast } from "sonner";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { KeyRound, Check, X, Clock, Mail, Shield, AlertTriangle, Globe, Monitor, RefreshCw } from "lucide-react";

@@ -1,23 +1,9 @@
 import { useState, useCallback } from 'react';
-import { 
-  Users, 
-  ShieldCheck, 
-  ShieldX,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
-  Clock,
-  TrendingUp,
-  BarChart3,
-  Loader2,
-  Activity,
-  Target
-} from 'lucide-react';
+import { Users, AlertTriangle, Clock, TrendingUp, BarChart3, Loader2, Activity, Target } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { useDriverMetrics, useApprovalMetrics, useIncidentMetrics } from '@/hooks/useMetrics';
-import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';

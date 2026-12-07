@@ -1,12 +1,12 @@
-import { useState, useMemo, forwardRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { forwardRef } from 'react';
+import { motion } from 'framer-motion';
 import { BadgeCheck, CheckCheck, Eye, Trash2, ChevronDown, ListFilter, Layers, LayoutGrid, List, Archive, Volume2, VolumeX, RefreshCw, X, AlertCircle, Clock } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuCheckboxItem } from '@/components/ui/dropdown-menu';
-import { Collapsible, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { CollapsibleTrigger } from "@/components/ui/collapsible";
 import { cn } from '@/lib/utils';
 import { Alert } from '@/types';
 import { alertIcons, severityConfig, alertTypeLabels, formatTimeAgo, type GroupBy, type SortBy, type ViewMode, type GroupedAlerts } from '@/hooks/useAlertGrouping';

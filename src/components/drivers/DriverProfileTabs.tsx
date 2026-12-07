@@ -3,10 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Sparkline } from '@/components/ui/sparkline';
-import {
-  Package, CheckCircle2, Star, Target, Zap, AlertTriangle, Ban,
-  TrendingUp, TrendingDown, Award, Activity, History, User, Clock
-} from 'lucide-react';
+import { Package, CheckCircle2, Star, Target, Zap, AlertTriangle, Ban, TrendingUp, TrendingDown, Award, Activity, History, User } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';

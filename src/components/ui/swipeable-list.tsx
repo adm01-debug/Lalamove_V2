@@ -1,7 +1,7 @@
 import { useState, useRef, ReactNode, useCallback } from 'react';
-import { motion, useMotionValue, useTransform, AnimatePresence, PanInfo } from 'framer-motion';
+import { motion, useMotionValue, useTransform, PanInfo } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Check, X, Trash2, Eye, Edit, Archive, MoreHorizontal } from 'lucide-react';
+import { Check, X, Trash2, Eye, Edit, Archive } from 'lucide-react';
 
 interface SwipeAction {
   id: string;

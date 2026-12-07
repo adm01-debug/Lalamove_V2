@@ -3,11 +3,7 @@ import { useTranslation } from 'react-i18next';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import './liveMap.css';
-import {
-  Loader2, Target, Eye, EyeOff, Layers, Map as MapIcon,
-  TrafficCone, Crosshair, Zap, Shield, Activity,
-  MapPin, Compass, Settings
-} from 'lucide-react';
+import { Loader2, Target, EyeOff, Layers, Map as MapIcon, TrafficCone, Crosshair, Zap, Shield, Activity, Compass, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { countMapLoad } from '@/lib/geo-gateway';
 import { useTrackingHistory } from '@/hooks/useTrackingHistory';

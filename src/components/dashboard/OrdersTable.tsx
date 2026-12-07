@@ -1,4 +1,4 @@
-import { forwardRef, useState, useMemo, useEffect } from 'react';
+import { forwardRef, useState, useMemo } from 'react';
 import { Order } from '@/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

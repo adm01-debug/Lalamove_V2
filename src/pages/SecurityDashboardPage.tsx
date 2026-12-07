@@ -5,9 +5,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useRole } from '@/hooks/useRole';
 import { useRateLimiting } from '@/hooks/useRateLimiting';

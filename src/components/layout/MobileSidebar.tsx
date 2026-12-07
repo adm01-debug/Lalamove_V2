@@ -1,14 +1,7 @@
 import { Link, useLocation, matchPath } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
-import { 
-  LayoutDashboard, Package, Users, Map, Bell, Settings,
-  Shield, BarChart3, Truck, Flame, Activity,
-  Scale, Webhook, Briefcase, AlertTriangle, History,
-  ClipboardCheck, HardDrive, Globe, KeyRound,
-  ChevronDown, Gauge, Database, Lock, Zap, Sparkles, Bug, ArrowLeft, FileBarChart
-} from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { LayoutDashboard, Package, Users, Map, Bell, Settings, Shield, BarChart3, Truck, Flame, Activity, Scale, Webhook, Briefcase, AlertTriangle, History, ClipboardCheck, HardDrive, Globe, KeyRound, ChevronDown, Gauge, Database, Lock, Zap, Sparkles, Bug, FileBarChart } from 'lucide-react';
 import { BounceBadge } from '@/components/ui/micro-interactions';
 import { useNavigate } from 'react-router-dom';
 import { ScrollArea } from '@/components/ui/scroll-area';

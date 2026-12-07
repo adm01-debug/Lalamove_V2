@@ -1,18 +1,10 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { 
-  MessageSquare, 
-  CheckCircle2, 
-  XCircle, 
-  Share2, 
-  MoreHorizontal,
-  X
-} from 'lucide-react';
+import { MessageSquare, Share2, X } from 'lucide-react';
 import { Order } from '@/types';
 import { openExternal } from '@/lib/html';
 import { toWhatsAppUrl } from '@/lib/phone';
-import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 
 interface BatchActionsToolbarProps {

@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  buildOrdersFilter,
-  escapeFilterValue,
-  splitSearchTerms,
-  usesUnsupportedOperator,
-} from '@/lib/orderSearch';
+import { buildOrdersFilter, escapeFilterValue, usesUnsupportedOperator } from '@/lib/orderSearch';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 

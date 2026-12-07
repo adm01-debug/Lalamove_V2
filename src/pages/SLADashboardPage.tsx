@@ -2,24 +2,8 @@ import { useSLAMetrics } from '@/hooks/useSLAMetrics';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { 
-  Activity, 
-  Clock, 
-  AlertTriangle, 
-  CheckCircle2, 
-  XCircle, 
-  Truck,
-  Gauge,
-  Timer,
-  TrendingUp,
-  TrendingDown,
-  Zap,
-  AlertCircle,
-  Users,
-  MapPin,
-  Loader2
-} from 'lucide-react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, PieChart, Pie } from 'recharts';
+import { Activity, Clock, AlertTriangle, CheckCircle2, Truck, Gauge, Timer, TrendingUp, TrendingDown, Zap, AlertCircle, Users, MapPin, Loader2 } from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart, Pie } from 'recharts';
 import { cn } from '@/lib/utils';
 
 const statusColors: Record<string, string> = {

@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Layers, Calendar, Flame, MapPin, RefreshCw, Maximize2, Navigation } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { panelVariants } from '@/components/ui/motion';
 import { cn } from '@/lib/utils';
 
 type HeatmapType = 'pickup' | 'delivery' | 'both';
