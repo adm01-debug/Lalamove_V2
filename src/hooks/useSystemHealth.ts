@@ -52,7 +52,9 @@ export const useSystemHealth = () => {
         realtimeConnections: channels.length
       };
     },
-    refetchInterval: 30000,
+    // Etapa 93: o health check nao pode virar uma chamada de 30 em 30 s a edge
+    // do token; 60 s mantem o painel util e corta metade das invocacoes.
+    refetchInterval: 60000,
     refetchIntervalInBackground: false,
   });
 };
