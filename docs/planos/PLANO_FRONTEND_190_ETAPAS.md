@@ -678,8 +678,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "confirm\\(|alert\\(" src` retorna 0.
 
 ### 140 — [F] Toasts com causa e ação
-- [ ] Padrão `toast.error(título, { description: parseEdgeError(...).message, action: { label: 'Tentar de novo' } })`; nunca "Erro desconhecido" quando há `error.message`.
-- **Evidência:** `rg -n "Erro desconhecido" src` só no fallback do helper.
+- [x] Padrão `toast.error(título, { description: parseEdgeError(...).message, action: { label: 'Tentar de novo' } })`; nunca "Erro desconhecido" quando há `error.message`.
+- **Evidência:** `mensagemDeErro(error, padrao?)` em `src/lib/edge-error.ts` centraliza a ordem — body da Edge Function vence, depois `Error.message`, depois string, por fim `'Não foi possível concluir a operação'`. As 10 ocorrências de `'Erro desconhecido'` foram migradas (`WebhookSecurityPanel`, `FetchOrderDialog`, `ContactsPage` ×2, `PermissionsPage`, `Bitrix24Page`, `useBitrix24` ×3, `useDataRefresh`), e `rg -n "Erro desconhecido" src` agora só encontra o comentário do próprio helper. Antes, erro de Edge Function chegava ao operador como "Edge Function returned a non-2xx status code", sem a mensagem de negócio que o backend enviou. 147 arquivos / 1525 testes, tsc 0, `eslint .` 0 erros.
 
 ### 141 — [F] Formatação única de moeda e data
 - [x] `src/lib/format.ts` (`formatCurrency`, `formatDateTime`, `formatDayMonth`, `formatTime`) como fonte única, agora com fuso da operação.

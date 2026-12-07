@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Search, Loader2, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { mensagemDeErro } from '@/lib/edge-error';
 
 interface FetchOrderDialogProps {
   open: boolean;
@@ -43,7 +44,7 @@ export function FetchOrderDialog({ open, onOpenChange, onSuccess }: FetchOrderDi
         setOrderId('');
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      const msg = await mensagemDeErro(err);
       setResult({ success: false, message: msg });
       toast.error('Erro ao buscar corrida', { description: msg });
     } finally {

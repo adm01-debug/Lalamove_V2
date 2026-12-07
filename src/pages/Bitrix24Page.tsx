@@ -34,6 +34,7 @@ import { ptBR } from 'date-fns/locale';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { StageMappingRow, LinkOrderRow } from './bitrix24/Bitrix24SubComponents';
+import { mensagemDeErro } from '@/lib/edge-error';
 
 export default function Bitrix24Page() {
   const [domain, setDomain] = useState('');
@@ -67,7 +68,7 @@ export default function Bitrix24Page() {
       });
     } catch (error: unknown) {
       toast.error('Erro ao processar fila', {
-        description: error instanceof Error ? error.message : 'Erro desconhecido',
+        description: await mensagemDeErro(error),
       });
     } finally {
       setIsProcessing(false);

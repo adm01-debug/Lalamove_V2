@@ -11,6 +11,7 @@ import { useWebhookSecurityMetrics } from '@/hooks/useWebhookSecurityMetrics';
 import { supabase } from '@/integrations/supabase/client';
 import { exportToCSV } from '@/lib/exportUtils';
 import { toast } from 'sonner';
+import { mensagemDeErro } from '@/lib/edge-error';
 
 const WINDOWS: Array<{ label: string; hours: number }> = [
   { label: '1h', hours: 1 },
@@ -59,7 +60,7 @@ export function WebhookSecurityPanel() {
       toast.success(`${rows.length} evento(s) exportado(s)`);
     } catch (err) {
       toast.error('Falha ao exportar rejeições', {
-        description: err instanceof Error ? err.message : 'Erro desconhecido',
+        description: await mensagemDeErro(err),
       });
     } finally {
       setExporting(false);

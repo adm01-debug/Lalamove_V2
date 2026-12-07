@@ -20,6 +20,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { PermissionModuleList } from './permissions/PermissionModuleList';
 import { qk } from '@/lib/queryKeys';
+import { mensagemDeErro } from '@/lib/edge-error';
 
 const moduleIcons: Record<string, React.ElementType> = {
   dashboard: BarChart3, drivers: Users, orders: Package, alerts: Bell,
@@ -133,7 +134,7 @@ export default function PermissionsPage() {
       queryClient.invalidateQueries({ queryKey: qk.rolePermissions.all() });
       toast.success('Permissões salvas com sucesso!');
     } catch (error) {
-      toast.error(`Erro ao salvar: ${error instanceof Error ? error.message : 'Erro desconhecido'}`);
+      toast.error(`Erro ao salvar: ${await mensagemDeErro(error)}`);
     } finally { setSaving(false); }
   };
 

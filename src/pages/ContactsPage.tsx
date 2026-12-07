@@ -33,6 +33,7 @@ import {
 import { toast } from 'sonner';
 import { maskBrazilianPhone } from '@/lib/phone';
 import { QueryState } from '@/components/ui/query-state';
+import { mensagemDeErro } from '@/lib/edge-error';
 
 const KIND_LABEL: Record<ContactKind, string> = {
   sender: 'Remetente',
@@ -182,7 +183,7 @@ export default function ContactsPage() {
             setEditing(null);
           } catch (err) {
             toast.error('Falha ao atualizar', {
-              description: err instanceof Error ? err.message : 'Erro desconhecido',
+              description: await mensagemDeErro(err),
             });
           }
         }}
@@ -208,7 +209,7 @@ export default function ContactsPage() {
                   setDeleting(null);
                 } catch (err) {
                   toast.error('Falha ao remover', {
-                    description: err instanceof Error ? err.message : 'Erro desconhecido',
+                    description: await mensagemDeErro(err),
                   });
                 }
               }}

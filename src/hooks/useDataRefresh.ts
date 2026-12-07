@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { mensagemDeErro } from "@/lib/edge-error";
 
 export interface DataRefreshOptions {
   autoRefreshInterval?: number;
@@ -63,7 +64,7 @@ export function useDataRefresh(
       setRefreshCount((prev) => prev + 1);
       retryCountRef.current = 0;
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Erro desconhecido";
+      const errorMessage = await mensagemDeErro(err);
       setError(errorMessage);
       onError?.(err instanceof Error ? err : new Error(errorMessage));
       
