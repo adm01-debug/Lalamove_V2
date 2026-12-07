@@ -840,8 +840,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "queryKey: \\['" src` retorna 0 (todas via factory).
 
 ### 175 — [F] `ErrorBoundary` por rota com relatório
-- [ ] Boundary em cada rota lazy, com botão "recarregar" e envio para `errorMonitoring` (etapa 8).
+- [x] Boundary em cada rota lazy, com botão "recarregar" e envio para `errorMonitoring` (etapa 8).
 - **Evidência:** erro em uma página não derruba o layout.
+- **Feito (`2e9f0fa1`):** `SuspenseWrapper` (`src/App.tsx`), que todas as 56 rotas usam, agora envolve a rota em `<ErrorBoundary scope={location.pathname}>`. `ErrorBoundary` ganhou a prop `scope`: com ela renderiza um cartão compacto ("Esta tela falhou", `errorId`, copiar erro, recarregar, ir para o início) no lugar do conteúdo, mantendo sidebar/header/navegação vivos; sem ela mantém a tela cheia de antes (boundary raiz, `App.tsx:133`). O `captureError` passa a enviar `metadata.scope` e `metadata.path`, então o relatório no `errorMonitoring` identifica a tela. Testes: `src/components/ErrorBoundary.rota.test.tsx` (3 casos — layout sobrevive, fallback raiz preservado, recuperação após corrigir). tsc 0 erros, eslint 0 erros, 146 arquivos / 1518 testes.
 
 ### 176 — [F] Tipos únicos a partir de `types.ts`
 - [ ] Remover interfaces duplicadas dos tipos gerados (`rg -n "interface Order\\b|type Order =" src`); `Tables<'lalamove_orders'>` como fonte.
