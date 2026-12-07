@@ -189,8 +189,8 @@
 - Views materializadas
 - Tempo de atualização
 
-### 19. Status do Cache (`/cache-status`)
-**Arquivo:** `src/pages/CacheStatusPage.tsx`
+### 19. Status do Cache (`/cache-status` → redireciona para `/cache-monitoring`)
+**Arquivo:** `src/pages/CacheMonitoringPage.tsx` (unificada na etapa 171)
 - Status detalhado do cache
 - Hit/miss ratio
 
@@ -207,8 +207,8 @@
 - Conexões com serviços externos
 - Métricas de performance
 
-### 22. Saúde Expandida (`/system-health-expanded`)
-**Arquivo:** `src/pages/SystemHealthExpandedPage.tsx`
+### 22. Saúde Expandida (`/system-health-expanded` → redireciona para `/system-health`)
+**Arquivo:** `src/pages/SystemHealthPage.tsx` (unificada na etapa 171)
 - Visão detalhada da saúde
 - Logs de sistema
 - Diagnósticos

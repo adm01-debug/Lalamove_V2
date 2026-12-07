@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useLalamoveStatus, useLalamoveUser, useWallet, useUpdateUapiToken, useV3KeysStatus, useRefreshUapiToken, useWalletHistory, useVehicles, useServiceAreas } from '@/hooks/useLalamove';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { UapiTokenPairForm } from '@/components/lalamove/UapiTokenPairForm';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
-import { Wallet, Wifi, WifiOff, User, RefreshCw, Key, Clock, Shield, Zap, CheckCircle2, XCircle, History, ChevronLeft, ChevronRight, Truck, MapPin, Eye, EyeOff } from 'lucide-react';
+import { Wallet, Wifi, WifiOff, User, RefreshCw, Key, Clock, Shield, Zap, CheckCircle2, XCircle, History, ChevronLeft, ChevronRight, Truck, MapPin } from 'lucide-react';
 import { LalamoveV3Explorer } from './lalamove/LalamoveV3Explorer';
 import { UapiSnapshotBadge } from '@/components/lalamove/UapiSnapshotBadge';
 import { QueryState } from '@/components/ui/query-state';
@@ -32,7 +32,6 @@ export default function LalamoveSettingsPage() {
   const refreshToken = useRefreshUapiToken();
   const [newToken, setNewToken] = useState('');
   const [newRefreshToken, setNewRefreshToken] = useState('');
-  const [showNewToken, setShowNewToken] = useState(false);
   const [walletPage, setWalletPage] = useState(1);
   const { data: walletHistory, isLoading: historyLoading, isError: historyError, error: historyErrorObj, refetch: refetchHistory } = useWalletHistory(walletPage);
   const { data: vehiclesData, isLoading: vehiclesLoading, isError: vehiclesError, refetch: refetchVehicles } = useVehicles();
@@ -224,40 +223,18 @@ export default function LalamoveSettingsPage() {
             <p className="text-sm text-muted-foreground">
               Ou cole o par access token + refresh token (ação <code className="text-xs bg-muted px-1.5 py-0.5 rounded">set-token</code>, requer perfil admin). A sessão anterior é desativada.
             </p>
-            <div className="flex flex-col sm:flex-row gap-2">
-              <div className="relative flex-1">
-                <Input
-                  placeholder="Cole o novo access token aqui..."
-                  type={showNewToken ? 'text' : 'password'}
-                  autoComplete="off"
-                  value={newToken}
-                  onChange={(e) => setNewToken(e.target.value)}
-                  className="font-mono text-sm pr-10"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowNewToken(!showNewToken)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  aria-label={showNewToken ? 'Ocultar token' : 'Mostrar token'}
-                >
-                  {showNewToken ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-              <Input
-                placeholder="Cole o novo refresh token aqui..."
-                type="password"
-                autoComplete="off"
-                value={newRefreshToken}
-                onChange={(e) => setNewRefreshToken(e.target.value)}
-                className="font-mono text-sm flex-1"
-              />
-              <Button
-                onClick={handleUpdateToken}
-                disabled={updateToken.isPending || !newToken.trim() || !newRefreshToken.trim()}
-              >
-                {updateToken.isPending ? <RefreshCw className="h-4 w-4 animate-spin" /> : 'Atualizar'}
-              </Button>
-            </div>
+            <UapiTokenPairForm
+              accessToken={newToken}
+              refreshToken={newRefreshToken}
+              onAccessTokenChange={setNewToken}
+              onRefreshTokenChange={setNewRefreshToken}
+              onSubmit={handleUpdateToken}
+              isPending={updateToken.isPending}
+              accessPlaceholder="Cole o novo access token aqui..."
+              submitLabel="Atualizar"
+              pendingLabel="Atualizando"
+              layout="inline"
+            />
           </div>
         </CardContent>
       </Card>

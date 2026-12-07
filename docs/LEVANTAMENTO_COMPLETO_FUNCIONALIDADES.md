@@ -597,7 +597,7 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 - Status de serviços: Database, Auth, Edge Functions, APIs externas
 
 ### 14.2 Saúde Expandida
-- **Página:** `/system-health-expanded` → `SystemHealthExpandedPage.tsx`
+- **Página:** `/system-health` → `SystemHealthPage.tsx` (unificada na etapa 171; `/system-health-expanded` redireciona)
 - **Hook:** `useSystemHealthExpanded.ts`
 - Diagnósticos detalhados
 - Logs do sistema
@@ -607,8 +607,7 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 - Verificação de disponibilidade da Lalamove API
 
 ### 14.4 Cache e Views Materializadas
-- **Página:** `/cache-status` → `CacheStatusPage.tsx`
-- **Página:** `/cache-monitoring` → `CacheMonitoringPage.tsx`
+- **Página:** `/cache-monitoring` → `CacheMonitoringPage.tsx` (unificada na etapa 171; `/cache-status` redireciona)
 - **Hook:** `useCacheViews.ts`
 - Monitoramento de views materializadas
 - Hit/miss ratio

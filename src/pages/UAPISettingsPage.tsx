@@ -4,12 +4,11 @@ import { useState } from 'react';
 // `getStatus` devolve `{ ok, session }`, formato que esta tela lê.
 import { useUAPIStatus, useUAPIUser, useUpdateToken } from '@/hooks/useUAPI';
 import { useWalletBalance } from '@/hooks/useLalamove';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { UapiTokenPairForm } from '@/components/lalamove/UapiTokenPairForm';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
-import { Wallet, Wifi, WifiOff, User, RefreshCw, Key, Clock, Shield, Eye, EyeOff } from 'lucide-react';
+import { Wallet, Wifi, WifiOff, User, RefreshCw, Key, Clock, Shield } from 'lucide-react';
 import { UapiSnapshotBadge } from '@/components/lalamove/UapiSnapshotBadge';
 import { QueryState } from '@/components/ui/query-state';
 
@@ -20,7 +19,6 @@ export default function UAPISettingsPage() {
   const updateToken = useUpdateToken();
   const [newToken, setNewToken] = useState('');
   const [newRefreshToken, setNewRefreshToken] = useState('');
-  const [showNewToken, setShowNewToken] = useState(false);
 
   const isConnected = status?.ok !== false && status?.session?.is_active;
 
@@ -181,44 +179,15 @@ export default function UAPISettingsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="relative">
-            <Input
-              placeholder="Cole o novo token aqui..."
-              type={showNewToken ? 'text' : 'password'}
-              autoComplete="off"
-              value={newToken}
-              onChange={(e) => setNewToken(e.target.value)}
-              className="font-mono text-sm pr-10"
-            />
-            <button
-              type="button"
-              onClick={() => setShowNewToken(!showNewToken)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              aria-label={showNewToken ? 'Ocultar token' : 'Mostrar token'}
-            >
-              {showNewToken ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
-          </div>
-          <div className="relative">
-            <Input
-              placeholder="Cole o refresh token aqui..."
-              type={showNewToken ? 'text' : 'password'}
-              autoComplete="off"
-              value={newRefreshToken}
-              onChange={(e) => setNewRefreshToken(e.target.value)}
-              className="font-mono text-sm"
-            />
-          </div>
-          <Button onClick={handleUpdate} disabled={updateToken.isPending || !newToken.trim() || !newRefreshToken.trim()}>
-            {updateToken.isPending ? (
-              <>
-                <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
-                Atualizando...
-              </>
-            ) : (
-              'Atualizar Token'
-            )}
-          </Button>
+          <UapiTokenPairForm
+            accessToken={newToken}
+            refreshToken={newRefreshToken}
+            onAccessTokenChange={setNewToken}
+            onRefreshTokenChange={setNewRefreshToken}
+            onSubmit={handleUpdate}
+            isPending={updateToken.isPending}
+            accessPlaceholder="Cole o novo token aqui..."
+          />
         </CardContent>
       </Card>
     </div>

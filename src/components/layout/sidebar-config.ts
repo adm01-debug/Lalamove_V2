@@ -100,8 +100,6 @@ export const menuCategories: MenuCategory[] = [
     items: [
       { id: 'risk-rules', path: '/risk-rules', label: 'Regras de Risco', icon: Scale },
       { id: 'system-health', path: '/system-health', label: 'Saúde do Sistema', icon: Activity, requiredRole: 'manager' },
-      { id: 'system-health-expanded', path: '/system-health-expanded', label: 'Saúde Expandida', icon: Activity, requiredRole: 'manager' },
-      { id: 'cache-status', path: '/cache-status', label: 'Status do Cache', icon: HardDrive, requiredRole: 'manager' },
       { id: 'job-queue', path: '/job-queue', label: 'Fila de Jobs', icon: Zap, requiredRole: 'manager' },
       { id: 'rate-limiting', path: '/rate-limiting', label: 'Rate Limiting', icon: Gauge, requiredRole: 'admin' },
       { id: 'lalamove-quota', path: '/lalamove-quota', label: 'Cota Lalamove', icon: Zap, requiredRole: 'admin' },
