@@ -41,29 +41,8 @@
     <meta name="twitter:description" content="Sistema avançado de monitoramento e gestão de entregas Lalamove com rastreamento em tempo real, avaliação de motoristas e alertas inteligentes." />
     <meta name="twitter:image" content="https://lalamove-v2.vercel.app/og-image.png">
     
-    <!-- PWA Manifest: carregado apenas fora do preview/editor para evitar 401 do proxy -->
-    <script>
-      (() => {
-        const hostname = window.location.hostname;
-        const isPreviewHost =
-          window.self !== window.top ||
-          hostname.startsWith('id-preview--') ||
-          hostname.startsWith('preview--') ||
-          hostname === 'lovableproject.com' ||
-          hostname.endsWith('.lovableproject.com') ||
-          hostname === 'lovableproject-dev.com' ||
-          hostname.endsWith('.lovableproject-dev.com') ||
-          hostname === 'beta.lovable.dev' ||
-          hostname.endsWith('.beta.lovable.dev');
-
-        if (!isPreviewHost) {
-          const manifest = document.createElement('link');
-          manifest.rel = 'manifest';
-          manifest.href = '/manifest.json';
-          document.head.appendChild(manifest);
-        }
-      })();
-    </script>
+    <!-- Etapa 106: link estatico no lugar do script inline; sem inline, `script-src 'self'` pode ser aplicado. -->
+    <link rel="manifest" href="/manifest.json" />
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
