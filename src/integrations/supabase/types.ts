@@ -4596,6 +4596,23 @@ export type Database = {
       }
     }
     Functions: {
+      upsert_runtime_error: {
+        Args: {
+          p_error_id: string
+          p_error_name: string
+          p_error_message: string
+          p_fingerprint: string
+          p_source?: string | null
+          p_severity?: string | null
+          p_stack_trace?: string | null
+          p_component_stack?: string | null
+          p_url?: string | null
+          p_user_agent?: string | null
+          p_app_version?: string | null
+          p_metadata?: Json | null
+        }
+        Returns: number
+      }
       admin_assign_user_role: {
         Args: {
           p_user_id: string | null
