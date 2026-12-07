@@ -27,28 +27,30 @@ import {
   type ContractVersion,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
+import { corsFor } from "../_shared/cors.ts";
 
 export type LoginGuardAction = "check" | "record" | "clear";
 
 
 
-// Etapa 35: o 200 também leva `x-contract-version`. `login-guard` roda com
-// `verify_jwt=false`, então a versão vem do header quando o cliente manda.
-const json = (body: unknown, status = 200, version: ContractVersion = DEFAULT_VERSION): Response =>
-  jsonResponse(
-    body,
-    status,
-    { "Content-Type": "application/json", "Cache-Control": "no-store" },
-    version,
-  );
-
-const CORS = { "Content-Type": "application/json", "Cache-Control": "no-store" };
-
 const NO_LOCK = { is_locked: false, remaining_seconds: 0, attempt_count: 0 };
 
 Deno.serve(async (req: Request): Promise<Response> => {
+  // Etapa 058: sem `corsFor` o preflight saía sem `Access-Control-Allow-Origin`
+  // próprio e o proxy do Supabase injetava `*` — qualquer site chamava a edge.
+  const CORS = {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    ...corsFor(req),
+  };
+
+  // Etapa 35: o 200 também leva `x-contract-version`. `login-guard` roda com
+  // `verify_jwt=false`, então a versão vem do header quando o cliente manda.
+  const json = (body: unknown, status = 200, version: ContractVersion = DEFAULT_VERSION): Response =>
+    jsonResponse(body, status, CORS, version);
+
   const version = resolveContractVersion(req);
-  if (req.method === "OPTIONS") return new Response(null, { status: 204 });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsFor(req) });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, version);
 
   // Etapa 44: o schema saiu daqui para o registro central (etapa 123 já o

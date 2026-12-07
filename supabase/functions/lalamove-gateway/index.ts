@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { corsHeaders as baseCorsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { corsFor } from "../_shared/cors.ts";
 import { isUnsupported, routeAction, translateParams } from './route.ts';
 import {
   errorResponse,
@@ -12,13 +12,6 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { readLalamoveRateLimits, type LalamoveRateLimits } from "../_shared/lalamove-rate-limits.ts";
-
-// Override CORS headers to include x-request-id and other custom headers
-const corsHeaders = {
-  ...baseCorsHeaders,
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-lalamove-signature, x-request-id',
-  'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS, PATCH',
-};
 
 /**
  * Gateway Lalamove do Intelligence Hub.
@@ -168,23 +161,30 @@ function extractUapiRet(parsed: unknown): number | null {
   return typeof ret === 'number' ? ret : null;
 }
 
-function json(payload: unknown, status = 200, requestId?: string, version?: ContractVersion): Response {
-  // Etapa 35: o 200 também leva `x-contract-version`, além do `x-request-id`.
-  return jsonResponse(
-    payload,
-    status,
-    {
-      ...corsHeaders,
-      ...(requestId ? { 'x-request-id': requestId } : {}),
-    },
-    version,
-  );
-}
-
-
 Deno.serve(async (req) => {
+  // Etapa 058: a origem é decidida por requisição. Antes vinha o `*` fixo do
+  // helper do supabase-js, que liberava qualquer site a chamar o gateway com a
+  // sessão de um usuário logado. `corsFor` só ecoa `Origin` de ALLOWED_ORIGINS.
+  // Os cabeçalhos permitidos (inclusive `x-request-id`) já estão no helper.
+  const json = (
+    payload: unknown,
+    status = 200,
+    requestId?: string,
+    version?: ContractVersion,
+  ): Response =>
+    // Etapa 35: o 200 também leva `x-contract-version`, além do `x-request-id`.
+    jsonResponse(
+      payload,
+      status,
+      {
+        ...corsFor(req),
+        ...(requestId ? { 'x-request-id': requestId } : {}),
+      },
+      version,
+    );
+
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders });
+    return new Response('ok', { headers: corsFor(req) });
   }
 
   const requestId = req.headers.get('x-request-id') ?? crypto.randomUUID();
@@ -211,7 +211,7 @@ Deno.serve(async (req) => {
     // ── 2. Validação de entrada (contrato: 422 no formato único + v1/v2) ───
     const contractVersion = resolveContractVersion(req);
     trackContractUsage('lalamove-gateway', contractVersion);
-    const contractHeaders = { ...corsHeaders, 'x-request-id': requestId };
+    const contractHeaders = { ...corsFor(req), 'x-request-id': requestId };
     const parsedBody = await parseJsonBody(req, contractVersion);
     if (!parsedBody.ok) return errorResponse(parsedBody, contractHeaders);
     const contract = validateContract(
