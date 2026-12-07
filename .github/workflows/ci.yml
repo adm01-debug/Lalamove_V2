@@ -256,6 +256,9 @@ jobs:
       # deixa quem clona sem saber qual variavel falta.
       - name: .env.example em dia com o src
         run: node scripts/ci/check-env-example.mjs
+      # Etapa 165: 'hidden' gerava .map que o Vercel publica em /assets/*.js.map.
+      - name: Nenhum sourcemap no que vai para o ar
+        run: node scripts/ci/check-sourcemap-publico.mjs
 
   # Etapa 111 (M-032): a migration era aplicada a mao, digitando o nome do arquivo,
   # enquanto o codigo subia sozinho no merge. Esquecer nao dava erro: dava codigo novo

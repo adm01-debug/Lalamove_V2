@@ -781,7 +781,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ### 165 — [C] Sourcemaps protegidos e `define` de build — ✅
 - [x] `sourcemap: 'hidden'` + upload para monitoramento (ou desligado); `__APP_VERSION__`/`__BUILD_ID__` via `define` exibidos em `/system-health`.
-- **Evidência:** `sourcemap: 'hidden'` já estava ligado; os 164 `.map` gerados **não** são referenciados pelo bundle (`grep sourceMappingURL` = 0 arquivos), portanto não são baixados. `define` de `globalThis.__APP_VERSION__` (package.json) e `globalThis.__BUILD_ID__` (`VERCEL_GIT_COMMIT_SHA`). Build real: `v1.0.0 · build 2026-12-07T01:27:00` no chunk de `/system-health`. `package.json` saneado de `vite_react_shadcn_ts` / `0.0.0` para `lalamove-v2` / `1.0.0` (lockfile junto). Suite completo 143 arquivos / 1512 testes verde.
+- **Evidência:** `sourcemap: 'hidden'` estava ligado, mas **não protegia**: o Vercel publica `dist/` inteiro, então os 164 `.map` ficavam acessíveis por URL direta (`/assets/index-<hash>.js.map`) expondo os fontes TypeScript completos. Trocado para `sourcemap: false` + guarda `scripts/ci/check-sourcemap-publico.mjs` (4 testes) ligada no job `lint-and-typecheck`, depois do `npm run build`; build real agora produz 0 `.map`. `define` de `globalThis.__APP_VERSION__` (package.json) e `globalThis.__BUILD_ID__` (`VERCEL_GIT_COMMIT_SHA`). Build real: `v1.0.0 · build 2026-12-07T01:27:00` no chunk de `/system-health`. `package.json` saneado de `vite_react_shadcn_ts` / `0.0.0` para `lalamove-v2` / `1.0.0` (lockfile junto). Suite completo 143 arquivos / 1512 testes verde.
 
 ## Bloco 8 — Manutenibilidade e arquitetura (166–180)
 

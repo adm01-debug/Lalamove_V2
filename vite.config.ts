@@ -30,7 +30,10 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     target: 'es2022',
-    sourcemap: 'hidden',
+    // 'hidden' omitia o `//# sourceMappingURL=` mas o Vercel publica `dist/`
+    // inteiro: os 164 .map ficavam acessiveis por URL direta, expondo os
+    // fontes TypeScript completos. Guarda: scripts/ci/check-sourcemap-publico.mjs.
+    sourcemap: false,
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
