@@ -1,10 +1,12 @@
-import { Database, RefreshCw, CheckCircle2, AlertTriangle, Clock, Activity, BarChart3, Loader2 } from 'lucide-react';
+import { Database, RefreshCw, CheckCircle2, AlertTriangle, AlertCircle, Clock, Activity, BarChart3, Loader2, TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Progress } from '@/components/ui/progress';
 import { QueryState } from '@/components/ui/query-state';
 import { useCacheStats, useCacheViews, useRefreshCache, CacheView } from '@/hooks/useCacheViews';
+import { useCachedStats, useDashboardSummary } from '@/hooks/useCachedStats';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -44,6 +46,8 @@ function getStatusLabel(status: string): string {
 export function CacheMonitoringPage() {
   const { data: stats, isLoading: statsLoading, isError: statsFailed, error: statsError, refetch } = useCacheStats();
   const { data: views, isLoading: viewsLoading } = useCacheViews();
+  const { data: cachedData } = useCachedStats();
+  const summary = useDashboardSummary();
   const refreshCache = useRefreshCache();
 
   const isLoading = statsLoading || viewsLoading;
@@ -145,6 +149,22 @@ export function CacheMonitoringPage() {
         </Card>
       </div>
 
+      {(staleViews > 0 || failedViews > 0) && (
+        <Alert variant={failedViews > 0 ? 'destructive' : 'default'}>
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>
+            {failedViews > 0
+              ? `${failedViews} tabela(s) com falha na última atualização`
+              : `${staleViews} tabela(s) desatualizada(s)`}
+          </AlertTitle>
+          <AlertDescription>
+            {failedViews > 0
+              ? 'Use "Atualizar Tudo" para tentar novamente. Se a falha persistir, verifique os logs da função refresh_cache_view.'
+              : 'Os dados ainda são servidos do cache. Atualize para refletir o estado atual do banco.'}
+          </AlertDescription>
+        </Alert>
+      )}
+
       <Card>
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
@@ -204,6 +224,14 @@ export function CacheMonitoringPage() {
                       <span className="text-muted-foreground">Latência</span>
                       <span className="text-xs font-mono">{view.refresh_duration_ms}ms</span>
                     </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Última atualização</span>
+                      <span className="text-xs text-muted-foreground">
+                        {view.last_refresh
+                          ? formatDistanceToNow(new Date(view.last_refresh), { addSuffix: true, locale: ptBR })
+                          : 'Nunca'}
+                      </span>
+                    </div>
                     <Button variant="outline" size="sm" className="w-full mt-2" onClick={() => handleRefreshTable(view.view_name)} disabled={refreshCache.isPending}>
                       {refreshCache.isPending ? <Loader2 className="h-3 w-3 mr-2 animate-spin" /> : <RefreshCw className="h-3 w-3 mr-2" />}
                       Atualizar
@@ -214,6 +242,82 @@ export function CacheMonitoringPage() {
             );
           })
         )}
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Motoristas no Cache</CardTitle>
+            <CardDescription>{cachedData.driverStats.length} motoristas cacheados</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-2">
+              {cachedData.driverStats.slice(0, 5).map((driver) => (
+                <div key={driver.id} className="flex justify-between text-sm">
+                  <span title={driver.name} className="truncate flex-1">{driver.name}</span>
+                  <span className="text-muted-foreground">{driver.total_deliveries} entregas</span>
+                </div>
+              ))}
+              {cachedData.driverStats.length === 0 && (
+                <p className="text-sm text-muted-foreground">Nenhum motorista no cache.</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Métricas de Entrega</CardTitle>
+            <CardDescription>{cachedData.deliveryMetrics.length} dias de métricas</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-2">
+              {cachedData.deliveryMetrics.slice(0, 5).map((metric) => (
+                <div key={metric.date} className="flex justify-between text-sm">
+                  <span>{new Date(metric.date).toLocaleDateString('pt-BR')}</span>
+                  <span className="text-muted-foreground">{metric.total_orders} pedidos</span>
+                </div>
+              ))}
+              {cachedData.deliveryMetrics.length === 0 && (
+                <p className="text-sm text-muted-foreground">Nenhuma métrica no cache.</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Resumo de Performance</CardTitle>
+            <CardDescription>Métricas agregadas do cache</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Activity className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm">Motoristas com entregas no cache</span>
+                </div>
+                <span className="text-sm font-medium">{summary.activeDrivers}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm">Pedidos (7d)</span>
+                </div>
+                <span className="text-sm font-medium">{summary.totalOrders}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm">Taxa de Conclusão</span>
+                </div>
+                <span className="text-sm font-medium">
+                  {summary.totalOrders > 0 ? Math.round((summary.completedOrders / summary.totalOrders) * 100) : 0}%
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

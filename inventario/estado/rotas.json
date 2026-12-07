@@ -3,10 +3,10 @@
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
   "resumo": {
     "rotas": 57,
-    "rotas_protegidas": 49,
-    "rotas_com_mfa": 49,
-    "itens_de_menu": 50,
-    "hooks_distintos": 180,
+    "rotas_protegidas": 47,
+    "rotas_com_mfa": 47,
+    "itens_de_menu": 48,
+    "hooks_distintos": 179,
     "problemas": 0
   },
   "rotas": [
@@ -512,52 +512,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 8,
-      "hooks": [
-        {
-          "nome": "useCacheStats",
-          "arquivo": "src/hooks/useCacheViews.ts"
-        },
-        {
-          "nome": "useCacheViews",
-          "arquivo": "src/hooks/useCacheViews.ts"
-        },
-        {
-          "nome": "useRefreshCache",
-          "arquivo": "src/hooks/useCacheViews.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [],
-      "rpcs": [
-        "refresh_cache_view"
-      ],
-      "tabelas": [
-        "cache_status",
-        "runtime_error_logs"
-      ],
-      "imports_quebrados": []
-    },
-    {
-      "caminho": "/cache-status",
-      "componente": "CacheStatusPage",
-      "arquivo": "src/pages/CacheStatusPage.tsx",
-      "layout": "AppLayout",
-      "protegida": true,
-      "papel": "manager",
-      "requer_mfa": true,
-      "redireciona": null,
-      "menu": {
-        "id": "cache-status",
-        "rotulo": "Status do Cache",
-        "categoria": "system",
-        "categoria_rotulo": "Sistema",
-        "papel": "manager",
-        "papel_categoria": "manager",
-        "papel_efetivo": "manager",
-        "badge": null
-      },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useCachedStats",
@@ -565,6 +520,10 @@
         },
         {
           "nome": "useCacheStats",
+          "arquivo": "src/hooks/useCacheViews.ts"
+        },
+        {
+          "nome": "useCacheViews",
           "arquivo": "src/hooks/useCacheViews.ts"
         },
         {
@@ -588,6 +547,24 @@
         "hourly_metrics_cache",
         "runtime_error_logs"
       ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/cache-status",
+      "componente": null,
+      "arquivo": null,
+      "layout": "AppLayout",
+      "protegida": false,
+      "papel": null,
+      "requer_mfa": false,
+      "redireciona": "/cache-monitoring",
+      "menu": null,
+      "arquivos_lidos": 0,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -2385,7 +2362,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useLalamoveStatus",
@@ -2651,7 +2628,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useUAPIStatus",
@@ -2785,7 +2762,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useCronJobsHealth",
@@ -2800,48 +2777,6 @@
           "arquivo": "src/hooks/useSLOMetrics.ts"
         },
         {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "get-mapbox-token"
-      ],
-      "rpcs": [
-        "get_cron_jobs_health",
-        "get_http_cron_health"
-      ],
-      "tabelas": [
-        "drivers",
-        "query_telemetry",
-        "runtime_error_logs",
-        "webhook_events"
-      ],
-      "imports_quebrados": []
-    },
-    {
-      "caminho": "/system-health-expanded",
-      "componente": "SystemHealthExpandedPage",
-      "arquivo": "src/pages/SystemHealthExpandedPage.tsx",
-      "layout": "AppLayout",
-      "protegida": true,
-      "papel": "manager",
-      "requer_mfa": true,
-      "redireciona": null,
-      "menu": {
-        "id": "system-health-expanded",
-        "rotulo": "Saúde Expandida",
-        "categoria": "system",
-        "categoria_rotulo": "Sistema",
-        "papel": "manager",
-        "papel_categoria": "manager",
-        "papel_efetivo": "manager",
-        "badge": null
-      },
-      "arquivos_lidos": 8,
-      "hooks": [
-        {
           "nome": "useSystemHealthExpanded",
           "arquivo": "src/hooks/useSystemHealthExpanded.ts"
         }
@@ -2851,15 +2786,37 @@
         "check-external-api",
         "get-mapbox-token"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "get_cron_jobs_health",
+        "get_http_cron_health"
+      ],
       "tabelas": [
         "bitrix24_sync",
         "cache_status",
         "drivers",
         "lalamove_orders",
+        "query_telemetry",
         "runtime_error_logs",
         "webhook_events"
       ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/system-health-expanded",
+      "componente": null,
+      "arquivo": null,
+      "layout": "AppLayout",
+      "protegida": false,
+      "papel": null,
+      "requer_mfa": false,
+      "redireciona": "/system-health",
+      "menu": null,
+      "arquivos_lidos": 0,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -3169,8 +3126,7 @@
     "useCacheStats": {
       "arquivo": "src/hooks/useCacheViews.ts",
       "rotas": [
-        "/cache-monitoring",
-        "/cache-status"
+        "/cache-monitoring"
       ]
     },
     "useCacheViews": {
@@ -3182,7 +3138,7 @@
     "useCachedStats": {
       "arquivo": "src/hooks/useCachedStats.ts",
       "rotas": [
-        "/cache-status"
+        "/cache-monitoring"
       ]
     },
     "useContacts": {
@@ -3249,7 +3205,7 @@
     "useDashboardSummary": {
       "arquivo": "src/hooks/useCachedStats.ts",
       "rotas": [
-        "/cache-status"
+        "/cache-monitoring"
       ]
     },
     "useDebouncedValue": {
@@ -3791,8 +3747,7 @@
     "useRefreshCache": {
       "arquivo": "src/hooks/useCacheViews.ts",
       "rotas": [
-        "/cache-monitoring",
-        "/cache-status"
+        "/cache-monitoring"
       ]
     },
     "useRefreshUapiToken": {
@@ -3949,16 +3904,10 @@
         "/sla"
       ]
     },
-    "useSystemHealth": {
-      "arquivo": "src/hooks/useSystemHealth.ts",
-      "rotas": [
-        "/system-health"
-      ]
-    },
     "useSystemHealthExpanded": {
       "arquivo": "src/hooks/useSystemHealthExpanded.ts",
       "rotas": [
-        "/system-health-expanded"
+        "/system-health"
       ]
     },
     "useTestNotification": {

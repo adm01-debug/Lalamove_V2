@@ -63,8 +63,6 @@ const ContactsPage = lazyWithRetry(() => import('./pages/ContactsPage'));
 
 // Lazy loaded pages - System
 const SystemHealthPage = lazyWithRetry(() => import('./pages/SystemHealthPage').then(m => ({ default: m.SystemHealthPage })));
-const SystemHealthExpandedPage = lazyWithRetry(() => import('./pages/SystemHealthExpandedPage'));
-const CacheStatusPage = lazyWithRetry(() => import('./pages/CacheStatusPage'));
 const JobQueuePage = lazyWithRetry(() => import('./pages/JobQueuePage'));
 const CacheMonitoringPage = lazyWithRetry(() => import('./pages/CacheMonitoringPage').then(m => ({ default: m.CacheMonitoringPage })));
 const PerformanceDashboardPage = lazyWithRetry(() => import('./pages/PerformanceDashboardPage').then(m => ({ default: m.PerformanceDashboardPage })));
@@ -166,8 +164,8 @@ const AppContent = () => {
                       
                       {/* Admin pages - Manager+ */}
                       <Route path="/system-health" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><SystemHealthPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/system-health-expanded" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><SystemHealthExpandedPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/cache-status" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><CacheStatusPage /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/system-health-expanded" element={<Navigate to="/system-health" replace />} />
+                      <Route path="/cache-status" element={<Navigate to="/cache-monitoring" replace />} />
                       <Route path="/cache-monitoring" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><CacheMonitoringPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/performance" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><PerformanceDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/slo" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><SLODashboardPage /></SuspenseWrapper></ProtectedRoute>} />

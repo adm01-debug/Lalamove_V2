@@ -8,6 +8,10 @@ vi.mock('@/hooks/useSystemHealth', () => ({
   useSystemHealth: () => mockHealth(),
 }));
 
+vi.mock('@/hooks/useSystemHealthExpanded', () => ({
+  useSystemHealthExpanded: () => mockHealth(),
+}));
+
 const mockContacts = vi.fn();
 vi.mock('@/hooks/useContacts', () => ({
   useContacts: () => mockContacts(),

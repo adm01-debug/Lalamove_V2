@@ -31,8 +31,6 @@ const pageImports: Record<string, () => Promise<unknown>> = {
   '/geo-blocking': () => import('@/pages/GeoBlockingPage'),
   '/password-reset-approvals': () => import('@/pages/PasswordResetApprovalsPage'),
   '/system-health': () => import('@/pages/SystemHealthPage'),
-  '/system-health-expanded': () => import('@/pages/SystemHealthExpandedPage'),
-  '/cache-status': () => import('@/pages/CacheStatusPage'),
   '/cache-monitoring': () => import('@/pages/CacheMonitoringPage'),
   '/performance': () => import('@/pages/PerformanceDashboardPage'),
   '/job-queue': () => import('@/pages/JobQueuePage'),
