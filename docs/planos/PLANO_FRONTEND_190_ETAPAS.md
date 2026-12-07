@@ -641,7 +641,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** axe sem "color-contrast" nas 10 páginas principais.
 
 ### 122 — [F] FAB com semântica de menu
-- [ ] `floating-action-button.tsx:203`: `aria-expanded`, `aria-haspopup="menu"`, `role="menu"`/`menuitem`, foco preso e `Esc` fecha.
+- [x] `floating-action-button.tsx:203`: `aria-expanded`, `aria-haspopup="menu"`, `role="menu"`/`menuitem`, foco preso e `Esc` fecha.
+  **Entregue:** o gatilho passou a expor `aria-expanded` e `aria-haspopup="menu"`, o painel é `role="menu"` com nome `Ações rápidas` e cada ação é `role="menuitem"`. Corrigi também o `aria-label` do gatilho, que estava invertido (anunciava "Abrir" com o menu já aberto). `Esc` já fechava via listener de janela. Teste em `floating-action-button.a11y.test.tsx` (3 casos) guarda o comportamento; foco preso dentro do menu fica para a etapa de foco (127), porque exige o trap reutilizável.
 - **Evidência:** teclado abre, navega e fecha o menu.
 
 ### 123 — [x] [F] Cabeçalhos de tabela com `scope`
@@ -659,7 +660,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** Tab até o botão o torna visível.
 
 ### 126 — [F] Skip-link e landmarks
-- [ ] `AppLayout.tsx`: `<a href="#main" className="sr-only focus:not-sr-only">Pular para o conteúdo</a>`; `<nav aria-label>`, `<main id="main">`, `<header>`.
+- [x] `AppLayout.tsx`: `<a href="#main" className="sr-only focus:not-sr-only">Pular para o conteúdo</a>`; `<nav aria-label>`, `<main id="main">`, `<header>`.
+  **Entregue:** o skip-link e o `<main id="main-content" role="main">` já existiam (`useAccessibility` + `AppLayout`), o `<header>` também; faltava o nome acessível das três regiões de navegação — `Sidebar` virou `Navegação principal`, `MobileSidebar` `Navegação principal (mobile)` e `MobileBottomNav` `Navegação inferior`, para o leitor de tela distinguir qual menu está anunciando. Guarda em `src/__tests__/a11y-landmarks.test.ts` impede que os rótulos ou o alvo do skip-link sumam.
 - **Evidência:** 1º Tab na página mostra o skip-link.
 
 ### 127 — [F] Foco gerenciado em diálogos e após ações
