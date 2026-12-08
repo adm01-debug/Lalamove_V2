@@ -1,0 +1,159 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Hash, Mail, MessageCircle, Save, Webhook, X } from "lucide-react";
+import { TEMPLATE_VARIABLES, alertTypeLabels, renderPreview } from "./constantes";
+
+interface EditDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  uid: string;
+  alertType: string;
+  icon: React.ComponentType<{ className?: string }>;
+  template: string;
+  onTemplateChange: (value: string) => void;
+  whatsapp: string;
+  onWhatsappChange: (value: string) => void;
+  emails: string;
+  onEmailsChange: (value: string) => void;
+  slack: string;
+  onSlackChange: (value: string) => void;
+  n8nUrl: string;
+  onN8nUrlChange: (value: string) => void;
+  onSave: () => void;
+  saving: boolean;
+}
+
+export function EditDialog({
+  open,
+  onOpenChange,
+  uid,
+  alertType,
+  icon: AlertIcon,
+  template,
+  onTemplateChange,
+  whatsapp,
+  onWhatsappChange,
+  emails,
+  onEmailsChange,
+  slack,
+  onSlackChange,
+  n8nUrl,
+  onN8nUrlChange,
+  onSave,
+  saving,
+}: EditDialogProps) {
+  return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-primary/10">
+                <AlertIcon className="w-5 h-5 text-primary" />
+              </div>
+              Editar {alertTypeLabels[alertType] || alertType}
+            </DialogTitle>
+            <DialogDescription>
+              Configure o template e os destinatários das notificações
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor={`${uid}-template`}>Template da Mensagem</Label>
+              <Textarea
+                id={`${uid}-template`}
+                value={template}
+                onChange={(e) => onTemplateChange(e.target.value)}
+                placeholder="Use {{driver_name}}, {{order_ref}}, {{eta_min}} como variáveis..."
+                rows={4}
+                className="font-mono text-sm"
+              />
+              <p className="text-xs text-muted-foreground">
+                Variáveis disponíveis: {TEMPLATE_VARIABLES.map((v) => `{{${v}}}`).join(', ')}
+              </p>
+              {template.trim() && (
+                <div className="p-3 rounded-xl bg-secondary/50 border border-border/50 space-y-1">
+                  <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                    Prévia com dados de exemplo
+                  </Label>
+                  <p className="text-sm text-foreground/90 whitespace-pre-wrap">
+                    {renderPreview(template)}
+                  </p>
+                </div>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor={`${uid}-whatsapp`} className="flex items-center gap-2">
+                  <MessageCircle className="w-4 h-4 text-success" />
+                  WhatsApp (números)
+                </Label>
+                <Input
+                  id={`${uid}-whatsapp`}
+                  value={whatsapp}
+                  onChange={(e) => onWhatsappChange(e.target.value)}
+                  placeholder="5511999999999, 5511888888888"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor={`${uid}-emails`} className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-info" />
+                  Email (endereços)
+                </Label>
+                <Input
+                  id={`${uid}-emails`}
+                  value={emails}
+                  onChange={(e) => onEmailsChange(e.target.value)}
+                  placeholder="email@empresa.com"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor={`${uid}-slack`} className="flex items-center gap-2">
+                  <Hash className="w-4 h-4 text-accent" />
+                  Slack (canais)
+                </Label>
+                <Input
+                  id={`${uid}-slack`}
+                  value={slack}
+                  onChange={(e) => onSlackChange(e.target.value)}
+                  placeholder="#alertas, #operacoes"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor={`${uid}-n8n`} className="flex items-center gap-2">
+                  <Webhook className="w-4 h-4 text-warning" />
+                  N8N Webhook URL
+                </Label>
+                <Input
+                  id={`${uid}-n8n`}
+                  value={n8nUrl}
+                  onChange={(e) => onN8nUrlChange(e.target.value)}
+                  placeholder="https://n8n.example.com/webhook/..."
+                />
+              </div>
+            </div>
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" onClick={() => onOpenChange(false)}>
+              <X className="w-4 h-4 mr-1" />
+              Cancelar
+            </Button>
+            <Button variant="gradient" onClick={onSave} disabled={saving}>
+              <Save className="w-4 h-4 mr-1" />
+              Salvar
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+  );
+}
