@@ -38,6 +38,19 @@ export function resolveTtl(
   return Math.min(Math.floor(override), base);
 }
 
+/**
+ * Etapa 107: cabeçalhos de cache da resposta HTTP, iguais ao TTL do `geo_cache`.
+ *
+ * Sem isso, quem consome o gateway direto (relatório em PDF, imagem do preview de rota,
+ * envio por WhatsApp) pede a mesma imagem de novo a cada abertura, pagando chamada à
+ * edge e tráfego do base64. `private` porque a resposta é do tenant autenticado —
+ * `public` deixaria um CDN compartilhado servir mapa de um cliente para outro.
+ */
+export function cacheHeaders(ttlS: number): Record<string, string> {
+  if (!Number.isFinite(ttlS) || ttlS <= 0) return {};
+  return { "Cache-Control": `private, max-age=${Math.floor(ttlS)}` };
+}
+
 export async function sha256(s: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");

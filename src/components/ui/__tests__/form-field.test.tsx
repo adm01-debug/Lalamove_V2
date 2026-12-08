@@ -55,8 +55,12 @@ describe("FormField (etapa 115)", () => {
       </FormField>,
     );
 
-    const input = screen.getByLabelText(/Motivo/);
+    // O asterisco fica FORA do <label>: nome acessivel e rotulo tem que ser
+    // exatamente "Motivo" (com o "*" dentro, vira "Motivo*" e o campo deixa de
+    // ser encontravel por nome exato).
+    const input = screen.getByLabelText("Motivo");
     expect(input.getAttribute("aria-required")).toBe("true");
+    expect(screen.getByText("Motivo").textContent).toBe("Motivo");
     expect(screen.getByText("*").getAttribute("aria-hidden")).toBe("true");
   });
 
@@ -79,6 +83,17 @@ describe("FormField (etapa 115)", () => {
       <FormField label="IP" hint="Ajuda">{(field) => <Input {...field} defaultValue="" />}</FormField>,
     );
     expect(screen.getByLabelText("IP").id).toBe(first);
+  });
+
+  it("renderiza o slot action ao lado do rotulo sem quebrar a associacao", () => {
+    render(
+      <FormField label="Senha" action={<a href="/recuperar">Esqueceu a senha?</a>}>
+        {(field) => <Input {...field} defaultValue="" />}
+      </FormField>,
+    );
+
+    expect(screen.getByRole("link", { name: "Esqueceu a senha?" })).toBeTruthy();
+    expect(screen.getByLabelText("Senha").tagName).toBe("INPUT");
   });
 
   it("controle responde a digitacao chegando pelo render-prop", () => {

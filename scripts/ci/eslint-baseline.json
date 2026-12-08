@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "10.15.0",
-  "eslintConfigSha256": "6acbd98557b827064548723f8baa6131348ba3bc9ff58aa542e0465c3ba97a4b",
+  "eslintConfigSha256": "18361ed96a5aaa8977519646615cd433cf6272983a928440eb0f5322dece410c",
   "files": [
     {
       "path": "scripts/apply-rls-fix.ts",
@@ -26,23 +26,19 @@
     },
     {
       "path": "src/components/alerts/AlertsAdvanced.tsx",
-      "sha256": "ad897e8ca0c98a9b79fb10320d1c3c09b21a7fc3f6bdc4f9710ca4ec27d9fefc"
+      "sha256": "0bae0933766a6da3bb5374c5757f823e1dc30790ffce5ac7640f2c2fec47001e"
     },
     {
       "path": "src/components/auth/DeviceDetector.tsx",
       "sha256": "68427250c8941411758caba5429853ec72fded4b8fa240bd9b16a74a0408308c"
     },
     {
-      "path": "src/components/auth/MFAEnroll.tsx",
-      "sha256": "1e6dba60b18f50edd931be882d1c8f0e88d9fae6f95baf214affb9d734338133"
-    },
-    {
       "path": "src/components/auth/MFAVerify.tsx",
-      "sha256": "e5608683d55bf20adce9bb1bac0f2ccfc76b7bdaabd4663fc3e95fb81f552f0b"
+      "sha256": "a294d3ba005f1905c893a3006dc7058220a1a36559b5aaad2d8a08933024b972"
     },
     {
       "path": "src/components/auth/PasskeySettings.tsx",
-      "sha256": "389a3f9d3832a12807580a94baf9eda9c80ea398ca7cbb2f0f15f92c999c2a41"
+      "sha256": "4ea3caa24e21acdc42223393e685b2a7a3b9f3ceb2c70979c5101871c50a6565"
     },
     {
       "path": "src/components/auth/PasswordStrengthIndicator.tsx",
@@ -50,7 +46,7 @@
     },
     {
       "path": "src/components/CommandPaletteEnhanced.tsx",
-      "sha256": "66fd25154159f89378f8a7cc9f6eaccee72db421de150c61f49c6fc2fb3133de"
+      "sha256": "4b001a2b1d2b872a06d2f93c16fb92c2e38543479c41ebcd8b76d289bb79aac5"
     },
     {
       "path": "src/components/drivers/AdvancedFilters.tsx",
@@ -66,23 +62,23 @@
     },
     {
       "path": "src/components/layout/AppLayout.tsx",
-      "sha256": "f4f6ac17f4e341a02d573c8457e538d84e6c206941eb6c95c39ce3f095782cef"
+      "sha256": "1718b44e2f4ea8a931b0783ad82e5f7caabc6647337c02507e32de7f7cbae8e5"
     },
     {
       "path": "src/components/layout/MobileSidebar.tsx",
-      "sha256": "d21aa6564713c13e6f47b3673eccccec42a2201f9564f0ad2ce9e23b9215e8c1"
+      "sha256": "cdc62301ea25467554cfe0c7505b88299a073cd84ff5633d5f189e7b79f478ed"
     },
     {
       "path": "src/components/layout/Sidebar.tsx",
-      "sha256": "babcfe6bdfee8a7dd86a665dfe16b246e692553ec7f16698376a346953972821"
+      "sha256": "0a0fa74f2993e6721b7231633c289463be839b18ed20fcd5e751e47c14f7131f"
     },
     {
       "path": "src/components/map/Google3DCanvas.tsx",
-      "sha256": "632a3bada9475b8455ccda930a659b08ce1f8dece6470e45fa535ac8d54b113a"
+      "sha256": "f6f7e195260c0624d0236214151775fbfd08e1ef005aac8d313873bd95859d6e"
     },
     {
       "path": "src/components/map/GoogleMapsCanvas.tsx",
-      "sha256": "6402838f6cf01bc499951382f13662fce3d5f4ce93e5354e3a3226aaafaa031b"
+      "sha256": "207ce83cc2c88089861e1727a13312c5b073b160d7b96114f17562bd489d9ac0"
     },
     {
       "path": "src/components/map/hooks/useMapboxToken.ts",
@@ -90,7 +86,7 @@
     },
     {
       "path": "src/components/map/MapSettingsPanel.tsx",
-      "sha256": "f83a2c6e8a949424cd55f7e42551d33a009936a790624f65ba60707777c975fb"
+      "sha256": "500c3625f77e935a2c53793ef102d9497028585d4c801509d32a170c9ba4bca2"
     },
     {
       "path": "src/components/notifications/NotificationPreferences.tsx",
@@ -126,7 +122,7 @@
     },
     {
       "path": "src/components/ui/contextual-hints.tsx",
-      "sha256": "17b5f0d6f7676426439304761c20b57411222f3c3fdb944eb0834282568d4c6b"
+      "sha256": "5473258d565925a5c3541e20355bef84ef9b34099e281f250e5e52e45942d2d0"
     },
     {
       "path": "src/components/ui/data-refresh-indicator.tsx",
@@ -138,7 +134,7 @@
     },
     {
       "path": "src/components/ui/keyboard-shortcuts-help.tsx",
-      "sha256": "d256629e07139242514e6c167873d8e261a0db75f50ffce58eb7724d729c45af"
+      "sha256": "38db3655598799733b8fe9c0cbac617dbcd0937cc2bcf7ce635289364870a41c"
     },
     {
       "path": "src/components/ui/motion.tsx",
@@ -150,7 +146,7 @@
     },
     {
       "path": "src/components/ui/smart-breadcrumbs.tsx",
-      "sha256": "c62eb0f1be1f1705cd90c227603f2e18505f6b1b4c2dfed5a2d16eea5e2bf358"
+      "sha256": "33a068807286b5d7a2de6ecdb9202fbbacba0236acaafcfa374caa1337ed2003"
     },
     {
       "path": "src/components/ui/sonner.tsx",
@@ -162,7 +158,7 @@
     },
     {
       "path": "src/components/ui/timeline-item.tsx",
-      "sha256": "697aa832b01a588222bab25a6c4b8d11aa71490fd81244fe551df78dad3aac84"
+      "sha256": "002dce68f2a655a91329ce3e0c06fb4a9e5ba2d583a96a595d1ca0c89c0c592f"
     },
     {
       "path": "src/components/ui/toggle.tsx",
@@ -182,7 +178,7 @@
     },
     {
       "path": "src/hooks/useAchievementsSystem.tsx",
-      "sha256": "ba261aca3e494109ca25da83f6b2e628889656a59ac7e77822d56fd005f057e8"
+      "sha256": "07af2b906dd8b9021edd4ccd95be8e4d5a894c5d96db006ca9e57adca9613d65"
     },
     {
       "path": "src/hooks/useAuth.tsx",
@@ -206,11 +202,7 @@
     },
     {
       "path": "src/pages/AuthPage.tsx",
-      "sha256": "e7f9dffdc12ecbc54b51729b1521652118763a74b611ed4b6043ac3fd8048406"
-    },
-    {
-      "path": "src/pages/ForgotPasswordPage.tsx",
-      "sha256": "40ccae212862d36f1b5903f386b7e08297ede3f64ae3f769c15d333d3106573d"
+      "sha256": "4a691ff64dbadc215cda4ff6334ea712ad197481f59f59c35a6cdf72b63e8c23"
     },
     {
       "path": "src/pages/JobQueuePage.tsx",
@@ -226,27 +218,23 @@
     },
     {
       "path": "src/pages/ProfilePage.tsx",
-      "sha256": "5c911667b0319f222b405c5fa32063e0386f1446fc43022f6d70658ee8dd51fd"
+      "sha256": "f4248c07a5ba83ffd33ce2d2f55ad70ae32f1f8fc0795830cd4a8f0e438160c5"
     },
     {
       "path": "src/pages/reports/useReportData.ts",
       "sha256": "0ee6c23f92028a37620602f44511454ebf1f593daa8b265bc0484c0c34e35c79"
     },
     {
-      "path": "src/pages/ResetPasswordPage.tsx",
-      "sha256": "7cd91a4f85a593ec8cde27896b3f52677108dd10e0ce06179e6711387b0c17e2"
-    },
-    {
       "path": "src/pages/RiskRulesPage.dialogs.tsx",
-      "sha256": "525a18cd9a66675927a11073738714ffca06d90e037fb941794f62a58da24850"
+      "sha256": "5a9c2ef36219fcb8bb116ab665151562c0554e0aa87bdfec7ad99dacc2c6acce"
     },
     {
       "path": "src/pages/RiskRulesPage.tsx",
-      "sha256": "2db58b2203606197aa2fbbd1b73ce8410075b718448133c1879ccc10d9ee0781"
+      "sha256": "febd989acc7f7d40fc25b827ac459903338c2cbb18d68775aa6f234bfcb61a37"
     },
     {
       "path": "src/pages/WebhooksPage.tsx",
-      "sha256": "9e3fdb6a7c68775c54ab98bf284b6cf8d0fca3ed759cb8b1f15029d5102edd03"
+      "sha256": "00af40bdc725a5e2f18d8dcb11e5f8b01fdaf0a0c74fbcfbeab633cc2e3ce63c"
     }
   ],
   "issues": [
@@ -391,24 +379,10 @@
       "contextHash": "e0f54107f730afebc3038e1754235eb15291455957a74850810e790136e09b2f"
     },
     {
-      "file": "src/components/auth/MFAEnroll.tsx",
-      "line": 183,
-      "column": 13,
-      "endLine": 183,
-      "endColumn": 22,
-      "severity": 1,
-      "ruleId": "jsx-a11y/no-autofocus",
-      "messageId": null,
-      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
-      "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "contextHash": "cf33389c730a68b4069075caa8c96a560f1e65bab8058a0fe8eb9ca88a94fd5e"
-    },
-    {
       "file": "src/components/auth/MFAVerify.tsx",
-      "line": 30,
+      "line": 32,
       "column": 6,
-      "endLine": 30,
+      "endLine": 32,
       "endColumn": 8,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -419,38 +393,10 @@
       "contextHash": "d3612cbbbe4c97f6be6832087613989b0b0029a6b2dd276773ed0a5eaebdd1c3"
     },
     {
-      "file": "src/components/auth/MFAVerify.tsx",
-      "line": 88,
-      "column": 13,
-      "endLine": 88,
-      "endColumn": 22,
-      "severity": 1,
-      "ruleId": "jsx-a11y/no-autofocus",
-      "messageId": null,
-      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
-      "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "contextHash": "cf33389c730a68b4069075caa8c96a560f1e65bab8058a0fe8eb9ca88a94fd5e"
-    },
-    {
       "file": "src/components/auth/PasskeySettings.tsx",
-      "line": 188,
-      "column": 29,
-      "endLine": 188,
-      "endColumn": 38,
-      "severity": 1,
-      "ruleId": "jsx-a11y/no-autofocus",
-      "messageId": null,
-      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
-      "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "contextHash": "b95e995149155743cf532ba298c3ba4a93a1dd774f217db6b1d9f9edb6f05873"
-    },
-    {
-      "file": "src/components/auth/PasskeySettings.tsx",
-      "line": 73,
+      "line": 75,
       "column": 14,
-      "endLine": 73,
+      "endLine": 75,
       "endColumn": 19,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -588,9 +534,9 @@
     },
     {
       "file": "src/components/layout/AppLayout.tsx",
-      "line": 179,
+      "line": 177,
       "column": 6,
-      "endLine": 179,
+      "endLine": 177,
       "endColumn": 48,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -602,9 +548,9 @@
     },
     {
       "file": "src/components/layout/AppLayout.tsx",
-      "line": 251,
+      "line": 249,
       "column": 6,
-      "endLine": 251,
+      "endLine": 249,
       "endColumn": 71,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -756,9 +702,9 @@
     },
     {
       "file": "src/components/map/MapSettingsPanel.tsx",
-      "line": 45,
+      "line": 57,
       "column": 16,
-      "endLine": 45,
+      "endLine": 57,
       "endColumn": 21,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -770,9 +716,9 @@
     },
     {
       "file": "src/components/map/MapSettingsPanel.tsx",
-      "line": 61,
+      "line": 73,
       "column": 14,
-      "endLine": 61,
+      "endLine": 73,
       "endColumn": 19,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -784,9 +730,9 @@
     },
     {
       "file": "src/components/map/MapSettingsPanel.tsx",
-      "line": 81,
+      "line": 93,
       "column": 14,
-      "endLine": 81,
+      "endLine": 93,
       "endColumn": 19,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1008,9 +954,37 @@
     },
     {
       "file": "src/components/ui/keyboard-shortcuts-help.tsx",
-      "line": 260,
+      "line": 20,
+      "column": 104,
+      "endLine": 20,
+      "endColumn": 108,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "messageId": "unusedVar",
+      "message": "'_ref' is defined but never used.",
+      "spanHash": "4c44317af9f035a18fa11a27cbb4c2e47e901b11af39828b15f1d92d2bb9b1a0",
+      "lineHash": "1e0e10f955908c97561e9e63c0bdcbdd45142c6612574ebc6b465db94a59f3a4",
+      "contextHash": "0ef88d090e03551da9328ace2e2bb41ed5cc8e52f5dbcedc9087aca16a54d7d1"
+    },
+    {
+      "file": "src/components/ui/keyboard-shortcuts-help.tsx",
+      "line": 20,
+      "column": 96,
+      "endLine": 20,
+      "endColumn": 102,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "messageId": "unusedVar",
+      "message": "'_props' is defined but never used.",
+      "spanHash": "f822a8e2ec513a4f4b84a1b2da30f8d691bb29a9412b687b61565cd483e94323",
+      "lineHash": "1e0e10f955908c97561e9e63c0bdcbdd45142c6612574ebc6b465db94a59f3a4",
+      "contextHash": "0ef88d090e03551da9328ace2e2bb41ed5cc8e52f5dbcedc9087aca16a54d7d1"
+    },
+    {
+      "file": "src/components/ui/keyboard-shortcuts-help.tsx",
+      "line": 210,
       "column": 17,
-      "endLine": 260,
+      "endLine": 210,
       "endColumn": 37,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1019,34 +993,6 @@
       "spanHash": "c0879d98ea9453b3b65a1584663ea50111a2562447ad2e0eb948ef01896fad23",
       "lineHash": "c33066ad9681e75b43225054e3ee86d6e8c2ce801ecf21abaffe4825ae1bcbc2",
       "contextHash": "a0d3be4543ab3e81f7d3ee32261e87baf3d13671b6af71222fd70589f6e4e0f4"
-    },
-    {
-      "file": "src/components/ui/keyboard-shortcuts-help.tsx",
-      "line": 57,
-      "column": 104,
-      "endLine": 57,
-      "endColumn": 108,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'_ref' is defined but never used.",
-      "spanHash": "4c44317af9f035a18fa11a27cbb4c2e47e901b11af39828b15f1d92d2bb9b1a0",
-      "lineHash": "1e0e10f955908c97561e9e63c0bdcbdd45142c6612574ebc6b465db94a59f3a4",
-      "contextHash": "d2f8505df62838da9ec76e2b1a834b8022a839dbf94159c7aa75cb93741574fa"
-    },
-    {
-      "file": "src/components/ui/keyboard-shortcuts-help.tsx",
-      "line": 57,
-      "column": 96,
-      "endLine": 57,
-      "endColumn": 102,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'_props' is defined but never used.",
-      "spanHash": "f822a8e2ec513a4f4b84a1b2da30f8d691bb29a9412b687b61565cd483e94323",
-      "lineHash": "1e0e10f955908c97561e9e63c0bdcbdd45142c6612574ebc6b465db94a59f3a4",
-      "contextHash": "d2f8505df62838da9ec76e2b1a834b8022a839dbf94159c7aa75cb93741574fa"
     },
     {
       "file": "src/components/ui/motion.tsx",
@@ -1568,9 +1514,9 @@
     },
     {
       "file": "src/hooks/useAchievementsSystem.tsx",
-      "line": 367,
+      "line": 371,
       "column": 17,
-      "endLine": 367,
+      "endLine": 371,
       "endColumn": 38,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1582,9 +1528,9 @@
     },
     {
       "file": "src/hooks/useAchievementsSystem.tsx",
-      "line": 376,
+      "line": 380,
       "column": 17,
-      "endLine": 376,
+      "endLine": 380,
       "endColumn": 40,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1666,9 +1612,9 @@
     },
     {
       "file": "src/pages/AuthPage.tsx",
-      "line": 48,
+      "line": 51,
       "column": 6,
-      "endLine": 48,
+      "endLine": 51,
       "endColumn": 55,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1677,20 +1623,6 @@
       "spanHash": "0e7a03f5d971fd7fda00d50d7ec7ede036cbc56d4aaa355cc06d7979676ad902",
       "lineHash": "6d274bd322ec10d918e3c4289643ed453852ce16b630520954fddb852ad0c9d2",
       "contextHash": "515a665dcc019bccfe3c3c9cf23c2d7c97e5bab78a00985345c49c52fd687f88"
-    },
-    {
-      "file": "src/pages/ForgotPasswordPage.tsx",
-      "line": 150,
-      "column": 21,
-      "endLine": 150,
-      "endColumn": 30,
-      "severity": 1,
-      "ruleId": "jsx-a11y/no-autofocus",
-      "messageId": null,
-      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
-      "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "contextHash": "87c5bdcefd9ff05c9c818ff477c16102afbd3f5fcdc3c9b0163f2aed7f808588"
     },
     {
       "file": "src/pages/JobQueuePage.tsx",
@@ -1764,37 +1696,9 @@
     },
     {
       "file": "src/pages/ProfilePage.tsx",
-      "line": 158,
-      "column": 25,
-      "endLine": 158,
-      "endColumn": 34,
-      "severity": 1,
-      "ruleId": "jsx-a11y/no-autofocus",
-      "messageId": null,
-      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
-      "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "contextHash": "0cfcc98d36fab1779b8c9394e390c45950373f0e74c001009456813fe302ff18"
-    },
-    {
-      "file": "src/pages/ProfilePage.tsx",
-      "line": 464,
-      "column": 13,
-      "endLine": 464,
-      "endColumn": 22,
-      "severity": 1,
-      "ruleId": "jsx-a11y/no-autofocus",
-      "messageId": null,
-      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
-      "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "contextHash": "37bb56564abe52fd725023454b65654b6b9fd753ef7096f09217e6d7c6ad2961"
-    },
-    {
-      "file": "src/pages/ProfilePage.tsx",
-      "line": 74,
+      "line": 77,
       "column": 6,
-      "endLine": 74,
+      "endLine": 77,
       "endColumn": 76,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1817,20 +1721,6 @@
       "spanHash": "e07ca3ea5b47c7ce6c7783bc15e1ff06828c011d289149e25bfddf16ad879430",
       "lineHash": "696c5c82095d7dfb2404936b1d381a95d3b8c464caec336d7901aa7393af5147",
       "contextHash": "fb6dcf99a86a93fbf4cb903d95204ff9712a8d022634a3223505495efc6bb135"
-    },
-    {
-      "file": "src/pages/ResetPasswordPage.tsx",
-      "line": 198,
-      "column": 21,
-      "endLine": 198,
-      "endColumn": 30,
-      "severity": 1,
-      "ruleId": "jsx-a11y/no-autofocus",
-      "messageId": null,
-      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
-      "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "contextHash": "59c5999e2d3cc66ae01ee1e4aeacf0869ec621ee8c2e06520b99efce44ebc286"
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",

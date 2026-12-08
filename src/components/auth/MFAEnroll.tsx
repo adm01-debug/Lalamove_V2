@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useMFA } from '@/hooks/useMFA';
 import { toast } from 'sonner';
+import { useFocusOnMount } from '@/hooks/useFocusOnMount';
 
 interface MFAEnrollProps {
   onSuccess?: () => void;
@@ -22,6 +23,7 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
     isVerifyingEnrollment,
     cancelEnrollment,
   } = useMFA();
+  const codeInputRef = useFocusOnMount<HTMLInputElement>();
 
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'start' | 'scan' | 'verify'>('start');
@@ -180,7 +182,7 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
             placeholder="000000"
             className="text-center text-2xl tracking-widest font-mono"
-            autoFocus
+            ref={codeInputRef}
           />
         </div>
 
