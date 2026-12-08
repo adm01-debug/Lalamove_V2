@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { MapPin, Phone, User } from 'lucide-react';
@@ -29,6 +30,7 @@ export function SenderSection({
   setPickupGeo,
   onApplyContact,
 }: SenderSectionProps) {
+  const uid = useId();
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2">
@@ -44,16 +46,18 @@ export function SenderSection({
       </div>
       <div className="grid grid-cols-2 gap-2">
         <div className="space-y-1">
-          <Label className="text-xs">Nome *</Label>
+          <Label htmlFor={`${uid}-name`} className="text-xs">Nome *</Label>
           <Input
+            id={`${uid}-name`}
             placeholder="Nome do remetente"
             value={form.senderName}
             onChange={e => setField('senderName', e.target.value)}
           />
         </div>
         <div className="space-y-1">
-          <Label className="text-xs flex items-center gap-1"><Phone className="w-3 h-3" /> Telefone *</Label>
+          <Label htmlFor={`${uid}-phone`} className="text-xs flex items-center gap-1"><Phone className="w-3 h-3" /> Telefone *</Label>
           <Input
+            id={`${uid}-phone`}
             placeholder="(11) 99999-9999"
             inputMode="tel"
             maxLength={16}
@@ -74,8 +78,8 @@ export function SenderSection({
           )}
         </div>
       </div>
-      <div className="space-y-1">
-        <Label className="text-xs flex items-center gap-1"><MapPin className="w-3 h-3 text-info" /> Endereço de Coleta *</Label>
+      <div className="space-y-1" role="group" aria-labelledby={`${uid}-address`}>
+        <Label id={`${uid}-address`} className="text-xs flex items-center gap-1"><MapPin className="w-3 h-3 text-info" /> Endereço de Coleta *</Label>
         <CepQuickFill
           accent="info"
           label="CEP da coleta"

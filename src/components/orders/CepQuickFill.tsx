@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -26,6 +26,7 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
   const [number, setNumber] = useState('');
   const [complement, setComplement] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const uid = useId();
 
   const validation = validateCep(cep);
   const accentClass = accent === 'success' ? 'text-success' : 'text-info';
@@ -62,12 +63,13 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
 
   return (
     <div className="space-y-2 rounded-md border border-border/60 bg-muted/30 p-2">
-      <Label className="text-xs flex items-center gap-1">
+      <Label htmlFor={`${uid}-cep`} className="text-xs flex items-center gap-1">
         <MapPin className={`w-3 h-3 ${accentClass}`} aria-hidden="true" />
         {label}
       </Label>
       <div className="flex items-center gap-2">
         <Input
+          id={`${uid}-cep`}
           value={cep}
           onChange={(e) => setCep(maskCep(e.target.value))}
           placeholder="00000-000"
@@ -96,8 +98,9 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div className="space-y-1">
-              <Label className="text-xs">Número</Label>
+              <Label htmlFor={`${uid}-number`} className="text-xs">Número</Label>
               <Input
+                id={`${uid}-number`}
                 value={number}
                 onChange={(e) => handleDetails(e.target.value.replace(/[^\w\s\-/]/g, '').slice(0, 10), complement)}
                 placeholder="123"
@@ -105,8 +108,9 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
               />
             </div>
             <div className="space-y-1 col-span-2">
-              <Label className="text-xs">Complemento (opcional)</Label>
+              <Label htmlFor={`${uid}-complement`} className="text-xs">Complemento (opcional)</Label>
               <Input
+                id={`${uid}-complement`}
                 value={complement}
                 onChange={(e) => handleDetails(number, e.target.value.slice(0, 60))}
                 placeholder="Apto 42, Bloco B"

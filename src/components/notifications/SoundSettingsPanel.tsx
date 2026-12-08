@@ -249,12 +249,12 @@ export const SoundSettingsPanel = () => {
           {/* Volume Slider */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <Label className="text-sm font-medium">Volume</Label>
+              <Label className="text-sm font-medium" id="snd-volume">Volume</Label>
               <span className="text-sm text-muted-foreground">{volume}%</span>
             </div>
             <div className="flex items-center gap-4">
               <VolumeX className="h-4 w-4 text-muted-foreground" />
-              <Slider
+              <Slider aria-labelledby="snd-volume"
                 value={[volume]}
                 onValueChange={([v]) => setVolume(v)}
                 max={100}
@@ -390,12 +390,12 @@ export const SoundSettingsPanel = () => {
               {/* Critical Only Toggle */}
               <div className="flex items-center justify-between p-4 rounded-lg bg-muted/50">
                 <div className="space-y-0.5">
-                  <Label className="text-sm font-medium">Apenas Críticos</Label>
+                  <Label className="text-sm font-medium" id="snd-apenas-criticos">Apenas Críticos</Label>
                   <p className="text-xs text-muted-foreground">
                     Receber apenas alertas críticos e urgentes
                   </p>
                 </div>
-                <Switch
+                <Switch aria-labelledby="snd-apenas-criticos"
                   checked={pushSettings.criticalOnly}
                   onCheckedChange={toggleCriticalOnly}
                   disabled={!pushSettings.enabled}
