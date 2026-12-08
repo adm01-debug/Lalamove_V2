@@ -7,8 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
-import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import {
+  useQueryTelemetry,
+  useLimparQueryTelemetry,
+  type TelemetrySeverityFilter,
+  type TelemetryTimeFilter,
+} from "@/hooks/useQueryTelemetry";
 import {
   Activity, AlertTriangle, Clock, Database, RefreshCw,
   Zap, Trash2, Download, FileText, CalendarIcon,
@@ -20,24 +24,8 @@ import { toast } from "sonner";
 import { DayPicker } from "react-day-picker";
 import { cn } from "@/lib/utils";
 
-interface TelemetryRow {
-  id: string;
-  operation: string;
-  table_name: string | null;
-  rpc_name: string | null;
-  duration_ms: number;
-  record_count: number | null;
-  query_limit: number | null;
-  query_offset: number | null;
-  count_mode: string | null;
-  severity: string;
-  error_message: string | null;
-  user_id: string | null;
-  created_at: string;
-}
-
-type SeverityFilter = "all" | "slow" | "very_slow" | "error";
-type TimeFilter = "1h" | "6h" | "24h" | "7d" | "custom";
+type SeverityFilter = TelemetrySeverityFilter;
+type TimeFilter = TelemetryTimeFilter;
 
 export default function AdminTelemetriaPage() {
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
@@ -47,82 +35,22 @@ export default function AdminTelemetriaPage() {
   const [cleanupOpen, setCleanupOpen] = useState(false);
   const [isCleaning, setIsCleaning] = useState(false);
 
-  const getTimeThreshold = (): { from: string; to: string } => {
-    const now = new Date();
-    const to = now.toISOString();
-    if (timeFilter === "custom" && customDateFrom) {
-      const fromDate = new Date(customDateFrom);
-      fromDate.setHours(0, 0, 0, 0);
-      const toDate = customDateTo ? new Date(customDateTo) : new Date();
-      toDate.setHours(23, 59, 59, 999);
-      return { from: fromDate.toISOString(), to: toDate.toISOString() };
-    }
-    const msMap: Record<string, number> = {
-      "1h": 60 * 60 * 1000,
-      "6h": 6 * 60 * 60 * 1000,
-      "24h": 24 * 60 * 60 * 1000,
-      "7d": 7 * 24 * 60 * 60 * 1000,
-    };
-    return { from: new Date(now.getTime() - (msMap[timeFilter] || msMap["24h"])).toISOString(), to };
-  };
-
-  const { data: rows = [], isLoading, refetch, isRefetching, error } = useQuery<TelemetryRow[]>({
-    queryKey: ["query-telemetry", severityFilter, timeFilter, customDateFrom?.toISOString(), customDateTo?.toISOString()],
-    queryFn: async () => {
-      const { from, to } = getTimeThreshold();
-      const params = new URLSearchParams({
-        select: '*',
-        order: 'created_at.desc',
-        limit: '500',
-      });
-      params.append('created_at', `gte.${from}`);
-      params.append('created_at', `lte.${to}`);
-      if (severityFilter !== "all") {
-        params.append('severity', `eq.${severityFilter}`);
-      }
-
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/query_telemetry?${params}`;
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.access_token) {
-        throw new Error("Sessão não autenticada");
-      }
-      const res = await fetch(url, {
-        headers: {
-          'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-          'Authorization': `Bearer ${session.access_token}`,
-        },
-      });
-      if (!res.ok) throw new Error(`Telemetry fetch failed: ${res.status}`);
-      return (await res.json()) as TelemetryRow[];
-    },
-    refetchInterval: 30000,
-    staleTime: 10000,
-  });
+  const {
+    data: rows = [],
+    isLoading,
+    refetch,
+    isRefetching,
+    error,
+  } = useQueryTelemetry({ severity: severityFilter, timeFilter, customDateFrom, customDateTo });
+  const { mutateAsync: limparTelemetria } = useLimparQueryTelemetry();
 
   const handleCleanup = async () => {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session?.access_token) {
-      toast.error("Sessão não autenticada");
-      setCleanupOpen(false);
-      return;
-    }
     setIsCleaning(true);
     try {
       const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/query_telemetry?created_at=lt.${threshold}`;
-      const res = await fetch(url, {
-        method: 'DELETE',
-        headers: {
-          'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-          'Authorization': `Bearer ${session.access_token}`,
-        },
-      });
-      if (!res.ok) {
-        toast.error("Erro ao limpar dados antigos");
-      } else {
-        toast.success("Dados com mais de 7 dias removidos");
-        refetch();
-      }
+      await limparTelemetria(threshold);
+      toast.success("Dados com mais de 7 dias removidos");
+      refetch();
     } catch {
       toast.error("Erro ao limpar dados antigos");
     } finally {

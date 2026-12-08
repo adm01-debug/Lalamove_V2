@@ -5,12 +5,44 @@ import { createElement } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import AdminTelemetriaPage from '@/pages/AdminTelemetriaPage';
 
-// Mock supabase
+// Etapa 79: a pagina consulta pelo cliente supabase tipado, nao por `fetch` cru.
+// O builder abaixo imita a cadeia do postgrest-js e registra cada passo.
+const estado = {
+  linhas: [] as unknown[],
+  erroConsulta: null as { message: string } | null,
+  erroDelete: null as { message: string } | null,
+  chamadas: [] as string[],
+};
+
+function criarBuilder(tabela: string) {
+  const passos: string[] = [];
+  let operacao = 'select';
+  const builder: Record<string, unknown> = {};
+  for (const metodo of ['select', 'order', 'limit', 'gte', 'lte', 'eq', 'lt', 'or']) {
+    builder[metodo] = (arg1?: unknown, arg2?: unknown) => {
+      passos.push(`${metodo}:${String(arg1)}:${typeof arg2 === 'object' ? JSON.stringify(arg2) : String(arg2)}`);
+      return builder;
+    };
+  }
+  builder.delete = () => { operacao = 'delete'; passos.push('delete'); return builder; };
+  builder.update = (payload: unknown) => { operacao = 'update'; passos.push(`update:${JSON.stringify(payload)}`); return builder; };
+  builder.then = (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) => {
+    estado.chamadas.push(`${tabela}|${operacao}|${passos.join(',')}`);
+    const erro = operacao === 'delete' ? estado.erroDelete : estado.erroConsulta;
+    const resultado = erro
+      ? { data: null, error: erro }
+      : { data: operacao === 'select' ? estado.linhas : null, error: null };
+    return Promise.resolve(resultado).then(resolve, reject);
+  };
+  return builder;
+}
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     auth: {
       getSession: vi.fn().mockResolvedValue({ data: { session: { access_token: 'test-token' } } }),
     },
+    from: vi.fn((tabela: string) => criarBuilder(tabela)),
   },
 }));
 
@@ -27,10 +59,6 @@ vi.mock('@/components/admin/telemetry/TelemetryCharts', () => ({
 
 const mockFetch = vi.fn();
 global.fetch = mockFetch;
-
-// Set env vars for URL construction
-vi.stubEnv('VITE_SUPABASE_URL', 'https://test.supabase.co');
-vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'test-anon-key');
 
 function createWrapper() {
   const queryClient = new QueryClient({
@@ -62,7 +90,10 @@ const makeRow = (overrides: Record<string, unknown> = {}) => ({
 describe('AdminTelemetriaPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve([]) });
+    estado.linhas = [];
+    estado.erroConsulta = null;
+    estado.erroDelete = null;
+    estado.chamadas.length = 0;
   });
 
   it('renders page header', () => {
@@ -92,7 +123,7 @@ describe('AdminTelemetriaPage', () => {
   });
 
   it('handles fetch error gracefully', () => {
-    mockFetch.mockResolvedValueOnce({ ok: false, status: 500 });
+    estado.erroConsulta = { message: 'falhou' };
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     expect(getByText('Telemetria de Queries')).toBeTruthy();
   });
@@ -102,16 +133,14 @@ describe('AdminTelemetriaPage', () => {
     await act(async () => { getByText('Limpar +7d').click(); });
     await act(async () => { getByText('Apagar +7d').click(); });
     await vi.waitFor(() => {
-      const deleteCalls = mockFetch.mock.calls.filter(
-        (call: unknown[]) => typeof call[1] === 'object' && (call[1] as Record<string, string>).method === 'DELETE'
-      );
+      const deleteCalls = estado.chamadas.filter((c) => c.includes('|delete|'));
       expect(deleteCalls.length).toBe(1);
     });
   });
 
   it('shows success toast on successful cleanup', async () => {
     const { toast } = await import('sonner');
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve([]) });
+    estado.linhas = [];
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await act(async () => { getByText('Limpar +7d').click(); });
     await act(async () => { getByText('Apagar +7d').click(); });
@@ -122,9 +151,7 @@ describe('AdminTelemetriaPage', () => {
 
   it('shows error toast on failed cleanup', async () => {
     const { toast } = await import('sonner');
-    mockFetch
-      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve([]) })
-      .mockResolvedValueOnce({ ok: false, status: 403 });
+    estado.erroDelete = { message: 'sem permissao' };
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await act(async () => { getByText('Limpar +7d').click(); });
     await act(async () => { getByText('Apagar +7d').click(); });
@@ -141,7 +168,7 @@ describe('AdminTelemetriaPage', () => {
   ];
   severities.forEach(({ severity, label }) => {
     it(`renders ${severity} badge`, async () => {
-      mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve([makeRow({ severity })]) });
+      estado.linhas = [makeRow({ severity })];
       const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
       await vi.waitFor(() => { expect(getByText(label)).toBeTruthy(); });
     });
@@ -149,7 +176,7 @@ describe('AdminTelemetriaPage', () => {
 
   it('shows top offenders card', async () => {
     const rows = Array.from({ length: 10 }, (_, i) => makeRow({ table_name: `t_${i % 3}`, duration_ms: 5000 + i * 1000 }));
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve(rows) });
+    estado.linhas = rows;
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => { expect(getByText('Tabelas Mais Problemáticas')).toBeTruthy(); });
   });
@@ -160,7 +187,7 @@ describe('AdminTelemetriaPage', () => {
       table_name: `table_${i % 15}`, duration_ms: 1000 + i * 50,
       severity: ['slow', 'very_slow', 'error'][i % 3],
     }));
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve(rows) });
+    estado.linhas = rows;
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => { expect(getByText('100 registros · auto-refresh 30s')).toBeTruthy(); });
   });
@@ -171,7 +198,7 @@ describe('AdminTelemetriaPage', () => {
       table_name: `table_${i % 20}`, duration_ms: Math.floor(Math.random() * 20000),
       severity: ['slow', 'very_slow', 'error', 'normal'][i % 4],
     }));
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve(rows) });
+    estado.linhas = rows;
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => { expect(getByText('200 registros · auto-refresh 30s')).toBeTruthy(); });
   });
@@ -179,26 +206,26 @@ describe('AdminTelemetriaPage', () => {
   // Edge cases
   it('handles row with all null optional fields', async () => {
     const rows = [makeRow({ table_name: null, rpc_name: null, record_count: null, query_limit: null, query_offset: null, count_mode: null })];
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve(rows) });
+    estado.linhas = rows;
     const { getAllByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => { expect(getAllByText('-').length).toBeGreaterThanOrEqual(3); });
   });
 
   it('handles zero duration_ms', async () => {
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve([makeRow({ duration_ms: 0 })]) });
+    estado.linhas = [makeRow({ duration_ms: 0 })];
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => { expect(getByText('0ms')).toBeTruthy(); });
   });
 
   it('calculates average duration correctly', async () => {
     const rows = [makeRow({ duration_ms: 2000 }), makeRow({ duration_ms: 4000 })];
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve(rows) });
+    estado.linhas = rows;
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => { expect(getByText('3.0s')).toBeTruthy(); });
   });
 
   it('displays record_count when present', async () => {
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve([makeRow({ record_count: 999 })]) });
+    estado.linhas = [makeRow({ record_count: 999 })];
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => { expect(getByText('999')).toBeTruthy(); });
   });
@@ -206,7 +233,7 @@ describe('AdminTelemetriaPage', () => {
   // Operations
   ['select', 'insert', 'update', 'delete', 'rpc'].forEach((op) => {
     it(`displays ${op} operation`, async () => {
-      mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve([makeRow({ operation: op })]) });
+      estado.linhas = [makeRow({ operation: op })];
       const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
       await vi.waitFor(() => { expect(getByText(op)).toBeTruthy(); });
     });
@@ -220,13 +247,13 @@ describe('AdminTelemetriaPage', () => {
       makeRow({ table_name: 'drivers', duration_ms: 8000 }),
       makeRow({ table_name: 'drivers', duration_ms: 5000 }),
     ];
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve(rows) });
+    estado.linhas = rows;
     const { getByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => { expect(getByText('max 8.0s')).toBeTruthy(); });
   });
 
   it('passes rows and timeFilter to TelemetryCharts', async () => {
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve([makeRow()]) });
+    estado.linhas = [makeRow()];
     const { getByTestId } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => {
       expect(getByTestId('telemetry-charts')).toBeTruthy();
@@ -234,29 +261,23 @@ describe('AdminTelemetriaPage', () => {
     });
   });
 
-  it('constructs correct fetch URL', async () => {
+  it('consulta query_telemetry pelo cliente supabase, sem montar URL na mao', async () => {
     render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => {
-      expect(mockFetch).toHaveBeenCalled();
-      const url = mockFetch.mock.calls[0][0] as string;
-      expect(url).toContain('query_telemetry');
-      expect(url).toContain('order=created_at.desc');
-      expect(url).toContain('limit=');
-    });
-  });
-
-  it('includes authorization header', async () => {
-    render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
-    await vi.waitFor(() => {
-      const headers = mockFetch.mock.calls[0][1]?.headers;
-      expect(headers?.Authorization).toContain('Bearer');
+      const chamada = estado.chamadas.find((c) => c.startsWith('query_telemetry|')) ?? '';
+      expect(chamada).toContain('query_telemetry|select|');
+      expect(chamada).toContain('gte:created_at');
+      expect(chamada).toContain('lte:created_at');
+      expect(chamada).toContain('order:created_at:{"ascending":false}');
+      expect(chamada).toContain('limit:500');
+      expect(mockFetch).not.toHaveBeenCalled();
     });
   });
 
   // Multiple severity counts
   it('counts 2 very_slow correctly', async () => {
     const rows = [makeRow({ severity: 'very_slow' }), makeRow({ severity: 'very_slow' }), makeRow({ severity: 'slow' })];
-    mockFetch.mockResolvedValue({ ok: true, json: () => Promise.resolve(rows) });
+    estado.linhas = rows;
     const { getAllByText } = render(createElement(AdminTelemetriaPage), { wrapper: createWrapper() });
     await vi.waitFor(() => {
       expect(getAllByText('2').length).toBeGreaterThan(0);

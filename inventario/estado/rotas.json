@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 183,
+    "hooks_distintos": 185,
     "problemas": 0
   },
   "rotas": [
@@ -890,7 +890,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "runtime_error_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -2859,7 +2861,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useContractV1SunsetReadiness",
@@ -2872,6 +2874,14 @@
         {
           "nome": "useContractVersionUsageMonthly",
           "arquivo": "src/hooks/useContractVersionUsageMonthly.ts"
+        },
+        {
+          "nome": "useLimparQueryTelemetry",
+          "arquivo": "src/hooks/useQueryTelemetry.ts"
+        },
+        {
+          "nome": "useQueryTelemetry",
+          "arquivo": "src/hooks/useQueryTelemetry.ts"
         }
       ],
       "buckets": [],
@@ -3504,6 +3514,12 @@
         "/settings/lalamove"
       ]
     },
+    "useLimparQueryTelemetry": {
+      "arquivo": "src/hooks/useQueryTelemetry.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
     "useLiveMapHandlers": {
       "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts",
       "rotas": [
@@ -3773,6 +3789,12 @@
         "/preferences",
         "/settings",
         "/sla"
+      ]
+    },
+    "useQueryTelemetry": {
+      "arquivo": "src/hooks/useQueryTelemetry.ts",
+      "rotas": [
+        "/telemetria"
       ]
     },
     "useQueueStatistics": {
