@@ -149,9 +149,11 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** `supabase functions list` sem as duas; CI `security`/guards verdes.
 
 ### 16 — [E][D] Fechar `external-db-bridge` para admin + allowlist (D2) 🔒
-- [ ] `supabase/functions/external-db-bridge/index.ts:218-239`: após `getUser`, exigir `app_metadata.role === 'admin'`; `table` e `rpc_name` numa allowlist explícita; `delete` só com `filters` não vazio.
-- [ ] Atualizar `external-db-bridge/index.test.ts` e incluí-lo no CI (`ci.yml` job `contract-tests`).
-- **Evidência:** chamada com JWT de operator → 403; teste no CI.
+- [x] `supabase/functions/external-db-bridge/index.ts`: exigir papel admin antes de qualquer query no banco externo; `table` e `rpc_name` numa allowlist explícita; `delete` só com `filters` não vazio.
+  **Verificado:** `requireRole(req, ['admin'], …)` roda antes do contrato/`executeExternalQuery` (o JWT de operator devolve 403) e o claim `app_metadata.role` sozinho deixou de ser a única prova — a fonte é `public.user_roles`, a mesma de `external-companies`. `ALLOWED_TABLES` libera só `companies`, `customers`, `suppliers`, `carriers` e `contacts`; `ALLOWED_RPCS` vem de `EXTERNAL_DB_ALLOWED_RPCS` e **lista vazia não libera nada** (a condição `size > 0` anterior deixava chamar qualquer função do banco externo); `delete` recusa `filters` vazio.
+- [x] `external-db-bridge/index.test.ts` roda no CI e não só localmente.
+  **Verificado:** o job `edge-integration-tests` do `ci.yml` executa `supabase/functions/external-db-bridge/index.test.ts` e o job `contract-tests` o exclui de propósito (`grep -v`), então o teste tem um dono explícito e não é pulado por engano.
+- **Evidência:** JWT de operator → 403 antes de tocar o banco externo; tabela fora de `ALLOWED_TABLES` → 403 `Table '<nome>' not allowed`; RPC fora de `ALLOWED_RPCS` (inclusive lista vazia) → 403 `RPC '<nome>' not allowed`; `delete` sem filtros → 422 `Delete requires filters`.
 
 ### 17 — [E] `external-companies` com papel e busca escapada
 - [x] `supabase/functions/external-companies/index.ts`: exigir JWT + papel ≥ operator (`requireOperator` via `getClaims`, `ROLE_PRIORITY` admin>manager>operator>viewer); escapar `search` antes do `.or(ilike)` (`escapeIlike`, `:161`, `:309`, `:315`); `limit` máximo 200 (já no schema `schemas.ts:404`).
