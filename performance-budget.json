@@ -13,8 +13,8 @@
       "description": "Medido em 2026-12-07 (485,2 KB gzip, inclui chunk lazy) + 1 KB de folga."
     },
     "total-assets": {
-      "maxKB": 2007.6,
-      "description": "Medido em 2026-12-08 no runner do CI: 2006,6 KB gzip, sem sourcemaps (medicao local deu 2005,3 KB — build local e runner diferem ~1 KB). Teto = medicao do CI + 1 KB de folga. Subiu 1,5 KB na etapa 106: as listas trocaram select('*') por colunas explicitas e os nomes de coluna entram no bundle."
+      "maxKB": 2009.1,
+      "description": "Medido em 2026-12-08 no runner do CI: 2006,6 KB gzip, sem sourcemaps (medicao local deu 2005,3 KB — build local e runner diferem ~1 KB). Teto = medicao do CI + 1 KB de folga. Subiu 1,5 KB na etapa 106: as listas trocaram select('*') por colunas explicitas e os nomes de coluna entram no bundle. Subiu 1,5 KB na etapa 90: o hook de lista progressiva e os botoes 'Mostrar mais' das quatro telas somaram 1,1 KB de medicao local (2008,1 KB); teto = 2009,1 KB."
     }
   },
   "notes": "Teto = medicao local + 1 KB de folga (o teto exato reprovava com 0,1 KB de ruido entre builds). Regerar com: npm run build && node scripts/ci/bundle-budget.mjs --update-budget e SOMAR 1 KB no maxKB de cada chave."

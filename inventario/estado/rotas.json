@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 185,
+    "hooks_distintos": 186,
     "problemas": 0
   },
   "rotas": [
@@ -574,7 +574,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useContacts",
@@ -583,6 +583,10 @@
         {
           "nome": "useDebouncedValue",
           "arquivo": "src/hooks/useDebouncedValue.ts"
+        },
+        {
+          "nome": "useListaProgressiva",
+          "arquivo": "src/hooks/useListaProgressiva.ts"
         },
         {
           "nome": "useSearchParamsState",
@@ -796,7 +800,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -825,6 +829,10 @@
         {
           "nome": "useFuseSearchWithMatches",
           "arquivo": "src/hooks/useFuseSearch.ts"
+        },
+        {
+          "nome": "useListaProgressiva",
+          "arquivo": "src/hooks/useListaProgressiva.ts"
         },
         {
           "nome": "useRemoveFromBlacklist",
@@ -1646,8 +1654,12 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
+        {
+          "nome": "useListaProgressiva",
+          "arquivo": "src/hooks/useListaProgressiva.ts"
+        },
         {
           "nome": "useNotificationHistory",
           "arquivo": "src/hooks/useNotificationHistory.ts"
@@ -3518,6 +3530,14 @@
       "arquivo": "src/hooks/useQueryTelemetry.ts",
       "rotas": [
         "/telemetria"
+      ]
+    },
+    "useListaProgressiva": {
+      "arquivo": "src/hooks/useListaProgressiva.ts",
+      "rotas": [
+        "/contacts",
+        "/drivers",
+        "/notification-history"
       ]
     },
     "useLiveMapHandlers": {

@@ -26,6 +26,7 @@ import { Users, AlertTriangle, Sparkles, RefreshCw } from 'lucide-react';
 import { filtrosDaUrl, filtrosParaUrl } from '@/lib/driverFiltersUrl';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useListaProgressiva } from '@/hooks/useListaProgressiva';
 import {
   useDrivers,
   useApproveDriver,
@@ -291,6 +292,10 @@ export function DriversPage() {
       );
     });
   }, [drivers, driverSearchResults, debouncedSearchQuery, statusFilter, advancedFilters]);
+
+  // Etapa 90: a lista vem inteira do banco. Renderizar todos os cards de uma vez
+  // montava centenas de cards com swipe e tooltip antes de o usuario ver o primeiro.
+  const [listaProgressiva, sentinelaRef] = useListaProgressiva(filteredDrivers.length);
 
   // Quantos filtros avançados saíram do padrão — alimenta o badge do card.
   const activeFilterCount = useMemo(() => {
@@ -671,7 +676,7 @@ export function DriversPage() {
         {/* Drivers Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 flex-1 overflow-y-auto">
           <AnimatePresence mode="popLayout">
-            {filteredDrivers.map((driver, index) => {
+            {filteredDrivers.slice(0, listaProgressiva.visiveis).map((driver, index) => {
               const { leftActions, rightActions } = getSwipeActions(driver);
               return (
                 <DriverCard
@@ -693,6 +698,17 @@ export function DriversPage() {
             })}
           </AnimatePresence>
         </div>
+
+        {listaProgressiva.temMais && (
+          <div ref={sentinelaRef} className="flex flex-col items-center gap-1 pt-2">
+            <Button variant="outline" size="sm" onClick={listaProgressiva.carregarMais}>
+              Mostrar mais motoristas
+            </Button>
+            <span className="text-xs text-muted-foreground">
+              Exibindo {listaProgressiva.visiveis} de {filteredDrivers.length}
+            </span>
+          </div>
+        )}
 
         {filteredDrivers.length === 0 && (
           <EmptyState

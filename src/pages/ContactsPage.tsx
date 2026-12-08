@@ -36,6 +36,7 @@ import { QueryState } from '@/components/ui/query-state';
 import { mensagemDeErro } from '@/lib/edge-error';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useListaProgressiva } from '@/hooks/useListaProgressiva';
 
 const KIND_LABEL: Record<ContactKind, string> = {
   sender: 'Remetente',
@@ -63,6 +64,9 @@ export default function ContactsPage() {
       : contacts;
     return base;
   }, [debouncedTerm, kindFilter, search, contacts]);
+
+  // Etapa 90: a busca devolve ate 500 contatos e a lista montava todos de uma vez.
+  const [listaProgressiva, sentinelaRef] = useListaProgressiva(list.length, { inicial: 50, passo: 50 });
 
   useEffect(() => {
     document.title = 'Contatos salvos | Lalamove Intelligence Hub';
@@ -131,7 +135,7 @@ export default function ContactsPage() {
               </div>
             ) : (
               <ul className="divide-y divide-border">
-                {list.map((c) => (
+                {list.slice(0, listaProgressiva.visiveis).map((c) => (
                   <li key={c.id} className="flex items-center justify-between gap-3 px-4 py-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -170,6 +174,16 @@ export default function ContactsPage() {
                   </li>
                 ))}
               </ul>
+            )}
+            {!isLoading && !isError && listaProgressiva.temMais && (
+              <div ref={sentinelaRef} className="flex flex-col items-center gap-1 border-t border-border pt-3">
+                <Button variant="outline" size="sm" onClick={listaProgressiva.carregarMais}>
+                  Mostrar mais contatos
+                </Button>
+                <span className="text-xs text-muted-foreground">
+                  Exibindo {listaProgressiva.visiveis} de {list.length}
+                </span>
+              </div>
             )}
           </CardContent>
         </Card>
