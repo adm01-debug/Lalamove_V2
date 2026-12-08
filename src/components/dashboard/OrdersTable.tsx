@@ -6,15 +6,16 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { BatchActionsToolbar } from './BatchActionsToolbar';
 import { OrderCard } from './ordersTable/OrderCard';
 import { OrdersTableDesktop } from './ordersTable/OrdersTableDesktop';
-import type { OrdersTableProps } from './ordersTable/config';
+import { buildOpenAlertsByOrder, type OrdersTableProps } from './ordersTable/config';
 
 export type { OrdersTableProps } from './ordersTable/config';
 
 export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function OrdersTable(
-  { orders, onViewDetails },
+  { orders, onViewDetails, alerts },
   ref,
 ) {
   const isMobile = useIsMobile();
+  const openAlerts = useMemo(() => buildOpenAlertsByOrder(alerts ?? []), [alerts]);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   const handleToggleSelect = (id: string, checked: boolean) => {
@@ -88,6 +89,7 @@ export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function
               onViewDetails={onViewDetails}
               isSelected={selectedIds.has(order.id)}
               onSelect={(checked) => handleToggleSelect(order.id, checked)}
+              openAlerts={openAlerts}
             />
           ))}
           {orders.length > 5 && (
@@ -100,6 +102,7 @@ export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function
       ) : (
         <OrdersTableDesktop
           orders={orders}
+          alerts={alerts}
           onViewDetails={onViewDetails}
           selectedIds={selectedIds}
           onToggleSelect={handleToggleSelect}

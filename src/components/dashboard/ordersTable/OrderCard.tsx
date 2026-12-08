@@ -5,7 +5,7 @@ import { ChevronRight, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatCurrency, formatTime } from '@/lib/format';
 import type { Order } from '@/types';
-import { getGuardianAlert, statusConfig, vehicleIcons } from './config';
+import { getGuardianAlert, statusConfig, vehicleIcons, type OpenAlertsByOrder } from './config';
 
 // Mobile card view for orders
 export function OrderCard({
@@ -13,11 +13,13 @@ export function OrderCard({
   onViewDetails,
   isSelected,
   onSelect,
+  openAlerts,
 }: {
   order: Order;
   onViewDetails?: (order: Order) => void;
   isSelected: boolean;
   onSelect: (checked: boolean) => void;
+  openAlerts?: OpenAlertsByOrder;
 }) {
   const status = statusConfig[order.status] || { label: order.status, variant: 'muted' as const };
 
@@ -68,14 +70,14 @@ export function OrderCard({
                   >
                     {status.label}
                   </Badge>
-                  {getGuardianAlert(order) && (
+                  {getGuardianAlert(order, openAlerts) && (
                     <Badge
-                      variant={getGuardianAlert(order)!.variant}
+                      variant={getGuardianAlert(order, openAlerts)!.variant}
                       size="sm"
                       pulse
                       className="text-xs sm:text-xs"
                     >
-                      {getGuardianAlert(order)!.label}
+                      {getGuardianAlert(order, openAlerts)!.label}
                     </Badge>
                   )}
                 </div>

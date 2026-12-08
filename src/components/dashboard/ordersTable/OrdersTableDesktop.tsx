@@ -6,9 +6,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { Clock, Eye, MapPin, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatCurrency, formatTime } from '@/lib/format';
-import { getGuardianAlert, statusConfig, vehicleIcons } from './config';
+import { buildOpenAlertsByOrder, getGuardianAlert, statusConfig, vehicleIcons } from './config';
 import type { OrdersTableProps } from './config';
 import { OrderPreviewCard } from './OrderPreviewCard';
+import { useMemo } from 'react';
 
 export interface DesktopProps extends OrdersTableProps {
   selectedIds: Set<string>;
@@ -20,11 +21,13 @@ export interface DesktopProps extends OrdersTableProps {
 export function OrdersTableDesktop({
   orders,
   onViewDetails,
+  alerts,
   selectedIds,
   onToggleSelect,
   onToggleAll,
   isAllSelected,
 }: DesktopProps) {
+  const openAlerts = useMemo(() => buildOpenAlertsByOrder(alerts ?? []), [alerts]);
   return (
     <div className="overflow-x-auto">
       <table className="w-full">
@@ -134,14 +137,14 @@ export function OrdersTableDesktop({
                         </Tooltip>
                       )}
                     </div>
-                    {getGuardianAlert(order) && (
+                    {getGuardianAlert(order, openAlerts) && (
                       <Badge
-                        variant={getGuardianAlert(order)!.variant}
+                        variant={getGuardianAlert(order, openAlerts)!.variant}
                         size="sm"
                         pulse
                         className="animate-in fade-in slide-in-from-top-1"
                       >
-                        {getGuardianAlert(order)!.label}
+                        {getGuardianAlert(order, openAlerts)!.label}
                       </Badge>
                     )}
                   </div>

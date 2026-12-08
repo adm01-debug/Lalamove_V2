@@ -210,7 +210,7 @@
   - Falta: Capturar o IP no servidor (edge ou RPC lendo o header) e passá-lo a check_login_lockout_v2/record_failed_login_v2. Precisa do dono. · depende do dono
 - **[media] Guardian/OrdersTable tratam o limiar configurado como desvio medido** — ids: QA-125, PR-536
   - Evidência: PR #536 fechada sem merge. src/components/dashboard/OrdersTable.tsx:50-55 ainda usa 'stalled_threshold_minutes > 15' e 'route_deviation_threshold_minutes > 15'. src/hooks/usePredictiveAnalysis.ts:54-57 usa o limiar como 'deviation'.
-  - Falta: Ler os alertas abertos (alerts DRIVER_STOPPED/ROUTE_DEVIATION, is_dismissed=false) ou active_tracking em vez do limiar.
+  - **Resolvido:** o selo de Guardian saiu do limiar e passou a ler os alertas abertos. `ordersTable/config.ts` (`buildOpenAlertsByOrder`) indexa os alertas por pedido e `getGuardianAlert` só marca DRIVER_STOPPED/ROUTE_DEVIATION quando o pedido tem alerta aberto; `OrdersTable`/`OrderCard`/`OrdersTableDesktop` recebem `alerts` e o dashboard passa `useActiveAlerts()`. 4 testes em `__tests__/OrdersTable.test.tsx`. `usePredictiveAnalysis` já lia os alertas (etapa 106).
 - **[media] Eventos sem mudança de status gravam transição falsa para ON_GOING** — ids: QA-130, PR-538
   - Evidência: PR #538 fechada sem merge. lalamove-webhook/index.ts:905, :978, :1007 e :1072 gravam lalamove_status_history com status 'ON_GOING' fixo para ORDER_REPLACED, ORDER_EDITED e ORDER_AMOUNT_CHANGED.
   - Falta: Gravar o status atual lido do pedido, ou não gravar transição, nesses 4 eventos.
