@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 186,
+    "hooks_distintos": 187,
     "problemas": 0
   },
   "rotas": [
@@ -1816,16 +1816,22 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useWebVitals",
           "arquivo": "src/utils/webVitals.ts"
+        },
+        {
+          "nome": "useWebVitalsSummary",
+          "arquivo": "src/hooks/useWebVitalsSummary.ts"
         }
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "web_vitals_resumo"
+      ],
       "tabelas": [
         "runtime_error_logs"
       ],
@@ -4178,6 +4184,12 @@
     },
     "useWebVitals": {
       "arquivo": "src/utils/webVitals.ts",
+      "rotas": [
+        "/performance"
+      ]
+    },
+    "useWebVitalsSummary": {
+      "arquivo": "src/hooks/useWebVitalsSummary.ts",
       "rotas": [
         "/performance"
       ]
