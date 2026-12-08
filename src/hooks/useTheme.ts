@@ -1,7 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { toast } from 'sonner';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserPreferences } from '@/hooks/useUserPreferences';
 import {
@@ -19,6 +17,16 @@ export type { ThemeMode, ScheduleSettings, ThemeState } from './themeSettings';
 export { isInDarkModeSchedule } from './themeSettings';
 
 type ResolvedTheme = 'light' | 'dark';
+
+function mesmoTema(a: ThemeState, b: ThemeState): boolean {
+  return (
+    a.mode === b.mode &&
+    a.schedule.enabled === b.schedule.enabled &&
+    a.schedule.darkModeStart === b.schedule.darkModeStart &&
+    a.schedule.darkModeEnd === b.schedule.darkModeEnd &&
+    a.schedule.useSystemTheme === b.schedule.useSystemTheme
+  );
+}
 
 function getSystemTheme(): ResolvedTheme {
   if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -38,35 +46,31 @@ function getSystemTheme(): ResolvedTheme {
  */
 export function useTheme() {
   const { user } = useAuth();
-  const { salvar: salvarPreferencias } = useUserPreferences();
+  // Etapa 154: o tema tambem vai para o servidor, para nao se perder ao trocar
+  // de computador. A leitura passa pelo mesmo hook das outras preferencias: uma
+  // segunda query com a mesma chave e outro formato entregava `{mode, schedule}`
+  // onde o resto do app espera `{theme, language, accessibility}`.
+  const {
+    preferencias: preferenciasServidor,
+    carregando: preferenciasCarregando,
+    salvar: salvarPreferencias,
+  } = useUserPreferences();
   const [temaLocal, setThemeState] = useState<ThemeState>(() =>
     typeof window === 'undefined'
       ? { mode: 'auto', schedule: defaultSchedule }
       : lerThemeState(),
   );
-  // Etapa 154: o tema tambem vai para o servidor, para nao se perder ao trocar
-  // de computador.
-  const preferencias = useQuery({
-    queryKey: ['user_preferences', user?.id ?? 'anonimo'],
-    enabled: Boolean(user?.id),
-    staleTime: 60_000,
-    queryFn: async (): Promise<ThemeState | null> => {
-      if (!user?.id) return null;
-      const { data, error } = await supabase
-        .from('user_preferences')
-        .select('preferences')
-        .eq('user_id', user.id)
-        .maybeSingle();
-      if (error || !data) return null;
-      const tema = (data.preferences as { theme?: ThemeState } | null)?.theme;
-      if (!tema || !(THEME_MODES as string[]).includes(tema.mode)) return null;
-      return { mode: tema.mode, schedule: { ...defaultSchedule, ...tema.schedule } };
-    },
-  });
 
   // O valor do servidor e a base; a mudanca feita nesta maquina fica por cima
   // ate o proximo carregamento. Nenhum setState dentro de efeito.
-  const doServidor = preferencias.data ?? null;
+  const temaDoServidor = preferenciasServidor.theme;
+  const doServidor = useMemo<ThemeState | null>(() => {
+    if (!temaDoServidor || !THEME_MODES.includes(temaDoServidor.mode)) return null;
+    return {
+      mode: temaDoServidor.mode,
+      schedule: { ...defaultSchedule, ...temaDoServidor.schedule },
+    };
+  }, [temaDoServidor]);
   const [alterado, setAlterado] = useState(false);
   const themeState: ThemeState = alterado || !doServidor ? temaLocal : doServidor;
   const aplicarMudanca = useCallback((proxima: (anterior: ThemeState) => ThemeState) => {
@@ -112,17 +116,20 @@ export function useTheme() {
     salvarThemeState(themeState);
   }, [themeState]);
 
-  const hidratado = Boolean(user?.id) && !preferencias.isLoading;
+  const hidratado = Boolean(user?.id) && !preferenciasCarregando;
 
   useEffect(() => {
     if (!user?.id || !hidratado) return;
+    // Ja esta igual ao servidor: nao reenvia (o valor do servidor vira `themeState`,
+    // entao sem esta guarda cada leitura agendaria um novo upsert).
+    if (doServidor && mesmoTema(doServidor, themeState)) return;
     const enviar = setTimeout(() => {
       // Grava pelo mesmo caminho do resto das preferencias: `preferences` e um
       // objeto unico, e escrever { theme } aqui apagaria idioma e acessibilidade.
       void salvarPreferencias({ theme: themeState });
     }, 800);
     return () => clearTimeout(enviar);
-  }, [themeState, user?.id, hidratado, salvarPreferencias]);
+  }, [themeState, doServidor, user?.id, hidratado, salvarPreferencias]);
 
   // Listen for system theme changes
   useEffect(() => {
