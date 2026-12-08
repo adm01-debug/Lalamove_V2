@@ -5,6 +5,7 @@ import { listIpWhitelist, addIpWhitelist, updateIpWhitelist, removeIpWhitelist, 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { IconButton } from '@/components/ui/icon-button';
 import { Switch } from '@/components/ui/switch';
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { Shield, Plus, Trash2, Globe, Check, X, Network, RefreshCw, Edit2 } from 'lucide-react';
@@ -196,8 +197,8 @@ export default function IPWhitelistPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Switch checked={entry.is_active} onCheckedChange={() => handleToggleActive(entry)} />
-                      <Button variant="ghost" size="icon" aria-label="Editar entrada" className="min-h-11 min-w-11 md:h-10 md:w-10" onClick={() => handleEdit(entry)}><Edit2 className="h-4 w-4" /></Button>
-                      <Button variant="ghost" size="icon" aria-label="Excluir entrada" className="text-destructive hover:text-destructive min-h-11 min-w-11 md:h-10 md:w-10" onClick={() => { setSelectedEntry(entry); setShowDeleteDialog(true); }}><Trash2 className="h-4 w-4" /></Button>
+                      <IconButton variant="ghost" label="Editar entrada" className="min-h-11 min-w-11 md:h-10 md:w-10" onClick={() => handleEdit(entry)} icon={<Edit2 className="h-4 w-4" />} />
+                      <IconButton variant="ghost" label="Excluir entrada" className="text-destructive hover:text-destructive min-h-11 min-w-11 md:h-10 md:w-10" onClick={() => { setSelectedEntry(entry); setShowDeleteDialog(true); }} icon={<Trash2 className="h-4 w-4" />} />
                     </div>
                   </motion.div>
                 ))}

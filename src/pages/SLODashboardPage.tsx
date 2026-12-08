@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
+import { IconButton } from '@/components/ui/icon-button';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -159,18 +160,10 @@ export default function SLODashboardPage() {
               ))}
             </SelectContent>
           </Select>
-          <Button variant="outline" size="icon" onClick={() => handleExport('csv')} disabled={!data} aria-label="Exportar como CSV">
-            <FileSpreadsheet className="w-4 h-4" />
-          </Button>
-          <Button variant="outline" size="icon" onClick={() => handleExport('excel')} disabled={!data} aria-label="Exportar como Excel">
-            <SheetIcon className="w-4 h-4" />
-          </Button>
-          <Button variant="outline" size="icon" onClick={() => handleExport('json')} disabled={!data} aria-label="Exportar como JSON">
-            <FileJson className="w-4 h-4" />
-          </Button>
-          <Button variant="outline" size="icon" onClick={() => refetch()} aria-label="Atualizar métricas">
-            <RefreshCw className={cn('w-4 h-4', isFetching && 'animate-spin')} />
-          </Button>
+          <IconButton variant="outline" label="Exportar como CSV" onClick={() => handleExport('csv')} disabled={!data} icon={<FileSpreadsheet className="w-4 h-4" />} />
+          <IconButton variant="outline" label="Exportar como Excel" onClick={() => handleExport('excel')} disabled={!data} icon={<SheetIcon className="w-4 h-4" />} />
+          <IconButton variant="outline" label="Exportar como JSON" onClick={() => handleExport('json')} disabled={!data} icon={<FileJson className="w-4 h-4" />} />
+          <IconButton variant="outline" label="Atualizar métricas" onClick={() => refetch()} icon={<RefreshCw className={cn('w-4 h-4', isFetching && 'animate-spin')} />} />
         </div>
       </header>
 

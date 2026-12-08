@@ -41,3 +41,25 @@ export function dominantCurrency(
   }
   return melhor;
 }
+
+/**
+ * Campo de dinheiro digitado da esquerda para a direita, em centavos
+ * (etapa 138). O operador digita "5", "5,0", "5,00" e ve "R$ 5,00" — nao
+ * precisa acertar a virgula. Devolver texto formatado tambem evita o
+ * `type="number"`, que em teclado pt-BR trata virgula como valor invalido e
+ * entrega campo vazio para o backend.
+ */
+export function maskBRLInput(raw: string): string {
+  const digits = (raw || '').replace(/\D+/g, '').replace(/^0+(?=\d)/, '').slice(0, 9);
+  if (!digits) return '';
+  const centavos = digits.padStart(3, '0');
+  const inteiros = centavos.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `R$ ${inteiros},${centavos.slice(-2)}`;
+}
+
+/** Volta o texto de `maskBRLInput` para numero puro (vazio = `''`). */
+export function parseBRLInput(masked: string): string {
+  const digits = (masked || '').replace(/\D+/g, '');
+  if (!digits) return '';
+  return (Number.parseInt(digits, 10) / 100).toFixed(2);
+}
