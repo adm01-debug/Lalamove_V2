@@ -62,7 +62,8 @@ const menuTitleByPath: Record<string, string> = Object.fromEntries(
   ),
 );
 
-function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
+// eslint-disable-next-line react-refresh/only-export-components -- exportado para o teste que percorre as rotas (UX-003)
+export function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
   return pageConfig[pathname] ?? { title: menuTitleByPath[pathname] ?? 'Dashboard' };
 }
 
