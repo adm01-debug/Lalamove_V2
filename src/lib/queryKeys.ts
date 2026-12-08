@@ -2,6 +2,12 @@
 // Usage: queryClient.invalidateQueries({ queryKey: qk.orders.all() })
 
 export const qk = {
+  orderStats: {
+    all: () => ['order-stats'] as const,
+    filtered: (status?: string, q?: string) => ['order-stats', status, q] as const,
+  },
+  orderStatusHistory: { of: (id: string) => ['order-status-history', id] as const },
+  orderGeoEvents: { of: (id: string) => ['order-geo-events', id] as const },
   orders: {
     all: () => ['orders'] as const,
     list: (page: number, status?: string, q?: string) => ['orders', 'list', page, status, q] as const,
@@ -72,7 +78,12 @@ export const qk = {
   incidents: { all: () => ['incidents'] as const },
   ipWhitelist: { all: () => ['ip-whitelist'] as const },
   jobQueue: { all: () => ['job-queue'] as const },
-  llm: { all: () => ['llm'] as const },
+  llm: {
+    all: () => ['llm'] as const,
+    order: (id: string) => ['llm', 'order', id] as const,
+    driverLocation: (orderId: string, driverId: string) =>
+      ['llm', 'driver-location', orderId, driverId] as const,
+  },
   mfaAal: { all: () => ['mfa-aal'] as const },
   mfaFactors: { all: () => ['mfa-factors'] as const },
   notificationStats: { all: () => ['notification-stats'] as const },

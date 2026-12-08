@@ -45,12 +45,15 @@ describe('etapa 78 — mutations de pedido invalidam as queries certas', () => {
     // 3 chamadas dentro dos onSuccess + a definicao do helper (`= useCallback`)
     expect((fonte.match(/invalidarPedido\(/g) ?? []).length).toBe(3);
     expect(fonte).toContain('const invalidarPedido = useCallback(');
-    // as chaves cruas aparecem so na definicao do helper
+    // as chaves vivem na factory `qk`, nunca como literal dentro do componente
     const helper = fonte.slice(fonte.indexOf('const invalidarPedido'), fonte.indexOf('[queryClient],'));
     expect(helper).toContain("qk.recentOrders.all()");
     expect(helper).toContain("qk.orders.all()");
-    expect(helper).toContain("['llm', 'order', orderId]");
-    expect(helper).toContain("['order-status-history', orderId]");
+    expect(helper).toContain("qk.orderStats.all()");
+    expect(helper).toContain("qk.llm.order(orderId)");
+    expect(helper).toContain("qk.orderStatusHistory.of(orderId)");
+    expect(helper).toContain("qk.orderGeoEvents.of(orderId)");
+    expect(helper).not.toMatch(/queryKey: \[/u);
     expect(fonte.split("qk.recentOrders.all()").length - 1).toBe(1);
   });
 

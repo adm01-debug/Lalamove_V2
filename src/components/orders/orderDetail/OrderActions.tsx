@@ -54,10 +54,10 @@ export function OrderActions({
     (orderId: string) => {
       void queryClient.invalidateQueries({ queryKey: qk.recentOrders.all() });
       void queryClient.invalidateQueries({ queryKey: qk.orders.all() });
-      void queryClient.invalidateQueries({ queryKey: ['order-stats'] });
-      void queryClient.invalidateQueries({ queryKey: ['llm', 'order', orderId] });
-      void queryClient.invalidateQueries({ queryKey: ['order-status-history', orderId] });
-      void queryClient.invalidateQueries({ queryKey: ['order-geo-events', orderId] });
+      void queryClient.invalidateQueries({ queryKey: qk.orderStats.all() });
+      void queryClient.invalidateQueries({ queryKey: qk.llm.order(orderId) });
+      void queryClient.invalidateQueries({ queryKey: qk.orderStatusHistory.of(orderId) });
+      void queryClient.invalidateQueries({ queryKey: qk.orderGeoEvents.of(orderId) });
     },
     [queryClient],
   );
