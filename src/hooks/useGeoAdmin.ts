@@ -89,7 +89,7 @@ export function useGeoBudgets() {
   return useQuery<GeoBudgetRow[]>({
     queryKey: ['geo', 'budget'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('geo_budget').select('*').order('provider');
+      const { data, error } = await supabase.from('geo_budget').select('alert_at_pct,hard_stop,monthly_limit_usd,provider,updated_at,updated_by,warned_month').order('provider');
       if (error) throw error;
       return (data ?? []) as GeoBudgetRow[];
     },
@@ -115,7 +115,7 @@ export function useGeoPriceList() {
   return useQuery<GeoPriceRow[]>({
     queryKey: ['geo', 'price-list'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('geo_price_list').select('*').order('provider').order('sku');
+      const { data, error } = await supabase.from('geo_price_list').select('free_quota_month,note,provider,sku,unit_cost_per_1000,updated_at').order('provider').order('sku');
       if (error) throw error;
       return (data ?? []) as GeoPriceRow[];
     },
@@ -145,7 +145,7 @@ export function useGeoDefaults() {
   return useQuery<GeoDefaultsRow | null>({
     queryKey: ['geo', 'defaults'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('geo_defaults').select('*').eq('id', true).maybeSingle();
+      const { data, error } = await supabase.from('geo_defaults').select('approach_eta_min,approach_radius_m,arrived_radius_m,id,late_tolerance_min,notify_delivery_contact,off_route_threshold_m,quiet_hours_end,quiet_hours_start,quiet_hours_tz,updated_at,updated_by').eq('id', true).maybeSingle();
       if (error) throw error;
       return (data as GeoDefaultsRow | null) ?? null;
     },
@@ -174,7 +174,7 @@ export function useGeoUsageMonth() {
   return useQuery<GeoUsageMonthRow[]>({
     queryKey: ['geo', 'usage-month'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('geo_usage_month').select('*').order('provider').order('function');
+      const { data, error } = await supabase.from('geo_usage_month').select('count,est_cost_usd,function,provider,sku').order('provider').order('function');
       if (error) throw error;
       return (data ?? []) as GeoUsageMonthRow[];
     },

@@ -51,7 +51,7 @@ export function useMessagingSettings() {
     queryFn: async (): Promise<MessagingSettingsRow | null> => {
       const { data, error } = await supabase
         .from('messaging_settings')
-        .select('*')
+        .select('id,monthly_budget_cents,pilot_mode,quiet_hours_by_role,shadow_mode,sms_fallback_after_min,sms_provider,updated_at,updated_by,whatsapp_provider')
         .eq('id', true)
         .maybeSingle();
       if (error) throw error;
@@ -104,7 +104,7 @@ export function useMessagingUsage() {
         supabase.rpc('messaging_month_cost_cents'),
         supabase
           .from('messaging_usage')
-          .select('*')
+          .select('channel,cost_cents,day,messages,provider,segments,updated_at')
           .order('day', { ascending: false })
           .limit(60),
       ]);
@@ -125,7 +125,7 @@ export function useNotificationRoutes() {
     queryFn: async (): Promise<NotificationRouteRow[]> => {
       const { data, error } = await supabase
         .from('notification_routes')
-        .select('*')
+        .select('channels,event,fallback_after_min,is_enabled,reply_timeout_min,requires_reply,role,updated_at,updated_by')
         .order('event', { ascending: true });
       if (error) throw error;
       return data ?? [];
@@ -168,7 +168,7 @@ export function useMessageTemplates() {
     queryFn: async (): Promise<MessageTemplateRow[]> => {
       const { data, error } = await supabase
         .from('message_templates')
-        .select('*')
+        .select('body,channel,created_at,event,id,is_active,key,max_length,role,updated_at,updated_by,variables,version')
         .order('event', { ascending: true })
         .order('channel', { ascending: true })
         .order('version', { ascending: false });
@@ -240,7 +240,7 @@ export function useNotificationOptouts() {
     queryFn: async (): Promise<NotificationOptoutRow[]> => {
       const { data, error } = await supabase
         .from('notification_optouts')
-        .select('*')
+        .select('created_at,created_by,phone,reason')
         .order('created_at', { ascending: false })
         .limit(200);
       if (error) throw error;
@@ -305,7 +305,7 @@ export function useNotificationLedger(status: string, limit = 100) {
     queryFn: async (): Promise<NotificationMessageRow[]> => {
       let request = supabase
         .from('notification_messages')
-        .select('*')
+        .select('alert_id,attempt,body_preview,channel,client_message_id,cost_cents,created_at,delivered_at,direction,driver_id,error_code,event,expires_at,failed_at,fallback_of,id,metadata,occurred_at,order_id,provider,provider_message_id,provider_sequence,read_at,recipient_phone,role,segments,sent_at,status,stop_id,template_key,template_version,updated_at')
         .order('created_at', { ascending: false })
         .limit(limit);
       if (status !== 'all') request = request.eq('status', status);

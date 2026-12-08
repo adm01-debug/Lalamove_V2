@@ -54,7 +54,7 @@ export function useRole() {
   const getUserRoles = async (userId: string): Promise<UserRole[]> => {
     const { data, error } = await supabase
       .from('user_roles')
-      .select('*')
+      .select('assigned_at,assigned_by,created_at,expires_at,id,is_active,notes,role,updated_at,user_id')
       .eq('user_id', userId)
       .eq('is_active', true);
     

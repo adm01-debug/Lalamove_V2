@@ -17,7 +17,7 @@ export function useFeatureFlags() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('feature_flags')
-        .select('*');
+        .select('created_at,description,id,is_enabled,name,rules,updated_at');
       
       if (error) {
         logger.error('Error fetching feature flags:', error);

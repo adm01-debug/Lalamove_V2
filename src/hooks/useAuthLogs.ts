@@ -24,7 +24,7 @@ export function useAuthLogs(options?: { limit?: number; userId?: string }) {
     queryFn: async () => {
       let query = supabase
         .from('auth_logs')
-        .select('*')
+        .select('created_at,event_type,failure_reason,id,ip_address,metadata,success,user_agent,user_id')
         .order('created_at', { ascending: false })
         .limit(limit);
       

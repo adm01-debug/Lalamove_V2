@@ -33,7 +33,7 @@ export interface RiskRuleInput {
 async function fetchRiskRules(): Promise<RiskRule[]> {
   const { data, error } = await supabase
     .from('risk_rules')
-    .select('*')
+    .select('condition,created_at,description,id,is_active,name,score_impact,updated_at')
     .order('created_at', { ascending: false });
 
   if (error) throw error;

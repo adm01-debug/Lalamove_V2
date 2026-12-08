@@ -123,7 +123,7 @@ export function useRateLimiting() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('blocked_ips')
-        .select('*')
+        .select('attempts_count,blocked_at,blocked_by,created_at,expires_at,id,ip_address,is_permanent,last_attempt_at,metadata,reason')
         .order('blocked_at', { ascending: false });
       
       if (error) throw error;
@@ -137,7 +137,7 @@ export function useRateLimiting() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('ip_whitelist')
-        .select('*')
+        .select('added_by,cidr_range,created_at,description,id,ip_address,is_active,updated_at')
         .order('created_at', { ascending: false });
       
       if (error) throw error;
