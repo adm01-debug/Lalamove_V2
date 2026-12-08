@@ -21,7 +21,7 @@ import type { GeoFunction, GeoProvider, ProviderName, ProviderResult } from "./p
 import { callWithFailover } from "./failover.ts";
 import { mergeSettings, ProviderResolver, ResolveError } from "./resolver.ts";
 import type { BudgetRow, GeoSettingRow, QuotaRow } from "./resolver.ts";
-import { cacheGet, cacheKey, cachePut, meter, recordLatency, registerSession, resolveTtl } from "./metering.ts";
+import { cacheGet, cacheHeaders, cacheKey, cachePut, meter, recordLatency, registerSession, resolveTtl } from "./metering.ts";
 import { evaluateProviderErrors, recordProviderFailure } from "./error-monitor.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
@@ -273,6 +273,9 @@ Deno.serve(async (req) => {
     const ttl = resolveTtl(name, fn, resolver.setting(fn)?.config?.retention as Record<string, unknown> | undefined);
     const { action: _a, provider: _p, session_token: _s, ...cacheable } = body;
     const key = ttl > 0 ? await cacheKey(name, fn, cacheable) : null;
+    // Etapa 107: a resposta HTTP carrega o mesmo TTL do cache de servidor, então o
+    // navegador/CDN que consome o gateway direto também reusa a imagem estática.
+    Object.assign(headers, cacheHeaders(ttl));
     if (key) {
       const hit = await cacheGet<unknown>(db, key);
       if (hit) return jsonResponse(hit, 200, { ...headers, "X-Geo-Cache": "HIT" }, version);
