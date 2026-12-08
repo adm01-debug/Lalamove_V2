@@ -64,7 +64,7 @@ async function waitForRouteLayer(page: Page) {
 test.describe('LiveMap — camada expected-route', () => {
   const session = getInjectedSession();
 
-  test.skip(!session, 'Sessão Supabase não injetada neste ambiente');
+  test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
 
   test('a source e a camada expected-route existem após o style carregar', async ({ page }) => {
     await restoreSession(page, session!);
@@ -112,7 +112,7 @@ test.describe('LiveMap — camada expected-route', () => {
           coordinates: [[-46.63, -23.55], [-46.64, -23.56]],
         },
       });
-      const data = m.getSource('expected-route').serialize().data;
+      const data = m!.getSource('expected-route')!.serialize().data;
       return {
         ok: data.geometry.type === 'LineString',
         reason: null,

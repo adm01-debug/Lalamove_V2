@@ -1,0 +1,67 @@
+# docs:
+#   gatilho: push em main e dispatch manual — roda onde secret privilegiado é permitido
+#   prova: o RBAC autenticado funciona por papel (admin e viewer); sem as credenciais E2E_* o passo de conferência falha, nunca passa em falso
+#   falha: o run fica vermelho; verde aqui significa que a suíte autenticada rodou de fato
+#   avisa: o autor do push em main pelo run vermelho
+name: E2E autenticado por papel
+
+# Etapa 185: o RBAC autenticado precisa de credencial real de usuário de teste.
+# `scripts/ci/check-pr-workflow-secrets.mjs` proíbe secret privilegiado em
+# workflow de PR (qualquer PR de fork poderia lê-lo), então esta suíte roda
+# onde o secret é permitido: push na main e sob demanda.
+#
+# Sem `E2E_<PAPEL>_EMAIL`/`E2E_<PAPEL>_PASSWORD` o passo "Confere credenciais"
+# FALHA — verde não pode significar "RBAC autenticado nunca rodou".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-autenticado-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  autenticado:
+    timeout-minutes: 20
+    name: E2E por papel (admin/viewer)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Confere credenciais do E2E autenticado
+        run: node scripts/ci/check-e2e-credenciais.mjs
+        env:
+          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+          E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
+          E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
+      - name: Run E2E tests
+        run: npx playwright test
+        env:
+          CI: 'true'
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+          E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
+          E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
+      - name: Redigir relatorio antes do upload
+        if: always()
+        run: node scripts/ci/redigir-relatorio.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: playwright-report-autenticado
+          path: playwright-report/
+          retention-days: 7
