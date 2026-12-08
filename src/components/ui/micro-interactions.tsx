@@ -393,17 +393,10 @@ export function BounceBadge({ count, className, variant = 'default' }: BounceBad
   if (count === 0) return null;
 
   return (
-    <motion.span
+    <span
       key={count}
-      initial={{ scale: 0.5, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{
-        type: "spring",
-        stiffness: 500,
-        damping: 20,
-      }}
       className={cn(
-        "inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full",
+        "inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full animate-scale-in",
         variant === 'default' && "bg-primary text-primary-foreground",
         variant === 'destructive' && "bg-destructive text-destructive-foreground",
         variant === 'warning' && "bg-warning text-warning-foreground",
@@ -411,7 +404,7 @@ export function BounceBadge({ count, className, variant = 'default' }: BounceBad
       )}
     >
       {count > 99 ? '99+' : count}
-    </motion.span>
+    </span>
   );
 }
 

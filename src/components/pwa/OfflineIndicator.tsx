@@ -1,5 +1,4 @@
 import { useState, useEffect, forwardRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { WifiOff, Wifi, RefreshCw, Download, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useServiceWorker } from '@/hooks/useServiceWorker';
@@ -12,11 +11,8 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
   // Show offline banner
   if (!isOnline) {
     return (
-      <motion.div
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: -100, opacity: 0 }}
-        className="fixed top-0 left-0 right-0 z-[100] bg-amber-500 text-amber-950"
+      <div
+        className="fixed top-0 left-0 right-0 z-[100] bg-amber-500 text-amber-950 animate-slide-down"
       >
         <div className="container mx-auto px-4 py-2 flex items-center justify-center gap-2">
           <WifiOff className="h-4 w-4" />
@@ -24,18 +20,15 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
             Você está offline. Algumas funcionalidades podem estar limitadas.
           </span>
         </div>
-      </motion.div>
+      </div>
     );
   }
 
   // Show update banner
   if (hasUpdate && !dismissed) {
     return (
-      <motion.div
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: -100, opacity: 0 }}
-        className="fixed top-0 left-0 right-0 z-[100] bg-primary text-primary-foreground"
+      <div
+        className="fixed top-0 left-0 right-0 z-[100] bg-primary text-primary-foreground animate-slide-down"
       >
         <div className="container mx-auto px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -62,7 +55,7 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
             </Button>
           </div>
         </div>
-      </motion.div>
+      </div>
     );
   }
 
@@ -74,11 +67,7 @@ export function ConnectionStatus() {
   const { isOnline } = useServiceWorker();
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0, opacity: 0 }}
+    <div
         className={cn(
           'fixed bottom-4 right-4 z-50 p-2 rounded-full shadow-lg',
           'transition-colors duration-300',
@@ -89,8 +78,7 @@ export function ConnectionStatus() {
         title={isOnline ? 'Online' : 'Offline'}
       >
         {isOnline ? <Wifi className="h-4 w-4" /> : <WifiOff className="h-4 w-4" />}
-      </motion.div>
-    </AnimatePresence>
+    </div>
   );
 }
 
@@ -187,12 +175,9 @@ export const InstallPrompt = forwardRef<HTMLDivElement>(function InstallPrompt(_
   if (!showPrompt || dismissed) return null;
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={{ y: 100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      exit={{ y: 100, opacity: 0 }}
-      className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50"
+      className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 animate-slide-up"
     >
       <div className="bg-card border border-border rounded-xl shadow-2xl p-4">
         <div className="flex items-start gap-3">
@@ -220,6 +205,6 @@ export const InstallPrompt = forwardRef<HTMLDivElement>(function InstallPrompt(_
           </Button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 });

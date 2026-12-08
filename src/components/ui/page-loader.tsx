@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -16,55 +15,26 @@ export function PageLoader({ className, message = 'Carregando...' }: PageLoaderP
     >
       {/* Animated background glow */}
       <div className="relative">
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/20 rounded-full blur-2xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.5, 0.8, 0.5],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/20 rounded-full blur-2xl animate-pulse" />
         
         {/* Spinner container */}
-        <motion.div
-          className="relative p-4 rounded-2xl bg-gradient-to-br from-card/80 to-card/50 backdrop-blur-sm border border-border/50 shadow-xl"
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.3 }}
-        >
+        <div className="relative p-4 rounded-2xl bg-gradient-to-br from-card/80 to-card/50 backdrop-blur-sm border border-border/50 shadow-xl animate-scale-in">
           <Loader2 aria-hidden="true" className="w-8 h-8 text-primary animate-spin" />
-        </motion.div>
+        </div>
       </div>
 
       {/* Loading message */}
-      <motion.p
-        className="text-sm text-muted-foreground font-medium"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
+      <p className="text-sm text-muted-foreground font-medium animate-fade-in">
         {message}
-      </motion.p>
+      </p>
 
       {/* Progress dots */}
       <div aria-hidden="true" className="flex gap-1.5">
         {[0, 1, 2].map((i) => (
-          <motion.div
+          <div
             key={i}
-            className="w-2 h-2 rounded-full bg-primary/50"
-            animate={{
-              scale: [1, 1.3, 1],
-              opacity: [0.5, 1, 0.5],
-            }}
-            transition={{
-              duration: 1,
-              repeat: Infinity,
-              delay: i * 0.2,
-            }}
+            className="w-2 h-2 rounded-full bg-primary/50 animate-pulse"
+            style={{ animationDelay: `${i * 200}ms` }}
           />
         ))}
       </div>

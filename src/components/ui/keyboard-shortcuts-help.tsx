@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 // HighlightText removed
-import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, Keyboard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -44,7 +43,8 @@ export function KeyboardShortcutsHelp() {
   return (
     <>
       {/* Floating help button */}
-      <motion.button
+      <button
+        type="button"
         onClick={() => setOpen(true)}
         className={cn(
           "fixed bottom-20 left-4 z-40 p-3 rounded-full",
@@ -52,12 +52,10 @@ export function KeyboardShortcutsHelp() {
           "hover:bg-accent hover:scale-105 transition-all duration-200",
           "hidden md:flex items-center justify-center"
         )}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
         title="Atalhos de teclado (?)"
       >
         <Keyboard className="h-5 w-5 text-muted-foreground" />
-      </motion.button>
+      </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-2xl max-h-[80vh] p-0 overflow-hidden">
@@ -93,27 +91,20 @@ export function KeyboardShortcutsHelp() {
 
           <ScrollArea className="max-h-[50vh]">
             <div className="p-6 space-y-6">
-              <AnimatePresence mode="popLayout">
                 {(Object.entries(groupedShortcuts) as [string, ShortcutEntry[]][]).map(([category, items]) => (
-                  <motion.div
+                  <div
                     key={category}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="space-y-3"
+                    className="space-y-3 animate-fade-in"
                   >
                     <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
                       {category}
                     </h3>
                     <div className="grid gap-2">
-                      {items.map((shortcut, index) => (
-                        <motion.div
+                      {items.map((shortcut) => (
+                        <div
                           key={shortcut.id}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.02 }}
                           className={cn(
-                            "flex items-center justify-between p-3 rounded-lg",
+                            "flex items-center justify-between p-3 rounded-lg animate-fade-in",
                             "bg-muted/30 hover:bg-muted/50 transition-colors"
                           )}
                         >
@@ -128,12 +119,11 @@ export function KeyboardShortcutsHelp() {
                               </div>
                             ))}
                           </div>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
-              </AnimatePresence>
 
               {filteredShortcuts.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">

@@ -11,7 +11,6 @@ import {
   Share2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { motion } from 'framer-motion';
 import { useState, useEffect, useMemo, forwardRef } from 'react';
 import {
   DropdownMenu,
@@ -128,11 +127,9 @@ export function SmartBreadcrumbs({
     );
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
+    <nav
       aria-label="Navegação estrutural"
-      className={cn('flex items-center justify-between gap-4', className)}
+      className={cn('flex items-center justify-between gap-4 animate-fade-in', className)}
     >
       <div className="flex items-center gap-2">
         {sectionInfo && (
@@ -145,12 +142,9 @@ export function SmartBreadcrumbs({
             const isLast = index === breadcrumbs.length - 1;
             const Icon = item.icon;
             return (
-              <motion.li
+              <li
                 key={item.path}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.03, duration: 0.15 }}
-                className="flex items-center"
+                className="flex items-center animate-fade-in"
               >
                 {index > 0 && (
                   <ChevronRight className="w-3.5 h-3.5 mx-1 text-muted-foreground/40" />
@@ -178,7 +172,7 @@ export function SmartBreadcrumbs({
                     {item.label}
                   </Link>
                 )}
-              </motion.li>
+              </li>
             );
           })}
         </ol>
@@ -290,7 +284,7 @@ export function SmartBreadcrumbs({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-    </motion.nav>
+    </nav>
   );
 }
 
@@ -309,11 +303,7 @@ function CompactBreadcrumbs({
   const currentPage = breadcrumbs[breadcrumbs.length - 1];
   const parentPage = breadcrumbs.length > 1 ? breadcrumbs[breadcrumbs.length - 2] : null;
   return (
-    <motion.nav
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="flex items-center justify-between"
-    >
+    <nav className="flex items-center justify-between animate-fade-in">
       <div className="flex items-center gap-2">
         {parentPage && (
           <Button
@@ -342,7 +332,7 @@ function CompactBreadcrumbs({
       >
         <Star className={cn('w-4 h-4', isFav && 'fill-amber-400 text-amber-400')} />
       </Button>
-    </motion.nav>
+    </nav>
   );
 }
 
@@ -358,11 +348,9 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
     const sectionInfo = currentSection ? sectionConfig[currentSection] : null;
     const parentPath = pathSegments.length > 1 ? '/' + pathSegments.slice(0, -1).join('/') : '/';
     return (
-      <motion.nav
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+      <nav
         aria-label="Navegação"
-        className={cn('flex items-center gap-2', className)}
+        className={cn('flex items-center gap-2 animate-fade-in', className)}
       >
         <Button
           variant="ghost"
@@ -379,7 +367,7 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
           </Badge>
         )}
         <span title={currentPage} className="font-medium truncate">{currentPage}</span>
-      </motion.nav>
+      </nav>
     );
   },
 );
