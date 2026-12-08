@@ -9,6 +9,7 @@ import { FloatingVariant } from './dataRefreshIndicator/FloatingVariant';
 import { FullVariant } from './dataRefreshIndicator/FullVariant';
 
 // Re-export hook from dedicated file
+// eslint-disable-next-line react-refresh/only-export-components
 export { useDataRefresh } from '@/hooks/useDataRefresh';
 export { LiveIndicator } from './dataRefreshIndicator/LiveIndicator';
 export { SyncStatusBadge } from './dataRefreshIndicator/SyncStatusBadge';
