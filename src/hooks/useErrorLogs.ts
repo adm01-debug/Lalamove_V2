@@ -53,7 +53,9 @@ export function useErrorLogs(filters: ErrorLogFilters = {}) {
     queryFn: async () => {
       let consulta = supabase
         .from('runtime_error_logs')
-        .select('*')
+        .select(
+          'id, error_id, error_name, error_message, stack_trace, component_stack, source, severity, url, user_agent, user_id, app_version, fingerprint, occurrence_count, first_seen_at, last_seen_at, metadata, resolved, resolved_at, resolved_by, created_at',
+        )
         .order('last_seen_at', { ascending: false })
         .limit(filters.limit ?? 100);
 
