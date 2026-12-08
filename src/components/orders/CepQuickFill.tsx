@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Loader2, Search, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
-import { maskCep, validateCep, lookupCep, composeAddress, type ViaCepAddress } from '@/lib/cep';
+import { lookupCep, composeAddress, type ViaCepAddress } from '@/lib/cep';
+import { maskCep, validateCep } from '@/lib/masks';
 
 interface CepQuickFillProps {
   /** Cor do ícone/label — segue o token semântico do fluxo (coleta/entrega). */

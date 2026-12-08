@@ -26,6 +26,7 @@ import { Order } from '@/types';
 import { supabase } from '@/integrations/supabase/client';
 import { evaluateOrderOperation, validatePriorityFee } from '@/lib/lalamoveOrderEdit';
 import { changeDriverReasonOptions, cancelOrderReasonOptions } from '@/lib/lalamoveReasons';
+import { maskBRLInput, parseBRLInput } from '@/lib/money';
 import { useFleetMutation, UapiError } from '@/hooks/useLalamoveUapi';
 
 export function OrderActions({
@@ -167,7 +168,7 @@ export function OrderActions({
   const canChangeDriver = changeDriverVerdict.allowed;
   const isTerminal = ['COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'].includes(order.status);
 
-  const priorityCheck = validatePriorityFee(priorityFee);
+  const priorityCheck = validatePriorityFee(parseBRLInput(priorityFee));
 
   return (
     <div className="flex flex-col gap-3 pt-4 border-t border-border/50">
@@ -209,14 +210,10 @@ export function OrderActions({
               <div className="flex items-center gap-2">
                 <DollarSign className="w-4 h-4 text-muted-foreground shrink-0" />
                 <Input
-                  placeholder="Valor (ex: 5.00)"
+                  placeholder="Valor (ex: 5,00)"
                   value={priorityFee}
-                  onChange={(e) => setPriorityFee(e.target.value)}
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  max="500"
-                  inputMode="decimal"
+                  onChange={(e) => setPriorityFee(maskBRLInput(e.target.value))}
+                  inputMode="numeric"
                   className="w-32"
                   aria-label="Valor do bônus"
                 />

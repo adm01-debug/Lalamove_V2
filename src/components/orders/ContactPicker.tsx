@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from '@/components/ui/command';
 import { useContacts, type Contact, type ContactKind } from '@/hooks/useContacts';
-import { maskBrazilianPhone } from '@/lib/phone';
+import { maskBrazilianPhone } from '@/lib/masks';
 
 interface ContactPickerProps {
   kind: ContactKind;

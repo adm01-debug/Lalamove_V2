@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { type GeoAddress } from '@/hooks/useGeoSearch';
 import type { Contact } from '@/hooks/useContacts';
-import { validateBrazilianPhone, maskBrazilianPhone } from '@/lib/phone';
+import { validateBrazilianPhone, maskBrazilianPhone } from '@/lib/masks';
 import { validateApproachRadius, validateApproachEta } from '@/lib/approach';
 import type { OrderErrorField } from '@/lib/orderErrors';
 import {

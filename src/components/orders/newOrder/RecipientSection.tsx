@@ -3,7 +3,7 @@ import { Label } from '@/components/ui/label';
 import { MapPin, Phone, User } from 'lucide-react';
 import type { GeoAddress } from '@/hooks/useGeoSearch';
 import type { Contact } from '@/hooks/useContacts';
-import { maskBrazilianPhone } from '@/lib/phone';
+import { maskBrazilianPhone } from '@/lib/masks';
 import { AddressAutocomplete } from '../AddressAutocomplete';
 import { CepQuickFill } from '../CepQuickFill';
 import { ContactPicker } from '../ContactPicker';
