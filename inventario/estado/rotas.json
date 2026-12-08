@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 52,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -604,7 +604,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 52,
       "hooks": [
         {
           "nome": "useActiveAlerts",
