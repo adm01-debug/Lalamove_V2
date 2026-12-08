@@ -604,9 +604,11 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `npm run lint:a11y` = 0 ((baseline rebaixada de 79 para 0); 79 controles rotulados — 27 botões só com ícone (inclusive `<Button>` multilinha que o detector antigo não via) e 52 `SelectTrigger` de filtro/formulário; `tsc`, `eslint` e `vitest` verdes.
 - **Evidência:** baseline = 0; `jsx-a11y/control-has-associated-label` = 0; axe no e2e sem "button-name".
 
-### 113 — [F] Componente `IconButton` com `label` obrigatório
-- [ ] `src/components/ui/icon-button.tsx`: prop `label: string` (TS obriga) → `aria-label` + tooltip; migrar os botões da etapa 112.
-- **Evidência:** `rg -n "<Button[^>]*size=\"icon\"" src` retorna 0 fora de `icon-button.tsx`.
+### 113 — [x] [F] Componente `IconButton` com `label` obrigatório
+- [x] `src/components/ui/icon-button.tsx`: prop `label: string` (TS obriga) → `aria-label` + tooltip; migrar os botões da etapa 112.
+  **Entregue:** o componente existia mas nenhum arquivo o importava (código morto de outro agente) e o `Tooltip` estourava com "must be used within `TooltipProvider`" fora do `App`. Agora ele carrega o proprio `TooltipProvider` e esta em uso em 10 botoes: `SLODashboardPage.tsx` (4 exportar/atualizar), `HeatmapControls.tsx` (3: atualizar, recentralizar, tela cheia), `IPWhitelistPage.tsx` (2: editar, excluir) e `OrdersPage.tsx` (1: atualizar pedidos). Testes em `src/components/ui/__tests__/icon-button.test.tsx` (4 casos, incluindo tooltip ao focar e `tooltip={false}`).
+  **Pendente:** os outros 22 `<Button size="icon">` de linha unica seguem com `aria-label` direto (acessiveis, sem tooltip). Entram na quebra de componente das etapas 166/167 para nao misturar refatoracao com acessibilidade.
+- **Evidência:** `npm run lint:a11y` = 0 (baseline 0); `tsc` 0 erro; `eslint` nos 4 arquivos = 0 problema; `vitest run src/pages src/components/ui` = verdes.
 
 ### 114 — [F] Labels associados nos 72 campos
 - [ ] `useId()` + `htmlFor`/`id` em `NewOrderDialog.tsx:610-998` (12 campos), `WebhooksPage.tsx:256`, `LalamoveSettingsPage.tsx:250`, `UAPISettingsPage.tsx:143`, `ProfilePage.tsx:130`, `AlertConfigurationsPage.tsx:156-164`, `RolesPage.tsx:198, 342, 371` e demais.
@@ -734,7 +736,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -n "useForm\\(" src | wc -l` ≥ 8; `react-hook-form` deixa de ser dependência sem uso.
 
 ### 138 — [F] Máscaras e validação de telefone, CEP e moeda
-- [ ] `src/lib/masks.ts` (telefone E.164 via `src/lib/phone.ts`, CEP, BRL) usados nos campos de contato/remetente/destinatário.
+- [x] `src/lib/masks.ts` (telefone E.164 via `src/lib/phone.ts`, CEP, BRL) usados nos campos de contato/remetente/destinatário.
+    **Entregue:** `src/lib/masks.ts` é a fachada única das três máscaras — reexporta `phone.ts` e `cep.ts` (que continuam sendo a implementação) e expõe `maskBRLInput`/`parseBRLInput`, que nascem em `money.ts` porque é a mesma unidade que arredonda centavos no resto do sistema. Os campos de remetente, destinatário, contato e CEP passaram a importar `@/lib/masks`, então ninguém reimplementa formatação. O bônus de prioridade (`OrderActions.tsx`) deixou de ser `type="number"`: em teclado pt-BR a vírgula é valor inválido e o campo chegava **vazio** ao backend; agora digitar `5` forma `R$ 0,05` e `parseBRLInput` entrega `"5.00"` para a Edge Function. Testes: 4 casos novos em `money.test.ts` (formação da esquerda, letra descartada, corte em 9 dígitos, ida-e-volta do número).
 - **Evidência:** `(11) 9…` salva como `+5511…`; letra em CEP é rejeitada.
 
 ### 139 — [x] [F] Ações destrutivas com `AlertDialog` (sem `confirm()`)
@@ -1006,6 +1009,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 22/11/2026 | 0/190 | Plano criado. |
 | 22/11/2026 | 12/190 | Bloco 1: **as 26 Edge Functions com entrada passaram a validar payload** (etapas 21–31 e 37). `job-worker` valida só o envelope de propósito (um 422 antes de `processJob` deixaria o job preso na fila) e `lalamove-api`/`lalamove-uapi` validam o input mesclado query+corpo, porque é assim que o gateway chama. 213 testes de contrato verdes. Faltam 32–36 e 38–45. |
 | 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
+| 08/12/2026 | 106/190 | Etapa 133 (registro unico dos atalhos, sem `Ctrl+K` fantasma) e 138 (fachada `src/lib/masks.ts` + mascara de moeda no bonus de prioridade) entregues. Em revisao: 135 (alto contraste pedido pelo SO) e 116/132/114 (autofocus, tabela de atalhos, formularios). Restam os blocos de formularios (136-137), paginacao (106) e a quebra dos componentes grandes (166-169). |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
 | 08/12/2026 | 106/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 106, 107, 134, 138 em PR aberta. |
 | 09/12/2026 | 107/190 | axe no e2e: `e2e/a11y.e2e.ts` audita 6 rotas e falha em `serious`/`critical` (etapa 134) |
