@@ -584,9 +584,15 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** segunda abertura do pedido não refaz o request da imagem.
 
 ### 108 — [F] Reduzir re-render do `Header`
-- [ ] `Header.tsx` (366 linhas): dividir em `HeaderSearch`, `HeaderNotifications`, `HeaderUser`; notificações com `useQuery` próprio.
+- [x] `Header.tsx` (366 linhas): dividir em `HeaderSearch`, `HeaderNotifications`, `HeaderUser`; notificações com `useQuery` próprio.
 - **Evidência:** Profiler: digitar na busca não re-renderiza o avatar/menu.
 
+**Entregue (2026-12-09).** `Header.tsx` caiu de 437 para 156 linhas: virou só a moldura (menu, título, tema, seletor de idioma, breadcrumbs). O que re-renderiza por conta própria saiu para três irmãos em `src/components/layout/`:
+- `HeaderSearch.tsx` — o botão do Ctrl/Cmd+K, com a detecção de plataforma do atalho dentro dele;
+- `HeaderNotifications.tsx` — o sino, o popover, `useActiveAlerts` (que refaz a consulta a cada 30 s) e `useAlertActions`. Era ele quem re-renderizava a barra inteira a cada 30 s;
+- `HeaderUser.tsx` — avatar, nome e menu da conta, com `useAuth`/`signOut`.
+
+O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`; a query de alertas passou a viver só no sino, então o ciclo de 30 s re-renderiza apenas o sino. Teste `src/__tests__/etapa-108-header-dividido.test.tsx` (3 casos: estrutura, quem consome cada hook, e render real com 3 alertas mostrando o badge "3" e o nome do usuário) — contra o `Header.tsx` da `main` **reprova 2/3**.
 ### 109 — [F] `useEffect` com `setInterval` sempre limpos
 - [x] Auditar `rg -n "setInterval" src` e garantir `clearInterval` no cleanup (ex.: `AuthPage.tsx:46`, `LiveMapPage.tsx:147`).
   **Verificado:** os 18 `setInterval` de `src` têm `clearInterval` no cleanup do efeito (nenhum vazamento encontrado).
@@ -1026,3 +1032,4 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 09/12/2026 | 108/190 | Etapa 105 entregue: `sw.js` versionado por `__BUILD_ID__` (deploy novo gera worker novo), hosts de preview numa fonte unica (`src/lib/previewHosts.ts`), `stale-while-revalidate` para asset com hash e API (`/functions/`, `/rest/`, `/api/`) fora do cache (`networkOnly`); hook faz `registration.update()` a cada 60 s. |
 | 09/12/2026 | 109/190 | Etapa 78 entregue: as tres mutations de `OrderActions` (trocar motorista, cancelar, prioridade) chamavam a `lalamove-api` e deixavam o pedido com o status velho na tela; agora invalidam `qk.recentOrders`, `qk.orders`, `order-stats`, detalhe/LLM, historico de status e eventos geo do pedido. Os outros 3 arquivos com `useMutation` sem invalidacao eram falso positivo (mutations de rota/matriz do mapa e hook de teste). Guarda reprova contra o arquivo da `main`. |
 | 09/12/2026 | 110/190 | Etapa 104 entregue: os dialogs grandes (`OrderDetailModal`, `NewOrderDialog`) so montam na primeira abertura — o chunk nao baixa mais para quem so olhou a lista — e o `Suspense` mostra o skeleton do dialog em vez de tela vazia. |
+| 09/12/2026 | 111/190 | Etapa 108 entregue: `Header.tsx` de 437 para 156 linhas — o sino (que reconsulta alertas a cada 30 s), a busca e o menu da conta sairam para `HeaderSearch`, `HeaderNotifications` e `HeaderUser`, entao o ciclo dos alertas nao re-renderiza mais a barra inteira. |
