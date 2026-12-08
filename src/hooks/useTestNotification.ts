@@ -4,16 +4,28 @@ import { toast } from 'sonner';
 
 export type TestNotificationChannel = 'whatsapp' | 'email' | 'slack' | 'bitrix24' | 'n8n';
 
-interface TestNotificationParams {
+export interface TestNotificationParams {
   channel: TestNotificationChannel;
   alertType: string;
   recipients?: string[];
   webhookUrl?: string;
 }
 
+/**
+ * Payload que o formulario manda para a edge `test-notification`.
+ *
+ * Extraido do hook (etapa 43) para `src/contracts/formularios.test.ts` validar
+ * este objeto contra o schema real da edge — assim, se o contrato ganhar um
+ * campo obrigatorio, o teste fica vermelho em vez de o operador levar um 422
+ * em producao. Fica puro de proposito: nenhum zod entra no bundle por isso.
+ */
+export function payloadTestNotification(params: TestNotificationParams): TestNotificationParams {
+  return params;
+}
+
 async function testNotification(params: TestNotificationParams): Promise<{ success: boolean; message: string }> {
   const { data, error } = await supabase.functions.invoke('test-notification', {
-    body: params,
+    body: payloadTestNotification(params),
   });
 
   if (error) {
