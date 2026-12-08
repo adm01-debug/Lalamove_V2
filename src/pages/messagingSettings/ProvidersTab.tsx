@@ -25,6 +25,7 @@ export function ProvidersTab() {
   const send = useSendTestWhatsApp();
   const [draft, setDraft] = useState<SettingsForm | null>(null);
   const [testPhone, setTestPhone] = useState('');
+  const [budgetError, setBudgetError] = useState<string | null>(null);
 
   if (settings.isLoading) return <QueryState isLoading />;
   if (settings.isError) {
@@ -58,9 +59,10 @@ export function ProvidersTab() {
   const save = () => {
     const budget = Number(form.budget_reais.replace(',', '.'));
     if (!Number.isFinite(budget) || budget < 0) {
-      toast.error('Teto mensal inválido');
+      setBudgetError('Teto mensal inválido');
       return;
     }
+    setBudgetError(null);
     update.mutate(
       {
         whatsapp_provider: form.whatsapp_provider,
@@ -171,11 +173,21 @@ export function ProvidersTab() {
               min={0}
               step="0.01"
               value={form.budget_reais}
-              onChange={(event) => setDraft({ ...form, budget_reais: event.target.value })}
+              onChange={(event) => {
+                setDraft({ ...form, budget_reais: event.target.value });
+                if (budgetError) setBudgetError(null);
+              }}
+              aria-invalid={Boolean(budgetError)}
+              aria-describedby={budgetError ? 'budget-error' : 'budget-hint'}
             />
-            <p className="text-xs text-muted-foreground">
+            <p id="budget-hint" className="text-xs text-muted-foreground">
               80% avisa, 100% bloqueia o envio (exceto cancelamento).
             </p>
+            {budgetError && (
+              <p id="budget-error" role="alert" className="text-xs text-destructive">
+                {budgetError}
+              </p>
+            )}
           </div>
 
           <div className="flex items-center justify-between rounded-lg border p-3">

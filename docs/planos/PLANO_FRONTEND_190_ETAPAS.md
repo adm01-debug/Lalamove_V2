@@ -735,9 +735,9 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
   **Entregue:** varredura = 0 ocorrencia; guarda no mesmo teste estatico.
 - **Evidência:** `jsx-a11y/tabindex-no-positive` = 0.
 
-### 132 — [F] Mensagens de erro ligadas ao campo
-- [ ] `aria-describedby` + `aria-invalid` via `FormField` (etapa 115) em `AuthPage`, `NewOrderDialog`, settings.
-    **Progresso:** `FormField` pronto (etapa 115) e ja aplicado em `IPWhitelistDialogs.tsx`, `AuthPage.tsx` (erro de login por campo, `role="alert"` e limpeza ao digitar) e no par de tokens das settings (`UapiTokenPairForm.tsx`, usado por `/lalamove-settings` e `/uapi-settings`). Resta `NewOrderDialog.tsx`, que a etapa 166 vai quebrar em 3 antes de migrar.
+### 132 — [x] [F] Mensagens de erro ligadas ao campo
+- [x] `aria-describedby` + `aria-invalid` via `FormField` (etapa 115) em `AuthPage`, `NewOrderDialog`, settings.
+    **Progresso:** `FormField` pronto (etapa 115) e ja aplicado em `IPWhitelistDialogs.tsx`, `AuthPage.tsx` (erro de login por campo, `role="alert"` e limpeza ao digitar) e no par de tokens das settings (`UapiTokenPairForm.tsx`, usado por `/lalamove-settings` e `/uapi-settings`). `NewOrderDialog.tsx` foi quebrado na etapa 166 e as 6 secoes (`SenderSection`, `RecipientSection`, `GuardianSection`, `CargoSection`, `RouteVehicleSection`, `ScheduleSection`) ja usam `FormField`. Campos de settings que ainda validavam so com toast ganharam `aria-invalid` + `aria-describedby` + `role="alert"`: `ProfilePage.tsx` (nome vazio), `messagingSettings/ProvidersTab.tsx` (teto mensal invalido, com `budget-hint` permanente) e `RiskRulesPage.dialogs.tsx` (nome da regra obrigatorio).
 - **Evidência:** axe sem "aria-valid-attr-value"; leitor de tela lê o erro ao focar.
 
 ### 133 — [F] Atalhos de teclado documentados e sem conflito

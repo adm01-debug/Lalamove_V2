@@ -60,9 +60,11 @@ interface RiskRuleFormDialogProps {
   setFormData: (data: RiskRuleInput) => void;
   onSubmit: () => void;
   isPending: boolean;
+  nameError?: string;
+  onNameErrorClear?: () => void;
 }
 
-export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, setFormData, onSubmit, isPending }: RiskRuleFormDialogProps) {
+export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, setFormData, onSubmit, isPending, nameError, onNameErrorClear }: RiskRuleFormDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px]">
@@ -73,7 +75,25 @@ export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, 
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <Label htmlFor="name">Nome da Regra *</Label>
-            <Input id="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Ex: Baixo número de entregas" maxLength={100} />
+            <Input
+              id="name"
+              value={formData.name}
+              onChange={(e) => {
+                setFormData({ ...formData, name: e.target.value });
+                if (nameError) onNameErrorClear?.();
+              }}
+              placeholder="Ex: Baixo número de entregas"
+              maxLength={100}
+              required
+              aria-required="true"
+              aria-invalid={Boolean(nameError)}
+              aria-describedby={nameError ? 'name-error' : undefined}
+            />
+            {nameError && (
+              <p id="name-error" role="alert" className="text-xs text-destructive">
+                {nameError}
+              </p>
+            )}
           </div>
           <div className="space-y-2">
             <Label htmlFor="description">Descrição</Label>

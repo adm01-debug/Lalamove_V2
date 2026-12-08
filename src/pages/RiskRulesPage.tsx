@@ -51,6 +51,7 @@ export function RiskRulesPage() {
   const [editingRule, setEditingRule] = useState<RiskRule | null>(null);
   const [deletingRuleId, setDeletingRuleId] = useState<string | null>(null);
   const [formData, setFormData] = useState<RiskRuleInput>(defaultFormData);
+  const [nameError, setNameError] = useState<string | null>(null);
 
   const handleOpenCreate = () => {
     setEditingRule(null);
@@ -77,9 +78,10 @@ export function RiskRulesPage() {
 
   const handleSubmit = async () => {
     if (!formData.name.trim()) {
-      toast.error('Nome é obrigatório');
+      setNameError('Informe o nome da regra');
       return;
     }
+    setNameError(null);
 
     try {
       if (editingRule) {
@@ -315,6 +317,8 @@ export function RiskRulesPage() {
         setFormData={setFormData}
         onSubmit={handleSubmit}
         isPending={createMutation.isPending || updateMutation.isPending}
+        nameError={nameError ?? undefined}
+        onNameErrorClear={() => setNameError(null)}
       />
 
       <DeleteRuleConfirm
