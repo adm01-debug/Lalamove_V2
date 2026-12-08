@@ -50,7 +50,7 @@
     },
     {
       "path": "src/components/drivers/AdvancedFilters.tsx",
-      "sha256": "79d004605d3500db13152354ec532737256a43e509a5440583ae02b456c42bed"
+      "sha256": "3fa54dd708c6f5fde0115e8a393517c6f8fbb5f788774a129514120a9c1395bd"
     },
     {
       "path": "src/components/ErrorBoundary.tsx",
@@ -123,10 +123,6 @@
     {
       "path": "src/components/ui/contextual-hints.tsx",
       "sha256": "a35593a3c582bdd7219a70a6bc216aa0b13b85514df7e61d8d3b0ba6c27714cc"
-    },
-    {
-      "path": "src/components/ui/data-refresh-indicator.tsx",
-      "sha256": "d8824388c5317060cbd308386f31c3c239ac378051571429011b4785666921d7"
     },
     {
       "path": "src/components/ui/highlight-match.tsx",
@@ -218,7 +214,7 @@
     },
     {
       "path": "src/pages/RiskRulesPage.dialogs.tsx",
-      "sha256": "5a9c2ef36219fcb8bb116ab665151562c0554e0aa87bdfec7ad99dacc2c6acce"
+      "sha256": "9ce96f73a1d8eba279ef8aefed6f0e85e33c34bc4da5c41b1d5a0e3fd507df64"
     },
     {
       "path": "src/pages/RiskRulesPage.tsx",
@@ -915,20 +911,6 @@
       "spanHash": "7cd42f56069b35178f25ae22dd00568a961e1375b1829d849dac3b3fecc77a07",
       "lineHash": "c47b22bf3e01b59fb7948a756fd6c8a745e7e3cba596f6c20fa1edbf1784fda7",
       "contextHash": "6158a46b47106532cb87fdc50823b4aa202cc0e32f64edbfdae56702e7f506d2"
-    },
-    {
-      "file": "src/components/ui/data-refresh-indicator.tsx",
-      "line": 34,
-      "column": 10,
-      "endLine": 34,
-      "endColumn": 24,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "672a5671f095e9ac1e03b7fceae5d50f937c42486927b040f7bec25a18a95cb7",
-      "lineHash": "870293b2791133ab8b9f821f8a1d51c9419aa17257df27ff161491ff962e8249",
-      "contextHash": "80e1ecf63ebdd10bc69ca89258e1ce8fd5ac991bca9bef61d8b5088d88f15ce6"
     },
     {
       "file": "src/components/ui/highlight-match.tsx",
