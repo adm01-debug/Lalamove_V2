@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor, act } from '@testing-library/react';
-import { useTrackingData, EVENT_BATCH_MS, REFRESH_INTERVAL_MS } from '../useTrackingData';
-import { resetActiveDeliveriesCache } from '@/lib/activeDeliveries';
+import { useTrackingData, EVENT_BATCH_MS } from '../useTrackingData';
+import { REDE_SEGURANCA_MS, resetActiveDeliveriesCache } from '@/lib/activeDeliveries';
 
 /** Resposta do caso de teste corrente. E resolvida no ato da chamada (nao no mockReset),
  *  porque a etapa 229 guarda a lista em cache de modulo e cada caso precisa da sua. */
@@ -123,8 +123,8 @@ describe('useTrackingData', () => {
     const { unmount } = renderHook(() => useTrackingData('ALL', 'ALL'));
     await waitFor(() => expect(selectMock).toHaveBeenCalled());
     unmount();
-    // Etapa 229: dois canais inscritos (o do hook e o da fonte compartilhada) saem juntos.
-    expect(removeChannelMock).toHaveBeenCalledTimes(2);
+    // Etapa 82: a tabela `active_tracking` tem um unico canal (o da fonte compartilhada).
+    expect(removeChannelMock).toHaveBeenCalledTimes(1);
   });
 
   it('usa o intervalo como rede de seguranca (30 s)', async () => {
@@ -135,12 +135,12 @@ describe('useTrackingData', () => {
       await vi.waitFor(() => expect(selectMock).toHaveBeenCalledTimes(1));
 
       await act(async () => {
-        await vi.advanceTimersByTimeAsync(REFRESH_INTERVAL_MS);
+        await vi.advanceTimersByTimeAsync(REDE_SEGURANCA_MS);
       });
       expect(selectMock).toHaveBeenCalledTimes(2);
 
       await act(async () => {
-        await vi.advanceTimersByTimeAsync(REFRESH_INTERVAL_MS);
+        await vi.advanceTimersByTimeAsync(REDE_SEGURANCA_MS);
       });
       expect(selectMock).toHaveBeenCalledTimes(3);
     } finally {
