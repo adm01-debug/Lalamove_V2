@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 188,
+    "hooks_distintos": 189,
     "problemas": 0
   },
   "rotas": [
@@ -1454,7 +1454,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useMapboxDirections",
