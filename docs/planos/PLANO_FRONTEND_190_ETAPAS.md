@@ -465,7 +465,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** aba em segundo plano por 2 min → 0 requests.
 
 ### 84 — [F] Mapa ao vivo: uma fonte de atualização
-- [ ] `LiveMapPage.tsx:147` (10 s) × `useTrackingData.ts:102` (5 s) × simulação `:131` (3 s): manter só o realtime (etapa 82) + fallback de polling 15 s quando o canal cair.
+- [x] `LiveMapPage.tsx:147` (10 s) × `useTrackingData.ts:102` (5 s) × simulação `:131` (3 s): manter só o realtime (etapa 82) + fallback de polling 15 s quando o canal cair. Entregue em `src/lib/activeDeliveries.ts`: `assinarActiveDeliveries` passa o callback de status ao `subscribe()` e `aoMudarStatus` aperta a rede de segurança para `REDE_SEGURANCA_CAIDA_MS` (15 s) em `CHANNEL_ERROR`/`TIMED_OUT`/`CLOSED`, voltando a `REDE_SEGURANCA_MS` (30 s) e recarregando na hora ao reconectar.
 - **Evidência:** Network em 1 min: ≤ 5 requests sem evento.
 
 ### 85 — [T] Testes dos hooks de dados críticos
