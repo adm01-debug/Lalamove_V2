@@ -25,7 +25,7 @@ const CONTACTS_QUERY_KEY = ['contacts'] as const;
 async function fetchContacts(): Promise<Contact[]> {
   const { data, error } = await supabase
     .from('contacts')
-    .select('*')
+    .select('address,created_at,id,kind,last_used_at,name,owner_id,phone_e164,updated_at,usage_count')
     .order('last_used_at', { ascending: false })
     .limit(500);
   if (error) throw error;
