@@ -19,12 +19,20 @@ export default function UAPISettingsPage() {
   const updateToken = useUpdateToken();
   const [newToken, setNewToken] = useState('');
   const [newRefreshToken, setNewRefreshToken] = useState('');
+  const [tokenErrors, setTokenErrors] = useState<{ access?: string; refresh?: string }>({});
 
   const isConnected = status?.ok !== false && status?.session?.is_active;
 
   const handleUpdate = async () => {
-    if (!newToken.trim()) return toast.error('Token de acesso não pode ser vazio');
-    if (!newRefreshToken.trim()) return toast.error('O refresh token é obrigatório para salvar a sessão');
+    const erros = {
+      access: newToken.trim() ? undefined : 'Token de acesso não pode ser vazio',
+      refresh: newRefreshToken.trim() ? undefined : 'O refresh token é obrigatório para salvar a sessão',
+    };
+    if (erros.access || erros.refresh) {
+      setTokenErrors(erros);
+      return;
+    }
+    setTokenErrors({});
     try {
       const result = await updateToken.mutateAsync({ token: newToken, refreshToken: newRefreshToken });
       if (result.ok) {
@@ -182,9 +190,11 @@ export default function UAPISettingsPage() {
           <UapiTokenPairForm
             accessToken={newToken}
             refreshToken={newRefreshToken}
-            onAccessTokenChange={setNewToken}
-            onRefreshTokenChange={setNewRefreshToken}
+            onAccessTokenChange={(v) => { setNewToken(v); setTokenErrors((atual) => ({ ...atual, access: undefined })); }}
+            onRefreshTokenChange={(v) => { setNewRefreshToken(v); setTokenErrors((atual) => ({ ...atual, refresh: undefined })); }}
             onSubmit={handleUpdate}
+            accessError={tokenErrors.access}
+            refreshError={tokenErrors.refresh}
             isPending={updateToken.isPending}
             accessPlaceholder="Cole o novo token aqui..."
           />

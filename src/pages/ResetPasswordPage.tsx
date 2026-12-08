@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { PasswordStrengthIndicator, calculatePasswordStrength } from '@/components/auth/PasswordStrengthIndicator';
+import { useFocusOnMount } from '@/hooks/useFocusOnMount';
 
 const passwordSchema = z.string()
   .min(8, 'Mínimo 8 caracteres')
@@ -19,6 +20,7 @@ const passwordSchema = z.string()
   .regex(/[^A-Za-z0-9]/, 'Pelo menos um caractere especial');
 
 export default function ResetPasswordPage() {
+  const passwordInputRef = useFocusOnMount<HTMLInputElement>();
   const navigate = useNavigate();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -195,7 +197,7 @@ export default function ResetPasswordPage() {
                     }}
                     placeholder="••••••••"
                     className="pl-10 pr-10"
-                    autoFocus
+                    ref={passwordInputRef}
                   />
                   <button
                     type="button"
