@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useRef, useMemo, createContext, useContext, ReactNode, forwardRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { X, Lightbulb, ChevronRight, Sparkles, Info, HelpCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -136,11 +135,9 @@ export function useHints() {
 function HintContainer({ hints, onDismiss }: { hints: Hint[]; onDismiss: (id: string) => void }) {
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-3 max-w-sm">
-      <AnimatePresence mode="popLayout">
-        {hints.map((hint) => (
-          <HintCard key={hint.id} hint={hint} onDismiss={() => onDismiss(hint.id)} />
-        ))}
-      </AnimatePresence>
+      {hints.map((hint) => (
+        <HintCard key={hint.id} hint={hint} onDismiss={() => onDismiss(hint.id)} />
+      ))}
     </div>
   );
 }
@@ -177,15 +174,10 @@ const HintCard = forwardRef<HTMLDivElement, { hint: Hint; onDismiss: () => void 
   const style = variantStyles[hint.variant || 'tip'];
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      layout
-      initial={{ opacity: 0, y: 20, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, x: 100, scale: 0.95 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
       className={cn(
-        "relative overflow-hidden rounded-xl border shadow-lg backdrop-blur-sm",
+        "relative overflow-hidden rounded-xl border shadow-lg backdrop-blur-sm animate-fade-up",
         style.bg,
         style.border
       )}
@@ -232,7 +224,7 @@ const HintCard = forwardRef<HTMLDivElement, { hint: Hint; onDismiss: () => void 
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 });
 
@@ -298,15 +290,10 @@ export function InlineHint({
     >
       {children}
       
-      <AnimatePresence>
-        {isVisible && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+      {isVisible && (
+          <div
             className={cn(
-              "absolute z-50 w-64 p-3 rounded-lg bg-popover border border-border shadow-lg",
+              "absolute z-50 w-64 p-3 rounded-lg bg-popover border border-border shadow-lg animate-scale-in",
               positionClasses[position]
             )}
           >
@@ -349,9 +336,8 @@ export function InlineHint({
                 <ChevronRight className="w-3 h-3 ml-1" />
               </Button>
             )}
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }
@@ -384,32 +370,19 @@ export function FeatureSpotlight({
 
   return (
     <div className={cn("relative", className)}>
-      <AnimatePresence>
-        {isActive && (
+      {isActive && (
           <>
             {/* Spotlight ring */}
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              className="absolute inset-0 pointer-events-none"
-            >
+            <div className="absolute inset-0 pointer-events-none animate-scale-in">
               <div className="absolute inset-0 rounded-lg ring-2 ring-primary ring-offset-2 ring-offset-background" />
-              <motion.div
-                className="absolute inset-0 rounded-lg ring-2 ring-primary"
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
+              <div
+                className="absolute inset-0 rounded-lg ring-2 ring-primary animate-pulse"
                 style={{ opacity: 0.3 }}
               />
-            </motion.div>
+            </div>
 
             {/* Tooltip */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              className="absolute top-full left-1/2 -translate-x-1/2 mt-3 z-50 w-64"
-            >
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 z-50 w-64 animate-fade-up">
               <div className="p-3 rounded-lg bg-primary text-primary-foreground shadow-lg">
                 <div className="flex items-start gap-2">
                   <Sparkles className="w-4 h-4 flex-shrink-0 mt-0.5" />
@@ -427,10 +400,9 @@ export function FeatureSpotlight({
                   Entendi!
                 </Button>
               </div>
-            </motion.div>
+            </div>
           </>
         )}
-      </AnimatePresence>
       
       {children}
     </div>

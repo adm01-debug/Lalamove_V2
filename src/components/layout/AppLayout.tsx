@@ -17,7 +17,6 @@ import { toast } from 'sonner';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Badge } from '@/components/ui/badge';
 import { menuCategories } from '@/components/layout/sidebar-config';
-import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { NAVEGACAO_POR_LETRA } from '@/lib/shortcuts';
 
@@ -339,29 +338,19 @@ export function AppLayout() {
           role="main"
           aria-label={config.title ? `Conteúdo principal: ${config.title}` : 'Conteúdo principal'}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="min-h-full"
-            >
-              <Outlet />
-            </motion.div>
-          </AnimatePresence>
+          <div
+            key={location.pathname}
+            className="min-h-full animate-fade-in"
+          >
+            <Outlet />
+          </div>
         </main>
       </div>
 
       {/* G key indicator */}
-      <AnimatePresence>
-        {gKeyPressed && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden md:flex items-center gap-2 px-4 py-2 rounded-xl bg-card/95 backdrop-blur-xl border shadow-lg"
+      {gKeyPressed && (
+          <div
+            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden md:flex items-center gap-2 px-4 py-2 rounded-xl bg-card/95 backdrop-blur-xl border shadow-lg animate-fade-up"
           >
             <Badge variant="secondary" className="font-mono">G</Badge>
             <span className="text-sm text-muted-foreground">+ tecla para navegar</span>
@@ -372,9 +361,8 @@ export function AppLayout() {
                 </span>
               ))}
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
       {/* Mobile Bottom Navigation */}
       {isMobile && <MobileBottomNav />}

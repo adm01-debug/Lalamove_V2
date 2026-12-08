@@ -1,7 +1,7 @@
-import { useState, useCallback, useEffect, createContext, useContext, ReactNode, forwardRef } from 'react';
+import { useState, useCallback, useEffect, createContext, useContext, ReactNode, forwardRef, type CSSProperties } from 'react';
 import { Trophy, Star, Zap, Shield, Clock, TrendingUp, CheckCircle2, Award, Medal, Target } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useAuth } from '@/hooks/useAuth';
+import { prefereMenosMovimento } from '@/lib/reducedMotion';
 
 // Achievement types
 export type AchievementId = 
@@ -150,8 +150,8 @@ function ConfettiParticle({ index }: { index: number }) {
   const rotation = Math.random() * 360;
 
   return (
-    <motion.div
-      className="fixed pointer-events-none z-[100]"
+    <div
+      className="fixed pointer-events-none z-[100] animate-confetti-fall"
       style={{
         left: `${randomX}%`,
         top: '-20px',
@@ -160,22 +160,11 @@ function ConfettiParticle({ index }: { index: number }) {
         backgroundColor: color,
         // eslint-disable-next-line react-hooks/purity
         borderRadius: Math.random() > 0.5 ? '50%' : '2px',
-        transform: `rotate(${rotation}deg)`,
-      }}
-      initial={{ y: -20, opacity: 1, rotate: 0 }}
-      animate={{
-        y: window.innerHeight + 50,
-        opacity: [1, 1, 0],
-        rotate: rotation + 720,
+        '--confetti-rotate': `${rotation + 720}deg`,
         // eslint-disable-next-line react-hooks/purity
-        x: [0, (Math.random() - 0.5) * 200],
-      }}
-      transition={{
-        // eslint-disable-next-line react-hooks/purity
-        duration: 2 + Math.random(),
-        delay: randomDelay,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      }}
+        animationDuration: `${2 + Math.random()}s`,
+        animationDelay: `${randomDelay}s`,
+      } as CSSProperties}
     />
   );
 }
@@ -206,28 +195,16 @@ const AchievementNotification = forwardRef<
   }, [onDismiss]);
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={{ x: 400, opacity: 0, scale: 0.8 }}
-      animate={{ x: 0, opacity: 1, scale: 1 }}
-      exit={{ x: 400, opacity: 0, scale: 0.8 }}
-      className={`fixed top-20 right-4 z-[99] max-w-sm w-full p-4 rounded-xl border-2 backdrop-blur-xl shadow-2xl ${colors.bg} ${colors.border} ${colors.glow}`}
+      className={`fixed top-20 right-4 z-[99] max-w-sm w-full p-4 rounded-xl border-2 backdrop-blur-xl shadow-2xl animate-slide-in ${colors.bg} ${colors.border} ${colors.glow}`}
     >
       <div className="flex items-start gap-4">
-        <motion.div
-          initial={{ rotate: -180, scale: 0 }}
-          animate={{ rotate: 0, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 200, damping: 10, delay: 0.2 }}
-          className={`p-3 rounded-xl ${colors.bg} border ${colors.border}`}
-        >
+        <div className={`p-3 rounded-xl animate-scale-in ${colors.bg} border ${colors.border}`}>
           <Icon className={`w-6 h-6 ${colors.text}`} />
-        </motion.div>
+        </div>
         <div className="flex-1">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-          >
+          <div className="animate-fade-up">
             <div className="flex items-center gap-2 mb-1">
               <Trophy className="w-4 h-4 text-warning" />
               <span className="text-xs font-medium uppercase tracking-wider text-warning">
@@ -242,10 +219,10 @@ const AchievementNotification = forwardRef<
                 {achievement.rarity.toUpperCase()}
               </span>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 });
 
@@ -290,7 +267,9 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
   }, [totalPoints, pointsKey]);
 
   // Etapa 117: com "reduzir movimento" ligado no SO, nenhuma animacao JS roda.
-  const reduzirMovimento = useReducedMotion();
+  // Etapa 87: leitura direta de `prefers-reduced-motion` (o framer-motion saiu do
+  // bundle inicial); o CSS tambem ja respeita a preferencia globalmente.
+  const [reduzirMovimento] = useState(prefereMenosMovimento);
 
   const triggerConfetti = useCallback(() => {
     if (reduzirMovimento) return;
@@ -355,14 +334,12 @@ export function AchievementsProvider({ children }: { children: ReactNode }) {
       <ConfettiExplosion active={showConfetti} />
       
       {/* Achievement notification */}
-      <AnimatePresence>
-        {currentNotification && (
-          <AchievementNotification
-            achievement={currentNotification}
-            onDismiss={dismissNotification}
-          />
-        )}
-      </AnimatePresence>
+      {currentNotification && (
+        <AchievementNotification
+          achievement={currentNotification}
+          onDismiss={dismissNotification}
+        />
+      )}
     </AchievementsContext.Provider>
   );
 }
@@ -435,16 +412,14 @@ export function AchievementPoints({ className }: { className?: string }) {
   const { totalPoints, unlockedAchievements } = useAchievementsSystem();
 
   return (
-    <motion.div
-      initial={{ scale: 0.8, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      className={`flex items-center gap-2 px-3 py-1.5 rounded-full bg-warning/10 border border-warning/30 ${className}`}
+    <div
+      className={`flex items-center gap-2 px-3 py-1.5 rounded-full bg-warning/10 border border-warning/30 animate-scale-in ${className}`}
     >
       <Trophy className="w-4 h-4 text-warning" />
       <span className="text-sm font-bold text-warning">{totalPoints} pts</span>
       <span className="text-xs text-muted-foreground">
         ({unlockedAchievements.size}/{Object.keys(ACHIEVEMENTS).length})
       </span>
-    </motion.div>
+    </div>
   );
 }

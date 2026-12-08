@@ -33,7 +33,6 @@ import { cn } from '@/lib/utils';
 import { useSoundSettings } from '@/hooks/useSoundSettings';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { SoundSettingsPanel } from './SoundSettingsPanel';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const NOTIFICATION_TYPES = [
   {
@@ -182,14 +181,8 @@ const QuietHoursConfig = () => {
         />
       </div>
 
-      <AnimatePresence>
-        {hours.enabled && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden"
-          >
+      {hours.enabled && (
+          <div className="overflow-hidden animate-fade-in">
             <div className="p-4 rounded-lg bg-muted/50 space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
@@ -233,9 +226,8 @@ const QuietHoursConfig = () => {
                 </div>
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </div>
   );
 };
@@ -256,11 +248,10 @@ const TypePreferencesConfig = () => {
         const isEnabled = prefs[type.id] ?? type.defaultEnabled;
 
         return (
-          <motion.div
+          <div
             key={type.id}
-            whileHover={{ scale: 1.01 }}
             className={cn(
-              "flex items-center justify-between p-4 rounded-lg border transition-colors",
+              "flex items-center justify-between p-4 rounded-lg border transition-colors hover:scale-[1.01]",
               isEnabled ? "border-border" : "border-border/50 opacity-60"
             )}
           >
@@ -283,7 +274,7 @@ const TypePreferencesConfig = () => {
               checked={isEnabled}
               onCheckedChange={() => toggleType(type.id)}
             />
-          </motion.div>
+          </div>
         );
       })}
     </div>
