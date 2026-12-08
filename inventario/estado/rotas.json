@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 187,
+    "hooks_distintos": 188,
     "problemas": 0
   },
   "rotas": [
@@ -1710,15 +1710,11 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useDriverEvaluation",
           "arquivo": "src/components/orders/orderDetail/useDriverEvaluation.ts"
-        },
-        {
-          "nome": "useFleetMutation",
-          "arquivo": "src/hooks/useLalamoveUapi.ts"
         },
         {
           "nome": "useNewOrderController",
@@ -1727,6 +1723,10 @@
         {
           "nome": "useNewOrderForm",
           "arquivo": "src/components/orders/newOrder/useNewOrderForm.ts"
+        },
+        {
+          "nome": "useOrderActionsController",
+          "arquivo": "src/components/orders/orderDetail/useOrderActionsController.ts"
         },
         {
           "nome": "useOrderDetailData",
@@ -1751,14 +1751,12 @@
       ],
       "buckets": [],
       "edges": [
-        "lalamove-api",
-        "lalamove-uapi"
+        "lalamove-api"
       ],
       "rpcs": [],
       "tabelas": [
         "active_tracking",
         "lalamove_orders",
-        "lalamove_status_history",
         "lalamove_stops",
         "runtime_error_logs"
       ],
@@ -3396,8 +3394,7 @@
     "useFleetMutation": {
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
-        "/lalamove-operacoes",
-        "/orders"
+        "/lalamove-operacoes"
       ]
     },
     "useFleetSearch": {
@@ -3743,6 +3740,12 @@
       "arquivo": "src/hooks/useNotificationHistory.ts",
       "rotas": [
         "/notification-history"
+      ]
+    },
+    "useOrderActionsController": {
+      "arquivo": "src/components/orders/orderDetail/useOrderActionsController.ts",
+      "rotas": [
+        "/orders"
       ]
     },
     "useOrderDetailData": {
