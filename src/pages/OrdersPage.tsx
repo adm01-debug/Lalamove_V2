@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Order, OrderStatus } from '@/types';
 import { cn } from '@/lib/utils';
 import { EmptyState } from '@/components/ui/empty-state';
+import { DialogSkeleton } from '@/components/orders/DialogSkeleton';
 const OrderDetailModal = lazy(() =>
   import('@/components/orders/OrderDetailModal').then(m => ({ default: m.OrderDetailModal }))
 );
@@ -96,6 +97,20 @@ export function OrdersPage() {
   const [fetchDialogOpen, setFetchDialogOpen] = useState(false);
   const [importDialogOpen, setImportDialogOpen] = useState(false);
   const [newOrderDialogOpen, setNewOrderDialogOpen] = useState(false);
+  // Os dois dialogs sao `lazy()`: montar so na primeira abertura evita baixar o
+  // chunk de quem so olhou a lista. Depois de aberto uma vez, o componente segue
+  // montado (so o Dialog fica fechado) para a animacao de saida nao ser cortada.
+  const [detailJaAberto, setDetailJaAberto] = useState(false);
+  const [novoJaAberto, setNovoJaAberto] = useState(false);
+  const abrirDetalhe = useCallback((o: Order) => {
+    setSelectedOrder(o);
+    setDetailJaAberto(true);
+    setDetailModalOpen(true);
+  }, []);
+  const abrirNovoPedido = useCallback(() => {
+    setNovoJaAberto(true);
+    setNewOrderDialogOpen(true);
+  }, []);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   const queryClient = useQueryClient();
@@ -231,7 +246,7 @@ export function OrdersPage() {
                 <DropdownMenuItem onClick={() => void handleExport('xlsx')}>Excel (.xlsx)</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="gradient" size="sm" className="h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setNewOrderDialogOpen(true)}><Plus className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Novo Pedido</span></Button>
+            <Button variant="gradient" size="sm" className="h-9 sm:h-10 px-2.5 sm:px-4" onClick={abrirNovoPedido}><Plus className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Novo Pedido</span></Button>
           </div>
         </div>
 
@@ -319,7 +334,7 @@ export function OrdersPage() {
           <AnimatePresence mode="popLayout" initial={false}>
             {filteredOrders.map((order, index) => (
               <OrderCard key={order.id} order={order} index={index} searchQuery={searchQuery}
-                onViewDetails={(o) => { setSelectedOrder(o); setDetailModalOpen(true); }}
+                onViewDetails={abrirDetalhe}
               />
             ))}
           </AnimatePresence>
@@ -330,7 +345,7 @@ export function OrdersPage() {
             icon={<Package className="w-6 h-6" />}
             title="Nenhum pedido encontrado"
             description="Tente ajustar os filtros de busca"
-            action={{ label: 'Novo pedido', onClick: () => setNewOrderDialogOpen(true) }}
+            action={{ label: 'Novo pedido', onClick: abrirNovoPedido }}
             className="flex-1 animate-fade-in"
           />
         )}
@@ -356,14 +371,18 @@ export function OrdersPage() {
           </div>
         )}
 
-        <Suspense fallback={null}>
-          <OrderDetailModal order={selectedOrder} open={detailModalOpen} onOpenChange={setDetailModalOpen} />
-        </Suspense>
+        {detailJaAberto && (
+          <Suspense fallback={<DialogSkeleton rotulo="Carregando detalhes do pedido" />}>
+            <OrderDetailModal order={selectedOrder} open={detailModalOpen} onOpenChange={setDetailModalOpen} />
+          </Suspense>
+        )}
         <FetchOrderDialog open={fetchDialogOpen} onOpenChange={setFetchDialogOpen} onSuccess={handleRefresh} />
         <ImportCSVDialog open={importDialogOpen} onOpenChange={setImportDialogOpen} onSuccess={handleRefresh} />
-        <Suspense fallback={null}>
-          <NewOrderDialog open={newOrderDialogOpen} onOpenChange={setNewOrderDialogOpen} onSuccess={handleRefresh} />
-        </Suspense>
+        {novoJaAberto && (
+          <Suspense fallback={<DialogSkeleton rotulo="Carregando novo pedido" />}>
+            <NewOrderDialog open={newOrderDialogOpen} onOpenChange={setNewOrderDialogOpen} onSuccess={handleRefresh} />
+          </Suspense>
+        )}
       </div>
     </PullToRefresh>
   );
