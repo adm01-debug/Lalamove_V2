@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
+import { useCallback, useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,6 +28,7 @@ import { evaluateOrderOperation, validatePriorityFee } from '@/lib/lalamoveOrder
 import { changeDriverReasonOptions, cancelOrderReasonOptions } from '@/lib/lalamoveReasons';
 import { maskBRLInput, parseBRLInput } from '@/lib/money';
 import { useFleetMutation, UapiError } from '@/hooks/useLalamoveUapi';
+import { qk } from '@/lib/queryKeys';
 
 export function OrderActions({
   order,
@@ -44,6 +45,22 @@ export function OrderActions({
   const [showCancel, setShowCancel] = useState(false);
   const [cancelReason, setCancelReason] = useState<string>('');
   const [cancelNotes, setCancelNotes] = useState<string>('');
+
+  // Etapa 78: as chamadas de cancelar/trocar motorista/bonus mudam o pedido na
+  // Lalamove, mas nenhuma query era invalidada — o modal e a lista seguiam
+  // mostrando o status antigo ate o polling. Uma funcao so, usada pelas tres.
+  const queryClient = useQueryClient();
+  const invalidarPedido = useCallback(
+    (orderId: string) => {
+      void queryClient.invalidateQueries({ queryKey: qk.recentOrders.all() });
+      void queryClient.invalidateQueries({ queryKey: qk.orders.all() });
+      void queryClient.invalidateQueries({ queryKey: qk.orderStats.all() });
+      void queryClient.invalidateQueries({ queryKey: qk.llm.order(orderId) });
+      void queryClient.invalidateQueries({ queryKey: qk.orderStatusHistory.of(orderId) });
+      void queryClient.invalidateQueries({ queryKey: qk.orderGeoEvents.of(orderId) });
+    },
+    [queryClient],
+  );
 
   // Motivos vêm do contrato canônico (src/lib/lalamoveReasons.ts) — a API
   // recusa qualquer código fora dessa lista com ERR_INVALID_FIELD.
@@ -66,10 +83,11 @@ export function OrderActions({
       if (error) throw error;
       return data;
     },
-    onSuccess: () => {
+    onSuccess: (_data, vars) => {
       toast.success('Solicitação de troca de motorista enviada');
       setShowChangeDriver(false);
       setChangeDriverReason('');
+      invalidarPedido(vars.orderId);
     },
     onError: (err: Error) => toast.error('Erro ao trocar motorista', { description: err.message }),
   });
@@ -84,6 +102,7 @@ export function OrderActions({
     if (!order.driverId) return;
     try {
       await fleetMutation.mutateAsync({ driverFid: order.driverId, action });
+      void queryClient.invalidateQueries({ queryKey: qk.uapi.all() });
       toast.success(
         action === 'add'
           ? 'Motorista adicionado aos favoritos.'
@@ -110,12 +129,13 @@ export function OrderActions({
       if (error) throw error;
       return data;
     },
-    onSuccess: () => {
+    onSuccess: (_data, vars) => {
       toast.success('Pedido cancelado com sucesso');
       setShowCancel(false);
       setCancelReason('');
       setCancelNotes('');
       onOpenChange(false);
+      invalidarPedido(vars.orderId);
     },
     onError: (err: Error) => toast.error('Erro ao cancelar', { description: err.message }),
   });
@@ -144,13 +164,14 @@ export function OrderActions({
       }
       return data;
     },
-    onSuccess: () => {
+    onSuccess: (_data, vars) => {
       toast.success('Bônus de prioridade aplicado', {
         description: 'A Lalamove recomputará o matching com o novo valor.',
       });
       setPriorityFee('');
       setPriorityReason('');
       setShowPriorityInput(false);
+      invalidarPedido(vars.orderId);
     },
     onError: (err: Error) => toast.error('Erro ao adicionar bônus', { description: err.message }),
   });
