@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { OrdersTable } from '../OrdersTable';
-import type { Order, OrderStatus, VehicleType } from '@/types';
+import type { Alert, Order, OrderStatus, VehicleType } from '@/types';
 
 // useIsMobile usa matchMedia, que o jsdom nao implementa.
 vi.stubGlobal('matchMedia', (query: string) => ({
@@ -71,5 +71,53 @@ describe('OrdersTable - icone do veiculo', () => {
     o.vehicleType = 'DRONE' as VehicleType;
     const { container } = render(<OrdersTable orders={[o]} />);
     expect(container.textContent).toContain('📦');
+  });
+});
+
+describe('OrdersTable - selo de Guardian', () => {
+  const alerta = (over: Partial<Alert>): Alert =>
+    ({
+      id: 'a1',
+      type: 'DRIVER_STOPPED',
+      severity: 'HIGH',
+      title: 'Motorista parado',
+      message: 'Parado ha 22 min',
+      orderId: 'o1',
+      isRead: false,
+      createdAt: new Date('2026-01-01T10:20:00Z'),
+      ...over,
+    }) as Alert;
+
+  // QA-125: o limiar configurado era lido como desvio medido.
+  it('nao marca Motorista Parado so porque o limiar configurado passa de 15 min', () => {
+    const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR', stalled_threshold_minutes: 30 });
+    render(<OrdersTable orders={[o]} alerts={[]} />);
+    expect(screen.queryByText('Motorista Parado')).toBeNull();
+  });
+
+  it('marca Motorista Parado quando existe alerta aberto do pedido', () => {
+    const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR' });
+    render(<OrdersTable orders={[o]} alerts={[alerta({})]} />);
+    expect(screen.getAllByText('Motorista Parado').length).toBeGreaterThan(0);
+  });
+
+  it('marca Desvio de Rota quando existe alerta aberto do pedido', () => {
+    const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR' });
+    render(<OrdersTable orders={[o]} alerts={[alerta({ type: 'ROUTE_DEVIATION', title: 'Desvio' })]} />);
+    expect(screen.getAllByText('Desvio de Rota').length).toBeGreaterThan(0);
+  });
+
+  it('ignora alerta reconhecido e alerta de outro pedido', () => {
+    const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR' });
+    render(
+      <OrdersTable
+        orders={[o]}
+        alerts={[
+          alerta({ acknowledgedAt: new Date('2026-01-01T10:30:00Z') }),
+          alerta({ id: 'a2', orderId: 'outro' }),
+        ]}
+      />,
+    );
+    expect(screen.queryByText('Motorista Parado')).toBeNull();
   });
 });

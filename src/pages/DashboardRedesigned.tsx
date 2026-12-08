@@ -377,7 +377,7 @@ export function DashboardRedesigned() {
             <LiveMapPlaceholder className="h-[300px] sm:h-[400px] lg:h-[500px] xl:h-[600px]" />
           </CardBoundary>
           <CardBoundary name="pedidos recentes" height="h-[300px]">
-            <OrdersTable orders={ordersData?.orders ?? []} />
+            <OrdersTable orders={ordersData?.orders ?? []} alerts={alerts ?? []} />
           </CardBoundary>
         </div>
 
