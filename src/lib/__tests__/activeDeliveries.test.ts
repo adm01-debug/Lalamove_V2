@@ -3,12 +3,20 @@ import { renderHook, waitFor } from '@testing-library/react';
 
 /** Etapa 229: uma unica consulta a `active_tracking` serve a pagina e todos os mapas. */
 const fromMock = vi.fn();
+/** Captura o handler realtime para provar o agrupamento da etapa 82. */
+const canalFalso = { on: vi.fn(), subscribe: vi.fn() };
+// Fiel ao supabase-js: `on()` e `subscribe()` devolvem o proprio canal, e e esse
+// objeto que `assinarActiveDeliveries` guarda para o cleanup.
+canalFalso.on.mockReturnThis();
+canalFalso.subscribe.mockReturnThis();
+const channelMock = vi.fn(() => canalFalso);
+const removeChannelMock = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: (...args: unknown[]) => fromMock(...args),
-    channel: vi.fn(() => ({ on: vi.fn().mockReturnThis(), subscribe: vi.fn() })),
-    removeChannel: vi.fn(),
+    from: (...args: unknown[]) => (fromMock as (...a: unknown[]) => unknown)(...args),
+    channel: (...args: unknown[]) => (channelMock as (...a: unknown[]) => unknown)(...args),
+    removeChannel: (...args: unknown[]) => (removeChannelMock as (...a: unknown[]) => unknown)(...args),
   },
 }));
 
@@ -17,6 +25,7 @@ vi.mock('@/utils/logger', () => ({
 }));
 
 import {
+  JANELA_EVENTOS_MS,
   assinarActiveDeliveries,
   carregarActiveDeliveries,
   resetActiveDeliveriesCache,
@@ -38,6 +47,10 @@ const linha = {
 describe('fonte unica de active_tracking (etapa 229)', () => {
   beforeEach(() => {
     resetActiveDeliveriesCache();
+    canalFalso.on.mockClear();
+    canalFalso.subscribe.mockClear();
+    channelMock.mockClear();
+    removeChannelMock.mockClear();
     fromMock.mockReset();
     fromMock.mockImplementation(() => {
       const promise = Promise.resolve({ data: [linha], error: null });
@@ -91,5 +104,107 @@ describe('fonte unica de active_tracking (etapa 229)', () => {
     await carregarActiveDeliveries();
     const selectArg = (fromMock.mock.results[0].value as { select: unknown });
     expect(selectArg).toBeDefined();
+  });
+
+  it('duas assinaturas dividem um canal e o mesmo evento (etapa 82)', () => {
+    const eventosA: unknown[] = [];
+    const eventosB: unknown[] = [];
+
+    const sairA = assinarActiveDeliveries(() => {}, (p) => eventosA.push(p));
+    const sairB = assinarActiveDeliveries(() => {}, (p) => eventosB.push(p));
+
+    // Um canal por recurso: a segunda assinatura nao abre outro canal.
+    expect(channelMock).toHaveBeenCalledTimes(1);
+
+    const handler = canalFalso.on.mock.calls[0][2] as (p: unknown) => void;
+    handler({ eventType: 'UPDATE', new: { id: 't1' } });
+
+    expect(eventosA).toHaveLength(1);
+    expect(eventosB).toHaveLength(1);
+
+    sairA();
+    sairB();
+    // O canal so sai quando o ultimo inscrito cancela.
+    expect(removeChannelMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('rajada de eventos realtime (etapa 82)', () => {
+  beforeEach(() => {
+    resetActiveDeliveriesCache();
+    canalFalso.on.mockClear();
+    canalFalso.subscribe.mockClear();
+    fromMock.mockReset();
+    fromMock.mockImplementation(() => {
+      const promise = Promise.resolve({ data: [linha], error: null });
+      const chain: Record<string, unknown> = {
+        select: () => chain,
+        eq: () => chain,
+        order: () => promise,
+        then: promise.then.bind(promise),
+        catch: promise.catch.bind(promise),
+        finally: promise.finally.bind(promise),
+      };
+      return chain;
+    });
+  });
+
+  /** Deixa a carga inicial terminar e zera o contador antes de simular a rajada. */
+  async function assinarComCargaInicial() {
+    const sair = assinarActiveDeliveries(() => {});
+    await vi.advanceTimersByTimeAsync(0);
+    const handler = canalFalso.on.mock.calls[0][2] as () => void;
+    expect(typeof handler).toBe('function');
+    fromMock.mockClear();
+    return { sair, handler };
+  }
+
+  it('10 eventos em 1 s geram uma unica recarga', async () => {
+    vi.useFakeTimers();
+    try {
+      const { sair, handler } = await assinarComCargaInicial();
+
+      for (let i = 0; i < 10; i += 1) handler();
+      expect(fromMock).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(JANELA_EVENTOS_MS);
+      expect(fromMock).toHaveBeenCalledTimes(1);
+
+      sair();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('eventos separados por mais que a janela geram uma recarga cada', async () => {
+    vi.useFakeTimers();
+    try {
+      const { sair, handler } = await assinarComCargaInicial();
+
+      handler();
+      await vi.advanceTimersByTimeAsync(JANELA_EVENTOS_MS);
+      handler();
+      await vi.advanceTimersByTimeAsync(JANELA_EVENTOS_MS);
+
+      expect(fromMock).toHaveBeenCalledTimes(2);
+      sair();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('cancelar a assinatura descarta a recarga agendada', async () => {
+    vi.useFakeTimers();
+    try {
+      const { sair, handler } = await assinarComCargaInicial();
+
+      handler();
+      sair();
+      await vi.advanceTimersByTimeAsync(JANELA_EVENTOS_MS);
+
+      expect(fromMock).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
