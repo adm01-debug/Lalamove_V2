@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 188,
+    "hooks_distintos": 189,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 52,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -604,7 +604,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 52,
       "hooks": [
         {
           "nome": "useActiveAlerts",
