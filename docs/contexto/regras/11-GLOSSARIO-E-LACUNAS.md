@@ -1,0 +1,433 @@
+# 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
+
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05d9dd7825` · branch `main` · 2026-12-08 22:35 UTC
+> Não edite à mão — regras humanas vão em `manual/`.
+
+## Glossário do domínio (entidades do sistema)
+
+| Termo | Significado / valores | Tamanho | Origem |
+|---|---|---|---|
+| `active_tracking` | Tracking em tempo real dos motoristas: velocidade, heading, ETA, deteccao de parada e desvio de rota. | 15 colunas | migration |
+| `alert_configurations` | Configuracoes de alertas por tipo/canal: templates, intervalo minimo, condicoes personalizadas. | 10 colunas | migration |
+| `alert_dedup` | Controle de deduplicacao de alertas para evitar envio duplicado no mesmo intervalo. | 6 colunas | migration |
+| `alerts` | Alertas do sistema (ROUTE_DEVIATION, DRIVER_STOPPED, LATE_DELIVERY etc) com severidade e status. | 11 colunas | migration |
+| `alerts_sent` | Historico de notificacoes enviadas por canal com status, retry e erro. | 10 colunas | migration |
+| `audit_log` | Registro de auditoria de ações | 10 colunas | migration |
+| `auth.users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
+| `auth_logs` | Auditoria de autenticacao: IP, user agent e evento de cada acesso. | 9 colunas | migration |
+| `bitrix24_activities` | Atividades/timeline sincronizadas com o CRM Bitrix24. | 7 colunas | migration |
+| `bitrix24_spa_sync` | Sincronizacao do pedido com o SPA 1690 do Bitrix24 (crm.item.*). Substitui bitrix24_sync (modelo de deals). | 10 colunas | migration |
+| `bitrix24_stage_mappings` | Mapeamento de estagios entre o sistema e os funis do Bitrix24. | 5 colunas | migration |
+| `bitrix24_sync` | Registro de sincronizacao de deals com o Bitrix24. | 9 colunas | migration |
+| `bitrix24_tokens` | Tokens OAuth2 do Bitrix24 com refresh. | 7 colunas | migration |
+| `blocked_ips` | IPs bloqueados por rate limit/seguranca com motivo e expiracao. | 11 colunas | migration |
+| `cache_refresh_log` | Historico de refresh das materialized views de cache (inicio, fim, duracao, erro). | 9 colunas | migration |
+| `contacts` | Contatos cadastrados (empresas/parceiros) para integracao externa. | 10 colunas | migration |
+| `contract_version_usage` | Uso de versoes de contrato por periodo. | 8 colunas | migration |
+| `contract_version_usage_monthly` | Agregado mensal de uso de versoes de contrato. | 9 colunas | migration |
+| `cron_job_logs` | Historico de execucoes dos cron jobs do sistema com duracao e resultado. | 9 colunas | migration |
+| `driver_approval_queue` | Fila de aprovacao de motoristas com score de risco, prioridade e status. | 12 colunas | migration |
+| `driver_evaluations` | Historico de avaliacoes de risco dos motoristas com fatores detalhados. | 19 colunas | migration |
+| `driver_incidents` | Incidentes registrados por motorista (desvio de rota, parada longa, atraso, dano). | 9 colunas | migration |
+| `driver_locations` | Historico detalhado de posicoes GPS dos motoristas. | 9 colunas | migration |
+| `drivers` | Cadastro de motoristas com metricas de performance e score de risco. | 18 colunas | migration |
+| `email_verifications` | Tokens de verificacao de email com expiracao. | 7 colunas | migration |
+| `ext_cargos` | Espelho de Departamento_Pessoal_V3.cargos. Fonte unica: DP. | 6 colunas | migration |
+| `ext_colaboradores` | Espelho de Departamento_Pessoal_V3.colaboradores. Fonte unica: DP. Sem cpf, salario ou dados bancarios (LGPD). | 15 colunas | migration |
+| `ext_contatos` | Espelho de Singu_V2.contacts. Fonte unica: Singu. | 10 colunas | migration |
+| `ext_departamentos` | Espelho de Departamento_Pessoal_V3.departamentos. Fonte unica: DP. | 5 colunas | migration |
+| `ext_empresas` | Espelho de Singu_V2.companies. Fonte unica: Singu. Escrita apenas pela rotina de sincronizacao. | 13 colunas | migration |
+| `ext_fornecedores` | Espelho de Singu_V2.suppliers. Fonte unica: Singu. | 7 colunas | migration |
+| `ext_transportadoras` | Espelho de Singu_V2.carriers. Fonte unica: Singu. | 8 colunas | migration |
+| `feature_flags` | Flags de feature para ativacao/desativacao de funcionalidades. | 7 colunas | migration |
+| `fixture_route_curitiba` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
+| `geo_blocks` | Bloqueios geograficos por pais (permanente ou temporario). | 10 colunas | migration |
+| `geo_budget` | Orcamento mensal por provedor; geo_budget_status() informa bloqueio/aviso. | 8 colunas | migration |
+| `geo_cache` | Cache de respostas de geocode/rota/static por hash de request (TTL por funcao). | 6 colunas | migration |
+| `geo_defaults` | Parametros globais de geofence/notificacao (raio, ETA, horario silencioso). | 6 colunas | migration |
+| `geo_price_list` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `geo_settings` | Provedor de mapas por funcao (google\|mapbox\|off) com fallback. Admin edita em /settings/maps. | 6 colunas | migration |
+| `geo_usage` | Uso diario de APIs de mapa por provedor/funcao/sku com custo estimado (USD). | 7 colunas | migration |
+| `ip_whitelist` | IPs autorizados com CIDR para acesso privilegiado. | 8 colunas | migration |
+| `job_queue` | Fila assincrona (webhook, notificacao, POD, sync). Recriada no baseline 2026-11 por drift: estava no ledger mas ausente na producao. | 10 colunas | migration |
+| `job_queue_processing_log` | Historico das rodadas do processador de fila (processados, sucesso, falha, duracao). | 8 colunas | migration |
+| `lalamove_order_replacements` | Registro de pedidos de reposicao/reescolha na Lalamove. | 7 colunas | migration |
+| `lalamove_orders` | Pedidos Lalamove com campos customizados e status em tempo real. | 21 colunas | migration |
+| `lalamove_priority_fee_history` | Historico de taxas de prioridade aplicadas aos pedidos Lalamove. | 9 colunas | migration |
+| `lalamove_rate_limits` | Controle de rate limit das chamadas a API Lalamove. | 12 colunas | migration |
+| `lalamove_status_history` | Historico de mudancas de status de cada pedido Lalamove. | 7 colunas | migration |
+| `lalamove_stop_proofs` | Comprovantes (foto/assinatura) das paradas dos pedidos Lalamove. | 14 colunas | migration |
+| `lalamove_stops` | Paradas/stops dos pedidos Lalamove com endereco e horarios. | 11 colunas | migration |
+| `lalamove_uapi_sessions` | Sessoes da Unified API da Lalamove (token e expiracao). | 13 colunas | migration |
+| `lalamove_uapi_snapshot` | Ultimo estado conhecido das respostas UAPI capturadas por navegador; fallback da edge lalamove-uapi quando o gateway assinado recusa a chamada direta (ret 10010). | 7 colunas | migration |
+| `lalamove_uapi_statement_item` | Lançamentos do extrato UAPI deduplicados por conteúdo (item_key). Base da paginação por chave montada na edge. | 6 colunas | migration |
+| `lalamove_webhook_config` | URL de webhook registrada na Lalamove por ambiente (GET /v3/webhook retorna 405, mantemos o registro). | 9 colunas | migration |
+| `login_attempts` | Tentativas de login com IP e resultado para lockout de conta. | 11 colunas | migration |
+| `map_settings_overrides` | Overrides de configuracao de mapa por usuario/contexto. | 8 colunas | migration |
+| `mcp_diagnostics_grants` | Grants de acesso a diagnosticos via MCP (query_telemetry). | 7 colunas | migration |
+| `message_templates` | Textos aprovados por evento x canal (etapas 76/77). O SMS tem linha propria por causa do limite de 160 caracteres. | 13 colunas | migration |
+| `messaging_settings` | Configuracao unica da mensageria (etapa 75). shadow_mode=true decide tudo e nao envia nada. | 10 colunas | migration |
+| `messaging_usage` | Consumo diario de mensageria por canal e provedor (etapa 81). Alimenta o teto mensal (Z5). | 7 colunas | migration |
+| `mfa_sessions` | Sessoes MFA (TOTP) registradas por usuario. | 10 colunas | migration |
+| `new_device_alerts` | Alertas de novo dispositivo detectado no login. | 8 colunas | migration |
+| `notification_messages` | Etapa 73: ledger de mensagens (outbound e inbound) ao motorista e aos contatos. Substitui alerts_sent como fonte de timeline; alerts_sent continua sendo escrito ate a etapa 138 migrar a tela. | 32 colunas | migration |
+| `notification_optouts` | Telefones que pediram para nao receber avisos geo (etapa 60). send-notification consulta antes de enviar. | 4 colunas | migration |
+| `notification_routes` | Rota evento x papel (etapa 78): canais em ordem, espera antes do fallback e se exige resposta. | 9 colunas | migration |
+| `order_geo_events` | Eventos geograficos por pedido (aproximando/chegou coleta e entrega, atraso) — 1 por (pedido, evento, parada). | 14 colunas | migration |
+| `password_reset_requests` | Requisicoes de reset de senha com aprovacao de admin. | 11 colunas | migration |
+| `password_reset_tokens` | Tokens de reset de senha com expiracao. | 7 colunas | migration |
+| `permissions` | Permissoes granulares do sistema por modulo e acao. | 6 colunas | migration |
+| `query_telemetry` | Telemetria de consultas (logica/duracao/erro) para auditoria. | 13 colunas | migration |
+| `rate_limit_logs` | Log de requisicoes por endpoint para monitoramento de rate limiting. | 11 colunas | migration |
+| `region_cache` | Cache por regiao para performance de consultas. | 4 colunas | migration |
+| `report_presets` | Presets de relatorios salvos pelos usuarios. | 6 colunas | migration |
+| `risk_rules` | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador  | 8 colunas | migration |
+| `role_permissions` | Associacao entre roles e permissoes (RBAC). | 4 colunas | migration |
+| `runtime_error_logs` | Logs de erros em runtime capturados pelo monitoramento. | 21 colunas | migration |
+| `saved_filters` | Armazena filtros salvos pelos usuários para diferentes entidades | 8 colunas | migration |
+| `security_test_logs` | Registro de testes de seguranca executados. | 8 colunas | migration |
+| `system_logs` | Logs estruturados do sistema | 7 colunas | migration |
+| `tracking_events` | Eventos de tracking particionados por mes (particionamento). | 10 colunas | migration |
+| `user_devices` | Dispositivos registrados dos usuarios para deteccao de novo login. | 14 colunas | migration |
+| `user_passkeys` | Chaves WebAuthn/passkeys registradas por usuario. | 11 colunas | migration |
+| `user_roles` | Roles atribuidas a cada usuario (RBAC). | 10 colunas | migration |
+| `webauthn_challenges` | Challenges WebAuthn para fluxo de autenticacao sem senha. | 6 colunas | migration |
+| `webhook_events` | Log completo de todos webhooks recebidos do Lalamove. | 9 colunas | migration |
+| `order_status` (enum) | PENDING, MATCHED, ON_GOING, PICKED_UP, COMPLETED, CANCELLED, REJECTED, EXPIRED |  | banco |
+| `vehicle_type` (enum) | MOTORCYCLE, CAR, VAN, TRUCK |  | banco |
+| `driver_status` (enum) | APPROVED, PENDING_APPROVAL, BLOCKED, WHITELIST, BLACKLIST |  | banco |
+| `incident_type` (enum) | ROUTE_DEVIATION, LONG_STOP, LATE_DELIVERY, CUSTOMER_COMPLAINT, DAMAGE, OTHER |  | banco |
+| `incident_severity` (enum) | LOW, MEDIUM, HIGH, CRITICAL |  | banco |
+| `alert_type` (enum) | DRIVER_BLOCKED, ROUTE_DEVIATION, DRIVER_STOPPED, LATE_DELIVERY, APPROVAL_REQUIRED, ORDER_CANCELLED, DRIVER_APPROACHING_PICKUP, DRIVER_ARRIVED_PICKUP, DRIVER_APPROACHING_DELIVERY, DRIVER_ARRIVED_DELIVERY, ETA_DELAY, SUPPLIER_DELAY_NOTICE, MISSING_POD, GEO_BUDGET_WARNING |  | banco |
+| `alert_severity` (enum) | INFO, WARNING, CRITICAL |  | banco |
+| `approval_status` (enum) | PENDING, APPROVED, REJECTED |  | banco |
+| `delivery_outcome` (enum) | SUCCESS, FAILED, DAMAGED, STOLEN, LATE, WRONG_ADDRESS, CUSTOMER_UNAVAILABLE |  | banco |
+| `approval_priority` (enum) | LOW, MEDIUM, HIGH, URGENT, CRITICAL |  | banco |
+| `app_role` (enum) | admin, manager, operator, viewer |  | banco |
+| `BadgeVariant` (TS) | default \| secondary \| destructive \| outline \| success \| warning \| info \| muted \| gradient \| gradient-success \| gradient-warning \| gradient-destructive \| glow \| glow-success \| glow-destructive \| live \| pending \| inactive |  | `src/components/dashboard/ordersTable/config.ts` |
+| `RasterProvider` (TS) | osm \| esri-sat |  | `src/components/map/mapLayers.ts` |
+| `MarkerDensity` (TS) | comfortable \| compact |  | `src/components/map/markerFactories.ts` |
+| `StatusFilter` (TS) | ALL \| IN_TRANSIT \| STOPPED \| OFF_ROUTE |  | `src/components/map/types.ts` |
+| `EtaTrend` (TS) | improving \| worsening \| stable |  | `src/components/map/hooks/useMapAlerts.ts` |
+| `ArquivoRejeitado` (TS) | grande \| tipo |  | `src/components/orders/csvImport.ts` |
+| `ID_COLUMNS` (TS) | 'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number', |  | `src/components/orders/csvImport.ts` |
+| `CSV_MIME_TIPOS` (TS) | 'text/csv', 'text/plain', 'application/vnd.ms-excel' |  | `src/components/orders/csvImport.ts` |
+| `Step` (TS) | form \| quoting \| quoted \| creating \| done |  | `src/components/orders/newOrder/tipos.ts` |
+| `HeatmapMetric` (TS) | volume \| cost \| delay |  | `src/components/reports/GeoHeatmap.tsx` |
+| `ContractName` (TS) | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard |  | `src/contracts/schemas.generated.ts` |
+| `HealthStatus` (TS) | ok \| degraded \| down \| unknown |  | `src/hooks/healthChecks.ts` |
+| `ThemeMode` (TS) | light \| dark \| auto \| scheduled |  | `src/hooks/themeSettings.ts` |
+| `MotionPreference` (TS) | auto \| on \| off |  | `src/hooks/useAccessibilitySettings.ts` |
+| `AchievementId` (TS) | first_approval \| speed_demon \| streak_5 \| streak_10 \| risk_master \| zero_alerts \| bulk_approver \| perfect_day \| early_bird \| night_owl |  | `src/hooks/useAchievementsSystem.tsx` |
+| `AchievementRarity` (TS) | common \| uncommon \| rare \| epic \| legendary |  | `src/hooks/useAchievementsSystem.tsx` |
+| `GroupBy` (TS) | none \| severity \| type \| time |  | `src/hooks/useAlertGrouping.ts` |
+| `SortBy` (TS) | newest \| oldest \| severity |  | `src/hooks/useAlertGrouping.ts` |
+| `ViewMode` (TS) | list \| compact |  | `src/hooks/useAlertGrouping.ts` |
+| `SeverityFilter` (TS) | ALL \| CRITICAL \| WARNING \| INFO |  | `src/hooks/useAlertsUrlState.ts` |
+| `GroupBy` (TS) | none \| severity \| type \| time |  | `src/hooks/useAlertsUrlState.ts` |
+| `SortBy` (TS) | newest \| oldest \| severity |  | `src/hooks/useAlertsUrlState.ts` |
+| `ViewMode` (TS) | list \| compact |  | `src/hooks/useAlertsUrlState.ts` |
+| `ExternalTable` (TS) | companies \| customers \| suppliers \| carriers \| contacts \| supplier_branches \| employees |  | `src/hooks/useExternalData.ts` |
+| `FusePreset` (TS) | strict \| balanced \| fuzzy |  | `src/hooks/useFuseSearch.ts` |
+| `GeoProviderName` (TS) | mapbox \| google |  | `src/hooks/useGeoAdmin.ts` |
+| `GeoFunction` (TS) | tiles \| autocomplete \| geocode \| reverse \| route \| matrix \| static \| snap \| validate \| isochrone \| optimization \| tilequery |  | `src/hooks/useGeoAdmin.ts` |
+| `FleetKind` (TS) | favorites \| blocked |  | `src/hooks/useLalamoveUapi.ts` |
+| `TilesProvider` (TS) | mapbox \| google \| off |  | `src/hooks/useMapProviderPolicy.ts` |
+| `MarkerDensity` (TS) | comfortable \| compact |  | `src/hooks/useMapSettings.ts` |
+| `MapProvider` (TS) | mapbox-dark \| mapbox-sat \| osm \| esri-sat \| google-roadmap \| google-hybrid \| google-3d |  | `src/hooks/useMapSettings.ts` |
+| `WHATSAPP_PROVIDERS` (TS) | 'zapp', 'evolution', 'off' |  | `src/hooks/useMessaging.ts` |
+| `SMS_PROVIDERS` (TS) | 'none', 'zenvia', 'comtele', 'twilio' |  | `src/hooks/useMessaging.ts` |
+| `MESSAGING_ROLES` (TS) | 'driver', 'operator', 'manager', 'admin', 'customer', 'guardian', |  | `src/hooks/useMessaging.ts` |
+| `LEDGER_STATUSES` (TS) | 'queued', 'sent', 'delivered', 'read', 'failed', 'suppressed', 'expired', |  | `src/hooks/useMessaging.ts` |
+| `NotificationPermission` (TS) | default \| granted \| denied |  | `src/hooks/usePushNotifications.ts` |
+| `TelemetrySeverityFilter` (TS) | all \| slow \| very_slow \| error |  | `src/hooks/useQueryTelemetry.ts` |
+| `TelemetryTimeFilter` (TS) | 1h \| 6h \| 24h \| 7d \| custom |  | `src/hooks/useQueryTelemetry.ts` |
+| `PAGE_SIZE_OPTIONS` (TS) | 25, 50, 100 |  | `src/hooks/useRecentOrders.ts` |
+| `SLOWindow` (TS) | 1h \| 24h \| 7d \| 30d |  | `src/hooks/useSLOMetrics.ts` |
+| `SLOStatus` (TS) | healthy \| at_risk \| breached |  | `src/hooks/useSLOMetrics.ts` |
+| `AlertPriority` (TS) | CRITICAL \| URGENT \| HIGH \| MEDIUM \| LOW |  | `src/hooks/useSoundSettings.ts` |
+| `ToneType` (TS) | beep \| chime \| alert \| notification \| ping \| silent |  | `src/hooks/useSoundSettings.ts` |
+| `TestNotificationChannel` (TS) | whatsapp \| email \| slack \| bitrix24 \| n8n |  | `src/hooks/useTestNotification.ts` |
+| `OrderOperation` (TS) | edit \| cancel \| priorityFee \| changeDriver |  | `src/lib/lalamoveOrderEdit.ts` |
+| `CHANGE_DRIVER_REASONS` (TS) | 'DRIVER_UNRESPONSIVE', 'DRIVER_LATE', 'DRIVER_ASKED_CHANGE', 'DRIVER_RUDE', 'DRIVER_ASKED_FOR_MORE_MONEY', |  | `src/lib/lalamoveReasons.ts` |
+| `CANCEL_ORDER_REASONS` (TS) | 'USER_REQUESTED', 'INCORRECT_ORDER_DETAILS', 'WRONG_ADDRESS', 'MISTAKEN_ORDER', 'PRICE_TOO_HIGH', 'DELIVERY_ETA_TOO_LONG', 'DRIVER_UNRESPONSIVE', 'DRIVER_LATE', 'DRIVER_ASKED_CANCEL', 'DRIVER_ASKED_FOR_MORE_MONEY', 'NO_CAPACITY', 'OTHER', |  | `src/lib/lalamoveReasons.ts` |
+| `StageState` (TS) | done \| current \| pending \| skipped \| aborted |  | `src/lib/lalamoveTimeline.ts` |
+| `OrderErrorField` (TS) | senderPhone \| recipientPhone \| schedule \| address |  | `src/lib/orderErrors.ts` |
+| `UNSUPPORTED_OPERATORS` (TS) | '=', '^', '$', '!', "'", '\|', '~' |  | `src/lib/orderSearch.ts` |
+| `PREVIEW_HOSTS_EXATOS` (TS) | 'lovableproject.com', 'lovableproject-dev.com', 'beta.lovable.dev', |  | `src/lib/previewHosts.ts` |
+| `PREVIEW_HOSTS_SUFIXOS` (TS) | '.lovableproject.com', '.lovableproject-dev.com', '.beta.lovable.dev', |  | `src/lib/previewHosts.ts` |
+| `PREVIEW_HOSTS_PREFIXOS` (TS) | "id-preview--", "preview--" |  | `src/lib/previewHosts.ts` |
+| `RiskLevel` (TS) | LOW \| MEDIUM \| HIGH \| CRITICAL |  | `src/lib/riskLevel.ts` |
+| `AppRole` (TS) | admin \| manager \| operator \| viewer |  | `src/lib/roles.ts` |
+| `StatusLevel` (TS) | operational \| attention \| critical \| info |  | `src/lib/statusPalette.ts` |
+| `SnapshotTone` (TS) | live \| fresh \| stale |  | `src/lib/uapiSnapshot.ts` |
+| `UrgencyLevel` (TS) | normal \| attention \| urgent \| critical |  | `src/lib/urgency.ts` |
+| `RiskLevel` (TS) | LOW = 'LOW', MEDIUM = 'MEDIUM', HIGH = 'HIGH', CRITICAL = 'CRITICAL' |  | `src/types/driver.ts` |
+| `ProviderName` (TS) | google \| mapbox |  | `src/types/geo.ts` |
+| `GeoFunction` (TS) | tiles \| autocomplete \| geocode \| reverse \| route \| matrix \| static \| snap \| validate \| isochrone \| optimization \| tilequery |  | `src/types/geo.ts` |
+| `GeoPrecision` (TS) | exact \| high \| medium \| low \| unknown |  | `src/types/geo.ts` |
+| `GeoMode` (TS) | searchbox \| geocoding |  | `src/types/geo.ts` |
+| `GeoProfile` (TS) | driving-traffic \| driving \| walking \| cycling |  | `src/types/geo.ts` |
+| `SERVICE_TYPES` (TS) | 'LALAGO', 'LALAPRO', 'LALAGOFOUR', 'CAR', 'CARFOURH', 'HATCHBACK', 'HATCHFOURH', 'UV_FIORINO', 'UV_4H', 'VAN', 'VANFOURH', 'TRUCK330', 'TRUCK3_5T', 'TRUCK_6H', |  | `src/types/lalamove.ts` |
+| `CITY_CODES` (TS) | 'BR AJU', 'BR BEL', 'BR BHZ', 'BR BSB', 'BR CWB', 'BR FLN', 'BR FOR', 'BR GYN', 'BR MAO', 'BR POA', 'BR RAO', 'BR REC', 'BR RIO', 'BR SAO', 'BR SLZ', 'BR SSA', |  | `src/types/lalamove.ts` |
+| `ORDER_STATUSES` (TS) | 'ASSIGNING_DRIVER', 'ON_GOING', 'PICKED_UP', 'DELIVERING', 'COMPLETED', 'CANCELED', 'REJECTED', 'EXPIRED', |  | `src/types/lalamove.ts` |
+| `ITEM_CATEGORIES` (TS) | 'FOOD_PRODUCTS_OR_GROCERY', 'CONSTRUCTION_MATERIALS_OR_PARTS', 'RETAIL_AND_WHOLESALE_', 'FURNITURE_OR_HOME_APPLIANCES', 'FRAGILE_ITEMS', |  | `src/types/lalamove.ts` |
+| `HANDLING_INSTRUCTIONS` (TS) | 'FRAGILE_OR_HANDLE_WITH_CARE', 'DO_NOT_STACK', 'KEEP_UPRIGHT', 'KEEP_DRY', 'NO_BENDING', |  | `src/types/lalamove.ts` |
+| `UAPI_POD_STATUS` (TS) | 'PENDING', 'SIGNED', 'DELIVERED', 'FAILED', 'NOT_APPLICABLE' |  | `src/types/lalamove.ts` |
+| `ContractVersion` (TS) | v1 \| v2 |  | `supabase/functions/_shared/contract.ts` |
+| `GeoPrecision` (TS) | exact \| high \| medium \| low \| unknown |  | `supabase/functions/_shared/geo-precision.ts` |
+| `RiskLevel` (TS) | LOW \| MEDIUM \| HIGH \| CRITICAL |  | `supabase/functions/_shared/risk.ts` |
+| `ContractName` (TS) | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard |  | `supabase/functions/_shared/schemas.ts` |
+| `TEMPLATE_VARS` (TS) | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", |  | `supabase/functions/_shared/template.ts` |
+| `VehicleTypeEnum` (TS) | MOTORCYCLE \| CAR \| VAN \| TRUCK |  | `supabase/functions/_shared/vehicleType.ts` |
+| `DeliveryStatus` (TS) | sent \| delivered \| failed \| unknown |  | `supabase/functions/_shared/channels/sms.ts` |
+| `ErrorAction` (TS) | fallback \| retry \| give_up \| alert |  | `supabase/functions/_shared/channels/zapp.ts` |
+| `PlanAction` (TS) | send \| shadow \| suppress |  | `supabase/functions/_shared/messaging/dispatch.ts` |
+| `DriverMessageReason` (TS) | sem_telefone \| opt_out \| sem_rota \| evento_desligado \| sem_template \| horario_silencio \| limite_motorista \| sem_canal_disponivel \| orcamento_estourado \| modo_sombra |  | `supabase/functions/_shared/messaging/dispatch.ts` |
+| `IncidentType` (TS) | LATE_DELIVERY \| DAMAGE \| CUSTOMER_COMPLAINT \| OTHER |  | `supabase/functions/_shared/messaging/inbound-actions.ts` |
+| `InboundIntent` (TS) | optout \| problem \| arrived \| collected \| on_the_way \| decline \| confirm |  | `supabase/functions/_shared/messaging/inbound.ts` |
+| `InboundMediaKind` (TS) | proof \| damage \| other |  | `supabase/functions/_shared/messaging/inbound.ts` |
+| `OPTOUT_KEYWORDS` (TS) | "sair", "parar", "descadastrar", "nao quero mais", |  | `supabase/functions/_shared/messaging/inbound.ts` |
+| `MessageRole` (TS) | driver \| pickup_contact \| delivery_contact \| internal |  | `supabase/functions/_shared/messaging/router.ts` |
+| `MessageChannel` (TS) | whatsapp \| sms \| email \| slack \| n8n |  | `supabase/functions/_shared/messaging/router.ts` |
+| `IMMEDIATE_FALLBACK_REASONS` (TS) | "invalid_number", "instance_unavailable", "recipient_blocked", "channel_down", |  | `supabase/functions/_shared/messaging/router.ts` |
+| `RATE_LIMIT_EXEMPT_EVENTS` (TS) | "DRIVER_ARRIVED_PICKUP", "DRIVER_ARRIVED_DELIVERY", |  | `supabase/functions/_shared/messaging/router.ts` |
+| `TOKEN_ADMIN_SCOPES` (TS) | "tokens:write", "tokens:read" |  | `supabase/functions/geo-admin/rotation.ts` |
+| `ErrorOutcome` (TS) | ok \| error \| skipped |  | `supabase/functions/geo-gateway/error-monitor.ts` |
+| `ProviderName` (TS) | google \| mapbox |  | `supabase/functions/geo-gateway/providers/types.ts` |
+| `GeoFunction` (TS) | tiles \| autocomplete \| geocode \| reverse \| route \| matrix \| static \| snap \| validate \| isochrone \| optimization \| tilequery |  | `supabase/functions/geo-gateway/providers/types.ts` |
+| `CHANGE_DRIVER_REASONS` (TS) | 'DRIVER_UNRESPONSIVE', 'DRIVER_LATE', 'DRIVER_ASKED_CHANGE', 'DRIVER_RUDE', 'DRIVER_ASKED_FOR_MORE_MONEY', |  | `supabase/functions/lalamove-api/index.ts` |
+| `GatewayTarget` (TS) | unified \| uapi |  | `supabase/functions/lalamove-gateway/route.ts` |
+| `SnapshotHealthReason` (TS) | fresh \| stale \| empty |  | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
+| `CRITICAL_SNAPSHOT_RESOURCES` (TS) | 'wallet_balance', 'wallet_flow_list', 'coupon_list_web', 'order_list_new', 'get_fleet', |  | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts` |
+| `LoginGuardAction` (TS) | check \| record \| clear |  | `supabase/functions/login-guard/index.ts` |
+| `FALLBACK_CHANNELS` (TS) | "whatsapp", "email", "slack", "sms", "n8n" |  | `supabase/functions/send-notification/fallback-channels.ts` |
+| `RecipientRole` (TS) | pickup_contact \| delivery_contact \| internal |  | `supabase/functions/send-notification/recipients.ts` |
+| `Canal` (TS) | whatsapp \| email \| slack \| bitrix24 \| n8n |  | `supabase/functions/test-notification/resolveDestino.ts` |
+| `ErrorAction` (TS) | fallback \| retry \| give_up \| alert |  | `supabase/functions/zapp-callback/payload.ts` |
+| `CALLBACK_EVENTS` (TS) | "message.status", "message.inbound", "message.outbound_manual", |  | `supabase/functions/zapp-callback/payload.ts` |
+| `PROVIDER_STATUSES` (TS) | "queued", "sent", "delivered", "read", "failed", "uncertain", |  | `supabase/functions/zapp-callback/payload.ts` |
+
+## Dados de referência (seed — planos, categorias, perfis fixos)
+
+_nenhum item encontrado_
+
+## Auditoria de consistência (código × schema) — trate como NÃO VERIFICADO
+
+> `status`: inclui estados só de UI/realtime (ex.: `uploading`, `SUBSCRIBED`) que nunca vão ao banco — confira o arquivo antes de concluir que falta valor no enum.
+
+| Tipo | Problema | Onde |
+|---|---|---|
+| status | valor `start` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAEnroll.tsx` |
+| status | valor `scan` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAEnroll.tsx` |
+| status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFASettings.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:src/pages/SecurityDashboardPage.tsx`<br>`compara:supabase/functions/lalamove-uapi/index.ts` |
+| status | valor `Entregue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/hover-preview.tsx` |
+| status | valor `Disponível` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/hover-preview.tsx` |
+| status | valor `completed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/timeline-item.tsx` |
+| status | valor `in_progress` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/timeline-item.tsx` |
+| status | valor `synced` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/dataRefreshIndicator/SyncStatusBadge.tsx` |
+| status | valor `syncing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/dataRefreshIndicator/SyncStatusBadge.tsx` |
+| status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDashboardStats.ts`<br>`compara:src/hooks/useLalamove.ts` |
+| status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/activeDeliveries.ts` |
+| status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/geo-gateway.ts` |
+| status | valor `OPEN` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/IncidentsPage.tsx` |
+| status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/JobQueuePage.tsx` |
+| status | valor `entregue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/sms.ts` |
+| status | valor `falha` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/sms.ts` |
+| status | valor `enviado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/sms.ts` |
+| status | valor `valid` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/messaging/notify-driver.ts` |
+| status | valor `invalid` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/messaging/notify-driver.ts`<br>`escreve:supabase/functions/job-worker/index.ts` |
+| status | valor `ZERO_RESULTS` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/geo-gateway/providers/google.ts` |
+| status | valor `OVER_QUERY_LIMIT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/geo-gateway/providers/google.ts` |
+| status | valor `REQUEST_DENIED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/geo-gateway/providers/google.ts` |
+| status | valor `OK` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/geo-gateway/providers/google.ts` |
+| status | valor `update_error` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/job-worker/index.ts` |
+| status | valor `updated` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/job-worker/index.ts` |
+| status | valor `planned` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/job-worker/index.ts` |
+| status | valor `refreshed` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/job-worker/index.ts` |
+| status | valor `geocoded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/job-worker/index.ts` |
+| status | valor `not_found` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/job-worker/index.ts` |
+| status | valor `DRIVER_CHANGED` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/lalamove-api/index.ts` |
+| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lalamove-api/index.ts`<br>`compara:supabase/functions/zapp-callback/ledger.ts` |
+| status | valor `succeeded` para `last_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/health/CronJobsHealthPanel.tsx` |
+| status | valor `INACTIVE` para `tracking_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/map/hooks/useTrackingData.ts` |
+| status | valor `ACTIVE` para `tracking_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/orderDetail/useOrderDetailData.ts`<br>`filtra:src/hooks/useSLAMetrics.ts`<br>`filtra:src/lib/activeDeliveries.ts`<br>`filtra:supabase/functions/check-driver-alerts/index.ts` |
+| status | valor `joined` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/healthChecks.ts` |
+| status | valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useServiceWorker.ts` |
+| status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/utils/alertSounds.ts` |
+| coluna | coluna `avg_delay_minutes` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `blacklist_reason` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `blacklisted` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `cancelled_deliveries` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `count` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `external_success_rate` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `external_total_deliveries` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `failure_rate` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `first_seen_at` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `last_delivery_at` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `last_evaluated_at` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `last_reply_at` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `notes` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `preferred_channel` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `risk_level` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `risk_reasons` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `success_rate` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `whatsapp_checked_at` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `whitelisted` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `actual_delivery` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `bitrix24_deal_id` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `currency` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `customer_name` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `delay_minutes` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `delivery_contact_name` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `delivery_contact_phone` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `distance_meters` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `driver_id` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `estimated_delivery` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `internal_order_id` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `metadata` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `pod_received` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `priority_fee` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `service_type` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `total_cost` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `updated_at` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `vehicle_type` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `change_reason` usada no código não existe no schema de `lalamove_status_history` |  |
+| coluna | coluna `changed_by` usada no código não existe no schema de `lalamove_status_history` |  |
+| coluna | coluna `completed_at` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `pod_delivered_at` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `pod_image_url` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `pod_status` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `eta_updated_at` usada no código não existe no schema de `active_tracking` |  |
+| coluna | coluna `is_stopped` usada no código não existe no schema de `active_tracking` |  |
+| coluna | coluna `route_provider` usada no código não existe no schema de `active_tracking` |  |
+| coluna | coluna `speed` usada no código não existe no schema de `active_tracking` |  |
+| coluna | coluna `tracking_ended_at` usada no código não existe no schema de `active_tracking` |  |
+| coluna | coluna `acknowledged_at` usada no código não existe no schema de `alerts` |  |
+| coluna | coluna `acknowledged_by` usada no código não existe no schema de `alerts` |  |
+| coluna | coluna `is_dismissed` usada no código não existe no schema de `alerts` |  |
+| coluna | coluna `is_read` usada no código não existe no schema de `alerts` |  |
+| coluna | coluna `bitrix24_user_ids` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `conditions` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `created_by` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `email_addresses` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `escalation_after_seconds` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `escalation_email_addresses` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `escalation_enabled` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `escalation_slack_channels` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `escalation_whatsapp_numbers` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `fallback_channel` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `fallback_recipients` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `message_template` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `min_interval_seconds` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `n8n_webhook_url` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `notify_bitrix24_task` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `notify_email` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `notify_n8n_webhook` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `notify_slack` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `notify_sms` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `notify_whatsapp` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `slack_channels` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `sms_numbers` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `whatsapp_numbers` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `reported_by` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `resolution_notes` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `resolved` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `resolved_at` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `late_tolerance_min` usada no código não existe no schema de `geo_defaults` |  |
+| coluna | coluna `quiet_hours_end` usada no código não existe no schema de `geo_defaults` |  |
+| coluna | coluna `quiet_hours_start` usada no código não existe no schema de `geo_defaults` |  |
+| coluna | coluna `quiet_hours_tz` usada no código não existe no schema de `geo_defaults` |  |
+| coluna | coluna `updated_at` usada no código não existe no schema de `geo_defaults` |  |
+| coluna | coluna `updated_by` usada no código não existe no schema de `geo_defaults` |  |
+| coluna | coluna `completed_at` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `created_by` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `dedup_key` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `error_message` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `error_stack` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `next_retry_at` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `started_at` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `type` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `updated_at` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `driver_id` usada no código não existe no schema de `driver_locations` |  |
+| tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
+| tabela | tabela `delivery_metrics_cache` usada no código não existe nas migrations/types do repo | `src/hooks/useCachedStats.ts` |
+| tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| tabela | tabela `hourly_metrics_cache` usada no código não existe nas migrations/types do repo | `src/hooks/useCachedStats.ts` |
+| tabela | tabela `ignorada` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
+| tabela | tabela `information_schema.tables` usada no código não existe nas migrations/types do repo | `scripts/list-tables.ts` |
+| tabela | tabela `orders` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
+| tabela | tabela `profiles` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
+| tabela | tabela `shared_nao_conta` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
+| tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| tabela | tabela `t` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| tabela | tabela `t1` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.mjs`<br>`scripts/inventario/gerar-banco.mjs`<br>`scripts/inventario/gerar-repo.mjs` |
+| tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/db-audit/supabase-usage-guard.mjs`<br>`scripts/inventario/gerar-rotas.mjs` |
+| rls | `geo_blocks`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/services/geoBlocks.ts` |
+| rls | `geo_budget`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |
+| rls | `geo_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `geo_defaults`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |
+| rls | `geo_price_list`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |
+| rls | `geo_settings`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts`<br>`src/hooks/useMapProviderPolicy.ts` |
+| rls | `lalamove_uapi_sessions`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `lalamove_uapi_statement_item`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| edge | edge function `edge` invocada mas não existe em supabase/functions/ | `scripts/inventario/gerar-rotas.mjs` |
+| edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
+| edge | edge function `nada` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
+| rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
+| rpc | RPC `exec_sql` chamada mas não definida nas migrations/types | `scripts/fix-dashboard-via-api.ts`<br>`scripts/list-tables.ts` |
+| rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
+| rpc | RPC `get_order_stats` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
+| rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
+| rpc | RPC `rpc_inexistente` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `y` chamada mas não definida nas migrations/types | `scripts/db-audit/supabase-usage-guard.mjs` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/seed-database.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-rotas.mjs` |
+| dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
+| dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-companies/index.ts` |
+| dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-bridge/index.ts` |
+| segurança | função `cleanup_old_system_logs` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251226000001_create_system_logs.sql` |
+| segurança | função `pause_cron_job` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251226010001_configure_pg_cron.sql` |
+| segurança | função `resume_cron_job` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251226010001_configure_pg_cron.sql` |
+| segurança | função `run_rls_security_audit` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260513180724_3f8df4ed-2b79-4254-a66e-c07ac0297cfe.sql` |
+| webhook | edge function `passkey-login` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/passkey-login/index.ts` |
+
+## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
+
+- Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
+- `drivers.status` tem valores ['APPROVED', 'PENDING_APPROVAL', 'BLOCKED', 'WHITELIST', 'BLACKLIST'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `drivers.whatsapp_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `lalamove_status_history.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `lalamove_status_history.old_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `driver_approval_queue.status` tem valores ['PENDING', 'APPROVED', 'REJECTED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `alerts_sent.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `bitrix24_sync.sync_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `bitrix24_stage_mappings.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `bitrix24_stage_mappings.bitrix_stage_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `job_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `password_reset_requests.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `lalamove_stop_proofs.pod_status` tem valores ['NOT_REQUIRED', 'delivered', 'failed', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `lalamove_stop_proofs.pop_status` tem valores ['NOT_REQUIRED', 'failed', 'pending', 'picked_up'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `lalamove_stop_proofs.delivery_code_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `lalamove_rate_limits.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `bitrix24_spa_sync.last_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `bitrix24_spa_sync.sync_status` tem valores ['error', 'pending', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `order_geo_events.notification_status` tem valores ['cancelled', 'deferred', 'failed', 'no_recipient', 'queued', 'sent', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `cache_refresh_log.status` tem valores ['failed', 'running', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `notification_messages.status` tem valores ['delivered', 'expired', 'failed', 'queued', 'read', 'sent', 'suppressed', 'uncertain'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `ext_empresas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `ext_colaboradores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- 3/86 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `geo_price_list`, `fixture_route_curitiba`, `auth.users`
+- Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
+
+## Regras manuais presentes
+
+_nenhuma — copie `manual/TEMPLATE-regras-de-negocio.md`_

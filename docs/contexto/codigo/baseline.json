@@ -1,0 +1,886 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 1,
+ "git": {
+  "commit": "05d9dd7825dd5ac0b572f6a214d286e9c9f9a6fc",
+  "branch": "main",
+  "data_commit": "2026-12-08T19:32:31-03:00",
+  "remote": "https://github.com/adm01-debug/Lalamove_V2",
+  "ultimos_commits": [
+   {
+    "sha": "05d9dd7",
+    "data": "2026-12-08",
+    "assunto": "refactor(mapa): extrai o clustering do useMapMarkers para useClusterMarkers (etapa 169) (#875)"
+   },
+   {
+    "sha": "e4ff574",
+    "data": "2026-12-08",
+    "assunto": "feat(mapa): fallback de polling 15 s quando o canal realtime cai (etapa 84) — recupera PR #852 perdida em base não merge"
+   },
+   {
+    "sha": "dba92b4",
+    "data": "2026-12-08",
+    "assunto": "refactor(hooks): quebra useMapbox (506 linhas) em types e helpers (etapa 169) (#873)"
+   },
+   {
+    "sha": "93521d4",
+    "data": "2026-12-08",
+    "assunto": "refactor(alertas): quebra AlertsAdvanced (510 linhas) em quatro componentes (etapa 169) (#872)"
+   },
+   {
+    "sha": "3a4a529",
+    "data": "2026-12-08",
+    "assunto": "refactor: extrai helpers de camada de useMapMarkers (542 linhas) (#869)"
+   },
+   {
+    "sha": "c44a8d6",
+    "data": "2026-12-08",
+    "assunto": "refactor(dashboard): quebra OrdersTable (519 linhas) em config, card movel, tabela e preview (etapa 169) (#871)"
+   },
+   {
+    "sha": "70fd571",
+    "data": "2026-12-08",
+    "assunto": "refactor(roles): quebra RolesPage (520 linhas) em roleConfig, cards e dialogs (etapa 169) (#870)"
+   },
+   {
+    "sha": "28378ca",
+    "data": "2026-12-08",
+    "assunto": "chore(quebra): divide OrderActions (505) em controlador + 4 blocos (etapa 167) (#862)"
+   },
+   {
+    "sha": "49c0ae1",
+    "data": "2026-12-08",
+    "assunto": "chore(quebra): divide MessagingSettingsPage (1129) em 6 abas + helpers (etapa 169) (#863)"
+   },
+   {
+    "sha": "e5cc0e4",
+    "data": "2026-12-08",
+    "assunto": "refactor(alertas): quebra AlertConfigCard (668) em partes isoladas (etapa 169) (#865)"
+   },
+   {
+    "sha": "d9be086",
+    "data": "2026-12-08",
+    "assunto": "refactor(incidentes): quebra IncidentsPage (657) em lista movel e tabela desktop (etapa 169) (#866)"
+   },
+   {
+    "sha": "9e841f5",
+    "data": "2026-12-08",
+    "assunto": "refactor: quebra DashboardRedesigned (560 linhas) em modulos (#868)"
+   },
+   {
+    "sha": "3d490f9",
+    "data": "2026-12-08",
+    "assunto": "refactor: quebra NotificationHistoryPage (561 linhas) em subcomponentes (#867)"
+   },
+   {
+    "sha": "98fa245",
+    "data": "2026-12-08",
+    "assunto": "perf(etapa 87): resgata o framer-motion fora do bundle inicial (o commit estava orfao) (#861)"
+   },
+   {
+    "sha": "3c2e4ae",
+    "data": "2026-12-08",
+    "assunto": "refactor(drivers): quebra DriversPage em controlador e subcomponentes (etapa 169) (#864)"
+   },
+   {
+    "sha": "5fccaec",
+    "data": "2026-12-08",
+    "assunto": "fix(pedidos): troca de motorista e bônus só na janela que a Lalamove aceita (#860)"
+   },
+   {
+    "sha": "40baf9e",
+    "data": "2026-12-08",
+    "assunto": "fix(a11y): liga os labels aos controles em todo o sistema (etapa 114) (#859)"
+   },
+   {
+    "sha": "8e00369",
+    "data": "2026-12-08",
+    "assunto": "docs(etapa 16): registra a bridge fechada para admin com allowlist, que estava entregue sem o checkbox (#858)"
+   },
+   {
+    "sha": "c405587",
+    "data": "2026-12-08",
+    "assunto": "fix: usa a validacao canonica de agendamento no novo pedido (#857)"
+   },
+   {
+    "sha": "9310e4d",
+    "data": "2026-12-08",
+    "assunto": "feat(etapa 90): listas longas pintam por levas em vez de todas de uma vez (#855)"
+   },
+   {
+    "sha": "03155f6",
+    "data": "2026-12-08",
+    "assunto": "fix: recupera correcoes descartadas da auditoria de PRs (#540, #542, #578, #560) (#850)"
+   },
+   {
+    "sha": "140d0a8",
+    "data": "2026-12-08",
+    "assunto": "feat(etapa 43): o front prova em CI que seu payload cabe no contrato da edge (#845)"
+   },
+   {
+    "sha": "d05ebf5",
+    "data": "2026-12-08",
+    "assunto": "feat(etapa 82): realtime agrupado e um canal por tabela no mapa ao vivo (#851)"
+   },
+   {
+    "sha": "48151d4",
+    "data": "2026-12-08",
+    "assunto": "perf(etapa 108): Header dividido em busca, sino e menu de conta (#843)"
+   },
+   {
+    "sha": "205caa7",
+    "data": "2026-12-08",
+    "assunto": "feat(telemetria): consulta query_telemetry e error logs pelo cliente tipado (etapa 79) (#848)"
+   }
+  ],
+  "arquivos_mudados_7d": 880,
+  "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 139
+   },
+   {
+    "pasta": "src/components/orders",
+    "mudancas": 119
+   },
+   {
+    "pasta": "src/components/map",
+    "mudancas": 117
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 103
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 94
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 72
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 53
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 52
+   },
+   {
+    "pasta": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "mudancas": 50
+   },
+   {
+    "pasta": "inventario/estado/rotas.json",
+    "mudancas": 32
+   },
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 30
+   },
+   {
+    "pasta": "src/components/auth",
+    "mudancas": 27
+   },
+   {
+    "pasta": "src/pages/map-tools",
+    "mudancas": 27
+   },
+   {
+    "pasta": "supabase/functions/send-notification",
+    "mudancas": 27
+   },
+   {
+    "pasta": "src/integrations/supabase",
+    "mudancas": 26
+   }
+  ],
+  "arquivos_mais_mudados_90d": [
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 103
+   },
+   {
+    "arquivo": "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "mudancas": 50
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 32
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 18
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "scripts/ci/eslint-baseline.json",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/components/dashboard/OrdersTable.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/layout/Sidebar.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/alert-configurations/AlertConfigCard.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "performance-budget.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/OrdersPage.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/hooks/useDrivers.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/layout/AppLayout.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/orders/orderDetail/OrderActions.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/hooks/useAnalyticsData.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/DashboardRedesigned.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/IPWhitelistPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/RolesPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/approvals/ApprovalCard.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
+    "mudancas": 7
+   }
+  ],
+  "autores_30d": [
+   {
+    "autor": "adm01-debug",
+    "commits": 289
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 10
+   },
+   {
+    "autor": "github-actions[bot]",
+    "commits": 1
+   }
+  ]
+ },
+ "contagens": {
+  "arquivos_total": 1626,
+  "arquivos_codigo": 1139,
+  "linhas_codigo": 180024,
+  "rotas": 57,
+  "rotas_protegidas": 47,
+  "rotas_com_mfa": 17,
+  "itens_menu": 50,
+  "modulos": 51,
+  "componentes": 308,
+  "hooks": 121,
+  "edge_functions": 33,
+  "tabelas": 96,
+  "migrations": 246,
+  "cron_jobs": 26,
+  "testes": 375,
+  "workflows": 6,
+  "scripts": 117,
+  "docs_md": 123
+ },
+ "por_pasta": {
+  "e2e/a11y.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 84
+  },
+  "e2e/autocomplete.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 108
+  },
+  "e2e/fluxo-alertas.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 41
+  },
+  "e2e/fluxo-aprovacoes.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 34
+  },
+  "e2e/fluxo-busca-global.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 30
+  },
+  "e2e/fluxo-importar-csv.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 35
+  },
+  "e2e/fluxo-pedidos.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 90
+  },
+  "e2e/fluxo-tema.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 29
+  },
+  "e2e/helpers": {
+   "arquivos": 2,
+   "linhas": 181
+  },
+  "e2e/livemap-route.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 140
+  },
+  "e2e/login-lockout.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 213
+  },
+  "e2e/mfa.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 51
+  },
+  "e2e/new-order-autocomplete.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 151
+  },
+  "e2e/password-reset.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 94
+  },
+  "e2e/quarantine.js": {
+   "arquivos": 1,
+   "linhas": 10
+  },
+  "e2e/rbac.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 87
+  },
+  "eslint.config.js": {
+   "arquivos": 1,
+   "linhas": 71
+  },
+  "playwright.config.ts": {
+   "arquivos": 1,
+   "linhas": 45
+  },
+  "postcss.config.js": {
+   "arquivos": 1,
+   "linhas": 7
+  },
+  "public/sw.js": {
+   "arquivos": 1,
+   "linhas": 392
+  },
+  "scripts/add-security-manage.ts": {
+   "arquivos": 1,
+   "linhas": 55
+  },
+  "scripts/ai-context": {
+   "arquivos": 3,
+   "linhas": 1543
+  },
+  "scripts/apply-dashboard-fixes.ts": {
+   "arquivos": 1,
+   "linhas": 101
+  },
+  "scripts/apply-final-sql.ts": {
+   "arquivos": 1,
+   "linhas": 61
+  },
+  "scripts/apply-permissions-via-api.ts": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "scripts/apply-rls-fix.ts": {
+   "arquivos": 1,
+   "linhas": 111
+  },
+  "scripts/apply-rls-via-pg.ts": {
+   "arquivos": 1,
+   "linhas": 163
+  },
+  "scripts/apply-sql-via-management-api.ts": {
+   "arquivos": 1,
+   "linhas": 63
+  },
+  "scripts/apply-via-management-api.ts": {
+   "arquivos": 1,
+   "linhas": 84
+  },
+  "scripts/check-permissions.ts": {
+   "arquivos": 1,
+   "linhas": 72
+  },
+  "scripts/ci": {
+   "arquivos": 69,
+   "linhas": 12426
+  },
+  "scripts/contratos": {
+   "arquivos": 1,
+   "linhas": 83
+  },
+  "scripts/db-audit": {
+   "arquivos": 30,
+   "linhas": 7170
+  },
+  "scripts/diagnose-rpc.ts": {
+   "arquivos": 1,
+   "linhas": 79
+  },
+  "scripts/docs": {
+   "arquivos": 1,
+   "linhas": 198
+  },
+  "scripts/ensure-admin-active.ts": {
+   "arquivos": 1,
+   "linhas": 51
+  },
+  "scripts/eslint": {
+   "arquivos": 1,
+   "linhas": 61
+  },
+  "scripts/fix-admin-role-active.ts": {
+   "arquivos": 1,
+   "linhas": 66
+  },
+  "scripts/fix-dashboard-via-api.ts": {
+   "arquivos": 1,
+   "linhas": 71
+  },
+  "scripts/fix-rpc-functions.ts": {
+   "arquivos": 1,
+   "linhas": 71
+  },
+  "scripts/generate-dashboard-sql.ts": {
+   "arquivos": 1,
+   "linhas": 22
+  },
+  "scripts/geo": {
+   "arquivos": 2,
+   "linhas": 241
+  },
+  "scripts/inventario": {
+   "arquivos": 4,
+   "linhas": 839
+  },
+  "scripts/lib": {
+   "arquivos": 5,
+   "linhas": 449
+  },
+  "scripts/list-tables-v2.ts": {
+   "arquivos": 1,
+   "linhas": 54
+  },
+  "scripts/list-tables.ts": {
+   "arquivos": 1,
+   "linhas": 56
+  },
+  "scripts/qa": {
+   "arquivos": 4,
+   "linhas": 1027
+  },
+  "scripts/seed-contacts.ts": {
+   "arquivos": 1,
+   "linhas": 138
+  },
+  "scripts/seed-database.ts": {
+   "arquivos": 1,
+   "linhas": 535
+  },
+  "scripts/set-user-admin.ts": {
+   "arquivos": 1,
+   "linhas": 74
+  },
+  "scripts/test-after-fix.ts": {
+   "arquivos": 1,
+   "linhas": 40
+  },
+  "scripts/test-user-permissions.ts": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/uapi-collector": {
+   "arquivos": 1,
+   "linhas": 819
+  },
+  "scripts/ui-audit": {
+   "arquivos": 6,
+   "linhas": 992
+  },
+  "scripts/vercel": {
+   "arquivos": 5,
+   "linhas": 1037
+  },
+  "src/App.tsx": {
+   "arquivos": 1,
+   "linhas": 235
+  },
+  "src/__tests__": {
+   "arquivos": 8,
+   "linhas": 446
+  },
+  "src/components": {
+   "arquivos": 274,
+   "linhas": 38712
+  },
+  "src/contracts": {
+   "arquivos": 3,
+   "linhas": 1275
+  },
+  "src/hooks": {
+   "arquivos": 160,
+   "linhas": 24351
+  },
+  "src/i18n": {
+   "arquivos": 2,
+   "linhas": 119
+  },
+  "src/integrations": {
+   "arquivos": 21,
+   "linhas": 5559
+  },
+  "src/lib": {
+   "arquivos": 100,
+   "linhas": 8413
+  },
+  "src/main.tsx": {
+   "arquivos": 1,
+   "linhas": 28
+  },
+  "src/pages": {
+   "arquivos": 157,
+   "linhas": 28182
+  },
+  "src/services": {
+   "arquivos": 7,
+   "linhas": 456
+  },
+  "src/test": {
+   "arquivos": 1,
+   "linhas": 16
+  },
+  "src/types": {
+   "arquivos": 6,
+   "linhas": 1091
+  },
+  "src/utils": {
+   "arquivos": 5,
+   "linhas": 630
+  },
+  "supabase/functions": {
+   "arquivos": 215,
+   "linhas": 39248
+  },
+  "tailwind.config.ts": {
+   "arquivos": 1,
+   "linhas": 230
+  },
+  "vite.config.ts": {
+   "arquivos": 1,
+   "linhas": 117
+  },
+  "vitest.config.ts": {
+   "arquivos": 1,
+   "linhas": 52
+  }
+ },
+ "maiores_arquivos": [
+  {
+   "arquivo": "supabase/functions/send-notification/index.ts",
+   "linhas": 1649
+  },
+  {
+   "arquivo": "supabase/functions/job-worker/index.ts",
+   "linhas": 1396
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/index.ts",
+   "linhas": 1395
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+   "linhas": 1219
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+   "linhas": 1205
+  },
+  {
+   "arquivo": "src/contracts/schemas.generated.ts",
+   "linhas": 1143
+  },
+  {
+   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "linhas": 1140
+  },
+  {
+   "arquivo": "scripts/db-audit/check-migration-drift.mjs",
+   "linhas": 1007
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linhas": 901
+  },
+  {
+   "arquivo": "scripts/uapi-collector/collect.mjs",
+   "linhas": 819
+  },
+  {
+   "arquivo": "supabase/functions/evaluate-driver/index.ts",
+   "linhas": 707
+  },
+  {
+   "arquivo": "scripts/ci/lint-ratchet.mjs",
+   "linhas": 680
+  },
+  {
+   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
+   "linhas": 551
+  },
+  {
+   "arquivo": "scripts/seed-database.ts",
+   "linhas": 535
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/notify-driver.ts",
+   "linhas": 532
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
+   "linhas": 511
+  },
+  {
+   "arquivo": "src/pages/ApprovalsPage.tsx",
+   "linhas": 488
+  },
+  {
+   "arquivo": "src/pages/WebhooksPage.tsx",
+   "linhas": 488
+  },
+  {
+   "arquivo": "src/pages/ProfilePage.tsx",
+   "linhas": 485
+  },
+  {
+   "arquivo": "src/pages/AnalyticsDashboardPage.tsx",
+   "linhas": 478
+  },
+  {
+   "arquivo": "src/integrations/supabase/types/lalamove_pedido.tables.ts",
+   "linhas": 475
+  },
+  {
+   "arquivo": "supabase/functions/passkey-login/verify.ts",
+   "linhas": 472
+  },
+  {
+   "arquivo": "src/integrations/supabase/types/acesso.tables.ts",
+   "linhas": 471
+  },
+  {
+   "arquivo": "src/integrations/supabase/types/functions.tables.ts",
+   "linhas": 471
+  },
+  {
+   "arquivo": "src/components/ui/micro-interactions.tsx",
+   "linhas": 469
+  }
+ ],
+ "qualidade": {
+  "any": 143,
+  "console_log": 446,
+  "ts_ignore": 0,
+  "eslint_disable": 1,
+  "todos": 6,
+  "arquivos_acima_500_linhas": 16
+ },
+ "todos": [
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 176,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(line); if (m) todos.push({ linha: ln, tipo: m[1], text"
+  },
+  {
+   "arquivo": "scripts/docs/verificar-docs-realtime.mjs",
+   "linha": 61,
+   "tipo": "XXX",
+   "texto": "|\\.\\.\\.|<[^>]+>)/;"
+  },
+  {
+   "arquivo": "src/lib/statusPalette.ts",
+   "linha": 4,
+   "tipo": "TODO",
+   "texto": "indicador de status use"
+  },
+  {
+   "arquivo": "supabase/functions/_shared/guardian-freshness.ts",
+   "linha": 4,
+   "tipo": "TODO",
+   "texto": "registro de `active_tracking`,"
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
+   "linha": 355,
+   "tipo": "TODO",
+   "texto": "o resto de `p` (geometries, overview, steps,"
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/rate-limit.ts",
+   "linha": 10,
+   "tipo": "TODO",
+   "texto": "o trabalho de fila"
+  }
+ ],
+ "alertas": {
+  "rotas_sem_arquivo": [],
+  "rotas_sem_protecao": [
+   "/mfa-enroll"
+  ],
+  "menu_visivel_sem_acesso": [
+   "Alertas -> /alerts (menu: todos; rota: operator)",
+   "Aprovações -> /approvals (menu: todos; rota: manager)",
+   "Configurações -> /settings (menu: todos; rota: manager)",
+   "Incidentes -> /incidents (menu: todos; rota: operator)",
+   "Motoristas -> /drivers (menu: todos; rota: operator)",
+   "Pedidos -> /orders (menu: todos; rota: operator)"
+  ],
+  "componentes_ambiguos": [],
+  "menu_sem_destino": [],
+  "edges_orfas": [
+   "dp-sync",
+   "external-db-bridge",
+   "mfa-session-log",
+   "rotate-tokens",
+   "singu-sync",
+   "zapp-callback"
+  ],
+  "edges_chamadas_sem_pasta": [],
+  "edges_sem_verify_jwt": [
+   "bitrix24-oauth-callback",
+   "lalamove-webhook",
+   "llm-wh",
+   "login-guard",
+   "mcp-query",
+   "telemetry-csp-report"
+  ],
+  "tabelas_sem_rls": [],
+  "tabelas_usadas_sem_definicao": [],
+  "tabelas_com_drift_migration_vs_types": [],
+  "rpcs_sem_definicao": [],
+  "componentes_orfaos": [
+   "src/components/ui/chart.tsx"
+  ],
+  "componentes_com_nome_duplicado": [
+   "ExtendedFAB",
+   "LiveIndicator",
+   "MiniFAB",
+   "OrderCard",
+   "QuickActionsPanel",
+   "SpeedDialFAB",
+   "SyncStatusBadge",
+   "WelcomeBanner"
+  ],
+  "scripts_orfaos": [
+   "scripts/add-security-manage.ts",
+   "scripts/apply-dashboard-fixes.ts",
+   "scripts/apply-permissions-via-api.ts",
+   "scripts/apply-rls-via-pg.ts",
+   "scripts/apply-via-management-api.ts",
+   "scripts/check-permissions.ts",
+   "scripts/deploy-gateway.ps1",
+   "scripts/diagnose-rpc.ts",
+   "scripts/ensure-admin-active.ts",
+   "scripts/fix-admin-role-active.ts",
+   "scripts/fix-rpc-functions.ts",
+   "scripts/fix_corrupted_imports.py",
+   "scripts/fix_logs.py",
+   "scripts/generate-dashboard-sql.ts",
+   "scripts/set-user-admin.ts",
+   "scripts/test-after-fix.ts"
+  ],
+  "scripts_soltos_na_raiz": [
+   "scripts/add-security-manage.ts",
+   "scripts/apply-dashboard-fixes.ts",
+   "scripts/apply-final-sql.ts",
+   "scripts/apply-permissions-via-api.ts",
+   "scripts/apply-rls-fix.ts",
+   "scripts/apply-rls-via-pg.ts",
+   "scripts/apply-sql-via-management-api.ts",
+   "scripts/apply-via-management-api.ts",
+   "scripts/backup.sh",
+   "scripts/check-permissions.ts",
+   "scripts/deploy-gateway.ps1",
+   "scripts/deploy.sh",
+   "scripts/diagnose-rpc.ts",
+   "scripts/ensure-admin-active.ts",
+   "scripts/fix-admin-role-active.ts",
+   "scripts/fix-dashboard-via-api.ts",
+   "scripts/fix-rpc-functions.ts",
+   "scripts/fix_corrupted_imports.py",
+   "scripts/fix_logs.py",
+   "scripts/generate-dashboard-sql.ts",
+   "scripts/health-check.sh",
+   "scripts/list-tables-v2.ts",
+   "scripts/list-tables.ts",
+   "scripts/pre-commit-secrets.sh",
+   "scripts/seed-contacts.ts",
+   "scripts/seed-database.ts",
+   "scripts/set-user-admin.ts",
+   "scripts/test-after-fix.ts",
+   "scripts/test-user-permissions.ts"
+  ],
+  "env_usadas_nao_declaradas": [
+   "DEV",
+   "PROD",
+   "VITE_GOOGLE_MAPS_BROWSER_KEY",
+   "VITE_GOOGLE_MAPS_MAP_ID"
+  ],
+  "ciclos_de_import": 3,
+  "possiveis_segredos_no_codigo": []
+ },
+ "erros_do_gerador": []
+}

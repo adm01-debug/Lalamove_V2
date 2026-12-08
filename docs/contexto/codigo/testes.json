@@ -1,0 +1,3885 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 1,
+ "frameworks": [
+  "vitest",
+  "playwright",
+  "deno test (contratos das edges)"
+ ],
+ "comandos": {
+  "unit": "npx vitest run <caminho>",
+  "typecheck": "npx tsc --noEmit -p tsconfig.app.json",
+  "lint": "npx eslint <arquivos>",
+  "e2e": "npx playwright test",
+  "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
+  "guards": "node --test scripts/ci/*.unit.mjs"
+ },
+ "total": 375,
+ "por_tipo": {
+  "contrato (deno)": 6,
+  "e2e (playwright)": 17,
+  "edge (deno)": 96,
+  "guard (node --test)": 41,
+  "unit (vitest)": 209
+ },
+ "onde_ficam": [
+  {
+   "padrao": "co-localizado (__tests__)",
+   "arquivos": 141
+  },
+  {
+   "padrao": "supabase/functions/<edge>",
+   "arquivos": 98
+  },
+  {
+   "padrao": "co-localizado (*.test)",
+   "arquivos": 56
+  },
+  {
+   "padrao": "guards em scripts/",
+   "arquivos": 56
+  },
+  {
+   "padrao": "e2e/",
+   "arquivos": 17
+  },
+  {
+   "padrao": "outro",
+   "arquivos": 1
+  }
+ ],
+ "arquivos": [
+  {
+   "arquivo": "e2e/a11y.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 84,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "e2e/autocomplete.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 108,
+   "testa": [
+    "src/lib/geo-gateway.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "e2e/fluxo-alertas.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 41,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "e2e/fluxo-aprovacoes.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 34,
+   "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "e2e/fluxo-busca-global.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 30,
+   "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "e2e/fluxo-importar-csv.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 35,
+   "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "e2e/fluxo-pedidos.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 90,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "e2e/fluxo-tema.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 29,
+   "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "e2e/helpers/auth.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 55,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "e2e/helpers/fluxo.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 126,
+   "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "e2e/livemap-route.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 140,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "e2e/login-lockout.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 213,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "e2e/mfa.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 51,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "e2e/new-order-autocomplete.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 151,
+   "testa": [
+    "src/lib/geo-gateway.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "e2e/password-reset.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 94,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "e2e/quarantine.js",
+   "tipo": "e2e (playwright)",
+   "linhas": 10,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "e2e/rbac.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 87,
+   "testa": [],
+   "casos": 7
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 458,
+   "testa": [],
+   "casos": 14
+  },
+  {
+   "arquivo": "scripts/ci/a11y-button-name-ratchet.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 418,
+   "testa": [
+    "src/components/ui/button.tsx",
+    "src/components/ui/select.tsx",
+    "src/components/ui/tabs.tsx"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "scripts/ci/actions-kpi.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 119,
+   "testa": [
+    "scripts/ci/actions-kpi.mjs"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "scripts/ci/branch-podaveis.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 141,
+   "testa": [
+    "scripts/ci/branch-podaveis.mjs"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "scripts/ci/bump-toolchain.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 130,
+   "testa": [
+    "scripts/ci/bump-toolchain.mjs"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "scripts/ci/bundle-budget.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 154,
+   "testa": [
+    "scripts/ci/bundle-budget.mjs"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "scripts/ci/check-bundle-secrets.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 294,
+   "testa": [
+    "scripts/ci/check-bundle-secrets.mjs"
+   ],
+   "casos": 27
+  },
+  {
+   "arquivo": "scripts/ci/check-crons-deduplicados.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 41,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "scripts/ci/check-e2e-artifact-secrets.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 183,
+   "testa": [
+    "scripts/ci/check-e2e-artifact-secrets.mjs"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "scripts/ci/check-edge-contracts.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 138,
+   "testa": [
+    "scripts/ci/check-edge-contracts.mjs"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "scripts/ci/check-edge-error-exposure.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 242,
+   "testa": [
+    "scripts/ci/check-edge-error-exposure.mjs"
+   ],
+   "casos": 22
+  },
+  {
+   "arquivo": "scripts/ci/check-env-example.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 46,
+   "testa": [
+    "scripts/ci/check-env-example.mjs"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/check-fk-autoria.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 47,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/check-i18n-parity.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 107,
+   "testa": [
+    "scripts/ci/check-i18n-parity.mjs"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "scripts/ci/check-pr-workflow-secrets.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 358,
+   "testa": [
+    "scripts/ci/check-pr-workflow-secrets.mjs"
+   ],
+   "casos": 41
+  },
+  {
+   "arquivo": "scripts/ci/check-pwa-metatags.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 91,
+   "testa": [
+    "scripts/ci/check-pwa-metatags.mjs"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "scripts/ci/check-quarantine.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 91,
+   "testa": [
+    "scripts/ci/check-quarantine.mjs"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "scripts/ci/check-repo-secrets.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 58,
+   "testa": [
+    "scripts/ci/check-repo-secrets.mjs"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/check-sourcemap-publico.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 40,
+   "testa": [
+    "scripts/ci/check-sourcemap-publico.mjs"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "scripts/ci/check-test-inventory.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 71,
+   "testa": [
+    "scripts/ci/check-test-inventory.mjs"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "scripts/ci/check-workflow-pins-resolvem.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 63,
+   "testa": [
+    "scripts/ci/check-workflow-pins-resolvem.mjs"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "scripts/ci/check-workflow-pins.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 88,
+   "testa": [
+    "scripts/ci/check-workflow-pins.mjs"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "scripts/ci/commit-msg-lint.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 141,
+   "testa": [
+    "scripts/ci/commit-msg-lint.mjs"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "scripts/ci/fila-merge.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 130,
+   "testa": [
+    "scripts/ci/fila-merge.mjs"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 66,
+   "testa": [
+    "scripts/ci/gerar-matriz-edge-tabela.mjs"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 56,
+   "testa": [
+    "scripts/ci/github-settings-guard.mjs"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "scripts/ci/implicit-any-ratchet.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 310,
+   "testa": [],
+   "casos": 15
+  },
+  {
+   "arquivo": "scripts/ci/issue-rotativa.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 90,
+   "testa": [
+    "scripts/ci/issue-rotativa.mjs"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "scripts/ci/lint-ratchet.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 788,
+   "testa": [
+    "scripts/ci/lint-ratchet.mjs"
+   ],
+   "casos": 38
+  },
+  {
+   "arquivo": "scripts/ci/marcador-specs.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 73,
+   "testa": [
+    "scripts/ci/marcador-specs.mjs"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "scripts/ci/redigir-relatorio.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 160,
+   "testa": [
+    "scripts/ci/redigir-relatorio.mjs"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "scripts/ci/render-workflow-docs.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 83,
+   "testa": [
+    "scripts/ci/render-workflow-docs.mjs"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "scripts/ci/typecheck-ratchet.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 399,
+   "testa": [
+    "scripts/ci/typecheck-ratchet.mjs"
+   ],
+   "casos": 24
+  },
+  {
+   "arquivo": "scripts/ci/vercel-env-baseline.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 123,
+   "testa": [
+    "scripts/ci/vercel-env-baseline.mjs"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "scripts/ci/workflow-invariants.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 94,
+   "testa": [
+    "scripts/ci/workflow-invariants.mjs",
+    "scripts/ci/workflow-test-support.mjs"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "scripts/db-audit/catalog-from-types.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 124,
+   "testa": [
+    "scripts/db-audit/catalog-from-types.mjs"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "scripts/db-audit/check-grants-fresh.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 158,
+   "testa": [],
+   "casos": 15
+  },
+  {
+   "arquivo": "scripts/db-audit/check-manifest-fresh.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 221,
+   "testa": [
+    "scripts/db-audit/database-identity.mjs",
+    "scripts/db-audit/manifest-lib.mjs"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "scripts/db-audit/check-migration-drift.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 1323,
+   "testa": [],
+   "casos": 76
+  },
+  {
+   "arquivo": "scripts/db-audit/check-realtime-subscriptions.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 159,
+   "testa": [
+    "scripts/db-audit/check-realtime-subscriptions.mjs"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "scripts/db-audit/check-screen-permission-db-guards.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 183,
+   "testa": [],
+   "casos": 9
+  },
+  {
+   "arquivo": "scripts/db-audit/database-identity.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 159,
+   "testa": [
+    "scripts/db-audit/database-identity.mjs"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "scripts/db-audit/diff.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 59,
+   "testa": [
+    "scripts/db-audit/manifest-lib.mjs"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "scripts/db-audit/psql-environment.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 151,
+   "testa": [
+    "scripts/db-audit/psql-environment.mjs"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "scripts/db-audit/psql-safe.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 122,
+   "testa": [],
+   "casos": 7
+  },
+  {
+   "arquivo": "scripts/db-audit/register-migration.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 273,
+   "testa": [
+    "scripts/db-audit/register-migration.mjs"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "scripts/db-audit/seguranca-processo.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 128,
+   "testa": [
+    "scripts/db-audit/seguranca-processo.mjs"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "scripts/db-audit/select-star.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 79,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "scripts/lib/build-service-worker.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 68,
+   "testa": [
+    "scripts/lib/build-service-worker.mjs"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "scripts/lib/seguranca-processo.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 139,
+   "testa": [
+    "scripts/lib/seguranca-processo.mjs"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "scripts/qa/contraste-auditores.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 173,
+   "testa": [
+    "scripts/qa/contraste-busca.mjs",
+    "scripts/qa/contraste-tokens.mjs"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "scripts/ui-audit/layout-guard.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 188,
+   "testa": [],
+   "casos": 11
+  },
+  {
+   "arquivo": "scripts/ui-audit/width-check.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 71,
+   "testa": [
+    "scripts/ui-audit/width-check.mjs"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "scripts/vercel/ignore-build.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 148,
+   "testa": [],
+   "casos": 6
+  },
+  {
+   "arquivo": "scripts/vercel/verify-production.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 181,
+   "testa": [],
+   "casos": 11
+  },
+  {
+   "arquivo": "scripts/vercel/verify-release-targets.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 184,
+   "testa": [
+    "scripts/vercel/verify-release-targets.mjs"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/__tests__/a11y-estatica.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 82,
+   "testa": [],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/__tests__/a11y-landmarks.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 32,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/__tests__/appRoutesSuspense.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 31,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/__tests__/contraste-alto.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 87,
+   "testa": [
+    "src/lib/wcag.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/__tests__/contraste-tokens.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 99,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 35,
+   "testa": [
+    "src/components/orders/NewOrderDialog.tsx",
+    "src/components/orders/OrderDetailModal.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/__tests__/perf-img-lazy.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 38,
+   "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/__tests__/queryKeysCentralizadas.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 42,
+   "testa": [
+    "src/lib/queryKeys.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/AdminTelemetriaPage.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 287,
+   "testa": [
+    "src/pages/AdminTelemetriaPage.tsx"
+   ],
+   "casos": 21
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 169,
+   "testa": [
+    "src/components/admin/telemetry/TelemetryCharts.tsx"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "src/components/alerts/__tests__/alertsSections.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 133,
+   "testa": [
+    "src/components/alerts/AlertsDetailDialog.tsx",
+    "src/components/alerts/AlertsHeader.tsx",
+    "src/components/alerts/AlertsStatsCards.tsx",
+    "src/hooks/useAlertsUrlState.ts",
+    "src/types/index.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 85,
+   "testa": [
+    "src/components/auth/ProtectedRoute.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/auth/ProtectedRoute.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 301,
+   "testa": [
+    "src/components/auth/ProtectedRoute.tsx",
+    "src/lib/roles.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/CardBoundary.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 78,
+   "testa": [
+    "src/components/dashboard/CardBoundary.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 76,
+   "testa": [
+    "src/components/dashboard/OrdersTable.tsx",
+    "src/types/index.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/ErrorBoundary.rota.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 69,
+   "testa": [
+    "src/components/ErrorBoundary.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/lalamove/__tests__/UapiOrderHistoryPanel.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 84,
+   "testa": [
+    "src/components/lalamove/UapiOrderHistoryPanel.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/lalamove/__tests__/UapiSessionRequired.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 115,
+   "testa": [
+    "src/components/dashboard/UAPIStatusCards.tsx",
+    "src/components/lalamove/UapiSessionRequired.tsx",
+    "src/components/lalamove/UapiStatementPanel.tsx",
+    "src/lib/uapiErrors.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/lalamove/__tests__/UapiTokenPairForm.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 80,
+   "testa": [
+    "src/components/lalamove/UapiTokenPairForm.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/etapa-108-header-dividido.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 76,
+   "testa": [
+    "src/components/layout/Header.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/Header.split.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 127,
+   "testa": [
+    "src/components/layout/Header.tsx",
+    "src/components/layout/header/header-utils.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 56,
+   "testa": [
+    "src/components/layout/MobileBottomNav.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/layout/sidebar-config.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 64,
+   "testa": [
+    "src/components/layout/sidebar-config.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/components/map/__tests__/googleLayers.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 112,
+   "testa": [
+    "src/components/map/googleLayers.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "src/components/map/__tests__/LiveMap.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 103,
+   "testa": [
+    "src/components/map/LiveMap.tsx"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/components/map/__tests__/mapA11yNames.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 91,
+   "testa": [
+    "src/components/map/MapHUD.tsx",
+    "src/components/map/MapHistoryPanel.tsx",
+    "src/components/map/MapSearchPanel.tsx",
+    "src/i18n/index.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/components/map/__tests__/mapLayers.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 242,
+   "testa": [
+    "src/components/map/mapLayers.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "src/components/map/__tests__/mapLoadBilling.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 58,
+   "testa": [
+    "src/components/map/GoogleMapsCanvas.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/map/__tests__/MapSettingsPanel.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 249,
+   "testa": [
+    "src/components/map/MapSettingsPanel.tsx",
+    "src/hooks/useMapSettings.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/components/map/__tests__/markerFactories.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 301,
+   "testa": [
+    "src/components/map/hooks/useTrackingData.ts",
+    "src/components/map/markerFactories.ts"
+   ],
+   "casos": 24
+  },
+  {
+   "arquivo": "src/components/map/__tests__/OrderTrackingMap.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 164,
+   "testa": [
+    "src/components/map/OrderTrackingMap.tsx",
+    "src/components/map/mapLayers.ts",
+    "src/lib/geo-gateway.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/components/map/__tests__/StaticMapImage.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 32,
+   "testa": [
+    "src/components/map/StaticMapImage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/map/hooks/__tests__/parseExpectedRoute.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 26,
+   "testa": [
+    "src/components/map/hooks/useMapMarkers.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/map/hooks/__tests__/useGoogleMapsLoader.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 92,
+   "testa": [
+    "src/components/map/hooks/useGoogleMapsLoader.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/components/map/hooks/__tests__/useMapAlerts.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 88,
+   "testa": [
+    "src/components/map/hooks/useMapAlerts.ts",
+    "src/components/map/hooks/useTrackingData.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/map/hooks/__tests__/useMapboxToken.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 117,
+   "testa": [
+    "src/components/map/hooks/useMapboxToken.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/components/map/hooks/__tests__/useMapMarkers.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 259,
+   "testa": [
+    "src/components/map/hooks/useMapMarkers.ts",
+    "src/components/map/hooks/useTrackingData.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/components/map/hooks/__tests__/useTrackingData.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 208,
+   "testa": [
+    "src/components/map/hooks/useTrackingData.ts",
+    "src/lib/activeDeliveries.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 90,
+   "testa": [
+    "src/components/map/hooks/useMapMarkers.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/components/map/liveMap/__tests__/liveMapPieces.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 226,
+   "testa": [
+    "src/components/map/hooks/useTrackingData.ts",
+    "src/components/map/liveMap/LiveMapControlBar.tsx",
+    "src/components/map/liveMap/LiveMapLoadingOverlay.tsx",
+    "src/components/map/liveMap/LiveMapMetricsHud.tsx",
+    "src/components/map/liveMap/LiveMapRasterWarning.tsx",
+    "src/components/map/liveMap/LiveMapTokenError.tsx",
+    "src/components/map/liveMap/useLiveMapHandlers.ts",
+    "src/components/map/liveMap/useLiveMapView.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/components/orders/__tests__/CepQuickFill.onResolved.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 59,
+   "testa": [
+    "src/components/orders/CepQuickFill.tsx",
+    "src/lib/cep.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/orders/AddressAutocomplete.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 339,
+   "testa": [
+    "src/components/orders/AddressAutocomplete.tsx"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "src/components/orders/csvImport.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 115,
+   "testa": [
+    "src/components/orders/csvImport.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "src/components/orders/newOrder/__tests__/newOrderSections.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 264,
+   "testa": [
+    "src/components/orders/newOrder/GuardianSection.tsx",
+    "src/components/orders/newOrder/QuotedStep.tsx",
+    "src/components/orders/newOrder/SpecialRequestsSection.tsx",
+    "src/components/orders/newOrder/constantes.ts",
+    "src/components/orders/newOrder/useNewOrderForm.ts",
+    "src/lib/approach.ts",
+    "src/lib/lalamoveCatalog.ts",
+    "src/types/lalamove.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "src/components/orders/orderDetail/__tests__/OrderActions.invalidacao.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 66,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/orders/orderDetail/__tests__/orderDetailSections.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 117,
+   "testa": [
+    "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx",
+    "src/components/orders/orderDetail/OrderDetailHeader.tsx",
+    "src/components/orders/orderDetail/OrderFactsCard.tsx",
+    "src/components/orders/orderDetail/OrderSummarySection.tsx",
+    "src/components/ui/dialog.tsx",
+    "src/types/index.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 39,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/orders/OrderGeoEvents.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 107,
+   "testa": [
+    "src/components/orders/OrderGeoEvents.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/orders/StatusTimeline.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 48,
+   "testa": [
+    "src/components/orders/StatusTimeline.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/accessible-card.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 190,
+   "testa": [
+    "src/components/ui/accessible-card.tsx"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/alert-dialog-focus.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 70,
+   "testa": [
+    "src/components/ui/alert-dialog.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/button-aschild.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 75,
+   "testa": [
+    "src/components/ui/button.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/command-dialog-title.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 28,
+   "testa": [
+    "src/components/ui/command.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/data-refresh-indicator.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 285,
+   "testa": [
+    "src/components/ui/data-refresh-indicator.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 31
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/floating-action-button.a11y.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 44,
+   "testa": [
+    "src/components/ui/floating-action-button.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/form-field.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 108,
+   "testa": [
+    "src/components/ui/form-field.tsx",
+    "src/components/ui/input.tsx"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/icon-button.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 46,
+   "testa": [
+    "src/components/ui/icon-button.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/page-loader.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 30,
+   "testa": [
+    "src/components/ui/page-loader.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/pull-to-refresh.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 198,
+   "testa": [
+    "src/components/ui/pull-to-refresh.tsx"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/sparkline.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 160,
+   "testa": [
+    "src/components/ui/sparkline.tsx"
+   ],
+   "casos": 24
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/undo-toast.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 271,
+   "testa": [
+    "src/components/ui/undo-toast.tsx"
+   ],
+   "casos": 21
+  },
+  {
+   "arquivo": "src/contracts/fixtures.test.ts",
+   "tipo": "contrato (deno)",
+   "linhas": 65,
+   "testa": [
+    "src/contracts/schemas.generated.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/contracts/formularios.test.ts",
+   "tipo": "contrato (deno)",
+   "linhas": 67,
+   "testa": [
+    "src/contracts/schemas.generated.ts",
+    "src/hooks/useMessaging.ts",
+    "src/hooks/useTestNotification.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/driverFiltersUrl.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 37,
+   "testa": [
+    "src/components/drivers/AdvancedFilters.tsx",
+    "src/lib/driverFiltersUrl.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/healthChecks.ociosidade.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 87,
+   "testa": [
+    "src/hooks/healthChecks.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/normalizeStoppedPair.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 38,
+   "testa": [
+    "src/hooks/useAlertSettings.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/rateLimitChart.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 56,
+   "testa": [
+    "src/hooks/rateLimitChart.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/ratingAusente.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 28,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/realtimeChannels.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 95,
+   "testa": [
+    "src/hooks/useRealtimeSubscriptions.ts"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/hooks/__tests__/themeSettings.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 88,
+   "testa": [
+    "src/hooks/themeSettings.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useActiveAlerts.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 229,
+   "testa": [
+    "src/hooks/useActiveAlerts.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useActiveAlertsAssinatura.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 47,
+   "testa": [
+    "src/hooks/useActiveAlerts.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useAdvancedReports.paginacao.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 98,
+   "testa": [
+    "src/hooks/useAdvancedReports.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useAlertGrouping.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 42,
+   "testa": [
+    "src/hooks/useAlertGrouping.ts",
+    "src/types/index.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useApprovalActions.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 156,
+   "testa": [
+    "src/hooks/useApprovalActions.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useAuth.cache.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 112,
+   "testa": [
+    "src/hooks/useAuth.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCachedStats.janela.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 37,
+   "testa": [
+    "src/hooks/useCachedStats.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCommandPaletteSearch.papel.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 54,
+   "testa": [
+    "src/hooks/useCommandPaletteSearch.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useContractVersionUsage.trend.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 102,
+   "testa": [
+    "src/hooks/useContractVersionUsage.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useContractVersionUsageMonthly.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 72,
+   "testa": [
+    "src/hooks/useContractVersionUsageMonthly.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCronJobsHealth.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 62,
+   "testa": [
+    "src/hooks/useCronJobsHealth.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDashboardStats.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 244,
+   "testa": [
+    "src/hooks/useDashboardStats.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDeliveryMetrics.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 212,
+   "testa": [
+    "src/hooks/useDeliveryMetrics.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDrivers.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 91,
+   "testa": [
+    "src/hooks/useDrivers.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useErrorLogs.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 44,
+   "testa": [
+    "src/hooks/useErrorLogs.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useFeatureFlags.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 75,
+   "testa": [
+    "src/hooks/useFeatureFlags.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useGeo.contract.test.ts",
+   "tipo": "contrato (deno)",
+   "linhas": 179,
+   "testa": [
+    "src/hooks/useGeo.ts",
+    "src/lib/geo-gateway.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useGeo.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 189,
+   "testa": [
+    "src/hooks/useGeo.ts",
+    "src/lib/geo-gateway.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useGeoAdmin.latency.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 52,
+   "testa": [
+    "src/hooks/useGeoAdmin.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useGeoAdmin.rotate.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 50,
+   "testa": [
+    "src/hooks/useGeoAdmin.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useIncidents.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 91,
+   "testa": [
+    "src/hooks/useIncidents.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useLalamoveQuota.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 128,
+   "testa": [
+    "src/hooks/useLalamoveQuota.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useListaProgressiva.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 71,
+   "testa": [
+    "src/hooks/useListaProgressiva.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useLoginLockout.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 230,
+   "testa": [
+    "src/hooks/useLoginLockout.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useMapbox.staticImage.cache.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 69,
+   "testa": [
+    "src/hooks/useMapbox.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useMapProviderPolicy.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 38,
+   "testa": [
+    "src/hooks/useMapProviderPolicy.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useMapSettings.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 274,
+   "testa": [
+    "src/hooks/useMapSettings.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useMFA.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 146,
+   "testa": [
+    "src/hooks/useMFA.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/usePendingApprovals.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 260,
+   "testa": [
+    "src/hooks/usePendingApprovals.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/usePermissions.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 212,
+   "testa": [
+    "src/hooks/usePermissions.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 85,
+   "testa": [
+    "src/hooks/usePredictiveAnalysis.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useRateLimiting.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 174,
+   "testa": [
+    "src/hooks/useRateLimiting.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useRecentOrders.export.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 60,
+   "testa": [
+    "src/hooks/useRecentOrders.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useRecentOrders.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 284,
+   "testa": [
+    "src/hooks/useRecentOrders.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useRegionResolver.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 53,
+   "testa": [
+    "src/hooks/useRegionResolver.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useRiskRules.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 142,
+   "testa": [
+    "src/hooks/useRiskRules.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useSidebarCounts.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 25,
+   "testa": [
+    "src/hooks/useSidebarCounts.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useSLAMetrics.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 232,
+   "testa": [
+    "src/hooks/useRealtimeSubscriptions.ts",
+    "src/hooks/useSLAMetrics.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useTrackingHistory.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 226,
+   "testa": [
+    "src/hooks/useTrackingHistory.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useUAPI.wallet.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 31,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useWebhookEvents.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 175,
+   "testa": [
+    "src/hooks/useWebhookEvents.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/advancedReports/__tests__/resumos.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 216,
+   "testa": [
+    "src/hooks/advancedReports/resumos.ts",
+    "src/hooks/advancedReports/tipos.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "src/hooks/jobQueueButtons.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 29,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/systemHealth.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/useAnalyticsData.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 59,
+   "testa": [
+    "src/hooks/useAnalyticsData.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "src/hooks/useCacheViews.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 44,
+   "testa": [
+    "src/hooks/useCacheViews.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/useEvaluateDriver.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 55,
+   "testa": [
+    "src/hooks/useEvaluateDriver.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/useGeoSearch.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 239,
+   "testa": [
+    "src/hooks/useGeoSearch.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "src/hooks/useLalamoveStatus.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 63,
+   "testa": [
+    "src/hooks/useLalamove.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/useLalamoveUapi.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 84,
+   "testa": [
+    "src/hooks/useLalamoveUapi.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/useMetrics.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 38,
+   "testa": [
+    "src/hooks/useMetrics.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/useNotificationHistory.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 87,
+   "testa": [
+    "src/hooks/useNotificationHistory.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/usePermissions.gate-error.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/useSLOAvailability.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 52,
+   "testa": [
+    "src/hooks/useSLOMetrics.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/useSLOMetrics.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 54,
+   "testa": [
+    "src/hooks/useSLOMetrics.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/i18n/index.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 35,
+   "testa": [
+    "src/i18n/index.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/__tests__/activeDeliveries.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 324,
+   "testa": [
+    "src/components/map/hooks/useTrackingData.ts",
+    "src/lib/activeDeliveries.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "src/lib/__tests__/authRedirect.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 32,
+   "testa": [
+    "src/lib/authRedirect.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/exportUtils.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 302,
+   "testa": [
+    "src/lib/exportExcel.ts",
+    "src/lib/exportUtils.ts"
+   ],
+   "casos": 21
+  },
+  {
+   "arquivo": "src/lib/__tests__/filterValidSpecialRequests.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 46,
+   "testa": [
+    "src/lib/lalamoveCatalog.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/html.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [
+    "src/lib/html.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/lalamoveCanonical.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 129,
+   "testa": [
+    "src/lib/lalamoveCatalog.ts",
+    "src/lib/lalamoveErrors.ts",
+    "src/lib/lalamoveGuards.ts",
+    "src/types/lalamove.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "src/lib/__tests__/lalamoveCatalogCities.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 100,
+   "testa": [
+    "src/lib/lalamoveCatalog.ts",
+    "src/types/lalamove.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "src/lib/__tests__/lalamoveContract.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 122,
+   "testa": [
+    "src/lib/lalamoveOrderEdit.ts",
+    "src/lib/lalamoveTimeline.ts",
+    "src/lib/uapiErrors.ts",
+    "src/types/lalamove.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/__tests__/lalamoveOrderEdit.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 141,
+   "testa": [
+    "src/lib/lalamoveOrderEdit.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "src/lib/__tests__/lalamoveReasons.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 115,
+   "testa": [
+    "src/lib/lalamoveReasons.ts",
+    "src/lib/uapiStatement.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 77,
+   "testa": [
+    "src/lib/lalamoveCatalog.ts",
+    "src/types/lalamove.ts",
+    "supabase/functions/_shared/specialRequests.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/__tests__/lalamoveTimeline.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 138,
+   "testa": [
+    "src/lib/lalamoveTimeline.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/lib/__tests__/orderSearch.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 82,
+   "testa": [
+    "src/lib/orderSearch.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "src/lib/__tests__/postgrest.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 38,
+   "testa": [
+    "src/lib/postgrest.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/lib/__tests__/postMessage.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 25,
+   "testa": [
+    "src/lib/postMessage.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/previewHosts.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 77,
+   "testa": [
+    "src/lib/previewHosts.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/__tests__/realtimeTopic.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 12,
+   "testa": [
+    "src/lib/realtimeTopic.ts"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/lib/__tests__/roles.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 94,
+   "testa": [
+    "src/lib/roles.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "src/lib/__tests__/shortcuts.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 76,
+   "testa": [
+    "src/lib/shortcuts.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/lib/__tests__/sidebarRoutes.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 87,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/lib/__tests__/statusPalette.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 33,
+   "testa": [
+    "src/lib/statusPalette.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/__tests__/uapiErrors.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 62,
+   "testa": [
+    "src/lib/uapiErrors.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/alertRuleChannel.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [
+    "src/lib/alertRuleChannel.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/approach.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 33,
+   "testa": [
+    "src/lib/approach.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/bitrix-config.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 23,
+   "testa": [
+    "src/lib/bitrix-config.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/lib/deliveryDuration.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 42,
+   "testa": [
+    "src/lib/deliveryDuration.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/lib/edge-error.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 91,
+   "testa": [
+    "src/lib/edge-error.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/format.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 74,
+   "testa": [
+    "src/lib/format.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/lib/geo-gateway.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 163,
+   "testa": [
+    "src/hooks/useMapbox.ts",
+    "src/lib/geo-gateway.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/lib/html.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 30,
+   "testa": [
+    "src/lib/html.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/lib/ipValidation.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 91,
+   "testa": [
+    "src/lib/ipValidation.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/lib/lalamoveUapiPayload.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 258,
+   "testa": [
+    "src/lib/lalamoveUapiPayload.ts"
+   ],
+   "casos": 24
+  },
+  {
+   "arquivo": "src/lib/lalamoveValidation.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 133,
+   "testa": [
+    "src/lib/lalamoveValidation.ts"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "src/lib/localDay.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 37,
+   "testa": [
+    "src/lib/localDay.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/lib/money.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 65,
+   "testa": [
+    "src/lib/money.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/lib/onTimeRate.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 57,
+   "testa": [
+    "src/lib/onTimeRate.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/lib/orderErrors.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 60,
+   "testa": [
+    "src/lib/orderErrors.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/lib/permissionKey.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 39,
+   "testa": [
+    "src/lib/permissionKey.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/phone.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 88,
+   "testa": [
+    "src/lib/phone.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/lib/postgrest.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 38,
+   "testa": [
+    "src/lib/postgrest.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/lib/riskLevel.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 21,
+   "testa": [
+    "src/lib/riskLevel.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/lib/roleAssignment.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 74,
+   "testa": [
+    "src/lib/roleAssignment.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/uapiSnapshot.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 56,
+   "testa": [
+    "src/lib/uapiSnapshot.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/urgency.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 72,
+   "testa": [
+    "src/components/approvals/UrgencyIndicator.tsx",
+    "src/components/approvals/WaitingTimeCounter.tsx",
+    "src/lib/urgency.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/utils.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 77,
+   "testa": [
+    "src/lib/utils.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "src/pages/__tests__/AlertsPage.estados.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 66,
+   "testa": [
+    "src/pages/AlertsPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/ApprovalsPage.estados.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 71,
+   "testa": [
+    "src/pages/ApprovalsPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/AuthPage.campos.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 69,
+   "testa": [
+    "src/pages/AuthPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/DashboardRedesigned.estados.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 92,
+   "testa": [
+    "src/pages/DashboardRedesigned.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/DriversPage.bulk.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 188,
+   "testa": [
+    "src/pages/DriversPage.tsx"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/pages/__tests__/GeoBlockingPage.error.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 34,
+   "testa": [
+    "src/pages/GeoBlockingPage.tsx"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/pages/__tests__/LiveMapPage.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 85,
+   "testa": [
+    "src/lib/activeDeliveries.ts",
+    "src/pages/LiveMapPage.tsx"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/pages/__tests__/OrdersPage.estados.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 80,
+   "testa": [
+    "src/hooks/useRecentOrders.ts",
+    "src/pages/OrdersPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/PerformanceDashboardPage.score.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 48,
+   "testa": [
+    "src/components/ui/tooltip.tsx",
+    "src/pages/PerformanceDashboardPage.tsx",
+    "src/utils/webVitals.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 54,
+   "testa": [
+    "src/pages/ResetPasswordPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/riskRuleFields.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 36,
+   "testa": [
+    "src/pages/RiskRulesPage.dialogs.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/RolesPage.permissions.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 70,
+   "testa": [
+    "src/pages/RolesPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/advancedReports/__tests__/reportsSections.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 278,
+   "testa": [
+    "src/hooks/useAdvancedReports.ts",
+    "src/hooks/useReportPresets.ts",
+    "src/pages/advancedReports/ReportsComparisonCard.tsx",
+    "src/pages/advancedReports/ReportsCostTab.tsx",
+    "src/pages/advancedReports/ReportsFilters.tsx",
+    "src/pages/advancedReports/ReportsGeographyTab.tsx",
+    "src/pages/advancedReports/ReportsHeader.tsx",
+    "src/pages/advancedReports/ReportsPerformanceTab.tsx",
+    "src/pages/advancedReports/StatsCards.tsx",
+    "src/pages/advancedReports/constantes.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 166,
+   "testa": [
+    "src/hooks/useAlertConfigurations.ts",
+    "src/pages/alert-configurations/AlertConfigCard.tsx"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/pages/camada-servicos.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 22,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/pages/error-state.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 261,
+   "testa": [
+    "src/hooks/useAdvancedReports.ts",
+    "src/hooks/useSLOMetrics.ts",
+    "src/pages/AdvancedReportsPage.tsx",
+    "src/pages/Bitrix24Page.tsx",
+    "src/pages/ContactsPage.tsx",
+    "src/pages/ExternalDataPage.tsx",
+    "src/pages/PermissionsPage.tsx",
+    "src/pages/SLODashboardPage.tsx",
+    "src/pages/SystemHealthPage.tsx"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/pages/geo-ip-aviso.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/pages/ip-whitelist/__tests__/IPWhitelistDialogs.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 54,
+   "testa": [
+    "src/pages/ip-whitelist/IPWhitelistDialogs.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/mapsSettings/__tests__/geoComponents.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 108,
+   "testa": [
+    "src/pages/mapsSettings/GeoFunctionMatrix.tsx",
+    "src/pages/mapsSettings/GeoParityCard.tsx",
+    "src/pages/mapsSettings/GeoUsageCards.tsx"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/pages/MessagingSettingsPage.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 223,
+   "testa": [
+    "src/hooks/useMessaging.ts",
+    "src/pages/MessagingSettingsPage.tsx"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/pages/NotificationHistoryPage.geo.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 61,
+   "testa": [
+    "src/hooks/useNotificationHistory.ts",
+    "src/pages/NotificationHistoryPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/reports/useReportData.avgTime.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 40,
+   "testa": [
+    "src/pages/reports/useReportData.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/setup.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 16,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "src/types/__tests__/tiposUnicos.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 79,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/types/__tests__/types.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 206,
+   "testa": [
+    "src/types/index.ts"
+   ],
+   "casos": 22
+  },
+  {
+   "arquivo": "src/utils/__tests__/timeUtils.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 120,
+   "testa": [
+    "src/utils/timeUtils.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/_shared/alert-rule.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 45,
+   "testa": [
+    "supabase/functions/_shared/alert-rule.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/approachRange.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 38,
+   "testa": [
+    "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/auth.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 256,
+   "testa": [
+    "supabase/functions/_shared/auth.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "supabase/functions/_shared/bitrix24-domain.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 51,
+   "testa": [
+    "supabase/functions/_shared/bitrix24-domain.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 51,
+   "testa": [
+    "supabase/functions/_shared/bitrix24-oauth-state.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/bitrix24-token.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 174,
+   "testa": [
+    "supabase/functions/_shared/bitrix24-token.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "supabase/functions/_shared/channels/sms.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 139,
+   "testa": [
+    "supabase/functions/_shared/channels/sms.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/_shared/channels/whatsapp-test.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 102,
+   "testa": [
+    "supabase/functions/_shared/channels/whatsapp-test.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/channels/zapp.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 327,
+   "testa": [
+    "supabase/functions/_shared/channels/zapp.ts"
+   ],
+   "casos": 23
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contract.fixtures.ts",
+   "tipo": "contrato (deno)",
+   "linhas": 214,
+   "testa": [
+    "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 0
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contract.integration.test.ts",
+   "tipo": "contrato (deno)",
+   "linhas": 356,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contract.test.ts",
+   "tipo": "contrato (deno)",
+   "linhas": 872,
+   "testa": [
+    "scripts/contratos/gerar-fixtures.ts",
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/schemas.ts"
+   ],
+   "casos": 61
+  },
+  {
+   "arquivo": "supabase/functions/_shared/cors-edges.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 61,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/cors.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 54,
+   "testa": [
+    "supabase/functions/_shared/cors.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 45,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/escalationDedup.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 31,
+   "testa": [
+    "supabase/functions/_shared/escalationDedup.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/geo-precision.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 27,
+   "testa": [
+    "supabase/functions/_shared/geo-precision.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/guardian-freshness.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 61,
+   "testa": [
+    "supabase/functions/_shared/guardian-freshness.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/http.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 60,
+   "testa": [
+    "supabase/functions/_shared/http.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/httpTimeout.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 36,
+   "testa": [
+    "supabase/functions/_shared/httpTimeout.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 67,
+   "testa": [
+    "supabase/functions/_shared/lalamove-rate-limits.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/__tests__/rateLimitRecipientFilter.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 41,
+   "testa": [
+    "supabase/functions/_shared/messaging/router.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/auto-notices.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 521,
+   "testa": [
+    "supabase/functions/_shared/messaging/auto-notices.ts"
+   ],
+   "casos": 19
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/dispatch.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 331,
+   "testa": [
+    "supabase/functions/_shared/messaging/dispatch.ts",
+    "supabase/functions/_shared/messaging/registry.ts",
+    "supabase/functions/_shared/messaging/router.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/inbound-actions.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 164,
+   "testa": [
+    "supabase/functions/_shared/messaging/inbound-actions.ts",
+    "supabase/functions/_shared/messaging/inbound.ts"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/inbound-event.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 66,
+   "testa": [
+    "supabase/functions/_shared/messaging/inbound-event.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/inbound.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 129,
+   "testa": [
+    "supabase/functions/_shared/messaging/inbound.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/notify-driver.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 306,
+   "testa": [
+    "supabase/functions/_shared/messaging/notify-driver.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/registry.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 194,
+   "testa": [
+    "supabase/functions/_shared/messaging/registry.ts",
+    "supabase/functions/_shared/messaging/router.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/router.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 230,
+   "testa": [
+    "supabase/functions/_shared/messaging/router.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "supabase/functions/_shared/orderStatus.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 58,
+   "testa": [
+    "supabase/functions/_shared/orderStatus.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/phone.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 139,
+   "testa": [
+    "supabase/functions/_shared/phone.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/_shared/risk.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 18,
+   "testa": [
+    "supabase/functions/_shared/risk.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/_shared/template.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 83,
+   "testa": [
+    "supabase/functions/_shared/template.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/vehicleType.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 36,
+   "testa": [
+    "supabase/functions/_shared/vehicleType.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 127,
+   "testa": [
+    "supabase/functions/bitrix24-process-queue/concurrency.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/check-driver-alerts/supplierNoticeDedup.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 30,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/check-driver-alerts/thresholds.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 35,
+   "testa": [
+    "supabase/functions/check-driver-alerts/index.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/check-external-api/cache.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 27,
+   "testa": [
+    "supabase/functions/check-external-api/cache.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/check-external-api/classify.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 26,
+   "testa": [
+    "supabase/functions/check-external-api/classify.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/evaluate-driver/risk.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 92,
+   "testa": [
+    "supabase/functions/evaluate-driver/risk.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/external-db-bridge/index.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 463,
+   "testa": [],
+   "casos": 26
+  },
+  {
+   "arquivo": "supabase/functions/geo-admin/rotation.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 90,
+   "testa": [
+    "supabase/functions/geo-admin/rotation.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/budget-error.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 55,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/geo-gateway/resolver.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/cache-headers.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 27,
+   "testa": [
+    "supabase/functions/geo-gateway/metering.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/error-monitor.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 185,
+   "testa": [
+    "supabase/functions/geo-gateway/error-monitor.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/failover.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 84,
+   "testa": [
+    "supabase/functions/geo-gateway/failover.ts",
+    "supabase/functions/geo-gateway/providers/types.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/google.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 229,
+   "testa": [
+    "supabase/functions/geo-gateway/polyline.ts",
+    "supabase/functions/geo-gateway/providers/google.ts",
+    "supabase/functions/geo-gateway/providers/types.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/mapbox.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 358,
+   "testa": [
+    "supabase/functions/geo-gateway/polyline.ts",
+    "supabase/functions/geo-gateway/providers/mapbox.ts",
+    "supabase/functions/geo-gateway/providers/types.ts"
+   ],
+   "casos": 22
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/metering.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 43,
+   "testa": [
+    "supabase/functions/geo-gateway/metering.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/polyline.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 23,
+   "testa": [
+    "supabase/functions/geo-gateway/polyline.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/rate-limit.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 44,
+   "testa": [
+    "supabase/functions/geo-gateway/rate-limit.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/geo-gateway/resolver.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 160,
+   "testa": [
+    "supabase/functions/geo-gateway/resolver.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "supabase/functions/job-worker/eta-cadence.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 135,
+   "testa": [
+    "supabase/functions/job-worker/index.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/job-worker/eta-delay.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 354,
+   "testa": [
+    "supabase/functions/job-worker/index.ts"
+   ],
+   "casos": 22
+  },
+  {
+   "arquivo": "supabase/functions/job-worker/geo-backfill-orders.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 177,
+   "testa": [
+    "supabase/functions/job-worker/index.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/job-worker/geo-freshness.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 36,
+   "testa": [
+    "supabase/functions/job-worker/index.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/job-worker/notification-bridge.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 46,
+   "testa": [
+    "supabase/functions/job-worker/index.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/job-worker/route-fixture-replay.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 115,
+   "testa": [
+    "supabase/tests/fixtures/route_curitiba.json"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/cancel-204.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 62,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/coordinates.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 172,
+   "testa": [
+    "supabase/functions/lalamove-api/coordinates.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/fetch-timeout.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 35,
+   "testa": [
+    "supabase/functions/lalamove-api/index.ts"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 120,
+   "testa": [
+    "supabase/functions/lalamove-api/geocode-fallback.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/priority-fee.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 73,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/signature.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 72,
+   "testa": [
+    "supabase/functions/lalamove-api/signature.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-gateway/route.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 160,
+   "testa": [
+    "supabase/functions/lalamove-gateway/route.ts"
+   ],
+   "casos": 18
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-token-refresh/session-renewal.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 29,
+   "testa": [
+    "supabase/functions/lalamove-token-refresh/session-renewal.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-token-refresh/snapshot-watchdog.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 141,
+   "testa": [
+    "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-token-refresh/uapi-direct.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 68,
+   "testa": [
+    "supabase/functions/lalamove-token-refresh/uapi-direct.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-uapi/import-status.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 34,
+   "testa": [
+    "supabase/functions/lalamove-uapi/import-status.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-uapi/session-health.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 48,
+   "testa": [
+    "supabase/functions/lalamove-uapi/session-health.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-uapi/statement-history.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 37,
+   "testa": [
+    "supabase/functions/lalamove-uapi/statement-history.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-uapi/statement-items.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 16,
+   "testa": [
+    "supabase/functions/lalamove-uapi/statement-items.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 109,
+   "testa": [
+    "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-webhook/replay.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 121,
+   "testa": [
+    "supabase/functions/lalamove-webhook/replay.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-webhook/security.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 273,
+   "testa": [
+    "supabase/functions/lalamove-webhook/index.ts",
+    "supabase/functions/lalamove-webhook/normalize.ts",
+    "supabase/functions/lalamove-webhook/security.ts"
+   ],
+   "casos": 28
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-webhook/signatureAggregate.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 83,
+   "testa": [
+    "supabase/functions/lalamove-webhook/signatureAggregate.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/login-guard/request.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 23,
+   "testa": [
+    "supabase/functions/login-guard/request.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/mfa-session-log/aal.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 15,
+   "testa": [
+    "supabase/functions/mfa-session-log/aal.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/new-device-alert/authorize.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 70,
+   "testa": [
+    "supabase/functions/new-device-alert/authorize.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/new-device-alert/client-ip.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 74,
+   "testa": [
+    "supabase/functions/new-device-alert/client-ip.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/passkey-login/verify.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 391,
+   "testa": [
+    "supabase/functions/passkey-login/verify.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/route-analyzer/gate.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 195,
+   "testa": [
+    "supabase/functions/route-analyzer/gate.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/send-notification/fallback.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 116,
+   "testa": [
+    "supabase/functions/send-notification/fallback-channels.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/send-notification/message-id.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 60,
+   "testa": [
+    "supabase/functions/send-notification/message-id.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/send-notification/phone-normalization.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 24,
+   "testa": [
+    "supabase/functions/_shared/phone.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/send-notification/quiet-hours.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 49,
+   "testa": [
+    "supabase/functions/send-notification/quiet-hours.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/send-notification/recipients.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 76,
+   "testa": [
+    "supabase/functions/send-notification/recipients.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/send-notification/sms-dispatch.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 87,
+   "testa": [
+    "supabase/functions/_shared/channels/sms.ts",
+    "supabase/functions/send-notification/sms-dispatch.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/send-notification/static-map.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 116,
+   "testa": [
+    "supabase/functions/send-notification/static-map.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/simulate-driver-movement/gate-simulacao.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 44,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/simulate-driver-movement/replay.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 54,
+   "testa": [
+    "supabase/functions/simulate-driver-movement/replay.ts",
+    "supabase/tests/fixtures/route_curitiba.json"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/telemetry-csp-report/report.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 84,
+   "testa": [
+    "supabase/functions/telemetry-csp-report/report.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/test-notification/resolveDestino.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 116,
+   "testa": [
+    "supabase/functions/test-notification/resolveDestino.ts",
+    "supabase/functions/test-notification/webhook.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/test-notification/webhook.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 148,
+   "testa": [
+    "supabase/functions/test-notification/webhook.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/zapp-callback/inbound-exec.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 171,
+   "testa": [
+    "supabase/functions/_shared/messaging/inbound-actions.ts",
+    "supabase/functions/_shared/messaging/inbound-event.ts",
+    "supabase/functions/zapp-callback/inbound-exec.ts",
+    "supabase/functions/zapp-callback/ledger.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/zapp-callback/ledger.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 269,
+   "testa": [
+    "supabase/functions/zapp-callback/ledger.ts",
+    "supabase/functions/zapp-callback/payload.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "supabase/functions/zapp-callback/payload.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 168,
+   "testa": [
+    "supabase/functions/zapp-callback/payload.ts"
+   ],
+   "casos": 18
+  },
+  {
+   "arquivo": "supabase/functions/zapp-callback/security.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 132,
+   "testa": [
+    "supabase/functions/zapp-callback/security.ts"
+   ],
+   "casos": 13
+  }
+ ],
+ "sql": [
+  "supabase/tests/00_stubs.sql",
+  "supabase/tests/01_functions.sql",
+  "supabase/tests/02_scenarios.sql",
+  "supabase/tests/03_fixture.sql",
+  "supabase/tests/fixtures/geo_trigger_schema.sql",
+  "supabase/tests/geo_functions.test.sql"
+ ],
+ "cobertura_por_arquivo": {
+  "scripts/ci/actions-kpi.mjs": 1,
+  "scripts/ci/branch-podaveis.mjs": 1,
+  "scripts/ci/bump-toolchain.mjs": 1,
+  "scripts/ci/bundle-budget.mjs": 1,
+  "scripts/ci/check-bundle-secrets.mjs": 1,
+  "scripts/ci/check-e2e-artifact-secrets.mjs": 1,
+  "scripts/ci/check-edge-contracts.mjs": 1,
+  "scripts/ci/check-edge-error-exposure.mjs": 1,
+  "scripts/ci/check-env-example.mjs": 1,
+  "scripts/ci/check-i18n-parity.mjs": 1,
+  "scripts/ci/check-pr-workflow-secrets.mjs": 1,
+  "scripts/ci/check-pwa-metatags.mjs": 1,
+  "scripts/ci/check-quarantine.mjs": 1,
+  "scripts/ci/check-repo-secrets.mjs": 1,
+  "scripts/ci/check-sourcemap-publico.mjs": 1,
+  "scripts/ci/check-test-inventory.mjs": 1,
+  "scripts/ci/check-workflow-pins-resolvem.mjs": 1,
+  "scripts/ci/check-workflow-pins.mjs": 1,
+  "scripts/ci/commit-msg-lint.mjs": 1,
+  "scripts/ci/fila-merge.mjs": 1,
+  "scripts/ci/gerar-matriz-edge-tabela.mjs": 1,
+  "scripts/ci/github-settings-guard.mjs": 1,
+  "scripts/ci/issue-rotativa.mjs": 1,
+  "scripts/ci/lint-ratchet.mjs": 1,
+  "scripts/ci/marcador-specs.mjs": 1,
+  "scripts/ci/redigir-relatorio.mjs": 1,
+  "scripts/ci/render-workflow-docs.mjs": 1,
+  "scripts/ci/typecheck-ratchet.mjs": 1,
+  "scripts/ci/vercel-env-baseline.mjs": 1,
+  "scripts/ci/workflow-invariants.mjs": 1,
+  "scripts/ci/workflow-test-support.mjs": 1,
+  "scripts/contratos/gerar-fixtures.ts": 1,
+  "scripts/db-audit/catalog-from-types.mjs": 1,
+  "scripts/db-audit/check-realtime-subscriptions.mjs": 1,
+  "scripts/db-audit/database-identity.mjs": 2,
+  "scripts/db-audit/manifest-lib.mjs": 2,
+  "scripts/db-audit/psql-environment.mjs": 1,
+  "scripts/db-audit/register-migration.mjs": 1,
+  "scripts/db-audit/seguranca-processo.mjs": 1,
+  "scripts/lib/build-service-worker.mjs": 1,
+  "scripts/lib/seguranca-processo.mjs": 1,
+  "scripts/qa/contraste-busca.mjs": 1,
+  "scripts/qa/contraste-tokens.mjs": 1,
+  "scripts/ui-audit/width-check.mjs": 1,
+  "scripts/vercel/verify-release-targets.mjs": 1,
+  "src/components/ErrorBoundary.tsx": 1,
+  "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
+  "src/components/alerts/AlertsDetailDialog.tsx": 1,
+  "src/components/alerts/AlertsHeader.tsx": 1,
+  "src/components/alerts/AlertsStatsCards.tsx": 1,
+  "src/components/approvals/UrgencyIndicator.tsx": 1,
+  "src/components/approvals/WaitingTimeCounter.tsx": 1,
+  "src/components/auth/ProtectedRoute.tsx": 2,
+  "src/components/dashboard/CardBoundary.tsx": 1,
+  "src/components/dashboard/OrdersTable.tsx": 1,
+  "src/components/dashboard/UAPIStatusCards.tsx": 1,
+  "src/components/drivers/AdvancedFilters.tsx": 1,
+  "src/components/lalamove/UapiOrderHistoryPanel.tsx": 1,
+  "src/components/lalamove/UapiSessionRequired.tsx": 1,
+  "src/components/lalamove/UapiStatementPanel.tsx": 1,
+  "src/components/lalamove/UapiTokenPairForm.tsx": 1,
+  "src/components/layout/Header.tsx": 2,
+  "src/components/layout/MobileBottomNav.tsx": 1,
+  "src/components/layout/header/header-utils.ts": 1,
+  "src/components/layout/sidebar-config.ts": 1,
+  "src/components/map/GoogleMapsCanvas.tsx": 1,
+  "src/components/map/LiveMap.tsx": 1,
+  "src/components/map/MapHUD.tsx": 1,
+  "src/components/map/MapHistoryPanel.tsx": 1,
+  "src/components/map/MapSearchPanel.tsx": 1,
+  "src/components/map/MapSettingsPanel.tsx": 1,
+  "src/components/map/OrderTrackingMap.tsx": 1,
+  "src/components/map/StaticMapImage.tsx": 1,
+  "src/components/map/googleLayers.ts": 1,
+  "src/components/map/hooks/useGoogleMapsLoader.ts": 1,
+  "src/components/map/hooks/useMapAlerts.ts": 1,
+  "src/components/map/hooks/useMapMarkers.ts": 3,
+  "src/components/map/hooks/useMapboxToken.ts": 1,
+  "src/components/map/hooks/useTrackingData.ts": 6,
+  "src/components/map/liveMap/LiveMapControlBar.tsx": 1,
+  "src/components/map/liveMap/LiveMapLoadingOverlay.tsx": 1,
+  "src/components/map/liveMap/LiveMapMetricsHud.tsx": 1,
+  "src/components/map/liveMap/LiveMapRasterWarning.tsx": 1,
+  "src/components/map/liveMap/LiveMapTokenError.tsx": 1,
+  "src/components/map/liveMap/useLiveMapHandlers.ts": 1,
+  "src/components/map/liveMap/useLiveMapView.ts": 1,
+  "src/components/map/mapLayers.ts": 2,
+  "src/components/map/markerFactories.ts": 1,
+  "src/components/orders/AddressAutocomplete.tsx": 1,
+  "src/components/orders/CepQuickFill.tsx": 1,
+  "src/components/orders/NewOrderDialog.tsx": 1,
+  "src/components/orders/OrderDetailModal.tsx": 1,
+  "src/components/orders/OrderGeoEvents.tsx": 1,
+  "src/components/orders/StatusTimeline.tsx": 1,
+  "src/components/orders/csvImport.ts": 1,
+  "src/components/orders/newOrder/GuardianSection.tsx": 1,
+  "src/components/orders/newOrder/QuotedStep.tsx": 1,
+  "src/components/orders/newOrder/SpecialRequestsSection.tsx": 1,
+  "src/components/orders/newOrder/constantes.ts": 1,
+  "src/components/orders/newOrder/useNewOrderForm.ts": 1,
+  "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx": 1,
+  "src/components/orders/orderDetail/OrderDetailHeader.tsx": 1,
+  "src/components/orders/orderDetail/OrderFactsCard.tsx": 1,
+  "src/components/orders/orderDetail/OrderSummarySection.tsx": 1,
+  "src/components/ui/accessible-card.tsx": 1,
+  "src/components/ui/alert-dialog.tsx": 1,
+  "src/components/ui/button.tsx": 2,
+  "src/components/ui/command.tsx": 1,
+  "src/components/ui/data-refresh-indicator.tsx": 1,
+  "src/components/ui/dialog.tsx": 1,
+  "src/components/ui/floating-action-button.tsx": 1,
+  "src/components/ui/form-field.tsx": 1,
+  "src/components/ui/icon-button.tsx": 1,
+  "src/components/ui/input.tsx": 1,
+  "src/components/ui/page-loader.tsx": 1,
+  "src/components/ui/pull-to-refresh.tsx": 1,
+  "src/components/ui/select.tsx": 1,
+  "src/components/ui/sparkline.tsx": 1,
+  "src/components/ui/tabs.tsx": 1,
+  "src/components/ui/tooltip.tsx": 3,
+  "src/components/ui/undo-toast.tsx": 1,
+  "src/contracts/schemas.generated.ts": 2,
+  "src/hooks/advancedReports/resumos.ts": 1,
+  "src/hooks/advancedReports/tipos.ts": 1,
+  "src/hooks/healthChecks.ts": 1,
+  "src/hooks/rateLimitChart.ts": 1,
+  "src/hooks/themeSettings.ts": 1,
+  "src/hooks/useActiveAlerts.ts": 2,
+  "src/hooks/useAdvancedReports.ts": 3,
+  "src/hooks/useAlertConfigurations.ts": 1,
+  "src/hooks/useAlertGrouping.ts": 1,
+  "src/hooks/useAlertSettings.ts": 1,
+  "src/hooks/useAlertsUrlState.ts": 1,
+  "src/hooks/useAnalyticsData.ts": 1,
+  "src/hooks/useApprovalActions.ts": 1,
+  "src/hooks/useAuth.tsx": 1,
+  "src/hooks/useCacheViews.ts": 1,
+  "src/hooks/useCachedStats.ts": 1,
+  "src/hooks/useCommandPaletteSearch.ts": 1,
+  "src/hooks/useContractVersionUsage.ts": 1,
+  "src/hooks/useContractVersionUsageMonthly.ts": 1,
+  "src/hooks/useCronJobsHealth.ts": 1,
+  "src/hooks/useDashboardStats.ts": 1,
+  "src/hooks/useDeliveryMetrics.ts": 1,
+  "src/hooks/useDrivers.ts": 1,
+  "src/hooks/useErrorLogs.ts": 1,
+  "src/hooks/useEvaluateDriver.ts": 1,
+  "src/hooks/useFeatureFlags.ts": 1,
+  "src/hooks/useGeo.ts": 2,
+  "src/hooks/useGeoAdmin.ts": 2,
+  "src/hooks/useGeoSearch.ts": 1,
+  "src/hooks/useIncidents.ts": 1,
+  "src/hooks/useLalamove.ts": 1,
+  "src/hooks/useLalamoveQuota.ts": 1,
+  "src/hooks/useLalamoveUapi.ts": 1,
+  "src/hooks/useListaProgressiva.ts": 1,
+  "src/hooks/useLoginLockout.ts": 1,
+  "src/hooks/useMFA.ts": 1,
+  "src/hooks/useMapProviderPolicy.ts": 1,
+  "src/hooks/useMapSettings.ts": 2,
+  "src/hooks/useMapbox.ts": 2,
+  "src/hooks/useMessaging.ts": 2,
+  "src/hooks/useMetrics.ts": 1,
+  "src/hooks/useNotificationHistory.ts": 2,
+  "src/hooks/usePendingApprovals.ts": 1,
+  "src/hooks/usePermissions.ts": 1,
+  "src/hooks/usePredictiveAnalysis.ts": 1,
+  "src/hooks/useRateLimiting.ts": 1,
+  "src/hooks/useRealtimeSubscriptions.ts": 2,
+  "src/hooks/useRecentOrders.ts": 3,
+  "src/hooks/useRegionResolver.ts": 1,
+  "src/hooks/useReportPresets.ts": 1,
+  "src/hooks/useRiskRules.ts": 1,
+  "src/hooks/useSLAMetrics.ts": 1,
+  "src/hooks/useSLOMetrics.ts": 3,
+  "src/hooks/useSidebarCounts.ts": 1,
+  "src/hooks/useTestNotification.ts": 1,
+  "src/hooks/useTrackingHistory.ts": 1,
+  "src/hooks/useWebhookEvents.ts": 1,
+  "src/i18n/index.ts": 2,
+  "src/integrations/supabase/client.ts": 16,
+  "src/lib/activeDeliveries.ts": 3,
+  "src/lib/alertRuleChannel.ts": 1,
+  "src/lib/approach.ts": 2,
+  "src/lib/authRedirect.ts": 1,
+  "src/lib/bitrix-config.ts": 1,
+  "src/lib/cep.ts": 1,
+  "src/lib/deliveryDuration.ts": 1,
+  "src/lib/driverFiltersUrl.ts": 1,
+  "src/lib/edge-error.ts": 1,
+  "src/lib/exportExcel.ts": 1,
+  "src/lib/exportUtils.ts": 1,
+  "src/lib/format.ts": 1,
+  "src/lib/geo-gateway.ts": 6,
+  "src/lib/html.ts": 2,
+  "src/lib/ipValidation.ts": 1,
+  "src/lib/lalamoveCatalog.ts": 5,
+  "src/lib/lalamoveErrors.ts": 1,
+  "src/lib/lalamoveGuards.ts": 1,
+  "src/lib/lalamoveOrderEdit.ts": 2,
+  "src/lib/lalamoveReasons.ts": 1,
+  "src/lib/lalamoveTimeline.ts": 2,
+  "src/lib/lalamoveUapiPayload.ts": 1,
+  "src/lib/lalamoveValidation.ts": 1,
+  "src/lib/localDay.ts": 1,
+  "src/lib/money.ts": 1,
+  "src/lib/onTimeRate.ts": 1,
+  "src/lib/orderErrors.ts": 1,
+  "src/lib/orderSearch.ts": 1,
+  "src/lib/permissionKey.ts": 1,
+  "src/lib/phone.ts": 1,
+  "src/lib/postMessage.ts": 1,
+  "src/lib/postgrest.ts": 2,
+  "src/lib/previewHosts.ts": 1,
+  "src/lib/queryKeys.ts": 1,
+  "src/lib/realtimeTopic.ts": 1,
+  "src/lib/riskLevel.ts": 1,
+  "src/lib/roleAssignment.ts": 1,
+  "src/lib/roles.ts": 2,
+  "src/lib/shortcuts.ts": 1,
+  "src/lib/statusPalette.ts": 1,
+  "src/lib/uapiErrors.ts": 3,
+  "src/lib/uapiSnapshot.ts": 1,
+  "src/lib/uapiStatement.ts": 1,
+  "src/lib/urgency.ts": 1,
+  "src/lib/utils.ts": 1,
+  "src/lib/wcag.ts": 1,
+  "src/pages/AdminTelemetriaPage.tsx": 1,
+  "src/pages/AdvancedReportsPage.tsx": 1,
+  "src/pages/AlertsPage.tsx": 1,
+  "src/pages/ApprovalsPage.tsx": 1,
+  "src/pages/AuthPage.tsx": 1,
+  "src/pages/Bitrix24Page.tsx": 1,
+  "src/pages/ContactsPage.tsx": 1,
+  "src/pages/DashboardRedesigned.tsx": 1,
+  "src/pages/DriversPage.tsx": 1,
+  "src/pages/ExternalDataPage.tsx": 1,
+  "src/pages/GeoBlockingPage.tsx": 1,
+  "src/pages/LiveMapPage.tsx": 1,
+  "src/pages/MessagingSettingsPage.tsx": 1,
+  "src/pages/NotificationHistoryPage.tsx": 1,
+  "src/pages/OrdersPage.tsx": 1,
+  "src/pages/PerformanceDashboardPage.tsx": 1,
+  "src/pages/PermissionsPage.tsx": 1,
+  "src/pages/ResetPasswordPage.tsx": 1,
+  "src/pages/RiskRulesPage.dialogs.tsx": 1,
+  "src/pages/RolesPage.tsx": 1,
+  "src/pages/SLODashboardPage.tsx": 1,
+  "src/pages/SystemHealthPage.tsx": 1,
+  "src/pages/advancedReports/ReportsComparisonCard.tsx": 1,
+  "src/pages/advancedReports/ReportsCostTab.tsx": 1,
+  "src/pages/advancedReports/ReportsFilters.tsx": 1,
+  "src/pages/advancedReports/ReportsGeographyTab.tsx": 1,
+  "src/pages/advancedReports/ReportsHeader.tsx": 1,
+  "src/pages/advancedReports/ReportsPerformanceTab.tsx": 1,
+  "src/pages/advancedReports/StatsCards.tsx": 1,
+  "src/pages/advancedReports/constantes.ts": 1,
+  "src/pages/alert-configurations/AlertConfigCard.tsx": 1,
+  "src/pages/ip-whitelist/IPWhitelistDialogs.tsx": 1,
+  "src/pages/mapsSettings/GeoFunctionMatrix.tsx": 1,
+  "src/pages/mapsSettings/GeoParityCard.tsx": 1,
+  "src/pages/mapsSettings/GeoUsageCards.tsx": 1,
+  "src/pages/reports/useReportData.ts": 1,
+  "src/types/index.ts": 5,
+  "src/types/lalamove.ts": 5,
+  "src/utils/timeUtils.ts": 1,
+  "src/utils/webVitals.ts": 1,
+  "supabase/functions/_shared/alert-rule.ts": 1,
+  "supabase/functions/_shared/auth.ts": 1,
+  "supabase/functions/_shared/bitrix24-domain.ts": 1,
+  "supabase/functions/_shared/bitrix24-oauth-state.ts": 1,
+  "supabase/functions/_shared/bitrix24-token.ts": 1,
+  "supabase/functions/_shared/channels/sms.ts": 2,
+  "supabase/functions/_shared/channels/whatsapp-test.ts": 1,
+  "supabase/functions/_shared/channels/zapp.ts": 1,
+  "supabase/functions/_shared/contract.ts": 3,
+  "supabase/functions/_shared/cors.ts": 1,
+  "supabase/functions/_shared/escalationDedup.ts": 1,
+  "supabase/functions/_shared/geo-precision.ts": 1,
+  "supabase/functions/_shared/guardian-freshness.ts": 1,
+  "supabase/functions/_shared/http.ts": 1,
+  "supabase/functions/_shared/httpTimeout.ts": 1,
+  "supabase/functions/_shared/lalamove-rate-limits.ts": 1,
+  "supabase/functions/_shared/messaging/auto-notices.ts": 1,
+  "supabase/functions/_shared/messaging/dispatch.ts": 1,
+  "supabase/functions/_shared/messaging/inbound-actions.ts": 2,
+  "supabase/functions/_shared/messaging/inbound-event.ts": 2,
+  "supabase/functions/_shared/messaging/inbound.ts": 2,
+  "supabase/functions/_shared/messaging/notify-driver.ts": 1,
+  "supabase/functions/_shared/messaging/registry.ts": 2,
+  "supabase/functions/_shared/messaging/router.ts": 4,
+  "supabase/functions/_shared/orderStatus.ts": 1,
+  "supabase/functions/_shared/phone.ts": 2,
+  "supabase/functions/_shared/risk.ts": 1,
+  "supabase/functions/_shared/schemas.ts": 4,
+  "supabase/functions/_shared/specialRequests.ts": 1,
+  "supabase/functions/_shared/template.ts": 1,
+  "supabase/functions/_shared/vehicleType.ts": 1,
+  "supabase/functions/bitrix24-process-queue/concurrency.ts": 1,
+  "supabase/functions/check-driver-alerts/index.ts": 1,
+  "supabase/functions/check-external-api/cache.ts": 1,
+  "supabase/functions/check-external-api/classify.ts": 1,
+  "supabase/functions/evaluate-driver/risk.ts": 1,
+  "supabase/functions/geo-admin/rotation.ts": 1,
+  "supabase/functions/geo-gateway/error-monitor.ts": 1,
+  "supabase/functions/geo-gateway/failover.ts": 1,
+  "supabase/functions/geo-gateway/metering.ts": 2,
+  "supabase/functions/geo-gateway/polyline.ts": 3,
+  "supabase/functions/geo-gateway/providers/google.ts": 1,
+  "supabase/functions/geo-gateway/providers/mapbox.ts": 1,
+  "supabase/functions/geo-gateway/providers/types.ts": 3,
+  "supabase/functions/geo-gateway/rate-limit.ts": 1,
+  "supabase/functions/geo-gateway/resolver.ts": 2,
+  "supabase/functions/job-worker/index.ts": 5,
+  "supabase/functions/lalamove-api/coordinates.ts": 1,
+  "supabase/functions/lalamove-api/geocode-fallback.ts": 1,
+  "supabase/functions/lalamove-api/index.ts": 1,
+  "supabase/functions/lalamove-api/signature.ts": 1,
+  "supabase/functions/lalamove-gateway/route.ts": 1,
+  "supabase/functions/lalamove-token-refresh/session-renewal.ts": 1,
+  "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts": 1,
+  "supabase/functions/lalamove-token-refresh/uapi-direct.ts": 1,
+  "supabase/functions/lalamove-uapi/import-status.ts": 1,
+  "supabase/functions/lalamove-uapi/session-health.ts": 1,
+  "supabase/functions/lalamove-uapi/statement-history.ts": 1,
+  "supabase/functions/lalamove-uapi/statement-items.ts": 1,
+  "supabase/functions/lalamove-webhook/index.ts": 1,
+  "supabase/functions/lalamove-webhook/normalize.ts": 1,
+  "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": 1,
+  "supabase/functions/lalamove-webhook/replay.ts": 1,
+  "supabase/functions/lalamove-webhook/security.ts": 1,
+  "supabase/functions/lalamove-webhook/signatureAggregate.ts": 1,
+  "supabase/functions/login-guard/request.ts": 1,
+  "supabase/functions/mfa-session-log/aal.ts": 1,
+  "supabase/functions/new-device-alert/authorize.ts": 1,
+  "supabase/functions/new-device-alert/client-ip.ts": 1,
+  "supabase/functions/passkey-login/verify.ts": 1,
+  "supabase/functions/route-analyzer/gate.ts": 1,
+  "supabase/functions/send-notification/fallback-channels.ts": 1,
+  "supabase/functions/send-notification/message-id.ts": 1,
+  "supabase/functions/send-notification/quiet-hours.ts": 1,
+  "supabase/functions/send-notification/recipients.ts": 1,
+  "supabase/functions/send-notification/sms-dispatch.ts": 1,
+  "supabase/functions/send-notification/static-map.ts": 1,
+  "supabase/functions/simulate-driver-movement/replay.ts": 1,
+  "supabase/functions/telemetry-csp-report/report.ts": 1,
+  "supabase/functions/test-notification/resolveDestino.ts": 1,
+  "supabase/functions/test-notification/webhook.ts": 2,
+  "supabase/functions/zapp-callback/inbound-exec.ts": 1,
+  "supabase/functions/zapp-callback/ledger.ts": 2,
+  "supabase/functions/zapp-callback/payload.ts": 2,
+  "supabase/functions/zapp-callback/security.ts": 1,
+  "supabase/tests/fixtures/route_curitiba.json": 2
+ },
+ "sem_teste": {
+  "telas": [
+   "src/pages/AlertConfigurationsPage.tsx",
+   "src/pages/AnalyticsDashboardPage.tsx",
+   "src/pages/CacheMonitoringPage.tsx",
+   "src/pages/DeliveryMetricsPage.tsx",
+   "src/pages/ErrorMonitoringPage.tsx",
+   "src/pages/EvaluationsPage.tsx",
+   "src/pages/ForgotPasswordPage.tsx",
+   "src/pages/HeatmapPage.tsx",
+   "src/pages/IPWhitelistPage.tsx",
+   "src/pages/IncidentsPage.tsx",
+   "src/pages/JobQueuePage.tsx",
+   "src/pages/LalamoveOperationsPage.tsx",
+   "src/pages/LalamoveQuotaPage.tsx",
+   "src/pages/LalamoveSettingsPage.tsx",
+   "src/pages/MFAEnrollPage.tsx",
+   "src/pages/MFAVerifyPage.tsx",
+   "src/pages/MapToolsPage.tsx",
+   "src/pages/MapsSettingsPage.tsx",
+   "src/pages/MetricsPage.tsx",
+   "src/pages/NotFound.tsx",
+   "src/pages/PasswordResetApprovalsPage.tsx",
+   "src/pages/ProfilePage.tsx",
+   "src/pages/RateLimitDashboardPage.tsx",
+   "src/pages/ReportsPage.tsx",
+   "src/pages/RiskRulesPage.tsx",
+   "src/pages/SLADashboardPage.tsx",
+   "src/pages/SecurityDashboardPage.tsx",
+   "src/pages/SettingsPage.tsx",
+   "src/pages/UAPISettingsPage.tsx",
+   "src/pages/UnauthorizedPage.tsx",
+   "src/pages/UserPreferencesPage.tsx",
+   "src/pages/WebhooksPage.tsx"
+  ],
+  "hooks": [
+   "scripts/ai-context/cenarios.mjs",
+   "src/components/alerts/AlertsAdvanced.tsx",
+   "src/components/map/hooks/useClusterMarkers.ts",
+   "src/components/map/hooks/useTrackingTrails.ts",
+   "src/components/map/liveMap/useLiveMapState.ts",
+   "src/components/map/liveMap/useMapLayers.ts",
+   "src/components/map/liveMap/useMapSelection.ts",
+   "src/components/orders/newOrder/useNewOrderController.ts",
+   "src/components/orders/newOrder/useOrderSubmission.ts",
+   "src/components/orders/orderDetail/useDriverEvaluation.ts",
+   "src/components/orders/orderDetail/useOrderActionsController.ts",
+   "src/components/orders/orderDetail/useOrderDetailData.ts",
+   "src/components/ui/contextual-hints.tsx",
+   "src/components/ui/keyboard-shortcuts-help.tsx",
+   "src/hooks/use-mobile.tsx",
+   "src/hooks/useAccessibility.tsx",
+   "src/hooks/useAccessibilitySettings.ts",
+   "src/hooks/useAchievementsSystem.tsx",
+   "src/hooks/useApprovalRealtime.ts",
+   "src/hooks/useAuthLogs.ts",
+   "src/hooks/useBitrix24.ts",
+   "src/hooks/useContacts.ts",
+   "src/hooks/useContextualHints.ts",
+   "src/hooks/useContractV1SunsetReadiness.ts",
+   "src/hooks/useDataRefresh.ts",
+   "src/hooks/useDebouncedValue.ts",
+   "src/hooks/useDeliveryHeatmapData.ts",
+   "src/hooks/useDeviceDetection.ts",
+   "src/hooks/useDriverEvaluations.ts",
+   "src/hooks/useExternalData.ts",
+   "src/hooks/useFocusOnMount.ts",
+   "src/hooks/useFuseSearch.ts",
+   "src/hooks/useGlobalUndo.tsx",
+   "src/hooks/useJobQueue.ts",
+   "src/hooks/usePasswordResetActions.ts",
+   "src/hooks/usePrefetch.ts",
+   "src/hooks/usePushNotifications.ts",
+   "src/hooks/useQueryTelemetry.ts",
+   "src/hooks/useQuotationExpiry.ts",
+   "src/hooks/useRole.ts",
+   "src/hooks/useScheduledTheme.ts",
+   "src/hooks/useSearchParamsState.ts",
+   "src/hooks/useSecurityPushNotifications.ts",
+   "src/hooks/useServiceWorker.ts",
+   "src/hooks/useSoundSettings.ts",
+   "src/hooks/useSystemHealth.ts",
+   "src/hooks/useSystemHealthExpanded.ts",
+   "src/hooks/useTheme.ts",
+   "src/hooks/useUAPI.ts",
+   "src/hooks/useUserDevices.ts",
+   "src/hooks/useWebAuthn.ts",
+   "src/hooks/useWebhookSecurityMetrics.ts",
+   "src/pages/dashboard/useDashboardDerived.ts",
+   "src/pages/drivers/useDriversPageController.tsx",
+   "src/pages/mapsSettings/useMapsSettingsController.ts"
+  ],
+  "edges": [
+   "bitrix24-oauth-callback",
+   "bitrix24-sync",
+   "dp-sync",
+   "escalate-alerts",
+   "external-companies",
+   "get-mapbox-token",
+   "llm-wh",
+   "mcp-query",
+   "rotate-tokens",
+   "singu-sync"
+  ],
+  "servicos": [
+   "src/services/errorMonitoring.ts",
+   "src/services/evaluations.ts",
+   "src/services/geoBlocks.ts",
+   "src/services/ipWhitelist.ts",
+   "src/services/passwordResetRequests.ts",
+   "src/services/reportData.ts",
+   "src/services/rolePermissions.ts"
+  ]
+ }
+}

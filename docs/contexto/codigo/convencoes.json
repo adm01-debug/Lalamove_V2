@@ -1,0 +1,114 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 1,
+ "onde_ficam": {
+  "telas": [
+   "src/pages (53)"
+  ],
+  "componentes": [
+   "src/components (183)",
+   "src/pages (121)",
+   "src/hooks (3)"
+  ],
+  "hooks": [
+   "src/hooks (90)",
+   "src/components (25)",
+   "src/pages (4)"
+  ],
+  "servicos_logica": [
+   "src/lib (55)",
+   "src/integrations (21)",
+   "src/services (7)"
+  ],
+  "testes": [
+   "co-localizado (__tests__) (141)",
+   "supabase/functions/<edge> (98)",
+   "co-localizado (*.test) (56)"
+  ],
+  "edge_functions": "supabase/functions",
+  "migrations": "supabase/migrations",
+  "scripts": [
+   "scripts/ci (35)",
+   "scripts/db-audit (20)",
+   "scripts/inventario (5)"
+  ],
+  "rotas": [
+   "src/App.tsx"
+  ],
+  "menu": [
+   "src/components/layout/MobileBottomNav.tsx",
+   "src/components/layout/sidebar-config.ts",
+   "src/lib/shortcuts.ts"
+  ],
+  "docs": [
+   "docs (37)",
+   "(raiz) (5)",
+   ".github (1)"
+  ]
+ },
+ "nomenclatura": {
+  "componentes": "PascalCase (79%)",
+  "hooks": "use + PascalCase",
+  "servicos": "camelCase (74%)",
+  "edge_functions": "kebab-case (100%)",
+  "tabelas": "snake_case (95%)"
+ },
+ "barrels_index": 4,
+ "extensao_componentes": [
+  ".tsx (308)"
+ ],
+ "alias_imports": {
+  "(raiz)": {
+   "@/": "src/"
+  }
+ },
+ "commits": {
+  "convencao": "conventional commits validados por scripts/ci/commit-msg-lint.mjs (sem hook commit-msg instalado)",
+  "tipos_aceitos": [
+   "build",
+   "chore",
+   "ci",
+   "docs",
+   "feat",
+   "fix",
+   "perf",
+   "refactor",
+   "revert",
+   "security",
+   "style",
+   "test"
+  ],
+  "exemplos": [
+   "refactor(mapa): extrai o clustering do useMapMarkers para useClusterMarkers (etapa 169) (#875)",
+   "feat(mapa): fallback de polling 15 s quando o canal realtime cai (etapa 84) — recupera PR #852 perdida em base não mergeada (#874)",
+   "refactor(hooks): quebra useMapbox (506 linhas) em types e helpers (etapa 169) (#873)",
+   "refactor(alertas): quebra AlertsAdvanced (510 linhas) em quatro componentes (etapa 169) (#872)",
+   "refactor: extrai helpers de camada de useMapMarkers (542 linhas) (#869)"
+  ]
+ },
+ "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+ "codeowners": null,
+ "contributing": "docs/CONTRIBUTING.md",
+ "instrucoes_agentes": [
+  ".hermes.md",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "docs/agentes/banco.md",
+  "docs/agentes/deploy.md",
+  "docs/agentes/github-ci.md",
+  "docs/agentes/lalamove-api.md",
+  "docs/agentes/mapa-repo.md",
+  "docs/agentes/mensageria.md",
+  "docs/agentes/pendencias-dono.md",
+  "docs/agentes/regras-dominio.md"
+ ],
+ "typescript": {
+  "strict": true,
+  "noImplicitAny": true,
+  "tsconfigs": [
+   "tsconfig.app.json",
+   "tsconfig.json",
+   "tsconfig.node.json"
+  ]
+ }
+}
