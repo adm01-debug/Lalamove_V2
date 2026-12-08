@@ -329,15 +329,20 @@ export interface TestMessageResult {
  * provedor recusa, para o operador ler o motivo; so falha de transporte vira
  * erro de mutation.
  */
+/** Payload do botao "enviar teste" — validado contra o schema da edge na etapa 43. */
+export function payloadTestWhatsApp(phone: string, alertType?: string) {
+  return {
+    channel: 'whatsapp' as const,
+    alertType: alertType ?? 'TESTE_PAINEL',
+    recipients: [phone],
+  };
+}
+
 export function useSendTestWhatsApp() {
   return useMutation({
     mutationFn: async (input: { phone: string; alertType?: string }): Promise<TestMessageResult> => {
       const { data, error } = await supabase.functions.invoke('test-notification', {
-        body: {
-          channel: 'whatsapp',
-          alertType: input.alertType ?? 'TESTE_PAINEL',
-          recipients: [input.phone],
-        },
+        body: payloadTestWhatsApp(input.phone, input.alertType),
       });
       if (error) throw new Error(error.message || 'Falha ao chamar test-notification');
       const result = data as TestMessageResult | null;
