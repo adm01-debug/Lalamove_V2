@@ -6,7 +6,7 @@ export type GeoBlock = Database['public']['Tables']['geo_blocks']['Row'];
 export async function listGeoWhitelist(): Promise<GeoBlock[]> {
   const { data, error } = await supabase
     .from('geo_blocks')
-    .select('*')
+    .select('block_type,blocked_by,country_code,country_name,created_at,expires_at,id,is_blocked,reason,updated_at')
     .eq('is_blocked', false)
     .order('country_name', { ascending: true });
   if (error) throw error;

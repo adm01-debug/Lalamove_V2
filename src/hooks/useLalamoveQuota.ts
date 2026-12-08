@@ -96,7 +96,7 @@ export function useLalamoveQuota(): UseLalamoveQuotaResult {
         fetchCounts(since),
         supabase
           .from('lalamove_rate_limits')
-          .select('*')
+          .select('attempts,created_at,endpoint,id,limit_remaining,limit_reset_at,limit_total,method,raw_headers,request_id,status,usage_ratio')
           .gte('created_at', since)
           .order('created_at', { ascending: false })
           .limit(SAMPLE_LIMIT),

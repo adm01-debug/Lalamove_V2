@@ -116,7 +116,7 @@ export const useMapSettings = create<MapSettingsState>()(
 
           const { data, error } = await supabase
             .from('map_settings_overrides')
-            .select('*')
+            .select('context_key,created_at,geofence_radius,id,off_route_threshold,stopped_threshold,updated_at,user_id')
             .eq('context_key', contextKey)
             .eq('user_id', user.id)
             .maybeSingle();

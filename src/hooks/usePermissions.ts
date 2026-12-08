@@ -48,7 +48,7 @@ export function usePermissions() {
       if (!user?.id) return [];
       const { data, error } = await supabase
         .from('user_roles')
-        .select('*')
+        .select('assigned_at,assigned_by,created_at,expires_at,id,is_active,notes,role,updated_at,user_id')
         .eq('user_id', user.id)
         .eq('is_active', true)
         // Mesmo predicado de `public.has_role()` (migration 20260712210653:12-14):
@@ -85,7 +85,7 @@ export function usePermissions() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('permissions')
-        .select('*')
+        .select('action,created_at,description,id,module,name')
         .order('module', { ascending: true });
       
       if (error) throw error;
