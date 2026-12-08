@@ -918,9 +918,14 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 - [x] `liveMap/useLiveMapState` (refs e estados), `useLiveMapView` (token, frota, alertas, histórico, markers, derivados), `useMapLayers` (Mapbox, estilo, raster, trâfego), `useMapSelection` (follow, geofence, playback, rota, rastro), `useLiveMapHandlers` + 7 componentes de camada; o componente só compõe.
 - **Evidência:** `LiveMap.tsx` caiu de 731 para **178 linhas** (`wc -l`); `npx vitest run src/components/map` → **127 passed / 16 arquivos**; `tsc -p tsconfig.app.json --noEmit` limpo; `node scripts/inventario/gerar-rotas.mjs --check` → "em dia".
 
-### 169 — [F] Quebrar `MapsSettingsPage` (963), `AdvancedReportsPage` (749), `AlertsPage` (601), `useAdvancedReports` (538)
-- [ ] Um arquivo por seção/aba; hooks de dados separados da apresentação.
-- **Evidência:** `find src -name "*.tsx" | xargs wc -l | awk '$1>500'` retorna 0.
+### 169 — [F] Quebrar `MapsSettingsPage` (963), `AdvancedReportsPage` (749), `AlertsPage` (601), `useAdvancedReports` (538) — ✅
+- [x] Um arquivo por seção/aba; hooks de dados separados da apresentação. As quatro telas citadas já tinham caído em etapas anteriores; o critério do plano foi então aplicado à árvore inteira, arquivo por arquivo, em PRs separadas (uma por arquivo, cada uma com `tsc -b`, `eslint`, `vitest`, `build`, `bundle-budget`, `gerar-rotas` e `lint-ratchet`):
+  - `src/pages/RolesPage.tsx` 520 → **393** (`pages/roles/`: `roleConfig`, `RoleStatsCards`, `RoleHierarchyCard`, `AddUserDialog`, `RevokeRoleDialog`) — PR #870;
+  - `src/components/dashboard/OrdersTable.tsx` 519 → **117** (`dashboard/ordersTable/`: `config`, `OrderCard`, `OrderPreviewCard`, `OrdersTableDesktop`) — PR #871;
+  - `src/components/alerts/AlertsAdvanced.tsx` 510 → **9** (`alerts/alertsAdvanced/`: `BulkActionsBar`, `AlertGroupHeader`, `AlertListItem`, `AlertsToolbar`) — PR #872;
+  - `src/components/map/hooks/useMapMarkers.ts` 542 → **423** (`map/hooks/mapLayerHelpers.ts` + `map/hooks/useClusterMarkers.ts`) — PRs #869 e #875;
+  - `src/hooks/useMapbox.ts` 506 → **316** (`hooks/mapbox/types.ts` com as 18 interfaces + `hooks/mapbox/helpers.ts`) — PR #873.
+- **Evidência:** `git ls-tree -r --name-only origin/main -- src | grep -E '\.tsx?$'` medido com `git show origin/main:<arquivo> | wc -l` devolve **1** arquivo acima de 500: `src/contracts/schemas.generated.ts` (1142), **gerado** por script a partir do schema do Supabase (não é código escrito à mão, então fica fora do critério). Nenhum arquivo escrito por humano passa de 500 linhas.
 
 ### 170 — [F] Remover código morto — ✅ (3 ligados, 1 removido, resto já não existia)
 - [x] **Medição real:** `ts-prune` é ruidoso (marca export usado só no próprio módulo). Medido por arquivo — "nenhum outro arquivo em `src` referencia o nome do módulo, nem por `import()` dinâmico":
