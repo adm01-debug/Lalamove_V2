@@ -432,8 +432,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `rg -L "isError|error" $(rg -l "useQuery" src/pages)` retorna 0 arquivos.
 
 ### 78 — [F] Mutations invalidam as queries certas
-- [ ] Auditar `useMutation` sem `onSuccess → invalidateQueries` (`rg -n "useMutation" src -A8 | rg -v invalidate`); chaves centralizadas em `src/lib/queryKeys.ts`.
+- [x] Auditar `useMutation` sem `onSuccess → invalidateQueries` (`rg -n "useMutation" src -A8 | rg -v invalidate`); chaves centralizadas em `src/lib/queryKeys.ts`.
 - **Evidência:** criar pedido atualiza a lista sem F5.
+  **Entregue:** a auditoria sobrou com 4 arquivos; 3 eram falso positivo (`useMapbox`/`useGeo` mutam rota e matriz, sem cache a invalidar, e `useTestNotification` é teste). O bug real era `OrderActions.tsx`: trocar motorista, cancelar e mudar prioridade chamavam a `lalamove-api` e o pedido continuava com o status antigo na tela até F5. As três mutations passaram a chamar `invalidarPedido(orderId)` (via `useCallback`, usando a fabrica `qk` de `src/lib/queryKeys.ts`), que invalida `qk.recentOrders.all()`, `qk.orders.all()`, `['order-stats']`, `['llm','order',id]`, `['order-status-history',id]` e `['order-geo-events',id]`; `handleFleetAction` invalida `qk.uapi.all()`. `onSuccess: (_data, vars)` garante que cada chamada invalida o pedido da propria mutation. Guarda em `src/components/orders/orderDetail/__tests__/OrderActions.invalidacao.test.ts` — os 3 testes reprovam no arquivo de `main` (sem `invalidarPedido`) e passam com a correcao.
 
 ### 79 — [F] Tipos gerados cobrem `runtime_error_logs` e telemetria
 - [ ] Regerar `src/integrations/supabase/types.ts` (CLI `supabase gen types`) e trocar os `fetch` REST crus de `AdminTelemetriaPage.tsx:81` e `errorMonitoring.ts:64` por `supabase.from(...)` tipado.
@@ -713,7 +714,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** teste que falha ao registrar duas vezes o mesmo atalho.
 
 ### 134 — [T] axe no e2e
-- [ ] `@axe-core/playwright` em `e2e/a11y.e2e.ts` para `/auth`, `/dashboard`, `/orders`, `/live-map`, `/approvals`, `/settings`; falha em violações `serious`/`critical`.
+- [x] `@axe-core/playwright` em `e2e/a11y.e2e.ts` para `/auth`, `/dashboard`, `/orders`, `/live-map`, `/approvals`, `/settings`; falha em violações `serious`/`critical`.
+    **Entregue:** `e2e/a11y.e2e.ts` — `@axe-core/playwright@^4.13.0` já estava no `package.json` e instalado, mas nenhum spec o usava. Auditoria com `withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa'])` nas 6 rotas, reprovando só `serious`/`critical` (impactos menores são anexados, não quebram o build), com `aguardarTela()` (espera `role=main` visível e nenhum `.skeleton`/`[data-loading="true"]`) e o JSON das violações anexado ao relatório do Playwright. Rotas autenticadas usam `abrirFluxo`/`exigirAcesso` de `e2e/helpers/fluxo.ts` (sessão sintética); sem acesso ao tenant o teste é `skip`, não falso verde.
+    **Verificado:** 6/6 verdes localmente. Controle negativo: injetando `<img>` sem `alt` e `<button>` vazio no `main`, o mesmo builder acusa `image-alt` e `button-name` — prova que a auditoria lê o DOM real e não passa por vacuidade (22 regras passavam, 0 violações, antes da injeção).
 - **Evidência:** spec verde no CI.
 
 ### 135 — [x] [F] Modo alto contraste e tema respeitam o SO
@@ -1014,9 +1017,12 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
 | 08/12/2026 | 106/190 | Etapa 133 (registro unico dos atalhos, sem `Ctrl+K` fantasma) e 138 (fachada `src/lib/masks.ts` + mascara de moeda no bonus de prioridade) entregues. Em revisao: 135 (alto contraste pedido pelo SO) e 116/132/114 (autofocus, tabela de atalhos, formularios). Restam os blocos de formularios (136-137), paginacao (106) e a quebra dos componentes grandes (166-169). |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
+| 08/12/2026 | 106/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 106, 107, 134, 138 em PR aberta. |
+| 09/12/2026 | 107/190 | axe no e2e: `e2e/a11y.e2e.ts` audita 6 rotas e falha em `serious`/`critical` (etapa 134) |
 | 08/12/2026 | 106/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 107, 134, 138 em PR aberta. |
 | 08/12/2026 | 106/190 | Etapa 106 entregue: 35 consultas com `select('*')` de `src/hooks` e `src/services` passaram a colunas explicitas, com poda real em `lalamove_orders` (72 -> 8 colunas) e no relatorio de motoristas (36 -> 1). Guarda `scripts/db-audit/select-star.test.mjs` impede reintroducao; `vitest` completo 182 arquivos / 1941 testes verdes. Restam os blocos de formularios (136-137), service worker (105) e a quebra dos componentes grandes (166-169). |
 | 09/12/2026 | 107/190 | mapa estático: `Cache-Control` no gateway + cache de 7 dias no cliente + `srcset`/placeholder (etapa 107) |
 | 08/12/2026 | 107/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 106, 107, 134, 138 em PR aberta. |
 | 09/12/2026 | 108/190 | Etapa 105 entregue: `sw.js` versionado por `__BUILD_ID__` (deploy novo gera worker novo), hosts de preview numa fonte unica (`src/lib/previewHosts.ts`), `stale-while-revalidate` para asset com hash e API (`/functions/`, `/rest/`, `/api/`) fora do cache (`networkOnly`); hook faz `registration.update()` a cada 60 s. |
+| 09/12/2026 | 109/190 | Etapa 78 entregue: as tres mutations de `OrderActions` (trocar motorista, cancelar, prioridade) chamavam a `lalamove-api` e deixavam o pedido com o status velho na tela; agora invalidam `qk.recentOrders`, `qk.orders`, `order-stats`, detalhe/LLM, historico de status e eventos geo do pedido. Os outros 3 arquivos com `useMutation` sem invalidacao eram falso positivo (mutations de rota/matriz do mapa e hook de teste). Guarda reprova contra o arquivo da `main`. |
 | 09/12/2026 | 110/190 | Etapa 104 entregue: os dialogs grandes (`OrderDetailModal`, `NewOrderDialog`) so montam na primeira abertura — o chunk nao baixa mais para quem so olhou a lista — e o `Suspense` mostra o skeleton do dialog em vez de tela vazia. |
