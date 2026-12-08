@@ -6,7 +6,6 @@ import { useTheme, ThemeMode } from '@/hooks/useTheme';
 import { useActiveAlerts, useAlertActions } from '@/hooks/useActiveAlerts';
 import { getDisplayName } from '@/lib/user-display';
 import { toast } from 'sonner';
-import { motion, AnimatePresence } from 'framer-motion';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
@@ -128,12 +127,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
           {/* Back Button & Title Section */}
           <div className="flex items-center gap-2 md:gap-4 min-w-0">
             <BackButton variant="ghost" size="icon" className="h-10 w-10" />
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.3 }}
-            className="flex items-center gap-2 md:gap-3 min-w-0"
-          >
+          <div className="flex items-center gap-2 md:gap-3 min-w-0 animate-fade-in">
             <div className="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 via-accent/20 to-info/20 items-center justify-center border border-primary/20 shadow-lg shadow-primary/5 shrink-0">
               <Sparkles className="w-5 h-5 text-primary" />
             </div>
@@ -145,19 +139,14 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                 <p title={subtitle} className="text-xs md:text-sm text-muted-foreground truncate hidden sm:block">{subtitle}</p>
               )}
             </div>
-            </motion.div>
           </div>
         </div>
+      </div>
 
-        {/* Right section: Actions */}
+      {/* Right section: Actions */}
         <div className="flex items-center gap-1.5 md:gap-3 shrink-0">
           {/* Command Palette Trigger - Desktop only */}
-          <motion.div 
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.1 }}
-            className="relative hidden lg:block group"
-          >
+          <div className="relative hidden lg:block group animate-fade-up">
             <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/10 to-info/10 rounded-xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-300" />
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-hover:text-primary group-focus-within:text-primary transition-colors duration-200 pointer-events-none" />
             <button
@@ -174,7 +163,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
             >
               {shortcutSymbol}K
             </kbd>
-          </motion.div>
+          </div>
 
           {/* Theme Dropdown */}
           <DropdownMenu>
@@ -185,14 +174,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                 className="relative overflow-hidden rounded-xl bg-secondary/30 border border-border/30 hover:bg-secondary/50 hover:border-primary/30 transition-all duration-200 h-10 w-10"
                 aria-label="Alterar tema"
               >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={mode}
-                    initial={{ y: -20, opacity: 0, rotate: -90 }}
-                    animate={{ y: 0, opacity: 1, rotate: 0 }}
-                    exit={{ y: 20, opacity: 0, rotate: 90 }}
-                    transition={{ duration: 0.2, ease: 'easeInOut' }}
-                  >
+                <div key={mode} className="animate-scale-in">
                     {mode === 'auto' ? (
                       <Monitor className="w-5 h-5 text-muted-foreground" />
                     ) : isDark ? (
@@ -200,8 +182,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                     ) : (
                       <Sun className="w-5 h-5 text-warning" />
                     )}
-                  </motion.div>
-                </AnimatePresence>
+                </div>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-40 bg-background/95 backdrop-blur-xl border-border/50">
@@ -239,13 +220,10 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
               >
                 <Bell className="w-5 h-5 text-muted-foreground" />
                 {unreadCount > 0 && (
-                  <motion.span 
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-destructive to-destructive/80 text-destructive-foreground text-xs font-bold rounded-full flex items-center justify-center shadow-lg shadow-destructive/30 animate-pulse"
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-destructive to-destructive/80 text-destructive-foreground text-xs font-bold rounded-full flex items-center justify-center shadow-lg shadow-destructive/30 animate-pulse"
                   >
                     {unreadCount > 9 ? '9+' : unreadCount}
-                  </motion.span>
+                  </span>
                 )}
               </Button>
             </PopoverTrigger>
@@ -293,27 +271,27 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                   </div>
                 ) : (
                   <div className="p-2">
-                    <AnimatePresence mode="popLayout">
-                      {alerts.slice(0, 5).map((alert, index) => {
+                      {alerts.slice(0, 5).map((alert) => {
                         const config = getSeverityConfig(alert.severity);
                         const Icon = config.icon;
                         
                         return (
-                          <motion.div
+                          <div
                             key={alert.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            transition={{ delay: index * 0.05 }}
-                            className={`group relative p-3 mb-2 rounded-xl border ${config.border} ${config.bg} cursor-pointer hover:shadow-lg ${config.glow} transition-all duration-200`}
+                            role="button"
+                            tabIndex={0}
+                            className={`group relative p-3 mb-2 rounded-xl border ${config.border} ${config.bg} cursor-pointer hover:shadow-lg ${config.glow} transition-all duration-200 animate-fade-up`}
                             onClick={() => handleMarkAsRead(alert.id)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                handleMarkAsRead(alert.id);
+                              }
+                            }}
                           >
                             {/* Unread indicator */}
                             {!alert.isRead && (
-                              <motion.div 
-                                layoutId={`unread-${alert.id}`}
-                                className="absolute left-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary animate-pulse"
-                              />
+                              <div className="absolute left-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                             )}
                             
                             <div className="flex items-start gap-3">
@@ -356,10 +334,9 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                                 </div>
                               </div>
                             </div>
-                          </motion.div>
+                          </div>
                         );
                       })}
-                    </AnimatePresence>
                   </div>
                 )}
               </ScrollArea>

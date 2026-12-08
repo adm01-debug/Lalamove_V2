@@ -1,5 +1,4 @@
 import { Suspense, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -130,10 +129,6 @@ const AppContent = () => {
 
   return (
     <ErrorBoundary>
-      {/* Etapa 117: animacoes do framer-motion respeitam `prefers-reduced-motion`
-          do sistema operacional. O CSS ja tratava transicoes; os 94 arquivos que
-          usam `motion.*` ignoravam a preferencia. */}
-      <MotionConfig reducedMotion="user">
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <AchievementsProvider>
@@ -224,7 +219,6 @@ const AppContent = () => {
           </AchievementsProvider>
         </AuthProvider>
       </QueryClientProvider>
-      </MotionConfig>
     </ErrorBoundary>
   );
 };

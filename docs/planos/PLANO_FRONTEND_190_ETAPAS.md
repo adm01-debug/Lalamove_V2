@@ -474,8 +474,21 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `npm run build` lista chunks nomeados; maior chunk inicial < 300 kB gz.
 
 ### 87 — [F] `framer-motion` fora do bundle inicial
-- [ ] Remover de `App.tsx:17`, `AppLayout`, `Sidebar`, `Header`, `MobileBottomNav`, `contextual-hints`; usar transições CSS (Tailwind `animate-*`) no layout; manter motion só em componentes lazy.
+- [x] Remover de `App.tsx:17`, `AppLayout`, `Sidebar`, `Header`, `MobileBottomNav`, `contextual-hints`; usar transições CSS (Tailwind `animate-*`) no layout; manter motion só em componentes lazy.
 - **Evidência:** `npx vite-bundle-visualizer`: `framer-motion` ausente do chunk `index`.
+- **Feito:** o grafo de imports estáticos do entry (`src/main.tsx`, sem os alvos de `lazy()`) ainda
+  arrastava `framer-motion` por 12 arquivos — não só os 6 citados: também `OfflineIndicator`,
+  `back-button`, `smart-breadcrumbs`, `page-loader`, `keyboard-shortcuts-help`, `useAchievementsSystem`,
+  `micro-interactions`, `floating-action-button`/`fab-variants`, `NotificationPreferences` e
+  `SoundSettingsPanel`. Todos passaram a usar as classes CSS de `src/index.css` (`animate-fade-in`,
+  `fade-up`, `scale-in`, `slide-in/up/down`, `animate-ripple`, `animate-confetti-fall`), e o
+  `MotionConfig` de `App.tsx` saiu porque o CSS já respeita `prefers-reduced-motion` em dois blocos.
+  `useReducedMotion` virou o util `src/lib/reducedMotion.ts`. O drag do FAB (prop `draggable`, sem
+  consumidores hoje) foi reimplementado com pointer events nativos para não perder a função.
+  Evidência: `npx vite build` + `grep -c "motion-" dist/index.html` = **0** (o chunk `motion-*.js`
+  segue existindo, carregado só pelos chunks lazy); `tsc` limpo, `eslint` limpo nos 19 arquivos,
+  `vitest` full 191 arquivos / 1991 testes verdes; `bundle-budget.mjs` OK (inicial 389,7 KB,
+  assets 2006,8 KB ≤ 2007,6).
 
 ### 88 — [F] `xlsx` e `jspdf` dinâmicos
 - [x] `exportUtils.ts:5` e `MapHistoryPanel.tsx:4`: `const XLSX = await import('xlsx')` no clique (padrão de `AdminTelemetriaPage.tsx:146`).
@@ -1025,5 +1038,6 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 08/12/2026 | 107/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 106, 107, 134, 138 em PR aberta. |
 | 09/12/2026 | 108/190 | Etapa 105 entregue: `sw.js` versionado por `__BUILD_ID__` (deploy novo gera worker novo), hosts de preview numa fonte unica (`src/lib/previewHosts.ts`), `stale-while-revalidate` para asset com hash e API (`/functions/`, `/rest/`, `/api/`) fora do cache (`networkOnly`); hook faz `registration.update()` a cada 60 s. |
 | 09/12/2026 | 109/190 | Etapa 78 entregue: as tres mutations de `OrderActions` (trocar motorista, cancelar, prioridade) chamavam a `lalamove-api` e deixavam o pedido com o status velho na tela; agora invalidam `qk.recentOrders`, `qk.orders`, `order-stats`, detalhe/LLM, historico de status e eventos geo do pedido. Os outros 3 arquivos com `useMutation` sem invalidacao eram falso positivo (mutations de rota/matriz do mapa e hook de teste). Guarda reprova contra o arquivo da `main`. |
+| 09/12/2026 | 112/190 | Etapa 87 entregue: `framer-motion` saiu do bundle inicial — os 12 arquivos do grafo estatico do entry viraram transicoes CSS e o chunk `motion-*.js` deixou de ser `modulepreload` do `index.html` (segue existindo para os 53 chunks lazy). `grep -c "motion-" dist/index.html` = 0; testes full 1991 verdes; budget OK. |
 | 09/12/2026 | 110/190 | Etapa 104 entregue: os dialogs grandes (`OrderDetailModal`, `NewOrderDialog`) so montam na primeira abertura — o chunk nao baixa mais para quem so olhou a lista — e o `Suspense` mostra o skeleton do dialog em vez de tela vazia. |
 | 09/12/2026 | 111/190 | Etapa 154 entregue: o tema sai do `localStorage` e passa a sobreviver à troca de computador. A tabela `user_preferences` (RLS por `auth.uid()`, `GRANT` só para `authenticated`) não existia em produção; a gravação é uma só, pelo mesmo upsert do resto das preferências, porque `preferences` é um objeto único e dois escritores apagariam chaves um do outro. |

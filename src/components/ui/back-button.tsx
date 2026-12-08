@@ -2,7 +2,6 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 interface BackButtonProps {
@@ -37,16 +36,8 @@ export function BackButton({
   };
 
   return (
-    <AnimatePresence mode="wait">
-      {!isRootPath && (
-        <motion.div
-          key="back-button"
-          initial={{ opacity: 0, scale: 0.8, x: -10 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          exit={{ opacity: 0, scale: 0.8, x: -10 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
-          className="flex-shrink-0"
-        >
+    !isRootPath && (
+        <div className="flex-shrink-0 animate-scale-in">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -77,8 +68,7 @@ export function BackButton({
               </TooltipContent>
             )}
           </Tooltip>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+    )
   );
 }

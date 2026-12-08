@@ -26,7 +26,6 @@ import {
 import { previewTone, playTestSound } from '@/utils/alertSounds';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { toast } from 'sonner';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const priorityConfig: Record<AlertPriority, { 
   label: string; 
@@ -84,16 +83,23 @@ const TonePreview = ({
   onPreview: () => void;
 }) => {
   return (
-    <motion.div
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
+    <div
+      role="radio"
+      aria-checked={isSelected}
+      tabIndex={0}
       className={cn(
-        "flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors",
+        "flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors hover:scale-[1.02] active:scale-[0.98]",
         isSelected 
           ? "border-primary bg-primary/5" 
           : "border-border hover:border-primary/50"
       )}
       onClick={onSelect}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
     >
       <div className="flex items-center gap-3">
         {isSelected && (
@@ -117,7 +123,7 @@ const TonePreview = ({
       >
         <Play className="h-4 w-4" />
       </Button>
-    </motion.div>
+    </div>
   );
 };
 
@@ -275,27 +281,15 @@ export const SoundSettingsPanel = () => {
               disabled={!isEnabled || isTestingSound}
               className="gap-2"
             >
-              <AnimatePresence mode="wait">
                 {isTestingSound ? (
-                  <motion.div
-                    key="playing"
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    exit={{ scale: 0 }}
-                  >
+                  <div key="playing" className="animate-scale-in">
                     <Zap className="h-4 w-4 text-primary animate-pulse" />
-                  </motion.div>
+                  </div>
                 ) : (
-                  <motion.div
-                    key="play"
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    exit={{ scale: 0 }}
-                  >
+                  <div key="play" className="animate-scale-in">
                     <Play className="h-4 w-4" />
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
               Testar Som
             </Button>
             <Button

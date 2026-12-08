@@ -1,6 +1,5 @@
-import { useState, useEffect, useImperativeHandle, forwardRef, useCallback } from 'react';
+import { useState, useEffect, useImperativeHandle, forwardRef, useCallback, useRef } from 'react';
 import { cn } from '@/lib/utils';
-import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from 'framer-motion';
 import { Plus, X, GripVertical } from 'lucide-react';
 import { Button } from './button';
 import type { LucideIcon } from 'lucide-react';
@@ -82,54 +81,34 @@ function FABBadge({
     success: 'bg-success text-success-foreground',
   }[variant];
   return (
-    <motion.span
-      initial={{ scale: 0, rotate: -180 }}
-      animate={{ scale: 1, rotate: 0 }}
-      exit={{ scale: 0, rotate: 180 }}
+    <span
       className={cn(
-        'absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 flex items-center justify-center text-xs font-bold rounded-full shadow-lg border-2 border-background',
+        'absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 flex items-center justify-center text-xs font-bold rounded-full shadow-lg border-2 border-background animate-scale-in',
         bgClass,
         className,
       )}
     >
-      <motion.span
-        key={count}
-        initial={{ scale: 1.5, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 500 }}
-      >
+      <span key={count} className="animate-scale-in">
         {count > 99 ? '99+' : count}
-      </motion.span>
+      </span>
       {pulse && (
-        <motion.span
-          className={cn('absolute inset-0 rounded-full', bgClass)}
-          initial={{ scale: 1, opacity: 0.7 }}
-          animate={{ scale: [1, 2, 1], opacity: [0.7, 0, 0.7] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-        />
+        <span className={cn('absolute inset-0 rounded-full animate-ping', bgClass)} />
       )}
-    </motion.span>
+    </span>
   );
 }
 
 function RippleEffect({ isActive }: { isActive: boolean }) {
   if (!isActive) return null;
   return (
-    <motion.div
-      className="absolute inset-0 rounded-full bg-white/30"
-      initial={{ scale: 0.5, opacity: 1 }}
-      animate={{ scale: 2.5, opacity: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-    />
+    <div className="absolute inset-0 rounded-full bg-white/30 animate-ripple" />
   );
 }
 
 function GlowEffect({ color = 'primary', pulse = false }: { color?: string; pulse?: boolean }) {
   return (
-    <motion.div
-      className={cn('absolute inset-0 rounded-full -z-10', `bg-${color}/30 blur-xl`)}
-      animate={pulse ? { scale: [1, 1.3, 1], opacity: [0.5, 0.8, 0.5] } : {}}
-      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+    <div
+      className={cn('absolute inset-0 rounded-full -z-10 blur-xl', pulse && 'animate-pulse-glow')}
       style={{
         background: `radial-gradient(circle, hsl(var(--${color}) / 0.4) 0%, transparent 70%)`,
       }}
@@ -160,9 +139,8 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
     const [showRipple, setShowRipple] = useState(false);
     const [hoveredAction, setHoveredAction] = useState<number | null>(null);
     const [isDragging, setIsDragging] = useState(false);
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-    const rotate = useTransform(x, [-100, 100], [-10, 10]);
+    const [offset, setOffset] = useState({ x: 0, y: 0 });
+    const dragStart = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
     const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
     const setIsOpen = useCallback(
       (open: boolean) => {
@@ -197,18 +175,41 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
         toggle: () => setIsOpen(!isOpen),
         open: () => setIsOpen(true),
         close: () => setIsOpen(false),
-        getPosition: () => ({ x: x.get(), y: y.get() }),
+        getPosition: () => ({ ...offset }),
       }),
-      [isOpen, setIsOpen, x, y],
+      [isOpen, setIsOpen, offset],
     );
 
-    const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-      setIsDragging(false);
-      if (Math.abs(info.offset.x) < 50 && Math.abs(info.offset.y) < 50) {
-        x.set(0);
-        y.set(0);
-      }
+    const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
+      if (!draggable) return;
+      dragStart.current = { x: e.clientX, y: e.clientY, ox: offset.x, oy: offset.y };
+      e.currentTarget.setPointerCapture(e.pointerId);
     };
+
+    const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+      if (!dragStart.current) return;
+      const dx = e.clientX - dragStart.current.x;
+      const dy = e.clientY - dragStart.current.y;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) setIsDragging(true);
+      setOffset({ x: dragStart.current.ox + dx, y: dragStart.current.oy + dy });
+    };
+
+    const handlePointerUp = () => {
+      if (!dragStart.current) return;
+      dragStart.current = null;
+      setIsDragging(false);
+      if (Math.abs(offset.x) < 50 && Math.abs(offset.y) < 50) setOffset({ x: 0, y: 0 });
+    };
+
+    const dragProps = draggable
+      ? {
+          onPointerDown: handlePointerDown,
+          onPointerMove: handlePointerMove,
+          onPointerUp: handlePointerUp,
+          onPointerCancel: handlePointerUp,
+          style: { transform: `translate(${offset.x}px, ${offset.y}px)` },
+        }
+      : {};
 
     const handleClick = () => {
       setShowRipple(true);
@@ -234,17 +235,9 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
       const action = actions[0];
       const Icon = action.icon;
       return (
-        <motion.div
-          className={cn('fixed z-50', positionClasses[position], className)}
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-          drag={draggable}
-          dragElastic={0.1}
-          dragMomentum={false}
-          style={{ x, y }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+        <div
+          className={cn('fixed z-50 animate-scale-in hover:scale-105 active:scale-95 transition-transform', positionClasses[position], className)}
+          {...dragProps}
         >
           <div className="relative">
             {(pulse || glowColor) && <GlowEffect color={glowColor || 'primary'} pulse={pulse} />}
@@ -261,88 +254,50 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
             </Button>
             {action.badge && <FABBadge count={action.badge} pulse={hasCriticalAlerts} />}
           </div>
-        </motion.div>
+        </div>
       );
     }
 
     return (
       <>
-        <motion.div
-          className={cn('fixed z-50', !isDragging && positionClasses[position], className)}
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-          drag={draggable}
-          dragElastic={0.1}
-          dragMomentum={false}
-          onDragStart={() => setIsDragging(true)}
-          onDragEnd={handleDragEnd}
-          style={draggable ? { x, y, rotate } : {}}
+        <div
+          className={cn('fixed z-50 animate-scale-in', !isDragging && positionClasses[position], className)}
+          {...dragProps}
         >
           {draggable && !isOpen && (
-            <motion.div
-              className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100"
-              initial={{ opacity: 0 }}
-              whileHover={{ opacity: 1 }}
-            >
+            <div className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 hover:opacity-100">
               <GripVertical className="w-4 h-4 text-muted-foreground" />
-            </motion.div>
+            </div>
           )}
 
-          <AnimatePresence mode="popLayout">
-            {isOpen && (
-              <motion.div
+          {isOpen && (
+              <div
                 role="menu"
                 aria-label="Ações rápidas"
-                className={cn('absolute flex gap-3', getActionContainerStyles())}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+                className={cn('absolute flex gap-3 animate-fade-in', getActionContainerStyles())}
               >
                 {actions.map((action, index) => {
                   const Icon = action.icon;
                   const isHovered = hoveredAction === index;
                   return (
-                    <motion.div
+                    <div
                       key={index}
-                      initial={{ opacity: 0, scale: 0.3, y: 30 }}
-                      animate={{
-                        opacity: 1,
-                        scale: 1,
-                        y: 0,
-                        transition: {
-                          delay: index * 0.05,
-                          type: 'spring',
-                          stiffness: 400,
-                          damping: 25,
-                        },
-                      }}
-                      exit={{
-                        opacity: 0,
-                        scale: 0.3,
-                        y: 20,
-                        transition: { delay: (actions.length - index - 1) * 0.03 },
-                      }}
-                      className="flex items-center gap-2"
+                      style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'both' }}
+                      className="flex items-center gap-2 animate-scale-in"
                       onMouseEnter={() => setHoveredAction(index)}
                       onMouseLeave={() => setHoveredAction(null)}
                     >
-                      <motion.span
+                      <span
                         className={cn(
-                          'w-6 h-6 rounded-lg text-xs font-mono font-bold flex items-center justify-center shadow-md bg-background/90 backdrop-blur-md border border-border/50',
+                          'w-6 h-6 rounded-lg text-xs font-mono font-bold flex items-center justify-center shadow-md bg-background/90 backdrop-blur-md border border-border/50 transition-transform',
                           isHovered ? 'text-primary scale-110' : 'text-muted-foreground',
                         )}
-                        animate={{ scale: isHovered ? 1.1 : 1 }}
                       >
                         {index + 1}
-                      </motion.span>
-                      <AnimatePresence>
-                        {(showLabelsOnHover ? isHovered : true) && (
-                          <motion.span
-                            initial={{ opacity: 0, x: -10, width: 0 }}
-                            animate={{ opacity: 1, x: 0, width: 'auto' }}
-                            exit={{ opacity: 0, x: -10, width: 0 }}
-                            className="px-3 py-1.5 rounded-xl text-sm font-medium shadow-lg bg-card/95 backdrop-blur-md border border-border/50 whitespace-nowrap flex items-center gap-2 overflow-hidden"
+                      </span>
+                      {(showLabelsOnHover ? isHovered : true) && (
+                          <span
+                            className="px-3 py-1.5 rounded-xl text-sm font-medium shadow-lg bg-card/95 backdrop-blur-md border border-border/50 whitespace-nowrap flex items-center gap-2 overflow-hidden animate-fade-in"
                           >
                             {action.label}
                             {action.badge && action.badge > 0 && (
@@ -357,13 +312,10 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
                                 {action.badge > 99 ? '99+' : action.badge}
                               </span>
                             )}
-                          </motion.span>
+                          </span>
                         )}
-                      </AnimatePresence>
-                      <motion.div
-                        className="relative"
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
+                      <div
+                        className="relative group hover:scale-110 active:scale-90 transition-transform"
                       >
                         <Button
                           role="menuitem"
@@ -384,12 +336,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
                           title={action.tooltip}
                         >
                           <Icon className="w-5 h-5 relative z-10" />
-                          <motion.div
-                            className="absolute inset-0 bg-white/20"
-                            initial={{ x: '-100%' }}
-                            whileHover={{ x: '100%' }}
-                            transition={{ duration: 0.5 }}
-                          />
+                          <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
                         </Button>
                         {action.badge && action.badge > 0 && (
                           <FABBadge
@@ -398,18 +345,15 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
                             variant={action.variant === 'destructive' ? 'destructive' : 'primary'}
                           />
                         )}
-                      </motion.div>
-                    </motion.div>
+                      </div>
+                    </div>
                   );
                 })}
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
 
-          <motion.div
-            className="relative group"
-            whileHover={{ scale: isDragging ? 1 : 1.05 }}
-            whileTap={{ scale: 0.95 }}
+          <div
+            className={cn('relative group', !isDragging && 'hover:scale-105 active:scale-95 transition-transform')}
           >
             {(pulse || glowColor) && !isOpen && (
               <GlowEffect color={glowColor || 'primary'} pulse={pulse} />
@@ -427,29 +371,23 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
                   : 'bg-gradient-to-br from-primary via-primary to-accent hover:shadow-primary/30 hover:shadow-xl',
               )}
             >
-              <motion.div
-                animate={{ rotate: isOpen ? 45 : 0 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-              >
+              <div className={cn('transition-transform duration-300', isOpen && 'rotate-45')}>
                 {isOpen ? <X className={sizes.icon} /> : <Plus className={sizes.icon} />}
-              </motion.div>
+              </div>
               <RippleEffect isActive={showRipple} />
             </Button>
             {!isOpen && <FABBadge count={totalBadge} pulse={hasCriticalAlerts} />}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              className="fixed inset-0 bg-background/40 backdrop-blur-sm z-40"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsOpen(false)}
-            />
-          )}
-        </AnimatePresence>
+        {isOpen && (
+          <button
+            type="button"
+            aria-label="Fechar ao clicar fora"
+            className="fixed inset-0 bg-background/40 backdrop-blur-sm z-40 animate-fade-in cursor-default"
+            onClick={() => setIsOpen(false)}
+          />
+        )}
       </>
     );
   },
