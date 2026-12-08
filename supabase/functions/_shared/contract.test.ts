@@ -30,6 +30,7 @@ import {
   deprecationNotice,
   ERROR_CODES,
   isDeprecated,
+  jsonResponse,
   normalizeVersion,
   parseJsonBody,
   RECOMMENDED_VERSION,
@@ -815,6 +816,7 @@ Deno.test("[external-companies] tabela fora do contrato continua 422", () => {
   assert(!result.ok);
 });
 
+
 // ── Fixtures compartilhadas com o front (etapa 187) ─────────────────────────
 //
 // `src/contracts/fixtures/contratos.json` e lido tambem pelo Vitest do front
@@ -868,4 +870,78 @@ Deno.test("fixtures compartilhadas: validos passam e invalidos acusam o campo", 
       );
     }
   }
+});
+
+// ── Etapa 33: invariantes do formato único e do versionamento ───────────────
+
+const ERROR_CODE_VALUES = new Set<string>(Object.values(ERROR_CODES));
+
+for (const name of ALL_CONTRACTS) {
+  Deno.test(`[${name}] erro sempre tem code conhecido e campos tipados`, () => {
+    const result = validateContract(
+      getSchema(name, "v1"),
+      WRONG_TYPE[name].payload,
+      "v1",
+    );
+    assert(!result.ok, `esperado 422 para ${name}`);
+    if (!result.ok) {
+      assert(
+        ERROR_CODE_VALUES.has(result.body.error.code),
+        `code '${result.body.error.code}' fora de ERROR_CODES em ${name}`,
+      );
+      assert(result.body.error.fields.length > 0, `sem fields em ${name}`);
+      for (const f of result.body.error.fields) {
+        assertEquals(typeof f.field, "string");
+        assertEquals(typeof f.message, "string");
+        assertEquals(typeof f.code, "string");
+      }
+      assertEquals(result.body.meta.contractVersion, "v1");
+    }
+  });
+
+  Deno.test(`[${name}] meta.deprecation só aparece em v1`, () => {
+    const v1 = validateContract(
+      getSchema(name, "v1"),
+      WRONG_TYPE[name].payload,
+      "v1",
+    );
+    const v2 = validateContract(
+      getSchema(name, "v2"),
+      WRONG_TYPE[name].payload,
+      "v2",
+    );
+    assert(!v1.ok && !v2.ok);
+    if (!v1.ok && !v2.ok) {
+      assertExists(v1.body.meta.deprecation, `${name}: v1 sem aviso`);
+      assertEquals(v1.body.meta.deprecation.deprecated, true);
+      assertEquals(v2.body.meta.deprecation, undefined);
+      assertEquals(v2.body.meta.contractVersion, "v2");
+    }
+  });
+}
+
+Deno.test("jsonResponse marca versão e headers de deprecação em v1", async () => {
+  const res = jsonResponse({ ok: true }, 200, {}, "v1");
+  assertEquals(res.status, 200);
+  assertEquals(res.headers.get("x-contract-version"), "v1");
+  assertEquals(res.headers.get("Deprecation"), "true");
+  assert(res.headers.get("Warning")?.startsWith('299 - "'), "Warning ausente");
+  const sunset = res.headers.get("Sunset");
+  assert(sunset !== null, "Sunset ausente");
+  assert(!Number.isNaN(Date.parse(sunset)), `Sunset inválido: ${sunset}`);
+  assert(
+    res.headers.get("Link")?.includes('rel="deprecation"'),
+    "Link ausente",
+  );
+  assertEquals(await res.json(), { ok: true });
+});
+
+Deno.test("jsonResponse em v2 não anuncia deprecação", () => {
+  const res = jsonResponse({ ok: true }, 200, {}, "v2");
+  assertEquals(res.headers.get("x-contract-version"), "v2");
+  assertEquals(res.headers.get("Deprecation"), null);
+  assertEquals(res.headers.get("Warning"), null);
+  assertEquals(res.headers.get("Sunset"), null);
+  assertEquals(res.headers.get("Link"), null);
+
 });

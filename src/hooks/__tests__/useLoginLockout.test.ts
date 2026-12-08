@@ -17,6 +17,10 @@ describe('useLoginLockout', () => {
     vi.clearAllMocks();
     // Por padrão a edge login-guard não está publicada: os testes existentes
     // seguem pelo caminho direto da RPC (comportamento anterior preservado).
+    // `reset` e não só `clearAllMocks`: o teste de 150 tentativas troca por
+    // um mockImplementation que sobrevive ao clear.
+    (supabase.functions.invoke as ReturnType<typeof vi.fn>).mockReset();
+    (supabase.rpc as ReturnType<typeof vi.fn>).mockReset();
     (supabase.functions.invoke as ReturnType<typeof vi.fn>).mockResolvedValue({
       data: null,
       error: { message: 'Failed to send a request to the Edge Function' },
@@ -74,13 +78,13 @@ describe('useLoginLockout', () => {
   });
 
   it('deve limpar tentativas e resetar estado', async () => {
+    const invoke = supabase.functions.invoke as ReturnType<typeof vi.fn>;
+    invoke.mockResolvedValue({ data: { is_locked: false }, error: null });
     const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
-    rpcMock
-      .mockResolvedValueOnce({
-        data: [{ is_locked: false, lockout_seconds: 0, attempt_count: 3 }],
-        error: null,
-      })
-      .mockResolvedValueOnce({ data: null, error: null });
+    rpcMock.mockResolvedValueOnce({
+      data: [{ is_locked: false, lockout_seconds: 0, attempt_count: 3 }],
+      error: null,
+    });
 
     const { result } = renderHook(() => useLoginLockout());
 
@@ -118,10 +122,14 @@ describe('useLoginLockout', () => {
   });
 
   it('deve simular 150 respostas progressivas de brute force', async () => {
+    const invoke = supabase.functions.invoke as ReturnType<typeof vi.fn>;
+    invoke.mockResolvedValue({ data: null, error: new Error('unavailable') });
     const rpcMock = supabase.rpc as ReturnType<typeof vi.fn>;
 
-    rpcMock.mockImplementation((_fn: string, params: { p_email: string }) => {
-      const suffix = Number(params.p_email.split('+').pop() ?? '1');
+    rpcMock.mockImplementation((fn: string, params: { p_email: string }) => {
+      const suffix = fn === "record_failed_login_v2"
+        ? Number(params.p_email.split('+').pop() ?? '1')
+        : 1;
       return Promise.resolve({
         data: [{
           is_locked: suffix >= 5,
@@ -226,5 +234,21 @@ describe('useLoginLockout — etapa 123 (IP real via edge)', () => {
       body: { action: 'clear', email: 'user@test.com' },
     });
     expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('nao chama a RPC de limpeza com a sessao do usuario quando a edge falha', async () => {
+    const invoke = supabase.functions.invoke as ReturnType<typeof vi.fn>;
+    invoke.mockResolvedValue({ data: null, error: new Error('unavailable') });
+    const rpc = supabase.rpc as ReturnType<typeof vi.fn>;
+
+    const { result } = renderHook(() => useLoginLockout());
+    await act(async () => {
+      await result.current.clearAttempts('user@test.com');
+    });
+
+    // A RPC foi revogada para `authenticated` (migration 20261218090000):
+    // limpar pelo navegador com a sessao do usuario zeraria as falhas dele.
+    expect(rpc).not.toHaveBeenCalledWith('clear_login_attempts', expect.anything());
+    expect(result.current.lockoutStatus).toEqual({ isLocked: false, remainingSeconds: 0, attemptCount: 0 });
   });
 });
