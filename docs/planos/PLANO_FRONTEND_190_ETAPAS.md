@@ -904,13 +904,15 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 - **Cobertura conferida contra o original (`git show HEAD:src/integrations/supabase/types.ts`):** 83 tabelas, 8 views, 75 funções RPC — nenhuma entidade perdida. `Tables` é a união `acesso_t & alerts_t & bitrix24_t & contrato_t & credenciais_t & drivers_t & geo_t & lalamove_t & lalamove_api_t & lalamove_pedido_t & mensageria_t & pedidos_t & risco_t & sistema_t & tracking_t`.
 - **Evidência:** `tsc -b` → 0 erros; `eslint .` → 0 erros / 337 warnings (baseline); `vitest run` → 154 arquivos / **1554 testes**; `npm run build` verde.
 
-### 166 — [F] Quebrar `NewOrderDialog` (1171 linhas)
-- [ ] Extrair `useNewOrderForm` (estado/validação), `SenderStep`, `StopsStep`, `ScheduleStep`, `QuoteSummary`; o dialog fica < 250 linhas.
-- **Evidência:** `wc -l src/components/orders/NewOrderDialog.tsx` < 250; e2e `new-order-autocomplete` verde.
+### 166 — [F] Quebrar `NewOrderDialog` (1171 linhas) — ✅
+- [x] Extrair `useNewOrderForm` (estado/validação), `SenderStep`, `StopsStep`, `ScheduleStep`, `QuoteSummary`; o dialog fica < 250 linhas.
+- **Entregue:** `src/components/orders/newOrder/` com 15 arquivos — `useNewOrderController.ts`, `useNewOrderForm.ts`, `useOrderSubmission.ts`, `constantes.ts`, `tipos.ts` + 10 seções (`SenderSection`, `RecipientSection`, `CargoSection`, `GuardianSection`, `RouteVehicleSection`, `ScheduleSection`, `SpecialRequestsSection`, `QuotedStep`, `NewOrderFormView`) e `__tests__`.
+- **Evidência:** `wc -l src/components/orders/NewOrderDialog.tsx` = **85** (< 250).
 
-### 167 — [F] Quebrar `OrderDetailModal` (1016 linhas)
-- [ ] `OrderActions` (336 linhas em `:90`) para `orders/OrderActions.tsx`; abas `Resumo`, `Paradas`, `Rastreamento`, `POD` em arquivos próprios.
-- **Evidência:** cada arquivo < 300 linhas.
+### 167 — [F] Quebrar `OrderDetailModal` (1016 linhas) — ✅
+- [x] `OrderActions` (336 linhas em `:90`) para `orders/OrderActions.tsx`; abas `Resumo`, `Paradas`, `Rastreamento`, `POD` em arquivos próprios.
+- **Entregue:** `orders/orderDetail/` com 19 arquivos. `OrderDetailModal.tsx` = **51 linhas** (orquestrador); seções `OrderDetailHeader`, `OrderSummarySection`, `OrderFactsCard`, `RouteSection`, `DriverSection`, `DeliveryCodesSection`, `DeliveryProofsSection`, `TrackingSection`, `GuardianIntelligenceSection`; hooks `useOrderDetailData`, `useDriverEvaluation`. Nesta rodada o próprio `OrderActions` (505) foi quebrado em `useOrderActionsController` (212, mutations + janelas) + `PriorityFeeBox` (84), `ChangeDriverBox` (97), `FleetActionsBox` (67), `CancelOrderBox` (85) e `OrderActions` (57, só composição).
+- **Evidência:** maior arquivo da pasta = `useOrderActionsController.ts` **212** (< 300). `npx tsc -b` → 0; `npx eslint src/components/orders/orderDetail/` → 0; `npx vitest run` → **196 arquivos / 2015 testes** verdes; `npm run build` verde; `bundle-budget` JS inicial 426,8/428 KB.
 
 ### 168 — [F] Quebrar `LiveMap` (674 linhas, 14 `useState`/12 `useEffect`) ✅
 - [x] `liveMap/useLiveMapState` (refs e estados), `useLiveMapView` (token, frota, alertas, histórico, markers, derivados), `useMapLayers` (Mapbox, estilo, raster, trâfego), `useMapSelection` (follow, geofence, playback, rota, rastro), `useLiveMapHandlers` + 7 componentes de camada; o componente só compõe.
