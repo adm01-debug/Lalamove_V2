@@ -1754,6 +1754,7 @@
       "tabelas": [
         "active_tracking",
         "lalamove_orders",
+        "lalamove_status_history",
         "lalamove_stops",
         "runtime_error_logs"
       ],
