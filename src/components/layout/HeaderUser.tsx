@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { User, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
@@ -18,10 +19,10 @@ import {
 export function HeaderUser() {
   const { user, signOut } = useAuth();
 
-  const handleSignOut = async () => {
+  const handleSignOut = useCallback(async () => {
     await signOut();
     toast.success('Logout realizado com sucesso');
-  };
+  }, [signOut]);
 
   return (
     <>

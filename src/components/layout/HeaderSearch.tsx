@@ -1,12 +1,13 @@
+import { useMemo } from 'react';
 import { Search } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-// Detecta plataforma para exibir o simbolo de atalho correto (cmd no macOS, Ctrl nos demais).
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform);
-const shortcutSymbol = isMac ? '⌘' : 'Ctrl+';
+import { getShortcutSymbol } from './header/header-utils';
 
 /** Botao que abre a paleta de comandos (busca global + navegacao) via Ctrl/Cmd+K. */
 export function HeaderSearch() {
+  const shortcutSymbol = useMemo(() => getShortcutSymbol(), []);
+  const isMac = shortcutSymbol === '⌘';
+
   // Abre a paleta despachando o mesmo atalho global que o CommandPalette escuta.
   const openCommandPalette = () => {
     window.dispatchEvent(
@@ -27,7 +28,7 @@ export function HeaderSearch() {
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-hover:text-primary group-focus-within:text-primary transition-colors duration-200 pointer-events-none" />
         <button
           type="button"
-          aria-label="Abrir busca e navegação rápida (Ctrl+K)"
+          aria-label={`Abrir busca e navegação rápida (${shortcutSymbol}K)`}
           onClick={openCommandPalette}
           className="w-56 xl:w-72 h-10 pl-10 pr-16 text-left text-sm text-muted-foreground bg-secondary/30 border border-border/30 rounded-xl backdrop-blur-sm hover:bg-secondary/50 hover:border-primary/30 focus:bg-secondary/50 focus:border-primary/30 focus-visible:ring-2 focus-visible:ring-primary/20 focus:outline-none transition-all duration-200"
         >

@@ -1,42 +1,16 @@
-import { Bell, CheckCircle, AlertTriangle, Clock, XCircle, ChevronRight, Trash2 } from 'lucide-react';
+import { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Bell, CheckCircle, Clock, ChevronRight, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useActiveAlerts, useAlertActions } from '@/hooks/useActiveAlerts';
+import { getSeverityConfig } from './header/header-utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-
-const getSeverityConfig = (severity: string) => {
-  switch (severity) {
-    case 'CRITICAL':
-      return { 
-        icon: XCircle, 
-        color: 'text-destructive', 
-        bg: 'bg-destructive/10',
-        border: 'border-destructive/30',
-        glow: 'shadow-destructive/20'
-      };
-    case 'WARNING':
-      return { 
-        icon: AlertTriangle, 
-        color: 'text-warning', 
-        bg: 'bg-warning/10',
-        border: 'border-warning/30',
-        glow: 'shadow-warning/20'
-      };
-    default:
-      return { 
-        icon: CheckCircle, 
-        color: 'text-info', 
-        bg: 'bg-info/10',
-        border: 'border-info/30',
-        glow: 'shadow-info/20'
-      };
-  }
-};
 
 /**
  * Sino com os alertas ativos. `useActiveAlerts` refaz a consulta a cada 30 s;
@@ -44,19 +18,26 @@ const getSeverityConfig = (severity: string) => {
  * a busca e o menu do usuario ficam parados.
  */
 export function HeaderNotifications() {
+  const navigate = useNavigate();
   const { data: alerts = [], isLoading: alertsLoading } = useActiveAlerts();
   const { dismissMutation, markAsReadMutation } = useAlertActions();
 
   const unreadCount = alerts.filter(a => !a.isRead).length;
 
-  const handleDismissAlert = (alertId: string) => {
-    dismissMutation.mutate(alertId);
-    toast.success('Alerta dispensado');
-  };
+  const handleDismissAlert = useCallback(
+    (alertId: string) => {
+      dismissMutation.mutate(alertId);
+      toast.success('Alerta dispensado');
+    },
+    [dismissMutation],
+  );
 
-  const handleMarkAsRead = (alertId: string) => {
-    markAsReadMutation.mutate(alertId);
-  };
+  const handleMarkAsRead = useCallback(
+    (alertId: string) => {
+      markAsReadMutation.mutate(alertId);
+    },
+    [markAsReadMutation],
+  );
 
   return (
     <>
@@ -202,7 +183,7 @@ export function HeaderNotifications() {
               <Button 
                 variant="ghost" 
                 className="w-full justify-between text-sm text-muted-foreground hover:text-foreground"
-                onClick={() => window.location.href = '/alerts'}
+                onClick={() => navigate('/alerts')}
               >
                 Ver todos os alertas
                 <ChevronRight className="w-4 h-4" />
