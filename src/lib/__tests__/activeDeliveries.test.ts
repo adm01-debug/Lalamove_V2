@@ -14,9 +14,9 @@ const removeChannelMock = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: (...args: unknown[]) => fromMock(...args),
-    channel: (...args: unknown[]) => channelMock(...args),
-    removeChannel: (...args: unknown[]) => removeChannelMock(...args),
+    from: (...args: unknown[]) => (fromMock as (...a: unknown[]) => unknown)(...args),
+    channel: (...args: unknown[]) => (channelMock as (...a: unknown[]) => unknown)(...args),
+    removeChannel: (...args: unknown[]) => (removeChannelMock as (...a: unknown[]) => unknown)(...args),
   },
 }));
 
