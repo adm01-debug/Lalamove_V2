@@ -69,12 +69,12 @@ export function BlockIPDialog({ open, onOpenChange, blockData, setBlockData, onS
 
           {!blockData.isPermanent && (
             <div className="space-y-2">
-              <Label>Duração</Label>
+              <Label id="rl-duracao">Duração</Label>
               <Select
                 value={blockData.duration}
                 onValueChange={(value) => setBlockData({ ...blockData, duration: value })}
               >
-                <SelectTrigger aria-label="Duração do bloqueio">
+                <SelectTrigger aria-labelledby="rl-duracao">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

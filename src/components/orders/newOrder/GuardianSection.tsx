@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -21,6 +22,7 @@ export function GuardianSection({
   approachRadiusValidation,
   approachEtaValidation,
 }: GuardianSectionProps) {
+  const uid = useId();
   return (
     <div className="p-4 rounded-xl border border-primary/20 bg-primary/5 space-y-4 animate-fade-up">
       <div className="flex items-center gap-2 text-sm font-bold text-primary">
@@ -31,10 +33,11 @@ export function GuardianSection({
       <div className="grid grid-cols-1 gap-4">
         <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-background/50 border border-border/50">
           <div className="space-y-0.5">
-            <Label className="text-sm font-medium">Notificar Fornecedor</Label>
+            <Label htmlFor={`${uid}-notify-supplier`} className="text-sm font-medium">Notificar Fornecedor</Label>
             <p className="text-xs text-muted-foreground">Aviso automático via WhatsApp/Bitrix</p>
           </div>
           <Checkbox
+            id={`${uid}-notify-supplier`}
             checked={form.autoNotifySupplier}
             onCheckedChange={(v) => setField('autoNotifySupplier', !!v)}
           />
@@ -42,8 +45,9 @@ export function GuardianSection({
 
         {form.autoNotifySupplier && (
           <div className="space-y-1 animate-in slide-in-from-top-1 duration-200">
-            <Label className="text-xs">Contato Fornecedor (WhatsApp)</Label>
+            <Label htmlFor={`${uid}-supplier-contact`} className="text-xs">Contato Fornecedor (WhatsApp)</Label>
             <Input
+              id={`${uid}-supplier-contact`}
               placeholder="+55 11 9..."
               value={form.supplierContact}
               onChange={e => setField('supplierContact', e.target.value)}
@@ -54,22 +58,23 @@ export function GuardianSection({
 
         <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-background/50 border border-border/50">
           <div className="space-y-0.5">
-            <Label className="text-sm font-medium">Foto Obrigatória (POD)</Label>
+            <Label htmlFor={`${uid}-requires-pod`} className="text-sm font-medium">Foto Obrigatória (POD)</Label>
             <p className="text-xs text-muted-foreground">Alerta crítico se não houver foto</p>
           </div>
           <Checkbox
+            id={`${uid}-requires-pod`}
             checked={form.requiresPod}
             onCheckedChange={(v) => setField('requiresPod', !!v)}
           />
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs">Alerta Motorista Parado (minutos)</Label>
+          <Label htmlFor={`${uid}-stalled`} className="text-xs">Alerta Motorista Parado (minutos)</Label>
           <Select
             value={form.stalledThreshold.toString()}
             onValueChange={(v) => setField('stalledThreshold', parseInt(v))}
           >
-            <SelectTrigger aria-label="Alerta de motorista parado (minutos)" className="h-8 text-xs">
+            <SelectTrigger id={`${uid}-stalled`} aria-label="Alerta de motorista parado (minutos)" className="h-8 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -87,8 +92,9 @@ export function GuardianSection({
         <p className="text-xs uppercase tracking-wide text-muted-foreground">Avisos de aproximação</p>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
-            <Label className="text-xs">Raio de aproximação (m)</Label>
+            <Label htmlFor={`${uid}-approach-radius`} className="text-xs">Raio de aproximação (m)</Label>
             <Input
+              id={`${uid}-approach-radius`}
               type="number"
               min={0}
               placeholder="Padrão do sistema"
@@ -102,8 +108,9 @@ export function GuardianSection({
             )}
           </div>
           <div className="space-y-1">
-            <Label className="text-xs">ETA de aproximação (min)</Label>
+            <Label htmlFor={`${uid}-approach-eta`} className="text-xs">ETA de aproximação (min)</Label>
             <Input
+              id={`${uid}-approach-eta`}
               type="number"
               min={0}
               placeholder="Padrão do sistema"
@@ -118,12 +125,12 @@ export function GuardianSection({
           </div>
         </div>
         <div className="space-y-1">
-          <Label className="text-xs">Avisar contato de entrega</Label>
+          <Label htmlFor={`${uid}-notify-delivery`} className="text-xs">Avisar contato de entrega</Label>
           <Select
             value={form.notifyDeliveryContact}
             onValueChange={(v) => setField('notifyDeliveryContact', v)}
           >
-            <SelectTrigger aria-label="Avisar contato de entrega" className="h-8 text-xs">
+            <SelectTrigger id={`${uid}-notify-delivery`} aria-label="Avisar contato de entrega" className="h-8 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

@@ -172,8 +172,8 @@ export function AdvancedFilters({
                     </Label>
                     <div className="flex items-center gap-3">
                       <div className="flex-1">
-                        <Label className="text-xs text-muted-foreground">Mínimo</Label>
-                        <Input
+                        <Label className="text-xs text-muted-foreground" htmlFor="af-minimo">Mínimo</Label>
+                        <Input id="af-minimo"
                           type="number"
                           min={0}
                           value={filters.minDeliveries}
@@ -185,8 +185,8 @@ export function AdvancedFilters({
                         />
                       </div>
                       <div className="flex-1">
-                        <Label className="text-xs text-muted-foreground">Máximo</Label>
-                        <Input
+                        <Label className="text-xs text-muted-foreground" htmlFor="af-maximo">Máximo</Label>
+                        <Input id="af-maximo"
                           type="number"
                           min={0}
                           value={filters.maxDeliveries ?? ''}
@@ -228,8 +228,8 @@ export function AdvancedFilters({
                   {/* Boolean Filters */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 border border-border/50">
-                      <Label className="text-sm cursor-pointer">Com Incidentes</Label>
-                      <Switch
+                      <Label className="text-sm cursor-pointer" id="af-com-incidentes">Com Incidentes</Label>
+                      <Switch aria-labelledby="af-com-incidentes"
                         checked={filters.hasIncidents === true}
                         onCheckedChange={(checked) => onFiltersChange({ 
                           ...filters, 
@@ -239,8 +239,8 @@ export function AdvancedFilters({
                     </div>
                     
                     <div className="flex items-center justify-between p-3 rounded-lg bg-success/5 border border-success/20">
-                      <Label className="text-sm cursor-pointer text-success">Whitelist</Label>
-                      <Switch
+                      <Label className="text-sm cursor-pointer text-success" id="af-whitelist">Whitelist</Label>
+                      <Switch aria-labelledby="af-whitelist"
                         checked={filters.isWhitelisted === true}
                         onCheckedChange={(checked) => onFiltersChange({ 
                           ...filters, 
@@ -250,8 +250,8 @@ export function AdvancedFilters({
                     </div>
                     
                     <div className="flex items-center justify-between p-3 rounded-lg bg-destructive/5 border border-destructive/20">
-                      <Label className="text-sm cursor-pointer text-destructive">Blacklist</Label>
-                      <Switch
+                      <Label className="text-sm cursor-pointer text-destructive" id="af-blacklist">Blacklist</Label>
+                      <Switch aria-labelledby="af-blacklist"
                         checked={filters.isBlacklisted === true}
                         onCheckedChange={(checked) => onFiltersChange({ 
                           ...filters, 

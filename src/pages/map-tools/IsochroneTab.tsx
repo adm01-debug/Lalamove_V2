@@ -23,9 +23,9 @@ export function IsochroneTab() {
         <CardHeader><CardTitle className="text-base flex items-center gap-2"><Clock className="w-4 h-4 text-primary" />Isócronas (Zonas de Alcance)</CardTitle><CardDescription>Gera polígonos que representam áreas alcançáveis em X minutos a partir de um ponto.</CardDescription></CardHeader>
         <CardContent className="space-y-4">
           <div className="flex gap-3">
-            <div className="space-y-1"><Label className="text-xs">Latitude</Label><Input type="number" step="any" value={lat} onChange={(e) => setLat(parseFloat(e.target.value) || 0)} className="w-32 font-mono text-xs" /></div>
-            <div className="space-y-1"><Label className="text-xs">Longitude</Label><Input type="number" step="any" value={lng} onChange={(e) => setLng(parseFloat(e.target.value) || 0)} className="w-32 font-mono text-xs" /></div>
-            <div className="space-y-1"><Label className="text-xs">Minutos (vírgula)</Label><Input value={minutes} onChange={(e) => setMinutes(e.target.value)} className="w-28 text-xs" placeholder="10,20,30" /></div>
+            <div className="space-y-1"><Label className="text-xs" htmlFor="iso-latitude">Latitude</Label><Input id="iso-latitude" type="number" step="any" value={lat} onChange={(e) => setLat(parseFloat(e.target.value) || 0)} className="w-32 font-mono text-xs" /></div>
+            <div className="space-y-1"><Label className="text-xs" htmlFor="iso-longitude">Longitude</Label><Input id="iso-longitude" type="number" step="any" value={lng} onChange={(e) => setLng(parseFloat(e.target.value) || 0)} className="w-32 font-mono text-xs" /></div>
+            <div className="space-y-1"><Label className="text-xs" htmlFor="iso-minutos-virgula">Minutos (vírgula)</Label><Input id="iso-minutos-virgula" value={minutes} onChange={(e) => setMinutes(e.target.value)} className="w-28 text-xs" placeholder="10,20,30" /></div>
             <div className="space-y-1"><Label className="text-xs">Perfil</Label><Select value={profile} onValueChange={setProfile}><SelectTrigger aria-label="Perfil" className="w-36"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="driving">Dirigindo</SelectItem><SelectItem value="walking">A pé</SelectItem><SelectItem value="cycling">Bicicleta</SelectItem></SelectContent></Select></div>
           </div>
           <Button onClick={handleRun} disabled={mutation.isPending} className="gap-2">{mutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}Gerar Isócronas</Button>
