@@ -14,8 +14,11 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { gravarTokenSeNinguemRenovou, planejarAtividade } from "./concurrency.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "bitrix24-process-queue");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }

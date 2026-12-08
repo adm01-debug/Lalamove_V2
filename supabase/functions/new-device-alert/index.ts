@@ -16,6 +16,7 @@ import { authorizeCaller } from "./authorize.ts";
 import { clientIpFrom } from "./client-ip.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface NewDeviceAlertRequest {
   userId: string;
@@ -31,6 +32,8 @@ interface NewDeviceAlertRequest {
 }
 
 const handler = async (req: Request): Promise<Response> => {
+  const contractRes = contractSchemaResponse(req, "new-device-alert");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }

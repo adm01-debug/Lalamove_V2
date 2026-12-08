@@ -18,6 +18,7 @@ import { assinarState } from "../_shared/bitrix24-oauth-state.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface BitrixTokens {
   access_token: string;
@@ -27,6 +28,8 @@ interface BitrixTokens {
 }
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "bitrix24-sync");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }

@@ -24,6 +24,7 @@ import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 const LALAMOVE_API_KEY = Deno.env.get('LALAMOVE_API_KEY');
 const LALAMOVE_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET');
@@ -675,6 +676,8 @@ async function syncActiveOrders(supabase: any): Promise<{ synced: number; errors
 
 // ========== Main Handler ==========
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "lalamove-api");
+  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }

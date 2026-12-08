@@ -12,6 +12,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { dedupByAlertId } from "../_shared/escalationDedup.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface PendingEscalation {
   alert_id: string;
@@ -34,6 +35,8 @@ interface PendingEscalation {
  * returns alerts that have not yet been escalated or acknowledged.
  */
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "escalate-alerts");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }

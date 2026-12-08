@@ -14,6 +14,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { buildUapiRefreshRequest, parseUapiRefreshResponse } from "./uapi-direct.ts";
 import { evaluateResourceFreshness, evaluateSnapshotHealth } from "./snapshot-watchdog.ts";
 import { hasUsableRefreshToken } from "./session-renewal.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 /**
  * Etapa 24 — Auto-refresh do token UAPI com fallback.
@@ -189,6 +190,8 @@ async function checkSnapshotFreshness(admin: Admin): Promise<number | null> {
 }
 
 Deno.serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "lalamove-token-refresh");
+  if (contractRes) return contractRes;
   // Etapa 058: origem decidida por requisição — antes era o `*` fixo do helper
   // do supabase-js, que liberava qualquer site a chamar a função.
   const json = (payload: unknown, status = 200): Response =>

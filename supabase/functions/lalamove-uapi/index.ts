@@ -27,6 +27,7 @@ import {
 
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 const UAPI_BASE_URL = 'https://br-uapi.lalamove.com/index.php';
 const HCOUNTRY = '20000';
@@ -731,6 +732,8 @@ async function bulkImportOrders(
 
 // ========== Main Handler ==========
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "lalamove-uapi");
+  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }

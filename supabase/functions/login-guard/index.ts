@@ -28,6 +28,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { corsFor } from "../_shared/cors.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 export type LoginGuardAction = "check" | "record" | "clear";
 
@@ -36,6 +37,8 @@ export type LoginGuardAction = "check" | "record" | "clear";
 const NO_LOCK = { is_locked: false, remaining_seconds: 0, attempt_count: 0 };
 
 Deno.serve(async (req: Request): Promise<Response> => {
+  const contractRes = contractSchemaResponse(req, "login-guard");
+  if (contractRes) return contractRes;
   // Etapa 058: sem `corsFor` o preflight saía sem `Access-Control-Allow-Origin`
   // próprio e o proxy do Supabase injetava `*` — qualquer site chamava a edge.
   const CORS = {

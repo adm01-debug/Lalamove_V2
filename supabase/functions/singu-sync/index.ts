@@ -6,6 +6,7 @@ import {
   jsonResponse,
   resolveContractVersion,
 } from "../_shared/contract.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 /**
  * Espelha os cadastros do Singu_V2 (empresas, contatos, transportadoras e
@@ -161,6 +162,8 @@ async function gravar<Row>(
 }
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "singu-sync");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") return new Response(null, { headers: corsFor(req) });
 
   const authCheck = await requireRole(req, ["admin", "manager"]);

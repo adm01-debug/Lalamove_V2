@@ -25,6 +25,7 @@ import { normalizePhone } from "../_shared/phone.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { shouldSendNextStop } from "../_shared/messaging/auto-notices.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // ── Types ──
 interface WebhookRecord { id: string }
@@ -179,6 +180,8 @@ async function recordRejectedSignature(
 }
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "lalamove-webhook");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }

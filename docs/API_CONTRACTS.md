@@ -9,6 +9,36 @@
 | `supabase/functions/_shared/contract.ts` | Helpers puros: `validateContract`, `parseJsonBody`, `parseJsonText` (corpo já lido, para proxies que repassam bytes crus), `errorResponse`, `resolveContractVersion`, formato único de erro. |
 | `supabase/functions/_shared/schemas.ts` | Registro central de schemas Zod versionados (`CONTRACT_REGISTRY`, `getSchema`). |
 | `supabase/functions/_shared/contract.test.ts` | Testes de contrato (184 casos, gerados por contrato a partir das fixtures `VALID_PAYLOADS`, `WRONG_TYPE` e `EMPTY_VALUE`). |
+| `supabase/functions/_shared/describe.ts` | Rota de descoberta: `GET <edge>?contract=schema` devolve o JSON Schema de cada versão (ver abaixo). |
+
+## Descoberta do schema (`?contract=schema`)
+
+Toda edge que usa a camada de contrato responde à descoberta **antes** do handler:
+
+```bash
+curl "https://<projeto>.supabase.co/functions/v1/send-notification?contract=schema"
+```
+
+```json
+{
+  "contract": "send-notification",
+  "default": "v1",
+  "recommended": "v2",
+  "supported": ["v1", "v2"],
+  "deprecated": ["v1"],
+  "versions": {
+    "v1": { "deprecated": true, "sunsetDate": "2026-12-31", "jsonSchema": { "type": "object", "...": "..." } },
+    "v2": { "deprecated": false, "sunsetDate": null, "jsonSchema": { "type": "object", "...": "..." } }
+  },
+  "migrationGuide": "docs/API_CONTRACTS.md#versionamento-v1v2"
+}
+```
+
+- `Cache-Control: public, max-age=300` e CORS da origem, para o integrador cachear sem bater na edge a cada deploy.
+- Edge sem contrato registrado responde **404** `{ "error": { "code": "UNKNOWN_CONTRACT" } }` — é o caso de `dp-sync`, `mfa-session-log` e `singu-sync`, que sincronizam internamente e não têm payload de cliente.
+- Sem JWT de propósito: a resposta é só o schema (nenhum dado), o mesmo conteúdo desta página, e serve justamente para descobrir o contrato antes de ter credencial.
+- O JSON Schema é gerado pelo conversor próprio em `_shared/describe.ts` (cobre os tipos Zod usados no registro), sem `zod-to-json-schema` — evita uma dependência nova dentro da edge.
+
 
 ## Formato único de erro (HTTP 422)
 
