@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 187,
+    "hooks_distintos": 188,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 53,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -76,6 +76,10 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
+          "nome": "useDashboardDerived",
+          "arquivo": "src/pages/dashboard/useDashboardDerived.ts"
+        },
+        {
           "nome": "useDashboardStats",
           "arquivo": "src/hooks/useDashboardStats.ts"
         },
@@ -90,26 +94,6 @@
         {
           "nome": "useLalamoveStatus",
           "arquivo": "src/hooks/useLalamove.ts"
-        },
-        {
-          "nome": "useLiveMapHandlers",
-          "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts"
-        },
-        {
-          "nome": "useLiveMapState",
-          "arquivo": "src/components/map/liveMap/useLiveMapState.ts"
-        },
-        {
-          "nome": "useLiveMapView",
-          "arquivo": "src/components/map/liveMap/useLiveMapView.ts"
-        },
-        {
-          "nome": "useMapLayers",
-          "arquivo": "src/components/map/liveMap/useMapLayers.ts"
-        },
-        {
-          "nome": "useMapSelection",
-          "arquivo": "src/components/map/liveMap/useMapSelection.ts"
         },
         {
           "nome": "usePendingApprovals",
@@ -620,7 +604,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 53,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -647,6 +631,10 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
+          "nome": "useDashboardDerived",
+          "arquivo": "src/pages/dashboard/useDashboardDerived.ts"
+        },
+        {
           "nome": "useDashboardStats",
           "arquivo": "src/hooks/useDashboardStats.ts"
         },
@@ -661,26 +649,6 @@
         {
           "nome": "useLalamoveStatus",
           "arquivo": "src/hooks/useLalamove.ts"
-        },
-        {
-          "nome": "useLiveMapHandlers",
-          "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts"
-        },
-        {
-          "nome": "useLiveMapState",
-          "arquivo": "src/components/map/liveMap/useLiveMapState.ts"
-        },
-        {
-          "nome": "useLiveMapView",
-          "arquivo": "src/components/map/liveMap/useLiveMapView.ts"
-        },
-        {
-          "nome": "useMapLayers",
-          "arquivo": "src/components/map/liveMap/useMapLayers.ts"
-        },
-        {
-          "nome": "useMapSelection",
-          "arquivo": "src/components/map/liveMap/useMapSelection.ts"
         },
         {
           "nome": "usePendingApprovals",
@@ -3243,6 +3211,13 @@
         "/system-health"
       ]
     },
+    "useDashboardDerived": {
+      "arquivo": "src/pages/dashboard/useDashboardDerived.ts",
+      "rotas": [
+        "/",
+        "/dashboard"
+      ]
+    },
     "useDashboardStats": {
       "arquivo": "src/hooks/useDashboardStats.ts",
       "rotas": [
@@ -3554,24 +3529,18 @@
     "useLiveMapHandlers": {
       "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts",
       "rotas": [
-        "/",
-        "/dashboard",
         "/live-map"
       ]
     },
     "useLiveMapState": {
       "arquivo": "src/components/map/liveMap/useLiveMapState.ts",
       "rotas": [
-        "/",
-        "/dashboard",
         "/live-map"
       ]
     },
     "useLiveMapView": {
       "arquivo": "src/components/map/liveMap/useLiveMapView.ts",
       "rotas": [
-        "/",
-        "/dashboard",
         "/live-map"
       ]
     },
@@ -3598,8 +3567,6 @@
     "useMapLayers": {
       "arquivo": "src/components/map/liveMap/useMapLayers.ts",
       "rotas": [
-        "/",
-        "/dashboard",
         "/live-map"
       ]
     },
@@ -3612,8 +3579,6 @@
     "useMapSelection": {
       "arquivo": "src/components/map/liveMap/useMapSelection.ts",
       "rotas": [
-        "/",
-        "/dashboard",
         "/live-map"
       ]
     },
