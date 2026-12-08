@@ -15,90 +15,22 @@ import {
 } from '../markerFactories';
 import type { TrackingData } from './useTrackingData';
 
-/**
- * `active_tracking.expected_route` é `jsonb`: chega como `[{lat,lng},...]` quando o job
- * `route_plan` já rodou, mas pode ser `null` ou qualquer JSON. Devolve a polyline só
- * quando há pelo menos 2 pontos numéricos válidos.
- */
-export function parseExpectedRoute(value: unknown): Array<{ lat: number; lng: number }> | null {
-  if (!Array.isArray(value) || value.length < 2) return null;
-  const points: Array<{ lat: number; lng: number }> = [];
-  for (const item of value) {
-    if (!item || typeof item !== 'object') return null;
-    const { lat, lng } = item as { lat?: unknown; lng?: unknown };
-    if (typeof lat !== 'number' || typeof lng !== 'number') return null;
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-    points.push({ lat, lng });
-  }
-  return points;
-}
+import {
+  isLiveMap,
+  parseExpectedRoute,
+  removeMarker,
+  removePointMarkersFor,
+  removeRouteLayer,
+} from './mapLayerHelpers';
 
-/** Subconjunto mínimo de `mapboxgl.Map` usado na limpeza de camadas de rota. */
-export interface LayerRemover {
-  getLayer(id: string): unknown;
-  removeLayer(id: string): unknown;
-  getSource(id: string): unknown;
-  removeSource(id: string): unknown;
-}
+export {
+  parseExpectedRoute,
+  removeRouteLayer,
+  removeMarker,
+  removePointMarkersFor,
+  type LayerRemover,
+} from './mapLayerHelpers';
 
-/**
- * Etapa 152 / M-070: o traçado de um pedido encerrado continuava no mapa depois de o
- * marcador sair. A camada e a source têm o MESMO id, e o Mapbox recusa remover a source
- * antes da camada — a ordem aqui é obrigatória. A camada vai primeiro, sempre.
- */
-export function removeRouteLayer(map: LayerRemover | null | undefined, sourceId: string): boolean {
-  if (!map) return false;
-  try {
-    if (map.getLayer(sourceId)) map.removeLayer(sourceId);
-    if (map.getSource(sourceId)) map.removeSource(sourceId);
-    return true;
-  } catch {
-    // Estilo trocando/removido no meio do turno: a camada some junto com o estilo.
-    return false;
-  }
-}
-
-/** Remove um marcador avulso por id (pino de coleta/entrega/parado órfão). */
-export function removeMarker(
-  markers: Map<string, mapboxgl.Marker | { remove(): void }>,
-  id: string,
-): boolean {
-  const marker = markers.get(id);
-  if (!marker) return false;
-  marker.remove();
-  markers.delete(id);
-  return true;
-}
-
-/** Remove os pinos derivados de um pedido que saiu do rastreamento. */
-export function removePointMarkersFor(
-  markers: Map<string, mapboxgl.Marker | { remove(): void }>,
-  trackingId: string,
-): number {
-  let removed = 0;
-  for (const suffix of ['pickup', 'delivery'] as const) {
-    if (removeMarker(markers, `${trackingId}-${suffix}`)) removed += 1;
-  }
-  if (removeMarker(markers, `stopped-${trackingId}`)) removed += 1;
-  return removed;
-}
-
-/**
- * Um mapa recriado (StrictMode, troca de estilo, remount) pode deixar referências
- * vivas a instâncias já destruídas. `Marker.addTo()` estoura `appendChild` de
- * `undefined` nesse caso, porque `getCanvas()`/container do mapa removido vira
- * `undefined`. Só operamos quando a instância ainda tem canvas utilizável.
- */
-function isLiveMap(map: mapboxgl.Map | null | undefined): map is mapboxgl.Map {
-  if (!map) return false;
-  try {
-    return !!map.getCanvas?.() && !!map.getContainer?.();
-  } catch {
-    return false;
-  }
-}
-
-/** Distancia (em graus) a partir da qual a posicao e considerada chegada ao alvo. */
 const LERP_LIMIAR_GRAUS = 1e-6;
 
 interface UseMapMarkersParams {
@@ -157,19 +89,21 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
   } = params;
 
   const driverMarkers = useRef<Map<string, mapboxgl.Marker>>(new Map());
-  const markerPositions = useRef<Map<string, { current: [number, number]; target: [number, number] }>>(new Map());
+  const markerPositions = useRef<
+    Map<string, { current: [number, number]; target: [number, number] }>
+  >(new Map());
   const pointMarkers = useRef<Map<string, mapboxgl.Marker>>(new Map());
   const clusterMarkers = useRef<Map<string, mapboxgl.Marker>>(new Map());
   const routeLines = useRef<Set<string>>(new Set());
   const animationFrameRef = useRef<number | null>(null);
 
   const resetMarkers = useCallback(() => {
-    driverMarkers.current.forEach(m => m.remove());
+    driverMarkers.current.forEach((m) => m.remove());
     driverMarkers.current.clear();
     markerPositions.current.clear();
-    pointMarkers.current.forEach(m => m.remove());
+    pointMarkers.current.forEach((m) => m.remove());
     pointMarkers.current.clear();
-    clusterMarkers.current.forEach(m => m.remove());
+    clusterMarkers.current.forEach((m) => m.remove());
     clusterMarkers.current.clear();
     routeLines.current.clear();
     if (animationFrameRef.current !== null) {
@@ -181,7 +115,6 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
   const togglePopup = useCallback((id: string) => {
     driverMarkers.current.get(id)?.togglePopup();
   }, []);
-
 
   // Animation loop — interpolação linear suave entre posição atual e target.
   //
@@ -237,7 +170,7 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
     const map = mapRef.current;
     if (!isLiveMap(map) || loading) return;
 
-    const currentIds = new Set(trackingData.map(t => t.id));
+    const currentIds = new Set(trackingData.map((t) => t.id));
     const effectiveDensity: MarkerDensity = isFarZoom ? 'compact' : markerDensity;
 
     driverMarkers.current.forEach((marker, id) => {
@@ -270,7 +203,8 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
         const el = createDriverMarkerElement(tracking, isSelected, effectiveDensity);
         const domEl = existingDriverMarker.getElement();
         domEl.innerHTML = el.innerHTML;
-        domEl.className = el.className + (offRouteAlerts.has(tracking.id) ? ' deviated-marker' : '');
+        domEl.className =
+          el.className + (offRouteAlerts.has(tracking.id) ? ' deviated-marker' : '');
         domEl.style.opacity = isOtherInFocus ? '0.15' : '1';
         domEl.style.filter = isOtherInFocus ? 'grayscale(0.8) blur(1px)' : 'none';
         domEl.style.pointerEvents = isOtherInFocus ? 'none' : 'auto';
@@ -332,8 +266,10 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
 
       // Route line — inserção idempotente via routeLines Set.
       if (
-        tracking.order?.pickup_latitude && tracking.order?.pickup_longitude &&
-        tracking.order?.delivery_latitude && tracking.order?.delivery_longitude &&
+        tracking.order?.pickup_latitude &&
+        tracking.order?.pickup_longitude &&
+        tracking.order?.delivery_latitude &&
+        tracking.order?.delivery_longitude &&
         !routeLines.current.has(tracking.id)
       ) {
         const sourceId = `route-${tracking.id}`;
@@ -364,7 +300,12 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
           });
 
           const renderRoute = (geometry: GeoJSON.Geometry, dashed = false) => {
-            if (!mapRef.current || !mapRef.current.isStyleLoaded() || mapRef.current.getSource(sourceId)) return;
+            if (
+              !mapRef.current ||
+              !mapRef.current.isStyleLoaded() ||
+              mapRef.current.getSource(sourceId)
+            )
+              return;
             mapRef.current.addSource(sourceId, {
               type: 'geojson',
               data: { type: 'Feature', properties: {}, geometry },
@@ -382,12 +323,23 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
             renderRoute(plannedGeometry);
           } else {
             getDirections(waypoints, 'driving-traffic')
-              .then((route) => renderRoute((route?.geometry as GeoJSON.Geometry) || { type: 'LineString', coordinates: waypoints }))
+              .then((route) =>
+                renderRoute(
+                  (route?.geometry as GeoJSON.Geometry) || {
+                    type: 'LineString',
+                    coordinates: waypoints,
+                  },
+                ),
+              )
               .catch(() => renderRoute({ type: 'LineString', coordinates: waypoints }, true));
           }
         }
       } else if (routeLines.current.has(tracking.id) && map.getLayer(`route-${tracking.id}`)) {
-        map.setPaintProperty(`route-${tracking.id}`, 'line-opacity', isOtherInFocus ? 0.05 : (isSelected ? 0.8 : 0.6));
+        map.setPaintProperty(
+          `route-${tracking.id}`,
+          'line-opacity',
+          isOtherInFocus ? 0.05 : isSelected ? 0.8 : 0.6,
+        );
         map.setPaintProperty(`route-${tracking.id}`, 'line-width', isSelected ? 6 : 4);
 
         if (isSelected && !tracking.is_stopped) {
@@ -441,12 +393,22 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
     // Auto-fit apenas quando não há seleção ativa.
     if (!selectedId && trackingData.length > 0) {
       const bounds = new mapboxgl.LngLatBounds();
-      trackingData.forEach(t => bounds.extend([t.current_longitude, t.current_latitude]));
+      trackingData.forEach((t) => bounds.extend([t.current_longitude, t.current_latitude]));
       if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 100, maxZoom: 14 });
     }
   }, [
-    mapRef, trackingData, loading, selectedId, focusMode, markerDensity,
-    isFarZoom, offRouteAlerts, stoppedAlerts, stoppedThreshold, onSelect, iniciarAnimacao,
+    mapRef,
+    trackingData,
+    loading,
+    selectedId,
+    focusMode,
+    markerDensity,
+    isFarZoom,
+    offRouteAlerts,
+    stoppedAlerts,
+    stoppedThreshold,
+    onSelect,
+    iniciarAnimacao,
   ]);
 
   // Clustering em zoom muito afastado.
@@ -455,12 +417,16 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
     if (!isLiveMap(map) || loading) return;
 
     const clearClusters = () => {
-      clusterMarkers.current.forEach(m => m.remove());
+      clusterMarkers.current.forEach((m) => m.remove());
       clusterMarkers.current.clear();
     };
     const setDriverVisibility = (visible: boolean) => {
-      driverMarkers.current.forEach(m => { m.getElement().style.display = visible ? '' : 'none'; });
-      pointMarkers.current.forEach(m => { m.getElement().style.display = visible ? '' : 'none'; });
+      driverMarkers.current.forEach((m) => {
+        m.getElement().style.display = visible ? '' : 'none';
+      });
+      pointMarkers.current.forEach((m) => {
+        m.getElement().style.display = visible ? '' : 'none';
+      });
     };
 
     if (!isVeryFarZoom) {
@@ -472,18 +438,29 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
     setDriverVisibility(false);
 
     const cellSize = 0.06; // ~6 km
-    const cells = new Map<string, {
-      lngSum: number; latSum: number; count: number;
-      critical: number; attention: number; operational: number;
-      byVehicle: Record<string, number>;
-      bounds: mapboxgl.LngLatBounds;
-    }>();
+    const cells = new Map<
+      string,
+      {
+        lngSum: number;
+        latSum: number;
+        count: number;
+        critical: number;
+        attention: number;
+        operational: number;
+        byVehicle: Record<string, number>;
+        bounds: mapboxgl.LngLatBounds;
+      }
+    >();
 
-    trackingData.forEach(t => {
+    trackingData.forEach((t) => {
       const key = `${Math.floor(t.current_longitude / cellSize)}:${Math.floor(t.current_latitude / cellSize)}`;
       const cell = cells.get(key) ?? {
-        lngSum: 0, latSum: 0, count: 0,
-        critical: 0, attention: 0, operational: 0,
+        lngSum: 0,
+        latSum: 0,
+        count: 0,
+        critical: 0,
+        attention: 0,
+        operational: 0,
         byVehicle: {} as Record<string, number>,
         bounds: new mapboxgl.LngLatBounds(),
       };
