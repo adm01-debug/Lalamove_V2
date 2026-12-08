@@ -21,6 +21,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { PermissionModuleList } from './permissions/PermissionModuleList';
 import { qk } from '@/lib/queryKeys';
 import { mensagemDeErro } from '@/lib/edge-error';
+import { permissionKey, parsePermissionKey } from '@/lib/permissionKey';
 
 const moduleIcons: Record<string, React.ElementType> = {
   dashboard: BarChart3, drivers: Users, orders: Package, alerts: Bell,
@@ -48,14 +49,14 @@ export default function PermissionsPage() {
   const [saving, setSaving] = useState(false);
   const queryClient = useQueryClient();
 
-  const groupedPermissions = allPermissions?.reduce((acc, permission) => {
+  const groupedPermissions = useMemo(() => allPermissions?.reduce((acc, permission) => {
     const module = permission.module;
     if (!acc[module]) acc[module] = [];
     acc[module].push(permission);
     return acc;
-  }, {} as Record<string, Permission[]>) || {};
+  }, {} as Record<string, Permission[]>) || {}, [allPermissions]);
 
-  const modules = Object.keys(groupedPermissions).sort();
+  const modules = useMemo(() => Object.keys(groupedPermissions).sort(), [groupedPermissions]);
   const roles: AppRole[] = ['admin', 'manager', 'operator', 'viewer'];
 
   const permissionMatrix: RolePermissionMatrix = {};
@@ -68,7 +69,10 @@ export default function PermissionsPage() {
 
   const permissionSearchKeys = useMemo(() => ['name', 'description', 'module'], []);
   const permissionSearchResults = useFuseSearchWithMatches(allPermissions || [], permissionSearchKeys, searchTerm);
-  const searchedPermissions = searchTerm.trim() ? permissionSearchResults.map(r => ({ ...r.item, _matches: r.matches })) : (allPermissions || []);
+  const searchedPermissions = useMemo(
+    () => (searchTerm.trim() ? permissionSearchResults.map(r => ({ ...r.item, _matches: r.matches })) : (allPermissions || [])),
+    [searchTerm, permissionSearchResults, allPermissions],
+  );
 
   const filteredModules = useMemo(() => {
     if (!searchTerm.trim()) return modules;
@@ -80,25 +84,22 @@ export default function PermissionsPage() {
   const expandAll = () => setExpandedModules(modules);
   const collapseAll = () => setExpandedModules([]);
 
-  // O permission_id é um UUID, que já contém '-': a chave pendente usa '|' como
-  // separador, senão o parse devolve só o primeiro bloco do UUID e o banco recusa.
-  const pendingKey = (role: AppRole, permissionId: string) => `${role}|${permissionId}`;
 
   const getEffectivePermission = (permissionId: string) => {
-    const key = pendingKey(selectedRole, permissionId);
+    const key = permissionKey(selectedRole, permissionId);
     return key in pendingChanges ? pendingChanges[key] : (permissionMatrix[selectedRole]?.[permissionId] || false);
   };
 
   const handleTogglePermission = (permissionId: string) => {
     if (selectedRole === 'admin') return;
-    const key = pendingKey(selectedRole, permissionId);
+    const key = permissionKey(selectedRole, permissionId);
     setPendingChanges(prev => ({ ...prev, [key]: !getEffectivePermission(permissionId) }));
   };
 
   const handleToggleModuleAll = (module: string, value: boolean) => {
     if (selectedRole === 'admin') return;
     const changes: Record<string, boolean> = {};
-    (groupedPermissions[module] || []).forEach(p => { changes[pendingKey(selectedRole, p.id)] = value; });
+    (groupedPermissions[module] || []).forEach(p => { changes[permissionKey(selectedRole, p.id)] = value; });
     setPendingChanges(prev => ({ ...prev, ...changes }));
   };
 
@@ -114,7 +115,12 @@ export default function PermissionsPage() {
     try {
       const falhas: string[] = [];
       for (const [key, value] of Object.entries(pendingChanges)) {
-        const [role, permissionId] = key.split('|') as [AppRole, string];
+        const parsed = parsePermissionKey(key);
+        if (!parsed) {
+          falhas.push(`${key} (chave inválida)`);
+          continue;
+        }
+        const { role, permissionId } = parsed;
         const current = permissionMatrix[role]?.[permissionId] || false;
         if (value !== current) {
           // O PostgREST devolve erro no corpo, não por exceção: sem checar aqui o
