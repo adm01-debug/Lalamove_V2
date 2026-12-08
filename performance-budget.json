@@ -13,8 +13,8 @@
       "description": "Medido em 2026-12-07 (485,2 KB gzip, inclui chunk lazy) + 1 KB de folga."
     },
     "total-assets": {
-      "maxKB": 2005,
-      "description": "Medido em 2026-12-07 (2004,0 KB gzip, sem sourcemaps) + 1 KB de folga. Subiu 0,9 KB na etapa 105 (hosts de preview em modulo compartilhado)."
+      "maxKB": 2007.6,
+      "description": "Medido em 2026-12-08 no runner do CI: 2006,6 KB gzip, sem sourcemaps — o build local mede ~1 KB menos (2005,3 KB), e o teto tem de sair do ambiente onde a guarda roda. Teto = medicao do CI + 1 KB de folga. Subiu 1,5 KB com as colunas explicitas da etapa 106 (os nomes de coluna entram no bundle) e o DialogSkeleton da etapa 104."
     }
   },
   "notes": "Teto = medicao local + 1 KB de folga (o teto exato reprovava com 0,1 KB de ruido entre builds). Regerar com: npm run build && node scripts/ci/bundle-budget.mjs --update-budget"
