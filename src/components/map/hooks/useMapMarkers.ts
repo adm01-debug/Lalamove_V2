@@ -10,10 +10,10 @@ import {
   createPickupMarkerElement,
   createDeliveryMarkerElement,
   createStoppedMarkerElement,
-  createClusterMarkerElement,
   type MarkerDensity,
 } from '../markerFactories';
 import type { TrackingData } from './useTrackingData';
+import { useClusterMarkers } from './useClusterMarkers';
 
 import {
   isLiveMap,
@@ -93,9 +93,18 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
     Map<string, { current: [number, number]; target: [number, number] }>
   >(new Map());
   const pointMarkers = useRef<Map<string, mapboxgl.Marker>>(new Map());
-  const clusterMarkers = useRef<Map<string, mapboxgl.Marker>>(new Map());
   const routeLines = useRef<Set<string>>(new Set());
   const animationFrameRef = useRef<number | null>(null);
+
+  const { resetClusters } = useClusterMarkers({
+    mapRef,
+    loading,
+    trackingData,
+    isVeryFarZoom,
+    veryFarZoomThreshold,
+    driverMarkers,
+    pointMarkers,
+  });
 
   const resetMarkers = useCallback(() => {
     driverMarkers.current.forEach((m) => m.remove());
@@ -103,14 +112,13 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
     markerPositions.current.clear();
     pointMarkers.current.forEach((m) => m.remove());
     pointMarkers.current.clear();
-    clusterMarkers.current.forEach((m) => m.remove());
-    clusterMarkers.current.clear();
+    resetClusters();
     routeLines.current.clear();
     if (animationFrameRef.current !== null) {
       cancelAnimationFrame(animationFrameRef.current);
       animationFrameRef.current = null;
     }
-  }, []);
+  }, [resetClusters]);
 
   const togglePopup = useCallback((id: string) => {
     driverMarkers.current.get(id)?.togglePopup();
@@ -410,110 +418,6 @@ export function useMapMarkers(params: UseMapMarkersParams): UseMapMarkersResult 
     onSelect,
     iniciarAnimacao,
   ]);
-
-  // Clustering em zoom muito afastado.
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!isLiveMap(map) || loading) return;
-
-    const clearClusters = () => {
-      clusterMarkers.current.forEach((m) => m.remove());
-      clusterMarkers.current.clear();
-    };
-    const setDriverVisibility = (visible: boolean) => {
-      driverMarkers.current.forEach((m) => {
-        m.getElement().style.display = visible ? '' : 'none';
-      });
-      pointMarkers.current.forEach((m) => {
-        m.getElement().style.display = visible ? '' : 'none';
-      });
-    };
-
-    if (!isVeryFarZoom) {
-      clearClusters();
-      setDriverVisibility(true);
-      return;
-    }
-
-    setDriverVisibility(false);
-
-    const cellSize = 0.06; // ~6 km
-    const cells = new Map<
-      string,
-      {
-        lngSum: number;
-        latSum: number;
-        count: number;
-        critical: number;
-        attention: number;
-        operational: number;
-        byVehicle: Record<string, number>;
-        bounds: mapboxgl.LngLatBounds;
-      }
-    >();
-
-    trackingData.forEach((t) => {
-      const key = `${Math.floor(t.current_longitude / cellSize)}:${Math.floor(t.current_latitude / cellSize)}`;
-      const cell = cells.get(key) ?? {
-        lngSum: 0,
-        latSum: 0,
-        count: 0,
-        critical: 0,
-        attention: 0,
-        operational: 0,
-        byVehicle: {} as Record<string, number>,
-        bounds: new mapboxgl.LngLatBounds(),
-      };
-      cell.lngSum += t.current_longitude;
-      cell.latSum += t.current_latitude;
-      cell.count += 1;
-      if (t.is_on_route === false) cell.critical += 1;
-      else if (t.is_stopped) cell.attention += 1;
-      else cell.operational += 1;
-      const vType = t.driver?.vehicle_type || 'MOTORCYCLE';
-      cell.byVehicle[vType] = (cell.byVehicle[vType] || 0) + 1;
-      cell.bounds.extend([t.current_longitude, t.current_latitude]);
-      cells.set(key, cell);
-    });
-
-    const activeKeys = new Set(cells.keys());
-    clusterMarkers.current.forEach((marker, key) => {
-      if (!activeKeys.has(key)) {
-        marker.remove();
-        clusterMarkers.current.delete(key);
-      }
-    });
-
-    cells.forEach((cell, key) => {
-      const center: [number, number] = [cell.lngSum / cell.count, cell.latSum / cell.count];
-      const el = createClusterMarkerElement({
-        count: cell.count,
-        critical: cell.critical,
-        attention: cell.attention,
-        operational: cell.operational,
-        byVehicle: cell.byVehicle,
-      });
-      el.addEventListener('click', () => {
-        if (!mapRef.current) return;
-        if (cell.bounds.isEmpty()) {
-          mapRef.current.flyTo({ center, zoom: veryFarZoomThreshold + 2, duration: 900 });
-        } else {
-          mapRef.current.fitBounds(cell.bounds, { padding: 120, maxZoom: 14, duration: 900 });
-        }
-      });
-
-      const existing = clusterMarkers.current.get(key);
-      if (existing) {
-        existing.getElement().innerHTML = el.innerHTML;
-        existing.setLngLat(center);
-      } else {
-        const marker = new mapboxgl.Marker({ element: el, anchor: 'center' })
-          .setLngLat(center)
-          .addTo(map);
-        clusterMarkers.current.set(key, marker);
-      }
-    });
-  }, [mapRef, trackingData, loading, isVeryFarZoom, veryFarZoomThreshold]);
 
   return { resetMarkers, togglePopup };
 }
