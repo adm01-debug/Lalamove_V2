@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 182,
+    "hooks_distintos": 183,
     "problemas": 0
   },
   "rotas": [
@@ -987,8 +987,13 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 3,
-      "hooks": [],
+      "arquivos_lidos": 4,
+      "hooks": [
+        {
+          "nome": "useFocusOnMount",
+          "arquivo": "src/hooks/useFocusOnMount.ts"
+        }
+      ],
       "buckets": [],
       "edges": [],
       "rpcs": [],
@@ -1467,7 +1472,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useMapboxDirections",
@@ -1560,11 +1565,15 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useFocusOnMount",
+          "arquivo": "src/hooks/useFocusOnMount.ts"
         },
         {
           "nome": "useMFA",
@@ -1591,11 +1600,15 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useFocusOnMount",
+          "arquivo": "src/hooks/useFocusOnMount.ts"
         },
         {
           "nome": "useMFA",
@@ -1918,7 +1931,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1927,6 +1940,10 @@
         {
           "nome": "useAuthLogs",
           "arquivo": "src/hooks/useAuthLogs.ts"
+        },
+        {
+          "nome": "useFocusOnMount",
+          "arquivo": "src/hooks/useFocusOnMount.ts"
         },
         {
           "nome": "usePermissions",
@@ -2108,8 +2125,13 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 5,
-      "hooks": [],
+      "arquivos_lidos": 6,
+      "hooks": [
+        {
+          "nome": "useFocusOnMount",
+          "arquivo": "src/hooks/useFocusOnMount.ts"
+        }
+      ],
       "buckets": [],
       "edges": [],
       "rpcs": [],
@@ -2235,7 +2257,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2244,6 +2266,10 @@
         {
           "nome": "useAuthLogs",
           "arquivo": "src/hooks/useAuthLogs.ts"
+        },
+        {
+          "nome": "useFocusOnMount",
+          "arquivo": "src/hooks/useFocusOnMount.ts"
         },
         {
           "nome": "useMFA",
@@ -3345,6 +3371,17 @@
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
         "/lalamove-operacoes"
+      ]
+    },
+    "useFocusOnMount": {
+      "arquivo": "src/hooks/useFocusOnMount.ts",
+      "rotas": [
+        "/forgot-password",
+        "/mfa-enroll",
+        "/mfa-verify",
+        "/profile",
+        "/reset-password",
+        "/security"
       ]
     },
     "useFuseSearchWithMatches": {

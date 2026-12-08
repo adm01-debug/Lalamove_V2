@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useMFA } from '@/hooks/useMFA';
+import { useFocusOnMount } from '@/hooks/useFocusOnMount';
 
 interface MFAVerifyProps {
   onSuccess?: () => void;
@@ -18,6 +19,7 @@ export function MFAVerify({ onSuccess, onCancel }: MFAVerifyProps) {
     verifyChallenge,
     isVerifyingChallenge,
   } = useMFA();
+  const codeInputRef = useFocusOnMount<HTMLInputElement>();
 
   const [code, setCode] = useState('');
   const [challengeCreated, setChallengeCreated] = useState(false);
@@ -85,7 +87,7 @@ export function MFAVerify({ onSuccess, onCancel }: MFAVerifyProps) {
             onKeyDown={handleKeyDown}
             placeholder="000000"
             className="text-center text-2xl tracking-widest font-mono"
-            autoFocus
+            ref={codeInputRef}
           />
         </motion.div>
 

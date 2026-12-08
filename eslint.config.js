@@ -23,10 +23,10 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       // Etapa 111: acessibilidade verificada no lint, nao so em revisao manual.
       ...jsxA11y.flatConfigs.recommended.rules,
-      // `autoFocus` e proposital nos dialogos modais (Radix) e nos campos de
-      // codigo de 2FA/recuperacao, onde o foco no primeiro campo e o fluxo
-      // esperado. Fica em `warn` para nao virar ruido de erro no CI.
-      "jsx-a11y/no-autofocus": "warn",
+      // Etapa 116: o foco inicial dos dialogos de 2FA e do nome no perfil e
+      // programatico via `useFocusOnMount`; nenhum `autoFocus` sobrou em src.
+      // Em `error` para nao voltar a roubar foco na carga da pagina.
+      "jsx-a11y/no-autofocus": "error",
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       "@typescript-eslint/no-unused-vars": "warn",
       // Etapa 164: nao restou nenhum `any` em src (os limites de API Lalamove/UAPI

@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { useFocusOnMount } from '@/hooks/useFocusOnMount';
 
 const emailSchema = z.string().email('Email inválido');
 
@@ -18,6 +19,7 @@ export default function ForgotPasswordPage() {
   const [requestSent, setRequestSent] = useState(false);
   const [error, setError] = useState('');
 
+  const emailInputRef = useFocusOnMount<HTMLInputElement>();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -147,7 +149,7 @@ export default function ForgotPasswordPage() {
                     }}
                     placeholder="seu@email.com"
                     className="pl-10"
-                    autoFocus
+                    ref={emailInputRef}
                   />
                 </div>
                 {error && (
