@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cents, dominantCurrency, sumCents } from './money';
+import { cents, dominantCurrency, maskBRLInput, parseBRLInput, sumCents } from './money';
 
 describe('sumCents', () => {
   it('soma valores sem perder centavo', () => {
@@ -36,5 +36,29 @@ describe('dominantCurrency', () => {
   it('cai no padrao quando nao ha custo com moeda', () => {
     expect(dominantCurrency([])).toBe('BRL');
     expect(dominantCurrency([{ currency: null, cost: 10 }])).toBe('BRL');
+  });
+});
+
+describe('maskBRLInput', () => {
+  it('digitar da esquerda forma o valor em centavos', () => {
+    expect(maskBRLInput('5')).toBe('R$ 0,05');
+    expect(maskBRLInput('500')).toBe('R$ 5,00');
+    expect(maskBRLInput('12,50')).toBe('R$ 12,50');
+    expect(maskBRLInput('R$ 1.234,56')).toBe('R$ 1.234,56');
+  });
+
+  it('descarta letra e simbolo em vez de entregar campo invalido', () => {
+    expect(maskBRLInput('abc')).toBe('');
+    expect(maskBRLInput('R$ 5,0a0')).toBe('R$ 5,00');
+  });
+
+  it('corta em 9 digitos: o teto de 500 do bonus nunca estoura o campo', () => {
+    expect(maskBRLInput('12345678901')).toBe('R$ 1.234.567,89');
+  });
+
+  it('parseBRLInput devolve numero puro para o backend', () => {
+    expect(parseBRLInput('R$ 12,50')).toBe('12.50');
+    expect(parseBRLInput('R$ 1.234,56')).toBe('1234.56');
+    expect(parseBRLInput('')).toBe('');
   });
 });
