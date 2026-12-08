@@ -855,6 +855,23 @@ serve(async (req) => {
               code: insertError.code,
               message: insertError.message,
             });
+            // AI-2.3: o 500 na tela some quando o operador fecha o modal — e o
+            // pedido ja foi cobrado. O alerta fica no painel ate alguem reconciliar.
+            try {
+              await supabase.from('alerts').insert({
+                type: 'INTEGRATION_FAILURE',
+                severity: 'CRITICAL',
+                title: 'Pedido pago na Lalamove fora do banco',
+                message: `O pedido ${orderData.orderId} foi criado e cobrado na Lalamove mas o registro local falhou (${insertError.code ?? 'sem codigo'}): ${insertError.message}. Registre o ID e reconcilie manualmente.`,
+                metadata: {
+                  lalamove_id: orderData.orderId,
+                  share_link: orderData.shareLink ?? null,
+                  service_type: body.serviceType ?? null,
+                  pg_code: insertError.code ?? null,
+                  db_sync: false,
+                },
+              });
+            } catch (_) { /* o alerta e best-effort; o log acima e a garantia */ }
             return new Response(
               JSON.stringify({
                 error: 'O pedido foi criado na Lalamove, mas nao foi possivel grava-lo aqui. Registre o ID abaixo antes de fechar a tela.',
