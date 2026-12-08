@@ -69,10 +69,39 @@ describe('evaluateOrderOperation — priorityFee e changeDriver', () => {
     expect(evaluateOrderOperation('priorityFee', { status: 'ASSIGNING_DRIVER' }).allowed).toBe(true);
   });
 
-  it('bloqueia bônus após a coleta', () => {
+  it('bloqueia bônus depois que um motorista aceitou (ERR_INVALID_ORDER_STATUS)', () => {
+    const v = evaluateOrderOperation('priorityFee', { status: 'ON_GOING', driverId: 'd1' });
+    expect(v.allowed).toBe(false);
+    expect(v.expectedError).toBe('ERR_INVALID_ORDER_STATUS');
     expect(evaluateOrderOperation('priorityFee', { status: 'PICKED_UP' }).expectedError).toBe(
-      'ERR_INVALID_TIPS',
+      'ERR_INVALID_ORDER_STATUS',
     );
+  });
+
+  it('troca de motorista só 15 min após o aceite (ERR_CHANGE_DRIVER)', () => {
+    const now = new Date('2026-12-08T12:00:00Z');
+    const cedo = evaluateOrderOperation('changeDriver', {
+      status: 'ON_GOING',
+      driverId: 'd1',
+      driverMatchedAt: '2026-12-08T11:50:00Z',
+      now,
+    });
+    expect(cedo.allowed).toBe(false);
+    expect(cedo.expectedError).toBe('ERR_CHANGE_DRIVER');
+    expect(cedo.reason).toContain('faltam 5 min');
+    const ok = evaluateOrderOperation('changeDriver', {
+      status: 'ON_GOING',
+      driverId: 'd1',
+      driverMatchedAt: '2026-12-08T11:45:00Z',
+      now,
+    });
+    expect(ok.allowed).toBe(true);
+  });
+
+  it('troca de motorista bloqueada após a coleta', () => {
+    const v = evaluateOrderOperation('changeDriver', { status: 'PICKED_UP', driverId: 'd1' });
+    expect(v.allowed).toBe(false);
+    expect(v.expectedError).toBe('ERR_CHANGE_DRIVER');
   });
 
   it('exige motorista para troca (errata: driverId vazio)', () => {

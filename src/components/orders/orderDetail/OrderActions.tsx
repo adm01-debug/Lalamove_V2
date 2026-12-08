@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,7 +24,11 @@ import { User, Loader2, Shield, XCircle, DollarSign, Zap, Star, Ban } from 'luci
 import { toast } from 'sonner';
 import { Order } from '@/types';
 import { supabase } from '@/integrations/supabase/client';
-import { evaluateOrderOperation, validatePriorityFee } from '@/lib/lalamoveOrderEdit';
+import {
+  evaluateOrderOperation,
+  normalizeOrderStatus,
+  validatePriorityFee,
+} from '@/lib/lalamoveOrderEdit';
 import { changeDriverReasonOptions, cancelOrderReasonOptions } from '@/lib/lalamoveReasons';
 import { maskBRLInput, parseBRLInput } from '@/lib/money';
 import { useFleetMutation, UapiError } from '@/hooks/useLalamoveUapi';
@@ -178,7 +182,28 @@ export function OrderActions({
 
   // Bloco B — a janela de cada operação vem da matriz canônica (ERR_ORDER_EDIT
   // e afins são previstos localmente, antes de gastar uma chamada na Lalamove).
-  const editContext = { status: order.status, driverId: order.driverId ?? '' };
+  // FA-58: a troca de motorista só vale 15 min após o aceite; o aceite é a
+  // última entrada em ON_GOING no histórico de status do pedido.
+  const { data: driverMatchedAt } = useQuery({
+    queryKey: [...qk.orderStatusHistory.of(order.id), 'aceite-motorista'],
+    queryFn: async (): Promise<string | null> => {
+      const { data, error } = await supabase
+        .from('lalamove_status_history')
+        .select('status, created_at')
+        .eq('order_id', order.id)
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      const aceite = (data ?? []).find((h) => normalizeOrderStatus(h.status) === 'ON_GOING');
+      return aceite?.created_at ?? null;
+    },
+    enabled: !!order.id && normalizeOrderStatus(order.status) === 'ON_GOING',
+    staleTime: 15_000,
+  });
+  const editContext = {
+    status: order.status,
+    driverId: order.driverId ?? '',
+    driverMatchedAt: driverMatchedAt ?? null,
+  };
   const cancelVerdict = evaluateOrderOperation('cancel', editContext);
   const priorityVerdict = evaluateOrderOperation('priorityFee', editContext);
   const changeDriverVerdict = evaluateOrderOperation('changeDriver', editContext);
