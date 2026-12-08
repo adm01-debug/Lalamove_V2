@@ -16,6 +16,7 @@ import {
   Info
 } from 'lucide-react';
 import { useWebVitals, calculatePerformanceScore } from '@/utils/webVitals';
+import { WebVitalsProducao } from '@/components/performance/WebVitalsProducao';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import type { Metric } from 'web-vitals';
@@ -383,6 +384,9 @@ export const PerformanceDashboardPage = () => {
         ))}
       </div>
       
+      {/* Producao: p75 reportado pelos navegadores reais de todos os usuarios */}
+      <WebVitalsProducao />
+
       {/* Technical Details */}
       <Card>
         <CardHeader>

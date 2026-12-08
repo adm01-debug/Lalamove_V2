@@ -447,5 +447,44 @@ export type sistema_t = {
           user_id?: string
         }
         Relationships: []
+    },
+  web_vitals: {
+        Row: {
+          connection: string | null
+          created_at: string
+          delta: number | null
+          id: number
+          metric: string
+          metric_id: string | null
+          navigation_type: string | null
+          page: string
+          rating: string
+          value: number
+        }
+        Insert: {
+          connection?: string | null
+          created_at?: string
+          delta?: number | null
+          id?: number
+          metric: string
+          metric_id?: string | null
+          navigation_type?: string | null
+          page: string
+          rating: string
+          value: number
+        }
+        Update: {
+          connection?: string | null
+          created_at?: string
+          delta?: number | null
+          id?: number
+          metric?: string
+          metric_id?: string | null
+          navigation_type?: string | null
+          page?: string
+          rating?: string
+          value?: number
+        }
+        Relationships: []
     }
 };

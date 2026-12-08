@@ -17,7 +17,9 @@ const defaultConfig: WebVitalsConfig = {
 };
 
 // Performance thresholds based on Google's recommendations
-const thresholds = {
+// Exportado: o painel de producao (/performance) usa a MESMA escala para
+// classificar o p75 que vem do banco, senao os dois lados divergem.
+export const thresholds = {
   LCP: { good: 2500, needsImprovement: 4000 },
   INP: { good: 200, needsImprovement: 500 }, // INP replaced FID in 2024
   CLS: { good: 0.1, needsImprovement: 0.25 },
@@ -25,7 +27,7 @@ const thresholds = {
   TTFB: { good: 800, needsImprovement: 1800 },
 };
 
-type MetricName = keyof typeof thresholds;
+export type MetricName = keyof typeof thresholds;
 
 const getRating = (name: MetricName, value: number): 'good' | 'needs-improvement' | 'poor' => {
   const threshold = thresholds[name];
@@ -80,7 +82,7 @@ const createMetricHandler = (config: WebVitalsConfig): MetricHandler => {
     
     // Report to analytics in production
     if (config.reportToAnalytics) {
-      reportMetricToAnalytics(metric, config);
+      reportMetricToAnalytics(metric, config, rating);
     }
     
     // Dispatch custom event for other parts of the app to listen
@@ -97,10 +99,17 @@ const createMetricHandler = (config: WebVitalsConfig): MetricHandler => {
   };
 };
 
-const reportMetricToAnalytics = async (metric: Metric, config: WebVitalsConfig) => {
-  const { name, value, id, rating, delta, navigationType } = metric;
-  
-  // Prepare the payload
+const reportMetricToAnalytics = async (
+  metric: Metric,
+  config: WebVitalsConfig,
+  rating: 'good' | 'needs-improvement' | 'poor',
+) => {
+  const { name, value, id, delta, navigationType } = metric;
+
+  // Payload do contrato `web-vitals` (supabase/functions/web-vitals): so os
+  // campos que a edge valida e grava. O rating vem do calculo local
+  // (`getRating`), e nao de `metric.rating`, para o painel de producao usar a
+  // mesma escala do painel da sessao atual.
   const payload = {
     name,
     value,
@@ -109,8 +118,6 @@ const reportMetricToAnalytics = async (metric: Metric, config: WebVitalsConfig) 
     delta,
     navigationType,
     page: window.location.pathname,
-    timestamp: Date.now(),
-    userAgent: navigator.userAgent,
     connection: (navigator as unknown as { connection?: { effectiveType?: string } }).connection?.effectiveType || 'unknown',
   };
   
@@ -143,6 +150,8 @@ const reportMetricToAnalytics = async (metric: Metric, config: WebVitalsConfig) 
     logger.log(JSON.stringify({
       type: 'web-vitals',
       ...payload,
+      timestamp: Date.now(),
+      userAgent: navigator.userAgent,
     }));
   }
 };

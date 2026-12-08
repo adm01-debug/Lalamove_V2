@@ -761,6 +761,44 @@
         "channel": "",
         "alertType": "STOP"
       }
+    },
+    {
+      "contrato": "web-vitals",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "name": "LCP",
+        "value": 2100.5,
+        "rating": "good",
+        "id": "v5-1",
+        "page": "/orders"
+      }
+    },
+    {
+      "contrato": "web-vitals",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "value",
+      "payload": {
+        "name": "LCP",
+        "value": "2100",
+        "rating": "good",
+        "id": "v5-1",
+        "page": "/orders"
+      }
+    },
+    {
+      "contrato": "web-vitals",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "page",
+      "payload": {
+        "name": "LCP",
+        "value": 2100.5,
+        "rating": "good",
+        "id": "v5-1",
+        "page": ""
+      }
     }
   ]
 }

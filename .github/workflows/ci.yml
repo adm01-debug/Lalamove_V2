@@ -369,6 +369,12 @@ jobs:
             supabase/functions/_shared/lalamove-rate-limits.test.ts \
             supabase/functions/_shared/cors-edges.test.ts \
             supabase/functions/_shared/error-boundary-lalamove.test.ts
+      # Etapa 100: o beacon de Web Vitals alimenta o painel /performance. A
+      # normalizacao de `page` e o limitador por IP nao podem regredir: pagina com
+      # query string no painel expoe filtro de operacao e, sem limite, um visitante
+      # enche a tabela.
+      - name: Run web-vitals tests
+        run: deno test supabase/functions/web-vitals/
       # Coletor de CSP: parser, sanitizacao e rate limit sem rede. Se quebrar, o
       # report-uri do vercel.json aponta para uma funcao que nao responde.
       - name: Run CSP report collector tests
