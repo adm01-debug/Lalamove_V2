@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: push na main e workflow_dispatch (nunca em PR: o secret de usuario de teste nao pode ser lido por fork)
+#   prova: o RBAC autenticado passa por papel (admin, viewer), o shell mobile responde nos viewports de celular e nao ha erro de console
+#   falha: o job fica vermelho; sem E2E_<PAPEL>_EMAIL/PASSWORD o passo de credenciais falha em vez de dar verde falso
+#   avisa: o autor do push pelo run vermelho na main; o dono, pelo run vermelho em main
 name: E2E autenticado por papel
 
 # Etapa 185: o RBAC autenticado precisa de credencial real de usuário de teste.
