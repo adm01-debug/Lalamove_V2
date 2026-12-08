@@ -8,6 +8,7 @@ import { Search, User, Phone, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from '@/components/ui/command';
+import { useListaProgressiva } from '@/hooks/useListaProgressiva';
 import { useContacts, type Contact, type ContactKind } from '@/hooks/useContacts';
 import { maskBrazilianPhone } from '@/lib/masks';
 
@@ -31,6 +32,11 @@ export function ContactPicker({ kind, onSelect, label }: ContactPickerProps) {
   }, [open]);
 
   const results = useMemo(() => search(term, kind), [search, term, kind]);
+
+  // Etapa 90: a busca devolve ate 500 contatos; o popover montava todos os itens.
+  // Aqui o corte e so por botao — a sentinela de rolagem mediria a viewport da
+  // pagina, nao a lista do popover, e liberaria tudo de uma vez.
+  const [listaProgressiva] = useListaProgressiva(results.length, { inicial: 20, passo: 20 });
   const totalForKind = useMemo(
     () => contacts.filter(c => c.kind === kind || c.kind === 'both').length,
     [contacts, kind],
@@ -72,7 +78,7 @@ export function ContactPicker({ kind, onSelect, label }: ContactPickerProps) {
               <CommandEmpty>Nenhum contato encontrado.</CommandEmpty>
             ) : (
               <CommandGroup heading={`Mais recentes (${results.length})`}>
-                {results.map(contact => (
+                {results.slice(0, listaProgressiva.visiveis).map(contact => (
                   <CommandItem
                     key={contact.id}
                     value={contact.id}
@@ -102,6 +108,13 @@ export function ContactPicker({ kind, onSelect, label }: ContactPickerProps) {
                     )}
                   </CommandItem>
                 ))}
+                {listaProgressiva.temMais && (
+                  <div className="flex flex-col items-center gap-1 pt-1">
+                    <Button type="button" variant="ghost" size="sm" onClick={listaProgressiva.carregarMais}>
+                      Mostrar mais ({listaProgressiva.restantes})
+                    </Button>
+                  </div>
+                )}
               </CommandGroup>
             )}
           </CommandList>

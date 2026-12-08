@@ -28,6 +28,7 @@ import { cn } from '@/lib/utils';
 import { useNotificationHistory, useNotificationStats, usePendingGeoEvents, NotificationSent } from '@/hooks/useNotificationHistory';
 import { alertTypeLabels } from '@/hooks/useAlertGrouping';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+import { useListaProgressiva } from '@/hooks/useListaProgressiva';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Badge } from '@/components/ui/badge';
@@ -409,6 +410,10 @@ export function NotificationHistoryPage() {
     status: statusFilter,
   });
 
+  // Etapa 90: o ledger devolve 200 linhas por consulta e a tabela montava todas de
+  // uma vez. O corte e de renderizacao: os contadores acima seguem vendo a lista toda.
+  const [listaProgressiva, sentinelaRef] = useListaProgressiva(notifications?.length ?? 0, { inicial: 50, passo: 50 });
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -533,11 +538,21 @@ export function NotificationHistoryPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {notifications?.map((notification) => (
+                {notifications?.slice(0, listaProgressiva.visiveis).map((notification) => (
                   <NotificationRow key={notification.id} notification={notification} />
                 ))}
               </TableBody>
             </Table>
+          )}
+          {listaProgressiva.temMais && (
+            <div ref={sentinelaRef} className="flex flex-col items-center gap-1 pt-4">
+              <Button variant="outline" size="sm" onClick={listaProgressiva.carregarMais}>
+                Mostrar mais envios
+              </Button>
+              <span className="text-xs text-muted-foreground">
+                Exibindo {listaProgressiva.visiveis} de {notifications?.length ?? 0}
+              </span>
+            </div>
           )}
         </CardContent>
       </Card>
