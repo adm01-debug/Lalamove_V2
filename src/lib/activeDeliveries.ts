@@ -206,7 +206,11 @@ export function assinarActiveDeliveries(ouvinte: Listener, aoEvento?: EventListe
     void carregarActiveDeliveries();
     canal = supabase
       .channel(uniqueTopic('live-map-tracking'))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'active_tracking' }, aoReceberEvento)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'active_tracking' },
+        aoReceberEvento,
+      )
       .subscribe(aoMudarStatus);
     ligarRedeDeSeguranca(REDE_SEGURANCA_MS);
   }

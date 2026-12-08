@@ -16,7 +16,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (...args: unknown[]) => (fromMock as (...a: unknown[]) => unknown)(...args),
     channel: (...args: unknown[]) => (channelMock as (...a: unknown[]) => unknown)(...args),
-    removeChannel: (...args: unknown[]) => (removeChannelMock as (...a: unknown[]) => unknown)(...args),
+    removeChannel: (...args: unknown[]) =>
+      (removeChannelMock as (...a: unknown[]) => unknown)(...args),
   },
 }));
 
@@ -94,7 +95,9 @@ describe('fonte unica de active_tracking (etapa 229)', () => {
     // deduplicada por `emVoo`). Sem a etapa 229 cada instancia do hook tinha a sua
     // consulta e o seu intervalo de 30 s — 3 mapas = 3 consultas paralelas.
     expect(fromMock.mock.calls.length).toBeLessThanOrEqual(2);
-    expect(vi.mocked(fromMock).mock.calls.every(([tabela]) => tabela === 'active_tracking')).toBe(true);
+    expect(vi.mocked(fromMock).mock.calls.every(([tabela]) => tabela === 'active_tracking')).toBe(
+      true,
+    );
     unmount();
 
     // Depois do unmount nada fica inscrito: a fonte pode ser recarregada do zero.
@@ -104,7 +107,7 @@ describe('fonte unica de active_tracking (etapa 229)', () => {
 
   it('a consulta traz coordenadas de coleta/entrega para o mapa desenhar a rota', async () => {
     await carregarActiveDeliveries();
-    const selectArg = (fromMock.mock.results[0].value as { select: unknown });
+    const selectArg = fromMock.mock.results[0].value as { select: unknown };
     expect(selectArg).toBeDefined();
   });
 
@@ -112,8 +115,14 @@ describe('fonte unica de active_tracking (etapa 229)', () => {
     const eventosA: unknown[] = [];
     const eventosB: unknown[] = [];
 
-    const sairA = assinarActiveDeliveries(() => {}, (p) => eventosA.push(p));
-    const sairB = assinarActiveDeliveries(() => {}, (p) => eventosB.push(p));
+    const sairA = assinarActiveDeliveries(
+      () => {},
+      (p) => eventosA.push(p),
+    );
+    const sairB = assinarActiveDeliveries(
+      () => {},
+      (p) => eventosB.push(p),
+    );
 
     // Um canal por recurso: a segunda assinatura nao abre outro canal.
     expect(channelMock).toHaveBeenCalledTimes(1);
