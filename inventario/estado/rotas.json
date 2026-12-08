@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 186,
+    "hooks_distintos": 187,
     "problemas": 0
   },
   "rotas": [
@@ -800,7 +800,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -825,6 +825,10 @@
         {
           "nome": "useDrivers",
           "arquivo": "src/hooks/useDrivers.ts"
+        },
+        {
+          "nome": "useDriversPageController",
+          "arquivo": "src/pages/drivers/useDriversPageController.tsx"
         },
         {
           "nome": "useFuseSearchWithMatches",
@@ -3331,6 +3335,12 @@
       "rotas": [
         "/drivers",
         "/incidents"
+      ]
+    },
+    "useDriversPageController": {
+      "arquivo": "src/pages/drivers/useDriversPageController.tsx",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useEffectiveMapProvider": {
