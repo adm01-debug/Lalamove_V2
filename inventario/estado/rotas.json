@@ -1870,11 +1870,15 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useAccessibilitySettings",
           "arquivo": "src/hooks/useAccessibilitySettings.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
         },
         {
           "nome": "usePushNotifications",
@@ -1887,13 +1891,18 @@
         {
           "nome": "useSoundSettings",
           "arquivo": "src/hooks/useSoundSettings.ts"
+        },
+        {
+          "nome": "useUserPreferences",
+          "arquivo": "src/hooks/useUserPreferences.ts"
         }
       ],
       "buckets": [],
       "edges": [],
       "rpcs": [],
       "tabelas": [
-        "runtime_error_logs"
+        "runtime_error_logs",
+        "user_preferences"
       ],
       "imports_quebrados": []
     },
@@ -3111,6 +3120,7 @@
         "/mfa-enroll",
         "/mfa-verify",
         "/permissions",
+        "/preferences",
         "/profile",
         "/rate-limiting",
         "/roles",
@@ -4108,6 +4118,12 @@
       "arquivo": "src/hooks/useUserDevices.ts",
       "rotas": [
         "/profile"
+      ]
+    },
+    "useUserPreferences": {
+      "arquivo": "src/hooks/useUserPreferences.ts",
+      "rotas": [
+        "/preferences"
       ]
     },
     "useV3CallMutation": {

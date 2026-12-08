@@ -1,3 +1,5 @@
+import type { Json } from "../types";
+
 export type credenciais_t = {
   user_devices: {
         Row: {
@@ -46,6 +48,27 @@ export type credenciais_t = {
           location_country?: string | null
           os?: string | null
           user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+  },
+  user_preferences: {
+        Row: {
+          created_at: string
+          preferences: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          preferences?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          preferences?: Json
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
