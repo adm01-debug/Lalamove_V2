@@ -3,6 +3,7 @@ import { type GeoAddress } from '@/hooks/useGeoSearch';
 import type { Contact } from '@/hooks/useContacts';
 import { validateBrazilianPhone, maskBrazilianPhone } from '@/lib/masks';
 import { validateApproachRadius, validateApproachEta } from '@/lib/approach';
+import { validateScheduleAt } from '@/lib/lalamoveValidation';
 import type { OrderErrorField } from '@/lib/orderErrors';
 import {
   ITEM_WEIGHT_RANGES,
@@ -147,18 +148,9 @@ export function useNewOrderForm() {
     label: humanizeWeightRange(value),
   }));
 
-  // Valida janela do agendamento: 30min a 30 dias no futuro.
-  const scheduleValidation: ScheduleValidation = (() => {
-    if (!form.scheduleAt) return { valid: true, iso: '', error: '' };
-    const dt = new Date(form.scheduleAt);
-    if (Number.isNaN(dt.getTime())) return { valid: false, iso: '', error: 'Data/hora inválida' };
-    // eslint-disable-next-line react-hooks/purity
-    const diffMin = (dt.getTime() - Date.now()) / 60000;
-    if (diffMin < 30)
-      return { valid: false, iso: '', error: 'Agendamento mínimo: 30 minutos à frente' };
-    if (diffMin > 30 * 24 * 60) return { valid: false, iso: '', error: 'Agendamento máximo: 30 dias' };
-    return { valid: true, iso: dt.toISOString(), error: '' };
-  })();
+  // Janela do agendamento (30min a 30 dias) vem de `src/lib/lalamoveValidation.ts`:
+  // fonte única já testada, em vez de reimplementar a regra na tela.
+  const scheduleValidation: ScheduleValidation = validateScheduleAt(form.scheduleAt);
 
   // Validação E.164 dos telefones (Lalamove v3 exige celular BR válido).
   // O gatilho de aviso "motorista chegando" compara a distancia com o raio; um
