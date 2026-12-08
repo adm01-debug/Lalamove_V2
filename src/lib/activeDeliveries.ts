@@ -55,10 +55,42 @@ const LIST_SELECT = `
 `;
 
 type Listener = (linhas: ActiveDelivery[]) => void;
+
+/** Payload cru de `postgres_changes` em `active_tracking` (etapa 82). */
+export type ActiveTrackingEventPayload = {
+  eventType?: string;
+  new?: Record<string, unknown> | null;
+  old?: { id?: string } | null;
+};
+
+/** Recebe o evento incremental sem precisar abrir um segundo canal. */
+export type EventListener = (payload: ActiveTrackingEventPayload) => void;
+
 const inscritos = new Set<Listener>();
+const ouvintesEvento = new Set<EventListener>();
 let cache: ActiveDelivery[] = [];
 let emVoo: Promise<ActiveDelivery[] | null> | null = null;
 let canal: ReturnType<typeof supabase.channel> | null = null;
+let debounce: ReturnType<typeof setTimeout> | null = null;
+let redeDeSeguranca: ReturnType<typeof setInterval> | null = null;
+
+/**
+ * Etapa 82: janela de agrupamento dos eventos de `active_tracking`.
+ *
+ * O GPS de cada motorista publica a cada poucos segundos; com 50 entregas isso
+ * virava uma rajada de eventos e um refetch por evento. Com a janela, 10 eventos
+ * em 1 s geram 1 consulta. O refetch completo e proposital: o payload do evento
+ * nao traz os joins (`driver`, `order`) e a linha mesclada ficaria sem nome.
+ */
+export const JANELA_EVENTOS_MS = 1000;
+
+/**
+ * Etapa 82: rede de seguranca. O caminho rapido e o evento realtime; se o canal
+ * cair (proxy, aba suspensa, socket derrubado) nada mais chega, entao uma recarga
+ * completa a cada 30 s cobre linha nova e os joins (`driver`/`order`) que o
+ * payload do evento nao traz.
+ */
+export const REDE_SEGURANCA_MS = 30_000;
 
 /** Busca a lista uma vez e reparte com todos os inscritos. */
 export async function carregarActiveDeliveries(): Promise<ActiveDelivery[] | null> {
@@ -85,28 +117,68 @@ export async function carregarActiveDeliveries(): Promise<ActiveDelivery[] | nul
 export function resetActiveDeliveriesCache() {
   cache = [];
   emVoo = null;
+  if (debounce !== null) {
+    clearTimeout(debounce);
+    debounce = null;
+  }
+  if (redeDeSeguranca !== null) {
+    clearInterval(redeDeSeguranca);
+    redeDeSeguranca = null;
+  }
 }
 
-/** Assina a lista (cache + realtime). Devolve a funcao de cancelamento. */
-export function assinarActiveDeliveries(ouvinte: Listener): () => void {
+/** Etapa 82: agenda uma unica recarga para a rajada de eventos em andamento. */
+function agendarRecarga() {
+  if (debounce !== null) clearTimeout(debounce);
+  debounce = setTimeout(() => {
+    debounce = null;
+    void carregarActiveDeliveries();
+  }, JANELA_EVENTOS_MS);
+}
+
+/** Etapa 82: entrega o evento para quem precisa do incremental, sem novo canal. */
+function aoReceberEvento(payload: ActiveTrackingEventPayload) {
+  agendarRecarga();
+  ouvintesEvento.forEach((fn) => fn(payload));
+}
+
+/**
+ * Assina a lista (cache + realtime). Devolve a funcao de cancelamento.
+ *
+ * Etapa 82: `aoEvento` recebe o payload incremental pelo **mesmo** canal. Antes
+ * cada consumidor abria o seu proprio canal em `active_tracking`; agora a tabela
+ * tem um canal por sessao, com a rajada de pings agrupada em `JANELA_EVENTOS_MS`.
+ */
+export function assinarActiveDeliveries(ouvinte: Listener, aoEvento?: EventListener): () => void {
   inscritos.add(ouvinte);
+  if (aoEvento) ouvintesEvento.add(aoEvento);
   if (cache.length > 0) ouvinte(cache);
 
   if (inscritos.size === 1) {
     void carregarActiveDeliveries();
     canal = supabase
       .channel(uniqueTopic('live-map-tracking'))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'active_tracking' }, () => {
-        void carregarActiveDeliveries();
-      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'active_tracking' }, aoReceberEvento)
       .subscribe();
+    redeDeSeguranca = setInterval(() => {
+      void carregarActiveDeliveries();
+    }, REDE_SEGURANCA_MS);
   }
 
   return () => {
     inscritos.delete(ouvinte);
+    if (aoEvento) ouvintesEvento.delete(aoEvento);
     if (inscritos.size === 0 && canal) {
       supabase.removeChannel(canal);
       canal = null;
+      if (debounce !== null) {
+        clearTimeout(debounce);
+        debounce = null;
+      }
+      if (redeDeSeguranca !== null) {
+        clearInterval(redeDeSeguranca);
+        redeDeSeguranca = null;
+      }
     }
   };
 }

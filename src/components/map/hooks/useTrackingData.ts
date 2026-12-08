@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
-import { assinarActiveDeliveries, carregarActiveDeliveries, type ActiveDelivery } from '@/lib/activeDeliveries';
+import { assinarActiveDeliveries, type ActiveDelivery, type ActiveTrackingEventPayload } from '@/lib/activeDeliveries';
 import type { VehicleFilter, StatusFilter } from '../types';
-import { uniqueTopic } from '@/lib/realtimeTopic';
 
 /**
  * Etapa 178: payload enxuto do `postgres_changes`. `tracking_status` nao esta em
@@ -78,8 +76,6 @@ function filtrar(linhas: TrackingData[], vehicleFilter: VehicleFilter, statusFil
 
 /** Janela de agrupamento dos eventos de GPS antes de aplicar no estado (etapa 178). */
 export const EVENT_BATCH_MS = 400;
-/** Recarga completa usada so como rede de seguranca; o caminho rapido e o evento. */
-export const REFRESH_INTERVAL_MS = 30_000;
 
 export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: StatusFilter) {
   const [trackingData, setTrackingData] = useState<TrackingData[]>([]);
@@ -135,26 +131,23 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
       aplicarDados(linhas as unknown as TrackingData[]);
     };
 
-    const cancelarAssinatura = assinarActiveDeliveries(aplicarLista);
+    /**
+     * Etapa 82: o evento incremental chega pelo canal da fonte unica — a tabela
+     * `active_tracking` tem **um** canal por sessao. A rajada de pings e agrupada
+     * aqui em `EVENT_BATCH_MS` para aplicar so o ultimo estado de cada linha.
+     */
+    const aoEvento = (payload: ActiveTrackingEventPayload) => {
+      filaRef.current.push(payload as TrackingEventPayload);
+      if (debounceRef.current !== null) return;
+      debounceRef.current = window.setTimeout(() => {
+        debounceRef.current = null;
+        const fila = filaRef.current;
+        filaRef.current = [];
+        fila.forEach(aplicarEvento);
+      }, EVENT_BATCH_MS);
+    };
 
-    const channel = supabase
-      .channel(uniqueTopic('active-tracking-changes'))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'active_tracking' }, (payload) => {
-        filaRef.current.push(payload as TrackingEventPayload);
-        if (debounceRef.current !== null) return;
-        // Agrupa a rajada de pings numa unica atualizacao de estado.
-        debounceRef.current = window.setTimeout(() => {
-          debounceRef.current = null;
-          const fila = filaRef.current;
-          filaRef.current = [];
-          fila.forEach(aplicarEvento);
-        }, EVENT_BATCH_MS);
-      })
-      .subscribe();
-
-    // Rede de seguranca: recarrega tudo (inclusive linhas novas e joins ausentes
-    // no payload). 30 s porque o caminho rapido agora e o evento.
-    const interval = setInterval(() => { void carregarActiveDeliveries(); }, REFRESH_INTERVAL_MS);
+    const cancelarAssinatura = assinarActiveDeliveries(aplicarLista, aoEvento);
 
     return () => {
       cancelled = true;
@@ -164,8 +157,6 @@ export function useTrackingData(vehicleFilter: VehicleFilter, statusFilter: Stat
       }
       filaRef.current = [];
       cancelarAssinatura();
-      supabase.removeChannel(channel);
-      clearInterval(interval);
     };
   }, [vehicleFilter, statusFilter]);
 
