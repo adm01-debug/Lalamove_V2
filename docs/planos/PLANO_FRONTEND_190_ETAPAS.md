@@ -561,8 +561,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `src/components/dashboard/__tests__/CardBoundary.test.tsx` (3 casos: vizinho continua na tela, painel nomeado com nova tentativa, nova tentativa remonta) + `DashboardRedesigned.estados.test.tsx` segue verde.
 
 ### 104 — [F] `OrderDetailModal` carregado sob demanda
-- [ ] `OrderDetailModal.tsx` (1016 linhas) e `NewOrderDialog.tsx` (1171) via `lazy()` abertos pelo botão; `Suspense` com skeleton do dialog.
+- [x] `OrderDetailModal.tsx` (1016 linhas) e `NewOrderDialog.tsx` (1171) via `lazy()` abertos pelo botão; `Suspense` com skeleton do dialog.
 - **Evidência:** chunk `OrderDetailModal-*.js` só ao abrir um pedido.
+  **Entregue:** o `lazy()` dos dois ja existia, mas eles eram renderizados sempre — o import do chunk disparava no primeiro render da lista, para quem nunca abriu nada. Agora cada dialog so monta na primeira abertura (`detailJaAberto`/`novoJaAberto`, setados em `abrirDetalhe`/`abrirNovoPedido`) e, depois de aberto, segue montado com o `Dialog` fechado, para a animacao de saida nao ser cortada. O `Suspense` deixou de ser `fallback={null}` e passa a mostrar `src/components/orders/DialogSkeleton.tsx` (skeleton na forma do dialog, com `DialogTitle` so para leitor de tela), entao o clique nao da mais a impressao de botao morto enquanto o chunk chega. `dist/index.html` nao referencia nenhum dos dois chunks. Guarda em `src/__tests__/etapa-104-dialogs-sob-demanda.test.ts` (2 dos 3 testes reprovam no arquivo de `main`).
 
 ### 105 — [F] Service Worker com estratégia explícita
 - [x] `public/sw.js`: `stale-while-revalidate` para assets com hash, `network-first` para `/functions/` e `/rest/`; versão por build (`__BUILD_ID__`); remover a lista duplicada de hosts (`index.html:44-54` × `sw.js:6-19`).
@@ -1015,3 +1016,4 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 09/12/2026 | 107/190 | mapa estático: `Cache-Control` no gateway + cache de 7 dias no cliente + `srcset`/placeholder (etapa 107) |
 | 08/12/2026 | 107/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 106, 107, 134, 138 em PR aberta. |
 | 09/12/2026 | 108/190 | Etapa 105 entregue: `sw.js` versionado por `__BUILD_ID__` (deploy novo gera worker novo), hosts de preview numa fonte unica (`src/lib/previewHosts.ts`), `stale-while-revalidate` para asset com hash e API (`/functions/`, `/rest/`, `/api/`) fora do cache (`networkOnly`); hook faz `registration.update()` a cada 60 s. |
+| 09/12/2026 | 110/190 | Etapa 104 entregue: os dialogs grandes (`OrderDetailModal`, `NewOrderDialog`) so montam na primeira abertura — o chunk nao baixa mais para quem so olhou a lista — e o `Suspense` mostra o skeleton do dialog em vez de tela vazia. |
