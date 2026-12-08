@@ -14,9 +14,9 @@ const removeChannelMock = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: (...args: unknown[]) => fromMock(...args),
-    channel: (...args: unknown[]) => channelMock(...args),
-    removeChannel: (...args: unknown[]) => removeChannelMock(...args),
+    from: (...args: unknown[]) => (fromMock as (...a: unknown[]) => unknown)(...args),
+    channel: (...args: unknown[]) => (channelMock as (...a: unknown[]) => unknown)(...args),
+    removeChannel: (...args: unknown[]) => (removeChannelMock as (...a: unknown[]) => unknown)(...args),
   },
 }));
 
@@ -26,6 +26,8 @@ vi.mock('@/utils/logger', () => ({
 
 import {
   JANELA_EVENTOS_MS,
+  REDE_SEGURANCA_CAIDA_MS,
+  REDE_SEGURANCA_MS,
   assinarActiveDeliveries,
   carregarActiveDeliveries,
   resetActiveDeliveriesCache,
@@ -203,6 +205,108 @@ describe('rajada de eventos realtime (etapa 82)', () => {
       await vi.advanceTimersByTimeAsync(JANELA_EVENTOS_MS);
 
       expect(fromMock).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('fallback de polling quando o canal cai (etapa 84)', () => {
+  beforeEach(() => {
+    resetActiveDeliveriesCache();
+    canalFalso.on.mockClear();
+    canalFalso.subscribe.mockClear();
+    fromMock.mockReset();
+    fromMock.mockImplementation(() => {
+      const promise = Promise.resolve({ data: [linha], error: null });
+      const chain: Record<string, unknown> = {
+        select: () => chain,
+        eq: () => chain,
+        order: () => promise,
+        then: promise.then.bind(promise),
+        catch: promise.catch.bind(promise),
+        finally: promise.finally.bind(promise),
+      };
+      return chain;
+    });
+  });
+
+  /** O `subscribe()` do supabase-js recebe o callback de status do canal. */
+  function notificarStatus(status: string) {
+    const cb = canalFalso.subscribe.mock.calls[0][0] as (s: string) => void;
+    expect(typeof cb).toBe('function');
+    cb(status);
+  }
+
+  async function assinarECarregar() {
+    const sair = assinarActiveDeliveries(() => {});
+    await vi.advanceTimersByTimeAsync(0);
+    expect(canalFalso.subscribe).toHaveBeenCalledTimes(1);
+    fromMock.mockClear();
+    return sair;
+  }
+
+  it('canal saudavel mantem a rede de seguranca em 30 s', async () => {
+    vi.useFakeTimers();
+    try {
+      const sair = await assinarECarregar();
+
+      await vi.advanceTimersByTimeAsync(REDE_SEGURANCA_CAIDA_MS);
+      expect(fromMock).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(REDE_SEGURANCA_MS - REDE_SEGURANCA_CAIDA_MS);
+      expect(fromMock).toHaveBeenCalledTimes(1);
+
+      sair();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('aperta o polling para 15 s ao receber CHANNEL_ERROR', async () => {
+    vi.useFakeTimers();
+    try {
+      const sair = await assinarECarregar();
+
+      notificarStatus('CHANNEL_ERROR');
+      await vi.advanceTimersByTimeAsync(0);
+      // Cair nao dispara consulta imediata: quem cobre a lacuna e o novo intervalo.
+      expect(fromMock).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(REDE_SEGURANCA_CAIDA_MS);
+      expect(fromMock).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(REDE_SEGURANCA_CAIDA_MS);
+      expect(fromMock).toHaveBeenCalledTimes(2);
+
+      sair();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('volta para 30 s e recarrega na hora ao reconectar', async () => {
+    vi.useFakeTimers();
+    try {
+      const sair = await assinarECarregar();
+
+      notificarStatus('TIMED_OUT');
+      await vi.advanceTimersByTimeAsync(0);
+      fromMock.mockClear();
+
+      notificarStatus('SUBSCRIBED');
+      await vi.advanceTimersByTimeAsync(0);
+      // Os eventos perdidos durante a queda nao sao reenviados: recarrega ao voltar.
+      expect(fromMock).toHaveBeenCalledTimes(1);
+
+      fromMock.mockClear();
+      await vi.advanceTimersByTimeAsync(REDE_SEGURANCA_CAIDA_MS);
+      expect(fromMock).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(REDE_SEGURANCA_MS - REDE_SEGURANCA_CAIDA_MS);
+      expect(fromMock).toHaveBeenCalledTimes(1);
+
+      sair();
     } finally {
       vi.useRealTimers();
     }
