@@ -26,7 +26,7 @@
     },
     {
       "path": "src/components/alerts/AlertsAdvanced.tsx",
-      "sha256": "01193dafbca7d776311de8733063a0cbd0cb4b221e453d1cb9b3970494c7ca94"
+      "sha256": "92d2f0124d84fa713e84709ccab7104d875eea0dcfe9a63859e12eaad011bec9"
     },
     {
       "path": "src/components/auth/DeviceDetector.tsx",
@@ -312,9 +312,9 @@
     },
     {
       "file": "src/components/alerts/AlertsAdvanced.tsx",
-      "line": 46,
+      "line": 8,
       "column": 10,
-      "endLine": 46,
+      "endLine": 8,
       "endColumn": 26,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -326,9 +326,9 @@
     },
     {
       "file": "src/components/alerts/AlertsAdvanced.tsx",
-      "line": 46,
+      "line": 8,
       "column": 28,
-      "endLine": 46,
+      "endLine": 8,
       "endColumn": 45,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",

@@ -222,7 +222,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useActiveAlerts",
