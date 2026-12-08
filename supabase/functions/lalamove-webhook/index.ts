@@ -866,11 +866,13 @@ serve(async (req) => {
             const normalizedPod = ['delivered','failed','pending'].includes(stopStatus.toLowerCase())
               ? stopStatus.toLowerCase() : 'pending';
             const deliveredIso = deliveredAt ?? ((stopStatus === 'DELIVERED' || stopStatus === 'SIGNED') ? new Date().toISOString() : null);
-            const updates: Record<string, unknown> = {
-              pod_status: normalizedPod,
-              pod_image_url: imageUrl ?? null,
-              pod_delivered_at: deliveredIso,
-            };
+            // Etapa 128 (M-049): o evento so grava o que veio. Antes, um segundo
+            // POD_STATUS_CHANGED da mesma parada sem imagem zerava `pod_image_url` e
+            // `pod_delivered_at` do evento anterior - a entrega perdia o comprovante e
+            // voltava a disparar o alerta de POD faltante.
+            const updates: Record<string, unknown> = { pod_status: normalizedPod };
+            if (imageUrl) updates.pod_image_url = imageUrl;
+            if (deliveredIso) updates.pod_delivered_at = deliveredIso;
             // Etapa 242: a prova e de UMA parada. Antes, quando stopIndex nao vinha
             // (ausente, string, ou so stopId), o filtro por parada era descartado e o
             // UPDATE carimbava imagem e status em TODAS as paradas do pedido. Resolve a
@@ -890,12 +892,19 @@ serve(async (req) => {
 
             // Etapa 2: persistir POD granular em lalamove_stop_proofs (upsert por stop_id)
             if (stopRow?.id) {
+              // Mesma regra do UPDATE acima: upsert por stop_id sobrescreve a linha
+              // inteira, entao campo ausente no evento NAO pode virar null.
+              const { data: currentProof } = await supabase.from('lalamove_stop_proofs')
+                .select('pod_image_url, pod_delivered_at')
+                .eq('stop_id', stopRow.id)
+                .maybeSingle();
+              const proofAtual = currentProof as { pod_image_url?: string | null; pod_delivered_at?: string | null } | null;
               const { error: proofErr } = await supabase.from('lalamove_stop_proofs').upsert({
                 stop_id: stopRow.id,
                 order_id: orderUuid,
                 pod_status: normalizedPod,
-                pod_image_url: imageUrl ?? null,
-                pod_delivered_at: deliveredIso,
+                pod_image_url: imageUrl ?? proofAtual?.pod_image_url ?? null,
+                pod_delivered_at: deliveredIso ?? proofAtual?.pod_delivered_at ?? null,
                 raw_payload: payload as unknown as Record<string, unknown>,
               }, { onConflict: 'stop_id' });
               if (proofErr) logger.error(`[Webhook] stop_proof POD upsert failed: ${proofErr.message}`);

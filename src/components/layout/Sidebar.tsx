@@ -70,7 +70,8 @@ export function Sidebar() {
   }, [location.pathname]);
 
   // Mapas de configuração — evitam ternários aninhados
-  const badgeCounts: Record<string, number> = {
+  // Etapa 148 (M-066): null = contagem indisponível (consulta falhou), não zero.
+  const badgeCounts: Record<string, number | null> = {
     alerts: unreadAlerts,
     approvals: pendingApprovals,
     incidents: openIncidents,
@@ -80,7 +81,11 @@ export function Sidebar() {
     approvals: 'warning',
     incidents: 'default',
   };
-  const getBadgeCount = (badgeType?: string) => (badgeType ? (badgeCounts[badgeType] ?? 0) : 0);
+  // Badge só aparece com contagem confiável e maior que zero.
+  const getBadgeCount = (badgeType?: string) => {
+    const value = badgeType ? badgeCounts[badgeType] : null;
+    return typeof value === 'number' && value > 0 ? value : 0;
+  };
   const getBadgeVariant = (badgeType?: string) =>
     badgeType ? (badgeVariants[badgeType] ?? 'default') : 'default';
 
