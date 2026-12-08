@@ -30,6 +30,7 @@ import { useWebAuthn } from '@/hooks/useWebAuthn';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useFocusOnMount } from '@/hooks/useFocusOnMount';
 
 export function PasskeySettings() {
   const {
@@ -45,6 +46,7 @@ export function PasskeySettings() {
     renamePasskey,
     isRenaming,
   } = useWebAuthn();
+  const editInputRef = useFocusOnMount<HTMLInputElement>();
 
   const [hasPlatformAuth, setHasPlatformAuth] = useState<boolean | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -185,7 +187,7 @@ export function PasskeySettings() {
                             value={editName}
                             onChange={(e) => setEditName(e.target.value)}
                             className="h-8 w-48"
-                            autoFocus
+                            ref={editInputRef}
                             onKeyDown={(e) => {
                               if (e.key === 'Enter') handleRename(passkey.id);
                               if (e.key === 'Escape') setEditingId(null);

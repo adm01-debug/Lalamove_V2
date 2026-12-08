@@ -28,7 +28,7 @@ export function useUserDevices() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('user_devices')
-        .select('*')
+        .select('browser,created_at,device_fingerprint,device_name,first_seen_at,id,ip_address,is_trusted,last_seen_at,location_city,location_country,os,user_agent,user_id')
         .eq('user_id', user!.id)
         .order('last_seen_at', { ascending: false })
         // Etapa 176: teto explicito; sem ele o PostgREST corta em silencio.

@@ -54,7 +54,7 @@ export function useBitrix24() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("bitrix24_stage_mappings")
-        .select("*")
+        .select("bitrix_stage_id,bitrix_stage_name,created_at,id,lalamove_status")
         .order("lalamove_status");
       if (error) throw error;
       return data as StageMappingRow[];
@@ -66,7 +66,7 @@ export function useBitrix24() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("bitrix24_sync")
-        .select("*, lalamove_orders(lalamove_id, customer_name, status)")
+        .select("created_at,deal_id,id,last_error,last_synced_at,order_id,sync_status,synced_fields,updated_at, lalamove_orders(lalamove_id, customer_name, status)")
         .order("last_synced_at", { ascending: false })
         .limit(50);
       if (error) throw error;

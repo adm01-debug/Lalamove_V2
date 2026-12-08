@@ -13,7 +13,7 @@ type AlertRow = Database['public']['Tables']['alerts']['Row'];
 async function fetchActiveAlerts(): Promise<Alert[]> {
   const { data, error } = await supabase
     .from('alerts')
-    .select('*')
+    .select('acknowledged_at,acknowledged_by,created_at,driver_id,escalated_at,escalation_level,id,is_dismissed,is_read,message,metadata,order_id,severity,title,type')
     .eq('is_dismissed', false)
     .order('created_at', { ascending: false })
     .limit(20);

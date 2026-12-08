@@ -34,6 +34,10 @@ describe("etapas 129/130/131 - guardas de acessibilidade estatica", () => {
     expect(linhasCom(/tabIndex=\{[1-9]/)).toEqual([]);
   });
 
+  it("nenhum autoFocus em src (etapa 116: foco programatico via useFocusOnMount)", () => {
+    expect(linhasCom(/\bautoFocus\b/)).toEqual([]);
+  });
+
   it("toda <img> tem alt, inclusive multilinha", () => {
     const semAlt = listarTsx(SRC).flatMap((caminho) => {
       const conteudo = readFileSync(caminho, "utf8");

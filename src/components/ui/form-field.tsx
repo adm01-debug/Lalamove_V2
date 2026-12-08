@@ -18,6 +18,8 @@ export interface FormFieldProps {
   hint?: string;
   required?: boolean;
   className?: string;
+  /** Conteudo alinhado a direita do rotulo (ex.: link "Esqueceu a senha?"). */
+  action?: React.ReactNode;
   /** Id fixo so para quando o controle precisa de um id previsivel (ex.: ancoras). */
   id?: string;
 }
@@ -34,7 +36,7 @@ export interface ControlProps {
  * Gera o id com `useId`, associa `label` ao controle e liga a mensagem de
  * erro ao campo por `aria-describedby`/`aria-invalid` (etapas 114 e 132).
  */
-export function FormField({ label, children, error, hint, required, className, id }: FormFieldProps) {
+export function FormField({ label, children, error, hint, required, className, id, action }: FormFieldProps) {
   const generatedId = React.useId();
   const fieldId = id ?? `field-${generatedId}`;
   const hintId = hint ? `${fieldId}-hint` : undefined;
@@ -50,14 +52,17 @@ export function FormField({ label, children, error, hint, required, className, i
 
   return (
     <div className={cn("space-y-2", className)}>
-      <Label htmlFor={fieldId}>
-        {label}
-        {required && (
-          <span aria-hidden="true" className="ml-0.5 text-destructive">
-            *
-          </span>
-        )}
-      </Label>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-0.5">
+          <Label htmlFor={fieldId}>{label}</Label>
+          {required && (
+            <span aria-hidden="true" className="text-destructive">
+              *
+            </span>
+          )}
+        </div>
+        {action}
+      </div>
       {children(controlProps)}
       {hint && (
         <p id={hintId} className="text-xs text-muted-foreground">

@@ -572,11 +572,14 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** deploy novo → prompt "atualizar" em < 1 min; API nunca servida do cache.
 
 ### 106 — [F] Evitar `select('*')` nas listas
-- [ ] `useDrivers.ts:37-40` e demais `select('*')` (`rg -n "select\\('\\*'\\)" src`): listar colunas usadas.
-- **Evidência:** `rg -n "select\\('\\*'\\)" src/hooks` retorna 0.
+- [x] `useDrivers.ts:37-40` e demais `select('*')` (`rg -n "select\\('\\*'\\)" src`): listar colunas usadas.
+    **Entregue:** as **35** consultas com `select('*')` de `src/hooks` (20 arquivos) e `src/services` (3 arquivos) passaram a pedir colunas explicitas, geradas a partir do `Row` de cada tabela em `src/integrations/supabase/types/*.tables.ts` — nada de lista escrita a mao, para nao errar nome de coluna. Onde a tela usa poucos campos a lista foi podada: `lalamove_orders` em `usePredictiveAnalysis` caiu de **72 para 8** colunas (o calculo de pontualidade so le `status`, `actual_delivery`, `estimated_delivery`, `scheduled_at`, `delay_minutes`, e o cruzamento com os alertas le `id`/`driver_id`/`lalamove_id`), e `fetchReportDrivers` passa a trazer **so `id`** porque `useReportData` usa apenas `drivers?.length`. `useBitrix24` tinha dois casos com aspas duplas que o `rg` do plano nao pegava (`bitrix24_stage_mappings` e o `select("*, lalamove_orders(...)")` de `bitrix24_sync`). Guarda nova `scripts/db-audit/select-star.test.mjs` (2 testes, ja coberta pelo bloco `run:` do CI — `check-test-inventory` passou de 54 para 55 suites) impede que outro agente reintroduza `*`; foi ela que achou os dois casos de aspas duplas. Ficaram fora de escopo, por decisao registrada, os **17** `select('*')` de `supabase/functions` (pipeline proprio de contrato Deno).
+- **Evidência:** `rg -n "select\\('\\*'\\)" src/hooks` e `rg -n "select\\('\\*'\\)" src/services` retornam 0; `node --test scripts/db-audit/select-star.test.mjs` = 2 pass / 0 fail; `tsc -b --noEmit` = 0 (e o `tsc` que garante que nenhum consumidor pediu campo fora da lista); `eslint src/hooks src/services` = 0 erro; `vitest run` completo = **182 arquivos / 1941 testes** verdes.
 
 ### 107 — [F] Imagens de mapa estático com cache
-- [ ] Preview de rota (`static-map`) com `Cache-Control` e `srcset`; placeholder enquanto carrega.
+- [x] Preview de rota (`static-map`) com `Cache-Control` e `srcset`; placeholder enquanto carrega.
+    **Entregue:** três camadas, porque o bitmap é um data URL (não há request HTTP da imagem para cachear): (1) `cacheHeaders(ttl)` em `geo-gateway/metering.ts` — o gateway já cacheava a imagem 7 dias em `geo_cache` mas não avisava o cliente, então quem consome direto (relatório, preview, WhatsApp) pedia de novo; agora a resposta leva `Cache-Control: private, max-age=<ttl>` (`private` de propósito: mapa do tenant não pode ir para CDN compartilhado); (2) `useMapboxStaticImage` passou a resolver pelo `queryClient.fetchQuery` com chave dos parâmetros e `staleTime`/`gcTime` de 7 dias — reabrir o preview com os mesmos parâmetros reusa o bitmap sem chamar a edge; (3) `src/components/map/StaticMapImage.tsx` novo, com placeholder `Skeleton`, `aspect-ratio` fixo (reserva o espaço, sem CLS), `srcset="<data> 2x"` (Mapbox entrega `@2x`, Google `scale=2`, sem isso o navegador borra em tela retina) e `loading="lazy"`; `StaticImageTab` usa o componente e mostra "Gerando imagem…" com placeholder durante `isPending` em vez de não mostrar nada.
+    **Verificado:** `src/hooks/__tests__/useMapbox.staticImage.cache.test.tsx` (3 casos — mesmos parâmetros chamam o gateway 1 vez, parâmetros diferentes 2, e o bitmap/dimensões chegam ao componente); `supabase/functions/geo-gateway/cache-headers.test.ts` (3 casos — TTL 7 dias vira `max-age=604800`, `private` sem `public`, e função sem TTL não recebe cabeçalho nenhum); `src/components/map/__tests__/StaticMapImage.test.tsx` (3 casos — placeholder, `srcset`/`aspect-ratio`, placeholder sai no `load`). `deno test --allow-all supabase/functions/geo-gateway/` = 92 verdes; `tsc -b --noEmit` = 0; eslint = 0.
 - **Evidência:** segunda abertura do pedido não refaz o request da imagem.
 
 ### 108 — [F] Reduzir re-render do `Header`
@@ -613,6 +616,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ### 114 — [F] Labels associados nos 72 campos
 - [ ] `useId()` + `htmlFor`/`id` em `NewOrderDialog.tsx:610-998` (12 campos), `WebhooksPage.tsx:256`, `LalamoveSettingsPage.tsx:250`, `UAPISettingsPage.tsx:143`, `ProfilePage.tsx:130`, `AlertConfigurationsPage.tsx:156-164`, `RolesPage.tsx:198, 342, 371` e demais.
+    **Progresso:** `jsx-a11y/label-has-associated-control` = 0 em `src` (rodado com a regra forcada em `error`). O furo real eram campos so-com-placeholder: os dois tokens de `UapiTokenPairForm.tsx` (usado por `/lalamove-settings` e `/uapi-settings`) agora tem rotulo associado. Pendente: os 12 campos de `NewOrderDialog.tsx` (entram na quebra da etapa 166).
 - **Evidência:** `jsx-a11y/label-has-associated-control` = 0; axe sem "label".
 
 ### 115 — [x] [F] Campo de formulário padrão (`FormField`)
@@ -621,8 +625,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** erro de validação é lido pelo leitor de tela (NVDA/VoiceOver, registro na PR).
 
 ### 116 — [F] Linhas e cards clicáveis acessíveis
-- [ ] `OrdersTable.tsx:202-209` (`<tr onClick>`): checkbox real + botão "abrir"; `PermissionsPage.tsx:171`, `PasswordResetApprovalsPage.tsx:99`, `GlobalSearchAdvanced.tsx:84, 127`, `AlertsAdvanced.tsx:88, 100`, `timeline-item.tsx:69`: `role="button"`, `tabIndex=0`, `onKeyDown` Enter/Espaço (ou `<button>`).
-- **Evidência:** `jsx-a11y/click-events-have-key-events` = 0; navegação por Tab abre o pedido.
+- [x] `OrdersTable.tsx:97-106` e `timeline-item.tsx:162-180` já tinham `role="button"` + `tabIndex=0` + `onKeyDown` Enter/Espaço; `click-events-have-key-events` roda em **0 ocorrências**. Os 8 `autoFocus` (MFAEnroll, MFAVerify, PasskeySettings, ForgotPasswordPage, ResetPasswordPage, ProfilePage ×2) viraram foco programático via `src/hooks/useFocusOnMount.ts`; `no-autofocus` agora é **error** no `eslint.config.js` e há guarda estática em `src/__tests__/a11y-estatica.test.ts`.
+- **Evidência:** `rg -n "autoFocus" src` → 0; `jsx-a11y/no-autofocus` em `error` e lint limpo.
 
 ### 117 — [x] [F] `MotionConfig reducedMotion="user"`
 - [x] Envolver a app em `<MotionConfig reducedMotion="user">`; `useReducedMotion` no confete (`useAchievementsSystem.tsx:144-175`), FAB (`floating-action-button.tsx:142`) e `animate-pulse` (`MapHUD.tsx:156`).
@@ -700,7 +704,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 
 ### 132 — [F] Mensagens de erro ligadas ao campo
 - [ ] `aria-describedby` + `aria-invalid` via `FormField` (etapa 115) em `AuthPage`, `NewOrderDialog`, settings.
-    **Progresso:** `FormField` pronto (etapa 115) e ja aplicado em `IPWhitelistDialogs.tsx`; faltam `AuthPage`, `NewOrderDialog` e os demais `settings`.
+    **Progresso:** `FormField` pronto (etapa 115) e ja aplicado em `IPWhitelistDialogs.tsx`, `AuthPage.tsx` (erro de login por campo, `role="alert"` e limpeza ao digitar) e no par de tokens das settings (`UapiTokenPairForm.tsx`, usado por `/lalamove-settings` e `/uapi-settings`). Resta `NewOrderDialog.tsx`, que a etapa 166 vai quebrar em 3 antes de migrar.
 - **Evidência:** axe sem "aria-valid-attr-value"; leitor de tela lê o erro ao focar.
 
 ### 133 — [F] Atalhos de teclado documentados e sem conflito
@@ -1010,6 +1014,9 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 | 07/12/2026 | 105/190 | Etapas 117 (movimento reduzido do SO respeitado pelas animacoes JS) e 139 (zero `confirm()`/`alert()` no `src`) entregues. 168, 185, 186 e 187 entregues em PR aberta, ainda nao contadas. Auditoria do bloco de performance/a11y em andamento: 111 (`eslint-plugin-jsx-a11y`), 112-116, 120, 121, 128 e 132 ainda nao tem evidencia no codigo. |
 | 08/12/2026 | 106/190 | Etapa 133 (registro unico dos atalhos, sem `Ctrl+K` fantasma) e 138 (fachada `src/lib/masks.ts` + mascara de moeda no bonus de prioridade) entregues. Em revisao: 135 (alto contraste pedido pelo SO) e 116/132/114 (autofocus, tabela de atalhos, formularios). Restam os blocos de formularios (136-137), paginacao (106) e a quebra dos componentes grandes (166-169). |
 | 22/11/2026 | 9/190 | Bloco 1 em andamento: etapas 23, 25–31 e 37 entregues (15 Edge Functions passaram a validar entrada com 422 único e versão v1/v2; 184 testes de contrato verdes). Faltam 21, 22, 24 (`lalamove-api`, `lalamove-uapi`, `job-worker`), 32–36 e 38–45. |
+| 08/12/2026 | 106/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 107, 134, 138 em PR aberta. |
+| 08/12/2026 | 106/190 | Etapa 106 entregue: 35 consultas com `select('*')` de `src/hooks` e `src/services` passaram a colunas explicitas, com poda real em `lalamove_orders` (72 -> 8 colunas) e no relatorio de motoristas (36 -> 1). Guarda `scripts/db-audit/select-star.test.mjs` impede reintroducao; `vitest` completo 182 arquivos / 1941 testes verdes. Restam os blocos de formularios (136-137), service worker (105) e a quebra dos componentes grandes (166-169). |
+| 09/12/2026 | 107/190 | mapa estático: `Cache-Control` no gateway + cache de 7 dias no cliente + `srcset`/placeholder (etapa 107) |
 | 08/12/2026 | 107/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 106, 107, 134, 138 em PR aberta. |
 | 09/12/2026 | 108/190 | Etapa 105 entregue: `sw.js` versionado por `__BUILD_ID__` (deploy novo gera worker novo), hosts de preview numa fonte unica (`src/lib/previewHosts.ts`), `stale-while-revalidate` para asset com hash e API (`/functions/`, `/rest/`, `/api/`) fora do cache (`networkOnly`); hook faz `registration.update()` a cada 60 s. |
 | 09/12/2026 | 109/190 | Etapa 78 entregue: as tres mutations de `OrderActions` (trocar motorista, cancelar, prioridade) chamavam a `lalamove-api` e deixavam o pedido com o status velho na tela; agora invalidam `qk.recentOrders`, `qk.orders`, `order-stats`, detalhe/LLM, historico de status e eventos geo do pedido. Os outros 3 arquivos com `useMutation` sem invalidacao eram falso positivo (mutations de rota/matriz do mapa e hook de teste). Guarda reprova contra o arquivo da `main`. |

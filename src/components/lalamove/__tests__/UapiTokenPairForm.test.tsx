@@ -59,4 +59,21 @@ describe('UapiTokenPairForm (etapa 171)', () => {
     setup({ accessToken: 'abc', refreshToken: 'def', isPending: true, pendingLabel: 'Atualizando...' });
     expect(botao(/Atualizando/).disabled).toBe(true);
   });
+
+  // Etapa 132: os dois tokens deixaram de ser campo so-com-placeholder e passaram
+  // a ter rotulo associado e erro ligado ao campo.
+  it('rotula os dois campos e liga o erro de validacao ao campo', () => {
+    setup({ accessError: 'Access token nao pode ser vazio' });
+
+    const access = screen.getByLabelText(/Access token/);
+    const refresh = screen.getByLabelText(/Refresh token/);
+    expect(access.getAttribute('aria-invalid')).toBe('true');
+    expect(refresh.getAttribute('aria-invalid')).toBe('false');
+
+    const errorId = access.getAttribute('aria-describedby');
+    expect(document.getElementById(errorId as string)?.textContent).toBe(
+      'Access token nao pode ser vazio',
+    );
+    expect(screen.getByRole('alert').textContent).toBe('Access token nao pode ser vazio');
+  });
 });

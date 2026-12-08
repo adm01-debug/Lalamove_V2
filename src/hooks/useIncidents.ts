@@ -123,7 +123,7 @@ export async function fetchIncidentCounts(): Promise<IncidentCounts> {
 async function fetchIncidentsByDriver(driverId: string): Promise<Incident[]> {
   const { data, error } = await supabase
     .from('driver_incidents')
-    .select('*')
+    .select('created_at,description,driver_id,evidence_urls,id,metadata,order_id,reported_by,resolution_notes,resolved,resolved_at,severity,type')
     .eq('driver_id', driverId)
     .order('created_at', { ascending: false })
     .limit(INCIDENTS_PAGE_SIZE);

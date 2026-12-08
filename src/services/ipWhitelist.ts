@@ -14,7 +14,7 @@ export interface IPWhitelistEntry {
 export async function listIpWhitelist(): Promise<IPWhitelistEntry[]> {
   const { data, error } = await supabase
     .from('ip_whitelist')
-    .select('*')
+    .select('added_by,cidr_range,created_at,description,id,ip_address,is_active,updated_at')
     .order('created_at', { ascending: false });
   if (error) throw error;
   return (data ?? []) as IPWhitelistEntry[];
