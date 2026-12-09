@@ -1,5 +1,6 @@
 import { logger } from '@/utils/logger';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 
 interface ErrorPayload {
   errorId: string;
@@ -54,83 +55,31 @@ function isDuplicate(fingerprint: string): boolean {
   return false;
 }
 
-// Use raw REST API to avoid type issues with unregistered table
+// O upsert vive no servidor (`upsert_runtime_error`): o contador sobe de forma
+// atomica e o autor e sempre `auth.uid()`, nunca o que o cliente mandar.
 async function rpcInsertError(
   payload: ErrorPayload,
   fingerprint: string,
-  userId: string | null,
-  accessToken: string,
 ): Promise<void> {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-  const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  const { error } = await supabase.rpc('upsert_runtime_error', {
+    p_error_id: payload.errorId,
+    p_error_name: payload.errorName,
+    p_error_message: payload.errorMessage,
+    p_fingerprint: fingerprint,
+    p_source: payload.source,
+    p_severity: payload.severity,
+    p_stack_trace: payload.stackTrace?.substring(0, 4000) ?? null,
+    p_component_stack: payload.componentStack?.substring(0, 4000) ?? null,
+    p_url: payload.url,
+    p_user_agent: payload.userAgent,
+    p_app_version: payload.appVersion,
+    // A coluna é `jsonb` (tipo `Json` no client): o cast é o que garante que
+    // só JSON serializável chega — o payload vem de `window.onerror`.
+    p_metadata: (payload.metadata ?? {}) as Json,
+  });
 
-  if (!supabaseUrl || !supabaseKey) return;
-
-  // As policies da tabela sao TO authenticated; com a chave publicavel sozinha
-  // o PostgREST responde 401 e o erro se perde silenciosamente.
-  const authHeader = "Bearer " + accessToken;
-
-  // Check if error already exists by fingerprint
-  const checkRes = await fetch(
-    `${supabaseUrl}/rest/v1/runtime_error_logs?fingerprint=eq.${fingerprint}&resolved=eq.false&select=id,occurrence_count&limit=1`,
-    {
-      headers: {
-        'apikey': supabaseKey,
-        'Authorization': authHeader,
-      },
-    }
-  );
-  const existing = await checkRes.json();
-
-  if (Array.isArray(existing) && existing.length > 0) {
-    // Increment occurrence count
-    await fetch(
-      `${supabaseUrl}/rest/v1/runtime_error_logs?id=eq.${existing[0].id}`,
-      {
-        method: 'PATCH',
-        headers: {
-          'apikey': supabaseKey,
-          'Authorization': authHeader,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=minimal',
-        },
-        body: JSON.stringify({
-          occurrence_count: (existing[0].occurrence_count ?? 1) + 1,
-          last_seen_at: new Date().toISOString(),
-          url: payload.url,
-          user_agent: payload.userAgent,
-        }),
-      }
-    );
-  } else {
-    // Insert new error
-    await fetch(
-      `${supabaseUrl}/rest/v1/runtime_error_logs`,
-      {
-        method: 'POST',
-        headers: {
-          'apikey': supabaseKey,
-          'Authorization': authHeader,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=minimal',
-        },
-        body: JSON.stringify({
-          error_id: payload.errorId,
-          error_name: payload.errorName,
-          error_message: payload.errorMessage,
-          stack_trace: payload.stackTrace?.substring(0, 4000),
-          component_stack: payload.componentStack?.substring(0, 4000),
-          source: payload.source,
-          severity: payload.severity,
-          url: payload.url,
-          user_agent: payload.userAgent,
-          user_id: userId,
-          app_version: payload.appVersion,
-          fingerprint,
-          metadata: payload.metadata ?? {},
-        }),
-      }
-    );
+  if (error) {
+    logger.warn('[ErrorMonitoring] upsert_runtime_error falhou:', error.message);
   }
 }
 
@@ -143,7 +92,7 @@ async function sendError(payload: ErrorPayload): Promise<void> {
     const { data } = await supabase.auth.getSession();
     const session = data?.session;
     if (!session?.access_token) return;
-    await rpcInsertError(payload, fingerprint, session.user?.id ?? null, session.access_token);
+    await rpcInsertError(payload, fingerprint);
   } catch (err) {
     logger.warn('[ErrorMonitoring] Failed to send error:', err);
   }
