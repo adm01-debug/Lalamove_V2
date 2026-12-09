@@ -19,8 +19,10 @@ describe("skip-link e landmarks (etapa 126)", () => {
 
   it("o conteudo principal tem landmark com id alvo do skip-link", () => {
     const fonte = ler("components/layout/AppLayout.tsx");
-    expect(fonte).toContain('id="main-content"');
-    expect(fonte).toContain('role="main"');
+    // UX-104: `<main>` ja e landmark por si; o role="main" explicito era
+    // redundante e confundia o leitor de tela com dois papeis no mesmo no.
+    expect(fonte).toMatch(/<main[\s\S]{0,120}id="main-content"/);
+    expect(fonte).not.toContain('role="main"');
   });
 
   it("toda navegacao tem nome acessivel distinto", () => {
