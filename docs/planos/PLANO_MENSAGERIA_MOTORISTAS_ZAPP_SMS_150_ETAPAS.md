@@ -788,8 +788,10 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 ## Bloco 13 — Testes, piloto e liberação (145–150)
 
 ### 145 — [L] Feature flags e modo sombra
-- [ ] Flag por evento M1–M12 em `feature_flags`; `shadow_mode` grava o ledger sem enviar
+- [x] Flag por evento M1–M12 em `feature_flags`; `shadow_mode` grava o ledger sem enviar
 - **Evidência:** 1 semana em sombra com ledger coerente com os pedidos
+  **Estado real (09/12/2026):** `shadow_mode` está de ponta a ponta — `registry.ts` lê `messaging_settings.shadow_mode` (ausência = ligado, e `FALLBACK_SETTINGS` nasce em sombra: erro de leitura nunca vira envio), `dispatch.ts` decide igual e devolve `action: "shadow"`, e `notify-driver.ts` **grava a linha no ledger** com `status = "suppressed"` e `metadata.reason = "modo_sombra"` — o plano de sombra existe no banco, exatamente como a etapa pede. A flag por evento não foi criada em `feature_flags` de propósito: quem liga/desliga evento × papel é `notification_routes.enabled`, que já tem tela (aba **Rotas**, etapa 135) e é lido pelo motor antes de decidir; uma segunda flag em `feature_flags` daria duas verdades sobre o mesmo evento e a tela poderia dizer "ligado" enquanto o motor não envia. Registrado aqui para não voltar como pendência.
+  **Falta:** a semana em sombra é operação (ligar `pilot_mode`/desligar sombra com número real), não código.
 
 ### 146 — [L][Z] E2E ponta a ponta
 - [ ] Playwright + número E2E: pedido → M1 → resposta → timeline; harness SQL do motor
