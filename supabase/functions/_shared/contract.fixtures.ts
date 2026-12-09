@@ -62,6 +62,10 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
     eventId: "evt-1",
     data: { order: { orderId: "ORD-1", status: "ON_GOING" } },
   },
+  "sms-callback": {
+    type: "sms.status",
+    data: { id: "dlr-1", status: "entregue", receiver: "5511999999999" },
+  },
   "bitrix24-sync": { action: "get_connection_status" },
   "bitrix24-spa-sync": { action: "preview_order", orderId: "3f2b6d1e-0c4a-4d7a-9a1e-2b7c5d8e9f10" },
   "external-companies": { action: "stats" },
@@ -129,6 +133,7 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
   "rotate-tokens": { payload: { source: 123 }, field: "source" },
   "simulate-driver-movement": { payload: { cursor: "1" }, field: "cursor" },
   "llm-wh": { payload: { event: 123 }, field: "event" },
+  "sms-callback": { payload: { type: 123 }, field: "type" },
   "bitrix24-sync": {
     payload: { action: "sync_order", orderId: 123, dealId: 42 },
     field: "orderId",
@@ -203,6 +208,7 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   "rotate-tokens": { payload: { source: 123 }, field: "source" },
   "simulate-driver-movement": { payload: { steps: 0 }, field: "steps" },
   "llm-wh": { payload: { event: "" }, field: "event" },
+  "sms-callback": { payload: { type: "" }, field: "type" },
   "bitrix24-sync": {
     payload: { action: "sync_order", orderId: "", dealId: 42 },
     field: "orderId",

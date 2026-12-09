@@ -1091,6 +1091,22 @@ const webVitalsV2 = z.object({
   buildId: z.string().trim().max(64).optional(),
 });
 
+// ── sms-callback ─────────────────────────────────────────────────────────────
+// Webhook do provedor de SMS (etapas 126 e 127). O corpo é do provedor, não
+// nosso: Comtele manda `{type:"sms.status", data:{id, status}}`, Zenvia manda
+// `{id, type, ...}`. O contrato valida só o envelope comum (`type` como string
+// não vazia) e deixa o resto passar; a interpretação de recibo e de resposta
+// fica em `_shared/channels/sms.ts` (parseDeliveryReport/parseInbound), que
+// devolve null para o que não reconhece e o webhook responde 2xx sem gravar.
+const smsCallbackV1 = z
+  .object({
+    type: z.string().trim().min(1).max(64).optional(),
+    id: z.string().optional(),
+    data: z.unknown().optional(),
+  })
+  .passthrough();
+const smsCallbackV2 = smsCallbackV1;
+
 // ── Registro central de contratos ────────────────────────────────────────────
 
 export type ContractName =
@@ -1122,7 +1138,8 @@ export type ContractName =
   | "lalamove-uapi"
   | "geo-admin"
   | "login-guard"
-  | "web-vitals";
+  | "web-vitals"
+  | "sms-callback";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1165,6 +1182,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "geo-admin": { v1: geoAdminV1, v2: geoAdminV2 },
   "login-guard": { v1: loginGuardV1, v2: loginGuardV2 },
   "web-vitals": { v1: webVitalsV1, v2: webVitalsV2 },
+  "sms-callback": { v1: smsCallbackV1, v2: smsCallbackV2 },
 };
 
 /**
@@ -1183,6 +1201,9 @@ export const OPTIONAL_BODY_CONTRACTS: readonly ContractName[] = [
   "llm-wh",
   "rotate-tokens",
   "simulate-driver-movement",
+  // Webhook do provedor de SMS: o corpo é do provedor e varia por fornecedor.
+  // Corpo que não reconhecemos responde 2xx sem gravar (ver sms-callback/index.ts).
+  "sms-callback",
 ] as const;
 
 /**
