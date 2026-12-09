@@ -484,4 +484,14 @@ export type functions_t = {
         Args: { p_ip_address?: unknown; p_token_hash: string }
         Returns: boolean
       }
+      web_vitals_resumo: {
+        Args: { _horas?: number }
+        Returns: {
+          metric: string
+          samples: number
+          p50: number
+          p75: number
+          fora_do_bom: number
+        }[]
+      }
 };

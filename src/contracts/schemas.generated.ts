@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 79ec3441577dc876706571f3f35c3779bea5e5fe9109bbac33a7608c4fd4589f)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 c36bcc6de3c7a53958c0916c6c6dbbd7584c3e137c4e7dd8019775b12bf10f92)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -1041,6 +1041,34 @@ const loginGuardV1 = z.discriminatedUnion("action", [
 
 const loginGuardV2 = loginGuardV1;
 
+// ── web-vitals ───────────────────────────────────────────────────────
+
+// Etapa 100: beacon de Core Web Vitals enviado por `src/utils/webVitals.ts`
+// com `navigator.sendBeacon` (corpo: Blob text/plain, por isso a edge faz
+// `parseJsonText`). Sem JWT: a edge valida tudo aqui e grava com service_role.
+// v2 acrescenta `buildId` (permite separar uma regressao de deploy de uma
+// regressao de dispositivo); v1 continua aceito pelo mesmo schema-base.
+const WEB_VITAL_NAMES = ["LCP", "INP", "CLS", "FCP", "TTFB"] as const;
+const WEB_VITAL_RATINGS = ["good", "needs-improvement", "poor"] as const;
+
+const webVitalsBase = {
+  name: z.enum(WEB_VITAL_NAMES),
+  value: z.number().finite().nonnegative(),
+  rating: z.enum(WEB_VITAL_RATINGS),
+  id: z.string().trim().min(1).max(64),
+  delta: z.number().finite().optional(),
+  navigationType: z.string().trim().max(32).optional(),
+  page: z.string().trim().min(1).max(200),
+  connection: z.string().trim().max(40).optional(),
+};
+
+const webVitalsV1 = z.object(webVitalsBase);
+
+const webVitalsV2 = z.object({
+  ...webVitalsBase,
+  buildId: z.string().trim().max(64).optional(),
+});
+
 // ── Registro central de contratos ────────────────────────────────────────────
 
 export type ContractName =
@@ -1070,7 +1098,8 @@ export type ContractName =
   | "lalamove-api"
   | "lalamove-uapi"
   | "geo-admin"
-  | "login-guard";
+  | "login-guard"
+  | "web-vitals";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1111,6 +1140,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "lalamove-uapi": { v1: lalamoveUapiV1, v2: lalamoveUapiV2 },
   "geo-admin": { v1: geoAdminV1, v2: geoAdminV2 },
   "login-guard": { v1: loginGuardV1, v2: loginGuardV2 },
+  "web-vitals": { v1: webVitalsV1, v2: webVitalsV2 },
 };
 
 /**

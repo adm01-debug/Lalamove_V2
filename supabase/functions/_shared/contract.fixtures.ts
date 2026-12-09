@@ -14,6 +14,13 @@ import type { ContractName } from "./schemas.ts";
 export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
   "geo-admin": { action: "rotate-mapbox-token", dry_run: true },
   "login-guard": { action: "check", email: "user@example.com" },
+  "web-vitals": {
+    name: "LCP",
+    value: 2100.5,
+    rating: "good",
+    id: "v5-1",
+    page: "/orders",
+  },
   "lalamove-webhook": { event: "ORDER_STATUS_CHANGED", orderId: "ORD-1" },
   "evaluate-driver": { driverId: "DRV-1" },
   "send-notification": {
@@ -82,6 +89,10 @@ export interface FieldCase {
 export const WRONG_TYPE: Record<ContractName, FieldCase> = {
   "geo-admin": { payload: { action: "rotate-mapbox-token", note: 42 }, field: "note" },
   "login-guard": { payload: { action: "check", email: 42 }, field: "email" },
+  "web-vitals": {
+    payload: { ...VALID_PAYLOADS["web-vitals"], value: "2100" },
+    field: "value",
+  },
   "lalamove-webhook": { payload: { event: 123 }, field: "event" },
   "evaluate-driver": {
     payload: { driverId: "d1", rating: "cinco" },
@@ -152,6 +163,10 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
 export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   "geo-admin": { payload: { action: "revoke-mapbox-token", token_id: "" }, field: "token_id" },
   "login-guard": { payload: { action: "check", email: "" }, field: "email" },
+  "web-vitals": {
+    payload: { ...VALID_PAYLOADS["web-vitals"], page: "" },
+    field: "page",
+  },
   "lalamove-webhook": { payload: { event: "" }, field: "event" },
   "evaluate-driver": { payload: { driverId: "" }, field: "driverId" },
   "send-notification": {

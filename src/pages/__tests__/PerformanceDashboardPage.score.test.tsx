@@ -9,6 +9,19 @@ vi.mock('@/utils/webVitals', async (importOriginal) => {
   return { ...actual, useWebVitals: () => metrics };
 });
 
+// A secao de producao consulta o banco por uma RPC; o teste e sobre o score da
+// sessao atual, entao o historico entra vazio e sem rede.
+vi.mock('@/hooks/useWebVitalsSummary', () => ({
+  useWebVitalsSummary: () => ({
+    data: [],
+    isLoading: false,
+    isError: false,
+    error: null,
+    refetch: vi.fn(),
+    isFetching: false,
+  }),
+}));
+
 vi.mock('@/components/layout/AppLayout', () => ({
   AppLayout: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
