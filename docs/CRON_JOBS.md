@@ -67,6 +67,11 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 | `cleanup-old-region-cache` | `50 3 * * *` | diário 03:50 | Cache de região antigo |
 | `cleanup-processing-logs` | `0 4 * * *` | diário 04:00 | `job_queue_processing_log` antigo |
 | `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `cron_job_logs` com mais de 30 dias |
+| `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias |
+
+Migration de `web-vitals-retencao`: `20261219093100_cron_web_vitals_retencao.sql`.
+A função nasceu em `20261219093000_web_vitals.sql` com o comentário "(cron diario)",
+mas nenhuma migration a agendava — `public.web_vitals` crescia sem limite.
 
 ### Partições de `tracking_events`
 
