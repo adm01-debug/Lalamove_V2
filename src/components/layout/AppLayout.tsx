@@ -8,6 +8,7 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Header } from '@/components/layout/Header';
 import { useAccessibility, SkipLink, useAnnounce } from '@/hooks/useAccessibility';
 import { useContextualHints } from '@/hooks/useContextualHints';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { FloatingActionButton, FloatingActionButtonRef } from '@/components/ui/floating-action-button';
 import { KeyboardShortcutsModal } from '@/components/ui/keyboard-shortcuts-modal';
 import { useActiveAlerts, useAlertsRealtimeSubscription } from '@/hooks/useActiveAlerts';
@@ -45,6 +46,12 @@ const pageConfig: Record<string, { title: string; subtitle?: string }> = {
   '/cache-monitoring': { title: 'Monitoramento de Cache', subtitle: 'Performance e estatísticas' },
   '/job-queue': { title: 'Fila de Jobs', subtitle: 'Tarefas em processamento' },
   '/notification-history': { title: 'Histórico de Notificações', subtitle: 'Registro de alertas enviados' },
+  // UX-067: os títulos abaixo já existiam em `document.title` dentro das próprias
+  // páginas; ficam aqui para o cabeçalho e a aba dizerem a mesma coisa depois da
+  // centralização em `useDocumentTitle`.
+  '/contacts': { title: 'Contatos salvos', subtitle: 'Busca, edição e exclusão de contatos' },
+  '/lalamove-quota': { title: 'Quota Lalamove', subtitle: 'Painel de rate limit' },
+  '/lalamove-operacoes': { title: 'Operações Lalamove', subtitle: 'Histórico, extratos, cupons e frota' },
 };
 
 /**
@@ -73,6 +80,7 @@ export function AppLayout() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
   const config = tituloDaPagina(location.pathname);
+  useDocumentTitle(config.title);
   const fabRef = useRef<FloatingActionButtonRef>(null);
   const [fabOpen, setFabOpen] = useState(false);
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);

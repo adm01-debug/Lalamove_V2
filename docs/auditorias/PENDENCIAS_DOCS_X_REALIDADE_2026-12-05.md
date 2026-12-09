@@ -1075,14 +1075,15 @@
   - Evidência: Não há emissor. O receptor Lalamove está pronto (zapp-callback/inbound-exec.ts), mas em produção tem verify_jwt=true (MSG-015). notification_messages=0 linhas.
   - Falta: Emitir message.inbound para texto, opção, mídia e localização.
 - **[alta] Ações destrutivas com AlertDialog em vez de window.confirm** — ids: FE-139, UX-129
-  - Evidência: Ainda há confirm(): OrderDetailModal.tsx:325, MapSettingsPanel.tsx:91,100, BatchActionsToolbar.tsx:51 (em setTimeout dentro de loop), AlertConfigCard.tsx:194, ProfilePage.tsx:398
-  - Falta: Trocar os 6 por AlertDialog
+  - Evidência: os 6 `confirm()` citados **não existem mais** — `grep -rn "window.confirm\|confirm("` em `src` (sem testes) devolve só o comentário histórico de `BatchActionsToolbar.tsx:18`. As telas passaram a usar `AlertDialog` (`ConfirmDialog`/`useConfirm`), e o `setTimeout` dentro do loop do toolbar também saiu.
+  - **Resolvido**: verificado na árvore, nenhum `window.confirm` em código de produção.
 - **[alta] Remover dados simulados / trechos 'MVP/simulated' da produção** — ids: FE-142, FE-178
-  - Evidência: Math.random alimenta a tela: MapHUD.tsx:48,50 (bateria e sinal inventados), DashboardHeroSection.tsx:33 (sparkline), DriverProfileModal.tsx:43
-  - Falta: Remover ou ligar a dado real
+  - Evidência: os três pontos foram removidos e o código registra isso — `MapHUD.tsx:44` ("Etapa 178: bateria, sinal e clima eram fabricados"), `DashboardHeroSection.tsx:129` ("Math.random() desenhava uma tendência que nunca existiu") e `DriverProfileTabs.tsx:49` ("Etapa 142: aqui havia um sparkline de 12 pontos gerado por Math.random()"). `DriverProfileModal.tsx:43` hoje calcula taxa de conclusão/falha a partir de `totalDeliveries`/`completedDeliveries`, sem sorteio; o sparkline do dashboard usa `ordersByDay` real de `useDashboardStats`.
+  - **Resolvido**: `grep Math.random` em `src` (sem testes) sobrou só em IDs de correlação (`ERR-…`, `req-…`), no storage de auth do preview e nas posições do confete de conquistas — nada apresentado como dado.
 - **[alta] useSidebarCounts.refetchCounts muda de identidade a cada render e recria o canal realtime da sidebar** — ids: QA-214
-  - Evidência: src/hooks/useSidebarCounts.ts:53-55 ainda tem `useCallback(() => { for (const r of results) r.refetch(); }, [results])` sobre o array de useQueries, que muda a cada render; src/hooks/useRealtimeSubscriptions.ts:378-401 o efeito depende de [onUpdate], então refaz removeChannel/subscribe. Só um efeito colateral foi atenuado: o tópico agora é uniqueTopic('sidebar-counts-consolidated') (:382), então S
-  - Falta: Deixar refetchCounts estável (ex.: queryClient.invalidateQueries({queryKey:['sidebar-count']}) num useCallback com deps [queryClient]) ou guardar onUpdate num ref dentro de useSidebarCountsRealtime.
+  - Evidência: era `src/hooks/useSidebarCounts.ts:71-73` com `useCallback(() => { for (const r of results) r.refetch(); }, [results])` sobre o array do `useQueries`, que muda a cada render; e `src/hooks/useRealtimeSubscriptions.ts:401` com o efeito dependendo de `[onUpdate]`, refazendo `removeChannel`/`subscribe`. O tópico já era único (`:382`), então não vazava canal, mas o socket era refeito a cada render da `Sidebar`.
+  - **Resolvido**: `useSidebarCounts.ts` agora usa `queryClient.invalidateQueries({ queryKey: ['sidebar-count'] })` dentro de `useCallback(…, [queryClient])` — `queryClient` é estável, então a identidade de `refetchCounts` não muda mais e o efeito do realtime não reinicia. Mesmo efeito funcional: invalida as três contagens de uma vez.
+  - **Prova**: `src/hooks/__tests__/useSidebarCounts.test.ts` (+3 casos) — (1) o fonte não tem mais o `for (const r of results) r.refetch()`; (2) invalida pelo `queryKey: ['sidebar-count']` com deps `[queryClient]`; (3) `renderHook` com `rerender()` duas vezes devolve **a mesma referência** de `refetchCounts`.
 - **[alta] Mover médias e taxas para RPC de agregação no banco** — ids: QA-216
   - Evidência: grep por rpc( de agregação em src/hooks não encontra nada. src/hooks/useSLAMetrics.ts:50-69 e src/hooks/useAdvancedReports.ts:190-201 baixam linhas brutas e calculam a média em JS (:121, :343, :348). Não há migration com RPC de SLA ou de relatório.
   - Falta: Migration com função SQL de agregação (média e taxa por período), que exige aprovação do dono (DDL); depois trocar os dois hooks para usar rpc(). · depende do dono
@@ -1090,8 +1091,8 @@
   - Evidência: src/pages/ReportsPage.tsx:80-90 exporta dailyStats/stats já carregados; src/pages/AdvancedReportsPage.tsx:168 exporta buildDetailRows() do estado em memória; src/utils/exportUtils.ts:20,55 só recebem arrays, sem paginação. Para comparar: a tela de pedidos já tem exportação completa (src/pages/OrdersPage.tsx:101-110, fetchAllOrders, etapa 193/PR #670), mas essa tela não entra no escopo da 217.
   - Falta: Nos relatórios, refazer a consulta paginando até o fim antes de montar o arquivo e mostrar progresso; teste com 1500 linhas.
 - **[alta] Busca por CEP depois do autocomplete mantém a coordenada antiga, e a cotação sai com o ponto do endereço anterior (A-063)** — ids: QA-239
-  - Evidência: src/components/orders/NewOrderDialog.tsx:680 `onResolved={(formatted) => updateField('pickupAddress', formatted)}` e :747 (entrega) continuam sem `setPickupGeo(null)`/`setDeliveryGeo(null)`. A limpeza só existe no onChange do autocomplete (:688, :753). Nenhuma PR encontrada para a etapa 239.
-  - Falta: No onResolved das duas instâncias de CepQuickFill (NewOrderDialog.tsx:680 e :747), limpar também a coordenada (setPickupGeo(null) / setDeliveryGeo(null)) e adicionar um teste.
+  - Evidência: **o código já está correto na `main`** — `NewOrderDialog.tsx` foi refatorado (etapa 166) e virou fachada; quem renderiza o `CepQuickFill` são `newOrder/SenderSection.tsx:83-91` e `newOrder/RecipientSection.tsx:85-93`, e **ambos já fazem `setPickupGeo(null)` / `setDeliveryGeo(null)` dentro do `onResolved`** (SenderSection.tsx:88, RecipientSection.tsx:90). O `onChange` do autocomplete também invalida (`SenderSection.tsx:97`, `RecipientSection.tsx:97`). A auditoria apontava `NewOrderDialog.tsx:680/:747`, arquivo que não tem mais esse conteúdo (85 linhas hoje).
+  - **Resolvido (prova)**: `src/components/orders/newOrder/__tests__/newOrderSections.test.tsx` ganhou o bloco "QA-239 — CEP resolvido invalida a coordenada anterior" (2 casos): mocka o `CepQuickFill`, dispara o `onResolved` com um endereço novo e exige `setField('pickupAddress'|'deliveryAddress', novo)` **e** `setPickupGeo(null)`/`setDeliveryGeo(null)`. Sem esse clear, a cotação sairia no ponto do endereço anterior.
 - **[alta] Nome acessível nos botões só com ícone + ratchet no CI** — ids: FE-112
   - Evidência: node scripts/ci/a11y-button-name-ratchet.mjs → '82 violations (baseline: 82)', o mesmo número de 22/11; o ci.yml não roda lint:a11y
   - Falta: Corrigir os 82 botões e ligar o ratchet no job lint-and-typecheck
@@ -1123,8 +1124,9 @@
   - Evidência: smart-breadcrumbs.tsx:32,49 ainda `pathSegments.forEach` (N8)
   - Falta: Usar ancestors da config
 - **[alta] useDocumentTitle em todas as rotas** — ids: UX-067
-  - Evidência: document.title só em 3 páginas: ContactsPage.tsx:63, LalamoveQuotaPage.tsx:53, LalamoveOperationsPage.tsx:15 (N14 segue)
-  - Falta: Hook único no AppLayout e remover os 3 manuais
+  - Evidência: era `document.title` só em 3 páginas — `ContactsPage.tsx:72`, `LalamoveQuotaPage.tsx:52-56`, `LalamoveOperationsPage.tsx:15`; nas outras 48 rotas a aba ficava fixa em "Lalamove Guardian - Monitoramento de Entregas".
+  - **Resolvido**: novo `src/hooks/useDocumentTitle.ts` (`formatarTituloDaAba` + `useDocumentTitle`, com cleanup que devolve o título anterior para `/auth` e `/reset-password` não herdarem o da última página interna). Ligado uma única vez em `AppLayout.tsx:76` com `config.title` — o mesmo título que o cabeçalho mostra — e os 3 `useEffect` manuais foram removidos. `/contacts`, `/lalamove-quota` e `/lalamove-operacoes` entraram no `pageConfig` preservando os textos que as páginas já usavam ("Contatos salvos", "Quota Lalamove", "Operações Lalamove").
+  - **Prova**: `src/hooks/__tests__/useDocumentTitle.test.ts` (4 casos) — combina título + produto, título vazio cai no base sem barra solta, troca quando a rota muda, e restaura no unmount.
 - **[alta] Remover patch global de aria-label (U10)** — ids: UX-097
   - Evidência: useAccessibility.tsx:24-31 ainda injeta 'Botão de ação' em todo botão sem nome (grep = 1); chamado em AppLayout.tsx:96. U10 sem decisão registrada
   - Falta: Apagar o efeito após nomear botões (UX-098); registrar U10 · depende do dono
