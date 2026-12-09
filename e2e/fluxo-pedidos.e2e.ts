@@ -68,6 +68,12 @@ test.describe('Fluxo de negócio — pedidos', () => {
     await dialogo.getByPlaceholder('Endereço de entrega').fill('Rua Augusta, 500, São Paulo');
     await expect(continuar()).toBeEnabled({ timeout: 10_000 });
 
+    // Voltar preserva o que ja foi digitado nas etapas anteriores.
+    await dialogo.getByRole('button', { name: /Voltar/i }).click();
+    await expect(dialogo.getByText('Passo 1 de 4')).toBeVisible();
+    await expect(dialogo.getByPlaceholder('Nome do remetente'))
+      .toHaveValue('Centro de Distribuição Promo');
+
     // UX-126/UX-127: sair com dado digitado pede confirmacao antes de descartar.
     await dialogo.getByRole('button', { name: 'Cancelar' }).click();
     const confirmacao = page.getByRole('alertdialog');
