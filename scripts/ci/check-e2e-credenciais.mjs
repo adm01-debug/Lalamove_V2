@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Portão da suíte E2E autenticada (etapa 185).
+ * Portão da suíte E2E autenticada (etapas 60 e 185).
  *
  * Antes, um spec que precisava de sessão se declarava pulado em silêncio, e um
  * CI todo verde "provava" que o RBAC autenticado funcionava sem nunca ter
@@ -10,7 +10,7 @@
  *
  * Uso: node scripts/ci/check-e2e-credenciais.mjs [--permitir-ausencia]
  */
-const PAPEIS = ['admin', 'viewer'];
+const PAPEIS = ['admin', 'manager', 'operator', 'viewer'];
 const semArgumento = process.argv.includes('--permitir-ausencia');
 const emCI = Boolean(process.env.CI) && !semArgumento;
 

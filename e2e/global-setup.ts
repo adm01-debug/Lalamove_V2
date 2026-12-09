@@ -16,7 +16,14 @@ import { PAPEIS_E2E, credencialDoPapel, estadoDe, type PapelE2E } from './helper
  * papel, nada é gravado: o spec correspondente se declara pulado com motivo.
  */
 
-const BASE_URL = process.env.E2E_BASE_URL ?? 'playwright://app';
+/**
+ * Mesma origem que o `baseURL` de `playwright.config.ts`: o storageState só é
+ * aplicado quando a origem bate com a URL aberta pelo teste. O default antigo
+ * (`playwright://app`, um esquema fictício) fazia o Chromium descartar o
+ * localStorage e a suíte autenticada rodar deslogada.
+ */
+const PORT = Number(process.env.E2E_PORT ?? 8080);
+const BASE_URL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
 
 function projectRef(url: string): string | null {
   const m = /^https?:\/\/([a-z0-9]+)\.supabase\.co/i.exec(url);

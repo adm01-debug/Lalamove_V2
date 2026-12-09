@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
- * Papéis da suíte E2E autenticada (etapa 185).
+ * Papéis da suíte E2E autenticada (etapas 60 e 185).
  *
  * Cada papel tem credencial própria em variável de ambiente, nunca conta real:
  * `E2E_<PAPEL>_EMAIL` + `E2E_<PAPEL>_PASSWORD`. O `global-setup` troca essas
@@ -11,9 +11,9 @@ import { fileURLToPath } from 'node:url';
  * formato `storageState` do Playwright. Sem as variáveis, o arquivo não existe
  * e o spec que precisa daquele papel se declara pulado com motivo explícito.
  */
-export type PapelE2E = 'admin' | 'viewer' | 'mfa';
+export type PapelE2E = 'admin' | 'manager' | 'operator' | 'viewer' | 'mfa';
 
-export const PAPEIS_E2E: readonly PapelE2E[] = ['admin', 'viewer', 'mfa'] as const;
+export const PAPEIS_E2E: readonly PapelE2E[] = ['admin', 'manager', 'operator', 'viewer', 'mfa'] as const;
 
 /** Caminho do `storageState` gerado para o papel. */
 export function estadoDe(papel: PapelE2E): string {

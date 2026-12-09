@@ -82,6 +82,38 @@ export function ProtectedRoute({
     return <Navigate to="/auth" state={{ from: location }} replace />;
   }
 
+  // Papel antes de MFA (etapa 60): quem nao tem o papel nunca chega aqui, entao
+  // o convite para ativar o segundo fator aparece so para quem realmente
+  // precisa dele — antes, um viewer em /roles via "ative duas etapas" em vez
+  // de /unauthorized, e o teste de matriz acusava a rota como vazada.
+  // Role check with hierarchy: admin > manager > operator > viewer.
+  if (requiredRole) {
+    const hasRequiredRole = (Object.keys(roleHierarchy) as AppRole[]).some(
+      role => hasRole(role) && roleHierarchy[role] >= roleHierarchy[requiredRole],
+    );
+
+    if (!hasRequiredRole) {
+      return (
+        <Navigate
+          to="/unauthorized"
+          replace
+          state={{ attemptedPath: location.pathname, requiredRole, requiredPermission }}
+        />
+      );
+    }
+  }
+
+  // Permission check
+  if (requiredPermission && !hasPermission(requiredPermission)) {
+    return (
+      <Navigate
+        to="/unauthorized"
+        replace
+        state={{ attemptedPath: location.pathname, requiredRole, requiredPermission }}
+      />
+    );
+  }
+
   // Consulta de nivel de autenticacao falhou: fail-closed. Sem isso, "nao sei"
   // virava "nao precisa" e a tela abria sem o segundo fator.
   if (requireMFA && mfaCheckFailed) {
@@ -140,34 +172,6 @@ export function ProtectedRoute({
   // MFA required but not verified
   if (requireMFA && needsMFAVerification) {
     return <Navigate to="/mfa-verify" state={{ from: location }} replace />;
-  }
-
-  // Role check with hierarchy: admin > manager > operator > viewer.
-  if (requiredRole) {
-    const hasRequiredRole = (Object.keys(roleHierarchy) as AppRole[]).some(
-      role => hasRole(role) && roleHierarchy[role] >= roleHierarchy[requiredRole],
-    );
-
-    if (!hasRequiredRole) {
-      return (
-        <Navigate
-          to="/unauthorized"
-          replace
-          state={{ attemptedPath: location.pathname, requiredRole, requiredPermission }}
-        />
-      );
-    }
-  }
-
-  // Permission check
-  if (requiredPermission && !hasPermission(requiredPermission)) {
-    return (
-      <Navigate
-        to="/unauthorized"
-        replace
-        state={{ attemptedPath: location.pathname, requiredRole, requiredPermission }}
-      />
-    );
   }
 
   return <>{children}</>;
