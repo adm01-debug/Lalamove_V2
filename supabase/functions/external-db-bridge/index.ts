@@ -13,6 +13,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 const SLOW_QUERY_THRESHOLD_MS = 3000;
 const VERY_SLOW_QUERY_THRESHOLD_MS = 8000;
@@ -218,6 +219,8 @@ async function executeExternalQuery(
 }
 
 Deno.serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "external-db-bridge");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }

@@ -16,6 +16,7 @@ const allowedOrigins =
     Boolean,
   ) ?? [];
 import { corsFor } from "../_shared/cors.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // Etapa 35: o 200 também leva `x-contract-version`.
 const json = (req: Request, body: unknown, status = 200) =>
@@ -61,6 +62,8 @@ function randomChallenge(): string {
 }
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "passkey-login");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }

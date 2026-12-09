@@ -33,6 +33,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 const TOKENS_API = "https://api.mapbox.com/tokens/v2";
 
@@ -66,6 +67,8 @@ async function listTokens(username: string, accessToken: string): Promise<Mapbox
 }
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "geo-admin");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") return new Response(null, { headers: corsFor(req) });
   if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
 

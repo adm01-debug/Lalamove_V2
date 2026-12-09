@@ -22,6 +22,7 @@ import {
   resolveContractVersion,
   type ContractVersion,
 } from "../_shared/contract.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // Etapa 35: o 200 também leva `x-contract-version`. `login-guard` roda com
 // `verify_jwt=false`, então a versão vem do header quando o cliente manda.
@@ -35,6 +36,8 @@ const json = (body: unknown, status = 200, version: ContractVersion = DEFAULT_VE
 
 
 Deno.serve(async (req: Request): Promise<Response> => {
+  const contractRes = contractSchemaResponse(req, "mfa-session-log");
+  if (contractRes) return contractRes;
   const version = resolveContractVersion(req);
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, version);

@@ -19,6 +19,7 @@ import {
 import { resolveDestino } from "./resolveDestino.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface TestRequest {
   channel: 'whatsapp' | 'email' | 'slack' | 'bitrix24' | 'n8n';
@@ -37,6 +38,8 @@ async function serviceClient(): Promise<WebhookLookupClient> {
 }
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "test-notification");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }

@@ -17,6 +17,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireAdmin, isServiceRoleCaller } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface BitrixToken {
   id: string;
@@ -64,6 +65,8 @@ async function recordRotationFailure(
 }
 
 Deno.serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "rotate-tokens");
+  if (contractRes) return contractRes;
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });

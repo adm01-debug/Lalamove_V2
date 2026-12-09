@@ -25,6 +25,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 /** Operações aceitas — espelham exatamente a allowlist de `mcp_introspect`. */
 const ALLOWED_OPERATIONS = [
@@ -131,6 +132,8 @@ function classifySeverity(durationMs: number, hasError: boolean): string {
 }
 
 Deno.serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "mcp-query");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }

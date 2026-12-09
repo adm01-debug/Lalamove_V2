@@ -10,6 +10,7 @@ import { requireRole } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { riskLevelFromScore, type RiskLevel } from "../_shared/risk.ts";
 import { calculateRiskAnalysis, type RiskAnalysis, type RiskFactor } from "./risk.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // ============= TYPES =============
 
@@ -292,6 +293,8 @@ function evaluateCondition(driver: Driver, incidentCount: number, rule: RiskRule
 // ============= MAIN HANDLER =============
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "evaluate-driver");
+  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }

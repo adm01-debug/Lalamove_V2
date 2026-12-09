@@ -12,6 +12,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { readLalamoveRateLimits, type LalamoveRateLimits } from "../_shared/lalamove-rate-limits.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 /**
  * Gateway Lalamove do Intelligence Hub.
@@ -162,6 +163,8 @@ function extractUapiRet(parsed: unknown): number | null {
 }
 
 Deno.serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "lalamove-gateway");
+  if (contractRes) return contractRes;
   // Etapa 058: a origem é decidida por requisição. Antes vinha o `*` fixo do
   // helper do supabase-js, que liberava qualquer site a chamar o gateway com a
   // sessão de um usuário logado. `corsFor` só ecoa `Origin` de ALLOWED_ORIGINS.

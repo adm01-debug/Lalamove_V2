@@ -54,6 +54,7 @@ import {
 
 import { corsFor } from "../_shared/cors.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // verify_jwt=true so a valid JWT is required, but that includes ordinary
 // authenticated users, not just internal service_role callers. metadata.recipients
@@ -108,6 +109,8 @@ interface NotificationRequest {
 }
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "send-notification");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }

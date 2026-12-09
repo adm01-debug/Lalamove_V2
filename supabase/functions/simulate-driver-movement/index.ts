@@ -12,6 +12,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // Decodifica o JWT (verify_jwt=true já validou a assinatura) para checar role.
 // Sem isso, qualquer usuário autenticado (ex: requiredRole="viewer" na rota /map)
@@ -29,6 +30,8 @@ function getCaller(req: Request): { uid: string | null; isServiceRole: boolean }
 }
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "simulate-driver-movement");
+  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }

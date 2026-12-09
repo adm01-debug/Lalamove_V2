@@ -14,6 +14,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 /**
  * Tabelas que existem no banco externo de produto (projeto doufsxqlfjyuvxuezpln)
@@ -98,6 +99,8 @@ const VIEW_ROLE: Record<string, string> = {
 };
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "external-companies");
+  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }

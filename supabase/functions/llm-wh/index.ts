@@ -9,6 +9,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // This is a lightweight proxy that forwards Lalamove webhook calls
 // to the main lalamove-webhook edge function.
@@ -18,6 +19,8 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "llm-wh");
+  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }

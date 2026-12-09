@@ -23,6 +23,7 @@ import { mergeSettings, ProviderResolver, ResolveError } from "./resolver.ts";
 import type { BudgetRow, GeoSettingRow, QuotaRow } from "./resolver.ts";
 import { cacheGet, cacheHeaders, cacheKey, cachePut, meter, recordLatency, registerSession, resolveTtl } from "./metering.ts";
 import { evaluateProviderErrors, recordProviderFailure } from "./error-monitor.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -208,6 +209,8 @@ async function warnBudgetOnce(provider: ProviderName, budget: BudgetRow | undefi
 }
 
 Deno.serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "geo-gateway");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsFor(req) });
 
   const version = resolveContractVersion(req);
