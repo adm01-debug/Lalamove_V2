@@ -424,10 +424,10 @@
   - Falta: Montar a gaveta a partir da config (todas as rotas não link-only) agrupada por seção
 - **[media] 404 dentro do layout, pt-BR e com saída** — ids: UX-018
   - Evidência: src/pages/NotFound.tsx: já usa <Link to="/"> e navigate(-1) e é lazy (App.tsx:85); mas texto segue em inglês 'Oops! Page not found' (:19), rota '*' fora do AppLayout (App.tsx:215, min-h-screen próprio), sem PageHeader e sem sugestões de rotas
-  - Falta: Traduzir, mover para dentro do layout, sugerir 3 rotas próximas
+  - **Resolvido**: `NotFound.tsx` reescrito em pt-BR ("Pagina nao encontrada"), mostra o `pathname` que falhou, sugere ate 3 rotas do mesmo primeiro segmento (com `SUGESTOES_PADRAO` de fallback) e oferece Dashboard/Voltar. A rota `path="*"` foi para dentro do `AppLayout` em `App.tsx`. Prova: `src/pages/__tests__/NotFound.test.tsx`.
 - **[media] Alias de rota some da navegação** — ids: UX-019
   - Evidência: /map já é redirect (App.tsx:191). Mas /dashboard continua rota completa duplicada (App.tsx:156) e foi posta NO MENU como 'Dashboard (alias)' (sidebar-config.ts:36) — o contrário do pedido; usePrefetch.ts:6 também lista /dashboard; saveRecentPage não filtra alias (breadcrumb-config.ts:97-104)
-  - Falta: /dashboard → Navigate replace para '/', tirar do menu/recentes/prefetch
+  - **Resolvido**: `ALIASES_DE_ROTA` em `route-config.ts`; `App.tsx` serve `/dashboard` como `<Navigate to="/" replace />`, o item saiu de `sidebar-config.ts`, `usePrefetch.ts` perdeu a entrada e `saveRecentPage` canoniza o alias antes de gravar. Prova: `tituloDaPagina.test.ts` e `ProtectedRoute.test.tsx` ajustados ao contrato.
 - **[media] Sidebar destaca a cadeia inteira** — ids: UX-050
   - Evidência: Sidebar.tsx:37 e MobileSidebar.tsx:184-186 já usam `matchPath({ path, end: false })` e abrem a categoria ativa (Sidebar.tsx:40) — N16 resolvido via etapa 54 do FRONTEND_190; falta ancestrais por parent (ex.: /alert-configurations não acende /alerts) e e2e
   - Falta: Ativo por ancestors da config + e2e /reports/advanced
@@ -436,19 +436,19 @@
   - **Resolvido**: removido o `role="main"` redundante do `<main id="main-content">` em `AppLayout.tsx` — um `<main>` já é landmark por si, e dois papéis no mesmo elemento confundem o leitor de tela. Prova: 61 testes de `src/components/layout` e `src/pages/__tests__` verdes; lint-ratchet 111/0 novas.
 - **[media] Ordem de foco no mobile / FAB** — ids: UX-105
   - Evidência: O FAB já vem depois do <nav> no DOM (MobileBottomNav.tsx:337-358 após :170), mas continua sem aria-label e sempre navega para /map (:353)
-  - Falta: aria-label com a ação primária, FAB contextual (etapa 82) e teste de ordem de tabulação em /orders
+  - **Resolvido**: `src/routes/acoes-primarias.ts` e a fonte unica `ACAO_PRIMARIA_POR_ROTA`; o FAB do `MobileBottomNav` mostra a acao da rota (`/orders` -> "Novo pedido", evento `lalamove:novo-pedido`), com `aria-label`, `type="button"` e listener em `OrdersPage`. Prova: `MobileBottomNav.fab.test.tsx` (evento em /orders, ausencia em /metrics, FAB depois do nav no DOM).
 - **[media] Badge de contagem lido como texto** — ids: UX-108
   - Evidência: a barra recolhida já levava a contagem no `aria-label` do link; no mobile o número truncado ('99+') chegava ao leitor de tela sem dizer de que se tratava.
   - **Resolvido**: o item do bottom nav passa `aria-label` com a contagem real ("<Rótulo>, N pendências") e o número truncado virou `aria-hidden`; no `Sidebar.tsx` o badge '9+' da barra recolhida também ficou `aria-hidden` (a contagem real está no `aria-label` do link). Ver também UX-098.
 - **[media] Validação por passo** — ids: UX-119
   - Evidência: Validação antes da cotação já existe: isValid com telefones (NewOrderDialog.tsx:295-307) e 'if (!isValid) return' antes de chamar a edge (:373), poupando quota; serverFieldError leva o erro ao campo. Falta: não há passos, nem zod por passo, nem tooltip com a razão no botão
-  - Falta: Schema por passo e botão Continuar com a razão do bloqueio (depende de UX-117)
+  - **Resolvido** (dependia de UX-117): `passos.ts` valida cada etapa antes de liberar o Continuar — nome, telefone (`validateBrazilianPhone`), endereco, praca/veiculo, agendamento e raio/ETA — e a razao aparece no `title` do botao e num aviso `role="status"`. A cotacao continua so disparando com `isValid`.
 - **[media] Desfazer onde é possível** — ids: UX-131
   - Evidência: useUndoableAction (src/components/ui/undo-toast.tsx) já usado em AlertsPage.tsx:191-244 e DriversPage (timeout 5 s); mas o caso citado no plano — dispensar alerta pelo sino do Header — continua só com toast.success('Alerta dispensado') sem Desfazer (Header.tsx:98-101)
-  - Falta: Desfazer no Header (dispensar/marcar lido) e em remover favorito; timeout 8 s
+  - **Resolvido**: `useActiveAlerts` ganhou `restoreMutation` e `markAsUnreadMutation`; o sino do Header oferece "Desfazer" por 8 s em dispensar e marcar lido, e `smart-breadcrumbs.tsx` oferece "Desfazer" ao remover favorito (re-adicionando a pagina).
 - **[media] Importação não perde progresso ao navegar** — ids: UX-135
   - Evidência: O diálogo não fecha durante o envio (ImportCSVDialog.tsx:184 'if (!importing)'), mas clicar no menu/F5 não é bloqueado (sem useBlocker/beforeunload)
-  - Falta: Guarda de rota e beforeunload durante o envio
+  - **Resolvido**: `ImportCSVDialog` registra `beforeunload` enquanto `importing` (F5/fechar aba pedem confirmacao). Guarda de rota via `useBlocker` nao se aplica: o app usa `BrowserRouter`, nao data router.
 - **[media] Filtros com replace, ações com push** — ids: UX-153
   - Evidência: a busca digitada já usava `replace`; a troca de filtro de status empilhava histórico, então o Voltar exigia um clique por filtro testado em vez de sair da tela.
   - **Resolvido**: `setStatusFilter` em `src/pages/OrdersPage.tsx` passou a usar `setSearchParams(newParams, { replace: true })`; a paginação continua com push (é navegação de verdade). `AlertsPage` não usa `searchParams` (o filtro é estado local), então não havia o que corrigir.
