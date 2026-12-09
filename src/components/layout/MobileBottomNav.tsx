@@ -22,6 +22,7 @@ import { usePrefetch } from '@/hooks/usePrefetch';
 import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
 import { menuCategories } from './sidebar-config';
+import { destinoDeVoltar, useNavigationHistory } from '@/hooks/navigationHistory';
 
 interface NavItem {
   id: string;
@@ -81,6 +82,7 @@ const moreMenuItems: MoreMenuItem[] = [
 export function MobileBottomNav() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { previous } = useNavigationHistory();
   const [moreOpen, setMoreOpen] = useState(false);
   // quickActionsOpen removed
   const { getPrefetchProps } = usePrefetch();
@@ -134,16 +136,14 @@ export function MobileBottomNav() {
       return;
     }
     if (path === '#back') {
-      if (window.history.length > 1) {
-        navigate(-1);
-      } else {
-        navigate('/');
-      }
+      // UX-012/U1: pilha propria em vez de window.history.length, que conta a
+      // sessao do navegador e fazia o Voltar sair do sistema em aba nova.
+      navigate(destinoDeVoltar(location.pathname, previous));
       return;
     }
     navigate(path);
     setMoreOpen(false);
-  }, [navigate]);
+  }, [navigate, location.pathname, previous]);
 
   // Group more menu items by category
   const visibleMoreMenuItems = moreMenuItems.filter((item) =>

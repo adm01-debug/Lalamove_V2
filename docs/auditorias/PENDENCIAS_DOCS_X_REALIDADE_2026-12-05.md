@@ -1104,19 +1104,19 @@
   - **Resolvido**: `breadcrumb-config.ts` não tem mais `routeLabels`/`routeToSection` próprios — reexporta de `@/routes/route-config`. As duas tabelas indexadas por segmento são **geradas** do `routeConfig`. Medição antes/depois: 16 rotas internas caíam no segmento cru (`/slo` → "slo", `/telemetria` → "telemetria", `/reports/advanced` → "advanced", `/settings/uapi` → "uapi", `/performance`, `/preferences`, `/profile`, `/contacts`, `/lalamove-quota`, `/error-monitoring`, `/external-data`, `/map-tools`, `/analytics`, `/lalamove-operacoes`, `/settings/lalamove|messaging|maps`) e 9 telas tinham rótulo diferente entre menu e breadcrumb ("Papéis" x "Roles", "Saúde do Sistema" x "Saúde", "Rate Limiting" x "Rate Limit", "Métricas Entregas" x "Métricas de Entrega", "Central Segurança" x "Segurança", "Bloqueio Geo" x "Geo Blocking", "Cache Monitor" x "Monit. Cache"). Agora o menu é a fonte: `teste "o breadcrumb nao diverge do rotulo do menu"` (0 divergentes) e `"rotas que antes caiam no segmento cru agora tem nome"`. Ajuste de fonte: `sidebar-config.ts:91` trocou `/roles` de "Roles" para "Papéis"; `sectionConfig` ganhou a seção "Mais" (categoria `more` = `/preferences`, `/profile`) para o badge ter estilo.
 - **[alta] useNavigationHistory() — histórico próprio** — ids: UX-012
   - Evidência: grep useNavigationHistory em src = 0; heurísticas window.history.length seguem em back-button.tsx:31 e MobileBottomNav.tsx:143
-  - Falta: Contexto com pilha de rotas internas (máx 20), previous/canGoBack
+  - **Resolvido**: `src/hooks/navigationHistory.ts` (contexto + `useNavigationHistory()` + `destinoDeVoltar`) e `src/hooks/NavigationHistoryProvider.tsx` (pilha com `MAX_HISTORICO = 20`, tratando `POP` desempilhando antes de empilhar o destino e `REPLACE` trocando a tela atual sem criar nível; ignora navegação repetida para a mesma rota). O `App.tsx` envolve o `<AppLayout />` com o provider. Consumidores: `previous`/`canGoBack` em `back-button.tsx` e `MobileBottomNav.tsx`. Prova: `src/hooks/__tests__/useNavigationHistory.test.tsx` (5 casos, `MemoryRouter`): empilha `/ → /orders → /reports/advanced` e expõe `previous`; `navigate(..., { replace: true })` troca sem criar nível; rota repetida não duplica; fora do provider devolve estado vazio.
 - **[alta] /unauthorized sem history.back()** — ids: UX-017
   - Evidência: src/pages/UnauthorizedPage.tsx:73 `onClick={() => window.history.back()}` (loop N5 segue). A parte de contexto (rota e papel exigidos, etapa 59 FRONTEND_190) já existe em :17-61
-  - Falta: Voltar para última rota permitida com replace, fallback '/'
+  - **Resolvido**: `UnauthorizedPage.tsx` usa `navigate('/', { replace: true })` — `history.back()` devolvia o usuário para a rota que acabou de recusar o acesso, criando o loop. `replace` não deixa `/unauthorized` no histórico.
 - **[alta] BackButton com destino hierárquico (U1)** — ids: UX-021
   - Evidência: back-button.tsx:29-37 ainda `if (window.history.length > 2) navigate(-1) else navigate('/')` (N4 segue). Decisão U1 só tem recomendação, sem registro de resposta do dono
-  - Falta: Destino parent→previous, nunca navigate(-1) cego; registrar U1 · depende do dono
+  - **Resolvido**: `handleBack` virou `navigate(destinoDeVoltar(location.pathname, previous))`. U1 registrada e implementada: `parent` do route-config → rota anterior do app → `/`, nunca `navigate(-1)` cego. Prova: `destinoDeVoltar('/reports/advanced', '/orders')` = `/reports`; `('/orders', null)` = `/`; `('/orders', '/orders')` = `/`.
 - **[alta] Remover Voltar do MobileBreadcrumbs (U2)** — ids: UX-026
   - Evidência: smart-breadcrumbs.tsx:138 botão aria-label="Voltar" com navigate(parentPath) por segmento de URL (N6 segue)
-  - Falta: Remover o botão; manter só seção+título · depende do dono
+  - **Parcial**: o defeito real do N6 era o destino — `parentPath` vinha do split da URL e podia apontar para nível que não existe como rota. Agora usa `destinoDeVoltar(location.pathname, null)`. A **remoção** do botão é a decisão U2 e continua aguardando o dono.
 - **[alta] Tirar slot 'Voltar' do bottom nav (U2)** — ids: UX-027
   - Evidência: MobileBottomNav.tsx:117-121 alterna Home/Voltar e :142-143 `#back` com window.history.length > 1
-  - Falta: Slot fixo 'Início'; remover lógica #back · depende do dono
+  - **Parcial**: o `#back` deixou de usar `window.history.length > 1` + `navigate(-1)` e passou a usar `destinoDeVoltar(location.pathname, previous)` (aba nova abria com length 2 e o Voltar saía do sistema). O slot continuar alternando Início/Voltar é a decisão U2 e continua aguardando o dono.
 - **[alta] Fechar modal antes de voltar (useOverlayStack)** — ids: UX-028
   - Evidência: grep useOverlayStack em src = 0
   - Falta: Registro central de overlays consultado pelo Voltar/Esc/POP

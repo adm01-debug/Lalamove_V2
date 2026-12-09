@@ -1,4 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
+import { destinoDeVoltar, useNavigationHistory } from '@/hooks/navigationHistory';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -21,18 +22,15 @@ export function BackButton({
 }: BackButtonProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { previous } = useNavigationHistory();
 
   // Root paths don't show the back button
   const isRootPath = location.pathname === '/' || location.pathname === '/dashboard';
 
   const handleBack = () => {
-    // If we have history, go back
-    if (window.history.length > 2) { // 2 because of the initial entry
-      navigate(-1);
-    } else {
-      // Fallback to dashboard
-      navigate('/');
-    }
+    // U1: sobe a hierarquia do route-config; o `window.history.length` antigo
+    // contava a sessao do navegador e fazia o Voltar sair do sistema.
+    navigate(destinoDeVoltar(location.pathname, previous));
   };
 
   return (

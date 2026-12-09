@@ -39,6 +39,7 @@ import {
   type FavoritePage,
 } from './breadcrumb-config';
 import { breadcrumbDoPath } from '@/routes/route-config';
+import { destinoDeVoltar } from '@/hooks/navigationHistory';
 
 interface SmartBreadcrumbsProps {
   className?: string;
@@ -346,7 +347,7 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
     const currentPage = routeLabels[currentSegment]?.label || currentSegment;
     const currentSection = routeToSection[currentSegment];
     const sectionInfo = currentSection ? sectionConfig[currentSection] : null;
-    const parentPath = pathSegments.length > 1 ? '/' + pathSegments.slice(0, -1).join('/') : '/';
+    const parentPath = destinoDeVoltar(location.pathname, null);
     return (
       <nav
         aria-label="Navegação"

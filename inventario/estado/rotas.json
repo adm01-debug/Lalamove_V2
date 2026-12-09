@@ -2180,7 +2180,7 @@
       "redireciona": null,
       "menu": {
         "id": "roles",
-        "rotulo": "Roles",
+        "rotulo": "Papéis",
         "categoria": "security",
         "categoria_rotulo": "Segurança",
         "papel": "admin",

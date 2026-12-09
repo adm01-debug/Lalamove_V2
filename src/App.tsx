@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType 
 import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementsProvider } from "@/hooks/useAchievementsSystem";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { NavigationHistoryProvider } from "@/hooks/NavigationHistoryProvider";
 import { DeviceDetector } from "@/components/auth/DeviceDetector";
 import { CommandPaletteEnhanced } from "@/components/CommandPaletteEnhanced";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -150,7 +151,7 @@ const AppContent = () => {
                     <Route path="/unauthorized" element={<SuspenseWrapper><UnauthorizedPage /></SuspenseWrapper>} />
                     
                     {/* Protected routes with layout */}
-                    <Route element={<AppLayout />}>
+                    <Route element={<NavigationHistoryProvider><AppLayout /></NavigationHistoryProvider>}>
                       {/* Dashboard (item 51 — papel mínimo viewer) */}
                       <Route path="/" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/dashboard" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
