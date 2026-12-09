@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 189,
+    "hooks_distintos": 191,
     "problemas": 0
   },
   "rotas": [
@@ -170,7 +170,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -183,6 +183,10 @@
         {
           "nome": "useDeleteAlertConfiguration",
           "arquivo": "src/hooks/useAlertConfigurations.ts"
+        },
+        {
+          "nome": "useGuardDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useTestNotification",
@@ -1139,15 +1143,23 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
+          "nome": "useDirtyTracker",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useFuseSearchWithMatches",
           "arquivo": "src/hooks/useFuseSearch.ts"
+        },
+        {
+          "nome": "useGuardDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "usePermissions",
@@ -1678,11 +1690,19 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 40,
       "hooks": [
+        {
+          "nome": "useDirtyTracker",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
         {
           "nome": "useDriverEvaluation",
           "arquivo": "src/components/orders/orderDetail/useDriverEvaluation.ts"
+        },
+        {
+          "nome": "useGuardDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useNewOrderController",
@@ -1719,6 +1739,7 @@
       ],
       "buckets": [],
       "edges": [
+        "geo-gateway",
         "lalamove-api"
       ],
       "rpcs": [],
@@ -2142,7 +2163,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useCreateRiskRule",
@@ -2151,6 +2172,14 @@
         {
           "nome": "useDeleteRiskRule",
           "arquivo": "src/hooks/useRiskRules.ts"
+        },
+        {
+          "nome": "useDirtyTracker",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
+          "nome": "useGuardDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useRiskRules",
@@ -2439,11 +2468,15 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useDirtyTracker",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useGeoBudgets",
@@ -2476,6 +2509,10 @@
         {
           "nome": "useGeoUsageMonth",
           "arquivo": "src/hooks/useGeoAdmin.ts"
+        },
+        {
+          "nome": "useGuardDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useMapsSettingsController",
@@ -3279,6 +3316,15 @@
         "/delivery-metrics"
       ]
     },
+    "useDirtyTracker": {
+      "arquivo": "src/hooks/useDirtyTracker.ts",
+      "rotas": [
+        "/ip-whitelist",
+        "/orders",
+        "/risk-rules",
+        "/settings/maps"
+      ]
+    },
     "useDownloadReceipt": {
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
@@ -3449,6 +3495,16 @@
     "useGeoUsageMonth": {
       "arquivo": "src/hooks/useGeoAdmin.ts",
       "rotas": [
+        "/settings/maps"
+      ]
+    },
+    "useGuardDeSaida": {
+      "arquivo": "src/hooks/useDirtyTracker.ts",
+      "rotas": [
+        "/alert-configurations",
+        "/ip-whitelist",
+        "/orders",
+        "/risk-rules",
         "/settings/maps"
       ]
     },
