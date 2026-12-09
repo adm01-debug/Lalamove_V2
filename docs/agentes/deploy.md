@@ -8,7 +8,7 @@ Tudo abaixo foi lido em 2026-11-08 (HEAD `924454e`) pelo MCP `Vercel` e pelo MCP
 | O que | Valor |
 |---|---|
 | Projeto Vercel | `lalamove-v2` · `prj_RNi6mWRC2uXguu4HqiWhliR9Xhzv` |
-| Team | `tipromos-projects` · `team_RYtxTa2SnebW6ylLtaurvM2K` |
+| Team | `promo-brindes-2027` · `team_MhzzrRgj5WOTw9VgJ1lmV9HD` |
 | Framework / Node / região | `vite` · **24.x** · `iad1` |
 | Domínios de produção | `lalamove-v2.vercel.app`, `lalamove-v2-juca1.vercel.app` e `lalamove-v2-git-main-juca1.vercel.app` — os três são alias do **mesmo** deploy de produção (`dpl_5Rh9kCvk2tPjqBsf46xt1c5fxuWx`) |
 | Proteção | `ssoProtection = all_except_custom_domains` (todo `*.vercel.app` pede login no Vercel) · sem password protection |
