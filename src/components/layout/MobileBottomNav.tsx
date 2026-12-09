@@ -22,7 +22,8 @@ import { usePrefetch } from '@/hooks/usePrefetch';
 import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
 import { menuCategories } from './sidebar-config';
-import { destinoDeVoltar, useNavigationHistory } from '@/hooks/navigationHistory';
+import { destinoDeVoltar } from '@/routes/route-config';
+import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
 
 interface NavItem {
   id: string;
@@ -82,8 +83,10 @@ const moreMenuItems: MoreMenuItem[] = [
 export function MobileBottomNav() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { previous } = useNavigationHistory();
+  const [previous] = useNavigationHistory();
+  const { fecharTopo } = useOverlayStack();
   const [moreOpen, setMoreOpen] = useState(false);
+  useOverlayRegistrado(moreOpen, () => setMoreOpen(false));
   // quickActionsOpen removed
   const { getPrefetchProps } = usePrefetch();
   
@@ -136,6 +139,8 @@ export function MobileBottomNav() {
       return;
     }
     if (path === '#back') {
+      // UX-028: o drawer "Mais" aberto e fechado antes de navegar.
+      if (fecharTopo()) return;
       // UX-012/U1: pilha propria em vez de window.history.length, que conta a
       // sessao do navegador e fazia o Voltar sair do sistema em aba nova.
       navigate(destinoDeVoltar(location.pathname, previous));
@@ -143,7 +148,7 @@ export function MobileBottomNav() {
     }
     navigate(path);
     setMoreOpen(false);
-  }, [navigate, location.pathname, previous]);
+  }, [navigate, location.pathname, previous, fecharTopo]);
 
   // Group more menu items by category
   const visibleMoreMenuItems = moreMenuItems.filter((item) =>

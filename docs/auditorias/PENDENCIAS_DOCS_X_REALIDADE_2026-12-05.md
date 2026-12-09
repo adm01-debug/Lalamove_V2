@@ -1119,7 +1119,9 @@
   - **Parcial**: o `#back` deixou de usar `window.history.length > 1` + `navigate(-1)` e passou a usar `destinoDeVoltar(location.pathname, previous)` (aba nova abria com length 2 e o Voltar saía do sistema). O slot continuar alternando Início/Voltar é a decisão U2 e continua aguardando o dono.
 - **[alta] Fechar modal antes de voltar (useOverlayStack)** — ids: UX-028
   - Evidência: grep useOverlayStack em src = 0
-  - Falta: Registro central de overlays consultado pelo Voltar/Esc/POP
+  - **Resolvido**: `src/hooks/navegacao.ts` (`useOverlayStack`, `useOverlayRegistrado`) + `src/hooks/navegacaoProviders.tsx` (`OverlayStackProvider`) registram os overlays globais abertos — `MobileSidebar`, o drawer "Mais" do `MobileBottomNav` e o `CommandPaletteEnhanced`. O `BackButton` e o `#back` do bottom nav chamam `fecharTopo()` antes de navegar, então o Voltar fecha o modal do topo em vez de navegar por baixo dele.
+  - Decisão registrada: o POP do navegador **não** é interceptado (exigiria um `pushState` por overlay, com risco de loop de histórico maior que o ganho); Esc já é tratado pelo Radix nos componentes base.
+  - **Prova**: `src/hooks/__tests__/overlayStack.test.tsx` (5 casos) e `src/components/ui/__tests__/back-button.overlay.test.tsx` (2 casos — com overlay fecha e não navega; sem overlay navega).
 - **[alta] Breadcrumb pela cadeia de parent** — ids: UX-041
   - Evidência: smart-breadcrumbs.tsx:32,49 ainda `pathSegments.forEach` (N8)
   - **Resolvido**: o `useMemo` de `breadcrumbs` em `smart-breadcrumbs.tsx` não faz mais `pathSegments.forEach` — usa `breadcrumbDoPath(location.pathname)` de `@/routes/route-config`, que sobe pela cadeia de `parent` (`parent` é o prefixo do path para subrotas; explícito para `/cache-status` → `/settings` e `/system-health-expanded` → `/system-health`). Prova: `breadcrumbDoPath('/reports/advanced')` = `['/reports', '/reports/advanced']` e `breadcrumbDoPath('/cache-status')` = `['/settings', '/cache-status']`.

@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
-import { NavigationHistoryProvider } from '@/hooks/NavigationHistoryProvider';
-import { destinoDeVoltar, useNavigationHistory } from '@/hooks/navigationHistory';
+import { NavigationHistoryProvider } from '@/hooks/navegacaoProviders';
+import { useNavigationHistory } from '@/hooks/navegacao';
+import { destinoDeVoltar } from '@/routes/route-config';
 
 function Sonda() {
-  const { previous, canGoBack, historico } = useNavigationHistory();
+  const [previous, historico] = useNavigationHistory();
   const navigate = useNavigate();
   return (
     <div>
       <span data-testid="previous">{previous ?? 'nenhum'}</span>
-      <span data-testid="canGoBack">{String(canGoBack)}</span>
       <span data-testid="historico">{historico.join('|')}</span>
       <button type="button" onClick={() => navigate('/orders')}>ir-pedidos</button>
       <button type="button" onClick={() => navigate('/reports/advanced')}>ir-relatorio</button>
@@ -33,12 +33,12 @@ describe('useNavigationHistory (UX-012 / UX-021)', () => {
   it('empilha as rotas visitadas e expoe a anterior', () => {
     montar('/');
     expect(screen.getByTestId('previous').textContent).toBe('nenhum');
-    expect(screen.getByTestId('canGoBack').textContent).toBe('false');
+    expect(screen.getByTestId('previous').textContent).toBe('nenhum');
 
     act(() => screen.getByText('ir-pedidos').click());
     expect(screen.getByTestId('historico').textContent).toBe('/|/orders');
     expect(screen.getByTestId('previous').textContent).toBe('/');
-    expect(screen.getByTestId('canGoBack').textContent).toBe('true');
+    expect(screen.getByTestId('previous').textContent).toBe('/');
 
     act(() => screen.getByText('ir-relatorio').click());
     expect(screen.getByTestId('historico').textContent).toBe('/|/orders|/reports/advanced');
@@ -57,7 +57,7 @@ describe('useNavigationHistory (UX-012 / UX-021)', () => {
     montar('/dashboard');
     act(() => screen.getByText('ir-replace').click());
     expect(screen.getByTestId('historico').textContent).toBe('/dashboard');
-    expect(screen.getByTestId('canGoBack').textContent).toBe('false');
+    expect(screen.getByTestId('previous').textContent).toBe('nenhum');
   });
 
   it('fora do provider devolve estado vazio em vez de quebrar', () => {

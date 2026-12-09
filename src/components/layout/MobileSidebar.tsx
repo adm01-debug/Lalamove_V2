@@ -4,6 +4,7 @@ import { Truck, ChevronDown, Sparkles } from 'lucide-react';
 import { BounceBadge } from '@/components/ui/micro-interactions';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { useOverlayRegistrado } from '@/hooks/navegacao';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState, useEffect } from 'react';
 import { BackButton } from '@/components/ui/back-button';
@@ -20,6 +21,8 @@ interface MobileSidebarProps {
 }
 
 export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
+  // UX-028: enquanto o drawer esta aberto, o Voltar fecha antes de navegar.
+  useOverlayRegistrado(open, () => onOpenChange(false));
   const location = useLocation();
   const [openCategories, setOpenCategories] = useState<string[]>(['main']);
   const { userRoles } = usePermissions();

@@ -105,6 +105,18 @@ export function rotaPorPath(path: string): RouteConfig | undefined {
 }
 
 /**
+ * U1 (docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md): o Voltar sobe
+ * a hierarquia declarada aqui; sem pai, volta para a rota anterior do app; sem
+ * anterior, vai para o inicio. Nunca `navigate(-1)` cego.
+ */
+export function destinoDeVoltar(pathname: string, previous: string | null): string {
+  const pai = rotaPorPath(pathname)?.parent;
+  if (pai) return pai;
+  if (previous && previous !== pathname) return previous;
+  return '/';
+}
+
+/**
  * Chaves por *segmento* (`/reports/advanced` registra `advanced`), que e o que o
  * `SmartBreadcrumbs` consulta ao montar a trilha. Colisao de segmento fica com o
  * path mais curto (a tela "dona" do segmento).

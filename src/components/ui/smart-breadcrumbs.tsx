@@ -38,8 +38,7 @@ import {
   type RecentPage,
   type FavoritePage,
 } from './breadcrumb-config';
-import { breadcrumbDoPath } from '@/routes/route-config';
-import { destinoDeVoltar } from '@/hooks/navigationHistory';
+import { breadcrumbDoPath, destinoDeVoltar } from '@/routes/route-config';
 
 interface SmartBreadcrumbsProps {
   className?: string;

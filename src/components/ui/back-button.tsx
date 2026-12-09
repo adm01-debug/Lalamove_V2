@@ -1,5 +1,6 @@
 import { useNavigate, useLocation } from 'react-router-dom';
-import { destinoDeVoltar, useNavigationHistory } from '@/hooks/navigationHistory';
+import { destinoDeVoltar } from '@/routes/route-config';
+import { useNavigationHistory, useOverlayStack } from '@/hooks/navegacao';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -22,12 +23,16 @@ export function BackButton({
 }: BackButtonProps) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { previous } = useNavigationHistory();
+  const [previous] = useNavigationHistory();
+  const { fecharTopo } = useOverlayStack();
 
   // Root paths don't show the back button
   const isRootPath = location.pathname === '/' || location.pathname === '/dashboard';
 
   const handleBack = () => {
+    // UX-028: com overlay aberto o Voltar fecha o overlay; navegar por baixo
+    // deixava o modal aberto por cima de outra tela.
+    if (fecharTopo()) return;
     // U1: sobe a hierarquia do route-config; o `window.history.length` antigo
     // contava a sessao do navegador e fazia o Voltar sair do sistema.
     navigate(destinoDeVoltar(location.pathname, previous));

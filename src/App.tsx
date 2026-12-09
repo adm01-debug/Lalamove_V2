@@ -7,7 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType 
 import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementsProvider } from "@/hooks/useAchievementsSystem";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { NavigationHistoryProvider } from "@/hooks/NavigationHistoryProvider";
+import { NavigationHistoryProvider, OverlayStackProvider } from "@/hooks/navegacaoProviders";
 import { DeviceDetector } from "@/components/auth/DeviceDetector";
 import { CommandPaletteEnhanced } from "@/components/CommandPaletteEnhanced";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -135,6 +135,7 @@ const AppContent = () => {
           <AchievementsProvider>
             <TooltipProvider>
               <HintProvider>
+                <OverlayStackProvider>
                 <Toaster />
                 <DeviceDetector />
                 <CommandPaletteEnhanced />
@@ -215,6 +216,7 @@ const AppContent = () => {
                     
                     <Route path="*" element={<SuspenseWrapper><NotFound /></SuspenseWrapper>} />
                   </Routes>
+                </OverlayStackProvider>
               </HintProvider>
             </TooltipProvider>
           </AchievementsProvider>
