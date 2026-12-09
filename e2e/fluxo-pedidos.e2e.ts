@@ -40,29 +40,39 @@ const PEDIDO_CANCELAVEL: LinhasFixture = {
 };
 
 test.describe('Fluxo de negócio — pedidos', () => {
-  test('novo pedido só libera a cotação com os obrigatórios preenchidos', async ({ page }) => {
+  test('novo pedido em 4 etapas só libera a cotação no fim', async ({ page }) => {
     const abriu = await abrirFluxo(page, '/orders');
     exigirAcesso(abriu);
 
     await page.getByRole('button', { name: /Novo Pedido/i }).first().click();
     const dialogo = page.getByRole('dialog');
-    await expect(dialogo.getByText('Preencha os dados para solicitar uma cotação.')).toBeVisible();
+    await expect(dialogo.getByText('Passo 1 de 4')).toBeVisible();
 
-    const cotar = dialogo.getByRole('button', { name: /Obter Cotação/i });
-    await expect(cotar).toBeDisabled();
+    const continuar = () => dialogo.getByRole('button', { name: /Continuar/i });
+    // UX-117/UX-119: o bloqueio da etapa atual e explicado, nao so apagado.
+    await expect(continuar()).toBeDisabled();
+    await expect(dialogo.getByRole('status')).toBeVisible();
+    // UX-123: a cotacao so existe na ultima etapa.
+    await expect(dialogo.getByRole('button', { name: /Obter Cota/i })).toHaveCount(0);
 
     await dialogo.getByPlaceholder('Nome do remetente').fill('Centro de Distribuição Promo');
     await dialogo.getByPlaceholder('(11) 99999-9999').first().fill('(11) 98765-4321');
     await dialogo.getByPlaceholder('Endereço de coleta').fill('Av. Paulista, 1000, São Paulo');
-    await expect(cotar).toBeDisabled();
+    await expect(continuar()).toBeEnabled({ timeout: 10_000 });
+    await continuar().click();
 
+    await expect(dialogo.getByText('Passo 2 de 4')).toBeVisible();
+    await expect(continuar()).toBeDisabled();
     await dialogo.getByPlaceholder('Nome do destinatário').fill('Cliente Final');
-    await dialogo.getByPlaceholder('(11) 99999-9999').nth(1).fill('(11) 91234-5678');
+    await dialogo.getByPlaceholder('(11) 99999-9999').first().fill('(11) 91234-5678');
     await dialogo.getByPlaceholder('Endereço de entrega').fill('Rua Augusta, 500, São Paulo');
+    await expect(continuar()).toBeEnabled({ timeout: 10_000 });
 
-    await expect(cotar).toBeEnabled({ timeout: 10_000 });
-
+    // UX-126/UX-127: sair com dado digitado pede confirmacao antes de descartar.
     await dialogo.getByRole('button', { name: 'Cancelar' }).click();
+    const confirmacao = page.getByRole('alertdialog');
+    await expect(confirmacao.getByText(/Descartar este pedido/i)).toBeVisible();
+    await confirmacao.getByRole('button', { name: /Descartar/i }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
