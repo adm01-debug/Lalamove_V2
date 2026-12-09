@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowLeft,
   Layers,
@@ -5,7 +6,7 @@ import {
   Zap,
   Loader2,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -15,6 +16,8 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
 import { QueryState } from '@/components/ui/query-state';
+import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
+import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 import { fmtMoney, providerLabel } from './mapsSettings/constantes';
 import { useMapsSettingsController } from './mapsSettings/useMapsSettingsController';
 import { GeoFunctionMatrix } from './mapsSettings/GeoFunctionMatrix';
@@ -22,6 +25,8 @@ import { GeoUsageCards } from './mapsSettings/GeoUsageCards';
 import { GeoParityCard } from './mapsSettings/GeoParityCard';
 
 export default function MapsSettingsPage() {
+  const navigate = useNavigate();
+  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
   const {
     canWrite,
     status,
@@ -56,13 +61,23 @@ export default function MapsSettingsPage() {
     exportUsageCsv,
   } = useMapsSettingsController();
 
+  // UX-127: sair da tela com teto/padrao editado e nao salvo pede confirmacao.
+  const sujo = useDirtyTracker(defaultsEdits, defaults);
+  useGuardDeSaida(sujo);
+
+  const pedirSaida = () => {
+    if (sujo) {
+      setConfirmarDescarte(true);
+      return;
+    }
+    navigate('/settings');
+  };
+
   return (
     <div className="container mx-auto py-6 space-y-6">
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="sm" asChild>
-          <Link to="/settings">
-            <ArrowLeft className="w-4 h-4 mr-1" /> Configurações
-          </Link>
+        <Button variant="ghost" size="sm" onClick={pedirSaida}>
+          <ArrowLeft className="w-4 h-4 mr-1" /> Configurações
         </Button>
         <div>
           <h1 className="text-2xl font-bold">Provedores de mapa</h1>
@@ -422,6 +437,14 @@ export default function MapsSettingsPage() {
       )}
 
       <GeoParityCard status={status} latency={latency} latencyRows={latencyRows} />
+      <ConfirmarDescarte
+        open={confirmarDescarte}
+        onOpenChange={setConfirmarDescarte}
+        onDescartar={() => {
+          setConfirmarDescarte(false);
+          navigate('/settings');
+        }}
+      />
     </div>
   );
 }
