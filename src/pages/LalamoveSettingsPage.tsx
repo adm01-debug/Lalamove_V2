@@ -10,6 +10,7 @@ import { Wallet, Wifi, WifiOff, User, RefreshCw, Key, Clock, Shield, Zap, CheckC
 import { LalamoveV3Explorer } from './lalamove/LalamoveV3Explorer';
 import { UapiSnapshotBadge } from '@/components/lalamove/UapiSnapshotBadge';
 import { QueryState } from '@/components/ui/query-state';
+import { formatCurrency, formatDateTime } from '@/lib/format';
 
 interface Transaction {
   id: string;
@@ -193,7 +194,7 @@ export default function LalamoveSettingsPage() {
                 <Clock className="h-3 w-3 text-muted-foreground" />
                 <span className="text-muted-foreground">Último uso:</span>{' '}
                 {status.uapi.session.last_used_at
-                  ? new Date(status.uapi.session.last_used_at).toLocaleString('pt-BR')
+                  ? formatDateTime(status.uapi.session.last_used_at)
                   : '—'}
               </div>
             </div>
@@ -320,7 +321,7 @@ export default function LalamoveSettingsPage() {
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {tx.created_at || tx.create_time !== undefined
-                        ? new Date(tx.created_at || (tx.create_time || 0) * 1000).toLocaleString('pt-BR')
+                        ? formatDateTime(tx.created_at || Number(tx.create_time) * 1000)
                         : '—'}
                     </p>
                   </div>
@@ -328,11 +329,11 @@ export default function LalamoveSettingsPage() {
                     <p className={`text-sm font-semibold ${
                       (tx.amount_fen || tx.amount || 0) >= 0 ? 'text-primary' : 'text-destructive'
                     }`}>
-                      {((tx.amount_fen || tx.amount || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                      {formatCurrency((tx.amount_fen || tx.amount || 0) / 100)}
                     </p>
                     {tx.balance_fen != null && (
                       <p className="text-xs text-muted-foreground">
-                        Saldo: {(tx.balance_fen / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                        Saldo: {formatCurrency(tx.balance_fen / 100)}
                       </p>
                     )}
                   </div>

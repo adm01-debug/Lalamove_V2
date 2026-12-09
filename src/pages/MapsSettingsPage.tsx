@@ -16,6 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
 import { QueryState } from '@/components/ui/query-state';
 import { fmtMoney, providerLabel } from './mapsSettings/constantes';
+import { formatDateTime } from '@/lib/format';
 import { useMapsSettingsController } from './mapsSettings/useMapsSettingsController';
 import { GeoFunctionMatrix } from './mapsSettings/GeoFunctionMatrix';
 import { GeoUsageCards } from './mapsSettings/GeoUsageCards';
@@ -335,7 +336,7 @@ export default function MapsSettingsPage() {
               <div className="flex items-center justify-between">
                 <p className="text-xs text-muted-foreground">
                   {defaults.data.updated_by
-                    ? `Última alteração em ${new Date(defaults.data.updated_at).toLocaleString('pt-BR')}.`
+                    ? `Última alteração em ${formatDateTime(defaults.data.updated_at)}.`
                     : 'Ainda não foi alterado desde a instalação.'}
                 </p>
                 <Button size="sm" onClick={handleSaveDefaults} disabled={updateDefaults.isPending || !canWrite}>

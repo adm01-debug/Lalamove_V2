@@ -8,6 +8,8 @@
  * perfil, extrato, veículos e áreas apareciam vazios ou zerados.
  */
 
+import { formatCurrency } from '@/lib/format';
+
 export interface LalamoveRawResponse {
   ok?: boolean;
   ret?: number;
@@ -38,7 +40,7 @@ export function uapiData<T>(res: LalamoveRawResponse | null | undefined): T | un
 
 /** Centavos → "R$ 1.234,56". */
 export function formatBRLFromFen(fen: number): string {
-  return (fen / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  return formatCurrency(fen / 100);
 }
 
 export interface WalletSummary {

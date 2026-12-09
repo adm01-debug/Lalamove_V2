@@ -1,4 +1,5 @@
 import type { GeoFunction } from '@/hooks/useGeoAdmin';
+import { formatCurrency } from '@/lib/format';
 
 /** Rótulo de negócio para cada função geo (a chave é o CHECK do banco). */
 export const FUNCTION_LABEL: Record<GeoFunction, { label: string; hint: string }> = {
@@ -58,7 +59,7 @@ export function providerLabel(value: string | null): string {
 }
 
 export function fmtMoney(value: number): string {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'USD' });
+  return formatCurrency(value, 'USD');
 }
 
 /**

@@ -1,12 +1,11 @@
-export const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+import { formatCurrency, formatDateTime as formatDateTimeBase } from '@/lib/format';
 
 export function formatCents(cents: number): string {
-  return brl.format((cents ?? 0) / 100);
+  return formatCurrency((cents ?? 0) / 100);
 }
 
 export function formatDateTime(value: string | null): string {
-  if (!value) return '—';
-  return new Date(value).toLocaleString('pt-BR');
+  return formatDateTimeBase(value);
 }
 
 export const PREVIEW_VALUES: Record<string, string> = {

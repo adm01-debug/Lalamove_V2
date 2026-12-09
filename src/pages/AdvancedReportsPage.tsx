@@ -8,6 +8,7 @@ import {
 import { useReportPresets } from '@/hooks/useReportPresets';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
+import { formatDateTime } from '@/lib/format';
 import {
   containerVariants, fmtCurrency, itemVariants, STATUS_LABELS, VEHICLE_LABELS,
 } from './advancedReports/constantes';
@@ -80,7 +81,7 @@ export default function AdvancedReportsPage() {
       'Atraso (min)': r.delay_minutes ?? '',
       Urgente: r.is_urgent ? 'Sim' : 'Não',
       Entrega: r.delivery_address || '',
-      Data: new Date(r.created_at).toLocaleString('pt-BR'),
+      Data: formatDateTime(r.created_at),
     }));
 
   const buildDetailRows = () =>
@@ -99,7 +100,7 @@ export default function AdvancedReportsPage() {
       'Atraso (min)': r.delay_minutes ?? '',
       Urgente: r.is_urgent ? 'Sim' : 'Não',
       Entrega: r.delivery_address || '',
-      Data: new Date(r.created_at).toLocaleString('pt-BR'),
+      Data: formatDateTime(r.created_at),
     }));
 
   const handleExportCSV = () => {
