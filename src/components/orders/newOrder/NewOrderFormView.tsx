@@ -34,7 +34,7 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
     <div className="space-y-4 pt-2">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Passo {indice + 1} de {TOTAL_DE_PASSOS}
           </p>
           <h3 className="text-sm font-semibold">{passo.titulo}</h3>
