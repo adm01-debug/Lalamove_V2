@@ -17,6 +17,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { z } from 'zod';
 import { ipWhitelistFormSchema, toStoredIp } from '@/lib/ipValidation';
 import { AddEditIPDialog, DeleteIPDialog } from './ip-whitelist/IPWhitelistDialogs';
+import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
+import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 import { qk } from '@/lib/queryKeys';
 import { QueryState } from '@/components/ui/query-state';
 
@@ -37,7 +39,27 @@ export default function IPWhitelistPage() {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedEntry, setSelectedEntry] = useState<IPWhitelistEntry | null>(null);
   const [formData, setFormData] = useState({ ip_address: '', description: '', cidr_range: '' });
+  const [initialFormData, setInitialFormData] = useState({ ip_address: '', description: '', cidr_range: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
+
+  // UX-127: o dialogo de adicionar/editar avisa ao fechar com dado digitado.
+  const sujo = useDirtyTracker(formData, initialFormData);
+  useGuardDeSaida(sujo && showAddDialog);
+
+  const pedirFechamento = () => {
+    if (sujo) {
+      setConfirmarDescarte(true);
+      return;
+    }
+    setShowAddDialog(false);
+  };
+
+  const descartar = () => {
+    setConfirmarDescarte(false);
+    setShowAddDialog(false);
+    setFormData(initialFormData);
+  };
 
   const { data: entries, isLoading, refetch, error } = useQuery({
     queryKey: qk.ipWhitelist.all(),
@@ -70,7 +92,13 @@ export default function IPWhitelistPage() {
     onError: (error: Error) => { toast.error(`Erro: ${error.message}`); },
   });
 
-  const resetForm = () => { setFormData({ ip_address: '', description: '', cidr_range: '' }); setErrors({}); setSelectedEntry(null); };
+  const resetForm = () => {
+    const vazio = { ip_address: '', description: '', cidr_range: '' };
+    setFormData(vazio);
+    setInitialFormData(vazio);
+    setErrors({});
+    setSelectedEntry(null);
+  };
 
   const handleSubmit = () => {
     try {
@@ -93,7 +121,13 @@ export default function IPWhitelistPage() {
     }
   };
 
-  const handleEdit = (entry: IPWhitelistEntry) => { setSelectedEntry(entry); setFormData({ ip_address: entry.ip_address, description: entry.description, cidr_range: entry.cidr_range || '' }); setShowAddDialog(true); };
+  const handleEdit = (entry: IPWhitelistEntry) => {
+    const atual = { ip_address: entry.ip_address, description: entry.description, cidr_range: entry.cidr_range || '' };
+    setSelectedEntry(entry);
+    setFormData(atual);
+    setInitialFormData(atual);
+    setShowAddDialog(true);
+  };
   const handleToggleActive = (entry: IPWhitelistEntry) => { updateMutation.mutate({ id: entry.id, data: { is_active: !entry.is_active } }); };
 
   const entrySearchKeys = useMemo(() => ['ip_address', 'description'], []);
@@ -207,7 +241,12 @@ export default function IPWhitelistPage() {
           </CardContent>
         </Card>
 
-        <AddEditIPDialog open={showAddDialog} onOpenChange={setShowAddDialog} formData={formData} setFormData={setFormData} errors={errors} isEditing={!!selectedEntry} isPending={addMutation.isPending || updateMutation.isPending} onSubmit={handleSubmit} onReset={resetForm} />
+        <AddEditIPDialog open={showAddDialog} onOpenChange={(aberto) => (aberto ? setShowAddDialog(true) : pedirFechamento())} formData={formData} setFormData={setFormData} errors={errors} isEditing={!!selectedEntry} isPending={addMutation.isPending || updateMutation.isPending} onSubmit={handleSubmit} onReset={resetForm} />
+        <ConfirmarDescarte
+          open={confirmarDescarte}
+          onOpenChange={setConfirmarDescarte}
+          onDescartar={descartar}
+        />
         <DeleteIPDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog} ipAddress={selectedEntry?.ip_address} isPending={deleteMutation.isPending} onConfirm={() => selectedEntry && deleteMutation.mutate(selectedEntry.id)} />
       </div>
     </PermissionGate>

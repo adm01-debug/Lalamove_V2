@@ -29,6 +29,8 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { AlertConfigCard } from './alert-configurations/AlertConfigCard';
+import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
+import { useGuardDeSaida } from '@/hooks/useDirtyTracker';
 
 // O par (alert_type, channel) e unico no banco. Alertas sem configuracao nao
 // podem ser desligados nem escalados, por isso a tela precisa permitir criar.
@@ -84,6 +86,7 @@ export function AlertConfigurationsPage() {
   const [newType, setNewType] = useState('');
   const [newWhatsapp, setNewWhatsapp] = useState('');
   const [newEmails, setNewEmails] = useState('');
+  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
   const newAlertUid = useId();
 
   // Canal ligado em alguma configuracao mas sem nenhum destinatario cadastrado:
@@ -122,6 +125,35 @@ export function AlertConfigurationsPage() {
   const availableTypes = ALL_ALERT_TYPES.filter(
     (t) => !(configs ?? []).some((c) => c.alert_type === t.value),
   );
+
+  // UX-127: fechar o formulario de nova configuracao com dado pede confirmacao.
+  const sujo =
+    newType.length > 0 ||
+    newWhatsapp.trim().length > 0 ||
+    newEmails.trim().length > 0 ||
+    newSlack.trim().length > 0;
+  useGuardDeSaida(sujo && isCreating);
+
+  const limparNovos = () => {
+    setNewType('');
+    setNewWhatsapp('');
+    setNewEmails('');
+    setNewSlack('');
+  };
+
+  const pedirFechamento = () => {
+    if (sujo) {
+      setConfirmarDescarte(true);
+      return;
+    }
+    setIsCreating(false);
+  };
+
+  const descartar = () => {
+    setConfirmarDescarte(false);
+    setIsCreating(false);
+    limparNovos();
+  };
 
   const handleCreate = () => {
     if (!newType) return;
@@ -280,7 +312,7 @@ export function AlertConfigurationsPage() {
         </div>
       )}
 
-      <Dialog open={isCreating} onOpenChange={setIsCreating}>
+      <Dialog open={isCreating} onOpenChange={(aberto) => (aberto ? setIsCreating(true) : pedirFechamento())}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
@@ -342,7 +374,7 @@ export function AlertConfigurationsPage() {
             </p>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsCreating(false)}>
+            <Button variant="outline" onClick={pedirFechamento}>
               <X className="w-4 h-4 mr-1" />
               Cancelar
             </Button>
@@ -361,6 +393,12 @@ export function AlertConfigurationsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <ConfirmarDescarte
+        open={confirmarDescarte}
+        onOpenChange={setConfirmarDescarte}
+        onDescartar={descartar}
+      />
     </div>
   );
 }
