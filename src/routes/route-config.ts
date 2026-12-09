@@ -1,0 +1,147 @@
+import { menuCategories } from '@/components/layout/sidebar-config';
+import type { AppRole } from '@/lib/roles';
+
+/**
+ * UX-001 / UX-005 / UX-041: fonte unica do mapa de rotas.
+ *
+ * Antes existiam tres tabelas dizendo coisas diferentes sobre as mesmas telas:
+ * `App.tsx` (path + guarda), `sidebar-config.ts` (label + papel) e
+ * `breadcrumb-config.ts` (label + secao, indexado por *segmento* de URL). O
+ * resultado era medivel: 16 rotas internas sem nome no breadcrumb (`/slo`,
+ * `/telemetria`, `/reports/advanced` viravam "slo", "telemetria", "advanced")
+ * e 9 telas com rotulo diferente entre menu e breadcrumb ("Roles" x "Papeis",
+ * "Saude do Sistema" x "Saude").
+ *
+ * Aqui o menu passa a ser a fonte dos rotulos/secoes/papeis e o breadcrumb
+ * deriva dele. Tela fora do menu entra em `ROTAS_FORA_DO_MENU`.
+ */
+export interface RouteConfig {
+  path: string;
+  label: string;
+  description: string;
+  section: string;
+  /** Rota acima na hierarquia; alimenta o breadcrumb (UX-041). */
+  parent?: string;
+  requiredRole?: AppRole;
+  menu: boolean;
+}
+
+const DESCRICOES: Record<string, string> = {
+  "": "Visão geral do sistema",
+  "dashboard": "Visão geral do sistema",
+  "orders": "Gerenciamento de pedidos",
+  "drivers": "Gestão de motoristas",
+  "approvals": "Fila de aprovações pendentes",
+  "alerts": "Central de alertas do sistema",
+  "incidents": "Registro de incidentes",
+  "evaluations": "Avaliações de motoristas",
+  "heatmap": "Visualização geográfica",
+  "live-map": "Rastreamento em tempo real",
+  "map": "Rastreamento em tempo real",
+  "metrics": "Indicadores de performance",
+  "delivery-metrics": "KPIs de entregas",
+  "sla": "Monitoramento de SLA",
+  "reports": "Relatórios e exportações",
+  "notification-history": "Histórico de notificações",
+  "alert-configurations": "Configurar alertas",
+  "settings": "Configurações do sistema",
+  "bitrix24": "Integração Bitrix24",
+  "webhooks": "Gerenciar webhooks",
+  "security": "Central de segurança",
+  "permissions": "Gerenciar permissões",
+  "roles": "Gerenciar papéis",
+  "ip-whitelist": "Lista de IPs permitidos",
+  "geo-blocking": "Bloqueio geográfico",
+  "rate-limiting": "Limites de requisição",
+  "password-reset-approvals": "Aprovações de reset",
+  "system-health": "Saúde do sistema",
+  "system-health-expanded": "Métricas detalhadas",
+  "cache-status": "Status do cache",
+  "cache-monitoring": "Monitoramento de cache",
+  "job-queue": "Processamento em background",
+  "risk-rules": "Configurar regras de risco",
+};
+
+/** Telas internas com rota em `App.tsx` que nao aparecem no menu lateral. */
+const ROTAS_FORA_DO_MENU: RouteConfig[] = [
+  { path: '/cache-status', label: 'Cache', description: 'Status do cache', section: 'Sistema', parent: '/settings', menu: false },
+  { path: '/system-health-expanded', label: 'Saúde Detalhada', description: 'Métricas detalhadas', section: 'Sistema', parent: '/system-health', menu: false },
+];
+
+/**
+ * O menu rotula `/dashboard` de "Dashboard (alias)" para nao duplicar com `/`
+ * na lateral. Fora da lateral esse sufixo e ruido.
+ */
+const ROTULOS_SEM_SUFIXO_DE_MENU: Record<string, string> = {
+  '/dashboard': 'Dashboard',
+};
+
+export function segmentoDePath(path: string): string {
+  return path.split('/').filter(Boolean).pop() ?? '';
+}
+
+function paiDoPath(path: string): string | undefined {
+  const partes = path.split('/').filter(Boolean);
+  return partes.length > 1 ? `/${partes.slice(0, -1).join('/')}` : undefined;
+}
+
+export const routeConfig: RouteConfig[] = [
+  ...menuCategories.flatMap((categoria) =>
+    categoria.items.map((item): RouteConfig => ({
+      path: item.path,
+      label: ROTULOS_SEM_SUFIXO_DE_MENU[item.path] ?? item.label,
+      description: DESCRICOES[segmentoDePath(item.path)] ?? '',
+      section: categoria.label,
+      parent: paiDoPath(item.path),
+      requiredRole: item.requiredRole,
+      menu: true,
+    })),
+  ),
+  ...ROTAS_FORA_DO_MENU,
+].sort((a, b) => (a.path === b.path ? 0 : a.path < b.path ? -1 : 1));
+
+export function rotaPorPath(path: string): RouteConfig | undefined {
+  return routeConfig.find((rota) => rota.path === path);
+}
+
+/**
+ * Chaves por *segmento* (`/reports/advanced` registra `advanced`), que e o que o
+ * `SmartBreadcrumbs` consulta ao montar a trilha. Colisao de segmento fica com o
+ * path mais curto (a tela "dona" do segmento).
+ */
+function construirMapas() {
+  const labels: Record<string, { label: string; description: string }> = {};
+  const secoes: Record<string, string> = {};
+  const ordenadas = [...routeConfig].sort(
+    (a, b) =>
+      a.path.split('/').filter(Boolean).length - b.path.split('/').filter(Boolean).length ||
+      a.path.localeCompare(b.path),
+  );
+  for (const rota of ordenadas) {
+    const chave = segmentoDePath(rota.path);
+    if (!(chave in labels)) {
+      labels[chave] = { label: rota.label, description: rota.description };
+      if (chave) secoes[chave] = rota.section;
+    }
+  }
+  return { labels, secoes };
+}
+
+const mapas = construirMapas();
+
+export const routeLabels = mapas.labels;
+export const routeToSection = mapas.secoes;
+
+/**
+ * UX-041: trilha do breadcrumb pela cadeia de `parent`, nao por split de URL.
+ * `/cache-status` fica Configuracoes > Cache mesmo sem estar dentro de /settings.
+ */
+export function breadcrumbDoPath(path: string): RouteConfig[] {
+  const trilha: RouteConfig[] = [];
+  let atual = rotaPorPath(path);
+  while (atual && !trilha.some((rota) => rota.path === atual!.path)) {
+    trilha.unshift(atual);
+    atual = atual.parent ? rotaPorPath(atual.parent) : undefined;
+  }
+  return trilha;
+}

@@ -88,7 +88,7 @@ export const menuCategories: MenuCategory[] = [
     id: 'security', label: 'Segurança', icon: Lock, requiredRole: 'admin',
     items: [
       { id: 'security', path: '/security', label: 'Central Segurança', icon: Shield, requiredRole: 'admin' },
-      { id: 'roles', path: '/roles', label: 'Roles', icon: Users, requiredRole: 'admin' },
+      { id: 'roles', path: '/roles', label: 'Papéis', icon: Users, requiredRole: 'admin' },
       { id: 'permissions', path: '/permissions', label: 'Permissões', icon: Shield, requiredRole: 'admin' },
       { id: 'ip-whitelist', path: '/ip-whitelist', label: 'IP Whitelist', icon: Shield, requiredRole: 'admin' },
       { id: 'geo-blocking', path: '/geo-blocking', label: 'Bloqueio Geo', icon: Globe, requiredRole: 'admin' },
