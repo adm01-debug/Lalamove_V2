@@ -43,6 +43,7 @@
 | `singu-sync` | `ext_contatos`, `ext_empresas`, `ext_fornecedores`, `ext_transportadoras` |
 | `telemetry-csp-report` | — |
 | `test-notification` | `alert_configurations`, `bitrix24_tokens` |
+| `web-vitals` | `web_vitals` |
 | `zapp-callback` | `active_tracking`, `alerts`, `driver_incidents`, `drivers`, `lalamove_orders`, `notification_messages`, `notification_optouts`, `tracking_events` |
 
 ## Por tabela
@@ -100,5 +101,6 @@
 | `user_passkeys` | `passkey-login` |
 | `user_roles` | `geo-admin`, `route-analyzer`, `simulate-driver-movement` |
 | `vw_cadastros_externos` | `external-companies` |
+| `web_vitals` | `web-vitals` |
 | `webauthn_challenges` | `passkey-login` |
 | `webhook_events` | `lalamove-webhook` |

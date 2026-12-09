@@ -106,6 +106,7 @@ export const qk = {
   userDevices: { all: () => ['user-devices'] as const },
   userPermissions: { all: () => ['user-permissions'] as const },
   userRoles: { all: () => ['user-roles'] as const },
+  webVitals: { summary: (horas: number) => ['web-vitals', 'summary', horas] as const },
   webhookEventTypes: { all: () => ['webhook-event-types'] as const },
   webhookEvents: { all: () => ['webhook-events'] as const },
 } as const;

@@ -120,3 +120,8 @@ verify_jwt = true
 verify_jwt = false
 [functions.telemetry-csp-report]
 verify_jwt = false
+
+# Etapa 100: beacon de Web Vitals do navegador (navigator.sendBeacon), sem JWT.
+# A escrita e protegida por contrato, limite de corpo e limite por IP.
+[functions.web-vitals]
+verify_jwt = false
