@@ -300,9 +300,10 @@
 - **[alta] Callback de resposta (message.inbound)** — ids: MSG-016
   - Evidência: O receptor no Lalamove existe: payload.ts:186 trata message.inbound, e inbound-event.ts/inbound-exec.ts executam a ação. O Zapp não emite: no banco Zapp, 0 contatos com tag 'lalamove' e não há dispatcher. Não há exemplos no YAML.
   - Falta: Emissor no Zapp e exemplos de texto, opção, foto e localização.
-- **[alta] order: revalidar cotação, gravar spa_id, alerta CRITICAL na falha do INSERT** — ids: AI-2.3
+- **[alta] order: revalidar cotação, gravar spa_id, alerta CRITICAL na falha do INSERT** — ids: AI-2.3 — **parcialmente resolvido**
   - Evidência: Já feito: o INSERT é verificado e devolve 500 ORDER_NOT_PERSISTED com orderId (lalamove-api/index.ts:844-862), e o status vem do enum ampliado. Falta: o alerta CRITICAL nesse caso (alerts.insert só existe no cancel, :1063); a revalidação/recotação da cotação no servidor; a gravação de metadata.spa_id.
-  - Falta: Inserir alerta CRITICAL em alerts quando insertError ocorrer; revalidar a cotação com mais de 4 min; persistir spa_id/source.
+  - Resolvido: o alerta CRITICAL existe agora — `lalamove-api/index.ts:851-877` grava `alerts` com `type: 'INTEGRATION_FAILURE'`, `severity: 'CRITICAL'` e `metadata.lalamove_id` antes de devolver 500 `ORDER_NOT_PERSISTED`, em try/catch para que falha de RLS nao troque a resposta. Teste `lalamove-api/order-not-persisted.test.ts` (3 casos, roda no CI).
+  - Falta ainda: revalidar/recotar quando a cotacao tem mais de 4 min (decisao de produto: bloqueia o pedido) e persistir `spa_id`/`spa_category_id`/`source` — hoje o insert nao grava nenhuma das tres e o formulario do app nao envia esses campos, entao nao ha trabalho perdido aqui, e sim integracao com o Bitrix SPA ainda nao ligada.
 - **[alta] Cron lalamove-sync-active (reconciliação a cada 10 min)** — ids: AI-7.1
   - Evidência: O handler 'lalamove_sync' existe no job-worker (index.ts:244-258, :1200) e a ação sync no lalamove-api (:1350). Nenhum cron enfileira esse job: cron.job tem 18 jobs e nenhum de sync de pedidos; job_queue tem 0 lalamove_sync.
   - Falta: Agendar o enqueue de lalamove_sync a cada 10 min e o monitor 'pedido ativo sem evento há mais de 1 h'.
