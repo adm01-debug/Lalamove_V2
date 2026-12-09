@@ -19,3 +19,4 @@ cadeia inteira rode do zero em banco descartável (etapas 240 e 271).
 Não "conserte" as queries antigas trocando `orders` por `lalamove_orders`: isso
 recriaria as views com o shape velho. Não apague os arquivos: o conteúdo é a
 evidência do que existiu.
+| `20261207120000_mfa_auditoria_corrigida.sql` | arquitetura atual: edge `mfa-session-log` (quem grava a trilha) + `20261212090000_fix_mfa_sessions_contrato.sql` (shape da tabela) |
