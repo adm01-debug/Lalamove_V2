@@ -33,7 +33,6 @@ export const menuCategories: MenuCategory[] = [
     id: 'main', label: 'Principal', icon: Zap, defaultOpen: true,
     items: [
       { id: 'dashboard', path: '/', label: 'Dashboard', icon: LayoutDashboard },
-      { id: 'dashboard-alias', path: '/dashboard', label: 'Dashboard (alias)', icon: LayoutDashboard },
       { id: 'orders', path: '/orders', label: 'Pedidos', icon: Package, requiredRole: 'operator' },
       { id: 'drivers', path: '/drivers', label: 'Motoristas', icon: Users, requiredRole: 'operator' },
       { id: 'contacts', path: '/contacts', label: 'Contatos', icon: Contact, requiredRole: 'operator' },

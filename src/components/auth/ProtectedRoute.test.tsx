@@ -32,7 +32,7 @@ function renderRoute(requireMFA = true, guards: { requiredRole?: AppRole; requir
         />
         <Route path="/mfa-verify" element={<div data-testid="mfa-verify">mfa verify</div>} />
         <Route path="/mfa-enroll" element={<div data-testid="mfa-enroll">mfa enroll</div>} />
-        <Route path="/dashboard" element={<div data-testid="dashboard">dashboard</div>} />
+        <Route path="/" element={<div data-testid="dashboard">dashboard</div>} />
         <Route path="/auth" element={<div data-testid="auth">auth</div>} />
         <Route path="/unauthorized" element={<div data-testid="unauthorized">unauthorized</div>} />
       </Routes>

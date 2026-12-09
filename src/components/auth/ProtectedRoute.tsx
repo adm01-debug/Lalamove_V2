@@ -126,7 +126,7 @@ export function ProtectedRoute({
                 <ShieldCheck className="h-4 w-4" />
                 Ativar duas etapas
               </Button>
-              <Button variant="outline" onClick={() => navigate('/dashboard', { replace: true })}>
+              <Button variant="outline" onClick={() => navigate('/', { replace: true })}>
                 Agora não
               </Button>
             </div>

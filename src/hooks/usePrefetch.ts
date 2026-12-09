@@ -3,7 +3,6 @@ import { useCallback, useRef } from 'react';
 // Map of paths to their lazy import functions
 const pageImports: Record<string, () => Promise<unknown>> = {
   '/': () => import('@/pages/DashboardRedesigned'),
-  '/dashboard': () => import('@/pages/DashboardRedesigned'),
   '/orders': () => import('@/pages/OrdersPage'),
   '/drivers': () => import('@/pages/DriversPage'),
   '/approvals': () => import('@/pages/ApprovalsPage'),

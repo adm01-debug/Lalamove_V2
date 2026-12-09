@@ -62,6 +62,15 @@ const DESCRICOES: Record<string, string> = {
   "risk-rules": "Configurar regras de risco",
 };
 
+/**
+ * UX-019: rotas que so existem por compatibilidade e redirecionam para a
+ * canonica (`App.tsx` usa `<Navigate replace>`). Recentes, favoritos e
+ * prefetch gravam a canonica, para o menu nao ter a mesma tela duas vezes.
+ */
+export const ALIASES_DE_ROTA: Record<string, string> = {
+  '/dashboard': '/',
+};
+
 /** Telas internas com rota em `App.tsx` que nao aparecem no menu lateral. */
 const ROTAS_FORA_DO_MENU: RouteConfig[] = [
   { path: '/cache-status', label: 'Cache', description: 'Status do cache', section: 'Sistema', parent: '/settings', menu: false },

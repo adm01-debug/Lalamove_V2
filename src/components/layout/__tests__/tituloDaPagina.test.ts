@@ -34,8 +34,9 @@ describe('ux-003 — titulo do cabecalho por rota', () => {
 
   it('nenhuma rota cai no titulo padrao', () => {
     const semTitulo = rotas.filter((r) => tituloDaPagina(r).title === 'Dashboard');
-    // '/' e '/dashboard' sao o dashboard de verdade.
-    expect(semTitulo).toEqual(['/', '/dashboard']);
+    // '/' e o dashboard de verdade. Desde UX-019 /dashboard e <Navigate> para
+    // '/', entao nem entra na lista de rotas do layout.
+    expect(semTitulo).toEqual(['/']);
   });
 
   it('os titulos sao especificos, nao repetidos entre paginas diferentes', () => {
