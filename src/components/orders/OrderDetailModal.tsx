@@ -11,6 +11,7 @@ import { OrderFactsCard } from './orderDetail/OrderFactsCard';
 import { DeliveryCodesSection } from './orderDetail/DeliveryCodesSection';
 import { DeliveryProofsSection } from './orderDetail/DeliveryProofsSection';
 import { TrackingSection } from './orderDetail/TrackingSection';
+import { CommunicationSection } from './orderDetail/CommunicationSection';
 import { OrderActions } from './orderDetail/OrderActions';
 
 // forwardRef aqui evita warnings quando este modal está dentro de animações/layout
@@ -42,6 +43,7 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
             />
             <DeliveryProofsSection stopsData={stopsData} />
             <TrackingSection order={order} />
+            <CommunicationSection order={order} />
             <OrderActions order={order} onOpenChange={onOpenChange} />
           </div>
         </DialogContent>
