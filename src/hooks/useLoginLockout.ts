@@ -113,11 +113,13 @@ export function useLoginLockout() {
 
   const clearAttempts = useCallback(async (email: string): Promise<void> => {
     try {
+      // Só o servidor zera o histórico: a RPC foi revogada para sessão de
+      // usuário (migration 20261218090000). Chamar o fallback daqui daria
+      // 42501 toda vez e, se um dia a permissão voltasse, o próprio login
+      // bem-sucedido limparia as falhas anteriores.
       const guarded = await callGuard('clear', email);
       if (!guarded) {
-        await supabase.rpc('clear_login_attempts', {
-          p_email: email,
-        });
+        logger.warn('Login guard indisponível: histórico de falhas não foi zerado no servidor.');
       }
       setLockoutStatus({ isLocked: false, remainingSeconds: 0, attemptCount: 0 });
     } catch (err) {

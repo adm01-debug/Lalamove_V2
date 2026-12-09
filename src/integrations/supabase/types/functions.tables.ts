@@ -462,6 +462,23 @@ export type functions_t = {
       run_daily_cleanup: { Args: never; Returns: Json }
       run_daily_cleanup_with_logging: { Args: never; Returns: undefined }
       run_rls_security_audit: { Args: never; Returns: Json }
+      upsert_runtime_error: {
+        Args: {
+          p_error_id: string
+          p_error_name: string
+          p_error_message: string
+          p_fingerprint: string
+          p_source?: string | null
+          p_severity?: string | null
+          p_stack_trace?: string | null
+          p_component_stack?: string | null
+          p_url?: string | null
+          p_user_agent?: string | null
+          p_app_version?: string | null
+          p_metadata?: Json | null
+        }
+        Returns: number
+      }
       test_rls_policies: { Args: never; Returns: string[] }
       use_reset_token: {
         Args: { p_ip_address?: unknown; p_token_hash: string }
