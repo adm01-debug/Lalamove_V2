@@ -690,20 +690,16 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   **Falta para 100%:** o recibo só será gravado contra um SMS real quando existirem `SMS_PROVIDER`, `SMS_PROVIDER_API_KEY`, `SMS_SENDER` e `SMS_WEBHOOK_SECRET` (etapa 122) e o webhook do provedor for cadastrado apontando para esta edge. Nada foi enviado de verdade — a verificação foi por teste com payload real dos dois provedores.
 
 ### 127 — [L] Resposta por SMS
-- [ ] Inbound do provedor → mesmo interpretador da etapa 113
+- [x] Inbound do provedor → mesmo interpretador da etapa 113
 - **Evidência:** resposta "1" por SMS confirma
+  **Estado real (09/12/2026):** `sms-callback` passou a ser o destino das duas coisas — recibo de entrega (etapa 126) **e** resposta do motorista. O payload é desempatado pelo próprio canal: `parseDeliveryReport` devolve `null` para resposta e `parseInbound` devolve `null` para recibo (Comtele `{type:"sms.response",data:{cellphone,message,id}}`, Zenvia `{id,from,contents:[{text}]}`). A resposta vira `kind: "inbound"` (`inbound.ts`) e entra no **`applyCallback` do `zapp-callback`**: a busca da mensagem respondida (última enviada ao telefone), o `classifyReply` da etapa 113 e o `executeInboundPlan` da etapa 114 são os mesmos — não existe segunda regra para SMS. Para o ledger não mentir, `LedgerWrite` ganhou `channel`/`provider` opcionais e `insertInbound` os respeita (default segue WhatsApp/Zapp), então a aba Comunicação mostra canal **SMS**. 7 testes Deno em `inbound.test.ts` (canal/provedor, texto cru com acento, SAIR, payload estranho, resposta vazia, sem remetente, prévia cortada em 280); suítes afetadas verdes: `sms-callback` 13, `zapp-callback` 53, `_shared/messaging` 123, `_shared/channels` 39.
+  **Falta para 100%:** nenhuma resposta real — sem `SMS_WEBHOOK_SECRET` e número configurado no provedor, o provedor não tem para onde apontar o webhook.
 
 ### 128 — [L] Opt-out por SMS
 - [~] "SAIR" → `notification_optouts`; texto de saída no 1º SMS ao número
-- **Estado real:** o reconhecimento existe e está testado — `isOptOutKeyword()` e
-  `classifyInbound()` em `_shared/messaging/inbound.ts` devolvem `intent: "optout"` para
-  SAIR/PARAR/descadastrar e **não** para CANCELAR (que segue sendo recusa de corrida do
-  motorista). Falta o consumidor gravar: o `zapp-callback` (branch da PR #283) normaliza o
-  inbound mas ainda não chama `classifyInbound` nem grava em `notification_optouts` — a
-  tabela já existe (`20261123200000_optout_and_tracking_end.sql`) e o leitor
-  `is_phone_opted_out()` já é usado no `send-notification:413`. O 1º SMS também ainda não
-  carrega o rodapé de saída.
-- **Evidência:** `_shared/messaging/inbound.test.ts` — 4 testes de opt-out (PR #281)
+- **Estado real (09/12/2026):** o reconhecimento (`isOptOutKeyword`, `classifyInbound` → `intent: "optout"`, com CANCELAR de fora de propósito) **e a gravação** já existem: `planInboundAction` devolve o efeito e `zapp-callback/inbound-exec.ts` grava em `notification_optouts` (ignora duplicata, pula sem telefone) — inclusive para a resposta que agora chega por SMS (etapa 127), porque o efeito é o mesmo. O leitor `is_phone_opted_out()` já barra o envio em `send-notification:413` e a aba Opt-outs da etapa 136 faz o CRUD.
+  **Falta:** o rodapé de saída no **primeiro** SMS ao número ("responda SAIR para nao receber mais"). Não há sufixo de opt-out em `buildSmsBody`/`composeSmsText`, e "primeiro SMS" exige consultar se já houve envio para aquele telefone — por isso ficou fora desta leva.
+- **Evidência:** `_shared/messaging/inbound.test.ts` — 4 testes de opt-out; `zapp-callback/inbound-exec.ts:94` grava o opt-out
 
 ### 129 — [L] Custo e teto (Z5)
 - [ ] Custo por segmento → `messaging_usage`; 80 % alerta, 100 % bloqueia (exceto M8)

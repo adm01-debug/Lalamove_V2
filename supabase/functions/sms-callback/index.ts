@@ -11,6 +11,13 @@
  * `Authorization: Bearer ...`), comparado sem vazar tempo. Aceitar callback sem
  * segredo escreve no ledger de mensagens, então ficar fora do ar é melhor.
  *
+ * Etapa 127: o mesmo endpoint recebe a resposta do motorista. Um payload de
+ * recibo e um de resposta são distinguíveis pelo formato (`parseDeliveryReport`
+ * devolve null para o de resposta, `parseInbound` devolve null para o de
+ * recibo), então a resposta cai no `applyCallback` com `kind: "inbound"` — a
+ * interpretação (opção numerada, palavra-chave, opt-out) continua sendo a da
+ * etapa 113, não uma segunda cópia para SMS.
+ *
  * Responde 2xx em tudo que não dá para tratar (payload desconhecido, status
  * desconhecido): o provedor reenfileira em não-2xx e um payload que não sabemos
  * ler viraria retentativa infinita.
@@ -27,6 +34,7 @@ import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
 import { timingSafeEqual } from "../zapp-callback/security.ts";
 import { applyCallback, type LedgerClient } from "../zapp-callback/ledger.ts";
 import { deliveryReportToWrite } from "./convert.ts";
+import { inboundToWrite } from "./inbound.ts";
 
 const JSON_HEADERS = { ...corsHeaders, "Content-Type": "application/json" };
 
@@ -77,7 +85,8 @@ serve(async (req: Request): Promise<Response> => {
   }
 
   const report = channel.parseDeliveryReport(payload);
-  const write = deliveryReportToWrite(report);
+  const inbound = report ? null : channel.parseInbound(payload);
+  const write = report ? deliveryReportToWrite(report) : inboundToWrite(inbound, channel.name);
   if (write.ignore) {
     logger.log("[sms-callback] evento ignorado:", write.ignoreReason);
     return json({ ok: true, ignored: write.ignoreReason });
@@ -85,7 +94,15 @@ serve(async (req: Request): Promise<Response> => {
 
   const supabase = createClient(supabaseUrl, serviceKey);
   const ledger = supabase as unknown as LedgerClient;
-  const result = await applyCallback({ client: ledger, write, senderPhone: report?.to ?? null });
-  logger.log("[sms-callback]", result.outcome, result.reason ?? "");
-  return json({ ok: true, outcome: result.outcome, message_id: result.messageId });
+  const senderPhone = report?.to ?? inbound?.from ?? null;
+  const result = await applyCallback({ client: ledger, write, senderPhone });
+  logger.log("[sms-callback]", write.kind, result.outcome, result.reason ?? "",
+    (result.effects ?? []).join(" "));
+  return json({
+    ok: true,
+    kind: write.kind,
+    outcome: result.outcome,
+    message_id: result.messageId,
+    effects: result.effects ?? [],
+  });
 });
