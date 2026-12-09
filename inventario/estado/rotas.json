@@ -1813,17 +1813,22 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useWebVitals",
           "arquivo": "src/utils/webVitals.ts"
+        },
+        {
+          "nome": "useWebVitalsSummary",
+          "arquivo": "src/hooks/useWebVitalsSummary.ts"
         }
       ],
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "upsert_runtime_error"
+        "upsert_runtime_error",
+        "web_vitals_resumo"
       ],
       "tabelas": [],
       "imports_quebrados": []
@@ -4239,6 +4244,12 @@
     },
     "useWebVitals": {
       "arquivo": "src/utils/webVitals.ts",
+      "rotas": [
+        "/performance"
+      ]
+    },
+    "useWebVitalsSummary": {
+      "arquivo": "src/hooks/useWebVitalsSummary.ts",
       "rotas": [
         "/performance"
       ]
