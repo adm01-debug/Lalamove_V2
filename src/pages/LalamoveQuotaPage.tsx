@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Activity, AlertTriangle, Gauge, TrendingUp } from 'lucide-react';
@@ -47,14 +46,6 @@ function StatCard({
 export default function LalamoveQuotaPage() {
   const { rows, summary, endpoints, timeline, isSampleTruncated, isLoading, error } =
     useLalamoveQuota();
-
-  useEffect(() => {
-    const prev = document.title;
-    document.title = 'Quota Lalamove | Painel de Rate Limit';
-    return () => {
-      document.title = prev;
-    };
-  }, []);
 
   const currentUsagePct =
     summary.currentLimit && summary.currentRemaining !== null

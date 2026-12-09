@@ -20,7 +20,13 @@ describe("skip-link e landmarks (etapa 126)", () => {
   it("o conteudo principal tem landmark com id alvo do skip-link", () => {
     const fonte = ler("components/layout/AppLayout.tsx");
     expect(fonte).toContain('id="main-content"');
-    expect(fonte).toContain('role="main"');
+    // O landmark e o proprio elemento `<main>`, que tem role=main implicito. A
+    // UX-104 (PR #881) tirou o `role="main"` escrito a mao justamente porque era
+    // redundante -- o que este teste precisa garantir e que o alvo do skip-link
+    // continua sendo o `<main>`, nao que o atributo exista. Afirmar o atributo
+    // reprovava a remocao correta e passaria se alguem trocasse o `<main>` por
+    // uma `<div role="main">`, que e o inverso do que a etapa 126 quer.
+    expect(fonte).toMatch(/<main\b[^>]*\bid="main-content"/s);
   });
 
   it("toda navegacao tem nome acessivel distinto", () => {

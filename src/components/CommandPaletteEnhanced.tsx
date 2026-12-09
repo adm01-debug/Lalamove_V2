@@ -10,6 +10,7 @@ import {
   useCommandPaletteSearch, removeRecentSearch, toggleFavorite,
   type SearchResult,
 } from '@/hooks/useCommandPaletteSearch';
+import { useOverlayRegistrado } from '@/hooks/navegacao';
 
 const getResultIcon = (type: SearchResult['type']) => {
   switch (type) {
@@ -46,6 +47,9 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
     favorites, setFavorites, navigateTo, handleSelectResult, quickActions, groupedNavigation,
     favoriteItems, location, user,
   } = useCommandPaletteSearch();
+
+  // UX-028: com a paleta aberta, o Voltar fecha a paleta antes de navegar.
+  useOverlayRegistrado(open, () => setOpen(false));
 
 
   const handleRecentSearchClick = useCallback((q: string) => setQuery(q), [setQuery]);

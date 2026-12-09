@@ -38,6 +38,7 @@ import {
   type RecentPage,
   type FavoritePage,
 } from './breadcrumb-config';
+import { breadcrumbDoPath, destinoDeVoltar } from '@/routes/route-config';
 
 interface SmartBreadcrumbsProps {
   className?: string;
@@ -80,19 +81,18 @@ export function SmartBreadcrumbs({
 
   const breadcrumbs = useMemo<BreadcrumbItem[]>(() => {
     const items: BreadcrumbItem[] = [{ label: 'Home', path: '/', icon: Home }];
-    let currentPath = '';
-    pathSegments.forEach((segment) => {
-      currentPath += `/${segment}`;
-      const info = routeLabels[segment] || { label: segment, description: '' };
+    // UX-041: a trilha vem da cadeia de `parent` do route-config, não do split da
+    // URL — `/cache-status` aparece sob Configurações mesmo sem morar em /settings.
+    for (const rota of breadcrumbDoPath(location.pathname)) {
       items.push({
-        label: info.label,
-        path: currentPath,
-        section: routeToSection[segment],
-        description: info.description,
+        label: rota.label,
+        path: rota.path,
+        section: rota.section,
+        description: rota.description,
       });
-    });
+    }
     return items;
-  }, [pathSegments]);
+  }, [location.pathname]);
 
   const handleToggleFavorite = () => {
     const added = toggleFavoritePage(location.pathname, currentPageInfo.label);
@@ -346,7 +346,7 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
     const currentPage = routeLabels[currentSegment]?.label || currentSegment;
     const currentSection = routeToSection[currentSegment];
     const sectionInfo = currentSection ? sectionConfig[currentSection] : null;
-    const parentPath = pathSegments.length > 1 ? '/' + pathSegments.slice(0, -1).join('/') : '/';
+    const parentPath = destinoDeVoltar(location.pathname, null);
     return (
       <nav
         aria-label="Navegação"

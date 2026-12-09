@@ -17,6 +17,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { notifyDriver } from '../_shared/messaging/notify-driver.ts';
 import { isTrackingFresh, trackingAgeMinutes } from '../_shared/guardian-freshness.ts';
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // ============================================================================
 // TIPOS
@@ -1299,6 +1300,8 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
 import { corsFor } from "../_shared/cors.ts";
 
 Deno.serve(async (req: Request) => {
+  const contractRes = contractSchemaResponse(req, "job-worker");
+  if (contractRes) return contractRes;
   // CORS headers
   if (req.method === 'OPTIONS') {
     return new Response('ok', {

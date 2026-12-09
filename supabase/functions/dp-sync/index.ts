@@ -6,6 +6,7 @@ import {
   jsonResponse,
   resolveContractVersion,
 } from "../_shared/contract.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 /**
  * Espelha os colaboradores da Promo Brindes do Departamento_Pessoal_V3 nas
@@ -120,6 +121,8 @@ async function gravar<Row>(
 }
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "dp-sync");
+  if (contractRes) return contractRes;
   if (req.method === "OPTIONS") return new Response(null, { headers: corsFor(req) });
 
   const authCheck = await requireRole(req, ["admin", "manager"]);

@@ -18,8 +18,11 @@ import { MapboxProvider } from '../geo-gateway/providers/mapbox.ts';
 import { GoogleProvider } from '../geo-gateway/providers/google.ts';
 import { GeoProviderError } from '../geo-gateway/providers/types.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 Deno.serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "check-external-api");
+  if (contractRes) return contractRes;
   // Handle CORS
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });

@@ -16,8 +16,11 @@ import { requireRole } from "../_shared/auth.ts";
 const MAP_ROLES = ["admin", "manager", "operator"];
 
 import { corsFor } from "../_shared/cors.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "get-mapbox-token");
+  if (contractRes) return contractRes;
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });

@@ -98,6 +98,7 @@ export const qk = {
   roleStats: { all: () => ['role-stats'] as const },
   runtimeErrorLogs: { all: () => ['runtime-error-logs'] as const },
   runtimeErrorStats: { all: () => ['runtime-error-stats'] as const },
+  sidebarCounts: { all: () => ['sidebar-count'] as const },
   slaMetrics: { all: () => ['sla-metrics'] as const },
   systemHealth: { all: () => ['system-health'] as const },
   systemHealthExpanded: { all: () => ['system-health-expanded'] as const },

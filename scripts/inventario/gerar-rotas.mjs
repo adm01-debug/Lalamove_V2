@@ -174,8 +174,11 @@ export function lerRotas(raiz) {
   const pilha = [];
   for (const pedaco of corpo.split(/<Route\b/).slice(1)) {
     const caminho = (pedaco.match(/path=["']([^"']+)["']/) || [])[1] ?? null;
-    const componente = [...pedaco.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1])
-      .find((n) => !ESTRUTURA.includes(n)) ?? null;
+    const nomes = [...pedaco.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1])
+      .filter((n) => !ESTRUTURA.includes(n));
+    // Rota de layout pode vir embrulhada em provider (ex.: <NavigationHistoryProvider><AppLayout /></...>):
+    // o layout continua sendo o componente *Layout, nao o primeiro nome encontrado.
+    const componente = nomes.find((n) => n.endsWith('Layout')) ?? nomes[0] ?? null;
     const papel = (pedaco.match(/requiredRole=["']([^"']+)["']/) || [])[1] ?? null;
     const esp = componente ? componentes[componente] : null;
     const alvo = esp ? resolverImport(raiz, abs, esp) : null;

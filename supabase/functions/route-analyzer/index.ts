@@ -15,6 +15,7 @@ import { requireManagerOrServiceRole } from "./gate.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_LONGO_MS } from "../_shared/httpTimeout.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // Etapa 35: o 200 também leva `x-contract-version`.
 const json = (req: Request, body: unknown, status = 200) =>
@@ -26,6 +27,8 @@ const json = (req: Request, body: unknown, status = 200) =>
   );
 
 serve(async (req) => {
+  const contractRes = contractSchemaResponse(req, "route-analyzer");
+  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }

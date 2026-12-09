@@ -3,7 +3,6 @@
  * Lista, busca, edita (nome/endereço/tipo) e exclui contatos salvos.
  */
 import { useMemo, useState } from 'react';
-import { useEffect } from 'react';
 import { Pencil, Trash2, Users, Search, Loader2 } from 'lucide-react';
 import { useContacts, type Contact, type ContactKind } from '@/hooks/useContacts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -67,10 +66,6 @@ export default function ContactsPage() {
 
   // Etapa 90: a busca devolve ate 500 contatos e a lista montava todos de uma vez.
   const [listaProgressiva, sentinelaRef] = useListaProgressiva(list.length, { inicial: 50, passo: 50 });
-
-  useEffect(() => {
-    document.title = 'Contatos salvos | Lalamove Intelligence Hub';
-  }, []);
 
   return (
     <>
