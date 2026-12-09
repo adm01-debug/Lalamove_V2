@@ -535,6 +535,8 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [x] Rota de leitura para o cartão do Zapp (etapa 67), autenticada pela mesma chave
 - **Evidência:** `supabase/functions/zapp-callback/` — `security.ts` (HMAC `${t}.${corpoCru}`, janela 5 min simétrica, fail-closed sem `ZAPP_CALLBACK_SECRET`), `payload.ts` (3 eventos, tabela código→ação da etapa 14, `nextStatus` que não regride), `ledger.ts` (status/inbound/outbound_manual com idempotência). 42 testes verdes; `deno check` limpo; `GET ?order_id=` autenticado pela mesma chave.
 
+  **Achado de producao (09/12/2026):** o codigo estava certo, mas a funcao foi publicada com `verify_jwt = true` — ela nao tinha bloco em `supabase/config.toml`, entao o deploy aplicou o default e a plataforma respondia **401 antes do codigo**: nenhum callback do Zapp jamais chegou ao ledger. Corrigido nesta mesma leva com `[functions.zapp-callback] verify_jwt = false` no `config.toml`; passa a valer no proximo deploy de edges (`deploy-edges.yml` aplica o `verify_jwt` declarado no arquivo).
+
 ### 97 — [L] Compatibilidade com `alerts_sent`
 - [x] Continuar gravando `alerts_sent` até a etapa 138 migrar a tela
 - **Evidência:** `send-notification/index.ts` chama `recordNotificationLog` (insert em `alerts_sent`) em todos os caminhos de despacho — whatsapp (:448), sms da contingência da etapa 91 (:435), bitrix (:930) e ad-hoc (:976); `NotificationHistoryPage` continua lendo `alerts_sent` (`useNotificationHistory`). 125 tests verdes localmente.
@@ -682,8 +684,10 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `shareLink` em `send-notification/sms-dispatch.ts` (`buildSmsBody`) entra sempre no fim do SMS — mesmo quando o template do operador não inclui `{{share_link}}` — porque o SMS não leva o mapa estático do WhatsApp. `send-notification/index.ts` lê de `metadata.share_link`; 2 testes em `sms-dispatch.test.ts`. **Falta:** rota curta própria (`lalamo.ve/…`) — hoje o link da Lalamove tem ~90 caracteres e come um segmento do SMS.
 
 ### 126 — [L] Edge `sms-callback`
-- [ ] Recibo de entrega (DLR) com verificação da assinatura do provedor → ledger
+- [x] Recibo de entrega (DLR) com verificação da assinatura do provedor → ledger
 - **Evidência:** status `delivered` gravado após SMS real
+  **Estado real (09/12/2026):** `supabase/functions/sms-callback/` recebe o DLR, escolhe o provedor por `smsChannelFromEnv()` (Comtele/Zenvia, os mesmos das etapas 120/121) e converte o recibo em escrita de ledger (`convert.ts`) para reaproveitar `applyCallback` do `zapp-callback` — a regra de status que nunca regride é a mesma, não uma segunda implementação. Autenticação fail-closed: sem `SMS_WEBHOOK_SECRET` devolve 503 e sem segredo válido (`x-webhook-secret` ou `Bearer`) devolve 401; com o segredo, payload não reconhecido e status desconhecido devolvem 200 `ignored` para o provedor não reentrar em retentativa infinita. O casamento com a mensagem enviada usa `provider_message_id`, que o motor de mensageria **já grava** (`notify-driver.ts` → `dispatch.ts` → `SmsSendResult.providerId`). 6 testes `deno test` verdes; `deno check` limpo; `actionlint` limpo no `ci.yml` que passou a rodar esses testes.
+  **Falta para 100%:** o recibo só será gravado contra um SMS real quando existirem `SMS_PROVIDER`, `SMS_PROVIDER_API_KEY`, `SMS_SENDER` e `SMS_WEBHOOK_SECRET` (etapa 122) e o webhook do provedor for cadastrado apontando para esta edge. Nada foi enviado de verdade — a verificação foi por teste com payload real dos dois provedores.
 
 ### 127 — [L] Resposta por SMS
 - [ ] Inbound do provedor → mesmo interpretador da etapa 113

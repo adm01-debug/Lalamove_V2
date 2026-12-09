@@ -400,6 +400,11 @@ jobs:
       - name: Run messaging channel tests (zapp, sms)
         run: deno test supabase/functions/_shared/channels/
 
+      # Etapa 126: recibo de entrega do SMS. Converte o DLR de Comtele e Zenvia
+      # na escrita do ledger e prova que status desconhecido nao vira linha.
+      - name: Run sms-callback tests (DLR -> ledger)
+        run: deno test supabase/functions/sms-callback/
+
       # Etapa 96: assinatura HMAC do callback do Zapp, janela anti-replay, maquina
       # de estados do ledger e escrita de inbound. Tudo com fetch/cliente fake.
       - name: Run zapp-callback tests

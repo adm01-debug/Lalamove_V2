@@ -132,10 +132,16 @@ verify_jwt = false
 [functions.web-vitals]
 verify_jwt = false
 
+# sms-callback: recebe o DLR (recibo de entrega) do provedor de SMS. Quem chama
+# e o provedor (Comtele/Zenvia), que nao tem JWT do Supabase; a autenticacao e o
+# segredo combinado SMS_WEBHOOK_SECRET comparado no codigo.
+[functions.sms-callback]
+verify_jwt = false
+
 # zapp-callback (MSG-096): recebe os eventos do Zapp. Quem autentica e a assinatura
 # HMAC SHA-256 do header x-zapp-signature (security.ts, com janela anti-replay) e,
 # no GET do cartao do pedido, o header x-zapp-key. O Zapp nao manda JWT Supabase,
-# entao verify_jwt = true barrava a entrega no gateway antes do HMAC rodar e o
-# callback inteiro respondia 401 em producao (v44 subiu com true).
+# entao verify_jwt = true barrava a entrega no gateway antes do HMAC rodar; a
+# section tambem estava fora deste arquivo, entao o deploy aplicava o default.
 [functions.zapp-callback]
 verify_jwt = false
