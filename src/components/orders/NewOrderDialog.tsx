@@ -1,7 +1,20 @@
+import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { CheckCircle2, Loader2, Zap } from 'lucide-react';
+import { useDirtyTracker } from '@/hooks/useDirtyTracker';
 import { NewOrderFormView } from './newOrder/NewOrderFormView';
 import { QuotedStep } from './newOrder/QuotedStep';
+import { initialNewOrderForm } from './newOrder/constantes';
 import { useNewOrderController } from './newOrder/useNewOrderController';
 
 interface NewOrderDialogProps {
@@ -18,12 +31,46 @@ interface NewOrderDialogProps {
 export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialogProps) {
   const c = useNewOrderController({ onOpenChange, onSuccess });
   const busy = c.step === 'quoting' || c.step === 'creating';
+  // UX-123 / UX-126: fechar com dado digitado pede confirmacao, e F5/fechar aba
+  // avisa enquanto houver dado no formulario.
+  const sujo = useDirtyTracker(c.form, initialNewOrderForm);
+  const [confirmarSaida, setConfirmarSaida] = useState(false);
+
+  useEffect(() => {
+    if (!open || !sujo) return;
+    const aoSair = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', aoSair);
+    return () => window.removeEventListener('beforeunload', aoSair);
+  }, [open, sujo]);
+
+  const fecharSemSalvar = () => {
+    setConfirmarSaida(false);
+    onOpenChange(false);
+    c.resetAll();
+  };
+
+  const pedirFechamento = () => {
+    if (busy) return;
+    if (sujo) {
+      setConfirmarSaida(true);
+      return;
+    }
+    fecharSemSalvar();
+  };
 
   return (
+    <>
     <Dialog
       open={open}
       onOpenChange={(v) => {
         if (busy) return;
+        if (!v && sujo) {
+          setConfirmarSaida(true);
+          return;
+        }
         onOpenChange(v);
         if (!v) c.resetAll();
       }}
@@ -78,8 +125,24 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
         )}
 
         {/* Form */}
-        {c.step === 'form' && <NewOrderFormView controller={c} onCancel={() => onOpenChange(false)} />}
+        {c.step === 'form' && <NewOrderFormView controller={c} onCancel={pedirFechamento} />}
       </DialogContent>
     </Dialog>
+
+    <AlertDialog open={confirmarSaida} onOpenChange={setConfirmarSaida}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Descartar este pedido?</AlertDialogTitle>
+          <AlertDialogDescription>
+            Os dados preenchidos serao perdidos. Nada foi enviado para a Lalamove ainda.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Continuar preenchendo</AlertDialogCancel>
+          <AlertDialogAction onClick={fecharSemSalvar}>Descartar</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }
