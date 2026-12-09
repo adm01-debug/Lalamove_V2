@@ -24,7 +24,7 @@
 | `geo-admin` | `audit_log`, `user_roles` |
 | `geo-gateway` | `alerts`, `geo_budget`, `geo_cache`, `geo_price_list`, `geo_settings`, `geo_usage_month`, `query_telemetry` |
 | `get-mapbox-token` | — |
-| `job-worker` | `active_tracking`, `alert_configurations`, `driver_locations`, `geo_defaults`, `lalamove_orders`, `lalamove_stops`, `tracking_events` |
+| `job-worker` | `active_tracking`, `alert_configurations`, `driver_locations`, `geo_defaults`, `lalamove_orders`, `lalamove_stops`, `notification_messages`, `tracking_events` |
 | `lalamove-api` | `alerts`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stops` |
 | `lalamove-gateway` | `alerts`, `lalamove_rate_limits`, `query_telemetry` |
 | `lalamove-token-refresh` | `alerts`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot` |
@@ -91,7 +91,7 @@
 | `lalamove_uapi_statement_item` | `lalamove-uapi` |
 | `mfa_sessions` | `mfa-session-log` |
 | `new_device_alerts` | `new-device-alert` |
-| `notification_messages` | `zapp-callback` |
+| `notification_messages` | `job-worker`, `zapp-callback` |
 | `notification_optouts` | `zapp-callback` |
 | `order_geo_events` | `send-notification` |
 | `query_telemetry` | `external-db-bridge`, `geo-gateway`, `lalamove-gateway`, `mcp-query` |
