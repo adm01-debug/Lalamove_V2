@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 193,
+    "hooks_distintos": 194,
     "problemas": 0
   },
   "rotas": [
@@ -1694,7 +1694,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 40,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useDirtyTracker",
@@ -1725,6 +1725,10 @@
           "arquivo": "src/components/orders/orderDetail/useOrderDetailData.ts"
         },
         {
+          "nome": "useOrderMessages",
+          "arquivo": "src/hooks/useOrderMessages.ts"
+        },
+        {
           "nome": "useOrderStats",
           "arquivo": "src/hooks/useRecentOrders.ts"
         },
@@ -1752,7 +1756,8 @@
       "tabelas": [
         "active_tracking",
         "lalamove_orders",
-        "lalamove_stops"
+        "lalamove_stops",
+        "notification_messages"
       ],
       "imports_quebrados": []
     },
@@ -3796,6 +3801,12 @@
     },
     "useOrderDetailData": {
       "arquivo": "src/components/orders/orderDetail/useOrderDetailData.ts",
+      "rotas": [
+        "/orders"
+      ]
+    },
+    "useOrderMessages": {
+      "arquivo": "src/hooks/useOrderMessages.ts",
       "rotas": [
         "/orders"
       ]
