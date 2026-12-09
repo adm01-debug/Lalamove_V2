@@ -59,3 +59,6 @@ supabase/.temp/
 
 # Relatorio de cobertura do vitest (--coverage, job test do ci.yml)
 coverage/
+
+# cache local do hook de design
+.impeccable/
