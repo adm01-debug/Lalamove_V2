@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShieldX, Home, ArrowLeft, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -14,6 +14,7 @@ interface UnauthorizedState {
 
 export default function UnauthorizedPage() {
   const location = useLocation();
+  const navigate = useNavigate();
   const state = (location.state ?? {}) as UnauthorizedState;
   const roleName = state.requiredRole ? getRoleDisplayName(state.requiredRole) : null;
 
@@ -70,7 +71,10 @@ export default function UnauthorizedPage() {
                   Ir para Dashboard
                 </Button>
               </Link>
-              <Button variant="outline" onClick={() => window.history.back()}>
+              {/* UX-017: `history.back()` mandava o usuario de volta para a rota que
+                  acabou de recusar o acesso, criando o loop N5. Sair do bloqueio e
+                  ir ao inicio sem deixar /unauthorized no historico. */}
+              <Button variant="outline" onClick={() => navigate('/', { replace: true })}>
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Voltar
               </Button>

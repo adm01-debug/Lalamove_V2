@@ -62,3 +62,6 @@ coverage/
 
 # Playwright: sessões por papel geradas no global-setup (etapa 185)
 e2e/.auth/
+
+# cache local do hook de design
+.impeccable/

@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { validateApproachEta, validateApproachRadius } from '@/lib/approach';
+import { validateBrazilianPhone } from '@/lib/masks';
 import { servicesForCity } from '@/lib/lalamoveCatalog';
 import { CITY_CODES } from '@/types/lalamove';
 import { GuardianSection } from '../GuardianSection';
@@ -259,5 +261,78 @@ describe('QuotedStep', () => {
       />,
     );
     expect(screen.getByText(/O preço mudou na revalidação/)).toBeTruthy();
+  });
+});
+
+describe('QA-239 — CEP resolvido invalida a coordenada anterior', () => {
+  // O CEP devolve outro endereco: manter o ponto do autocomplete faria a
+  // cotacao sair do endereco anterior (A-063).
+  const propsBase = {
+    form: {
+      ...initialNewOrderForm,
+      senderName: 'Remetente',
+      senderPhone: '11999999999',
+      recipientName: 'Destinatario',
+      recipientPhone: '11988888888',
+      pickupAddress: 'Rua Antiga, 10',
+      deliveryAddress: 'Rua Antiga, 20',
+    },
+    setField: vi.fn(),
+    validation: validateBrazilianPhone('11999999999'),
+    serverFieldError: null,
+    onApplyContact: vi.fn(),
+  };
+
+  function comQuery(ui: React.ReactElement) {
+    const cliente = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(<QueryClientProvider client={cliente}>{ui}</QueryClientProvider>);
+  }
+
+  it('coleta: onResolved do CEP grava o endereco e limpa pickupGeo', async () => {
+    vi.resetModules();
+    vi.doMock('../../CepQuickFill', () => ({
+      CepQuickFill: ({ onResolved }: { onResolved: (f: string) => void }) => (
+        <button type="button" onClick={() => onResolved('Rua Nova, 500 - Curitiba/PR')}>
+          resolver-cep
+        </button>
+      ),
+    }));
+    const { SenderSection: Secao } = await import('../SenderSection');
+    const setPickupGeo = vi.fn();
+    const setField = vi.fn();
+    comQuery(
+      <Secao {...propsBase} setField={setField} pickupGeo={geo()} setPickupGeo={setPickupGeo} />,
+    );
+    fireEvent.click(screen.getByText('resolver-cep'));
+    expect(setField).toHaveBeenCalledWith('pickupAddress', 'Rua Nova, 500 - Curitiba/PR');
+    expect(setPickupGeo).toHaveBeenCalledWith(null);
+    vi.doUnmock('../../CepQuickFill');
+  });
+
+  it('entrega: onResolved do CEP grava o endereco e limpa deliveryGeo', async () => {
+    vi.resetModules();
+    vi.doMock('../../CepQuickFill', () => ({
+      CepQuickFill: ({ onResolved }: { onResolved: (f: string) => void }) => (
+        <button type="button" onClick={() => onResolved('Rua Nova, 600 - Curitiba/PR')}>
+          resolver-cep
+        </button>
+      ),
+    }));
+    const { RecipientSection: Secao } = await import('../RecipientSection');
+    const setDeliveryGeo = vi.fn();
+    const setField = vi.fn();
+    comQuery(
+      <Secao
+        {...propsBase}
+        setField={setField}
+        pickupGeo={null}
+        deliveryGeo={geo()}
+        setDeliveryGeo={setDeliveryGeo}
+      />,
+    );
+    fireEvent.click(screen.getByText('resolver-cep'));
+    expect(setField).toHaveBeenCalledWith('deliveryAddress', 'Rua Nova, 600 - Curitiba/PR');
+    expect(setDeliveryGeo).toHaveBeenCalledWith(null);
+    vi.doUnmock('../../CepQuickFill');
   });
 });

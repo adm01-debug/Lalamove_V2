@@ -8,6 +8,7 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Header } from '@/components/layout/Header';
 import { useAccessibility, SkipLink, useAnnounce } from '@/hooks/useAccessibility';
 import { useContextualHints } from '@/hooks/useContextualHints';
+import { useAcessibilidadeDeRota } from '@/hooks/useFocoDeRota';
 import { FloatingActionButton, FloatingActionButtonRef } from '@/components/ui/floating-action-button';
 import { KeyboardShortcutsModal } from '@/components/ui/keyboard-shortcuts-modal';
 import { useActiveAlerts, useAlertsRealtimeSubscription } from '@/hooks/useActiveAlerts';
@@ -45,6 +46,12 @@ const pageConfig: Record<string, { title: string; subtitle?: string }> = {
   '/cache-monitoring': { title: 'Monitoramento de Cache', subtitle: 'Performance e estatísticas' },
   '/job-queue': { title: 'Fila de Jobs', subtitle: 'Tarefas em processamento' },
   '/notification-history': { title: 'Histórico de Notificações', subtitle: 'Registro de alertas enviados' },
+  // UX-067: os títulos abaixo já existiam em `document.title` dentro das próprias
+  // páginas; ficam aqui para o cabeçalho e a aba dizerem a mesma coisa depois da
+  // centralização em `useDocumentTitle`.
+  '/contacts': { title: 'Contatos salvos', subtitle: 'Busca, edição e exclusão de contatos' },
+  '/lalamove-quota': { title: 'Quota Lalamove', subtitle: 'Painel de rate limit' },
+  '/lalamove-operacoes': { title: 'Operações Lalamove', subtitle: 'Histórico, extratos, cupons e frota' },
 };
 
 /**
@@ -62,7 +69,8 @@ const menuTitleByPath: Record<string, string> = Object.fromEntries(
   ),
 );
 
-function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
+// eslint-disable-next-line react-refresh/only-export-components -- exportado para o teste que percorre as rotas (UX-003)
+export function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
   return pageConfig[pathname] ?? { title: menuTitleByPath[pathname] ?? 'Dashboard' };
 }
 
@@ -93,6 +101,7 @@ export function AppLayout() {
   useAccessibility();
   useContextualHints();
   const { announce } = useAnnounce();
+  useAcessibilidadeDeRota(location.pathname, config.title, announce);
 
   // Enable audio on first user interaction (required by browsers)
   useEffect(() => {
@@ -335,7 +344,6 @@ export function AppLayout() {
           id="main-content" 
           className={cn("flex-1 overflow-y-auto", isMobile && "pb-20")} 
           tabIndex={-1}
-          role="main"
           aria-label={config.title ? `Conteúdo principal: ${config.title}` : 'Conteúdo principal'}
         >
           <div

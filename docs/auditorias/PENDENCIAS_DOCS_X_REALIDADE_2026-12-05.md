@@ -286,8 +286,9 @@
   - Evidência: Existem ProtectedRoute.test.tsx, ProtectedRoute.mfaDefault.test.tsx, useAuth.cache.test.tsx, useLoginLockout.test.ts e usePermissions.test.ts; falta o teste de useMFA (find *mfa* só acha o do ProtectedRoute)
   - Falta: Teste do hook useMFA
 - **[alta] Cabeçalho lê o título da config** — ids: UX-003
-  - Evidência: AppLayout.tsx:51-67 (etapa 213 de outro plano): fallback pelo label do menu (menuTitleByPath), mas ainda `pageConfig[pathname] ?? ... ?? 'Dashboard'`, lookup exato sem matchPath (rota com parâmetro cai em 'Dashboard'); sem config de rotas nem teste que percorra todas as rotas
-  - Falta: Trocar por matchRoute(ROUTES) com matchPath e teste que falhe se alguma rota cair no default
+  - Evidência: AppLayout.tsx:56-68 (etapa 213 de outro plano) faz lookup exato `pageConfig[pathname] ?? menuTitleByPath[pathname] ?? 'Dashboard'`. Verificado: **nenhuma das 51 rotas internas de App.tsx tem parâmetro** (grep por `path="` com `:` = 0; são 57 `path=` no total, sendo 6 públicas fora do AppLayout, 3 de redirect e `*`), então o caso "rota com parâmetro cai em 'Dashboard'" **não se materializa hoje** e trocar por `matchPath` não mudaria resultado nenhum. O que faltava de verdade era prova de que toda rota tem título.
+  - **Resolvido (prova)**: `src/components/layout/__tests__/tituloDaPagina.test.ts` (novo) percorre as linhas `<Route path=...>` de `App.tsx`, descarta `*`, `<Navigate>` e as públicas (fora do `<ProtectedRoute>`), e falha se alguma rota interna cair no literal `'Dashboard'` — hoje só `/` e `/dashboard`, que são o dashboard de verdade. Também exige >30 títulos distintos, para pegar colapso de nome. Para isso `tituloDaPagina` em `AppLayout.tsx:66` passou de função local a `export function` (mesma assinatura, zero mudança de comportamento).
+  - **Pendente (não regressão)**: se alguém introduzir rota com parâmetro (`/orders/:id`), o teste acusa (cai no default) e aí sim vale o `matchPath`.
 - **[alta] Teste de cobertura BR do Search Box (decide M1)** — ids: MB-036
   - Evidência: O script foi rodado: docs/MAPBOX.md mostra 30/50 (60%) nos dois modos e 6/50 respostas em outra cidade com confiança high/medium. M1 não foi decidido. A base real do Bitrix24 com CEP nunca foi medida, a 'confirmação visual no mapa antes de salvar' não foi implementada (NÃO VERIFICADO no NewOrderDialog) e a autocomplete de produção continua 100% Mapbox (geo_settings.autocomplete=mapbox/mapbox).
   - Falta: Rodar searchbox-coverage.ts com a lista real do Bitrix24 e com Google (a chave já existe). Decidir M1 e, enquanto a cobertura ficar abaixo de 90%, exigir confirmação no mapa. · depende do dono
@@ -431,14 +432,14 @@
   - Evidência: Sidebar.tsx:37 e MobileSidebar.tsx:184-186 já usam `matchPath({ path, end: false })` e abrem a categoria ativa (Sidebar.tsx:40) — N16 resolvido via etapa 54 do FRONTEND_190; falta ancestrais por parent (ex.: /alert-configurations não acende /alerts) e e2e
   - Falta: Ativo por ancestors da config + e2e /reports/advanced
 - **[media] Landmarks corretos e únicos** — ids: UX-104
-  - Evidência: Sidebar <aside aria-label='Menu lateral de navegação'> (Sidebar.tsx:102) e breadcrumbs com aria-label (smart-breadcrumbs.tsx:66,137) existem; mas role="main" redundante continua em AppLayout.tsx:338; <nav> sem aria-label em MobileBottomNav.tsx:170, MobileSidebar.tsx:223 e Sidebar.tsx:116; Sidebar.tsx:101 põe aria-expanded inválido num <aside>
-  - Falta: Remover role=main, nomear os 3 <nav>, tirar aria-expanded do <aside>
+  - Evidência: os três `<nav>` já estavam nomeados (`MobileBottomNav.tsx` "Navegação inferior", `Sidebar.tsx` "Navegação principal", `MobileSidebar.tsx` "Navegação principal (mobile)"), o `aria-expanded` inválido saiu do `<aside>` e foi para o `<Button>` que recolhe o menu, e o `<aside>` tem `aria-label`.
+  - **Resolvido**: removido o `role="main"` redundante do `<main id="main-content">` em `AppLayout.tsx` — um `<main>` já é landmark por si, e dois papéis no mesmo elemento confundem o leitor de tela. Prova: 61 testes de `src/components/layout` e `src/pages/__tests__` verdes; lint-ratchet 111/0 novas.
 - **[media] Ordem de foco no mobile / FAB** — ids: UX-105
   - Evidência: O FAB já vem depois do <nav> no DOM (MobileBottomNav.tsx:337-358 após :170), mas continua sem aria-label e sempre navega para /map (:353)
   - Falta: aria-label com a ação primária, FAB contextual (etapa 82) e teste de ordem de tabulação em /orders
 - **[media] Badge de contagem lido como texto** — ids: UX-108
-  - Evidência: Sidebar recolhida já põe a contagem no aria-label do link (Sidebar.tsx:68); bottom nav mostra só '99+' visual sem sr-only (MobileBottomNav.tsx:203-215); badge '9+' do recolhido sem aria-hidden (Sidebar.tsx:74)
-  - Falta: Texto sr-only com número real ('3 alertas não lidos') no bottom nav e aria-hidden no número truncado
+  - Evidência: a barra recolhida já levava a contagem no `aria-label` do link; no mobile o número truncado ('99+') chegava ao leitor de tela sem dizer de que se tratava.
+  - **Resolvido**: o item do bottom nav passa `aria-label` com a contagem real ("<Rótulo>, N pendências") e o número truncado virou `aria-hidden`; no `Sidebar.tsx` o badge '9+' da barra recolhida também ficou `aria-hidden` (a contagem real está no `aria-label` do link). Ver também UX-098.
 - **[media] Validação por passo** — ids: UX-119
   - Evidência: Validação antes da cotação já existe: isValid com telefones (NewOrderDialog.tsx:295-307) e 'if (!isValid) return' antes de chamar a edge (:373), poupando quota; serverFieldError leva o erro ao campo. Falta: não há passos, nem zod por passo, nem tooltip com a razão no botão
   - Falta: Schema por passo e botão Continuar com a razão do bloqueio (depende de UX-117)
@@ -449,8 +450,8 @@
   - Evidência: O diálogo não fecha durante o envio (ImportCSVDialog.tsx:184 'if (!importing)'), mas clicar no menu/F5 não é bloqueado (sem useBlocker/beforeunload)
   - Falta: Guarda de rota e beforeunload durante o envio
 - **[media] Filtros com replace, ações com push** — ids: UX-153
-  - Evidência: Busca digitada já usa replace (OrdersPage.tsx:52,57), mas troca de filtro de status faz push (setSearchParams(newParams) em :68); paginação push (:76) está correta. AlertsPage não conferida
-  - Falta: replace:true na troca de filtro em OrdersPage e AlertsPage
+  - Evidência: a busca digitada já usava `replace`; a troca de filtro de status empilhava histórico, então o Voltar exigia um clique por filtro testado em vez de sair da tela.
+  - **Resolvido**: `setStatusFilter` em `src/pages/OrdersPage.tsx` passou a usar `setSearchParams(newParams, { replace: true })`; a paginação continua com push (é navegação de verdade). `AlertsPage` não usa `searchParams` (o filtro é estado local), então não havia o que corrigir.
 - **[media] Resolução do destinatário (D1) — ordem pickup_contact → supplier (se auto_notify_supplier) → stop[0]** — ids: GM-059
   - Evidência: resolveGeoRecipient existe só em supabase/functions/_shared/phone.ts:95 e nos testes — grep não acha nenhum chamador em produção. O trigger usa COALESCE(o.pickup_contact_phone, stops[0].contact_phone) sem supplier (geo_foundation.sql:480-481) e o job-worker usa `order.pickup_contact_phone ?? order.supplier_contact` sem checar auto_notify_supplier (job-worker/index.ts:840-842). A regra 'fornecedor 
   - Falta: Ligar resolveGeoRecipient (ou equivalente SQL) no trigger/job-worker, respeitando auto_notify_supplier, e gerar alerta interno quando no_recipient.
@@ -1074,68 +1075,72 @@
   - Evidência: Não há emissor. O receptor Lalamove está pronto (zapp-callback/inbound-exec.ts), mas em produção tem verify_jwt=true (MSG-015). notification_messages=0 linhas.
   - Falta: Emitir message.inbound para texto, opção, mídia e localização.
 - **[alta] Ações destrutivas com AlertDialog em vez de window.confirm** — ids: FE-139, UX-129
-  - Evidência: Ainda há confirm(): OrderDetailModal.tsx:325, MapSettingsPanel.tsx:91,100, BatchActionsToolbar.tsx:51 (em setTimeout dentro de loop), AlertConfigCard.tsx:194, ProfilePage.tsx:398
-  - Falta: Trocar os 6 por AlertDialog
+  - Evidência: os 6 `confirm()` citados **não existem mais** — `grep -rn "window.confirm\|confirm("` em `src` (sem testes) devolve só o comentário histórico de `BatchActionsToolbar.tsx:18`. As telas passaram a usar `AlertDialog` (`ConfirmDialog`/`useConfirm`), e o `setTimeout` dentro do loop do toolbar também saiu.
+  - **Resolvido**: verificado na árvore, nenhum `window.confirm` em código de produção.
 - **[alta] Remover dados simulados / trechos 'MVP/simulated' da produção** — ids: FE-142, FE-178
-  - Evidência: Math.random alimenta a tela: MapHUD.tsx:48,50 (bateria e sinal inventados), DashboardHeroSection.tsx:33 (sparkline), DriverProfileModal.tsx:43
-  - Falta: Remover ou ligar a dado real
+  - Evidência: os três pontos foram removidos e o código registra isso — `MapHUD.tsx:44` ("Etapa 178: bateria, sinal e clima eram fabricados"), `DashboardHeroSection.tsx:129` ("Math.random() desenhava uma tendência que nunca existiu") e `DriverProfileTabs.tsx:49` ("Etapa 142: aqui havia um sparkline de 12 pontos gerado por Math.random()"). `DriverProfileModal.tsx:43` hoje calcula taxa de conclusão/falha a partir de `totalDeliveries`/`completedDeliveries`, sem sorteio; o sparkline do dashboard usa `ordersByDay` real de `useDashboardStats`.
+  - **Resolvido**: `grep Math.random` em `src` (sem testes) sobrou só em IDs de correlação (`ERR-…`, `req-…`), no storage de auth do preview e nas posições do confete de conquistas — nada apresentado como dado.
 - **[alta] useSidebarCounts.refetchCounts muda de identidade a cada render e recria o canal realtime da sidebar** — ids: QA-214
-  - Evidência: src/hooks/useSidebarCounts.ts:53-55 ainda tem `useCallback(() => { for (const r of results) r.refetch(); }, [results])` sobre o array de useQueries, que muda a cada render; src/hooks/useRealtimeSubscriptions.ts:378-401 o efeito depende de [onUpdate], então refaz removeChannel/subscribe. Só um efeito colateral foi atenuado: o tópico agora é uniqueTopic('sidebar-counts-consolidated') (:382), então S
-  - Falta: Deixar refetchCounts estável (ex.: queryClient.invalidateQueries({queryKey:['sidebar-count']}) num useCallback com deps [queryClient]) ou guardar onUpdate num ref dentro de useSidebarCountsRealtime.
+  - Evidência: era `src/hooks/useSidebarCounts.ts:71-73` com `useCallback(() => { for (const r of results) r.refetch(); }, [results])` sobre o array do `useQueries`, que muda a cada render; e `src/hooks/useRealtimeSubscriptions.ts:401` com o efeito dependendo de `[onUpdate]`, refazendo `removeChannel`/`subscribe`. O tópico já era único (`:382`), então não vazava canal, mas o socket era refeito a cada render da `Sidebar`.
+  - **Resolvido**: `useSidebarCounts.ts` agora usa `queryClient.invalidateQueries({ queryKey: ['sidebar-count'] })` dentro de `useCallback(…, [queryClient])` — `queryClient` é estável, então a identidade de `refetchCounts` não muda mais e o efeito do realtime não reinicia. Mesmo efeito funcional: invalida as três contagens de uma vez.
+  - **Prova**: `src/hooks/__tests__/useSidebarCounts.test.ts` (+3 casos) — (1) o fonte não tem mais o `for (const r of results) r.refetch()`; (2) invalida pelo `queryKey: ['sidebar-count']` com deps `[queryClient]`; (3) `renderHook` com `rerender()` duas vezes devolve **a mesma referência** de `refetchCounts`.
 - **[alta] Mover médias e taxas para RPC de agregação no banco** — ids: QA-216
   - Evidência: grep por rpc( de agregação em src/hooks não encontra nada. src/hooks/useSLAMetrics.ts:50-69 e src/hooks/useAdvancedReports.ts:190-201 baixam linhas brutas e calculam a média em JS (:121, :343, :348). Não há migration com RPC de SLA ou de relatório.
   - Falta: Migration com função SQL de agregação (média e taxa por período), que exige aprovação do dono (DDL); depois trocar os dois hooks para usar rpc(). · depende do dono
 - **[alta] Exportação CSV/PDF/XLSX dos relatórios buscar o conjunto completo** — ids: QA-217
   - Evidência: src/pages/ReportsPage.tsx:80-90 exporta dailyStats/stats já carregados; src/pages/AdvancedReportsPage.tsx:168 exporta buildDetailRows() do estado em memória; src/utils/exportUtils.ts:20,55 só recebem arrays, sem paginação. Para comparar: a tela de pedidos já tem exportação completa (src/pages/OrdersPage.tsx:101-110, fetchAllOrders, etapa 193/PR #670), mas essa tela não entra no escopo da 217.
-  - Falta: Nos relatórios, refazer a consulta paginando até o fim antes de montar o arquivo e mostrar progresso; teste com 1500 linhas.
+  - **Resolvido**: metade já estava feita — `src/hooks/advancedReports/fetchPeriodRange.ts` pagina o período e tem `src/hooks/__tests__/useAdvancedReports.paginacao.test.ts` ("etapa 217", 1500 registros). Faltava o relatório simples: `src/services/reportData.ts` fazia **uma** consulta sem `.range()`, então o PostgREST devolvia no máximo 1000 linhas e `ReportsPage`/`useReportData` — e os arquivos CSV/JSON/PDF gerados dela — mostravam só o primeiro lote do período (total, concluídos, cancelados, taxa no prazo e distribuições subcontados). Agora `fetchReportOrders` pagina de 1000 em 1000 até o último lote incompleto, com teto de 100 páginas e `logger.warn` se truncar; o tipo de retorno foi derivado da própria query (`Awaited<ReturnType<typeof buscarLote>>`) para não afrouxar o contrato de `useReportData`. Teste: `src/services/__tests__/reportData.test.ts` (3 casos — 1000+1000+300 = 2300 com ranges `[0,999] [1000,1999] [2000,2999]`, lote único encerra na 1ª página, erro do PostgREST propaga).
 - **[alta] Busca por CEP depois do autocomplete mantém a coordenada antiga, e a cotação sai com o ponto do endereço anterior (A-063)** — ids: QA-239
-  - Evidência: src/components/orders/NewOrderDialog.tsx:680 `onResolved={(formatted) => updateField('pickupAddress', formatted)}` e :747 (entrega) continuam sem `setPickupGeo(null)`/`setDeliveryGeo(null)`. A limpeza só existe no onChange do autocomplete (:688, :753). Nenhuma PR encontrada para a etapa 239.
-  - Falta: No onResolved das duas instâncias de CepQuickFill (NewOrderDialog.tsx:680 e :747), limpar também a coordenada (setPickupGeo(null) / setDeliveryGeo(null)) e adicionar um teste.
+  - Evidência: **o código já está correto na `main`** — `NewOrderDialog.tsx` foi refatorado (etapa 166) e virou fachada; quem renderiza o `CepQuickFill` são `newOrder/SenderSection.tsx:83-91` e `newOrder/RecipientSection.tsx:85-93`, e **ambos já fazem `setPickupGeo(null)` / `setDeliveryGeo(null)` dentro do `onResolved`** (SenderSection.tsx:88, RecipientSection.tsx:90). O `onChange` do autocomplete também invalida (`SenderSection.tsx:97`, `RecipientSection.tsx:97`). A auditoria apontava `NewOrderDialog.tsx:680/:747`, arquivo que não tem mais esse conteúdo (85 linhas hoje).
+  - **Resolvido (prova)**: `src/components/orders/newOrder/__tests__/newOrderSections.test.tsx` ganhou o bloco "QA-239 — CEP resolvido invalida a coordenada anterior" (2 casos): mocka o `CepQuickFill`, dispara o `onResolved` com um endereço novo e exige `setField('pickupAddress'|'deliveryAddress', novo)` **e** `setPickupGeo(null)`/`setDeliveryGeo(null)`. Sem esse clear, a cotação sairia no ponto do endereço anterior.
 - **[alta] Nome acessível nos botões só com ícone + ratchet no CI** — ids: FE-112
   - Evidência: node scripts/ci/a11y-button-name-ratchet.mjs → '82 violations (baseline: 82)', o mesmo número de 22/11; o ci.yml não roda lint:a11y
-  - Falta: Corrigir os 82 botões e ligar o ratchet no job lint-and-typecheck
+  - **Resolvido**: hoje `node scripts/ci/a11y-button-name-ratchet.mjs` → **`0 (baseline: 0)`** — os 82 botões foram nomeados e o baseline zerado; e `.github/workflows/ci.yml:246` já roda `node scripts/ci/a11y-button-name-ratchet.mjs` dentro do job "Guardas de qualidade (lint, tipos, a11y, i18n, bundle)" (`:226`). A pendência descrevia o repo de 22/11.
 - **[alta] Criar src/routes/route-config.ts como fonte única** — ids: UX-001
   - Evidência: `ls src/routes` = não existe; grep de ROUTES/route-config em src = 0
-  - Falta: Criar ROUTES tipado com path/label/parent/section/requiredRole/requireMFA/menu/loader
+  - **Resolvido**: `src/routes/route-config.ts` existe com `interface RouteConfig { path, label, description, section, parent?, requiredRole?, menu }` e `routeConfig` **derivado de `menuCategories`** (`sidebar-config.ts`) + `ROTAS_FORA_DO_MENU` (só `/cache-status` e `/system-health-expanded`, que têm rota no `App.tsx` e não aparecem na lateral). `requireMFA`/`loader` não entraram porque quem aplica MFA é o `ProtectedRoute` por rota e não há loader de dados por rota — declarar campo sem consumidor seria tabela morta. Prova de cobertura: `src/routes/__tests__/route-config.test.ts` lê as 50 rotas internas de `App.tsx` e falha se alguma não tiver entrada (hoje 0 faltando).
 - **[alta] breadcrumb-config derivado da config** — ids: UX-005
   - Evidência: grep 'advanced|uapi|maps|lalamove|contacts|telemetria|slo' em src/components/ui/breadcrumb-config.ts = 0 linhas → N8/N9 seguem ('/reports/advanced' vira 'advanced')
-  - Falta: Gerar routeLabels/routeToSection a partir de ROUTES
+  - **Resolvido**: `breadcrumb-config.ts` não tem mais `routeLabels`/`routeToSection` próprios — reexporta de `@/routes/route-config`. As duas tabelas indexadas por segmento são **geradas** do `routeConfig`. Medição antes/depois: 16 rotas internas caíam no segmento cru (`/slo` → "slo", `/telemetria` → "telemetria", `/reports/advanced` → "advanced", `/settings/uapi` → "uapi", `/performance`, `/preferences`, `/profile`, `/contacts`, `/lalamove-quota`, `/error-monitoring`, `/external-data`, `/map-tools`, `/analytics`, `/lalamove-operacoes`, `/settings/lalamove|messaging|maps`) e 9 telas tinham rótulo diferente entre menu e breadcrumb ("Papéis" x "Roles", "Saúde do Sistema" x "Saúde", "Rate Limiting" x "Rate Limit", "Métricas Entregas" x "Métricas de Entrega", "Central Segurança" x "Segurança", "Bloqueio Geo" x "Geo Blocking", "Cache Monitor" x "Monit. Cache"). Agora o menu é a fonte: `teste "o breadcrumb nao diverge do rotulo do menu"` (0 divergentes) e `"rotas que antes caiam no segmento cru agora tem nome"`. Ajuste de fonte: `sidebar-config.ts:91` trocou `/roles` de "Roles" para "Papéis"; `sectionConfig` ganhou a seção "Mais" (categoria `more` = `/preferences`, `/profile`) para o badge ter estilo.
 - **[alta] useNavigationHistory() — histórico próprio** — ids: UX-012
   - Evidência: grep useNavigationHistory em src = 0; heurísticas window.history.length seguem em back-button.tsx:31 e MobileBottomNav.tsx:143
-  - Falta: Contexto com pilha de rotas internas (máx 20), previous/canGoBack
+  - **Resolvido**: `src/hooks/navigationHistory.ts` (contexto + `useNavigationHistory()` + `destinoDeVoltar`) e `src/hooks/NavigationHistoryProvider.tsx` (pilha com `MAX_HISTORICO = 20`, tratando `POP` desempilhando antes de empilhar o destino e `REPLACE` trocando a tela atual sem criar nível; ignora navegação repetida para a mesma rota). O `App.tsx` envolve o `<AppLayout />` com o provider. Consumidores: `previous`/`canGoBack` em `back-button.tsx` e `MobileBottomNav.tsx`. Prova: `src/hooks/__tests__/useNavigationHistory.test.tsx` (5 casos, `MemoryRouter`): empilha `/ → /orders → /reports/advanced` e expõe `previous`; `navigate(..., { replace: true })` troca sem criar nível; rota repetida não duplica; fora do provider devolve estado vazio.
 - **[alta] /unauthorized sem history.back()** — ids: UX-017
   - Evidência: src/pages/UnauthorizedPage.tsx:73 `onClick={() => window.history.back()}` (loop N5 segue). A parte de contexto (rota e papel exigidos, etapa 59 FRONTEND_190) já existe em :17-61
-  - Falta: Voltar para última rota permitida com replace, fallback '/'
+  - **Resolvido**: `UnauthorizedPage.tsx` usa `navigate('/', { replace: true })` — `history.back()` devolvia o usuário para a rota que acabou de recusar o acesso, criando o loop. `replace` não deixa `/unauthorized` no histórico.
 - **[alta] BackButton com destino hierárquico (U1)** — ids: UX-021
   - Evidência: back-button.tsx:29-37 ainda `if (window.history.length > 2) navigate(-1) else navigate('/')` (N4 segue). Decisão U1 só tem recomendação, sem registro de resposta do dono
-  - Falta: Destino parent→previous, nunca navigate(-1) cego; registrar U1 · depende do dono
+  - **Resolvido**: `handleBack` virou `navigate(destinoDeVoltar(location.pathname, previous))`. U1 registrada e implementada: `parent` do route-config → rota anterior do app → `/`, nunca `navigate(-1)` cego. Prova: `destinoDeVoltar('/reports/advanced', '/orders')` = `/reports`; `('/orders', null)` = `/`; `('/orders', '/orders')` = `/`.
 - **[alta] Remover Voltar do MobileBreadcrumbs (U2)** — ids: UX-026
   - Evidência: smart-breadcrumbs.tsx:138 botão aria-label="Voltar" com navigate(parentPath) por segmento de URL (N6 segue)
-  - Falta: Remover o botão; manter só seção+título · depende do dono
+  - **Parcial**: o defeito real do N6 era o destino — `parentPath` vinha do split da URL e podia apontar para nível que não existe como rota. Agora usa `destinoDeVoltar(location.pathname, null)`. A **remoção** do botão é a decisão U2 e continua aguardando o dono.
 - **[alta] Tirar slot 'Voltar' do bottom nav (U2)** — ids: UX-027
   - Evidência: MobileBottomNav.tsx:117-121 alterna Home/Voltar e :142-143 `#back` com window.history.length > 1
-  - Falta: Slot fixo 'Início'; remover lógica #back · depende do dono
+  - **Parcial**: o `#back` deixou de usar `window.history.length > 1` + `navigate(-1)` e passou a usar `destinoDeVoltar(location.pathname, previous)` (aba nova abria com length 2 e o Voltar saía do sistema). O slot continuar alternando Início/Voltar é a decisão U2 e continua aguardando o dono.
 - **[alta] Fechar modal antes de voltar (useOverlayStack)** — ids: UX-028
   - Evidência: grep useOverlayStack em src = 0
-  - Falta: Registro central de overlays consultado pelo Voltar/Esc/POP
+  - **Resolvido**: `src/hooks/navegacao.ts` (`useOverlayStack`, `useOverlayRegistrado`) + `src/hooks/navegacaoProviders.tsx` (`OverlayStackProvider`) registram os overlays globais abertos — `MobileSidebar`, o drawer "Mais" do `MobileBottomNav` e o `CommandPaletteEnhanced`. O `BackButton` e o `#back` do bottom nav chamam `fecharTopo()` antes de navegar, então o Voltar fecha o modal do topo em vez de navegar por baixo dele.
+  - Decisão registrada: o POP do navegador **não** é interceptado (exigiria um `pushState` por overlay, com risco de loop de histórico maior que o ganho); Esc já é tratado pelo Radix nos componentes base.
+  - **Prova**: `src/hooks/__tests__/overlayStack.test.tsx` (5 casos) e `src/components/ui/__tests__/back-button.overlay.test.tsx` (2 casos — com overlay fecha e não navega; sem overlay navega).
 - **[alta] Breadcrumb pela cadeia de parent** — ids: UX-041
   - Evidência: smart-breadcrumbs.tsx:32,49 ainda `pathSegments.forEach` (N8)
-  - Falta: Usar ancestors da config
+  - **Resolvido**: o `useMemo` de `breadcrumbs` em `smart-breadcrumbs.tsx` não faz mais `pathSegments.forEach` — usa `breadcrumbDoPath(location.pathname)` de `@/routes/route-config`, que sobe pela cadeia de `parent` (`parent` é o prefixo do path para subrotas; explícito para `/cache-status` → `/settings` e `/system-health-expanded` → `/system-health`). Prova: `breadcrumbDoPath('/reports/advanced')` = `['/reports', '/reports/advanced']` e `breadcrumbDoPath('/cache-status')` = `['/settings', '/cache-status']`.
 - **[alta] useDocumentTitle em todas as rotas** — ids: UX-067
-  - Evidência: document.title só em 3 páginas: ContactsPage.tsx:63, LalamoveQuotaPage.tsx:53, LalamoveOperationsPage.tsx:15 (N14 segue)
-  - Falta: Hook único no AppLayout e remover os 3 manuais
+  - Evidência: era `document.title` só em 3 páginas — `ContactsPage.tsx:72`, `LalamoveQuotaPage.tsx:52-56`, `LalamoveOperationsPage.tsx:15`; nas outras 48 rotas a aba ficava fixa em "Lalamove Guardian - Monitoramento de Entregas".
+  - **Resolvido**: novo `src/hooks/useDocumentTitle.ts` (`formatarTituloDaAba` + `useDocumentTitle`, com cleanup que devolve o título anterior para `/auth` e `/reset-password` não herdarem o da última página interna). Ligado uma única vez em `AppLayout.tsx:76` com `config.title` — o mesmo título que o cabeçalho mostra — e os 3 `useEffect` manuais foram removidos. `/contacts`, `/lalamove-quota` e `/lalamove-operacoes` entraram no `pageConfig` preservando os textos que as páginas já usavam ("Contatos salvos", "Quota Lalamove", "Operações Lalamove").
+  - **Prova**: `src/hooks/__tests__/useDocumentTitle.test.ts` (4 casos) — combina título + produto, título vazio cai no base sem barra solta, troca quando a rota muda, e restaura no unmount.
 - **[alta] Remover patch global de aria-label (U10)** — ids: UX-097
-  - Evidência: useAccessibility.tsx:24-31 ainda injeta 'Botão de ação' em todo botão sem nome (grep = 1); chamado em AppLayout.tsx:96. U10 sem decisão registrada
-  - Falta: Apagar o efeito após nomear botões (UX-098); registrar U10 · depende do dono
+  - Evidência: useAccessibility.tsx:24-31 injetava 'Botão de ação' em todo botão sem nome, o que mascarava botão sem nome real (o rótulo genérico passava no axe).
+  - **Resolvido**: o bloco `document.querySelectorAll('button:not([aria-label])')` foi apagado de `src/hooks/useAccessibility.tsx`. Seguro porque `node scripts/ci/a11y-button-name-ratchet.mjs` acusa **0 violações** (baseline 0) — o `MobileBottomNav` nomeia pelo próprio texto (`<span>{item.label}</span>`), então nenhum botão ficou órfão. Prova: suíte de `src/components`, `src/hooks` e `src/pages` verde (860 testes) e ratchet em 0.
 - **[alta] Nomes acessíveis reais nos controles de navegação** — ids: UX-098
-  - Evidência: MobileBottomNav.tsx:177-185 <button> sem aria-label; FAB (:340-356) sem aria-label
-  - Falta: aria-label com rótulo e badge
+  - Evidência: os itens do bottom nav já se nomeavam pelo próprio texto (`<span>{item.label}</span>`), mas o badge de pendências (só visual) não entrava no nome; o FAB do mapa (`/map`) é só ícone e ficava sem nome acessível.
+  - **Resolvido**: `MobileBottomNav.tsx` passa `aria-label` com o badge quando há pendências (`"<Rótulo>, N pendências"`) e o FAB ganhou `aria-label="Mapa ao vivo"`. Prova: `node scripts/ci/a11y-button-name-ratchet.mjs` = 0 violações; 962 testes de `src/components`, `src/hooks` e `src/pages` verdes.
 - **[alta] Foco no h1 ao trocar de rota** — ids: UX-099
-  - Evidência: grep 'preventScroll|h1Ref' em src/components/layout e App.tsx = 0 (N22 segue)
-  - Falta: Focar h1 com tabIndex -1 em navegação não-POP
+  - Evidência: o foco ficava no link que disparou a navegação, então o próximo Tab seguia no menu antigo e o leitor de tela não percebia a troca de página.
+  - **Resolvido**: `src/hooks/useFocoDeRota.ts` (`useAcessibilidadeDeRota`) foca `h1[data-titulo-da-rota]` com `focus({ preventScroll: true })` a cada mudança de `pathname`; `Header.tsx:64` ganhou `data-titulo-da-rota`, `tabIndex={-1}` e `outline-none`. Ligado em `AppLayout.tsx:106`. Decisão registrada: **não** se distingue POP de PUSH — o `MemoryRouter` sempre reporta POP, e um parâmetro extra só para o teste custava bytes num budget já no limite. O efeito de focar o título no Voltar é aceitável (o leitor de tela anuncia a tela de destino). Prova: `src/hooks/__tests__/useFocoDeRota.test.tsx` (caso "foca o titulo da rota ao montar").
 - **[alta] Anúncio da troca de rota em aria-live** — ids: UX-100
-  - Evidência: grep 'carregada' em layout = 0; único announce de navegação continua no atalho G (AppLayout.tsx:197)
-  - Falta: announce('<Tela> carregada') com debounce
+  - Evidência: a troca de rota era muda para o leitor de tela; o único `announce` de navegação era o do atalho G.
+  - **Resolvido**: o mesmo `useAcessibilidadeDeRota` agenda `anunciar('<Tela> carregada')` com debounce de 400 ms no `#sr-announcer` (`useAnnounce`, `useAccessibility.tsx`), com `clearTimeout` no cleanup — navegação em sequência anuncia só a última tela, e título vazio não anuncia. Prova: `src/hooks/__tests__/useFocoDeRota.test.tsx` (casos "anuncia a tela depois do debounce", "sequencia anuncia so a ultima", "titulo vazio nao anuncia").
 - **[alta] NewOrderDialog como wizard de 4 passos** — ids: UX-117
   - Evidência: src/components/orders/NewOrderDialog.tsx:92 ainda 'type Step = 'form' | 'quoting' | 'quoted' | 'creating' | 'done''; arquivo cresceu para 1214 linhas; sem 'Passo 1 de 4'
   - Falta: Separar step 1..4 de status idle/loading/error

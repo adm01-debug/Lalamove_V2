@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Truck } from 'lucide-react';
 import { UapiOrderHistoryPanel } from '@/components/lalamove/UapiOrderHistoryPanel';
 import { UapiStatementPanel } from '@/components/lalamove/UapiStatementPanel';
@@ -11,10 +10,6 @@ import { UapiFleetPanel } from '@/components/lalamove/UapiFleetPanel';
  * cupons e frota corporativa.
  */
 export default function LalamoveOperationsPage() {
-  useEffect(() => {
-    document.title = 'Operações Lalamove | Lalamove Intelligence Hub';
-  }, []);
-
   return (
     <div className="space-y-6">
       <header className="flex items-center gap-3">

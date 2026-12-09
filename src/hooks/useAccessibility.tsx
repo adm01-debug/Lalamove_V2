@@ -21,15 +21,6 @@ export function useAccessibility() {
       main.setAttribute('aria-label', 'Conteúdo principal');
     }
 
-    // Ensure all buttons have descriptive labels
-    document.querySelectorAll('button:not([aria-label])').forEach(btn => {
-      if (!btn.textContent?.trim() && btn.querySelector('svg')) {
-        const svg = btn.querySelector('svg');
-        const title = svg?.getAttribute('title') || 'Botão de ação';
-        btn.setAttribute('aria-label', title);
-      }
-    });
-
     // Ensure all images have alt text
     document.querySelectorAll('img:not([alt])').forEach(img => {
       img.setAttribute('alt', '');

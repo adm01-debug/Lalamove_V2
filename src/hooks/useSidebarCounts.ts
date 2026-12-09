@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
-import { useQueries } from '@tanstack/react-query';
+import { useQueries, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { qk } from '@/lib/queryKeys';
 
 /**
  * Contadores da sidebar (item 53).
@@ -60,17 +61,21 @@ async function countOpenIncidents(): Promise<number | null> {
 }
 
 export function useSidebarCounts() {
+  const queryClient = useQueryClient();
   const results = useQueries({
     queries: [
-      { queryKey: ['sidebar-count', 'alerts'], queryFn: countUnreadAlerts, staleTime: STALE_TIME_MS },
-      { queryKey: ['sidebar-count', 'approvals'], queryFn: countPendingApprovals, staleTime: STALE_TIME_MS },
-      { queryKey: ['sidebar-count', 'incidents'], queryFn: countOpenIncidents, staleTime: STALE_TIME_MS },
+      { queryKey: [...qk.sidebarCounts.all(), 'alerts'], queryFn: countUnreadAlerts, staleTime: STALE_TIME_MS },
+      { queryKey: [...qk.sidebarCounts.all(), 'approvals'], queryFn: countPendingApprovals, staleTime: STALE_TIME_MS },
+      { queryKey: [...qk.sidebarCounts.all(), 'incidents'], queryFn: countOpenIncidents, staleTime: STALE_TIME_MS },
     ],
   });
 
+  // QA-214: o array `results` do useQueries e novo a cada render, entao refetchCounts
+  // mudava de identidade e o efeito do realtime (que depende de onUpdate) refazia
+  // removeChannel/subscribe a cada render. Invalidar pelo queryKey e estavel.
   const refetchCounts = useCallback(() => {
-    for (const r of results) r.refetch();
-  }, [results]);
+    void queryClient.invalidateQueries({ queryKey: qk.sidebarCounts.all() });
+  }, [queryClient]);
 
   return {
     // null quando a contagem não é confiável — a sidebar então não exibe badge.

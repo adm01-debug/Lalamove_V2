@@ -22,6 +22,8 @@ import { usePrefetch } from '@/hooks/usePrefetch';
 import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
 import { menuCategories } from './sidebar-config';
+import { destinoDeVoltar } from '@/routes/route-config';
+import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
 
 interface NavItem {
   id: string;
@@ -81,7 +83,10 @@ const moreMenuItems: MoreMenuItem[] = [
 export function MobileBottomNav() {
   const location = useLocation();
   const navigate = useNavigate();
+  const [previous] = useNavigationHistory();
+  const { fecharTopo } = useOverlayStack();
   const [moreOpen, setMoreOpen] = useState(false);
+  useOverlayRegistrado(moreOpen, () => setMoreOpen(false));
   // quickActionsOpen removed
   const { getPrefetchProps } = usePrefetch();
   
@@ -134,16 +139,16 @@ export function MobileBottomNav() {
       return;
     }
     if (path === '#back') {
-      if (window.history.length > 1) {
-        navigate(-1);
-      } else {
-        navigate('/');
-      }
+      // UX-028: o drawer "Mais" aberto e fechado antes de navegar.
+      if (fecharTopo()) return;
+      // UX-012/U1: pilha propria em vez de window.history.length, que conta a
+      // sessao do navegador e fazia o Voltar sair do sistema em aba nova.
+      navigate(destinoDeVoltar(location.pathname, previous));
       return;
     }
     navigate(path);
     setMoreOpen(false);
-  }, [navigate]);
+  }, [navigate, location.pathname, previous, fecharTopo]);
 
   // Group more menu items by category
   const visibleMoreMenuItems = moreMenuItems.filter((item) =>
@@ -171,6 +176,7 @@ export function MobileBottomNav() {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.path)}
+                aria-label={item.badge && item.badge > 0 ? `${item.label}, ${item.badge} pendências` : undefined}
                 className={cn(
                   "flex flex-col items-center justify-center flex-1 h-full min-w-0 py-1 px-1 relative transition-all duration-200",
                   "touch-manipulation active:scale-95",
@@ -194,6 +200,7 @@ export function MobileBottomNav() {
                   {/* Badge */}
                   {item.badge !== undefined && item.badge > 0 && (
                     <div
+                      aria-hidden
                       className={cn(
                         "absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-xs font-bold animate-scale-in",
                         item.critical 
@@ -338,6 +345,7 @@ export function MobileBottomNav() {
               "transition-transform duration-200"
             )}
             onClick={() => navigate('/map')}
+            aria-label="Mapa ao vivo"
           >
             <Map className="h-6 w-6" />
           </button>
