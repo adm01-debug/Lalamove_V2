@@ -176,6 +176,7 @@ export function MobileBottomNav() {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.path)}
+                aria-label={item.badge && item.badge > 0 ? `${item.label}, ${item.badge} pendências` : undefined}
                 className={cn(
                   "flex flex-col items-center justify-center flex-1 h-full min-w-0 py-1 px-1 relative transition-all duration-200",
                   "touch-manipulation active:scale-95",
@@ -343,6 +344,7 @@ export function MobileBottomNav() {
               "transition-transform duration-200"
             )}
             onClick={() => navigate('/map')}
+            aria-label="Mapa ao vivo"
           >
             <Map className="h-6 w-6" />
           </button>
