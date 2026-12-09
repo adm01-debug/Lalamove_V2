@@ -8,7 +8,7 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Header } from '@/components/layout/Header';
 import { useAccessibility, SkipLink, useAnnounce } from '@/hooks/useAccessibility';
 import { useContextualHints } from '@/hooks/useContextualHints';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { useAcessibilidadeDeRota } from '@/hooks/useFocoDeRota';
 import { FloatingActionButton, FloatingActionButtonRef } from '@/components/ui/floating-action-button';
 import { KeyboardShortcutsModal } from '@/components/ui/keyboard-shortcuts-modal';
 import { useActiveAlerts, useAlertsRealtimeSubscription } from '@/hooks/useActiveAlerts';
@@ -80,7 +80,6 @@ export function AppLayout() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
   const config = tituloDaPagina(location.pathname);
-  useDocumentTitle(config.title);
   const fabRef = useRef<FloatingActionButtonRef>(null);
   const [fabOpen, setFabOpen] = useState(false);
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
@@ -102,6 +101,7 @@ export function AppLayout() {
   useAccessibility();
   useContextualHints();
   const { announce } = useAnnounce();
+  useAcessibilidadeDeRota(location.pathname, config.title, announce);
 
   // Enable audio on first user interaction (required by browsers)
   useEffect(() => {

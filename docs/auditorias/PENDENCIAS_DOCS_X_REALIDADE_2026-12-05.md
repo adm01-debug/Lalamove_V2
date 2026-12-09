@@ -1130,17 +1130,17 @@
   - **Resolvido**: novo `src/hooks/useDocumentTitle.ts` (`formatarTituloDaAba` + `useDocumentTitle`, com cleanup que devolve o título anterior para `/auth` e `/reset-password` não herdarem o da última página interna). Ligado uma única vez em `AppLayout.tsx:76` com `config.title` — o mesmo título que o cabeçalho mostra — e os 3 `useEffect` manuais foram removidos. `/contacts`, `/lalamove-quota` e `/lalamove-operacoes` entraram no `pageConfig` preservando os textos que as páginas já usavam ("Contatos salvos", "Quota Lalamove", "Operações Lalamove").
   - **Prova**: `src/hooks/__tests__/useDocumentTitle.test.ts` (4 casos) — combina título + produto, título vazio cai no base sem barra solta, troca quando a rota muda, e restaura no unmount.
 - **[alta] Remover patch global de aria-label (U10)** — ids: UX-097
-  - Evidência: useAccessibility.tsx:24-31 ainda injeta 'Botão de ação' em todo botão sem nome (grep = 1); chamado em AppLayout.tsx:96. U10 sem decisão registrada
-  - Falta: Apagar o efeito após nomear botões (UX-098); registrar U10 · depende do dono
+  - Evidência: useAccessibility.tsx:24-31 injetava 'Botão de ação' em todo botão sem nome, o que mascarava botão sem nome real (o rótulo genérico passava no axe).
+  - **Resolvido**: o bloco `document.querySelectorAll('button:not([aria-label])')` foi apagado de `src/hooks/useAccessibility.tsx`. Seguro porque `node scripts/ci/a11y-button-name-ratchet.mjs` acusa **0 violações** (baseline 0) — o `MobileBottomNav` nomeia pelo próprio texto (`<span>{item.label}</span>`), então nenhum botão ficou órfão. Prova: suíte de `src/components`, `src/hooks` e `src/pages` verde (860 testes) e ratchet em 0.
 - **[alta] Nomes acessíveis reais nos controles de navegação** — ids: UX-098
   - Evidência: MobileBottomNav.tsx:177-185 <button> sem aria-label; FAB (:340-356) sem aria-label
   - Falta: aria-label com rótulo e badge
 - **[alta] Foco no h1 ao trocar de rota** — ids: UX-099
-  - Evidência: grep 'preventScroll|h1Ref' em src/components/layout e App.tsx = 0 (N22 segue)
-  - Falta: Focar h1 com tabIndex -1 em navegação não-POP
+  - Evidência: o foco ficava no link que disparou a navegação, então o próximo Tab seguia no menu antigo e o leitor de tela não percebia a troca de página.
+  - **Resolvido**: `src/hooks/useFocoDeRota.ts` (`useAcessibilidadeDeRota`) foca `h1[data-titulo-da-rota]` com `focus({ preventScroll: true })` a cada mudança de `pathname`; `Header.tsx:64` ganhou `data-titulo-da-rota`, `tabIndex={-1}` e `outline-none`. Ligado em `AppLayout.tsx:106`. Decisão registrada: **não** se distingue POP de PUSH — o `MemoryRouter` sempre reporta POP, e um parâmetro extra só para o teste custava bytes num budget já no limite. O efeito de focar o título no Voltar é aceitável (o leitor de tela anuncia a tela de destino). Prova: `src/hooks/__tests__/useFocoDeRota.test.tsx` (caso "foca o titulo da rota ao montar").
 - **[alta] Anúncio da troca de rota em aria-live** — ids: UX-100
-  - Evidência: grep 'carregada' em layout = 0; único announce de navegação continua no atalho G (AppLayout.tsx:197)
-  - Falta: announce('<Tela> carregada') com debounce
+  - Evidência: a troca de rota era muda para o leitor de tela; o único `announce` de navegação era o do atalho G.
+  - **Resolvido**: o mesmo `useAcessibilidadeDeRota` agenda `anunciar('<Tela> carregada')` com debounce de 400 ms no `#sr-announcer` (`useAnnounce`, `useAccessibility.tsx`), com `clearTimeout` no cleanup — navegação em sequência anuncia só a última tela, e título vazio não anuncia. Prova: `src/hooks/__tests__/useFocoDeRota.test.tsx` (casos "anuncia a tela depois do debounce", "sequencia anuncia so a ultima", "titulo vazio nao anuncia").
 - **[alta] NewOrderDialog como wizard de 4 passos** — ids: UX-117
   - Evidência: src/components/orders/NewOrderDialog.tsx:92 ainda 'type Step = 'form' | 'quoting' | 'quoted' | 'creating' | 'done''; arquivo cresceu para 1214 linhas; sem 'Passo 1 de 4'
   - Falta: Separar step 1..4 de status idle/loading/error
