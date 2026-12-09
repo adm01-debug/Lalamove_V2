@@ -128,22 +128,48 @@ export function useErrorStats() {
   return useQuery({
     queryKey: qk.runtimeErrorStats.all(),
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('runtime_error_logs')
-        .select('severity,resolved,occurrence_count,source,last_seen_at');
-      if (error) throw new Error('Failed to fetch stats');
-      const logs = (data ?? []) as RuntimeErrorLog[];
-
       const now = new Date();
       const last24h = new Date(now.getTime() - 24 * 60 * 60 * 1000);
       const last7d = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
+      // Os contadores sao lidos pelo banco com count exato: o PostgREST corta a
+      // listagem em 1000 linhas e `logs.length` subestimava o total (etapa QA-215).
+      const base = () =>
+        supabase.from('runtime_error_logs').select('id', { count: 'exact', head: true });
+
+      // Agregados (ocorrencias/severidade/origem) precisam das linhas: pagina de
+      // 1000 em 1000 para nao herdar o teto do PostgREST.
+      const logs: RuntimeErrorLog[] = [];
+      const PAGINA = 1000;
+      for (let de = 0; ; de += PAGINA) {
+        const { data, error } = await supabase
+          .from('runtime_error_logs')
+          .select('severity,resolved,occurrence_count,source,last_seen_at')
+          .order('id', { ascending: true })
+          .range(de, de + PAGINA - 1);
+        if (error) throw new Error('Failed to fetch stats');
+        const lote = (data ?? []) as RuntimeErrorLog[];
+        logs.push(...lote);
+        if (lote.length < PAGINA) break;
+      }
+
+      const [totalRes, unresolvedRes, criticalRes, last24hRes, last7dRes] = await Promise.all([
+        base(),
+        base().eq('resolved', false),
+        base().eq('severity', 'critical').eq('resolved', false),
+        base().gt('last_seen_at', last24h.toISOString()),
+        base().gt('last_seen_at', last7d.toISOString()),
+      ]);
+      for (const r of [totalRes, unresolvedRes, criticalRes, last24hRes, last7dRes]) {
+        if (r.error) throw new Error('Failed to fetch stats');
+      }
+
       return {
-        total: logs.length,
-        unresolved: logs.filter(l => !l.resolved).length,
-        critical: logs.filter(l => l.severity === 'critical' && !l.resolved).length,
-        last24hCount: logs.filter(l => new Date(l.last_seen_at) > last24h).length,
-        last7dCount: logs.filter(l => new Date(l.last_seen_at) > last7d).length,
+        total: totalRes.count ?? 0,
+        unresolved: unresolvedRes.count ?? 0,
+        critical: criticalRes.count ?? 0,
+        last24hCount: last24hRes.count ?? 0,
+        last7dCount: last7dRes.count ?? 0,
         totalOccurrences: logs.reduce((sum, l) => sum + (l.occurrence_count ?? 1), 0),
         bySeverity: logs.reduce((acc, l) => { acc[l.severity] = (acc[l.severity] ?? 0) + 1; return acc; }, {} as Record<string, number>),
         bySource: logs.reduce((acc, l) => { acc[l.source] = (acc[l.source] ?? 0) + 1; return acc; }, {} as Record<string, number>),
