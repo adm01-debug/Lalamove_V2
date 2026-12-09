@@ -56,21 +56,21 @@ function LinhaMensagem({ mensagem }: { mensagem: OrderMessage }) {
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5">
-          <Badge variant="outline" className="text-[10px] py-0 px-1.5">
+          <Badge variant="outline" className="text-xs py-0 px-1.5">
             {ROTULO_CANAL[mensagem.channel] ?? mensagem.channel}
           </Badge>
-          <Badge variant="outline" className={`text-[10px] py-0 px-1.5 ${COR_STATUS[status] ?? ''}`}>
+          <Badge variant="outline" className={`text-xs py-0 px-1.5 ${COR_STATUS[status] ?? ''}`}>
             {ROTULO_STATUS[status] ?? status}
           </Badge>
-          <span className="text-[11px] text-muted-foreground">{mensagem.event}</span>
-          <span className="text-[11px] text-muted-foreground/70 ml-auto">
+          <span className="text-xs text-muted-foreground">{mensagem.event}</span>
+          <span className="text-xs text-muted-foreground/70 ml-auto">
             {data ? new Date(data).toLocaleString('pt-BR') : '—'}
           </span>
         </div>
         {mensagem.body_preview && (
           <p className="text-xs text-foreground/80 mt-1 line-clamp-2">{mensagem.body_preview}</p>
         )}
-        <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-muted-foreground/70">
+        <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-muted-foreground/70">
           <span className="font-mono">{mascararTelefone(mensagem.recipient_phone)}</span>
           {mensagem.template_key && <span>{mensagem.template_key}</span>}
           {mensagem.cost_cents ? <span>{formatarCusto(mensagem.cost_cents)}</span> : null}
@@ -100,7 +100,7 @@ export function CommunicationSection({ order }: { order: Order }) {
           Comunicação com o motorista
         </h3>
         {lista.length > 0 && (
-          <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>{lista.length} mensagem(ns)</span>
             {custoTotal > 0 && <span>custo {formatarCusto(custoTotal)}</span>}
             {falhas > 0 && <span className="text-destructive">{falhas} com falha</span>}
