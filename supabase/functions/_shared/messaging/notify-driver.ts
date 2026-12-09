@@ -25,6 +25,7 @@ import {
   type MessagingVars,
 } from "./dispatch.ts";
 import { clientMessageId as buildClientMessageId } from "./router.ts";
+import { buildFallbackJob, shouldScheduleFallback } from "./fallback.ts";
 import { type MessageChannel, type MessageRole } from "./router.ts";
 import { smsSegments } from "../channels/sms.ts";
 import { maskPhone } from "../phone.ts";
@@ -290,6 +291,64 @@ async function claimLedger(
   return data?.id ? { id: String(data.id) } : null;
 }
 
+interface FallbackScheduleParams {
+  ledgerId: string | null;
+  clientMessageId: string;
+  req: NotifyDriverRequest;
+  role: MessageRole;
+  sentChannel: MessageChannel | null;
+  text: string | undefined;
+  settings: MessagingSettings;
+  now: Date;
+}
+
+/**
+ * Etapa 90: agenda o SMS de fallback sem nunca derrubar o despacho. Se o
+ * `job_queue` estiver indisponivel, a mensagem principal ja saiu — o pior caso
+ * e o motorista ficar so com o WhatsApp.
+ */
+async function scheduleFallback(
+  supabase: MessagingClient,
+  params: FallbackScheduleParams,
+): Promise<void> {
+  if (
+    !shouldScheduleFallback({
+      sentChannel: params.sentChannel,
+      smsProvider: params.settings.smsProvider,
+      fallbackAfterMin: params.settings.smsFallbackAfterMin,
+      ledgerId: params.ledgerId,
+      text: params.text,
+    })
+  ) return;
+
+  try {
+    const job = buildFallbackJob({
+      ledgerId: params.ledgerId as string,
+      clientMessageId: params.clientMessageId,
+      orderId: params.req.orderId ?? null,
+      driverId: params.req.driverId,
+      event: params.req.event,
+      role: params.role,
+      text: params.text as string,
+      fallbackAfterMin: params.settings.smsFallbackAfterMin,
+      now: params.now,
+    });
+    const { error } = await supabase.from("job_queue").insert(job);
+    // 23505 = o mesmo evento ja agendou o fallback (webhook repetido).
+    if (error && error.code !== "23505") {
+      console.error(
+        `[Messaging] Falha ao agendar fallback de SMS (${params.req.event}):`,
+        error.message,
+      );
+    }
+  } catch (error) {
+    console.error(
+      "[Messaging] Falha ao agendar fallback de SMS:",
+      error instanceof Error ? error.message : String(error),
+    );
+  }
+}
+
 export async function notifyDriver(
   supabase: MessagingClient,
   req: NotifyDriverRequest,
@@ -512,6 +571,21 @@ export async function notifyDriver(
       // Custo sem tabela de preco fica registrado em 0: o teto (Z5) passa a
       // valer quando o preco por segmento existir.
     }
+
+    // Etapa 90: o WhatsApp saiu e o motorista talvez nao leia. Agenda o SMS para
+    // `sms_fallback_after_min` se ele nao tiver entrega confirmada ate la — quem
+    // executa e o `job-worker` (tipo `message_fallback`), que confere o ledger
+    // antes de gastar.
+    await scheduleFallback(supabase, {
+      ledgerId,
+      clientMessageId,
+      req,
+      role,
+      sentChannel: outcome.sentChannel,
+      text: sentText,
+      settings,
+      now,
+    });
 
     return {
       outcome: "sent",

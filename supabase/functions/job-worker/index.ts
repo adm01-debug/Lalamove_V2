@@ -16,6 +16,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { notifyDriver } from '../_shared/messaging/notify-driver.ts';
+import { processMessageFallback } from './message-fallback.ts';
 import { isTrackingFresh, trackingAgeMinutes } from '../_shared/guardian-freshness.ts';
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -29,7 +30,8 @@ type JobType =
   | 'webhook' | 'notification' | 'evaluation' | 'bitrix_sync'
   | 'email' | 'whatsapp' | 'slack'
   | 'lalamove_sync' | 'pod_fetch'
-  | 'geo_backfill' | 'route_plan' | 'eta_refresh';
+  | 'geo_backfill' | 'route_plan' | 'eta_refresh'
+  | 'message_fallback';
 
 interface JobPayload {
   jobId: string;
@@ -1235,6 +1237,10 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
 
       case 'eta_refresh':
         result = await processEtaRefresh(supabase, jobPayload.payload);
+        break;
+
+      case 'message_fallback':
+        result = await processMessageFallback(supabase, jobPayload.payload);
         break;
 
       default: {
