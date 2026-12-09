@@ -1,17 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { CheckCircle2, Loader2, Zap } from 'lucide-react';
-import { useDirtyTracker } from '@/hooks/useDirtyTracker';
+import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 import { NewOrderFormView } from './newOrder/NewOrderFormView';
 import { QuotedStep } from './newOrder/QuotedStep';
 import { initialNewOrderForm } from './newOrder/constantes';
@@ -36,15 +27,7 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
   const sujo = useDirtyTracker(c.form, initialNewOrderForm);
   const [confirmarSaida, setConfirmarSaida] = useState(false);
 
-  useEffect(() => {
-    if (!open || !sujo) return;
-    const aoSair = (e: BeforeUnloadEvent) => {
-      e.preventDefault();
-      e.returnValue = '';
-    };
-    window.addEventListener('beforeunload', aoSair);
-    return () => window.removeEventListener('beforeunload', aoSair);
-  }, [open, sujo]);
+  useGuardDeSaida(open && sujo);
 
   const fecharSemSalvar = () => {
     setConfirmarSaida(false);
@@ -129,20 +112,13 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
       </DialogContent>
     </Dialog>
 
-    <AlertDialog open={confirmarSaida} onOpenChange={setConfirmarSaida}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Descartar este pedido?</AlertDialogTitle>
-          <AlertDialogDescription>
-            Os dados preenchidos serao perdidos. Nada foi enviado para a Lalamove ainda.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Continuar preenchendo</AlertDialogCancel>
-          <AlertDialogAction onClick={fecharSemSalvar}>Descartar</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <ConfirmarDescarte
+      open={confirmarSaida}
+      onOpenChange={setConfirmarSaida}
+      onDescartar={fecharSemSalvar}
+      titulo="Descartar este pedido?"
+      descricao="Os dados preenchidos serao perdidos. Nada foi enviado para a Lalamove ainda."
+    />
     </>
   );
 }

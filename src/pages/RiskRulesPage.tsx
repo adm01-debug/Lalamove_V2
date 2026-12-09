@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
+import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 
 // FIELD_OPTIONS/OPERATOR_OPTIONS vêm de RiskRulesPage.dialogs (fonte única):
 // redeclarar aqui sombreava o import e deixava a tela e o formulário divergirem.
@@ -51,23 +53,46 @@ export function RiskRulesPage() {
   const [editingRule, setEditingRule] = useState<RiskRule | null>(null);
   const [deletingRuleId, setDeletingRuleId] = useState<string | null>(null);
   const [formData, setFormData] = useState<RiskRuleInput>(defaultFormData);
+  const [initialFormData, setInitialFormData] = useState<RiskRuleInput>(defaultFormData);
   const [nameError, setNameError] = useState<string | null>(null);
+  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
+
+  // UX-127: fecha o dialogo avisando quando ha dado digitado nao salvo.
+  const sujo = useDirtyTracker(formData, initialFormData);
+  useGuardDeSaida(sujo && isDialogOpen);
+
+  const pedirFechamento = () => {
+    if (sujo) {
+      setConfirmarDescarte(true);
+      return;
+    }
+    setIsDialogOpen(false);
+  };
+
+  const descartar = () => {
+    setConfirmarDescarte(false);
+    setIsDialogOpen(false);
+    setFormData(initialFormData);
+  };
 
   const handleOpenCreate = () => {
     setEditingRule(null);
     setFormData(defaultFormData);
+    setInitialFormData(defaultFormData);
     setIsDialogOpen(true);
   };
 
   const handleOpenEdit = (rule: RiskRule) => {
-    setEditingRule(rule);
-    setFormData({
+    const proximo: RiskRuleInput = {
       name: rule.name,
       description: rule.description || '',
       condition: rule.condition,
       score_impact: rule.score_impact,
       is_active: rule.is_active ?? undefined
-    });
+    };
+    setEditingRule(rule);
+    setFormData(proximo);
+    setInitialFormData(proximo);
     setIsDialogOpen(true);
   };
 
@@ -92,7 +117,7 @@ export function RiskRulesPage() {
         toast.success('Regra criada com sucesso');
       }
       setIsDialogOpen(false);
-    } catch (err) {
+    } catch {
       toast.error('Falha ao salvar regra');
     }
   };
@@ -105,7 +130,7 @@ export function RiskRulesPage() {
       toast.success('Regra removida com sucesso');
       setIsDeleteDialogOpen(false);
       setDeletingRuleId(null);
-    } catch (err) {
+    } catch {
       toast.error('Falha ao remover regra');
     }
   };
@@ -119,7 +144,7 @@ export function RiskRulesPage() {
       toast.success(rule.is_active ? 'Regra desativada' : 'Regra ativada', {
         description: `"${rule.name}" foi ${rule.is_active ? 'desativada' : 'ativada'}`
       });
-    } catch (err) {
+    } catch {
       toast.error('Falha ao atualizar regra');
     }
   };
@@ -311,7 +336,7 @@ export function RiskRulesPage() {
 
       <RiskRuleFormDialog
         open={isDialogOpen}
-        onOpenChange={setIsDialogOpen}
+        onOpenChange={(aberto) => (aberto ? setIsDialogOpen(true) : pedirFechamento())}
         editingRule={editingRule}
         formData={formData}
         setFormData={setFormData}
@@ -319,6 +344,12 @@ export function RiskRulesPage() {
         isPending={createMutation.isPending || updateMutation.isPending}
         nameError={nameError ?? undefined}
         onNameErrorClear={() => setNameError(null)}
+      />
+
+      <ConfirmarDescarte
+        open={confirmarDescarte}
+        onOpenChange={setConfirmarDescarte}
+        onDescartar={descartar}
       />
 
       <DeleteRuleConfirm
