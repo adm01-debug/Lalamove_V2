@@ -61,7 +61,7 @@ interface CapturedQuotation {
 
 test.describe('Novo pedido — autocomplete preenche a coordenada da cotação', () => {
   const session = getInjectedSession();
-  test.skip(!session, 'Sessão Supabase não injetada neste ambiente');
+  test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
 
   test('a coordenada escolhida no autocomplete chega ao corpo da cotação', async ({ page }) => {
     await restoreSession(page, session!);

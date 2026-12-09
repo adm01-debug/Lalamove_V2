@@ -25,9 +25,16 @@ type Violacao = {
   nodes: { target: string[] }[];
 };
 
+/**
+ * `@axe-core/playwright` tipa contra o `playwright-core` da raiz (1.62) e o
+ * `@playwright/test` instalado e 1.56: os tipos de `Page` divergem so na versao,
+ * a API que o axe usa existe nas duas. O cast evita 10 falsos erros de tipo.
+ */
+type OpcoesAxe = ConstructorParameters<typeof AxeBuilder>[0];
+
 /** Analisa a pagina e devolve so o que reprova, ja formatado para o log. */
 async function auditar(page: Page): Promise<string[]> {
-  const resultado = await new AxeBuilder({ page })
+  const resultado = await new AxeBuilder({ page: page as unknown as OpcoesAxe["page"] })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
   const graves = (resultado.violations as Violacao[]).filter((v) =>

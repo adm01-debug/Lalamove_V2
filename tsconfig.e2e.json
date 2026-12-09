@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    // Os specs importam o gateway dentro de `page.evaluate` por caminho absoluto
+    // (`/src/lib/geo-gateway.ts`), que e como o Vite serve o modulo no browser.
+    "allowImportingTsExtensions": true,
+    "paths": { "/src/*": ["./src/*"], "@/*": ["./src/*"] },
+    "types": ["node", "vite/client"],
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true
+  },
+  "include": ["e2e/**/*.ts", "playwright.config.ts", "e2e/quarantine.js"]
+}
