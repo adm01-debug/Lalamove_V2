@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { estadoSeExistir } from './helpers/papeis';
+import { rotasAcessiveisPor, rotasAcimaDe } from './helpers/rotas-inventario';
 
 /**
  * RBAC com sessão real por papel (etapa 185).
@@ -33,17 +34,57 @@ test.describe('RBAC — viewer autenticado', () => {
     await expect(page).not.toHaveURL(/\/auth/);
   });
 
-  for (const rotaDeAdmin of ['/security', '/roles']) {
-    test(`viewer é barrado em ${rotaDeAdmin}`, async ({ page }) => {
-      test.skip(!estadoViewer, motivoSemSessao);
-      await page.goto(rotaDeAdmin);
-      // Hierarquia default-deny: a rota exige admin, então o viewer nunca pode
-      // ver o conteúdo dela — ou o app manda para /unauthorized, ou a rota nem é
-      // montada. O que não pode acontecer é ele seguir logado na página.
-      await page.waitForLoadState('domcontentloaded');
-      await expect(page).not.toHaveURL(/\/auth/);
-      const url = new URL(page.url());
-      expect(url.pathname === '/unauthorized' || !url.pathname.startsWith(rotaDeAdmin)).toBeTruthy();
-    });
+  /**
+   * Etapa 60: a matriz vem do inventario de `src/App.tsx`. Antes o spec cobria 2
+   * rotas de admin; hoje cobra as 34 rotas de operator/manager/admin de uma vez,
+   * e o mesmo inventario alimenta o teste de anonimato em `rbac.e2e.ts`.
+   *
+   * O guard resolve o papel no cliente depois do primeiro render, entao esperamos
+   * ate 5s pela saida da rota proibida antes de acusar vazamento.
+   */
+  async function esperarSaidaDaRota(page: import('@playwright/test').Page, caminho: string) {
+    const prazo = Date.now() + 5_000;
+    while (Date.now() < prazo) {
+      const atual = new URL(page.url()).pathname;
+      if (atual === '/unauthorized' || !atual.startsWith(caminho)) return;
+      await page.waitForTimeout(250);
+    }
   }
+
+  test('viewer é barrado em toda rota acima do seu papel', async ({ page }) => {
+    test.skip(!estadoViewer, motivoSemSessao);
+    test.setTimeout(240_000);
+
+    const vazadas: string[] = [];
+    for (const rota of rotasAcimaDe('viewer')) {
+      await page.goto(rota.caminho);
+      await page.waitForLoadState('domcontentloaded');
+      await esperarSaidaDaRota(page, rota.caminho);
+      if (/\/auth/.test(page.url())) {
+        vazadas.push(`${rota.caminho} (caiu no /auth)`);
+        continue;
+      }
+      const atual = new URL(page.url()).pathname;
+      if (atual !== '/unauthorized' && atual.startsWith(rota.caminho)) {
+        vazadas.push(`${rota.caminho} (papel exigido: ${rota.papel})`);
+      }
+    }
+    expect(vazadas, 'rotas que o viewer acessou sem o papel exigido').toEqual([]);
+  });
+
+  test('viewer alcança todas as rotas do seu papel', async ({ page }) => {
+    test.skip(!estadoViewer, motivoSemSessao);
+    test.setTimeout(180_000);
+
+    const bloqueadas: string[] = [];
+    for (const rota of rotasAcessiveisPor('viewer')) {
+      await page.goto(rota.caminho);
+      await page.waitForLoadState('domcontentloaded');
+      const atual = new URL(page.url()).pathname;
+      if (/\/auth/.test(page.url()) || atual === '/unauthorized') {
+        bloqueadas.push(rota.caminho);
+      }
+    }
+    expect(bloqueadas, 'rotas de viewer que barraram o viewer').toEqual([]);
+  });
 });

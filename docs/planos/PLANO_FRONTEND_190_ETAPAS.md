@@ -360,7 +360,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** tela exibe "Você precisa do papel manager para /webhooks".
 
 ### 60 — [T] E2E de RBAC cobrindo as 57 rotas
-- [ ] `e2e/rbac.e2e.ts:19-28`: gerar `PROTECTED_ROUTES` a partir de um export tipado de `App.tsx` (lista de rotas) × 4 papéis; sessão via `storageState` por papel (fixtures em `e2e/fixtures/`).
+- [~] `e2e/rbac.e2e.ts:19-28`: gerar `PROTECTED_ROUTES` a partir de um export tipado de `App.tsx` (lista de rotas) × 4 papéis; sessão via `storageState` por papel (fixtures em `e2e/fixtures/`).  
+  **Parcial em 09/12/2026**: `PROTECTED_ROUTES` agora vem de `inventario/estado/rotas.json` (gerado de `App.tsx` por `scripts/inventario/gerar-rotas.mjs`, cobrado por `Guardas de perimetro`) — anonimato testado nas 47 rotas protegidas e `e2e/rbac-autenticado.e2e.ts` cobra a matriz completa do papel `viewer`. Faltam as credenciais `E2E_MANAGER_*`, `E2E_OPERATOR_*` e a matriz completa de `admin` (`e2e/helpers/papeis.ts` só declara admin, viewer e mfa).
 - **Evidência:** matriz 57 × 4 verde no CI (job `E2E (Playwright)`).
 
 ## Bloco 3 — Dados, erros e estados de tela (61–85)
@@ -1077,3 +1078,4 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 | 10/12/2026 | 113/190 | Etapa 90 entregue: as quatro listas que vinham inteiras do banco (motoristas, contatos, histórico de envios e o seletor de contato do pedido) passaram a pintar por levas, o que corta o DOM de centenas/900 itens para 20–50 e libera o resto ao rolar. Pedidos já paginavam no servidor. |
 | 09/12/2026 | 114/190 | Etapas 104 (dialogs de pedido carregados sob demanda), 108 (Header dividido em busca/notificacoes/usuario) e 41 (rota de descoberta `?contract=schema` nas 30 edges com contrato) entregues em PR. Etapa 41 responde o JSON Schema de v1/v2, versao default e deprecacao, com 404 `UNKNOWN_CONTRACT` nas 3 edges de sincronizacao interna; conversor proprio no lugar de `zod-to-json-schema`. |
 | 10/12/2026 | 114/190 | Etapa 114 entregue: todo `<Label>` do sistema está ligado ao seu controle — `htmlFor`/`id` nos campos de texto, `aria-labelledby` nos `Select`/`Switch`/`Slider` (que não são `labelable`) e `role="group"` + `aria-labelledby` nos grupos de checkbox. Clicar no rótulo agora foca/marca o campo, e o leitor de tela anuncia o nome de cada controle. |
+| 09/12/2026 | 114/190 | Etapa 60 entregue em parte: a matriz de RBAC saiu da lista escrita a mao e passou a derivar de `inventario/estado/rotas.json` (47 rotas protegidas de `App.tsx`). Verificado localmente: `npx playwright test rbac.e2e.ts` deu 49 passed, 2 skipped em 38,7s. |

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { ensureSignedOut, getInjectedSession, restoreSession, expectRedirectToAuth } from './helpers/auth';
+import { carregarRotasProtegidas } from './helpers/rotas-inventario';
 
 /**
  * Controle de acesso baseado em papéis (RBAC).
@@ -15,17 +16,9 @@ import { ensureSignedOut, getInjectedSession, restoreSession, expectRedirectToAu
  * Hierarquia de papéis: admin > manager > operator > viewer.
  */
 
-// Rotas protegidas representativas de cada nível de sensibilidade.
-const PROTECTED_ROUTES = [
-  '/',                       // dashboard (autenticado)
-  '/orders',                 // operator+
-  '/approvals',              // manager+
-  '/security',               // admin
-  '/roles',                  // admin
-  '/slo',                    // manager+
-  '/telemetria',             // admin
-  '/webhooks',               // manager+ e requireMFA
-];
+// Etapa 60: as rotas protegidas saem do inventario de `src/App.tsx`, nao de uma
+// lista a mao. Hoje sao 47 — a lista anterior cobria 8.
+const PROTECTED_ROUTES = carregarRotasProtegidas().map((rota) => rota.caminho);
 
 test.describe('RBAC — acesso não autenticado', () => {
   test.beforeEach(async ({ page }) => {
