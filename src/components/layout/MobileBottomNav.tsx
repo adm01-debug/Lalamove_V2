@@ -200,6 +200,7 @@ export function MobileBottomNav() {
                   {/* Badge */}
                   {item.badge !== undefined && item.badge > 0 && (
                     <div
+                      aria-hidden
                       className={cn(
                         "absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-xs font-bold animate-scale-in",
                         item.critical 

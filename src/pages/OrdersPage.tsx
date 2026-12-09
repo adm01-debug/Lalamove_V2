@@ -72,7 +72,7 @@ export function OrdersPage() {
     if (status !== 'ALL') newParams.set('status', status);
     else newParams.delete('status');
     newParams.set('page', '1');
-    setSearchParams(newParams);
+    setSearchParams(newParams, { replace: true });
   }, [searchParams, setSearchParams]);
 
   const setCurrentPage = useCallback((updater: number | ((prev: number) => number)) => {

@@ -432,14 +432,14 @@
   - Evidência: Sidebar.tsx:37 e MobileSidebar.tsx:184-186 já usam `matchPath({ path, end: false })` e abrem a categoria ativa (Sidebar.tsx:40) — N16 resolvido via etapa 54 do FRONTEND_190; falta ancestrais por parent (ex.: /alert-configurations não acende /alerts) e e2e
   - Falta: Ativo por ancestors da config + e2e /reports/advanced
 - **[media] Landmarks corretos e únicos** — ids: UX-104
-  - Evidência: Sidebar <aside aria-label='Menu lateral de navegação'> (Sidebar.tsx:102) e breadcrumbs com aria-label (smart-breadcrumbs.tsx:66,137) existem; mas role="main" redundante continua em AppLayout.tsx:338; <nav> sem aria-label em MobileBottomNav.tsx:170, MobileSidebar.tsx:223 e Sidebar.tsx:116; Sidebar.tsx:101 põe aria-expanded inválido num <aside>
-  - Falta: Remover role=main, nomear os 3 <nav>, tirar aria-expanded do <aside>
+  - Evidência: os três `<nav>` já estavam nomeados (`MobileBottomNav.tsx` "Navegação inferior", `Sidebar.tsx` "Navegação principal", `MobileSidebar.tsx` "Navegação principal (mobile)"), o `aria-expanded` inválido saiu do `<aside>` e foi para o `<Button>` que recolhe o menu, e o `<aside>` tem `aria-label`.
+  - **Resolvido**: removido o `role="main"` redundante do `<main id="main-content">` em `AppLayout.tsx` — um `<main>` já é landmark por si, e dois papéis no mesmo elemento confundem o leitor de tela. Prova: 61 testes de `src/components/layout` e `src/pages/__tests__` verdes; lint-ratchet 111/0 novas.
 - **[media] Ordem de foco no mobile / FAB** — ids: UX-105
   - Evidência: O FAB já vem depois do <nav> no DOM (MobileBottomNav.tsx:337-358 após :170), mas continua sem aria-label e sempre navega para /map (:353)
   - Falta: aria-label com a ação primária, FAB contextual (etapa 82) e teste de ordem de tabulação em /orders
 - **[media] Badge de contagem lido como texto** — ids: UX-108
-  - Evidência: Sidebar recolhida já põe a contagem no aria-label do link (Sidebar.tsx:68); bottom nav mostra só '99+' visual sem sr-only (MobileBottomNav.tsx:203-215); badge '9+' do recolhido sem aria-hidden (Sidebar.tsx:74)
-  - Falta: Texto sr-only com número real ('3 alertas não lidos') no bottom nav e aria-hidden no número truncado
+  - Evidência: a barra recolhida já levava a contagem no `aria-label` do link; no mobile o número truncado ('99+') chegava ao leitor de tela sem dizer de que se tratava.
+  - **Resolvido**: o item do bottom nav passa `aria-label` com a contagem real ("<Rótulo>, N pendências") e o número truncado virou `aria-hidden`; no `Sidebar.tsx` o badge '9+' da barra recolhida também ficou `aria-hidden` (a contagem real está no `aria-label` do link). Ver também UX-098.
 - **[media] Validação por passo** — ids: UX-119
   - Evidência: Validação antes da cotação já existe: isValid com telefones (NewOrderDialog.tsx:295-307) e 'if (!isValid) return' antes de chamar a edge (:373), poupando quota; serverFieldError leva o erro ao campo. Falta: não há passos, nem zod por passo, nem tooltip com a razão no botão
   - Falta: Schema por passo e botão Continuar com a razão do bloqueio (depende de UX-117)
@@ -450,8 +450,8 @@
   - Evidência: O diálogo não fecha durante o envio (ImportCSVDialog.tsx:184 'if (!importing)'), mas clicar no menu/F5 não é bloqueado (sem useBlocker/beforeunload)
   - Falta: Guarda de rota e beforeunload durante o envio
 - **[media] Filtros com replace, ações com push** — ids: UX-153
-  - Evidência: Busca digitada já usa replace (OrdersPage.tsx:52,57), mas troca de filtro de status faz push (setSearchParams(newParams) em :68); paginação push (:76) está correta. AlertsPage não conferida
-  - Falta: replace:true na troca de filtro em OrdersPage e AlertsPage
+  - Evidência: a busca digitada já usava `replace`; a troca de filtro de status empilhava histórico, então o Voltar exigia um clique por filtro testado em vez de sair da tela.
+  - **Resolvido**: `setStatusFilter` em `src/pages/OrdersPage.tsx` passou a usar `setSearchParams(newParams, { replace: true })`; a paginação continua com push (é navegação de verdade). `AlertsPage` não usa `searchParams` (o filtro é estado local), então não havia o que corrigir.
 - **[media] Resolução do destinatário (D1) — ordem pickup_contact → supplier (se auto_notify_supplier) → stop[0]** — ids: GM-059
   - Evidência: resolveGeoRecipient existe só em supabase/functions/_shared/phone.ts:95 e nos testes — grep não acha nenhum chamador em produção. O trigger usa COALESCE(o.pickup_contact_phone, stops[0].contact_phone) sem supplier (geo_foundation.sql:480-481) e o job-worker usa `order.pickup_contact_phone ?? order.supplier_contact` sem checar auto_notify_supplier (job-worker/index.ts:840-842). A regra 'fornecedor 
   - Falta: Ligar resolveGeoRecipient (ou equivalente SQL) no trigger/job-worker, respeitando auto_notify_supplier, e gerar alerta interno quando no_recipient.
