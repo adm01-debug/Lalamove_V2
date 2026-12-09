@@ -1143,16 +1143,16 @@
   - **Resolvido**: o mesmo `useAcessibilidadeDeRota` agenda `anunciar('<Tela> carregada')` com debounce de 400 ms no `#sr-announcer` (`useAnnounce`, `useAccessibility.tsx`), com `clearTimeout` no cleanup — navegação em sequência anuncia só a última tela, e título vazio não anuncia. Prova: `src/hooks/__tests__/useFocoDeRota.test.tsx` (casos "anuncia a tela depois do debounce", "sequencia anuncia so a ultima", "titulo vazio nao anuncia").
 - **[alta] NewOrderDialog como wizard de 4 passos** — ids: UX-117
   - Evidência: src/components/orders/NewOrderDialog.tsx:92 ainda 'type Step = 'form' | 'quoting' | 'quoted' | 'creating' | 'done''; arquivo cresceu para 1214 linhas; sem 'Passo 1 de 4'
-  - Falta: Separar step 1..4 de status idle/loading/error
+  - **Resolvido**: `src/components/orders/newOrder/passos.ts` declara os 4 passos (remetente, destinatario, rota e veiculo, extras e agendamento) com `bloqueio(c)` devolvendo a frase do que falta; `NewOrderFormView.tsx` mostra "Passo N de 4", barra de progresso, Voltar/Cancelar e, na ultima etapa, "Obter Cotacao". O `Step` de status (quoting/creating/done) continua no `useOrderSubmission` — etapas de formulario e status de rede nao se misturam. Prova: `src/components/orders/newOrder/__tests__/newOrderWizard.test.tsx` (4 casos de passos + 2 de render).
 - **[alta] Fechar o wizard pede confirmação quando há dado** — ids: UX-123
   - Evidência: NewOrderDialog.tsx:577 onOpenChange só protege 'quoting'/'creating' e chama resetForm() ao fechar; isDirty = 0 no repo
-  - Falta: isDirty + AlertDialog de confirmação ao clicar no backdrop
+  - **Resolvido**: `NewOrderDialog.tsx` compara o formulario com `initialNewOrderForm` via `useDirtyTracker`; fechar (X, backdrop, Esc ou Cancelar) com dado abre `<AlertDialog>` "Descartar este pedido?". Prova: `newOrderWizard.test.tsx` casos do `useDirtyTracker`.
 - **[alta] beforeunload para F5 e fechar a aba** — ids: UX-126
   - Evidência: grep 'beforeunload' em src = 0
-  - Falta: Listener beforeunload enquanto isDirty, dentro do hook da guarda
+  - **Resolvido**: `useEffect` em `NewOrderDialog.tsx` registra `beforeunload` enquanto `open && sujo`, com cleanup. Antes disso o `ImportCSVDialog` ja cobria o proprio fluxo (UX-135).
 - **[alta] isDirty real nos 5 formulários** — ids: UX-127
   - Evidência: grep 'isDirty|useDirtyTracker' em src = 0
-  - Falta: useDirtyTracker em NewOrderDialog, RiskRulesPage, AlertConfigurationsPage, MapsSettingsPage, IPWhitelist
+  - **Parcial**: `src/hooks/useDirtyTracker.ts` criado e ligado no `NewOrderDialog` (UX-123). Faltam `RiskRulesPage`, `AlertConfigurationsPage`, `MapsSettingsPage` e `IPWhitelist`.
 - **[alta] Aceite de falha: Mapbox 5xx → fallback Google em menos de 1 ciclo** — ids: MB-096
   - Evidência: failover.ts e failover.test.ts existem. Mas em produção fallback_provider='mapbox' (igual ao primário) em autocomplete, geocode, matrix, reverse, route, snap e static. Só tiles tem google (SQL geo_settings). Com um 5xx do Mapbox não haveria queda para o Google, ao contrário do que dizem docs/MAPBOX.md ('fallback_provider = google') e RUNBOOK_MAPBOX.md §3.
   - Falta: Ajustar fallback_provider=google nas funções que o Google atende (é dado de configuração, admin pela tela), simular um 5xx e registrar o log do gateway.
