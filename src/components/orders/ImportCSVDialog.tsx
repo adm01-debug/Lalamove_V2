@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo } from 'react';
+import { useState, useRef, useMemo, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -189,6 +189,19 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
     setCancelled(false);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
+
+  // UX-135: durante o envio, recarregar ou fechar a aba perde o andamento dos
+  // lotes sem nenhum aviso. `useBlocker` nao se aplica aqui (BrowserRouter, nao
+  // data router), entao a protecao e a do navegador.
+  useEffect(() => {
+    if (!importing) return;
+    const aoSair = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', aoSair);
+    return () => window.removeEventListener('beforeunload', aoSair);
+  }, [importing]);
 
   const handleCancel = () => {
     importAbort.current = true;
