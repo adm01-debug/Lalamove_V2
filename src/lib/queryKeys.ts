@@ -30,6 +30,7 @@ export const qk = {
   notifications: {
     all: () => ['notifications'] as const,
     history: () => ['notification-history'] as const,
+    order: (orderId: string) => ['notification-history', 'order', orderId] as const,
   },
   alerts: {
     active: () => ['active-alerts'] as const,

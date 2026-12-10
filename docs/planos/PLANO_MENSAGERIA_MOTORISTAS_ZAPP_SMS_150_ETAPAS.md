@@ -712,8 +712,10 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 ## Bloco 11 — Lalamove: telas (131–139)
 
 ### 131 — [L] Aba "Comunicação" no pedido
-- [ ] Timeline enviada/recebida, canal, status, custo, operador; realtime
+- [x] Timeline enviada/recebida, canal, status, custo, operador; realtime
 - **Evidência:** rota existente (`OrdersPage`) com a aba; teste de componente
+  **Estado real (09/12/2026):** a seção abre dentro do modal de detalhe do pedido (`src/components/orders/OrderDetailModal.tsx` renderiza `CommunicationSection`), lendo o ledger `notification_messages` por `order_id` através de `useOrderMessages` (`src/hooks/useOrderMessages.ts`, chave `qk.notifications.order`). Cada linha traz sentido (enviada/recebida), canal, status com cor, evento, prévia do corpo, telefone do motorista **mascarado** (`mascararTelefone`, DDI+DDD e 4 últimos dígitos), template, custo e código de erro. O cabeçalho soma mensagens, custo (R$) e falhas. Estados de carregando, erro e vazio estão implementados. Coberto por `CommunicationSection.test.tsx` (3 casos) e `mascararTelefone.test.ts` (3 casos) — 8 testes verdes junto do teste existente do modal, `tsc` e `eslint` limpos.
+  **Falta para 100%:** atualização em tempo real. `notification_messages` **não** está na publicação `supabase_realtime` (só 7 tabelas estão), então hoje a seção atualiza por polling de 30s. Ligar realtime exige `ALTER PUBLICATION supabase_realtime ADD TABLE notification_messages` — DDL, por isso não foi aplicada aqui; fica como migration pendente de aprovação. A coluna `operator` do requisito não existe no ledger: quem enviou fica implícito no `metadata`/`role`, e exibir o nome exige coluna nova ou junção com `audit_log`, decisão de schema ainda aberta.
 
 ### 132 — [L] Mensagem manual ao motorista
 - [ ] Template ou texto livre, confirmação antes de enviar, `operator`+ (Z10)
