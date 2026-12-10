@@ -10,7 +10,7 @@
 //
 // Projeto: lalamove-v2 (team juca1). A lista real vem de fora — este script NAO
 // toca a rede nem le segredo nenhum, so nomes:
-//   vercel --scope juca1 env ls lalamove-v2            # nomes, nao valores
+//   vercel --scope promo-brindes-2027 env ls lalamove-v2            # nomes, nao valores
 //   echo '["VITE_SUPABASE_URL","..."]' | node scripts/ci/vercel-env-baseline.mjs --stdin --target=production
 //      node scripts/ci/vercel-env-baseline.mjs --target=production --vars-file=vars.json
 //      node scripts/ci/vercel-env-baseline.mjs --target=production   # self-test do JSON
