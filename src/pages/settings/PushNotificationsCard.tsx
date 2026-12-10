@@ -63,7 +63,7 @@ export function PushNotificationsCard({
             </div>
           </div>
           {pushPermission === 'granted' && (
-            <Switch checked={pushSettings.enabled} onCheckedChange={togglePushEnabled} />
+            <Switch aria-label="Notificações push" checked={pushSettings.enabled} onCheckedChange={togglePushEnabled} />
           )}
         </div>
       </CardHeader>

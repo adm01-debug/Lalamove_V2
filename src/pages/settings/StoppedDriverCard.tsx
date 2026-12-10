@@ -35,6 +35,7 @@ export function StoppedDriverCard({ settings, onUpdate }: StoppedDriverCardProps
             </div>
           </div>
           <Switch
+            aria-label="Alerta de motorista parado"
             checked={settings.stopped_alert_enabled}
             onCheckedChange={(checked) => onUpdate('stopped_alert_enabled', checked)}
           />
@@ -49,7 +50,7 @@ export function StoppedDriverCard({ settings, onUpdate }: StoppedDriverCardProps
                 <Label htmlFor="stopped-warning" className="text-sm font-medium">Tempo para alerta de aviso</Label>
                 <Badge variant="warning" className="font-mono">{settings.stopped_alert_minutes} min</Badge>
               </div>
-              <Slider id="stopped-warning" value={[settings.stopped_alert_minutes]} onValueChange={([value]) => onUpdate('stopped_alert_minutes', value)} min={1} max={30} step={1} className="w-full" />
+              <Slider id="stopped-warning" aria-label="Tempo para alerta de aviso" value={[settings.stopped_alert_minutes]} onValueChange={([value]) => onUpdate('stopped_alert_minutes', value)} min={1} max={30} step={1} className="w-full" />
               <p className="text-xs text-muted-foreground">Um alerta de aviso será enviado após o motorista ficar parado por este tempo</p>
             </div>
             <div className="space-y-3">
@@ -57,7 +58,7 @@ export function StoppedDriverCard({ settings, onUpdate }: StoppedDriverCardProps
                 <Label htmlFor="stopped-critical" className="text-sm font-medium">Tempo para alerta crítico</Label>
                 <Badge variant="destructive" className="font-mono">{settings.stopped_critical_minutes} min</Badge>
               </div>
-              <Slider id="stopped-critical" value={[settings.stopped_critical_minutes]} onValueChange={([value]) => onUpdate('stopped_critical_minutes', value)} min={settings.stopped_alert_minutes + 1} max={60} step={1} className="w-full" />
+              <Slider id="stopped-critical" aria-label="Tempo para alerta crítico" value={[settings.stopped_critical_minutes]} onValueChange={([value]) => onUpdate('stopped_critical_minutes', value)} min={settings.stopped_alert_minutes + 1} max={60} step={1} className="w-full" />
               <p className="text-xs text-muted-foreground">O alerta será escalado para crítico após este tempo</p>
             </div>
           </div>
