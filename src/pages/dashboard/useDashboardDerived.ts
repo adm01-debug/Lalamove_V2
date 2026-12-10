@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { useRecentOrders } from '@/hooks/useRecentOrders';
 
+import { RISK_HIGH_FROM } from '@/lib/riskLevel';
 import type { Alert, DashboardStats, DriverApproval } from '@/types';
 import { defaultStats } from './constants';
 
@@ -50,8 +51,8 @@ export function useDashboardDerived({
 
   // Compute dynamic counts from real data
   const highRiskDriversCount = useMemo(() => {
-    // Count drivers with HIGH/CRITICAL risk from approval queue
-    return approvals.filter((a) => a.riskScore >= 70).length;
+    // Faixa unica (docs/agentes/regras-dominio.md): score vai de 0 a 10, nao de 0 a 100.
+    return approvals.filter((a) => a.riskScore >= RISK_HIGH_FROM).length;
   }, [approvals]);
 
   const nearSLACount = useMemo(() => {
