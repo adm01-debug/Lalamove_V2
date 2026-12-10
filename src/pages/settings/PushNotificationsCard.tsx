@@ -90,10 +90,10 @@ export function PushNotificationsCard({
           <div className="space-y-4">
             <div className="flex items-center justify-between p-4 rounded-xl bg-muted/30 border border-border/50">
               <div className="space-y-0.5">
-                <Label className="text-sm font-medium" id="push-apenas-alertas-criticos">Apenas alertas críticos</Label>
+                <Label className="text-sm font-medium">Apenas alertas críticos</Label>
                 <p className="text-xs text-muted-foreground">Receber notificações apenas para prioridade CRÍTICO e URGENTE</p>
               </div>
-              <Switch aria-labelledby="push-apenas-alertas-criticos" checked={pushSettings.criticalOnly} onCheckedChange={togglePushCriticalOnly} />
+              <Switch checked={pushSettings.criticalOnly} onCheckedChange={togglePushCriticalOnly} />
             </div>
             <div className="flex items-center gap-3">
               <Button variant="outline" size="sm" onClick={handleTestNotification} className="gap-2" disabled={!pushSettings.enabled}>

@@ -67,8 +67,6 @@ function ProfilePage() {
   const [editName, setEditName] = useState<string>(initialName);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [nameError, setNameError] = useState<string | null>(null);
-  const nameErrorId = `${nameInputId}-error`;
 
   // Reage a mudanças no user (ex: após salvar)
   useEffect(() => {
@@ -85,17 +83,15 @@ function ProfilePage() {
 
   const handleCancel = () => {
     setEditName(displayName);
-    setNameError(null);
     setIsEditing(false);
   };
 
   const handleSave = async () => {
     const trimmedName = editName.trim();
     if (!trimmedName) {
-      setNameError('O nome não pode estar vazio');
+      toast.error('O nome não pode estar vazio');
       return;
     }
-    setNameError(null);
     if (trimmedName === displayName) {
       setIsEditing(false);
       return;
@@ -159,12 +155,7 @@ function ProfilePage() {
                       <Input
                         id={nameInputId}
                         value={editName}
-                        onChange={(e) => {
-                          setEditName(e.target.value);
-                          if (nameError) setNameError(null);
-                        }}
-                        aria-invalid={Boolean(nameError)}
-                        aria-describedby={nameError ? nameErrorId : undefined}
+                        onChange={(e) => setEditName(e.target.value)}
                         disabled={isSaving}
                         maxLength={80}
                         ref={nameInputRef}
@@ -212,11 +203,6 @@ function ProfilePage() {
                         <Edit2 className="w-3.5 h-3.5" />
                       </Button>
                     </div>
-                  )}
-                  {nameError && (
-                    <p id={nameErrorId} role="alert" className="mt-1 text-xs text-destructive">
-                      {nameError}
-                    </p>
                   )}
                 </div>
               </div>
@@ -473,7 +459,6 @@ function ProfilePage() {
           <Input
             id={renameInputId}
             aria-label="Novo nome do dispositivo"
-            aria-describedby={`${renameInputId}-hint`}
             value={renaming?.name ?? ''}
             onChange={(e) => setRenaming((atual) => (atual ? { ...atual, name: e.target.value } : atual))}
             onKeyDown={(e) => { if (e.key === 'Enter' && !isRenaming) confirmRename(); }}
@@ -482,9 +467,6 @@ function ProfilePage() {
             ref={renameInputRef}
             placeholder="Ex.: Notebook da operação"
           />
-          <p id={`${renameInputId}-hint`} className="text-xs text-muted-foreground">
-            Até 80 caracteres. Enter salva, Esc fecha.
-          </p>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setRenaming(null)} disabled={isRenaming}>
               Cancelar

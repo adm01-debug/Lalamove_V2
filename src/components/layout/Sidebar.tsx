@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate, matchPath } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft,
   ChevronDown,
@@ -116,8 +117,10 @@ export function Sidebar() {
         )}
       >
         {active && (
-          <div
+          <motion.div
+            layoutId="activeIndicator"
             className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full bg-primary"
+            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
           />
         )}
         <div
@@ -128,13 +131,18 @@ export function Sidebar() {
         >
           <item.icon className="w-4 h-4" />
         </div>
-        {!collapsed && (
-          <span
-            className="flex-1 text-sm font-medium truncate animate-fade-in"
-          >
-            {item.label}
-          </span>
-        )}
+        <AnimatePresence>
+          {!collapsed && (
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="flex-1 text-sm font-medium truncate"
+            >
+              {item.label}
+            </motion.span>
+          )}
+        </AnimatePresence>
         {!collapsed && badgeCount > 0 && (
           <BounceBadge count={badgeCount} variant={getBadgeVariant(item.badgeType)} />
         )}
@@ -206,20 +214,27 @@ export function Sidebar() {
       <div className="relative z-10 flex flex-col h-full">
         {/* Logo */}
         <div className="flex items-center gap-3 px-5 h-16 border-b border-border/30">
-          <div
-            className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary/30 to-accent/20 border border-primary/20 transition-transform duration-200 hover:scale-105"
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary/30 to-accent/20 border border-primary/20"
           >
             <Truck className="w-5 h-5 text-primary" />
-          </div>
-          {!collapsed && (
-            <div className="animate-fade-in">
-              <div className="flex items-center gap-1.5">
-                <h1 className="font-bold text-foreground text-lg">Lalamove</h1>
-                <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
-              </div>
-              <p className="text-xs text-muted-foreground">Intelligence Hub</p>
-            </div>
-          )}
+          </motion.div>
+          <AnimatePresence>
+            {!collapsed && (
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10 }}
+              >
+                <div className="flex items-center gap-1.5">
+                  <h1 className="font-bold text-foreground text-lg">Lalamove</h1>
+                  <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
+                </div>
+                <p className="text-xs text-muted-foreground">Intelligence Hub</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Nav */}
@@ -248,19 +263,18 @@ export function Sidebar() {
                 >
                   <CategoryIcon className="w-4 h-4" />
                   <span className="flex-1 text-left text-sm font-medium">{category.label}</span>
-                  <ChevronDown
-                    className={cn(
-                      'w-4 h-4 transition-transform duration-200',
-                      isOpen && 'rotate-180',
-                    )}
-                  />
+                  <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
+                    <ChevronDown className="w-4 h-4" />
+                  </motion.div>
                 </CollapsibleTrigger>
                 <CollapsibleContent>
-                  <div
+                  <motion.div
                     className="ml-2 pl-3 border-l border-border/50 mt-1 space-y-0.5"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                   >
                     {category.items.map(renderMenuItem)}
-                  </div>
+                  </motion.div>
                 </CollapsibleContent>
               </Collapsible>
             );
@@ -300,8 +314,10 @@ export function Sidebar() {
                           {getUserInitials()}
                         </AvatarFallback>
                       </Avatar>
-                      <span
-                        className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-success border-2 border-background animate-scale-in"
+                      <motion.span
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-success border-2 border-background"
                       />
                     </div>
                     <div className="flex-1 text-left min-w-0">
@@ -338,17 +354,24 @@ export function Sidebar() {
                 aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
                 className="w-full justify-center bg-secondary/30 hover:bg-secondary/50 rounded-lg"
               >
-                <ChevronLeft
-                  className={cn(
-                    'w-4 h-4 transition-transform duration-300',
-                    collapsed && 'rotate-180',
+                <motion.div
+                  animate={{ rotate: collapsed ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </motion.div>
+                <AnimatePresence>
+                  {!collapsed && (
+                    <motion.span
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      className="ml-2 text-sm"
+                    >
+                      Recolher
+                    </motion.span>
                   )}
-                />
-                {!collapsed && (
-                  <span className="ml-2 text-sm animate-fade-in">
-                    Recolher
-                  </span>
-                )}
+                </AnimatePresence>
               </Button>
             </TooltipTrigger>
             {collapsed && (

@@ -1,39 +1,501 @@
+import { useState, useCallback, useMemo } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { AlertTriangle, RefreshCw, Sparkles, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
+import { useUndoableAction } from '@/components/ui/undo-toast';
+import { toast } from 'sonner';
+import { showUndoToast } from '@/hooks/useGlobalUndo';
+import { exportToCSV } from '@/lib/exportUtils';
+import { createSwipeAction } from '@/components/ui/swipeable-list';
+import {
+  CheckCircle2 as ApproveIcon,
+  Ban as BlockIcon,
+  Shield as ShieldIcon,
+  Trash2 as TrashIcon,
+} from 'lucide-react';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
-import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
-import { AdvancedFilters, defaultFilters } from '@/components/drivers/AdvancedFilters';
+import {
+  defaultFilters,
+  AdvancedFilters,
+  type DriverFilters,
+} from '@/components/drivers/AdvancedFilters';
 import { BulkActions, SelectAllHeader } from '@/components/drivers/BulkActions';
-import { DriverProfileModal } from '@/components/drivers/DriverProfileModal';
+import { Users, AlertTriangle, Sparkles, RefreshCw } from 'lucide-react';
+import { filtrosDaUrl, filtrosParaUrl } from '@/lib/driverFiltersUrl';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useListaProgressiva } from '@/hooks/useListaProgressiva';
+import {
+  useDrivers,
+  useApproveDriver,
+  useBlockDriver,
+  useAddToWhitelist,
+  useAddToBlacklist,
+  useRemoveFromWhitelist,
+  useRemoveFromBlacklist,
+  DriverWithIncidents,
+  restaurarEstadoMotorista,
+} from '@/hooks/useDrivers';
 import { cn } from '@/lib/utils';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useQueryClient } from '@tanstack/react-query';
+import type { DriverStatus } from '@/types';
+import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
+import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
 import { DriverCard } from './drivers/DriverCard';
+import { DriverProfileModal } from '@/components/drivers/DriverProfileModal';
 import { DriverConfirmDialog } from './drivers/DriverConfirmDialog';
 import { DriverStatsCards } from './drivers/DriverStatsCards';
-import { LoadingSkeleton } from './drivers/LoadingSkeleton';
-import { statusLabels } from './drivers/statusLabels';
-import { useDriversPageController } from './drivers/useDriversPageController';
-import type { DriverStatus } from '@/types';
+import { qk } from '@/lib/queryKeys';
+
+
+const statusLabels: Record<DriverStatus, string> = {
+  APPROVED: 'Aprovado',
+  PENDING_APPROVAL: 'Pendente',
+  BLOCKED: 'Bloqueado',
+  WHITELIST: 'Whitelist',
+  BLACKLIST: 'Blacklist',
+};
+
+function LoadingSkeleton() {
+  return (
+    <div className="h-full flex flex-col gap-4 p-4 md:p-6">
+      <div className="flex items-center gap-4">
+        <Skeleton className="w-12 h-12 rounded-xl" />
+        <div className="space-y-2">
+          <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-4 w-64" />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {[1, 2, 3, 4].map((i) => (
+          <Card key={i} variant="glass">
+            <CardContent className="p-4">
+              <Skeleton className="h-16 w-full" />
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <Card variant="glass">
+        <CardContent className="p-4">
+          <Skeleton className="h-10 w-full" />
+        </CardContent>
+      </Card>
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        {[1, 2, 3, 4, 5, 6].map((i) => (
+          <Card key={i} variant="glass">
+            <CardContent className="p-4 space-y-4">
+              <div className="flex gap-4">
+                <Skeleton className="w-16 h-16 rounded-xl" />
+                <div className="flex-1 space-y-2">
+                  <Skeleton className="h-5 w-32" />
+                  <Skeleton className="h-4 w-24" />
+                </div>
+              </div>
+              <Skeleton className="h-20 w-full" />
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function DriversPage() {
-  const {
-    searchQuery, setSearchQuery, statusFilter, setStatusFilter,
-    dialogOpen, setDialogOpen, profileDriver, setProfileDriver,
-    dialogType, selectedDriver, reasonText, setReasonText,
-    lastUpdated, isFetching, handleRefresh,
-    advancedFilters, setAdvancedFilters, activeFilterCount, stats,
-    isLoading, error, refetch,
-    selectedIds, setSelectedIds, toggleSelected, filteredDrivers,
-    listaProgressiva, sentinelaRef, bulkProcessing,
-    handleBulkApprove, handleBulkBlock, handleBulkWhitelist, handleBulkBlacklist,
-    handleBulkExport, approveMutation, blockMutation,
-    addWhitelistMutation, addBlacklistMutation,
-    removeWhitelistMutation, removeBlacklistMutation,
-    getSwipeActions, openDialog, handleDialogConfirm,
-  } = useDriversPageController();
+  const [searchQuery, setSearchQuery] = useState('');
+  // Etapa 534: a busca fuzzy roda 300 ms depois da ultima tecla.
+  const debouncedSearchQuery = useDebouncedValue(searchQuery, 300);
+  const [statusFilter, setStatusFilter] = useSearchParamsState<DriverStatus | 'ALL'>('status', 'ALL');
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [profileDriver, setProfileDriver] = useState<DriverWithIncidents | null>(null);
+  const [dialogType, setDialogType] = useState<'whitelist' | 'blacklist' | 'block'>('whitelist');
+  const [selectedDriver, setSelectedDriver] = useState<DriverWithIncidents | null>(null);
+  const [reasonText, setReasonText] = useState('');
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  // Os filtros avancados tambem vao para a URL: link copiado abre a mesma visao.
+  const [filtrosUrl, setFiltrosUrl] = useSearchParamsState<string>('filtros', '');
+  const advancedFilters = useMemo(() => filtrosDaUrl(filtrosUrl), [filtrosUrl]);
+  const setAdvancedFilters = useCallback(
+    (proximo: DriverFilters) => setFiltrosUrl(filtrosParaUrl(proximo)),
+    [setFiltrosUrl],
+  );
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkProcessing, setBulkProcessing] = useState(false);
+
+  const queryClient = useQueryClient();
+  const { data: drivers, isLoading, error, isFetching, refetch } = useDrivers();
+  const approveMutation = useApproveDriver();
+  const blockMutation = useBlockDriver();
+  const addWhitelistMutation = useAddToWhitelist();
+  const addBlacklistMutation = useAddToBlacklist();
+  const removeWhitelistMutation = useRemoveFromWhitelist();
+  const removeBlacklistMutation = useRemoveFromBlacklist();
+
+  const handleRefresh = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
+    setLastUpdated(new Date());
+  }, [queryClient]);
+
+  // Acao em massa (BulkActions). A selecao sobrevive a troca de filtro de
+  // proposito: quem marca 30 e depois filtra por status nao perde a escolha.
+  const toggleSelected = useCallback((id: string, checked: boolean) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (checked) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }, []);
+
+  const selectedDrivers = useMemo(
+    () => (drivers || []).filter((d) => selectedIds.has(d.id)),
+    [drivers, selectedIds],
+  );
+
+  // Roda as mutations em sequencia e so limpa a selecao no fim: limpar antes
+  // esvaziava `selectedDrivers` no meio e as restantes nunca eram processadas.
+  const runBulk = useCallback(
+    async (acao: (id: string) => Promise<unknown>, rotulo: string) => {
+      const alvos = [...selectedDrivers];
+      setBulkProcessing(true);
+      const aplicados: DriverWithIncidents[] = [];
+      let falhas = 0;
+      for (const d of alvos) {
+        try {
+          await acao(d.id);
+          aplicados.push(d);
+        } catch {
+          falhas += 1;
+        }
+      }
+      setBulkProcessing(false);
+      setSelectedIds(new Set());
+      if (falhas > 0) {
+        toast.warning(
+          `${alvos.length - falhas} de ${alvos.length} motorista(s) ${rotulo}; ${falhas} falharam.`,
+        );
+      } else {
+        toast.success(`${alvos.length} motorista(s) ${rotulo}.`);
+      }
+      // Etapa 152: um lote de 60 motoristas e destrutivo demais para nao ter volta.
+      if (aplicados.length > 0) {
+        showUndoToast(
+          `lote-${aplicados[0].id}-${Date.now()}`,
+          `${aplicados.length} motorista(s) ${rotulo}`,
+          async () => {
+            for (const d of aplicados) await restaurarEstadoMotorista(d);
+            await queryClient.invalidateQueries({ queryKey: qk.drivers.all() });
+            toast.success(`${aplicados.length} alteração(ões) desfeita(s).`);
+          },
+          undefined,
+          10000,
+        );
+      }
+    },
+    [selectedDrivers, queryClient],
+  );
+
+  const handleBulkApprove = useCallback(
+    () => runBulk((id) => approveMutation.mutateAsync(id), 'aprovado(s)'),
+    [runBulk, approveMutation],
+  );
+
+  const handleBulkBlock = useCallback(
+    (reason: string) =>
+      runBulk(
+        (id) => blockMutation.mutateAsync({ id, reason: reason || 'Bloqueio em massa' }),
+        'bloqueado(s)',
+      ),
+    [runBulk, blockMutation],
+  );
+
+  const handleBulkWhitelist = useCallback(
+    (reason: string) =>
+      runBulk(
+        (id) => addWhitelistMutation.mutateAsync({ id, reason: reason || 'Whitelist em massa' }),
+        'adicionado(s) à whitelist',
+      ),
+    [runBulk, addWhitelistMutation],
+  );
+
+  const handleBulkBlacklist = useCallback(
+    (reason: string) =>
+      runBulk(
+        (id) => addBlacklistMutation.mutateAsync({ id, reason: reason || 'Blacklist em massa' }),
+        'adicionado(s) à blacklist',
+      ),
+    [runBulk, addBlacklistMutation],
+  );
+
+  const handleBulkExport = useCallback(() => {
+    exportToCSV(
+      selectedDrivers.map((d) => ({
+        id: d.id,
+        nome: d.name,
+        telefone: d.phone ?? '',
+        placa: d.vehiclePlate ?? '',
+        status: d.status,
+        entregas: d.totalDeliveries,
+        concluidas: d.completedDeliveries,
+      })),
+      'motoristas-selecionados',
+    );
+  }, [selectedDrivers]);
+
+  const driverSearchKeys = useMemo(() => ['name', 'phone', 'vehiclePlate'], []);
+  const driverSearchResults = useFuseSearchWithMatches(
+    drivers || [],
+    driverSearchKeys,
+    debouncedSearchQuery,
+  );
+
+  const filteredDrivers = useMemo(() => {
+    const driversToFilter = debouncedSearchQuery.trim()
+      ? driverSearchResults.map((r) => ({ ...r.item, _matches: r.matches }))
+      : drivers || [];
+    return driversToFilter.filter((driver) => {
+      const matchesStatus = statusFilter === 'ALL' || driver.status === statusFilter;
+      const matchesRiskScore =
+        driver.riskScore >= advancedFilters.riskScoreRange[0] &&
+        driver.riskScore <= advancedFilters.riskScoreRange[1];
+      const matchesRating =
+        driver.rating >= advancedFilters.ratingRange[0] &&
+        driver.rating <= advancedFilters.ratingRange[1];
+      const matchesMinDeliveries = driver.totalDeliveries >= advancedFilters.minDeliveries;
+      const matchesMaxDeliveries =
+        advancedFilters.maxDeliveries === null ||
+        driver.totalDeliveries <= advancedFilters.maxDeliveries;
+      const matchesVehicle =
+        advancedFilters.vehicleTypes.length === 0 ||
+        advancedFilters.vehicleTypes.includes(driver.vehicleType);
+      const matchesIncidents =
+        advancedFilters.hasIncidents === null ||
+        (advancedFilters.hasIncidents ? driver.incidentCount > 0 : driver.incidentCount === 0);
+      const matchesWhitelist =
+        advancedFilters.isWhitelisted === null ||
+        advancedFilters.isWhitelisted === driver.whitelisted;
+      const matchesBlacklist =
+        advancedFilters.isBlacklisted === null ||
+        advancedFilters.isBlacklisted === driver.blacklisted;
+      return (
+        matchesStatus &&
+        matchesRiskScore &&
+        matchesRating &&
+        matchesMinDeliveries &&
+        matchesMaxDeliveries &&
+        matchesVehicle &&
+        matchesIncidents &&
+        matchesWhitelist &&
+        matchesBlacklist
+      );
+    });
+  }, [drivers, driverSearchResults, debouncedSearchQuery, statusFilter, advancedFilters]);
+
+  // Etapa 90: a lista vem inteira do banco. Renderizar todos os cards de uma vez
+  // montava centenas de cards com swipe e tooltip antes de o usuario ver o primeiro.
+  const [listaProgressiva, sentinelaRef] = useListaProgressiva(filteredDrivers.length);
+
+  // Quantos filtros avançados saíram do padrão — alimenta o badge do card.
+  const activeFilterCount = useMemo(() => {
+    const d = defaultFilters;
+    let n = 0;
+    if (
+      advancedFilters.riskScoreRange[0] !== d.riskScoreRange[0] ||
+      advancedFilters.riskScoreRange[1] !== d.riskScoreRange[1]
+    )
+      n++;
+    if (
+      advancedFilters.ratingRange[0] !== d.ratingRange[0] ||
+      advancedFilters.ratingRange[1] !== d.ratingRange[1]
+    )
+      n++;
+    if (advancedFilters.minDeliveries !== d.minDeliveries) n++;
+    if (advancedFilters.maxDeliveries !== d.maxDeliveries) n++;
+    if (advancedFilters.vehicleTypes.length > 0) n++;
+    if (advancedFilters.hasIncidents !== null) n++;
+    if (advancedFilters.isWhitelisted !== null) n++;
+    if (advancedFilters.isBlacklisted !== null) n++;
+    return n;
+  }, [advancedFilters]);
+
+  const stats = useMemo(
+    () => ({
+      total: drivers?.length || 0,
+      approved: drivers?.filter((d) => d.status === 'APPROVED').length || 0,
+      pending: drivers?.filter((d) => d.status === 'PENDING_APPROVAL').length || 0,
+      blocked:
+        drivers?.filter((d) => d.status === 'BLOCKED' || d.status === 'BLACKLIST').length || 0,
+    }),
+    [drivers],
+  );
+
+  const { execute: executeWithUndo } = useUndoableAction<string>();
+
+  const handleSwipeApprove = useCallback(
+    (driverId: string) => {
+      const driver = drivers?.find((d) => d.id === driverId);
+      if (!driver) return;
+      executeWithUndo({
+        action: async () => {
+          approveMutation.mutate(driverId);
+          return driverId;
+        },
+        undo: async () => {
+          blockMutation.mutate({ id: driverId, reason: 'Aprovação desfeita' });
+        },
+        description: `Motorista ${driver.name} aprovado`,
+      });
+    },
+    [drivers, approveMutation, blockMutation, executeWithUndo],
+  );
+
+  const handleSwipeBlock = useCallback(
+    (driverId: string) => {
+      const driver = drivers?.find((d) => d.id === driverId);
+      if (!driver) return;
+      executeWithUndo({
+        action: async () => {
+          blockMutation.mutate({ id: driverId, reason: 'Bloqueado via swipe' });
+          return driverId;
+        },
+        undo: async () => {
+          approveMutation.mutate(driverId);
+        },
+        description: `Motorista ${driver.name} bloqueado`,
+      });
+    },
+    [drivers, blockMutation, approveMutation, executeWithUndo],
+  );
+
+  const handleSwipeWhitelist = useCallback(
+    (driverId: string) => {
+      const driver = drivers?.find((d) => d.id === driverId);
+      if (!driver) return;
+      executeWithUndo({
+        action: async () => {
+          addWhitelistMutation.mutate({ id: driverId, reason: 'Adicionado via swipe' });
+          return driverId;
+        },
+        undo: async () => {
+          removeWhitelistMutation.mutate(driverId);
+        },
+        description: `${driver.name} adicionado à Whitelist`,
+      });
+    },
+    [drivers, addWhitelistMutation, removeWhitelistMutation, executeWithUndo],
+  );
+
+  const handleSwipeBlacklist = useCallback(
+    (driverId: string) => {
+      const driver = drivers?.find((d) => d.id === driverId);
+      if (!driver) return;
+      executeWithUndo({
+        action: async () => {
+          addBlacklistMutation.mutate({ id: driverId, reason: 'Adicionado via swipe' });
+          return driverId;
+        },
+        undo: async () => {
+          removeBlacklistMutation.mutate(driverId);
+        },
+        description: `${driver.name} adicionado à Blacklist`,
+      });
+    },
+    [drivers, addBlacklistMutation, removeBlacklistMutation, executeWithUndo],
+  );
+
+  const getSwipeActions = useCallback(
+    (driver: DriverWithIncidents) => {
+      const leftActions: ReturnType<typeof createSwipeAction>[] = [];
+      const rightActions: ReturnType<typeof createSwipeAction>[] = [];
+      if (driver.status === 'PENDING_APPROVAL') {
+        leftActions.push(
+          createSwipeAction(
+            'approve',
+            'Aprovar',
+            <ApproveIcon className="w-5 h-5" />,
+            'success',
+            () => handleSwipeApprove(driver.id),
+          ),
+        );
+        rightActions.push(
+          createSwipeAction(
+            'block',
+            'Bloquear',
+            <BlockIcon className="w-5 h-5" />,
+            'destructive',
+            () => handleSwipeBlock(driver.id),
+          ),
+        );
+      } else if (driver.status === 'APPROVED') {
+        leftActions.push(
+          createSwipeAction(
+            'whitelist',
+            'Whitelist',
+            <ShieldIcon className="w-5 h-5" />,
+            'success',
+            () => handleSwipeWhitelist(driver.id),
+          ),
+        );
+        rightActions.push(
+          createSwipeAction(
+            'blacklist',
+            'Blacklist',
+            <BlockIcon className="w-5 h-5" />,
+            'destructive',
+            () => handleSwipeBlacklist(driver.id),
+          ),
+        );
+      } else if (driver.status === 'WHITELIST') {
+        rightActions.push(
+          createSwipeAction('remove', 'Remover', <TrashIcon className="w-5 h-5" />, 'warning', () =>
+            removeWhitelistMutation.mutate(driver.id),
+          ),
+        );
+      } else if (driver.status === 'BLACKLIST') {
+        leftActions.push(
+          createSwipeAction(
+            'remove',
+            'Remover',
+            <ShieldIcon className="w-5 h-5" />,
+            'success',
+            () => removeBlacklistMutation.mutate(driver.id),
+          ),
+        );
+      }
+      return { leftActions, rightActions };
+    },
+    [
+      handleSwipeApprove,
+      handleSwipeBlock,
+      handleSwipeWhitelist,
+      handleSwipeBlacklist,
+      removeWhitelistMutation,
+      removeBlacklistMutation,
+    ],
+  );
+
+  const openDialog = (type: 'whitelist' | 'blacklist' | 'block', driver: DriverWithIncidents) => {
+    setDialogType(type);
+    setSelectedDriver(driver);
+    setReasonText('');
+    setDialogOpen(true);
+  };
+
+  const handleDialogConfirm = () => {
+    if (!selectedDriver) return;
+    if (dialogType === 'whitelist')
+      addWhitelistMutation.mutate({ id: selectedDriver.id, reason: reasonText });
+    else if (dialogType === 'blacklist')
+      addBlacklistMutation.mutate({
+        id: selectedDriver.id,
+        reason: reasonText || 'Sem motivo informado',
+      });
+    else if (dialogType === 'block')
+      blockMutation.mutate({ id: selectedDriver.id, reason: reasonText });
+    setDialogOpen(false);
+  };
 
   if (isLoading) return <LoadingSkeleton />;
   if (error)
@@ -294,4 +756,3 @@ export function DriversPage() {
     </PullToRefresh>
   );
 }
-

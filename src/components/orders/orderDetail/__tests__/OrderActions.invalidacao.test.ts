@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const fonte = readFileSync(
-  resolve(process.cwd(), 'src/components/orders/orderDetail/useOrderActionsController.ts'),
+  resolve(process.cwd(), 'src/components/orders/orderDetail/OrderActions.tsx'),
   'utf8',
 );
 

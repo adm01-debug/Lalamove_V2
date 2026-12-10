@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { SERVICE_CATALOG } from '@/lib/lalamoveCatalog';
@@ -19,11 +18,10 @@ export function SpecialRequestsSection({
   availableSpecialRequests,
   onToggle,
 }: SpecialRequestsSectionProps) {
-  const uid = useId();
   return (
-    <div className="space-y-2" role="group" aria-labelledby={`${uid}-special`}>
+    <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <Label id={`${uid}-special`} className="text-xs font-semibold">Solicitações Especiais</Label>
+        <Label className="text-xs font-semibold">Solicitações Especiais</Label>
         <span className="text-xs text-muted-foreground">
           {availableSpecialRequests.length} disponíveis para {SERVICE_CATALOG[activeService].label}
         </span>

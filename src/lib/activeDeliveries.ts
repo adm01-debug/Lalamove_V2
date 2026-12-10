@@ -92,18 +92,6 @@ export const JANELA_EVENTOS_MS = 1000;
  */
 export const REDE_SEGURANCA_MS = 30_000;
 
-/**
- * Etapa 84: rede de seguranca apertada quando o canal Realtime cai.
- *
- * O plano da etapa 84 pede "so o realtime + fallback de polling 15 s **quando o
- * canal cair**". Com o socket saudavel o evento cobre a tela; sem ele so resta
- * consultar, entao o intervalo aperta para 15 s ate o canal voltar a `SUBSCRIBED`.
- */
-export const REDE_SEGURANCA_CAIDA_MS = 15_000;
-
-/** Intervalo em vigor — evita recriar o `setInterval` quando o status repete. */
-let intervaloRede = REDE_SEGURANCA_MS;
-
 /** Busca a lista uma vez e reparte com todos os inscritos. */
 export async function carregarActiveDeliveries(): Promise<ActiveDelivery[] | null> {
   if (emVoo) return emVoo;
@@ -133,8 +121,10 @@ export function resetActiveDeliveriesCache() {
     clearTimeout(debounce);
     debounce = null;
   }
-  desligarRedeDeSeguranca();
-  intervaloRede = REDE_SEGURANCA_MS;
+  if (redeDeSeguranca !== null) {
+    clearInterval(redeDeSeguranca);
+    redeDeSeguranca = null;
+  }
 }
 
 /** Etapa 82: agenda uma unica recarga para a rajada de eventos em andamento. */
@@ -150,44 +140,6 @@ function agendarRecarga() {
 function aoReceberEvento(payload: ActiveTrackingEventPayload) {
   agendarRecarga();
   ouvintesEvento.forEach((fn) => fn(payload));
-}
-
-/** Liga o intervalo da rede de seguranca, se ainda nao estiver ligado. */
-function ligarRedeDeSeguranca(ms: number) {
-  if (redeDeSeguranca !== null) return;
-  intervaloRede = ms;
-  redeDeSeguranca = setInterval(() => {
-    void carregarActiveDeliveries();
-  }, ms);
-}
-
-function desligarRedeDeSeguranca() {
-  if (redeDeSeguranca !== null) {
-    clearInterval(redeDeSeguranca);
-    redeDeSeguranca = null;
-  }
-}
-
-/**
- * Etapa 84: troca a cadencia da rede de seguranca conforme a saude do canal.
- *
- * `SUBSCRIBED` = caminho rapido funcionando -> 30 s. Qualquer status de falha
- * (`CHANNEL_ERROR`, `TIMED_OUT`, `CLOSED`) = o evento nao chega mais -> 15 s.
- * Tambem recarrega na hora ao se recuperar, porque os eventos perdidos durante
- * a queda nao sao reenviados.
- */
-function aoMudarStatus(status: string) {
-  const caiu = status !== 'SUBSCRIBED';
-  const alvo = caiu ? REDE_SEGURANCA_CAIDA_MS : REDE_SEGURANCA_MS;
-  const estavaCaido = intervaloRede === REDE_SEGURANCA_CAIDA_MS;
-  if (redeDeSeguranca !== null && intervaloRede !== alvo) {
-    desligarRedeDeSeguranca();
-    ligarRedeDeSeguranca(alvo);
-  } else if (redeDeSeguranca === null) {
-    intervaloRede = alvo;
-  }
-  // A primeira conexao tambem emite `SUBSCRIBED`, mas ali a carga inicial ja cobre.
-  if (!caiu && estavaCaido) void carregarActiveDeliveries();
 }
 
 /**
@@ -206,13 +158,11 @@ export function assinarActiveDeliveries(ouvinte: Listener, aoEvento?: EventListe
     void carregarActiveDeliveries();
     canal = supabase
       .channel(uniqueTopic('live-map-tracking'))
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'active_tracking' },
-        aoReceberEvento,
-      )
-      .subscribe(aoMudarStatus);
-    ligarRedeDeSeguranca(REDE_SEGURANCA_MS);
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'active_tracking' }, aoReceberEvento)
+      .subscribe();
+    redeDeSeguranca = setInterval(() => {
+      void carregarActiveDeliveries();
+    }, REDE_SEGURANCA_MS);
   }
 
   return () => {
@@ -225,8 +175,10 @@ export function assinarActiveDeliveries(ouvinte: Listener, aoEvento?: EventListe
         clearTimeout(debounce);
         debounce = null;
       }
-      desligarRedeDeSeguranca();
-      intervaloRede = REDE_SEGURANCA_MS;
+      if (redeDeSeguranca !== null) {
+        clearInterval(redeDeSeguranca);
+        redeDeSeguranca = null;
+      }
     }
   };
 }

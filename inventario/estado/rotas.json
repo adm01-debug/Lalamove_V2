@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 190,
+    "hooks_distintos": 187,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 52,
+      "arquivos_lidos": 58,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -76,10 +76,6 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
-          "nome": "useDashboardDerived",
-          "arquivo": "src/pages/dashboard/useDashboardDerived.ts"
-        },
-        {
           "nome": "useDashboardStats",
           "arquivo": "src/hooks/useDashboardStats.ts"
         },
@@ -94,6 +90,26 @@
         {
           "nome": "useLalamoveStatus",
           "arquivo": "src/hooks/useLalamove.ts"
+        },
+        {
+          "nome": "useLiveMapHandlers",
+          "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts"
+        },
+        {
+          "nome": "useLiveMapState",
+          "arquivo": "src/components/map/liveMap/useLiveMapState.ts"
+        },
+        {
+          "nome": "useLiveMapView",
+          "arquivo": "src/components/map/liveMap/useLiveMapView.ts"
+        },
+        {
+          "nome": "useMapLayers",
+          "arquivo": "src/components/map/liveMap/useMapLayers.ts"
+        },
+        {
+          "nome": "useMapSelection",
+          "arquivo": "src/components/map/liveMap/useMapSelection.ts"
         },
         {
           "nome": "usePendingApprovals",
@@ -170,7 +186,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -222,7 +238,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -332,7 +348,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -604,7 +620,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 52,
+      "arquivos_lidos": 58,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -631,10 +647,6 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
-          "nome": "useDashboardDerived",
-          "arquivo": "src/pages/dashboard/useDashboardDerived.ts"
-        },
-        {
           "nome": "useDashboardStats",
           "arquivo": "src/hooks/useDashboardStats.ts"
         },
@@ -649,6 +661,26 @@
         {
           "nome": "useLalamoveStatus",
           "arquivo": "src/hooks/useLalamove.ts"
+        },
+        {
+          "nome": "useLiveMapHandlers",
+          "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts"
+        },
+        {
+          "nome": "useLiveMapState",
+          "arquivo": "src/components/map/liveMap/useLiveMapState.ts"
+        },
+        {
+          "nome": "useLiveMapView",
+          "arquivo": "src/components/map/liveMap/useLiveMapView.ts"
+        },
+        {
+          "nome": "useMapLayers",
+          "arquivo": "src/components/map/liveMap/useMapLayers.ts"
+        },
+        {
+          "nome": "useMapSelection",
+          "arquivo": "src/components/map/liveMap/useMapSelection.ts"
         },
         {
           "nome": "usePendingApprovals",
@@ -768,7 +800,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -793,10 +825,6 @@
         {
           "nome": "useDrivers",
           "arquivo": "src/hooks/useDrivers.ts"
-        },
-        {
-          "nome": "useDriversPageController",
-          "arquivo": "src/pages/drivers/useDriversPageController.tsx"
         },
         {
           "nome": "useFuseSearchWithMatches",
@@ -1077,7 +1105,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1454,7 +1482,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useMapboxDirections",
@@ -1626,7 +1654,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useListaProgressiva",
@@ -1678,11 +1706,15 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useDriverEvaluation",
           "arquivo": "src/components/orders/orderDetail/useDriverEvaluation.ts"
+        },
+        {
+          "nome": "useFleetMutation",
+          "arquivo": "src/hooks/useLalamoveUapi.ts"
         },
         {
           "nome": "useNewOrderController",
@@ -1691,10 +1723,6 @@
         {
           "nome": "useNewOrderForm",
           "arquivo": "src/components/orders/newOrder/useNewOrderForm.ts"
-        },
-        {
-          "nome": "useOrderActionsController",
-          "arquivo": "src/components/orders/orderDetail/useOrderActionsController.ts"
         },
         {
           "nome": "useOrderDetailData",
@@ -1719,7 +1747,8 @@
       ],
       "buckets": [],
       "edges": [
-        "lalamove-api"
+        "lalamove-api",
+        "lalamove-uapi"
       ],
       "rpcs": [],
       "tabelas": [
@@ -2197,7 +2226,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2556,7 +2585,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 5,
       "hooks": [
         {
           "nome": "useAddNotificationOptout",
@@ -3219,13 +3248,6 @@
         "/system-health"
       ]
     },
-    "useDashboardDerived": {
-      "arquivo": "src/pages/dashboard/useDashboardDerived.ts",
-      "rotas": [
-        "/",
-        "/dashboard"
-      ]
-    },
     "useDashboardStats": {
       "arquivo": "src/hooks/useDashboardStats.ts",
       "rotas": [
@@ -3320,12 +3342,6 @@
         "/incidents"
       ]
     },
-    "useDriversPageController": {
-      "arquivo": "src/pages/drivers/useDriversPageController.tsx",
-      "rotas": [
-        "/drivers"
-      ]
-    },
     "useEffectiveMapProvider": {
       "arquivo": "src/hooks/useMapProviderPolicy.ts",
       "rotas": [
@@ -3379,7 +3395,8 @@
     "useFleetMutation": {
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
-        "/lalamove-operacoes"
+        "/lalamove-operacoes",
+        "/orders"
       ]
     },
     "useFleetSearch": {
@@ -3536,18 +3553,24 @@
     "useLiveMapHandlers": {
       "arquivo": "src/components/map/liveMap/useLiveMapHandlers.ts",
       "rotas": [
+        "/",
+        "/dashboard",
         "/live-map"
       ]
     },
     "useLiveMapState": {
       "arquivo": "src/components/map/liveMap/useLiveMapState.ts",
       "rotas": [
+        "/",
+        "/dashboard",
         "/live-map"
       ]
     },
     "useLiveMapView": {
       "arquivo": "src/components/map/liveMap/useLiveMapView.ts",
       "rotas": [
+        "/",
+        "/dashboard",
         "/live-map"
       ]
     },
@@ -3574,6 +3597,8 @@
     "useMapLayers": {
       "arquivo": "src/components/map/liveMap/useMapLayers.ts",
       "rotas": [
+        "/",
+        "/dashboard",
         "/live-map"
       ]
     },
@@ -3586,6 +3611,8 @@
     "useMapSelection": {
       "arquivo": "src/components/map/liveMap/useMapSelection.ts",
       "rotas": [
+        "/",
+        "/dashboard",
         "/live-map"
       ]
     },
@@ -3715,12 +3742,6 @@
       "arquivo": "src/hooks/useNotificationHistory.ts",
       "rotas": [
         "/notification-history"
-      ]
-    },
-    "useOrderActionsController": {
-      "arquivo": "src/components/orders/orderDetail/useOrderActionsController.ts",
-      "rotas": [
-        "/orders"
       ]
     },
     "useOrderDetailData": {
