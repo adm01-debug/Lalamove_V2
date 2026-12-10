@@ -1,21 +1,21 @@
 {
   "budgets": {
     "initial-js": {
-      "maxKB": 431.1,
-      "description": "Medido em 2026-12-07, com folga (gzip, npm run build)."
+      "maxKB": 426.6,
+      "description": "Medido em 2026-12-07 (gzip, npm run build)."
     },
     "initial-css": {
-      "maxKB": 20.5,
-      "description": "Medido em 2026-12-07, com folga (gzip, npm run build)."
+      "maxKB": 20.3,
+      "description": "Medido em 2026-12-07 (gzip, npm run build)."
     },
     "largest-chunk": {
       "maxKB": 485.2,
-      "description": "Medido em 2026-12-07, com folga (gzip, inclui chunk lazy)."
+      "description": "Medido em 2026-12-07 (gzip, inclui chunk lazy)."
     },
     "total-assets": {
-      "maxKB": 2000.2,
-      "description": "Medido em 2026-12-07, com folga (gzip, sem sourcemaps)."
+      "maxKB": 2002.1,
+      "description": "Medido em 2026-12-07 (gzip, sem sourcemaps)."
     }
   },
-  "notes": "Teto = medicao local (2026-12-07) + folga de 1.0 KB no JS inicial, 0.3 KB no CSS e 3 KB em assets totais. Regerar com: npm run build && node scripts/ci/bundle-budget.mjs --update-budget"
+  "notes": "Teto = medicao local. Regerar com: npm run build && node scripts/ci/bundle-budget.mjs --update-budget"
 }

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Check, Globe, ChevronDown } from 'lucide-react';
-import { supportedLanguages } from '@/i18n';
+import { supportedLanguages, changeLanguage } from '@/i18n';
 import { Button } from './button';
 import {
   DropdownMenu,
@@ -23,7 +23,7 @@ export function LanguageSelector({ variant = 'default', className }: LanguageSel
   ) || supportedLanguages[0];
 
   const handleLanguageChange = (code: string) => {
-    i18n.changeLanguage(code);
+    void changeLanguage(code);
   };
 
   if (variant === 'compact') {
