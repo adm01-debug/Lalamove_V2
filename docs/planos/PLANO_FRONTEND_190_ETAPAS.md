@@ -97,8 +97,8 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** `src/hooks/useMFA.ts` expõe `needsMFAEnrollment` (`currentLevel === 'aal1' && nextLevel !== 'aal2'`); `src/components/auth/ProtectedRoute.tsx:49-52` redireciona para `/mfa-enroll` antes da checagem de `/mfa-verify`; `src/pages/MFAEnrollPage.tsx` reutiliza `MFAEnroll` com `state.from`; rota registrada em `src/App.tsx:145`. Teste `src/components/auth/ProtectedRoute.test.tsx` (4 casos) verde.
 
 ### 5 — [B][F] Bloqueio de login no servidor 🔒
-- [ ] Migration: `record_failed_login(p_email)` e `is_login_locked(p_email)` como `SECURITY DEFINER`; revogar `EXECUTE` de `clear_login_attempts` para `anon`/`authenticated` (só trigger/edge).
-- [ ] Front (`src/hooks/useLoginLockout.ts:77`): tratar `error` da RPC; `AuthPage.tsx:95-104` passa a consultar `is_login_locked` antes do `signIn` e nunca chama `clear_*`.
+- [x] Migration: `record_failed_login(p_email)` e `is_login_locked(p_email)` como `SECURITY DEFINER`; revogar `EXECUTE` de `clear_login_attempts` para `anon`/`authenticated` (só trigger/edge). Entregue por `20261219092000_login_lockout_sem_sessao.sql` com outro recorte: `record_failed_login` segue `SECURITY DEFINER`, `clear_login_attempts` ficou só com `service_role` e a consulta virou a sobrecarga `check_login_lockout_v2()` sem IP (conferido em produção).
+- [x] Front (`src/hooks/useLoginLockout.ts:77`): tratar `error` da RPC; `AuthPage.tsx:95-104` passa a consultar `is_login_locked` antes do `signIn` e nunca chama `clear_*`. Feito com a edge `login-guard`: `useLoginLockout.ts` registra o erro, `AuthPage.tsx:78` consulta o lockout antes do `signIn`, `:106` zera só pela edge e a RPC de limpeza saiu do alcance do navegador.
 - **Evidência:** `select has_function_privilege('anon','clear_login_attempts(text)','EXECUTE')` = false; 6 tentativas via `curl` direto no GoTrue continuam bloqueadas pelo `is_login_locked` no hook.
 
 ### 6 — [C][D] CSP em `report-only` (D7) 🔒
@@ -113,8 +113,8 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - **Evidência:** mapa, gráficos e login funcionam em produção com o header ativo (teste manual registrado na PR).
 
 ### 8 — [F][B] `errorMonitoring` sem escrita anônima 🔒
-- [ ] `src/services/errorMonitoring.ts:64-121`: usar `supabase.from('runtime_error_logs')` com a sessão do usuário e RPC `upsert_runtime_error(fingerprint, payload)` que incrementa `occurrence_count` no servidor (sem ler-somar-gravar) e preenche `user_id = auth.uid()`.
-- [ ] Migration: RPC + política RLS `INSERT` para `authenticated`; remover UPDATE/SELECT de `anon`.
+- [x] `src/services/errorMonitoring.ts:64-121`: usar `supabase.from('runtime_error_logs')` com a sessão do usuário e RPC `upsert_runtime_error(fingerprint, payload)` que incrementa `occurrence_count` no servidor (sem ler-somar-gravar) e preenche `user_id = auth.uid()`. `errorMonitoring.ts:58-82` chama a RPC; a função existe em produção com `EXECUTE` só para `authenticated`/`service_role`.
+- [x] Migration: RPC + política RLS `INSERT` para `authenticated`; remover UPDATE/SELECT de `anon`. Entregue em `20261219091000_runtime_error_upsert_rpc.sql` e aplicada em produção.
 - **Evidência:** `select policyname from pg_policies where tablename='runtime_error_logs'` sem `anon`; erro forçado no front aparece na tabela com `user_id` do usuário logado.
 
 ### 9 — [F][D] Desligar o auto-cadastro (D3)
@@ -388,7 +388,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** em BRT o `min` é agora + 31 min, não + 3 h 31.
 
 ### 66 — [F] Aprovação de motorista atômica com feedback
-- [ ] RPC `approve_driver(queue_id, decision)` (migration 🔒) que atualiza `driver_approval_queue` + `drivers` numa transação; `useApprovalActions.ts:33-38` chama a RPC; `onError` (`:50`) com toast; desfazer trata `error` (`:46-47`, `:68-69`).
+- [x] RPC `approve_driver(queue_id, decision)` (migration 🔒) que atualiza `driver_approval_queue` + `drivers` numa transação; `useApprovalActions.ts:33-38` chama a RPC; `onError` (`:50`) com toast; desfazer trata `error` (`:46-47`, `:68-69`). Entregue em `20261208090000_aprovacao_motorista_transacional.sql` (as RPCs recebem `p_approval_id` e gravam `reviewed_by = auth.uid()`); `useApprovalActions.ts:32,49` chama as RPCs e trata o erro.
 - **Evidência:** falha forçada na segunda escrita não deixa fila "aprovada" com motorista "pendente".
 
 ### 67 — [F] `AuthProvider` nunca fica carregando para sempre
@@ -570,7 +570,7 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** visualizer: `mapbox-gl` em chunk próprio carregado em `/live-map`.
 
 ### 100 — [F] Web Vitals reportados
-- [ ] `src/utils/webVitals.ts:114` recebe `analyticsEndpoint` em `main.tsx:10-13` (edge `send-telemetry` ou tabela `web_vitals`); painel em `/performance`.
+- [x] `src/utils/webVitals.ts:114` recebe `analyticsEndpoint` em `main.tsx:10-13` (edge `send-telemetry` ou tabela `web_vitals`); painel em `/performance`. `main.tsx:16` aponta para a edge `web-vitals`, o painel está em `src/components/performance/WebVitalsProducao.tsx` com rota `/performance` em `sidebar-config.ts:108`.
 - **Evidência:** LCP/INP/CLS da produção visíveis em `/performance`.
 
 ### 101 — [C] Orçamento de bundle no CI 🔒
