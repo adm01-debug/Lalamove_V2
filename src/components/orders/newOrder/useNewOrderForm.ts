@@ -160,6 +160,12 @@ export function useNewOrderForm() {
 
   const senderPhoneValidation = validateBrazilianPhone(form.senderPhone);
   const recipientPhoneValidation = validateBrazilianPhone(form.recipientPhone);
+  // Etapa 36: o contato da coleta é opcional — vazio herda do servidor. Só
+  // valida quando o operador digitou algo, senão o pedido nunca passaria daqui.
+  const pickupContactPhoneValidation =
+    form.pickupContactPhone.trim().length === 0
+      ? null
+      : validateBrazilianPhone(form.pickupContactPhone);
 
   const isValid = Boolean(
     form.senderName.trim() &&
@@ -170,7 +176,8 @@ export function useNewOrderForm() {
       approachRadiusValidation.valid &&
       approachEtaValidation.valid &&
       senderPhoneValidation.valid &&
-      recipientPhoneValidation.valid,
+      recipientPhoneValidation.valid &&
+      (pickupContactPhoneValidation === null || pickupContactPhoneValidation.valid),
   );
 
   return {
@@ -195,6 +202,7 @@ export function useNewOrderForm() {
     approachEtaValidation,
     senderPhoneValidation,
     recipientPhoneValidation,
+    pickupContactPhoneValidation,
     isValid,
   };
 }

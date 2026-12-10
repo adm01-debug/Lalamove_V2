@@ -18,6 +18,7 @@ export function useNewOrderController({ onOpenChange, onSuccess }: UseNewOrderCo
     deliveryGeo: formState.deliveryGeo,
     senderPhoneValidation: formState.senderPhoneValidation,
     recipientPhoneValidation: formState.recipientPhoneValidation,
+    pickupContactPhoneValidation: formState.pickupContactPhoneValidation,
     scheduleValidation: formState.scheduleValidation,
     approachRadiusValidation: formState.approachRadiusValidation,
     approachEtaValidation: formState.approachEtaValidation,

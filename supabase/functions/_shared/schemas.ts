@@ -898,6 +898,13 @@ const lalamoveApiV1 = z
           pickupGeocodePrecision: z.string().optional(),
           deliveryGeocodePrecision: z.string().optional(),
           geocodeProvider: z.string().optional(),
+          // Etapa 36 (D1): contato de quem entrega o material na coleta. Opcional:
+          // vazio faz o servidor cair em `supplier_contact` e depois no stop 0.
+          // Vazio e aceito de proposito — recusar obrigaria a tela a inventar numero.
+          pickupContactName: z.string().max(120).optional(),
+          pickupContactPhone: z
+            .union([z.literal(""), z.string().regex(lalamoveApiE164, "pickupContactPhone inválido: esperado E.164 (+5511...)")])
+            .optional(),
           // O gatilho de aviso compara a distancia com o raio; valor fora da faixa
           // tornava o aviso impossivel ou disparava para toda a cidade.
           approachRadiusM: z.number().int().min(50).max(5000).optional(),

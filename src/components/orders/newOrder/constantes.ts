@@ -63,6 +63,8 @@ export const initialNewOrderForm: NewOrderFormState = {
   recipientPhone: '',
   pickupAddress: '',
   deliveryAddress: '',
+  pickupContactName: '',
+  pickupContactPhone: '',
   city: 'BR CWB' as LalamoveCityCode,
   vehicleType: 'LALAGO',
   remarks: '',

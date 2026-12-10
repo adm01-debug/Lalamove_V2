@@ -408,7 +408,7 @@ consumidor existente mudou de import:
 - [x] Teste Deno do mapeamento quotation→stops: `coordinates.test.ts` **8/8 verdes** (2 novos: extração de contato e normalização de vazio/ausente).
 - [x] Cenário 11 do harness SQL prova o efeito de ponta a ponta: `DRIVER_APPROACHING_DELIVERY` emite `recipients[0]` com `role='delivery_contact'`, `name='Cliente Final'`, `to='+5541999990022'`.
 - [ ] Continua aberto: `*_address_components` (a Lalamove não devolve componentes estruturados; exigiria geocode reverso pago — decisão de custo).
-- [ ] Continua aberto: `pickup_contact_*` em `lalamove_orders` (hoje só `customer_*` da entrega).
+- [x] **`pickup_contact_*` em `lalamove_orders` — GAP FECHADO.** O bloco "Contato da coleta" do `SenderSection` alimenta `pickupContactName`/`pickupContactPhone`; `useOrderSubmission` manda no `metadata` (E.164, omitido quando vazio para o servidor herdar) e `lalamove-api/index.ts` grava `pickup_contact_name`/`pickup_contact_phone` no INSERT. Fechei também o contrato (`_shared/schemas.ts`) e os artefatos gerados. Evidência: `deno test .../contract.test.ts` → 288/288; `vitest newOrderSections.test.tsx` → 20/20; `tsc --noEmit` → 0 erros. Efeito: o aviso "motorista a caminho" passa a ter destinatário mesmo quando o contato não vem do CRM.
 - **Evidência:** `deno test supabase/functions/lalamove-api/coordinates.test.ts` → 8/8; `bash supabase/tests/run.sh` → 27/27 asserções, incluindo o cenário 11.
 
 **Auditado (2026-11-22).** `persistOrderCoordinates` (`lalamove-api/coordinates.ts:35-95`):
@@ -416,7 +416,7 @@ consumidor existente mudou de import:
 - Insere `lalamove_stops` (linhas com `stop_index`, `address`, `latitude`, `longitude`, `place_id`, `geocode_precision`) — `coordinates.ts:81-95`.
 - Chamado em `lalamove-api/index.ts:5` (import) e nos 3 fluxos de criação (cotação → pedido → upsert).
 - Testes: `coordinates.test.ts` cobre os 3 cenários (place_id do form preservado; fallback `lalamove:<stopId>`; gravação de lat/lng + linha em `lalamove_stops`) e roda no CI.
-- **Ressalva:** `pickup_/delivery_address_components` e `pickup_contact_*` continuam entrando por outra via (o contrato da edge não recebe esses campos da UI — ver etapa 35). As colunas existem e são populadas pelo fluxo de upsert do CRM.
+- **Ressalva:** `pickup_/delivery_address_components` continua entrando por outra via (o contrato da edge não recebe componentes estruturados da UI — ver etapa 35). `pickup_contact_*` **já não é ressalva**: chega pelo bloco "Contato da coleta" do formulário e é gravado no INSERT de `lalamove_orders`.
 
 ### 37 — Geocodificação server-side de fallback ✅
 - [x] Se o pedido chegar sem lat/lng (fonte `bitrix24`, `uapi_import`, n8n): `lalamove-api` chama `geo-gateway geocode` **depois** de gravar o pedido; grava `geocode_provider`/`geocode_precision` do provedor que resolveu

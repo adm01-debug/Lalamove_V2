@@ -52,6 +52,7 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
           form={c.form}
           setField={c.updateField}
           validation={c.senderPhoneValidation}
+          pickupContactPhoneValidation={c.pickupContactPhoneValidation}
           serverFieldError={c.serverFieldError}
           pickupGeo={c.pickupGeo}
           setPickupGeo={c.setPickupGeo}

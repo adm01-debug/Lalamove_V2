@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 c36bcc6de3c7a53958c0916c6c6dbbd7584c3e137c4e7dd8019775b12bf10f92)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 f26f0acfa6794c4ea55afe3bf207e0b8e13d25cd3716ed137ab8c7ff099b4893)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -901,6 +901,13 @@ const lalamoveApiV1 = z
           pickupGeocodePrecision: z.string().optional(),
           deliveryGeocodePrecision: z.string().optional(),
           geocodeProvider: z.string().optional(),
+          // Etapa 36 (D1): contato de quem entrega o material na coleta. Opcional:
+          // vazio faz o servidor cair em `supplier_contact` e depois no stop 0.
+          // Vazio e aceito de proposito — recusar obrigaria a tela a inventar numero.
+          pickupContactName: z.string().max(120).optional(),
+          pickupContactPhone: z
+            .union([z.literal(""), z.string().regex(lalamoveApiE164, "pickupContactPhone inválido: esperado E.164 (+5511...)")])
+            .optional(),
           // O gatilho de aviso compara a distancia com o raio; valor fora da faixa
           // tornava o aviso impossivel ou disparava para toda a cidade.
           approachRadiusM: z.number().int().min(50).max(5000).optional(),

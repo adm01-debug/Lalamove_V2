@@ -843,6 +843,11 @@ serve(async (req) => {
             delivery_place_id: (requestMetadata?.deliveryPlaceId as string) ?? null,
             pickup_address_components: (requestMetadata?.pickupAddressComponents as Record<string, string>) ?? null,
             delivery_address_components: (requestMetadata?.deliveryAddressComponents as Record<string, string>) ?? null,
+            // Etapa 36 (D1): o responsavel pela coleta sai da tela para o banco.
+            // Sem esta coluna o aviso "motorista a caminho" nao tinha a quem ir
+            // quando ninguem preenchia o contato pelo CRM.
+            pickup_contact_name: (requestMetadata?.pickupContactName as string) || null,
+            pickup_contact_phone: (requestMetadata?.pickupContactPhone as string) || null,
             // Etapa 90: override por pedido dos padroes de geo_defaults. NULL = herda.
             approach_radius_m: typeof requestMetadata?.approachRadiusM === 'number' ? requestMetadata.approachRadiusM as number : null,
             approach_eta_min: typeof requestMetadata?.approachEtaMin === 'number' ? requestMetadata.approachEtaMin as number : null,
