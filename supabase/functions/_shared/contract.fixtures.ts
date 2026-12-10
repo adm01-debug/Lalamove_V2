@@ -63,6 +63,7 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
     data: { order: { orderId: "ORD-1", status: "ON_GOING" } },
   },
   "bitrix24-sync": { action: "get_connection_status" },
+  "bitrix24-spa-sync": { action: "preview_order", orderId: "3f2b6d1e-0c4a-4d7a-9a1e-2b7c5d8e9f10" },
   "external-companies": { action: "stats" },
   "external-db-bridge": { operation: "select", table: "drivers" },
   "lalamove-gateway": { action: "cities" },
@@ -130,6 +131,10 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
   "llm-wh": { payload: { event: 123 }, field: "event" },
   "bitrix24-sync": {
     payload: { action: "sync_order", orderId: 123, dealId: 42 },
+    field: "orderId",
+  },
+  "bitrix24-spa-sync": {
+    payload: { action: "sync_order", orderId: 123 },
     field: "orderId",
   },
   "external-companies": {
@@ -200,6 +205,10 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   "llm-wh": { payload: { event: "" }, field: "event" },
   "bitrix24-sync": {
     payload: { action: "sync_order", orderId: "", dealId: 42 },
+    field: "orderId",
+  },
+  "bitrix24-spa-sync": {
+    payload: { action: "sync_order", orderId: "" },
     field: "orderId",
   },
   "external-companies": {

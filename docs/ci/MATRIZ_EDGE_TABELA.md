@@ -13,6 +13,7 @@
 |---|---|
 | `bitrix24-oauth-callback` | `bitrix24_tokens` |
 | `bitrix24-process-queue` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens` |
+| `bitrix24-spa-sync` | `bitrix24_spa_sync`, `bitrix24_stage_mappings`, `bitrix24_tokens`, `lalamove_orders`, `lalamove_stops` |
 | `bitrix24-sync` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens`, `lalamove_orders` |
 | `check-driver-alerts` | `active_tracking`, `alert_configurations`, `alerts` |
 | `check-external-api` | — |
@@ -57,9 +58,10 @@
 | `audit_log` | `geo-admin` |
 | `auth_logs` | `new-device-alert` |
 | `bitrix24_activities` | `bitrix24-process-queue`, `bitrix24-sync` |
-| `bitrix24_stage_mappings` | `bitrix24-process-queue`, `bitrix24-sync` |
+| `bitrix24_spa_sync` | `bitrix24-spa-sync` |
+| `bitrix24_stage_mappings` | `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync` |
 | `bitrix24_sync` | `bitrix24-process-queue`, `bitrix24-sync` |
-| `bitrix24_tokens` | `bitrix24-oauth-callback`, `bitrix24-process-queue`, `bitrix24-sync`, `rotate-tokens`, `send-notification`, `test-notification` |
+| `bitrix24_tokens` | `bitrix24-oauth-callback`, `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync`, `rotate-tokens`, `send-notification`, `test-notification` |
 | `driver_approval_queue` | `evaluate-driver` |
 | `driver_evaluations` | `evaluate-driver` |
 | `driver_incidents` | `evaluate-driver`, `zapp-callback` |
@@ -80,12 +82,12 @@
 | `geo_usage_month` | `geo-gateway` |
 | `job_queue` | `send-notification` |
 | `lalamove_order_replacements` | `lalamove-webhook` |
-| `lalamove_orders` | `bitrix24-sync`, `evaluate-driver`, `job-worker`, `lalamove-api`, `lalamove-uapi`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
+| `lalamove_orders` | `bitrix24-spa-sync`, `bitrix24-sync`, `evaluate-driver`, `job-worker`, `lalamove-api`, `lalamove-uapi`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
 | `lalamove_priority_fee_history` | `lalamove-api` |
 | `lalamove_rate_limits` | `lalamove-api`, `lalamove-gateway` |
 | `lalamove_status_history` | `lalamove-api`, `lalamove-webhook` |
 | `lalamove_stop_proofs` | `lalamove-webhook` |
-| `lalamove_stops` | `job-worker`, `lalamove-api`, `lalamove-webhook` |
+| `lalamove_stops` | `bitrix24-spa-sync`, `job-worker`, `lalamove-api`, `lalamove-webhook` |
 | `lalamove_uapi_sessions` | `lalamove-token-refresh`, `lalamove-uapi` |
 | `lalamove_uapi_snapshot` | `lalamove-token-refresh`, `lalamove-uapi` |
 | `lalamove_uapi_statement_item` | `lalamove-uapi` |
