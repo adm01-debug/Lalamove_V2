@@ -61,9 +61,9 @@ export function MatrixTab() {
           />
           <div className="flex gap-3 items-end">
             <div className="space-y-1">
-              <Label className="text-xs" id="mtx-perfil">Perfil</Label>
+              <Label className="text-xs">Perfil</Label>
               <Select value={profile} onValueChange={setProfile}>
-                <SelectTrigger aria-labelledby="mtx-perfil" className="w-40">
+                <SelectTrigger aria-label="Perfil" className="w-40">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

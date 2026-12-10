@@ -21,12 +21,7 @@ export interface OperationVerdict {
   /** Motivo em PT-BR — exibido como tooltip/hint quando bloqueado. */
   reason: string;
   /** Erro que a Lalamove devolveria caso a operação fosse forçada. */
-  expectedError?:
-    | 'ERR_ORDER_EDIT'
-    | 'ERR_CANCELLATION'
-    | 'ERR_INVALID_TIPS'
-    | 'ERR_INVALID_ORDER_STATUS'
-    | 'ERR_CHANGE_DRIVER';
+  expectedError?: 'ERR_ORDER_EDIT' | 'ERR_CANCELLATION' | 'ERR_INVALID_TIPS';
 }
 
 /** Aliases internos/legados do hub mapeados para o enum canônico da v3. */
@@ -66,14 +61,7 @@ export interface OrderEditContext {
   driverId?: string | null;
   /** Bônus já aplicado, em reais — usado na guarda `ERR_INVALID_TIPS`. */
   currentPriorityFee?: number;
-  /** Quando o motorista aceitou (entrada em `ON_GOING`); habilita a janela de troca. */
-  driverMatchedAt?: string | Date | null;
-  /** Relógio injetável (testes); padrão: agora. */
-  now?: Date;
 }
-
-/** A Lalamove só aceita troca de motorista 15 min após o aceite (doc v3, Change Driver). */
-export const CHANGE_DRIVER_MIN_WAIT_MINUTES = 15;
 
 /** Teto operacional de bônus definido pelo hub (política interna). */
 export const MAX_PRIORITY_FEE_BRL = 500;
@@ -85,12 +73,9 @@ export const MAX_PRIORITY_FEE_BRL = 500;
  *  - `edit`: apenas após atribuição do motorista e antes da coleta. Durante
  *    `ASSIGNING_DRIVER` a Lalamove responde `ERR_ORDER_EDIT`.
  *  - `cancel`: permitido até a coleta; depois responde `ERR_CANCELLATION`.
- *  - `priorityFee`: só antes de um motorista aceitar (`ASSIGNING_DRIVER`);
- *    depois a Lalamove responde `ERR_INVALID_ORDER_STATUS`. O valor só pode
- *    ser aumentado, caso contrário `ERR_INVALID_TIPS`.
- *  - `changeDriver`: exige motorista atribuído, coleta ainda não realizada e
- *    15 min desde o aceite; antes disso a Lalamove responde `ERR_CHANGE_DRIVER`.
- *  Fonte: https://developers.lalamove.com/ (Add Priority Fee, Change Driver), conferida em 08/12/2026.
+ *  - `priorityFee`: permitido enquanto o pedido não foi coletado; o valor só
+ *    pode ser aumentado, caso contrário `ERR_INVALID_TIPS`.
+ *  - `changeDriver`: exige motorista atribuído e coleta ainda não realizada.
  */
 export function evaluateOrderOperation(
   operation: OrderOperation,
@@ -138,11 +123,11 @@ export function evaluateOrderOperation(
       return { allowed: true, reason: 'Cancelamento permitido até a coleta.' };
 
     case 'priorityFee':
-      if (status !== 'ASSIGNING_DRIVER') {
+      if (pickedUp) {
         return {
           allowed: false,
-          reason: 'O bônus só pode ser aplicado enquanto a Lalamove procura motorista.',
-          expectedError: 'ERR_INVALID_ORDER_STATUS',
+          reason: 'O bônus só pode ser aplicado antes da coleta.',
+          expectedError: 'ERR_INVALID_TIPS',
         };
       }
       return { allowed: true, reason: 'Bônus permitido — o valor só pode ser aumentado.' };
@@ -152,33 +137,9 @@ export function evaluateOrderOperation(
         return { allowed: false, reason: 'Ainda não há motorista atribuído a este pedido.' };
       }
       if (pickedUp) {
-        return {
-          allowed: false,
-          reason: 'A troca de motorista não é possível após a coleta.',
-          expectedError: 'ERR_CHANGE_DRIVER',
-        };
+        return { allowed: false, reason: 'A troca de motorista não é possível após a coleta.' };
       }
-      {
-        const matchedMs = context.driverMatchedAt
-          ? new Date(context.driverMatchedAt).getTime()
-          : NaN;
-        if (Number.isFinite(matchedMs)) {
-          const elapsedMin = ((context.now ?? new Date()).getTime() - matchedMs) / 60_000;
-          if (elapsedMin < CHANGE_DRIVER_MIN_WAIT_MINUTES) {
-            const faltam = Math.max(1, Math.ceil(CHANGE_DRIVER_MIN_WAIT_MINUTES - elapsedMin));
-            return {
-              allowed: false,
-              reason: `A Lalamove só aceita trocar o motorista 15 min após o aceite — faltam ${faltam} min.`,
-              expectedError: 'ERR_CHANGE_DRIVER',
-            };
-          }
-          return { allowed: true, reason: 'Troca de motorista disponível.' };
-        }
-      }
-      return {
-        allowed: true,
-        reason: 'Troca de motorista disponível a partir de 15 min após o aceite.',
-      };
+      return { allowed: true, reason: 'Troca de motorista disponível.' };
 
     default:
       return { allowed: false, reason: 'Operação não suportada.' };

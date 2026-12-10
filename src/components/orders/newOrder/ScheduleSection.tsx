@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toLocalInputValue } from './constantes';
@@ -12,12 +11,10 @@ interface ScheduleSectionProps {
 
 /** Scheduled pickup (Lalamove v3: opcional; janela 30min–30dias). */
 export function ScheduleSection({ form, setField, scheduleValidation }: ScheduleSectionProps) {
-  const uid = useId();
   return (
     <div className="space-y-2">
-      <Label htmlFor={`${uid}-schedule`} className="text-xs font-semibold">Agendamento (opcional)</Label>
+      <Label className="text-xs font-semibold">Agendamento (opcional)</Label>
       <Input
-        id={`${uid}-schedule`}
         type="datetime-local"
         value={form.scheduleAt}
         onChange={e => setField('scheduleAt', e.target.value)}

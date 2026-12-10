@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useActiveAlerts } from '@/hooks/useActiveAlerts';
 import { useApprovalStats } from '@/hooks/usePendingApprovals';
-
+import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useCallback } from 'react';
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer';
 import { usePrefetch } from '@/hooks/usePrefetch';
@@ -179,8 +179,10 @@ export function MobileBottomNav() {
               >
                 {/* Active indicator */}
                 {active && (
-                  <div
+                  <motion.div
+                    layoutId="activeTab"
                     className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-primary rounded-b-full"
+                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
                   />
                 )}
                 
@@ -193,16 +195,18 @@ export function MobileBottomNav() {
                   
                   {/* Badge */}
                   {item.badge !== undefined && item.badge > 0 && (
-                    <div
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
                       className={cn(
-                        "absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-xs font-bold animate-scale-in",
+                        "absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-xs font-bold",
                         item.critical 
                           ? "bg-destructive text-destructive-foreground animate-pulse" 
                           : "bg-primary text-primary-foreground"
                       )}
                     >
                       {item.badge > 99 ? '99+' : item.badge}
-                    </div>
+                    </motion.div>
                   )}
                 </div>
                 
@@ -325,10 +329,14 @@ export function MobileBottomNav() {
       </Drawer>
 
       {/* Floating Quick Action Button */}
-      {!moreOpen && can('operator') && (
-          <button
+      <AnimatePresence>
+        {!moreOpen && can('operator') && (
+          <motion.button
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0, opacity: 0 }}
             className={cn(
-              "fixed z-50 md:hidden animate-scale-in",
+              "fixed z-50 md:hidden",
               "bottom-20 right-4",
               "w-14 h-14 rounded-full",
               "bg-primary text-primary-foreground",
@@ -340,8 +348,9 @@ export function MobileBottomNav() {
             onClick={() => navigate('/map')}
           >
             <Map className="h-6 w-6" />
-          </button>
+          </motion.button>
         )}
+      </AnimatePresence>
     </>
   );
 }

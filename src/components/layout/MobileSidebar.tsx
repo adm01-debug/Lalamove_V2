@@ -1,5 +1,6 @@
 import { Link, useLocation, matchPath } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { motion } from 'framer-motion';
 import { Truck, ChevronDown, Sparkles } from 'lucide-react';
 import { BounceBadge } from '@/components/ui/micro-interactions';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -108,16 +109,18 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                   )}>
                     <CategoryIcon className="w-4 h-4" />
                     <span className="flex-1 text-left text-sm font-medium">{category.label}</span>
-                    <ChevronDown
-                      className={cn(
-                        'w-4 h-4 transition-transform duration-200',
-                        isOpen && 'rotate-180',
-                      )}
-                    />
+                    <motion.div
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <ChevronDown className="w-4 h-4" />
+                    </motion.div>
                   </CollapsibleTrigger>
                   <CollapsibleContent>
-                    <div
+                    <motion.div 
                       className="ml-2 pl-3 border-l border-border/50 mt-1 space-y-0.5"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                     >
                       {category.items.map((item) => {
                         const active = isActive(item.path);
@@ -137,8 +140,10 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                             )}
                           >
                             {active && (
-                              <div
+                              <motion.div
+                                layoutId="mobileActiveIndicator"
                                 className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full bg-primary"
+                                transition={{ type: "spring", stiffness: 380, damping: 30 }}
                               />
                             )}
                             
@@ -162,7 +167,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                           </Link>
                         );
                       })}
-                    </div>
+                    </motion.div>
                   </CollapsibleContent>
                 </Collapsible>
               );

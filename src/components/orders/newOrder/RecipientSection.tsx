@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { MapPin, Phone, User } from 'lucide-react';
@@ -32,7 +31,6 @@ export function RecipientSection({
   setDeliveryGeo,
   onApplyContact,
 }: RecipientSectionProps) {
-  const uid = useId();
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2">
@@ -48,18 +46,16 @@ export function RecipientSection({
       </div>
       <div className="grid grid-cols-2 gap-2">
         <div className="space-y-1">
-          <Label htmlFor={`${uid}-name`} className="text-xs">Nome *</Label>
+          <Label className="text-xs">Nome *</Label>
           <Input
-            id={`${uid}-name`}
             placeholder="Nome do destinatário"
             value={form.recipientName}
             onChange={e => setField('recipientName', e.target.value)}
           />
         </div>
         <div className="space-y-1">
-          <Label htmlFor={`${uid}-phone`} className="text-xs flex items-center gap-1"><Phone className="w-3 h-3" /> Telefone *</Label>
+          <Label className="text-xs flex items-center gap-1"><Phone className="w-3 h-3" /> Telefone *</Label>
           <Input
-            id={`${uid}-phone`}
             placeholder="(11) 99999-9999"
             inputMode="tel"
             maxLength={16}
@@ -80,8 +76,8 @@ export function RecipientSection({
           )}
         </div>
       </div>
-      <div className="space-y-1" role="group" aria-labelledby={`${uid}-address`}>
-        <Label id={`${uid}-address`} className="text-xs flex items-center gap-1"><MapPin className="w-3 h-3 text-success" /> Endereço de Entrega *</Label>
+      <div className="space-y-1">
+        <Label className="text-xs flex items-center gap-1"><MapPin className="w-3 h-3 text-success" /> Endereço de Entrega *</Label>
         <CepQuickFill
           accent="success"
           label="CEP da entrega"
@@ -105,9 +101,8 @@ export function RecipientSection({
         />
       </div>
       <div className="space-y-1">
-        <Label htmlFor={`${uid}-remarks`} className="text-xs">Observações para o motorista</Label>
+        <Label className="text-xs">Observações para o motorista</Label>
         <Input
-          id={`${uid}-remarks`}
           placeholder="Ex: Entregar na portaria, bloco B"
           value={form.remarks}
           onChange={e => setField('remarks', e.target.value)}
