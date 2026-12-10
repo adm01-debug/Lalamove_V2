@@ -49,6 +49,11 @@ export interface NewOrderFormState {
   itemWeight: string;
   itemCategories: string[];
   itemHandling: string[];
+  // Etapa 36 (D1): quem recebe os avisos da coleta ("motorista a caminho",
+  // "chegou"). Vazio = o servidor cai em `supplier_contact` e depois no
+  // contato do stop 0 da Lalamove (`_shared/phone.ts:87-96`).
+  pickupContactName: string;
+  pickupContactPhone: string;
   // Guardian fields
   autoNotifySupplier: boolean;
   supplierContact: string;

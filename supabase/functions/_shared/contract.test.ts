@@ -945,3 +945,42 @@ Deno.test("jsonResponse em v2 não anuncia deprecação", () => {
   assertEquals(res.headers.get("Link"), null);
 
 });
+
+// Etapa 36 (D1): o contato da coleta sai da tela e precisa passar pelo contrato.
+// Vazio e aceito (herda do servidor); numero fora do E.164 e recusado com 422
+// apontando o campo — antes do fix, o campo nem existia no schema.
+Deno.test("lalamove-api order: contato da coleta no metadata", () => {
+  const base = {
+    action: "order",
+    quotationId: "quote-1",
+    sender: { name: "Remetente", phone: "+5541999999999" },
+  };
+
+  const comContato = validateContract(getSchema("lalamove-api", "v2"), {
+    ...base,
+    metadata: {
+      pickupContactName: "Maria do Balcao",
+      pickupContactPhone: "+5541988887777",
+    },
+  }, "v2");
+  assertEquals(comContato.ok, true);
+
+  const vazio = validateContract(getSchema("lalamove-api", "v2"), {
+    ...base,
+    metadata: { pickupContactName: "", pickupContactPhone: "" },
+  }, "v2");
+  assertEquals(vazio.ok, true);
+
+  const semMascara = validateContract(getSchema("lalamove-api", "v2"), {
+    ...base,
+    metadata: { pickupContactPhone: "41988887777" },
+  }, "v2");
+  assertEquals(semMascara.ok, false);
+  if (!semMascara.ok) {
+    assertEquals(semMascara.status, 422);
+    assertEquals(
+      semMascara.body.error.fields.map((f) => f.field),
+      ["metadata.pickupContactPhone"],
+    );
+  }
+});

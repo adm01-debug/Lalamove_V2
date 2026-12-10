@@ -288,6 +288,19 @@ describe('QA-239 — CEP resolvido invalida a coordenada anterior', () => {
     return render(<QueryClientProvider client={cliente}>{ui}</QueryClientProvider>);
   }
 
+  it('coleta: contato do responsavel pelas entregas chega ao formulario', async () => {
+    vi.resetModules();
+    const { SenderSection: Secao } = await import('../SenderSection');
+    const setField = vi.fn();
+    comQuery(<Secao {...propsBase} pickupGeo={null} setPickupGeo={vi.fn()} setField={setField} />);
+    // Etapa 36: sem estes campos o pedido saia sem responsavel pela coleta e o
+    // aviso "motorista a caminho" nao tinha destinatario.
+    fireEvent.change(screen.getByLabelText(/Whats dele/i), { target: { value: '41988887777' } });
+    expect(setField).toHaveBeenCalledWith('pickupContactPhone', '(41) 98888-7777');
+    fireEvent.change(screen.getByLabelText(/Responsável pela coleta/i), { target: { value: 'Maria' } });
+    expect(setField).toHaveBeenCalledWith('pickupContactName', 'Maria');
+  });
+
   it('coleta: onResolved do CEP grava o endereco e limpa pickupGeo', async () => {
     vi.resetModules();
     vi.doMock('../../CepQuickFill', () => ({

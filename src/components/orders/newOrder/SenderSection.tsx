@@ -15,6 +15,8 @@ interface SenderSectionProps {
   form: NewOrderFormState;
   setField: FormFieldUpdater;
   validation: PhoneValidation;
+  /** Etapa 36: opcional; `null` = operador não informou (herda no servidor). */
+  pickupContactPhoneValidation?: PhoneValidation | null;
   serverFieldError: ServerFieldError | null;
   pickupGeo: GeoAddress | null;
   setPickupGeo: (value: GeoAddress | null) => void;
@@ -25,6 +27,7 @@ export function SenderSection({
   form,
   setField,
   validation,
+  pickupContactPhoneValidation = null,
   serverFieldError,
   pickupGeo,
   setPickupGeo,
@@ -76,6 +79,35 @@ export function SenderSection({
               Servidor rejeitou este número: {serverFieldError.message}
             </p>
           )}
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-1">
+          <Label htmlFor={`${uid}-contact-name`} className="text-xs">Responsável pela coleta</Label>
+          <Input
+            id={`${uid}-contact-name`}
+            placeholder="Quem entrega o material"
+            value={form.pickupContactName}
+            onChange={e => setField('pickupContactName', e.target.value)}
+          />
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor={`${uid}-contact-phone`} className="text-xs flex items-center gap-1"><Phone className="w-3 h-3" /> Whats dele</Label>
+          <Input
+            id={`${uid}-contact-phone`}
+            placeholder="(11) 99999-9999"
+            inputMode="tel"
+            maxLength={16}
+            value={form.pickupContactPhone}
+            onChange={e => setField('pickupContactPhone', maskBrazilianPhone(e.target.value))}
+            aria-invalid={Boolean(pickupContactPhoneValidation && !pickupContactPhoneValidation.valid)}
+            aria-describedby={`${uid}-contact-phone-hint`}
+          />
+          <p id={`${uid}-contact-phone-hint`} className="text-xs text-muted-foreground">
+            {pickupContactPhoneValidation && !pickupContactPhoneValidation.valid
+              ? pickupContactPhoneValidation.error
+              : 'Opcional — recebe “motorista a caminho” e “chegou”. Vazio usa o contato do fornecedor.'}
+          </p>
         </div>
       </div>
       <div className="space-y-1" role="group" aria-labelledby={`${uid}-address`}>

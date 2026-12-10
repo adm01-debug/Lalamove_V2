@@ -25,6 +25,8 @@ interface UseOrderSubmissionArgs {
   deliveryGeo: GeoAddress | null;
   senderPhoneValidation: PhoneValidation;
   recipientPhoneValidation: PhoneValidation;
+  /** Etapa 36: `null`/ausente = operador não informou contato da coleta. */
+  pickupContactPhoneValidation?: PhoneValidation | null;
   scheduleValidation: ScheduleValidation;
   approachRadiusValidation: ApproachValidation;
   approachEtaValidation: ApproachValidation;
@@ -47,6 +49,7 @@ export function useOrderSubmission({
   deliveryGeo,
   senderPhoneValidation,
   recipientPhoneValidation,
+  pickupContactPhoneValidation = null,
   scheduleValidation,
   approachRadiusValidation,
   approachEtaValidation,
@@ -206,6 +209,15 @@ export function useOrderSubmission({
           serviceType: form.vehicleType,
           metadata: {
             ...(form.internalOrderId.trim() && { internalOrderId: form.internalOrderId.trim() }),
+            // Etapa 36 (D1): quem está no balcão para entregar o material recebe
+            // "motorista a caminho" e "chegou". Sem isso o aviso só saía quando o
+            // CRM já tinha preenchido a coluna — pela tela, nunca.
+            ...(form.pickupContactPhone.trim().length > 0 && {
+              pickupContactName: form.pickupContactName.trim() || form.senderName.trim(),
+              pickupContactPhone: pickupContactPhoneValidation?.valid
+                ? pickupContactPhoneValidation.e164
+                : '',
+            }),
             // Etapa 13/36: o que o autocomplete resolveu (place_id, componentes,
             // precisão, provedor) não tem como a edge redescobrir — o endereço
             // chega lá como texto livre, e geocodificar de novo gastaria chamada
