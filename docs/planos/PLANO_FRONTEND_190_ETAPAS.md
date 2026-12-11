@@ -276,8 +276,11 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] Na data de sunset: `DEFAULT_VERSION = 'v2'` (`contract.ts:20`), `v1` sai de `SUPPORTED_VERSIONS` e passa a responder `UNSUPPORTED_VERSION` (422) com `Link` para o guia; antes disso, aviso aos integradores (n8n, Bitrix) registrado em `docs/API_CONTRACTS.md`.
 - **Evidência:** `contract_usage` sem `v1` nos 7 dias anteriores; teste `v1 → UNSUPPORTED_VERSION` verde.
 
-### 41 — [E] Rota de descoberta `GET /functions/v1/<edge>?contract=schema`
-- [ ] `_shared/contract.ts`: helper `describeContract(name)` que devolve o JSON Schema (via `zod-to-json-schema`) de v1/v2, versão default, deprecação; opcional, atrás de JWT.
+### 41 — [E] Rota de descoberta `GET /functions/v1/<edge>?contract=schema` ✅
+- [x] Helper `describeContract(name)` que devolve o JSON Schema de v1/v2, versão default e deprecação, servido por `GET <edge>?contract=schema`.
+  **Entregue por outra via:** o helper vive em `_shared/describe.ts` (não em `contract.ts`) com conversor próprio `zodToJsonSchema` — sem `zod-to-json-schema`, para não acrescentar dependência. As regras de validação (`min`, `max`, `uuid`) vão em `rules` em vez de virarem constraints do schema. O ponto de entrada é `contractSchemaResponse(req, name)`, já chamado por **30 edges**.
+  **Decisão tomada:** a descoberta é **pública** (sem JWT). O JSON Schema não expõe segredo nem dado — é o mesmo que `openapi.json` público faz — e exigir JWT impediria justamente o integrador (n8n, Bitrix) de descobrir o formato antes de ter credencial.
+- **Evidência:** `supabase/functions/_shared/describe.test.ts` cobre `?contract=schema` em edge com contrato (`login-guard`, 200 com `versions`/`default`/`deprecated`) e em edge sem contrato conhecido (`dp-sync`); `grep -rln 'contractSchemaResponse' supabase/functions/*/index.ts` → 30 edges.
 - **Evidência:** `curl ...?contract=schema` devolve `{ versions: { v1, v2 }, default, deprecated }`.
 
 ### 42 — [F] Cliente do front entende o formato único de erro
