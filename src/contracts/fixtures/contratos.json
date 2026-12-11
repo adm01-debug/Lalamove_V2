@@ -763,6 +763,37 @@
       }
     },
     {
+      "contrato": "sms-callback",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "type": "sms.status",
+        "data": {
+          "id": "dlr-1",
+          "status": "entregue",
+          "receiver": "5511999999999"
+        }
+      }
+    },
+    {
+      "contrato": "sms-callback",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "type",
+      "payload": {
+        "type": 123
+      }
+    },
+    {
+      "contrato": "sms-callback",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "type",
+      "payload": {
+        "type": ""
+      }
+    },
+    {
       "contrato": "test-notification",
       "versao": "v1",
       "tipo": "valido",

@@ -59,7 +59,7 @@ export function SoundSettingsCard({
               <CardDescription>Alertas sonoros para novas aprovações e notificações</CardDescription>
             </div>
           </div>
-          <Switch checked={soundEnabled} onCheckedChange={toggleSound} />
+          <Switch aria-label="Sons de notificação" checked={soundEnabled} onCheckedChange={toggleSound} />
         </div>
       </CardHeader>
       {soundEnabled && (
@@ -70,7 +70,7 @@ export function SoundSettingsCard({
               <Label htmlFor="sound-volume" className="text-sm font-medium">Volume dos alertas</Label>
               <Badge variant="secondary" className="font-mono">{soundVolume}%</Badge>
             </div>
-            <Slider id="sound-volume" value={[soundVolume]} onValueChange={([value]) => setVolume(value)} min={10} max={100} step={10} className="w-full" />
+            <Slider id="sound-volume" aria-label="Volume dos alertas" value={[soundVolume]} onValueChange={([value]) => setVolume(value)} min={10} max={100} step={10} className="w-full" />
             <p className="text-xs text-muted-foreground">Ajuste o volume dos sons de alerta para aprovações e notificações</p>
           </div>
           <Separator className="bg-border/50" />

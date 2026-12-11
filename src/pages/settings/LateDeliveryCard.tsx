@@ -35,6 +35,7 @@ export function LateDeliveryCard({ settings, onUpdate }: LateDeliveryCardProps) 
             </div>
           </div>
           <Switch
+            aria-label="Alerta de entrega atrasada"
             checked={settings.late_delivery_alert_enabled}
             onCheckedChange={(checked) => onUpdate('late_delivery_alert_enabled', checked)}
           />
@@ -48,7 +49,7 @@ export function LateDeliveryCard({ settings, onUpdate }: LateDeliveryCardProps) 
               <Label htmlFor="late-threshold" className="text-sm font-medium">Tolerância de atraso</Label>
               <Badge variant="info" className="font-mono">{settings.late_delivery_minutes} min</Badge>
             </div>
-            <Slider id="late-threshold" value={[settings.late_delivery_minutes]} onValueChange={([value]) => onUpdate('late_delivery_minutes', value)} min={5} max={60} step={5} className="w-full" />
+            <Slider id="late-threshold" aria-label="Tolerância de atraso" value={[settings.late_delivery_minutes]} onValueChange={([value]) => onUpdate('late_delivery_minutes', value)} min={5} max={60} step={5} className="w-full" />
             <p className="text-xs text-muted-foreground">Um alerta será enviado quando a entrega ultrapassar o tempo estimado por esta margem</p>
           </div>
         </CardContent>

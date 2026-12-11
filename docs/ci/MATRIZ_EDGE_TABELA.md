@@ -42,6 +42,7 @@
 | `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `bitrix24_tokens`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` |
 | `simulate-driver-movement` | `active_tracking`, `tracking_events`, `user_roles` |
 | `singu-sync` | `ext_contatos`, `ext_empresas`, `ext_fornecedores`, `ext_transportadoras` |
+| `sms-callback` | — |
 | `telemetry-csp-report` | — |
 | `test-notification` | `alert_configurations`, `bitrix24_tokens` |
 | `web-vitals` | `web_vitals` |

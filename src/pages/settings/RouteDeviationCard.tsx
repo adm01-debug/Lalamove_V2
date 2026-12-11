@@ -33,6 +33,7 @@ export function RouteDeviationCard({ settings, onUpdate }: RouteDeviationCardPro
             </div>
           </div>
           <Switch
+            aria-label="Alerta de desvio de rota"
             checked={settings.off_route_alert_enabled}
             onCheckedChange={(checked) => onUpdate('off_route_alert_enabled', checked)}
           />

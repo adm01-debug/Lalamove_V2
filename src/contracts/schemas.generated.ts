@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 fe872b4832475ca9b8409c3e56fc8f87700050d60537104a997c9164c1fd9973)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 296b0e50f7aa768786e75f04b4824833d7a76366eecb329e55ac6b422f0b3e42)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -1094,6 +1094,22 @@ const webVitalsV2 = z.object({
   buildId: z.string().trim().max(64).optional(),
 });
 
+// ── sms-callback ─────────────────────────────────────────────────────────────
+// Webhook do provedor de SMS (etapas 126 e 127). O corpo é do provedor, não
+// nosso: Comtele manda `{type:"sms.status", data:{id, status}}`, Zenvia manda
+// `{id, type, ...}`. O contrato valida só o envelope comum (`type` como string
+// não vazia) e deixa o resto passar; a interpretação de recibo e de resposta
+// fica em `_shared/channels/sms.ts` (parseDeliveryReport/parseInbound), que
+// devolve null para o que não reconhece e o webhook responde 2xx sem gravar.
+const smsCallbackV1 = z
+  .object({
+    type: z.string().trim().min(1).max(64).optional(),
+    id: z.string().optional(),
+    data: z.unknown().optional(),
+  })
+  .passthrough();
+const smsCallbackV2 = smsCallbackV1;
+
 // ── Registro central de contratos ────────────────────────────────────────────
 
 export type ContractName =
@@ -1125,7 +1141,8 @@ export type ContractName =
   | "lalamove-uapi"
   | "geo-admin"
   | "login-guard"
-  | "web-vitals";
+  | "web-vitals"
+  | "sms-callback";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1168,6 +1185,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "geo-admin": { v1: geoAdminV1, v2: geoAdminV2 },
   "login-guard": { v1: loginGuardV1, v2: loginGuardV2 },
   "web-vitals": { v1: webVitalsV1, v2: webVitalsV2 },
+  "sms-callback": { v1: smsCallbackV1, v2: smsCallbackV2 },
 };
 
 /**
@@ -1186,6 +1204,9 @@ export const OPTIONAL_BODY_CONTRACTS: readonly ContractName[] = [
   "llm-wh",
   "rotate-tokens",
   "simulate-driver-movement",
+  // Webhook do provedor de SMS: o corpo é do provedor e varia por fornecedor.
+  // Corpo que não reconhecemos responde 2xx sem gravar (ver sms-callback/index.ts).
+  "sms-callback",
 ] as const;
 
 /**

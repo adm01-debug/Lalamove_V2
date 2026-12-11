@@ -73,6 +73,14 @@ export interface LedgerWrite {
   sequence: number | null;
   bodyPreview: string | null;
   inbound: InboundContent | null;
+  /**
+   * Etapa 127: canal e provedor da mensagem que gerou a escrita. O Zapp sempre
+   * foi WhatsApp, entao os campos sao opcionais e o default continua sendo
+   * `whatsapp`/`zapp` — mas resposta de SMS gravada como WhatsApp apareceria
+   * errada na aba Comunicacao (etapa 131).
+   */
+  channel?: string | null;
+  provider?: string | null;
   /** true quando o evento nao altera nada (ex.: status desconhecido). */
   ignore: boolean;
   ignoreReason?: string;
