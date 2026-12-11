@@ -24,6 +24,15 @@ const SUPABASE_URL = Deno.env.get("VITE_SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("VITE_SUPABASE_PUBLISHABLE_KEY")!;
 const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/external-db-bridge`;
 
+// Testes de integracao abaixo batem na funcao PUBLICADA (producao). Eles nao
+// provam comportamento do codigo deste commit e falhavam por deriva do deploy,
+// nao por regressao — o run da main ficava vermelho e mascarava falha real
+// (item QA-086). Ficam opt-in: sem EXTERNAL_DB_INTEGRATION=1 o `deno test` os
+// marca como ignorados. Para rodar contra o deploy:
+//   EXTERNAL_DB_INTEGRATION=1 deno test --node-modules-dir=auto -A \
+//     supabase/functions/external-db-bridge/index.test.ts
+const SKIP_INTEGRATION = Deno.env.get("EXTERNAL_DB_INTEGRATION") !== "1";
+
 // ─── Helper ─────────────────────────────────────────────────────────────────
 async function invoke(
   body: Record<string, unknown>,
@@ -215,7 +224,7 @@ Deno.test("buildTelemetry: handles all null optionals", () => {
 
 // ─── Integration tests (require deployed function) ──────────────────────────
 
-Deno.test("external-db-bridge: rejects unauthenticated requests", async () => {
+Deno.test({ name: "external-db-bridge: rejects unauthenticated requests", ignore: SKIP_INTEGRATION, fn: async () => {
   const res = await fetch(FUNCTION_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -232,9 +241,9 @@ Deno.test("external-db-bridge: rejects unauthenticated requests", async () => {
     /unauthori[sz]ed/i.test(body) || body.includes("error"),
     `Corpo inesperado para 401: ${body}`,
   );
-});
+}});
 
-Deno.test("external-db-bridge: CORS preflight responds 200", async () => {
+Deno.test({ name: "external-db-bridge: CORS preflight responds 200", ignore: SKIP_INTEGRATION, fn: async () => {
   // `access-control-allow-origin` so e ecoado quando a origem esta em
   // ALLOWED_ORIGINS (ver _shared/cors.ts: corsOrigin devolve null se a lista
   // estiver vazia ou nao contiver a origem). Sem o cabecalho Origin a resposta
@@ -253,12 +262,12 @@ Deno.test("external-db-bridge: CORS preflight responds 200", async () => {
     "preflight deve anunciar POST",
   );
   assertExists(res.headers.get("access-control-allow-headers"));
-});
+}});
 
 // A bridge roda com a service_role do banco externo: o portão é papel admin,
 // não apenas sessão. Uma sessão válida sem papel (o caso de quem só tem a chave
 // publicável do front, ou de um usuário `viewer`) tem de receber 403.
-Deno.test("external-db-bridge: sessao sem papel admin recebe 403", async () => {
+Deno.test({ name: "external-db-bridge: sessao sem papel admin recebe 403", ignore: SKIP_INTEGRATION, fn: async () => {
   const { status, json } = await invoke({ operation: "select", table: "companies" });
   assert(status !== 200, `Esperado bloqueio, veio 200: ${JSON.stringify(json)}`);
   assert(
@@ -271,21 +280,21 @@ Deno.test("external-db-bridge: sessao sem papel admin recebe 403", async () => {
       `403 deve citar o papel exigido: ${JSON.stringify(json.error)}`,
     );
   }
-});
+}});
 
-Deno.test("external-db-bridge: rejects missing operation", async () => {
+Deno.test({ name: "external-db-bridge: rejects missing operation", ignore: SKIP_INTEGRATION, fn: async () => {
   const { status } = await invoke({});
   // anon key may fail auth (401) or missing op (400) or getClaims error (500)
   assert([400, 401, 500].includes(status), `Expected 400/401/500, got ${status}`);
-});
+}});
 
-Deno.test("external-db-bridge: rejects invalid bearer token", async () => {
+Deno.test({ name: "external-db-bridge: rejects invalid bearer token", ignore: SKIP_INTEGRATION, fn: async () => {
   const { status } = await invoke({ operation: "select", table: "test" }, "invalid-token-xxx");
   // getClaims may throw 500 or return 401
   assert([401, 500].includes(status), `Expected 401 or 500, got ${status}`);
-});
+}});
 
-Deno.test("external-db-bridge: responds with JSON content-type", async () => {
+Deno.test({ name: "external-db-bridge: responds with JSON content-type", ignore: SKIP_INTEGRATION, fn: async () => {
   const res = await fetch(FUNCTION_URL, {
     method: "POST",
     headers: {
@@ -297,7 +306,7 @@ Deno.test("external-db-bridge: responds with JSON content-type", async () => {
   await res.text();
   const ct = res.headers.get("content-type");
   assert(ct?.includes("application/json"), `Expected JSON content-type, got ${ct}`);
-});
+}});
 
 // ─── Telemetry persistence verification ─────────────────────────────────────
 
