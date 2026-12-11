@@ -110,9 +110,15 @@ Deno.test("[frescor] sem timestamp e recusado (antes era pulado)", () => {
   assertEquals(r.reason, "Missing timestamp");
 });
 
-Deno.test("[frescor] corpo assinado ha 10 min e recusado: replay de captura vira 409", () => {
+Deno.test("[frescor] AI-B20: corpo assinado ha 10 min e ACEITO (retentativa legitima da Lalamove)", () => {
   const dezMinAtras = new Date(Date.now() - 10 * 60 * 1000).toISOString();
   const r = validateTimestampFreshness(dezMinAtras);
+  assertEquals(r.valid, true, "a Lalamove retenta em minutos; 5 min recusava retentativa e derrubava a assinatura");
+});
+
+Deno.test("[frescor] AI-B20: corpo assinado ha 25 h e recusado", () => {
+  const vinteCincoHorasAtras = new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString();
+  const r = validateTimestampFreshness(vinteCincoHorasAtras);
   assertEquals(r.valid, false);
   assertEquals(r.reason?.startsWith("Timestamp too old"), true);
 });
@@ -146,7 +152,7 @@ Deno.test("[HMAC v3] eventType trocado nao invalida a assinatura: quem defende e
   const r = await validateLalamoveV3Signature(trocado, [WEBHOOK_PATH], SECRET);
   assertEquals(r.valid, true, "a assinatura continua valida - o gate nao e a HMAC");
   const capturadoAntigo = validateTimestampFreshness(
-    new Date((ts - 600) * 1000).toISOString(),
+    new Date((ts - 25 * 3600) * 1000).toISOString(),
   );
   assertEquals(capturadoAntigo.valid, false, "a captura envelhece e passa a ser recusada");
 });

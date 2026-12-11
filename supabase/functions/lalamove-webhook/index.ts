@@ -92,9 +92,12 @@ function cleanupRateLimitStore() {
 // regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING').
 
 // ── Replay Protection ──
-// Maximum age (in ms) of a webhook payload timestamp. Requests older than this
-// are rejected to prevent replay attacks even when the signature is valid.
-const WEBHOOK_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes
+// AI-B20: a janela de 5 min recusava retentativa legitima da Lalamove e a
+// assinatura e desativada depois de 10 falhas. A janela agora tem dois niveis:
+// ate 24 h o evento e aceito quando o `eventId` (que a assinatura v3 cobre) e
+// inedito; acima disso, recusa.
+export const WEBHOOK_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24 horas
+export const WEBHOOK_FUTURE_TOLERANCE_MS = 5 * 60 * 1000; // relogio adiantado
 
 export function validateTimestampFreshness(timestamp: string | null | undefined): { valid: boolean; reason?: string } {
   // Etapa 049: sem timestamp nao ha como provar que o corpo e desta janela, e o
@@ -104,8 +107,41 @@ export function validateTimestampFreshness(timestamp: string | null | undefined)
   if (Number.isNaN(parsed)) return { valid: false, reason: 'Invalid timestamp format' };
   const age = Date.now() - parsed;
   if (age > WEBHOOK_MAX_AGE_MS) return { valid: false, reason: `Timestamp too old (${Math.round(age / 1000)}s)` };
-  if (age < -WEBHOOK_MAX_AGE_MS) return { valid: false, reason: `Timestamp in the future (${Math.round(-age / 1000)}s)` };
+  if (age < -WEBHOOK_FUTURE_TOLERANCE_MS) return { valid: false, reason: `Timestamp in the future (${Math.round(-age / 1000)}s)` };
   return { valid: true, reason: 'Timestamp fresh' };
+}
+
+/**
+ * AI-B20: identidade do evento que a assinatura v3 cobre — `eventId` no topo do
+ * payload (normalize.ts:72 preserva o campo). `null` quando a entrega nao tem
+ * `eventId`; nesse caso quem deduplica e o `idempotency_key` do corpo.
+ */
+export function eventIdentity(
+  preParsed: unknown,
+  payload: { eventId?: unknown },
+): string | null {
+  const topo = (preParsed as { eventId?: unknown } | null)?.eventId;
+  const id = typeof topo === 'string' ? topo.trim() : (typeof payload.eventId === 'string' ? payload.eventId.trim() : '');
+  return id.length > 0 ? id : null;
+}
+
+/**
+ * AI-B20: retentativa antiga de um evento que **nao** foi processado (a edge
+ * caiu entre gravar e concluir) nao e replay — e a propria Lalamove tentando de
+ * novo. Devolve a linha para reaproveitar em vez de criar uma segunda.
+ */
+export function isLegacyRetry(row: { processed?: boolean | null; error_message?: string | null } | null): boolean {
+  if (!row) return false;
+  return row.processed === false && !row.error_message;
+}
+
+/**
+ * AI-B20: chave de deduplicacao gravada em `webhook_events.idempotency_key`.
+ * Com `eventId`, a retentativa da Lalamove cai na mesma chave mesmo com
+ * `timestamp` novo; sem `eventId`, sobra o hash do corpo.
+ */
+export function dedupeKey(eventId: string | null, rawBody: string): Promise<string> | string {
+  return eventId ? `event:${eventId}` : computeIdempotencyKey(rawBody);
 }
 
 // ── Idempotency Key ──
@@ -300,6 +336,7 @@ serve(async (req) => {
 
     const payload = contract.data as {
       event?: string;
+      eventId?: string;
       orderId?: string | null;
       timestamp?: string | null;
       status?: string;
@@ -344,14 +381,31 @@ serve(async (req) => {
 
     // Idempotency: dedup by content hash. If the same payload was already stored
     // and processed, return early to avoid duplicate side effects.
-    const idempotencyKey = await computeIdempotencyKey(rawBody);
-    const { data: duplicate } = await supabase
+    // AI-B20: quando a entrega traz `eventId` (coberto pela assinatura v3, e o
+    // mesmo em toda retentativa), ele e a identidade do evento. O hash do corpo
+    // nao serve para isso: a Lalamove reenvia o mesmo `eventId` com `timestamp`
+    // novo, entao o hash muda e a retentativa passaria como evento novo. A chave
+    // continua sendo a coluna indexada `idempotency_key`.
+    const eventId = eventIdentity(preParsed, payload);
+    const idempotencyKey = await dedupeKey(eventId, rawBody);
+    const { data: anterior } = await supabase
       .from('webhook_events')
-      .select('id, processed')
+      .select('id, processed, error_message')
       .eq('idempotency_key', idempotencyKey)
       .maybeSingle();
+    // AI-B20: retentativa de evento que NAO terminou (a edge caiu entre gravar e
+    // concluir) e reprocessada em vez de virar replay.
+    const legacyRetry = isLegacyRetry(anterior) ? (anterior as { id: unknown }) : null;
+    const duplicate = legacyRetry ? null : (anterior as { id: unknown; processed?: boolean | null } | null);
+    if (legacyRetry) {
+      logger.log(`[Webhook] Legacy retry reprocessado (eventId=${eventId}, webhookId=${String(legacyRetry.id)})`);
+      await supabase
+        .from('webhook_events')
+        .update({ raw_payload: payload })
+        .eq('id', legacyRetry.id);
+    }
     if (duplicate) {
-      logger.log(`[Webhook] Duplicate delivery ignored (idempotency_key=${idempotencyKey.substring(0, 12)}…)`);
+      logger.log(`[Webhook] Duplicate delivery ignored (idempotency_key=${idempotencyKey.substring(0, 12)}…, eventId=${eventId ?? '-'})`);
       await supabase.from('webhook_events').insert({
         event_type: 'DUPLICATE_IGNORED',
         lalamove_order_id: lalamoveOrderId,
@@ -365,20 +419,27 @@ serve(async (req) => {
     }
 
     // Store webhook event
-    const { data: webhook, error } = await supabase
-      .from('webhook_events')
-      .insert({
-        event_type: eventType,
-        lalamove_order_id: lalamoveOrderId,
-        raw_payload: payload,
-        processed: false,
-        idempotency_key: idempotencyKey,
-      })
-      .select('id')
-      .single();
-    
-    if (error) throw error;
-    const webhookId = (webhook as WebhookRecord).id;
+    // AI-B20: retentativa de evento que ficou pela metade reusa a linha ja
+    // gravada (a UNIQUE de idempotency_key recusaria um INSERT novo).
+    let webhookId: string;
+    if (legacyRetry) {
+      webhookId = String(legacyRetry.id);
+    } else {
+      const { data: webhook, error } = await supabase
+        .from('webhook_events')
+        .insert({
+          event_type: eventType,
+          lalamove_order_id: lalamoveOrderId,
+          raw_payload: payload,
+          processed: false,
+          idempotency_key: idempotencyKey,
+        })
+        .select('id')
+        .single();
+      
+      if (error) throw error;
+      webhookId = (webhook as WebhookRecord).id;
+    }
     
     // ── Helpers ──
     async function getOrderUuid(lalamoveId: string): Promise<string | null> {
