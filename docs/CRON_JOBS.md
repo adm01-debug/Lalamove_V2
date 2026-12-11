@@ -28,6 +28,16 @@ A chave usada no header vem de `vault.decrypted_secrets` (nome `dispatcher_key`)
 nunca embutida no SQL. Sem esse secret o agendamento não é criado e a migration
 emite `WARNING`.
 
+### Reconciliação de pedidos Lalamove
+
+| Job | Schedule | Frequência | Função executada |
+|-----|----------|------------|------------------|
+| `lalamove-sync-active` | `*/10 * * * *` | 10 min | `public.enqueue_lalamove_sync()` — enfileira `lalamove_sync` (varredura `lalamove-api action=sync`), prioridade 2, `dedup_key` por slot de 10 min |
+| `lalamove-stale-order-monitor` | `6-56/10 * * * *` | 10 min | `public.monitor_stale_active_orders()` — pedido ativo sem sinal há mais de 1 h ganha sync próprio + **um** alerta `INTEGRATION_FAILURE` (não repete enquanto o alerta estiver aberto) |
+
+Migration: `20261221094000_cron_sync_lalamove_reconciliacao.sql`.
+Guarda de recência de 7 dias: pedidos parados há mais tempo não geram sync nem alerta.
+
 ### Geo / mapas
 
 | Job | Schedule | Frequência | Função executada |
