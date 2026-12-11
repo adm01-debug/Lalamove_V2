@@ -46,7 +46,9 @@ import { useMFA } from '../useMFA';
 
 function wrapper({ children }: { children: React.ReactNode }) {
   const qc = new QueryClient({
-    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    // `retryDelay: 0` porque o hook fixa `retry: 2` nas duas queries: sem isso o
+    // caso de erro esperaria 1s + 2s de backoff.
+    defaultOptions: { queries: { retry: false, retryDelay: 0 }, mutations: { retry: false } },
   });
   return React.createElement(QueryClientProvider, { client: qc }, children);
 }
@@ -142,5 +144,89 @@ describe('useMFA - auditoria (etapa 096)', () => {
 
     expect(toastError).not.toHaveBeenCalledWith(expect.stringContaining('Código inválido'));
     expect(result.current.qrCode).toBeNull();
+  });
+});
+
+// Etapa FE-182: as guardas de estado do hook nao tinham teste. Elas decidem se
+// a tela pede segundo fator, se pede enrollment e se o estado e DESCONHECIDO —
+// colapsar o desconhecido em "false" abria tela protegida sem segundo fator.
+describe('useMFA - guardas de estado (FE-182)', () => {
+  it('needsMFAVerification e true quando a sessao esta em aal1 com aal2 disponivel', async () => {
+    getAuthenticatorAssuranceLevel.mockResolvedValue({
+      data: { currentLevel: 'aal1', nextLevel: 'aal2' },
+    });
+
+    const { result } = renderHook(() => useMFA(), { wrapper });
+    await waitFor(() => expect(result.current.aalLevel?.currentLevel).toBe('aal1'));
+
+    expect(result.current.needsMFAVerification).toBe(true);
+    expect(result.current.needsMFAEnrollment).toBe(false);
+    expect(result.current.mfaCheckFailed).toBe(false);
+  });
+
+  it('needsMFAEnrollment e true quando o usuario nao tem segundo fator', async () => {
+    getAuthenticatorAssuranceLevel.mockResolvedValue({
+      data: { currentLevel: 'aal1', nextLevel: 'aal1' },
+    });
+    listFactors.mockResolvedValue({ data: { totp: [] }, error: null });
+
+    const { result } = renderHook(() => useMFA(), { wrapper });
+    await waitFor(() => expect(result.current.aalLevel?.currentLevel).toBe('aal1'));
+
+    expect(result.current.needsMFAEnrollment).toBe(true);
+    expect(result.current.needsMFAVerification).toBe(false);
+    expect(result.current.isMFAEnabled).toBe(false);
+  });
+
+  it('mfaCheckFailed quando a leitura dos fatores falha (nao vira "sem MFA")', async () => {
+    getAuthenticatorAssuranceLevel.mockResolvedValue({
+      data: { currentLevel: 'aal1', nextLevel: 'aal2' },
+    });
+    listFactors.mockRejectedValue(new Error('rls negou'));
+
+    const { result } = renderHook(() => useMFA(), { wrapper });
+    await waitFor(() => expect(result.current.mfaCheckFailed).toBe(true), { timeout: 10000 });
+
+    expect(result.current.factors).toEqual([]);
+    // Sem erro, o valor e undefined (nao false): quem renderiza trata como
+    // "inativo". A guarda que importa e mfaCheckFailed, conferida acima.
+    expect(result.current.isMFAEnabled).not.toBe(true);
+  });
+
+  it('mfaCheckFailed quando a leitura do nivel de garantia falha', async () => {
+    getAuthenticatorAssuranceLevel.mockRejectedValue(new Error('timeout'));
+
+    const { result } = renderHook(() => useMFA(), { wrapper });
+    await waitFor(() => expect(result.current.mfaCheckFailed).toBe(true), { timeout: 10000 });
+
+    expect(result.current.loadingAAL).toBe(false);
+  });
+
+  it('isMFAEnabled so conta fator verificado', async () => {
+    listFactors.mockResolvedValue({
+      data: { totp: [{ id: 'f1', status: 'unverified' }] },
+      error: null,
+    });
+
+    const { result } = renderHook(() => useMFA(), { wrapper });
+    await waitFor(() => expect(result.current.factors.length).toBe(1));
+
+    expect(result.current.isMFAEnabled).toBe(false);
+    expect(result.current.needsMFAEnrollment).toBe(false);
+  });
+
+  it('refetchMFA relê fatores e nivel de garantia', async () => {
+    const { result } = renderHook(() => useMFA(), { wrapper });
+    await waitFor(() => expect(result.current.factors.length).toBe(1));
+
+    const antesFatores = listFactors.mock.calls.length;
+    const antesAal = getAuthenticatorAssuranceLevel.mock.calls.length;
+
+    await act(async () => {
+      await result.current.refetchMFA();
+    });
+
+    expect(listFactors.mock.calls.length).toBe(antesFatores + 1);
+    expect(getAuthenticatorAssuranceLevel.mock.calls.length).toBe(antesAal + 1);
   });
 });
