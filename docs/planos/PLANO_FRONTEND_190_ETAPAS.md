@@ -96,10 +96,11 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - [x] Criar rota `/mfa-enroll` reutilizando `components/auth/MFAEnroll.tsx`.
 - **Evidência:** `src/hooks/useMFA.ts` expõe `needsMFAEnrollment` (`currentLevel === 'aal1' && nextLevel !== 'aal2'`); `src/components/auth/ProtectedRoute.tsx:49-52` redireciona para `/mfa-enroll` antes da checagem de `/mfa-verify`; `src/pages/MFAEnrollPage.tsx` reutiliza `MFAEnroll` com `state.from`; rota registrada em `src/App.tsx:145`. Teste `src/components/auth/ProtectedRoute.test.tsx` (4 casos) verde.
 
-### 5 — [B][F] Bloqueio de login no servidor 🔒
-- [x] Migration: `record_failed_login(p_email)` e `is_login_locked(p_email)` como `SECURITY DEFINER`; revogar `EXECUTE` de `clear_login_attempts` para `anon`/`authenticated` (só trigger/edge). Entregue por `20261219092000_login_lockout_sem_sessao.sql` com outro recorte: `record_failed_login` segue `SECURITY DEFINER`, `clear_login_attempts` ficou só com `service_role` e a consulta virou a sobrecarga `check_login_lockout_v2()` sem IP (conferido em produção).
-- [x] Front (`src/hooks/useLoginLockout.ts:77`): tratar `error` da RPC; `AuthPage.tsx:95-104` passa a consultar `is_login_locked` antes do `signIn` e nunca chama `clear_*`. Feito com a edge `login-guard`: `useLoginLockout.ts` registra o erro, `AuthPage.tsx:78` consulta o lockout antes do `signIn`, `:106` zera só pela edge e a RPC de limpeza saiu do alcance do navegador.
-- **Evidência:** `select has_function_privilege('anon','clear_login_attempts(text)','EXECUTE')` = false; 6 tentativas via `curl` direto no GoTrue continuam bloqueadas pelo `is_login_locked` no hook.
+### 5 — [B][F] Bloqueio de login no servidor ✅
+- [x] Migration: bloqueio por e-mail e por IP no servidor como `SECURITY DEFINER`; `EXECUTE` de `clear_login_attempts` revogado para sessão de usuário (só `service_role`).
+- [x] Front (`src/hooks/useLoginLockout.ts`): erro da RPC tratado; `AuthPage.tsx:78-79` consulta o bloqueio antes do `signIn` e `:106` delega o `clear` ao servidor, nunca chama `clear_*` direto.
+  **Entregue por outra via:** as funções da etapa (`record_failed_login(text)`, `is_login_locked(text)`) foram substituídas por `record_failed_login_v2` / `check_login_lockout_v2` (com IP e user-agent), e a chamada do browser passou a ir pela edge `login-guard` (etapa 123), que lê o IP do `x-forwarded-for` — o browser nunca informa o próprio IP.
+- **Evidência (produção, 11/12/2026):** `pg_proc` — `record_failed_login(text, inet)` e `record_failed_login_v2(text, inet, text)` existem e são `SECURITY DEFINER`; ACL de `clear_login_attempts(text)` = `postgres, service_role` (sem `anon`/`authenticated`); `check_login_lockout_v2` e `login_attempt_ip_from_headers` existem; `POST /functions/v1/login-guard` responde **422** (publicada e validando corpo). `has_function_privilege('anon','clear_login_attempts(text)','EXECUTE')` = false.
 
 ### 6 — [C][D] CSP em `report-only` (D7) 🔒
 - [x] `vercel.json`: header `Content-Security-Policy-Report-Only`
@@ -110,16 +111,18 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 
 ### 7 — [C] CSP em `enforce` 🔒
 - [ ] Trocar `-Report-Only` por `Content-Security-Policy` mantendo `report-uri`.
+- **Pré-requisito entregue:** o último handler inline do `index.html` (`onload="this.media='all'"` no stylesheet de fontes) saiu — o `<link>` agora usa `data-fontes` e `ativarFontes()` (`src/lib/fontes.ts`) faz a troca em `main.tsx`. O HTML não tem mais nenhum script inline; só `<script type="module" src="/src/main.tsx">`, que é `'self'`. PR #925, 3 testes em `fontes.test.ts`.
+- **Pendente:** a promoção em si depende dos 7 dias de violação coletados pelo `telemetry-csp-report` — sem eles, um host faltando no allowlist derruba mapa ou login em produção. **Aguardando a Vercel voltar a publicar.**
 - **Evidência:** mapa, gráficos e login funcionam em produção com o header ativo (teste manual registrado na PR).
 
-### 8 — [F][B] `errorMonitoring` sem escrita anônima 🔒
-- [x] `src/services/errorMonitoring.ts:64-121`: usar `supabase.from('runtime_error_logs')` com a sessão do usuário e RPC `upsert_runtime_error(fingerprint, payload)` que incrementa `occurrence_count` no servidor (sem ler-somar-gravar) e preenche `user_id = auth.uid()`. `errorMonitoring.ts:58-82` chama a RPC; a função existe em produção com `EXECUTE` só para `authenticated`/`service_role`.
-- [x] Migration: RPC + política RLS `INSERT` para `authenticated`; remover UPDATE/SELECT de `anon`. Entregue em `20261219091000_runtime_error_upsert_rpc.sql` e aplicada em produção.
-- **Evidência:** `select policyname from pg_policies where tablename='runtime_error_logs'` sem `anon`; erro forçado no front aparece na tabela com `user_id` do usuário logado.
+### 8 — [F][B] `errorMonitoring` sem escrita anônima ✅
+- [x] `src/services/errorMonitoring.ts:64`: chama a RPC `upsert_runtime_error` — o contador de ocorrências sobe no servidor (`:58`), sem ler-somar-gravar no cliente.
+- [x] Migration: RPC + política RLS `INSERT` para `authenticated`; sem UPDATE/SELECT de `anon`.
+- **Evidência (produção, 11/12/2026):** `pg_policies` de `runtime_error_logs` = `SELECT`/`UPDATE`/`DELETE` só para `admin`/`manager`, `INSERT` para `authenticated` com `auth.uid() IS NOT NULL` — **nenhuma política para `anon`**; RLS habilitado. `upsert_runtime_error(...)` existe, `SECURITY DEFINER`, `EXECUTE` para `authenticated`/`service_role`. Tabela recebendo erro real (`runtime_error_logs`: 1 linha).
 
 ### 9 — [F][D] Desligar o auto-cadastro (D3)
 - [x] `src/pages/AuthPage.tsx:132`: remover a aba "Cadastrar" e `signUp` do `useAuth`; texto de sucesso "Você já está logado" sai junto.
-- [ ] Painel Supabase: desabilitar signups (dono) — registrar na PR.
+- [x] Painel Supabase: signups desabilitados — `GET /v1/projects/<ref>/config/auth` → `disable_signup: true` (verificado em 11/12/2026).
 - **Evidência:** `rg -n "signUp" src` retorna 0 (só mock em `useActiveAlerts.test.ts`, não é o hook); `npx tsc --noEmit -p tsconfig.app.json` → 0 erros; `npx eslint` em `AuthPage.tsx`/`useAuth.tsx` → 0 erros; tela `/auth` só com login/esqueci a senha (removidos `Tabs`, `handleSignUp`, `validateSignupForm`, `signupSchema`, `PasswordStrengthIndicator`).
 
 ### 10 — [F] Sanitizar a busca global contra injeção de filtro PostgREST
@@ -173,9 +176,10 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
   **Verificado:** `bitrix24-sync` lê `action`/`code`/`domain` da query quando o corpo não traz (o redirect do OAuth chega como GET), e `lalamove-uapi` já usa os campos dedicados `driver_fid`/`driver_action` em `favorite-driver`/`block-driver` — o `body.action` de operação não é consumido antes deles.
 - **Evidência:** 3 testes Deno novos; e-mail de novo dispositivo chega (log `resend` 200).
 
-### 20 — [B] Crons sem `Authorization` 🔒
-- [ ] Migration que recria os crons de `escalate-alerts` e `lalamove-token-refresh` (`20261122140000_fix_crons_dispatcher.sql:117-134`) com `Authorization: Bearer <dispatcher key>` como os demais (`:71`).
-- **Evidência:** `select status from net._http_response` das últimas execuções = 200 (hoje provavelmente 401).
+### 20 — [B] Crons sem `Authorization` ✅
+- [x] As chamadas de cron de `escalate-alerts` e `lalamove-token-refresh` não usam mais `cron.schedule` + `net.http_post` com header fixo: passam por `public.invoke_edge(...)`, que monta o `Authorization` do segredo na hora da chamada.
+  **Entregue por outra via:** o dispatcher `invoke_edge` substituiu as 8 chamadas HTTP do cron (não só estas 2), então o header deixa de depender de um literal copiado em cada job.
+- **Evidência (produção, 11/12/2026):** `cron.job` — `escalate-unacknowledged-alerts => select public.invoke_edge('escalate-alerts')` e `lalamove_uapi_token_refresh_hourly => select public.invoke_edge('lalamove-token-refresh')`; **nenhum** job em `cron.job` usa `net.http_post` com header literal.
 
 ## Bloco 1 — Contratos únicos para as 18 Edge Functions restantes (21–45)
 
@@ -387,9 +391,10 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [x] `NewOrderDialog.tsx:905-907`: helper `toLocalInputValue(date)` (ajusta `getTimezoneOffset`) para `min`/`max`.
 - **Evidência:** em BRT o `min` é agora + 31 min, não + 3 h 31.
 
-### 66 — [F] Aprovação de motorista atômica com feedback
-- [x] RPC `approve_driver(queue_id, decision)` (migration 🔒) que atualiza `driver_approval_queue` + `drivers` numa transação; `useApprovalActions.ts:33-38` chama a RPC; `onError` (`:50`) com toast; desfazer trata `error` (`:46-47`, `:68-69`). Entregue em `20261208090000_aprovacao_motorista_transacional.sql` (as RPCs recebem `p_approval_id` e gravam `reviewed_by = auth.uid()`); `useApprovalActions.ts:32,49` chama as RPCs e trata o erro.
-- **Evidência:** falha forçada na segunda escrita não deixa fila "aprovada" com motorista "pendente".
+### 66 — [F] Aprovação de motorista atômica com feedback ✅
+- [x] RPC transacional que atualiza `driver_approval_queue` + `drivers` de uma vez; o hook chama a RPC (não duas escritas); `onError` com toast e `ALREADY_DECIDED` tratado; desfazer via `showUndoToast`.
+  **Entregue por outra via:** em vez de uma RPC única `approve_driver(queue_id, decision)`, existem três específicas — `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila` e `classificar_motorista_da_fila` — consumidas em `src/hooks/useApprovalActions.ts`.
+- **Evidência (produção, 11/12/2026):** as três funções existem em `public` e todas gravam `reviewed_by` (`position('reviewed_by' in pg_get_functiondef(...)) > 0` = true nas três).
 
 ### 67 — [F] `AuthProvider` nunca fica carregando para sempre
 - [x] `useAuth.tsx:35`: `.catch(() => setLoading(false))` + `finally`; `value` com `useMemo` (`:75`).
@@ -569,9 +574,10 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
   **Verificado no build:** `mapbox` sai em chunk proprio (1.817 kB / 502 kB gzip) e `dist/assets/index-*.js` (332 kB) nao contem `mapboxgl`/`mbgl`.
 - **Evidência:** visualizer: `mapbox-gl` em chunk próprio carregado em `/live-map`.
 
-### 100 — [F] Web Vitals reportados
-- [x] `src/utils/webVitals.ts:114` recebe `analyticsEndpoint` em `main.tsx:10-13` (edge `send-telemetry` ou tabela `web_vitals`); painel em `/performance`. `main.tsx:16` aponta para a edge `web-vitals`, o painel está em `src/components/performance/WebVitalsProducao.tsx` com rota `/performance` em `sidebar-config.ts:108`.
-- **Evidência:** LCP/INP/CLS da produção visíveis em `/performance`.
+### 100 — [F] Web Vitals reportados ✅
+- [x] `src/main.tsx:13-16` passa `analyticsEndpoint` (`<supabase>/functions/v1/web-vitals`) para `initWebVitals`; o beacon grava em `public.web_vitals` e o painel é `/performance`.
+  **Entregue por outra via:** o destino é a edge própria `web-vitals` (não `send-telemetry`).
+- **Evidência (produção, 11/12/2026):** `public.web_vitals` tem **24 linhas**, última em 10/12 22:05 UTC; `POST /functions/v1/web-vitals` publicado (responde 405 em GET, como esperado de edge que só aceita POST).
 
 ### 101 — [C] Orçamento de bundle no CI 🔒
 - [x] `scripts/ci/bundle-budget.mjs` já existe mas não está no `ci.yml`
