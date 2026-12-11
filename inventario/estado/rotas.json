@@ -1252,7 +1252,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useDownloadReceipt",
@@ -2425,7 +2425,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useLalamoveStatus",
@@ -2496,7 +2496,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2612,7 +2612,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAddNotificationOptout",

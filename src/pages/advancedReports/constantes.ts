@@ -1,3 +1,5 @@
+import { formatCurrency } from '@/lib/format';
+
 export const VEHICLE_LABELS: Record<string, string> = {
   MOTORCYCLE: 'Moto', CAR: 'Carro', VAN: 'Van', TRUCK: 'Caminhão', SEDAN: 'Sedan',
 };
@@ -20,5 +22,5 @@ export const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 110, damping: 16 } },
 };
 
-export const fmtCurrency = (v: number, currency = 'BRL') =>
-  new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(v || 0);
+/** Ponto único de moeda: `formatCurrency` de `@/lib/format`. */
+export const fmtCurrency = (v: number, currency = 'BRL') => formatCurrency(v || 0, currency);
