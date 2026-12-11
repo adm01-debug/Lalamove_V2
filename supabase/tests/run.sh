@@ -21,7 +21,7 @@ PORT="${PG_TEST_PORT:-55433}"
 EXTERNAL_PG=0
 if [ -n "${PGHOST:-}" ]; then EXTERNAL_PG=1; fi
 
-cleanup() { [ "$EXTERNAL_PG" = 1 ] || docker rm -f "$CONT" >/dev/null 2>&1 || true; }
+cleanup() { [ "$EXTERNAL_PG" = 1 ] || docker rm -f -v "$CONT" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 # --- 1. regenera 01_functions.sql a partir das migrations ------------------
