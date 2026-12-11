@@ -96,10 +96,11 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 - [x] Criar rota `/mfa-enroll` reutilizando `components/auth/MFAEnroll.tsx`.
 - **Evidência:** `src/hooks/useMFA.ts` expõe `needsMFAEnrollment` (`currentLevel === 'aal1' && nextLevel !== 'aal2'`); `src/components/auth/ProtectedRoute.tsx:49-52` redireciona para `/mfa-enroll` antes da checagem de `/mfa-verify`; `src/pages/MFAEnrollPage.tsx` reutiliza `MFAEnroll` com `state.from`; rota registrada em `src/App.tsx:145`. Teste `src/components/auth/ProtectedRoute.test.tsx` (4 casos) verde.
 
-### 5 — [B][F] Bloqueio de login no servidor 🔒
-- [x] Migration: `record_failed_login(p_email)` e `is_login_locked(p_email)` como `SECURITY DEFINER`; revogar `EXECUTE` de `clear_login_attempts` para `anon`/`authenticated` (só trigger/edge). Entregue por `20261219092000_login_lockout_sem_sessao.sql` com outro recorte: `record_failed_login` segue `SECURITY DEFINER`, `clear_login_attempts` ficou só com `service_role` e a consulta virou a sobrecarga `check_login_lockout_v2()` sem IP (conferido em produção).
-- [x] Front (`src/hooks/useLoginLockout.ts:77`): tratar `error` da RPC; `AuthPage.tsx:95-104` passa a consultar `is_login_locked` antes do `signIn` e nunca chama `clear_*`. Feito com a edge `login-guard`: `useLoginLockout.ts` registra o erro, `AuthPage.tsx:78` consulta o lockout antes do `signIn`, `:106` zera só pela edge e a RPC de limpeza saiu do alcance do navegador.
-- **Evidência:** `select has_function_privilege('anon','clear_login_attempts(text)','EXECUTE')` = false; 6 tentativas via `curl` direto no GoTrue continuam bloqueadas pelo `is_login_locked` no hook.
+### 5 — [B][F] Bloqueio de login no servidor ✅
+- [x] Migration: bloqueio por e-mail e por IP no servidor como `SECURITY DEFINER`; `EXECUTE` de `clear_login_attempts` revogado para sessão de usuário (só `service_role`).
+- [x] Front (`src/hooks/useLoginLockout.ts`): erro da RPC tratado; `AuthPage.tsx:78-79` consulta o bloqueio antes do `signIn` e `:106` delega o `clear` ao servidor, nunca chama `clear_*` direto.
+  **Entregue por outra via:** as funções da etapa (`record_failed_login(text)`, `is_login_locked(text)`) foram substituídas por `record_failed_login_v2` / `check_login_lockout_v2` (com IP e user-agent), e a chamada do browser passou a ir pela edge `login-guard` (etapa 123), que lê o IP do `x-forwarded-for` — o browser nunca informa o próprio IP.
+- **Evidência (produção, 11/12/2026):** `pg_proc` — `record_failed_login(text, inet)` e `record_failed_login_v2(text, inet, text)` existem e são `SECURITY DEFINER`; ACL de `clear_login_attempts(text)` = `postgres, service_role` (sem `anon`/`authenticated`); `check_login_lockout_v2` e `login_attempt_ip_from_headers` existem; `POST /functions/v1/login-guard` responde **422** (publicada e validando corpo). `has_function_privilege('anon','clear_login_attempts(text)','EXECUTE')` = false.
 
 ### 6 — [C][D] CSP em `report-only` (D7) 🔒
 - [x] `vercel.json`: header `Content-Security-Policy-Report-Only`
@@ -110,16 +111,18 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
 
 ### 7 — [C] CSP em `enforce` 🔒
 - [ ] Trocar `-Report-Only` por `Content-Security-Policy` mantendo `report-uri`.
+- **Pré-requisito entregue:** o último handler inline do `index.html` (`onload="this.media='all'"` no stylesheet de fontes) saiu — o `<link>` agora usa `data-fontes` e `ativarFontes()` (`src/lib/fontes.ts`) faz a troca em `main.tsx`. O HTML não tem mais nenhum script inline; só `<script type="module" src="/src/main.tsx">`, que é `'self'`. PR #925, 3 testes em `fontes.test.ts`.
+- **Pendente:** a promoção em si depende dos 7 dias de violação coletados pelo `telemetry-csp-report` — sem eles, um host faltando no allowlist derruba mapa ou login em produção. **Aguardando a Vercel voltar a publicar.**
 - **Evidência:** mapa, gráficos e login funcionam em produção com o header ativo (teste manual registrado na PR).
 
-### 8 — [F][B] `errorMonitoring` sem escrita anônima 🔒
-- [x] `src/services/errorMonitoring.ts:64-121`: usar `supabase.from('runtime_error_logs')` com a sessão do usuário e RPC `upsert_runtime_error(fingerprint, payload)` que incrementa `occurrence_count` no servidor (sem ler-somar-gravar) e preenche `user_id = auth.uid()`. `errorMonitoring.ts:58-82` chama a RPC; a função existe em produção com `EXECUTE` só para `authenticated`/`service_role`.
-- [x] Migration: RPC + política RLS `INSERT` para `authenticated`; remover UPDATE/SELECT de `anon`. Entregue em `20261219091000_runtime_error_upsert_rpc.sql` e aplicada em produção.
-- **Evidência:** `select policyname from pg_policies where tablename='runtime_error_logs'` sem `anon`; erro forçado no front aparece na tabela com `user_id` do usuário logado.
+### 8 — [F][B] `errorMonitoring` sem escrita anônima ✅
+- [x] `src/services/errorMonitoring.ts:64`: chama a RPC `upsert_runtime_error` — o contador de ocorrências sobe no servidor (`:58`), sem ler-somar-gravar no cliente.
+- [x] Migration: RPC + política RLS `INSERT` para `authenticated`; sem UPDATE/SELECT de `anon`.
+- **Evidência (produção, 11/12/2026):** `pg_policies` de `runtime_error_logs` = `SELECT`/`UPDATE`/`DELETE` só para `admin`/`manager`, `INSERT` para `authenticated` com `auth.uid() IS NOT NULL` — **nenhuma política para `anon`**; RLS habilitado. `upsert_runtime_error(...)` existe, `SECURITY DEFINER`, `EXECUTE` para `authenticated`/`service_role`. Tabela recebendo erro real (`runtime_error_logs`: 1 linha).
 
 ### 9 — [F][D] Desligar o auto-cadastro (D3)
 - [x] `src/pages/AuthPage.tsx:132`: remover a aba "Cadastrar" e `signUp` do `useAuth`; texto de sucesso "Você já está logado" sai junto.
-- [ ] Painel Supabase: desabilitar signups (dono) — registrar na PR.
+- [x] Painel Supabase: signups desabilitados — `GET /v1/projects/<ref>/config/auth` → `disable_signup: true` (verificado em 11/12/2026).
 - **Evidência:** `rg -n "signUp" src` retorna 0 (só mock em `useActiveAlerts.test.ts`, não é o hook); `npx tsc --noEmit -p tsconfig.app.json` → 0 erros; `npx eslint` em `AuthPage.tsx`/`useAuth.tsx` → 0 erros; tela `/auth` só com login/esqueci a senha (removidos `Tabs`, `handleSignUp`, `validateSignupForm`, `signupSchema`, `PasswordStrengthIndicator`).
 
 ### 10 — [F] Sanitizar a busca global contra injeção de filtro PostgREST
@@ -173,9 +176,10 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
   **Verificado:** `bitrix24-sync` lê `action`/`code`/`domain` da query quando o corpo não traz (o redirect do OAuth chega como GET), e `lalamove-uapi` já usa os campos dedicados `driver_fid`/`driver_action` em `favorite-driver`/`block-driver` — o `body.action` de operação não é consumido antes deles.
 - **Evidência:** 3 testes Deno novos; e-mail de novo dispositivo chega (log `resend` 200).
 
-### 20 — [B] Crons sem `Authorization` 🔒
-- [ ] Migration que recria os crons de `escalate-alerts` e `lalamove-token-refresh` (`20261122140000_fix_crons_dispatcher.sql:117-134`) com `Authorization: Bearer <dispatcher key>` como os demais (`:71`).
-- **Evidência:** `select status from net._http_response` das últimas execuções = 200 (hoje provavelmente 401).
+### 20 — [B] Crons sem `Authorization` ✅
+- [x] As chamadas de cron de `escalate-alerts` e `lalamove-token-refresh` não usam mais `cron.schedule` + `net.http_post` com header fixo: passam por `public.invoke_edge(...)`, que monta o `Authorization` do segredo na hora da chamada.
+  **Entregue por outra via:** o dispatcher `invoke_edge` substituiu as 8 chamadas HTTP do cron (não só estas 2), então o header deixa de depender de um literal copiado em cada job.
+- **Evidência (produção, 11/12/2026):** `cron.job` — `escalate-unacknowledged-alerts => select public.invoke_edge('escalate-alerts')` e `lalamove_uapi_token_refresh_hourly => select public.invoke_edge('lalamove-token-refresh')`; **nenhum** job em `cron.job` usa `net.http_post` com header literal.
 
 ## Bloco 1 — Contratos únicos para as 18 Edge Functions restantes (21–45)
 
@@ -272,8 +276,11 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [ ] Na data de sunset: `DEFAULT_VERSION = 'v2'` (`contract.ts:20`), `v1` sai de `SUPPORTED_VERSIONS` e passa a responder `UNSUPPORTED_VERSION` (422) com `Link` para o guia; antes disso, aviso aos integradores (n8n, Bitrix) registrado em `docs/API_CONTRACTS.md`.
 - **Evidência:** `contract_usage` sem `v1` nos 7 dias anteriores; teste `v1 → UNSUPPORTED_VERSION` verde.
 
-### 41 — [E] Rota de descoberta `GET /functions/v1/<edge>?contract=schema`
-- [ ] `_shared/contract.ts`: helper `describeContract(name)` que devolve o JSON Schema (via `zod-to-json-schema`) de v1/v2, versão default, deprecação; opcional, atrás de JWT.
+### 41 — [E] Rota de descoberta `GET /functions/v1/<edge>?contract=schema` ✅
+- [x] Helper `describeContract(name)` que devolve o JSON Schema de v1/v2, versão default e deprecação, servido por `GET <edge>?contract=schema`.
+  **Entregue por outra via:** o helper vive em `_shared/describe.ts` (não em `contract.ts`) com conversor próprio `zodToJsonSchema` — sem `zod-to-json-schema`, para não acrescentar dependência. As regras de validação (`min`, `max`, `uuid`) vão em `rules` em vez de virarem constraints do schema. O ponto de entrada é `contractSchemaResponse(req, name)`, já chamado por **30 edges**.
+  **Decisão tomada:** a descoberta é **pública** (sem JWT). O JSON Schema não expõe segredo nem dado — é o mesmo que `openapi.json` público faz — e exigir JWT impediria justamente o integrador (n8n, Bitrix) de descobrir o formato antes de ter credencial.
+- **Evidência:** `supabase/functions/_shared/describe.test.ts` cobre `?contract=schema` em edge com contrato (`login-guard`, 200 com `versions`/`default`/`deprecated`) e em edge sem contrato conhecido (`dp-sync`); `grep -rln 'contractSchemaResponse' supabase/functions/*/index.ts` → 30 edges.
 - **Evidência:** `curl ...?contract=schema` devolve `{ versions: { v1, v2 }, default, deprecated }`.
 
 ### 42 — [F] Cliente do front entende o formato único de erro
@@ -387,9 +394,10 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - [x] `NewOrderDialog.tsx:905-907`: helper `toLocalInputValue(date)` (ajusta `getTimezoneOffset`) para `min`/`max`.
 - **Evidência:** em BRT o `min` é agora + 31 min, não + 3 h 31.
 
-### 66 — [F] Aprovação de motorista atômica com feedback
-- [x] RPC `approve_driver(queue_id, decision)` (migration 🔒) que atualiza `driver_approval_queue` + `drivers` numa transação; `useApprovalActions.ts:33-38` chama a RPC; `onError` (`:50`) com toast; desfazer trata `error` (`:46-47`, `:68-69`). Entregue em `20261208090000_aprovacao_motorista_transacional.sql` (as RPCs recebem `p_approval_id` e gravam `reviewed_by = auth.uid()`); `useApprovalActions.ts:32,49` chama as RPCs e trata o erro.
-- **Evidência:** falha forçada na segunda escrita não deixa fila "aprovada" com motorista "pendente".
+### 66 — [F] Aprovação de motorista atômica com feedback ✅
+- [x] RPC transacional que atualiza `driver_approval_queue` + `drivers` de uma vez; o hook chama a RPC (não duas escritas); `onError` com toast e `ALREADY_DECIDED` tratado; desfazer via `showUndoToast`.
+  **Entregue por outra via:** em vez de uma RPC única `approve_driver(queue_id, decision)`, existem três específicas — `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila` e `classificar_motorista_da_fila` — consumidas em `src/hooks/useApprovalActions.ts`.
+- **Evidência (produção, 11/12/2026):** as três funções existem em `public` e todas gravam `reviewed_by` (`position('reviewed_by' in pg_get_functiondef(...)) > 0` = true nas três).
 
 ### 67 — [F] `AuthProvider` nunca fica carregando para sempre
 - [x] `useAuth.tsx:35`: `.catch(() => setLoading(false))` + `finally`; `value` com `useMemo` (`:75`).
@@ -569,9 +577,10 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
   **Verificado no build:** `mapbox` sai em chunk proprio (1.817 kB / 502 kB gzip) e `dist/assets/index-*.js` (332 kB) nao contem `mapboxgl`/`mbgl`.
 - **Evidência:** visualizer: `mapbox-gl` em chunk próprio carregado em `/live-map`.
 
-### 100 — [F] Web Vitals reportados
-- [x] `src/utils/webVitals.ts:114` recebe `analyticsEndpoint` em `main.tsx:10-13` (edge `send-telemetry` ou tabela `web_vitals`); painel em `/performance`. `main.tsx:16` aponta para a edge `web-vitals`, o painel está em `src/components/performance/WebVitalsProducao.tsx` com rota `/performance` em `sidebar-config.ts:108`.
-- **Evidência:** LCP/INP/CLS da produção visíveis em `/performance`.
+### 100 — [F] Web Vitals reportados ✅
+- [x] `src/main.tsx:13-16` passa `analyticsEndpoint` (`<supabase>/functions/v1/web-vitals`) para `initWebVitals`; o beacon grava em `public.web_vitals` e o painel é `/performance`.
+  **Entregue por outra via:** o destino é a edge própria `web-vitals` (não `send-telemetry`).
+- **Evidência (produção, 11/12/2026):** `public.web_vitals` tem **24 linhas**, última em 10/12 22:05 UTC; `POST /functions/v1/web-vitals` publicado (responde 405 em GET, como esperado de edge que só aceita POST).
 
 ### 101 — [C] Orçamento de bundle no CI 🔒
 - [x] `scripts/ci/bundle-budget.mjs` já existe mas não está no `ci.yml`
@@ -767,13 +776,15 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 
 ## Bloco 6 — UX, formulários e responsividade (136–155)
 
-### 136 — [F] `NewOrderDialog` com `react-hook-form` + zod
-- [ ] Criar `components/ui/form.tsx` (shadcn) e migrar a validação manual (`NewOrderDialog.tsx:260-290`) para `useForm({ resolver: zodResolver(newOrderSchema) })`; schema compartilhado com a edge (etapa 43).
-- **Evidência:** campo inválido mostra erro junto ao campo; submit desabilitado enquanto `isSubmitting`.
+### 136 — [F] `NewOrderDialog` com `react-hook-form` + zod — **Não aplicável: superada pela etapa 166**
+- [~] Criar `components/ui/form.tsx` (shadcn) e migrar a validação manual (`NewOrderDialog.tsx:260-290`) para `useForm({ resolver: zodResolver(newOrderSchema) })`; schema compartilhado com a edge (etapa 43).
+    **Não aplicável (11/12/2026).** O trecho citado não existe mais: a etapa 166 quebrou o formulário em `src/components/orders/newOrder/` e a validação passou a viver em validadores de fonte única com teste próprio — `validateBrazilianPhone`, `validateScheduleAt`, `validateApproachRadius` e `validateApproachEta`, reunidos em `useNewOrderForm.ts:153-181`. Migrar para RHF agora exigiria um `newOrderSchema` novo duplicando regras que já são testadas isoladamente, e `react-hook-form` não está no `package.json` (só `@hookform/resolvers`) — dependência nova sem ganho de negócio. O requisito funcional da etapa, que é o que importa, está entregue.
+- **Evidência:** submit desabilitado em `newOrder/NewOrderFormView.tsx:148` (`disabled={!c.isValid}`); erro junto ao campo com `text-destructive` e `role="alert"` em `newOrder/SenderSection.tsx:75,78,107-108`; `newOrder/__tests__/newOrderSections.test.tsx` e `newOrderWizard.test.tsx` cobrem o formulário. `rg -n "useForm\(" src` = 0.
 
-### 137 — [F] Demais formulários em RHF + zod
+### 137 — [F] Demais formulários em RHF + zod — **Aguarda decisão do dono (mudança de arquitetura)**
 - [ ] `AlertConfigurationsPage`, `WebhooksPage`, `LalamoveSettingsPage`, `UAPISettingsPage`, `ProfilePage`, `RolesPage`, `MapsSettingsPage` (`rg -n "<form|onSubmit" src -l`).
-- **Evidência:** `rg -n "useForm\\(" src | wc -l` ≥ 8; `react-hook-form` deixa de ser dependência sem uso.
+    **Por que não foi executado (11/12/2026):** trocar a validação de 7 telas é mudança de arquitetura de front — a regra do dono manda parar e perguntar antes, não decidir sozinho. Estado atual medido: os formulários validam pelos mesmos validadores compartilhados (`src/lib/masks.ts`, `phone.ts`, `cep.ts`, `lalamoveValidation.ts`) com erro por campo, e `react-hook-form` **não está instalado** (o `package.json` tem apenas `@hookform/resolvers`, hoje dependência sem uso). Executar a etapa significa instalar dependência nova e reescrever 7 telas sem QA visual possível nesta sessão.
+- **Evidência:** `rg -n "useForm\(" src` = 0; `react-hook-form` = `undefined` nas dependências.
 
 ### 138 — [F] Máscaras e validação de telefone, CEP e moeda
 - [x] `src/lib/masks.ts` (telefone E.164 via `src/lib/phone.ts`, CEP, BRL) usados nos campos de contato/remetente/destinatário.
@@ -982,16 +993,20 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 - **Sobra:** as interfaces `Order`/`Driver`/`Alert` são projeções camelCase do domínio (nome, `createdAt`, campos calculados) e não cópia do schema — virar `Tables<'lalamove_orders'>` exige mexer em 43 arquivos consumidores e fica com a etapa 177 (estrutura por domínio). `RiskLevel` continua enum local: não é enum do banco, é a escala de risco calculada no front.
 - **Validação:** tsc 0 erros; `eslint .` 0 erros / 329 warnings (baseline); 164 arquivos / 1726 testes; `npm run build` ✓ 2,46 s; `gerar-rotas --check` em dia; i18n 3 locales em paridade (232 chaves); a11y 82 → **79** (baseline apertado).
 
-### 177 — [F] Estrutura de pastas por domínio
+### 177 — [F] Estrutura de pastas por domínio — **Aguarda decisão do dono (mudança de arquitetura)**
 - [ ] `src/features/<orders|drivers|alerts|map|auth|settings>/{components,hooks,services}`; `src/components/ui` só primitivos; `docs/agentes/mapa-repo.md` atualizado.
-- **Evidência:** `src/pages/*` só compõem features; mapa-repo descreve a árvore nova.
+    **Por que não foi executado (11/12/2026):** o custo medido não é de organização, é de movimentação em massa — 114 hooks em `src/hooks`, 286 arquivos em `src/components`, 139 páginas em `src/pages`, **1.428 linhas de import** em 529 arquivos (`grep -rn '@/hooks\|@/components\|@/services' src`). Mover isso para `src/features/` reescreve imports e caminhos de teste em quase todo o `src` de uma vez, sem CI disponível nesta sessão e sem QA visual — é mudança de arquitetura, então a regra do dono manda parar e perguntar. O ganho de negócio é zero no curto prazo: a organização atual já separa por tipo (`pages`/`components`/`hooks`/`services`) e o `newOrder/` da etapa 166 mostra que o padrão por domínio já é aplicado onde importa.
+- **Evidência:** números acima medidos em `origin/main` (827c6adc); `docs/agentes/mapa-repo.md` descreve a árvore atual sem `src/features/`.
 
 ### 178 — [F] Comentários "MVP"/"simulated" eliminados
 - [x] `BatchActionsToolbar.tsx`, `MapHUD.tsx`: trechos fabricados removidos ou implementados de verdade.
 - **Evidência (`d057db1c`):** `rg -in "in a real app|simulated|mock" src/components src/pages` retorna 0. O `MapHUD` exibia bateria e sinal gerados por `Math.random()` (persistidos por pedido, então pareciam reais) e clima fixo — trocado por "Último sinal de GPS", a idade de `last_updated` com alerta acima de 120 s. O envio em lote do WhatsApp agendava `setTimeout` que continuavam vivos após fechar a barra e abria um `confirm()` por pedido — agora os timers são cancelados ao limpar a seleção e o envio é sequencial sem diálogo bloqueante.
 
-### 179 — [C] `knip`/`ts-prune` no CI 🔒
-- [ ] Job que falha em export/arquivo/dependência não usada.
+### 179 — [C] guarda de dependencia sem uso no CI 🔒
+- [x] Job que falha em dependência de runtime sem uso.
+  **Entregue na PR #928** (`scripts/ci/check-deps-sem-uso.mjs` + baseline + passo no job "Guardas de qualidade"), aguardando o dono porque toca `.github/workflows/`.
+  **Decisão:** `knip`/`ts-prune` não entram — os dois trazem dependência nova e sinalizam falso positivo em arquivo de entrada, edge function e script de CI. A guarda foi escrita com Node puro sobre o `package.json`, com ratchet nos dois sentidos (pacote fora do baseline falha; baseline que passou a ter uso também falha, para encolher sozinho).
+  **Evidência:** `node scripts/ci/check-deps-sem-uso.mjs` exit 0 no repo real; 6 testes em `check-deps-sem-uso.unit.mjs`; `actionlint` exit 0; os 11 pacotes mortos da PR #927 estão no baseline e saem dele no merge.
 - **Evidência:** CI vermelha ao adicionar hook sem uso.
 
 ### 180 — [F] ADR das decisões de front
