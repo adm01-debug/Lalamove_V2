@@ -1002,8 +1002,11 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 - [x] `BatchActionsToolbar.tsx`, `MapHUD.tsx`: trechos fabricados removidos ou implementados de verdade.
 - **Evidência (`d057db1c`):** `rg -in "in a real app|simulated|mock" src/components src/pages` retorna 0. O `MapHUD` exibia bateria e sinal gerados por `Math.random()` (persistidos por pedido, então pareciam reais) e clima fixo — trocado por "Último sinal de GPS", a idade de `last_updated` com alerta acima de 120 s. O envio em lote do WhatsApp agendava `setTimeout` que continuavam vivos após fechar a barra e abria um `confirm()` por pedido — agora os timers são cancelados ao limpar a seleção e o envio é sequencial sem diálogo bloqueante.
 
-### 179 — [C] `knip`/`ts-prune` no CI 🔒
-- [ ] Job que falha em export/arquivo/dependência não usada.
+### 179 — [C] guarda de dependencia sem uso no CI 🔒
+- [x] Job que falha em dependência de runtime sem uso.
+  **Entregue na PR #928** (`scripts/ci/check-deps-sem-uso.mjs` + baseline + passo no job "Guardas de qualidade"), aguardando o dono porque toca `.github/workflows/`.
+  **Decisão:** `knip`/`ts-prune` não entram — os dois trazem dependência nova e sinalizam falso positivo em arquivo de entrada, edge function e script de CI. A guarda foi escrita com Node puro sobre o `package.json`, com ratchet nos dois sentidos (pacote fora do baseline falha; baseline que passou a ter uso também falha, para encolher sozinho).
+  **Evidência:** `node scripts/ci/check-deps-sem-uso.mjs` exit 0 no repo real; 6 testes em `check-deps-sem-uso.unit.mjs`; `actionlint` exit 0; os 11 pacotes mortos da PR #927 estão no baseline e saem dele no merge.
 - **Evidência:** CI vermelha ao adicionar hook sem uso.
 
 ### 180 — [F] ADR das decisões de front
