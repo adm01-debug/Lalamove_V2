@@ -260,6 +260,11 @@ jobs:
       - name: Nenhum sourcemap no que vai para o ar
         run: node scripts/ci/check-sourcemap-publico.mjs
 
+      # Etapa 179: dependencia de runtime que nenhum arquivo importa. O baseline
+      # cobre os 11 conhecidos enquanto a PR que os remove nao mergeia.
+      - name: Nenhuma dependencia de runtime sem uso
+        run: node scripts/ci/check-deps-sem-uso.mjs
+
       - name: PWA e metatags existem de verdade (etapas 156-158)
         run: node scripts/ci/check-pwa-metatags.mjs
 
