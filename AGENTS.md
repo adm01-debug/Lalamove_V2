@@ -84,9 +84,10 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência; o template é
   `.github/PULL_REQUEST_TEMPLATE.md`.
 - Mergeie sem aprovação (squash, apague a branch à mão — `delete_branch_on_merge` está desligado) PR sua
-  pronta: CI verde, sem conflito, escopo comum (front, edge, config, docs). **Atenção:** o `ERESOLVE` do `npm ci` foi resolvido e a CI
-  da `main` está verde desde 21/11/2026 (runs #466+); qualquer vermelho agora é regressão real e bloqueia
-  o merge. **Deixe aberta e chame o dono**:
+  pronta: CI verde, sem conflito, escopo comum (front, edge, config, docs). **Atenção:** o `ERESOLVE` do `npm ci`
+  foi resolvido. Não presuma que a `main` está verde — meça antes de mergear, com
+  `gh run list --repo adm01-debug/Lalamove_V2 --branch main --limit 5`, e leia o job que falhou. Vermelho
+  pode ser regressão sua ou dívida herdada; nos dois casos o merge fica bloqueado. **Deixe aberta e chame o dono**:
   DDL/migration em produção; CI/workflows, segredos, Dockerfile; deleção de dado, arquitetura ou custo;
   conflito com PR de outro agente. **A `main` tem branch protection com 7 required checks**
   (`lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`,
