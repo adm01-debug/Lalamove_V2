@@ -21,6 +21,7 @@ import {
 } from "../_shared/messaging/auto-notices.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { requireCronCaller } from "../_shared/dispatcher.ts";
 import { pickAlertRuleRows } from "../_shared/alert-rule.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -81,6 +82,10 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }
+
+  // DT-04: edge publicada com verify_jwt=false. So o agendador ou o service_role.
+  const semPermissao = await requireCronCaller(req);
+  if (semPermissao) return semPermissao;
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;

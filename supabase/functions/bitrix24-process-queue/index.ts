@@ -12,6 +12,7 @@ import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { requireCronCaller } from "../_shared/dispatcher.ts";
 import { gravarTokenSeNinguemRenovou, planejarAtividade } from "./concurrency.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -22,6 +23,10 @@ serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }
+
+  // DT-04: edge publicada com verify_jwt=false. So o agendador ou o service_role.
+  const semPermissao = await requireCronCaller(req);
+  if (semPermissao) return semPermissao;
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
