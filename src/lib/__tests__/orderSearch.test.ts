@@ -4,67 +4,71 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 describe('escapeFilterValue', () => {
-  it('escapa os caracteres que reescrevem o filtro do PostgREST', () => {
-    expect(escapeFilterValue('a,b')).toBe('a\\,b');
-    expect(escapeFilterValue('(x)')).toBe('\\(x\\)');
-    expect(escapeFilterValue('a.b')).toBe('a\\.b');
-    expect(escapeFilterValue('100%')).toBe('100\\%');
-    expect(escapeFilterValue('a*b')).toBe('a\\*b');
-    expect(escapeFilterValue('a_b')).toBe('a\\_b');
+  it('entrega o termo entre aspas, unico valor para o PostgREST', () => {
+    expect(escapeFilterValue('a,b')).toBe('"%a,b%"');
+    expect(escapeFilterValue('(x)')).toBe('"%(x)%"');
+    expect(escapeFilterValue('a.b')).toBe('"%a.b%"');
+    expect(escapeFilterValue('100%')).toBe('"%100%%"');
+    expect(escapeFilterValue('a*b')).toBe('"%a*b%"');
   });
 
-  it('mantém texto comum intacto', () => {
-    expect(escapeFilterValue('João Silva')).toBe('João Silva');
-    expect(escapeFilterValue('LAL-123456')).toBe('LAL-123456');
+  it('escapa o que fecha a aspa ou o escape', () => {
+    expect(escapeFilterValue('a"b')).toBe('"%a\\"b%"');
+    expect(escapeFilterValue('a\\b')).toBe('"%a\\\\b%"');
+  });
+
+  it('mantem texto comum intacto', () => {
+    expect(escapeFilterValue('Joao Silva')).toBe('"%Joao Silva%"');
+    expect(escapeFilterValue('LAL-123456')).toBe('"%LAL-123456%"');
   });
 });
 
 describe('buildOrdersFilter', () => {
-  it('devolve null quando não há termo', () => {
+  it('devolve null quando nao ha termo', () => {
     expect(buildOrdersFilter('   ')).toBeNull();
     expect(buildOrdersFilter('')).toBeNull();
   });
 
-  it('busca o termo nas três colunas', () => {
+  it('busca o termo nas tres colunas', () => {
     expect(buildOrdersFilter('PED-1')).toBe(
-      'lalamove_id.ilike.%PED-1%,customer_name.ilike.%PED-1%,internal_order_id.ilike.%PED-1%',
+      'lalamove_id.ilike."%PED-1%",customer_name.ilike."%PED-1%",internal_order_id.ilike."%PED-1%"',
     );
   });
 
-  it('termos separados por espaço valem como E entre grupos', () => {
+  it('termos separados por espaco valem como E entre grupos', () => {
     const f = buildOrdersFilter('joao silva');
     expect(f).toBe(
-      '(lalamove_id.ilike.%joao%,customer_name.ilike.%joao%,internal_order_id.ilike.%joao%),' +
-        '(lalamove_id.ilike.%silva%,customer_name.ilike.%silva%,internal_order_id.ilike.%silva%)',
+      'and(or(lalamove_id.ilike."%joao%",customer_name.ilike."%joao%",internal_order_id.ilike."%joao%"),' +
+        'or(lalamove_id.ilike."%silva%",customer_name.ilike."%silva%",internal_order_id.ilike."%silva%"))',
     );
   });
 
-  it('vírgula digitada pelo usuário não vira filtro novo', () => {
+  it('virgula digitada pelo usuario nao vira filtro novo', () => {
     const f = buildOrdersFilter('a,b') ?? '';
     expect(f.match(/lalamove_id\.ilike/g)).toHaveLength(1);
-    expect(f).toContain('a\\,b');
+    expect(f).toContain('"%a,b%"');
   });
 });
 
 describe('sintaxe estendida', () => {
-  it('reconhece os operadores que não têm efeito na busca de pedidos', () => {
+  it('reconhece os operadores que nao tem efeito na busca de pedidos', () => {
     for (const termo of ['^ORD-', 'x$', '=exato', '!fora', "'inclui", 'a | b']) {
       expect(usesUnsupportedOperator(termo), termo).toBe(true);
     }
-    expect(usesUnsupportedOperator('João Silva')).toBe(false);
+    expect(usesUnsupportedOperator('Joao Silva')).toBe(false);
   });
 });
 
 describe('OrdersPage', () => {
   const page = readFileSync(resolve(process.cwd(), 'src/pages/OrdersPage.tsx'), 'utf8');
 
-  it('não promete operadores avançados na lista que pagina no servidor', () => {
+  it('nao promete operadores avancados na lista que pagina no servidor', () => {
     expect(page).not.toContain('SearchInputWithHelp');
     expect(page).not.toContain('useFuseSearch');
     expect(page).toContain('Input');
   });
 
-  it('mostra os pedidos que o banco devolveu, sem filtrar de novo na página', () => {
+  it('mostra os pedidos que o banco devolveu, sem filtrar de novo na pagina', () => {
     expect(page).toContain('filteredOrders');
     expect(page).not.toContain('searchResults');
   });
