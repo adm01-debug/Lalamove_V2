@@ -80,7 +80,7 @@ describe('Header — etapa 108 (quebra em HeaderSearch / HeaderNotifications / H
     window.addEventListener('keydown', listener);
     renderHeader();
 
-    const busca = screen.getByLabelText(/Abrir busca e navegação rápida/);
+    const busca = screen.getByLabelText(/Buscar em tudo - abrir busca e navegação rápida/);
     fireEvent.click(busca);
 
     const evento = listener.mock.calls[0]?.[0] as KeyboardEvent;
