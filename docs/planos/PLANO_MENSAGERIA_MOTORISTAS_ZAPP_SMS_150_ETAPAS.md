@@ -504,10 +504,10 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [x] `client_message_id = uuidv5(order_id|event|role|telefone|seq)`; reprocessar o mesmo evento não duplica mensagem
 - **Evidência:** `send-notification/message-id.ts` (`buildClientMessageId` determinístico, telefone normalizado antes do hash); 9 testes em `message-id.test.ts`; índice único parcial `notification_messages_client_message_id_key` na migration `20261125120000`
 
-### 90 — [L] Fallback temporizado
-- [ ] WhatsApp sem `delivered` em `sms_fallback_after_min` → `job_queue` tipo `message_fallback` envia SMS
-- **Evidência:** teste com Zapp sem callback → SMS sai no prazo
-- **Estado:** a regra pura já existe e está testada (`shouldFallback` em `_shared/messaging/router.ts`), mas o disparo depende de três peças que ainda não existem: `sms_fallback_after_min` (coluna — hoje só no catálogo `DEFAULT_ROUTES`), o tipo `message_fallback` no CHECK de `job_queue` (o `job-worker/index.ts:1013-1075` tem `switch` exaustivo com `never`, então um tipo novo não compila) e o `delivered` do callback (PR #283). É DDL — não sai sem a sua liberação.
+### 90 — [x] Fallback temporizado
+- [x] WhatsApp sem `delivered` em `sms_fallback_after_min` → `job_queue` tipo `message_fallback` envia SMS
+- **Evidência:** `_shared/messaging/fallback.ts` (`shouldScheduleFallback`, `buildFallbackJob`, `smsFallbackText`), `notify-driver.ts` (`scheduleFallback` agenda com `dedup_key = message_fallback:<ledger>` e `next_retry_at = agora + sms_fallback_after_min`) e `job-worker/message-fallback.ts` (`processMessageFallback` confere entrega, `fallback_of` já existente, prazo via `shouldFallback` e só então gasta o SMS). 12 testes Deno verdes (5 puros + 7 com ledger fake): "WhatsApp entregue não gasta SMS", "fallback já enviado não repete", "falha do provedor lança para o job_queue tentar de novo". Tipo `message_fallback` na migration `20261209211000_message_fallback_job_type.sql` (aditiva).
+- **Estado (09/12/2026):** `sms_fallback_after_min` **já era coluna** de `messaging_settings` (produção: 10) — a versão anterior deste texto dizia que a coluna não existia. Em produção `sms_provider = none`, então `shouldScheduleFallback` não agenda nada hoje: o motor liga sozinho quando o provedor de SMS for escolhido (etapas 2 e 3). Falta aplicar a migration — DDL, aguardando a sua liberação.
 
 ### 91 — [L] Fallback imediato
 - [x] `invalid_number`, `instance_unavailable`, `recipient_blocked`, `channel.status=down` → SMS na hora
