@@ -993,9 +993,10 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 - **Sobra:** as interfaces `Order`/`Driver`/`Alert` são projeções camelCase do domínio (nome, `createdAt`, campos calculados) e não cópia do schema — virar `Tables<'lalamove_orders'>` exige mexer em 43 arquivos consumidores e fica com a etapa 177 (estrutura por domínio). `RiskLevel` continua enum local: não é enum do banco, é a escala de risco calculada no front.
 - **Validação:** tsc 0 erros; `eslint .` 0 erros / 329 warnings (baseline); 164 arquivos / 1726 testes; `npm run build` ✓ 2,46 s; `gerar-rotas --check` em dia; i18n 3 locales em paridade (232 chaves); a11y 82 → **79** (baseline apertado).
 
-### 177 — [F] Estrutura de pastas por domínio
+### 177 — [F] Estrutura de pastas por domínio — **Aguarda decisão do dono (mudança de arquitetura)**
 - [ ] `src/features/<orders|drivers|alerts|map|auth|settings>/{components,hooks,services}`; `src/components/ui` só primitivos; `docs/agentes/mapa-repo.md` atualizado.
-- **Evidência:** `src/pages/*` só compõem features; mapa-repo descreve a árvore nova.
+    **Por que não foi executado (11/12/2026):** o custo medido não é de organização, é de movimentação em massa — 114 hooks em `src/hooks`, 286 arquivos em `src/components`, 139 páginas em `src/pages`, **1.428 linhas de import** em 529 arquivos (`grep -rn '@/hooks\|@/components\|@/services' src`). Mover isso para `src/features/` reescreve imports e caminhos de teste em quase todo o `src` de uma vez, sem CI disponível nesta sessão e sem QA visual — é mudança de arquitetura, então a regra do dono manda parar e perguntar. O ganho de negócio é zero no curto prazo: a organização atual já separa por tipo (`pages`/`components`/`hooks`/`services`) e o `newOrder/` da etapa 166 mostra que o padrão por domínio já é aplicado onde importa.
+- **Evidência:** números acima medidos em `origin/main` (827c6adc); `docs/agentes/mapa-repo.md` descreve a árvore atual sem `src/features/`.
 
 ### 178 — [F] Comentários "MVP"/"simulated" eliminados
 - [x] `BatchActionsToolbar.tsx`, `MapHUD.tsx`: trechos fabricados removidos ou implementados de verdade.
