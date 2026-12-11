@@ -1094,6 +1094,12 @@ serve(async (req) => {
 
       // --- Force Token Refresh ---
       case 'refresh-token': {
+        // AI-B9: sem esta guarda qualquer usuario autenticado forcava a renovacao
+        // da UNICA sessao UAPI — rotaciona o refresh_token e derruba o token de
+        // todos. Acao administrativa, como set-token/token-status.
+        const adminCheck = await requireRole(req, ['admin'], corsFor(req));
+        if (adminCheck.error) return adminCheck.error;
+
         const refreshed = await refreshUapiToken(accessToken, tokenData.refreshToken);
         if (refreshed) {
           await supabase
