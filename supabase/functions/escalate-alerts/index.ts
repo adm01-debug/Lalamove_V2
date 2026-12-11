@@ -11,6 +11,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { requireCronCaller } from "../_shared/dispatcher.ts";
 import { dedupByAlertId } from "../_shared/escalationDedup.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -40,6 +41,10 @@ serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }
+
+  // DT-04: edge publicada com verify_jwt=false. So o agendador ou o service_role.
+  const semPermissao = await requireCronCaller(req);
+  if (semPermissao) return semPermissao;
 
   try {
     // Contrato de entrada (formato único de erro 422 + versão v1/v2):
