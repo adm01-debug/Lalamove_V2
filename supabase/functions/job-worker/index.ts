@@ -159,17 +159,61 @@ async function processEvaluation(supabase: any, payload: any): Promise<any> {
   return data;
 }
 
+/**
+ * `bitrix_sync` — leva o pedido para o Bitrix24.
+ *
+ * Dois canais, nesta ordem:
+ *  1. SPA 1690 (`bitrix24-spa-sync`) — o processo que a operacao realmente usa.
+ *     Se a edge devolve `skipped` (integracao ainda sem webhook/OAuth), cai no
+ *     canal 2 sem tratar como falha.
+ *  2. Deals (`bitrix24-sync`) — instalacao antiga, mantida para nao regredir.
+ *
+ * Defeito corrigido aqui: o trigger da etapa 218 enfileira
+ * `{order_id, deal_id, status}`, mas `bitrix24-sync` exige
+ * `{action:'sync_order', orderId, dealId}`. Mandar o payload cru dava 422 em
+ * TODA mudanca de status — o job era retentado 3x e o CRM nunca era atualizado.
+ */
 async function processBitrixSync(supabase: any, payload: any): Promise<any> {
   internalLogger('info', 'Processing Bitrix24 sync job', { payload });
-  
-  // Chamar Edge Function bitrix24-sync
-  const { data, error } = await supabase.functions.invoke('bitrix24-sync', {
-    body: payload
+
+  const orderId = payload?.order_id ?? payload?.orderId ?? null;
+  const dealId = payload?.deal_id ?? payload?.dealId ?? null;
+  if (!orderId) throw new Error('payload sem order_id; nada a sincronizar no Bitrix24');
+
+  let spaResposta: any = null;
+  let spaFalha: string | null = null;
+  try {
+    spaResposta = await invokeEdge(supabase, 'bitrix24-spa-sync', {
+      action: 'sync_order',
+      orderId: String(orderId),
+      ...(payload?.status ? { status: String(payload.status) } : {}),
+    });
+  } catch (erro) {
+    spaFalha = erro instanceof Error ? erro.message : String(erro);
+  }
+
+  if (spaResposta && spaResposta.skipped !== true && spaResposta.success === true) {
+    return { canal: 'spa', ...spaResposta };
+  }
+
+  if (spaFalha) {
+    internalLogger('warn', 'SPA 1690 falhou; seguindo no fluxo de deals', { orderId, erro: spaFalha });
+  }
+
+  if (!dealId) {
+    // Sem `deal_id` nao ha deal para atualizar: devolver sucesso esconderia o
+    // pedido sem CRM. Erro faz o dispatcher retentar com backoff e alertar.
+    throw new Error(
+      `Bitrix24 nao sincronizou o pedido ${orderId}: ${spaFalha ?? spaResposta?.error ?? 'SPA sem spa_id e pedido sem deal_id'}`,
+    );
+  }
+
+  const deals = await invokeEdge(supabase, 'bitrix24-sync', {
+    action: 'sync_order',
+    orderId: String(orderId),
+    dealId,
   });
-  
-  if (error) throw error;
-  
-  return data;
+  return { canal: 'deals', ...(deals ?? {}) };
 }
 
 /** Valores de `public.alert_type` (enum do banco). Canais nao sao tipos de alerta. */

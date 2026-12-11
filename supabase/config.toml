@@ -78,6 +78,12 @@ verify_jwt = true
 [functions.bitrix24-sync]
 verify_jwt = true
 
+# bitrix24-spa-sync: SPA 1690 (crm.item.*), o processo real da operacao. Chamada
+# pelo job-worker (Bearer de service_role) a cada mudanca de status; humano so
+# com admin/manager. verify_jwt = true mantem o gateway exigindo JWT.
+[functions.bitrix24-spa-sync]
+verify_jwt = true
+
 # bitrix24-oauth-callback: retorno do OAuth do Bitrix24 (etapa 280, M-142). O
 # Bitrix24 devolve o navegador com GET e sem header Authorization — com
 # verify_jwt = true o gateway respondia 401 e a integracao nunca conectava.

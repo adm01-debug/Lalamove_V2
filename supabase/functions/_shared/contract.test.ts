@@ -599,7 +599,7 @@ Deno.test("cobertura: todas as Edge Functions com entrada estão no registro", (
   // `Deno.readDir('supabase/functions')` poderia quebrar por permissão em vez de
   // por regressão. Uma função nova sem contrato continua falhando aqui. O que
   // barra o esquecimento de verdade são as fixtures `Record<ContractName, …>`.
-  assertEquals(Object.keys(CONTRACT_REGISTRY).length, 28);
+  assertEquals(Object.keys(CONTRACT_REGISTRY).length, 29);
 });
 
 // ── lalamove-api: o input validado é query + corpo (a query vence) ───────────

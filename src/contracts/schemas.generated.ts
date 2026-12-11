@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 f26f0acfa6794c4ea55afe3bf207e0b8e13d25cd3716ed137ab8c7ff099b4893)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 fe872b4832475ca9b8409c3e56fc8f87700050d60537104a997c9164c1fd9973)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -425,6 +425,24 @@ const bitrix24SyncV1 = z.discriminatedUnion("action", [
 ]);
 const bitrix24SyncV2 = bitrix24SyncV1;
 
+// ── bitrix24-spa-sync ────────────────────────────────────────────────────────
+//
+// Sincronizacao do pedido com o SPA 1690 (`bitrix24-spa-sync/index.ts`). O
+// discriminador e `action`; `status` e opcional e serve para antecipar o stage
+// (o pedido ainda nao mudou no banco, mas o evento da Lalamove ja chegou).
+const bitrix24SpaSyncV1 = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("sync_order"),
+    orderId: z.string().uuid("orderId deve ser um UUID"),
+    status: z.string().min(1).max(40).optional(),
+  }),
+  z.object({
+    action: z.literal("preview_order"),
+    orderId: z.string().uuid("orderId deve ser um UUID"),
+    status: z.string().min(1).max(40).optional(),
+  }),
+]);
+const bitrix24SpaSyncV2 = bitrix24SpaSyncV1;
 // ── external-companies ───────────────────────────────────────────────────────
 //
 // `table` tem allowlist no próprio handler (index.ts:29) e `get` exige `id`
@@ -1090,6 +1108,7 @@ export type ContractName =
   | "geo-gateway"
   | "bitrix24-process-queue"
   | "bitrix24-sync"
+  | "bitrix24-spa-sync"
   | "check-driver-alerts"
   | "escalate-alerts"
   | "external-companies"
@@ -1125,6 +1144,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
     v2: bitrix24ProcessQueueV2,
   },
   "bitrix24-sync": { v1: bitrix24SyncV1, v2: bitrix24SyncV2 },
+  "bitrix24-spa-sync": { v1: bitrix24SpaSyncV1, v2: bitrix24SpaSyncV2 },
   "check-driver-alerts": { v1: checkDriverAlertsV1, v2: checkDriverAlertsV2 },
   "escalate-alerts": { v1: escalateAlertsV1, v2: escalateAlertsV2 },
   "external-companies": { v1: externalCompaniesV1, v2: externalCompaniesV2 },

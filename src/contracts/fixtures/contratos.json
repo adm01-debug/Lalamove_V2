@@ -26,6 +26,35 @@
       }
     },
     {
+      "contrato": "bitrix24-spa-sync",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "preview_order",
+        "orderId": "3f2b6d1e-0c4a-4d7a-9a1e-2b7c5d8e9f10"
+      }
+    },
+    {
+      "contrato": "bitrix24-spa-sync",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "orderId",
+      "payload": {
+        "action": "sync_order",
+        "orderId": 123
+      }
+    },
+    {
+      "contrato": "bitrix24-spa-sync",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "orderId",
+      "payload": {
+        "action": "sync_order",
+        "orderId": ""
+      }
+    },
+    {
       "contrato": "bitrix24-sync",
       "versao": "v1",
       "tipo": "valido",
