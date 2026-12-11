@@ -1,0 +1,17 @@
+{
+  "deps": [
+    "@dnd-kit/core",
+    "@dnd-kit/sortable",
+    "@dnd-kit/utilities",
+    "@hookform/resolvers",
+    "@radix-ui/react-aspect-ratio",
+    "@radix-ui/react-context-menu",
+    "@radix-ui/react-hover-card",
+    "@radix-ui/react-menubar",
+    "@radix-ui/react-navigation-menu",
+    "@radix-ui/react-toast",
+    "react-window"
+  ],
+  "generatedAt": "2026-12-11T21:00:00.000Z",
+  "schemaVersion": 1
+}
