@@ -776,13 +776,15 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 
 ## Bloco 6 — UX, formulários e responsividade (136–155)
 
-### 136 — [F] `NewOrderDialog` com `react-hook-form` + zod
-- [ ] Criar `components/ui/form.tsx` (shadcn) e migrar a validação manual (`NewOrderDialog.tsx:260-290`) para `useForm({ resolver: zodResolver(newOrderSchema) })`; schema compartilhado com a edge (etapa 43).
-- **Evidência:** campo inválido mostra erro junto ao campo; submit desabilitado enquanto `isSubmitting`.
+### 136 — [F] `NewOrderDialog` com `react-hook-form` + zod — **Não aplicável: superada pela etapa 166**
+- [~] Criar `components/ui/form.tsx` (shadcn) e migrar a validação manual (`NewOrderDialog.tsx:260-290`) para `useForm({ resolver: zodResolver(newOrderSchema) })`; schema compartilhado com a edge (etapa 43).
+    **Não aplicável (11/12/2026).** O trecho citado não existe mais: a etapa 166 quebrou o formulário em `src/components/orders/newOrder/` e a validação passou a viver em validadores de fonte única com teste próprio — `validateBrazilianPhone`, `validateScheduleAt`, `validateApproachRadius` e `validateApproachEta`, reunidos em `useNewOrderForm.ts:153-181`. Migrar para RHF agora exigiria um `newOrderSchema` novo duplicando regras que já são testadas isoladamente, e `react-hook-form` não está no `package.json` (só `@hookform/resolvers`) — dependência nova sem ganho de negócio. O requisito funcional da etapa, que é o que importa, está entregue.
+- **Evidência:** submit desabilitado em `newOrder/NewOrderFormView.tsx:148` (`disabled={!c.isValid}`); erro junto ao campo com `text-destructive` e `role="alert"` em `newOrder/SenderSection.tsx:75,78,107-108`; `newOrder/__tests__/newOrderSections.test.tsx` e `newOrderWizard.test.tsx` cobrem o formulário. `rg -n "useForm\(" src` = 0.
 
-### 137 — [F] Demais formulários em RHF + zod
+### 137 — [F] Demais formulários em RHF + zod — **Aguarda decisão do dono (mudança de arquitetura)**
 - [ ] `AlertConfigurationsPage`, `WebhooksPage`, `LalamoveSettingsPage`, `UAPISettingsPage`, `ProfilePage`, `RolesPage`, `MapsSettingsPage` (`rg -n "<form|onSubmit" src -l`).
-- **Evidência:** `rg -n "useForm\\(" src | wc -l` ≥ 8; `react-hook-form` deixa de ser dependência sem uso.
+    **Por que não foi executado (11/12/2026):** trocar a validação de 7 telas é mudança de arquitetura de front — a regra do dono manda parar e perguntar antes, não decidir sozinho. Estado atual medido: os formulários validam pelos mesmos validadores compartilhados (`src/lib/masks.ts`, `phone.ts`, `cep.ts`, `lalamoveValidation.ts`) com erro por campo, e `react-hook-form` **não está instalado** (o `package.json` tem apenas `@hookform/resolvers`, hoje dependência sem uso). Executar a etapa significa instalar dependência nova e reescrever 7 telas sem QA visual possível nesta sessão.
+- **Evidência:** `rg -n "useForm\(" src` = 0; `react-hook-form` = `undefined` nas dependências.
 
 ### 138 — [F] Máscaras e validação de telefone, CEP e moeda
 - [x] `src/lib/masks.ts` (telefone E.164 via `src/lib/phone.ts`, CEP, BRL) usados nos campos de contato/remetente/destinatário.
