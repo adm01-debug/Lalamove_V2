@@ -22,6 +22,7 @@
 | P-14 | Análise exaustiva plano **e** correções vs. implementado | CONCLUÍDO (2026-11-21 — 100% do planejado V2; o que restou era processo/infra: branch protection já resolvida, Sentry) |
 | P-15 | Pipeline de escalonamento de alertas | CONCLUÍDO (verificado em produção 2026-12-07) |
 | P-16 | Hooks órfãos: triagem | CONCLUÍDO (2026-11-21, PR #125, merge 53b286b — 3 wireados; triagem completa no arquivo do item) |
+| P-17 | 8 migrations das PRs #846/#847/#849/#854 (2 colisões de versão) | CONCLUÍDO (2026-12-11 — as 8 entraram na main via #882/#884/#885/#886/#887; 7 no ledger de produção, a do MFA aposentada em `_superseded/`) |
 
 ## Trabalho de agentes JÁ incorporado a main (não perder, não reexecutar)
 
