@@ -19,10 +19,12 @@ Fonte de verdade: `cron.job` / `cron.job_run_details`. Última auditoria: 24/11/
 | `check-driver-alerts` | `*/2 * * * *` | 2 min | `/functions/v1/check-driver-alerts` (Guardian System) |
 | `escalate-unacknowledged-alerts` | `*/5 * * * *` | 5 min | `/functions/v1/escalate-alerts` |
 | `lalamove_uapi_token_refresh_hourly` | `17 * * * *` | 1 h | `/functions/v1/lalamove-token-refresh` |
+| `bitrix24-process-queue-drain` | `*/5 * * * *` | 5 min | `/functions/v1/bitrix24-process-queue` — **só quando** existe linha `sync_status = 'pending'` em `bitrix24_sync` |
 
 Migrations: `20261122140000_fix_crons_dispatcher.sql` (`process-job-queue`,
-`escalate-unacknowledged-alerts`, `lalamove_uapi_token_refresh_hourly`) e
-`20261123190000_cron_check_driver_alerts.sql` (`check-driver-alerts`).
+`escalate-unacknowledged-alerts`, `lalamove_uapi_token_refresh_hourly`),
+`20261123190000_cron_check_driver_alerts.sql` (`check-driver-alerts`) e
+`20261221093000_cron_bitrix24_drain.sql` (`bitrix24-process-queue-drain`).
 
 A chave usada no header vem de `vault.decrypted_secrets` (nome `dispatcher_key`),
 nunca embutida no SQL. Sem esse secret o agendamento não é criado e a migration
