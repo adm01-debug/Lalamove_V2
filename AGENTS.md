@@ -114,7 +114,7 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
   token ou webhook. Edges `lalamove-api`, `lalamove-gateway`, `lalamove-uapi`, `lalamove-token-refresh`,
   `lalamove-webhook`; segredos `LALAMOVE_API_KEY`/`LALAMOVE_API_SECRET` só nas edges (HMAC).
 - **Deploy (Vercel + Lovable)** — ler `docs/agentes/deploy.md` ao confirmar deploy ou mexer em env/domínio.
-  Projeto Vercel `lalamove-v2` (team `tipromos-projects`) ligado a este repo; o `README`/`docs/DEPLOYMENT.md` ainda
+  Projeto Vercel `lalamove-v2` (team `promo-brindes-2027`) ligado a este repo; o `README`/`docs/DEPLOYMENT.md` ainda
   descrevem o deploy antigo pela Lovable. Nunca segredo de servidor no Vercel; `VITE_*` é público.
 - **Mapbox** — token servido pela edge `get-mapbox-token` (JWT obrigatório) e chamadas de mapa pelo
   `geo-gateway` (camada única de provedor); `MAPBOX_ACCESS_TOKEN` nunca no front.
