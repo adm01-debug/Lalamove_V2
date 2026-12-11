@@ -113,6 +113,7 @@ Estas funções existem e podem ser agendadas conforme a necessidade operacional
 | `cleanup_expired_tokens()` | Remove tokens de reset expirados/usados | Usados: 7 dias |
 | `cleanup_old_login_attempts()` | Remove tentativas de login e IPs bloqueados temporários | Tentativas: 7 dias; IPs temp: 1 dia |
 | `cleanup_old_cron_logs()` | Remove logs de cron antigos | 30 dias |
+| `limpar_webhook_events_antigos()` | Remove `webhook_events` em lotes — chamada pelo job `webhook-events-retencao` (04:40) | Recusas anônimas: 90 dias; eventos reais: 180 dias |
 
 ### Como agendar uma rotina diária de limpeza
 
