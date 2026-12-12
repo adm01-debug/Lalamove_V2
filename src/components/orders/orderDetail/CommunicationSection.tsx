@@ -85,6 +85,7 @@ function LinhaMensagem({ mensagem }: { mensagem: OrderMessage }) {
           {mensagem.template_key && <span>{mensagem.template_key}</span>}
           {mensagem.cost_cents ? <span>{formatarCusto(mensagem.cost_cents)}</span> : null}
           {mensagem.error_code && <span className="text-destructive">{mensagem.error_code}</span>}
+          {mensagem.operatorNome && <span>por {mensagem.operatorNome}</span>}
         </div>
       </div>
     </li>

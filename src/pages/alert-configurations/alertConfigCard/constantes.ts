@@ -2,6 +2,7 @@ import {
   Bell,
   Mail,
   MessageCircle,
+  MessageSquare,
   Hash,
   Briefcase,
   Webhook,
@@ -110,6 +111,7 @@ export const alertTypeIcons: Record<string, typeof Bell> = {
 };
 export const channelIcons = {
   whatsapp: MessageCircle,
+  sms: MessageSquare,
   email: Mail,
   slack: Hash,
   bitrix24: Briefcase,
@@ -117,6 +119,7 @@ export const channelIcons = {
 };
 export const channelLabels = {
   whatsapp: 'WhatsApp',
+  sms: 'SMS',
   email: 'Email',
   slack: 'Slack',
   bitrix24: 'Bitrix24',

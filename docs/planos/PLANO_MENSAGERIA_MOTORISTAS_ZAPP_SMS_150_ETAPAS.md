@@ -473,9 +473,10 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** 24 linhas (12 eventos × 2 canais)
 
 ### 78 — [L] Rotas evento × papel 🔒
-- [ ] `notification_routes`: `event, role, channels text[] (ordem), fallback_after_min, requires_reply, reply_timeout_min, is_enabled`
-- [ ] Usar as colunas já existentes `notify_sms`/`sms_numbers` de `alert_configurations` para destinatários fixos internos
+- [x] `notification_routes`: `event, role, channels text[] (ordem), fallback_after_min, requires_reply, reply_timeout_min, is_enabled`
+- [x] Usar as colunas já existentes `notify_sms`/`sms_numbers` de `alert_configurations` para destinatários fixos internos
 - **Evidência:** rotas do catálogo seção 4 semeadas
+  **Estado real (27/12/2026):** a tela `Rotas` de Configurações de Mensageria (`src/pages/messagingSettings/RoutesTab.tsx` + `RouteRow.tsx`) edita ordem dos canais, `fallback_after_min`, `requires_reply`/`reply_timeout_min` e liga/desliga a rota. Os destinatários fixos internos ficaram **inalcançáveis na UI**: `notify_sms`/`sms_numbers` existiam no banco desde 24/12/2025, mas o card de configuração de alertas listava só 5 canais (`AlertConfigCard.tsx:159`) — agora o chip SMS aparece com toggle próprio, os números são editados no mesmo diálogo (normalizados por `normalizePhone`, igual ao WhatsApp) e entram na lista de destinatários. Coberto por 3 casos novos em `AlertConfigCard.test.tsx`.
 
 ### 79 — [L] Estado de canal do motorista 🔒
 - [x] Em `drivers`: `whatsapp_status (valid|invalid|unknown)`, `whatsapp_checked_at`, `preferred_channel`, `last_reply_at`
@@ -488,16 +489,19 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   mapeado ainda; hoje o estado só aprende pelo lado positivo.
 
 ### 80 — [L] Inbound no ledger
-- [ ] `direction='inbound'` com `body_preview`, `choice_id`, `media_url`, `location`
+- [x] `direction='inbound'` com `body_preview`, `choice_id`, `media_url`, `location`
 - **Evidência:** resposta real gravada
+  **Estado real (27/12/2026):** `zapp-callback/ledger.ts:191-215` grava a resposta como `event=MESSAGE_INBOUND`, `direction=inbound`, com `body_preview` na coluna e `choice_id`/`media_url`/`location`/`in_reply_to` em `metadata` — não em colunas próprias. Ficam em `metadata` de propósito: o ledger é genérico (outbound também usa o mesmo shape) e abrir 3 colunas só para inbound duplicaria o mesmo dado. Coberto por `ledger.test.ts` e `inbound-exec.test.ts`.
 
 ### 81 — [L] Uso e custo 🔒
-- [ ] `messaging_usage (dia, canal, provedor, mensagens, segmentos, custo_cents)` + RPC de consumo, no modelo do `geo_budget`
+- [x] `messaging_usage (dia, canal, provedor, mensagens, segmentos, custo_cents)` + RPC de consumo, no modelo do `geo_budget`
 - **Evidência:** soma diária bate com o ledger
+  **Estado real (27/12/2026):** tabela e RPC nasceram em `20261126120000_messaging_foundation.sql:122-181` (`record_messaging_usage` soma idempotente por dia/canal/provedor; `messaging_month_cost_cents` devolve o acumulado do mês). Quem chama: `notify-driver.ts:605`, `manual.ts:246` e `job-worker/message-fallback.ts:194`. A tela `Uso e custo` (`usageSettings/UsageTab.tsx`) mostra o consumo e o teto.
 
 ### 82 — [L] RLS
-- [ ] `operator` lê ledger e templates; `admin` edita templates/rotas/settings; escrita de ledger só `service_role`
+- [x] `operator` lê ledger e templates; `admin` edita templates/rotas/settings; escrita de ledger só `service_role`
 - **Evidência:** `get_advisors` sem alerta de RLS nas tabelas novas
+  **Estado real (27/12/2026):** `20261125120000_notification_ledger.sql:123-140` — RLS ligado; leitura para `operator`/`manager`/`admin` via `has_role`; escrita só `service_role`. `notification_routes`/`message_templates`/`messaging_settings` seguem o mesmo par (leitura ampla, escrita `admin`). Não há tabela do motor de mensageria sem RLS.
 
 ### 83 — [L] Índices
 - [x] `(order_id, created_at)`, `unique(client_message_id)`, `unique(provider, provider_message_id)`, `(status) where status in ('queued','sent')`
@@ -580,7 +584,7 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 ### 100 — [L] Troca de motorista
 - [x] `ORDER_REPLACED`/`lalamove_order_replacements`: M8 ao motorista antigo e M1 ao novo — implementado em `lalamove-webhook/index.ts`: o `select` da atualizacao de `lalamove_id` passou a trazer `driver_id` e, quando a substituicao e aplicada agora, dispara `notifyDriverEvent('ORDER_CANCELLED', previousDriverId, orderUuid, { order_number })` (M8, template `M8_CANCELAMENTO`); o M1 do motorista novo vem do `DRIVER_ASSIGNED` do pedido novo, que resolve para o mesmo UUID porque o `lalamove_id` ja foi migrado
 - **Evidência:** simulação de troca gera as 2 mensagens
-- **Estado:** o lado do dado está pronto — `lalamove-webhook/index.ts:791-864` grava a trilha idempotente em `lalamove_order_replacements`, atualiza `lalamove_id` só quando ainda está no antigo e registra `ORDER_REPLACED` em `lalamove_status_history`. Os dois disparos agora existem: M8 sai do proprio `ORDER_REPLACED` (reusa a rota/template de `ORDER_CANCELLED`, ja que o texto correto e "nao siga para a coleta") e o M1 vem do `DRIVER_ASSIGNED` do pedido novo.
+- **Estado:** o lado do dado está pronto — `lalamove-webhook/index.ts:1068-1147` grava a trilha idempotente em `lalamove_order_replacements`, atualiza `lalamove_id` só quando ainda está no antigo e registra `ORDER_REPLACED` em `lalamove_status_history`. Os dois disparos agora existem: M8 sai do proprio `ORDER_REPLACED` (reusa a rota/template de `ORDER_CANCELLED`, ja que o texto correto e "nao siga para a coleta") e o M1 vem do `DRIVER_ASSIGNED` do pedido novo.
 
 ### 101 — [~] M1 Briefing de atribuição
 - [x] Variáveis: pedido interno, endereço/janela da coleta, responsável, instruções, link de rota (`share_link`) — `loadOrderVariables` (`_shared/messaging/notify-driver.ts:142`) preenche `order_number`, `pickup_address`, `pickup_window`, `pickup_contact`, `pickup_notes`, `share_link`, `driver_name`; template M1 semeado em `20261126120000_messaging_foundation.sql`
@@ -835,7 +839,8 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [x] Timeline enviada/recebida, canal, status, custo, operador; realtime
 - **Evidência:** rota existente (`OrdersPage`) com a aba; teste de componente
   **Estado real (09/12/2026):** a seção abre dentro do modal de detalhe do pedido (`src/components/orders/OrderDetailModal.tsx` renderiza `CommunicationSection`), lendo o ledger `notification_messages` por `order_id` através de `useOrderMessages` (`src/hooks/useOrderMessages.ts`, chave `qk.notifications.order`). Cada linha traz sentido (enviada/recebida), canal, status com cor, evento, prévia do corpo, telefone do motorista **mascarado** (`mascararTelefone`, DDI+DDD e 4 últimos dígitos), template, custo e código de erro. O cabeçalho soma mensagens, custo (R$) e falhas. Estados de carregando, erro e vazio estão implementados. Coberto por `CommunicationSection.test.tsx` (3 casos) e `mascararTelefone.test.ts` (3 casos) — 8 testes verdes junto do teste existente do modal, `tsc` e `eslint` limpos.
-  **Falta para 100%:** atualização em tempo real. `notification_messages` **não** está na publicação `supabase_realtime` (só 7 tabelas estão), então hoje a seção atualiza por polling de 30s. Ligar realtime exige `ALTER PUBLICATION supabase_realtime ADD TABLE notification_messages` — DDL, por isso não foi aplicada aqui; fica como migration pendente de aprovação. A coluna `operator` do requisito não existe no ledger: quem enviou fica implícito no `metadata`/`role`, e exibir o nome exige coluna nova ou junção com `audit_log`, decisão de schema ainda aberta.
+  **Realtime:** `notification_messages` passou a integrar a publicação `supabase_realtime` (`REPLICA IDENTITY FULL` + `ADD TABLE`, migration `20261227100000_realtime_notification_messages`). `useOrderMessages` assina o canal filtrando `order_id=eq.<pedido>` e invalida `qk.notifications.order` na chegada; o polling de 30s fica só como rede de segurança. Coberto por `useOrderMessages.test.tsx` (canal, filtro, invalidação, dois pedidos → dois canais, sem pedido → nenhum canal).
+  **Operador:** o ledger não tem coluna de autor, mas as mensagens manuais já gravam `metadata.operator_id` (`manual.ts`). A RPC `listar_operadores_mensagem(uuid[])` (migration `20261227100100_listar_operadores_mensagem`, `SECURITY DEFINER` com `search_path` fixo, exige `operator`/`manager`/`admin` e devolve só os ids pedidos) traduz esse id em nome — sem abrir `auth.users` para o operador. A timeline mostra `por <nome>` e o hook resolve os nomes em uma consulta por conversa.
 
 ### 132 — [L] Mensagem manual ao motorista
 - [x] Template ou texto livre, confirmação antes de enviar, `operator`+ (Z10)

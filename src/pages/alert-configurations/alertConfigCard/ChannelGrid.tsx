@@ -29,7 +29,7 @@ export function ChannelGrid({
           <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
             Canais de Notificação
           </Label>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
             <TooltipProvider>
               {channels.map((channel) => {
                 const Icon = channelIcons[channel.key as keyof typeof channelIcons];
