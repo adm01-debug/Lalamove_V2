@@ -1133,6 +1133,7 @@ serve(async (req) => {
             change_reason: `ORDER_REPLACED: ${previousOrderId} -> ${lalamoveOrderId}`,
             metadata: { previous_order_id: previousOrderId, new_order_id: lalamoveOrderId, reason },
           });
+<<<<<<< HEAD
           // Etapa 100: o motorista anterior nao pode seguir para a coleta de um
           // pedido que mudou de ID/dono — recebe M8 (ORDER_CANCELLED). O M1 do
           // motorista novo vem do DRIVER_ASSIGNED do pedido novo, que resolve
@@ -1141,6 +1142,25 @@ serve(async (req) => {
           await notifyDriverEvent('ORDER_CANCELLED', previousDriverId, orderUuid, {
             order_number: lalamoveOrderId,
           });
+=======
+
+          // Etapa 100: o motorista antigo fica com um pedido que nao e mais dele.
+          // Sem aviso ele segue para uma coleta que a Lalamove ja repassou, e o
+          // cliente recebe dois motoristas. M8 vem da rota ORDER_CANCELLED
+          // ("nao siga para a coleta"), que e exatamente o que a troca significa
+          // para quem perdeu o pedido. O aviso ao novo motorista (M1) continua
+          // saindo do DRIVER_ASSIGNED, que a Lalamove manda com o id novo.
+          const { data: replacedOrder } = await supabase.from('lalamove_orders')
+            .select('driver_id')
+            .eq('id', orderUuid)
+            .maybeSingle();
+          await notifyDriverEvent(
+            'ORDER_CANCELLED',
+            (replacedOrder as OrderDriverRecord | null)?.driver_id,
+            orderUuid,
+          );
+
+>>>>>>> origin/copilot/feat-m8-troca-motorista-261212-0000
           logger.log(`[Webhook] Order replaced: ${previousOrderId} -> ${lalamoveOrderId}`);
         } else {
           logger.log(`[Webhook] ORDER_REPLACED: já processado anteriormente (${previousOrderId} -> ${lalamoveOrderId})`);
