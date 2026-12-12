@@ -1117,7 +1117,7 @@ serve(async (req) => {
           .update({ lalamove_id: lalamoveOrderId, updated_at: new Date().toISOString() })
           .eq('id', orderUuid)
           .eq('lalamove_id', previousOrderId)
-          .select('id');
+          .select('id, driver_id');
 
         if (updateError) {
           logger.error('[Webhook] ORDER_REPLACED: falha ao atualizar lalamove_id', updateError);
@@ -1132,6 +1132,14 @@ serve(async (req) => {
             status: replacedStatusAtual,
             change_reason: `ORDER_REPLACED: ${previousOrderId} -> ${lalamoveOrderId}`,
             metadata: { previous_order_id: previousOrderId, new_order_id: lalamoveOrderId, reason },
+          });
+          // Etapa 100: o motorista anterior nao pode seguir para a coleta de um
+          // pedido que mudou de ID/dono — recebe M8 (ORDER_CANCELLED). O M1 do
+          // motorista novo vem do DRIVER_ASSIGNED do pedido novo, que resolve
+          // para este mesmo UUID porque o lalamove_id ja foi atualizado acima.
+          const previousDriverId = (updated[0] as { driver_id?: string | null }).driver_id ?? null;
+          await notifyDriverEvent('ORDER_CANCELLED', previousDriverId, orderUuid, {
+            order_number: lalamoveOrderId,
           });
           logger.log(`[Webhook] Order replaced: ${previousOrderId} -> ${lalamoveOrderId}`);
         } else {
