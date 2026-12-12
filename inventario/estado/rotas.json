@@ -2619,6 +2619,10 @@
           "arquivo": "src/hooks/useMessaging.ts"
         },
         {
+          "nome": "useChannelHealth",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
           "nome": "useMessageTemplates",
           "arquivo": "src/hooks/useMessaging.ts"
         },
@@ -3225,6 +3229,12 @@
       "arquivo": "src/hooks/useCachedStats.ts",
       "rotas": [
         "/cache-monitoring"
+      ]
+    },
+    "useChannelHealth": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
       ]
     },
     "useContacts": {
