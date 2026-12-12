@@ -94,7 +94,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     const typedNumbers = editedWhatsapp
       ? editedWhatsapp
           .split(',')
-          .map((s) => s.trim())
+          .map((s: string) => s.trim())
           .filter(Boolean)
       : [];
     const validNumbers: string[] = [];
@@ -109,7 +109,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     const typedSms = editedSms
       ? editedSms
           .split(',')
-          .map((s) => s.trim())
+          .map((s: string) => s.trim())
           .filter(Boolean)
       : [];
     const validSms: string[] = [];
@@ -136,13 +136,13 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
           email_addresses: editedEmails
             ? editedEmails
                 .split(',')
-                .map((s) => s.trim())
+                .map((s: string) => s.trim())
                 .filter(Boolean)
             : null,
           slack_channels: editedSlack
             ? editedSlack
                 .split(',')
-                .map((s) => s.trim())
+                .map((s: string) => s.trim())
                 .filter(Boolean)
             : null,
           n8n_webhook_url: editedN8nUrl || null,

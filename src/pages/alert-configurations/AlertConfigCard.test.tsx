@@ -23,6 +23,8 @@ function makeConfig(over: Partial<AlertConfiguration> = {}): AlertConfiguration 
     message_template: 'Olá {{pickup_contact_name}}, o motorista {{driver_name}} ({{driver_plate}}) chega em ~{{eta_min}} min.',
     notify_whatsapp: true,
     notify_email: false,
+    notify_sms: false,
+    sms_numbers: null,
     notify_slack: false,
     notify_bitrix24_task: false,
     notify_n8n_webhook: false,
