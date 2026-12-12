@@ -582,8 +582,16 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `lalamove-webhook` `ORDER_PICKED_UP` → `notifyDriverEvent`; `loadOrderVariables` fornece `delivery_address`, `delivery_contact`, `delivery_window` e `pod_requirement` só quando `requires_pod`. **Falta:** envio real (ver M1).
 
 ### 106 — [L] M6 Multi-paradas
-- [ ] Ao concluir parada (`lalamove_stops.completed_at`), envia a próxima
-- **Evidência:** pedido com 3 paradas gera 2 mensagens M6
+- [x] Ao concluir parada (`lalamove_stops.completed_at`), envia a próxima
+- **Evidência:** pedido com 3 paradas gera 2 mensagens M6 — provado em
+  `_shared/messaging/m6.test.ts` (`M6: pedido de 3 paradas gera exatamente 2 avisos, um por parada
+  concluida`): o teste reproduz a guarda que `efeitoPickedUp` roda no webhook (marca `completed_at` da parada e
+  chama `shouldSendNextStop`), com `lalamove_stops` de mentira respondendo as duas contagens. Resultado: `seq`
+  `[1, 2]` e o último parada não avisa; `seq` diferente impede o ledger tratar o segundo aviso como repetição do
+  primeiro. Pedido de 2 paradas não gera M6 (`MULTI_STOP_MIN = 3`, `auto-notices.ts:18`) porque coleta + entrega
+  é o fluxo normal, já coberto pelo M5. Implementação: `DRIVER_STOP_COMPLETED` com `next_stop_address`/
+  `next_stop_contact` (`lalamove-webhook/index.ts:498-504`), template `M6_MULTIPARADAS` e rota
+  `DRIVER_STOP_COMPLETED → driver → whatsapp` (`20261126120000_messaging_foundation.sql:274-275, 299`).
 
 ### 107 — [~] M7 Pedido editado
 - [~] `ORDER_EDITED`: diferença antes → depois (endereço, contato, horário)
