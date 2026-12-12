@@ -1,10 +1,11 @@
-import { AlertTriangle, CheckCircle2, MessageSquare, Save, SendHorizonal } from 'lucide-react';
+import { Activity, AlertTriangle, CheckCircle2, MessageSquare, Save, SendHorizonal } from 'lucide-react';
 import { toast } from 'sonner';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { Badge } from '@/components/ui/badge';
 import { QueryState } from '@/components/ui/query-state';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,15 +13,34 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import {
   SMS_PROVIDERS,
   WHATSAPP_PROVIDERS,
+  useChannelHealth,
   useMessagingSettings,
   useSendTestWhatsApp,
   useUpdateMessagingSettings,
 } from '@/hooks/useMessaging';
+import type { ChannelHealthStatus } from '@/hooks/useMessaging';
 import { formatDateTime } from './formatadores';
 import { toForm, type SettingsForm } from './providersForm';
 
+const CHANNEL_LABELS = { whatsapp: 'WhatsApp', sms: 'SMS (fallback)' } as const;
+
+const CHANNEL_STATUS_LABEL: Record<ChannelHealthStatus, string> = {
+  ok: 'entregando',
+  atencao: 'com falhas',
+  instavel: 'sem entrega',
+  sem_dados: 'sem dados',
+};
+
+const CHANNEL_VARIANT: Record<ChannelHealthStatus, 'default' | 'secondary' | 'destructive' | 'outline'> = {
+  ok: 'default',
+  atencao: 'secondary',
+  instavel: 'destructive',
+  sem_dados: 'outline',
+};
+
 export function ProvidersTab() {
   const settings = useMessagingSettings();
+  const channels = useChannelHealth();
   const update = useUpdateMessagingSettings();
   const send = useSendTestWhatsApp();
   const [draft, setDraft] = useState<SettingsForm | null>(null);
@@ -224,6 +244,48 @@ export function ProvidersTab() {
         </CardContent>
       </Card>
 
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Activity className="h-5 w-5" /> Estado dos canais (24h)
+          </CardTitle>
+          <CardDescription>
+            Sinal real: entregas e falhas registradas no ledger. Sem sonda externa no Zapp.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-3 md:grid-cols-2">
+          {(Object.keys(CHANNEL_LABELS) as Array<keyof typeof CHANNEL_LABELS>).map((channel) => {
+            const health = channels.data?.[channel];
+            const label = CHANNEL_LABELS[channel];
+            return (
+              <div key={channel} className="rounded-lg border p-3 space-y-1">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm font-medium">{label}</p>
+                  <Badge variant={health ? CHANNEL_VARIANT[health.status] : 'outline'}>
+                    {health ? CHANNEL_STATUS_LABEL[health.status] : '...'}
+                  </Badge>
+                </div>
+                {health ? (
+                  <>
+                    <p className="text-xs text-muted-foreground">
+                      Entregues {health.delivered} · falhas {health.failed} · suppressed{' '}
+                      {health.suppressed} · na fila {health.queued}
+                    </p>
+                    {health.lastFailureAt && (
+                      <p className="text-xs text-destructive">
+                        Última falha {formatDateTime(health.lastFailureAt)}
+                        {health.lastErrorCode ? ` (${health.lastErrorCode})` : ''}
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-xs text-muted-foreground">Carregando estado do canal...</p>
+                )}
+              </div>
+            );
+          })}
+        </CardContent>
+      </Card>
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
