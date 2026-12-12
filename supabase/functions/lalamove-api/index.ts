@@ -21,6 +21,7 @@ import { requireRole } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
+import { normalizePhone } from "../_shared/phone.ts";
 import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
@@ -494,12 +495,19 @@ async function syncOrderToDatabase(
       const driverData = (driverResult.data as Record<string, unknown>).data as Record<string, unknown>;
       
       // Upsert driver
-      await supabase.from('drivers').upsert({
+      // Etapa 7 do plano de mensageria: a UAPI manda telefone cru. Gravar assim
+      // deixaria `drivers.phone` fora de E.164 e o motor de mensageria nao
+      // conseguiria enviar. `phone` so entra no upsert quando normaliza: sem
+      // ele o update nao toca a coluna e o numero bom que o webhook ja gravou
+      // nao e apagado.
+      const normalizedDriverPhone = normalizePhone(driverData?.phone);
+      const driverUpsert: Record<string, unknown> = {
         lalamove_id: driverIdStr,
         name: driverData?.name as string || `Driver ${driverIdStr}`,
-        phone: driverData?.phone as string || null,
         vehicle_plate: driverData?.plateNumber as string || null,
-      }, { onConflict: 'lalamove_id' });
+      };
+      if (normalizedDriverPhone) driverUpsert.phone = normalizedDriverPhone;
+      await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
 
       const { data: driverRecord } = await supabase
         .from('drivers')
@@ -509,6 +517,10 @@ async function syncOrderToDatabase(
 
       if (driverRecord) {
         order.driver_id = driverRecord.id;
+        // Etapa 7: `lalamove_orders.driver_phone` so era preenchido pelo webhook
+        // DRIVER_ASSIGNED; pedido que nasce/atualiza pela UAPI ficava com a
+        // coluna nula e as telas e a mensageria liam vazio.
+        if (normalizedDriverPhone) order.driver_phone = normalizedDriverPhone;
       }
     }
   }
@@ -594,12 +606,19 @@ async function upsertOrderToDatabase(
     const driverResult = await getDriver(orderData.orderId as string, driverIdStr);
     if (driverResult.data && !driverResult.error) {
       const driverData = (driverResult.data as Record<string, unknown>).data as Record<string, unknown>;
-      await supabase.from('drivers').upsert({
+      // Etapa 7 do plano de mensageria: a UAPI manda telefone cru. Gravar assim
+      // deixaria `drivers.phone` fora de E.164 e o motor de mensageria nao
+      // conseguiria enviar. `phone` so entra no upsert quando normaliza: sem
+      // ele o update nao toca a coluna e o numero bom que o webhook ja gravou
+      // nao e apagado.
+      const normalizedDriverPhone = normalizePhone(driverData?.phone);
+      const driverUpsert: Record<string, unknown> = {
         lalamove_id: driverIdStr,
         name: driverData?.name as string || `Driver ${driverIdStr}`,
-        phone: driverData?.phone as string || null,
         vehicle_plate: driverData?.plateNumber as string || null,
-      }, { onConflict: 'lalamove_id' });
+      };
+      if (normalizedDriverPhone) driverUpsert.phone = normalizedDriverPhone;
+      await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
 
       const { data: driverRecord } = await supabase
         .from('drivers')
@@ -609,6 +628,10 @@ async function upsertOrderToDatabase(
 
       if (driverRecord) {
         order.driver_id = driverRecord.id;
+        // Etapa 7: `lalamove_orders.driver_phone` so era preenchido pelo webhook
+        // DRIVER_ASSIGNED; pedido que nasce/atualiza pela UAPI ficava com a
+        // coluna nula e as telas e a mensageria liam vazio.
+        if (normalizedDriverPhone) order.driver_phone = normalizedDriverPhone;
       }
     }
   }
