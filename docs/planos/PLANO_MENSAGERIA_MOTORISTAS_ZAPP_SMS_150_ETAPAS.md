@@ -441,22 +441,30 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `notification_status_transition_allowed(from,to)` na mesma migration é `IMMUTABLE` e testável sem tabela: `('sent','delivered')` → true, `('read','sent')` → false. Implementação em `nextStatus()` de `zapp-callback/payload.ts` (teste `nextStatus nao ressuscita mensagem falhada`). **Falta:** merge/aplicação da migration e o teste SQL em Postgres descartável.
 
 ### 75 — [L] `messaging_settings` (linha única) 🔒
-- [ ] `whatsapp_provider (zapp|evolution|off)`, `sms_provider`, `sms_fallback_after_min`, `monthly_budget_cents`, `quiet_hours_by_role jsonb`, `pilot_mode`, `shadow_mode`
-- **Evidência:** linha seed criada; RLS admin
+- [x] `whatsapp_provider (zapp|evolution|off)`, `sms_provider`, `sms_fallback_after_min`, `monthly_budget_cents`, `quiet_hours_by_role jsonb`, `pilot_mode`, `shadow_mode`
+- **Estado real:** tabela de linha única (`id boolean PRIMARY KEY CHECK (id)`) com todos os campos, CHECKs de
+  enum e `INSERT ... VALUES (true)` para a linha seed em `20261126120000_messaging_foundation.sql`.
+  RLS ligada com as políticas "admin edita"/"service role gerencia"; `shadow_mode` nasce `true` (não envia nada).
 
 ### 76 — [L] `message_templates` 🔒
-- [ ] `key, event, role, channel, version, body, variables text[], is_active, updated_by`
-- [ ] Variante SMS separada (≤ 160 caracteres)
-- **Evidência:** migration aplicada
+- [x] `key, event, role, channel, version, body, variables text[], is_active, updated_by`
+- [x] Variante SMS separada (≤ 160 caracteres)
+- **Estado real:** tabela e `message_templates_active_key_idx` (uma versão ativa por chave+canal) em
+  `20261126120000_messaging_foundation.sql`. A variante SMS é linha própria (`channel='sms'`) com
+  `max_length = 160`; `registry.ts:loadTemplates` devolve um texto por canal.
 
 ### 77 — [L] Seed dos templates M1–M12
-- [ ] Textos aprovados pelo dono para WhatsApp e SMS
-- **Evidência:** 24 linhas (12 eventos × 2 canais)
+- [x] Textos aprovados pelo dono para WhatsApp e SMS
+- **Estado real:** **25 linhas** semeadas em `20261126120000_messaging_foundation.sql`, cobrindo 11 eventos
+  (M1 e M3 compartilham `DRIVER_ASSIGNED`, por isso 25 e não 24). `DRIVER_STOPPED` e `ROUTE_DEVIATION`
+  ficaram sem corpo: entram agora na PR #959 (`M10_PARADA`/`M10_DESVIO`), que depende de aprovação de DDL.
 
 ### 78 — [L] Rotas evento × papel 🔒
-- [ ] `notification_routes`: `event, role, channels text[] (ordem), fallback_after_min, requires_reply, reply_timeout_min, is_enabled`
-- [ ] Usar as colunas já existentes `notify_sms`/`sms_numbers` de `alert_configurations` para destinatários fixos internos
-- **Evidência:** rotas do catálogo seção 4 semeadas
+- [x] `notification_routes`: `event, role, channels text[] (ordem)`, `fallback_after_min`, `requires_reply`, `reply_timeout_min`, `is_enabled`
+- [x] Usar as colunas já existentes `notify_sms`/`sms_numbers` de `alert_configurations` para destinatários fixos internos
+- **Estado real:** tabela com as cinco colunas e **14 rotas** semeadas (a ordem dos canais é respeitada no
+  despacho; `ORDER_CANCELLED` tem SMS primeiro). Destinatários fixos internos: `send-notification/index.ts`
+  usa `alert_configurations.notify_sms` e `sms_numbers` (`:1009`), sem tabela de contatos à parte.
 
 ### 79 — [L] Estado de canal do motorista 🔒
 - [x] Em `drivers`: `whatsapp_status (valid|invalid|unknown)`, `whatsapp_checked_at`, `preferred_channel`, `last_reply_at`
@@ -469,16 +477,25 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   mapeado ainda; hoje o estado só aprende pelo lado positivo.
 
 ### 80 — [L] Inbound no ledger
-- [ ] `direction='inbound'` com `body_preview`, `choice_id`, `media_url`, `location`
-- **Evidência:** resposta real gravada
+- [x] `direction='inbound'` com `body_preview`, `choice_id`, `media_url`, `location`
+- **Estado real:** `zapp-callback/ledger.ts:insertInbound` grava `direction='inbound'` com `body_preview` em
+  coluna e `choice_id`/`media_url`/`location`/`in_reply_to` em `metadata` — as três últimas não existem como
+  coluna em `notification_messages` (`20261125120000_notification_ledger.sql`). A linha amarra
+  `order_id`/`driver_id`/`stop_id`, que é o que faz a resposta aparecer no cartão do pedido.
 
 ### 81 — [L] Uso e custo 🔒
-- [ ] `messaging_usage (dia, canal, provedor, mensagens, segmentos, custo_cents)` + RPC de consumo, no modelo do `geo_budget`
-- **Evidência:** soma diária bate com o ledger
+- [x] `messaging_usage (dia, canal, provedor, mensagens, segmentos, custo_cents)` + RPC de consumo, no modelo do `geo_budget`
+- **Estado real:** tabela + `record_messaging_usage(...)` (upsert somando `messages`/`segments`/`cost_cents` por
+  dia+canal+provedor) em `20261126120000_messaging_foundation.sql`. A RPC é chamada no envio
+  (`notify-driver.ts:559`) e no fallback (`job-worker/message-fallback.ts:194`), então a soma diária nasce do
+  que realmente saiu.
 
 ### 82 — [L] RLS
-- [ ] `operator` lê ledger e templates; `admin` edita templates/rotas/settings; escrita de ledger só `service_role`
-- **Evidência:** `get_advisors` sem alerta de RLS nas tabelas novas
+- [x] `operator` lê ledger e templates; `admin` edita templates/rotas/settings; escrita de ledger só `service_role`
+- **Estado real:** RLS ligada em `messaging_settings`, `message_templates`, `notification_routes`,
+  `messaging_usage` (leitura pela equipe, escrita por admin, `service_role` gerencia) e em
+  `notification_messages` ("operator le ledger de mensagens" para leitura, "service role escreve ledger de
+  mensagens" para escrita).
 
 ### 83 — [L] Índices
 - [x] `(order_id, created_at)`, `unique(client_message_id)`, `unique(provider, provider_message_id)`, `(status) where status in ('queued','sent')`
@@ -559,9 +576,9 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `lalamove-webhook/index.ts` no `DRIVER_ASSIGNED` (`normalizePhone`, `UPDATE drivers.phone` só quando muda, descarte logado de número inutilizável) e `notify-driver.ts` recusando motorista sem telefone (`sem_telefone`).
 
 ### 100 — [L] Troca de motorista
-- [ ] `ORDER_REPLACED`/`lalamove_order_replacements`: M8 ao motorista antigo e M1 ao novo
+- [x] `ORDER_REPLACED`/`lalamove_order_replacements`: M8 ao motorista antigo e M1 ao novo — implementado em `lalamove-webhook/index.ts`: o `select` da atualizacao de `lalamove_id` passou a trazer `driver_id` e, quando a substituicao e aplicada agora, dispara `notifyDriverEvent('ORDER_CANCELLED', previousDriverId, orderUuid, { order_number })` (M8, template `M8_CANCELAMENTO`); o M1 do motorista novo vem do `DRIVER_ASSIGNED` do pedido novo, que resolve para o mesmo UUID porque o `lalamove_id` ja foi migrado
 - **Evidência:** simulação de troca gera as 2 mensagens
-- **Estado:** o lado do dado está pronto — `lalamove-webhook/index.ts:791-864` grava a trilha idempotente em `lalamove_order_replacements`, atualiza `lalamove_id` só quando ainda está no antigo e registra `ORDER_REPLACED` em `lalamove_status_history`. Faltam os dois disparos, que dependem dos templates M1/M8 (etapas 101–112 + `message_templates`, DDL do Bloco 6): hoje não existe evento de alerta para "motorista trocado".
+- **Estado:** o lado do dado está pronto — `lalamove-webhook/index.ts:791-864` grava a trilha idempotente em `lalamove_order_replacements`, atualiza `lalamove_id` só quando ainda está no antigo e registra `ORDER_REPLACED` em `lalamove_status_history`. Os dois disparos agora existem: M8 sai do proprio `ORDER_REPLACED` (reusa a rota/template de `ORDER_CANCELLED`, ja que o texto correto e "nao siga para a coleta") e o M1 vem do `DRIVER_ASSIGNED` do pedido novo.
 
 ### 101 — [~] M1 Briefing de atribuição
 - [x] Variáveis: pedido interno, endereço/janela da coleta, responsável, instruções, link de rota (`share_link`) — `loadOrderVariables` (`_shared/messaging/notify-driver.ts:142`) preenche `order_number`, `pickup_address`, `pickup_window`, `pickup_contact`, `pickup_notes`, `share_link`, `driver_name`; template M1 semeado em `20261126120000_messaging_foundation.sql`
@@ -621,8 +638,11 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `lalamove-webhook` `ORDER_CANCELLED` → `notifyDriverEvent`; rota de produção `ORDER_CANCELLED = sms,whatsapp` (Z3). **Limite conhecido:** `sms_provider = none` em produção filtra o SMS e o aviso sai só por WhatsApp quando o Zapp tiver token; e o teto mensal (Z5) ainda corta o SMS — "ignora teto" para o M8 não está implementado.
 
 ### 109 — [L] M9 Lembrete de comprovante
-- [ ] Gatilho `MISSING_POD`; foto recebida (etapa 116) encerra o lembrete
-- **Evidência:** teste
+- [x] Gatilho `MISSING_POD`; foto recebida (etapa 116) encerra o lembrete
+- **Estado real:** `check-driver-alerts/index.ts` (`_shared/messaging/auto-notices.ts:71`) varre os pedidos com
+  `requires_pod && !pod_received` e, passado o prazo, chama `avisarMotorista(..., 'MISSING_POD', ...)`; o alarme
+  cria alerta `MISSING_POD` e o lembrete vai ao motorista. A foto encerra porque `pod_received` passa a `true`
+  e a condição deixa de casar — não existe estado a limpar. Um alerta aberto por pedido evita a repetição.
 
 ### 110 — [L] M10 Checagem de atraso/parada/desvio
 - [x] Gatilhos `ETA_DELAY`, `DRIVER_STOPPED`, `ROUTE_DEVIATION`; resposta vira motivo no pedido
@@ -639,8 +659,12 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   "desvio responde 1 e grava o motivo do trânsito".
 
 ### 111 — [L] M11 Pedido agendado
-- [ ] `job_queue` agenda o lembrete para `scheduled_at − 30 min`; cancela se o pedido mudar
-- **Evidência:** job criado e executado no horário
+- [x] `job_queue` agenda o lembrete para `scheduled_at − 30 min`; cancela se o pedido mudar
+- **Estado real:** `auto-notices.ts:sendScheduledReminders` roda na varredura de 2 min de `check-driver-alerts`
+  e pega os pedidos com `scheduled_at` dentro da janela de 30 min. **Desvio do plano:** a agenda vem da própria
+  varredura (idempotente pelo ledger), não de uma linha em `job_queue` — evita job órfão quando a agenda muda.
+  Cancelamento: `REMINDER_BLOCKED_STATUS` descarta o que foi cancelado/concluído e a checagem de
+  `ORDER_SCHEDULED_REMINDER` outbound impede repetir o lembrete para o mesmo pedido.
 
 ### 112 — [x] M12 Encerramento
 - [x] `COMPLETED`: agradecimento; fecha a correlação para respostas posteriores irem só à fila humana
@@ -771,7 +795,7 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   **Falta para 100%:** nenhuma resposta real — sem `SMS_WEBHOOK_SECRET` e número configurado no provedor, o provedor não tem para onde apontar o webhook.
 
 ### 128 — [L] Opt-out por SMS
-- [~] "SAIR" → `notification_optouts`; texto de saída no 1º SMS ao número
+- [x] "SAIR" → `notification_optouts`; texto de saída no 1º SMS ao número (`withOptOutFooter` + `isFirstSmsToPhone` em `_shared/messaging/dispatch.ts`/`notify-driver.ts`; rodapé `Responda SAIR para nao receber mais.` sem repetir nas mensagens seguintes)
 - **Estado real (09/12/2026):** o reconhecimento (`isOptOutKeyword`, `classifyInbound` → `intent: "optout"`, com CANCELAR de fora de propósito) **e a gravação** já existem: `planInboundAction` devolve o efeito e `zapp-callback/inbound-exec.ts` grava em `notification_optouts` (ignora duplicata, pula sem telefone) — inclusive para a resposta que agora chega por SMS (etapa 127), porque o efeito é o mesmo. O leitor `is_phone_opted_out()` já barra o envio em `send-notification:413` e a aba Opt-outs da etapa 136 faz o CRUD.
   **Falta:** o rodapé de saída no **primeiro** SMS ao número ("responda SAIR para nao receber mais"). Não há sufixo de opt-out em `buildSmsBody`/`composeSmsText`, e "primeiro SMS" exige consultar se já houve envio para aquele telefone — por isso ficou fora desta leva.
 - **Evidência:** `_shared/messaging/inbound.test.ts` — 4 testes de opt-out; `zapp-callback/inbound-exec.ts:94` grava o opt-out
