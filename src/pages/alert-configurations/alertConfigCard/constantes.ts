@@ -13,6 +13,7 @@ import {
   MapPin,
   FileWarning,
   Wallet,
+  MessageSquare,
 } from "lucide-react";
 
 export const alertTypeLabels: Record<string, string> = {
@@ -43,6 +44,7 @@ export const alertTypeLabels: Record<string, string> = {
   MESSAGING_FAILURE_RATE: 'Muitas mensagens falhando',
   MESSAGING_CALLBACK_STUCK: 'Mensagem presa na fila',
   MESSAGING_CHANNEL_DOWN: 'WhatsApp ligado sem credencial',
+  OPERATOR_ATTENTION: 'Mensagem do motorista aguardando operador',
 };
 export const alertTypeDescriptions: Record<string, string> = {
   DRIVER_BLOCKED: 'Notifica quando um motorista na blocklist é atribuído a um pedido',
@@ -72,6 +74,8 @@ export const alertTypeDescriptions: Record<string, string> = {
     'Avisa quando há mensagem parada em "queued" por tempo demais (fila de envio possivelmente morta)',
   MESSAGING_CHANNEL_DOWN:
     'Avisa quando o WhatsApp está marcado como ligado mas falta credencial do Zapp: ninguém é avisado por lá',
+  OPERATOR_ATTENTION:
+    'Avisa quando o motorista escreve algo que o piloto automático não entende e alguém precisa responder',
 };
 export const alertTypeIcons: Record<string, typeof Bell> = {
   DRIVER_BLOCKED: Zap,
@@ -97,6 +101,7 @@ export const alertTypeIcons: Record<string, typeof Bell> = {
   MESSAGING_FAILURE_RATE: FileWarning,
   MESSAGING_CALLBACK_STUCK: Clock,
   MESSAGING_CHANNEL_DOWN: Webhook,
+  OPERATOR_ATTENTION: MessageSquare,
 };
 export const channelIcons = {
   whatsapp: MessageCircle,

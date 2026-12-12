@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
-import { Bell, Clock, AlertCircle, AlertTriangle, Info, Shield, MapPin, PlugZap, X, Navigation, FileWarning, Wallet } from 'lucide-react';
+import { Bell, Clock, AlertCircle, AlertTriangle, Info, Shield, MapPin, PlugZap, X, Navigation, FileWarning, Wallet, MessageSquare } from 'lucide-react';
 import { Alert, AlertType } from '@/types';
 
 export type GroupBy = 'none' | 'severity' | 'type' | 'time';
@@ -31,6 +31,7 @@ export const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   MESSAGING_BUDGET_WARNING: Wallet, MESSAGING_BUDGET_EXCEEDED: Wallet,
   MESSAGING_FAILURE_RATE: AlertTriangle, MESSAGING_CALLBACK_STUCK: Clock,
   MESSAGING_CHANNEL_DOWN: PlugZap,
+  OPERATOR_ATTENTION: MessageSquare,
 };
 
 export const severityConfig = {
@@ -51,6 +52,7 @@ export const alertTypeLabels: Record<AlertType, string> = {
   MESSAGING_BUDGET_WARNING: 'Mensageria em 80% do Teto', MESSAGING_BUDGET_EXCEEDED: 'Teto de Mensageria Estourado',
   MESSAGING_FAILURE_RATE: 'Falhas de Envio Acima do Normal', MESSAGING_CALLBACK_STUCK: 'Mensagem Presa na Fila',
   MESSAGING_CHANNEL_DOWN: 'Canal de WhatsApp Fora',
+  OPERATOR_ATTENTION: 'Mensagem Aguardando Operador',
 };
 
 export function formatTimeAgo(date: Date): string {

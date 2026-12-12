@@ -6,6 +6,7 @@ import {
   Clock,
   FileWarning,
   MapPin,
+  MessageSquare,
   Navigation,
   PlugZap,
   Shield,
@@ -53,6 +54,7 @@ const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   MESSAGING_FAILURE_RATE: AlertTriangle,
   MESSAGING_CALLBACK_STUCK: Clock,
   MESSAGING_CHANNEL_DOWN: PlugZap,
+  OPERATOR_ATTENTION: MessageSquare,
 };
 
 interface AlertsDetailDialogProps {

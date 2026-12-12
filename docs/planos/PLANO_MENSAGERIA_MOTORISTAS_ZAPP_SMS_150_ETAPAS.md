@@ -660,9 +660,27 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   2 de integração em `zapp-callback/ledger.test.ts` (resposta "1" ao M4 carimba
   `metadata.driver_pickup_confirmed_at` e a linha inbound nasce com `order_id`/`driver_id`).
 
-### 115 — [L] Texto livre
-- [ ] Vai para a timeline e sinaliza "aguardando operador" (a conversa já está na fila do Zapp)
-- **Evidência:** badge no pedido
+### 115 — [x] Texto livre
+- [x] Vai para a timeline e sinaliza "aguardando operador" (a conversa já está na fila do Zapp)
+- **Estado real:** o motorista escreve algo que o piloto não entende (`planInboundAction` →
+  `{ kind: "operator_badge", reason: "texto_livre" }`) e o efeito caía em `badge_no_inbox` — a
+  mensagem aparecia na conversa do pedido e **ninguém era avisado**. Agora `BADGE_ALERT_TYPES`
+  (`zapp-callback/inbound-exec.ts`) mapeia `texto_livre` para o alerta `OPERATOR_ATTENTION`
+  (severidade INFO, título "Mensagem do motorista aguardando operador", `order_id`/`driver_id`/
+  `metadata.message_id` preenchidos). O texto continua indo para a timeline, sem incidente e sem
+  reclassificar o motorista. Na aba Comunicação (`orderDetail/CommunicationSection.tsx`) a linha
+  recebida mostra o selo **"Aguardando operador"** lendo `metadata.reason` do ledger
+  (`useOrderMessages` passou a projetar `reason`); além do selo por mensagem, o cabeçalho da aba
+  mostra o mesmo aviso enquanto a última palavra da conversa for do motorista — decisão pura em
+  `orderDetail/aguardandoOperador.ts`, comparando por data (não pela ordem da lista) — e ele sai
+  sozinho quando a operação responde (mensagem `MANUAL` da etapa 132 ou qualquer envio do motor).
+  Tipo adicionado ao enum `alert_type` na migration
+  `20261224130000_alert_operator_attention.sql`, com rótulo/ícone/descrição em
+  `alertConfigCard/constantes.ts`, `useAlertGrouping.ts` e `AlertsDetailDialog.tsx`.
+- **Evidência:** `zapp-callback/inbound-exec.test.ts` — "etapa 115: texto livre do motorista abre alerta
+  aguardando operador"; `zapp-callback/ledger.test.ts` — "etapa 115: texto livre abre alerta de operador,
+  nunca incidente"; `aguardandoOperador.test.ts` — 4 testes do selo de cabeçalho;
+  `deno test supabase/functions/zapp-callback/` = 55 passed; `tsc --noEmit` limpo
 
 ### 116 — [L] Mídia recebida
 - [x] Foto como comprovante → `lalamove_stop_proofs` (pendente de validação); avaria → anexo do incidente
