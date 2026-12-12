@@ -89,9 +89,9 @@ export function OptimizationTab() {
           <CoordinateInput coords={coords} onChange={updateCoord} onAdd={() => setCoords([...coords, [-46.65, -23.56]])} onRemove={(i) => setCoords(coords.filter((_, j) => j !== i))} />
           <div className="flex gap-3">
             <div className="space-y-1">
-              <Label className="text-xs" id="opt-perfil">Perfil</Label>
+              <Label className="text-xs">Perfil</Label>
               <Select value={profile} onValueChange={setProfile}>
-                <SelectTrigger aria-labelledby="opt-perfil" className="w-40"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Perfil" className="w-40"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="driving">Dirigindo</SelectItem>
                   <SelectItem value="driving-traffic">Com Tráfego</SelectItem>
@@ -101,9 +101,9 @@ export function OptimizationTab() {
               </Select>
             </div>
             <div className="space-y-1">
-              <Label className="text-xs" id="opt-ida-e-volta">Ida e volta</Label>
+              <Label className="text-xs">Ida e volta</Label>
               <Select value={roundtrip ? 'true' : 'false'} onValueChange={(v) => setRoundtrip(v === 'true')}>
-                <SelectTrigger aria-labelledby="opt-ida-e-volta" className="w-28"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Ida e volta" className="w-28"><SelectValue /></SelectTrigger>
                 <SelectContent><SelectItem value="false">Não</SelectItem><SelectItem value="true">Sim</SelectItem></SelectContent>
               </Select>
             </div>

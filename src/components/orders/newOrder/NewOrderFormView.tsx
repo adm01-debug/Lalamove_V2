@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -19,7 +18,6 @@ interface NewOrderFormViewProps {
 
 /** Passo `form` do diálogo: todas as seções + erro + ações. */
 export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewProps) {
-  const uid = useId();
   return (
     <div className="space-y-4 pt-2">
       <SenderSection
@@ -61,9 +59,8 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
       />
 
       <div className="space-y-2">
-        <Label htmlFor={`${uid}-internal-order`} className="text-xs">ID Interno (opcional)</Label>
+        <Label className="text-xs">ID Interno (opcional)</Label>
         <Input
-          id={`${uid}-internal-order`}
           placeholder="Ex: PED-12345"
           value={c.form.internalOrderId}
           onChange={e => c.updateField('internalOrderId', e.target.value)}

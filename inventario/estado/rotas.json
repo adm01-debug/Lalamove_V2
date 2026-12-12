@@ -348,7 +348,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -800,7 +800,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -825,10 +825,6 @@
         {
           "nome": "useDrivers",
           "arquivo": "src/hooks/useDrivers.ts"
-        },
-        {
-          "nome": "useDriversPageController",
-          "arquivo": "src/pages/drivers/useDriversPageController.tsx"
         },
         {
           "nome": "useFuseSearchWithMatches",
@@ -1710,15 +1706,11 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useDriverEvaluation",
           "arquivo": "src/components/orders/orderDetail/useDriverEvaluation.ts"
-        },
-        {
-          "nome": "useFleetMutation",
-          "arquivo": "src/hooks/useLalamoveUapi.ts"
         },
         {
           "nome": "useNewOrderController",
@@ -1727,6 +1719,10 @@
         {
           "nome": "useNewOrderForm",
           "arquivo": "src/components/orders/newOrder/useNewOrderForm.ts"
+        },
+        {
+          "nome": "useOrderActionsController",
+          "arquivo": "src/components/orders/orderDetail/useOrderActionsController.ts"
         },
         {
           "nome": "useOrderDetailData",
@@ -1751,14 +1747,12 @@
       ],
       "buckets": [],
       "edges": [
-        "lalamove-api",
-        "lalamove-uapi"
+        "lalamove-api"
       ],
       "rpcs": [],
       "tabelas": [
         "active_tracking",
         "lalamove_orders",
-        "lalamove_status_history",
         "lalamove_stops",
         "runtime_error_logs"
       ],
@@ -3337,12 +3331,6 @@
         "/incidents"
       ]
     },
-    "useDriversPageController": {
-      "arquivo": "src/pages/drivers/useDriversPageController.tsx",
-      "rotas": [
-        "/drivers"
-      ]
-    },
     "useEffectiveMapProvider": {
       "arquivo": "src/hooks/useMapProviderPolicy.ts",
       "rotas": [
@@ -3396,8 +3384,7 @@
     "useFleetMutation": {
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
-        "/lalamove-operacoes",
-        "/orders"
+        "/lalamove-operacoes"
       ]
     },
     "useFleetSearch": {
@@ -3743,6 +3730,12 @@
       "arquivo": "src/hooks/useNotificationHistory.ts",
       "rotas": [
         "/notification-history"
+      ]
+    },
+    "useOrderActionsController": {
+      "arquivo": "src/components/orders/orderDetail/useOrderActionsController.ts",
+      "rotas": [
+        "/orders"
       ]
     },
     "useOrderDetailData": {

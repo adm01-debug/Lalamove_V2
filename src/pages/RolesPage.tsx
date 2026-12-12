@@ -1,4 +1,4 @@
-import { useState, useMemo, useId } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -91,7 +91,6 @@ export default function RolesPage() {
   // confirmacao guarda os dados para exibir o resumo antes de revogar.
   const [userIdError, setUserIdError] = useState<string | null>(null);
   const [pendingRevoke, setPendingRevoke] = useState<{ userId: string; role: AppRole; roleLabel: string } | null>(null);
-  const addUserUid = useId();
 
   const handleAssignRole = () => {
     const idsConhecidos = knownUserIds(allUserRoles as Array<{ user_id?: string | null }> | undefined);
@@ -447,12 +446,12 @@ export default function RolesPage() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label id={`${addUserUid}-role`}>Role</Label>
+                <Label>Role</Label>
                 <Select
                   value={newUserData.role}
                   onValueChange={(value: AppRole) => setNewUserData({ ...newUserData, role: value })}
                 >
-                  <SelectTrigger aria-labelledby={`${addUserUid}-role`}>
+                  <SelectTrigger aria-label="Perfil de acesso">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -468,9 +467,8 @@ export default function RolesPage() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`${addUserUid}-notes`}>Notas (opcional)</Label>
+                <Label>Notas (opcional)</Label>
                 <Textarea
-                  id={`${addUserUid}-notes`}
                   placeholder="Motivo ou observações..."
                   value={newUserData.notes}
                   onChange={(e) => setNewUserData({ ...newUserData, notes: e.target.value })}

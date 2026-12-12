@@ -59,8 +59,8 @@ export function StaticImageTab() {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div className="space-y-1">
-              <Label className="text-xs" htmlFor="simg-latitude">Latitude</Label>
-              <Input id="simg-latitude"
+              <Label className="text-xs">Latitude</Label>
+              <Input
                 type="number"
                 step="any"
                 value={lat}
@@ -69,8 +69,8 @@ export function StaticImageTab() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs" htmlFor="simg-longitude">Longitude</Label>
-              <Input id="simg-longitude"
+              <Label className="text-xs">Longitude</Label>
+              <Input
                 type="number"
                 step="any"
                 value={lng}
@@ -79,8 +79,8 @@ export function StaticImageTab() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs" htmlFor="simg-zoom">Zoom</Label>
-              <Input id="simg-zoom"
+              <Label className="text-xs">Zoom</Label>
+              <Input
                 type="number"
                 value={zoom}
                 onChange={(e) => setZoom(parseInt(e.target.value) || 12)}
@@ -88,8 +88,8 @@ export function StaticImageTab() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs" htmlFor="simg-largura-px">Largura (px)</Label>
-              <Input id="simg-largura-px"
+              <Label className="text-xs">Largura (px)</Label>
+              <Input
                 type="number"
                 value={width}
                 onChange={(e) => setWidth(parseInt(e.target.value) || 600)}
@@ -97,8 +97,8 @@ export function StaticImageTab() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs" htmlFor="simg-altura-px">Altura (px)</Label>
-              <Input id="simg-altura-px"
+              <Label className="text-xs">Altura (px)</Label>
+              <Input
                 type="number"
                 value={height}
                 onChange={(e) => setHeight(parseInt(e.target.value) || 400)}
@@ -106,9 +106,9 @@ export function StaticImageTab() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-xs" id="simg-estilo">Estilo</Label>
+              <Label className="text-xs">Estilo</Label>
               <Select value={style} onValueChange={setStyle}>
-                <SelectTrigger aria-labelledby="simg-estilo">
+                <SelectTrigger aria-label="Estilo">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

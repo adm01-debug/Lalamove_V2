@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useActiveAlerts, useAlertActions } from '@/hooks/useActiveAlerts';
 import { getSeverityConfig } from './header/header-utils';
+import { motion, AnimatePresence } from 'framer-motion';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
@@ -51,10 +52,13 @@ export function HeaderNotifications() {
           >
             <Bell className="w-5 h-5 text-muted-foreground" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-destructive to-destructive/80 text-destructive-foreground text-xs font-bold rounded-full flex items-center justify-center shadow-lg shadow-destructive/30 animate-pulse"
+              <motion.span 
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-destructive to-destructive/80 text-destructive-foreground text-xs font-bold rounded-full flex items-center justify-center shadow-lg shadow-destructive/30 animate-pulse"
               >
                 {unreadCount > 9 ? '9+' : unreadCount}
-              </span>
+              </motion.span>
             )}
           </Button>
         </PopoverTrigger>
@@ -102,27 +106,27 @@ export function HeaderNotifications() {
               </div>
             ) : (
               <div className="p-2">
-                  {alerts.slice(0, 5).map((alert) => {
+                <AnimatePresence mode="popLayout">
+                  {alerts.slice(0, 5).map((alert, index) => {
                     const config = getSeverityConfig(alert.severity);
                     const Icon = config.icon;
 
                     return (
-                      <div
+                      <motion.div
                         key={alert.id}
-                        role="button"
-                        tabIndex={0}
-                        className={`group relative p-3 mb-2 rounded-xl border ${config.border} ${config.bg} cursor-pointer hover:shadow-lg ${config.glow} transition-all duration-200 animate-fade-up`}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, x: -20 }}
+                        transition={{ delay: index * 0.05 }}
+                        className={`group relative p-3 mb-2 rounded-xl border ${config.border} ${config.bg} cursor-pointer hover:shadow-lg ${config.glow} transition-all duration-200`}
                         onClick={() => handleMarkAsRead(alert.id)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            handleMarkAsRead(alert.id);
-                          }
-                        }}
                       >
                         {/* Unread indicator */}
                         {!alert.isRead && (
-                          <div className="absolute left-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                          <motion.div 
+                            layoutId={`unread-${alert.id}`}
+                            className="absolute left-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-primary animate-pulse"
+                          />
                         )}
 
                         <div className="flex items-start gap-3">
@@ -165,9 +169,10 @@ export function HeaderNotifications() {
                             </div>
                           </div>
                         </div>
-                      </div>
+                      </motion.div>
                     );
                   })}
+                </AnimatePresence>
               </div>
             )}
           </ScrollArea>

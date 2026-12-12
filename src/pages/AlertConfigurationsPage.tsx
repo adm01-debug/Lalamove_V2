@@ -1,4 +1,4 @@
-import { useMemo, useState, useId } from 'react';
+import { useMemo, useState } from 'react';
 import { Bell, Webhook, X, Plus, Loader2 } from 'lucide-react';
 import {
   useAlertConfigurations,
@@ -84,7 +84,6 @@ export function AlertConfigurationsPage() {
   const [newType, setNewType] = useState('');
   const [newWhatsapp, setNewWhatsapp] = useState('');
   const [newEmails, setNewEmails] = useState('');
-  const newAlertUid = useId();
 
   // Canal ligado em alguma configuracao mas sem nenhum destinatario cadastrado:
   // a notificacao nao sai. E o estado real, lido dos proprios dados da tela.
@@ -295,9 +294,9 @@ export function AlertConfigurationsPage() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label id={`${newAlertUid}-type`}>Tipo de alerta</Label>
+              <Label>Tipo de alerta</Label>
               <Select value={newType} onValueChange={setNewType}>
-                <SelectTrigger aria-labelledby={`${newAlertUid}-type`}>
+                <SelectTrigger aria-label="Tipo de alerta">
                   <SelectValue placeholder="Selecione o tipo" />
                 </SelectTrigger>
                 <SelectContent>
@@ -310,27 +309,24 @@ export function AlertConfigurationsPage() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor={`${newAlertUid}-whatsapp`}>WhatsApp (números, separados por vírgula)</Label>
+              <Label>WhatsApp (números, separados por vírgula)</Label>
               <Input
-                id={`${newAlertUid}-whatsapp`}
                 value={newWhatsapp}
                 onChange={(e) => setNewWhatsapp(e.target.value)}
                 placeholder="5511999999999"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor={`${newAlertUid}-emails`}>Email (endereços, separados por vírgula)</Label>
+              <Label>Email (endereços, separados por vírgula)</Label>
               <Input
-                id={`${newAlertUid}-emails`}
                 value={newEmails}
                 onChange={(e) => setNewEmails(e.target.value)}
                 placeholder="operacoes@empresa.com"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor={`${newAlertUid}-slack`}>Slack (canais, separados por vírgula)</Label>
+              <Label>Slack (canais, separados por vírgula)</Label>
               <Input
-                id={`${newAlertUid}-slack`}
                 value={newSlack}
                 onChange={(e) => setNewSlack(e.target.value)}
                 placeholder="#alertas"
