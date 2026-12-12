@@ -724,7 +724,7 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   **Falta para 100%:** nenhuma resposta real — sem `SMS_WEBHOOK_SECRET` e número configurado no provedor, o provedor não tem para onde apontar o webhook.
 
 ### 128 — [L] Opt-out por SMS
-- [~] "SAIR" → `notification_optouts`; texto de saída no 1º SMS ao número
+- [x] "SAIR" → `notification_optouts`; texto de saída no 1º SMS ao número (`withOptOutFooter` + `isFirstSmsToPhone` em `_shared/messaging/dispatch.ts`/`notify-driver.ts`; rodapé `Responda SAIR para nao receber mais.` sem repetir nas mensagens seguintes)
 - **Estado real (09/12/2026):** o reconhecimento (`isOptOutKeyword`, `classifyInbound` → `intent: "optout"`, com CANCELAR de fora de propósito) **e a gravação** já existem: `planInboundAction` devolve o efeito e `zapp-callback/inbound-exec.ts` grava em `notification_optouts` (ignora duplicata, pula sem telefone) — inclusive para a resposta que agora chega por SMS (etapa 127), porque o efeito é o mesmo. O leitor `is_phone_opted_out()` já barra o envio em `send-notification:413` e a aba Opt-outs da etapa 136 faz o CRUD.
   **Falta:** o rodapé de saída no **primeiro** SMS ao número ("responda SAIR para nao receber mais"). Não há sufixo de opt-out em `buildSmsBody`/`composeSmsText`, e "primeiro SMS" exige consultar se já houve envio para aquele telefone — por isso ficou fora desta leva.
 - **Evidência:** `_shared/messaging/inbound.test.ts` — 4 testes de opt-out; `zapp-callback/inbound-exec.ts:94` grava o opt-out
