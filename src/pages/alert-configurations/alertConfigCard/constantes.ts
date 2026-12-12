@@ -15,7 +15,6 @@ import {
   FileWarning,
   UserMinus,
   Wallet,
-  MessageSquare,
 } from "lucide-react";
 
 export const alertTypeLabels: Record<string, string> = {
