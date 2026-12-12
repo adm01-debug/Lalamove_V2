@@ -54,6 +54,11 @@ export type Database = {
         | "GEO_BUDGET_WARNING"
         | "DRIVER_ASSIGNED"
         | "DRIVER_NO_CONFIRMATION"
+        | "MESSAGING_BUDGET_WARNING"
+        | "MESSAGING_BUDGET_EXCEEDED"
+        | "MESSAGING_FAILURE_RATE"
+        | "MESSAGING_CALLBACK_STUCK"
+        | "MESSAGING_CHANNEL_DOWN"
       app_role: "admin" | "manager" | "operator" | "viewer"
       approval_priority: "LOW" | "MEDIUM" | "HIGH" | "URGENT" | "CRITICAL"
       approval_status: "PENDING" | "APPROVED" | "REJECTED"
@@ -238,6 +243,11 @@ export const Constants = {
         "GEO_BUDGET_WARNING",
         "DRIVER_ASSIGNED",
         "DRIVER_NO_CONFIRMATION",
+        "MESSAGING_BUDGET_WARNING",
+        "MESSAGING_BUDGET_EXCEEDED",
+        "MESSAGING_FAILURE_RATE",
+        "MESSAGING_CALLBACK_STUCK",
+        "MESSAGING_CHANNEL_DOWN",
       ],
       app_role: ["admin", "manager", "operator", "viewer"],
       approval_priority: ["LOW", "MEDIUM", "HIGH", "URGENT", "CRITICAL"],

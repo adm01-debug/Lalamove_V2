@@ -48,6 +48,11 @@ const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   GEO_BUDGET_WARNING: Wallet,
   DRIVER_ASSIGNED: Bell,
   DRIVER_NO_CONFIRMATION: Clock,
+  MESSAGING_BUDGET_WARNING: Wallet,
+  MESSAGING_BUDGET_EXCEEDED: Wallet,
+  MESSAGING_FAILURE_RATE: AlertTriangle,
+  MESSAGING_CALLBACK_STUCK: Clock,
+  MESSAGING_CHANNEL_DOWN: PlugZap,
 };
 
 interface AlertsDetailDialogProps {

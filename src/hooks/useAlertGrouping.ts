@@ -26,6 +26,11 @@ export const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   DRIVER_APPROACHING_DELIVERY: Navigation, DRIVER_ARRIVED_DELIVERY: MapPin,
   ETA_DELAY: Clock, SUPPLIER_DELAY_NOTICE: Clock, MISSING_POD: FileWarning,
   GEO_BUDGET_WARNING: Wallet, DRIVER_ASSIGNED: Bell, DRIVER_NO_CONFIRMATION: Clock,
+  // Etapas 129/141: alertas de operacao da mensageria. Sem entrada aqui o
+  // agrupamento por tipo cai em icone indefinido.
+  MESSAGING_BUDGET_WARNING: Wallet, MESSAGING_BUDGET_EXCEEDED: Wallet,
+  MESSAGING_FAILURE_RATE: AlertTriangle, MESSAGING_CALLBACK_STUCK: Clock,
+  MESSAGING_CHANNEL_DOWN: PlugZap,
 };
 
 export const severityConfig = {
@@ -43,6 +48,9 @@ export const alertTypeLabels: Record<AlertType, string> = {
   ETA_DELAY: 'Atraso Previsto', SUPPLIER_DELAY_NOTICE: 'Aviso de Atraso ao Fornecedor',
   MISSING_POD: 'POD não Anexado', GEO_BUDGET_WARNING: 'Orçamento de Mapas',
   DRIVER_ASSIGNED: 'Motorista Atribuído', DRIVER_NO_CONFIRMATION: 'Sem Confirmação do Motorista',
+  MESSAGING_BUDGET_WARNING: 'Mensageria em 80% do Teto', MESSAGING_BUDGET_EXCEEDED: 'Teto de Mensageria Estourado',
+  MESSAGING_FAILURE_RATE: 'Falhas de Envio Acima do Normal', MESSAGING_CALLBACK_STUCK: 'Mensagem Presa na Fila',
+  MESSAGING_CHANNEL_DOWN: 'Canal de WhatsApp Fora',
 };
 
 export function formatTimeAgo(date: Date): string {
