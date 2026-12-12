@@ -100,6 +100,27 @@ export function useAlertActions() {
     },
   });
 
+  // UX-131: desfazer o "dispensar" do sino. Sem isto, um clique errado tirava o
+  // alerta da operação sem volta.
+  const restoreMutation = useMutation({
+    mutationFn: async (alertId: string) => {
+      const { error } = await supabase
+        .from('alerts')
+        .update({ is_dismissed: false })
+        .eq('id', alertId);
+
+      if (error) throw error;
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
+      queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
+    },
+    onError: (error) => {
+      logger.error('Error restoring alert:', error);
+      toast.error('Falha ao restaurar alerta.');
+    },
+  });
+
   const markAsReadMutation = useMutation({
     mutationFn: async (alertId: string) => {
       const { error } = await supabase
@@ -129,6 +150,24 @@ export function useAlertActions() {
     // que ja foi lido, e o sininho voltava a contar.
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
+    },
+  });
+
+  const markAsUnreadMutation = useMutation({
+    mutationFn: async (alertId: string) => {
+      const { error } = await supabase
+        .from('alerts')
+        .update({ is_read: false })
+        .eq('id', alertId);
+
+      if (error) throw error;
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
+    },
+    onError: (error) => {
+      logger.error('Error marking alert as unread:', error);
+      toast.error('Falha ao desfazer a leitura do alerta.');
     },
   });
 
@@ -176,6 +215,6 @@ export function useAlertActions() {
     },
   });
 
-  return { dismissMutation, markAsReadMutation, markAllAsReadMutation, acknowledgeMutation };
+  return { dismissMutation, restoreMutation, markAsReadMutation, markAsUnreadMutation, markAllAsReadMutation, acknowledgeMutation };
 }
 
