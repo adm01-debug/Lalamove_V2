@@ -28,6 +28,32 @@ Deno.test("etapa 114: confirmacao carimba o pedido e abre evento de rastreio", (
   });
 });
 
+Deno.test("etapa 112: pedido encerrado nao carimba confirmacao, vai para o operador", () => {
+  const plan = planFor("sim, confirmo o pedido", { ...FULL, orderStatus: "COMPLETED" });
+  assertEquals(plan.effects, [{ kind: "operator_badge", reason: "pedido_encerrado" }]);
+  assertEquals(plan.skipped, [{ reason: "pedido_encerrado", effect: "confirm" }]);
+});
+
+Deno.test("etapa 112: pedido cancelado tambem fecha a correlacao", () => {
+  const plan = planFor("cheguei", { ...FULL, orderStatus: "CANCELLED" });
+  assertEquals(plan.effects[0], { kind: "operator_badge", reason: "pedido_encerrado" });
+});
+
+Deno.test("etapa 112: pedido em andamento segue com os efeitos normais", () => {
+  const plan = planFor("sim, confirmo o pedido", { ...FULL, orderStatus: "ON_GOING" });
+  assertEquals(plan.effects[0], {
+    kind: "order_metadata",
+    key: "driver_confirmed_at",
+    value: "@now",
+  });
+  assertEquals(plan.skipped, []);
+});
+
+Deno.test("etapa 112: opt-out continua valendo com o pedido encerrado", () => {
+  const plan = planFor("SAIR", { ...FULL, orderStatus: "COMPLETED" });
+  assertEquals(plan.effects, [{ kind: "optout" }]);
+});
+
 Deno.test("etapa 114: chegada carimba driver_arrived_at", () => {
   const plan = planFor("cheguei no ponto de coleta");
   assertEquals(plan.effects[0], {

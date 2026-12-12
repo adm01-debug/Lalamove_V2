@@ -23,6 +23,7 @@ import {
   type DispatchOutcome,
   type MessagePlan,
   type MessagingVars,
+  type PlanInput,
 } from "./dispatch.ts";
 import { clientMessageId as buildClientMessageId } from "./router.ts";
 import { buildFallbackJob, shouldScheduleFallback } from "./fallback.ts";
@@ -45,6 +46,8 @@ export interface NotifyDriverRequest {
   variables?: Record<string, string | number | null | undefined>;
   /** Separa dois avisos do mesmo evento no mesmo pedido (etapa 89). */
   seq?: number;
+  /** Etapa 103: template fixo do evento (M3 no mesmo DRIVER_ASSIGNED do M1). */
+  templateKey?: string;
 }
 
 export interface NotifyDriverResult {
@@ -237,6 +240,31 @@ async function driverSnapshot(
   };
 }
 
+const SMS_DELIVERED_STATUSES = ["sent", "delivered", "read"] as const;
+
+/**
+ * Etapa 128: o numero ja recebeu algum SMS entregue?
+ *
+ * Compara por sufixo (11 ultimos digitos) porque as linhas antigas do ledger
+ * guardam o telefone no formato cru.
+ */
+async function isFirstSmsToPhone(
+  supabase: MessagingClient,
+  phone: string,
+): Promise<boolean> {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length < 10) return false;
+  const { count, error } = await supabase
+    .from("notification_messages")
+    .select("id", { count: "exact", head: true })
+    .eq("channel", "sms")
+    .eq("direction", "outbound")
+    .in("status", [...SMS_DELIVERED_STATUSES])
+    .like("recipient_phone", `%${digits.slice(-11)}`);
+  if (error) return false;
+  return Number(count ?? 0) === 0;
+}
+
 function defaultSenders(settings: MessagingSettings): ChannelSenders {
   const senders: ChannelSenders = {};
   if (settings.whatsappProvider !== "off") {
@@ -370,7 +398,7 @@ export async function notifyDriver(
     const [settings, routes, templates, orderVariables] = await Promise.all([
       loadMessagingSettings(supabase),
       loadRoutes(supabase),
-      loadTemplates(supabase, req.event, role),
+      loadTemplates(supabase, req.event, role, req.templateKey),
       loadOrderVariables(supabase, req.orderId ?? null),
     ]);
 
@@ -402,7 +430,7 @@ export async function notifyDriver(
       req.seq ?? 0,
     );
 
-    const planInput = {
+    const planInput: PlanInput = {
       event: req.event,
       role,
       settings,
@@ -423,6 +451,14 @@ export async function notifyDriver(
     // A decisao roda antes do envio: `dispatchDriverMessage` decide igual (mesma
     // entrada, mesmo `now`), mas quem precisa do canal primeiro e o ledger.
     const plan = planDriverMessage(planInput);
+
+    // Etapa 128: o rodape de saida so entra no primeiro SMS entregue ao numero.
+    if (
+      plan.action === "send" && plan.channels.includes("sms") && phone &&
+      await isFirstSmsToPhone(supabase, phone)
+    ) {
+      planInput.driver.firstSms = true;
+    }
     const ledgerChannel = plan.channels[0] ?? null;
 
     // Sem rota para evento x papel nao ha o que registrar: o evento nao e
