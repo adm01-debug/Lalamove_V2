@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 a58396ebef3338494a8314dd7a8656be9946c9d5021fd3c1130327ab7ab3f28f)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 a3718f85cd139933aca1f0f8942292298c8d7ff478874d41ff7d963eb0f81a80)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -440,6 +440,14 @@ const bitrix24SpaSyncV1 = z.discriminatedUnion("action", [
     action: z.literal("preview_order"),
     orderId: z.string().uuid("orderId deve ser um UUID"),
     status: z.string().min(1).max(40).optional(),
+  }),
+  // Etapa 118: mensagem do ledger -> atividade na timeline do card do SPA. O
+  // `messageId` e `notification_messages.id`; o handler resolve pedido/card e
+  // nao muda stage, por isso nao aceita `status`.
+  z.object({
+    action: z.literal("activity"),
+    orderId: z.string().uuid("orderId deve ser um UUID"),
+    messageId: z.string().uuid("messageId deve ser um UUID"),
   }),
 ]);
 const bitrix24SpaSyncV2 = bitrix24SpaSyncV1;

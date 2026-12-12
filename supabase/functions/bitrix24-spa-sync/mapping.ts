@@ -194,8 +194,18 @@ export function extrairSpaId(resposta: unknown): number | null {
   return Number.isInteger(numero) && numero > 0 ? numero : null;
 }
 
-/** Erro de negocio do Bitrix volta em HTTP 200 com `error`/`error_description`. */
-export function erroDaResposta(resposta: unknown): string | null {
+/**
+ * Id do comentario na resposta de `crm.timeline.comment.add` — ali o `result` ja
+ * e o id (numero), diferente de `crm.item.add` (etapa 118).
+ */
+export function extrairIdDoComentario(resposta: unknown): number | null {
+  if (!resposta || typeof resposta !== "object") return null;
+  const resultado = (resposta as { result?: unknown }).result;
+  const numero = typeof resultado === "number" ? resultado : Number(resultado);
+  return Number.isInteger(numero) && numero > 0 ? numero : null;
+}
+
+/** Erro de negocio do Bitrix volta em HTTP 200 com `error`/`error_description`. */export function erroDaResposta(resposta: unknown): string | null {
   if (!resposta || typeof resposta !== "object") return null;
   const corpo = resposta as { error?: unknown; error_description?: unknown };
   if (typeof corpo.error_description === "string" && corpo.error_description) {

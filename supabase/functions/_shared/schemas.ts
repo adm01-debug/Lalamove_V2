@@ -436,6 +436,14 @@ const bitrix24SpaSyncV1 = z.discriminatedUnion("action", [
     orderId: z.string().uuid("orderId deve ser um UUID"),
     status: z.string().min(1).max(40).optional(),
   }),
+  // Etapa 118: mensagem do ledger -> atividade na timeline do card do SPA. O
+  // `messageId` e `notification_messages.id`; o handler resolve pedido/card e
+  // nao muda stage, por isso nao aceita `status`.
+  z.object({
+    action: z.literal("activity"),
+    orderId: z.string().uuid("orderId deve ser um UUID"),
+    messageId: z.string().uuid("messageId deve ser um UUID"),
+  }),
 ]);
 const bitrix24SpaSyncV2 = bitrix24SpaSyncV1;
 // ── external-companies ───────────────────────────────────────────────────────

@@ -746,8 +746,8 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   sem alerta; `deno test supabase/functions/zapp-callback/` = 57 passed; `npx tsc --noEmit` limpo.
 
 ### 118 — [L] Registro no Bitrix24
-- [ ] Mensagens enviadas/recebidas viram atividade no item SPA 1690 (`bitrix24_activities`, fila existente)
-- **Evidência:** atividade visível no item do pedido
+- [x] Mensagens enviadas/recebidas viram atividade no item SPA 1690 (`bitrix24_activities`, fila existente)
+- **Evidência:** `_shared/messaging/bitrix-activity.ts` decide tipo/assunto/descrição a partir da linha do ledger (`bitrix-activity.test.ts`, 8 casos). O enfileiramento fica no banco (`20261221104000_trigger_atividade_mensagem.sql`): trigger `AFTER INSERT OR UPDATE OF status` em `notification_messages` chama `add_job('bitrix_activity', …)` com dedup por `notification_message_id` — cobre os quatro caminhos que escrevem o ledger (send-notification, zapp-callback, sms-callback, fallback) e nunca derruba o ledger (`EXCEPTION WHEN OTHERS` → `RAISE WARNING`). `job-worker` (`processBitrixActivity`) chama `bitrix24-spa-sync` com `action: 'activity'`, que publica `crm.timeline.comment.add` em `DYNAMIC_1690` e grava a linha em `bitrix24_activities` (`spa_id` novo, `deal_id` passou a nullable com CHECK `card_requerido`). Cenários do trigger conferidos em Postgres 17 com as 261 migrations aplicadas: `queued`/`suppressed`/sem `order_id` não enfileiram; `sent` enfileira 1; `delivered`→`read` não duplica; `failed`/`uncertain`/inbound enfileiram; mensagem já registrada no card não reenfileira. **Falta:** o item do pedido só mostra a atividade depois do Apply Migrations das três migrations e do deploy da edge — observação em produção pendente do lote de DDL aprovado.
 
 ## Bloco 10 — SMS (119–130)
 

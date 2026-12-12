@@ -9,6 +9,7 @@ import {
   CAMPO_SPA,
   decidirSync,
   erroDaResposta,
+  extrairIdDoComentario,
   extrairSpaId,
   montarCamposItem,
   montarStageId,
@@ -111,6 +112,17 @@ Deno.test("decidirSync pula quando o item ja esta no stage de destino", () => {
 Deno.test("decidirSync nao pula quando a ultima sincronizacao falhou", () => {
   const decisao = decidirSync(555, { spa_id: 555, last_stage: "DT1690_730:WON", sync_status: "error" }, "DT1690_730:WON");
   assertEquals(decisao.acao, "atualizar");
+});
+
+Deno.test("extrairIdDoComentario le result numerico de crm.timeline.comment.add", () => {
+  // Bitrix devolve o id do comentario direto em `result` (nao em result.item.id
+  // como crm.item.add). Etapa 118 grava esse id em bitrix24_activities.activity_id.
+  assertEquals(extrairIdDoComentario({ result: 4512 }), 4512);
+  assertEquals(extrairIdDoComentario({ result: "4512" }), 4512);
+  assertEquals(extrairIdDoComentario({ result: 0 }), null);
+  assertEquals(extrairIdDoComentario({ result: null }), null);
+  assertEquals(extrairIdDoComentario({ result: { item: { id: 7 } } }), null);
+  assertEquals(extrairIdDoComentario(null), null);
 });
 
 Deno.test("extrairSpaId le result.item.id", () => {
