@@ -15,6 +15,7 @@
  */
 
 import { classifyInboundMedia, type InboundResult } from "./inbound.ts";
+import { isM10Event } from "./inbound-event.ts";
 
 /** O que o pedido precisa ter para cada efeito ser gravavel. */
 export interface InboundContext {
@@ -34,6 +35,8 @@ export interface InboundContext {
    * aceita mais efeito automatico — a resposta vira fila humana.
    */
   orderStatus?: string | null;
+  /** Evento que originou a mensagem — decide o texto do motivo (etapa 110). */
+  event?: string | null;
 }
 
 /**
@@ -55,8 +58,11 @@ export type InboundEffect =
     kind: "incident";
     type: IncidentType;
     severity: "LOW" | "MEDIUM" | "HIGH";
+    /** Etapa 110: explicacao do motorista, gravada no pedido como motivo. */
+    motivo?: string;
   }
   | { kind: "order_metadata"; key: string; value: string }
+  | { kind: "order_note"; key: string; value: string }
   | { kind: "tracking_event"; eventType: string }
   | { kind: "operator_badge"; reason: string }
   | { kind: "stop_proof"; stopId: string; imageUrl: string | null };
@@ -85,6 +91,15 @@ const DAMAGE_HINTS = [
   "quebrei",
   "pneu",
   "furou",
+  // Opcao 2 do M10 (etapa 110): "problema no veiculo" e avaria para o enum, que
+  // nao tem VEHICLE_BREAKDOWN. A frase inteira evita casar "veiculo" solto.
+  "problema no veiculo",
+];
+/** Opcao 3 do M10 (etapa 110): endereco errado nao e avaria nem reclamacao. */
+const ADDRESS_HINTS = [
+  "problema no endereco",
+  "endereco errado",
+  "endereco nao encontrado",
 ];
 const COMPLAINT_HINTS = [
   "cliente reclamou",
@@ -106,6 +121,7 @@ function trackSkipReason(ctx: InboundContext): string {
 function incidentTypeFor(text: string): IncidentType {
   const has = (list: string[]) => list.some((k) => text.includes(k));
   if (has(DAMAGE_HINTS)) return "DAMAGE";
+  if (has(ADDRESS_HINTS)) return "OTHER";
   if (has(COMPLAINT_HINTS)) return "CUSTOMER_COMPLAINT";
   return "LATE_DELIVERY";
 }
@@ -237,6 +253,15 @@ export function planInboundAction(
       break;
     }
     case "on_the_way": {
+      // Etapa 110: no M10, "1" nao e "esta tudo bem" — e o motivo declarado do
+      // atraso/parada. Sem isso a operacao nao sabe por que o motorista parou.
+      if (isM10Event(ctx.event)) {
+        effects.push({
+          kind: "order_note",
+          key: "driver_problem_note",
+          value: "transito",
+        });
+      }
       if (canTrack(ctx)) {
         effects.push({ kind: "tracking_event", eventType: "ON_THE_WAY" });
       } else {
@@ -274,6 +299,9 @@ export function planInboundAction(
         kind: "incident",
         type,
         severity: type === "DAMAGE" ? "HIGH" : "MEDIUM",
+        // Etapa 110: o texto que o motorista escreveu e o motivo que a operacao
+        // le no pedido. Carimbo "primeira vez": a primeira explicacao vale.
+        motivo: result.text,
       });
       effects.push({
         kind: "operator_badge",

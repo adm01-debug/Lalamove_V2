@@ -12,7 +12,9 @@ import {
   Navigation,
   MapPin,
   FileWarning,
+  UserMinus,
   Wallet,
+  MessageSquare,
 } from "lucide-react";
 
 export const alertTypeLabels: Record<string, string> = {
@@ -36,6 +38,15 @@ export const alertTypeLabels: Record<string, string> = {
   // Tipos que faltavam aqui: sem entrada o card mostrava o enum cru ao operador.
   DRIVER_ASSIGNED: 'Motorista atribuído ao pedido',
   DRIVER_NO_CONFIRMATION: 'Motorista não confirmou a coleta',
+  // Etapas 129/141: alertas de operacao da mensageria. Sem rotulo o card mostra o
+  // enum cru e a operacao nao sabe o que esta ligando.
+  MESSAGING_BUDGET_WARNING: 'Mensageria em 80% do teto mensal',
+  MESSAGING_BUDGET_EXCEEDED: 'Teto mensal de mensageria estourado',
+  MESSAGING_FAILURE_RATE: 'Muitas mensagens falhando',
+  MESSAGING_CALLBACK_STUCK: 'Mensagem presa na fila',
+  MESSAGING_CHANNEL_DOWN: 'WhatsApp ligado sem credencial',
+  OPERATOR_ATTENTION: 'Mensagem do motorista aguardando operador',
+  DRIVER_OPT_OUT: 'Motorista pediu para sair da mensageria',
 };
 export const alertTypeDescriptions: Record<string, string> = {
   DRIVER_BLOCKED: 'Notifica quando um motorista na blocklist é atribuído a um pedido',
@@ -57,6 +68,18 @@ export const alertTypeDescriptions: Record<string, string> = {
   DRIVER_ASSIGNED: 'Avisa quando um motorista é atribuído a um pedido',
   DRIVER_NO_CONFIRMATION:
     'Dispara quando o motorista não responde ao pedido de confirmação da coleta no prazo',
+  MESSAGING_BUDGET_WARNING: 'Avisa quando o gasto do mês chega a 80% do teto de mensageria',
+  MESSAGING_BUDGET_EXCEEDED:
+    'Avisa quando o teto do mês estoura: o SMS automático para e só o canal gratuito continua',
+  MESSAGING_FAILURE_RATE: 'Avisa quando mais de 20% das mensagens da última hora falharam',
+  MESSAGING_CALLBACK_STUCK:
+    'Avisa quando há mensagem parada em "queued" por tempo demais (fila de envio possivelmente morta)',
+  MESSAGING_CHANNEL_DOWN:
+    'Avisa quando o WhatsApp está marcado como ligado mas falta credencial do Zapp: ninguém é avisado por lá',
+  OPERATOR_ATTENTION:
+    'Avisa quando o motorista escreve algo que o piloto automático não entende e alguém precisa responder',
+  DRIVER_OPT_OUT:
+    'Avisa quando o motorista responde SAIR: o canal automático é cortado e só o telefone resolve',
 };
 export const alertTypeIcons: Record<string, typeof Bell> = {
   DRIVER_BLOCKED: Zap,
@@ -77,6 +100,13 @@ export const alertTypeIcons: Record<string, typeof Bell> = {
   GEO_BUDGET_WARNING: Wallet,
   DRIVER_ASSIGNED: Bell,
   DRIVER_NO_CONFIRMATION: Clock,
+  MESSAGING_BUDGET_WARNING: Wallet,
+  MESSAGING_BUDGET_EXCEEDED: Wallet,
+  MESSAGING_FAILURE_RATE: FileWarning,
+  MESSAGING_CALLBACK_STUCK: Clock,
+  MESSAGING_CHANNEL_DOWN: Webhook,
+  OPERATOR_ATTENTION: MessageSquare,
+  DRIVER_OPT_OUT: UserMinus,
 };
 export const channelIcons = {
   whatsapp: MessageCircle,

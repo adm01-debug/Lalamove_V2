@@ -21,6 +21,13 @@ import {
  * Opcoes numeradas por evento, espelhando o texto do template ativo no banco.
  * Evento sem mapa = resposta tratada por palavra-chave/ texto livre.
  */
+/** M10 — checagem de atraso, parada e desvio (etapas 110 e 113). */
+const M10_CHOICES: InboundChoice[] = [
+  { id: "a caminho", digit: "1" },
+  { id: "problema no veiculo", digit: "2" },
+  { id: "problema no endereco", digit: "3" },
+];
+
 export const EVENT_CHOICES: Record<string, InboundChoice[]> = {
   // M4: "1 = coletado / 2 = problema"
   DRIVER_ARRIVED_PICKUP: [
@@ -32,16 +39,21 @@ export const EVENT_CHOICES: Record<string, InboundChoice[]> = {
     { id: "sim", digit: "1" },
     { id: "problema", digit: "2" },
   ],
-  // M10: "1 = transito / 2 = problema no veiculo / 3 = endereco errado"
-  ETA_DELAY: [
-    { id: "a caminho", digit: "1" },
-    { id: "problema no veiculo", digit: "2" },
-    { id: "problema no endereco", digit: "3" },
-  ],
+  // M10: "1 = transito / 2 = problema no veiculo / 3 = endereco errado".
+  // Etapa 110: parada longa e desvio usam a mesma pergunta, entao o mesmo mapa.
+  ETA_DELAY: M10_CHOICES,
+  DRIVER_STOPPED: M10_CHOICES,
+  ROUTE_DEVIATION: M10_CHOICES,
   // M11 e M7: "Responda 1 para confirmar"
   ORDER_SCHEDULED_REMINDER: [{ id: "sim", digit: "1" }],
   ORDER_EDITED: [{ id: "sim", digit: "1" }],
 };
+
+/** Etapa 110: eventos do M10 (atraso, parada longa, desvio) — mesma pergunta. */
+export function isM10Event(event: string | null | undefined): boolean {
+  return event === "ETA_DELAY" || event === "DRIVER_STOPPED" ||
+    event === "ROUTE_DEVIATION";
+}
 
 /** Opcoes do evento; vazio quando o evento nao pergunta numero. */
 export function choicesForEvent(event: string | null | undefined): InboundChoice[] {

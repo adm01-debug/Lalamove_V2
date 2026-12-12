@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
-import { Bell, Clock, AlertCircle, AlertTriangle, Info, Shield, MapPin, PlugZap, X, Navigation, FileWarning, Wallet } from 'lucide-react';
+import { Bell, Clock, AlertCircle, AlertTriangle, Info, Shield, MapPin, PlugZap, X, Navigation, FileWarning, Wallet, MessageSquare, UserMinus } from 'lucide-react';
 import { Alert, AlertType } from '@/types';
 
 export type GroupBy = 'none' | 'severity' | 'type' | 'time';
@@ -26,6 +26,13 @@ export const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   DRIVER_APPROACHING_DELIVERY: Navigation, DRIVER_ARRIVED_DELIVERY: MapPin,
   ETA_DELAY: Clock, SUPPLIER_DELAY_NOTICE: Clock, MISSING_POD: FileWarning,
   GEO_BUDGET_WARNING: Wallet, DRIVER_ASSIGNED: Bell, DRIVER_NO_CONFIRMATION: Clock,
+  // Etapas 129/141: alertas de operacao da mensageria. Sem entrada aqui o
+  // agrupamento por tipo cai em icone indefinido.
+  MESSAGING_BUDGET_WARNING: Wallet, MESSAGING_BUDGET_EXCEEDED: Wallet,
+  MESSAGING_FAILURE_RATE: AlertTriangle, MESSAGING_CALLBACK_STUCK: Clock,
+  MESSAGING_CHANNEL_DOWN: PlugZap,
+  OPERATOR_ATTENTION: MessageSquare,
+  DRIVER_OPT_OUT: UserMinus,
 };
 
 export const severityConfig = {
@@ -43,6 +50,11 @@ export const alertTypeLabels: Record<AlertType, string> = {
   ETA_DELAY: 'Atraso Previsto', SUPPLIER_DELAY_NOTICE: 'Aviso de Atraso ao Fornecedor',
   MISSING_POD: 'POD não Anexado', GEO_BUDGET_WARNING: 'Orçamento de Mapas',
   DRIVER_ASSIGNED: 'Motorista Atribuído', DRIVER_NO_CONFIRMATION: 'Sem Confirmação do Motorista',
+  MESSAGING_BUDGET_WARNING: 'Mensageria em 80% do Teto', MESSAGING_BUDGET_EXCEEDED: 'Teto de Mensageria Estourado',
+  MESSAGING_FAILURE_RATE: 'Falhas de Envio Acima do Normal', MESSAGING_CALLBACK_STUCK: 'Mensagem Presa na Fila',
+  MESSAGING_CHANNEL_DOWN: 'Canal de WhatsApp Fora',
+  OPERATOR_ATTENTION: 'Mensagem Aguardando Operador',
+  DRIVER_OPT_OUT: 'Motorista Pediu para Sair',
 };
 
 export function formatTimeAgo(date: Date): string {

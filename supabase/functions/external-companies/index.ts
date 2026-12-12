@@ -113,9 +113,12 @@ serve(async (req) => {
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
   );
 
+  // Mesmo motivo de `check-driver-alerts`: o `catch` devolve o erro no
+  // formato unico com `x-contract-version`, entao a versao nasce fora do `try`.
+  const contractVersion = resolveContractVersion(req);
+
   try {
     // Contrato de entrada (422 no formato único + versão v1/v2).
-    const contractVersion = resolveContractVersion(req);
     trackContractUsage("external-companies", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
     if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
