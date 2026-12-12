@@ -212,9 +212,10 @@ const AppContent = () => {
                       <Route path="/lalamove-quota" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><LalamoveQuotaPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/lalamove-operacoes" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><LalamoveOperationsPage /></SuspenseWrapper></ProtectedRoute>} />
 
+                      {/* UX-018: 404 dentro do layout, para manter cabecalho, menu e breadcrumb */}
+                      <Route path="*" element={<SuspenseWrapper><NotFound /></SuspenseWrapper>} />
+
                     </Route>
-                    
-                    <Route path="*" element={<SuspenseWrapper><NotFound /></SuspenseWrapper>} />
                   </Routes>
                 </OverlayStackProvider>
               </HintProvider>
