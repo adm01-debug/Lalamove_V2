@@ -605,9 +605,18 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [ ] `job_queue` agenda o lembrete para `scheduled_at − 30 min`; cancela se o pedido mudar
 - **Evidência:** job criado e executado no horário
 
-### 112 — [~] M12 Encerramento
-- [~] `COMPLETED`: agradecimento; fecha a correlação para respostas posteriores irem só à fila humana
-- **Evidência:** `lalamove-webhook` `ORDER_COMPLETED` → `notifyDriverEvent` com `order_number` e `driver_name` do pedido/cadastro. **Falta:** envio real e encerrar a correlação no inbound (etapa 116).
+### 112 — [x] M12 Encerramento
+- [x] `COMPLETED`: agradecimento; fecha a correlação para respostas posteriores irem só à fila humana
+- **Estado real:** o agradecimento já sai por `ORDER_COMPLETED` (`lalamove-webhook` → `notifyDriverEvent`) com
+  `order_number` e `driver_name` do pedido/cadastro. A correlação fecha no inbound: `applyInboundEffects`
+  (`zapp-callback/ledger.ts`) lê `lalamove_orders.status` junto com a posição e passa `orderStatus` no
+  `InboundContext`; `planInboundAction` (`_shared/messaging/inbound-actions.ts`) trata como encerrado
+  `COMPLETED`, `CANCELLED`, `CANCELED` e `FAILED` — nada é carimbado, nenhum incidente nasce e nenhum
+  `tracking_event` é criado: o plano vira um badge `pedido_encerrado` e o motivo vai para `skipped`. A linha
+  inbound continua sendo gravada amarrada ao pedido, então a resposta aparece no inbox do operador e nada se
+  perde. Leitura best-effort: sem status (ou pedido sem id) o caminho antigo segue valendo. Opt-out fica de
+  fora da regra — é do telefone, não da corrida. 4 testes puros em `inbound-actions.test.ts` e 1 de integração
+  em `ledger.test.ts` (`ok | 138 passed | 0 failed` e `ok | 14 passed | 0 failed`).
 
 ## Bloco 9 — Lalamove: respostas do motorista (113–118)
 
