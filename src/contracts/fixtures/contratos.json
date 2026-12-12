@@ -701,6 +701,35 @@
       }
     },
     {
+      "contrato": "send-manual-message",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "order_id": "3f2b6d1e-0c4a-4d7a-9a1e-2b7c5d8e9f10",
+        "text": "Portao 2 fechado, use a entrada de tras."
+      }
+    },
+    {
+      "contrato": "send-manual-message",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "order_id",
+      "payload": {
+        "order_id": 42,
+        "text": "Portao 2 fechado, use a entrada de tras."
+      }
+    },
+    {
+      "contrato": "send-manual-message",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "text",
+      "payload": {
+        "order_id": "3f2b6d1e-0c4a-4d7a-9a1e-2b7c5d8e9f10",
+        "text": "   "
+      }
+    },
+    {
       "contrato": "send-notification",
       "versao": "v1",
       "tipo": "valido",
