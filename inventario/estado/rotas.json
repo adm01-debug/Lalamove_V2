@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 196,
+    "hooks_distintos": 194,
     "problemas": 0
   },
   "rotas": [
@@ -2612,7 +2612,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAddNotificationOptout",
@@ -2643,10 +2643,6 @@
           "arquivo": "src/hooks/useMessaging.ts"
         },
         {
-          "nome": "usePedidosParaPrevia",
-          "arquivo": "src/hooks/useMessagingOrderVariables.ts"
-        },
-        {
           "nome": "useRemoveNotificationOptout",
           "arquivo": "src/hooks/useMessaging.ts"
         },
@@ -2665,10 +2661,6 @@
         {
           "nome": "useUpdateNotificationRoute",
           "arquivo": "src/hooks/useMessaging.ts"
-        },
-        {
-          "nome": "useVariaveisDoPedido",
-          "arquivo": "src/hooks/useMessagingOrderVariables.ts"
         }
       ],
       "buckets": [],
@@ -2679,8 +2671,6 @@
         "messaging_month_cost_cents"
       ],
       "tabelas": [
-        "lalamove_orders",
-        "lalamove_stops",
         "message_templates",
         "messaging_settings",
         "messaging_usage",
@@ -3839,12 +3829,6 @@
         "/password-reset-approvals"
       ]
     },
-    "usePedidosParaPrevia": {
-      "arquivo": "src/hooks/useMessagingOrderVariables.ts",
-      "rotas": [
-        "/settings/messaging"
-      ]
-    },
     "usePendingApprovals": {
       "arquivo": "src/hooks/usePendingApprovals.ts",
       "rotas": [
@@ -4234,12 +4218,6 @@
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
         "/settings/lalamove"
-      ]
-    },
-    "useVariaveisDoPedido": {
-      "arquivo": "src/hooks/useMessagingOrderVariables.ts",
-      "rotas": [
-        "/settings/messaging"
       ]
     },
     "useVehicles": {

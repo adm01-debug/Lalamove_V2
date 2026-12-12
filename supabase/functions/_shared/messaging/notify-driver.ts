@@ -45,8 +45,6 @@ export interface NotifyDriverRequest {
   variables?: Record<string, string | number | null | undefined>;
   /** Separa dois avisos do mesmo evento no mesmo pedido (etapa 89). */
   seq?: number;
-  /** Etapa 103: template fixo do evento (M3 no mesmo DRIVER_ASSIGNED do M1). */
-  templateKey?: string;
 }
 
 export interface NotifyDriverResult {
@@ -372,7 +370,7 @@ export async function notifyDriver(
     const [settings, routes, templates, orderVariables] = await Promise.all([
       loadMessagingSettings(supabase),
       loadRoutes(supabase),
-      loadTemplates(supabase, req.event, role, req.templateKey),
+      loadTemplates(supabase, req.event, role),
       loadOrderVariables(supabase, req.orderId ?? null),
     ]);
 

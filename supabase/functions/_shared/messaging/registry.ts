@@ -230,8 +230,6 @@ export async function loadTemplates(
   supabase: ReadClient,
   event: string,
   role: MessageRole,
-  /** Etapa 103: fixa um template do evento (M3) para um disparo proprio. */
-  key?: string,
 ): Promise<Partial<Record<MessageChannel, MessageTemplate>>> {
   try {
     const { data, error } = await supabase
@@ -246,10 +244,9 @@ export async function loadTemplates(
     // Um aviso por disparo: com dois templates do mesmo evento no mesmo canal
     // (M1 e M3 em DRIVER_ASSIGNED) vence o de menor `key`, de forma
     // deterministica. O segundo template exige um disparo proprio com `seq`
-    // diferente e `key` explicito (etapas 103/109).
+    // diferente (etapas 103/109).
     for (const row of data) {
       const template = toTemplate(row);
-      if (template && key && template.key !== key) continue;
       if (template && !out[template.channel]) out[template.channel] = template;
     }
     return out;

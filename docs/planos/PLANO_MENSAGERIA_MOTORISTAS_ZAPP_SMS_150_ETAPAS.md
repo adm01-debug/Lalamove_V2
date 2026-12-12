@@ -568,10 +568,9 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência (prazo):** `sendConfirmationEscalations` fecha o mesmo ciclo: cobrança outbound mais velha que o `reply_timeout_min` da rota (5 min em produção), **sem nenhuma linha inbound depois dela**, sem `driver_pickup_confirmed_at` e sem status bloqueado vira uma linha em `alerts` (`DRIVER_NO_CONFIRMATION`, `metadata.source = confirmation_timeout`). O alerta aberto é a trava do cron; o retorno da função expõe `noConfirmations`. 6 testes novos cobrem prazo da rota/padrão, resposta depois da cobrança, alerta aberto × arquivado, status bloqueados e janela.
 - **Limite conhecido:** o alerta nasce no painel; para o operador ser avisado por canal, falta a linha em `alert_configurations` (configuração de produção, não DDL). O `DRIVER_NO_CONFIRMATION` da resposta "2 = problema" (`zapp-callback/inbound-exec.ts:57`) continua existindo e é o mesmo tipo — as duas origens convivem.
 
-### 103 — [x] M3 Localização e contato
-- [x] `send-location` da coleta + `send-contact` do responsável (texto com link de mapa, o Zapp só aceita texto)
-- **Evidência:** `lalamove-webhook/index.ts` dispara dois avisos no `DRIVER_ASSIGNED` — M1 (`seq` 0, briefing) e M3 (`seq: 1`, `templateKey: "M3_LOCALIZACAO_CONTATO"`). `loadTemplates` aceita `key` explícito (`registry.ts`) e `notifyDriver` repassa no `NotifyDriverRequest.templateKey`; o `client_message_id` com `seq` distinto impede o ledger de tratar o M3 como repetição do M1. Variáveis de `loadOrderVariables`: `pickup_location_link` (link de mapa sem chave) e `pickup_contact`. Testes em `notify-driver.test.ts` (2): sem `key` vence M1; com `key`+`seq` sai o M3 com `template_key` no ledger. `deno test _shared/messaging/` 130 passed.
-- **Limite conhecido:** o Zapp aqui só entrega texto (`TextChannel`) — bolha nativa de localização/contato depende da API do gateway (outro repositório); hoje o motorista recebe link e telefone clicáveis. Em produção `shadow_mode = true` e sem token do Zapp o par é decidido e gravado como `suppressed`.
+### 103 — [~] M3 Localização e contato
+- [~] `send-location` da coleta + `send-contact` do responsável
+- **Evidência:** template `M3_LOCALIZACAO_CONTATO` e rota `DRIVER_ASSIGNED` existem em produção; `loadOrderVariables` monta `pickup_location_link` (link de mapa sem chave) e `pickup_contact`. **Limite conhecido:** o motor dispara um template por evento/canal e vence o de menor `key` (`M1_BRIEFING`), determinístico desde esta PR. O M3 como segunda mensagem exige disparo próprio com `seq` diferente — próximo passo.
 
 ### 104 — [x] M4 Chegada na coleta
 - [x] Gatilho `DRIVER_ARRIVED_PICKUP` (geofence do plano Google) → ponte no `job-worker`: o job `notification` do evento geo passa também pelo motor do Bloco 7 (`geoAlertDriverEvent` + `avisarMotorista`)
@@ -583,30 +582,12 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `lalamove-webhook` `ORDER_PICKED_UP` → `notifyDriverEvent`; `loadOrderVariables` fornece `delivery_address`, `delivery_contact`, `delivery_window` e `pod_requirement` só quando `requires_pod`. **Falta:** envio real (ver M1).
 
 ### 106 — [L] M6 Multi-paradas
-- [x] Ao concluir parada (`lalamove_stops.completed_at`), envia a próxima
-- **Evidência:** pedido com 3 paradas gera 2 mensagens M6 — provado em
-  `_shared/messaging/m6.test.ts` (`M6: pedido de 3 paradas gera exatamente 2 avisos, um por parada
-  concluida`): o teste reproduz a guarda que `efeitoPickedUp` roda no webhook (marca `completed_at` da parada e
-  chama `shouldSendNextStop`), com `lalamove_stops` de mentira respondendo as duas contagens. Resultado: `seq`
-  `[1, 2]` e o último parada não avisa; `seq` diferente impede o ledger tratar o segundo aviso como repetição do
-  primeiro. Pedido de 2 paradas não gera M6 (`MULTI_STOP_MIN = 3`, `auto-notices.ts:18`) porque coleta + entrega
-  é o fluxo normal, já coberto pelo M5. Implementação: `DRIVER_STOP_COMPLETED` com `next_stop_address`/
-  `next_stop_contact` (`lalamove-webhook/index.ts:498-504`), template `M6_MULTIPARADAS` e rota
-  `DRIVER_STOP_COMPLETED → driver → whatsapp` (`20261126120000_messaging_foundation.sql:274-275, 299`).
+- [ ] Ao concluir parada (`lalamove_stops.completed_at`), envia a próxima
+- **Evidência:** pedido com 3 paradas gera 2 mensagens M6
 
-### 107 — [x] M7 Pedido editado
-- [x] `ORDER_EDITED`: diferença antes → depois (endereço, contato, horário)
-- **Estado real:** `lalamove-webhook` `ORDER_EDITED` → `diffOrderEdit` (`lalamove-webhook/editSummary.ts`)
-  compara o payload com o que está gravado: lê `lalamove_stops` (`stop_index`, `address`, `contact_name`,
-  `contact_phone`) e o `total_cost` **antes** de gravar o valor novo, e devolve resumo + patches. O resumo agora
-  é o diff de verdade — "endereco da parada 1 mudou", "contato da parada 2 mudou", "parada 3 entrou", "parada 2
-  saiu", "valor agora R$ 45,50" — no máximo dois itens mais "e mais N", porque o mesmo texto vai num SMS de 160
-  caracteres. Endereço e contato alterados na mesma parada viram um item só. Os patches atualizam
-  `lalamove_stops` (só as colunas alteradas; nunca latitude/longitude, e sem criar linha), então a edição
-  seguinte compara com o dado certo. Sem mudança real o resumo é `null` e o aviso não sai. **Horário:** o
-  payload do `ORDER_EDITED` da Lalamove não traz janela de horário — quando vier, entra na mesma comparação.
-  `change_summary` alimenta o M7 (`Pedido {{order_number}} atualizado`), então o motorista confirma que viu.
-  7 testes em `editSummary.test.ts` (`ok | 7 passed | 0 failed`) e `deno check` limpo em `index.ts`.
+### 107 — [~] M7 Pedido editado
+- [~] `ORDER_EDITED`: diferença antes → depois (endereço, contato, horário)
+- **Evidência:** `lalamove-webhook` `ORDER_EDITED` → `notifyDriverEvent` com `change_summary` gerado por `describeOrderChanges` (paradas atualizadas e novo valor); sem resumo descritível o aviso não é disparado (texto com placeholder não resolvido é pior que silêncio). **Falta:** envio real e o diff completo de endereço/contato/horário (hoje o payload só traz `stops` e `priceBreakdown`).
 
 ### 108 — [~] M8 Cancelamento
 - [~] SMS + WhatsApp em paralelo, ignora teto de custo
@@ -624,18 +605,9 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [ ] `job_queue` agenda o lembrete para `scheduled_at − 30 min`; cancela se o pedido mudar
 - **Evidência:** job criado e executado no horário
 
-### 112 — [x] M12 Encerramento
-- [x] `COMPLETED`: agradecimento; fecha a correlação para respostas posteriores irem só à fila humana
-- **Estado real:** o agradecimento já sai por `ORDER_COMPLETED` (`lalamove-webhook` → `notifyDriverEvent`) com
-  `order_number` e `driver_name` do pedido/cadastro. A correlação fecha no inbound: `applyInboundEffects`
-  (`zapp-callback/ledger.ts`) lê `lalamove_orders.status` junto com a posição e passa `orderStatus` no
-  `InboundContext`; `planInboundAction` (`_shared/messaging/inbound-actions.ts`) trata como encerrado
-  `COMPLETED`, `CANCELLED`, `CANCELED` e `FAILED` — nada é carimbado, nenhum incidente nasce e nenhum
-  `tracking_event` é criado: o plano vira um badge `pedido_encerrado` e o motivo vai para `skipped`. A linha
-  inbound continua sendo gravada amarrada ao pedido, então a resposta aparece no inbox do operador e nada se
-  perde. Leitura best-effort: sem status (ou pedido sem id) o caminho antigo segue valendo. Opt-out fica de
-  fora da regra — é do telefone, não da corrida. 4 testes puros em `inbound-actions.test.ts` e 1 de integração
-  em `ledger.test.ts` (`ok | 138 passed | 0 failed` e `ok | 14 passed | 0 failed`).
+### 112 — [~] M12 Encerramento
+- [~] `COMPLETED`: agradecimento; fecha a correlação para respostas posteriores irem só à fila humana
+- **Evidência:** `lalamove-webhook` `ORDER_COMPLETED` → `notifyDriverEvent` com `order_number` e `driver_name` do pedido/cadastro. **Falta:** envio real e encerrar a correlação no inbound (etapa 116).
 
 ## Bloco 9 — Lalamove: respostas do motorista (113–118)
 

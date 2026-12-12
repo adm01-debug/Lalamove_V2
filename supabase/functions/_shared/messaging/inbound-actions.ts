@@ -29,19 +29,7 @@ export interface InboundContext {
   stopId?: string | null;
   /** Mídia enviada junto, quando a resposta veio com foto (etapa 116). */
   mediaUrl?: string | null;
-  /**
-   * Etapa 112: status do pedido da mensagem respondida. Pedido encerrado nao
-   * aceita mais efeito automatico — a resposta vira fila humana.
-   */
-  orderStatus?: string | null;
 }
-
-/**
- * Etapa 112: status em que a conversa com o motorista sobre o pedido acabou. A
- * partir daqui, resposta dele nao carimba nada nem abre incidente: vai para o
- * operador, que e quem sabe se ainda ha algo a fazer.
- */
-const CLOSED_ORDER_STATUSES = ["COMPLETED", "CANCELLED", "CANCELED", "FAILED"];
 
 export type IncidentType =
   | "LATE_DELIVERY"
@@ -164,18 +152,6 @@ export function planInboundAction(
   if (result.intent === "optout") {
     // Opt-out nao depende de pedido: vale para o telefone, nao para a corrida.
     return { effects: [{ kind: "optout" }], skipped: EMPTY_SKIPPED };
-  }
-
-  // Etapa 112: pedido encerrado fecha a correlacao — nada de carimbo, incidente
-  // ou evento de rastreio em pedido que ja acabou (o status ficaria mentindo).
-  if (
-    ctx.orderStatus &&
-    CLOSED_ORDER_STATUSES.includes(ctx.orderStatus.toUpperCase())
-  ) {
-    return {
-      effects: [{ kind: "operator_badge", reason: "pedido_encerrado" }],
-      skipped: [{ reason: "pedido_encerrado", effect: result.intent }],
-    };
   }
 
   if (!ctx.orderId) {

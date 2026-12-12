@@ -21,18 +21,12 @@ export const UNSUPPORTED_OPERATORS = ['=', '^', '$', '!', "'", '|', '~'] as cons
 /**
  * Escapa um valor para o filtro PostgREST (`or`/`ilike`).
  *
- * Vírgula separa filtros, parêntese abre grupo e ponto separa coluna de
- * operador: qualquer um deles vindo do usuário quebrava ou reescrevia o filtro
- * (`.or()` com `a,b` vira dois filtros).
- *
- * Contudo, escapar cada caractere com `\` NÃO funciona: o PostgREST recusa
- * `ilike.%Silva\, Maria%` com `PGRST100` (400, "unexpected %") — verificado
- * contra o banco em 12/12/2026. O valor só sobrevive inteiro entre aspas duplas,
- * `ilike."%Silva, Maria%"`, e aí só `"` e `\` precisam de escape.
+ * Vírgula separa filtros, parêntese abre grupo, ponto separa coluna de
+ * operador e asterisco é curinga do ilike: qualquer um deles vindo do usuário
+ * quebrava ou reescrevia o filtro (`.or()` com `a,b` vira dois filtros).
  */
 export function escapeFilterValue(term: string): string {
-  const dentro = term.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-  return `"%${dentro}%"`;
+  return term.replace(/[\\%_,()*]/g, (ch) => `\\${ch}`).replace(/\./g, '\\.');
 }
 
 /** Quebra o termo digitado em palavras, descartando o que for vazio. */
@@ -57,9 +51,8 @@ export function buildOrdersFilter(
 ): string | null {
   const terms = splitSearchTerms(raw).map(escapeFilterValue);
   if (terms.length === 0) return null;
-  const grupos = terms.map((term) => columns.map((col) => `${col}.ilike.${term}`).join(','));
-  // Uma palavra: OU entre colunas. Várias palavras: cada uma precisa bater em
-  // alguma coluna (E entre elas) — agrupar com `()` dentro de `.or()` fazia OU,
-  // então "joao silva" trazia todo mundo que tinha só um dos dois nomes.
-  return grupos.length === 1 ? grupos[0] : `and(${grupos.map((g) => `or(${g})`).join(',')})`;
+  return terms
+    .map((term) => columns.map((col) => `${col}.ilike.%${term}%`).join(','))
+    .map((group) => (terms.length > 1 ? `(${group})` : group))
+    .join(',');
 }

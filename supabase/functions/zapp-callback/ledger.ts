@@ -204,25 +204,6 @@ async function insertInbound(
  * linha gravada: a linha e a garantia de que a resposta nao se perde, e uma
  * falha de efeito nunca pode virar retry do Zapp (duplicaria a mensagem).
  */
-/**
- * Etapa 112: status do pedido que a mensagem respondida referencia. Leitura
- * best-effort: sem ela a resposta segue o caminho antigo (nada e bloqueado por
- * falha de leitura).
- */
-async function lookupOrderStatus(
-  client: LedgerClient,
-  orderId: string | null,
-): Promise<string | null> {
-  if (!orderId) return null;
-  const { data } = await client
-    .from("lalamove_orders")
-    .select("status")
-    .eq("id", orderId)
-    .maybeSingle();
-  const status = (data as { status?: unknown } | null)?.status;
-  return typeof status === "string" ? status : null;
-}
-
 async function applyInboundEffects(
   client: LedgerClient,
   write: LedgerWrite,
@@ -236,14 +217,12 @@ async function applyInboundEffects(
   try {
     const reply = classifyReply(event, inbound.text ?? "", choicesFromMetadata(replied?.metadata));
     const position = inbound.location ?? await lookupPosition(client, ids.driverId);
-    const orderStatus = await lookupOrderStatus(client, ids.orderId);
     const plan = planInboundAction(reply, {
       orderId: ids.orderId,
       driverId: ids.driverId,
       hasDriverPosition: !!position,
       stopId: ids.stopId,
       mediaUrl: inbound.mediaUrl,
-      orderStatus,
     });
     const executed = await executeInboundPlan(client, plan, {
       orderId: ids.orderId,
