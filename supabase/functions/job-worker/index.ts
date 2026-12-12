@@ -31,7 +31,7 @@ type JobType =
   | 'email' | 'whatsapp' | 'slack'
   | 'lalamove_sync' | 'pod_fetch'
   | 'geo_backfill' | 'route_plan' | 'eta_refresh'
-  | 'message_fallback';
+  | 'message_fallback' | 'bitrix_activity';
 
 interface JobPayload {
   jobId: string;
@@ -218,8 +218,34 @@ async function processBitrixSync(supabase: any, payload: any): Promise<any> {
   return { canal: 'deals', ...(deals ?? {}) };
 }
 
-/** Valores de `public.alert_type` (enum do banco). Canais nao sao tipos de alerta. */
-const ALERT_TYPES: ReadonlySet<string> = new Set([
+/**
+ * `bitrix_activity` — etapa 118: mensagem do ledger para a timeline do card.
+ *
+ * O trigger de `notification_messages` enfileira com `{orderId, messageId}`. A
+ * edge `bitrix24-spa-sync` (action `activity`) resolve o card, deduplica por
+ * `bitrix24_activities.notification_message_id` e escreve o comentario.
+ *
+ * Devolver `skipped` como sucesso, e nao erro, e deliberado: pedido ainda sem
+ * `spa_id` nao tem card e vai ganhar um no proximo `sync_order` — retentar aqui
+ * nao cria card nenhum, so enche a fila.
+ */
+async function processBitrixActivity(supabase: any, payload: any): Promise<any> {
+  internalLogger('info', 'Processing bitrix_activity job', { payload });
+
+  const orderId = payload?.orderId ?? payload?.order_id ?? null;
+  const messageId = payload?.messageId ?? payload?.message_id ?? null;
+  if (!orderId || !messageId) {
+    throw new Error('payload sem orderId/messageId; nada a registrar no Bitrix24');
+  }
+
+  return await invokeEdge(supabase, 'bitrix24-spa-sync', {
+    action: 'activity',
+    orderId: String(orderId),
+    messageId: String(messageId),
+  });
+}
+
+/** Valores de `public.alert_type` (enum do banco). Canais nao sao tipos de alerta. */const ALERT_TYPES: ReadonlySet<string> = new Set([
   'DRIVER_BLOCKED', 'ROUTE_DEVIATION', 'DRIVER_STOPPED', 'LATE_DELIVERY', 'APPROVAL_REQUIRED',
   'ORDER_CANCELLED', 'INTEGRATION_FAILURE', 'DRIVER_APPROACHING_PICKUP', 'DRIVER_ARRIVED_PICKUP',
   'DRIVER_APPROACHING_DELIVERY', 'DRIVER_ARRIVED_DELIVERY', 'ETA_DELAY', 'SUPPLIER_DELAY_NOTICE',
@@ -1249,6 +1275,10 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
         
       case 'bitrix_sync':
         result = await processBitrixSync(supabase, jobPayload.payload);
+        break;
+
+      case 'bitrix_activity':
+        result = await processBitrixActivity(supabase, jobPayload.payload);
         break;
         
       case 'email':
