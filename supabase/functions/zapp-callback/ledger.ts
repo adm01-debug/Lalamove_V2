@@ -244,6 +244,7 @@ async function applyInboundEffects(
       stopId: ids.stopId,
       mediaUrl: inbound.mediaUrl,
       orderStatus,
+      event,
     });
     const executed = await executeInboundPlan(client, plan, {
       orderId: ids.orderId,

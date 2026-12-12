@@ -617,8 +617,18 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** teste
 
 ### 110 — [L] M10 Checagem de atraso/parada/desvio
-- [ ] Gatilhos `ETA_DELAY`, `DRIVER_STOPPED`, `ROUTE_DEVIATION`; resposta vira motivo no pedido
-- **Evidência:** resposta "1" grava motivo "trânsito"
+- [x] Gatilhos `ETA_DELAY`, `DRIVER_STOPPED`, `ROUTE_DEVIATION`; resposta vira motivo no pedido
+- **Estado real:** `ETA_DELAY` já disparava em `job-worker/index.ts` (`avisarMotorista`); parada
+  longa e desvio só criavam alerta e passam a avisar pelo mesmo `notifyDriver` em
+  `check-driver-alerts/index.ts`. As três perguntas do M10 viraram um mapa único em
+  `_shared/messaging/inbound-event.ts` (`isM10Event`, `M10_CHOICES`) para `DRIVER_STOPPED` e
+  `ROUTE_DEVIATION`, que antes caíam em palavra-chave. A resposta grava
+  `metadata.driver_problem_note` — opção 1 "trânsito" pelo efeito `order_note`, opções 2 e 3
+  junto do incidente; carimbo de primeira vez preserva a explicação original. Os templates
+  `M10_PARADA`/`M10_DESVIO` nascem na `20261222120000` (as rotas já existiam sem corpo).
+- **Evidência:** `deno test supabase/functions/zapp-callback/ supabase/functions/_shared/messaging/`
+  = 187 verdes, incluindo "M10 responde 1 e o motivo do trânsito vai para o pedido" e
+  "desvio responde 1 e grava o motivo do trânsito".
 
 ### 111 — [L] M11 Pedido agendado
 - [ ] `job_queue` agenda o lembrete para `scheduled_at − 30 min`; cancela se o pedido mudar

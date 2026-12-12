@@ -84,6 +84,34 @@ async function applyMetadata(
   return { ok: true };
 }
 
+/**
+ * Etapa 110: motivo em texto no pedido. `applyMetadata` carimba a hora do
+ * acontecimento (`@now`), entao nao serve: aqui o valor e a propria explicacao
+ * do motorista e a primeira continua valendo.
+ */
+async function applyNote(
+  client: LedgerClient,
+  row: InboundRow,
+  key: string,
+  value: string,
+): Promise<{ ok: boolean; reason?: string }> {
+  if (!row.orderId) return { ok: false, reason: "sem_pedido" };
+  const { data, error } = await client
+    .from("lalamove_orders")
+    .select("metadata")
+    .eq("id", row.orderId)
+    .maybeSingle();
+  if (error) return { ok: false, reason: "leitura_falhou: " + error.message };
+  const current = ((data as { metadata?: Record<string, unknown> } | null)?.metadata) ?? {};
+  if (current[key]) return { ok: true, reason: "ja_registrado" };
+  const { error: writeError } = await client
+    .from("lalamove_orders")
+    .update({ metadata: { ...current, [key]: value } })
+    .eq("id", row.orderId);
+  if (writeError) return { ok: false, reason: "update_falhou: " + writeError.message };
+  return { ok: true };
+}
+
 async function applyEffect(
   client: LedgerClient,
   row: InboundRow,
@@ -117,7 +145,31 @@ async function applyEffect(
           metadata: { source: "inbound_reply", message_id: row.messageId },
         });
       if (error) return { failed: { reason: "insert_falhou: " + error.message, effect: "incident" } };
-      return { applied: "incident:" + effect.type };
+      const aplicado = "incident:" + effect.type;
+      // Etapa 110: o motivo fica no pedido, nao so na descricao do incidente.
+      if (!effect.motivo || !row.orderId) return { applied: aplicado };
+      const motivo = await applyNote(
+        client,
+        row,
+        "driver_problem_note",
+        effect.motivo,
+      );
+      if (!motivo.ok) {
+        return {
+          applied: aplicado,
+          failed: { reason: motivo.reason ?? "metadata_falhou", effect: "order_metadata:driver_problem_note" },
+        };
+      }
+      // Carimbo repetido significa motivo original preservado, nao gravacao nova.
+      return { applied: aplicado + (motivo.reason ? ":motivo_preservado" : ":com_motivo") };
+    }
+
+    case "order_note": {
+      const result = await applyNote(client, row, effect.key, effect.value);
+      if (!result.ok) {
+        return { failed: { reason: result.reason ?? "metadata_falhou", effect: "order_note:" + effect.key } };
+      }
+      return { applied: "order_note:" + effect.key + (result.reason ? ":" + result.reason : "") };
     }
 
     case "order_metadata": {
