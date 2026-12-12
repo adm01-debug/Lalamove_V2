@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 194,
+    "hooks_distintos": 195,
     "problemas": 0
   },
   "rotas": [
@@ -2619,6 +2619,10 @@
           "arquivo": "src/hooks/useMessaging.ts"
         },
         {
+          "nome": "useChannelHealth",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
           "nome": "useMessageTemplates",
           "arquivo": "src/hooks/useMessaging.ts"
         },
@@ -3220,6 +3224,12 @@
       "arquivo": "src/hooks/useCachedStats.ts",
       "rotas": [
         "/cache-monitoring"
+      ]
+    },
+    "useChannelHealth": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
       ]
     },
     "useContacts": {
