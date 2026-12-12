@@ -179,6 +179,27 @@ Deno.test("etapa 114: SAIR grava opt-out e tolera telefone ja cadastrado", async
   assertEquals(optout?.values.phone, "5541988887777");
 });
 
+Deno.test("etapa 117: opt-out abre alerta DRIVER_OPTED_OUT para a operacao", async () => {
+  const { client, writes } = fakeClient({});
+  const result = await executeInboundPlan(client, planFor("DRIVER_ARRIVED_PICKUP", "sair"), ROW);
+  assert(result.applied.includes("optout"));
+  const alerta = writes.find((w) => w.table === "alerts");
+  assertEquals(alerta?.values.type, "DRIVER_OPTED_OUT");
+  assertEquals(alerta?.values.driver_id, ROW.driverId);
+  assertEquals(
+    (alerta?.values.metadata as { reason?: string } | undefined)?.reason,
+    "optout",
+  );
+});
+
+Deno.test("etapa 117: falha ao abrir o alerta nao desfaz o opt-out", async () => {
+  const { client, writes } = fakeClient({ errors: { alerts: { message: "rls", code: "42501" } } });
+  const result = await executeInboundPlan(client, planFor("DRIVER_ARRIVED_PICKUP", "sair"), ROW);
+  assertEquals(result.failed.length, 0);
+  assert(result.applied.includes("optout"));
+  assert(writes.some((w) => w.table === "notification_optouts"));
+});
+
 Deno.test("etapa 114: recusa abre alerta para a operacao", async () => {
   const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
   const result = await executeInboundPlan(
