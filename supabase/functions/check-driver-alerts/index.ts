@@ -87,11 +87,14 @@ serve(async (req) => {
   const semPermissao = await requireCronCaller(req);
   if (semPermissao) return semPermissao;
 
+  // Resolvido fora do `try` porque o `catch` também devolve a versão no corpo:
+  // declarado lá dentro, o handler de erro estourava com ReferenceError.
+  const contractVersion = resolveContractVersion(req);
+
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     // Contrato de entrada (formato único de erro 422 + versão v1/v2):
     // supabase/functions/_shared/contract.ts e _shared/schemas.ts.
-    const contractVersion = resolveContractVersion(req);
     trackContractUsage("check-driver-alerts", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
     if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));

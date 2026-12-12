@@ -113,9 +113,12 @@ serve(async (req) => {
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
   );
 
+  // Resolvido fora do `try`: o `catch` devolve a versão no corpo do 500 e,
+  // declarado lá dentro, o handler de erro estourava com ReferenceError.
+  const contractVersion = resolveContractVersion(req);
+
   try {
     // Contrato de entrada (422 no formato único + versão v1/v2).
-    const contractVersion = resolveContractVersion(req);
     trackContractUsage("external-companies", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
     if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
