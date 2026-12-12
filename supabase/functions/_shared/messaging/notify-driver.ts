@@ -554,6 +554,16 @@ export async function notifyDriver(
         segments: outcome.sentChannel === "sms" && sentText
           ? smsSegments(sentText)
           : null,
+        // Etapa 108: cancelamento sai por mais de um canal — o ledger precisa
+        // mostrar os dois, senao o painel conta um aviso so.
+        ...(outcome.attempts.length > 1
+          ? {
+            metadata: {
+              source: "notify-driver",
+              attempts: outcome.attempts,
+            },
+          }
+          : {}),
       }).eq("id", ledgerId);
     }
 
@@ -577,17 +587,23 @@ export async function notifyDriver(
     // Etapa 90: o WhatsApp saiu e o motorista talvez nao leia. Agenda o SMS para
     // `sms_fallback_after_min` se ele nao tiver entrega confirmada ate la — quem
     // executa e o `job-worker` (tipo `message_fallback`), que confere o ledger
-    // antes de gastar.
-    await scheduleFallback(supabase, {
-      ledgerId,
-      clientMessageId,
-      req,
-      role,
-      sentChannel: outcome.sentChannel,
-      text: sentText,
-      settings,
-      now,
-    });
+    // antes de gastar. Etapa 108: quando o SMS ja saiu no mesmo despacho
+    // (cancelamento multi-canal), agendar de novo seria SMS duplicado.
+    const smsJaSaiu = outcome.attempts.some(
+      (attempt) => attempt.channel === "sms" && attempt.success,
+    );
+    if (!smsJaSaiu) {
+      await scheduleFallback(supabase, {
+        ledgerId,
+        clientMessageId,
+        req,
+        role,
+        sentChannel: outcome.sentChannel,
+        text: sentText,
+        settings,
+        now,
+      });
+    }
 
     return {
       outcome: "sent",

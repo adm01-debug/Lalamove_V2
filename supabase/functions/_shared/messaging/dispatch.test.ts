@@ -125,6 +125,22 @@ Deno.test("etapa 88: a rota do banco define a ordem (cancelamento sai por SMS)",
   });
   assertEquals(result.outcome, "sent");
   assertEquals(result.sentChannel, "sms");
+  // Etapa 108: cancelamento nao para no primeiro canal, sai pelos dois na ordem da rota.
+  assertEquals(log, ["sms:5541999998888", "whatsapp:5541999998888"]);
+});
+
+Deno.test("etapa 108: outros eventos continuam parando no primeiro canal que deu certo", async () => {
+  const log: string[] = [];
+  const result = await dispatchDriverMessage({
+    ...input({
+      event: "DRIVER_ASSIGNED",
+      routes: [{ ...CANCEL_ROUTE, event: "DRIVER_ASSIGNED" }],
+    }),
+    senders: senders(log),
+    variables: VARS,
+    clientMessageId: "c2b",
+  });
+  assertEquals(result.outcome, "sent");
   assertEquals(log, ["sms:5541999998888"]);
 });
 
