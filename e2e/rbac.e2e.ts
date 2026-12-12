@@ -39,14 +39,12 @@ test.describe('RBAC — acesso não autenticado', () => {
     await expect(page.getByRole('link', { name: /Ir para Dashboard/i })).toBeVisible();
   });
 
-  test('rota inexistente exibe página 404', async ({ page }) => {
+  test('rota inexistente manda anônimo para /auth', async ({ page }) => {
+    // A `*` do App.tsx vive dentro do AppLayout, e o layout é fail-closed
+    // (AppLayout:307 redireciona quem não tem sessão). Então o anônimo nunca vê
+    // o 404 — a asserção de conteúdo do 404 mora no bloco autenticado abaixo.
     await page.goto('/rota-que-nao-existe-xyz');
-    // A NotFound é pública; não deve vazar conteúdo protegido nem quebrar.
-    // Etapa 196: asserção de conteúdo real — antes só checava `body` visível,
-    // então a tela de erro do ErrorBoundary passava como se fosse o 404.
-    await expect(page.getByRole('heading', { name: /404|not found|página não encontrada/i }).first()).toBeVisible();
-    await expect(page.getByText(/Ops! Algo deu errado/i)).toHaveCount(0);
-    await expect(page).not.toHaveURL(/\/security|\/roles/);
+    await expectRedirectToAuth(page);
   });
 });
 
@@ -75,5 +73,18 @@ test.describe('RBAC — usuário autenticado', () => {
     // aguardamos o menu lateral autenticado renderizar.
     await expect(page.getByRole('link', { name: 'Dashboard' }).first()).toBeVisible({ timeout: 20_000 });
     await expect(page).not.toHaveURL(/\/auth/);
+  });
+
+  test('rota inexistente exibe página 404 dentro do layout', async ({ page }) => {
+    const session = getInjectedSession();
+    test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
+
+    await restoreSession(page, session!);
+    await page.goto('/rota-que-nao-existe-xyz');
+    // Etapa 196: asserção de conteúdo real — antes só checava `body` visível,
+    // então a tela de erro do ErrorBoundary passava como se fosse o 404.
+    await expect(page.getByRole('heading', { name: /404|not found|página não encontrada/i }).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/Ops! Algo deu errado/i)).toHaveCount(0);
+    await expect(page).not.toHaveURL(/\/security|\/roles/);
   });
 });
