@@ -552,9 +552,9 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `lalamove-webhook/index.ts` no `DRIVER_ASSIGNED` (`normalizePhone`, `UPDATE drivers.phone` só quando muda, descarte logado de número inutilizável) e `notify-driver.ts` recusando motorista sem telefone (`sem_telefone`).
 
 ### 100 — [L] Troca de motorista
-- [ ] `ORDER_REPLACED`/`lalamove_order_replacements`: M8 ao motorista antigo e M1 ao novo
+- [x] `ORDER_REPLACED`/`lalamove_order_replacements`: M8 ao motorista antigo e M1 ao novo — implementado em `lalamove-webhook/index.ts`: o `select` da atualizacao de `lalamove_id` passou a trazer `driver_id` e, quando a substituicao e aplicada agora, dispara `notifyDriverEvent('ORDER_CANCELLED', previousDriverId, orderUuid, { order_number })` (M8, template `M8_CANCELAMENTO`); o M1 do motorista novo vem do `DRIVER_ASSIGNED` do pedido novo, que resolve para o mesmo UUID porque o `lalamove_id` ja foi migrado
 - **Evidência:** simulação de troca gera as 2 mensagens
-- **Estado:** o lado do dado está pronto — `lalamove-webhook/index.ts:791-864` grava a trilha idempotente em `lalamove_order_replacements`, atualiza `lalamove_id` só quando ainda está no antigo e registra `ORDER_REPLACED` em `lalamove_status_history`. Faltam os dois disparos, que dependem dos templates M1/M8 (etapas 101–112 + `message_templates`, DDL do Bloco 6): hoje não existe evento de alerta para "motorista trocado".
+- **Estado:** o lado do dado está pronto — `lalamove-webhook/index.ts:791-864` grava a trilha idempotente em `lalamove_order_replacements`, atualiza `lalamove_id` só quando ainda está no antigo e registra `ORDER_REPLACED` em `lalamove_status_history`. Os dois disparos agora existem: M8 sai do proprio `ORDER_REPLACED` (reusa a rota/template de `ORDER_CANCELLED`, ja que o texto correto e "nao siga para a coleta") e o M1 vem do `DRIVER_ASSIGNED` do pedido novo.
 
 ### 101 — [~] M1 Briefing de atribuição
 - [x] Variáveis: pedido interno, endereço/janela da coleta, responsável, instruções, link de rota (`share_link`) — `loadOrderVariables` (`_shared/messaging/notify-driver.ts:142`) preenche `order_number`, `pickup_address`, `pickup_window`, `pickup_contact`, `pickup_notes`, `share_link`, `driver_name`; template M1 semeado em `20261126120000_messaging_foundation.sql`
