@@ -39,6 +39,7 @@
 | `passkey-login` | `user_passkeys`, `webauthn_challenges` |
 | `rotate-tokens` | `alerts`, `bitrix24_tokens` |
 | `route-analyzer` | `alerts`, `drivers`, `lalamove_orders`, `user_roles` |
+| `send-manual-message` | `lalamove_orders` |
 | `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `bitrix24_tokens`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` |
 | `simulate-driver-movement` | `active_tracking`, `tracking_events`, `user_roles` |
 | `singu-sync` | `ext_contatos`, `ext_empresas`, `ext_fornecedores`, `ext_transportadoras` |
@@ -83,7 +84,7 @@
 | `geo_usage_month` | `geo-gateway` |
 | `job_queue` | `send-notification` |
 | `lalamove_order_replacements` | `lalamove-webhook` |
-| `lalamove_orders` | `bitrix24-spa-sync`, `bitrix24-sync`, `evaluate-driver`, `job-worker`, `lalamove-api`, `lalamove-uapi`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
+| `lalamove_orders` | `bitrix24-spa-sync`, `bitrix24-sync`, `evaluate-driver`, `job-worker`, `lalamove-api`, `lalamove-uapi`, `lalamove-webhook`, `route-analyzer`, `send-manual-message`, `send-notification`, `zapp-callback` |
 | `lalamove_priority_fee_history` | `lalamove-api` |
 | `lalamove_rate_limits` | `lalamove-api`, `lalamove-gateway` |
 | `lalamove_status_history` | `lalamove-api`, `lalamove-webhook` |

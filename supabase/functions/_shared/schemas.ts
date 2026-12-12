@@ -1117,6 +1117,23 @@ const smsCallbackV2 = smsCallbackV1;
 
 // ── Registro central de contratos ────────────────────────────────────────────
 
+// send-manual-message (etapa 132) ------------------------------------------
+/**
+ * Texto livre do operador ao motorista do pedido. O motorista vem do proprio
+ * pedido, nao do corpo: assim ninguem usa a credencial da empresa para mandar
+ * mensagem a um numero avulso. Limite de 1000 caracteres porque acima disso a
+ * mensagem vira 7 SMS e nao cabe no uso manual.
+ */
+const sendManualMessageV1 = z.object({
+  order_id: z.string().uuid("order_id deve ser uuid"),
+  text: z
+    .string()
+    .trim()
+    .min(1, "text e obrigatorio")
+    .max(1000, "text acima de 1000 caracteres"),
+});
+const sendManualMessageV2 = sendManualMessageV1;
+
 export type ContractName =
   | "lalamove-webhook"
   | "evaluate-driver"
@@ -1147,7 +1164,8 @@ export type ContractName =
   | "geo-admin"
   | "login-guard"
   | "web-vitals"
-  | "sms-callback";
+  | "sms-callback"
+  | "send-manual-message";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1191,6 +1209,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "login-guard": { v1: loginGuardV1, v2: loginGuardV2 },
   "web-vitals": { v1: webVitalsV1, v2: webVitalsV2 },
   "sms-callback": { v1: smsCallbackV1, v2: smsCallbackV2 },
+  "send-manual-message": { v1: sendManualMessageV1, v2: sendManualMessageV2 },
 };
 
 /**
