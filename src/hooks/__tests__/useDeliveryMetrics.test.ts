@@ -180,4 +180,32 @@ describe('useDriverDeliveryStats', () => {
     expect(stats[1].driverName).toBe('Maria');
     expect(stats[1].totalDeliveries).toBe(1);
   });
+
+  it('usa o count do banco quando o array veio truncado (etapa 215)', async () => {
+    // Cenario real: a operacao passou de 1000 pedidos no periodo. O PostgREST
+    // devolve so a fatia e, sem o count, o cartao "Total de Pedidos" encolhia
+    // em silencio. Aqui o array traz 2 linhas e o count diz 1500.
+    const today = new Date().toISOString().split('T')[0];
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
+      chainable({
+        data: [
+          { status: 'COMPLETED', vehicle_type: 'MOTORCYCLE', scheduled_at: null, actual_delivery: null, estimated_delivery: null, created_at: `${today}T07:00:00Z` },
+          { status: 'CANCELLED', vehicle_type: 'CAR', scheduled_at: null, actual_delivery: null, estimated_delivery: null, created_at: `${today}T08:00:00Z` },
+        ],
+        error: null,
+        count: 1500,
+      })
+    );
+
+    const { useDeliveryMetrics } = await import('../useDeliveryMetrics');
+    const { result } = renderHook(() => useDeliveryMetrics(), { wrapper: createWrapper() });
+
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const m = result.current.data!;
+    expect(m.totalOrders).toBe(1500);
+    expect(m.totalInPeriod).toBe(1500);
+    // A taxa usa o total real, nao o tamanho da pagina.
+    expect(m.completionRate).toBeCloseTo((2 / 1500) * 100, 4);
+  });
 });

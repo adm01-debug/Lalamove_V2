@@ -4,6 +4,8 @@ import { format, subDays } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { deliveryDurationMinutes } from '@/lib/deliveryDuration';
 
+type OrderStatus = 'PENDING' | 'REJECTED' | 'MATCHED' | 'ON_GOING' | 'PICKED_UP' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED' | 'QUOTED' | 'ASSIGNING_DRIVER' | 'DELIVERING';
+
 export interface DeliveryMetrics {
   totalOrders: number;
   completedOrders: number;
@@ -118,12 +120,15 @@ async function fetchDeliveryMetrics(daysBack: number = 90): Promise<DeliveryMetr
   }
 
   const total = orders?.length || 0;
-  const completionRate = total > 0 ? (completedCount / total) * 100 : 0;
-  const cancellationRate = total > 0 ? (cancelledCount / total) * 100 : 0;
+  // Etapa 215: o total do cartao e o count do banco, nao o tamanho do array.
+  // Se uma pagina falhar em silencio, o array encolhe e o cartao mentiria.
+  const totalExato = totalCount ?? total;
+  const completionRate = totalExato > 0 ? (completedCount / totalExato) * 100 : 0;
+  const cancellationRate = totalExato > 0 ? (cancelledCount / totalExato) * 100 : 0;
   const avgDeliveryTimeMinutes = deliveriesWithTime > 0 ? totalDeliveryTime / deliveriesWithTime : 0;
 
   return {
-    totalOrders: total,
+    totalOrders: totalExato,
     completedOrders: completedCount,
     cancelledOrders: cancelledCount,
     pendingOrders: pendingCount,
@@ -135,7 +140,7 @@ async function fetchDeliveryMetrics(daysBack: number = 90): Promise<DeliveryMetr
     todayCancelled,
     byStatus,
     byVehicleType,
-    totalInPeriod: totalCount ?? total,
+    totalInPeriod: totalExato,
   };
 }
 
@@ -147,27 +152,33 @@ async function fetchDriverDeliveryStats(): Promise<DriverDeliveryStats[]> {
 
   if (driversError) throw driversError;
 
-  // Fetch orders grouped by driver
-  const { data: orders, error: ordersError } = await supabase
-    .from('lalamove_orders')
-    .select('driver_id, status, scheduled_at, actual_delivery');
+  // Etapa 215: percursos paginados. Antes era um select unico, que o PostgREST
+  // cortava em 1000 linhas sem aviso — com a operacao crescendo, taxa de
+  // conclusao e tempo medio de cada motorista vinham sobre uma fatia.
+  const PAGE_SIZE = 1000;
+  const pedidos: { driver_id: string | null; status: string; scheduled_at: string | null; actual_delivery: string | null }[] = [];
 
-  if (ordersError) throw ordersError;
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data: page, error: pageError } = await supabase
+      .from('lalamove_orders')
+      .select('driver_id, status, scheduled_at, actual_delivery')
+      .not('driver_id', 'is', null)
+      .order('id', { ascending: true })
+      .range(from, from + PAGE_SIZE - 1);
 
-  // Group orders by driver
-  const ordersByDriver: Record<string, typeof orders> = {};
-  for (const order of (orders || [])) {
-    if (order.driver_id) {
-      if (!ordersByDriver[order.driver_id]) {
-        ordersByDriver[order.driver_id] = [];
-      }
-      ordersByDriver[order.driver_id].push(order);
-    }
+    if (pageError) throw pageError;
+    pedidos.push(...(page ?? []));
+    if (!page || page.length < PAGE_SIZE) break;
   }
 
-  // Calculate stats for each driver
+  const ordersByDriver: Record<string, typeof pedidos> = {};
+  for (const order of pedidos) {
+    if (!order.driver_id) continue;
+    (ordersByDriver[order.driver_id] ??= []).push(order);
+  }
+
   const stats: DriverDeliveryStats[] = [];
-  
+
   for (const driver of (drivers || [])) {
     const driverOrders = ordersByDriver[driver.id] || [];
     let completedDeliveries = 0;
@@ -220,13 +231,6 @@ async function fetchDeliveryTrends(days: number = 7): Promise<DeliveryTrend[]> {
   startDate.setDate(startDate.getDate() - days);
   startDate.setHours(0, 0, 0, 0);
 
-  const { data: orders, error } = await supabase
-    .from('lalamove_orders')
-    .select('status, created_at')
-    .gte('created_at', startDate.toISOString());
-
-  if (error) throw error;
-
   // Agrupa por dia no fuso de São Paulo (America/Sao_Paulo).
   const spDate = (value: Date | string): string => {
     const tzDate = typeof value === 'string'
@@ -246,18 +250,64 @@ async function fetchDeliveryTrends(days: number = 7): Promise<DeliveryTrend[]> {
     byDate[dateStr] = { completed: 0, cancelled: 0, total: 0 };
   }
 
-  for (const order of (orders || [])) {
-    if (order.created_at) {
-      const dateStr = spDate(order.created_at);
-      if (byDate[dateStr]) {
-        byDate[dateStr].total++;
-        if (order.status === 'COMPLETED') {
-          byDate[dateStr].completed++;
-        } else if (order.status === 'CANCELLED' || order.status === 'REJECTED') {
-          byDate[dateStr].cancelled++;
-        }
-      }
-    }
+  // Etapa 215: uma contagem por dia e por recorte de status. Baixar as linhas
+  // do periodo devolvia so a fatia de 1000 do PostgREST e os dias recentes
+  // apareciam zerados em silencio.
+  const datas = Object.keys(byDate);
+  const contarPeriodo = async (status?: OrderStatus[]): Promise<number> => {
+    let query = supabase
+      .from('lalamove_orders')
+      .select('id', { count: 'exact', head: true })
+      .gte('created_at', startDate.toISOString());
+    if (status) query = query.in('status', status);
+    const { count, error } = await query;
+    if (error) throw error;
+    return count ?? 0;
+  };
+
+  const [totalPeriodo, completedPeriodo, cancelledPeriodo] = await Promise.all([
+    contarPeriodo(),
+    contarPeriodo(['COMPLETED']),
+    contarPeriodo(['CANCELLED', 'REJECTED']),
+  ]);
+
+  // O periodo consultado comeca antes do primeiro dia do grafico (a janela
+  // abre em startDate), entao os dias sao contados individualmente e o resto
+  // fica de fora: o total do grafico e a soma dos dias desenhados.
+  const porDia = await Promise.all(
+    datas.map(async (dia) => {
+      const inicio = new Date(`${dia}T00:00:00-03:00`);
+      const fim = new Date(inicio.getTime() + 86400000);
+      const contar = async (status?: OrderStatus[]): Promise<number> => {
+        let query = supabase
+          .from('lalamove_orders')
+          .select('id', { count: 'exact', head: true })
+          .gte('created_at', inicio.toISOString())
+          .lt('created_at', fim.toISOString());
+        if (status) query = query.in('status', status);
+        const { count, error } = await query;
+        if (error) throw error;
+        return count ?? 0;
+      };
+      const [total, completed, cancelled] = await Promise.all([
+        contar(),
+        contar(['COMPLETED']),
+        contar(['CANCELLED', 'REJECTED']),
+      ]);
+      return { dia, total, completed, cancelled };
+    }),
+  );
+
+  for (const { dia, total, completed, cancelled } of porDia) {
+    byDate[dia] = { completed, cancelled, total };
+  }
+
+  // Guarda de consistencia: se a soma dos dias passou do periodo contado de
+  // uma vez, os limites de fuso estao errados — melhor falhar que desenhar
+  // numero que nao fecha.
+  const somaDias = porDia.reduce((acc, d) => acc + d.total, 0);
+  if (somaDias > totalPeriodo || porDia.reduce((a, d) => a + d.completed, 0) > completedPeriodo || porDia.reduce((a, d) => a + d.cancelled, 0) > cancelledPeriodo) {
+    throw new Error('Contagem por dia maior que a do periodo: limites de fuso inconsistentes');
   }
 
   return Object.entries(byDate)
