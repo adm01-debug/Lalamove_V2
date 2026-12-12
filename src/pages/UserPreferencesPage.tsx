@@ -199,8 +199,8 @@ export default function UserPreferencesPage() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <Label id="pref-settings-enablesounds">{t('settings.enableSounds', 'Ativar sons')}</Label>
-                  <Switch aria-labelledby="pref-settings-enablesounds" checked={sound.isEnabled} onCheckedChange={sound.toggleSound} />
+                  <Label>{t('settings.enableSounds', 'Ativar sons')}</Label>
+                  <Switch checked={sound.isEnabled} onCheckedChange={sound.toggleSound} />
                 </div>
 
                 {sound.isEnabled && (
@@ -208,10 +208,10 @@ export default function UserPreferencesPage() {
                     <Separator />
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <Label id="pref-settings-volume">{t('settings.volume', 'Volume')}</Label>
+                        <Label>{t('settings.volume', 'Volume')}</Label>
                         <Badge variant="secondary">{sound.volume}%</Badge>
                       </div>
-                      <Slider aria-labelledby="pref-settings-volume"
+                      <Slider
                         value={[sound.volume]}
                         onValueChange={([value]) => sound.setVolume(value)}
                         min={10}
@@ -238,12 +238,12 @@ export default function UserPreferencesPage() {
                 {push.permission === 'granted' ? (
                   <>
                     <div className="flex items-center justify-between">
-                      <Label id="pref-settings-enablepush">{t('settings.enablePush', 'Ativar notificações push')}</Label>
-                      <Switch aria-labelledby="pref-settings-enablepush" checked={push.settings.enabled} onCheckedChange={push.toggleEnabled} />
+                      <Label>{t('settings.enablePush', 'Ativar notificações push')}</Label>
+                      <Switch checked={push.settings.enabled} onCheckedChange={push.toggleEnabled} />
                     </div>
                     <div className="flex items-center justify-between">
-                      <Label id="pref-settings-criticalonly">{t('settings.criticalOnly', 'Apenas alertas críticos')}</Label>
-                      <Switch aria-labelledby="pref-settings-criticalonly" checked={push.settings.criticalOnly} onCheckedChange={push.toggleCriticalOnly} />
+                      <Label>{t('settings.criticalOnly', 'Apenas alertas críticos')}</Label>
+                      <Switch checked={push.settings.criticalOnly} onCheckedChange={push.toggleCriticalOnly} />
                     </div>
                   </>
                 ) : (
@@ -308,10 +308,10 @@ export default function UserPreferencesPage() {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <Label id="pref-settings-reducedmotion">{t('settings.reducedMotion', 'Reduzir animações')}</Label>
+                    <Label>{t('settings.reducedMotion', 'Reduzir animações')}</Label>
                     <p className="text-xs text-muted-foreground">{t('settings.reducedMotionDesc', 'Minimiza efeitos de movimento')}</p>
                   </div>
-                  <Switch aria-labelledby="pref-settings-reducedmotion"
+                  <Switch
                     checked={accessibility.settings.reducedMotion === 'on'}
                     onCheckedChange={(checked) => accessibility.update('reducedMotion', checked ? 'on' : 'off')}
                   />
@@ -319,10 +319,10 @@ export default function UserPreferencesPage() {
                 <Separator />
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <Label id="pref-settings-highcontrast">{t('settings.highContrast', 'Alto contraste')}</Label>
+                    <Label>{t('settings.highContrast', 'Alto contraste')}</Label>
                     <p className="text-xs text-muted-foreground">{t('settings.highContrastDesc', 'Aumenta o contraste das cores')}</p>
                   </div>
-                  <Switch aria-labelledby="pref-settings-highcontrast"
+                  <Switch
                     checked={accessibility.settings.highContrast}
                     onCheckedChange={(checked) => accessibility.update('highContrast', checked)}
                   />
@@ -330,10 +330,10 @@ export default function UserPreferencesPage() {
                 <Separator />
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <Label id="pref-settings-largertext">{t('settings.largerText', 'Texto maior')}</Label>
+                    <Label>{t('settings.largerText', 'Texto maior')}</Label>
                     <p className="text-xs text-muted-foreground">{t('settings.largerTextDesc', 'Aumenta o tamanho da fonte')}</p>
                   </div>
-                  <Switch aria-labelledby="pref-settings-largertext"
+                  <Switch
                     checked={accessibility.settings.largerText}
                     onCheckedChange={(checked) => accessibility.update('largerText', checked)}
                   />
@@ -353,10 +353,10 @@ export default function UserPreferencesPage() {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <Label id="pref-settings-focusindicators">{t('settings.focusIndicators', 'Indicadores de foco visíveis')}</Label>
+                    <Label>{t('settings.focusIndicators', 'Indicadores de foco visíveis')}</Label>
                     <p className="text-xs text-muted-foreground">{t('settings.focusIndicatorsDesc', 'Destaca elementos selecionados')}</p>
                   </div>
-                  <Switch aria-labelledby="pref-settings-focusindicators"
+                  <Switch
                     checked={accessibility.settings.focusIndicators}
                     onCheckedChange={(checked) => accessibility.update('focusIndicators', checked)}
                   />

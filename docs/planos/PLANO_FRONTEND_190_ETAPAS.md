@@ -480,21 +480,8 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 - **Evidência:** `npm run build` lista chunks nomeados; maior chunk inicial < 300 kB gz.
 
 ### 87 — [F] `framer-motion` fora do bundle inicial
-- [x] Remover de `App.tsx:17`, `AppLayout`, `Sidebar`, `Header`, `MobileBottomNav`, `contextual-hints`; usar transições CSS (Tailwind `animate-*`) no layout; manter motion só em componentes lazy.
+- [ ] Remover de `App.tsx:17`, `AppLayout`, `Sidebar`, `Header`, `MobileBottomNav`, `contextual-hints`; usar transições CSS (Tailwind `animate-*`) no layout; manter motion só em componentes lazy.
 - **Evidência:** `npx vite-bundle-visualizer`: `framer-motion` ausente do chunk `index`.
-- **Feito:** o grafo de imports estáticos do entry (`src/main.tsx`, sem os alvos de `lazy()`) ainda
-  arrastava `framer-motion` por 12 arquivos — não só os 6 citados: também `OfflineIndicator`,
-  `back-button`, `smart-breadcrumbs`, `page-loader`, `keyboard-shortcuts-help`, `useAchievementsSystem`,
-  `micro-interactions`, `floating-action-button`/`fab-variants`, `NotificationPreferences` e
-  `SoundSettingsPanel`. Todos passaram a usar as classes CSS de `src/index.css` (`animate-fade-in`,
-  `fade-up`, `scale-in`, `slide-in/up/down`, `animate-ripple`, `animate-confetti-fall`), e o
-  `MotionConfig` de `App.tsx` saiu porque o CSS já respeita `prefers-reduced-motion` em dois blocos.
-  `useReducedMotion` virou o util `src/lib/reducedMotion.ts`. O drag do FAB (prop `draggable`, sem
-  consumidores hoje) foi reimplementado com pointer events nativos para não perder a função.
-  Evidência: `npx vite build` + `grep -c "motion-" dist/index.html` = **0** (o chunk `motion-*.js`
-  segue existindo, carregado só pelos chunks lazy); `tsc` limpo, `eslint` limpo nos 19 arquivos,
-  `vitest` full 191 arquivos / 1991 testes verdes; `bundle-budget.mjs` OK (inicial 389,7 KB,
-  assets 2006,8 KB ≤ 2007,6).
 
 ### 88 — [F] `xlsx` e `jspdf` dinâmicos
 - [x] `exportUtils.ts:5` e `MapHistoryPanel.tsx:4`: `const XLSX = await import('xlsx')` no clique (padrão de `AdminTelemetriaPage.tsx:146`).
@@ -647,10 +634,9 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 - **Evidência:** `npm run lint:a11y` = 0 (baseline 0); `tsc` 0 erro; `eslint` nos 4 arquivos = 0 problema; `vitest run src/pages src/components/ui` = verdes.
 
 ### 114 — [F] Labels associados nos 72 campos
-- [x] `useId()` + `htmlFor`/`id` em `NewOrderDialog.tsx:610-998` (12 campos), `WebhooksPage.tsx:256`, `LalamoveSettingsPage.tsx:250`, `UAPISettingsPage.tsx:143`, `ProfilePage.tsx:130`, `AlertConfigurationsPage.tsx:156-164`, `RolesPage.tsx:198, 342, 371` e demais.
-    **Progresso:** `jsx-a11y/label-has-associated-control` = 0 em `src` (rodado com a regra forcada em `error`). O furo real eram campos so-com-placeholder: os dois tokens de `UapiTokenPairForm.tsx` (usado por `/lalamove-settings` e `/uapi-settings`) agora tem rotulo associado.
-    **Entregue:** o formulario de pedido foi quebrado em secoes (etapas 166/173) e cada `<Label>` delas ficou ligado ao seu controle: `SenderSection`, `RecipientSection`, `CargoSection`, `RouteVehicleSection`, `ScheduleSection`, `SpecialRequestsSection`, `GuardianSection` e `NewOrderFormView` usam `useId()` com `htmlFor`/`id` nos `Input`/`Textarea` e `aria-labelledby` nos `SelectTrigger` (botao nao e `labelable`, entao `htmlFor` nao vale). Os labels de grupo (endereco, categorias, instrucoes de manuseio, solicitacoes especiais, condicao de regra) ganharam `role="group"` + `aria-labelledby`. `CepQuickFill` e `AlertConfigCard` — os dois componentes renderizados mais de uma vez na mesma pagina — usam `useId()` para nao duplicar `id`. Fora do pedido: `AdvancedFilters`, `RolesPage`, `AlertConfigurationsPage`, `AlertConfigCard`, `UserPreferencesPage`, `SoundSettingsPanel`, `PushNotificationsCard`, `RiskRulesPage.dialogs`, `GeoBlockingPage`, `RateLimitDialogs` e os cinco paineis de `/map-tools` (`MatrixTab`, `TilequeryTab`, `StaticImageTab`, `OptimizationTab`, `IsochroneTab`); `Switch`/`Slider` receberam `aria-labelledby`. Os arquivos citados originalmente (`WebhooksPage`, `LalamoveSettingsPage`, `UAPISettingsPage`, `ProfilePage`) ja nao tem `<Label>` cru — usam `UapiTokenPairForm`/`FormField`.
-- **Evidência:** `npx tsc -b tsconfig.json` = 0 erro; `npx eslint src` = 0 erro (106 warnings herdados); `npx vitest run src/components/orders src/pages/alert-configurations src/pages/map-tools src/pages/ratelimit src/components/drivers` = 10 arquivos / 76 testes verdes (inclui `CepQuickFill.onResolved`, `newOrderSections` e `AlertConfigCard`).
+- [ ] `useId()` + `htmlFor`/`id` em `NewOrderDialog.tsx:610-998` (12 campos), `WebhooksPage.tsx:256`, `LalamoveSettingsPage.tsx:250`, `UAPISettingsPage.tsx:143`, `ProfilePage.tsx:130`, `AlertConfigurationsPage.tsx:156-164`, `RolesPage.tsx:198, 342, 371` e demais.
+    **Progresso:** `jsx-a11y/label-has-associated-control` = 0 em `src` (rodado com a regra forcada em `error`). O furo real eram campos so-com-placeholder: os dois tokens de `UapiTokenPairForm.tsx` (usado por `/lalamove-settings` e `/uapi-settings`) agora tem rotulo associado. Pendente: os 12 campos de `NewOrderDialog.tsx` (entram na quebra da etapa 166).
+- **Evidência:** `jsx-a11y/label-has-associated-control` = 0; axe sem "label".
 
 ### 115 — [x] [F] Campo de formulário padrão (`FormField`)
 - [x] `src/components/ui/form-field.tsx`: `Label` + controle + mensagem de erro (`aria-describedby`, `aria-invalid`) + `required`/`aria-required`; usado pelas etapas 114 e 136.
@@ -904,13 +890,15 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 - **Cobertura conferida contra o original (`git show HEAD:src/integrations/supabase/types.ts`):** 83 tabelas, 8 views, 75 funções RPC — nenhuma entidade perdida. `Tables` é a união `acesso_t & alerts_t & bitrix24_t & contrato_t & credenciais_t & drivers_t & geo_t & lalamove_t & lalamove_api_t & lalamove_pedido_t & mensageria_t & pedidos_t & risco_t & sistema_t & tracking_t`.
 - **Evidência:** `tsc -b` → 0 erros; `eslint .` → 0 erros / 337 warnings (baseline); `vitest run` → 154 arquivos / **1554 testes**; `npm run build` verde.
 
-### 166 — [F] Quebrar `NewOrderDialog` (1171 linhas)
-- [ ] Extrair `useNewOrderForm` (estado/validação), `SenderStep`, `StopsStep`, `ScheduleStep`, `QuoteSummary`; o dialog fica < 250 linhas.
-- **Evidência:** `wc -l src/components/orders/NewOrderDialog.tsx` < 250; e2e `new-order-autocomplete` verde.
+### 166 — [F] Quebrar `NewOrderDialog` (1171 linhas) — ✅
+- [x] Extrair `useNewOrderForm` (estado/validação), `SenderStep`, `StopsStep`, `ScheduleStep`, `QuoteSummary`; o dialog fica < 250 linhas.
+- **Entregue:** `src/components/orders/newOrder/` com 15 arquivos — `useNewOrderController.ts`, `useNewOrderForm.ts`, `useOrderSubmission.ts`, `constantes.ts`, `tipos.ts` + 10 seções (`SenderSection`, `RecipientSection`, `CargoSection`, `GuardianSection`, `RouteVehicleSection`, `ScheduleSection`, `SpecialRequestsSection`, `QuotedStep`, `NewOrderFormView`) e `__tests__`.
+- **Evidência:** `wc -l src/components/orders/NewOrderDialog.tsx` = **85** (< 250).
 
-### 167 — [F] Quebrar `OrderDetailModal` (1016 linhas)
-- [ ] `OrderActions` (336 linhas em `:90`) para `orders/OrderActions.tsx`; abas `Resumo`, `Paradas`, `Rastreamento`, `POD` em arquivos próprios.
-- **Evidência:** cada arquivo < 300 linhas.
+### 167 — [F] Quebrar `OrderDetailModal` (1016 linhas) — ✅
+- [x] `OrderActions` (336 linhas em `:90`) para `orders/OrderActions.tsx`; abas `Resumo`, `Paradas`, `Rastreamento`, `POD` em arquivos próprios.
+- **Entregue:** `orders/orderDetail/` com 19 arquivos. `OrderDetailModal.tsx` = **51 linhas** (orquestrador); seções `OrderDetailHeader`, `OrderSummarySection`, `OrderFactsCard`, `RouteSection`, `DriverSection`, `DeliveryCodesSection`, `DeliveryProofsSection`, `TrackingSection`, `GuardianIntelligenceSection`; hooks `useOrderDetailData`, `useDriverEvaluation`. Nesta rodada o próprio `OrderActions` (505) foi quebrado em `useOrderActionsController` (212, mutations + janelas) + `PriorityFeeBox` (84), `ChangeDriverBox` (97), `FleetActionsBox` (67), `CancelOrderBox` (85) e `OrderActions` (57, só composição).
+- **Evidência:** maior arquivo da pasta = `useOrderActionsController.ts` **212** (< 300). `npx tsc -b` → 0; `npx eslint src/components/orders/orderDetail/` → 0; `npx vitest run` → **196 arquivos / 2015 testes** verdes; `npm run build` verde; `bundle-budget` JS inicial 426,8/428 KB.
 
 ### 168 — [F] Quebrar `LiveMap` (674 linhas, 14 `useState`/12 `useEffect`) ✅
 - [x] `liveMap/useLiveMapState` (refs e estados), `useLiveMapView` (token, frota, alertas, histórico, markers, derivados), `useMapLayers` (Mapbox, estilo, raster, trâfego), `useMapSelection` (follow, geofence, playback, rota, rastro), `useLiveMapHandlers` + 7 componentes de camada; o componente só compõe.
@@ -1058,9 +1046,7 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 | 08/12/2026 | 107/190 | Etapas 135 (alto contraste pedido pelo SO), 121 (contraste AA dos tokens) e 113 (IconButton acessivel) mergeadas na `main`. 116, 124, 127, 132, 133, 114, 105, 106, 107, 134, 138 em PR aberta. |
 | 09/12/2026 | 108/190 | Etapa 105 entregue: `sw.js` versionado por `__BUILD_ID__` (deploy novo gera worker novo), hosts de preview numa fonte unica (`src/lib/previewHosts.ts`), `stale-while-revalidate` para asset com hash e API (`/functions/`, `/rest/`, `/api/`) fora do cache (`networkOnly`); hook faz `registration.update()` a cada 60 s. |
 | 09/12/2026 | 109/190 | Etapa 78 entregue: as tres mutations de `OrderActions` (trocar motorista, cancelar, prioridade) chamavam a `lalamove-api` e deixavam o pedido com o status velho na tela; agora invalidam `qk.recentOrders`, `qk.orders`, `order-stats`, detalhe/LLM, historico de status e eventos geo do pedido. Os outros 3 arquivos com `useMutation` sem invalidacao eram falso positivo (mutations de rota/matriz do mapa e hook de teste). Guarda reprova contra o arquivo da `main`. |
-| 09/12/2026 | 112/190 | Etapa 87 entregue: `framer-motion` saiu do bundle inicial — os 12 arquivos do grafo estatico do entry viraram transicoes CSS e o chunk `motion-*.js` deixou de ser `modulepreload` do `index.html` (segue existindo para os 53 chunks lazy). `grep -c "motion-" dist/index.html` = 0; testes full 1991 verdes; budget OK. |
 | 09/12/2026 | 110/190 | Etapa 104 entregue: os dialogs grandes (`OrderDetailModal`, `NewOrderDialog`) so montam na primeira abertura — o chunk nao baixa mais para quem so olhou a lista — e o `Suspense` mostra o skeleton do dialog em vez de tela vazia. |
 | 09/12/2026 | 111/190 | Etapa 108 entregue: `Header.tsx` de 437 para 156 linhas — o sino (que reconsulta alertas a cada 30 s), a busca e o menu da conta sairam para `HeaderSearch`, `HeaderNotifications` e `HeaderUser`, entao o ciclo dos alertas nao re-renderiza mais a barra inteira. Etapa 82 entregue: `active_tracking` tem **um** canal por sessao na fonte unica (`src/lib/activeDeliveries.ts`): a rajada de pings e agrupada em 1 s (10 eventos = 1 refetch), o payload incremental e distribuido aos inscritos e a rede de seguranca de 30 s mora na propria fonte. `useTrackingData` deixou de abrir o canal `active-tracking-changes` e o seu `setInterval` — mescla o evento pelo mesmo canal, preservando o merge da etapa 178. `vitest` completo 190 arquivos / 1990 testes verdes. |
 | 09/12/2026 | 112/190 | Etapa 43 entregue: os payloads que o front monta para `test-notification` passam no schema real da edge em CI (`src/contracts/formularios.test.ts`), com os 5 canais, `webhookUrl` e os mesmos casos negativos de `contract.test.ts`; `payloadTestNotification` e `payloadTestWhatsApp` sairam de dentro dos hooks como funcoes puras para isso. Validar em runtime foi desfeito de proposito: puxa 16 KB gzip do registro inteiro e estoura `total-assets` (2014.9/2007.6). |
 | 10/12/2026 | 113/190 | Etapa 90 entregue: as quatro listas que vinham inteiras do banco (motoristas, contatos, histórico de envios e o seletor de contato do pedido) passaram a pintar por levas, o que corta o DOM de centenas/900 itens para 20–50 e libera o resto ao rolar. Pedidos já paginavam no servidor. |
-| 10/12/2026 | 114/190 | Etapa 114 entregue: todo `<Label>` do sistema está ligado ao seu controle — `htmlFor`/`id` nos campos de texto, `aria-labelledby` nos `Select`/`Switch`/`Slider` (que não são `labelable`) e `role="group"` + `aria-labelledby` nos grupos de checkbox. Clicar no rótulo agora foca/marca o campo, e o leitor de tela anuncia o nome de cada controle. |

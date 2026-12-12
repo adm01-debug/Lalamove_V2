@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { toast } from 'sonner';
 import { normalizePhone } from '../../../supabase/functions/_shared/phone';
 import {
@@ -176,7 +176,6 @@ function renderPreview(template: string): string {
 }
 
 export function AlertConfigCard({ config, index }: { config: AlertConfiguration; index: number }) {
-  const uid = useId();
   const [isEditing, setIsEditing] = useState(false);
   const [editedTemplate, setEditedTemplate] = useState(config.message_template || '');
   const [editedWhatsapp, setEditedWhatsapp] = useState(config.whatsapp_numbers?.join(', ') || '');
@@ -575,9 +574,8 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor={`${uid}-template`}>Template da Mensagem</Label>
+              <Label>Template da Mensagem</Label>
               <Textarea
-                id={`${uid}-template`}
                 value={editedTemplate}
                 onChange={(e) => setEditedTemplate(e.target.value)}
                 placeholder="Use {{driver_name}}, {{order_ref}}, {{eta_min}} como variáveis..."
@@ -600,24 +598,22 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor={`${uid}-whatsapp`} className="flex items-center gap-2">
+                <Label className="flex items-center gap-2">
                   <MessageCircle className="w-4 h-4 text-success" />
                   WhatsApp (números)
                 </Label>
                 <Input
-                  id={`${uid}-whatsapp`}
                   value={editedWhatsapp}
                   onChange={(e) => setEditedWhatsapp(e.target.value)}
                   placeholder="5511999999999, 5511888888888"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`${uid}-emails`} className="flex items-center gap-2">
+                <Label className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-info" />
                   Email (endereços)
                 </Label>
                 <Input
-                  id={`${uid}-emails`}
                   value={editedEmails}
                   onChange={(e) => setEditedEmails(e.target.value)}
                   placeholder="email@empresa.com"
@@ -626,24 +622,22 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor={`${uid}-slack`} className="flex items-center gap-2">
+                <Label className="flex items-center gap-2">
                   <Hash className="w-4 h-4 text-accent" />
                   Slack (canais)
                 </Label>
                 <Input
-                  id={`${uid}-slack`}
                   value={editedSlack}
                   onChange={(e) => setEditedSlack(e.target.value)}
                   placeholder="#alertas, #operacoes"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor={`${uid}-n8n`} className="flex items-center gap-2">
+                <Label className="flex items-center gap-2">
                   <Webhook className="w-4 h-4 text-warning" />
                   N8N Webhook URL
                 </Label>
                 <Input
-                  id={`${uid}-n8n`}
                   value={editedN8nUrl}
                   onChange={(e) => setEditedN8nUrl(e.target.value)}
                   placeholder="https://n8n.example.com/webhook/..."

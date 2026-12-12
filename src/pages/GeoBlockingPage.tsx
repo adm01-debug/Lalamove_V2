@@ -163,9 +163,9 @@ export function GeoBlockingPage() {
               </DialogDescription>
             </DialogHeader>
             <div className="py-4">
-              <Label id="geo-pais">País</Label>
+              <Label>País</Label>
               <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-                <SelectTrigger aria-labelledby="geo-pais" className="mt-2">
+                <SelectTrigger aria-label="País" className="mt-2">
                   <SelectValue placeholder="Selecione um país" />
                 </SelectTrigger>
                 <SelectContent>

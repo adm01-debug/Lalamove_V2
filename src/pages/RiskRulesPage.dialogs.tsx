@@ -79,8 +79,8 @@ export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, 
             <Label htmlFor="description">Descrição</Label>
             <Textarea id="description" value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} placeholder="Descreva quando esta regra se aplica..." rows={2} maxLength={500} />
           </div>
-          <div className="space-y-2" role="group" aria-labelledby="rr-condicao">
-            <Label id="rr-condicao">Condição</Label>
+          <div className="space-y-2">
+            <Label>Condição</Label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <Select value={formData.condition.field} onValueChange={(value) => setFormData({ ...formData, condition: { ...formData.condition, field: value } })}>
                 <SelectTrigger aria-label="Campo da condição"><SelectValue /></SelectTrigger>

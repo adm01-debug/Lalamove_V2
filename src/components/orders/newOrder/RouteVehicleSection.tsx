@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { MapPin, Truck } from 'lucide-react';
@@ -14,17 +13,16 @@ interface RouteVehicleSectionProps {
 }
 
 export function RouteVehicleSection({ form, setField, availableVehicleTypes }: RouteVehicleSectionProps) {
-  const uid = useId();
   return (
     <>
       {/* Praça da coleta — define os veículos disponíveis */}
       <div className="space-y-2">
-        <Label id={`${uid}-city`} className="flex items-center gap-1.5 text-xs font-semibold">
+        <Label className="flex items-center gap-1.5 text-xs font-semibold">
           <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
           Cidade da coleta
         </Label>
         <Select value={form.city} onValueChange={v => setField('city', v)}>
-          <SelectTrigger aria-labelledby={`${uid}-city`}>
+          <SelectTrigger aria-label="Cidade da coleta">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -41,12 +39,12 @@ export function RouteVehicleSection({ form, setField, availableVehicleTypes }: R
 
       {/* Veículo */}
       <div className="space-y-2">
-        <Label id={`${uid}-vehicle`} className="flex items-center gap-1.5 text-xs font-semibold">
+        <Label className="flex items-center gap-1.5 text-xs font-semibold">
           <Truck className="w-3.5 h-3.5 text-muted-foreground" />
           Tipo de Veículo
         </Label>
         <Select value={form.vehicleType} onValueChange={v => setField('vehicleType', v)}>
-          <SelectTrigger aria-labelledby={`${uid}-vehicle`}>
+          <SelectTrigger aria-label="Tipo de veículo">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

@@ -26,6 +26,7 @@ import {
 import { previewTone, playTestSound } from '@/utils/alertSounds';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { toast } from 'sonner';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const priorityConfig: Record<AlertPriority, { 
   label: string; 
@@ -83,23 +84,16 @@ const TonePreview = ({
   onPreview: () => void;
 }) => {
   return (
-    <div
-      role="radio"
-      aria-checked={isSelected}
-      tabIndex={0}
+    <motion.div
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
       className={cn(
-        "flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors hover:scale-[1.02] active:scale-[0.98]",
+        "flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors",
         isSelected 
           ? "border-primary bg-primary/5" 
           : "border-border hover:border-primary/50"
       )}
       onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect();
-        }
-      }}
     >
       <div className="flex items-center gap-3">
         {isSelected && (
@@ -123,7 +117,7 @@ const TonePreview = ({
       >
         <Play className="h-4 w-4" />
       </Button>
-    </div>
+    </motion.div>
   );
 };
 
@@ -255,12 +249,12 @@ export const SoundSettingsPanel = () => {
           {/* Volume Slider */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <Label className="text-sm font-medium" id="snd-volume">Volume</Label>
+              <Label className="text-sm font-medium">Volume</Label>
               <span className="text-sm text-muted-foreground">{volume}%</span>
             </div>
             <div className="flex items-center gap-4">
               <VolumeX className="h-4 w-4 text-muted-foreground" />
-              <Slider aria-labelledby="snd-volume"
+              <Slider
                 value={[volume]}
                 onValueChange={([v]) => setVolume(v)}
                 max={100}
@@ -281,15 +275,27 @@ export const SoundSettingsPanel = () => {
               disabled={!isEnabled || isTestingSound}
               className="gap-2"
             >
+              <AnimatePresence mode="wait">
                 {isTestingSound ? (
-                  <div key="playing" className="animate-scale-in">
+                  <motion.div
+                    key="playing"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    exit={{ scale: 0 }}
+                  >
                     <Zap className="h-4 w-4 text-primary animate-pulse" />
-                  </div>
+                  </motion.div>
                 ) : (
-                  <div key="play" className="animate-scale-in">
+                  <motion.div
+                    key="play"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    exit={{ scale: 0 }}
+                  >
                     <Play className="h-4 w-4" />
-                  </div>
+                  </motion.div>
                 )}
+              </AnimatePresence>
               Testar Som
             </Button>
             <Button
@@ -384,12 +390,12 @@ export const SoundSettingsPanel = () => {
               {/* Critical Only Toggle */}
               <div className="flex items-center justify-between p-4 rounded-lg bg-muted/50">
                 <div className="space-y-0.5">
-                  <Label className="text-sm font-medium" id="snd-apenas-criticos">Apenas Críticos</Label>
+                  <Label className="text-sm font-medium">Apenas Críticos</Label>
                   <p className="text-xs text-muted-foreground">
                     Receber apenas alertas críticos e urgentes
                   </p>
                 </div>
-                <Switch aria-labelledby="snd-apenas-criticos"
+                <Switch
                   checked={pushSettings.criticalOnly}
                   onCheckedChange={toggleCriticalOnly}
                   disabled={!pushSettings.enabled}

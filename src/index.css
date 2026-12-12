@@ -501,24 +501,6 @@
     animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Etapa 87: banners de topo de tela (offline, nova versao) entram deslizando
-     de cima, como faziam no framer-motion — agora so com CSS. */
-  /* Etapa 87: confete da conquista — cai da borda superior ate o rodape.
-     `--confetti-rotate` e a rotacao final (vinda do componente). */
-  .animate-ripple {
-    animation: fabRipple 0.6s ease-out forwards;
-  }
-
-  .animate-confetti-fall {
-    animation-name: confettiFall;
-    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    animation-fill-mode: forwards;
-  }
-
-  .animate-slide-down {
-    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
   .animate-pulse-glow {
     animation: pulseGlow 2s ease-in-out infinite;
   }
@@ -575,42 +557,6 @@
     to {
       opacity: 1;
       transform: scale(1);
-    }
-  }
-
-  @keyframes slideDown {
-    from {
-      opacity: 0;
-      transform: translateY(-16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fabRipple {
-  0% {
-    transform: scale(0.5);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(2.5);
-    opacity: 0;
-  }
-}
-
-@keyframes confettiFall {
-    0% {
-      opacity: 1;
-      transform: translateY(-20px) rotate(0deg);
-    }
-    70% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(110vh) rotate(var(--confetti-rotate, 720deg));
     }
   }
 
