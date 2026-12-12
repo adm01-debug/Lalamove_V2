@@ -816,7 +816,7 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 
 ### 121 — [L] Seletor de provedor
 - [x] Seletor por env `SMS_PROVIDER` (`comtele` | `zenvia`), devolvendo `null` sem secret — `smsChannelFromEnv` (`_shared/channels/sms.ts:243-251`), coberto em `sms.test.ts:127-136`
-- **Evidência:** `smsChannelFromEnv()` em `_shared/channels/sms.ts`, coberto por teste. **Falta:** ler de `messaging_settings.sms_provider` (tabela do Bloco 6, DDL pendente) para trocar sem deploy
+- **Evidência:** `smsChannelFromEnv()` em `_shared/channels/sms.ts`, coberto por teste. **Falta:** ler de `messaging_settings.sms_provider` (tabela do Bloco 6, DDL pendente) para trocar sem deploy **Resolvido em 12/12/2026:** `smsChannelFromEnv(env, fetch, providerOverride)` — `notify-driver`, `manual` e `message-fallback` passam o `smsProvider` lido de `messaging_settings`, entao a escolha do admin na aba Provedores passa a valer; `none`/valor nao implementado continuam caindo no `SMS_PROVIDER` do ambiente (comportamento anterior preservado). Teste: `sms.test.ts` > "etapa 121: escolha do admin em messaging_settings vence o ambiente"; suites de mensageria 182 verde.
 
 ### 122 — [L] Secrets SMS 🔒
 - [ ] `SMS_PROVIDER_API_KEY`, `SMS_WEBHOOK_SECRET`, remetente — só nas edges

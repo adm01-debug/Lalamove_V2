@@ -146,7 +146,9 @@ export async function processMessageFallback(
   }
   const text = smsFallbackText(rawText);
 
-  const sms = options.sms === undefined ? smsChannelFromEnv() : options.sms;
+  const sms = options.sms === undefined
+    ? smsChannelFromEnv(undefined, undefined, settings.smsProvider)
+    : options.sms;
   if (!sms) return { status: "skipped", reason: "sms_desligado" };
 
   const ref = (payload as FallbackPayload).client_message_id

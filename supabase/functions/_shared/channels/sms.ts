@@ -239,19 +239,28 @@ export function createZenviaChannel(config: SmsConfig): SmsChannel {
   };
 }
 
+/** Provedores que o seletor sabe construir. */
+const PROVEDORES_SMS = ["comtele", "zenvia"] as const;
+
 /**
- * Etapa 121: seletor de provedor por `SMS_PROVIDER`. Sem configuracao devolve
- * `null` — nunca um canal quebrado: quem chama cai no WhatsApp, que e o caminho
- * que ja funciona hoje.
+ * Etapa 121: seletor de provedor. A escolha do admin em `messaging_settings`
+ * (`sms_provider`) manda quando aponta um provedor implementado; `none`/valor
+ * desconhecido cai no `SMS_PROVIDER` do ambiente, que e o comportamento legado.
+ * Sem `SMS_PROVIDER_API_KEY` devolve `null` — nunca um canal quebrado: quem
+ * chama cai no WhatsApp, que e o caminho que ja funciona hoje.
  */
 export function smsChannelFromEnv(
   env: (key: string) => string | undefined = (k) => Deno.env.get(k),
   fetchImpl?: typeof fetch,
+  providerOverride?: string | null,
 ): SmsChannel | null {
   const apiKey = env("SMS_PROVIDER_API_KEY");
   if (!apiKey) return null;
 
-  const provider = (env("SMS_PROVIDER") ?? "comtele").trim().toLowerCase();
+  const doAdmin = (providerOverride ?? "").trim().toLowerCase();
+  const provider = (PROVEDORES_SMS as readonly string[]).includes(doAdmin)
+    ? doAdmin
+    : (env("SMS_PROVIDER") ?? "comtele").trim().toLowerCase();
   const config: SmsConfig = { apiKey, sender: env("SMS_SENDER"), fetchImpl };
 
   if (provider === "zenvia") return createZenviaChannel(config);

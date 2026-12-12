@@ -137,3 +137,18 @@ Deno.test("seletor devolve null sem secret e escolhe por SMS_PROVIDER", () => {
     null,
   );
 });
+
+Deno.test("etapa 121: escolha do admin em messaging_settings vence o ambiente", () => {
+  const chaveSomente = (k: string) => (k === "SMS_PROVIDER_API_KEY" ? "k" : undefined);
+  // Sem SMS_PROVIDER no ambiente o padrao legado e comtele...
+  assertEquals(smsChannelFromEnv(chaveSomente)?.name, "comtele");
+  // ...mas a escolha gravada pelo admin manda.
+  assertEquals(smsChannelFromEnv(chaveSomente, undefined, "zenvia")?.name, "zenvia");
+  assertEquals(smsChannelFromEnv(chaveSomente, undefined, "comtele")?.name, "comtele");
+  // `none` (padrao da tabela) e valor nao implementado nao desligam nada por si:
+  // caem no ambiente, que e o comportamento anterior a esta etapa.
+  assertEquals(smsChannelFromEnv(chaveSomente, undefined, "none")?.name, "comtele");
+  assertEquals(smsChannelFromEnv(chaveSomente, undefined, "twilio")?.name, "comtele");
+  // Sem chave continua sendo nenhum canal.
+  assertEquals(smsChannelFromEnv(() => undefined, undefined, "zenvia"), null);
+});
