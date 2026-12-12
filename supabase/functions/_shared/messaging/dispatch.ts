@@ -10,6 +10,7 @@
  */
 
 import {
+  BUDGET_EXEMPT_EVENTS,
   DRIVER_RATE_LIMIT,
   findRoute,
   isInQuietHours,
@@ -78,10 +79,12 @@ export interface PlanInput {
  *
  * Sao os avisos em que ficar calado custa mais que a mensagem: o cancelamento
  * (M8) evita o motorista sair para uma coleta que nao existe mais.
+ *
+ * Declarado em `router.ts` junto de `MULTI_CHANNEL_EVENTS`.
  */
-export const BUDGET_EXEMPT_EVENTS = ["ORDER_CANCELLED"] as const;
 
-/** Z9: janela por papel; papel sem janela configurada nao tem silencio. */function quietWindowFor(
+/** Z9: janela por papel; papel sem janela configurada nao tem silencio. */
+function quietWindowFor(
   settings: MessagingSettings,
   role: MessageRole,
 ): QuietHours | null {
@@ -158,6 +161,7 @@ export function planDriverMessage(input: PlanInput): MessagePlan {
   // Etapa 129: cancelamento (M8) e evento de seguranca — o motorista nao pode
   // seguir para a coleta. Teto nao cala esse aviso; o custo dele e menor que o
   // custo de um motorista indo buscar carga cancelada.
+  // Etapa 108: cancelamento nao entra no corte, senao o motorista segue viagem.
   const exemptFromBudget = (BUDGET_EXEMPT_EVENTS as readonly string[])
     .includes(event);
   if (
