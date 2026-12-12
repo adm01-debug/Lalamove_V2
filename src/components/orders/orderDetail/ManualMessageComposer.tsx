@@ -74,7 +74,7 @@ export function ManualMessageComposer({
       />
 
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           {texto.length}/{LIMITE}
         </span>
         {!confirmando && (
