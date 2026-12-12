@@ -562,6 +562,7 @@ serve(async (req) => {
       orderId?: string | null,
       variables?: Record<string, string | number | null | undefined>,
       seq?: number,
+      templateKey?: string,
     ) {
       if (!driverId) return;
       try {
@@ -571,6 +572,7 @@ serve(async (req) => {
           orderId: orderId ?? null,
           variables,
           ...(seq === undefined ? {} : { seq }),
+          ...(templateKey === undefined ? {} : { templateKey }),
         });
         logger.log(`[Webhook] Aviso ${event} ao motorista: ${result.outcome}${result.reason ? ` (${result.reason})` : ''}${result.channel ? ` via ${result.channel}` : ''}`);
       } catch (error) {
@@ -766,10 +768,23 @@ serve(async (req) => {
             logger.error(`[Webhook] Evaluation request failed: ${evalError}`);
           }
 
-          // M1/M3 (etapas 96 do plano de mensageria): briefing da atribuicao sai
+          // M1 (etapa 96 do plano de mensageria): briefing da atribuicao sai
           // sem operador. A rota e o texto vem de `notification_routes` /
           // `message_templates`; as variaveis, do pedido.
           await notifyDriverEvent('DRIVER_ASSIGNED', driverId, orderUuid);
+
+          // M3 (etapa 103): localizacao da coleta e contato do responsavel em
+          // mensagem propria. O motor manda um template por disparo, entao o M3
+          // precisa de `seq` e `key` explicitos — senao o M1 vence por menor
+          // `key` e o link do mapa nunca chega ao motorista.
+          await notifyDriverEvent(
+            'DRIVER_ASSIGNED',
+            driverId,
+            orderUuid,
+            undefined,
+            1,
+            'M3_LOCALIZACAO_CONTATO',
+          );
         }
         break;
       }
