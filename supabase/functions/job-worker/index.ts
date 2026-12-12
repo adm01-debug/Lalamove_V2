@@ -219,12 +219,15 @@ async function processBitrixSync(supabase: any, payload: any): Promise<any> {
 }
 
 /** Valores de `public.alert_type` (enum do banco). Canais nao sao tipos de alerta. */
-const ALERT_TYPES: ReadonlySet<string> = new Set([
+export const ALERT_TYPES: ReadonlySet<string> = new Set([
   'DRIVER_BLOCKED', 'ROUTE_DEVIATION', 'DRIVER_STOPPED', 'LATE_DELIVERY', 'APPROVAL_REQUIRED',
   'ORDER_CANCELLED', 'INTEGRATION_FAILURE', 'DRIVER_APPROACHING_PICKUP', 'DRIVER_ARRIVED_PICKUP',
   'DRIVER_APPROACHING_DELIVERY', 'DRIVER_ARRIVED_DELIVERY', 'ETA_DELAY', 'SUPPLIER_DELAY_NOTICE',
   'MISSING_POD', 'GEO_BUDGET_WARNING', 'DRIVER_ASSIGNED', 'DRIVER_NO_CONFIRMATION',
-  // Etapas 129/141: alerta operacional de mensageria entregue pelo canal.
+  // Etapas 115, 117, 129 e 141: tipos criados depois deste filtro. Faltando aqui, o
+  // job de canal termina em `payload.type ausente ou invalido` e o aviso nunca sai —
+  // a tela liga o canal em `alert_configurations` e a entrega falha em silencio.
+  'OPERATOR_ATTENTION', 'DRIVER_OPT_OUT',
   'MESSAGING_BUDGET_WARNING', 'MESSAGING_BUDGET_EXCEEDED', 'MESSAGING_FAILURE_RATE',
   'MESSAGING_CALLBACK_STUCK', 'MESSAGING_CHANNEL_DOWN',
 ]);
