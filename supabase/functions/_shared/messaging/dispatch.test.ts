@@ -8,6 +8,7 @@ import {
   assertEquals,
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
+  OPT_OUT_FOOTER,
   dispatchDriverMessage,
   planDriverMessage,
   type ChannelSenders,
@@ -49,6 +50,7 @@ const DRIVER: DriverSnapshot = {
   whatsappStatus: "valid",
   preferredChannel: "auto",
   optedOut: false,
+  hasReceivedSms: false,
   hasActiveOrder: false,
   sendsInWindow: 0,
   monthCostCents: 0,
@@ -356,4 +358,45 @@ Deno.test("motorista sem telefone nao gera tentativa", () => {
     input({ driver: { ...DRIVER, phone: null } }),
   );
   assertEquals(plan.reason, "sem_telefone");
+});
+
+Deno.test("etapa 128: o primeiro SMS ao motorista leva o aviso de SAIR", async () => {
+  const enviados: string[] = [];
+  const base = senders(enviados);
+  await dispatchDriverMessage({
+    ...input(),
+    senders: {
+      ...base,
+      sms: (_phone, text) => {
+        enviados.push(`sms:${text}`);
+        return Promise.resolve({ success: true, providerId: "sms-1" });
+      },
+    },
+    variables: VARS,
+    clientMessageId: "c128a",
+  });
+  assertEquals(enviados.length, 1);
+  assert(
+    enviados[0].endsWith(OPT_OUT_FOOTER),
+    `primeiro SMS devia terminar no rodape de opt-out: ${enviados[0]}`,
+  );
+});
+
+Deno.test("etapa 128: SMS seguinte nao repete o rodape de opt-out", async () => {
+  const enviados: string[] = [];
+  const base = senders(enviados);
+  await dispatchDriverMessage({
+    ...input({ driver: { ...DRIVER, hasReceivedSms: true } }),
+    senders: {
+      ...base,
+      sms: (_phone, text) => {
+        enviados.push(`sms:${text}`);
+        return Promise.resolve({ success: true, providerId: "sms-1" });
+      },
+    },
+    variables: VARS,
+    clientMessageId: "c128b",
+  });
+  assertEquals(enviados.length, 1);
+  assertEquals(enviados[0].includes("SAIR"), false);
 });

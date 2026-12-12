@@ -35,6 +35,8 @@ export interface DriverSnapshot {
   whatsappStatus: "valid" | "invalid" | "unknown";
   preferredChannel: "auto" | "whatsapp" | "sms";
   optedOut: boolean;
+  /** Etapa 128: ja recebeu SMS alguma vez — so o primeiro leva o aviso de SAIR. */
+  hasReceivedSms: boolean;
   /** Z9: motorista com pedido em andamento esta trabalhando, nao dormindo. */
   hasActiveOrder: boolean;
   sendsInWindow: number;
@@ -79,6 +81,15 @@ export interface PlanInput {
  * (M8) evita o motorista sair para uma coleta que nao existe mais.
  */
 export const BUDGET_EXEMPT_EVENTS = ["ORDER_CANCELLED"] as const;
+
+/**
+ * Etapa 128: como o motorista avisa que nao quer mais receber.
+ *
+ * Vai so no primeiro SMS ao numero — quem ja recebeu antes sabe o caminho, e a
+ * linha repetida custa um segmento inteiro em todo envio. O `SAIR` e a mesma
+ * palavra que `isOptOutKeyword` reconhece no inbound.
+ */
+export const OPT_OUT_FOOTER = "Para nao receber avisos responda SAIR.";
 
 /** Z9: janela por papel; papel sem janela configurada nao tem silencio. */function quietWindowFor(
   settings: MessagingSettings,
@@ -256,7 +267,10 @@ async function sendOnce(
         errorCode: "instance_unavailable",
       };
     }
-    const result = await sender(phone, text, input.clientMessageId);
+    // Etapa 128: o primeiro SMS ao motorista carrega o caminho de saida; os
+    // seguintes nao repetem, porque cada linha repetida custa segmento.
+    const smsText = input.driver.hasReceivedSms ? text : `${text} ${OPT_OUT_FOOTER}`;
+    const result = await sender(phone, smsText, input.clientMessageId);
     return {
       channel,
       success: result.success,
