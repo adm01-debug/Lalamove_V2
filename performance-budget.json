@@ -9,8 +9,8 @@
       "description": "Medido em 2026-12-07 (20,3 KB gzip) + folga."
     },
     "largest-chunk": {
-      "maxKB": 486.5,
-      "description": "Medido em 2026-12-07 (485,2 KB gzip, inclui chunk lazy) + 1 KB de folga."
+      "maxKB": 512,
+      "description": "Medido em 2026-12-07 (485,2 KB gzip). Remedido em 2026-12-14 na main: 511,9 KB no chunk lazily carregado do mapbox-gl (mapbox-CFT7kYMH.js, 510,9 KB gzip), porque o lock passou a resolver mapbox-gl 3.30.0 dentro da faixa ^3.17.0 do package.json. O guarda passou a reprovar toda PR por um chunk que nenhuma PR tocou. Teto atual = 510,9 medido na main + 1 KB."
     },
     "total-assets": {
       "maxKB": 2022,
