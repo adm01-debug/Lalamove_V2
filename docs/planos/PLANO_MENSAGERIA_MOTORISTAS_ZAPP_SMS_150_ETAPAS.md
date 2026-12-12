@@ -649,12 +649,18 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [~] SMS + WhatsApp em paralelo, ignora teto de custo
 - **Evidência:** `lalamove-webhook` `ORDER_CANCELLED` → `notifyDriverEvent`; rota de produção `ORDER_CANCELLED = sms,whatsapp` (Z3). **Limite conhecido:** `sms_provider = none` em produção filtra o SMS e o aviso sai só por WhatsApp quando o Zapp tiver token; e o teto mensal (Z5) ainda corta o SMS — "ignora teto" para o M8 não está implementado.
 
-### 109 — [L] M9 Lembrete de comprovante
+### 109 — [x] M9 Lembrete de comprovante
 - [x] Gatilho `MISSING_POD`; foto recebida (etapa 116) encerra o lembrete
-- **Estado real:** `check-driver-alerts/index.ts` (`_shared/messaging/auto-notices.ts:71`) varre os pedidos com
-  `requires_pod && !pod_received` e, passado o prazo, chama `avisarMotorista(..., 'MISSING_POD', ...)`; o alarme
-  cria alerta `MISSING_POD` e o lembrete vai ao motorista. A foto encerra porque `pod_received` passa a `true`
-  e a condição deixa de casar — não existe estado a limpar. Um alerta aberto por pedido evita a repetição.
+- **Estado real:** o gatilho já existia — `check-driver-alerts` (bloco 3) cobra POD de pedido
+  `requires_pod && !pod_received` entregue há mais de `POD_DEADLINE`, abre o alerta CRITICAL
+  `MISSING_POD` (respeitando `POD_ALERT_ENABLED`) e chama `avisarMotorista('MISSING_POD')`, que é a
+  rota `MISSING_POD` do painel de mensageria (etapa 102 + router). O que faltava era o **encerramento**:
+  a foto do comprovante caía em `skip` (`comprovante_sem_tipificacao`) e o cron voltava a cobrar. Agora o
+  efeito `stop_proof` em `zapp-callback/inbound-exec.ts` dispensa os `MISSING_POD` abertos do pedido
+  antes de devolver o skip, e o próximo ciclo do cron não reabre porque já não há alerta ativo.
+- **Evidência:** `zapp-callback/inbound-exec.test.ts` — "etapa 109: foto do comprovante encerra o lembrete
+  de POD"; `check-driver-alerts/index.ts:319-350` (gatilho com janela de lookback); `deno test
+  supabase/functions/zapp-callback/` = 55 passed
 
 ### 110 — [L] M10 Checagem de atraso/parada/desvio
 - [x] Gatilhos `ETA_DELAY`, `DRIVER_STOPPED`, `ROUTE_DEVIATION`; resposta vira motivo no pedido
