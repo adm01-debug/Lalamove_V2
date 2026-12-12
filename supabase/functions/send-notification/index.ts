@@ -408,7 +408,7 @@ serve(async (req) => {
             title,
             effectiveMessage,
             order_id ?? undefined,
-            driver_id,
+            driver_id ?? undefined,
             mediaDataUrl,
             {
               clientMessageId: buildClientMessageId({
@@ -431,7 +431,7 @@ serve(async (req) => {
             title,
             effectiveMessage,
             order_id ?? undefined,
-            driver_id,
+            driver_id ?? undefined,
           );
           break;
         case "slack":
@@ -441,7 +441,7 @@ serve(async (req) => {
             title,
             effectiveMessage,
             order_id ?? undefined,
-            driver_id,
+            driver_id ?? undefined,
           );
           break;
         case "sms":
