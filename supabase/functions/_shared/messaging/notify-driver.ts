@@ -282,7 +282,7 @@ function defaultSenders(settings: MessagingSettings): ChannelSenders {
     }
   }
   if (settings.smsProvider !== "none") {
-    const sms = smsChannelFromEnv();
+    const sms = smsChannelFromEnv(undefined, undefined, settings.smsProvider);
     if (sms) senders.sms = (phone, text, ref) => sms.send(phone, text, ref);
   }
   return senders;
