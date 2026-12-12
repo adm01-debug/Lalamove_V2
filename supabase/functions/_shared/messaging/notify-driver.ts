@@ -202,12 +202,14 @@ async function driverSnapshot(
   whatsappStatus: "valid" | "invalid" | "unknown";
   preferredChannel: "auto" | "whatsapp" | "sms";
   optedOut: boolean;
+  /** Etapa 128: se falso, o proximo SMS leva o aviso de SAIR. */
+  hasReceivedSms: boolean;
   hasActiveOrder: boolean;
   sendsInWindow: number;
   monthCostCents: number;
 } | null> {
   const since = new Date(now.getTime() - RATE_WINDOW_MS).toISOString();
-  const [driver, optedOut, active, sends, cost] = await Promise.all([
+  const [driver, optedOut, active, sends, cost, smsHistory] = await Promise.all([
     supabase.from("drivers")
       .select("whatsapp_status, preferred_channel")
       .eq("id", driverId)
@@ -223,6 +225,11 @@ async function driverSnapshot(
       .eq("direction", "outbound")
       .gte("created_at", since),
     supabase.rpc("messaging_month_cost_cents", {}),
+    supabase.from("notification_messages")
+      .select("id", { count: "exact", head: true })
+      .eq("driver_id", driverId)
+      .eq("direction", "outbound")
+      .eq("channel", "sms"),
   ]);
   if (driver.error) return null;
   const row = (driver.data ?? {}) as Record<string, unknown>;
@@ -234,6 +241,7 @@ async function driverSnapshot(
       ? preferred
       : "auto",
     optedOut: optedOut.data === true,
+    hasReceivedSms: Number(smsHistory.count ?? 0) > 0,
     hasActiveOrder: Number(active.count ?? 0) > 0,
     sendsInWindow: Number(sends.count ?? 0),
     monthCostCents: Number(cost.data ?? 0) || 0,
@@ -416,6 +424,7 @@ export async function notifyDriver(
         whatsappStatus: "unknown" as const,
         preferredChannel: "auto" as const,
         optedOut: false,
+        hasReceivedSms: false,
         hasActiveOrder: false,
         sendsInWindow: 0,
         monthCostCents: 0,
@@ -442,6 +451,7 @@ export async function notifyDriver(
         whatsappStatus: snapshot.whatsappStatus,
         preferredChannel: snapshot.preferredChannel,
         optedOut: snapshot.optedOut,
+        hasReceivedSms: snapshot.hasReceivedSms,
         hasActiveOrder: snapshot.hasActiveOrder,
         sendsInWindow: snapshot.sendsInWindow,
         monthCostCents: snapshot.monthCostCents,
