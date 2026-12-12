@@ -144,13 +144,24 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** Z5 e Z8 preenchidos
 
 ### 7 — [L] Inventário de telefones de motorista
-- [ ] Medir % de `drivers.phone` e `lalamove_orders.driver_phone` em E.164 válido, nulos e mascarados
-- [ ] Identificar a origem de cada um (webhook v3 `DRIVER_ASSIGNED` vs UAPI)
+- [x] Medir % de `drivers.phone` e `lalamove_orders.driver_phone` em E.164 válido, nulos e mascarados
+- [x] Identificar a origem de cada um (webhook v3 `DRIVER_ASSIGNED` vs UAPI)
 - **Evidência:** tabela de qualidade anexada à PR (contagens por categoria)
+  **Medição (15/12/2026, produção, só agregados — nenhum telefone lido):**
+
+  | Coluna | Total | E.164 válido (`+55` + 10–11 dígitos) | Nulo/vazio | Mascarado (`*`) |
+  |---|---|---|---|---|
+  | `drivers.phone` | 20 | 20 (100%) | 0 | 0 |
+  | `lalamove_orders.driver_phone` | 50 | 0 | 50 (100%) | 0 |
+
+  **Origem:** `drivers.phone` é escrito em dois lugares — `lalamove-webhook` case `DRIVER_ASSIGNED` (`normalizePhone` antes de gravar, e só atualiza quando muda) e `lalamove-api` (`syncOrderToDatabase`/`upsertOrderToDatabase`, upsert de `drivers` após `getDriver`). `lalamove_orders.driver_phone` **só** era escrito pelo webhook; `lalamove-api` apenas anulava na troca de motorista.
+  **Causa dos 50/50 nulos:** pedido que nasce ou atualiza pela UAPI nunca recebia `driver_phone` — só o webhook preenchia. E o upsert de `drivers` da UAPI gravava `phone` cru e mandava `phone: null` quando a resposta não trazia número, apagando o telefone que o webhook já tinha normalizado.
+  **Correção:** `lalamove-api` passou a normalizar o telefone antes do upsert (import de `_shared/phone.ts`), a incluir `phone` no upsert **só** quando normaliza (sem número a coluna não é tocada, nada é apagado) e a preencher `order.driver_phone` nos dois caminhos de sincronização. Os 20 registros de `drivers` já estão em conformidade; os pedidos antigos com `driver_phone` nulo se corrigem nos próximos syncs que trouxerem `driverId`.
 
 ### 8 — [L] Mergear as dependências de notificação
-- [ ] Acompanhar #226 (ETA_DELAY/parada) e #267 (canal interno) até merge pelo dono
+- [x] Acompanhar #226 (ETA_DELAY/parada) e #267 (canal interno) até merge pelo dono
 - **Evidência:** ambas mergeadas antes do Bloco 8
+  **Evidência:** #226 (`feat: avanco de parada, alerta ETA_DELAY e harness SQL do geo`) mergeada em 22/11/2026 13:27 e #267 (`feat: aviso de aproximacao tambem chega na equipe interna`) mergeada em 22/11/2026 13:27 — ambas antes do Bloco 8 deste plano (que começou em 26/11/2026, com a migration `messaging_foundation`).
 
 ### 9 — [x] ADR "Zapp como gateway único de WhatsApp"
 - [x] `docs/adr/006-zapp-gateway-mensageria.md` com contexto (A1–A14), decisão, consequências
