@@ -19,6 +19,7 @@ import {
   sendConfirmationNudges,
   sendScheduledReminders,
 } from "../_shared/messaging/auto-notices.ts";
+import { runMessagingOpsAlerts } from "../_shared/messaging/ops-alerts.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { requireCronCaller } from "../_shared/dispatcher.ts";
@@ -392,6 +393,14 @@ serve(async (req) => {
     const escalations = await sendConfirmationEscalations(supabase, now);
     if (escalations.alerted > 0) {
       logger.log(`[Guardian] Confirmacao (M2): ${escalations.alerted} de ${escalations.checked} pedido(s) sem resposta viraram alerta interno`);
+    }
+
+    // Etapas 129 e 141: teto de mensageria (80 %/100 %), taxa de falha,
+    // mensagem presa na fila e WhatsApp ligado sem credencial. Grava em `alerts`
+    // por conta propria e nunca duplica um alerta aberto.
+    const opsAlerts = await runMessagingOpsAlerts(supabase, now);
+    if (opsAlerts.created.length > 0) {
+      logger.log(`[Guardian] Mensageria: alerta(s) ${opsAlerts.created.join(", ")}`);
     }
 
     // Insert remaining new alerts (not handled individually above)

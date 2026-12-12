@@ -702,8 +702,14 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `_shared/messaging/inbound.test.ts` — 4 testes de opt-out; `zapp-callback/inbound-exec.ts:94` grava o opt-out
 
 ### 129 — [L] Custo e teto (Z5)
-- [ ] Custo por segmento → `messaging_usage`; 80 % alerta, 100 % bloqueia (exceto M8)
-- **Evidência:** simulação de teto atingido
+- [x] Custo por segmento → `messaging_usage`; 80 % alerta, 100 % bloqueia (exceto M8)
+- **Estado real:** custo por segmento entra em `messaging_usage` (`notify-driver.ts:559`,
+  `job-worker/message-fallback.ts:194`). O bloqueio em 100 % já existia em `dispatch.ts` (`orcamento_estourado`:
+  corta o SMS, o canal gratuito continua) e isenta os eventos de `RATE_LIMIT_EXEMPT_EVENTS` (M8). **O aviso de
+  80 % não existia:** entra em `_shared/messaging/ops-alerts.ts` (`budgetLevel`) e roda na varredura de
+  `check-driver-alerts`, criando `MESSAGING_BUDGET_WARNING` (80 %) ou `MESSAGING_BUDGET_EXCEEDED` (100 %)
+  sem duplicar alerta aberto.
+- **Evidência:** 4 testes de `ops-alerts.test.ts` (80 %, estouro, sem repetição, leitura de custo falhando)
 
 ### 130 — [L] Teste ponta a ponta do SMS
 - [ ] Envio, DLR, resposta e opt-out no número interno
@@ -763,8 +769,17 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** painel com dados do piloto
 
 ### 141 — [L][Z] Alertas operacionais
-- [ ] Zapp caído, falha > 20 %, teto de SMS 80/100 %, fila morta de callbacks
-- **Evidência:** cada alerta disparado em simulação
+- [x] Zapp caído, falha > 20 %, teto de SMS 80/100 %, fila morta de callbacks
+- **Estado real:** `_shared/messaging/ops-alerts.ts:runMessagingOpsAlerts` roda no cron de 2 min de
+  `check-driver-alerts` e cobre os quatro sinais: `MESSAGING_CHANNEL_DOWN` (provedor ligado em
+  `messaging_settings` sem `ZAPP_API_URL`/`ZAPP_API_KEY` — o caso real de hoje), `MESSAGING_FAILURE_RATE`
+  (>20 % de falhas em 60 min, com piso de 5 envios para não gritar com amostra de 1), teto 80/100 % (etapa 129)
+  e `MESSAGING_CALLBACK_STUCK` (linha `queued` há mais de 15 min). Cada tipo tem deduplicação por alerta
+  aberto + mês, então a varredura não repete aviso.
+- **Pendência (regra 8):** os cinco tipos são novos no enum `alert_type` →
+  `20261223120000_messaging_alert_types.sql` (só `ADD VALUE`) precisa de aprovação de DDL.
+- **Evidência:** 10 testes em `ops-alerts.test.ts`; `deno check --node-modules-dir=none` limpo no módulo
+  (os 2 erros de `contractVersion` em `check-driver-alerts/index.ts` são herdados do main)
 
 ### 142 — [L][Z] LGPD
 - [~] Telefone mascarado em log (`+55 41 9****-8888`), base legal registrada, retenção (etapa 84), exclusão a pedido do titular
