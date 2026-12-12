@@ -283,6 +283,13 @@ export const RATE_LIMIT_EXEMPT_EVENTS = [
 ] as const;
 
 /**
+ * Etapa 108: cancelamento avisa pelos dois canais da rota (SMS e WhatsApp) em
+ * vez de parar no primeiro que der certo — o motorista pode estar sem WhatsApp
+ * no momento em que o pedido cai.
+ */
+export const MULTI_CHANNEL_EVENTS = ["ORDER_CANCELLED"] as const;
+
+/**
  * Etapa 221: filtro PostgREST do teto por motorista.
  *
  * O teto compara telefone por sufixo (`endsWith` dos 11 ultimos digitos), entao a
