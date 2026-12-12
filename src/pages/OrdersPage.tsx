@@ -111,6 +111,12 @@ export function OrdersPage() {
     setNovoJaAberto(true);
     setNewOrderDialogOpen(true);
   }, []);
+  // UX-105: o FAB do mobile dispara a acao primaria da rota como evento, para
+  // nao acoplar o layout ao dialog desta pagina.
+  useEffect(() => {
+    document.addEventListener('lalamove:novo-pedido', abrirNovoPedido);
+    return () => document.removeEventListener('lalamove:novo-pedido', abrirNovoPedido);
+  }, [abrirNovoPedido]);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   const queryClient = useQueryClient();
