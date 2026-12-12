@@ -168,6 +168,12 @@ export const ERROR_CODES = {
   // Orçamento mensal de um provedor de mapas esgotado (`geo_budget.hard_stop`).
   // Distinto de RATE_LIMITED: aquele é "espere 1 minuto", este é "acabou o saldo".
   GEO_BUDGET_EXCEEDED: "GEO_BUDGET_EXCEEDED",
+  // Chamador sem permissao para a acao (403) e pedido malformado sem ser
+  // validacao de schema (400). Os dois eram usados como literal/cast em
+  // `bitrix24-sync` e `new-device-alert` e nao existiam aqui: o corpo de erro
+  // saia com `code: undefined`.
+  FORBIDDEN: "FORBIDDEN",
+  INVALID_REQUEST: "INVALID_REQUEST",
   INTERNAL_ERROR: "INTERNAL_ERROR",
 } as const;
 
