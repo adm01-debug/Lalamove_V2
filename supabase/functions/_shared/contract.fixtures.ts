@@ -80,6 +80,10 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
   // `action` pode chegar pela query: o payload validado é o input MESCLADO.
   "lalamove-api": { action: "fetch-order", orderId: "1234567890" },
   "lalamove-uapi": { action: "list-orders", limit: 20, last_id: "" },
+  "send-manual-message": {
+    order_id: "3f2b6d1e-0c4a-4d7a-9a1e-2b7c5d8e9f10",
+    text: "Portao 2 fechado, use a entrada de tras.",
+  },
 };
 
 /** Caso de falha por contrato: payload + campo que deve aparecer em `error.fields`. */
@@ -164,6 +168,10 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
     payload: { action: "list-orders", limit: "20" },
     field: "limit",
   },
+  "send-manual-message": {
+    payload: { ...VALID_PAYLOADS["send-manual-message"], order_id: 42 },
+    field: "order_id",
+  },
 };
 
 /**
@@ -238,6 +246,10 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   "lalamove-uapi": {
     payload: { action: "order-detail", order_uuid: "" },
     field: "order_uuid",
+  },
+  "send-manual-message": {
+    payload: { ...VALID_PAYLOADS["send-manual-message"], text: "   " },
+    field: "text",
   },
 };
 

@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Order } from './tipos';
 import { useOrderMessages, type OrderMessage } from '@/hooks/useOrderMessages';
 import { mascararTelefone } from './mascararTelefone';
+import { ManualMessageComposer } from './ManualMessageComposer';
 
 const ROTULO_CANAL: Record<string, string> = {
   whatsapp: 'WhatsApp',
@@ -127,6 +128,14 @@ export function CommunicationSection({ order }: { order: Order }) {
             <LinhaMensagem key={mensagem.id} mensagem={mensagem} />
           ))}
         </ul>
+      )}
+
+      {order.driverId ? (
+        <ManualMessageComposer orderId={order.id} driverName={order.driverName} />
+      ) : (
+        <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40">
+          Vincule o motorista ao pedido para escrever para ele por aqui.
+        </p>
       )}
     </div>
   );
