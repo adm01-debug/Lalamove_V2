@@ -24,6 +24,8 @@ import { corsFor } from "../_shared/cors.ts";
 import { requireCronCaller } from "../_shared/dispatcher.ts";
 import { pickAlertRuleRows } from "../_shared/alert-rule.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { runMessagingOpsAlerts } from "../_shared/messaging/ops-alerts.ts";
+import { dispatchAlertChannel } from "../_shared/messaging/ops-alert-channel.ts";
 
 // Default configuration values
 const DEFAULT_STOPPED_WARNING_MINUTES = 5;
@@ -397,6 +399,17 @@ serve(async (req) => {
     // Insert remaining new alerts (not handled individually above)
     if (alertsToCreate.length > 0) {
       await supabase.from('alerts').insert(alertsToCreate);
+    }
+
+    // Etapas 129 e 141: teto de mensageria (80 %/100 %), taxa de falha, mensagem
+    // presa na fila e WhatsApp ligado sem credencial. `onCreated` entrega cada
+    // alerta novo ao canal que a operacao ligou em `alert_configurations` — sem
+    // isso o alerta so existiria dentro do painel.
+    const opsAlerts = await runMessagingOpsAlerts(supabase, now, undefined, (draft) =>
+      dispatchAlertChannel(supabase, draft)
+    );
+    if (opsAlerts.created.length > 0) {
+      logger.log(`[Guardian] Mensageria: alerta(s) ${opsAlerts.created.join(', ')}`);
     }
 
     // Etapa 35: o 200 também leva `x-contract-version`.
