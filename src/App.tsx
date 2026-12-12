@@ -155,7 +155,7 @@ const AppContent = () => {
                     <Route element={<NavigationHistoryProvider><AppLayout /></NavigationHistoryProvider>}>
                       {/* Dashboard (item 51 — papel mínimo viewer) */}
                       <Route path="/" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/dashboard" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/dashboard" element={<Navigate to="/" replace />} />
                       
                       {/* Security routes - Admin only */}
                       <Route path="/security" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><SecurityDashboardPage /></SuspenseWrapper></ProtectedRoute>} />

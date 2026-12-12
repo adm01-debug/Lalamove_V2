@@ -16,7 +16,8 @@ function rotasDePagina(fonte: string): string[] {
     if (!m) continue;
     const path = m[1];
     if (path === '*') continue;
-    if (linha.includes('<Navigate')) continue;
+    // UX-019: a rota so redireciona quando o elemento e exatamente um <Navigate>.
+    if (/<Navigate\b/.test(linha)) continue;
     // So as rotas internas passam pelo AppLayout — /auth, /reset-password e
     // companhia ficam fora dele e nao tem cabecalho com titulo.
     if (!linha.includes('<ProtectedRoute')) continue;
