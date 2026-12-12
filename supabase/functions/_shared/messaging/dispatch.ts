@@ -41,6 +41,12 @@ export interface DriverSnapshot {
   hasActiveOrder: boolean;
   sendsInWindow: number;
   monthCostCents: number;
+  /**
+   * Etapa 128: nenhum SMS entregue a este numero ainda. O texto de saida
+   * ("responda SAIR") so vai na primeira mensagem, para nao repetir rodape em
+   * toda conversa.
+   */
+  firstSms?: boolean;
 }
 
 export type PlanAction = "send" | "shadow" | "suppress";
@@ -223,6 +229,24 @@ export interface DispatchInput extends PlanInput {
   clientMessageId: string;
 }
 
+export const SMS_OPT_OUT_FOOTER = " Responda SAIR para nao receber mais.";
+
+/**
+ * Etapa 128: instrucao de saida no primeiro SMS ao numero.
+ *
+ * Vai so na primeira mensagem (a base ja sabe se houve envio entregue) e nunca
+ * no WhatsApp, onde a conversa ja tem o proprio canal de resposta.
+ */
+function withOptOutFooter(
+  channel: MessageChannel,
+  text: string,
+  driver: DriverSnapshot,
+): string {
+  if (channel !== "sms" || driver.firstSms !== true) return text;
+  if (text.toUpperCase().includes("SAIR")) return text;
+  return `${text}${SMS_OPT_OUT_FOOTER}`;
+}
+
 async function sendOnce(
   channel: MessageChannel,
   text: string,
@@ -319,7 +343,11 @@ export async function dispatchDriverMessage(
       });
       break;
     }
-    const text = renderTemplate(template.body, input.variables as TemplateVars);
+    const text = withOptOutFooter(
+      channel,
+      renderTemplate(template.body, input.variables as TemplateVars),
+      input.driver,
+    );
     bodies[channel] = text;
     const attempt = await sendOnce(channel, text, input);
     attempts.push(attempt);

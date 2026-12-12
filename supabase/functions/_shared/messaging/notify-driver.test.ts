@@ -84,7 +84,7 @@ function fakeDb(spec: FakeSpec): FakeDb {
     // deno-lint-ignore no-explicit-any
     const q: any = {};
     const self = () => q;
-    for (const method of ["select", "eq", "in", "is", "gte", "order", "limit"]) {
+    for (const method of ["select", "eq", "in", "is", "gte", "order", "limit", "like"]) {
       q[method] = self;
     }
     q.insert = (payload: unknown) => {
@@ -469,7 +469,9 @@ const ASSIGNED_REQ = {
 };
 
 Deno.test("etapa 103: sem key o briefing M1 vence por menor key", async () => {
-  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES });
+  // `sends: count 1` = numero ja recebeu SMS antes (etapa 128): o rodape de
+  // saida nao entra e o teste continua medindo so a escolha do template.
+  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES, sends: { count: 1, data: null, error: null } });
   const result = await notifyDriver(db.client, ASSIGNED_REQ, {
     senders: { sms: () => Promise.resolve({ success: true }) },
   });
@@ -479,7 +481,7 @@ Deno.test("etapa 103: sem key o briefing M1 vence por menor key", async () => {
 });
 
 Deno.test("etapa 103: key+M3 e seq proprio disparam localizacao e contato", async () => {
-  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES });
+  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES, sends: { count: 1, data: null, error: null } });
   const result = await notifyDriver(
     db.client,
     { ...ASSIGNED_REQ, seq: 1, templateKey: "M3_LOCALIZACAO_CONTATO" },

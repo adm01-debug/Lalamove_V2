@@ -384,3 +384,28 @@ Deno.test("motorista sem telefone nao gera tentativa", () => {
   );
   assertEquals(plan.reason, "sem_telefone");
 });
+
+Deno.test("etapa 128: primeiro SMS ao numero leva o texto de saida", async () => {
+  const result = await dispatchDriverMessage({
+    ...input({ driver: { ...DRIVER, firstSms: true } }),
+    variables: VARS,
+    clientMessageId: "cmid-1",
+    senders: {
+      sms: () => Promise.resolve({ success: true, providerId: "sms-1" }),
+    },
+  });
+  assertEquals(result.sentChannel, "sms");
+  assertEquals(result.bodies?.sms?.includes("Responda SAIR"), true);
+});
+
+Deno.test("etapa 128: SMS seguinte nao repete o rodape", async () => {
+  const result = await dispatchDriverMessage({
+    ...input({ driver: { ...DRIVER, firstSms: false } }),
+    variables: VARS,
+    clientMessageId: "cmid-2",
+    senders: {
+      sms: () => Promise.resolve({ success: true, providerId: "sms-2" }),
+    },
+  });
+  assertEquals(result.bodies?.sms?.includes("SAIR"), false);
+});
