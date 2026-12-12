@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
-import { Bell, Clock, AlertCircle, AlertTriangle, Info, Shield, MapPin, PlugZap, X, Navigation, FileWarning, Wallet, MessageSquare } from 'lucide-react';
+import { Bell, Clock, AlertCircle, AlertTriangle, Info, Shield, MapPin, PlugZap, X, Navigation, FileWarning, Wallet, MessageSquare, UserMinus } from 'lucide-react';
 import { Alert, AlertType } from '@/types';
 
 export type GroupBy = 'none' | 'severity' | 'type' | 'time';
@@ -32,6 +32,7 @@ export const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   MESSAGING_FAILURE_RATE: AlertTriangle, MESSAGING_CALLBACK_STUCK: Clock,
   MESSAGING_CHANNEL_DOWN: PlugZap,
   OPERATOR_ATTENTION: MessageSquare,
+  DRIVER_OPT_OUT: UserMinus,
 };
 
 export const severityConfig = {
@@ -53,6 +54,7 @@ export const alertTypeLabels: Record<AlertType, string> = {
   MESSAGING_FAILURE_RATE: 'Falhas de Envio Acima do Normal', MESSAGING_CALLBACK_STUCK: 'Mensagem Presa na Fila',
   MESSAGING_CHANNEL_DOWN: 'Canal de WhatsApp Fora',
   OPERATOR_ATTENTION: 'Mensagem Aguardando Operador',
+  DRIVER_OPT_OUT: 'Motorista Pediu para Sair',
 };
 
 export function formatTimeAgo(date: Date): string {

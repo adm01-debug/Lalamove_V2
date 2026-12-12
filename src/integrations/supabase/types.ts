@@ -60,6 +60,7 @@ export type Database = {
         | "MESSAGING_CALLBACK_STUCK"
         | "MESSAGING_CHANNEL_DOWN"
         | "OPERATOR_ATTENTION"
+        | "DRIVER_OPT_OUT"
       app_role: "admin" | "manager" | "operator" | "viewer"
       approval_priority: "LOW" | "MEDIUM" | "HIGH" | "URGENT" | "CRITICAL"
       approval_status: "PENDING" | "APPROVED" | "REJECTED"
@@ -250,6 +251,7 @@ export const Constants = {
         "MESSAGING_CALLBACK_STUCK",
         "MESSAGING_CHANNEL_DOWN",
         "OPERATOR_ATTENTION",
+        "DRIVER_OPT_OUT",
       ],
       app_role: ["admin", "manager", "operator", "viewer"],
       approval_priority: ["LOW", "MEDIUM", "HIGH", "URGENT", "CRITICAL"],
