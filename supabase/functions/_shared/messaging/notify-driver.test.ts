@@ -84,7 +84,7 @@ function fakeDb(spec: FakeSpec): FakeDb {
     // deno-lint-ignore no-explicit-any
     const q: any = {};
     const self = () => q;
-    for (const method of ["select", "eq", "in", "is", "gte", "order", "limit"]) {
+    for (const method of ["select", "eq", "in", "is", "gte", "order", "limit", "like"]) {
       q[method] = self;
     }
     q.insert = (payload: unknown) => {
