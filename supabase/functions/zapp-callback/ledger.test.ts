@@ -15,6 +15,8 @@ interface Call {
  */
 function fakeClient(options: {
   selectResult?: Record<string, unknown> | null;
+  /** Resposta por tabela, quando o teste precisa de linhas diferentes por leitura. */
+  tableResults?: Record<string, Record<string, unknown> | null>;
   selectError?: QueryResult["error"];
   writeResult?: { data?: unknown; error?: QueryResult["error"] };
   calls: Call[];
@@ -45,7 +47,11 @@ function fakeClient(options: {
       order: () => self,
       limit: () => self,
       maybeSingle: async () => ({
-        data: options.selectError ? null : options.selectResult ?? null,
+        data: options.selectError
+          ? null
+          : options.tableResults && table in options.tableResults
+          ? options.tableResults[table]
+          : options.selectResult ?? null,
         error: options.selectError ?? null,
       }),
       single: async () => ({
@@ -223,6 +229,43 @@ Deno.test("erro do update e reportado, nao engolido", async () => {
   assertEquals(result.outcome, "ignored");
   assertEquals(result.reason, "update_falhou: boom");
 });
+Deno.test("etapa 112: resposta de pedido encerrado vai para o operador, sem carimbo", async () => {
+  const calls: Call[] = [];
+  const client = fakeClient({
+    selectResult: {
+      id: "msg-m4",
+      status: "delivered",
+      order_id: "ord-1",
+      driver_id: "drv-1",
+      stop_id: null,
+      event: "DRIVER_ARRIVED_PICKUP",
+      metadata: {},
+    },
+    tableResults: { lalamove_orders: { status: "COMPLETED" } },
+    writeResult: { data: { id: "in-3" }, error: null },
+    calls,
+  });
+  const write = parseCallback({ event: "message.inbound", message_id: "in-m4", text: "1" });
+  const result = await applyCallback({ client, write, senderPhone: "5541988887777" });
+
+  assertEquals(result.outcome, "inserted");
+  // Nada e aplicado no pedido: o motivo fica registrado e o aviso e a linha no inbox.
+  assertEquals(result.effects, []);
+  assertEquals(result.skipped?.some((s) => s.reason === "pedido_encerrado"), true);
+  assertEquals(
+    result.skipped?.some((s) => s.effect === "operator_badge:pedido_encerrado"),
+    true,
+  );
+  // Nada de carimbo em pedido que ja terminou.
+  const stamped = calls.find(
+    (c) => c.op === "update" && c.table === "lalamove_orders",
+  );
+  assertEquals(stamped, undefined);
+  // A resposta continua no historico da conversa, amarrada ao pedido.
+  const inbound = calls.find((c) => c.op === "insert" && c.table === "notification_messages");
+  assertEquals(inbound?.values?.order_id, "ord-1");
+});
+
 Deno.test("etapa 114: responder 1 ao M4 carimba a coleta no pedido", async () => {
   const calls: Call[] = [];
   const client = fakeClient({

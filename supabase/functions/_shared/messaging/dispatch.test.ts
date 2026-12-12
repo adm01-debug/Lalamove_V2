@@ -219,6 +219,8 @@ Deno.test("etapa 95: evento de chegada passa mesmo no limite", () => {
 Deno.test("Z5: teto do mes corta o SMS pago e mantem o WhatsApp", () => {
   const plan = planDriverMessage(
     input({
+      event: "DRIVER_ASSIGNED",
+      routes: [{ ...CANCEL_ROUTE, event: "DRIVER_ASSIGNED" }],
       settings: settings({ monthlyBudgetCents: 5000 }),
       driver: { ...DRIVER, monthCostCents: 5000 },
     }),
@@ -229,6 +231,8 @@ Deno.test("Z5: teto do mes corta o SMS pago e mantem o WhatsApp", () => {
 Deno.test("Z5: sem canal gratuito o envio para no teto", () => {
   const plan = planDriverMessage(
     input({
+      event: "DRIVER_ASSIGNED",
+      routes: [{ ...CANCEL_ROUTE, event: "DRIVER_ASSIGNED" }],
       settings: settings({ monthlyBudgetCents: 5000 }),
       templates: { sms: SMS_TEMPLATE },
       driver: { ...DRIVER, monthCostCents: 9000 },
@@ -236,6 +240,31 @@ Deno.test("Z5: sem canal gratuito o envio para no teto", () => {
   );
   assertEquals(plan.action, "suppress");
   assertEquals(plan.reason, "orcamento_estourado");
+});
+
+Deno.test("etapa 129: cancelamento sai mesmo com o teto do mes estourado", () => {
+  const plan = planDriverMessage(
+    input({
+      settings: settings({ monthlyBudgetCents: 5000 }),
+      templates: { sms: SMS_TEMPLATE },
+      driver: { ...DRIVER, monthCostCents: 9000 },
+    }),
+  );
+  // evento de seguranca: o SMS pago continua saindo
+  assertEquals(plan.action, "send");
+  assertEquals(plan.channels, ["sms"]);
+});
+
+Deno.test("etapa 129: teto continua cortando o canal pago dos outros eventos", () => {
+  const plan = planDriverMessage(
+    input({
+      event: "DRIVER_ASSIGNED",
+      routes: [{ ...CANCEL_ROUTE, event: "DRIVER_ASSIGNED" }],
+      settings: settings({ monthlyBudgetCents: 5000 }),
+      driver: { ...DRIVER, monthCostCents: 9000 },
+    }),
+  );
+  assertEquals(plan.channels, ["whatsapp"]);
 });
 
 Deno.test("etapa 77: evento sem template ativo nao inventa texto", () => {
@@ -327,4 +356,29 @@ Deno.test("motorista sem telefone nao gera tentativa", () => {
     input({ driver: { ...DRIVER, phone: null } }),
   );
   assertEquals(plan.reason, "sem_telefone");
+});
+
+Deno.test("etapa 128: primeiro SMS ao numero leva o texto de saida", async () => {
+  const result = await dispatchDriverMessage({
+    ...input({ driver: { ...DRIVER, firstSms: true } }),
+    variables: VARS,
+    clientMessageId: "cmid-1",
+    senders: {
+      sms: () => Promise.resolve({ success: true, providerId: "sms-1" }),
+    },
+  });
+  assertEquals(result.sentChannel, "sms");
+  assertEquals(result.bodies?.sms?.includes("Responda SAIR"), true);
+});
+
+Deno.test("etapa 128: SMS seguinte nao repete o rodape", async () => {
+  const result = await dispatchDriverMessage({
+    ...input({ driver: { ...DRIVER, firstSms: false } }),
+    variables: VARS,
+    clientMessageId: "cmid-2",
+    senders: {
+      sms: () => Promise.resolve({ success: true, providerId: "sms-2" }),
+    },
+  });
+  assertEquals(result.bodies?.sms?.includes("SAIR"), false);
 });

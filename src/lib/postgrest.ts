@@ -22,10 +22,10 @@ export function escapeIlike(value: string): string {
 /**
  * Monta um filtro `.or(...)` com `ilike` para vários campos.
  *
- * Retorna uma string no formato `campo1.ilike.%termo%,campo2.ilike.%termo%`.
+ * Retorna uma string no formato `campo1.ilike."%termo%",campo2.ilike."%termo%"`.
  * Cada valor é passado por `escapeIlike` antes de interpolar.
  */
 export function buildOrIlike(fields: string[], value: string): string {
-  const term = `%${escapeIlike(value)}%`;
+  const term = escapeIlike(value);
   return fields.map((f) => `${f}.ilike.${term}`).join(',');
 }

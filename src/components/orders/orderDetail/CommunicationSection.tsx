@@ -4,6 +4,7 @@ import type { Order } from './tipos';
 import { useOrderMessages, type OrderMessage } from '@/hooks/useOrderMessages';
 import { mascararTelefone } from './mascararTelefone';
 import { ManualMessageComposer } from './ManualMessageComposer';
+import { aguardandoOperador } from './aguardandoOperador';
 
 const ROTULO_CANAL: Record<string, string> = {
   whatsapp: 'WhatsApp',
@@ -92,6 +93,7 @@ export function CommunicationSection({ order }: { order: Order }) {
   const lista = mensagens ?? [];
   const custoTotal = lista.reduce((soma, m) => soma + (m.cost_cents ?? 0), 0);
   const falhas = lista.filter((m) => m.status === 'failed' || m.status === 'undelivered').length;
+  const esperando = aguardandoOperador(lista);
 
   return (
     <div className="glass-card p-4 rounded-lg">
@@ -100,6 +102,14 @@ export function CommunicationSection({ order }: { order: Order }) {
           <MessageSquare className="w-4 h-4" />
           Comunicação com o motorista
         </h3>
+        {esperando && (
+          <Badge
+            variant="outline"
+            className="text-xs py-0 px-1.5 bg-amber-500/15 text-amber-400 border-amber-500/30"
+          >
+            Aguardando operador
+          </Badge>
+        )}
         {lista.length > 0 && (
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>{lista.length} mensagem(ns)</span>
