@@ -1,5 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LedgerTab } from './messagingSettings/LedgerTab';
+import { MetricasTab } from './messagingSettings/MetricasTab';
 import { OptoutsTab } from './messagingSettings/OptoutsTab';
 import { ProvidersTab } from './messagingSettings/ProvidersTab';
 import { RoutesTab } from './messagingSettings/RoutesTab';
@@ -22,6 +23,7 @@ export default function MessagingSettingsPage() {
         <TabsList className="flex flex-wrap h-auto">
           <TabsTrigger value="provedores">Provedores</TabsTrigger>
           <TabsTrigger value="custo">Uso e custo</TabsTrigger>
+          <TabsTrigger value="metricas">Métricas</TabsTrigger>
           <TabsTrigger value="rotas">Rotas</TabsTrigger>
           <TabsTrigger value="templates">Templates</TabsTrigger>
           <TabsTrigger value="optouts">Opt-outs</TabsTrigger>
@@ -33,6 +35,9 @@ export default function MessagingSettingsPage() {
         </TabsContent>
         <TabsContent value="custo">
           <UsageTab />
+        </TabsContent>
+        <TabsContent value="metricas">
+          <MetricasTab />
         </TabsContent>
         <TabsContent value="rotas">
           <RoutesTab />

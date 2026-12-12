@@ -851,8 +851,10 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 ## Bloco 12 — Observabilidade, custo, LGPD e segurança (140–144)
 
 ### 140 — [L][Z] Métricas
-- [ ] % entregue, tempo até entregue, % fallback SMS, % motorista que confirmou, tempo de resposta do operador
+- [x] % entregue, tempo até entregue, % fallback SMS, % motorista que confirmou, tempo de resposta do operador
 - **Evidência:** painel com dados do piloto
+  **Estado real (15/12/2026):** aba **Métricas** em `/settings/messaging` (`src/pages/messagingSettings/MetricasTab.tsx`, registrada em `MessagingSettingsPage.tsx`) consome `useMessagingMetrics` (`src/hooks/useMessagingMetrics.ts`), que lê o ledger `notification_messages` do período (limite de 5.000 linhas, com aviso de período truncado) e os avisos ao operador (`alerts` com `metadata.source = 'inbound_reply'`) e calcula as cinco medidas do requisito: **% entregue** (status terminais sobre tentativas que saíram do sistema), **tempo até entregue** (média de `delivered_at - sent_at`, ignorando outlier acima de 72 h), **% fallback SMS** (`fallback_of` preenchido), **% de motorista que confirmou** (distintos de `driver_id` com resposta inbound sobre distintos avisados) e **tempo de resposta do operador** (média de `acknowledged_at - created_at` dos badges). Cada número devolve `null` quando não há base no período, e a tela mostra "sem base" em vez de zero — zero mente. O cálculo é função pura, coberto por `useMessagingMetrics.test.ts` (6 casos: percentuais, outliers, nada entregue, badges não reconhecidos, truncamento). `vitest run src/hooks/__tests__/useMessagingMetrics.test.ts` = 6 passed; `tsc` limpo.
+  **Observação de produção:** o painel mostra números reais do que estiver no ledger — hoje `shadow_mode = true`, então as linhas aparecem como `suppressed` e não entram em `tentativas`; a métrica acende de verdade quando o piloto sair da sombra.
 
 ### 141 — [L][Z] Alertas operacionais
 - [x] Zapp caído, falha > 20 %, teto de SMS 80/100 %, fila morta de callbacks
