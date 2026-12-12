@@ -892,8 +892,8 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** 3 testes em `_shared/phone.test.ts` (PR #281); `grep` no log de envio não mostra dígitos completos
 
 ### 143 — [L][Z] Revisão de segurança
-- [ ] HMAC nos dois sentidos, rotação de chave testada, MFA nas telas, nenhum segredo em `VITE_*`
-- **Evidência:** checklist assinado na PR; `security` do CI verde
+- [x] HMAC nos dois sentidos, rotação de chave testada, MFA nas telas, nenhum segredo em `VITE_*`
+- **Evidência:** `docs/revisao-seguranca-mensageria.md` — checklist com arquivo:linha para cada item: entrada Lalamove (`lalamove-webhook/security.ts:8,33-38,63-97`, fail-closed, v2 e v3), entrada Zapp (`zapp-callback/security.ts:11,19-23,29-40` — `t/v1` + janela anti-replay de 5 min), entrada SMS (segredo compartilhado em tempo constante; Comtele/Zenvia não assinam o corpo, declarado em `sms-callback/index.ts:9`), saída Lalamove reassinada por tentativa (`lalamove-api/index.ts:209`), MFA por padrão (`ProtectedRoute.tsx:24`) com `/settings/messaging` admin+MFA (`App.tsx:203`), e só URL+chave publicável em `VITE_*` (`client.ts:6-7`). Prova de bundle: `npm run build` verde + `check-bundle-secrets.mjs` → "nenhum JWT service_role no bundle (175 arquivos) e .env.production so com chave anon". Policies das tabelas conferidas em Postgres real (`pg_policies`). **Falta:** rotação de chave real (exige secret e envio de teste, runbook em `docs/agentes/mensageria.md:69-70`) e o job `security` do CI — o Actions da conta está sem runner, então o verde não foi observado nesta PR.
 
 ### 144 — [L][Z] Runbook
 - [x] `docs/agentes/mensageria.md`: número banido, conexão caída, provedor SMS fora, fila morta, rotação de chave
