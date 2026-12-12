@@ -24,6 +24,8 @@ import { corsFor } from "../_shared/cors.ts";
  * apenas em `suppliers` (sede) e `supplier_branches` (filial/CD).
  */
 interface ExternalTableConfig {
+  /** Tabela do espelho do Singu dentro do banco do Lalamove. */
+  table: string;
   /** Colunas reais da tabela, usadas em `select` e nos filtros `ilike`. */
   fields: string[];
   /** Colunas de texto pesquisáveis. */
@@ -32,26 +34,53 @@ interface ExternalTableConfig {
   addressFields: string[];
 }
 
+/**
+ * Cadastros espelhados do Singu_V2 (ver `singu-sync` e
+ * `20261214090000_espelho_cadastros_singu.sql`).
+ *
+ * As tabelas `ext_*` ficam no proprio banco do Lalamove, entao nao existe mais
+ * dependencia de `EXTERNAL_SUPABASE_URL`: a edge lia o banco de produto
+ * (Promo) e por isso `customers`, `carriers` e `contacts` respondiam como
+ * indisponiveis mesmo com dados no Singu.
+ */
 const EXTERNAL_TABLES: Record<string, ExternalTableConfig | undefined> = {
   companies: {
-    fields: ['id', 'name'],
-    searchFields: ['name'],
+    table: "ext_empresas",
+    fields: ["id", "nome", "razao_social", "cnpj", "website", "ramo_atividade", "status", "is_customer", "is_supplier", "is_carrier", "sincronizado_em"],
+    searchFields: ["nome", "razao_social", "cnpj"],
     addressFields: [],
   },
+  customers: {
+    table: "vw_cadastros_externos",
+    fields: ["id", "name", "trading_name", "razao_social", "cnpj", "website", "ramo_atividade", "status", "contact_name", "phone", "email", "city"],
+    searchFields: ["name", "trading_name", "razao_social", "cnpj"],
+    addressFields: ["city"],
+  },
   suppliers: {
-    fields: ['id', 'name', 'trading_name', 'address', 'state_uf', 'phone', 'email'],
-    searchFields: ['name', 'trading_name', 'address'],
-    // `address` já vem com cidade/UF/CEP ("... - São Paulo/SP - 04551-080");
-    // somar cidade e UF aqui duplicaria o final do endereço exibido.
-    addressFields: ['address'],
+    table: "vw_cadastros_externos",
+    fields: ["id", "name", "trading_name", "razao_social", "cnpj", "phone", "email", "categoria", "tipo_fornecedor", "prazo_entrega_medio", "tem_integracao"],
+    searchFields: ["name", "trading_name", "razao_social", "cnpj", "categoria"],
+    addressFields: ["city"],
   },
-  supplier_branches: {
-    // `supplier_id` e `is_active` alimentam a coluna Fornecedor e o selo de
-    // filial inativa; sem o id o painel não sabe de quem é o ponto de coleta.
-    fields: ['id', 'branch_name', 'address', 'city', 'state_uf', 'is_active', 'supplier_id'],
-    searchFields: ['branch_name', 'address'],
-    addressFields: ['address'],
+  carriers: {
+    table: "vw_cadastros_externos",
+    fields: ["id", "name", "trading_name", "razao_social", "cnpj", "phone", "email", "city", "tipo_transporte", "tipo_frete", "estados_atendidos", "cidades_atendidas", "transportadora_validada"],
+    searchFields: ["name", "trading_name", "razao_social", "cnpj", "tipo_transporte"],
+    addressFields: ["city"],
   },
+  contacts: {
+    table: "ext_contatos",
+    fields: ["id", "empresa_id", "nome", "cargo", "departamento", "email", "telefone", "whatsapp"],
+    searchFields: ["nome", "cargo", "departamento", "email"],
+    addressFields: [],
+  },
+};
+
+/** Papel correspondente na view, usado quando a tabela logica e a view. */
+const VIEW_ROLE: Record<string, string> = {
+  customers: "customer",
+  suppliers: "supplier",
+  carriers: "carrier",
 };
 
 serve(async (req) => {
@@ -62,18 +91,12 @@ serve(async (req) => {
   const authCheck = await requireRole(req, ['admin', 'manager', 'operator']);
   if (authCheck.error) return authCheck.error;
 
-  const externalUrl = Deno.env.get('EXTERNAL_SUPABASE_URL');
-  const externalKey = Deno.env.get('EXTERNAL_SUPABASE_SERVICE_ROLE_KEY');
-
-  if (!externalUrl || !externalKey) {
-    return new Response(
-      JSON.stringify({ error: 'Server configuration error: Missing external database credentials' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
-  }
+  const supabase = createClient(
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  );
 
   try {
-    const externalClient = createClient(externalUrl, externalKey);
     // Contrato de entrada (422 no formato único + versão v1/v2).
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("external-companies", contractVersion);
@@ -88,14 +111,13 @@ serve(async (req) => {
 
     const { action, ...params } = contract.data as { action: string } & Record<string, any>;
 
-    // Supported tables
     const ALLOWED_TABLES = ['companies', 'customers', 'suppliers', 'carriers', 'contacts', 'supplier_branches'] as const;
     type AllowedTable = typeof ALLOWED_TABLES[number];
 
     switch (action) {
       case 'list': {
         const { table = 'companies', search, limit = 50, offset = 0 } = params;
-        
+
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
           return new Response(
             JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
@@ -104,22 +126,22 @@ serve(async (req) => {
         }
 
         const listConfig = EXTERNAL_TABLES[table];
-        // Tabela prevista no contrato mas inexistente no banco de produto: lista
-        // vazia em vez de 500 — a página mostra "sem registros" e o operador segue.
+        // Tabela do contrato sem espelho no Singu: lista vazia em vez de 500.
         if (!listConfig) {
           return new Response(JSON.stringify({ data: [], count: 0, table, unavailable: true }), {
             headers: { ...corsFor(req), 'Content-Type': 'application/json' },
           });
         }
-
-        // Somente as colunas que a UI consome. `select('*')` trazia
-        // `api_credentials` de `suppliers` -- usuario, senha e token da API do
-        // fornecedor -- para o navegador de qualquer operator.
-        let query = externalClient
-          .from(table)
+        let query = supabase
+          .from(listConfig.table)
           .select(listConfig.fields.join(', '), { count: 'exact' })
           .range(offset, offset + limit - 1)
           .order('id', { ascending: true });
+
+        // A view mistura os tres papeis; sem o filtro a aba "Fornecedores"
+        // listaria clientes e transportadoras junto.
+        const role = VIEW_ROLE[table];
+        if (role) query = query.contains('papeis', [role]);
 
         if (search) {
           query = query.or(buildSearchFilter(listConfig, search));
@@ -128,33 +150,14 @@ serve(async (req) => {
         const { data, error, count } = await query;
         if (error) throw error;
 
-        const rows = (data ?? []).map(normalizeRow);
-        // Filial sem o nome do fornecedor aparece como "Matriz SP" solta na
-        // lista e o operador não sabe de quem é o ponto de coleta.
-        if (table === 'supplier_branches' && rows.length) {
-          const ownerIds = [...new Set(
-            (rows as any[]).map((row) => row.supplier_id).filter((id: unknown): id is string => typeof id === 'string' && id.length > 0),
-          )];
-          if (ownerIds.length) {
-            const { data: owners } = (await externalClient
-              .from('suppliers')
-              .select('id, name')
-              .in('id', ownerIds)) as { data: any[] | null };
-            const ownerNames = new Map<string, string>(
-              (owners ?? []).map((owner: any) => [owner.id, owner.name] as [string, string]),
-            );
-            for (const row of rows as any[]) row.supplier_name = ownerNames.get(row.supplier_id) ?? null;
-          }
-        }
-
-        return new Response(JSON.stringify({ data: rows, count, table }), {
+        return new Response(JSON.stringify({ data: (data ?? []).map(normalizeRow), count, table }), {
           headers: { ...corsFor(req), 'Content-Type': 'application/json' },
         });
       }
 
       case 'get': {
         const { table = 'companies', id } = params;
-        
+
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
           return new Response(
             JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
@@ -175,137 +178,53 @@ serve(async (req) => {
             headers: { ...corsFor(req), 'Content-Type': 'application/json' },
           });
         }
-
-        // Mesma allowlist de colunas do `list`: credencial de fornecedor nao
-        // sai para o navegador.
-        const { data, error } = await externalClient
-          .from(table)
+        const { data, error } = await supabase
+          .from(getConfig.table)
           .select(getConfig.fields.join(', '))
           .eq('id', id)
           .single();
 
         if (error) throw error;
 
-        return new Response(JSON.stringify({ data }), {
+        return new Response(JSON.stringify({ data: normalizeRow(data) }), {
           headers: { ...corsFor(req), 'Content-Type': 'application/json' },
         });
       }
 
       case 'search_address': {
-        // Busca unificada nos cadastros externos que têm endereço: sede do
-        // fornecedor e suas filiais (o CD é o ponto de coleta real do pedido).
+        // O Singu nao tem endereco por empresa/contato (so as extensoes de
+        // transportadora guardam UF/cidade). A busca devolve as cidades
+        // atendidas pelas transportadoras espelhadas.
         const { search, limit = 20 } = params;
-        
+
         if (!search || search.length < 2) {
           return new Response(JSON.stringify({ results: [] }), {
             headers: { ...corsFor(req), 'Content-Type': 'application/json' },
           });
         }
 
+        const terms = tokenizeSearch(search);
+        const { data: carriers } = (await supabase
+          .from('vw_cadastros_externos')
+          .select('id, name, cnpj, city, estados_atendidos, cidades_atendidas, tipo_transporte, tipo_frete')
+          .contains('papeis', ['carrier'])
+          .limit(SEARCH_SCAN_LIMIT)) as { data: any[] | null };
+
         const results: any[] = [];
-        const supplierConfig = EXTERNAL_TABLES.suppliers!;
-
-        // `select` montado em runtime perde a inferência do supabase-js (o retorno
-        // vira GenericStringError); as colunas vêm de EXTERNAL_TABLES.
-        const { data: suppliers } = (await externalClient
-          .from('suppliers')
-          .select(supplierConfig.fields.join(', '))
-          .or(buildSearchFilter(supplierConfig, search))
-          .limit(limit)) as { data: any[] | null };
-
-        for (const supplier of suppliers ?? []) {
-          const fullAddress = formatAddress(supplier, supplierConfig.addressFields);
-          // Registro sem endereço não serve para uma busca de endereço.
-          if (!fullAddress) continue;
+        for (const carrier of carriers ?? []) {
+          const places = [
+            ...(carrier.estados_atendidos ?? []),
+            ...(carrier.cidades_atendidas ?? []),
+            carrier.city,
+          ].filter((place): place is string => typeof place === 'string' && place.length > 0);
+          if (!matchesAllTerms({ places: places.join(' ') }, ['places'], terms)) continue;
           results.push({
-            ...normalizeRow(supplier),
-            source_table: 'suppliers',
-            display_name: supplier.name,
-            full_address: fullAddress,
+            ...carrier,
+            source_table: 'carriers',
+            display_name: carrier.name,
+            full_address: places.join(', '),
           });
-        }
-
-        const branchConfig = EXTERNAL_TABLES.supplier_branches!;
-        const supplierNames = new Map<string, string>(
-          (suppliers ?? []).map((s: any) => [s.id, s.name] as [string, string]),
-        );
-        const { data: branches } = (await externalClient
-          .from('supplier_branches')
-          .select([...branchConfig.fields, 'supplier_id'].join(', '))
-          .or(buildSearchFilter(branchConfig, search))
-          .limit(limit)) as { data: any[] | null };
-
-        // `suppliers` só trouxe quem casou com o termo buscado; a filial pode
-        // pertencer a um fornecedor que não casou. Sem isso o resultado aparece
-        // como "Matriz SP" e o operador não sabe de quem é o ponto de coleta.
-        const missingOwnerIds = [...new Set(
-          (branches ?? []).map((b: any) => b.supplier_id).filter((id: unknown): id is string => !!id && !supplierNames.has(id as string)),
-        )];
-        if (missingOwnerIds.length) {
-          const { data: owners } = (await externalClient
-            .from('suppliers')
-            .select('id, name')
-            .in('id', missingOwnerIds)) as { data: any[] | null };
-          for (const owner of owners ?? []) supplierNames.set(owner.id, owner.name);
-        }
-
-        for (const branch of branches ?? []) {
-          const fullAddress = formatAddress(branch, branchConfig.addressFields);
-          if (!fullAddress) continue;
-          const owner = branch.supplier_id ? supplierNames.get(branch.supplier_id) : undefined;
-          results.push({
-            ...normalizeRow(branch),
-            source_table: 'suppliers',
-            display_name: owner ? `${owner} — ${branch.branch_name}` : branch.branch_name,
-            full_address: fullAddress,
-          });
-        }
-
-        // O filtro acima exige o termo inteiro e com acento ("rua sao tome" nao
-        // acha "Rua São Tomé"). Quem digita no painel raramente acentua, entao
-        // quando nada casou varre as duas tabelas comparando sem acento e por
-        // termos separados. A varredura tambem completa o mapa de donos das
-        // filiais, que aqui vem inteiro.
-        if (results.length === 0) {
-          const terms = tokenizeSearch(search);
-
-          const { data: allSuppliers } = (await externalClient
-            .from('suppliers')
-            .select(supplierConfig.fields.join(', '))
-            .limit(SEARCH_SCAN_LIMIT)) as { data: any[] | null };
-
-          for (const supplier of allSuppliers ?? []) {
-            supplierNames.set(supplier.id, supplier.name);
-            const fullAddress = formatAddress(supplier, supplierConfig.addressFields);
-            if (!fullAddress) continue;
-            if (!matchesAllTerms(supplier, supplierConfig.searchFields, terms)) continue;
-            results.push({
-              ...normalizeRow(supplier),
-              source_table: 'suppliers',
-              display_name: supplier.name,
-              full_address: fullAddress,
-            });
-          }
-
-          const { data: allBranches } = (await externalClient
-            .from('supplier_branches')
-            .select([...branchConfig.fields, 'supplier_id'].join(', '))
-            .limit(SEARCH_SCAN_LIMIT)) as { data: any[] | null };
-
-          for (const branch of allBranches ?? []) {
-            const fullAddress = formatAddress(branch, branchConfig.addressFields);
-            if (!fullAddress) continue;
-            if (!matchesAllTerms(branch, branchConfig.searchFields, terms)) continue;
-            const owner = branch.supplier_id ? supplierNames.get(branch.supplier_id) : undefined;
-            results.push({
-              ...normalizeRow(branch),
-              source_table: 'suppliers',
-              display_name: owner ? `${owner} — ${branch.branch_name}` : branch.branch_name,
-              full_address: fullAddress,
-            });
-          }
-
-          if (results.length > limit) results.length = limit;
+          if (results.length >= limit) break;
         }
 
         return new Response(JSON.stringify({ results }), {
@@ -315,7 +234,7 @@ serve(async (req) => {
 
       case 'schema': {
         const { table = 'companies' } = params;
-        
+
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
           return new Response(
             JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
@@ -323,14 +242,8 @@ serve(async (req) => {
           );
         }
 
-        if (!EXTERNAL_TABLES[table]) {
-          return new Response(JSON.stringify({ columns: [], sample: [], table, unavailable: true }), {
-            headers: { ...corsFor(req), 'Content-Type': 'application/json' },
-          });
-        }
-
-        const { data, error } = await externalClient
-          .from(table)
+        const { data, error } = await supabase
+          .from(EXTERNAL_TABLES[table]?.table ?? 'ext_empresas')
           .select('*')
           .limit(3);
 
@@ -343,26 +256,25 @@ serve(async (req) => {
       }
 
       case 'stats': {
-        // Get counts for all tables
         const counts: Record<string, number> = {};
-        // Tabela prevista no contrato que não existe no banco de produto: o
-        // painel esconde a aba em vez de mostrar "sem registros" para sempre.
         const unavailable: string[] = [];
 
         for (const table of ALLOWED_TABLES) {
-          if (!EXTERNAL_TABLES[table]) {
+          const config = EXTERNAL_TABLES[table];
+          if (!config) {
             counts[table] = 0;
             unavailable.push(table);
             continue;
           }
-
-          const { count, error } = await externalClient
-            .from(table)
-            .select('*', { count: 'exact', head: true });
-          
-          if (!error) {
-            counts[table] = count ?? 0;
+          let query = supabase.from(config.table).select('*', { count: 'exact', head: true });
+          const role = VIEW_ROLE[table];
+          if (role) query = query.contains('papeis', [role]);
+          const { count, error } = await query;
+          if (error) {
+            unavailable.push(table);
+            continue;
           }
+          counts[table] = count ?? 0;
         }
 
         return new Response(JSON.stringify({ counts, unavailable }), {
