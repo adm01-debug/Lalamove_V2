@@ -18,6 +18,8 @@ export interface OrderMessage {
   read_at: string | null;
   failed_at: string | null;
   cost_cents: number | null;
+  /** Etapa 115: `metadata.reason` do ledger — `texto_livre` pede operador. */
+  reason?: string | null;
   occurred_at: string;
   createdAt: string;
 }
@@ -38,6 +40,7 @@ interface RawMessage {
   read_at: string | null;
   failed_at: string | null;
   cost_cents: number | null;
+  metadata: unknown;
   occurred_at: string;
   created_at: string;
 }
@@ -58,7 +61,7 @@ export function useOrderMessages(orderId: string | undefined, options?: { enable
       const { data, error } = await supabase
         .from('notification_messages')
         .select(
-          'id, event, direction, channel, status, role, template_key, body_preview, recipient_phone, error_code, sent_at, delivered_at, read_at, failed_at, cost_cents, occurred_at, created_at',
+          'id, event, direction, channel, status, role, template_key, body_preview, recipient_phone, error_code, sent_at, delivered_at, read_at, failed_at, cost_cents, metadata, occurred_at, created_at',
         )
         .eq('order_id', orderId as string)
         .order('occurred_at', { ascending: false })
@@ -82,6 +85,7 @@ export function useOrderMessages(orderId: string | undefined, options?: { enable
         read_at: m.read_at,
         failed_at: m.failed_at,
         cost_cents: m.cost_cents,
+        reason: ((m.metadata ?? {}) as { reason?: string }).reason ?? null,
         occurred_at: m.occurred_at,
         createdAt: m.created_at,
       }));

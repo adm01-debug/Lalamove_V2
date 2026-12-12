@@ -58,6 +58,13 @@ const BADGE_ALERT_TYPES: Record<string, { type: string; severity: string; title:
     severity: "WARNING",
     title: "Motorista recusou o pedido",
   },
+  // Etapa 115: o motorista escreveu algo que o robo nao entende. Alguem precisa
+  // ler e responder; o inbox sozinho nao avisa ninguem.
+  texto_livre: {
+    type: "OPERATOR_ATTENTION",
+    severity: "INFO",
+    title: "Mensagem do motorista aguardando operador",
+  },
 };
 
 async function applyMetadata(

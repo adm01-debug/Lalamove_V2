@@ -13,6 +13,7 @@ import {
   MapPin,
   FileWarning,
   Wallet,
+  MessageSquare,
 } from "lucide-react";
 
 export const alertTypeLabels: Record<string, string> = {
@@ -36,6 +37,7 @@ export const alertTypeLabels: Record<string, string> = {
   // Tipos que faltavam aqui: sem entrada o card mostrava o enum cru ao operador.
   DRIVER_ASSIGNED: 'Motorista atribuído ao pedido',
   DRIVER_NO_CONFIRMATION: 'Motorista não confirmou a coleta',
+  OPERATOR_ATTENTION: 'Mensagem do motorista aguardando operador',
 };
 export const alertTypeDescriptions: Record<string, string> = {
   DRIVER_BLOCKED: 'Notifica quando um motorista na blocklist é atribuído a um pedido',
@@ -57,6 +59,8 @@ export const alertTypeDescriptions: Record<string, string> = {
   DRIVER_ASSIGNED: 'Avisa quando um motorista é atribuído a um pedido',
   DRIVER_NO_CONFIRMATION:
     'Dispara quando o motorista não responde ao pedido de confirmação da coleta no prazo',
+  OPERATOR_ATTENTION:
+    'Avisa quando o motorista escreve algo que o piloto automático não entende e alguém precisa responder',
 };
 export const alertTypeIcons: Record<string, typeof Bell> = {
   DRIVER_BLOCKED: Zap,
@@ -77,6 +81,7 @@ export const alertTypeIcons: Record<string, typeof Bell> = {
   GEO_BUDGET_WARNING: Wallet,
   DRIVER_ASSIGNED: Bell,
   DRIVER_NO_CONFIRMATION: Clock,
+  OPERATOR_ATTENTION: MessageSquare,
 };
 export const channelIcons = {
   whatsapp: MessageCircle,

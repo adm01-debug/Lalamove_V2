@@ -163,6 +163,24 @@ Deno.test("etapa 114: foto sem parada fica no inbox, nao inventa comprovante", a
   assertEquals(writes.filter((w) => w.op === "insert").length, 0);
 });
 
+Deno.test("etapa 115: texto livre do motorista abre alerta aguardando operador", async () => {
+  const { client, writes } = fakeClient({});
+  const row = { ...ROW, text: "Preciso falar com alguem sobre a coleta" };
+  const plan = planInboundAction(classifyReply("DRIVER_ASSIGNED", row.text), {
+    orderId: row.orderId,
+    driverId: row.driverId,
+    hasDriverPosition: true,
+    stopId: null,
+    mediaUrl: null,
+  });
+  const result = await executeInboundPlan(client, plan, row);
+  assert(result.applied.includes("alert:OPERATOR_ATTENTION"));
+  const alerta = writes.find((w) => w.table === "alerts" && w.op === "insert");
+  assertEquals(alerta?.values.type, "OPERATOR_ATTENTION");
+  assertEquals(alerta?.values.message, row.text);
+  assertEquals(alerta?.values.order_id, row.orderId);
+});
+
 Deno.test("etapa 114: ultima resposta do motorista e carimbada", async () => {
   const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
   await executeInboundPlan(client, planFor("ORDER_SCHEDULED_REMINDER", "1"), ROW);
