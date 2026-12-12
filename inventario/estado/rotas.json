@@ -6,7 +6,7 @@
     "rotas_protegidas": 47,
     "rotas_com_mfa": 47,
     "itens_de_menu": 48,
-    "hooks_distintos": 194,
+    "hooks_distintos": 195,
     "problemas": 0
   },
   "rotas": [
@@ -2612,7 +2612,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAddNotificationOptout",
@@ -2621,6 +2621,10 @@
         {
           "nome": "useMessageTemplates",
           "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useMessagingMetrics",
+          "arquivo": "src/hooks/useMessagingMetrics.ts"
         },
         {
           "nome": "useMessagingSettings",
@@ -2671,6 +2675,7 @@
         "messaging_month_cost_cents"
       ],
       "tabelas": [
+        "alerts",
         "message_templates",
         "messaging_settings",
         "messaging_usage",
@@ -3735,6 +3740,12 @@
     },
     "useMessageTemplates": {
       "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
+    "useMessagingMetrics": {
+      "arquivo": "src/hooks/useMessagingMetrics.ts",
       "rotas": [
         "/settings/messaging"
       ]
