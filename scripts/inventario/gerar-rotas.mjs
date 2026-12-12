@@ -255,7 +255,8 @@ export function gerarRotas(raiz = RAIZ_PADRAO) {
   const problemas = [
     ...Object.keys(menu).filter((p) => !caminhos.has(p)).sort()
       .map((p) => ({ tipo: 'menu_sem_rota', id: p, detalhe: `item "${menu[p].rotulo}" do menu aponta para ${p}, que nao existe em ${ARQUIVO_ROTAS} (cai no NotFound)` })),
-    ...rotas.filter((r) => r.layout && !r.menu && !r.redireciona)
+    // UX-018: o 404 vive dentro do layout e nunca tem item de menu; rota coringa nao e problema.
+    ...rotas.filter((r) => r.layout && !r.menu && !r.redireciona && r.caminho !== '*')
       .map((r) => ({ tipo: 'rota_sem_menu', id: r.caminho, detalhe: `${r.componente ?? '?'} so e alcancavel por URL ou pela command palette: sem item em ${ARQUIVO_MENU}` })),
     ...rotas.filter((r) => r.componente && !r.arquivo && !r.redireciona)
       .map((r) => ({ tipo: 'rota_sem_arquivo', id: r.caminho, detalhe: `${r.componente} nao resolve em ${ARQUIVO_ROTAS}` })),

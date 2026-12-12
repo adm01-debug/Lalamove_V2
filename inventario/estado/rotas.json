@@ -14,7 +14,7 @@
       "caminho": "*",
       "componente": "NotFound",
       "arquivo": "src/pages/NotFound.tsx",
-      "layout": null,
+      "layout": "AppLayout",
       "protegida": false,
       "papel": null,
       "requer_mfa": false,
