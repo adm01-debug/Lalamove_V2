@@ -660,8 +660,9 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   `metadata.driver_pickup_confirmed_at` e a linha inbound nasce com `order_id`/`driver_id`).
 
 ### 115 — [L] Texto livre
-- [ ] Vai para a timeline e sinaliza "aguardando operador" (a conversa já está na fila do Zapp)
+- [x] Vai para a timeline e sinaliza "aguardando operador" (a conversa já está na fila do Zapp)
 - **Evidência:** badge no pedido
+  **Estado real (13/12/2026):** a resposta em texto livre já entra no ledger como `MESSAGE_INBOUND` (aparece na aba Comunicação, etapa 131) e o plano de efeitos só devolvia `operator_badge` com reason `texto_livre`, que caía em `skipped: badge_no_inbox` — o aviso morria no log. Agora o cabeçalho da aba Comunicação mostra o badge **"Aguardando operador"** enquanto a última palavra da conversa for do motorista, e o badge sai sozinho quando a operação responde (mensagem `MANUAL` da etapa 132 ou qualquer envio do motor). Decisão pura em `src/components/orders/orderDetail/aguardandoOperador.ts`, comparando por data (não pela ordem da lista), com 4 testes em `aguardandoOperador.test.ts`. A conversa em si continua na fila do Zapp, como o requisito pede — nenhum alerta novo é criado. **Sem DDL.**
 
 ### 116 — [L] Mídia recebida
 - [x] Foto como comprovante → `lalamove_stop_proofs` (pendente de validação); avaria → anexo do incidente
