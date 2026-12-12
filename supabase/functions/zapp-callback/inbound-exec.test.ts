@@ -68,6 +68,7 @@ function planFor(event: string, text: string, row: InboundRow = ROW) {
     hasDriverPosition: !!row.position,
     stopId: row.stopId,
     mediaUrl: row.mediaUrl,
+    event,
   });
 }
 
@@ -100,13 +101,61 @@ Deno.test("etapa 114: problema vira incidente do motorista", async () => {
     planFor("DRIVER_ARRIVED_PICKUP", row.text),
     row,
   );
-  assert(result.applied.includes("incident:DAMAGE"));
+  assert(result.applied.some((a) => a.startsWith("incident:DAMAGE")));
   const incident = writes.find((w) => w.table === "driver_incidents");
   assertEquals(incident?.values.driver_id, "drv-1");
   assertEquals(incident?.values.severity, "HIGH");
   assertEquals(incident?.values.reported_by, "whatsapp");
   // Problema ja aparece na tela de incidentes: nao duplica alerta.
   assertEquals(writes.filter((w) => w.table === "alerts").length, 0);
+});
+
+Deno.test("etapa 110: resposta do M10 grava o motivo no pedido", async () => {
+  const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
+  const row = { ...ROW, text: "2 problema no veiculo" };
+  const result = await executeInboundPlan(
+    client,
+    planFor("ETA_DELAY", row.text),
+    row,
+  );
+  assert(result.applied.includes("incident:DAMAGE:com_motivo"));
+  const patch = writes.find((w) => w.table === "lalamove_orders" && w.op === "update");
+  const metadata = patch?.values.metadata as Record<string, unknown>;
+  assertEquals(typeof metadata.driver_problem_note, "string");
+  assert(String(metadata.driver_problem_note).includes("problema no veiculo"));
+});
+
+Deno.test("etapa 110: motivo do motorista nao sobrescreve o que ja foi registrado", async () => {
+  const { client, writes } = fakeClient({
+    selects: { lalamove_orders: { metadata: { driver_problem_note: "transito na BR-116" } } },
+  });
+  const row = { ...ROW, text: "2 furou o pneu" };
+  const result = await executeInboundPlan(client, planFor("ETA_DELAY", row.text), row);
+  // O carimbo e "primeira vez": a explicacao original continua valendo.
+  assert(result.applied.includes("incident:DAMAGE:motivo_preservado"));
+  const patch = writes.find((w) => w.table === "lalamove_orders" && w.op === "update");
+  assertEquals(patch, undefined);
+});
+
+Deno.test("etapa 110: opcao 3 do M10 (endereco) vira OTHER com motivo", async () => {
+  const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
+  const row = { ...ROW, text: "3" };
+  const result = await executeInboundPlan(client, planFor("ETA_DELAY", row.text), row);
+  assert(result.applied.includes("incident:OTHER:com_motivo"));
+  const patch = writes.find((w) => w.table === "lalamove_orders" && w.op === "update");
+  const metadata = patch?.values.metadata as Record<string, unknown>;
+  assert(String(metadata.driver_problem_note).includes("problema no endereco"));
+});
+
+Deno.test("etapa 110: desvio responde 1 e grava o motivo do transito", async () => {
+  const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
+  const row = { ...ROW, text: "1" };
+  const result = await executeInboundPlan(client, planFor("ROUTE_DEVIATION", "1"), row);
+  // Opcao 1 nao e incidente: e o motivo declarado ("transito") no pedido.
+  assert(result.applied.includes("order_note:driver_problem_note"));
+  const patch = writes.find((w) => w.table === "lalamove_orders" && w.op === "update");
+  const metadata = patch?.values.metadata as Record<string, unknown>;
+  assertEquals(metadata.driver_problem_note, "transito");
 });
 
 Deno.test("etapa 114: sem posicao conhecida nao inventa evento de rastreio", async () => {

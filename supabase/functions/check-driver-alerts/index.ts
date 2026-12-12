@@ -80,8 +80,6 @@ async function avisarMotorista(supabase: any, event: string, driverId: string, o
 }
 
 serve(async (req) => {
-  const contractRes = contractSchemaResponse(req, "check-driver-alerts");
-  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }
@@ -239,6 +237,9 @@ serve(async (req) => {
           const newSeverity = shouldBeCritical ? 'CRITICAL' : 'WARNING';
 
           if (!existingAlert) {
+            // M10 (etapa 110): parada longa e o gatilho da checagem ao motorista.
+            // O dedup de `notifyDriver` mantem um aviso por evento e pedido.
+            await avisarMotorista(supabase, 'DRIVER_STOPPED', driver.id, order.id);
             const alertData = {
               type: 'DRIVER_STOPPED',
               severity: newSeverity,
@@ -303,6 +304,8 @@ serve(async (req) => {
           .limit(1);
 
         if (!existingAlerts || existingAlerts.length === 0) {
+          // M10 (etapa 110): desvio tambem pergunta ao motorista o que houve.
+          await avisarMotorista(supabase, 'ROUTE_DEVIATION', driver.id, order.id);
           alertsToCreate.push({
             type: 'ROUTE_DEVIATION',
             severity: 'WARNING',

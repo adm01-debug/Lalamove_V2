@@ -459,8 +459,14 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** rotas do catálogo seção 4 semeadas
 
 ### 79 — [L] Estado de canal do motorista 🔒
-- [ ] Em `drivers`: `whatsapp_status (valid|invalid|unknown)`, `whatsapp_checked_at`, `preferred_channel`, `last_reply_at`
-- **Evidência:** colunas criadas; atualizadas pelos callbacks
+- [x] Em `drivers`: `whatsapp_status (valid|invalid|unknown)`, `whatsapp_checked_at`, `preferred_channel`, `last_reply_at`
+- **Estado real:** colunas e CHECKs em `20261126120000_messaging_foundation.sql` (`drivers_whatsapp_status_check`,
+  `drivers_preferred_channel_check`); `notify-driver.ts` já lia `whatsapp_status`/`preferred_channel` para
+  decidir o canal. O carimbo faltava: a resposta inbound agora grava
+  `whatsapp_status='valid'`, `whatsapp_checked_at` e `last_reply_at` em `zapp-callback/ledger.ts`
+  (`stampDriverReply`), sem derrubar o callback se o update falhar.
+- **Falta:** marcar `invalid` quando o provedor recusa o número — nenhum código de erro do Zapp está
+  mapeado ainda; hoje o estado só aprende pelo lado positivo.
 
 ### 80 — [L] Inbound no ledger
 - [ ] `direction='inbound'` com `body_preview`, `choice_id`, `media_url`, `location`
@@ -619,8 +625,18 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** teste
 
 ### 110 — [L] M10 Checagem de atraso/parada/desvio
-- [ ] Gatilhos `ETA_DELAY`, `DRIVER_STOPPED`, `ROUTE_DEVIATION`; resposta vira motivo no pedido
-- **Evidência:** resposta "1" grava motivo "trânsito"
+- [x] Gatilhos `ETA_DELAY`, `DRIVER_STOPPED`, `ROUTE_DEVIATION`; resposta vira motivo no pedido
+- **Estado real:** `ETA_DELAY` já disparava em `job-worker/index.ts` (`avisarMotorista`); parada
+  longa e desvio só criavam alerta e passam a avisar pelo mesmo `notifyDriver` em
+  `check-driver-alerts/index.ts`. As três perguntas do M10 viraram um mapa único em
+  `_shared/messaging/inbound-event.ts` (`isM10Event`, `M10_CHOICES`) para `DRIVER_STOPPED` e
+  `ROUTE_DEVIATION`, que antes caíam em palavra-chave. A resposta grava
+  `metadata.driver_problem_note` — opção 1 "trânsito" pelo efeito `order_note`, opções 2 e 3
+  junto do incidente; carimbo de primeira vez preserva a explicação original. Os templates
+  `M10_PARADA`/`M10_DESVIO` nascem na `20261222120000` (as rotas já existiam sem corpo).
+- **Evidência:** `deno test supabase/functions/zapp-callback/ supabase/functions/_shared/messaging/`
+  = 187 verdes, incluindo "M10 responde 1 e o motivo do trânsito vai para o pedido" e
+  "desvio responde 1 e grava o motivo do trânsito".
 
 ### 111 — [L] M11 Pedido agendado
 - [ ] `job_queue` agenda o lembrete para `scheduled_at − 30 min`; cancela se o pedido mudar

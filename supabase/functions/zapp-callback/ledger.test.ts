@@ -152,6 +152,27 @@ Deno.test("inbound conhecido grava linha nova com in_reply_to", async () => {
   assertEquals(meta.in_reply_to, "msg-1");
 });
 
+Deno.test("etapa 79: resposta do motorista marca o WhatsApp como valido", async () => {
+  const calls: Call[] = [];
+  const client = fakeClient({
+    selectResult: { id: "msg-1", status: "delivered", driver_id: "drv-9" },
+    writeResult: { data: { id: "in-1" }, error: null },
+    calls,
+  });
+  const write = parseCallback({
+    event: "message.inbound",
+    message_id: "inbound-pm-79",
+    client_message_id: "cm-79",
+    text: "1",
+  });
+  const result = await applyCallback({ client, write, senderPhone: "5541999998888" });
+  assertEquals(result.outcome, "inserted");
+  const stamp = calls.find((c) => c.op === "update" && c.table === "drivers");
+  assertEquals(stamp?.filters.id, "drv-9");
+  assertEquals(stamp?.values?.whatsapp_status, "valid");
+  assertEquals(typeof stamp?.values?.last_reply_at, "string");
+});
+
 Deno.test("inbound repetido (unique violation) vira duplicate", async () => {
   const calls: Call[] = [];
   const client = fakeClient({
