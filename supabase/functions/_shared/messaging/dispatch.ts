@@ -10,6 +10,7 @@
  */
 
 import {
+  BUDGET_EXEMPT_EVENTS,
   DRIVER_RATE_LIMIT,
   findRoute,
   isInQuietHours,
@@ -147,7 +148,11 @@ export function planDriverMessage(input: PlanInput): MessagePlan {
   let channels = orderByPreference(available, driver.preferredChannel);
 
   // Z5: teto mensal. Estourou, corta o canal pago — o gratuito continua.
+  // Etapa 108: cancelamento nao entra no corte, senao o motorista segue viagem.
+  const exemptFromBudget = (BUDGET_EXEMPT_EVENTS as readonly string[])
+    .includes(event);
   if (
+    !exemptFromBudget &&
     settings.monthlyBudgetCents > 0 &&
     driver.monthCostCents >= settings.monthlyBudgetCents
   ) {

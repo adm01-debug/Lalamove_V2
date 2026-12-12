@@ -219,6 +219,8 @@ Deno.test("etapa 95: evento de chegada passa mesmo no limite", () => {
 Deno.test("Z5: teto do mes corta o SMS pago e mantem o WhatsApp", () => {
   const plan = planDriverMessage(
     input({
+      event: "DRIVER_CONFIRMATION_DUE",
+      routes: [{ ...CANCEL_ROUTE, event: "DRIVER_CONFIRMATION_DUE" }],
       settings: settings({ monthlyBudgetCents: 5000 }),
       driver: { ...DRIVER, monthCostCents: 5000 },
     }),
@@ -229,6 +231,8 @@ Deno.test("Z5: teto do mes corta o SMS pago e mantem o WhatsApp", () => {
 Deno.test("Z5: sem canal gratuito o envio para no teto", () => {
   const plan = planDriverMessage(
     input({
+      event: "DRIVER_CONFIRMATION_DUE",
+      routes: [{ ...CANCEL_ROUTE, event: "DRIVER_CONFIRMATION_DUE" }],
       settings: settings({ monthlyBudgetCents: 5000 }),
       templates: { sms: SMS_TEMPLATE },
       driver: { ...DRIVER, monthCostCents: 9000 },
@@ -236,6 +240,17 @@ Deno.test("Z5: sem canal gratuito o envio para no teto", () => {
   );
   assertEquals(plan.action, "suppress");
   assertEquals(plan.reason, "orcamento_estourado");
+});
+
+Deno.test("etapa 108: cancelamento ignora o teto e manda WhatsApp e SMS", () => {
+  const plan = planDriverMessage(
+    input({
+      settings: settings({ monthlyBudgetCents: 5000 }),
+      driver: { ...DRIVER, monthCostCents: 9000 },
+    }),
+  );
+  assert(["send", "shadow"].includes(plan.action));
+  assertEquals([...(plan.channels ?? [])].sort(), ["sms", "whatsapp"]);
 });
 
 Deno.test("etapa 77: evento sem template ativo nao inventa texto", () => {

@@ -590,7 +590,7 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `lalamove-webhook` `ORDER_EDITED` → `notifyDriverEvent` com `change_summary` gerado por `describeOrderChanges` (paradas atualizadas e novo valor); sem resumo descritível o aviso não é disparado (texto com placeholder não resolvido é pior que silêncio). **Falta:** envio real e o diff completo de endereço/contato/horário (hoje o payload só traz `stops` e `priceBreakdown`).
 
 ### 108 — [~] M8 Cancelamento
-- [~] SMS + WhatsApp em paralelo, ignora teto de custo
+- [x] SMS + WhatsApp em paralelo, ignora teto de custo (`BUDGET_EXEMPT_EVENTS` em `_shared/messaging/router.ts`; teste `etapa 108: cancelamento ignora o teto`)
 - **Evidência:** `lalamove-webhook` `ORDER_CANCELLED` → `notifyDriverEvent`; rota de produção `ORDER_CANCELLED = sms,whatsapp` (Z3). **Limite conhecido:** `sms_provider = none` em produção filtra o SMS e o aviso sai só por WhatsApp quando o Zapp tiver token; e o teto mensal (Z5) ainda corta o SMS — "ignora teto" para o M8 não está implementado.
 
 ### 109 — [L] M9 Lembrete de comprovante
