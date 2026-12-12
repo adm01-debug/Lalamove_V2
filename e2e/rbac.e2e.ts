@@ -39,13 +39,13 @@ test.describe('RBAC — acesso não autenticado', () => {
     await expect(page.getByRole('link', { name: /Ir para Dashboard/i })).toBeVisible();
   });
 
-  test('rota inexistente exibe página 404', async ({ page }) => {
+  test('rota inexistente segue o default-deny', async ({ page }) => {
     await page.goto('/rota-que-nao-existe-xyz');
-    // A NotFound é pública; não deve vazar conteúdo protegido nem quebrar.
-    // Etapa 196: asserção de conteúdo real — antes só checava `body` visível,
-    // então a tela de erro do ErrorBoundary passava como se fosse o 404.
-    await expect(page.getByRole('heading', { name: /404|not found|página não encontrada/i }).first()).toBeVisible();
-    await expect(page.getByText(/Ops! Algo deu errado/i)).toHaveCount(0);
+    // UX-018 moveu a 404 para dentro do AppLayout (para manter cabeçalho, menu e
+    // breadcrumb). Para quem está deslogado, uma rota inexistente cai no mesmo
+    // default-deny de qualquer rota protegida: nada de conteúdo vaza. A tela de
+    // 404 com atalhos é verificada no bloco autenticado abaixo.
+    await expectRedirectToAuth(page);
     await expect(page).not.toHaveURL(/\/security|\/roles/);
   });
 });
@@ -75,5 +75,20 @@ test.describe('RBAC — usuário autenticado', () => {
     // aguardamos o menu lateral autenticado renderizar.
     await expect(page.getByRole('link', { name: 'Dashboard' }).first()).toBeVisible({ timeout: 20_000 });
     await expect(page).not.toHaveURL(/\/auth/);
+  });
+
+  test('rota inexistente autenticada exibe a página 404 dentro do layout', async ({ page }) => {
+    const session = getInjectedSession();
+    test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
+
+    await restoreSession(page, session!);
+    await page.goto('/rota-que-nao-existe-xyz');
+    // Etapa 196: asserção de conteúdo real — antes só checava `body` visível,
+    // então a tela de erro do ErrorBoundary passava como se fosse o 404.
+    await expect(page.getByRole('heading', { name: /404|not found|página não encontrada/i }).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/Ops! Algo deu errado/i)).toHaveCount(0);
+    await expect(page).not.toHaveURL(/\/security|\/roles/);
+    // UX-018: a 404 vive dentro do AppLayout, então o menu segue disponível.
+    await expect(page.getByRole('link', { name: 'Dashboard' }).first()).toBeVisible();
   });
 });
