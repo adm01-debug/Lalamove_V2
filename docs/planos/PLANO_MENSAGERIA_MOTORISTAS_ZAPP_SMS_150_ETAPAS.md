@@ -459,8 +459,14 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** rotas do catálogo seção 4 semeadas
 
 ### 79 — [L] Estado de canal do motorista 🔒
-- [ ] Em `drivers`: `whatsapp_status (valid|invalid|unknown)`, `whatsapp_checked_at`, `preferred_channel`, `last_reply_at`
-- **Evidência:** colunas criadas; atualizadas pelos callbacks
+- [x] Em `drivers`: `whatsapp_status (valid|invalid|unknown)`, `whatsapp_checked_at`, `preferred_channel`, `last_reply_at`
+- **Estado real:** colunas e CHECKs em `20261126120000_messaging_foundation.sql` (`drivers_whatsapp_status_check`,
+  `drivers_preferred_channel_check`); `notify-driver.ts` já lia `whatsapp_status`/`preferred_channel` para
+  decidir o canal. O carimbo faltava: a resposta inbound agora grava
+  `whatsapp_status='valid'`, `whatsapp_checked_at` e `last_reply_at` em `zapp-callback/ledger.ts`
+  (`stampDriverReply`), sem derrubar o callback se o update falhar.
+- **Falta:** marcar `invalid` quando o provedor recusa o número — nenhum código de erro do Zapp está
+  mapeado ainda; hoje o estado só aprende pelo lado positivo.
 
 ### 80 — [L] Inbound no ledger
 - [ ] `direction='inbound'` com `body_preview`, `choice_id`, `media_url`, `location`
