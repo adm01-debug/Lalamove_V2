@@ -87,11 +87,15 @@ serve(async (req) => {
   const semPermissao = await requireCronCaller(req);
   if (semPermissao) return semPermissao;
 
+  // A versao do contrato precisa existir no `catch` para o erro sair no
+  // formato unico (422/500 com `x-contract-version`); declarada dentro do
+  // `try` ela ficava fora de escopo e o tratamento de erro estourava.
+  const contractVersion = resolveContractVersion(req);
+
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     // Contrato de entrada (formato único de erro 422 + versão v1/v2):
     // supabase/functions/_shared/contract.ts e _shared/schemas.ts.
-    const contractVersion = resolveContractVersion(req);
     trackContractUsage("check-driver-alerts", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
     if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
