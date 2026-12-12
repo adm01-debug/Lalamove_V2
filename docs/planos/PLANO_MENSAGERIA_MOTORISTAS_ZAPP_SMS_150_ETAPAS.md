@@ -169,8 +169,10 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   `docs/agentes/regras-dominio.md` > "Alertas e notificações"
 
 ### 10 — [L][Z] Mapa de responsabilidades por repositório
-- [ ] Registrar neste plano e no `AGENTS.md` do Zapp (seção de integrações) o que cada lado faz
-- **Evidência:** seções existentes nos dois repos
+- [~] Registrar neste plano e no `AGENTS.md` do Zapp (seção de integrações) o que cada lado faz
+- **Evidência:** `docs/integracoes/zapp-lalamove.md` (tabela "Quem faz o quê", 12 assuntos com dono e
+  tabela onde vive) + ponteiro em `AGENTS.md` > Serviços > Notificações. **Falta:** a seção equivalente no
+  `AGENTS.md` do **Zapp Web V2** — é outro repositório, fora deste checkout.
 
 ## Bloco 1 — Contrato Lalamove ⇄ Zapp (11–20)
 
@@ -460,17 +462,32 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `notification_status_transition_allowed(from,to)` na mesma migration é `IMMUTABLE` e testável sem tabela: `('sent','delivered')` → true, `('read','sent')` → false. Implementação em `nextStatus()` de `zapp-callback/payload.ts` (teste `nextStatus nao ressuscita mensagem falhada`). **Falta:** merge/aplicação da migration e o teste SQL em Postgres descartável.
 
 ### 75 — [L] `messaging_settings` (linha única) 🔒
-- [ ] `whatsapp_provider (zapp|evolution|off)`, `sms_provider`, `sms_fallback_after_min`, `monthly_budget_cents`, `quiet_hours_by_role jsonb`, `pilot_mode`, `shadow_mode`
+- [x] `whatsapp_provider (zapp|evolution|off)`, `sms_provider`, `sms_fallback_after_min`, `monthly_budget_cents`, `quiet_hours_by_role jsonb`, `pilot_mode`, `shadow_mode`
 - **Evidência:** linha seed criada; RLS admin
+  **Estado real (27/12/2026):** `20261126120000_messaging_foundation.sql:23-44` cria a tabela com as 8
+  colunas exatamente nesses nomes, `id boolean PRIMARY KEY CHECK (id)` para garantir linha única,
+  `INSERT ... ON CONFLICT DO NOTHING` no default e RLS em `:193`. A tela `Configurações → Mensageria`
+  (`src/pages/messagingSettings/`) lê e grava a mesma linha.
 
 ### 76 — [L] `message_templates` 🔒
-- [ ] `key, event, role, channel, version, body, variables text[], is_active, updated_by`
-- [ ] Variante SMS separada (≤ 160 caracteres)
+- [x] `key, event, role, channel, version, body, variables text[], is_active, updated_by`
+- [x] Variante SMS separada (≤ 160 caracteres)
 - **Evidência:** migration aplicada
+  **Estado real (27/12/2026):** `20261126120000_messaging_foundation.sql:49-72` — todas as colunas do
+  plano mais `max_length` (é o que segura o SMS em 160), `UNIQUE (key, channel, version)` e índice parcial
+  `message_templates_active_key_idx` garantindo **uma** versão ativa por chave+canal. A variante SMS é
+  linha própria (`channel='sms'`), não texto no mesmo corpo.
 
 ### 77 — [L] Seed dos templates M1–M12
-- [ ] Textos aprovados pelo dono para WhatsApp e SMS
-- **Evidência:** 24 linhas (12 eventos × 2 canais)
+- [x] Textos aprovados pelo dono para WhatsApp e SMS
+- **Evidência:** 28 linhas (14 chaves × 2 canais)
+  **Estado real (27/12/2026):** o seed está em `20261126120000_messaging_foundation.sql:264+` e em
+  `20261222120000` (corpo dos M10, que antes existiam como rota sem texto). São **14 chaves**
+  (`M1_BRIEFING_ATRIBUICAO`, `M2_CONFIRMACAO_PRAZO`, `M3_LOCALIZACAO_CONTATO`, `M4_CHEGADA_COLETA`,
+  `M5_POS_COLETA`, `M6_MULTIPARADAS`, `M7_PEDIDO_EDITADO`, `M8_CANCELAMENTO`, `M9_LEMBRETE_COMPROVANTE`,
+  `M10_CHECAGEM`, `M10_PARADA`, `M10_DESVIO`, `M11_AGENDADO`, `M12_ENCERRAMENTO`) × 2 canais = 28 linhas;
+  o plano falava em 12 eventos porque o M10 virou três perguntas. Todo texto é editável na tela
+  `Configurações → Templates`, então ajuste de redação é operação, não migration.
 
 ### 78 — [L] Rotas evento × papel 🔒
 - [x] `notification_routes`: `event, role, channels text[] (ordem), fallback_after_min, requires_reply, reply_timeout_min, is_enabled`
@@ -681,8 +698,18 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   "desvio responde 1 e grava o motivo do trânsito".
 
 ### 111 — [L] M11 Pedido agendado
-- [ ] `job_queue` agenda o lembrete para `scheduled_at − 30 min`; cancela se o pedido mudar
-- **Evidência:** job criado e executado no horário
+- [x] Lembrete para `scheduled_at − 30 min`, cancelado se o pedido mudar
+- **Evidência:** `auto-notices.test.ts` — 4 casos (avisa uma vez, segunda passada não repete, pedido
+  cancelado/concluído/coletado/sem motorista não avisa, janela `now .. now+30min`)
+- **Decisão de implementação (27/12/2026):** o plano pedia um job em `job_queue` por pedido; o que existe
+  é uma varredura no cron de 2 min (`sendScheduledReminders`, `_shared/messaging/auto-notices.ts:71`,
+  chamada em `check-driver-alerts/index.ts:382`) que busca pedidos com `scheduled_at` dentro de
+  `now .. now+30min`. Escolha consciente: (1) não cria uma linha de fila por pedido agendado, o que
+  poluiria `job_queue` e exigiria cancelamento em cada edição/cancelamento; (2) o cron de 2 min já roda
+  para o M2/M6, então a janela de 30 min garante o aviso **antes** do horário mesmo com uma rodada perdida;
+  (3) a trava de duplicidade é o ledger (`client_message_id` determinístico) + `ORDER_SCHEDULED_REMINDER`
+  já enviado, não o job. Trocar por `job_queue` agora só adicionaria estado para cancelar — sem ganho de
+  pontualidade real.
 
 ### 112 — [x] M12 Encerramento
 - [x] `COMPLETED`: agradecimento; fecha a correlação para respostas posteriores irem só à fila humana

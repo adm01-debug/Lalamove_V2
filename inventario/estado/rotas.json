@@ -1694,7 +1694,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 43,
       "hooks": [
         {
           "nome": "useDirtyTracker",
@@ -1751,6 +1751,7 @@
         "lalamove-api"
       ],
       "rpcs": [
+        "listar_operadores_mensagem",
         "upsert_runtime_error"
       ],
       "tabelas": [
