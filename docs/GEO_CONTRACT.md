@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Contrato de dados do motor geo
 
 O motor geo (`geo_evaluate_tracking` → `geo_emit_event` → `alerts` + `job_queue`) **não
@@ -120,7 +119,9 @@ ORDER BY triggered_at DESC;
 
 `last_updated` parado há mais de 2 min num pedido `ON_GOING` significa que **o produtor
 de posição parou**, não o motor geo.
-=======
+
+---
+
 # Contrato de posição — UAPI → Lalamove_V2
 
 Este documento é o **contrato** entre o projeto que produz a posição do motorista
@@ -308,4 +309,3 @@ UPSERT da UAPI — confira `last_updated` antes de investigar o trigger.
 - `supabase/migrations/20261121194500_geo_jobs_scheduler.sql` — cron de `eta_refresh` / `route_plan`
 - `supabase/functions/job-worker/index.ts:420,567` — `processRoutePlan`, `processEtaRefresh`
 - `docs/GEO_PROVIDERS.md`, `docs/GOOGLE_MAPS.md`, `docs/MAPBOX.md`
->>>>>>> 19bc3bf (fix: escopo da migration de ETA_DELAY e contrato de posicao da UAPI (etapas 44/50/41))
