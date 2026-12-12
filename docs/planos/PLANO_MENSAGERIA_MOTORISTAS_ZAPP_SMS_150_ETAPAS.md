@@ -824,6 +824,7 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 
 <<<<<<< HEAD
 ### 128 — [L] Opt-out por SMS
+<<<<<<< HEAD
 - [x] "SAIR" → `notification_optouts`; texto de saída no 1º SMS ao número (`withOptOutFooter` + `isFirstSmsToPhone` em `_shared/messaging/dispatch.ts`/`notify-driver.ts`; rodapé `Responda SAIR para nao receber mais.` sem repetir nas mensagens seguintes)
 - **Estado real (09/12/2026):** o reconhecimento (`isOptOutKeyword`, `classifyInbound` → `intent: "optout"`, com CANCELAR de fora de propósito) **e a gravação** já existem: `planInboundAction` devolve o efeito e `zapp-callback/inbound-exec.ts` grava em `notification_optouts` (ignora duplicata, pula sem telefone) — inclusive para a resposta que agora chega por SMS (etapa 127), porque o efeito é o mesmo. O leitor `is_phone_opted_out()` já barra o envio em `send-notification:413` e a aba Opt-outs da etapa 136 faz o CRUD.
   **Falta:** o rodapé de saída no **primeiro** SMS ao número ("responda SAIR para nao receber mais"). Não há sufixo de opt-out em `buildSmsBody`/`composeSmsText`, e "primeiro SMS" exige consultar se já houve envio para aquele telefone — por isso ficou fora desta leva.
@@ -836,6 +837,11 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Estado anterior (09/12/2026):** o reconhecimento (`isOptOutKeyword`, `classifyInbound` -> `intent: "optout"`, com CANCELAR de fora de proposito) e a gravacao ja existiam: `planInboundAction` devolve o efeito e `zapp-callback/inbound-exec.ts` grava em `notification_optouts` (ignora duplicata, pula sem telefone), inclusive para a resposta que chega por SMS (etapa 127). O leitor `is_phone_opted_out()` barra o envio em `send-notification:413` e a aba Opt-outs da etapa 136 faz o CRUD.
 - **Evidencia:** `_shared/messaging/dispatch.test.ts:363-383` (rodape no 1o SMS, ausente no seguinte); `_shared/messaging/inbound.test.ts:94-130` (4 testes de opt-out); `zapp-callback/inbound-exec.ts:94` grava o opt-out; `deno test supabase/functions/_shared/messaging/` = 141 passed (16/12/2026).
 >>>>>>> origin/copilot/feat-optout-primeiro-sms-261216-1100
+=======
+- [x] "SAIR" → `notification_optouts`; texto de saída no 1º SMS ao número
+- **Estado real (15/12/2026):** as duas pontas estão entregues. A gravação: `planInboundAction` devolve o efeito e `zapp-callback/inbound-exec.ts` grava em `notification_optouts` (ignora duplicata, pula sem telefone) — inclusive para a resposta que chega por SMS (etapa 127), porque o efeito é o mesmo; `is_phone_opted_out()` barra o envio em `send-notification:413` e a aba Opt-outs da etapa 136 faz o CRUD. O rodapé: `dispatch.ts` exporta `OPT_OUT_FOOTER` ("Para nao receber avisos responda SAIR.") e só anexa ao SMS quando `driver.hasReceivedSms` é falso; quem conta o histórico é `driverSnapshot` (`notify-driver.ts`), com `count` em `notification_messages` do motorista, `direction=outbound`, `channel=sms`. Texto ASCII de propósito: acento joga o SMS para UCS-2 e dobra o custo (etapa 124).
+- **Evidência:** `inbound.test.ts` — 4 testes de opt-out; `zapp-callback/inbound-exec.ts:94` grava o opt-out; `dispatch.test.ts` — "etapa 128: o primeiro SMS ao motorista leva o aviso de SAIR" e "SMS seguinte nao repete o rodape de opt-out"; `deno test supabase/functions/_shared/messaging/` = 141 passed
+>>>>>>> origin/copilot/feat-aviso-optout-sms-261215-1100
 
 ### 129 — [L] Custo e teto (Z5)
 - [x] Custo por segmento → `messaging_usage`; 80 % alerta, 100 % bloqueia (exceto M8)
