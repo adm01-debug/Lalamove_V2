@@ -8,6 +8,7 @@ import {
   breadcrumbDoPath,
   segmentoDePath,
   rotaPorPath,
+  ALIASES_DE_ROTA,
 } from '../route-config';
 import { sectionConfig } from '@/components/ui/breadcrumb-config';
 
@@ -22,9 +23,12 @@ const ROTAS_PUBLICAS = [
 
 function rotasInternasDoApp(): string[] {
   const fonte = readFileSync(join(process.cwd(), 'src/App.tsx'), 'utf8');
+  // UX-019: alias (ex.: /dashboard) e <Navigate replace>, nao rota propria —
+  // ele vive em ALIASES_DE_ROTA e nao precisa de entrada no routeConfig.
+  const aliases = Object.keys(ALIASES_DE_ROTA);
   return [...fonte.matchAll(/path="([^"]*)"/g)]
     .map((m) => m[1])
-    .filter((p) => p !== '*' && !ROTAS_PUBLICAS.includes(p));
+    .filter((p) => p !== '*' && !ROTAS_PUBLICAS.includes(p) && !aliases.includes(p));
 }
 
 describe('route-config e a fonte unica das rotas (UX-001 / UX-005 / UX-041)', () => {

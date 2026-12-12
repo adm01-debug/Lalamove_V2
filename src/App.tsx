@@ -155,7 +155,8 @@ const AppContent = () => {
                     <Route element={<NavigationHistoryProvider><AppLayout /></NavigationHistoryProvider>}>
                       {/* Dashboard (item 51 — papel mínimo viewer) */}
                       <Route path="/" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/dashboard" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
+                      {/* UX-019 — /dashboard é alias legado: redireciona para a rota canônica */}
+                      <Route path="/dashboard" element={<Navigate to="/" replace />} />
                       
                       {/* Security routes - Admin only */}
                       <Route path="/security" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><SecurityDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
@@ -213,7 +214,7 @@ const AppContent = () => {
                       <Route path="/lalamove-operacoes" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><LalamoveOperationsPage /></SuspenseWrapper></ProtectedRoute>} />
 
                     </Route>
-                    
+
                     <Route path="*" element={<SuspenseWrapper><NotFound /></SuspenseWrapper>} />
                   </Routes>
                 </OverlayStackProvider>

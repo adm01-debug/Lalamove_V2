@@ -98,7 +98,21 @@ export function SmartBreadcrumbs({
     const added = toggleFavoritePage(location.pathname, currentPageInfo.label);
     setIsFav(added);
     setFavoritePages(getFavoritePages());
-    toast.success(added ? 'Página adicionada aos favoritos' : 'Página removida dos favoritos');
+    toast.success(added ? 'Página adicionada aos favoritos' : 'Página removida dos favoritos', {
+      // UX-131: desfazer só faz sentido ao remover; ao adicionar o próprio
+      // botão já desfaz.
+      duration: 8000,
+      action: added
+        ? undefined
+        : {
+            label: 'Desfazer',
+            onClick: () => {
+              toggleFavoritePage(location.pathname, currentPageInfo.label);
+              setIsFav(true);
+              setFavoritePages(getFavoritePages());
+            },
+          },
+    });
   };
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);

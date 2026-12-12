@@ -19,23 +19,35 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 export function HeaderNotifications() {
   const navigate = useNavigate();
   const { data: alerts = [], isLoading: alertsLoading } = useActiveAlerts();
-  const { dismissMutation, markAsReadMutation } = useAlertActions();
+  const { dismissMutation, restoreMutation, markAsReadMutation, markAsUnreadMutation } = useAlertActions();
 
   const unreadCount = alerts.filter(a => !a.isRead).length;
 
   const handleDismissAlert = useCallback(
     (alertId: string) => {
       dismissMutation.mutate(alertId);
-      toast.success('Alerta dispensado');
+      toast.success('Alerta dispensado', {
+        duration: 8000,
+        action: { label: 'Desfazer', onClick: () => restoreMutation.mutate(alertId) },
+      });
     },
-    [dismissMutation],
+    [dismissMutation, restoreMutation],
   );
 
   const handleMarkAsRead = useCallback(
     (alertId: string) => {
       markAsReadMutation.mutate(alertId);
+      toast.success('Alerta marcado como lido', {
+        duration: 8000,
+        action: {
+          label: 'Desfazer',
+          onClick: () => {
+            markAsUnreadMutation.mutate(alertId);
+          },
+        },
+      });
     },
-    [markAsReadMutation],
+    [markAsReadMutation, markAsUnreadMutation],
   );
 
   return (
