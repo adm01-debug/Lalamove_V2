@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push em main e dispatch manual — roda onde secret privilegiado é permitido
-#   prova: o RBAC autenticado funciona por papel (admin e viewer); sem as credenciais E2E_* o passo de conferência falha, nunca passa em falso
+#   prova: o RBAC autenticado funciona por papel (admin, manager, operator e viewer); sem as credenciais E2E_* o passo de conferência falha, nunca passa em falso
 #   falha: o run fica vermelho; verde aqui significa que a suíte autenticada rodou de fato
 #   avisa: o autor do push em main pelo run vermelho
 name: E2E autenticado por papel
@@ -44,6 +44,10 @@ jobs:
         env:
           E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
           E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+          E2E_MANAGER_EMAIL: ${{ secrets.E2E_MANAGER_EMAIL }}
+          E2E_MANAGER_PASSWORD: ${{ secrets.E2E_MANAGER_PASSWORD }}
+          E2E_OPERATOR_EMAIL: ${{ secrets.E2E_OPERATOR_EMAIL }}
+          E2E_OPERATOR_PASSWORD: ${{ secrets.E2E_OPERATOR_PASSWORD }}
           E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
           E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
       - name: Run E2E tests
@@ -54,6 +58,10 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
           E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+          E2E_MANAGER_EMAIL: ${{ secrets.E2E_MANAGER_EMAIL }}
+          E2E_MANAGER_PASSWORD: ${{ secrets.E2E_MANAGER_PASSWORD }}
+          E2E_OPERATOR_EMAIL: ${{ secrets.E2E_OPERATOR_EMAIL }}
+          E2E_OPERATOR_PASSWORD: ${{ secrets.E2E_OPERATOR_PASSWORD }}
           E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
           E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
       - name: Redigir relatorio antes do upload
