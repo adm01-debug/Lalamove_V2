@@ -283,6 +283,17 @@ Deno.test("etapa 129: teto continua cortando o canal pago dos outros eventos", (
   assertEquals(plan.channels, ["whatsapp"]);
 });
 
+Deno.test("etapa 108: cancelamento ignora o teto e manda WhatsApp e SMS", () => {
+  const plan = planDriverMessage(
+    input({
+      settings: settings({ monthlyBudgetCents: 5000 }),
+      driver: { ...DRIVER, monthCostCents: 9000 },
+    }),
+  );
+  assert(["send", "shadow"].includes(plan.action));
+  assertEquals([...(plan.channels ?? [])].sort(), ["sms", "whatsapp"]);
+});
+
 Deno.test("etapa 77: evento sem template ativo nao inventa texto", () => {
   const plan = planDriverMessage(input({ templates: {} }));
   assertEquals(plan.action, "suppress");
