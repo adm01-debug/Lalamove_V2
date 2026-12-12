@@ -84,7 +84,7 @@ function fakeDb(spec: FakeSpec): FakeDb {
     // deno-lint-ignore no-explicit-any
     const q: any = {};
     const self = () => q;
-    for (const method of ["select", "eq", "in", "is", "gte", "order", "limit"]) {
+    for (const method of ["select", "eq", "in", "is", "gte", "order", "limit", "like"]) {
       q[method] = self;
     }
     q.insert = (payload: unknown) => {
@@ -302,4 +302,76 @@ Deno.test("erro de leitura do motorista nao derruba o chamador", async () => {
   const result = await notifyDriver(db.client, REQ);
   assertEquals(result.outcome, "ignored");
   assertEquals(result.reason, "erro_ao_ler_motorista");
+});
+
+const ASSIGNED_TEMPLATES = {
+  data: [
+    {
+      key: "M1_BRIEFING_ATRIBUICAO",
+      event: "DRIVER_ASSIGNED",
+      role: "driver",
+      channel: "sms",
+      version: 1,
+      body: "Briefing {{order_number}}",
+      variables: ["order_number"],
+      max_length: 160,
+    },
+    {
+      key: "M3_LOCALIZACAO_CONTATO",
+      event: "DRIVER_ASSIGNED",
+      role: "driver",
+      channel: "sms",
+      version: 1,
+      body: "Local {{pickup_location_link}} contato {{pickup_contact}}",
+      variables: ["pickup_location_link", "pickup_contact"],
+      max_length: 160,
+    },
+  ],
+  error: null,
+};
+
+const ASSIGNED_ROUTES = {
+  data: [{
+    event: "DRIVER_ASSIGNED",
+    role: "driver",
+    channels: ["sms"],
+    fallback_after_min: 0,
+    requires_reply: false,
+    reply_timeout_min: 0,
+    is_enabled: true,
+  }],
+  error: null,
+};
+
+const ASSIGNED_REQ = {
+  event: "DRIVER_ASSIGNED",
+  driverId: "3f0d6c4e-0000-0000-0000-000000000001",
+  orderId: "9c1f0000-0000-0000-0000-000000000002",
+  variables: { order_number: "ABC-123", pickup_contact: "Maria", pickup_location_link: "https://maps/x" },
+};
+
+Deno.test("etapa 103: sem key o briefing M1 vence por menor key", async () => {
+  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES });
+  const result = await notifyDriver(db.client, ASSIGNED_REQ, {
+    senders: { sms: () => Promise.resolve({ success: true }) },
+  });
+  assertEquals(result.outcome, "sent");
+  const update = db.writes.find((w) => w.op === "update");
+  assertEquals(update?.payload.body_preview, "Briefing ABC-123");
+});
+
+Deno.test("etapa 103: key+M3 e seq proprio disparam localizacao e contato", async () => {
+  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES });
+  const result = await notifyDriver(
+    db.client,
+    { ...ASSIGNED_REQ, seq: 1, templateKey: "M3_LOCALIZACAO_CONTATO" },
+    { senders: { sms: () => Promise.resolve({ success: true }) } },
+  );
+  assertEquals(result.outcome, "sent");
+  const insert = db.writes.find((w) => w.table === "notification_messages" && w.op === "insert");
+  // O ledger tem de separar M1 de M3: sem `seq` o segundo cai como repeticao.
+  assert(String(insert?.payload.client_message_id).endsWith("|1"));
+  const update = db.writes.find((w) => w.op === "update");
+  assertEquals(update?.payload.template_key, "M3_LOCALIZACAO_CONTATO");
+  assertEquals(update?.payload.body_preview, "Local https://maps/x contato Maria");
 });

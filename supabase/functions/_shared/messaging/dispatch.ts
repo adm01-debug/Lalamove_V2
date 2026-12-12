@@ -39,6 +39,12 @@ export interface DriverSnapshot {
   hasActiveOrder: boolean;
   sendsInWindow: number;
   monthCostCents: number;
+  /**
+   * Etapa 128: nenhum SMS entregue a este numero ainda. O texto de saida
+   * ("responda SAIR") so vai na primeira mensagem, para nao repetir rodape em
+   * toda conversa.
+   */
+  firstSms?: boolean;
 }
 
 export type PlanAction = "send" | "shadow" | "suppress";
@@ -72,8 +78,15 @@ export interface PlanInput {
   now: Date;
 }
 
-/** Z9: janela por papel; papel sem janela configurada nao tem silencio. */
-function quietWindowFor(
+/**
+ * Etapa 129: eventos que continuam saindo com o teto do mes estourado.
+ *
+ * Sao os avisos em que ficar calado custa mais que a mensagem: o cancelamento
+ * (M8) evita o motorista sair para uma coleta que nao existe mais.
+ */
+export const BUDGET_EXEMPT_EVENTS = ["ORDER_CANCELLED"] as const;
+
+/** Z9: janela por papel; papel sem janela configurada nao tem silencio. */function quietWindowFor(
   settings: MessagingSettings,
   role: MessageRole,
 ): QuietHours | null {
@@ -147,7 +160,13 @@ export function planDriverMessage(input: PlanInput): MessagePlan {
   let channels = orderByPreference(available, driver.preferredChannel);
 
   // Z5: teto mensal. Estourou, corta o canal pago — o gratuito continua.
+  // Etapa 129: cancelamento (M8) e evento de seguranca — o motorista nao pode
+  // seguir para a coleta. Teto nao cala esse aviso; o custo dele e menor que o
+  // custo de um motorista indo buscar carga cancelada.
+  const exemptFromBudget = (BUDGET_EXEMPT_EVENTS as readonly string[])
+    .includes(event);
   if (
+    !exemptFromBudget &&
     settings.monthlyBudgetCents > 0 &&
     driver.monthCostCents >= settings.monthlyBudgetCents
   ) {
@@ -203,6 +222,24 @@ export interface DispatchInput extends PlanInput {
   variables: MessagingVars;
   /** Etapa 89: id estavel do evento, casa o DLR do provedor com o ledger. */
   clientMessageId: string;
+}
+
+export const SMS_OPT_OUT_FOOTER = " Responda SAIR para nao receber mais.";
+
+/**
+ * Etapa 128: instrucao de saida no primeiro SMS ao numero.
+ *
+ * Vai so na primeira mensagem (a base ja sabe se houve envio entregue) e nunca
+ * no WhatsApp, onde a conversa ja tem o proprio canal de resposta.
+ */
+function withOptOutFooter(
+  channel: MessageChannel,
+  text: string,
+  driver: DriverSnapshot,
+): string {
+  if (channel !== "sms" || driver.firstSms !== true) return text;
+  if (text.toUpperCase().includes("SAIR")) return text;
+  return `${text}${SMS_OPT_OUT_FOOTER}`;
 }
 
 async function sendOnce(
@@ -295,7 +332,11 @@ export async function dispatchDriverMessage(
       });
       break;
     }
-    const text = renderTemplate(template.body, input.variables as TemplateVars);
+    const text = withOptOutFooter(
+      channel,
+      renderTemplate(template.body, input.variables as TemplateVars),
+      input.driver,
+    );
     bodies[channel] = text;
     const attempt = await sendOnce(channel, text, input);
     attempts.push(attempt);
