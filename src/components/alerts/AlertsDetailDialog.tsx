@@ -9,6 +9,7 @@ import {
   Navigation,
   PlugZap,
   Shield,
+  UserMinus,
   Wallet,
   X,
 } from 'lucide-react';
@@ -48,6 +49,7 @@ const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   GEO_BUDGET_WARNING: Wallet,
   DRIVER_ASSIGNED: Bell,
   DRIVER_NO_CONFIRMATION: Clock,
+  DRIVER_OPT_OUT: UserMinus,
 };
 
 interface AlertsDetailDialogProps {

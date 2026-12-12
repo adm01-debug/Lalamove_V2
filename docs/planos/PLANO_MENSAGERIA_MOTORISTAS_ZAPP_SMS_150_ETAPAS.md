@@ -669,14 +669,25 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `classifyInboundMedia` em `_shared/messaging/inbound.ts` + `inbound-actions.ts` (etapa 116): foto sem texto vira `stop_proof` quando há parada; sem parada vira badge `media_avaria`/`media_comprovante`; texto com foto mantém o intent. 49 passed em `_shared/messaging/` (PR #281).
 
 ### 117 — [x] Opt-out do motorista
-- [x] Callback `contact.optout` → `notification_optouts` + alerta interno (`DRIVER_OPT_OUT` em `inbound-exec.ts`, migration `20261222090000`)
+- [x] Callback `contact.optout` → `notification_optouts` + alerta interno
 - **Estado real:** o reconhecimento do pedido de saída está feito e testado
   (`isOptOutKeyword`/`classifyInbound` → `intent: "optout"`, PR #281); a tabela e a RLS
   existem desde `20261123200000_optout_and_tracking_end.sql` e o leitor
-  `is_phone_opted_out()` já é chamado no `send-notification:413`. Falta o evento
-  `contact.optout` do `zapp-callback` (PR #283) gravar a linha e abrir o alerta interno —
-  os dois lados são DDL/edge da #283, não código novo deste PR.
-- **Evidência:** `_shared/messaging/inbound.test.ts` — testes "SAIR e PARAR sao pedido de descadastro" e "CANCELAR nao descadastra"
+  `is_phone_opted_out()` já é chamado no `send-notification`. O que faltava — a operação
+  saber na hora — está em `zapp-callback/inbound-exec.ts`: ao gravar em
+  `notification_optouts`, `openOptOutAlert` abre um alerta `DRIVER_OPT_OUT` (WARNING) com
+  `order_id`/`driver_id`, telefone **mascarado** por `maskPhone`, `metadata.source =
+  "inbound_optout"`, `reason = "optout"` e o texto truncado em 200 caracteres. Um alerta
+  aberto por número é a trava: a segunda resposta "SAIR" do mesmo telefone não abre outro
+  (consulta os últimos 50 alertas do tipo e compara `metadata.phone` + `is_dismissed`).
+  O alerta é best-effort: falhar nele nunca derruba o inbound — o opt-out já valeu e a
+  resposta só registra o sufixo `:alerta_falhou`. Tipo no enum `alert_type` pela migration
+  `20261222090000_alert_type_driver_opt_out.sql` (só `ADD VALUE`), com rótulo, ícone
+  (`UserMinus`) e descrição em `alertConfigCard/constantes.ts`, `useAlertGrouping.ts`,
+  `AlertsDetailDialog.tsx` e no union de `integrations/supabase/types.ts` — sem isso o
+  painel mostraria o enum cru ao operador.
+- **Evidência:** `zapp-callback/inbound-exec.test.ts` e `ledger.test.ts` cobrem opt-out com e
+  sem alerta; `deno test supabase/functions/zapp-callback/` = 57 passed; `npx tsc --noEmit` limpo.
 
 ### 118 — [L] Registro no Bitrix24
 - [ ] Mensagens enviadas/recebidas viram atividade no item SPA 1690 (`bitrix24_activities`, fila existente)

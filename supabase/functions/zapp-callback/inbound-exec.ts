@@ -84,6 +84,7 @@ async function openOptOutAlert(client: LedgerClient, row: InboundRow): Promise<b
         driver_id: row.driverId,
         metadata: {
           source: "inbound_optout",
+          reason: "optout",
           phone: row.phone,
           message_id: row.messageId,
           text: row.text.slice(0, 200),
