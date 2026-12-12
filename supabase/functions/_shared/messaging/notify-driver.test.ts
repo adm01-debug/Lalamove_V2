@@ -248,6 +248,124 @@ Deno.test("etapa 97: envio grava sent no ledger e o consumo", async () => {
   assert(db.rpcCalls.some((c) => c.name === "record_messaging_usage"));
 });
 
+Deno.test("etapa 108: cancelamento sai pelos dois canais e nao agenda SMS repetido", async () => {
+  const db = fakeDb({
+    routes: {
+      data: [{
+        event: "ORDER_CANCELLED",
+        role: "driver",
+        channels: ["sms", "whatsapp"],
+        fallback_after_min: 10,
+        requires_reply: false,
+        reply_timeout_min: 0,
+        is_enabled: true,
+      }],
+      error: null,
+    },
+    templates: {
+      data: [
+        {
+          key: "M8_CANCELAMENTO",
+          event: "ORDER_CANCELLED",
+          role: "driver",
+          channel: "sms",
+          version: 1,
+          body: "Pedido {{order_number}} cancelado.",
+          variables: ["order_number"],
+          max_length: 160,
+        },
+        {
+          key: "M8_CANCELAMENTO_WA",
+          event: "ORDER_CANCELLED",
+          role: "driver",
+          channel: "whatsapp",
+          version: 1,
+          body: "Pedido {{order_number}} cancelado.",
+          variables: ["order_number"],
+          max_length: null,
+        },
+      ],
+      error: null,
+    },
+    settings: {
+      data: {
+        whatsapp_provider: "zapp",
+        sms_provider: "comtele",
+        shadow_mode: false,
+        sms_fallback_after_min: 10,
+      },
+      error: null,
+    },
+  });
+  const enviados: string[] = [];
+  const result = await notifyDriver(db.client, REQ, {
+    senders: {
+      sms: () => {
+        enviados.push("sms");
+        return Promise.resolve({ success: true, providerId: "sms-1" });
+      },
+      whatsapp: () => {
+        enviados.push("whatsapp");
+        return Promise.resolve({ success: true, providerMessageId: "wa-1" });
+      },
+    },
+  });
+  assertEquals(result.outcome, "sent");
+  assertEquals(result.channel, "sms");
+  assertEquals(enviados, ["sms", "whatsapp"]);
+  // O SMS ja saiu agora: agendar o fallback de 10 min mandaria o mesmo texto duas vezes.
+  assertEquals(db.writes.filter((w) => w.table === "job_queue").length, 0);
+  const update = db.writes.find((w) => w.op === "update" && w.table === "notification_messages");
+  assertEquals(update?.payload.metadata.attempts.length, 2);
+});
+
+Deno.test("etapa 90: whatsapp sozinho continua agendando o fallback de SMS", async () => {
+  const db = fakeDb({
+    routes: {
+      data: [{
+        event: "ORDER_CANCELLED",
+        role: "driver",
+        channels: ["whatsapp"],
+        fallback_after_min: 10,
+        requires_reply: false,
+        reply_timeout_min: 0,
+        is_enabled: true,
+      }],
+      error: null,
+    },
+    templates: {
+      data: [{
+        key: "M8_CANCELAMENTO_WA",
+        event: "ORDER_CANCELLED",
+        role: "driver",
+        channel: "whatsapp",
+        version: 1,
+        body: "Pedido {{order_number}} cancelado.",
+        variables: ["order_number"],
+        max_length: null,
+      }],
+      error: null,
+    },
+    settings: {
+      data: {
+        whatsapp_provider: "zapp",
+        sms_provider: "comtele",
+        shadow_mode: false,
+        sms_fallback_after_min: 10,
+      },
+      error: null,
+    },
+  });
+  const result = await notifyDriver(db.client, REQ, {
+    senders: {
+      whatsapp: () => Promise.resolve({ success: true, providerMessageId: "wa-1" }),
+    },
+  });
+  assertEquals(result.outcome, "sent");
+  assertEquals(result.channel, "whatsapp");
+  assertEquals(db.writes.filter((w) => w.table === "job_queue").length, 1);
+});
+
 Deno.test("etapa 89: evento repetido nao vira segunda mensagem", async () => {
   const db = fakeDb({
     ledgerInsert: { data: null, error: { code: "23505", message: "duplicate key" } },
@@ -352,18 +470,20 @@ const ASSIGNED_REQ = {
 };
 
 Deno.test("etapa 103: sem key o briefing M1 vence por menor key", async () => {
-  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES });
+  // `sends: count 1` = numero ja recebeu SMS antes (etapa 128): o rodape de
+  // saida nao entra e o teste continua medindo so a escolha do template.
+  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES, sends: { count: 1, data: null, error: null } });
   const result = await notifyDriver(db.client, ASSIGNED_REQ, {
     senders: { sms: () => Promise.resolve({ success: true }) },
   });
   assertEquals(result.outcome, "sent");
   const update = db.writes.find((w) => w.op === "update");
   // Etapa 128: o primeiro SMS ao numero leva o rodape de saida.
-  assertEquals(update?.payload.body_preview, `Briefing ABC-123${SMS_OPT_OUT_FOOTER}`);
+  assertEquals(update?.payload.body_preview, 'Briefing ABC-123');
 });
 
 Deno.test("etapa 103: key+M3 e seq proprio disparam localizacao e contato", async () => {
-  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES });
+  const db = fakeDb({ templates: ASSIGNED_TEMPLATES, routes: ASSIGNED_ROUTES, sends: { count: 1, data: null, error: null } });
   const result = await notifyDriver(
     db.client,
     { ...ASSIGNED_REQ, seq: 1, templateKey: "M3_LOCALIZACAO_CONTATO" },
@@ -375,5 +495,5 @@ Deno.test("etapa 103: key+M3 e seq proprio disparam localizacao e contato", asyn
   assert(String(insert?.payload.client_message_id).endsWith("|1"));
   const update = db.writes.find((w) => w.op === "update");
   assertEquals(update?.payload.template_key, "M3_LOCALIZACAO_CONTATO");
-  assertEquals(update?.payload.body_preview, `Local https://maps/x contato Maria${SMS_OPT_OUT_FOOTER}`);
+  assertEquals(update?.payload.body_preview, 'Local https://maps/x contato Maria');
 });

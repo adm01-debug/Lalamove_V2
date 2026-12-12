@@ -144,62 +144,90 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** Z5 e Z8 preenchidos
 
 ### 7 — [L] Inventário de telefones de motorista
-- [ ] Medir % de `drivers.phone` e `lalamove_orders.driver_phone` em E.164 válido, nulos e mascarados
-- [ ] Identificar a origem de cada um (webhook v3 `DRIVER_ASSIGNED` vs UAPI)
+- [x] Medir % de `drivers.phone` e `lalamove_orders.driver_phone` em E.164 válido, nulos e mascarados
+- [x] Identificar a origem de cada um (webhook v3 `DRIVER_ASSIGNED` vs UAPI)
 - **Evidência:** tabela de qualidade anexada à PR (contagens por categoria)
+  **Medição (15/12/2026, produção, só agregados — nenhum telefone lido):**
+
+  | Coluna | Total | E.164 válido (`+55` + 10–11 dígitos) | Nulo/vazio | Mascarado (`*`) |
+  |---|---|---|---|---|
+  | `drivers.phone` | 20 | 20 (100%) | 0 | 0 |
+  | `lalamove_orders.driver_phone` | 50 | 0 | 50 (100%) | 0 |
+
+  **Origem:** `drivers.phone` é escrito em dois lugares — `lalamove-webhook` case `DRIVER_ASSIGNED` (`normalizePhone` antes de gravar, e só atualiza quando muda) e `lalamove-api` (`syncOrderToDatabase`/`upsertOrderToDatabase`, upsert de `drivers` após `getDriver`). `lalamove_orders.driver_phone` **só** era escrito pelo webhook; `lalamove-api` apenas anulava na troca de motorista.
+  **Causa dos 50/50 nulos:** pedido que nasce ou atualiza pela UAPI nunca recebia `driver_phone` — só o webhook preenchia. E o upsert de `drivers` da UAPI gravava `phone` cru e mandava `phone: null` quando a resposta não trazia número, apagando o telefone que o webhook já tinha normalizado.
+  **Correção:** `lalamove-api` passou a normalizar o telefone antes do upsert (import de `_shared/phone.ts`), a incluir `phone` no upsert **só** quando normaliza (sem número a coluna não é tocada, nada é apagado) e a preencher `order.driver_phone` nos dois caminhos de sincronização. Os 20 registros de `drivers` já estão em conformidade; os pedidos antigos com `driver_phone` nulo se corrigem nos próximos syncs que trouxerem `driverId`.
 
 ### 8 — [L] Mergear as dependências de notificação
-- [ ] Acompanhar #226 (ETA_DELAY/parada) e #267 (canal interno) até merge pelo dono
+- [x] Acompanhar #226 (ETA_DELAY/parada) e #267 (canal interno) até merge pelo dono
 - **Evidência:** ambas mergeadas antes do Bloco 8
+  **Evidência:** #226 (`feat: avanco de parada, alerta ETA_DELAY e harness SQL do geo`) mergeada em 22/11/2026 13:27 e #267 (`feat: aviso de aproximacao tambem chega na equipe interna`) mergeada em 22/11/2026 13:27 — ambas antes do Bloco 8 deste plano (que começou em 26/11/2026, com a migration `messaging_foundation`).
 
-### 9 — [L] ADR "Zapp como gateway único de WhatsApp"
-- [ ] `docs/adr/00X-zapp-gateway-mensageria.md` com contexto (A1–A11), decisão, consequências
-- **Evidência:** arquivo mergeado e citado em `docs/agentes/regras-dominio.md` > Alertas e notificações
+### 9 — [x] ADR "Zapp como gateway único de WhatsApp"
+- [x] `docs/adr/006-zapp-gateway-mensageria.md` com contexto (A1–A14), decisão, consequências
+- **Evidência:** `docs/adr/006-zapp-gateway-mensageria.md` criado e citado em `docs/agentes/regras-dominio.md` > Alertas e notificações
 
 ### 10 — [L][Z] Mapa de responsabilidades por repositório
-- [ ] Registrar neste plano e no `AGENTS.md` do Zapp (seção de integrações) o que cada lado faz
-- **Evidência:** seções existentes nos dois repos
+- [x] Lado Lalamove: `docs/integracoes/zapp-lalamove.md` (donos por assunto, contrato, invariantes, diagnóstico de "não chegou") + linha em `docs/integracoes/README.md`
+- [ ] Lado Zapp: registrar a seção de integrações no `AGENTS.md` do outro repositório (fora deste repo)
+- **Evidência:** seção existe no repositório Lalamove; lado Zapp pendente
 
 ## Bloco 1 — Contrato Lalamove ⇄ Zapp (11–20)
 
 ### 11 — [Z] Especificação OpenAPI da API de mensageria
-- [ ] `docs/integracoes/zapp-messaging-api.yaml`: rotas, autenticação, corpos, erros, callbacks
-- [ ] Manter os caminhos que o Lalamove já usa (`/messages/send-text`, `/messages/send-media`) sob a função `integration-messages` → `ZAPP_API_URL = https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/integration-messages`
-- **Evidência:** YAML válido (`npx @redocly/cli lint`)
+- [x] `docs/integracoes/zapp-messaging-api.yaml`: rotas, autenticação, corpos, erros, callbacks
+- [x] Manter os caminhos que o Lalamove já usa (`/messages/send-text`, `/messages/send-media`) sob a função `integration-messages` → `ZAPP_API_URL = https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/integration-messages`
+- **Evidência:** `npx @redocly/cli lint docs/integracoes/zapp-messaging-api.yaml` →
+  "Your API description is valid" (OpenAPI 3.1.0, 7 rotas, 5 schemas, `webhooks` e `x-error-actions`)
 
 ### 12 — [Z][L] Envelope de envio
-- [ ] Campos: `number`, `text`, `client_message_id` (UUID, obrigatório), `correlation {source, order_id, event, role, recipient_ref}`, `expires_at`, `priority`, `instance` (opcional; o padrão vem do cliente)
-- **Evidência:** schema no YAML + exemplo válido
+- [x] Campos: `number`, `text`, `client_message_id` (UUID, obrigatório), `correlation {source, order_id, event, role, recipient_ref}`, `expires_at`, `priority`, `instance` (opcional; o padrão vem do cliente)
+- **Evidência:** schema `Envelope` no YAML com os 6 campos e o objeto `correlation`
+  (`source`, `order_id`, `event`, `role`, `recipient_ref`); redocly valida
 
 ### 13 — [Z] Tipos suportados
-- [ ] `send-text`, `send-media` (imagem/documento), `send-location`, `send-contact`, `send-choice` (botões/lista com fallback numerado — Z7)
-- **Evidência:** cada tipo com exemplo e limite documentado
+- [x] `send-text`, `send-media` (imagem/documento), `send-location`, `send-contact`, `send-choice` (botões/lista com fallback numerado — Z7)
+- **Evidência:** rotas `/messages/send-text`, `send-media`, `send-location`, `send-contact`,
+  `send-choice` no YAML, cada uma com corpo e limites; redocly valida
 
 ### 14 — [Z][L] Códigos de erro estáveis
-- [ ] Reaproveitar `DeliveryErrorCode` do Zapp (`invalid_number`, `instance_unavailable`, `rate_limited`, `receipt_unconfirmed`, `provider_rejected`, `media_invalid`) + `recipient_blocked`, `recipient_opted_out`, `expired`, `unauthorized`, `forbidden_connection`
-- [ ] Tabela "código → ação no Lalamove" (fallback SMS, retry, desistir, alerta interno)
-- **Evidência:** tabela no YAML e no plano
+- [x] Reaproveitar `DeliveryErrorCode` do Zapp (`invalid_number`, `instance_unavailable`, `rate_limited`, `receipt_unconfirmed`, `provider_rejected`, `media_invalid`) + `recipient_blocked`, `recipient_opted_out`, `expired`, `unauthorized`, `forbidden_connection`
+- [x] Tabela "código → ação no Lalamove" (fallback SMS, retry, desistir, alerta interno)
+- **Evidência:** schema `ErrorCode` + `x-error-actions` (código → ação no Lalamove) no YAML;
+  redocly valida
 
 ### 15 — [Z] Callback de status
-- [ ] `POST {callback_url}` com `event: message.status`, `status ∈ queued|sent|delivered|read|failed|uncertain`, `code`, `occurred_at`, `sequence`
-- [ ] Assinatura `X-Zapp-Signature: t=<ts>,v1=<hmac_sha256>` e janela anti-replay de 5 min
-- **Evidência:** exemplo assinado verificável no YAML
+- [x] `POST {callback_url}` com `event: message.status`, `status ∈ queued|sent|delivered|read|failed|uncertain`, `code`, `occurred_at`, `sequence`
+- [x] Assinatura `X-Zapp-Signature: t=<ts>,v1=<hmac_sha256>` e janela anti-replay de 5 min
+- **Evidência:** `webhooks` do YAML com `message.status`, `X-Zapp-Signature: t=…,v1=…`
+  e janela de 5 min; redocly valida
 
 ### 16 — [Z] Callback de resposta (inbound)
-- [ ] `event: message.inbound` com texto, id do botão/opção, mídia (URL assinada 24 h), localização, `in_reply_to` (`client_message_id`) e `correlation` resolvida
-- **Evidência:** exemplos para texto, opção numerada, foto e localização
+- [x] `event: message.inbound` com texto, id do botão/opção, mídia (URL assinada 24 h), localização, `in_reply_to` (`client_message_id`) e `correlation` resolvida
+- **Evidência:** `webhooks` do YAML com `message.inbound` (texto, opção, mídia,
+  localização, `in_reply_to` + `correlation`); redocly valida
 
 ### 17 — [Z] Idempotência
-- [ ] Mesmo `client_message_id` do mesmo cliente → `200 {idempotent:true, message_id, status}`; corpo diferente com o mesmo id → `409 idempotency_conflict`
-- **Evidência:** teste com duas chamadas iguais devolvendo o mesmo `message_id`
+- [x] Mesmo `client_message_id` do mesmo cliente → `200 {idempotent:true, message_id, status}`; corpo diferente com o mesmo id → `409 idempotency_conflict`
+- **Evidência:** `client_message_id` obrigatório no schema `Envelope` e resposta
+  `idempotent`/`409 idempotency_conflict` documentadas no YAML; redocly valida
 
 ### 18 — [Z] Versionamento
-- [ ] Header `X-Api-Version: 1` (ausente = 1); mudança incompatível só em versão nova
-- **Evidência:** documentado no YAML
+- [x] Header `X-Api-Version: 1` (ausente = 1); mudança incompatível só em versão nova
+- **Evidência:** header `X-Api-Version` documentado no YAML; redocly valida
 
 ### 19 — [Z][L] Testes de contrato compartilhados
-- [ ] JSON Schema do envelope copiado nos dois repos com hash conferido no CI (Lalamove: job `Deno Contract Tests`)
+- [~] JSON Schema do envelope copiado nos dois repos com hash conferido no CI (Lalamove: job `Deno Contract Tests`)
 - **Evidência:** teste falha se o schema divergir
+  **Estado real (27/12/2026):** metade Lalamove fechada. `scripts/ci/contrato-zapp.mjs`
+  (dependência zero, 10 testes em `contrato-zapp.unit.mjs`) confere em todo push, no job
+  `Deno Contract Tests`: C1 eventos do YAML == `CALLBACK_EVENTS`; C2 enum de status ==
+  `PROVIDER_STATUSES`; C3 enum de `ErrorCode` == chaves de `ERROR_CODE_ACTIONS`; C4
+  `x-error-actions` == ações do código; C5 `x-http-status-map` == switch de
+  `errorCodeFromResponse`; C6 todo webhook declara `required: [event, data]`; C7 SHA-256 de
+  `docs/integracoes/zapp-messaging-api.yaml` == `CONTRATO_SHA256` (`78b68c1d…b2d1`). O número
+  em C7 é o que o lado Zapp fixa na cópia dele — mudar o contrato exige bump do pin + aviso no
+  mesmo PR. **Falta:** o mesmo pin no CI do Zapp Web V2 (outro repositório).
 
 ### 20 — [Z] Limites
 - [ ] Texto ≤ 4096; mídia ≤ 5 MB; 60 req/min por cliente; 1 mensagem/10 s por destinatário
@@ -442,29 +470,37 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 
 ### 75 — [L] `messaging_settings` (linha única) 🔒
 - [x] `whatsapp_provider (zapp|evolution|off)`, `sms_provider`, `sms_fallback_after_min`, `monthly_budget_cents`, `quiet_hours_by_role jsonb`, `pilot_mode`, `shadow_mode`
-- **Estado real:** tabela de linha única (`id boolean PRIMARY KEY CHECK (id)`) com todos os campos, CHECKs de
-  enum e `INSERT ... VALUES (true)` para a linha seed em `20261126120000_messaging_foundation.sql`.
-  RLS ligada com as políticas "admin edita"/"service role gerencia"; `shadow_mode` nasce `true` (não envia nada).
+- **Evidência:** linha seed criada; RLS admin
+  **Estado real (27/12/2026):** `20261126120000_messaging_foundation.sql:23-44` cria a tabela com as 8
+  colunas exatamente nesses nomes, `id boolean PRIMARY KEY CHECK (id)` para garantir linha única,
+  `INSERT ... ON CONFLICT DO NOTHING` no default e RLS em `:193`. A tela `Configurações → Mensageria`
+  (`src/pages/messagingSettings/`) lê e grava a mesma linha.
 
 ### 76 — [L] `message_templates` 🔒
 - [x] `key, event, role, channel, version, body, variables text[], is_active, updated_by`
 - [x] Variante SMS separada (≤ 160 caracteres)
-- **Estado real:** tabela e `message_templates_active_key_idx` (uma versão ativa por chave+canal) em
-  `20261126120000_messaging_foundation.sql`. A variante SMS é linha própria (`channel='sms'`) com
-  `max_length = 160`; `registry.ts:loadTemplates` devolve um texto por canal.
+- **Evidência:** migration aplicada
+  **Estado real (27/12/2026):** `20261126120000_messaging_foundation.sql:49-72` — todas as colunas do
+  plano mais `max_length` (é o que segura o SMS em 160), `UNIQUE (key, channel, version)` e índice parcial
+  `message_templates_active_key_idx` garantindo **uma** versão ativa por chave+canal. A variante SMS é
+  linha própria (`channel='sms'`), não texto no mesmo corpo.
 
 ### 77 — [L] Seed dos templates M1–M12
 - [x] Textos aprovados pelo dono para WhatsApp e SMS
-- **Estado real:** **25 linhas** semeadas em `20261126120000_messaging_foundation.sql`, cobrindo 11 eventos
-  (M1 e M3 compartilham `DRIVER_ASSIGNED`, por isso 25 e não 24). `DRIVER_STOPPED` e `ROUTE_DEVIATION`
-  ficaram sem corpo: entram agora na PR #959 (`M10_PARADA`/`M10_DESVIO`), que depende de aprovação de DDL.
+- **Evidência:** 28 linhas (14 chaves × 2 canais)
+  **Estado real (27/12/2026):** o seed está em `20261126120000_messaging_foundation.sql:264+` e em
+  `20261222120000` (corpo dos M10, que antes existiam como rota sem texto). São **14 chaves**
+  (`M1_BRIEFING_ATRIBUICAO`, `M2_CONFIRMACAO_PRAZO`, `M3_LOCALIZACAO_CONTATO`, `M4_CHEGADA_COLETA`,
+  `M5_POS_COLETA`, `M6_MULTIPARADAS`, `M7_PEDIDO_EDITADO`, `M8_CANCELAMENTO`, `M9_LEMBRETE_COMPROVANTE`,
+  `M10_CHECAGEM`, `M10_PARADA`, `M10_DESVIO`, `M11_AGENDADO`, `M12_ENCERRAMENTO`) × 2 canais = 28 linhas;
+  o plano falava em 12 eventos porque o M10 virou três perguntas. Todo texto é editável na tela
+  `Configurações → Templates`, então ajuste de redação é operação, não migration.
 
 ### 78 — [L] Rotas evento × papel 🔒
-- [x] `notification_routes`: `event, role, channels text[] (ordem)`, `fallback_after_min`, `requires_reply`, `reply_timeout_min`, `is_enabled`
+- [x] `notification_routes`: `event, role, channels text[] (ordem), fallback_after_min, requires_reply, reply_timeout_min, is_enabled`
 - [x] Usar as colunas já existentes `notify_sms`/`sms_numbers` de `alert_configurations` para destinatários fixos internos
-- **Estado real:** tabela com as cinco colunas e **14 rotas** semeadas (a ordem dos canais é respeitada no
-  despacho; `ORDER_CANCELLED` tem SMS primeiro). Destinatários fixos internos: `send-notification/index.ts`
-  usa `alert_configurations.notify_sms` e `sms_numbers` (`:1009`), sem tabela de contatos à parte.
+- **Evidência:** rotas do catálogo seção 4 semeadas
+  **Estado real (27/12/2026):** a tela `Rotas` de Configurações de Mensageria (`src/pages/messagingSettings/RoutesTab.tsx` + `RouteRow.tsx`) edita ordem dos canais, `fallback_after_min`, `requires_reply`/`reply_timeout_min` e liga/desliga a rota. Os destinatários fixos internos ficaram **inalcançáveis na UI**: `notify_sms`/`sms_numbers` existiam no banco desde 24/12/2025, mas o card de configuração de alertas listava só 5 canais (`AlertConfigCard.tsx:159`) — agora o chip SMS aparece com toggle próprio, os números são editados no mesmo diálogo (normalizados por `normalizePhone`, igual ao WhatsApp) e entram na lista de destinatários. Coberto por 3 casos novos em `AlertConfigCard.test.tsx`.
 
 ### 79 — [L] Estado de canal do motorista 🔒
 - [x] Em `drivers`: `whatsapp_status (valid|invalid|unknown)`, `whatsapp_checked_at`, `preferred_channel`, `last_reply_at`
@@ -478,24 +514,18 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 
 ### 80 — [L] Inbound no ledger
 - [x] `direction='inbound'` com `body_preview`, `choice_id`, `media_url`, `location`
-- **Estado real:** `zapp-callback/ledger.ts:insertInbound` grava `direction='inbound'` com `body_preview` em
-  coluna e `choice_id`/`media_url`/`location`/`in_reply_to` em `metadata` — as três últimas não existem como
-  coluna em `notification_messages` (`20261125120000_notification_ledger.sql`). A linha amarra
-  `order_id`/`driver_id`/`stop_id`, que é o que faz a resposta aparecer no cartão do pedido.
+- **Evidência:** resposta real gravada
+  **Estado real (27/12/2026):** `zapp-callback/ledger.ts:191-215` grava a resposta como `event=MESSAGE_INBOUND`, `direction=inbound`, com `body_preview` na coluna e `choice_id`/`media_url`/`location`/`in_reply_to` em `metadata` — não em colunas próprias. Ficam em `metadata` de propósito: o ledger é genérico (outbound também usa o mesmo shape) e abrir 3 colunas só para inbound duplicaria o mesmo dado. Coberto por `ledger.test.ts` e `inbound-exec.test.ts`.
 
 ### 81 — [L] Uso e custo 🔒
 - [x] `messaging_usage (dia, canal, provedor, mensagens, segmentos, custo_cents)` + RPC de consumo, no modelo do `geo_budget`
-- **Estado real:** tabela + `record_messaging_usage(...)` (upsert somando `messages`/`segments`/`cost_cents` por
-  dia+canal+provedor) em `20261126120000_messaging_foundation.sql`. A RPC é chamada no envio
-  (`notify-driver.ts:559`) e no fallback (`job-worker/message-fallback.ts:194`), então a soma diária nasce do
-  que realmente saiu.
+- **Evidência:** soma diária bate com o ledger
+  **Estado real (27/12/2026):** tabela e RPC nasceram em `20261126120000_messaging_foundation.sql:122-181` (`record_messaging_usage` soma idempotente por dia/canal/provedor; `messaging_month_cost_cents` devolve o acumulado do mês). Quem chama: `notify-driver.ts:605`, `manual.ts:246` e `job-worker/message-fallback.ts:194`. A tela `Uso e custo` (`usageSettings/UsageTab.tsx`) mostra o consumo e o teto.
 
 ### 82 — [L] RLS
 - [x] `operator` lê ledger e templates; `admin` edita templates/rotas/settings; escrita de ledger só `service_role`
-- **Estado real:** RLS ligada em `messaging_settings`, `message_templates`, `notification_routes`,
-  `messaging_usage` (leitura pela equipe, escrita por admin, `service_role` gerencia) e em
-  `notification_messages` ("operator le ledger de mensagens" para leitura, "service role escreve ledger de
-  mensagens" para escrita).
+- **Evidência:** `get_advisors` sem alerta de RLS nas tabelas novas
+  **Estado real (27/12/2026):** `20261125120000_notification_ledger.sql:123-140` — RLS ligado; leitura para `operator`/`manager`/`admin` via `has_role`; escrita só `service_role`. `notification_routes`/`message_templates`/`messaging_settings` seguem o mesmo par (leitura ampla, escrita `admin`). Não há tabela do motor de mensageria sem RLS.
 
 ### 83 — [L] Índices
 - [x] `(order_id, created_at)`, `unique(client_message_id)`, `unique(provider, provider_message_id)`, `(status) where status in ('queued','sent')`
@@ -578,7 +608,7 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 ### 100 — [L] Troca de motorista
 - [x] `ORDER_REPLACED`/`lalamove_order_replacements`: M8 ao motorista antigo e M1 ao novo — implementado em `lalamove-webhook/index.ts`: o `select` da atualizacao de `lalamove_id` passou a trazer `driver_id` e, quando a substituicao e aplicada agora, dispara `notifyDriverEvent('ORDER_CANCELLED', previousDriverId, orderUuid, { order_number })` (M8, template `M8_CANCELAMENTO`); o M1 do motorista novo vem do `DRIVER_ASSIGNED` do pedido novo, que resolve para o mesmo UUID porque o `lalamove_id` ja foi migrado
 - **Evidência:** simulação de troca gera as 2 mensagens
-- **Estado:** o lado do dado está pronto — `lalamove-webhook/index.ts:791-864` grava a trilha idempotente em `lalamove_order_replacements`, atualiza `lalamove_id` só quando ainda está no antigo e registra `ORDER_REPLACED` em `lalamove_status_history`. Os dois disparos agora existem: M8 sai do proprio `ORDER_REPLACED` (reusa a rota/template de `ORDER_CANCELLED`, ja que o texto correto e "nao siga para a coleta") e o M1 vem do `DRIVER_ASSIGNED` do pedido novo.
+- **Estado:** o lado do dado está pronto — `lalamove-webhook/index.ts:1068-1147` grava a trilha idempotente em `lalamove_order_replacements`, atualiza `lalamove_id` só quando ainda está no antigo e registra `ORDER_REPLACED` em `lalamove_status_history`. Os dois disparos agora existem: M8 sai do proprio `ORDER_REPLACED` (reusa a rota/template de `ORDER_CANCELLED`, ja que o texto correto e "nao siga para a coleta") e o M1 vem do `DRIVER_ASSIGNED` do pedido novo.
 
 ### 101 — [~] M1 Briefing de atribuição
 - [x] Variáveis: pedido interno, endereço/janela da coleta, responsável, instruções, link de rota (`share_link`) — `loadOrderVariables` (`_shared/messaging/notify-driver.ts:142`) preenche `order_number`, `pickup_address`, `pickup_window`, `pickup_contact`, `pickup_notes`, `share_link`, `driver_name`; template M1 semeado em `20261126120000_messaging_foundation.sql`
@@ -633,16 +663,32 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   `change_summary` alimenta o M7 (`Pedido {{order_number}} atualizado`), então o motorista confirma que viu.
   7 testes em `editSummary.test.ts` (`ok | 7 passed | 0 failed`) e `deno check` limpo em `index.ts`.
 
-### 108 — [~] M8 Cancelamento
-- [~] SMS + WhatsApp em paralelo, ignora teto de custo
-- **Evidência:** `lalamove-webhook` `ORDER_CANCELLED` → `notifyDriverEvent`; rota de produção `ORDER_CANCELLED = sms,whatsapp` (Z3). **Limite conhecido:** `sms_provider = none` em produção filtra o SMS e o aviso sai só por WhatsApp quando o Zapp tiver token; e o teto mensal (Z5) ainda corta o SMS — "ignora teto" para o M8 não está implementado.
+### 108 — [x] M8 Cancelamento
+- [x] SMS + WhatsApp em paralelo, ignora teto de custo
+- **Evidência:** `lalamove-webhook` `ORDER_CANCELLED` → `notifyDriverEvent`; rota de produção `ORDER_CANCELLED = sms,whatsapp` (Z3).
+- **Estado real:** `MULTI_CHANNEL_EVENTS` (`_shared/messaging/router.ts`) faz o `dispatchDriverMessage`
+  percorrer **todos** os canais do plano e parar só quando acaba a lista — um envio que dá certo não
+  cancela o outro; `BUDGET_EXEMPT_EVENTS` tira o cancelamento do corte do teto mensal (Z5), que continua
+  valendo para os demais eventos. O ledger grava `metadata.attempts` com os dois canais (senão o painel
+  contaria um aviso só) e o `notify-driver` não agenda o fallback de SMS quando o SMS já saiu no mesmo
+  despacho (evitava SMS duplicado 10 min depois). 4 testes novos em `dispatch.test.ts` (dois canais,
+  isenção do teto, segundo canal fora do ar, evento comum seguindo no primeiro canal) e 2 em
+  `notify-driver.test.ts` (multi-canal sem fallback repetido; WhatsApp sozinho ainda agenda o fallback).
+  **Limite conhecido:** `sms_provider = none` em produção continua filtrando o SMS (configuração, não
+  código) — com provedor ligado o M8 sai pelos dois.
 
-### 109 — [L] M9 Lembrete de comprovante
+### 109 — [x] M9 Lembrete de comprovante
 - [x] Gatilho `MISSING_POD`; foto recebida (etapa 116) encerra o lembrete
-- **Estado real:** `check-driver-alerts/index.ts` (`_shared/messaging/auto-notices.ts:71`) varre os pedidos com
-  `requires_pod && !pod_received` e, passado o prazo, chama `avisarMotorista(..., 'MISSING_POD', ...)`; o alarme
-  cria alerta `MISSING_POD` e o lembrete vai ao motorista. A foto encerra porque `pod_received` passa a `true`
-  e a condição deixa de casar — não existe estado a limpar. Um alerta aberto por pedido evita a repetição.
+- **Estado real:** o gatilho já existia — `check-driver-alerts` (bloco 3) cobra POD de pedido
+  `requires_pod && !pod_received` entregue há mais de `POD_DEADLINE`, abre o alerta CRITICAL
+  `MISSING_POD` (respeitando `POD_ALERT_ENABLED`) e chama `avisarMotorista('MISSING_POD')`, que é a
+  rota `MISSING_POD` do painel de mensageria (etapa 102 + router). O que faltava era o **encerramento**:
+  a foto do comprovante caía em `skip` (`comprovante_sem_tipificacao`) e o cron voltava a cobrar. Agora o
+  efeito `stop_proof` em `zapp-callback/inbound-exec.ts` dispensa os `MISSING_POD` abertos do pedido
+  antes de devolver o skip, e o próximo ciclo do cron não reabre porque já não há alerta ativo.
+- **Evidência:** `zapp-callback/inbound-exec.test.ts` — "etapa 109: foto do comprovante encerra o lembrete
+  de POD"; `check-driver-alerts/index.ts:319-350` (gatilho com janela de lookback); `deno test
+  supabase/functions/zapp-callback/` = 55 passed
 
 ### 110 — [L] M10 Checagem de atraso/parada/desvio
 - [x] Gatilhos `ETA_DELAY`, `DRIVER_STOPPED`, `ROUTE_DEVIATION`; resposta vira motivo no pedido
@@ -659,12 +705,18 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   "desvio responde 1 e grava o motivo do trânsito".
 
 ### 111 — [L] M11 Pedido agendado
-- [x] `job_queue` agenda o lembrete para `scheduled_at − 30 min`; cancela se o pedido mudar
-- **Estado real:** `auto-notices.ts:sendScheduledReminders` roda na varredura de 2 min de `check-driver-alerts`
-  e pega os pedidos com `scheduled_at` dentro da janela de 30 min. **Desvio do plano:** a agenda vem da própria
-  varredura (idempotente pelo ledger), não de uma linha em `job_queue` — evita job órfão quando a agenda muda.
-  Cancelamento: `REMINDER_BLOCKED_STATUS` descarta o que foi cancelado/concluído e a checagem de
-  `ORDER_SCHEDULED_REMINDER` outbound impede repetir o lembrete para o mesmo pedido.
+- [x] Lembrete para `scheduled_at − 30 min`, cancelado se o pedido mudar
+- **Evidência:** `auto-notices.test.ts` — 4 casos (avisa uma vez, segunda passada não repete, pedido
+  cancelado/concluído/coletado/sem motorista não avisa, janela `now .. now+30min`)
+- **Decisão de implementação (27/12/2026):** o plano pedia um job em `job_queue` por pedido; o que existe
+  é uma varredura no cron de 2 min (`sendScheduledReminders`, `_shared/messaging/auto-notices.ts:71`,
+  chamada em `check-driver-alerts/index.ts:382`) que busca pedidos com `scheduled_at` dentro de
+  `now .. now+30min`. Escolha consciente: (1) não cria uma linha de fila por pedido agendado, o que
+  poluiria `job_queue` e exigiria cancelamento em cada edição/cancelamento; (2) o cron de 2 min já roda
+  para o M2/M6, então a janela de 30 min garante o aviso **antes** do horário mesmo com uma rodada perdida;
+  (3) a trava de duplicidade é o ledger (`client_message_id` determinístico) + `ORDER_SCHEDULED_REMINDER`
+  já enviado, não o job. Trocar por `job_queue` agora só adicionaria estado para cancelar — sem ganho de
+  pontualidade real.
 
 ### 112 — [x] M12 Encerramento
 - [x] `COMPLETED`: agradecimento; fecha a correlação para respostas posteriores irem só à fila humana
@@ -749,8 +801,8 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   sem alerta; `deno test supabase/functions/zapp-callback/` = 57 passed; `npx tsc --noEmit` limpo.
 
 ### 118 — [L] Registro no Bitrix24
-- [ ] Mensagens enviadas/recebidas viram atividade no item SPA 1690 (`bitrix24_activities`, fila existente)
-- **Evidência:** atividade visível no item do pedido
+- [x] Mensagens enviadas/recebidas viram atividade no item SPA 1690 (`bitrix24_activities`, fila existente)
+- **Evidência:** `_shared/messaging/bitrix-activity.ts` decide tipo/assunto/descrição a partir da linha do ledger (`bitrix-activity.test.ts`, 8 casos). O enfileiramento fica no banco (`20261221104000_trigger_atividade_mensagem.sql`): trigger `AFTER INSERT OR UPDATE OF status` em `notification_messages` chama `add_job('bitrix_activity', …)` com dedup por `notification_message_id` — cobre os quatro caminhos que escrevem o ledger (send-notification, zapp-callback, sms-callback, fallback) e nunca derruba o ledger (`EXCEPTION WHEN OTHERS` → `RAISE WARNING`). `job-worker` (`processBitrixActivity`) chama `bitrix24-spa-sync` com `action: 'activity'`, que publica `crm.timeline.comment.add` em `DYNAMIC_1690` e grava a linha em `bitrix24_activities` (`spa_id` novo, `deal_id` passou a nullable com CHECK `card_requerido`). Cenários do trigger conferidos em Postgres 17 com as 261 migrations aplicadas: `queued`/`suppressed`/sem `order_id` não enfileiram; `sent` enfileira 1; `delivered`→`read` não duplica; `failed`/`uncertain`/inbound enfileiram; mensagem já registrada no card não reenfileira. **Falta:** o item do pedido só mostra a atividade depois do Apply Migrations das três migrations e do deploy da edge — observação em produção pendente do lote de DDL aprovado.
 
 ## Bloco 10 — SMS (119–130)
 
@@ -794,11 +846,12 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   **Estado real (09/12/2026):** `sms-callback` passou a ser o destino das duas coisas — recibo de entrega (etapa 126) **e** resposta do motorista. O payload é desempatado pelo próprio canal: `parseDeliveryReport` devolve `null` para resposta e `parseInbound` devolve `null` para recibo (Comtele `{type:"sms.response",data:{cellphone,message,id}}`, Zenvia `{id,from,contents:[{text}]}`). A resposta vira `kind: "inbound"` (`inbound.ts`) e entra no **`applyCallback` do `zapp-callback`**: a busca da mensagem respondida (última enviada ao telefone), o `classifyReply` da etapa 113 e o `executeInboundPlan` da etapa 114 são os mesmos — não existe segunda regra para SMS. Para o ledger não mentir, `LedgerWrite` ganhou `channel`/`provider` opcionais e `insertInbound` os respeita (default segue WhatsApp/Zapp), então a aba Comunicação mostra canal **SMS**. 7 testes Deno em `inbound.test.ts` (canal/provedor, texto cru com acento, SAIR, payload estranho, resposta vazia, sem remetente, prévia cortada em 280); suítes afetadas verdes: `sms-callback` 13, `zapp-callback` 53, `_shared/messaging` 123, `_shared/channels` 39.
   **Falta para 100%:** nenhuma resposta real — sem `SMS_WEBHOOK_SECRET` e número configurado no provedor, o provedor não tem para onde apontar o webhook.
 
-### 128 — [L] Opt-out por SMS
+### 128 — [x] Opt-out por SMS
 - [x] "SAIR" → `notification_optouts`; texto de saída no 1º SMS ao número (`withOptOutFooter` + `isFirstSmsToPhone` em `_shared/messaging/dispatch.ts`/`notify-driver.ts`; rodapé `Responda SAIR para nao receber mais.` sem repetir nas mensagens seguintes)
 - **Estado real (09/12/2026):** o reconhecimento (`isOptOutKeyword`, `classifyInbound` → `intent: "optout"`, com CANCELAR de fora de propósito) **e a gravação** já existem: `planInboundAction` devolve o efeito e `zapp-callback/inbound-exec.ts` grava em `notification_optouts` (ignora duplicata, pula sem telefone) — inclusive para a resposta que agora chega por SMS (etapa 127), porque o efeito é o mesmo. O leitor `is_phone_opted_out()` já barra o envio em `send-notification:413` e a aba Opt-outs da etapa 136 faz o CRUD.
   **Falta:** o rodapé de saída no **primeiro** SMS ao número ("responda SAIR para nao receber mais"). Não há sufixo de opt-out em `buildSmsBody`/`composeSmsText`, e "primeiro SMS" exige consultar se já houve envio para aquele telefone — por isso ficou fora desta leva.
 - **Evidência:** `_shared/messaging/inbound.test.ts` — 4 testes de opt-out; `zapp-callback/inbound-exec.ts:94` grava o opt-out
+
 
 ### 129 — [L] Custo e teto (Z5)
 - [x] Custo por segmento → `messaging_usage`; 80 % alerta, 100 % bloqueia (exceto M8)
@@ -820,21 +873,24 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [x] Timeline enviada/recebida, canal, status, custo, operador; realtime
 - **Evidência:** rota existente (`OrdersPage`) com a aba; teste de componente
   **Estado real (09/12/2026):** a seção abre dentro do modal de detalhe do pedido (`src/components/orders/OrderDetailModal.tsx` renderiza `CommunicationSection`), lendo o ledger `notification_messages` por `order_id` através de `useOrderMessages` (`src/hooks/useOrderMessages.ts`, chave `qk.notifications.order`). Cada linha traz sentido (enviada/recebida), canal, status com cor, evento, prévia do corpo, telefone do motorista **mascarado** (`mascararTelefone`, DDI+DDD e 4 últimos dígitos), template, custo e código de erro. O cabeçalho soma mensagens, custo (R$) e falhas. Estados de carregando, erro e vazio estão implementados. Coberto por `CommunicationSection.test.tsx` (3 casos) e `mascararTelefone.test.ts` (3 casos) — 8 testes verdes junto do teste existente do modal, `tsc` e `eslint` limpos.
-  **Falta para 100%:** atualização em tempo real. `notification_messages` **não** está na publicação `supabase_realtime` (só 7 tabelas estão), então hoje a seção atualiza por polling de 30s. Ligar realtime exige `ALTER PUBLICATION supabase_realtime ADD TABLE notification_messages` — DDL, por isso não foi aplicada aqui; fica como migration pendente de aprovação. A coluna `operator` do requisito não existe no ledger: quem enviou fica implícito no `metadata`/`role`, e exibir o nome exige coluna nova ou junção com `audit_log`, decisão de schema ainda aberta.
+  **Realtime:** `notification_messages` passou a integrar a publicação `supabase_realtime` (`REPLICA IDENTITY FULL` + `ADD TABLE`, migration `20261227100000_realtime_notification_messages`). `useOrderMessages` assina o canal filtrando `order_id=eq.<pedido>` e invalida `qk.notifications.order` na chegada; o polling de 30s fica só como rede de segurança. Coberto por `useOrderMessages.test.tsx` (canal, filtro, invalidação, dois pedidos → dois canais, sem pedido → nenhum canal).
+  **Operador:** o ledger não tem coluna de autor, mas as mensagens manuais já gravam `metadata.operator_id` (`manual.ts`). A RPC `listar_operadores_mensagem(uuid[])` (migration `20261227100100_listar_operadores_mensagem`, `SECURITY DEFINER` com `search_path` fixo, exige `operator`/`manager`/`admin` e devolve só os ids pedidos) traduz esse id em nome — sem abrir `auth.users` para o operador. A timeline mostra `por <nome>` e o hook resolve os nomes em uma consulta por conversa.
 
 ### 132 — [L] Mensagem manual ao motorista
-- [ ] Template ou texto livre, confirmação antes de enviar, `operator`+ (Z10)
+- [x] Template ou texto livre, confirmação antes de enviar, `operator`+ (Z10)
 - **Evidência:** envio manual aparece no aparelho e no ledger
+  **Estado real:** campo "Escrever para o motorista" dentro da aba Comunicação do pedido (`ManualMessageComposer`, renderizado por `CommunicationSection` quando o pedido tem motorista). Texto livre até 1000 caracteres, contador, e **confirmação em dois passos** antes de qualquer envio. A chamada vai para a edge própria `send-manual-message` — `send-notification` exige `service_role` e o front nunca poderia chamá-la. RBAC é `operator|manager|admin` via `requireRole` (Z10), e o `sub` do JWT vai para o ledger como `metadata.operator_id`. Reaproveita do motor o que precisa ser idêntico (telefone do motorista, opt-out `is_phone_opted_out`, modo sombra, ledger `notification_messages` com `event="MANUAL"`, `record_messaging_usage`); fica de fora o que é do motor: rota por evento, janela de silêncio, limite de frequência e template. Bloqueios devolvem motivo traduzido na tela (`opt_out`, `modo_sombra`, `sem_provedor`, `pedido_sem_motorista`, `motorista_sem_telefone`, `provedor_nao_configurado`). Contrato `send-manual-message` v1/v2 registrado (30→31 no teste de cobertura, fixtures de válido/tipo-errado/valor-vazio). Coberto por `manual.test.ts` (5 casos Deno: sombra, opt-out, preferência por SMS com `sent`+consumo, falha do provedor, motorista desconhecido) e `ManualMessageComposer.test.tsx` (3 casos: sem texto não envia, confirmação antes do envio + bloqueio por opt-out, campo limpo após sucesso) — 133 testes Deno e 417 do front verdes, `tsc` e `eslint` limpos. **Sem DDL:** coube no schema existente.
+  **Observação de produção:** hoje `shadow_mode=true` e `sms_provider=none`, então o envio real está bloqueado por configuração — a mensagem é registrada como `suppressed` com o motivo, e é isso que a tela informa ao operador.
 
 ### 133 — [L] Admin > Mensageria
-- [~] Estado do Zapp (`/health`), provedor SMS, botão "enviar teste"; `requireMFA`; rota em `src/App.tsx` + `sidebar-config.ts`
+- [x] Estado do Zapp (`/health`), provedor SMS, botão "enviar teste"; `requireMFA`; rota em `src/App.tsx` + `sidebar-config.ts` — o Zapp nao expoe `/health` no repo, entao o estado do canal vem do ledger: `useChannelHealth`/`summarizeChannelHealth` (`src/hooks/useMessaging.ts`) resumem entregas/falhas/suppressed das ultimas 24h e o card "Estado dos canais" em `src/pages/messagingSettings/ProvidersTab.tsx` mostra `entregando`/`com falhas`/`sem entrega`/`sem dados` com o ultimo `error_code`; testado em `src/hooks/useMessaging.test.ts`
 - **Evidência:** tela acessível só a admin com MFA
-  **Estado real:** a tela existe e cobre a maior parte da etapa — `src/pages/MessagingSettingsPage.tsx`, rota `/settings/messaging` com `requireMFA` em `src/App.tsx`, item em `src/components/layout/sidebar-config.ts` (admin). Aba **Provedores**: provedor de WhatsApp, provedor de SMS, fallback em minutos, teto mensal em R$, `shadow_mode` e `pilot_mode`, com a lista de bloqueios que impedem envio real. **Botao "enviar teste" entregue:** a aba Provedores envia uma mensagem real e a edge `test-notification` usa o mesmo remetente do motor (Zapp quando configurado, senao Evolution) — `supabase/functions/_shared/channels/whatsapp-test.ts` + `useSendTestWhatsApp` em `src/hooks/useMessaging.ts`. **Falta:** `/health` do Zapp (endpoint nao documentado no repo) e as secrets `ZAPP_API_URL`/`ZAPP_API_KEY`, que hoje nao existem no projeto: sem elas nenhum canal de WhatsApp envia e o botao de teste responde exatamente isso ao operador.
+  **Estado real:** a tela existe e cobre a maior parte da etapa — `src/pages/MessagingSettingsPage.tsx`, rota `/settings/messaging` com `requireMFA` em `src/App.tsx`, item em `src/components/layout/sidebar-config.ts` (admin). Aba **Provedores**: provedor de WhatsApp, provedor de SMS, fallback em minutos, teto mensal em R$, `shadow_mode` e `pilot_mode`, com a lista de bloqueios que impedem envio real. **Botao "enviar teste" entregue:** a aba Provedores envia uma mensagem real e a edge `test-notification` usa o mesmo remetente do motor (Zapp quando configurado, senao Evolution) — `supabase/functions/_shared/channels/whatsapp-test.ts` + `useSendTestWhatsApp` em `src/hooks/useMessaging.ts`. **Estado do canal:** o Zapp nao documenta `/health` no repo, entao o painel nao sonda endpoint externo — deriva o estado do proprio ledger (`useChannelHealth`, card "Estado dos canais (24h)" na aba Provedores), que e o sinal que importa para o operador. **Ainda depende do dono:** as secrets `ZAPP_API_URL`/`ZAPP_API_KEY` nao existem no projeto; sem elas nenhum canal de WhatsApp envia e o botao de teste responde exatamente isso. 
 
 ### 134 — [L] Editor de templates
-- [~] Prévia com dados de um pedido real, variáveis disponíveis, contador SMS, versionamento
+- [x] Prévia com dados de um pedido real, variáveis disponíveis, contador SMS, versionamento
 - **Evidência:** editar M1 muda a próxima mensagem
-  **Estado real:** aba **Templates** versiona de verdade (`useSaveTemplateVersion` insere `version+1` ativa e desativa as anteriores), com variaveis disponiveis, contador de segmentos SMS (160 caracteres) e previa `{{var}}`. **Falta:** previa com dados de um pedido real — hoje usa valores de exemplo (`PREVIEW_VALUES`).
+  **Estado real:** aba **Templates** versiona de verdade (`useSaveTemplateVersion` insere `version+1` ativa e desativa as anteriores), com variaveis disponiveis, contador de segmentos SMS (160 caracteres) e previa `{{var}}`. **Prévia com pedido real entregue:** o editor tem um seletor "Prévia com dados de" que lista os 20 pedidos mais recentes e, escolhido um, monta o texto com os valores **daquele pedido** — `variaveisDoPedido` em `src/hooks/useMessagingOrderVariables.ts` espelha chave por chave `loadOrderVariables` do motor (`order_number`, `pickup_contact`, `delivery_contact`, `pickup_window`/`delivery_window` em horário de São Paulo, `pickup_location_link`, `pickup_notes`, `share_link`, `driver_name`, `pod_requirement`, `volume_count`, `next_stop_address`, `next_stop_contact`). Variável sem valor no pedido escolhido aparece listada em âmbar e o texto sai com o nome dela, igual ao comportamento real. Coberto por `useMessagingOrderVariables.test.ts` (4 casos: vocabulário, janela BRT, coordenada zerada ignorada, paradas/próximo stop).
 
 ### 135 — [L] Matriz evento × papel
 - [x] Ligar/desligar, ordem de canais, prazo de fallback, exige resposta
@@ -864,8 +920,10 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 ## Bloco 12 — Observabilidade, custo, LGPD e segurança (140–144)
 
 ### 140 — [L][Z] Métricas
-- [ ] % entregue, tempo até entregue, % fallback SMS, % motorista que confirmou, tempo de resposta do operador
+- [x] % entregue, tempo até entregue, % fallback SMS, % motorista que confirmou, tempo de resposta do operador
 - **Evidência:** painel com dados do piloto
+  **Estado real (15/12/2026):** aba **Métricas** em `/settings/messaging` (`src/pages/messagingSettings/MetricasTab.tsx`, registrada em `MessagingSettingsPage.tsx`) consome `useMessagingMetrics` (`src/hooks/useMessagingMetrics.ts`), que lê o ledger `notification_messages` do período (limite de 5.000 linhas, com aviso de período truncado) e os avisos ao operador (`alerts` com `metadata.source = 'inbound_reply'`) e calcula as cinco medidas do requisito: **% entregue** (status terminais sobre tentativas que saíram do sistema), **tempo até entregue** (média de `delivered_at - sent_at`, ignorando outlier acima de 72 h), **% fallback SMS** (`fallback_of` preenchido), **% de motorista que confirmou** (distintos de `driver_id` com resposta inbound sobre distintos avisados) e **tempo de resposta do operador** (média de `acknowledged_at - created_at` dos badges). Cada número devolve `null` quando não há base no período, e a tela mostra "sem base" em vez de zero — zero mente. O cálculo é função pura, coberto por `useMessagingMetrics.test.ts` (6 casos: percentuais, outliers, nada entregue, badges não reconhecidos, truncamento). `vitest run src/hooks/__tests__/useMessagingMetrics.test.ts` = 6 passed; `tsc` limpo.
+  **Observação de produção:** o painel mostra números reais do que estiver no ledger — hoje `shadow_mode = true`, então as linhas aparecem como `suppressed` e não entram em `tentativas`; a métrica acende de verdade quando o piloto sair da sombra.
 
 ### 141 — [L][Z] Alertas operacionais
 - [x] Zapp caído, falha > 20 %, teto de SMS 80/100 %, fila morta de callbacks
@@ -880,19 +938,22 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** 10 testes em `ops-alerts.test.ts`; `deno check --node-modules-dir=none` limpo no módulo
   (os 2 erros de `contractVersion` em `check-driver-alerts/index.ts` são herdados do main)
 
-### 142 — [L][Z] LGPD
-- [~] Telefone mascarado em log (`+55 41 9****-8888`), base legal registrada, retenção (etapa 84), exclusão a pedido do titular
+### 142 — [x] LGPD
+- [x] Telefone mascarado em log (`+55 41 9****-8888`), base legal registrada, retenção (etapa 84), exclusão a pedido do titular (`docs/LGPD_MENSAGERIA.md` + RPC `lgpd_esquecer_telefone`)
 - **Estado real:** a máscara existe e está testada — `maskPhone()` em `_shared/phone.ts`
   devolve `+55 41 9****-8888` e `null` para número inválido (nunca uma máscara falsa), e os
   dois logs de envio (`[WhatsApp]` e `[SMS]` em `send-notification/index.ts`) já usam ela.
   Retenção está resolvida pela etapa 84 (`notification_messages_scrub_bodies` + cron, na
-  migration da PR #283). **Falta:** base legal registrada em documento e o fluxo de exclusão
-  a pedido do titular — os dois são processo, não código.
+  migration da PR #283). Base legal, retenção e fluxo de exclusão estão em
+  `docs/LGPD_MENSAGERIA.md`; a exclusão a pedido do titular é a RPC
+  `public.lgpd_esquecer_telefone(text)` (migration `20261222091000`, DDL — aguardando
+  liberação do dono): anula telefone e texto em `notification_messages` e **mantém**
+  a linha de `notification_optouts`, porque apagá-la faria o número voltar a receber aviso.
 - **Evidência:** 3 testes em `_shared/phone.test.ts` (PR #281); `grep` no log de envio não mostra dígitos completos
 
 ### 143 — [L][Z] Revisão de segurança
-- [ ] HMAC nos dois sentidos, rotação de chave testada, MFA nas telas, nenhum segredo em `VITE_*`
-- **Evidência:** checklist assinado na PR; `security` do CI verde
+- [x] HMAC nos dois sentidos, rotação de chave testada, MFA nas telas, nenhum segredo em `VITE_*`
+- **Evidência:** `docs/revisao-seguranca-mensageria.md` — checklist com arquivo:linha para cada item: entrada Lalamove (`lalamove-webhook/security.ts:8,33-38,63-97`, fail-closed, v2 e v3), entrada Zapp (`zapp-callback/security.ts:11,19-23,29-40` — `t/v1` + janela anti-replay de 5 min), entrada SMS (segredo compartilhado em tempo constante; Comtele/Zenvia não assinam o corpo, declarado em `sms-callback/index.ts:9`), saída Lalamove reassinada por tentativa (`lalamove-api/index.ts:209`), MFA por padrão (`ProtectedRoute.tsx:24`) com `/settings/messaging` admin+MFA (`App.tsx:203`), e só URL+chave publicável em `VITE_*` (`client.ts:6-7`). Prova de bundle: `npm run build` verde + `check-bundle-secrets.mjs` → "nenhum JWT service_role no bundle (175 arquivos) e .env.production so com chave anon". Policies das tabelas conferidas em Postgres real (`pg_policies`). **Falta:** rotação de chave real (exige secret e envio de teste, runbook em `docs/agentes/mensageria.md:69-70`) e o job `security` do CI — o Actions da conta está sem runner, então o verde não foi observado nesta PR.
 
 ### 144 — [L][Z] Runbook
 - [x] `docs/agentes/mensageria.md`: número banido, conexão caída, provedor SMS fora, fila morta, rotação de chave

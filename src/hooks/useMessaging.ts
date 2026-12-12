@@ -39,6 +39,7 @@ const TEMPLATES_KEY = ['messaging', 'templates'] as const;
 const OPTOUTS_KEY = ['messaging', 'optouts'] as const;
 const USAGE_KEY = ['messaging', 'usage'] as const;
 const LEDGER_KEY = ['messaging', 'ledger'] as const;
+const CHANNEL_HEALTH_KEY = ['messaging', 'channel-health'] as const;
 
 function invalidate(client: ReturnType<typeof useQueryClient>, keys: readonly (readonly string[])[]) {
   keys.forEach((queryKey) => client.invalidateQueries({ queryKey }));
@@ -314,6 +315,90 @@ export function useNotificationLedger(status: string, limit = 100) {
       return data ?? [];
     },
     staleTime: 15_000,
+  });
+}
+
+/** Linha minima do ledger para o resumo de saude do canal (etapa 133). */
+export interface ChannelHealthRow {
+  channel: string;
+  status: string;
+  error_code: string | null;
+  created_at: string;
+}
+
+export type ChannelHealthStatus = 'ok' | 'atencao' | 'instavel' | 'sem_dados';
+
+/** Saude operacional de um canal, derivada do ledger das ultimas 24h. */
+export interface ChannelHealth {
+  status: ChannelHealthStatus;
+  delivered: number;
+  failed: number;
+  suppressed: number;
+  queued: number;
+  lastFailureAt: string | null;
+  lastErrorCode: string | null;
+}
+
+/**
+ * Etapa 133: o painel mostra o estado real do canal a partir das entregas ja
+ * registradas. Nao ha sonda externa de `/health` no Zapp, entao o sinal honesto
+ * e o proprio ledger: entregou nas ultimas 24h = canal vivo.
+ */
+export function summarizeChannelHealth(
+  rows: readonly ChannelHealthRow[],
+  channel: 'whatsapp' | 'sms',
+): ChannelHealth {
+  const mine = rows.filter((row) => row.channel === channel);
+  const delivered = mine.filter(
+    (row) => row.status === 'sent' || row.status === 'delivered' || row.status === 'read',
+  ).length;
+  const failures = mine.filter((row) => row.status === 'failed');
+  const suppressed = mine.filter((row) => row.status === 'suppressed').length;
+  const queued = mine.filter((row) => row.status === 'queued').length;
+  const ordered = [...failures].sort((a, b) => b.created_at.localeCompare(a.created_at));
+
+  let status: ChannelHealthStatus;
+  if (mine.length === 0) status = 'sem_dados';
+  else if (failures.length > 0 && delivered === 0) status = 'instavel';
+  else if (failures.length > 0) status = 'atencao';
+  else status = 'ok';
+
+  return {
+    status,
+    delivered,
+    failed: failures.length,
+    suppressed,
+    queued,
+    lastFailureAt: ordered[0]?.created_at ?? null,
+    lastErrorCode: ordered[0]?.error_code ?? null,
+  };
+}
+
+export interface ChannelsHealth {
+  whatsapp: ChannelHealth;
+  sms: ChannelHealth;
+}
+
+/** Estado dos canais de WhatsApp e SMS nas ultimas 24h (etapa 133). */
+export function useChannelHealth() {
+  return useQuery({
+    queryKey: CHANNEL_HEALTH_KEY,
+    queryFn: async (): Promise<ChannelsHealth> => {
+      const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const { data, error } = await supabase
+        .from('notification_messages')
+        .select('channel,status,error_code,created_at')
+        .gte('created_at', since)
+        .order('created_at', { ascending: false })
+        .limit(500);
+      if (error) throw error;
+      const rows = (data ?? []) as ChannelHealthRow[];
+      return {
+        whatsapp: summarizeChannelHealth(rows, 'whatsapp'),
+        sms: summarizeChannelHealth(rows, 'sms'),
+      };
+    },
+    staleTime: 60_000,
   });
 }
 

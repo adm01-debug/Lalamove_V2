@@ -28,9 +28,11 @@ export interface AlertConfiguration {
   notify_slack: boolean | null;
   notify_bitrix24_task: boolean | null;
   notify_n8n_webhook: boolean | null;
+  notify_sms: boolean | null;
   whatsapp_numbers: string[] | null;
   email_addresses: string[] | null;
   slack_channels: string[] | null;
+  sms_numbers: string[] | null;
   bitrix24_user_ids: number[] | null;
   n8n_webhook_url: string | null;
   min_interval_seconds: number | null;

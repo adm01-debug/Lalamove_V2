@@ -3,10 +3,10 @@
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
   "resumo": {
     "rotas": 57,
-    "rotas_protegidas": 47,
-    "rotas_com_mfa": 47,
+    "rotas_protegidas": 46,
+    "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 194,
+    "hooks_distintos": 198,
     "problemas": 0
   },
   "rotas": [
@@ -14,7 +14,7 @@
       "caminho": "*",
       "componente": "NotFound",
       "arquivo": "src/pages/NotFound.tsx",
-      "layout": null,
+      "layout": "AppLayout",
       "protegida": false,
       "papel": null,
       "requer_mfa": false,
@@ -561,7 +561,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useContacts",
@@ -590,13 +590,13 @@
     },
     {
       "caminho": "/dashboard",
-      "componente": "DashboardRedesigned",
-      "arquivo": "src/pages/DashboardRedesigned.tsx",
+      "componente": null,
+      "arquivo": null,
       "layout": "AppLayout",
-      "protegida": true,
-      "papel": "viewer",
-      "requer_mfa": true,
-      "redireciona": null,
+      "protegida": false,
+      "papel": null,
+      "requer_mfa": false,
+      "redireciona": "/",
       "menu": {
         "id": "dashboard-alias",
         "rotulo": "Dashboard (alias)",
@@ -607,106 +607,12 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 52,
-      "hooks": [
-        {
-          "nome": "useActiveAlerts",
-          "arquivo": "src/hooks/useActiveAlerts.ts"
-        },
-        {
-          "nome": "useAlertActions",
-          "arquivo": "src/hooks/useActiveAlerts.ts"
-        },
-        {
-          "nome": "useAlertsRealtime",
-          "arquivo": "src/hooks/useRealtimeSubscriptions.ts"
-        },
-        {
-          "nome": "useAnnounce",
-          "arquivo": "src/hooks/useAccessibility.tsx"
-        },
-        {
-          "nome": "useApprovalActions",
-          "arquivo": "src/hooks/usePendingApprovals.ts"
-        },
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.tsx"
-        },
-        {
-          "nome": "useDashboardDerived",
-          "arquivo": "src/pages/dashboard/useDashboardDerived.ts"
-        },
-        {
-          "nome": "useDashboardStats",
-          "arquivo": "src/hooks/useDashboardStats.ts"
-        },
-        {
-          "nome": "useFeatureFlag",
-          "arquivo": "src/hooks/useFeatureFlags.ts"
-        },
-        {
-          "nome": "useIsMobile",
-          "arquivo": "src/hooks/use-mobile.tsx"
-        },
-        {
-          "nome": "useLalamoveStatus",
-          "arquivo": "src/hooks/useLalamove.ts"
-        },
-        {
-          "nome": "usePendingApprovals",
-          "arquivo": "src/hooks/usePendingApprovals.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePredictiveAnalysis",
-          "arquivo": "src/hooks/usePredictiveAnalysis.ts"
-        },
-        {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
-        {
-          "nome": "useRecentOrders",
-          "arquivo": "src/hooks/useRecentOrders.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
-        },
-        {
-          "nome": "useWallet",
-          "arquivo": "src/hooks/useLalamove.ts"
-        }
-      ],
+      "arquivos_lidos": 0,
+      "hooks": [],
       "buckets": [],
-      "edges": [
-        "lalamove-gateway",
-        "lalamove-uapi",
-        "route-analyzer"
-      ],
-      "rpcs": [
-        "acknowledge_alert",
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
-        "classificar_motorista_da_fila",
-        "get_user_permissions",
-        "upsert_runtime_error"
-      ],
-      "tabelas": [
-        "alerts",
-        "driver_approval_queue",
-        "driver_incidents",
-        "drivers",
-        "feature_flags",
-        "lalamove_orders",
-        "permissions",
-        "role_permissions",
-        "user_roles"
-      ],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -1348,7 +1254,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useEffectiveMapProvider",
@@ -1694,7 +1600,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 43,
       "hooks": [
         {
           "nome": "useDirtyTracker",
@@ -1751,6 +1657,7 @@
         "lalamove-api"
       ],
       "rpcs": [
+        "listar_operadores_mensagem",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -2612,15 +2519,23 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAddNotificationOptout",
           "arquivo": "src/hooks/useMessaging.ts"
         },
         {
+          "nome": "useChannelHealth",
+          "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
           "nome": "useMessageTemplates",
           "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useMessagingMetrics",
+          "arquivo": "src/hooks/useMessagingMetrics.ts"
         },
         {
           "nome": "useMessagingSettings",
@@ -2643,6 +2558,10 @@
           "arquivo": "src/hooks/useMessaging.ts"
         },
         {
+          "nome": "usePedidosParaPrevia",
+          "arquivo": "src/hooks/useMessagingOrderVariables.ts"
+        },
+        {
           "nome": "useRemoveNotificationOptout",
           "arquivo": "src/hooks/useMessaging.ts"
         },
@@ -2661,6 +2580,10 @@
         {
           "nome": "useUpdateNotificationRoute",
           "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useVariaveisDoPedido",
+          "arquivo": "src/hooks/useMessagingOrderVariables.ts"
         }
       ],
       "buckets": [],
@@ -2671,6 +2594,9 @@
         "messaging_month_cost_cents"
       ],
       "tabelas": [
+        "alerts",
+        "lalamove_orders",
+        "lalamove_stops",
         "message_templates",
         "messaging_settings",
         "messaging_usage",
@@ -3034,8 +2960,7 @@
       "arquivo": "src/hooks/useActiveAlerts.ts",
       "rotas": [
         "/",
-        "/alerts",
-        "/dashboard"
+        "/alerts"
       ]
     },
     "useAddNotificationOptout": {
@@ -3066,8 +2991,7 @@
       "arquivo": "src/hooks/useActiveAlerts.ts",
       "rotas": [
         "/",
-        "/alerts",
-        "/dashboard"
+        "/alerts"
       ]
     },
     "useAlertConfigurations": {
@@ -3098,8 +3022,7 @@
       "arquivo": "src/hooks/useRealtimeSubscriptions.ts",
       "rotas": [
         "/",
-        "/alerts",
-        "/dashboard"
+        "/alerts"
       ]
     },
     "useAlertsUrlState": {
@@ -3117,8 +3040,7 @@
     "useAnnounce": {
       "arquivo": "src/hooks/useAccessibility.tsx",
       "rotas": [
-        "/",
-        "/dashboard"
+        "/"
       ]
     },
     "useApprovalAchievements": {
@@ -3131,8 +3053,7 @@
       "arquivo": "src/hooks/usePendingApprovals.ts",
       "rotas": [
         "/",
-        "/approvals",
-        "/dashboard"
+        "/approvals"
       ]
     },
     "useApprovalHistory": {
@@ -3172,7 +3093,6 @@
         "/alerts",
         "/approvals",
         "/auth",
-        "/dashboard",
         "/ip-whitelist",
         "/mfa-enroll",
         "/mfa-verify",
@@ -3220,6 +3140,12 @@
       "arquivo": "src/hooks/useCachedStats.ts",
       "rotas": [
         "/cache-monitoring"
+      ]
+    },
+    "useChannelHealth": {
+      "arquivo": "src/hooks/useMessaging.ts",
+      "rotas": [
+        "/settings/messaging"
       ]
     },
     "useContacts": {
@@ -3279,15 +3205,13 @@
     "useDashboardDerived": {
       "arquivo": "src/pages/dashboard/useDashboardDerived.ts",
       "rotas": [
-        "/",
-        "/dashboard"
+        "/"
       ]
     },
     "useDashboardStats": {
       "arquivo": "src/hooks/useDashboardStats.ts",
       "rotas": [
-        "/",
-        "/dashboard"
+        "/"
       ]
     },
     "useDashboardSummary": {
@@ -3438,7 +3362,6 @@
       "arquivo": "src/hooks/useFeatureFlags.ts",
       "rotas": [
         "/",
-        "/dashboard",
         "/live-map"
       ]
     },
@@ -3565,8 +3488,7 @@
     "useIsMobile": {
       "arquivo": "src/hooks/use-mobile.tsx",
       "rotas": [
-        "/",
-        "/dashboard"
+        "/"
       ]
     },
     "useJobQueue": {
@@ -3585,7 +3507,6 @@
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
         "/",
-        "/dashboard",
         "/settings/lalamove"
       ]
     },
@@ -3739,6 +3660,12 @@
         "/settings/messaging"
       ]
     },
+    "useMessagingMetrics": {
+      "arquivo": "src/hooks/useMessagingMetrics.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
     "useMessagingSettings": {
       "arquivo": "src/hooks/useMessaging.ts",
       "rotas": [
@@ -3829,12 +3756,17 @@
         "/password-reset-approvals"
       ]
     },
+    "usePedidosParaPrevia": {
+      "arquivo": "src/hooks/useMessagingOrderVariables.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
     "usePendingApprovals": {
       "arquivo": "src/hooks/usePendingApprovals.ts",
       "rotas": [
         "/",
-        "/approvals",
-        "/dashboard"
+        "/approvals"
       ]
     },
     "usePendingGeoEvents": {
@@ -3847,7 +3779,6 @@
       "arquivo": "src/hooks/usePermissions.ts",
       "rotas": [
         "/",
-        "/dashboard",
         "/ip-whitelist",
         "/permissions",
         "/profile",
@@ -3860,8 +3791,7 @@
     "usePredictiveAnalysis": {
       "arquivo": "src/hooks/usePredictiveAnalysis.ts",
       "rotas": [
-        "/",
-        "/dashboard"
+        "/"
       ]
     },
     "useProcessQueue": {
@@ -3876,7 +3806,6 @@
         "/",
         "/alerts",
         "/approvals",
-        "/dashboard",
         "/preferences",
         "/settings",
         "/sla"
@@ -3911,7 +3840,6 @@
       "arquivo": "src/hooks/useRecentOrders.ts",
       "rotas": [
         "/",
-        "/dashboard",
         "/orders"
       ]
     },
@@ -4069,7 +3997,6 @@
         "/",
         "/alerts",
         "/approvals",
-        "/dashboard",
         "/preferences",
         "/settings",
         "/sla"
@@ -4220,6 +4147,12 @@
         "/settings/lalamove"
       ]
     },
+    "useVariaveisDoPedido": {
+      "arquivo": "src/hooks/useMessagingOrderVariables.ts",
+      "rotas": [
+        "/settings/messaging"
+      ]
+    },
     "useVehicles": {
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
@@ -4230,7 +4163,6 @@
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
         "/",
-        "/dashboard",
         "/settings/lalamove"
       ]
     },

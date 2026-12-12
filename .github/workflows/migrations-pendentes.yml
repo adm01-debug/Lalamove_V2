@@ -3,6 +3,8 @@
 #   prova:   compara supabase/migrations/ com o ledger de producao e lista o que nao foi aplicado
 #   falha:   o nome da migration pendente aparece no resumo do run e no issue fixo; o job nao aplica DDL
 #   avisa:   o dono, pelo issue fixo e pela anotacao no run
+#   ledger:  abre (ou atualiza) uma PR com supabase/migrations-ledger.txt igual a producao
+#            — nunca push direto na main, que a protecao de branch bloqueia
 name: Migrations pendentes (aviso no merge)
 
 # Etapa 111: o codigo sobe sozinho no merge, mas a migration dependia de alguem
@@ -21,6 +23,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
 
 concurrency:
   group: migrations-pendentes
@@ -98,8 +101,16 @@ jobs:
       # este ledger. So este workflow, que roda em push na main, fala com a
       # Management API. Sem alteracao = nenhum commit (o arquivo so muda de verdade
       # quando alguem aplica migration).
-      - name: Versionar o ledger de producao
+      #
+      # O commit automatico NAO pode ir direto para a main: a protecao de branch
+      # exige PR (GH006 "Changes must be made through a pull request"). Antes este
+      # step fazia `git push origin HEAD:main` e falhava em todo push, deixando o
+      # ledger eternamente defasado e o migrations-gate vermelho em toda PR de
+      # migration. Agora ele abre/atualiza uma PR; o merge segue pelo CI normal.
+      - name: Versionar o ledger de producao (via PR)
         if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           tmp=$(mktemp)
@@ -114,10 +125,21 @@ jobs:
             exit 0
           fi
 
+          branch="bot/ledger-migrations"
           cp "$tmp" supabase/migrations-ledger.txt
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -q -b "$branch"
           git add supabase/migrations-ledger.txt
           git commit -q -m 'chore: sincroniza o ledger de migrations de producao'
-          git push origin HEAD:main
-          echo "Ledger versionado atualizado com $(wc -l < supabase/migrations-ledger.txt) migrations." >> "$GITHUB_STEP_SUMMARY"
+          git push -f origin "$branch"
+
+          existente=$(gh pr list --head "$branch" --state open --json number -q '.[0].number' || true)
+          if [ -z "$existente" ]; then
+            gh pr create --base main --head "$branch" \
+              --title 'chore: sincroniza o ledger de migrations de producao' \
+              --body "Ledger versionado em \`supabase/migrations-ledger.txt\` estava diferente de \`supabase_migrations.schema_migrations\` em producao. Sem esta sincronia o required check **Migrations da PR ja estao em producao** fica vermelho em toda PR que toca \`supabase/migrations/\`. Gerado por \`.github/workflows/migrations-pendentes.yml\` no run $GITHUB_RUN_ID." >/dev/null
+            echo "PR aberta para versionar o ledger." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "PR #$existente atualizada com o ledger de producao." >> "$GITHUB_STEP_SUMMARY"
+          fi

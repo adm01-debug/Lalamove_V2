@@ -42,6 +42,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
   const [editedTemplate, setEditedTemplate] = useState(config.message_template || '');
   const [editedWhatsapp, setEditedWhatsapp] = useState(config.whatsapp_numbers?.join(', ') || '');
   const [editedEmails, setEditedEmails] = useState(config.email_addresses?.join(', ') || '');
+  const [editedSms, setEditedSms] = useState(config.sms_numbers?.join(', ') || '');
   const [editedSlack, setEditedSlack] = useState(config.slack_channels?.join(', ') || '');
   const [editedN8nUrl, setEditedN8nUrl] = useState(config.n8n_webhook_url || '');
   const updateMutation = useUpdateAlertConfiguration();
@@ -57,6 +58,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     setEditedTemplate(config.message_template || '');
     setEditedWhatsapp(config.whatsapp_numbers?.join(', ') || '');
     setEditedEmails(config.email_addresses?.join(', ') || '');
+    setEditedSms(config.sms_numbers?.join(', ') || '');
     setEditedSlack(config.slack_channels?.join(', ') || '');
     setEditedN8nUrl(config.n8n_webhook_url || '');
     setVersaoCarregada(config.updated_at ?? null);
@@ -78,6 +80,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
   const handleToggleChannel = (channel: string, currentValue: boolean | null) => {
     const fieldMap: Record<string, string> = {
       whatsapp: 'notify_whatsapp',
+      sms: 'notify_sms',
       email: 'notify_email',
       slack: 'notify_slack',
       bitrix24: 'notify_bitrix24_task',
@@ -91,7 +94,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     const typedNumbers = editedWhatsapp
       ? editedWhatsapp
           .split(',')
-          .map((s) => s.trim())
+          .map((s: string) => s.trim())
           .filter(Boolean)
       : [];
     const validNumbers: string[] = [];
@@ -99,6 +102,20 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     for (const typed of typedNumbers) {
       const normalized = normalizePhone(typed);
       if (normalized) validNumbers.push(normalized);
+      else invalidNumbers.push(typed);
+    }
+    // Etapa 78: SMS usa a mesma regra de telefone do WhatsApp — numero sem DDI
+    // e descartado pelo provedor e o operador so descobriria na falha.
+    const typedSms = editedSms
+      ? editedSms
+          .split(',')
+          .map((s: string) => s.trim())
+          .filter(Boolean)
+      : [];
+    const validSms: string[] = [];
+    for (const typed of typedSms) {
+      const normalized = normalizePhone(typed);
+      if (normalized) validSms.push(normalized);
       else invalidNumbers.push(typed);
     }
     if (invalidNumbers.length > 0) {
@@ -115,16 +132,17 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
         updates: {
           message_template: editedTemplate,
           whatsapp_numbers: validNumbers.length > 0 ? validNumbers : null,
+          sms_numbers: validSms.length > 0 ? validSms : null,
           email_addresses: editedEmails
             ? editedEmails
                 .split(',')
-                .map((s) => s.trim())
+                .map((s: string) => s.trim())
                 .filter(Boolean)
             : null,
           slack_channels: editedSlack
             ? editedSlack
                 .split(',')
-                .map((s) => s.trim())
+                .map((s: string) => s.trim())
                 .filter(Boolean)
             : null,
           n8n_webhook_url: editedN8nUrl || null,
@@ -158,6 +176,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
 
   const channels = [
     { key: 'whatsapp', enabled: config.notify_whatsapp, recipients: config.whatsapp_numbers },
+    { key: 'sms', enabled: config.notify_sms, recipients: config.sms_numbers },
     { key: 'email', enabled: config.notify_email, recipients: config.email_addresses },
     { key: 'slack', enabled: config.notify_slack, recipients: config.slack_channels },
     {
@@ -314,6 +333,8 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
         onTemplateChange={setEditedTemplate}
         whatsapp={editedWhatsapp}
         onWhatsappChange={setEditedWhatsapp}
+        sms={editedSms}
+        onSmsChange={setEditedSms}
         emails={editedEmails}
         onEmailsChange={setEditedEmails}
         slack={editedSlack}

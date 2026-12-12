@@ -155,7 +155,7 @@ const AppContent = () => {
                     <Route element={<NavigationHistoryProvider><AppLayout /></NavigationHistoryProvider>}>
                       {/* Dashboard (item 51 — papel mínimo viewer) */}
                       <Route path="/" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/dashboard" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
+                      <Route path="/dashboard" element={<Navigate to="/" replace />} />
                       
                       {/* Security routes - Admin only */}
                       <Route path="/security" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><SecurityDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
@@ -212,9 +212,10 @@ const AppContent = () => {
                       <Route path="/lalamove-quota" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><LalamoveQuotaPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/lalamove-operacoes" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><LalamoveOperationsPage /></SuspenseWrapper></ProtectedRoute>} />
 
+                      {/* UX-018: 404 dentro do layout, para manter cabecalho, menu e breadcrumb */}
+                      <Route path="*" element={<SuspenseWrapper><NotFound /></SuspenseWrapper>} />
+
                     </Route>
-                    
-                    <Route path="*" element={<SuspenseWrapper><NotFound /></SuspenseWrapper>} />
                   </Routes>
                 </OverlayStackProvider>
               </HintProvider>

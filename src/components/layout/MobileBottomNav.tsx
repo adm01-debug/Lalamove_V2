@@ -23,6 +23,7 @@ import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
 import { menuCategories } from './sidebar-config';
 import { destinoDeVoltar } from '@/routes/route-config';
+import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
 
 interface NavItem {
@@ -89,6 +90,7 @@ export function MobileBottomNav() {
   useOverlayRegistrado(moreOpen, () => setMoreOpen(false));
   // quickActionsOpen removed
   const { getPrefetchProps } = usePrefetch();
+  const acaoPrimaria = acaoPrimariaDaRota(location.pathname);
   
   const { userRoles } = usePermissions();
   const userRole = getHighestRole(userRoles);
@@ -331,9 +333,10 @@ export function MobileBottomNav() {
         </DrawerContent>
       </Drawer>
 
-      {/* Floating Quick Action Button */}
-      {!moreOpen && can('operator') && (
+      {/* Floating Quick Action Button: executa a acao primaria da rota (etapa 82) */}
+      {!moreOpen && can('operator') && acaoPrimaria && (
           <button
+            type="button"
             className={cn(
               "fixed z-50 md:hidden animate-scale-in",
               "bottom-20 right-4",
@@ -344,10 +347,10 @@ export function MobileBottomNav() {
               "touch-manipulation active:scale-95",
               "transition-transform duration-200"
             )}
-            onClick={() => navigate('/map')}
-            aria-label="Mapa ao vivo"
+            onClick={() => document.dispatchEvent(new CustomEvent(acaoPrimaria.evento))}
+            aria-label={acaoPrimaria.rotulo}
           >
-            <Map className="h-6 w-6" />
+            <acaoPrimaria.icone className="h-6 w-6" />
           </button>
         )}
     </>

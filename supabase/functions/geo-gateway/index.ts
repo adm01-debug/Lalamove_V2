@@ -247,7 +247,9 @@ Deno.serve(async (req) => {
         budget: resolver.budgetOf(p) ?? null,
       }));
       const settings = (["tiles", "autocomplete", "geocode", "reverse", "route", "matrix", "static", "snap", "validate", "isochrone", "optimization", "tilequery"] as GeoFunction[])
-        .map((fn) => ({ function: fn, ...(resolver.setting(fn) ?? { provider: "off", fallback_provider: null, config: {} }) }));
+        // `function` vem depois do spread: a linha do registry pode trazer a propria
+        // chave e sobrescreveria o nome da funcao sendo listada.
+        .map((fn) => ({ ...(resolver.setting(fn) ?? { provider: "off", fallback_provider: null, config: {} }), function: fn }));
       return jsonResponse({ providers: status, settings }, 200, corsFor(req), version);
     }
 

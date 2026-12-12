@@ -57,11 +57,12 @@ function isUniqueViolation(error: { message: string; code?: string } | null): bo
 async function openOptOutAlert(client: LedgerClient, row: InboundRow): Promise<boolean> {
   if (!row.phone) return true;
   try {
-    const { data } = await client
+    const { data, error: readError } = await client
       .from("alerts")
       .select("id, metadata, is_dismissed")
       .eq("type", "DRIVER_OPT_OUT")
       .limit(50);
+    if (readError) return true;
     const rows = (Array.isArray(data) ? data : data ? [data] : []) as Array<
       { metadata?: { phone?: string } | null; is_dismissed?: boolean | null }
     >;
@@ -188,8 +189,13 @@ async function applyEffect(
       // de saber na hora que so o telefone resolve. Best-effort como o resto:
       // o pedido de saida ja foi registrado e nao volta atras por causa do alerta.
       const alertFail = await openOptOutAlert(client, row);
-      const alertSuffix = alertFail ? ":alerta_falhou" : "";
-      return { applied: "optout" + (error ? ":ja_estava" : "") + alertSuffix };
+      if (alertFail) {
+        return {
+          applied: "optout" + (error ? ":ja_estava" : ""),
+          skipped: { reason: "alerta_falhou", effect: "optout_alert" },
+        };
+      }
+      return { applied: "optout" + (error ? ":ja_estava" : "") };
     }
 
     case "incident": {
@@ -283,6 +289,16 @@ async function applyEffect(
       // `lalamove_stop_proofs` existe, mas separa POP (coleta) de POD (entrega) e
       // `lalamove_stops` nao diz de que tipo e a parada — sem isso a foto iria
       // para a coluna errada. Fica no inbox ate a parada ser tipificada.
+      //
+      // Etapa 109: o que a foto ja resolve e o lembrete. Sem isso a M9 cobraria
+      // comprovante que o motorista acabou de mandar, a cada rodada do cron.
+      const { error } = await client
+        .from("alerts")
+        .update({ is_dismissed: true })
+        .eq("order_id", row.orderId)
+        .eq("type", "MISSING_POD")
+        .eq("is_dismissed", false);
+      if (error) return { failed: { reason: "update_falhou: " + error.message, effect: "stop_proof" } };
       return { skipped: { reason: "comprovante_sem_tipificacao", effect: "stop_proof" } };
     }
   }

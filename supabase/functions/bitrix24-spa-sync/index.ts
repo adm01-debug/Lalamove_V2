@@ -40,12 +40,14 @@ import { isServiceRoleCaller, requireRole } from "../_shared/auth.ts";
 import {
   decidirSync,
   erroDaResposta,
+  extrairIdDoComentario,
   extrairSpaId,
   montarCamposItem,
   resolverStage,
   SPA_CATEGORY_ID,
   SPA_ENTITY_TYPE_ID,
 } from "./mapping.ts";
+import { planejarAtividadeMensagem } from "../_shared/messaging/bitrix-activity.ts";
 
 interface BitrixTokens {
   id: string;
@@ -161,8 +163,135 @@ async function chamarMetodo(
   }
 }
 
-serve(async (req) => {
-  const contractRes = contractSchemaResponse(req, "bitrix24-spa-sync");
+/**
+ * Etapa 118 do plano de mensageria: mensagem do ledger -> comentario na timeline
+ * do card do SPA. A operacao le o CRM, nao o Lalamove; sem isso ela nao sabe o
+ * que foi dito ao motorista nem se ele respondeu.
+ *
+ * `crm.timeline.comment.add` e a mesma chamada que o stage ja usa abaixo
+ * (`ENTITY_TYPE: DYNAMIC_1690`), entao nao existe um segundo caminho de escrita
+ * para manter. `bitrix24_activities.notification_message_id` e unico: job
+ * retentado nao duplica o comentario.
+ *
+ * Devolve `{status, corpo}` para o `serve` so embrulhar: a decisao de 200/409/502
+ * pertence a regra, nao ao transporte.
+ */
+async function registrarAtividadeDeMensagem(
+  supabase: SupabaseClient,
+  pedido: Record<string, unknown>,
+  spaIdDoRegistro: number | null,
+  mensagemId: string | undefined,
+): Promise<{ status: number; corpo: Record<string, unknown> }> {
+  if (!mensagemId) {
+    return { status: 422, corpo: { success: false, error: "messageId é obrigatório para action=activity" } };
+  }
+
+  const { data: mensagem, error: erroMensagem } = await supabase
+    .from("notification_messages")
+    .select("direction, channel, event, role, status, template_key, body_preview, error_code")
+    .eq("id", mensagemId)
+    .maybeSingle();
+  if (erroMensagem || !mensagem) {
+    return { status: 404, corpo: { success: false, error: "Mensagem nao encontrada no ledger" } };
+  }
+
+  const spaId = spaIdDoRegistro ?? (Number(pedido.spa_id) > 0 ? Number(pedido.spa_id) : null);
+  if (!spaId) {
+    // Sem card nao ha timeline. `skipped` evita retentativa infinita na fila
+    // enquanto o pedido nao passa pelo `sync_order`.
+    return {
+      status: 200,
+      corpo: { success: true, skipped: true, motivo: "Pedido sem spa_id: nao existe card no SPA para comentar" },
+    };
+  }
+
+  const { data: jaRegistrada } = await supabase
+    .from("bitrix24_activities")
+    .select("id")
+    .eq("notification_message_id", mensagemId)
+    .maybeSingle();
+  if (jaRegistrada) {
+    return { status: 200, corpo: { success: true, skipped: true, motivo: "Atividade ja registrada para esta mensagem" } };
+  }
+
+  const autorizacao = await resolverAutorizacao(supabase);
+  if (!autorizacao.ok) {
+    return {
+      status: autorizacao.pular ? 200 : 502,
+      corpo: { success: false, skipped: autorizacao.pular, error: autorizacao.motivo },
+    };
+  }
+
+  const plano = planejarAtividadeMensagem(mensagem);
+  const comentario = await chamarMetodo(autorizacao, "crm.timeline.comment.add", {
+    fields: {
+      ENTITY_ID: spaId,
+      ENTITY_TYPE: `DYNAMIC_${SPA_ENTITY_TYPE_ID}`,
+      COMMENT: plano.description,
+    },
+  });
+  if (!comentario.ok) {
+    logger.error("bitrix24-spa-sync: comentario de mensagem recusado", {
+      mensagemId,
+      spaId,
+      erro: comentario.erro,
+    });
+    return { status: 502, corpo: { success: false, error: comentario.erro, spa_id: spaId } };
+  }
+
+  const activityId = extrairIdDoComentario(comentario.corpo);
+  if (activityId === null) {
+    // `bitrix24_activities.activity_id` e NOT NULL: sem id nao ha linha para
+    // gravar. O comentario ja esta no card, entao devolver sucesso (e nao 502)
+    // e o certo — retentar duplicaria o comentario no historico.
+    logger.warn("bitrix24-spa-sync: comentario criado sem id na resposta", { mensagemId, spaId });
+    return {
+      status: 200,
+      corpo: {
+        success: true,
+        spa_id: spaId,
+        activityId: null,
+        activity_type: plano.activity_type,
+        subject: plano.subject,
+        registrado: false,
+        motivo: "Bitrix24 nao devolveu o id do comentario; atividade nao registrada no banco",
+      },
+    };
+  }
+
+  const { error: erroAtividade } = await supabase.from("bitrix24_activities").insert({
+    order_id: pedido.id,
+    spa_id: spaId,
+    notification_message_id: mensagemId,
+    activity_id: activityId,
+    activity_type: plano.activity_type,
+    subject: plano.subject,
+  });
+  // 23505 = outro worker registrou a mesma mensagem entre a checagem e o insert;
+  // o comentario ja existe, entao nao e falha.
+  if (erroAtividade && erroAtividade.code !== "23505") {
+    logger.error("bitrix24-spa-sync: comentario criado mas bitrix24_activities nao gravou", {
+      mensagemId,
+      spaId,
+      erro: erroAtividade.message,
+    });
+  }
+
+  return {
+    status: 200,
+    corpo: {
+      success: true,
+      entityTypeId: SPA_ENTITY_TYPE_ID,
+      spa_id: spaId,
+      activityId,
+      activity_type: plano.activity_type,
+      subject: plano.subject,
+      origem_auth: autorizacao.origem,
+    },
+  };
+}
+
+serve(async (req) => {  const contractRes = contractSchemaResponse(req, "bitrix24-spa-sync");
   if (contractRes) return contractRes;
   if (req.method === "OPTIONS") return new Response(null, { headers: corsFor(req) });
 
@@ -194,10 +323,11 @@ serve(async (req) => {
     );
     if (!contract.ok) return errorResponse(contract, corsFor(req));
 
-    const { action, orderId, status } = contract.data as {
-      action: "sync_order" | "preview_order";
+    const { action, orderId, status, messageId } = contract.data as {
+      action: "sync_order" | "preview_order" | "activity";
       orderId: string;
       status?: string;
+      messageId?: string;
     };
 
     const { data: pedido, error: erroPedido } = await supabase
@@ -222,6 +352,18 @@ serve(async (req) => {
       .select("spa_id, last_stage, sync_status")
       .eq("order_id", orderId)
       .maybeSingle();
+
+    // Etapa 118: comentario na timeline do card. Sai antes de montar stage/campos
+    // porque registrar mensagem nao mexe em funil — so escreve historico.
+    if (action === "activity") {
+      const atividade = await registrarAtividadeDeMensagem(
+        supabase,
+        pedido,
+        registro?.spa_id ?? null,
+        messageId,
+      );
+      return jsonResponse(atividade.corpo, atividade.status, corsFor(req), versao);
+    }
 
     // `stop_id` (19 digitos da cotacao) fica em `lalamove_stops`, nao no pedido.
     // A primeira parada e a coleta e a ultima e a entrega; com uma parada so nao

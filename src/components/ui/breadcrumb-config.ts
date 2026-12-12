@@ -1,5 +1,6 @@
 import { Clock, Star, ExternalLink } from "lucide-react";
 import type React from "react";
+import { ALIASES_DE_ROTA } from "@/routes/route-config";
 
 export interface BreadcrumbItem {
   label: string;
@@ -52,9 +53,11 @@ export function getRecentPages(): RecentPage[] {
 
 export function saveRecentPage(path: string, label: string) {
   try {
+    // UX-019: alias nao entra em recentes — senao a mesma tela aparece duas vezes.
+    const canonical = ALIASES_DE_ROTA[path] ?? path;
     const recent = getRecentPages();
-    const existing = recent.findIndex(p => p.path === path);
-    if (existing !== -1) { recent[existing].visitedAt = new Date(); recent[existing].count++; } else { recent.unshift({ path, label, visitedAt: new Date(), count: 1 }); }
+    const existente = recent.findIndex(p => (ALIASES_DE_ROTA[p.path] ?? p.path) === canonical);
+    if (existente !== -1) { recent[existente].path = canonical; recent[existente].visitedAt = new Date(); recent[existente].count++; } else { recent.unshift({ path: canonical, label, visitedAt: new Date(), count: 1 }); }
     localStorage.setItem(RECENT_PAGES_KEY, JSON.stringify(recent.slice(0, MAX_RECENT_PAGES)));
   } catch { }
 }

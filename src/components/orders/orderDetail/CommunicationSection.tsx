@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Order } from './tipos';
 import { useOrderMessages, type OrderMessage } from '@/hooks/useOrderMessages';
 import { mascararTelefone } from './mascararTelefone';
+import { ManualMessageComposer } from './ManualMessageComposer';
 import { aguardandoOperador } from './aguardandoOperador';
 
 const ROTULO_CANAL: Record<string, string> = {
@@ -84,6 +85,7 @@ function LinhaMensagem({ mensagem }: { mensagem: OrderMessage }) {
           {mensagem.template_key && <span>{mensagem.template_key}</span>}
           {mensagem.cost_cents ? <span>{formatarCusto(mensagem.cost_cents)}</span> : null}
           {mensagem.error_code && <span className="text-destructive">{mensagem.error_code}</span>}
+          {mensagem.operatorNome && <span>por {mensagem.operatorNome}</span>}
         </div>
       </div>
     </li>
@@ -145,6 +147,14 @@ export function CommunicationSection({ order }: { order: Order }) {
             <LinhaMensagem key={mensagem.id} mensagem={mensagem} />
           ))}
         </ul>
+      )}
+
+      {order.driverId ? (
+        <ManualMessageComposer orderId={order.id} driverName={order.driverName} />
+      ) : (
+        <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border/40">
+          Vincule o motorista ao pedido para escrever para ele por aqui.
+        </p>
       )}
     </div>
   );

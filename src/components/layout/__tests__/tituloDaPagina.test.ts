@@ -16,7 +16,8 @@ function rotasDePagina(fonte: string): string[] {
     if (!m) continue;
     const path = m[1];
     if (path === '*') continue;
-    if (linha.includes('<Navigate')) continue;
+    // UX-019: a rota so redireciona quando o elemento e exatamente um <Navigate>.
+    if (/<Navigate\b/.test(linha)) continue;
     // So as rotas internas passam pelo AppLayout — /auth, /reset-password e
     // companhia ficam fora dele e nao tem cabecalho com titulo.
     if (!linha.includes('<ProtectedRoute')) continue;
@@ -34,8 +35,10 @@ describe('ux-003 — titulo do cabecalho por rota', () => {
 
   it('nenhuma rota cai no titulo padrao', () => {
     const semTitulo = rotas.filter((r) => tituloDaPagina(r).title === 'Dashboard');
-    // '/' e '/dashboard' sao o dashboard de verdade.
-    expect(semTitulo).toEqual(['/', '/dashboard']);
+    // '/' e o dashboard de verdade, entao 'Dashboard' e o titulo correto — nao e
+    // rota esquecida na tabela. '/dashboard' e alias com <Navigate replace>
+    // (UX-019, ALIASES_DE_ROTA), por isso sai da varredura acima e cai em '/'.
+    expect(semTitulo).toEqual(['/']);
   });
 
   it('os titulos sao especificos, nao repetidos entre paginas diferentes', () => {

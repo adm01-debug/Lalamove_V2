@@ -79,6 +79,9 @@ async function avisarMotorista(supabase: any, event: string, driverId: string, o
 }
 
 serve(async (req) => {
+  // Descoberta do contrato: `GET <edge>?contract=schema` (etapa 41).
+  const contractRes = contractSchemaResponse(req, 'check-driver-alerts');
+  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }

@@ -54,26 +54,8 @@ import {
 
 import { corsFor } from "../_shared/cors.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
+import { escalacaoAutorizada, isServiceRoleCaller } from "./escalation.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
-
-// verify_jwt=true so a valid JWT is required, but that includes ordinary
-// authenticated users, not just internal service_role callers. metadata.recipients
-// lets the caller pick an arbitrary destination, so it must be restricted to
-// service_role (the other edge functions that call send-notification already use it).
-function isServiceRoleCaller(req: Request): boolean {
-  try {
-    const token = (req.headers.get("authorization") ?? "").replace(
-      /^Bearer\s+/i,
-      "",
-    );
-    const payload = JSON.parse(
-      atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
-    );
-    return payload.role === "service_role";
-  } catch {
-    return false;
-  }
-}
 
 /** Arredonda o resultado de um envio para o status persistido em `order_geo_events`. */
 function geoDeliveryStatus(results: Array<{ success: boolean }>): string {
@@ -160,7 +142,18 @@ serve(async (req) => {
       recipients?: unknown;
     };
     const metadata = extra.metadata;
-    const isEscalation = extra.is_escalation === true;
+    /**
+     * `is_escalation` fura a deduplicacao (reconta o alerta e volta a avisar),
+     * entao nao pode ser um botao que qualquer usuario autenticado aperta: o
+     * `verify_jwt` desta edge aceita sessao comum. So o chamador de servico
+     * (cron/edge com service_role) liga a escalacao.
+     */
+    const isEscalation = escalacaoAutorizada(extra.is_escalation, req);
+    if (extra.is_escalation === true && !isEscalation) {
+      logger.warn(
+        "[Notification] is_escalation ignorado: chamador nao e service_role",
+      );
+    }
 
     logger.log(
       `[Notification] Sending ${severity} alert: ${type}${
@@ -408,7 +401,7 @@ serve(async (req) => {
             title,
             effectiveMessage,
             order_id ?? undefined,
-            driver_id,
+            driver_id ?? undefined,
             mediaDataUrl,
             {
               clientMessageId: buildClientMessageId({
@@ -431,7 +424,7 @@ serve(async (req) => {
             title,
             effectiveMessage,
             order_id ?? undefined,
-            driver_id,
+            driver_id ?? undefined,
           );
           break;
         case "slack":
@@ -441,7 +434,7 @@ serve(async (req) => {
             title,
             effectiveMessage,
             order_id ?? undefined,
-            driver_id,
+            driver_id ?? undefined,
           );
           break;
         case "sms":

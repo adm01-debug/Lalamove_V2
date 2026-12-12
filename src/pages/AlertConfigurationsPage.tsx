@@ -169,6 +169,8 @@ export function AlertConfigurationsPage() {
         notify_slack: newSlack.trim().length > 0,
         notify_bitrix24_task: false,
         notify_n8n_webhook: false,
+        notify_sms: false,
+        sms_numbers: [],
         whatsapp_numbers: newWhatsapp
           ? newWhatsapp
               .split(',')
