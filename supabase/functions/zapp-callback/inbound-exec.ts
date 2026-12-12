@@ -60,6 +60,22 @@ const BADGE_ALERT_TYPES: Record<string, { type: string; severity: string; title:
   },
 };
 
+async function alertarOperacaoOptOut(client: LedgerClient, row: InboundRow): Promise<void> {
+  try {
+    await client.from("alerts").insert({
+      type: "DRIVER_OPTED_OUT",
+      severity: "WARNING",
+      title: "Motorista pediu para nao receber mensagens",
+      message: `Telefone ${row.phone} saiu do canal de aviso e o pedido deixa de avisa-lo por aqui.`,
+      order_id: row.orderId,
+      driver_id: row.driverId,
+      metadata: { source: "inbound_reply", reason: "optout", message_id: row.messageId },
+    });
+  } catch {
+    // O opt-out ja valeu. Alerta e aviso, nao pode derrubar o inbound.
+  }
+}
+
 async function applyMetadata(
   client: LedgerClient,
   row: InboundRow,
@@ -100,6 +116,9 @@ async function applyEffect(
       if (error && !isUniqueViolation(error)) {
         return { failed: { reason: "insert_falhou: " + error.message, effect: "optout" } };
       }
+      // Etapa 117: o opt-out tira o motorista do canal dele. A operacao precisa
+      // saber na hora, senao descobre quando um aviso qualquer nao chega.
+      await alertarOperacaoOptOut(client, row);
       return { applied: "optout" + (error ? ":ja_estava" : "") };
     }
 

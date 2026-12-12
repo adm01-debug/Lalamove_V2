@@ -667,15 +667,17 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [x] Foto como comprovante → `lalamove_stop_proofs` (pendente de validação); avaria → anexo do incidente
 - **Evidência:** `classifyInboundMedia` em `_shared/messaging/inbound.ts` + `inbound-actions.ts` (etapa 116): foto sem texto vira `stop_proof` quando há parada; sem parada vira badge `media_avaria`/`media_comprovante`; texto com foto mantém o intent. 49 passed em `_shared/messaging/` (PR #281).
 
-### 117 — [L] Opt-out do motorista
-- [~] Callback `contact.optout` → `notification_optouts` + alerta interno
-- **Estado real:** o reconhecimento do pedido de saída está feito e testado
-  (`isOptOutKeyword`/`classifyInbound` → `intent: "optout"`, PR #281); a tabela e a RLS
-  existem desde `20261123200000_optout_and_tracking_end.sql` e o leitor
-  `is_phone_opted_out()` já é chamado no `send-notification:413`. Falta o evento
-  `contact.optout` do `zapp-callback` (PR #283) gravar a linha e abrir o alerta interno —
-  os dois lados são DDL/edge da #283, não código novo deste PR.
-- **Evidência:** `_shared/messaging/inbound.test.ts` — testes "SAIR e PARAR sao pedido de descadastro" e "CANCELAR nao descadastra"
+### 117 — [x] Opt-out do motorista
+- [x] `contact.optout` → `notification_optouts` + alerta interno
+- **Estado real:** reconhecimento (`isOptOutKeyword`/`classifyInbound` → `intent: "optout"`), gravação em
+  `notification_optouts` (`zapp-callback/inbound-exec.ts:111`) e leitor `is_phone_opted_out()` no
+  `send-notification:413`. **Alerta interno entregue:** o mesmo caminho grava em `alerts` o tipo
+  `DRIVER_OPTED_OUT` (`inbound-exec.ts:64 alertarOperacaoOptOut`), com pedido, motorista e id da mensagem;
+  falha ao abrir o alerta **não** desfaz o opt-out. Tipo do enum criado na migration
+  `20261224120000_alert_driver_opted_out.sql`. 2 testes novos em `inbound-exec.test.ts` (alerta aberto,
+  falha isolada) — `deno test supabase/functions/zapp-callback/` = 56 passed.
+- **Evidência:** `_shared/messaging/inbound.test.ts` — "SAIR e PARAR sao pedido de descadastro" e "CANCELAR nao descadastra";
+  `zapp-callback/inbound-exec.test.ts` — "etapa 117: opt-out abre alerta DRIVER_OPTED_OUT para a operacao"
 
 ### 118 — [L] Registro no Bitrix24
 - [ ] Mensagens enviadas/recebidas viram atividade no item SPA 1690 (`bitrix24_activities`, fila existente)
