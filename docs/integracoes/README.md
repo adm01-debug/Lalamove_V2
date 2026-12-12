@@ -24,6 +24,7 @@ O conteúdo útil foi resumido aqui, sem os números e sem os nomes.
 | Workflows n8n (bootstrap, cotação, pedido, rastreamento, POD) | `n8n/workflows/` | ver `n8n/README.md` |
 | Coletor da UAPI (carteira, extrato, cupons, frota) | `scripts/uapi-collector/` | roda por tarefa agendada |
 | Assinatura HMAC do webhook usada pelo n8n | `supabase/functions/_shared/security.ts` | o script Python antigo foi removido; a referência viva é a edge |
+| Mensageria ao motorista (Zapp Web V2 + SMS) | `supabase/functions/_shared/messaging/`, `zapp-callback`, `sms-callback` | fronteira dos dois repositórios em `docs/integracoes/zapp-lalamove.md` |
 
 ## Regra
 

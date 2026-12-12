@@ -152,13 +152,14 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [ ] Acompanhar #226 (ETA_DELAY/parada) e #267 (canal interno) até merge pelo dono
 - **Evidência:** ambas mergeadas antes do Bloco 8
 
-### 9 — [L] ADR "Zapp como gateway único de WhatsApp"
-- [ ] `docs/adr/00X-zapp-gateway-mensageria.md` com contexto (A1–A11), decisão, consequências
-- **Evidência:** arquivo mergeado e citado em `docs/agentes/regras-dominio.md` > Alertas e notificações
+### 9 — [x] ADR "Zapp como gateway único de WhatsApp"
+- [x] `docs/adr/006-zapp-gateway-mensageria.md` com contexto (A1–A14), decisão, consequências
+- **Evidência:** `docs/adr/006-zapp-gateway-mensageria.md` criado e citado em `docs/agentes/regras-dominio.md` > Alertas e notificações
 
 ### 10 — [L][Z] Mapa de responsabilidades por repositório
-- [ ] Registrar neste plano e no `AGENTS.md` do Zapp (seção de integrações) o que cada lado faz
-- **Evidência:** seções existentes nos dois repos
+- [x] Lado Lalamove: `docs/integracoes/zapp-lalamove.md` (donos por assunto, contrato, invariantes, diagnóstico de "não chegou") + linha em `docs/integracoes/README.md`
+- [ ] Lado Zapp: registrar a seção de integrações no `AGENTS.md` do outro repositório (fora deste repo)
+- **Evidência:** seção existe no repositório Lalamove; lado Zapp pendente
 
 ## Bloco 1 — Contrato Lalamove ⇄ Zapp (11–20)
 
