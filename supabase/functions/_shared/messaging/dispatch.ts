@@ -72,8 +72,15 @@ export interface PlanInput {
   now: Date;
 }
 
-/** Z9: janela por papel; papel sem janela configurada nao tem silencio. */
-function quietWindowFor(
+/**
+ * Etapa 129: eventos que continuam saindo com o teto do mes estourado.
+ *
+ * Sao os avisos em que ficar calado custa mais que a mensagem: o cancelamento
+ * (M8) evita o motorista sair para uma coleta que nao existe mais.
+ */
+export const BUDGET_EXEMPT_EVENTS = ["ORDER_CANCELLED"] as const;
+
+/** Z9: janela por papel; papel sem janela configurada nao tem silencio. */function quietWindowFor(
   settings: MessagingSettings,
   role: MessageRole,
 ): QuietHours | null {
@@ -147,7 +154,13 @@ export function planDriverMessage(input: PlanInput): MessagePlan {
   let channels = orderByPreference(available, driver.preferredChannel);
 
   // Z5: teto mensal. Estourou, corta o canal pago — o gratuito continua.
+  // Etapa 129: cancelamento (M8) e evento de seguranca — o motorista nao pode
+  // seguir para a coleta. Teto nao cala esse aviso; o custo dele e menor que o
+  // custo de um motorista indo buscar carga cancelada.
+  const exemptFromBudget = (BUDGET_EXEMPT_EVENTS as readonly string[])
+    .includes(event);
   if (
+    !exemptFromBudget &&
     settings.monthlyBudgetCents > 0 &&
     driver.monthCostCents >= settings.monthlyBudgetCents
   ) {
