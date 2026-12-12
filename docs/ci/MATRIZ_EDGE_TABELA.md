@@ -13,7 +13,7 @@
 |---|---|
 | `bitrix24-oauth-callback` | `bitrix24_tokens` |
 | `bitrix24-process-queue` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens` |
-| `bitrix24-spa-sync` | `bitrix24_spa_sync`, `bitrix24_stage_mappings`, `bitrix24_tokens`, `lalamove_orders`, `lalamove_stops` |
+| `bitrix24-spa-sync` | `bitrix24_activities`, `bitrix24_spa_sync`, `bitrix24_stage_mappings`, `bitrix24_tokens`, `lalamove_orders`, `lalamove_stops`, `notification_messages` |
 | `bitrix24-sync` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens`, `lalamove_orders` |
 | `check-driver-alerts` | `active_tracking`, `alert_configurations`, `alerts` |
 | `check-external-api` | — |
@@ -59,7 +59,7 @@
 | `alerts_sent` | `send-notification` |
 | `audit_log` | `geo-admin` |
 | `auth_logs` | `new-device-alert` |
-| `bitrix24_activities` | `bitrix24-process-queue`, `bitrix24-sync` |
+| `bitrix24_activities` | `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync` |
 | `bitrix24_spa_sync` | `bitrix24-spa-sync` |
 | `bitrix24_stage_mappings` | `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync` |
 | `bitrix24_sync` | `bitrix24-process-queue`, `bitrix24-sync` |
@@ -95,7 +95,7 @@
 | `lalamove_uapi_statement_item` | `lalamove-uapi` |
 | `mfa_sessions` | `mfa-session-log` |
 | `new_device_alerts` | `new-device-alert` |
-| `notification_messages` | `job-worker`, `zapp-callback` |
+| `notification_messages` | `bitrix24-spa-sync`, `job-worker`, `zapp-callback` |
 | `notification_optouts` | `zapp-callback` |
 | `order_geo_events` | `send-notification` |
 | `query_telemetry` | `external-db-bridge`, `geo-gateway`, `lalamove-gateway`, `mcp-query` |
