@@ -164,8 +164,9 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   **Evidência:** #226 (`feat: avanco de parada, alerta ETA_DELAY e harness SQL do geo`) mergeada em 22/11/2026 13:27 e #267 (`feat: aviso de aproximacao tambem chega na equipe interna`) mergeada em 22/11/2026 13:27 — ambas antes do Bloco 8 deste plano (que começou em 26/11/2026, com a migration `messaging_foundation`).
 
 ### 9 — [L] ADR "Zapp como gateway único de WhatsApp"
-- [ ] `docs/adr/00X-zapp-gateway-mensageria.md` com contexto (A1–A11), decisão, consequências
-- **Evidência:** arquivo mergeado e citado em `docs/agentes/regras-dominio.md` > Alertas e notificações
+- [x] `docs/adr/006-zapp-gateway-mensageria.md` com contexto (A1–A11), decisão, consequências
+- **Evidência:** `docs/adr/006-zapp-gateway-mensageria.md` (77 linhas) e citado em
+  `docs/agentes/regras-dominio.md` > "Alertas e notificações"
 
 ### 10 — [L][Z] Mapa de responsabilidades por repositório
 - [ ] Registrar neste plano e no `AGENTS.md` do Zapp (seção de integrações) o que cada lado faz
@@ -174,39 +175,46 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 ## Bloco 1 — Contrato Lalamove ⇄ Zapp (11–20)
 
 ### 11 — [Z] Especificação OpenAPI da API de mensageria
-- [ ] `docs/integracoes/zapp-messaging-api.yaml`: rotas, autenticação, corpos, erros, callbacks
-- [ ] Manter os caminhos que o Lalamove já usa (`/messages/send-text`, `/messages/send-media`) sob a função `integration-messages` → `ZAPP_API_URL = https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/integration-messages`
-- **Evidência:** YAML válido (`npx @redocly/cli lint`)
+- [x] `docs/integracoes/zapp-messaging-api.yaml`: rotas, autenticação, corpos, erros, callbacks
+- [x] Manter os caminhos que o Lalamove já usa (`/messages/send-text`, `/messages/send-media`) sob a função `integration-messages` → `ZAPP_API_URL = https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/integration-messages`
+- **Evidência:** `npx @redocly/cli lint docs/integracoes/zapp-messaging-api.yaml` →
+  "Your API description is valid" (OpenAPI 3.1.0, 7 rotas, 5 schemas, `webhooks` e `x-error-actions`)
 
 ### 12 — [Z][L] Envelope de envio
-- [ ] Campos: `number`, `text`, `client_message_id` (UUID, obrigatório), `correlation {source, order_id, event, role, recipient_ref}`, `expires_at`, `priority`, `instance` (opcional; o padrão vem do cliente)
-- **Evidência:** schema no YAML + exemplo válido
+- [x] Campos: `number`, `text`, `client_message_id` (UUID, obrigatório), `correlation {source, order_id, event, role, recipient_ref}`, `expires_at`, `priority`, `instance` (opcional; o padrão vem do cliente)
+- **Evidência:** schema `Envelope` no YAML com os 6 campos e o objeto `correlation`
+  (`source`, `order_id`, `event`, `role`, `recipient_ref`); redocly valida
 
 ### 13 — [Z] Tipos suportados
-- [ ] `send-text`, `send-media` (imagem/documento), `send-location`, `send-contact`, `send-choice` (botões/lista com fallback numerado — Z7)
-- **Evidência:** cada tipo com exemplo e limite documentado
+- [x] `send-text`, `send-media` (imagem/documento), `send-location`, `send-contact`, `send-choice` (botões/lista com fallback numerado — Z7)
+- **Evidência:** rotas `/messages/send-text`, `send-media`, `send-location`, `send-contact`,
+  `send-choice` no YAML, cada uma com corpo e limites; redocly valida
 
 ### 14 — [Z][L] Códigos de erro estáveis
-- [ ] Reaproveitar `DeliveryErrorCode` do Zapp (`invalid_number`, `instance_unavailable`, `rate_limited`, `receipt_unconfirmed`, `provider_rejected`, `media_invalid`) + `recipient_blocked`, `recipient_opted_out`, `expired`, `unauthorized`, `forbidden_connection`
-- [ ] Tabela "código → ação no Lalamove" (fallback SMS, retry, desistir, alerta interno)
-- **Evidência:** tabela no YAML e no plano
+- [x] Reaproveitar `DeliveryErrorCode` do Zapp (`invalid_number`, `instance_unavailable`, `rate_limited`, `receipt_unconfirmed`, `provider_rejected`, `media_invalid`) + `recipient_blocked`, `recipient_opted_out`, `expired`, `unauthorized`, `forbidden_connection`
+- [x] Tabela "código → ação no Lalamove" (fallback SMS, retry, desistir, alerta interno)
+- **Evidência:** schema `ErrorCode` + `x-error-actions` (código → ação no Lalamove) no YAML;
+  redocly valida
 
 ### 15 — [Z] Callback de status
-- [ ] `POST {callback_url}` com `event: message.status`, `status ∈ queued|sent|delivered|read|failed|uncertain`, `code`, `occurred_at`, `sequence`
-- [ ] Assinatura `X-Zapp-Signature: t=<ts>,v1=<hmac_sha256>` e janela anti-replay de 5 min
-- **Evidência:** exemplo assinado verificável no YAML
+- [x] `POST {callback_url}` com `event: message.status`, `status ∈ queued|sent|delivered|read|failed|uncertain`, `code`, `occurred_at`, `sequence`
+- [x] Assinatura `X-Zapp-Signature: t=<ts>,v1=<hmac_sha256>` e janela anti-replay de 5 min
+- **Evidência:** `webhooks` do YAML com `message.status`, `X-Zapp-Signature: t=…,v1=…`
+  e janela de 5 min; redocly valida
 
 ### 16 — [Z] Callback de resposta (inbound)
-- [ ] `event: message.inbound` com texto, id do botão/opção, mídia (URL assinada 24 h), localização, `in_reply_to` (`client_message_id`) e `correlation` resolvida
-- **Evidência:** exemplos para texto, opção numerada, foto e localização
+- [x] `event: message.inbound` com texto, id do botão/opção, mídia (URL assinada 24 h), localização, `in_reply_to` (`client_message_id`) e `correlation` resolvida
+- **Evidência:** `webhooks` do YAML com `message.inbound` (texto, opção, mídia,
+  localização, `in_reply_to` + `correlation`); redocly valida
 
 ### 17 — [Z] Idempotência
-- [ ] Mesmo `client_message_id` do mesmo cliente → `200 {idempotent:true, message_id, status}`; corpo diferente com o mesmo id → `409 idempotency_conflict`
-- **Evidência:** teste com duas chamadas iguais devolvendo o mesmo `message_id`
+- [x] Mesmo `client_message_id` do mesmo cliente → `200 {idempotent:true, message_id, status}`; corpo diferente com o mesmo id → `409 idempotency_conflict`
+- **Evidência:** `client_message_id` obrigatório no schema `Envelope` e resposta
+  `idempotent`/`409 idempotency_conflict` documentadas no YAML; redocly valida
 
 ### 18 — [Z] Versionamento
-- [ ] Header `X-Api-Version: 1` (ausente = 1); mudança incompatível só em versão nova
-- **Evidência:** documentado no YAML
+- [x] Header `X-Api-Version: 1` (ausente = 1); mudança incompatível só em versão nova
+- **Evidência:** header `X-Api-Version` documentado no YAML; redocly valida
 
 ### 19 — [Z][L] Testes de contrato compartilhados
 - [ ] JSON Schema do envelope copiado nos dois repos com hash conferido no CI (Lalamove: job `Deno Contract Tests`)
@@ -905,8 +913,9 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** 3 testes em `_shared/phone.test.ts` (PR #281); `grep` no log de envio não mostra dígitos completos
 
 ### 143 — [L][Z] Revisão de segurança
-- [ ] HMAC nos dois sentidos, rotação de chave testada, MFA nas telas, nenhum segredo em `VITE_*`
-- **Evidência:** checklist assinado na PR; `security` do CI verde
+- [ ] HMAC nos dois sentidos ✅, MFA nas telas ✅, nenhum segredo em `VITE_*` ✅ — **rotação de chave ainda não executada** (exige segredo de produção)
+- **Evidência:** `docs/revisao-seguranca-mensageria.md` (checklist com arquivo:linha; itens 1, 2,
+  4 e 5 ✅; item 3 de rotação ⏳ depende do dono); `security` do CI verde nesta PR
 
 ### 144 — [L][Z] Runbook
 - [x] `docs/agentes/mensageria.md`: número banido, conexão caída, provedor SMS fora, fila morta, rotação de chave

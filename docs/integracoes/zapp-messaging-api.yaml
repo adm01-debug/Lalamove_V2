@@ -1,0 +1,593 @@
+openapi: 3.1.0
+info:
+  title: Zapp Messaging API
+  version: 1.0.0
+  license:
+    name: Proprietary - uso interno Promo Brindes
+    identifier: LicenseRef-Proprietary
+  description: |
+    Contrato da API de mensageria do Zapp consumida pelo Lalamove V2.
+
+    O documento descreve o que o Lalamove **envia** e o que ele **exige de
+    volta**, extraido do codigo que ja roda em producao e nao de uma intencao:
+
+    | Origem no Lalamove | O que prova |
+    | --- | --- |
+    | `supabase/functions/_shared/channels/zapp.ts` | corpo de `send-text` e `send-media`, header `Authorization: Bearer`, envelope de correlacao, leitura do `message_id` da resposta |
+    | `supabase/functions/zapp-callback/payload.ts` | eventos de callback aceitos, status, codigos de erro e acao no Lalamove |
+    | `supabase/functions/zapp-callback/security.ts` | assinatura `t=...,v1=...` com janela anti-replay de 5 min |
+    | `supabase/functions/_shared/channels/zapp.ts` (`errorCodeFromResponse`) | traducao status HTTP -> codigo canonico |
+
+    Regra do contrato: os caminhos `/messages/send-text` e `/messages/send-media`
+    ja existem e nao podem mudar de forma. Endpoints novos entram ao lado deles.
+servers:
+  - url: https://{host}/functions/v1/integration-messages
+    description: Edge `integration-messages` do Zapp (valor de `ZAPP_API_URL` no Lalamove)
+    variables:
+      host:
+        default: tnnnlkbymytvtqngbbqh.supabase.co
+        description: Host do projeto Supabase do Zapp
+security:
+  - BearerAuth: []
+tags:
+  - name: envio
+    description: Rotas de envio usadas pelo Lalamove
+  - name: leitura
+    description: Consulta de estado e saude da conexao de logistica
+  - name: callbacks
+    description: Eventos que o Zapp envia ao Lalamove
+
+paths:
+  /messages/send-text:
+    post:
+      tags: [envio]
+      operationId: sendText
+      summary: Envia texto
+      description: |
+        Chamado por `createZappChannel().sendText()` em
+        `_shared/channels/zapp.ts`. O texto ja chega personalizado - o Lalamove
+        resolve as variaveis do pedido antes do envio.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - type: object
+                  required: [text]
+                  properties:
+                    text:
+                      type: string
+                      maxLength: 4096
+                      description: Texto com formatacao WhatsApp (`*negrito*`, `_italico_`).
+            example:
+              number: '5511999999999'
+              text: '*Pedido em rota* O motorista saiu para a coleta.'
+              client_message_id: 0c2f4a9e-6a1d-4f63-9e1a-2f4f3b1c8d77
+              correlation: ORDER_ASSIGNED:3f1c...:driver
+              expires_at: '2026-12-12T16:30:00.000Z'
+      responses:
+        '202':
+          $ref: '#/components/responses/Aceito'
+        '400':
+          $ref: '#/components/responses/Erro'
+        '401':
+          $ref: '#/components/responses/Erro'
+        '403':
+          $ref: '#/components/responses/Erro'
+        '404':
+          $ref: '#/components/responses/Erro'
+        '409':
+          $ref: '#/components/responses/Erro'
+        '410':
+          $ref: '#/components/responses/Erro'
+        '422':
+          $ref: '#/components/responses/Erro'
+        '429':
+          $ref: '#/components/responses/Erro'
+        '5XX':
+          $ref: '#/components/responses/Erro'
+
+  /messages/send-media:
+    post:
+      tags: [envio]
+      operationId: sendMedia
+      summary: Envia imagem
+      description: |
+        Chamado por `sendMedia()`. Hoje o Lalamove so envia **data URL de
+        imagem** (`data:image/*`); o Zapp sobe no bucket `whatsapp-media` e
+        entrega a URL assinada. Qualquer outro mimetype e recusado no cliente
+        com `media_invalid` antes de chegar aqui.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - type: object
+                  required: [mediatype, mimetype, media]
+                  properties:
+                    mediatype:
+                      type: string
+                      enum: [image]
+                    mimetype:
+                      type: string
+                      examples: [image/png]
+                    media:
+                      type: string
+                      description: Conteudo do data URL em base64, **sem** o prefixo `data:image/png;base64,`.
+                    caption:
+                      type: string
+                      maxLength: 1024
+            example:
+              number: '5511999999999'
+              mediatype: image
+              mimetype: image/png
+              media: iVBORw0KGgoAAAANSUhEUg...
+              caption: Mapa da rota
+              client_message_id: 6b1f0d33-0d4e-4c9a-8ba7-1f0f2a9c5e11
+              expires_at: '2026-12-12T16:30:00.000Z'
+      responses:
+        '202':
+          $ref: '#/components/responses/Aceito'
+        '400':
+          $ref: '#/components/responses/Erro'
+        '401':
+          $ref: '#/components/responses/Erro'
+        '413':
+          $ref: '#/components/responses/Erro'
+        '422':
+          $ref: '#/components/responses/Erro'
+        '5XX':
+          $ref: '#/components/responses/Erro'
+
+  /messages/send-location:
+    post:
+      tags: [envio]
+      operationId: sendLocation
+      summary: Envia localizacao
+      description: Etapa 42. Pin abre no Maps/Waze do aparelho.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - type: object
+                  required: [lat, lng]
+                  properties:
+                    lat:
+                      type: number
+                      minimum: -90
+                      maximum: 90
+                    lng:
+                      type: number
+                      minimum: -180
+                      maximum: 180
+                    name:
+                      type: string
+                    address:
+                      type: string
+      responses:
+        '202':
+          $ref: '#/components/responses/Aceito'
+        '400':
+          $ref: '#/components/responses/Erro'
+        '422':
+          $ref: '#/components/responses/Erro'
+
+  /messages/send-contact:
+    post:
+      tags: [envio]
+      operationId: sendContact
+      summary: Envia cartao de contato
+      description: Etapa 43. Cartao do responsavel pela coleta.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - type: object
+                  required: [name, phone]
+                  properties:
+                    name:
+                      type: string
+                    phone:
+                      type: string
+                    company:
+                      type: string
+      responses:
+        '202':
+          $ref: '#/components/responses/Aceito'
+        '400':
+          $ref: '#/components/responses/Erro'
+
+  /messages/send-choice:
+    post:
+      tags: [envio]
+      operationId: sendChoice
+      summary: Envia pergunta com opcoes
+      description: |
+        Etapa 44 (decisao Z7): o texto **sempre** traz "responda 1, 2 ou 3";
+        botoes/lista so quando a conexao informa `capabilities.buttons=true`.
+        O mapa opcao -> id e guardado pelo Lalamove em
+        `notification_messages.metadata.integration.choices` e a resposta volta
+        como `choice_id` (etapa 63).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/Envelope'
+                - type: object
+                  required: [text, choices]
+                  properties:
+                    text:
+                      type: string
+                    choices:
+                      type: array
+                      minItems: 2
+                      maxItems: 10
+                      items:
+                        type: object
+                        required: [id, digit, label]
+                        properties:
+                          id:
+                            type: string
+                          digit:
+                            type: string
+                            pattern: '^[0-9]{1,2}$'
+                          label:
+                            type: string
+      responses:
+        '202':
+          $ref: '#/components/responses/Aceito'
+        '400':
+          $ref: '#/components/responses/Erro'
+        '422':
+          $ref: '#/components/responses/Erro'
+
+  /messages/{messageId}:
+    get:
+      tags: [leitura]
+      operationId: getMessage
+      summary: Estado atual de uma mensagem
+      description: Etapa 50. Usado para reconciliar quando o callback se perde.
+      parameters:
+        - name: messageId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Linha atual
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message_id, status]
+                properties:
+                  message_id:
+                    type: string
+                  status:
+                    $ref: '#/components/schemas/Status'
+                  code:
+                    $ref: '#/components/schemas/ErrorCode'
+                  occurred_at:
+                    type: string
+                    format: date-time
+                  sequence:
+                    type: integer
+        '404':
+          $ref: '#/components/responses/Erro'
+
+  /health:
+    get:
+      tags: [leitura]
+      operationId: health
+      summary: Saude da conexao de logistica
+      description: Etapa 50. Estado da conexao de logistica e fila pendente do cliente.
+      responses:
+        '200':
+          description: Estado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  connection:
+                    type: string
+                    enum: [connected, connecting, disconnected, paused]
+                  pending:
+                    type: integer
+                    minimum: 0
+                  provider:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Erro'
+
+webhooks:
+  message.status:
+    post:
+      tags: [callbacks]
+      operationId: onMessageStatus
+      summary: Callback de status (etapas 15 e 53)
+      description: |
+        Entregue em `POST {ZAPP_CALLBACK_URL}` (edge `zapp-callback` do
+        Lalamove). Assinatura obrigatoria `X-Zapp-Signature: t=<ts>,v1=<hmac>`.
+
+        `uncertain` (etapa 54) significa resultado ambiguo: o Lalamove **nao**
+        reenvia pelo WhatsApp, podendo cair no SMS se o evento for critico.
+        `error_code` nunca carrega corpo do provedor (etapa 55).
+      parameters:
+        - $ref: '#/components/parameters/Assinatura'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event, data]
+              properties:
+                event:
+                  type: string
+                  const: message.status
+                data:
+                  type: object
+                  required: [status]
+                  properties:
+                    client_message_id:
+                      type: string
+                      format: uuid
+                    message_id:
+                      type: string
+                    status:
+                      $ref: '#/components/schemas/Status'
+                    code:
+                      $ref: '#/components/schemas/ErrorCode'
+                    occurred_at:
+                      type: string
+                      format: date-time
+                    sequence:
+                      type: integer
+                      description: Crescente por mensagem; o receptor ignora sequencia menor que a gravada (etapa 56).
+            example:
+              event: message.status
+              data:
+                client_message_id: 0c2f4a9e-6a1d-4f63-9e1a-2f4f3b1c8d77
+                message_id: wamid.ABC123
+                status: delivered
+                occurred_at: '2026-12-12T15:04:11.000Z'
+                sequence: 2
+      responses:
+        '200':
+          description: Gravado (ou duplicado ignorado). Qualquer nao-2xx faz o Zapp reenfileirar.
+        '401':
+          description: Assinatura ausente, invalida ou fora da janela de 5 min.
+
+  message.inbound:
+    post:
+      tags: [callbacks]
+      operationId: onMessageInbound
+      summary: Callback de resposta do motorista (etapas 16 e 63)
+      parameters:
+        - $ref: '#/components/parameters/Assinatura'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event, data]
+              properties:
+                event:
+                  type: string
+                  const: message.inbound
+                data:
+                  type: object
+                  properties:
+                    text:
+                      type: string
+                    choice_id:
+                      type: string
+                      description: 'Id da opcao respondida (etapa 44). Aliases aceitos na leitura: `button_id` e `option`.'
+                    media_url:
+                      type: string
+                      format: uri
+                      description: URL assinada com validade de 24 h.
+                    location:
+                      type: object
+                      properties:
+                        lat:
+                          type: number
+                        lng:
+                          type: number
+                    in_reply_to:
+                      type: string
+                      format: uuid
+                      description: '`client_message_id` citado; tem prioridade sobre a ultima mensagem (etapa 63).'
+                    correlation:
+                      type: string
+      responses:
+        '200':
+          description: Gravado no ledger como `direction=inbound`.
+        '401':
+          description: Assinatura invalida.
+
+  message.outbound_manual:
+    post:
+      tags: [callbacks]
+      operationId: onMessageOutboundManual
+      summary: Resposta humana do operador (etapa 68)
+      parameters:
+        - $ref: '#/components/parameters/Assinatura'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event, data]
+              properties:
+                event:
+                  type: string
+                  const: message.outbound_manual
+                data:
+                  type: object
+                  properties:
+                    text:
+                      type: string
+                    client_message_id:
+                      type: string
+                      format: uuid
+                    correlation:
+                      type: string
+      responses:
+        '200':
+          description: Gravado no ledger como `direction=outbound` com `role=operator`.
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: |
+        Chave `zik_<prefixo>_<segredo>` do cliente "Lalamove" (etapas 21-24).
+        Escopos exigidos: `messages:send` nas rotas de envio, `health:read` em
+        `/health`.
+  parameters:
+    Assinatura:
+      name: X-Zapp-Signature
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: '^t=\d+,v1=[0-9a-f]{64}$'
+      description: |
+        `v1 = HMAC-SHA256(secret, "<t>.<corpoCru>")`. Janela anti-replay de 5 min.
+  responses:
+    Aceito:
+      description: Aceito para entrega
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Aceito'
+    Erro:
+      description: Recusado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+  schemas:
+    Envelope:
+      type: object
+      required: [number, client_message_id]
+      properties:
+        number:
+          type: string
+          description: E.164 sem `+` (o Lalamove normaliza antes de enviar).
+          examples: ['5511999999999']
+        client_message_id:
+          type: string
+          format: uuid
+          description: Chave de idempotencia (etapa 17). Mesmo id = mesma mensagem e `200 {idempotent:true}`.
+        instance:
+          type: string
+          description: |
+            Conexao de destino. So e enviada quando `ZAPP_INSTANCE_NAME` existe
+            no ambiente do Lalamove; ausente, vale o padrao do cliente (etapa 24).
+        correlation:
+          type: string
+          description: |
+            Liga a mensagem ao evento de origem no formato
+            `<EVENTO>:<order_id>:<role>` (etapa 89). Devolvido intacto no callback.
+        expires_at:
+          type: string
+          format: date-time
+          description: |
+            Sempre presente. O Lalamove manda o prazo explicito ou aplica o TTL
+            padrao; vencido, o Zapp nao entrega e responde `410 expired`.
+        priority:
+          type: string
+          enum: [high, normal, low]
+          default: normal
+          description: Reservado. O Lalamove ainda nao envia este campo.
+    Aceito:
+      type: object
+      required: [message_id]
+      properties:
+        message_id:
+          type: string
+        status:
+          $ref: '#/components/schemas/Status'
+        idempotent:
+          type: boolean
+    Erro:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code]
+          properties:
+            code:
+              $ref: '#/components/schemas/ErrorCode'
+            message:
+              type: string
+              description: Texto fixo, sem corpo do provedor.
+    Status:
+      type: string
+      enum: [queued, sent, delivered, read, failed, uncertain]
+    ErrorCode:
+      type: string
+      enum:
+        - invalid_number
+        - recipient_blocked
+        - recipient_opted_out
+        - instance_unavailable
+        - unauthorized
+        - forbidden_connection
+        - media_invalid
+        - expired
+        - rate_limited
+        - receipt_unconfirmed
+        - provider_rejected
+      description: |
+        Conjunto estavel da etapa 14. O Zapp **nao** cria codigo novo sem aviso:
+        codigo desconhecido no Lalamove vira `alert` (a operacao e avisada).
+
+x-error-actions:
+  description: |
+    Tabela codigo -> acao no Lalamove, identica em
+    `_shared/channels/zapp.ts` e `zapp-callback/payload.ts`.
+  map:
+    invalid_number: fallback
+    recipient_blocked: fallback
+    recipient_opted_out: fallback
+    instance_unavailable: fallback
+    unauthorized: give_up
+    forbidden_connection: give_up
+    media_invalid: alert
+    expired: give_up
+    rate_limited: retry
+    receipt_unconfirmed: alert
+    provider_rejected: give_up
+
+x-http-status-map:
+  description: Traducao de status HTTP sem `error.code` no corpo (`errorCodeFromResponse`).
+  map:
+    '401': unauthorized
+    '403': forbidden_connection
+    '404': invalid_number
+    '408': rate_limited
+    '410': expired
+    '422': provider_rejected
+    '429': rate_limited
+    '5XX': instance_unavailable

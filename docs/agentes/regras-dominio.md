@@ -56,6 +56,9 @@ duplicados de propósito e travados por `risk.test.ts` nos dois lados: mude os d
 
 ## Alertas e notificações
 
+- WhatsApp sai **sempre** pelo Zapp Web V2 (`_shared/channels/zapp.ts` → API de mensageria
+  do outro projeto); o Lalamove não fala com a Evolution em produção. Decisão em
+  `docs/adr/006-zapp-gateway-mensageria.md`, fronteira em `docs/integracoes/zapp-lalamove.md`.
 - `check-driver-alerts` gera, `escalate-alerts` escala e `send-notification` entrega
   (WhatsApp/e-mail/Slack/Bitrix24/n8n). Canal novo = secret novo na edge, nunca `VITE_*`.
 - Há agrupamento de alerta (`useAlertGrouping`) e configuração por tipo (`/alert-configurations`,

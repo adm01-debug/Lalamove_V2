@@ -1,0 +1,66 @@
+# Fronteira Lalamove V2 ⇄ Zapp Web V2 na mensageria
+
+Etapa 10 do `docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md`.
+Decisão de arquitetura: `docs/adr/006-zapp-gateway-mensageria.md`.
+
+Regra de ouro: **cada assunto tem um dono**. O que é do Zapp não é reimplementado aqui, e
+o que é do Lalamove não vira "só mais uma tela" no Zapp.
+
+## Quem faz o quê
+
+| Assunto | Dono | Onde vive |
+| --- | --- | --- |
+| Número de WhatsApp, conexão Evolution, saúde da instância | Zapp | `whatsapp_connections`, `connection-health-check` |
+| Fila de envio, lease, ritmo anti-banimento, pausa em 429 | Zapp | `messages`, `claim_outbound_message`, `message-delivery` |
+| Conversa e atendimento humano (fila "Logística") | Zapp | inbox + `queues` |
+| Opt-out global do número (WhatsApp) | Zapp | `talkx_blacklist`, `talkx_optout_keywords` |
+| Autenticação M2M, escopos, auditoria do cliente de integração | Zapp | `integration_clients` |
+| Callbacks de status e de resposta (assinatura HMAC) | Zapp emite → Lalamove recebe | `zapp-callback` |
+| Texto de cada mensagem (M1–M12), variáveis, versão | Lalamove | `message_templates`, `_shared/messaging/registry.ts` |
+| Roteamento evento × papel, silêncio, dedupe, teto de custo | Lalamove | `_shared/messaging/` |
+| Ledger de envio e custo | Lalamove | `notification_messages`, `messaging_usage` |
+| Fallback para SMS (DLR e resposta) | Lalamove | `_shared/channels/sms.ts`, `sms-callback` |
+| Estado de canal do motorista | Lalamove | `drivers.whatsapp_status` e correlatos |
+| Notificação interna da operação (push/painel) | Lalamove | `alerts`, `alert_configurations` |
+
+## Contrato (superfície que o Lalamove consome)
+
+- Envio: `POST {ZAPP_API_URL}/messages/send-text` e `/messages/send-media`, com
+  `Authorization: Bearer zik_…` — implementado em `_shared/channels/zapp.ts` (`:289`, `:310`).
+  O cliente manda `client_message_id` (UUID, obrigatório), `correlation`
+  (`source`, `order_id`, `event`, `role`, `recipient_ref`) e `expires_at`.
+- Resposta aceita: `202 {message_id, status:'queued'}`; erro com código estável
+  (`invalid_number`, `instance_unavailable`, `rate_limited`, `recipient_blocked`,
+  `receipt_unconfirmed`, `provider_rejected`, `media_invalid`) — o mapa
+  código → ação está em `ERROR_CODE_ACTIONS` (`zapp.ts:22`).
+- Callbacks: `message.status` e `message.inbound`, com `X-Zapp-Signature: t=…,v1=…`,
+  janela anti-replay de 5 min e `sequence` crescente. Recebidos por `zapp-callback`,
+  que grava no ledger `notification_messages` (`zapp-callback/index.ts:76`).
+- Idempotência: mesmo `client_message_id` do mesmo cliente → `200 {idempotent:true}`;
+  corpo diferente com o mesmo id → `409 idempotency_conflict`.
+- Versão: header `X-Api-Version`; mudança incompatível só em versão nova.
+
+## Invariantes que os dois lados precisam respeitar
+
+1. **Uma verdade sobre o número.** O Lalamove nunca fala com a Evolution em produção;
+   hoje o canal Evolution sobrevive apenas como fallback de desenvolvimento.
+2. **Nenhum reenvio cego.** Resultado ambíguo (`receipt_unconfirmed`/`uncertain`) não
+   vira retry no Lalamove — pode haver SMS se o evento for crítico.
+3. **Sem secret, sem envio.** Faltando `ZAPP_API_*` ou `SMS_*`, o despacho grava
+   `suppressed` no ledger; nunca registra `sent` sem prova.
+4. **Opt-out vale nos dois sentidos** e é consultado antes de qualquer canal.
+5. **Segredo de mensageria nunca em `VITE_*`.**
+
+## Diagnóstico de "a mensagem não chegou"
+
+1. Ledger do Lalamove: existe linha? qual `status`, `error_code`, `fallback_of`?
+2. Se `suppressed` → flag de piloto/sombra, opt-out, silêncio ou secret ausente.
+3. Se `sent` → conferir status no Zapp (`messages`), depois DLR/callback.
+4. Se nada existe → o evento não foi emitido: olhar `lalamove-webhook`/`check-driver-alerts`.
+
+## Pendente do lado Zapp (outro repositório)
+
+`integration_clients`, chave `zik_`, `integration-messages` + `enqueue_integration_message`,
+`integration-delivery-worker`, `integration-callbacks`, fila "Logística", correlação do
+inbound — etapas 21–72 do plano. Até lá o Lalamove grava `suppressed`/erro e a operação
+continua usando o fluxo atual.
