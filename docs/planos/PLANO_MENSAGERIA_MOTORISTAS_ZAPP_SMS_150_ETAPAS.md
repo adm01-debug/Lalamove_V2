@@ -433,11 +433,11 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 ## Bloco 6 — Lalamove: banco (73–84)
 
 ### 73 — [L] Ledger `notification_messages` 🔒
-- [~] `id, alert_id, order_id, driver_id, stop_id, event, role (driver|pickup_contact|delivery_contact|internal), direction (outbound|inbound), channel (whatsapp|sms|email|slack), provider, recipient_phone, client_message_id unique, provider_message_id, template_key, template_version, body_preview, status, error_code, attempt, fallback_of uuid, cost_cents, segments, sent_at, delivered_at, read_at, failed_at, expires_at, created_at`
+- [x] `id, alert_id, order_id, driver_id, stop_id, event, role (driver|pickup_contact|delivery_contact|internal), direction (outbound|inbound), channel (whatsapp|sms|email|slack), provider, recipient_phone, client_message_id unique, provider_message_id, template_key, template_version, body_preview, status, error_code, attempt, fallback_of uuid, cost_cents, segments, sent_at, delivered_at, read_at, failed_at, expires_at, created_at` — todas as colunas em `supabase/migrations/20261125120000_notification_ledger.sql` (tabela nas linhas 22-58; `client_message_id` único no índice `notification_messages_client_message_id_key`, linha 67)
 - **Evidência:** escrita em `supabase/migrations/20261125120000_notification_ledger.sql` (PR #283, `MERGEABLE`), com todas as colunas acima mais `provider_sequence`/`occurred_at`/`metadata`. **Falta:** merge e `apply-migrations` — a tabela ainda não existe em produção (regra 8).
 
 ### 74 — [L] Máquina de estados
-- [~] `queued → sent → delivered → read`; `failed`, `uncertain`, `expired`, `suppressed` terminais; transição inválida rejeitada por função
+- [x] `queued → sent → delivered → read`; `failed`, `uncertain`, `expired`, `suppressed` terminais; transição inválida rejeitada por função — `notification_status_transition_allowed` (`20261125120000_notification_ledger.sql:98`) e a guarda dos callbacks `nextStatus` (`zapp-callback/payload.ts:247`, nunca regride; coberta por `payload.test.ts:130`)
 - **Evidência:** `notification_status_transition_allowed(from,to)` na mesma migration é `IMMUTABLE` e testável sem tabela: `('sent','delivered')` → true, `('read','sent')` → false. Implementação em `nextStatus()` de `zapp-callback/payload.ts` (teste `nextStatus nao ressuscita mensagem falhada`). **Falta:** merge/aplicação da migration e o teste SQL em Postgres descartável.
 
 ### 75 — [L] `messaging_settings` (linha única) 🔒
@@ -557,7 +557,7 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Estado:** o lado do dado está pronto — `lalamove-webhook/index.ts:791-864` grava a trilha idempotente em `lalamove_order_replacements`, atualiza `lalamove_id` só quando ainda está no antigo e registra `ORDER_REPLACED` em `lalamove_status_history`. Faltam os dois disparos, que dependem dos templates M1/M8 (etapas 101–112 + `message_templates`, DDL do Bloco 6): hoje não existe evento de alerta para "motorista trocado".
 
 ### 101 — [~] M1 Briefing de atribuição
-- [~] Variáveis: pedido interno, endereço/janela da coleta, responsável, instruções, link de rota (`share_link`)
+- [x] Variáveis: pedido interno, endereço/janela da coleta, responsável, instruções, link de rota (`share_link`) — `loadOrderVariables` (`_shared/messaging/notify-driver.ts:142`) preenche `order_number`, `pickup_address`, `pickup_window`, `pickup_contact`, `pickup_notes`, `share_link`, `driver_name`; template M1 semeado em `20261126120000_messaging_foundation.sql`
 - **Evidência:** motor pronto e ligado no webhook (`DRIVER_ASSIGNED` → `notifyDriverEvent`); variáveis montadas de `lalamove_orders` por `loadOrderVariables` (`order_number`, `pickup_address`, `pickup_window` em BRT, `pickup_contact`, `pickup_notes`, `share_link`, `pickup_location_link`). **Falta:** `shadow_mode=true` em produção e secrets do Zapp (etapa 87) — hoje o aviso é decidido e gravado como `suppressed` (`modo_sombra`), sem envio.
 
 ### 102 — [~] M2 Confirmação com prazo
@@ -578,7 +578,7 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Limite conhecido:** `simulate-driver-movement` é bloqueada em produção (403 por ambiente); a evidência veio do payload real do trigger. Falta a ação sobre a resposta "1 = coletado" (etapa 102)
 
 ### 105 — [~] M5 Pós-coleta
-- [~] Gatilho `PICKED_UP`; inclui exigência de comprovante quando `requires_pod`
+- [x] Gatilho `PICKED_UP`; inclui exigência de comprovante quando `requires_pod` — `notifyDriverEvent('ORDER_PICKED_UP')` (`lalamove-webhook/index.ts:496`, case em `:815`) e `pod_requirement` montado quando `requires_pod` (`notify-driver.ts:169`)
 - **Evidência:** `lalamove-webhook` `ORDER_PICKED_UP` → `notifyDriverEvent`; `loadOrderVariables` fornece `delivery_address`, `delivery_contact`, `delivery_window` e `pod_requirement` só quando `requires_pod`. **Falta:** envio real (ver M1).
 
 ### 106 — [L] M6 Multi-paradas
@@ -660,11 +660,11 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `supabase/functions/_shared/channels/sms.ts` exporta `SmsChannel`; `sms.test.ts` cobre DLR e inbound dos dois provedores (PR #281)
 
 ### 120 — [L] Provedor principal (Z2)
-- [~] Comtele (`auth-key`) e Zenvia (`X-API-TOKEN`) implementados com `AbortSignal.timeout(10_000)` e erro prefixado pelo provedor
+- [x] Comtele (`auth-key`) e Zenvia (`X-API-TOKEN`) implementados com `AbortSignal.timeout(10_000)` e erro prefixado pelo provedor — `_shared/channels/sms.ts` (comtele `:126`, zenvia `:187`, `DEFAULT_TIMEOUT_MS = 10_000` `:46`, erros `Comtele API error:` `:148` / `Zenvia API error:` `:209`)
 - **Evidência:** `createComteleChannel`/`createZenviaChannel` em `_shared/channels/sms.ts`; payload conferido em teste. **Falta:** provedor escolhido (Z2) e SMS real no número interno — sem `SMS_PROVIDER_API_KEY` nenhum envio aconteceu
 
 ### 121 — [L] Seletor de provedor
-- [~] Seletor por env `SMS_PROVIDER` (`comtele` | `zenvia`), devolvendo `null` sem secret
+- [x] Seletor por env `SMS_PROVIDER` (`comtele` | `zenvia`), devolvendo `null` sem secret — `smsChannelFromEnv` (`_shared/channels/sms.ts:243-251`), coberto em `sms.test.ts:127-136`
 - **Evidência:** `smsChannelFromEnv()` em `_shared/channels/sms.ts`, coberto por teste. **Falta:** ler de `messaging_settings.sms_provider` (tabela do Bloco 6, DDL pendente) para trocar sem deploy
 
 ### 122 — [L] Secrets SMS 🔒
