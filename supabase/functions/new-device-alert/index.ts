@@ -4,6 +4,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { logger } from "../_shared/logger.ts";
 import {
+  buildErrorBody,
+  ERROR_CODES,
   errorResponse,
   jsonResponse,
   parseJsonBody,

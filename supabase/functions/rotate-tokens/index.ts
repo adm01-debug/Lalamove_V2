@@ -34,7 +34,8 @@ interface RefreshResponse {
 }
 
 async function recordRotationFailure(
-  supabase: ReturnType<typeof createClient>,
+  // deno-lint-ignore no-explicit-any
+  supabase: any,
   failures: Array<{ domain: string; error?: string }>,
 ): Promise<void> {
   if (failures.length === 0) return;
