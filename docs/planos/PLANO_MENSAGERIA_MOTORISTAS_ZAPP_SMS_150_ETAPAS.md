@@ -585,9 +585,19 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [ ] Ao concluir parada (`lalamove_stops.completed_at`), envia a próxima
 - **Evidência:** pedido com 3 paradas gera 2 mensagens M6
 
-### 107 — [~] M7 Pedido editado
-- [~] `ORDER_EDITED`: diferença antes → depois (endereço, contato, horário)
-- **Evidência:** `lalamove-webhook` `ORDER_EDITED` → `notifyDriverEvent` com `change_summary` gerado por `describeOrderChanges` (paradas atualizadas e novo valor); sem resumo descritível o aviso não é disparado (texto com placeholder não resolvido é pior que silêncio). **Falta:** envio real e o diff completo de endereço/contato/horário (hoje o payload só traz `stops` e `priceBreakdown`).
+### 107 — [x] M7 Pedido editado
+- [x] `ORDER_EDITED`: diferença antes → depois (endereço, contato, horário)
+- **Estado real:** `lalamove-webhook` `ORDER_EDITED` → `diffOrderEdit` (`lalamove-webhook/editSummary.ts`)
+  compara o payload com o que está gravado: lê `lalamove_stops` (`stop_index`, `address`, `contact_name`,
+  `contact_phone`) e o `total_cost` **antes** de gravar o valor novo, e devolve resumo + patches. O resumo agora
+  é o diff de verdade — "endereco da parada 1 mudou", "contato da parada 2 mudou", "parada 3 entrou", "parada 2
+  saiu", "valor agora R$ 45,50" — no máximo dois itens mais "e mais N", porque o mesmo texto vai num SMS de 160
+  caracteres. Endereço e contato alterados na mesma parada viram um item só. Os patches atualizam
+  `lalamove_stops` (só as colunas alteradas; nunca latitude/longitude, e sem criar linha), então a edição
+  seguinte compara com o dado certo. Sem mudança real o resumo é `null` e o aviso não sai. **Horário:** o
+  payload do `ORDER_EDITED` da Lalamove não traz janela de horário — quando vier, entra na mesma comparação.
+  `change_summary` alimenta o M7 (`Pedido {{order_number}} atualizado`), então o motorista confirma que viu.
+  7 testes em `editSummary.test.ts` (`ok | 7 passed | 0 failed`) e `deno check` limpo em `index.ts`.
 
 ### 108 — [~] M8 Cancelamento
 - [~] SMS + WhatsApp em paralelo, ignora teto de custo

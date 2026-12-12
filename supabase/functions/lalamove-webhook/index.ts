@@ -21,6 +21,7 @@ import {
   type RateLimitState,
 } from "./replay.ts";
 import { applyOrderStatusUpdate } from "./orderStatusUpdate.ts";
+import { diffOrderEdit, type StoredStop } from "./editSummary.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
@@ -38,24 +39,6 @@ interface TrackingRecord { id: string; driver_id: string }
 interface AlertRecord { id: string }
 
 // ── Rate Limiting ──
-/**
- * M7 (etapa 96): resumo legivel da edicao para o aviso ao motorista. O payload
- * so traz o que mudou; devolve null quando nao ha nada que valha avisar, para o
- * aviso nao sair com `{{change_summary}}` no lugar do texto.
- */
-function describeOrderChanges(data: Record<string, unknown>): string | null {
-  const partes: string[] = [];
-  const stops = data.stops;
-  if (Array.isArray(stops) && stops.length > 0) {
-    partes.push(`${stops.length} parada(s) atualizada(s)`);
-  }
-  const breakdown = data.priceBreakdown as Record<string, unknown> | undefined;
-  const total = breakdown?.total;
-  if (total !== undefined && !Number.isNaN(Number(total))) {
-    partes.push(`valor agora R$ ${Number(total).toFixed(2).replace('.', ',')}`);
-  }
-  return partes.length > 0 ? `${partes.join('. ')}.` : null;
-}
 
 const rateLimitStore = new Map<string, RateLimitState>();
 
@@ -1150,6 +1133,14 @@ serve(async (req) => {
           const priceBreakdown = (editData as Record<string, unknown>).priceBreakdown as Record<string, unknown> | undefined;
 
           if (orderUuid) {
+            // Etapa 107: o "antes" tem que ser lido antes de gravar o total novo.
+            const [{ data: editedOrder }, { data: previousStops }] = await Promise.all([
+              supabase.from('lalamove_orders').select('driver_id,total_cost').eq('id', orderUuid).maybeSingle(),
+              supabase.from('lalamove_stops').select('stop_index,address,contact_name,contact_phone').eq('order_id', orderUuid),
+            ]);
+            const totalBefore = (editedOrder as { total_cost?: number | null } | null)?.total_cost;
+            const diff = diffOrderEdit(editData as Record<string, unknown>, (previousStops ?? []) as StoredStop[], totalBefore);
+
             if (priceBreakdown?.total !== undefined) {
               const totalNum = Number(priceBreakdown.total);
               if (!Number.isNaN(totalNum)) {
@@ -1166,13 +1157,19 @@ serve(async (req) => {
               change_reason: 'ORDER_EDITED',
               metadata: { priceBreakdown, stops: (editData as Record<string, unknown>).stops },
             });
+            // Etapa 107: sem atualizar a parada, a proxima edicao compararia com
+            // dado velho e o aviso sairia errado.
+            for (const patch of diff.patches) {
+              const { stopIndex, ...fields } = patch;
+              if (Object.keys(fields).length === 0) continue;
+              const { error: patchError } = await supabase.from('lalamove_stops')
+                .update(fields).eq('order_id', orderUuid).eq('stop_index', stopIndex);
+              if (patchError) logger.warn(`[Webhook] Order ${lalamoveOrderId} stop ${stopIndex} not updated: ${patchError.message}`);
+            }
             // M7 (etapa 96): o motorista precisa confirmar que viu a mudanca.
-            const changeSummary = describeOrderChanges(editData);
-            if (changeSummary) {
-              const { data: editedOrder } = await supabase.from('lalamove_orders')
-                .select('driver_id').eq('id', orderUuid).maybeSingle();
+            if (diff.summary) {
               await notifyDriverEvent('ORDER_EDITED', (editedOrder as OrderDriverRecord | null)?.driver_id, orderUuid, {
-                change_summary: changeSummary,
+                change_summary: diff.summary,
               });
             }
             logger.log(`[Webhook] Order ${lalamoveOrderId} edited`);
