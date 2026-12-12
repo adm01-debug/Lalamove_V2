@@ -75,7 +75,7 @@ test.describe('RBAC — usuário autenticado', () => {
     await expect(page).not.toHaveURL(/\/auth/);
   });
 
-  test('rota inexistente exibe página 404 dentro do layout', async ({ page }) => {
+  test('rota inexistente autenticada exibe a página 404 dentro do layout', async ({ page }) => {
     const session = getInjectedSession();
     test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
 
@@ -86,5 +86,7 @@ test.describe('RBAC — usuário autenticado', () => {
     await expect(page.getByRole('heading', { name: /404|not found|página não encontrada/i }).first()).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText(/Ops! Algo deu errado/i)).toHaveCount(0);
     await expect(page).not.toHaveURL(/\/security|\/roles/);
+    // UX-018: a 404 vive dentro do AppLayout, então o menu segue disponível.
+    await expect(page.getByRole('link', { name: 'Dashboard' }).first()).toBeVisible();
   });
 });

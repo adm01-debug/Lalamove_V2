@@ -984,3 +984,25 @@ Deno.test("lalamove-api order: contato da coleta no metadata", () => {
     );
   }
 });
+
+// Etapa 41: a rota de descoberta (`GET <edge>?contract=schema`) permite ao
+// integrador montar o payload antes de ter credencial. Edge que importa
+// `contractSchemaResponse` e nao a chama responde 401 no GET e o schema fica
+// inalcancavel — foi o que aconteceu com `check-driver-alerts`.
+Deno.test("toda edge que importa contractSchemaResponse expoe a rota de descoberta", async () => {
+  const base = "supabase/functions";
+  const semRota: string[] = [];
+  for await (const entrada of Deno.readDir(base)) {
+    if (!entrada.isDirectory || entrada.name.startsWith("_")) continue;
+    const caminho = `${base}/${entrada.name}/index.ts`;
+    let fonte: string;
+    try {
+      fonte = await Deno.readTextFile(caminho);
+    } catch {
+      continue;
+    }
+    if (!fonte.includes("contractSchemaResponse")) continue;
+    if (!/contractSchemaResponse\(\s*req/.test(fonte)) semRota.push(entrada.name);
+  }
+  assertEquals(semRota, []);
+});

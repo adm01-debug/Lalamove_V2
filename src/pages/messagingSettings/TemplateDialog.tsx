@@ -10,6 +10,14 @@ import {
   type MessageTemplateRow,
 } from '@/hooks/useMessaging';
 import { PREVIEW_VALUES } from './formatadores';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { usePedidosParaPrevia, useVariaveisDoPedido } from '@/hooks/useMessagingOrderVariables';
 
 export function TemplateDialog({
   template,
@@ -22,7 +30,23 @@ export function TemplateDialog({
   const [bodyDraft, setBodyDraft] = useState<string | null>(null);
   const body = bodyDraft ?? template?.body ?? '';
 
-  const preview = useMemo(() => renderPreview(body, PREVIEW_VALUES), [body]);
+  const [pedidoPrevia, setPedidoPrevia] = useState<string>('');
+  const pedidos = usePedidosParaPrevia();
+  const variaveisDoPedido = useVariaveisDoPedido(pedidoPrevia || null);
+  // Etapa 134: escolhido um pedido real, os valores dele vencem os de exemplo —
+  // é a diferença entre "prévia bonita" e "o texto que o motorista vai ler".
+  const valores = useMemo(() => {
+    const mapa: Record<string, string> = { ...PREVIEW_VALUES };
+    for (const [chave, valor] of Object.entries(variaveisDoPedido.data ?? {})) {
+      mapa[chave] = String(valor);
+    }
+    return mapa;
+  }, [variaveisDoPedido.data]);
+  const preview = useMemo(() => renderPreview(body, valores), [body, valores]);
+  const faltando = useMemo(
+    () => (template?.variables ?? []).filter((nome) => valores[nome] === undefined),
+    [template?.variables, valores],
+  );
   const segments = smsSegments(body);
   const overLimit = template?.channel === 'sms' && (template.max_length ?? 160) < body.length;
 
@@ -72,6 +96,36 @@ export function TemplateDialog({
               </span>
             ) : null}
           </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-muted-foreground">Prévia com dados de</span>
+            <Select
+              value={pedidoPrevia || 'exemplo'}
+              onValueChange={(valor) => setPedidoPrevia(valor === 'exemplo' ? '' : valor)}
+            >
+              <SelectTrigger className="w-[280px] h-8 text-xs" aria-label="Pedido usado na prévia">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="exemplo">valores de exemplo</SelectItem>
+                {(pedidos.data ?? []).map((pedido) => (
+                  <SelectItem key={pedido.id} value={pedido.id}>
+                    {`${pedido.lalamove_id ?? pedido.id.slice(0, 8)} — ${pedido.customer_name ?? 'sem cliente'}`}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            {pedidoPrevia && variaveisDoPedido.isLoading ? (
+              <span className="text-xs text-muted-foreground">carregando pedido…</span>
+            ) : null}
+          </div>
+
+          {faltando.length > 0 ? (
+            <p className="text-xs text-amber-500">
+              Sem valor na prévia: {faltando.join(', ')} (o texto sai com o nome da variável no
+              lugar).
+            </p>
+          ) : null}
+
           <div className="rounded-lg border bg-muted/40 p-3 text-sm">
             <p className="mb-1 text-xs uppercase text-muted-foreground">Prévia</p>
             <p className="whitespace-pre-wrap">{preview}</p>

@@ -255,7 +255,7 @@ export const ALERT_TYPES: ReadonlySet<string> = new Set([
   // Etapas 115, 117, 129 e 141: tipos criados depois deste filtro. Faltando aqui, o
   // job de canal termina em `payload.type ausente ou invalido` e o aviso nunca sai —
   // a tela liga o canal em `alert_configurations` e a entrega falha em silencio.
-  'OPERATOR_ATTENTION', 'DRIVER_OPT_OUT', 'DRIVER_NO_CONFIRMATION',
+  'OPERATOR_ATTENTION', 'DRIVER_OPT_OUT',
   'MESSAGING_BUDGET_WARNING', 'MESSAGING_BUDGET_EXCEEDED', 'MESSAGING_FAILURE_RATE',
   'MESSAGING_CALLBACK_STUCK', 'MESSAGING_CHANNEL_DOWN',
 ]);

@@ -318,6 +318,14 @@ export type functions_t = {
         Args: { _permission_name: string; _user_id: string }
         Returns: boolean
       }
+      listar_operadores_mensagem: {
+        Args: { p_ids: string[] }
+        Returns: {
+          id: string
+          nome: string | null
+          email: string | null
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

@@ -35,9 +35,11 @@ describe('ux-003 — titulo do cabecalho por rota', () => {
 
   it('nenhuma rota cai no titulo padrao', () => {
     const semTitulo = rotas.filter((r) => tituloDaPagina(r).title === 'Dashboard');
-    // '/' e o dashboard de verdade. Desde UX-019 /dashboard e <Navigate> para
-    // '/', entao nem entra na lista de rotas do layout.
-    expect(semTitulo).toEqual(['/']);
+    // '/' e '/dashboard' renderizam a mesma DashboardRedesigned, entao 'Dashboard'
+    // e o titulo correto das duas — nao e rota esquecida na tabela. A rota passou a
+    // ser <ProtectedRoute> no layout depois do UX-018 (#940), e por isso agora entra
+    // na varredura.
+    expect(semTitulo).toEqual(['/', '/dashboard']);
   });
 
   it('os titulos sao especificos, nao repetidos entre paginas diferentes', () => {

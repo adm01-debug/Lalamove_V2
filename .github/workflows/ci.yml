@@ -352,6 +352,12 @@ jobs:
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: v1.x
+      # Etapa 19: `docs/integracoes/zapp-messaging-api.yaml` e copiado no Zapp Web
+      # V2. Sem esta checagem, campo renomeado de um lado (ou codigo de erro novo)
+      # passa calado e a divergencia aparece com motorista na rua. O SHA-256
+      # fixado no script e o mesmo numero que o lado Zapp usa para travar a copia.
+      - name: Contrato Zapp <-> Lalamove (eventos, status, codigos, hash)
+        run: node scripts/ci/contrato-zapp.mjs
       # Login por biometria: verifica assinatura ECDSA real, origin, rpId,
       # expiracao e replay do contador. Se quebrar, o painel
       # volta a aceitar entrada sem conferir a assinatura do passkey.

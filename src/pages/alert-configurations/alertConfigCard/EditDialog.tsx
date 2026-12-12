@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Hash, Mail, MessageCircle, Save, Webhook, X } from "lucide-react";
+import { Hash, Mail, MessageCircle, MessageSquare, Save, Webhook, X } from "lucide-react";
 import { TEMPLATE_VARIABLES, alertTypeLabels, renderPreview } from "./constantes";
 
 interface EditDialogProps {
@@ -22,6 +22,8 @@ interface EditDialogProps {
   onTemplateChange: (value: string) => void;
   whatsapp: string;
   onWhatsappChange: (value: string) => void;
+  sms: string;
+  onSmsChange: (value: string) => void;
   emails: string;
   onEmailsChange: (value: string) => void;
   slack: string;
@@ -42,6 +44,8 @@ export function EditDialog({
   onTemplateChange,
   whatsapp,
   onWhatsappChange,
+  sms,
+  onSmsChange,
   emails,
   onEmailsChange,
   slack,
@@ -103,6 +107,20 @@ export function EditDialog({
                   placeholder="5511999999999, 5511888888888"
                 />
               </div>
+              <div className="space-y-2">
+                <Label htmlFor={`${uid}-sms`} className="flex items-center gap-2">
+                  <MessageSquare className="w-4 h-4 text-warning" />
+                  SMS (números)
+                </Label>
+                <Input
+                  id={`${uid}-sms`}
+                  value={sms}
+                  onChange={(e) => onSmsChange(e.target.value)}
+                  placeholder="5511999999999, 5511888888888"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor={`${uid}-emails`} className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-info" />

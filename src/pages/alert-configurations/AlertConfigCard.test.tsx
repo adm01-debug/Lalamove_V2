@@ -23,6 +23,8 @@ function makeConfig(over: Partial<AlertConfiguration> = {}): AlertConfiguration 
     message_template: 'Olá {{pickup_contact_name}}, o motorista {{driver_name}} ({{driver_plate}}) chega em ~{{eta_min}} min.',
     notify_whatsapp: true,
     notify_email: false,
+    notify_sms: false,
+    sms_numbers: null,
     notify_slack: false,
     notify_bitrix24_task: false,
     notify_n8n_webhook: false,
@@ -93,7 +95,12 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
     fireEvent.click(screen.getByLabelText('Editar configuração'));
   }
   function campo(placeholder: RegExp): HTMLInputElement {
-    return screen.getByPlaceholderText(placeholder) as HTMLInputElement;
+    // Etapa 78: WhatsApp e SMS compartilham o mesmo placeholder
+    // ("5511999999999, ..."), então o campo de WhatsApp é o primeiro.
+    return screen.getAllByPlaceholderText(placeholder)[0] as HTMLInputElement;
+  }
+  function campoSms(): HTMLInputElement {
+    return screen.getAllByPlaceholderText(/^5511/)[1] as HTMLInputElement;
   }
 
   it('reabre o formulário com os valores atuais, descartando o que foi digitado e não salvo', () => {
@@ -122,6 +129,16 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
     expect(opcoes?.onSuccess).toBeTypeOf('function');
     act(() => opcoes.onSuccess());
     expect(screen.queryByPlaceholderText(/^5511/)).toBeNull();
+  });
+
+  it('normaliza os números de SMS ao salvar e ignora telefone inválido (etapa 78)', () => {
+    render(<AlertConfigCard config={makeConfig()} index={0} />);
+    abrirEdicao();
+    fireEvent.change(campoSms(), { target: { value: '(41) 99999-8888, 1234' } });
+    fireEvent.click(screen.getByText('Salvar'));
+
+    const [variaveis] = mockMutate.mock.calls[0];
+    expect(variaveis.updates.sms_numbers).toEqual(['+5541999998888']);
   });
 
   it('envia a versão carregada como trava e descarta destinatário vazio de vírgula final', () => {
@@ -161,5 +178,25 @@ describe('AlertConfigCard — escalonamento (etapa 237)', () => {
   it('mostra o prazo em minutos vindo de escalation_after_seconds', () => {
     render(<AlertConfigCard config={makeConfig({ escalation_after_seconds: 900 })} index={0} />);
     expect(screen.getByText(/após 15 min/)).toBeTruthy();
+  });
+
+  it('liga o canal SMS, que existia no banco sem nenhuma entrada na tela (etapa 78)', () => {
+    render(<AlertConfigCard config={makeConfig({ notify_sms: false })} index={0} />);
+
+    const rotulo = screen.getByText('SMS');
+    const chip = rotulo.closest('.rounded-xl') as HTMLElement;
+    expect(chip).toBeTruthy();
+    fireEvent.click(chip.querySelector('[role="switch"]') as HTMLElement);
+
+    expect(mockMutate).toHaveBeenCalledWith({ id: 'cfg-1', updates: { notify_sms: true } });
+  });
+
+  it('mostra os números de SMS configurados na lista de destinatários (etapa 78)', () => {
+    const config = makeConfig({ notify_sms: true, sms_numbers: ['5541999998888'] });
+    render(<AlertConfigCard config={config} index={0} />);
+
+    expect(screen.getAllByText('SMS').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByText(/Ver destinatários configurados/i));
+    expect(screen.getByText('5541999998888')).toBeTruthy();
   });
 });

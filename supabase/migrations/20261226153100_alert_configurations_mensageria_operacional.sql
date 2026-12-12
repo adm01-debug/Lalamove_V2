@@ -1,4 +1,4 @@
-﻿-- Etapas 129 e 141 -- alerta operacional de mensageria avisa a operacao.
+-- Etapas 129 e 141 -- alerta operacional de mensageria avisa a operacao.
 --
 -- Dois defeitos se somavam:
 --   1. `ops-alerts.ts` so gravava em `alerts`: o alerta aparecia no painel e
