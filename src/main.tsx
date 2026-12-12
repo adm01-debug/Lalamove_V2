@@ -1,11 +1,18 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { z } from "zod";
 import App from "./App.tsx";
 import "./index.css";
 import "./i18n";
 import { initWebVitals } from "./utils/webVitals";
 import { initErrorMonitoring } from "./services/errorMonitoring";
 import { ativarFontes } from "./lib/fontes";
+
+// Zod 4 monta os parsers com `new Function` para ir mais rápido. Com a CSP de
+// bloqueio ligada (script-src sem 'unsafe-eval') esse caminho é barrado e cada
+// validação vira uma violação de CSP. `jitless` desliga o gerador de código e
+// mantém a validação pelo interpretador — nada muda para quem usa os schemas.
+z.config({ jitless: true });
 
 // Initialize Web Vitals monitoring. Em producao o beacon vai para a edge
 // `web-vitals` (tabela `public.web_vitals`), que alimenta o painel

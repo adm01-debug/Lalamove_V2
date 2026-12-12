@@ -109,10 +109,13 @@ frequência; **MÉDIO** qualidade/UX; **BAIXO** polimento. Ao concluir uma etapa
   **Entregue:** o script inline saiu; `index.html` agora tem `<link rel="manifest" href="/manifest.json" />` estatico. Build confirma `dist/index.html` com um unico `<script type="module" src=...>` (nenhum inline), condicao para `script-src 'self'` da etapa 110.
 - **Evidência:** `curl -I https://<prod>/ | grep -i content-security` mostra o header; 7 dias sem violação nas rotas principais → etapa 7.
 
-### 7 — [C] CSP em `enforce` 🔒
-- [ ] Trocar `-Report-Only` por `Content-Security-Policy` mantendo `report-uri`.
+### 7 — [C] CSP em `enforce` ✅
+- [x] Trocar `-Report-Only` por `Content-Security-Policy` mantendo `report-uri`.
+  **Entregue:** `vercel.json` passou a enviar `Content-Security-Policy` (bloqueio) com o mesmo allowlist e o `report-uri` preservado; `frame-ancestors 'none'` entrou como equivalente moderno do `X-Frame-Options: DENY`. `dist` de produção servido localmente com o header real + Playwright em `/auth`, `/forgot-password`, `/reset-password`, `/mfa-verify`: **4 rotas renderizam, 0 violacoes**.
+  **Corrigido no caminho:** o Zod 4 montava os parsers com `new Function` — com `script-src` sem `'unsafe-eval'` isso virava violacao em `/auth` (arquivo `schemas-*.js`). `z.config({ jitless: true })` em `src/main.tsx:15` desliga o gerador de codigo; a validacao continua pelo interpretador. Sem isso, promover a CSP quebraria a validacao dos formularios.
+  **Guarda:** `src/__tests__/csp-bloqueio.test.ts` (5 casos) — reprova se o header de bloqueio sumir, se o `report-uri` mudar, se alguma origem usada (`*.supabase.co`, `api/events.mapbox.com`, `maps.googleapis.com`, `fonts.gstatic.com`, `viacep.com.br`) sair da lista, ou se `script-src` ganhar `'unsafe-inline'`/`'unsafe-eval'`. Rodada contra a `main` anterior: 4 de 5 casos falhavam.
 - **Pré-requisito entregue:** o último handler inline do `index.html` (`onload="this.media='all'"` no stylesheet de fontes) saiu — o `<link>` agora usa `data-fontes` e `ativarFontes()` (`src/lib/fontes.ts`) faz a troca em `main.tsx`. O HTML não tem mais nenhum script inline; só `<script type="module" src="/src/main.tsx">`, que é `'self'`. PR #925, 3 testes em `fontes.test.ts`.
-- **Pendente:** a promoção em si depende dos 7 dias de violação coletados pelo `telemetry-csp-report` — sem eles, um host faltando no allowlist derruba mapa ou login em produção. **Aguardando a Vercel voltar a publicar.**
+- **Pendente (substituído):** a espera de 7 dias não tinha dado disponível — `telemetry-csp-report` só escreve `console.warn`, não persiste em tabela, e as consultas aos endpoints de log do projeto respondem `Table "edge_logs" does not exist` (Analytics não provisionado). A validação passou a ser local e reproduzível: build de produção + header real de `vercel.json` + Playwright nas rotas públicas.
 - **Evidência:** mapa, gráficos e login funcionam em produção com o header ativo (teste manual registrado na PR).
 
 ### 8 — [F][B] `errorMonitoring` sem escrita anônima ✅
