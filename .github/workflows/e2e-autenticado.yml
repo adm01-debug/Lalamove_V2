@@ -66,7 +66,26 @@ jobs:
           E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
       - name: Redigir relatorio antes do upload
         if: always()
-        run: node scripts/ci/redigir-relatorio.mjs
+        # O script exige o diretorio e o NOME de cada segredo (o valor vem do
+        # ambiente, nunca da linha de comando). Sem argumentos ele sai com 2 e
+        # derrubava o job inteiro, escondendo o resultado dos testes.
+        run: |
+          node scripts/ci/redigir-relatorio.mjs playwright-report \
+            --segredo-env=E2E_ADMIN_EMAIL --segredo-env=E2E_ADMIN_PASSWORD \
+            --segredo-env=E2E_MANAGER_EMAIL --segredo-env=E2E_MANAGER_PASSWORD \
+            --segredo-env=E2E_OPERATOR_EMAIL --segredo-env=E2E_OPERATOR_PASSWORD \
+            --segredo-env=E2E_VIEWER_EMAIL --segredo-env=E2E_VIEWER_PASSWORD \
+            --segredo-env=VITE_SUPABASE_PUBLISHABLE_KEY
+        env:
+          E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+          E2E_MANAGER_EMAIL: ${{ secrets.E2E_MANAGER_EMAIL }}
+          E2E_MANAGER_PASSWORD: ${{ secrets.E2E_MANAGER_PASSWORD }}
+          E2E_OPERATOR_EMAIL: ${{ secrets.E2E_OPERATOR_EMAIL }}
+          E2E_OPERATOR_PASSWORD: ${{ secrets.E2E_OPERATOR_PASSWORD }}
+          E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
+          E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
