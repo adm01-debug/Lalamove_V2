@@ -39,6 +39,14 @@ o que é do Lalamove não vira "só mais uma tela" no Zapp.
 - Idempotência: mesmo `client_message_id` do mesmo cliente → `200 {idempotent:true}`;
   corpo diferente com o mesmo id → `409 idempotency_conflict`.
 - Versão: header `X-Api-Version`; mudança incompatível só em versão nova.
+- **Integridade do documento:** `docs/integracoes/zapp-messaging-api.yaml` é a
+  fonte única, e o SHA-256 dele está fixado em `scripts/ci/contrato-zapp.mjs`
+  (`CONTRATO_SHA256`, hoje `78b68c1d…b2d1`). O job `Deno Contract Tests` reprova
+  quando o YAML muda sem bump do pin, e confere que eventos, status, códigos,
+  ações e o mapa HTTP→código do YAML são idênticos ao código
+  (`zapp-callback/payload.ts`, `_shared/channels/zapp.ts`). Mudou o contrato:
+  bumpar o hash **e** avisar o lado Zapp no mesmo PR — o Zapp fixa o mesmo número
+  na cópia dele.
 
 ## Invariantes que os dois lados precisam respeitar
 

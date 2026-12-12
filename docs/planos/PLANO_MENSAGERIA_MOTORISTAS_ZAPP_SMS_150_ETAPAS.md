@@ -219,8 +219,17 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** header `X-Api-Version` documentado no YAML; redocly valida
 
 ### 19 — [Z][L] Testes de contrato compartilhados
-- [ ] JSON Schema do envelope copiado nos dois repos com hash conferido no CI (Lalamove: job `Deno Contract Tests`)
+- [~] JSON Schema do envelope copiado nos dois repos com hash conferido no CI (Lalamove: job `Deno Contract Tests`)
 - **Evidência:** teste falha se o schema divergir
+  **Estado real (27/12/2026):** metade Lalamove fechada. `scripts/ci/contrato-zapp.mjs`
+  (dependência zero, 10 testes em `contrato-zapp.unit.mjs`) confere em todo push, no job
+  `Deno Contract Tests`: C1 eventos do YAML == `CALLBACK_EVENTS`; C2 enum de status ==
+  `PROVIDER_STATUSES`; C3 enum de `ErrorCode` == chaves de `ERROR_CODE_ACTIONS`; C4
+  `x-error-actions` == ações do código; C5 `x-http-status-map` == switch de
+  `errorCodeFromResponse`; C6 todo webhook declara `required: [event, data]`; C7 SHA-256 de
+  `docs/integracoes/zapp-messaging-api.yaml` == `CONTRATO_SHA256` (`78b68c1d…b2d1`). O número
+  em C7 é o que o lado Zapp fixa na cópia dele — mudar o contrato exige bump do pin + aviso no
+  mesmo PR. **Falta:** o mesmo pin no CI do Zapp Web V2 (outro repositório).
 
 ### 20 — [Z] Limites
 - [ ] Texto ≤ 4096; mídia ≤ 5 MB; 60 req/min por cliente; 1 mensagem/10 s por destinatário
