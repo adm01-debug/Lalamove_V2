@@ -10,9 +10,11 @@
  */
 
 import {
+  BUDGET_EXEMPT_EVENTS,
   DRIVER_RATE_LIMIT,
   findRoute,
   isInQuietHours,
+  MULTI_CHANNEL_EVENTS,
   needsImmediateFallback,
   RATE_LIMIT_EXEMPT_EVENTS,
   type MessageChannel,
@@ -77,10 +79,12 @@ export interface PlanInput {
  *
  * Sao os avisos em que ficar calado custa mais que a mensagem: o cancelamento
  * (M8) evita o motorista sair para uma coleta que nao existe mais.
+ *
+ * Declarado em `router.ts` junto de `MULTI_CHANNEL_EVENTS`.
  */
-export const BUDGET_EXEMPT_EVENTS = ["ORDER_CANCELLED"] as const;
 
-/** Z9: janela por papel; papel sem janela configurada nao tem silencio. */function quietWindowFor(
+/** Z9: janela por papel; papel sem janela configurada nao tem silencio. */
+function quietWindowFor(
   settings: MessagingSettings,
   role: MessageRole,
 ): QuietHours | null {
@@ -157,6 +161,7 @@ export function planDriverMessage(input: PlanInput): MessagePlan {
   // Etapa 129: cancelamento (M8) e evento de seguranca — o motorista nao pode
   // seguir para a coleta. Teto nao cala esse aviso; o custo dele e menor que o
   // custo de um motorista indo buscar carga cancelada.
+  // Etapa 108: cancelamento nao entra no corte, senao o motorista segue viagem.
   const exemptFromBudget = (BUDGET_EXEMPT_EVENTS as readonly string[])
     .includes(event);
   if (
@@ -290,6 +295,12 @@ export async function dispatchDriverMessage(
     };
   }
 
+  // Etapa 108: cancelamento avisa por todos os canais da rota em vez de parar
+  // no primeiro que der certo — o motorista pode estar sem WhatsApp na hora.
+  const sendAllChannels = (MULTI_CHANNEL_EVENTS as readonly string[])
+    .includes(input.event);
+  let sentChannel: MessageChannel | null = null;
+
   for (const channel of plan.channels) {
     const template = input.templates[channel];
     if (!template) break;
@@ -313,7 +324,9 @@ export async function dispatchDriverMessage(
     const attempt = await sendOnce(channel, text, input);
     attempts.push(attempt);
     if (attempt.success) {
-      return { outcome: "sent", plan, attempts, sentChannel: channel, bodies };
+      sentChannel ??= channel;
+      if (!sendAllChannels) break;
+      continue;
     }
     // Etapa 91: numero invalido/instancia fora do ar cai no proximo canal na
     // hora. Erro que pode passar (rate limit, timeout) espera o fallback
@@ -321,5 +334,8 @@ export async function dispatchDriverMessage(
     if (!needsImmediateFallback(attempt.errorCode)) break;
   }
 
+  if (sentChannel) {
+    return { outcome: "sent", plan, attempts, sentChannel, bodies };
+  }
   return { outcome: "failed", plan, attempts, sentChannel: null, bodies };
 }

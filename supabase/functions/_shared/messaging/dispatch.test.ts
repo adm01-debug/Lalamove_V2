@@ -125,6 +125,22 @@ Deno.test("etapa 88: a rota do banco define a ordem (cancelamento sai por SMS)",
   });
   assertEquals(result.outcome, "sent");
   assertEquals(result.sentChannel, "sms");
+  // Etapa 108: cancelamento nao para no primeiro canal, sai pelos dois na ordem da rota.
+  assertEquals(log, ["sms:5541999998888", "whatsapp:5541999998888"]);
+});
+
+Deno.test("etapa 108: outros eventos continuam parando no primeiro canal que deu certo", async () => {
+  const log: string[] = [];
+  const result = await dispatchDriverMessage({
+    ...input({
+      event: "DRIVER_ASSIGNED",
+      routes: [{ ...CANCEL_ROUTE, event: "DRIVER_ASSIGNED" }],
+    }),
+    senders: senders(log),
+    variables: VARS,
+    clientMessageId: "c2b",
+  });
+  assertEquals(result.outcome, "sent");
   assertEquals(log, ["sms:5541999998888"]);
 });
 
@@ -265,6 +281,17 @@ Deno.test("etapa 129: teto continua cortando o canal pago dos outros eventos", (
     }),
   );
   assertEquals(plan.channels, ["whatsapp"]);
+});
+
+Deno.test("etapa 108: cancelamento ignora o teto e manda WhatsApp e SMS", () => {
+  const plan = planDriverMessage(
+    input({
+      settings: settings({ monthlyBudgetCents: 5000 }),
+      driver: { ...DRIVER, monthCostCents: 9000 },
+    }),
+  );
+  assert(["send", "shadow"].includes(plan.action));
+  assertEquals([...(plan.channels ?? [])].sort(), ["sms", "whatsapp"]);
 });
 
 Deno.test("etapa 77: evento sem template ativo nao inventa texto", () => {

@@ -616,9 +616,19 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   `change_summary` alimenta o M7 (`Pedido {{order_number}} atualizado`), então o motorista confirma que viu.
   7 testes em `editSummary.test.ts` (`ok | 7 passed | 0 failed`) e `deno check` limpo em `index.ts`.
 
-### 108 — [~] M8 Cancelamento
-- [~] SMS + WhatsApp em paralelo, ignora teto de custo
-- **Evidência:** `lalamove-webhook` `ORDER_CANCELLED` → `notifyDriverEvent`; rota de produção `ORDER_CANCELLED = sms,whatsapp` (Z3). **Limite conhecido:** `sms_provider = none` em produção filtra o SMS e o aviso sai só por WhatsApp quando o Zapp tiver token; e o teto mensal (Z5) ainda corta o SMS — "ignora teto" para o M8 não está implementado.
+### 108 — [x] M8 Cancelamento
+- [x] SMS + WhatsApp em paralelo, ignora teto de custo
+- **Evidência:** `lalamove-webhook` `ORDER_CANCELLED` → `notifyDriverEvent`; rota de produção `ORDER_CANCELLED = sms,whatsapp` (Z3).
+- **Estado real:** `MULTI_CHANNEL_EVENTS` (`_shared/messaging/router.ts`) faz o `dispatchDriverMessage`
+  percorrer **todos** os canais do plano e parar só quando acaba a lista — um envio que dá certo não
+  cancela o outro; `BUDGET_EXEMPT_EVENTS` tira o cancelamento do corte do teto mensal (Z5), que continua
+  valendo para os demais eventos. O ledger grava `metadata.attempts` com os dois canais (senão o painel
+  contaria um aviso só) e o `notify-driver` não agenda o fallback de SMS quando o SMS já saiu no mesmo
+  despacho (evitava SMS duplicado 10 min depois). 4 testes novos em `dispatch.test.ts` (dois canais,
+  isenção do teto, segundo canal fora do ar, evento comum seguindo no primeiro canal) e 2 em
+  `notify-driver.test.ts` (multi-canal sem fallback repetido; WhatsApp sozinho ainda agenda o fallback).
+  **Limite conhecido:** `sms_provider = none` em produção continua filtrando o SMS (configuração, não
+  código) — com provedor ligado o M8 sai pelos dois.
 
 ### 109 — [L] M9 Lembrete de comprovante
 - [ ] Gatilho `MISSING_POD`; foto recebida (etapa 116) encerra o lembrete
