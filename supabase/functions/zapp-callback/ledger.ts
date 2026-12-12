@@ -152,6 +152,32 @@ async function lookupPosition(
  * o operador precisa ver a resposta no inbox do pedido. Grava uma linha nova
  * com direction=inbound e o telefone do remetente.
  */
+/**
+ * Etapa 79: a resposta do motorista e a prova de que o WhatsApp dele funciona.
+ * `notify-driver` le `whatsapp_status`/`preferred_channel` para decidir o canal,
+ * entao sem este carimbo o estado ficava `unknown` para sempre. Falha aqui nao
+ * pode derrubar o callback: a resposta ja esta gravada no ledger.
+ */
+async function stampDriverReply(
+  client: LedgerClient,
+  driverId: string | null,
+  at: string,
+): Promise<void> {
+  if (!driverId) return;
+  try {
+    await client
+      .from("drivers")
+      .update({
+        last_reply_at: at,
+        whatsapp_status: "valid",
+        whatsapp_checked_at: at,
+      })
+      .eq("id", driverId);
+  } catch {
+    // Estado de canal e conveniencia: o ledger ja guardou a resposta.
+  }
+}
+
 async function insertInbound(
   client: LedgerClient,
   write: LedgerWrite,
@@ -342,6 +368,8 @@ export async function applyCallback(options: ApplyOptions): Promise<ApplyResult>
     // Duplicata nao reexecuta efeito: o motorista responder duas vezes o mesmo
     // "1" nao pode virar dois carimbos.
     if (inserted.outcome !== "inserted") return inserted;
+    // Etapa 79: resposta recebida = WhatsApp valido para este motorista.
+    await stampDriverReply(client, ids.driverId, write.occurredAt ?? new Date().toISOString());
     return await applyInboundEffects(client, write, replied, ids, inserted, options.senderPhone ?? null);
   }
 
