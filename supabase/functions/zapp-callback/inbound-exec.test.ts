@@ -12,10 +12,12 @@ interface Write {
 
 /** Fake so do que o executor usa; `selects` responde o maybeSingle por tabela. */
 function fakeClient(options: {
-  selects?: Record<string, Record<string, unknown> | null>;
+  selects?: Record<string, Record<string, unknown> | Record<string, unknown>[] | null>;
   errors?: Record<string, QueryResult["error"]>;
 }) {
   const writes: Write[] = [];
+  // `selects` tambem responde o `await` direto da query (usado pela checagem de
+  // alerta ja aberto, que filtra por metadata em vez de por coluna).
   const builder = (table: string): LedgerQuery => {
     const self: LedgerQuery = {
       select: () => self,
@@ -37,7 +39,10 @@ function fakeClient(options: {
       }),
       single: async () => ({ data: { id: `${table}-1` }, error: options.errors?.[table] ?? null }),
       then: (resolve) =>
-        Promise.resolve({ data: null, error: options.errors?.[table] ?? null }).then(resolve),
+        Promise.resolve({
+          data: options.selects?.[table] ?? null,
+          error: options.errors?.[table] ?? null,
+        }).then(resolve),
     };
     return self;
   };
@@ -63,6 +68,7 @@ function planFor(event: string, text: string, row: InboundRow = ROW) {
     hasDriverPosition: !!row.position,
     stopId: row.stopId,
     mediaUrl: row.mediaUrl,
+    event,
   });
 }
 
@@ -95,13 +101,61 @@ Deno.test("etapa 114: problema vira incidente do motorista", async () => {
     planFor("DRIVER_ARRIVED_PICKUP", row.text),
     row,
   );
-  assert(result.applied.includes("incident:DAMAGE"));
+  assert(result.applied.some((a) => a.startsWith("incident:DAMAGE")));
   const incident = writes.find((w) => w.table === "driver_incidents");
   assertEquals(incident?.values.driver_id, "drv-1");
   assertEquals(incident?.values.severity, "HIGH");
   assertEquals(incident?.values.reported_by, "whatsapp");
   // Problema ja aparece na tela de incidentes: nao duplica alerta.
   assertEquals(writes.filter((w) => w.table === "alerts").length, 0);
+});
+
+Deno.test("etapa 110: resposta do M10 grava o motivo no pedido", async () => {
+  const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
+  const row = { ...ROW, text: "2 problema no veiculo" };
+  const result = await executeInboundPlan(
+    client,
+    planFor("ETA_DELAY", row.text),
+    row,
+  );
+  assert(result.applied.includes("incident:DAMAGE:com_motivo"));
+  const patch = writes.find((w) => w.table === "lalamove_orders" && w.op === "update");
+  const metadata = patch?.values.metadata as Record<string, unknown>;
+  assertEquals(typeof metadata.driver_problem_note, "string");
+  assert(String(metadata.driver_problem_note).includes("problema no veiculo"));
+});
+
+Deno.test("etapa 110: motivo do motorista nao sobrescreve o que ja foi registrado", async () => {
+  const { client, writes } = fakeClient({
+    selects: { lalamove_orders: { metadata: { driver_problem_note: "transito na BR-116" } } },
+  });
+  const row = { ...ROW, text: "2 furou o pneu" };
+  const result = await executeInboundPlan(client, planFor("ETA_DELAY", row.text), row);
+  // O carimbo e "primeira vez": a explicacao original continua valendo.
+  assert(result.applied.includes("incident:DAMAGE:motivo_preservado"));
+  const patch = writes.find((w) => w.table === "lalamove_orders" && w.op === "update");
+  assertEquals(patch, undefined);
+});
+
+Deno.test("etapa 110: opcao 3 do M10 (endereco) vira OTHER com motivo", async () => {
+  const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
+  const row = { ...ROW, text: "3" };
+  const result = await executeInboundPlan(client, planFor("ETA_DELAY", row.text), row);
+  assert(result.applied.includes("incident:OTHER:com_motivo"));
+  const patch = writes.find((w) => w.table === "lalamove_orders" && w.op === "update");
+  const metadata = patch?.values.metadata as Record<string, unknown>;
+  assert(String(metadata.driver_problem_note).includes("problema no endereco"));
+});
+
+Deno.test("etapa 110: desvio responde 1 e grava o motivo do transito", async () => {
+  const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
+  const row = { ...ROW, text: "1" };
+  const result = await executeInboundPlan(client, planFor("ROUTE_DEVIATION", "1"), row);
+  // Opcao 1 nao e incidente: e o motivo declarado ("transito") no pedido.
+  assert(result.applied.includes("order_note:driver_problem_note"));
+  const patch = writes.find((w) => w.table === "lalamove_orders" && w.op === "update");
+  const metadata = patch?.values.metadata as Record<string, unknown>;
+  assertEquals(metadata.driver_problem_note, "transito");
 });
 
 Deno.test("etapa 114: sem posicao conhecida nao inventa evento de rastreio", async () => {
@@ -163,9 +217,67 @@ Deno.test("etapa 114: foto sem parada fica no inbox, nao inventa comprovante", a
   assertEquals(writes.filter((w) => w.op === "insert").length, 0);
 });
 
+Deno.test("etapa 115: texto livre do motorista abre alerta aguardando operador", async () => {
+  const { client, writes } = fakeClient({});
+  const row = { ...ROW, text: "Preciso falar com alguem sobre a coleta" };
+  const plan = planInboundAction(classifyReply("DRIVER_ASSIGNED", row.text), {
+    orderId: row.orderId,
+    driverId: row.driverId,
+    hasDriverPosition: true,
+    stopId: null,
+    mediaUrl: null,
+  });
+  const result = await executeInboundPlan(client, plan, row);
+  assert(result.applied.includes("alert:OPERATOR_ATTENTION"));
+  const alerta = writes.find((w) => w.table === "alerts" && w.op === "insert");
+  assertEquals(alerta?.values.type, "OPERATOR_ATTENTION");
+  assertEquals(alerta?.values.message, row.text);
+  assertEquals(alerta?.values.order_id, row.orderId);
+});
+
 Deno.test("etapa 114: ultima resposta do motorista e carimbada", async () => {
   const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
   await executeInboundPlan(client, planFor("ORDER_SCHEDULED_REMINDER", "1"), ROW);
   const driver = writes.find((w) => w.table === "drivers" && w.op === "update");
   assertEquals(typeof driver?.values.last_reply_at, "string");
+});
+Deno.test("etapa 92: opt-out abre alerta mascarado para a operacao", async () => {
+  const { client, writes } = fakeClient({});
+  const result = await executeInboundPlan(client, planFor("DRIVER_ARRIVED_PICKUP", "sair"), ROW);
+  assert(result.applied.includes("optout"));
+  const alert = writes.find((w) => w.table === "alerts");
+  assertEquals(alert?.values.type, "DRIVER_OPT_OUT");
+  assertEquals(alert?.values.severity, "WARNING");
+  assertEquals(alert?.values.driver_id, "drv-1");
+  assertEquals(alert?.values.order_id, "ord-1");
+  // O alerta e da operacao, nao um log de telefone: o numero sai mascarado.
+  const message = String(alert?.values.message);
+  assert(message.includes("9****-7777"));
+  assert(!message.includes("5541988887777"));
+  assertEquals((alert?.values.metadata as { phone?: string })?.phone, "5541988887777");
+});
+
+Deno.test("etapa 117: opt-out repetido do mesmo numero nao duplica o alerta", async () => {
+  const { client, writes } = fakeClient({
+    selects: {
+      alerts: [{
+        id: "alerta-1",
+        is_dismissed: false,
+        metadata: { phone: "5541988887777" },
+      }],
+    },
+  });
+  const result = await executeInboundPlan(client, planFor("DRIVER_ARRIVED_PICKUP", "sair"), ROW);
+  assert(result.applied.includes("optout"));
+  assertEquals(writes.filter((w) => w.table === "alerts").length, 0);
+});
+
+Deno.test("etapa 117: alerta arquivado nao impede um novo pedido de saida", async () => {
+  const { client, writes } = fakeClient({
+    selects: {
+      alerts: [{ id: "alerta-1", is_dismissed: true, metadata: { phone: "5541988887777" } }],
+    },
+  });
+  await executeInboundPlan(client, planFor("DRIVER_ARRIVED_PICKUP", "sair"), ROW);
+  assertEquals(writes.filter((w) => w.table === "alerts").length, 1);
 });

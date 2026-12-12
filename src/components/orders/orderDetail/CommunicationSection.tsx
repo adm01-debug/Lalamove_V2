@@ -64,6 +64,14 @@ function LinhaMensagem({ mensagem }: { mensagem: OrderMessage }) {
             {ROTULO_STATUS[status] ?? status}
           </Badge>
           <span className="text-xs text-muted-foreground">{mensagem.event}</span>
+          {mensagem.reason === 'texto_livre' && (
+            <Badge
+              variant="outline"
+              className="text-xs py-0 px-1.5 bg-amber-500/15 text-amber-400 border-amber-500/30"
+            >
+              Aguardando operador
+            </Badge>
+          )}
           <span className="text-xs text-muted-foreground/70 ml-auto">
             {data ? new Date(data).toLocaleString('pt-BR') : '—'}
           </span>

@@ -18,6 +18,7 @@ import type {
   InboundEffect,
   InboundPlan,
 } from "../_shared/messaging/inbound-actions.ts";
+import { maskPhone } from "../_shared/phone.ts";
 
 /** Dados resolvidos da resposta, para executar o plano. */
 export interface InboundRow {
@@ -48,6 +49,54 @@ function isUniqueViolation(error: { message: string; code?: string } | null): bo
 }
 
 /**
+ * Etapas 92/117: opt-out do motorista corta o canal automatico, entao a operacao
+ * precisa de um aviso para resolver por telefone. Um alerta aberto por numero e
+ * a trava: a segunda resposta "SAIR" do mesmo telefone nao abre outro.
+ * Devolve `true` quando o alerta NAO pode ser aberto (o opt-out em si vale).
+ */
+async function openOptOutAlert(client: LedgerClient, row: InboundRow): Promise<boolean> {
+  if (!row.phone) return true;
+  try {
+    const { data } = await client
+      .from("alerts")
+      .select("id, metadata, is_dismissed")
+      .eq("type", "DRIVER_OPT_OUT")
+      .limit(50);
+    const rows = (Array.isArray(data) ? data : data ? [data] : []) as Array<
+      { metadata?: { phone?: string } | null; is_dismissed?: boolean | null }
+    >;
+    const jaAberto = rows.some((alert) =>
+      alert.is_dismissed !== true && alert.metadata?.phone === row.phone
+    );
+    if (jaAberto) return false;
+
+    const masked = maskPhone(row.phone) ?? "numero invalido";
+    const { error } = await client
+      .from("alerts")
+      .insert({
+        type: "DRIVER_OPT_OUT",
+        severity: "WARNING",
+        title: "Motorista pediu para sair da mensageria",
+        message:
+          `O motorista do telefone ${masked} pediu descadastro por resposta. ` +
+          `Ele nao recebe mais aviso automatico: fale por telefone.`,
+        order_id: row.orderId,
+        driver_id: row.driverId,
+        metadata: {
+          source: "inbound_optout",
+          reason: "optout",
+          phone: row.phone,
+          message_id: row.messageId,
+          text: row.text.slice(0, 200),
+        },
+      });
+    return !!error;
+  } catch {
+    return true;
+  }
+}
+
+/**
  * Convite ao operador. So `motorista_recusou` vira alerta da tabela `alerts`:
  * problema ja tem linha em `driver_incidents` (que a operacao ve na tela de
  * incidentes) e texto livre vive no inbox do pedido — duplicar enche o painel.
@@ -57,6 +106,13 @@ const BADGE_ALERT_TYPES: Record<string, { type: string; severity: string; title:
     type: "DRIVER_NO_CONFIRMATION",
     severity: "WARNING",
     title: "Motorista recusou o pedido",
+  },
+  // Etapa 115: o motorista escreveu algo que o robo nao entende. Alguem precisa
+  // ler e responder; o inbox sozinho nao avisa ninguem.
+  texto_livre: {
+    type: "OPERATOR_ATTENTION",
+    severity: "INFO",
+    title: "Mensagem do motorista aguardando operador",
   },
 };
 
@@ -84,6 +140,34 @@ async function applyMetadata(
   return { ok: true };
 }
 
+/**
+ * Etapa 110: motivo em texto no pedido. `applyMetadata` carimba a hora do
+ * acontecimento (`@now`), entao nao serve: aqui o valor e a propria explicacao
+ * do motorista e a primeira continua valendo.
+ */
+async function applyNote(
+  client: LedgerClient,
+  row: InboundRow,
+  key: string,
+  value: string,
+): Promise<{ ok: boolean; reason?: string }> {
+  if (!row.orderId) return { ok: false, reason: "sem_pedido" };
+  const { data, error } = await client
+    .from("lalamove_orders")
+    .select("metadata")
+    .eq("id", row.orderId)
+    .maybeSingle();
+  if (error) return { ok: false, reason: "leitura_falhou: " + error.message };
+  const current = ((data as { metadata?: Record<string, unknown> } | null)?.metadata) ?? {};
+  if (current[key]) return { ok: true, reason: "ja_registrado" };
+  const { error: writeError } = await client
+    .from("lalamove_orders")
+    .update({ metadata: { ...current, [key]: value } })
+    .eq("id", row.orderId);
+  if (writeError) return { ok: false, reason: "update_falhou: " + writeError.message };
+  return { ok: true };
+}
+
 async function applyEffect(
   client: LedgerClient,
   row: InboundRow,
@@ -100,7 +184,12 @@ async function applyEffect(
       if (error && !isUniqueViolation(error)) {
         return { failed: { reason: "insert_falhou: " + error.message, effect: "optout" } };
       }
-      return { applied: "optout" + (error ? ":ja_estava" : "") };
+      // Etapas 92/117: o opt-out corta o canal automatico, entao a operacao tem
+      // de saber na hora que so o telefone resolve. Best-effort como o resto:
+      // o pedido de saida ja foi registrado e nao volta atras por causa do alerta.
+      const alertFail = await openOptOutAlert(client, row);
+      const alertSuffix = alertFail ? ":alerta_falhou" : "";
+      return { applied: "optout" + (error ? ":ja_estava" : "") + alertSuffix };
     }
 
     case "incident": {
@@ -117,7 +206,31 @@ async function applyEffect(
           metadata: { source: "inbound_reply", message_id: row.messageId },
         });
       if (error) return { failed: { reason: "insert_falhou: " + error.message, effect: "incident" } };
-      return { applied: "incident:" + effect.type };
+      const aplicado = "incident:" + effect.type;
+      // Etapa 110: o motivo fica no pedido, nao so na descricao do incidente.
+      if (!effect.motivo || !row.orderId) return { applied: aplicado };
+      const motivo = await applyNote(
+        client,
+        row,
+        "driver_problem_note",
+        effect.motivo,
+      );
+      if (!motivo.ok) {
+        return {
+          applied: aplicado,
+          failed: { reason: motivo.reason ?? "metadata_falhou", effect: "order_metadata:driver_problem_note" },
+        };
+      }
+      // Carimbo repetido significa motivo original preservado, nao gravacao nova.
+      return { applied: aplicado + (motivo.reason ? ":motivo_preservado" : ":com_motivo") };
+    }
+
+    case "order_note": {
+      const result = await applyNote(client, row, effect.key, effect.value);
+      if (!result.ok) {
+        return { failed: { reason: result.reason ?? "metadata_falhou", effect: "order_note:" + effect.key } };
+      }
+      return { applied: "order_note:" + effect.key + (result.reason ? ":" + result.reason : "") };
     }
 
     case "order_metadata": {

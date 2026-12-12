@@ -24,6 +24,8 @@ import { corsFor } from "../_shared/cors.ts";
 import { requireCronCaller } from "../_shared/dispatcher.ts";
 import { pickAlertRuleRows } from "../_shared/alert-rule.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { runMessagingOpsAlerts } from "../_shared/messaging/ops-alerts.ts";
+import { dispatchAlertChannel } from "../_shared/messaging/ops-alert-channel.ts";
 
 // Default configuration values
 const DEFAULT_STOPPED_WARNING_MINUTES = 5;
@@ -77,8 +79,6 @@ async function avisarMotorista(supabase: any, event: string, driverId: string, o
 }
 
 serve(async (req) => {
-  const contractRes = contractSchemaResponse(req, "check-driver-alerts");
-  if (contractRes) return contractRes;
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsFor(req) });
   }
@@ -87,11 +87,15 @@ serve(async (req) => {
   const semPermissao = await requireCronCaller(req);
   if (semPermissao) return semPermissao;
 
+  // A versao do contrato precisa existir no `catch` para o erro sair no
+  // formato unico (422/500 com `x-contract-version`); declarada dentro do
+  // `try` ela ficava fora de escopo e o tratamento de erro estourava.
+  const contractVersion = resolveContractVersion(req);
+
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     // Contrato de entrada (formato único de erro 422 + versão v1/v2):
     // supabase/functions/_shared/contract.ts e _shared/schemas.ts.
-    const contractVersion = resolveContractVersion(req);
     trackContractUsage("check-driver-alerts", contractVersion);
     const parsedBody = await parseJsonBody(req, contractVersion);
     if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
@@ -236,6 +240,9 @@ serve(async (req) => {
           const newSeverity = shouldBeCritical ? 'CRITICAL' : 'WARNING';
 
           if (!existingAlert) {
+            // M10 (etapa 110): parada longa e o gatilho da checagem ao motorista.
+            // O dedup de `notifyDriver` mantem um aviso por evento e pedido.
+            await avisarMotorista(supabase, 'DRIVER_STOPPED', driver.id, order.id);
             const alertData = {
               type: 'DRIVER_STOPPED',
               severity: newSeverity,
@@ -300,6 +307,8 @@ serve(async (req) => {
           .limit(1);
 
         if (!existingAlerts || existingAlerts.length === 0) {
+          // M10 (etapa 110): desvio tambem pergunta ao motorista o que houve.
+          await avisarMotorista(supabase, 'ROUTE_DEVIATION', driver.id, order.id);
           alertsToCreate.push({
             type: 'ROUTE_DEVIATION',
             severity: 'WARNING',
@@ -397,6 +406,17 @@ serve(async (req) => {
     // Insert remaining new alerts (not handled individually above)
     if (alertsToCreate.length > 0) {
       await supabase.from('alerts').insert(alertsToCreate);
+    }
+
+    // Etapas 129 e 141: teto de mensageria (80 %/100 %), taxa de falha, mensagem
+    // presa na fila e WhatsApp ligado sem credencial. `onCreated` entrega cada
+    // alerta novo ao canal que a operacao ligou em `alert_configurations` — sem
+    // isso o alerta so existiria dentro do painel.
+    const opsAlerts = await runMessagingOpsAlerts(supabase, now, undefined, (draft) =>
+      dispatchAlertChannel(supabase, draft)
+    );
+    if (opsAlerts.created.length > 0) {
+      logger.log(`[Guardian] Mensageria: alerta(s) ${opsAlerts.created.join(', ')}`);
     }
 
     // Etapa 35: o 200 também leva `x-contract-version`.

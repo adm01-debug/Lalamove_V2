@@ -467,8 +467,14 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   usa `alert_configurations.notify_sms` e `sms_numbers` (`:1009`), sem tabela de contatos à parte.
 
 ### 79 — [L] Estado de canal do motorista 🔒
-- [ ] Em `drivers`: `whatsapp_status (valid|invalid|unknown)`, `whatsapp_checked_at`, `preferred_channel`, `last_reply_at`
-- **Evidência:** colunas criadas; atualizadas pelos callbacks
+- [x] Em `drivers`: `whatsapp_status (valid|invalid|unknown)`, `whatsapp_checked_at`, `preferred_channel`, `last_reply_at`
+- **Estado real:** colunas e CHECKs em `20261126120000_messaging_foundation.sql` (`drivers_whatsapp_status_check`,
+  `drivers_preferred_channel_check`); `notify-driver.ts` já lia `whatsapp_status`/`preferred_channel` para
+  decidir o canal. O carimbo faltava: a resposta inbound agora grava
+  `whatsapp_status='valid'`, `whatsapp_checked_at` e `last_reply_at` em `zapp-callback/ledger.ts`
+  (`stampDriverReply`), sem derrubar o callback se o update falhar.
+- **Falta:** marcar `invalid` quando o provedor recusa o número — nenhum código de erro do Zapp está
+  mapeado ainda; hoje o estado só aprende pelo lado positivo.
 
 ### 80 — [L] Inbound no ledger
 - [x] `direction='inbound'` com `body_preview`, `choice_id`, `media_url`, `location`
@@ -530,10 +536,11 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [x] `invalid_number`, `instance_unavailable`, `recipient_blocked`, `channel.status=down` → SMS na hora
 - **Evidência:** `_shared/messaging/router.ts` (`IMMEDIATE_FALLBACK_REASONS`, `needsImmediateFallback`); `zapp.ts` mapeia o código → `errorCode`; `send-notification/index.ts` (dentro do `dispatch`) troca por SMS quando o código está naquela lista e o canal SMS existe; os 4 códigos e o negativo (`timeout`) testados em `router.test.ts`
 
-### 92 — [~] Opt-out unificado
-- [~] Consulta `is_phone_opted_out` antes de qualquer canal; opt-out do motorista gera alerta interno (a operação precisa de outro meio)
+### 92 — [x] Opt-out unificado
+- [x] Consulta `is_phone_opted_out` antes de qualquer canal; opt-out do motorista gera alerta interno (a operação precisa de outro meio)
 - **Evidência:** número em opt-out → `suppressed` no ledger
-- **Estado:** consulta aplicada aos **dois** caminhos de destinatário em `send-notification/index.ts` (ad-hoc e `alert_configurations`, canais WhatsApp/SMS) — antes só o ad-hoc consultava. Falta o alerta interno à operação e a linha `suppressed` no ledger (depende da migration `20261125120000`, PR #283).
+- **Estado:** consulta aplicada aos **dois** caminhos de destinatário em `send-notification/index.ts` (ad-hoc e `alert_configurations`, canais WhatsApp/SMS). O alerta à operação entrou em `zapp-callback/inbound-exec.ts` (`openOptOutAlert`): tipo `DRIVER_OPT_OUT`, severidade `WARNING`, telefone **mascarado** (`maskPhone`), um alerta aberto por número (a segunda resposta "SAIR" não duplica; alerta arquivado não bloqueia um novo pedido). Como `alerts.type` é o enum `alert_type`, o valor novo vem da migration `20261222090000_alert_type_driver_opt_out.sql` (DDL — aguardando liberação do dono).
+- **Testes:** `inbound-exec.test.ts` — "opt-out abre alerta mascarado para a operacao", "opt-out repetido do mesmo numero nao duplica o alerta", "alerta arquivado nao impede um novo pedido de saida" (12 passed).
 
 ### 93 — [x] Horário de silêncio por papel (Z9)
 - [x] Motorista com pedido ativo isento; fornecedor/cliente seguem `geo_defaults`
@@ -577,13 +584,14 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [x] Variáveis: pedido interno, endereço/janela da coleta, responsável, instruções, link de rota (`share_link`) — `loadOrderVariables` (`_shared/messaging/notify-driver.ts:142`) preenche `order_number`, `pickup_address`, `pickup_window`, `pickup_contact`, `pickup_notes`, `share_link`, `driver_name`; template M1 semeado em `20261126120000_messaging_foundation.sql`
 - **Evidência:** motor pronto e ligado no webhook (`DRIVER_ASSIGNED` → `notifyDriverEvent`); variáveis montadas de `lalamove_orders` por `loadOrderVariables` (`order_number`, `pickup_address`, `pickup_window` em BRT, `pickup_contact`, `pickup_notes`, `share_link`, `pickup_location_link`). **Falta:** `shadow_mode=true` em produção e secrets do Zapp (etapa 87) — hoje o aviso é decidido e gravado como `suppressed` (`modo_sombra`), sem envio.
 
-### 102 — [~] M2 Confirmação com prazo
+### 102 — [x] M2 Confirmação com prazo
 - [x] Pedido de confirmação ao motorista 2 min depois do M1, quando o pedido ainda não tem `driver_pickup_confirmed_at`
 - [x] Sem resposta em `reply_timeout_min` → alerta interno `DRIVER_NO_CONFIRMATION` no painel (`alerts`), um por pedido
-- [ ] Linha em `alert_configurations` para o novo tipo (só então o operador recebe push/canal, não apenas o painel)
+- [x] Linha em `alert_configurations` para o novo tipo (só então o operador recebe push/canal, não apenas o painel)
 - **Evidência (emissor):** `sendConfirmationNudges` (`_shared/messaging/auto-notices.ts`) roda no cron de 2 min do `check-driver-alerts`; a base é a linha outbound de `DRIVER_ASSIGNED` no ledger (não o pedido com motorista) e a janela é `now-6h .. now-2min`. Ledger e `client_message_id` determinístico são a trava de duplicidade. Testes em `auto-notices.test.ts` (janelas, já-confirmado, já-cobrado, status bloqueados, pedido ausente).
 - **Evidência (prazo):** `sendConfirmationEscalations` fecha o mesmo ciclo: cobrança outbound mais velha que o `reply_timeout_min` da rota (5 min em produção), **sem nenhuma linha inbound depois dela**, sem `driver_pickup_confirmed_at` e sem status bloqueado vira uma linha em `alerts` (`DRIVER_NO_CONFIRMATION`, `metadata.source = confirmation_timeout`). O alerta aberto é a trava do cron; o retorno da função expõe `noConfirmations`. 6 testes novos cobrem prazo da rota/padrão, resposta depois da cobrança, alerta aberto × arquivado, status bloqueados e janela.
-- **Limite conhecido:** o alerta nasce no painel; para o operador ser avisado por canal, falta a linha em `alert_configurations` (configuração de produção, não DDL). O `DRIVER_NO_CONFIRMATION` da resposta "2 = problema" (`zapp-callback/inbound-exec.ts:57`) continua existindo e é o mesmo tipo — as duas origens convivem.
+- **Evidência (configuração):** migration `20261224140000_alert_driver_no_confirmation.sql` cria a linha do tipo em `alert_configurations` (canal `whatsapp`, `is_enabled = true`, intervalo mínimo 600 s, mensagem com `{{order_ref}}`/`{{driver_name}}`, `ON CONFLICT DO NOTHING`). Sem essa linha o tipo fica fora do liga/desliga da tela **e** fora do JOIN de `get_pending_escalations` (`c.alert_type = a.type AND c.is_enabled AND c.escalation_enabled`), que é o único caminho pelo qual um alerta de painel chega ao operador por canal (`escalate-alerts` → `send-notification` com `is_escalation`). O `DRIVER_NO_CONFIRMATION` da resposta "2 = problema" (`zapp-callback/inbound-exec.ts:57`) é o mesmo tipo — as duas origens convivem.
+- **Limite de operação (não de código):** em produção as 16 linhas de `alert_configurations` estão com `recipients = []` e `escalation_enabled = false`, então **nenhum** tipo escala para canal hoje. A linha nova segue o mesmo padrão dos demais: o canal acende quando o dono cadastrar o número/liga o escalonamento na tela; até lá o alerta aparece no painel, como antes.
 
 ### 103 — [x] M3 Localização e contato
 - [x] `send-location` da coleta + `send-contact` do responsável (texto com link de mapa, o Zapp só aceita texto)
@@ -637,8 +645,18 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   e a condição deixa de casar — não existe estado a limpar. Um alerta aberto por pedido evita a repetição.
 
 ### 110 — [L] M10 Checagem de atraso/parada/desvio
-- [ ] Gatilhos `ETA_DELAY`, `DRIVER_STOPPED`, `ROUTE_DEVIATION`; resposta vira motivo no pedido
-- **Evidência:** resposta "1" grava motivo "trânsito"
+- [x] Gatilhos `ETA_DELAY`, `DRIVER_STOPPED`, `ROUTE_DEVIATION`; resposta vira motivo no pedido
+- **Estado real:** `ETA_DELAY` já disparava em `job-worker/index.ts` (`avisarMotorista`); parada
+  longa e desvio só criavam alerta e passam a avisar pelo mesmo `notifyDriver` em
+  `check-driver-alerts/index.ts`. As três perguntas do M10 viraram um mapa único em
+  `_shared/messaging/inbound-event.ts` (`isM10Event`, `M10_CHOICES`) para `DRIVER_STOPPED` e
+  `ROUTE_DEVIATION`, que antes caíam em palavra-chave. A resposta grava
+  `metadata.driver_problem_note` — opção 1 "trânsito" pelo efeito `order_note`, opções 2 e 3
+  junto do incidente; carimbo de primeira vez preserva a explicação original. Os templates
+  `M10_PARADA`/`M10_DESVIO` nascem na `20261222120000` (as rotas já existiam sem corpo).
+- **Evidência:** `deno test supabase/functions/zapp-callback/ supabase/functions/_shared/messaging/`
+  = 187 verdes, incluindo "M10 responde 1 e o motivo do trânsito vai para o pedido" e
+  "desvio responde 1 e grava o motivo do trânsito".
 
 ### 111 — [L] M11 Pedido agendado
 - [x] `job_queue` agenda o lembrete para `scheduled_at − 30 min`; cancela se o pedido mudar
@@ -683,24 +701,52 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
   2 de integração em `zapp-callback/ledger.test.ts` (resposta "1" ao M4 carimba
   `metadata.driver_pickup_confirmed_at` e a linha inbound nasce com `order_id`/`driver_id`).
 
-### 115 — [L] Texto livre
+### 115 — [x] Texto livre
 - [x] Vai para a timeline e sinaliza "aguardando operador" (a conversa já está na fila do Zapp)
-- **Evidência:** badge no pedido
-  **Estado real (13/12/2026):** a resposta em texto livre já entra no ledger como `MESSAGE_INBOUND` (aparece na aba Comunicação, etapa 131) e o plano de efeitos só devolvia `operator_badge` com reason `texto_livre`, que caía em `skipped: badge_no_inbox` — o aviso morria no log. Agora o cabeçalho da aba Comunicação mostra o badge **"Aguardando operador"** enquanto a última palavra da conversa for do motorista, e o badge sai sozinho quando a operação responde (mensagem `MANUAL` da etapa 132 ou qualquer envio do motor). Decisão pura em `src/components/orders/orderDetail/aguardandoOperador.ts`, comparando por data (não pela ordem da lista), com 4 testes em `aguardandoOperador.test.ts`. A conversa em si continua na fila do Zapp, como o requisito pede — nenhum alerta novo é criado. **Sem DDL.**
+- **Estado real:** o motorista escreve algo que o piloto não entende (`planInboundAction` →
+  `{ kind: "operator_badge", reason: "texto_livre" }`) e o efeito caía em `badge_no_inbox` — a
+  mensagem aparecia na conversa do pedido e **ninguém era avisado**. Agora `BADGE_ALERT_TYPES`
+  (`zapp-callback/inbound-exec.ts`) mapeia `texto_livre` para o alerta `OPERATOR_ATTENTION`
+  (severidade INFO, título "Mensagem do motorista aguardando operador", `order_id`/`driver_id`/
+  `metadata.message_id` preenchidos). O texto continua indo para a timeline, sem incidente e sem
+  reclassificar o motorista. Na aba Comunicação (`orderDetail/CommunicationSection.tsx`) a linha
+  recebida mostra o selo **"Aguardando operador"** lendo `metadata.reason` do ledger
+  (`useOrderMessages` passou a projetar `reason`); além do selo por mensagem, o cabeçalho da aba
+  mostra o mesmo aviso enquanto a última palavra da conversa for do motorista — decisão pura em
+  `orderDetail/aguardandoOperador.ts`, comparando por data (não pela ordem da lista) — e ele sai
+  sozinho quando a operação responde (mensagem `MANUAL` da etapa 132 ou qualquer envio do motor).
+  Tipo adicionado ao enum `alert_type` na migration
+  `20261224130000_alert_operator_attention.sql`, com rótulo/ícone/descrição em
+  `alertConfigCard/constantes.ts`, `useAlertGrouping.ts` e `AlertsDetailDialog.tsx`.
+- **Evidência:** `zapp-callback/inbound-exec.test.ts` — "etapa 115: texto livre do motorista abre alerta
+  aguardando operador"; `zapp-callback/ledger.test.ts` — "etapa 115: texto livre abre alerta de operador,
+  nunca incidente"; `aguardandoOperador.test.ts` — 4 testes do selo de cabeçalho;
+  `deno test supabase/functions/zapp-callback/` = 55 passed; `tsc --noEmit` limpo
 
 ### 116 — [L] Mídia recebida
 - [x] Foto como comprovante → `lalamove_stop_proofs` (pendente de validação); avaria → anexo do incidente
 - **Evidência:** `classifyInboundMedia` em `_shared/messaging/inbound.ts` + `inbound-actions.ts` (etapa 116): foto sem texto vira `stop_proof` quando há parada; sem parada vira badge `media_avaria`/`media_comprovante`; texto com foto mantém o intent. 49 passed em `_shared/messaging/` (PR #281).
 
-### 117 — [L] Opt-out do motorista
-- [~] Callback `contact.optout` → `notification_optouts` + alerta interno
+### 117 — [x] Opt-out do motorista
+- [x] Callback `contact.optout` → `notification_optouts` + alerta interno
 - **Estado real:** o reconhecimento do pedido de saída está feito e testado
   (`isOptOutKeyword`/`classifyInbound` → `intent: "optout"`, PR #281); a tabela e a RLS
   existem desde `20261123200000_optout_and_tracking_end.sql` e o leitor
-  `is_phone_opted_out()` já é chamado no `send-notification:413`. Falta o evento
-  `contact.optout` do `zapp-callback` (PR #283) gravar a linha e abrir o alerta interno —
-  os dois lados são DDL/edge da #283, não código novo deste PR.
-- **Evidência:** `_shared/messaging/inbound.test.ts` — testes "SAIR e PARAR sao pedido de descadastro" e "CANCELAR nao descadastra"
+  `is_phone_opted_out()` já é chamado no `send-notification`. O que faltava — a operação
+  saber na hora — está em `zapp-callback/inbound-exec.ts`: ao gravar em
+  `notification_optouts`, `openOptOutAlert` abre um alerta `DRIVER_OPT_OUT` (WARNING) com
+  `order_id`/`driver_id`, telefone **mascarado** por `maskPhone`, `metadata.source =
+  "inbound_optout"`, `reason = "optout"` e o texto truncado em 200 caracteres. Um alerta
+  aberto por número é a trava: a segunda resposta "SAIR" do mesmo telefone não abre outro
+  (consulta os últimos 50 alertas do tipo e compara `metadata.phone` + `is_dismissed`).
+  O alerta é best-effort: falhar nele nunca derruba o inbound — o opt-out já valeu e a
+  resposta só registra o sufixo `:alerta_falhou`. Tipo no enum `alert_type` pela migration
+  `20261222090000_alert_type_driver_opt_out.sql` (só `ADD VALUE`), com rótulo, ícone
+  (`UserMinus`) e descrição em `alertConfigCard/constantes.ts`, `useAlertGrouping.ts`,
+  `AlertsDetailDialog.tsx` e no union de `integrations/supabase/types.ts` — sem isso o
+  painel mostraria o enum cru ao operador.
+- **Evidência:** `zapp-callback/inbound-exec.test.ts` e `ledger.test.ts` cobrem opt-out com e
+  sem alerta; `deno test supabase/functions/zapp-callback/` = 57 passed; `npx tsc --noEmit` limpo.
 
 ### 118 — [L] Registro no Bitrix24
 - [ ] Mensagens enviadas/recebidas viram atividade no item SPA 1690 (`bitrix24_activities`, fila existente)
@@ -755,8 +801,14 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** `_shared/messaging/inbound.test.ts` — 4 testes de opt-out; `zapp-callback/inbound-exec.ts:94` grava o opt-out
 
 ### 129 — [L] Custo e teto (Z5)
-- [ ] Custo por segmento → `messaging_usage`; 80 % alerta, 100 % bloqueia (exceto M8)
-- **Evidência:** simulação de teto atingido
+- [x] Custo por segmento → `messaging_usage`; 80 % alerta, 100 % bloqueia (exceto M8)
+- **Estado real:** custo por segmento entra em `messaging_usage` (`notify-driver.ts:559`,
+  `job-worker/message-fallback.ts:194`). O bloqueio em 100 % já existia em `dispatch.ts` (`orcamento_estourado`:
+  corta o SMS, o canal gratuito continua) e isenta os eventos de `RATE_LIMIT_EXEMPT_EVENTS` (M8). **O aviso de
+  80 % não existia:** entra em `_shared/messaging/ops-alerts.ts` (`budgetLevel`) e roda na varredura de
+  `check-driver-alerts`, criando `MESSAGING_BUDGET_WARNING` (80 %) ou `MESSAGING_BUDGET_EXCEEDED` (100 %)
+  sem duplicar alerta aberto.
+- **Evidência:** 4 testes de `ops-alerts.test.ts` (80 %, estouro, sem repetição, leitura de custo falhando)
 
 ### 130 — [L] Teste ponta a ponta do SMS
 - [ ] Envio, DLR, resposta e opt-out no número interno
@@ -816,8 +868,17 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** painel com dados do piloto
 
 ### 141 — [L][Z] Alertas operacionais
-- [ ] Zapp caído, falha > 20 %, teto de SMS 80/100 %, fila morta de callbacks
-- **Evidência:** cada alerta disparado em simulação
+- [x] Zapp caído, falha > 20 %, teto de SMS 80/100 %, fila morta de callbacks
+- **Estado real:** `_shared/messaging/ops-alerts.ts:runMessagingOpsAlerts` roda no cron de 2 min de
+  `check-driver-alerts` e cobre os quatro sinais: `MESSAGING_CHANNEL_DOWN` (provedor ligado em
+  `messaging_settings` sem `ZAPP_API_URL`/`ZAPP_API_KEY` — o caso real de hoje), `MESSAGING_FAILURE_RATE`
+  (>20 % de falhas em 60 min, com piso de 5 envios para não gritar com amostra de 1), teto 80/100 % (etapa 129)
+  e `MESSAGING_CALLBACK_STUCK` (linha `queued` há mais de 15 min). Cada tipo tem deduplicação por alerta
+  aberto + mês, então a varredura não repete aviso.
+- **Pendência (regra 8):** os cinco tipos são novos no enum `alert_type` →
+  `20261223120000_messaging_alert_types.sql` (só `ADD VALUE`) precisa de aprovação de DDL.
+- **Evidência:** 10 testes em `ops-alerts.test.ts`; `deno check --node-modules-dir=none` limpo no módulo
+  (os 2 erros de `contractVersion` em `check-driver-alerts/index.ts` são herdados do main)
 
 ### 142 — [L][Z] LGPD
 - [~] Telefone mascarado em log (`+55 41 9****-8888`), base legal registrada, retenção (etapa 84), exclusão a pedido do titular
