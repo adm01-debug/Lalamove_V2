@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { MessageSquare, Share2, X } from 'lucide-react';
 import { Order } from '@/types';
 import { openExternal } from '@/lib/html';
-import { toWhatsAppUrl } from '@/lib/phone';
+import { toConversaUrl } from '@/lib/phone';
 import { toast } from 'sonner';
 
 interface BatchActionsToolbarProps {
@@ -42,7 +42,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
     ordersWithContact.forEach((order, index) => {
       const phone = order.supplier_contact || order.customerPhone;
       const message = `Olá! O motorista ${order.driverName || 'atribuído'} está a caminho para a coleta do pedido ${order.internalOrderId || order.lalamoveId}.`;
-      const link = toWhatsAppUrl(phone, message);
+      const link = toConversaUrl(phone, message);
 
       if (!link) {
         invalidos += 1;
