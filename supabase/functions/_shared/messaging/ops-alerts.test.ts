@@ -53,7 +53,19 @@ function fakeClient(opts: FakeOptions = {}) {
           }),
         insert: (row: Record<string, unknown>) => {
           (opts.inserts ??= []).push(row);
-          return Promise.resolve({ error: null });
+          // `raiseAlert` pede o id de volta para enfileirar a entrega no canal.
+          // deno-lint-ignore no-explicit-any
+          const depois: any = {
+            select: () => depois,
+            single: () =>
+              Promise.resolve({
+                data: { id: `alerta-criado-${(opts.inserts ?? []).length}` },
+                error: null,
+              }),
+            then: (resolve: (value: unknown) => void) =>
+              Promise.resolve({ error: null }).then(resolve),
+          };
+          return depois;
         },
         then: (resolve: (value: unknown) => void) => {
           let rows = rowsFor(table);

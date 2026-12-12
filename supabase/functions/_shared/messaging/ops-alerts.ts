@@ -74,12 +74,14 @@ export interface OpsAlertsResult {
 
 type Severity = "INFO" | "WARNING" | "CRITICAL";
 
-interface OpsAlertDraft {
+export interface OpsAlertDraft {
   type: string;
   severity: Severity;
   title: string;
   message: string;
   metadata: Record<string, unknown>;
+  /** Preenchido por `raiseAlert` depois do INSERT — `send-notification` exige. */
+  alertId?: string;
 }
 
 function envValue(key: string): string | null {
@@ -108,17 +110,23 @@ async function raiseAlert(
   draft: OpsAlertDraft,
   month: string | null,
   created: string[],
+  onCreated: (draft: OpsAlertDraft) => Promise<void> = async () => {},
 ): Promise<void> {
   if (await hasOpenAlert(client, draft.type, month)) return;
   try {
-    const { error } = await client.from("alerts").insert({
+    const { data, error } = await client.from("alerts").insert({
       type: draft.type,
       severity: draft.severity,
       title: draft.title,
       message: draft.message,
       metadata: draft.metadata,
-    });
-    if (!error) created.push(draft.type);
+    }).select("id").single();
+    if (!error) {
+      created.push(draft.type);
+      // Depois do insert: se o alerta nao existe, nao ha o que avisar. Falha
+      // aqui tambem nao derruba o cron — o aviso e efeito, nao a decisao.
+      await onCreated({ ...draft, alertId: (data as { id?: string } | null)?.id });
+    }
   } catch {
     // Alerta e aviso, nao efeito de negocio: falhar aqui nao pode derrubar o cron.
   }
@@ -207,6 +215,7 @@ export async function runMessagingOpsAlerts(
   client: OpsClient,
   now: Date = new Date(),
   readEnv: (key: string) => string | null = envValue,
+  onCreated: (draft: OpsAlertDraft) => Promise<void> = async () => {},
 ): Promise<OpsAlertsResult> {
   const created: string[] = [];
   const month = monthKey(now);
@@ -244,6 +253,7 @@ export async function runMessagingOpsAlerts(
         { ...level, metadata: { month, used_cents: usedCents, limit_cents: settings.monthlyBudgetCents } },
         month,
         created,
+        onCreated,
       );
     }
   }
@@ -262,6 +272,7 @@ export async function runMessagingOpsAlerts(
       },
       month,
       created,
+      onCreated,
     );
   }
 
@@ -284,6 +295,7 @@ export async function runMessagingOpsAlerts(
       },
       month,
       created,
+      onCreated,
     );
   }
 
@@ -301,6 +313,7 @@ export async function runMessagingOpsAlerts(
       },
       month,
       created,
+      onCreated,
     );
   }
 
