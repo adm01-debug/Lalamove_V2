@@ -10,6 +10,8 @@
  * canônica para o telefone quando válido.
  */
 
+import { toZappConversaUrl } from '@/lib/zappWeb';
+
 export type PhoneValidationResult =
   | { valid: true; e164: string; national: string; country: 'BR' }
   | { valid: false; error: string; e164: null };
@@ -90,13 +92,17 @@ export function maskBrazilianPhone(input: string): string {
 }
 
 /**
- * Monta a URL de abertura do WhatsApp para um número brasileiro.
+ * Monta a URL que abre a conversa do número no Zapp Web V2, o atendimento da
+ * empresa. Antes apontava para `https://wa.me/...`, que abre o WhatsApp
+ * pessoal de quem clica — a conversa com o motorista ficava fora do sistema.
  * Garante o DDI 55 mesmo quando o número vem sem ele, e aplica E.164.
  * Retorna `null` quando o número não é um celular BR válido.
+ *
+ * O nome mudou de `toWhatsAppUrl` junto com o destino: a função não leva mais
+ * ao WhatsApp.
  */
-export function toWhatsAppUrl(phone: string, message?: string): string | null {
+export function toConversaUrl(phone: string, message?: string): string | null {
   const normalized = validateBrazilianPhone(phone);
   if (!normalized.valid) return null;
-  const base = `https://wa.me/${normalized.e164}`;
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+  return toZappConversaUrl(normalized.e164, { texto: message ?? null });
 }
