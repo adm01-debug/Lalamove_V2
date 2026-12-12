@@ -6,6 +6,7 @@ import {
   Clock,
   FileWarning,
   MapPin,
+  MessageSquare,
   Navigation,
   PlugZap,
   Shield,
@@ -48,6 +49,7 @@ const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   GEO_BUDGET_WARNING: Wallet,
   DRIVER_ASSIGNED: Bell,
   DRIVER_NO_CONFIRMATION: Clock,
+  OPERATOR_ATTENTION: MessageSquare,
 };
 
 interface AlertsDetailDialogProps {
