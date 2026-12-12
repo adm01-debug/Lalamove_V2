@@ -163,6 +163,23 @@ Deno.test("etapa 114: foto sem parada fica no inbox, nao inventa comprovante", a
   assertEquals(writes.filter((w) => w.op === "insert").length, 0);
 });
 
+Deno.test("etapa 109: foto do comprovante encerra o lembrete de POD", async () => {
+  const { client, writes } = fakeClient({});
+  const row = { ...ROW, text: "", mediaUrl: "https://cdn/zapp/comprovante.jpg" };
+  const plan = planInboundAction(classifyReply("ORDER_COMPLETED", ""), {
+    orderId: row.orderId,
+    driverId: row.driverId,
+    hasDriverPosition: true,
+    stopId: "stop-1",
+    mediaUrl: row.mediaUrl,
+  });
+  await executeInboundPlan(client, plan, row);
+  const dismiss = writes.find(
+    (w) => w.table === "alerts" && w.op === "update" && w.values.is_dismissed === true,
+  );
+  assert(dismiss, "foto do comprovante devia dispensar o alerta MISSING_POD");
+});
+
 Deno.test("etapa 114: ultima resposta do motorista e carimbada", async () => {
   const { client, writes } = fakeClient({ selects: { lalamove_orders: { metadata: {} } } });
   await executeInboundPlan(client, planFor("ORDER_SCHEDULED_REMINDER", "1"), ROW);

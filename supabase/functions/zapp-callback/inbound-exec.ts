@@ -170,6 +170,16 @@ async function applyEffect(
       // `lalamove_stop_proofs` existe, mas separa POP (coleta) de POD (entrega) e
       // `lalamove_stops` nao diz de que tipo e a parada — sem isso a foto iria
       // para a coluna errada. Fica no inbox ate a parada ser tipificada.
+      //
+      // Etapa 109: o que a foto ja resolve e o lembrete. Sem isso a M9 cobraria
+      // comprovante que o motorista acabou de mandar, a cada rodada do cron.
+      const { error } = await client
+        .from("alerts")
+        .update({ is_dismissed: true })
+        .eq("order_id", row.orderId)
+        .eq("type", "MISSING_POD")
+        .eq("is_dismissed", false);
+      if (error) return { failed: { reason: "update_falhou: " + error.message, effect: "stop_proof" } };
       return { skipped: { reason: "comprovante_sem_tipificacao", effect: "stop_proof" } };
     }
   }
