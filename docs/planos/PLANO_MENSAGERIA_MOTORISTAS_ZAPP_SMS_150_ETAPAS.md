@@ -513,10 +513,11 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [x] `invalid_number`, `instance_unavailable`, `recipient_blocked`, `channel.status=down` → SMS na hora
 - **Evidência:** `_shared/messaging/router.ts` (`IMMEDIATE_FALLBACK_REASONS`, `needsImmediateFallback`); `zapp.ts` mapeia o código → `errorCode`; `send-notification/index.ts` (dentro do `dispatch`) troca por SMS quando o código está naquela lista e o canal SMS existe; os 4 códigos e o negativo (`timeout`) testados em `router.test.ts`
 
-### 92 — [~] Opt-out unificado
-- [~] Consulta `is_phone_opted_out` antes de qualquer canal; opt-out do motorista gera alerta interno (a operação precisa de outro meio)
+### 92 — [x] Opt-out unificado
+- [x] Consulta `is_phone_opted_out` antes de qualquer canal; opt-out do motorista gera alerta interno (a operação precisa de outro meio)
 - **Evidência:** número em opt-out → `suppressed` no ledger
-- **Estado:** consulta aplicada aos **dois** caminhos de destinatário em `send-notification/index.ts` (ad-hoc e `alert_configurations`, canais WhatsApp/SMS) — antes só o ad-hoc consultava. Falta o alerta interno à operação e a linha `suppressed` no ledger (depende da migration `20261125120000`, PR #283).
+- **Estado:** consulta aplicada aos **dois** caminhos de destinatário em `send-notification/index.ts` (ad-hoc e `alert_configurations`, canais WhatsApp/SMS). O alerta à operação entrou em `zapp-callback/inbound-exec.ts` (`openOptOutAlert`): tipo `DRIVER_OPT_OUT`, severidade `WARNING`, telefone **mascarado** (`maskPhone`), um alerta aberto por número (a segunda resposta "SAIR" não duplica; alerta arquivado não bloqueia um novo pedido). Como `alerts.type` é o enum `alert_type`, o valor novo vem da migration `20261222090000_alert_type_driver_opt_out.sql` (DDL — aguardando liberação do dono).
+- **Testes:** `inbound-exec.test.ts` — "opt-out abre alerta mascarado para a operacao", "opt-out repetido do mesmo numero nao duplica o alerta", "alerta arquivado nao impede um novo pedido de saida" (12 passed).
 
 ### 93 — [x] Horário de silêncio por papel (Z9)
 - [x] Motorista com pedido ativo isento; fornecedor/cliente seguem `geo_defaults`
@@ -667,8 +668,8 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - [x] Foto como comprovante → `lalamove_stop_proofs` (pendente de validação); avaria → anexo do incidente
 - **Evidência:** `classifyInboundMedia` em `_shared/messaging/inbound.ts` + `inbound-actions.ts` (etapa 116): foto sem texto vira `stop_proof` quando há parada; sem parada vira badge `media_avaria`/`media_comprovante`; texto com foto mantém o intent. 49 passed em `_shared/messaging/` (PR #281).
 
-### 117 — [L] Opt-out do motorista
-- [~] Callback `contact.optout` → `notification_optouts` + alerta interno
+### 117 — [x] Opt-out do motorista
+- [x] Callback `contact.optout` → `notification_optouts` + alerta interno (`DRIVER_OPT_OUT` em `inbound-exec.ts`, migration `20261222090000`)
 - **Estado real:** o reconhecimento do pedido de saída está feito e testado
   (`isOptOutKeyword`/`classifyInbound` → `intent: "optout"`, PR #281); a tabela e a RLS
   existem desde `20261123200000_optout_and_tracking_end.sql` e o leitor

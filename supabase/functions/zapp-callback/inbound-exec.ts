@@ -18,6 +18,7 @@ import type {
   InboundEffect,
   InboundPlan,
 } from "../_shared/messaging/inbound-actions.ts";
+import { maskPhone } from "../_shared/phone.ts";
 
 /** Dados resolvidos da resposta, para executar o plano. */
 export interface InboundRow {
@@ -45,6 +46,53 @@ export interface ExecuteResult {
 
 function isUniqueViolation(error: { message: string; code?: string } | null): boolean {
   return !!error && (error.code === "23505" || /duplicate key/i.test(error.message));
+}
+
+/**
+ * Etapas 92/117: opt-out do motorista corta o canal automatico, entao a operacao
+ * precisa de um aviso para resolver por telefone. Um alerta aberto por numero e
+ * a trava: a segunda resposta "SAIR" do mesmo telefone nao abre outro.
+ * Devolve `true` quando o alerta NAO pode ser aberto (o opt-out em si vale).
+ */
+async function openOptOutAlert(client: LedgerClient, row: InboundRow): Promise<boolean> {
+  if (!row.phone) return true;
+  try {
+    const { data } = await client
+      .from("alerts")
+      .select("id, metadata, is_dismissed")
+      .eq("type", "DRIVER_OPT_OUT")
+      .limit(50);
+    const rows = (Array.isArray(data) ? data : data ? [data] : []) as Array<
+      { metadata?: { phone?: string } | null; is_dismissed?: boolean | null }
+    >;
+    const jaAberto = rows.some((alert) =>
+      alert.is_dismissed !== true && alert.metadata?.phone === row.phone
+    );
+    if (jaAberto) return false;
+
+    const masked = maskPhone(row.phone) ?? "numero invalido";
+    const { error } = await client
+      .from("alerts")
+      .insert({
+        type: "DRIVER_OPT_OUT",
+        severity: "WARNING",
+        title: "Motorista pediu para sair da mensageria",
+        message:
+          `O motorista do telefone ${masked} pediu descadastro por resposta. ` +
+          `Ele nao recebe mais aviso automatico: fale por telefone.`,
+        order_id: row.orderId,
+        driver_id: row.driverId,
+        metadata: {
+          source: "inbound_optout",
+          phone: row.phone,
+          message_id: row.messageId,
+          text: row.text.slice(0, 200),
+        },
+      });
+    return !!error;
+  } catch {
+    return true;
+  }
 }
 
 /**
@@ -100,7 +148,12 @@ async function applyEffect(
       if (error && !isUniqueViolation(error)) {
         return { failed: { reason: "insert_falhou: " + error.message, effect: "optout" } };
       }
-      return { applied: "optout" + (error ? ":ja_estava" : "") };
+      // Etapas 92/117: o opt-out corta o canal automatico, entao a operacao tem
+      // de saber na hora que so o telefone resolve. Best-effort como o resto:
+      // o pedido de saida ja foi registrado e nao volta atras por causa do alerta.
+      const alertFail = await openOptOutAlert(client, row);
+      const alertSuffix = alertFail ? ":alerta_falhou" : "";
+      return { applied: "optout" + (error ? ":ja_estava" : "") + alertSuffix };
     }
 
     case "incident": {
