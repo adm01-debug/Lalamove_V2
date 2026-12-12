@@ -1,5 +1,6 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import { classifyInbound } from "./inbound.ts";
+import { classifyReply } from "./inbound-event.ts";
 import { planInboundAction } from "./inbound-actions.ts";
 import type { InboundContext } from "./inbound-actions.ts";
 
@@ -186,4 +187,21 @@ Deno.test("etapa 116: texto com foto ainda classifica o texto, e a foto vira com
   // "entregue" nao e intent de confirmacao/chegada; e intent de status, entao
   // nao ha order_metadata — so comprovante. Confirma que o texto nao e perdido.
   assertEquals(plan.effects.some((e) => e.kind === "stop_proof"), true);
+});
+
+Deno.test("etapa 110: M10 responde 1 e o motivo do transito vai para o pedido", () => {
+  const plan = planInboundAction(classifyReply("ETA_DELAY", "1"), {
+    ...FULL,
+    event: "ETA_DELAY",
+  });
+  assertEquals(plan.effects[0], {
+    kind: "order_note",
+    key: "driver_problem_note",
+    value: "transito",
+  });
+});
+
+Deno.test("etapa 110: fora do M10 '1' nao inventa motivo", () => {
+  const plan = planFor("1", { ...FULL, event: "ORDER_SCHEDULED_REMINDER" });
+  assertEquals(plan.effects.some((e) => e.kind === "order_note"), false);
 });
