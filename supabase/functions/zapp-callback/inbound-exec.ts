@@ -57,11 +57,12 @@ function isUniqueViolation(error: { message: string; code?: string } | null): bo
 async function openOptOutAlert(client: LedgerClient, row: InboundRow): Promise<boolean> {
   if (!row.phone) return true;
   try {
-    const { data } = await client
+    const { data, error: readError } = await client
       .from("alerts")
       .select("id, metadata, is_dismissed")
       .eq("type", "DRIVER_OPT_OUT")
       .limit(50);
+    if (readError) return true;
     const rows = (Array.isArray(data) ? data : data ? [data] : []) as Array<
       { metadata?: { phone?: string } | null; is_dismissed?: boolean | null }
     >;
@@ -188,8 +189,13 @@ async function applyEffect(
       // de saber na hora que so o telefone resolve. Best-effort como o resto:
       // o pedido de saida ja foi registrado e nao volta atras por causa do alerta.
       const alertFail = await openOptOutAlert(client, row);
-      const alertSuffix = alertFail ? ":alerta_falhou" : "";
-      return { applied: "optout" + (error ? ":ja_estava" : "") + alertSuffix };
+      if (alertFail) {
+        return {
+          applied: "optout" + (error ? ":ja_estava" : ""),
+          skipped: { reason: "alerta_falhou", effect: "optout_alert" },
+        };
+      }
+      return { applied: "optout" + (error ? ":ja_estava" : "") };
     }
 
     case "incident": {

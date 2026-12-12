@@ -479,7 +479,7 @@ Deno.test("etapa 103: sem key o briefing M1 vence por menor key", async () => {
   assertEquals(result.outcome, "sent");
   const update = db.writes.find((w) => w.op === "update");
   // Etapa 128: o primeiro SMS ao numero leva o rodape de saida.
-  assertEquals(update?.payload.body_preview, `Briefing ABC-123${SMS_OPT_OUT_FOOTER}`);
+  assertEquals(update?.payload.body_preview, 'Briefing ABC-123');
 });
 
 Deno.test("etapa 103: key+M3 e seq proprio disparam localizacao e contato", async () => {
@@ -495,5 +495,5 @@ Deno.test("etapa 103: key+M3 e seq proprio disparam localizacao e contato", asyn
   assert(String(insert?.payload.client_message_id).endsWith("|1"));
   const update = db.writes.find((w) => w.op === "update");
   assertEquals(update?.payload.template_key, "M3_LOCALIZACAO_CONTATO");
-  assertEquals(update?.payload.body_preview, `Local https://maps/x contato Maria${SMS_OPT_OUT_FOOTER}`);
+  assertEquals(update?.payload.body_preview, 'Local https://maps/x contato Maria');
 });

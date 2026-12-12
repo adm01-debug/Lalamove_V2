@@ -179,12 +179,12 @@ Deno.test("etapa 114: SAIR grava opt-out e tolera telefone ja cadastrado", async
   assertEquals(optout?.values.phone, "5541988887777");
 });
 
-Deno.test("etapa 117: opt-out abre alerta DRIVER_OPTED_OUT para a operacao", async () => {
+Deno.test("etapa 117: opt-out abre alerta DRIVER_OPT_OUT para a operacao", async () => {
   const { client, writes } = fakeClient({});
   const result = await executeInboundPlan(client, planFor("DRIVER_ARRIVED_PICKUP", "sair"), ROW);
   assert(result.applied.includes("optout"));
   const alerta = writes.find((w) => w.table === "alerts");
-  assertEquals(alerta?.values.type, "DRIVER_OPTED_OUT");
+  assertEquals(alerta?.values.type, "DRIVER_OPT_OUT");
   assertEquals(alerta?.values.driver_id, ROW.driverId);
   assertEquals(
     (alerta?.values.metadata as { reason?: string } | undefined)?.reason,

@@ -10,4 +10,4 @@
 -- o padrao de 20261122130000_geo_alert_types.sql.
 -- ============================================================================
 
-ALTER TYPE public.alert_type ADD VALUE IF NOT EXISTS 'DRIVER_OPTED_OUT';
+ALTER TYPE public.alert_type ADD VALUE IF NOT EXISTS 'DRIVER_OPT_OUT';
