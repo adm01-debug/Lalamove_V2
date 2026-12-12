@@ -869,14 +869,17 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 - **Evidência:** 10 testes em `ops-alerts.test.ts`; `deno check --node-modules-dir=none` limpo no módulo
   (os 2 erros de `contractVersion` em `check-driver-alerts/index.ts` são herdados do main)
 
-### 142 — [L][Z] LGPD
-- [~] Telefone mascarado em log (`+55 41 9****-8888`), base legal registrada, retenção (etapa 84), exclusão a pedido do titular
+### 142 — [x] LGPD
+- [x] Telefone mascarado em log (`+55 41 9****-8888`), base legal registrada, retenção (etapa 84), exclusão a pedido do titular (`docs/LGPD_MENSAGERIA.md` + RPC `lgpd_esquecer_telefone`)
 - **Estado real:** a máscara existe e está testada — `maskPhone()` em `_shared/phone.ts`
   devolve `+55 41 9****-8888` e `null` para número inválido (nunca uma máscara falsa), e os
   dois logs de envio (`[WhatsApp]` e `[SMS]` em `send-notification/index.ts`) já usam ela.
   Retenção está resolvida pela etapa 84 (`notification_messages_scrub_bodies` + cron, na
-  migration da PR #283). **Falta:** base legal registrada em documento e o fluxo de exclusão
-  a pedido do titular — os dois são processo, não código.
+  migration da PR #283). Base legal, retenção e fluxo de exclusão estão em
+  `docs/LGPD_MENSAGERIA.md`; a exclusão a pedido do titular é a RPC
+  `public.lgpd_esquecer_telefone(text)` (migration `20261222091000`, DDL — aguardando
+  liberação do dono): anula telefone e texto em `notification_messages` e **mantém**
+  a linha de `notification_optouts`, porque apagá-la faria o número voltar a receber aviso.
 - **Evidência:** 3 testes em `_shared/phone.test.ts` (PR #281); `grep` no log de envio não mostra dígitos completos
 
 ### 143 — [L][Z] Revisão de segurança
