@@ -17,12 +17,16 @@
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { inflateRawSync } from 'node:zlib';
 
 const EXTENSOES = [
   '.md', '.json', '.html', '.py', '.mjs', '.js', '.ts', '.tsx', '.sh', '.yml', '.yaml', '.sql', '.docx',
   // Etapa 002: extensoes que ja estavam versionadas e nunca eram lidas. Um
   // `sk_prod_` dentro de `.txt` passava com a CI verde.
   '.txt', '.toml', '.ini', '.cfg', '.csv', '.env', '.example', '.properties', '.xml', '.ps1',
+  // Containers zip do Office: o valor fica dentro do zip, entao precisam de leitura propria
+  // (ler o binario como utf-8 nao acha nada). Ver `lerZipTexto`.
+  '.xlsx', '.pptx',
 ];
 // Arquivos sem extensao que carregam configuracao (`.env`, `.npmrc`).
 const NOMES_EXATOS = new Set(['.env', '.env.local', '.env.production', '.npmrc', '.pypirc']);
@@ -62,6 +66,64 @@ export function listarArquivos(dir) {
   return arquivos;
 }
 
+/** Extensoes que sao container zip (o texto esta comprimido dentro). */
+const CONTAINERS_ZIP = ['.docx', '.xlsx', '.pptx', '.odt', '.ods', '.odp'];
+
+const ASSINATURA_EOCD = 0x06054b50;
+const ASSINATURA_CENTRAL = 0x02014b50;
+const ASSINATURA_LOCAL = 0x04034b50;
+
+/**
+ * Le as entradas textuais de um container zip do Office e devolve `{ entrada, texto }[]`.
+ *
+ * MOTIVO (13/12/2026): `varrer` pulava todo `.docx` com o comentario "o formato textual ja
+ * cobre os casos". Falso: o `.docx` que vazou a credencial em 28/11 tinha o segredo dentro do
+ * zip, invisivel para qualquer leitura utf-8. Um `.docx` novo com `sk_prod_` passaria na CI.
+ *
+ * Puro `node:zlib`: nao depende de `unzip` estar instalado na maquina nem na CI.
+ * Falha de leitura (zip corrompido) devolve lista vazia — quem chama decide o que fazer.
+ */
+export function lerZipTexto(buffer) {
+  const entradas = [];
+  // O EOCD fica no fim, depois de um comentario de ate 65535 bytes.
+  let eocd = -1;
+  const limite = Math.max(0, buffer.length - 65557);
+  for (let i = buffer.length - 22; i >= limite; i -= 1) {
+    if (buffer.readUInt32LE(i) === ASSINATURA_EOCD) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) return entradas;
+
+  const total = buffer.readUInt16LE(eocd + 10);
+  let cursor = buffer.readUInt32LE(eocd + 16);
+  for (let n = 0; n < total; n += 1) {
+    if (cursor + 46 > buffer.length || buffer.readUInt32LE(cursor) !== ASSINATURA_CENTRAL) break;
+    const metodo = buffer.readUInt16LE(cursor + 10);
+    const tamanhoComprimido = buffer.readUInt32LE(cursor + 20);
+    const tamanhoNome = buffer.readUInt16LE(cursor + 28);
+    const tamanhoExtra = buffer.readUInt16LE(cursor + 30);
+    const tamanhoComentario = buffer.readUInt16LE(cursor + 32);
+    const offsetLocal = buffer.readUInt32LE(cursor + 42);
+    const nome = buffer.toString('utf8', cursor + 46, cursor + 46 + tamanhoNome);
+
+    const valeLer = /\.(xml|rels)$/iu.test(nome) || nome === '[Content_Types].xml';
+    if (valeLer && offsetLocal + 30 <= buffer.length && buffer.readUInt32LE(offsetLocal) === ASSINATURA_LOCAL) {
+      const inicioDados = offsetLocal + 30 + buffer.readUInt16LE(offsetLocal + 26) + buffer.readUInt16LE(offsetLocal + 28);
+      const bruto = buffer.subarray(inicioDados, inicioDados + tamanhoComprimido);
+      try {
+        const texto = metodo === 0 ? bruto.toString('utf8') : inflateRawSync(bruto).toString('utf8');
+        entradas.push({ entrada: nome, texto });
+      } catch {
+        // entrada ilegivel: o resto do zip ainda e util
+      }
+    }
+    cursor += 46 + tamanhoNome + tamanhoExtra + tamanhoComentario;
+  }
+  return entradas;
+}
+
 /** Procura os formatos de credencial em um texto; devolve linhas (1-based) e nomes de formato. */
 export function detectar(texto) {
   const achados = [];
@@ -77,8 +139,23 @@ export function detectar(texto) {
 export function varrer(raiz) {
   const violacoes = [];
   for (const arquivo of listarArquivos(raiz)) {
-    // .docx e zip: o binario nao e decodificado como utf-8; o formato textual ja cobre os casos.
-    if (arquivo.endsWith('.docx')) continue;
+    const relativo = path.relative(raiz, arquivo);
+    const ehContainerZip = CONTAINERS_ZIP.some((ext) => arquivo.toLowerCase().endsWith(ext));
+    if (ehContainerZip) {
+      // O texto esta comprimido dentro do zip: ler como utf-8 nao acharia nada.
+      let entradas;
+      try {
+        entradas = lerZipTexto(readFileSync(arquivo));
+      } catch {
+        continue;
+      }
+      for (const { entrada, texto } of entradas) {
+        for (const achado of detectar(texto)) {
+          violacoes.push(`${relativo}:${entrada}:${achado.linha} — ${achado.formato}`);
+        }
+      }
+      continue;
+    }
     let conteudo;
     try {
       conteudo = readFileSync(arquivo, 'utf8');
@@ -86,7 +163,7 @@ export function varrer(raiz) {
       continue;
     }
     for (const achado of detectar(conteudo)) {
-      violacoes.push(`${path.relative(raiz, arquivo)}:${achado.linha} — ${achado.formato}`);
+      violacoes.push(`${relativo}:${achado.linha} — ${achado.formato}`);
     }
   }
   return violacoes;
