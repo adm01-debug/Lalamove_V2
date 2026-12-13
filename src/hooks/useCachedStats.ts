@@ -93,13 +93,12 @@ export function useDriverStatsCache() {
   return useQuery({
     queryKey: qk.driverStatsCache.all(),
     queryFn: async (): Promise<DriverStatsCached[]> => {
-      // Materialized view `driver_stats_cache` criada na migration
-      // 20261122090000_cache_system_backend.sql (adapta a RPC planejada ao schema real).
+      // Materialized view `driver_stats_cache` (migration 20261122090000) nao e mais
+      // legivel por `authenticated`: carrega telefone de motorista e so a rota
+      // /cache-monitoring (manager) mostra. A leitura passa pela RPC que checa papel
+      // (20261228092000_rpc_driver_stats_manager.sql).
       const { data, error } = await supabase
-        .from('driver_stats_cache')
-        .select('driver_id, driver_name, phone, total_deliveries, completed_deliveries, cancelled_deliveries, avg_rating, last_delivery_at, cached_at')
-        .order('total_deliveries', { ascending: false })
-        .limit(100);
+        .rpc('driver_stats_manager', { p_metrica: 'total_deliveries', p_limit: 100 });
 
       if (error) {
         logger.error('Error fetching driver stats:', error);
@@ -233,11 +232,14 @@ export function useTopDrivers(
         total_revenue: 'total_deliveries', // Sem coluna de receita na MV; usa entregas
       };
 
+      // Mesma RPC da `useDriverStatsCache`: a MV nao e mais legivel direto por
+      // `authenticated`. A coluna de ordenacao e resolvida por whitelist no banco.
+      // `total_revenue` nao existe na MV; continua caindo em total_deliveries.
       const { data, error } = await supabase
-        .from('driver_stats_cache')
-        .select('driver_id, driver_name, total_deliveries, avg_rating')
-        .order(columnMap[metric], { ascending: false })
-        .limit(limit);
+        .rpc('driver_stats_manager', {
+          p_metrica: columnMap[metric],
+          p_limit: limit,
+        });
 
       if (error) {
         logger.error('Error fetching top drivers:', error);
