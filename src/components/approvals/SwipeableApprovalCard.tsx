@@ -249,9 +249,13 @@ function CardInner({
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <div className="relative flex-shrink-0">
               {approval.driver?.photoUrl ? (
-                <img 
-                  src={approval.driver.photoUrl} 
-                  alt={approval.driver.name} 
+                <img
+                  src={approval.driver.photoUrl}
+                  alt={approval.driver.name}
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
                   className="w-12 h-12 rounded-xl object-cover border-2 border-border/50 shadow-lg"
                 />
               ) : (
@@ -305,7 +309,7 @@ function CardInner({
                 {stat.icon && <stat.icon className="w-3 h-3 text-warning fill-warning" />}
                 <p className="text-sm font-bold text-foreground">{stat.value}</p>
               </div>
-              <p className="text-[10px] text-muted-foreground">{stat.label}</p>
+              <p className="text-xs text-muted-foreground">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -315,12 +319,12 @@ function CardInner({
           <div className="flex flex-wrap gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5 text-destructive" />
             {approval.riskFactors.slice(0, 3).map((factor) => (
-              <Badge key={factor} variant="destructive" className="text-[10px] px-1.5 py-0">
+              <Badge key={factor} variant="destructive" className="text-xs px-1.5 py-0">
                 {factor}
               </Badge>
             ))}
             {approval.riskFactors.length > 3 && (
-              <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+              <Badge variant="secondary" className="text-xs px-1.5 py-0">
                 +{approval.riskFactors.length - 3}
               </Badge>
             )}

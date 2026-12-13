@@ -137,20 +137,13 @@ FOR EACH ROW EXECUTE FUNCTION public.guard_lalamove_order_status_transition();
 
 ALTER TYPE public.alert_type ADD VALUE IF NOT EXISTS 'DRIVER_OPT_OUT';
 
--- --- origem: 20261224120000 (opted_out) (supabase/migrations/20261224120000_alert_driver_opted_out.sql)
--- ============================================================================
--- Etapa 117 do plano de mensageria: alerta interno de opt-out do motorista.
---
--- Quando o motorista responde SAIR/PARAR, o telefone entra em
--- `notification_optouts` (ja implementado em zapp-callback/inbound-exec.ts).
--- Faltava a OPERACAO saber: o alerta nasce na aba de alertas do painel, e so
--- entao `alert_configurations` decide se tambem vai por canal (etapa 102).
---
--- Arquivo so com `ADD VALUE` (nao insere linha nesta mesma transacao), seguindo
--- o padrao de 20261122130000_geo_alert_types.sql.
--- ============================================================================
-
-ALTER TYPE public.alert_type ADD VALUE IF NOT EXISTS 'DRIVER_OPTED_OUT';
+-- --- origem: 20261224120000 (opted_out) -- NAO recuperada
+-- A 20261224120000_alert_driver_opted_out.sql criava `DRIVER_OPTED_OUT` para o
+-- MESMO alerta de opt-out do motorista que a 20261222090000 ja entrega como
+-- `DRIVER_OPT_OUT`. A `main` adotou `DRIVER_OPT_OUT` e o job-worker ja o tem em
+-- `ALERT_TYPES`; recuperar a grafia duplicada deixaria um valor morto no enum e
+-- o guarda `job-worker/alert-types.test.ts` reprova (canal de `alert_configurations`
+-- nunca entregaria esse tipo). Superada, nao portada.
 
 -- --- origem: 20261226153000 (supabase/migrations/20261226153000_alert_type_mensageria_operacional.sql)
 -- Etapas 129 e 141 -- os cinco alertas operacionais de mensageria precisam
