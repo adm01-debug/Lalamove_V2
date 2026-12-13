@@ -211,3 +211,17 @@ Triagem um a um:
 | `_arquivo_local_3dez/src/utils/__tests__/exportUtils.test.ts` | cópia local (`_arquivo_local_3dez`), não é fonte |
 | `supabase/functions/*/…test.ts` | testes de edge que já estão na `main` no caminho vigente (ou, no caso de `password-reset-request/rules.test.ts`, pertencem à PR #1014) |
 
+
+### Módulos órfãos que só existiam nas refs (varredura de 14/12)
+
+Blobs que existem em alguma ref descartada e nunca chegaram à `main`. Cada um foi
+comparado com o equivalente vigente antes de qualquer conclusão — nenhum foi
+apagado, e o veredito registra onde a regra vive hoje.
+
+| Arquivo (blob) | Símbolos | Veredito |
+| --- | --- | --- |
+| `src/lib/orderExportRows.ts` (`cc4fa5b7`) | `orderToExportRow`, `ordersToExportRows`, `exportFileName` | superado — `OrdersPage.tsx:142-176` monta as mesmas 15 colunas em `handleExport` e nomeia `pedidos-yyyyMMdd-HHmm`; `exportToCSV`/`exportToExcel` são os mesmos de `src/lib/exportUtils.ts` |
+| `src/lib/pontualidade.ts` (`49476549`) | `pedidoNoPrazo` | superado — `src/lib/onTimeRate.ts` é a fonte única e já separa entrega mensurável de não mensurável, coberta por `onTimeRate.test.ts:17` |
+| `src/lib/guardianSignals.ts` (`5a480296`) | `isStalled`, `stalledMinutes`, `isOffRoute`, `guardianAlert` | superado — `ordersTable/config.ts:65-78` (`getGuardianAlert`) emite os selos Motorista Parado / Desvio de Rota / Falta POD lendo o **alerta aberto**, que é a mesma correção de M-046 (não comparar tolerância configurada), com contraprova em `OrdersTable.test.tsx:92` |
+| `src/hooks/sloCalculo.ts` (`542b168b`) | `calcularDisponibilidade`, `calcularTaxaFalha` | superado — `useSLOMetrics.ts:157-166` (`availabilityPercent`/`failureRatePercent`) já limita falhas a requisições e mantém `frontendErrors` fora do denominador, coberto por `useSLOAvailability.test.ts` (A-044) |
+| `src/__tests__/improvements-validation.test.tsx` (`0caf360e`) | — | descartado com razão — o arquivo testa a si mesmo: declara `const getQueryClient = () => ...` e `const hasRequiredRole = ...` dentro do próprio teste e valida esses mocks, sem importar nenhum módulo de produção |
