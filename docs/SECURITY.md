@@ -1,8 +1,8 @@
-# 🔒 Security - Lalamove Guardian
+# ðŸ”’ Security - Lalamove Guardian
 
-## Variáveis Sensíveis
+## VariÃ¡veis SensÃ­veis
 
-### ❌ NUNCA commitar:
+### âŒ NUNCA commitar:
 ```
 .env
 .env.local
@@ -10,7 +10,7 @@
 *.key
 ```
 
-### ✅ Usar Supabase Secrets:
+### âœ… Usar Supabase Secrets:
 ```bash
 supabase secrets set LALAMOVE_API_KEY=xxx
 supabase secrets set LALAMOVE_API_SECRET=yyy
@@ -25,12 +25,37 @@ FROM pg_tables
 WHERE schemaname = 'public';
 ```
 
-### Políticas Obrigatórias:
+### PolÃ­ticas ObrigatÃ³rias:
 ```sql
 CREATE POLICY "drivers_select" ON drivers
 FOR SELECT USING (auth.uid() IS NOT NULL);
 ```
 
+## Funções `SECURITY DEFINER`
+
+Toda função criada com `SECURITY DEFINER` nasce executável pelo cliente `anon` na
+API REST: o `default privilegios` do Supabase (owner `postgres`, schema `public`)
+concede `EXECUTE` a `anon`, `authenticated` e `service_role` em toda função nova, e
+`REVOKE ALL ... FROM PUBLIC` **não** remove esse grant direto.
+
+Regra para migration:
+
+```sql
+REVOKE ALL ON FUNCTION public.minha_funcao(text) FROM PUBLIC, anon, authenticated;
+GRANT  EXECUTE ON FUNCTION public.minha_funcao(text) TO service_role;  -- ou authenticated
+```
+
+`anon` só em função que roda antes de existir sessão (login). `SECURITY DEFINER`
+que escreve ou apaga dado de terceiro fica com `service_role` apenas.
+
+A guarda é automática: `scripts/ci/check-migrations-least-privilege.mjs` (job
+`security`) reprova migration nova com `SECURITY DEFINER` sem revoke de `anon` e de
+`PUBLIC`. A dívida das migrations antigas está congelada em
+`scripts/ci/migrations-least-privilege-baseline.json`.
+
+Medido em 13/12/2026: 10 funções fora da regra — a mais grave,
+`lgpd_esquecer_telefone(text)`, apagava telefone de motorista por qualquer um com a
+chave do bundle. Corrigidas em `20261228090000_revoke_execute_funcoes_internas_redefinidas.sql`.
 ## Rate Limiting
 
 ### Webhook:
@@ -46,7 +71,7 @@ const { data } = useQuery({
 });
 ```
 
-## Autenticação
+## AutenticaÃ§Ã£o
 
 ### HMAC (Lalamove):
 ```typescript
@@ -58,7 +83,7 @@ const signature = crypto
 
 ### OAuth2 (Bitrix24):
 - Tokens em Supabase Secrets
-- Refresh automático
+- Refresh automÃ¡tico
 
 ## Checklist
 
@@ -68,16 +93,16 @@ const signature = crypto
 - [ ] RLS habilitado
 - [ ] Sem senhas hardcoded
 
-### Produção
+### ProduÃ§Ã£o
 - [ ] HTTPS ativo
 - [ ] Rate limiting configurado
-- [ ] Logs sem dados sensíveis
-- [ ] Backups automáticos
+- [ ] Logs sem dados sensÃ­veis
+- [ ] Backups automÃ¡ticos
 - [ ] 2FA habilitado
 
 ## Vulnerabilidades
 
-**NÃO criar issue pública**
+**NÃƒO criar issue pÃºblica**
 
 Email: security@promobrindes.com
 
