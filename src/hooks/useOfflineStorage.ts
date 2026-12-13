@@ -114,7 +114,10 @@ const putItem = (store: StoreName, value: unknown) =>
 const getItem = <T,>(store: StoreName, key: IDBValidKey) =>
   withStore<T>(store, 'readonly', (s) => s.get(key));
 
-const getAllItems = <T,>(store: StoreName) => withStore<T>(store, 'readonly', (s) => s.getAll());
+// s.getAll() devolve array: o tipo do store tem de ser T[] (com T o retorno virava
+// `T | undefined` e `items.map` nao existia).
+const getAllItems = <T,>(store: StoreName) =>
+  withStore<T[]>(store, 'readonly', (s) => s.getAll());
 
 const deleteItem = (store: StoreName, key: IDBValidKey) =>
   withStore<undefined>(store, 'readwrite', (s) => s.delete(key));
