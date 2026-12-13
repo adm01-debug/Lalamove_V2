@@ -93,6 +93,55 @@ As branches não foram apagadas por esta sessão. Apagá-las é uma decisão de
 higiene separada e reversível (o GitHub mantém o SHA acessível por um tempo),
 mas o conteúdo já está íntegro na `main`.
 
+## Revisão 2026-12-13 (2) — `geo_trigger.test.sql`: perda por absorção parcial
+
+`supabase/tests/geo_trigger.test.sql` saiu da `main` na etapa 225 ("absorvido por
+`02_scenarios.sql`"). Só dois dos oito casos chegaram lá — os cenários 14 e 15, que são os
+casos 3 e 4 (raio/ETA). Ficaram sem cobertura: enfileiramento do aviso de aproximação
+(chave `geo:` no `job_queue`), destinatário da coleta no payload, idempotência do aviso,
+`DRIVER_ARRIVED_PICKUP` exigindo 2 ciclos, **notificação da entrega ligada e desligada**
+e pedido sem coordenada de parada.
+
+O caso 6 (entrega desligada `skipped` × ligada `queued`) é o mais grave: é exatamente o
+defeito que a migration `20261128230000_geo_evaluate_tracking_notify_delivery.sql`
+descreve — a reescrita da `20261122131000` perdeu `v_notify_del`, e a notificação de
+entrega virava `skipped` com `job_id` nulo para **todo** pedido. Sem esse teste, a
+regressão volta a poder passar despercebida.
+
+Além disso o harness apontava `geo_evaluate_tracking` para `20261122131000` — a versão
+**morta**. Teste provando isso: com a versão antiga o cenário novo falha
+(`cenario 20: entrega ligada deve ficar queued, veio skipped`); com a atual passa.
+
+**O que foi feito** (`supabase/tests/02_scenarios.sql` + `supabase/tests/run.sh`):
+
+| Item | Origem | Destino |
+|---|---|---|
+| casos 1 e 2 (job `geo:`, destinatário, idempotência, 2 ciclos p/ "chegou") | caso 1, 2 e 5 do arquivo | cenário 19 |
+| caso 6 (entrega `skipped` / `queued`) | caso 6 | cenário 20 (agora testa os dois lados) |
+| caso 7 (pedido sem coordenada) | caso 7 | cenário 21 |
+| `ETA` do harness | `20261122131000` (morta) | `20261128230000` (vigente) |
+
+O arquivo original não volta: ele roda sobre `fixtures/geo_trigger_schema.sql`, um schema
+paralelo que já divergiu de produção. Os casos passam a rodar no harness de verdade
+(`00_stubs → 01_functions → 03_fixture → 02_scenarios`), que copia as funções reais das
+migrations. Total: 954 linhas, 21 cenários, `TUDO OK`.
+
+Vereditos fechados do restante da pasta `_arquivo_local_3dez` (tag
+`arquivo/20261212/claude-chore-arquiva-copias-locais-3dez-261212-2340`):
+
+| Arquivo | Veredito |
+|---|---|
+| `src/hooks/useOfflineStorage.ts` | **Pendente de decisão** — fila offline de mutações com retries; exige o pacote `idb` (não está no `package.json`). Funcionalidade de campo, não experimento. |
+| `src/components/ui/hero-metric.tsx` | Coberto — `DashboardHeroSection.tsx` tem `EnhancedMetricCard` com sparkline, comparação e animação; o arquivo nunca teve consumidor na própria branch (grep vazio). |
+| `src/components/debug/AuditReportGenerator.tsx` | Obsoleto — `alert("PDF generation triggered...")` e comentários "placeholder"; nunca gerou PDF. |
+| `.lintstagedrc` | Obsoleto — `lint-staged` não está no `package.json`. |
+| `deno.lock` | Obsoleto — o repo usa npm/vitest. |
+| `src/utils/exportUtils.ts` + teste | Obsoleto — versão antiga; a `main` tem `src/lib/exportUtils.ts` com teste de 301 linhas. |
+| `src/pages/CacheStatusPage.tsx`, `src/pages/SystemHealthExpandedPage.tsx` | Superados — `App.tsx` redireciona as duas rotas para a página consolidada de sistema. |
+| migrations `20250102000002`, `20251226000004`, `20261121201800` | Já aplicadas — os três carimbos estão em `supabase/migrations-ledger.txt` (281 linhas). |
+| `src/utils/circuitBreaker.ts` | **Perda real** — restaurado com testes e ligado em `src/lib/lalamove-api.ts` (PR #1013). |
+| `src/components/approvals/SwipeableApprovalCard.tsx` | **Perda real** — restaurado e ligado em `ApprovalsPage` no mobile (PR #1013). |
+
 ## Revisão 2026-12-13 — "sem consumidor" não é obsolescência
 
 A auditoria acima respondeu **"o conteúdo está duplicado?"**. A regra do dono do
