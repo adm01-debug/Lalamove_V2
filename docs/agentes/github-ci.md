@@ -38,7 +38,7 @@ workflow falhar de forma estranha.
 | Actions | `enabled=true` · `allowed_actions=**all**` · `sha_pinning_required=**false**` | `github_get_actions_permissions` |
 | Secrets de Actions | **3**: `VITE_SUPABASE_PROJECT_ID` · `VITE_SUPABASE_PUBLISHABLE_KEY` · `VITE_SUPABASE_URL` | `github_list_actions_secrets` (nomes) |
 | PRs abertas | **10**, todas do Dependabot (#68–#77), só `package.json` + `package-lock.json` | `github_graphql` |
-| `homepage` do repo | `https://lalamove-v2.vercel.app` — **não** é um domínio do projeto Vercel (ver `docs/agentes/deploy.md`); valor provavelmente obsoleto | `github_get_repo` |
+| `homepage` do repo | `https://lalamove-v2.vercel.app` → **responde `200` em 13/12/2026** e é alias do deploy de produção; a nota anterior ("provavelmente obsoleto") estava errada, ver `docs/agentes/deploy.md` | `github_get_repo` + `curl -I` |
 
 Consequências práticas, não teóricas:
 

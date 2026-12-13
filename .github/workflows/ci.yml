@@ -155,7 +155,7 @@ jobs:
         run: node scripts/ci/check-quarantine.mjs
 
   # Etapa 274 (M-138): os quatro guardas de seguranca existiam no disco e nenhum
-  # rodava aqui — so os testes unitarios deles, com fixtures sinteticas, o que
+  # rodava aqui â€” so os testes unitarios deles, com fixtures sinteticas, o que
   # passa mesmo quando o repositorio esta exposto. Agora cada um varre o repo de
   # verdade. Um job separado (e nao um lote com os 28) porque
   # check-test-inventory e check-workflow-pins falham hoje por motivo alheio ao
@@ -341,6 +341,13 @@ jobs:
       # voltar para um arquivo versionado.
       - name: Guarda de credenciais versionadas
         run: node scripts/ci/check-repo-secrets.mjs
+      # 13/12/2026: 10 funcoes SECURITY DEFINER estavam chamaveis pelo cliente
+      # `anon` (entre elas a que apaga telefone de motorista por LGPD), porque o
+      # `REVOKE ... FROM PUBLIC` das migrations nao remove o grant direto que o
+      # default privilegios do Supabase entrega a `anon`. O guard abaixo reprova
+      # migration nova com SECURITY DEFINER sem revoke de anon E de PUBLIC.
+      - name: Guarda de least privilege nas migrations
+        run: node scripts/ci/check-migrations-least-privilege.mjs
 
   contract-tests:
     timeout-minutes: 30
@@ -401,7 +408,7 @@ jobs:
       - name: Run messaging router tests
         run: deno test supabase/functions/_shared/messaging/
       # Canais de entrega (Zapp e SMS): `zapp.test.ts` existia e nenhum workflow
-      # executava — uma regressao de formato de payload so apareceria com o
+      # executava â€” uma regressao de formato de payload so apareceria com o
       # motorista esperando a mensagem.
       - name: Run messaging channel tests (zapp, sms)
         run: deno test supabase/functions/_shared/channels/
@@ -421,7 +428,7 @@ jobs:
       # lalamove-token-refresh entrou na lista: a regra que decide se carteira/
       # extrato/cupons/frota continuam servidos (watchdog do snapshot) e o
       # formato do refresh direto da UAPI tinham testes que nenhum workflow
-      # executava — regressao aqui congela o painel sem ninguem ser avisado.
+      # executava â€” regressao aqui congela o painel sem ninguem ser avisado.
       - name: Run job-worker, send-notification and lalamove-api tests
         run: |
           deno test --allow-net --allow-env --allow-read \
@@ -491,8 +498,8 @@ jobs:
     timeout-minutes: 30
     name: Deno Edge Function I/O Integration Tests
     runs-on: ubuntu-24.04
-    # Testes de I/O reais chamam as Edge Functions IMPLANTADAS; sÃ³ rodam quando
-    # os secrets do ambiente estÃ£o disponÃ­veis (push na main).
+    # Testes de I/O reais chamam as Edge Functions IMPLANTADAS; sÃƒÂ³ rodam quando
+    # os secrets do ambiente estÃƒÂ£o disponÃƒÂ­veis (push na main).
     if: github.ref == 'refs/heads/main'
     needs: contract-tests
     steps:

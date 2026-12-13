@@ -145,3 +145,74 @@ verify_jwt = false
 # section tambem estava fora deste arquivo, entao o deploy aplicava o default.
 [functions.zapp-callback]
 verify_jwt = false
+
+# ---------------------------------------------------------------------------
+# Edges que estavam SEM bloco neste arquivo (13/12/2026).
+#
+# Diagnostico: `GET /v1/projects/{ref}/functions` lista 37 edges e este arquivo
+# declarava 23. As 14 abaixo nao tinham bloco, entao `supabase functions deploy`
+# (sem `--no-verify-jwt`) aplicaria o DEFAULT true e reverteria o `false` que
+# esta em producao — cron/webhook passaria a morrer com 401 no gateway antes do
+# codigo rodar. Os valores abaixo sao os medidos na Management API no mesmo dia;
+# declarar aqui nao muda o que esta no ar, so impede que o proximo deploy mude.
+# ---------------------------------------------------------------------------
+
+# Front chama via supabase.functions.invoke() (JWT da sessao); internos usam
+# service_role. Em producao esta como publica no gateway.
+[functions.bitrix24-process-queue]
+verify_jwt = false
+
+# Chamada por simulate-driver-movement e pelo fluxo de avaliacao — Bearer interno.
+[functions.check-driver-alerts]
+verify_jwt = false
+
+# Consultada pelos paineis de saude e de geo (JWT da sessao).
+[functions.check-external-api]
+verify_jwt = true
+
+# Sincronizacao do DataProvider; chamada interna com Bearer service_role.
+[functions.dp-sync]
+verify_jwt = true
+
+# Escalonamento de alertas: enfileirado por cron (net.http_post) e executado
+# pelo job-worker sem JWT Supabase — a autorizacao esta no codigo.
+[functions.escalate-alerts]
+verify_jwt = false
+
+# Score de motorista: chamado pelo lalamove-webhook e pela UI. Publica no gateway
+# por causa do webhook; a autorizacao real esta no codigo/RLS.
+[functions.evaluate-driver]
+verify_jwt = false
+
+# Base de empresas externas consumida pela UI autenticada.
+[functions.external-companies]
+verify_jwt = true
+
+# Bridge para banco externo, chamada interna com Bearer service_role.
+[functions.external-db-bridge]
+verify_jwt = true
+
+# Alerta de novo dispositivo: disparado no fluxo de login pelo front autenticado
+# e por cron, sem JWT Supabase no caminho do cron.
+[functions.new-device-alert]
+verify_jwt = false
+
+# WebAuthn: a cerimonia de login acontece antes de existir sessao Supabase.
+[functions.passkey-login]
+verify_jwt = true
+
+# Rotacao de tokens, operacao administrativa (admin/manager no codigo).
+[functions.rotate-tokens]
+verify_jwt = true
+
+# Mensagem manual pelo painel de mensageria (JWT da sessao).
+[functions.send-manual-message]
+verify_jwt = true
+
+# Sincronizacao Singu, chamada interna com Bearer service_role.
+[functions.singu-sync]
+verify_jwt = true
+
+# Botao "enviar notificacao de teste" no painel (JWT da sessao).
+[functions.test-notification]
+verify_jwt = true

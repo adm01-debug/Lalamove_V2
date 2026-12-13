@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 198,
+    "hooks_distintos": 199,
     "problemas": 0
   },
   "rotas": [
@@ -508,6 +508,10 @@
         {
           "nome": "useRefreshCache",
           "arquivo": "src/hooks/useCacheViews.ts"
+        },
+        {
+          "nome": "useTopDrivers",
+          "arquivo": "src/hooks/useCachedStats.ts"
         }
       ],
       "buckets": [],
@@ -4012,6 +4016,12 @@
       "arquivo": "src/hooks/useTestNotification.ts",
       "rotas": [
         "/alert-configurations"
+      ]
+    },
+    "useTopDrivers": {
+      "arquivo": "src/hooks/useCachedStats.ts",
+      "rotas": [
+        "/cache-monitoring"
       ]
     },
     "useTrackingData": {
