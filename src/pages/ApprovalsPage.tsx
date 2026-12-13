@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
@@ -21,6 +21,7 @@ import {
   TrendingUp,
   ChevronLeft,
   ChevronRight,
+  WifiOff,
 } from 'lucide-react';
 import {
   usePendingApprovals,
@@ -38,6 +39,8 @@ import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
 import { SwipeableApprovalCard } from '@/components/approvals/SwipeableApprovalCard';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { qk } from '@/lib/queryKeys';
+import { toast } from 'sonner';
+import { useOfflineStorage, OfflineSyncManager } from '@/hooks/useOfflineStorage';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -89,8 +92,21 @@ export function ApprovalsPage() {
   const [page, setPage] = useState(1);
   const queryClient = useQueryClient();
   const { data: pendingData, isLoading, error, refetch, isFetching } = usePendingApprovals(page);
-  const pendingApprovals = pendingData?.approvals ?? [];
-  const totalPending = pendingData?.totalCount ?? 0;
+  const [cachedApprovals, setCachedApprovals] = useState<DriverApproval[]>([]);
+  const {
+    isOnline: isOnlineNow,
+    pendingSync: pendingSyncCount,
+    cacheData,
+    getCachedData,
+    queueAction,
+  } = useOfflineStorage<DriverApproval>('pendingApprovals');
+  // Sem sinal a query falha; a lista cacheada mantem a fila visivel e as decisoes
+  // passam a ser enfileiradas em vez de disparadas.
+  const pendingApprovals = useMemo(
+    () => (pendingData?.approvals?.length ? pendingData.approvals : cachedApprovals),
+    [pendingData, cachedApprovals],
+  );
+  const totalPending = pendingData?.totalCount ?? pendingApprovals.length;
   const totalPages = pendingData?.totalPages ?? 1;
   const {
     data: historyApprovals = [],
@@ -123,6 +139,15 @@ export function ApprovalsPage() {
   }, [queryClient]);
   // Conquistas (etapa 170): riskScore do pedido vai de 0-100 e o hook espera 0-10.
   const handleApprove = (approval: DriverApproval, notes?: string) => {
+    if (!isOnlineNow) {
+      void queueAction('approve', 'approval', approval.id, {
+        driverId: approval.driverId,
+        riskScore: approval.riskScore,
+        notes,
+      });
+      toast.info('Sem conexao: aprovacao guardada e sera enviada quando o sinal voltar.');
+      return;
+    }
     approveMutation.mutate(
       { approvalId: approval.id, driverId: approval.driverId, notes },
       {
@@ -131,6 +156,15 @@ export function ApprovalsPage() {
     );
   };
   const handleReject = (approval: DriverApproval, notes?: string) => {
+    if (!isOnlineNow) {
+      void queueAction('reject', 'approval', approval.id, {
+        driverId: approval.driverId,
+        riskScore: approval.riskScore,
+        notes,
+      });
+      toast.info('Sem conexao: reprovacao guardada e sera enviada quando o sinal voltar.');
+      return;
+    }
     rejectMutation.mutate(
       { approvalId: approval.id, driverId: approval.driverId, notes },
       {
@@ -148,10 +182,100 @@ export function ApprovalsPage() {
     if (!permanent) return;
     const { kind, approval } = permanent;
     setPermanent(null);
+    if (!isOnlineNow) {
+      void queueAction('update', 'approval', approval.id, {
+        driverId: approval.driverId,
+        kind,
+        reason,
+      });
+      toast.info('Sem conexao: decisao permanente guardada e sera enviada com o sinal.');
+      return;
+    }
     if (kind === 'whitelist')
       whitelistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId });
     else blacklistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, reason });
   };
+
+  // Guarda a fila para leitura offline.
+  useEffect(() => {
+    if (pendingApprovals.length > 0) {
+      void cacheData(pendingApprovals.map((a) => ({ id: a.id, data: a })));
+    }
+  }, [pendingApprovals, cacheData]);
+
+  useEffect(() => {
+    if (!isOnlineNow && pendingApprovals.length === 0) {
+      void getCachedData().then(setCachedApprovals);
+    }
+  }, [isOnlineNow, pendingApprovals.length, getCachedData]);
+
+  // Ao voltar o sinal (ou ao abrir a pagina), drena as decisoes guardadas.
+  const drenarFila = () =>
+    OfflineSyncManager.getInstance().syncPendingActions(
+        async (action) => {
+          if (action.entityType !== 'approval') return false;
+          const payload = action.payload as {
+            driverId?: string;
+            riskScore?: number;
+            notes?: string;
+            kind?: 'whitelist' | 'blacklist';
+            reason?: string;
+          };
+          if (!payload.driverId) return false;
+          try {
+            if (action.type === 'approve') {
+              await approveMutation.mutateAsync({
+                approvalId: action.entityId,
+                driverId: payload.driverId,
+                notes: payload.notes,
+              });
+              onApprovalSuccess((payload.riskScore ?? 0) / 10);
+            } else if (action.type === 'reject') {
+              await rejectMutation.mutateAsync({
+                approvalId: action.entityId,
+                driverId: payload.driverId,
+                notes: payload.notes,
+              });
+              onRejectionSuccess((payload.riskScore ?? 0) / 10);
+            } else if (action.type === 'update' && payload.kind === 'whitelist') {
+              await whitelistMutation.mutateAsync({
+                approvalId: action.entityId,
+                driverId: payload.driverId,
+              });
+            } else if (action.type === 'update' && payload.kind === 'blacklist') {
+              await blacklistMutation.mutateAsync({
+                approvalId: action.entityId,
+                driverId: payload.driverId,
+                reason: payload.reason,
+              });
+            } else {
+              return false;
+            }
+            return true;
+          } catch {
+            return false;
+          }
+        },
+        (count) => {
+          if (count > 0) {
+            toast.success(`${count} decisao(oes) guardada(s) enviada(s) com sucesso.`);
+            void refetch();
+          }
+        },
+      );
+  // Os objetos de mutation trocam de identidade a cada render: o ref guarda a
+  // versao atual e o listener e registrado uma vez so.
+  const drenarFilaRef = useRef(drenarFila);
+  useEffect(() => {
+    drenarFilaRef.current = drenarFila;
+  });
+
+  useEffect(() => {
+    const drenar = () => void drenarFilaRef.current();
+    drenar();
+    window.addEventListener('online', drenar);
+    return () => window.removeEventListener('online', drenar);
+  }, []);
 
   const statsCards = [
     {
@@ -222,6 +346,16 @@ export function ApprovalsPage() {
               alimentado em handleApprove/handleReject, mas nenhuma tela exibia
               pontos nem progresso — o placar liga o sistema que ja funcionava. */}
           <AchievementPoints className="text-xs sm:text-sm whitespace-nowrap" />
+          {(!isOnlineNow || pendingSyncCount > 0) && (
+            <Badge variant="outline" className="gap-1 text-xs whitespace-nowrap">
+              <WifiOff className="w-3 h-3" />
+              {!isOnlineNow
+                ? pendingSyncCount > 0
+                  ? `${pendingSyncCount} guardada(s) - sem conexao`
+                  : 'Sem conexao - modo offline'
+                : `${pendingSyncCount} aguardando envio`}
+            </Badge>
+          )}
           <div className="sm:hidden">
             <DataRefreshIndicator
               lastUpdated={lastUpdated}
