@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const state = vi.hoisted(() => ({
   channels: [] as Array<{ state: string }>,
-  cacheStatus: { data: [] as Array<{ view_name: string; is_stale: boolean }>, error: null as unknown },
+  cacheStatus: { data: [] as Array<{ view_name: string; is_stale: boolean; last_refresh?: string | null }>, error: null as unknown },
   counts: {} as Record<string, number | null>,
   lastOrderUpdate: null as string | null,
 }));
