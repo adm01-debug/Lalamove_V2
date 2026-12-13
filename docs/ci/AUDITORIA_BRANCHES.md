@@ -321,3 +321,30 @@ evento nao muda estado" e grava `podStatusAtual`/`codeStatusAtual`/`editStatusAt
 O único valor fora do vocabulário é `DRIVER_CHANGED`, gravado por `lalamove-api/index.ts:1293`.
 Ele está na lista do CHECK (`:44`), então não quebra — conferido linha a linha nos quatro
 escritores de `lalamove_status_history` na `main`.
+
+## Módulos de edge órfãos (só nas refs)
+
+Os 8 arquivos de `supabase/functions` que existiam em branch e nunca chegaram à `main`, e o que cada um virou. Nenhum símbolo exportado por eles existe na `main` com o mesmo nome; a pergunta foi se a **funcionalidade** ficou.
+
+| Arquivo órfão | Linhas | Situação | Evidência na `main` |
+|---|---|---|---|
+| `_shared/order-status.ts` | 52 | **recuperado e ligado** | ver abaixo |
+| `check-driver-alerts/rule-config.ts` | 53 | superado | `check-driver-alerts/index.ts:134` `pickAlertRuleRows` + `:144-146` `is_enabled !== false` |
+| `evaluate-driver/score.ts` | 11 | superado | cálculo inline em `evaluate-driver/index.ts:559-562` (mesmo `Math.min(10, ...)` e `Math.round(x*10)/10`) |
+| `lalamove-api/service-type.ts` | 57 | superado | `_shared/vehicleType.ts` (`toVehicleTypeEnum`, `toServiceTypeColumn`), usado em `lalamove-api/index.ts:855` |
+| `lalamove-api/resposta-provedor.ts` | 39 | superado | normalização do 204 inline em `lalamove-api/index.ts:1422-1430`, coberta por `cancel-204.test.ts` |
+| `test-notification/recipients.ts` | 81 | superado | `test-notification/resolveDestino.ts` (allowlist de destinatário) + `resolveDestino.test.ts` |
+| `geo-gateway/_resolver.ts` | 19 | superado | `geo-gateway/resolver.ts` + `resolver.test.ts` |
+| `geo-gateway/_types.ts` | 49 | superado | `geo-gateway/providers/types.ts` |
+
+### `_shared/order-status.ts` — o que faltava de verdade
+
+O módulo é o vocabulário de status das etapas 126-130. A migration `20261122120000` acrescentou `QUOTED`, `ASSIGNING_DRIVER` e `DELIVERING` ao enum `order_status` (`:16-18`), mas cada consumidor manteve a lista antiga. Na `main` a Etapa 129 chegou a **um** dos dois sincronizadores do CRM:
+
+- `bitrix24-process-queue/index.ts:214-225` — preserva a etapa quando não há mapeamento (comentário da Etapa 129 e `logger.error`), correto.
+- `bitrix24-sync/index.ts:365` — ainda fazia `STAGE_ID: stageMapping?.bitrix_stage_id || "NEW"`, ou seja, `DELIVERING`/`ASSIGNING_DRIVER` voltavam o negócio para a primeira coluna a cada sincronização.
+- `_shared/messaging/notify-driver.ts:74` — `ACTIVE_ORDER_STATUSES = ["PENDING","MATCHED","ON_GOING","PICKED_UP"]`, sem os três status novos: o aviso ao motorista nunca saía neles.
+
+Recuperado como `supabase/functions/_shared/order-status-vocabulary.ts` (conteúdo original, cabeçalho de rastreabilidade) e ligado nos dois consumidores: `notify-driver.ts` passa a usar `STATUS_LIVE` e `bitrix24-sync` usa `bitrixStageFor`, que devolve `null` quando não há mapeamento nem padrão conhecido para o chamador não mexer na etapa.
+
+Verificado: `deno check` verde nos três arquivos; `deno test supabase/functions/_shared/messaging/` → 181 passed / 0 failed (inclui os 6 novos casos de `__tests__/orderStatusVocabulary.test.ts`: os três status novos contam como pedido vivo, entram nos gatilhos geo certos, encerrados ficam fora, `bitrixStageFor` preserva etapa com `null` e mapeamento cadastrado vence o padrão); `deno test supabase/functions/bitrix24-spa-sync/` → 17 passed / 0 failed.

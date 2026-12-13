@@ -16,6 +16,7 @@ import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-
 import { renovarTokenBitrix24, tokenExpirado } from "../_shared/bitrix24-token.ts";
 import { assinarState } from "../_shared/bitrix24-oauth-state.ts";
 
+import { bitrixStageFor } from "../_shared/order-status-vocabulary.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -360,9 +361,19 @@ serve(async (req) => {
           .eq("lalamove_status", order.status)
           .single();
 
+        // Etapa 129: sem mapeamento e sem padrao conhecido, a etapa do negocio fica
+        // como esta. O "|| NEW" jogava DELIVERING/ASSIGNING_DRIVER de volta para a
+        // primeira coluna a cada sincronizacao.
+        const mapaEtapa = new Map<string, string>(
+          stageMapping?.bitrix_stage_id
+            ? [[String(order.status), stageMapping.bitrix_stage_id as string]]
+            : [],
+        );
+        const etapaBitrix = bitrixStageFor(order.status, mapaEtapa);
+
         // Update deal in Bitrix24
         const dealFields: Record<string, string | number> = {
-          STAGE_ID: stageMapping?.bitrix_stage_id || "NEW",
+          ...(etapaBitrix ? { STAGE_ID: etapaBitrix } : {}),
           TITLE: `Pedido ${order.lalamove_id} - ${order.customer_name}`,
           UF_CRM_LALAMOVE_ID: order.lalamove_id,
           UF_CRM_PICKUP_ADDRESS: order.pickup_address,
