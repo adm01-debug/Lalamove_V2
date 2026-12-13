@@ -36,7 +36,10 @@ Materialized view **não aceita** `CREATE POLICY` — `ALTER MATERIALIZED VIEW .
 falha. A única defesa é o `GRANT`: se a view carrega dado pessoal, `authenticated` não recebe `SELECT`,
 e o front lê por uma RPC `SECURITY DEFINER` que checa papel com `has_role`.
 Aplicado em `driver_stats_cache` (`driver_name`, `phone`) — ver
-`20261228092000_rpc_driver_stats_manager.sql` e a RPC `driver_stats_manager`.
+`20261228092000_rpc_driver_stats_manager.sql` (cria a RPC `driver_stats_manager`) e
+`20261228092100_driver_stats_cache_encerra_grant.sql` (revoga o `SELECT` de
+`authenticated` depois que o front já lê pela RPC — em duas etapas para não derrubar
+`/cache-monitoring` no intervalo entre aplicar o banco e o deploy).
 
 ## Rate Limiting
 
