@@ -129,7 +129,7 @@ BEGIN
   RETURN v_job_id;
 END; $$;
 
--- geo_evaluate_tracking <- 20261122131000_geo_eta_delay.sql
+-- geo_evaluate_tracking <- 20261228150000_geo_status_live_vocabulary.sql
 CREATE OR REPLACE FUNCTION public.geo_evaluate_tracking()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE
@@ -176,6 +176,8 @@ BEGIN
   v_eta_min    := COALESCE(o.approach_eta_min,  d.approach_eta_min);
   v_arrived_m  := d.arrived_radius_m;
   v_off_m      := d.off_route_threshold_m;
+  v_notify_del  := COALESCE(o.notify_delivery_contact, d.notify_delivery_contact);
+  v_driver_name := COALESCE(o.driver_name, 'o motorista');
 
   -- ultima parada conhecida do pedido (fallback: 1 = coleta + entrega)
   SELECT COALESCE(MAX(stop_index), 1) INTO v_last_index
@@ -240,7 +242,7 @@ BEGIN
   -- atrasando mais ao longo do trajeto.
   IF o.scheduled_at IS NOT NULL
      AND NEW.eta_minutes IS NOT NULL
-     AND v_status IN ('ON_GOING', 'MATCHED', 'ASSIGNING_DRIVER', 'PICKED_UP', 'DELIVERING') THEN
+     AND v_status IN ('ON_GOING', 'MATCHED', 'ASSIGNING_DRIVER', 'PENDING', 'QUOTED', 'PICKED_UP', 'DELIVERING') THEN
     v_eta_at     := now() + make_interval(mins => NEW.eta_minutes);
     v_late_limit := o.scheduled_at + make_interval(mins => d.late_tolerance_min);
     IF v_eta_at > v_late_limit THEN
@@ -262,7 +264,7 @@ BEGIN
   END IF;
 
   -- ---------------- COLETA (next_stop_index = 0) ----------------
-  IF NEW.next_stop_index = 0 AND v_status IN ('ON_GOING','MATCHED','ASSIGNING_DRIVER') THEN
+  IF NEW.next_stop_index = 0 AND v_status IN ('ON_GOING','MATCHED','ASSIGNING_DRIVER','PENDING','QUOTED') THEN
     IF v_dist <= v_radius OR (NEW.eta_minutes IS NOT NULL AND NEW.eta_minutes <= v_eta_min) THEN
       PERFORM geo_emit_event(o.id, NEW.driver_id, 'DRIVER_APPROACHING_PICKUP', 0,
         NEW.current_latitude, NEW.current_longitude, NEW.distance_to_next_stop_m, NEW.eta_minutes,
@@ -281,7 +283,7 @@ BEGIN
   END IF;
 
   -- ---------------- ENTREGA (ultima parada) ----------------
-  IF NEW.next_stop_index >= 1 AND NEW.next_stop_index = v_last_index AND v_status IN ('PICKED_UP','ON_GOING') THEN
+  IF NEW.next_stop_index >= 1 AND NEW.next_stop_index = v_last_index AND v_status IN ('PICKED_UP','ON_GOING','DELIVERING') THEN
     IF v_dist <= v_radius OR (NEW.eta_minutes IS NOT NULL AND NEW.eta_minutes <= v_eta_min) THEN
       PERFORM geo_emit_event(o.id, NEW.driver_id, 'DRIVER_APPROACHING_DELIVERY', NEW.next_stop_index,
         NEW.current_latitude, NEW.current_longitude, NEW.distance_to_next_stop_m, NEW.eta_minutes,
@@ -313,7 +315,7 @@ BEGIN
   -- Ordem importa: o avanco roda no FIM, depois de todos os eventos, para que stop_index
   -- dos eventos emitidos seja o da parada que estava sendo perseguida neste ciclo.
   IF NEW.next_stop_index < v_last_index
-     AND v_status IN ('ON_GOING','MATCHED','ASSIGNING_DRIVER','PICKED_UP','DELIVERING')
+     AND v_status IN ('ON_GOING','MATCHED','ASSIGNING_DRIVER','PENDING','QUOTED','PICKED_UP','DELIVERING')
      AND (NEW.near_stop_cycles >= 2 OR v_status = 'PICKED_UP') THEN
 
     UPDATE lalamove_stops SET arrived_at = COALESCE(arrived_at, now())
