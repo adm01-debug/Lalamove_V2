@@ -246,3 +246,26 @@ apagado, e o veredito registra onde a regra vive hoje.
 | `lalamove-webhook/podPreserve.test.ts` | obsoleto — replica `mergeEvent` localmente; o webhook da `main` não trata POD (`pod_url` só existe em `src/`) |
 | `new-device-alert/ordem-cliente.test.ts` | superado — `_shared/contract-catch-scope.test.ts` barra a mesma classe de defeito de forma global |
 | `password-reset-request/rules.test.ts` | pertence à PR #1014 |
+
+## A lista de remoções de 05/12: o que devia voltar e o que não devia (13/12)
+
+`docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md:696` registra cinco
+arquivos removidos por "não terem nenhum import": `useApprovalActionsEnhanced`,
+`useDriverEvaluations`, `useOfflineStorage`, `SwipeableApprovalCard` e
+`AuditReportGenerator`. Dois deles **deveriam** voltar e voltaram nesta PR
+(`useOfflineStorage` e `SwipeableApprovalCard`, com teste e uso na
+`ApprovalsPage`). Os outros três:
+
+| Arquivo | Veredito | Evidência |
+| --- | --- | --- |
+| `src/hooks/useDriverEvaluations.ts` | **já está na `main`, byte a byte** | blob `67ab66f3` idêntico em `origin/main`; consumido por `EvaluationsPage.tsx:18` (`useCreateEvaluation`) |
+| `src/hooks/useApprovalActionsEnhanced.ts` | descarte correto | não compila: chama `useAchievementsContext()` sem importá-lo e usa `approval.driverId` (o tipo `DriverApproval` em `src/types/index.ts:81-93` é camelCase, mas o hook base devolve o registro do banco); a intenção — celebrar conquista na aprovação — **já vive** em `useApprovalAchievements` (`src/hooks/useAchievementsSystem.tsx`), ligado em `ApprovalsPage.tsx:102` |
+| `src/components/debug/AuditReportGenerator.tsx` | descarte correto | é um placeholder declarado no próprio código ("This is a placeholder..."), com `alert()` e sem rota/consumidor; nenhum plano em `docs/` pede geração de PDF de auditoria — o `build` antigo só gerava um arquivo de texto falso (`docs/AUDITORIA_TECNICA_2026-09.md:107`) |
+
+## Candidatos de front que só existiam nas refs (13/12)
+
+| Arquivo (ref) | Veredito | Evidência |
+| --- | --- | --- |
+| `src/hooks/navigationHistory.ts` + `NavigationHistoryProvider.tsx` (blobs `31043678`, `95fa25a8`) | **superado pela versão em uso** | a `main` tem `src/hooks/navegacao.ts` (retorno em tupla `[previous, historico]` + pilha de overlays `OverlayStack`) e `src/hooks/navegacaoProviders.tsx`, montado em `App.tsx:155`; `back-button.tsx:26` e `MobileBottomNav.tsx:87` já consomem, com `useNavigationHistory.test.tsx` cobrindo UX-012/UX-021 e `destinoDeVoltar` |
+| `src/lib/authLockout.ts` (blob `78866db5`) | obsoleto | chama a edge `auth-lockout`, que **não existe** (`ls supabase/functions` não tem essa pasta); o vigente é `login-guard` (`useLoginLockout.ts:27`) com fallback nas RPCs `check_login_lockout_v2`/`record_failed_login_v2` (`:64`, `:94`) |
+| `src/components/GlobalSearchAdvanced.tsx` + `src/hooks/useGlobalSearch.ts` (blobs `26ab710c`, `91cd3a18`) | duplicaria a busca vigente; melhoria anotada | a `main` já tem o ponto único `CommandPaletteEnhanced.tsx` (212 linhas) + `useCommandPaletteSearch.ts` (245), com recentes, favoritos, Fuse com destaque de match, atalhos rápidos e filtro por papel (`meetsRole`, `:181`). O que a ref tinha de diferente — abas por tipo e filtros de status/período — será portado como filtro por tipo no palette, não como segundo componente |
