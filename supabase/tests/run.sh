@@ -43,6 +43,26 @@ def block(path, name):
             break
     return '\n'.join(out)
 
+def privileges(path, name):
+    """REVOKE/GRANT da funcao, das linhas que seguem o corpo ate o proximo
+    CREATE OR REPLACE FUNCTION. Sem isso o teste leria o privilegio default
+    (PUBLIC) e nao o que a migration realmente aplica."""
+    lines = (mig / path).read_text(encoding='utf-8').split('\n')
+    marker = 'CREATE OR REPLACE FUNCTION public.' + name + '('
+    start = next(i for i, l in enumerate(lines) if l.startswith(marker))
+    end = start
+    for i, l in enumerate(lines[start:], start):
+        if l.rstrip().endswith('$$;'):
+            end = i
+            break
+    out = []
+    for l in lines[end + 1:]:
+        if l.startswith('CREATE OR REPLACE FUNCTION'):
+            break
+        if l.startswith(('REVOKE', 'GRANT')):
+            out.append(l)
+    return '\n'.join(out)
+
 FOUNDATION = '20261122130100_geo_foundation.sql'
 JOBQUEUE = '20261122120200_job_queue_system.sql'
 ETA = '20261122131000_geo_eta_delay.sql'
@@ -59,12 +79,18 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
                 ('geo_point_to_polyline_m', FOUNDATION),
                 ('geo_emit_event', FOUNDATION),
                 ('add_job', JOBQUEUE),
+                ('mark_job_failed', JOBQUEUE),
+                ('retry_job', '20261228160000_retry_job_manual.sql'),
                 ('geo_evaluate_tracking', ETA),
                 ('end_order_tracking', OPTEND),
                 ('check_login_lockout_v2', LOCKOUT),
                 ('record_failed_login_v2', LOCKOUT),
                 ('clear_login_attempts', CLEAR)]:
     parts += [f'-- {fn} <- {src}', block(src, fn), '']
+# Privilegios so do retry_job: as demais funcoes tem REVOKE FROM PUBLIC, anon,
+# authenticated e o harness carrega como superuser, sem precisar delas.
+parts += ['-- privilegios de retry_job (REVOKE/GRANT reais da migration)',
+          privileges('20261228160000_retry_job_manual.sql', 'retry_job'), '']
 (here / '01_functions.sql').write_text('\n'.join(parts) + '\n', encoding='utf-8')
 print('01_functions.sql regenerado a partir das migrations')
 PY
@@ -220,6 +246,11 @@ fi
 
 echo "--- geo_functions.test.sql"
 run_sql < "$HERE/geo_functions.test.sql"
+
+# Retry manual da Fila de Jobs (retry_job). Roda aqui porque reaproveita o
+# Postgres descartavel e as tabelas de 00_stubs.sql.
+echo "--- retry_job.test.sql"
+run_sql < "$HERE/retry_job.test.sql"
 
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso
