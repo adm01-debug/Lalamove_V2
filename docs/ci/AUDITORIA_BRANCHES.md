@@ -92,3 +92,28 @@ cobertas por PRs revisados.
 As branches não foram apagadas por esta sessão. Apagá-las é uma decisão de
 higiene separada e reversível (o GitHub mantém o SHA acessível por um tempo),
 mas o conteúdo já está íntegro na `main`.
+
+## Trabalho parcial da #495, item (b): chave do e-mail (13/12)
+
+`docs/qa/05-PROGRESSO.md:583-584` (ref `origin-pull/495`) registra o item (b)
+como pendente do dono: aplicar `20261130120000_edge_secrets_resend.sql` e
+preencher a chave. A `main` só tinha o item (a) — a edge `new-device-alert`
+devolvendo 503 `email_service_unavailable` (`index.ts:63-86`) —, então o alerta
+de login em dispositivo novo continuava sem canal e sem ninguém ver a falha.
+
+Recuperado nesta rodada:
+
+- `supabase/migrations/20261229100000_edge_secrets_resend.sql` — cofre
+  `edge_secrets` sem policy de SELECT (o valor nunca vai ao navegador),
+  `edge_secret(text)` só para `service_role` e `alertas_email_sem_chave()`
+  para `authenticated`.
+- `supabase/functions/_shared/resend-key.ts` — a chave vem do secret e, se
+  faltar, do cofre; `new-device-alert/index.ts` passou a usar o helper.
+- `src/hooks/useEstadoChaveEmail.ts` — restaurado da ref (blob `58836b46`).
+- `SecurityDashboardPage.tsx` — card "Alerta de novo dispositivo não está sendo
+  enviado" quando `configurada = false`.
+
+Evidência (Postgres descartável `postgres:16-alpine`): migration aplicada duas
+vezes sem erro; `authenticated` recebe `permission denied` na tabela e em
+`edge_secret`; `anon` recebe `permission denied` na RPC nova; `service_role` lê
+o valor; valor vazio/branco → `configurada = false`, `re_abc` → `true`.
