@@ -17,6 +17,21 @@ Tudo abaixo foi lido em 2026-11-08 (HEAD `924454e`) pelo MCP `Vercel` e pelo MCP
 | Builds depois disso | **voltaram a construir**: o PR #496 foi mergeado em 2026-11-29T01:00Z e o Vercel ficou verde no CI. O congelamento em `9e04fd9` (builds quebrando no `npm install`/`module_not_found`, `dpl_Edp7k3SL8Xrn5Vq6RWbYWJzpPz4M`, 2026-10-08) era estado de 08/11. **O alias de producao depois desse merge e NAO VERIFICADO nesta sessao** (o token nao le `list_deployments` nem `inspect`); confirme com `npx vercel ls lalamove-v2` ou no painel |
 | `homepage` no GitHub | `https://lalamove-v2.vercel.app` — confere: é alias do deploy de produção acima |
 
+## Dois status Vercel por commit (um deles é legado)
+
+Em todo commit de `main` aparecem **dois** status de Vercel, e isso confunde:
+
+| Status | Projeto | Resultado |
+|---|---|---|
+| `Vercel – lalamove-v2-pro` | conta **`promo-brindes-2027`** — é o projeto que serve a produção | `success` |
+| `Vercel – lalamove-v2` | conta **`tipromos-projects`** — integração antiga, ainda conectada ao repo | `failure` |
+
+Medido em 12/12/2026 no commit `db357528` (`gh api .../commits/<sha>/status`): `lalamove-v2-pro` = `success`,
+`lalamove-v2` = `failure`. O domínio `https://lalamove-v2.vercel.app` respondeu `200` no mesmo momento, então
+**a falha do `lalamove-v2` não afeta produção** e não é um dos 10 required checks da branch protection —
+mergear não depende dele. Para parar o ruído, o dono precisa remover a integração GitHub do projeto
+`lalamove-v2` na conta `tipromos-projects` (ação de painel, não de código).
+
 **Limite de evidência (não é configuração errada):** com o token desta sessão,
 `mcp__Vercel__list_deployments` responde **403**, `get_project` com `teamId` explícito responde **404**
 (sem `teamId` funciona) e `list_deployment_events` (log de build) responde **404**. O proxy de saída da
