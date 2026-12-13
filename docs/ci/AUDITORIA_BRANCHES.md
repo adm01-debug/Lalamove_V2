@@ -283,3 +283,41 @@ Auditadas contra `origin/main:supabase/functions/`. **Nenhuma das sete existe na
 | `mapbox-proxy` | `eb8a4121` (365 linhas) | proxy de geocode/reverse/directions/matrix/isochrone/optimization/map-matching/static-image/tilequery para `api.mapbox.com` | **Arquitetura alternativa, não trabalho perdido.** A `main` entregou `get-mapbox-token` (`:16-19`, roles admin/manager/operator via `requireRole`) e o cliente fala com a Mapbox direto. Sem consumidor na `main`; reabrir só se o token no bundle virar requisito de segurança |
 | `auth-lockout` | ver §removidos de 05/12 | lockout via edge | **Obsoleto.** Vigente é `login-guard` + RPCs `check_login_lockout_v2`/`record_failed_login_v2` (`src/hooks/useLoginLockout.ts:27,64,94`) |
 | `password-reset-request` | 3 blobs | pedia reset de senha | **Em andamento, não descartado:** é o produtor que a [#1014](https://github.com/adm01-debug/Lalamove_V2/pull/1014) implementa (fila `password_reset_queue`, DDL aguardando aprovação) |
+
+## Migrations órfãs (só nas refs)
+
+Método: 775 caminhos existem apenas nas refs/`arquivo/*`, nunca na `main`
+(`comm -23` entre os paths de `git rev-list --objects --all` e `git ls-tree -r origin/main`).
+Desses, **32 são migrations `.sql`**. Para cada uma extraí os nomes de objeto do SQL e
+cruzei com `git grep` na `main`. Resultado:
+
+| Situação | Quantas | Quais |
+|---|---|---|
+| Conteúdo já na `main` por outro caminho | 26 | `20261122013423_geo_match_confidence`, `20261122131000_geo_route_replan_and_eta_delay`, `20261123190000_revoke_anon_geo_rpcs` (blob idêntico), `20261128160000_geo_evaluate_tracking_vars`, `20261128170000_reverter_auto_admin_em_massa`, `20261128180000_alertas_seguranca_enfileiram_notificacao`, `20261128200000_geo_blocks_baseline`, `20261128203000_job_queue_remove_policies_2025`, `20261129000000_guarda_authenticated_full_access`, `20261129010000_drop_public_view_alert_configs`, `20261129020000_process_job_queue_conta_tentativa`, `20261129160000_padroniza_usage_ratio_percentual`, `20261130120000_edge_secrets_resend` (PR #1017), `20261130130000_driver_evaluations_failure_rate_percentual` (`20261204190000`), `20261130140000_lalamove_quota_percentual`, `20261130150000_mfa_sessions_auditoria`, `20261130160000_tracking_events_fks` (`20261208100000`), `20261201000000_rotate_tokens_cron` (`20261206180000`), `20261201120000_decide_driver_approval_rpc` (`20261208090000_aprovacao_motorista_transacional`), `20261201130000_geo_tracking_status_vocabulary` (PR #1015), `20261207120000_mfa_auditoria_corrigida`, `20261208120000_geo_tracking_insert_old_guard`, `20261228140000_email_has_account` (PR #1014), `20261228150000_geo_status_live_vocabulary`, `20261228160000_retry_job_manual` (PR #1016), `20261228230000_webhook_events_retencao_e_contador` (retenção em `20261220090000`; o contador por janela e o índice único dela foram superados por `lalamove-webhook/signatureAggregate.ts:1-21`, registrado em `docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md:204`) |
+| Recuperadas nesta PR | 5 | num arquivo só: `20261229200000_recupera_migrations_orfas.sql` (abaixo) |
+| Descartada | 0 | nenhuma saiu sem incorporação ou recuperação |
+
+### As 5 recuperadas (`20261229200000_recupera_migrations_orfas.sql`)
+
+| Origem | O que faz | Verificação |
+|---|---|---|
+| `20261201140000_status_history_guard` | CHECK `lalamove_status_history_status_vocabulary` (NOT VALID) — a coluna virou `text` em `20261122120100:55-64` e ficou sem vocabulário | Postgres descartável: aceita `ON_GOING`, rejeita `PIXELADO`; 2ª aplicação idempotente |
+| `20261201150000_lalamove_orders_status_transition_guard` | trigger `trg_guard_order_status_transition` — estado final imutável e não-regressão da ordem dos estados | Postgres descartável: bloqueia `ON_GOING→PENDING` e `CANCELLED→ON_GOING`; permite reenvio idêntico, avanço e cancelamento de estado vivo |
+| `20261224120000_alert_driver_opt_out` | `alert_type += DRIVER_OPT_OUT` | teste: valor válido do enum |
+| `20261224120000_alert_driver_opted_out` | `alert_type += DRIVER_OPTED_OUT` | teste: valor válido do enum |
+| `20261226153000_alert_type_mensageria_operacional` | `alert_type += ` os 5 `MESSAGING_*` | teste: os 5 valores válidos |
+
+`check-migrations-least-privilege` OK (a única `SECURITY DEFINER` do trigger não é exposta);
+`check-crons-deduplicados` e `check-fk-autoria` verdes; migration aplicada 2× no descartável sem erro.
+
+### Por que `status_history_guard` é seguro apesar do CHECK
+
+A migration órfã foi escrita contra o problema de eventos "sem mudança de status" gravando
+`'ON_GOING'` de preenchimento. Esse problema **já foi corrigido na `main` por outro caminho**:
+`lalamove-webhook/index.ts:979` tem o comentário literal "Etapa 130: status REAL do pedido — este
+evento nao muda estado" e grava `podStatusAtual`/`codeStatusAtual`/`editStatusAtual` em vez de
+`ON_GOING`. O CHECK entra como rede de proteção para quem escrever por fora.
+
+O único valor fora do vocabulário é `DRIVER_CHANGED`, gravado por `lalamove-api/index.ts:1293`.
+Ele está na lista do CHECK (`:44`), então não quebra — conferido linha a linha nos quatro
+escritores de `lalamove_status_history` na `main`.
