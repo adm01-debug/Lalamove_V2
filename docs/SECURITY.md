@@ -31,6 +31,13 @@ CREATE POLICY "drivers_select" ON drivers
 FOR SELECT USING (auth.uid() IS NOT NULL);
 ```
 
+### Materialized views
+Materialized view **não aceita** `CREATE POLICY` — `ALTER MATERIALIZED VIEW ... ENABLE ROW LEVEL SECURITY`
+falha. A única defesa é o `GRANT`: se a view carrega dado pessoal, `authenticated` não recebe `SELECT`,
+e o front lê por uma RPC `SECURITY DEFINER` que checa papel com `has_role`.
+Aplicado em `driver_stats_cache` (`driver_name`, `phone`) — ver
+`20261228092000_rpc_driver_stats_manager.sql` e a RPC `driver_stats_manager`.
+
 ## Rate Limiting
 
 ### Webhook:
