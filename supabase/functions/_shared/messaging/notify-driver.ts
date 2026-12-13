@@ -16,6 +16,7 @@ import {
   type MessagingSettings,
   type ReadClient,
 } from "./registry.ts";
+import { STATUS_LIVE } from "../order-status-vocabulary.ts";
 import {
   dispatchDriverMessage,
   planDriverMessage,
@@ -70,8 +71,10 @@ export interface NotifyDriverOptions {
   senders?: ChannelSenders;
 }
 
-/** Status de pedido que contam como "motorista em servico" (Z9). */
-const ACTIVE_ORDER_STATUSES = ["PENDING", "MATCHED", "ON_GOING", "PICKED_UP"];
+/** Status de pedido que contam como "motorista em servico" (Z9).
+ * Lista unica do sistema: sem QUOTED/ASSIGNING_DRIVER/DELIVERING o aviso ao
+ * motorista nunca saia para pedido nesses status. */
+const ACTIVE_ORDER_STATUSES = [...STATUS_LIVE];
 
 const RATE_WINDOW_MS = 10 * 60_000;
 
