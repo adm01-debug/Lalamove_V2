@@ -389,3 +389,37 @@ Os únicos testes órfãos que apontavam para módulos **existentes** na `main` 
 | `lalamove-gateway/rateLimit.test.ts` | erro de tipo | rate limit do gateway | não portável como está: importa `./index.ts` da edge e o tipo do `deno test` da versão corrente não fecha |
 
 Nenhum desses testes foi portado: os dois que passam (`podPreserve`, `liveOrder`) são guardas de fonte e o CI só roda arquivos de edge listados explicitamente em `.github/workflows/ci.yml` — incluí-los é mudança de workflow, que pela regra do dono vai em PR própria.
+
+## Cobertura da varredura: 487 arquivos só nas refs
+
+Fechamento da varredura. A lista de partida compara **todo blob existente em qualquer ref** com o que está na `main` (`git rev-list --objects --all`, filtrando só blobs, contra `git ls-tree -r origin/main`): **2.259 arquivos nas refs, 487 fora da `main`**. Dessas 487, as pastas abaixo somam 400 e cada uma tem veredito; as 87 restantes são as já registradas nas seções anteriores (módulos de edge, módulos de `src`, testes, migrations).
+
+| Grupo | Arquivos | Veredito |
+|---|---|---|
+| `docs/contexto/*` | 300 | snapshot automático de contexto (gerado por script, `scripts/ai-context`); não é código, a `main` tem a pasta viva em `docs/` |
+| `supabase/functions/*` | 35 | seções "Módulos de edge órfãos" e "Testes de edge órfãos" |
+| `supabase/migrations/*` | 34 | 26 já presentes, 5 recuperadas na migration `20261229200000`, 1 registrada como descartada, 2 são desta PR e da #1017 |
+| `src/hooks/*` | 16 | seção "Módulos de `src/` órfãos" + testes abaixo |
+| `src/lib/*` | 9 | abaixo |
+| `src/components/*` | 7 | `SwipeableApprovalCard` recuperado nesta PR; `Header*` são falsos órfãos (vivem em `src/components/layout/`); `GlobalSearchAdvanced`, `AuditReportGenerator` e `hero-metric` com motivo registrado |
+| `src/utils/*` | 4 | `circuitBreaker` recuperado nesta PR; `exportUtils` é falso órfão (vive em `src/lib/`) |
+| `src/pages/*` | 4 | `CacheStatusPage` e `SystemHealthExpandedPage` superados; `PermissionsPage.test.ts` abaixo |
+| demais `src/*` | 6 | abaixo |
+| `supabase/tests/*` | 2 | `retry_job.test.sql` está na #1016; `geo_trigger.test.sql` é a versão anterior de `supabase/tests/geo_functions.test.sql` (a `main` evoluiu o arquivo) |
+| raiz do repo (`lalamove_*`, `.env`, `_tmp_*`, `bun.lock`, `.impeccable/`) | 26 | documentação e levantamento da fase inicial do projeto, fora do repo desde então; `.env` **nunca** entra (segredo); `_tmp_*.json` são rascunhos de sessão de outro agente |
+
+### Decisões desta rodada
+
+| Arquivo órfão | Veredito | Evidência |
+|---|---|---|
+| `src/lib/guardianSignals.ts` (+ teste) | superado | `ordersTable/config.ts:54-77` (`buildOpenAlertsByOrder` + `getGuardianAlert`) usa o alerta aberto do pedido, que é o que o órfão pedia; `__tests__/OrdersTable.test.tsx:92-121` cobre |
+| `src/lib/orderExportRows.ts` (+ teste) | superado | `OrdersPage.tsx:138-171` (Etapa 193) exporta o filtro inteiro com as mesmas colunas em PT-BR, CSV e XLSX |
+| `src/lib/pontualidade.ts` (+ teste) | superado | `src/lib/onTimeRate.ts:1-60` é a fonte única, com `unmeasured` e `rate: null`; testes em `useSLAMetrics`, `useDashboardStats` e `advancedReports/resumos` |
+| `src/hooks/sloCalculo.ts` (+ teste) | superado | `useSLOMetrics.ts:154-174` (`availabilityPercent`/`failureRatePercent` com `Math.min`) + `useSLOAvailability.test.ts` — mesma correção de disponibilidade negativa |
+| `src/hooks/useEstadoChaveEmail.ts` (+ teste) | recuperado na **#1017** | a branch `claude/feat-aviso-chave-email-261214-2000` traz o hook, o teste, o painel de Segurança e a migration que cria `alertas_email_sem_chave()` |
+| `src/pages/PermissionsPage.test.ts` | **portado em parte** | era o `permissionKey.test.ts` da `main` mais um caso: o separador `-` do UUID não pode ser o separador da chave. Esse caso foi trazido para `src/lib/permissionKey.test.ts` (6 testes verdes) |
+| `src/services/errorMonitoring.test.ts` | superado | `errorMonitoring.ts:92-96` já exige `session.access_token` antes de gravar; o teste ainda espera o caminho REST direto (`/rest/v1/runtime_error_logs`), que hoje é a RPC `upsert_runtime_error` |
+| `src/__tests__/accessibility.spec.ts` | superado | `e2e/a11y.e2e.ts` (Etapa 134) faz axe em 6 telas com `@axe-core/playwright`, que é a dependência instalada; o órfão usava `axe-playwright`, que não está no `package.json` |
+| `src/__tests__/improvements-validation.test.tsx` | descartado com motivo | reimplementa as funções **dentro do próprio teste** (`getQueryClient`, `hasRequiredRole`) e testa as cópias, não o código do app — não protege nada |
+| `docs/REPORT_AUDITORIA_ENTERPRISE.md` | não portado | relatório de 14/05/2026 com status que já não corresponde ao código (diz MFA parcial, hoje há `mfa_sessions_auditoria` e `privilegedRoutesMfa`); os pendentes que lista são app mobile e chat, fora deste repositório |
+| testes órfãos de hooks com import quebrado (`useAlertSettings`, `useAnalyticsData`, `useLalamoveQuota`, `useMapSettings`, `useOfflineStorage`, `permissionKey`, `privilegedRoutesMfa`) | testes de módulos que não existem na `main` | cada um cobre um módulo da sua seção de origem; onde o módulo foi superado, o teste também — e onde foi recuperado (`useOfflineStorage`), o teste veio junto |
