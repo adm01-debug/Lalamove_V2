@@ -34,3 +34,21 @@ BEGIN
     RAISE EXCEPTION 'authenticated sem EXECUTE em cache_view_count — cache_status quebraria';
   END IF;
 END $$;
+-- -----------------------------------------------------------------------------
+-- Coerencia com a UI: `/cache-monitoring` exige `manager` (src/App.tsx:173), mas a
+-- policy de `cache_refresh_log` so liberava `admin`. Com a view rodando como quem
+-- consulta, `manager` -- que ja abria a tela -- passaria a ver tudo vazio. A policy
+-- passa a valer para admin OU manager; `operator`/`viewer`/motorista continuam sem
+-- acesso, que e o objetivo do fechamento.
+--
+-- Reversao: recriar a policy somente com `has_role(auth.uid(), 'admin')`.
+-- -----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "Admins read cache refresh log" ON public.cache_refresh_log;
+CREATE POLICY "Admins e managers leem cache refresh log"
+  ON public.cache_refresh_log
+  FOR SELECT
+  TO authenticated
+  USING (
+    public.has_role(auth.uid(), 'admin'::public.app_role)
+    OR public.has_role(auth.uid(), 'manager'::public.app_role)
+  );
