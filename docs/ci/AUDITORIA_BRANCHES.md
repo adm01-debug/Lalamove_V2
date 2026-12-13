@@ -294,21 +294,43 @@ cruzei com `git grep` na `main`. Resultado:
 | Situação | Quantas | Quais |
 |---|---|---|
 | Conteúdo já na `main` por outro caminho | 26 | `20261122013423_geo_match_confidence`, `20261122131000_geo_route_replan_and_eta_delay`, `20261123190000_revoke_anon_geo_rpcs` (blob idêntico), `20261128160000_geo_evaluate_tracking_vars`, `20261128170000_reverter_auto_admin_em_massa`, `20261128180000_alertas_seguranca_enfileiram_notificacao`, `20261128200000_geo_blocks_baseline`, `20261128203000_job_queue_remove_policies_2025`, `20261129000000_guarda_authenticated_full_access`, `20261129010000_drop_public_view_alert_configs`, `20261129020000_process_job_queue_conta_tentativa`, `20261129160000_padroniza_usage_ratio_percentual`, `20261130120000_edge_secrets_resend` (PR #1017), `20261130130000_driver_evaluations_failure_rate_percentual` (`20261204190000`), `20261130140000_lalamove_quota_percentual`, `20261130150000_mfa_sessions_auditoria`, `20261130160000_tracking_events_fks` (`20261208100000`), `20261201000000_rotate_tokens_cron` (`20261206180000`), `20261201120000_decide_driver_approval_rpc` (`20261208090000_aprovacao_motorista_transacional`), `20261201130000_geo_tracking_status_vocabulary` (PR #1015), `20261207120000_mfa_auditoria_corrigida`, `20261208120000_geo_tracking_insert_old_guard`, `20261228140000_email_has_account` (PR #1014), `20261228150000_geo_status_live_vocabulary`, `20261228160000_retry_job_manual` (PR #1016), `20261228230000_webhook_events_retencao_e_contador` (retenção em `20261220090000`; o contador por janela e o índice único dela foram superados por `lalamove-webhook/signatureAggregate.ts:1-21`, registrado em `docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md:204`) |
-| Recuperadas nesta PR | 5 | num arquivo só: `20261229200000_recupera_migrations_orfas.sql` (abaixo) |
-| Descartada | 0 | nenhuma saiu sem incorporação ou recuperação |
+| Recuperadas nesta PR | 4 | num arquivo só: `20261229200000_recupera_migrations_orfas.sql` (abaixo) |
+| Superada (mesmo alerta, grafia que a `main` não adotou) | 1 | `20261224120000_alert_driver_opted_out`: `DRIVER_OPTED_OUT` duplica o `DRIVER_OPT_OUT` da `20261222090000`, que é o valor que `job-worker/index.ts:260` entrega pelo enum. Recuperar a grafia morta deixaria uma opção de `alert_type` que nunca casa com `alert_configurations` |
+| Descartada sem incorporação | 0 | nenhuma saiu sem incorporação ou recuperação |
 
-### As 5 recuperadas (`20261229200000_recupera_migrations_orfas.sql`)
+### As 4 recuperadas (`20261229200000_recupera_migrations_orfas.sql`)
 
 | Origem | O que faz | Verificação |
 |---|---|---|
 | `20261201140000_status_history_guard` | CHECK `lalamove_status_history_status_vocabulary` (NOT VALID) — a coluna virou `text` em `20261122120100:55-64` e ficou sem vocabulário | Postgres descartável: aceita `ON_GOING`, rejeita `PIXELADO`; 2ª aplicação idempotente |
 | `20261201150000_lalamove_orders_status_transition_guard` | trigger `trg_guard_order_status_transition` — estado final imutável e não-regressão da ordem dos estados | Postgres descartável: bloqueia `ON_GOING→PENDING` e `CANCELLED→ON_GOING`; permite reenvio idêntico, avanço e cancelamento de estado vivo |
 | `20261224120000_alert_driver_opt_out` | `alert_type += DRIVER_OPT_OUT` | teste: valor válido do enum |
-| `20261224120000_alert_driver_opted_out` | `alert_type += DRIVER_OPTED_OUT` | teste: valor válido do enum |
 | `20261226153000_alert_type_mensageria_operacional` | `alert_type += ` os 5 `MESSAGING_*` | teste: os 5 valores válidos |
+
+O bloco `opted_out` foi removido do arquivo depois que o job `Deno Contract Tests` reprovou
+(`alert_type sem entrada em ALERT_TYPES: DRIVER_OPTED_OUT`): o guarda `job-worker/alert-types.test.ts`
+varre todas as migrations e exige que cada valor de `alert_type` exista em `ALERT_TYPES`; como a `main`
+usa `DRIVER_OPT_OUT`, o valor duplicado seria um enum morto. No lugar do bloco ficou o comentário com
+o motivo. `deno test --allow-all job-worker/` → **67 passed / 0 failed**.
 
 `check-migrations-least-privilege` OK (a única `SECURITY DEFINER` do trigger não é exposta);
 `check-crons-deduplicados` e `check-fk-autoria` verdes; migration aplicada 2× no descartável sem erro.
+
+### Arquivos recuperados ajustados para as guardas atuais da `main`
+
+Código recuperado de ref antiga entra desatualizado em relação às guardas que a `main` ganhou depois.
+Dois guardas reprovaram o código do `SwipeableApprovalCard` e foram corrigidos no arquivo, não relaxados:
+
+| Guarda | Reprovação | Correção no arquivo recuperado |
+|---|---|---|
+| `src/__tests__/a11y-estatica.test.ts` (etapas 129/130/131) | `text-[10px]` em 3 pontos (rótulos de estatística e badges de risco) | trocado por `text-xs` (12 px), o mínimo da guarda |
+| `src/__tests__/perf-img-lazy.test.ts` (etapa 502) | `<img>` da foto do motorista sem `width`/`height`/`loading`/`decoding` | `width={48} height={48} loading="lazy" decoding="async"` |
+
+`performance-budget.json` → `total-assets` subiu de 2030 para 2036 KB. Motivo medido, não presumido:
+o CI da PR mediu **2033,6 KB gzip** (build local: 2027,9 KB) com `circuitBreaker`, `SwipeableApprovalCard`
+e `useOfflineStorage` de volta; a folga anterior era 1 KB de medição + 0,5 KB de ruído, insuficiente para
+os ~4 KB de código recuperado. Teto = 2033,6 + 1 + 0,5. É afrouxamento de guarda de CI, registrado aqui
+de propósito: quem revisar deve confirmar que 4 KB é o custo real das funcionalidades devolvidas.
 
 ### Por que `status_history_guard` é seguro apesar do CHECK
 
@@ -398,7 +420,7 @@ Fechamento da varredura. A lista de partida compara **todo blob existente em qua
 |---|---|---|
 | `docs/contexto/*` | 300 | snapshot automático de contexto (gerado por script, `scripts/ai-context`); não é código, a `main` tem a pasta viva em `docs/` |
 | `supabase/functions/*` | 35 | seções "Módulos de edge órfãos" e "Testes de edge órfãos" |
-| `supabase/migrations/*` | 34 | 26 já presentes, 5 recuperadas na migration `20261229200000`, 1 registrada como descartada, 2 são desta PR e da #1017 |
+| `supabase/migrations/*` | 34 | 26 já presentes, 4 recuperadas na migration `20261229200000`, 1 superada (registrada acima), 2 são desta PR e da #1017 |
 | `src/hooks/*` | 16 | seção "Módulos de `src/` órfãos" + testes abaixo |
 | `src/lib/*` | 9 | abaixo |
 | `src/components/*` | 7 | `SwipeableApprovalCard` recuperado nesta PR; `Header*` são falsos órfãos (vivem em `src/components/layout/`); `GlobalSearchAdvanced`, `AuditReportGenerator` e `hero-metric` com motivo registrado |
