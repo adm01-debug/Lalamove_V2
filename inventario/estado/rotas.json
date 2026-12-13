@@ -513,13 +513,13 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "driver_stats_manager",
         "refresh_cache_view",
         "upsert_runtime_error"
       ],
       "tabelas": [
         "cache_status",
         "delivery_metrics_cache",
-        "driver_stats_cache",
         "hourly_metrics_cache"
       ],
       "imports_quebrados": []
