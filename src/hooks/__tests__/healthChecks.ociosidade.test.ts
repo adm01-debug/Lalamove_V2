@@ -63,8 +63,8 @@ describe('checkCache', () => {
     state.lastOrderUpdate = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
     state.cacheStatus = {
       data: [
-        { view_name: 'driver_stats', is_stale: false },
-        { view_name: 'vehicle_telemetry', is_stale: false },
+        { view_name: 'driver_stats', is_stale: false, last_refresh: new Date().toISOString() },
+        { view_name: 'vehicle_telemetry', is_stale: false, last_refresh: new Date().toISOString() },
       ],
       error: null,
     };
@@ -75,8 +75,8 @@ describe('checkCache', () => {
   it('view de cache desatualizada deixa degradado', async () => {
     state.cacheStatus = {
       data: [
-        { view_name: 'driver_stats', is_stale: true },
-        { view_name: 'vehicle_telemetry', is_stale: false },
+        { view_name: 'driver_stats', is_stale: true, last_refresh: new Date(Date.now() - 3 * 3600 * 1000).toISOString() },
+        { view_name: 'vehicle_telemetry', is_stale: false, last_refresh: new Date().toISOString() },
       ],
       error: null,
     };
@@ -84,4 +84,28 @@ describe('checkCache', () => {
     expect(r.status).toBe('degraded');
     expect(r.message).toContain('1 de 2');
   });
-});
+
+  it('cache_status sem permissão não passa por saudável', async () => {
+    // Sem nenhuma linha legível o painel diria "0 views atualizadas · N registros",
+    // o que soa saudável. RLS de cache_refresh_log (admin) é o caso real.
+    state.cacheStatus = { data: [], error: null };
+    const r = await checkCache();
+    expect(r.status).toBe('degraded');
+    expect(r.message).toContain('vazio');
+  });
+
+  it('perfil sem permissão em cache_refresh_log não acusa cache vencido', async () => {
+    // security_invoker + RLS admin: last_refresh vem null e is_stale vem true.
+    // Sem refresh conhecido, frescor é desconhecido — não é degradação.
+    state.cacheStatus = {
+      data: [
+        { view_name: 'driver_stats_cache', is_stale: true, last_refresh: null },
+        { view_name: 'delivery_metrics_cache', is_stale: true, last_refresh: null },
+        { view_name: 'hourly_metrics_cache', is_stale: true, last_refresh: null },
+      ],
+      error: null,
+    };
+    const r = await checkCache();
+    expect(r.status).toBe('ok');
+    expect(r.message).toContain('indisponível para este perfil');
+  });});
