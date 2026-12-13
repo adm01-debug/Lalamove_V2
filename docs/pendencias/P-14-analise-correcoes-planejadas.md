@@ -1,6 +1,6 @@
 ﻿# P-14 · Análise exaustiva: funcionalidades e correções planejadas vs. implementadas
 
-**Status:** CONCLUÍDO (2026-11-21) — veredito: **100% do planejado V2 implementado; 2 correções de processo pendentes (branch protection e Sentry)**
+**Status:** CONCLUÍDO (2026-11-21) — veredito: **100% do planejado V2 implementado; 1 correção de processo pendente (Sentry)**. Atualizado em 12/12/2026: **branch protection está ativa** em `main` — 10 required checks, `enforce_admins: true`, `allow_force_pushes: false`, `allow_deletions: false` (medido em `gh api repos/adm01-debug/Lalamove_V2/branches/main/protection`); a linha abaixo era de 21/11 e ficou desatualizada.
 **Origem:** pedido do dono "todas as funcionalidades planejadas para o sistema foram implementadas? faça uma analise exaustiva, vasculhe todos os docs de planos e tb de correções"
 **Escopo:** V2 (parceira do Lalamove). Complementa a P-12 (que cruzou os docs de plano); esta cruza os **docs de correções/auditoria** contra o código real.
 
@@ -68,7 +68,7 @@
 Ambos são correções de processo/infraestrutura — **não** são funcionalidades faltantes. Nenhum trabalho de agente ficou órfão ou perdido.
 
 ## Conclusão
-Plano e correções estão 100% verificados contra código + banco vivo. As duas pendências reais são baratas e conhecidas (branch protection: ativar na UI do GitHub; Sentry: integração de SDK). Nenhuma funcionalidade planejada ficou sem implementar; nenhuma correção planejada ficou sem aplicar (exceto as 2 de processo acima).
+Plano e correções estão 100% verificados contra código + banco vivo. A pendência real que resta é o Sentry (integração de SDK); branch protection foi ativada (ver Status). Nenhuma funcionalidade planejada ficou sem implementar; nenhuma correção planejada ficou sem aplicar (exceto as 2 de processo acima).
 
 ## Verificação
 - Todas as evidências acima são `git grep`/`git show` na árvore do main `a614869` + query no Supabase produção (2026-11-21, após aplicar P-13). Nenhum item foi marcado como feito sem evidência de arquivo.

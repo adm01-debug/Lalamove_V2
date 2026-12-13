@@ -9,7 +9,10 @@
 | 1 | P-04 Rotacionar JWT_SECRET no painel | único resíduo ativo da era pré-rotação: as chaves `anon`/`service_role` legacy ainda valem até **2036**. Rotacionar é **seguro** — crons e edges usam o `sb_secret` do Vault, nenhum dos 21 crons assina JWT (verificado 2026-12-07) | ação do dono (painel; sem endpoint na Management API) |
 | 2 | P-10 Scripts chaves legacy | decidido: manter; nada a executar | — |
 
-> **Fila técnica vazia.** P-15 fechado em 2026-12-07: migration aplicada, 16 configurações no banco, tela
+> **Fila técnica vazia.** Em 2026-12-12 reconferido no ambiente real: `cron.job` tem **26 jobs ativos** com
+> **3.423 execuções `succeeded` e 0 falhas nas últimas 24h**; `public` tem **93 tabelas, 0 sem RLS** (3 com RLS
+> ligado e sem policy, que é deny-all correto: `geo_cache`, `lalamove_uapi_sessions`, `lalamove_uapi_statement_item`);
+> `main` protegida por 10 required checks. P-15 fechado em 2026-12-07: migration aplicada, 16 configurações no banco, tela
 > com edição de destinatários e switch de escalonamento funcionando. O que falta é decisão de operação
 > (preencher destinatário e ligar o switch), não código.
 
