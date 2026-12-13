@@ -46,8 +46,15 @@ Caso servido: `public.cache_status` (migration `20261228120000`) lia `cache_refr
 Depois do `security_invoker`, quem não é admin recebe o join nulo; por isso a UI trata
 `last_refresh IS NULL` como **frescor desconhecido**, não como cache vencido.
 
-Materialized view **não** aceita `security_invoker`: o controle é `REVOKE`/`GRANT` (ver `docs/SECURITY.md`
-da PR de motoristas) mais consumo via RPC.
+### Materialized views
+Materialized view **não aceita** `CREATE POLICY` — `ALTER MATERIALIZED VIEW ... ENABLE ROW LEVEL SECURITY`
+falha. A única defesa é o `GRANT`: se a view carrega dado pessoal, `authenticated` não recebe `SELECT`,
+e o front lê por uma RPC `SECURITY DEFINER` que checa papel com `has_role`.
+Aplicado em `driver_stats_cache` (`driver_name`, `phone`) — ver
+`20261228092000_rpc_driver_stats_manager.sql` (cria a RPC `driver_stats_manager`) e
+`20261228092100_driver_stats_cache_encerra_grant.sql` (revoga o `SELECT` de
+`authenticated` depois que o front já lê pela RPC — em duas etapas para não derrubar
+`/cache-monitoring` no intervalo entre aplicar o banco e o deploy).
 
 ## Funções `SECURITY DEFINER`
 

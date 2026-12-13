@@ -131,6 +131,20 @@ export type functions_t = {
         }
         Returns: undefined
       }
+      driver_stats_manager: {
+        Args: { p_limit?: number; p_metrica?: string }
+        Returns: {
+          avg_rating: number | null
+          cached_at: string | null
+          cancelled_deliveries: number | null
+          completed_deliveries: number | null
+          driver_id: string
+          driver_name: string | null
+          last_delivery_at: string | null
+          phone: string | null
+          total_deliveries: number | null
+        }[]
+      }
       end_order_tracking: {
         Args: { p_order_id: string; p_reason?: string }
         Returns: number

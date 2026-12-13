@@ -118,6 +118,11 @@ GET /v3/orders/3443169998154191792:
 
 Toda requisição exige autenticação via HMAC SHA256. **Nenhum endpoint é público.**
 
+> **Sessão UAPI (token de parceiro):** fica em `lalamove_uapi_sessions` e é lida só pela edge `lalamove-uapi`
+> com `SUPABASE_SERVICE_ROLE_KEY`, via `get_active_uapi_token()`. Desde a migration `20261228130000` a RPC
+> tem `EXECUTE` apenas para `service_role` — antes qualquer usuário logado conseguia ler `access_token` e
+> `refresh_token` pelo PostgREST.
+
 ### Cabeçalhos obrigatórios
 
 | Header | Valor | Descrição |
