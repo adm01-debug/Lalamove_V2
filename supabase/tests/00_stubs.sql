@@ -7,6 +7,12 @@
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
+-- Papeis de API do Supabase. Existem aqui para que os GRANT/REVOKE das funcoes
+-- carregadas em 01_functions.sql (ex.: retry_job) possam ser exercitados.
+DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
 -- auth.uid() existe no Supabase; aqui devolve NULL (nenhum usuario logado no teste).
 CREATE SCHEMA IF NOT EXISTS auth;
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;

@@ -129,6 +129,71 @@ BEGIN
   RETURN v_job_id;
 END; $$;
 
+-- mark_job_failed <- 20261122120200_job_queue_system.sql
+CREATE OR REPLACE FUNCTION public.mark_job_failed(p_job_id uuid, p_error_message text, p_error_stack text DEFAULT NULL)
+RETURNS boolean LANGUAGE plpgsql SET search_path = public AS $$
+DECLARE v_job record; v_backoff integer;
+BEGIN
+  SELECT * INTO v_job FROM job_queue WHERE id=p_job_id AND status IN ('PROCESSING','PENDING');
+  IF NOT FOUND THEN RETURN false; END IF;
+  v_job.attempts := v_job.attempts + 1;
+  IF v_job.attempts >= v_job.max_attempts THEN
+    UPDATE job_queue SET status='FAILED', attempts=v_job.attempts, error_message=p_error_message,
+      error_stack=p_error_stack, completed_at=now(), updated_at=now() WHERE id=p_job_id;
+  ELSE
+    v_backoff := POWER(2, v_job.attempts)::integer;
+    UPDATE job_queue SET status='PENDING', attempts=v_job.attempts, error_message=p_error_message,
+      error_stack=p_error_stack, next_retry_at = now() + (v_backoff || ' seconds')::interval, updated_at=now()
+      WHERE id=p_job_id;
+  END IF;
+  RETURN true;
+END; $$;
+
+-- retry_job <- 20261228160000_retry_job_manual.sql
+CREATE OR REPLACE FUNCTION public.retry_job(p_job_id uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $fn$
+DECLARE
+  v_status text;
+BEGIN
+  IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN
+    RETURN jsonb_build_object('retried', false, 'reason', 'sem_permissao');
+  END IF;
+
+  SELECT status INTO v_status FROM public.job_queue WHERE id = p_job_id;
+  IF NOT FOUND THEN
+    RETURN jsonb_build_object('retried', false, 'reason', 'nao_encontrado');
+  END IF;
+
+  -- Job em andamento nao e reenviado: duplicaria o trabalho do job-worker.
+  IF v_status NOT IN ('FAILED', 'CANCELLED') THEN
+    RETURN jsonb_build_object('retried', false, 'reason', 'em_andamento', 'status', v_status);
+  END IF;
+
+  UPDATE public.job_queue
+     SET status        = 'PENDING',
+         attempts      = 0,
+         error_message = NULL,
+         error_stack   = NULL,
+         completed_at  = NULL,
+         next_retry_at = now(),
+         updated_at    = now()
+   WHERE id = p_job_id;
+
+  RETURN jsonb_build_object('retried', true, 'status', 'PENDING');
+END;
+$fn$;
+
+COMMENT ON FUNCTION public.retry_job(uuid) IS
+  'Reenvio manual da tela Fila de Jobs: reinicia job FAILED/CANCELLED (attempts=0) para PENDING. So admin.';
+
+REVOKE ALL ON FUNCTION public.retry_job(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.retry_job(uuid) TO authenticated, service_role;
+
+
 -- geo_evaluate_tracking <- 20261122131000_geo_eta_delay.sql
 CREATE OR REPLACE FUNCTION public.geo_evaluate_tracking()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
@@ -604,4 +669,8 @@ BEGIN
   DELETE FROM login_attempts WHERE email = lower(p_email);
 END;
 $$;
+
+-- privilegios de retry_job (REVOKE/GRANT reais da migration)
+REVOKE ALL ON FUNCTION public.retry_job(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.retry_job(uuid) TO authenticated, service_role;
 

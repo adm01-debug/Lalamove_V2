@@ -477,6 +477,7 @@ export type functions_t = {
           enqueued_route: number
         }[]
       }
+      retry_job: { Args: { p_job_id: string }; Returns: Json }
       rollup_contract_version_usage: {
         Args: { p_retention_days?: number }
         Returns: Json
