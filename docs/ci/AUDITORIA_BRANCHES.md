@@ -348,3 +348,23 @@ O módulo é o vocabulário de status das etapas 126-130. A migration `202611221
 Recuperado como `supabase/functions/_shared/order-status-vocabulary.ts` (conteúdo original, cabeçalho de rastreabilidade) e ligado nos dois consumidores: `notify-driver.ts` passa a usar `STATUS_LIVE` e `bitrix24-sync` usa `bitrixStageFor`, que devolve `null` quando não há mapeamento nem padrão conhecido para o chamador não mexer na etapa.
 
 Verificado: `deno check` verde nos três arquivos; `deno test supabase/functions/_shared/messaging/` → 181 passed / 0 failed (inclui os 6 novos casos de `__tests__/orderStatusVocabulary.test.ts`: os três status novos contam como pedido vivo, entram nos gatilhos geo certos, encerrados ficam fora, `bitrixStageFor` preserva etapa com `null` e mapeamento cadastrado vence o padrão); `deno test supabase/functions/bitrix24-spa-sync/` → 17 passed / 0 failed.
+
+## Módulos de `src/` órfãos (só nas refs)
+
+Os 12 arquivos de `src/` que existiam em branch e nunca chegaram à `main`, com a evidência de cada veredito. Critério: o **nome do componente/hook não existe na `main`** nem existe equivalente funcional em outro arquivo.
+
+| Arquivo órfão | Linhas | Situação | Evidência na `main` |
+|---|---|---|---|
+| `hooks/navigationHistory.ts` + `hooks/NavigationHistoryProvider.tsx` | 41 + 35 | superado | `hooks/navegacaoProviders.tsx:11` `NavigationHistoryProvider`, ligado em `App.tsx:155` e usado por `useNavigationHistory.test.tsx` |
+| `hooks/useApprovalActionsEnhanced.ts` | 97 | superado | `ApprovalsPage.tsx:31` usa `useApprovalAchievements` de `useAchievementsSystem.tsx`; o wrapper ainda importava `useApprovalActions` de `usePendingApprovals` (módulo que não existe) e chamava `useAchievementsContext()` fora de escopo |
+| `hooks/useGlobalSearch.ts` | 191 | superado | busca é `CommandPaletteEnhanced` (`App.tsx:12,141`), que já agrupa resultado por tipo; um segundo ponto de busca seria regressão de UX |
+| `lib/authLockout.ts` | 30 | superado | `login-guard/index.ts:1-15` é a mesma ideia executada no servidor (IP de `x-forwarded-for`, valor do corpo ignorado); `useLoginLockout.ts:60,92` chama a edge |
+| `components/debug/AuditReportGenerator.tsx` | 35 | descartado com motivo | o próprio arquivo se declara *placeholder* e o botão faz `alert("PDF generation triggered...")` — não é funcionalidade, é esqueleto de teste de CI |
+| `components/ui/hero-metric.tsx` | 293 | descartado com motivo | nenhuma referência a `hero-metric`/`HeroMetric` em nenhuma ref do repositório: componente sem consumidor e sem origem de dados |
+| `pages/CacheStatusPage.tsx` | 239 | superado | `pages/CacheMonitoringPage.tsx` já usa `useCacheViews` + `useCachedStats` e tem rota |
+| `pages/SystemHealthExpandedPage.tsx` | 322 | superado | `pages/SystemHealthPage.tsx:5` usa `useSystemHealthExpanded` e ocupa `/system-health` (`App.tsx:170`) |
+| `components/layout/header/{HeaderNotifications,HeaderSearch,HeaderUser}.tsx` | — | **falso órfão** | esses arquivos existem em `src/components/layout/` na `main`; a ref antiga tinha a estrutura em subpasta `header/` (divisão da etapa 108). Comparar por caminho, não por nome |
+| `utils/exportUtils.ts` | 142 | **falso órfão** | o módulo da `main` é `src/lib/exportUtils.ts`, usado por 8 páginas (ex.: `ReportsPage.tsx:2`) |
+| `src/components/approvals/SwipeableApprovalCard.tsx`, `src/utils/circuitBreaker.ts`, `src/hooks/useOfflineStorage.ts` | — | recuperados | PR #1013 (mergeado na `main` por `84cb1cc6`) |
+
+Os únicos testes órfãos que apontavam para módulos **existentes** na `main` (`useLalamoveQuota.test.ts`, `useMapSettings.test.ts`, `useAlertSettings.test.ts`, `permissionKey.test.ts`, `PermissionsPage.test.ts`) já têm arquivo equivalente em `__tests__/` na `main`; os demais (`useAnalyticsData.test.ts`, `useJobQueue.test.ts`, `privilegedRoutesMfa.test.ts`, `errorMonitoring.test.ts`, `accessibility.spec.ts`) importam apenas caminhos inexistentes.
