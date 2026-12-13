@@ -20,6 +20,15 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsFor } from "../_shared/cors.ts";
 import {
+  errorResponse,
+  parseJsonBody,
+  resolveContractVersion,
+  validateContract,
+} from "../_shared/contract.ts";
+import { contractSchemaResponse } from "../_shared/describe.ts";
+import { getSchema } from "../_shared/schemas.ts";
+import { trackContractUsage } from "../_shared/telemetry.ts";
+import {
   clientIp,
   createLimiter,
   MAX_EMAIL_PER_WINDOW,
@@ -44,22 +53,30 @@ Deno.serve(async (req: Request): Promise<Response> => {
   // primeira origem e quebrava o preview da Vercel.
   const cors = corsFor(req);
 
+  const contractRes = contractSchemaResponse(req, "password-reset-request");
+  if (contractRes) return contractRes;
+
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return new Response(null, { status: 405, headers: cors });
 
   const ip = clientIp(req.headers);
 
-  let body: { email?: unknown };
-  try {
-    body = await req.json();
-  } catch {
-    return new Response(JSON.stringify({ error: "Corpo inválido" }), {
-      status: 400,
-      headers: { ...cors, "Content-Type": "application/json" },
-    });
-  }
+  const version = resolveContractVersion(req);
+  trackContractUsage("password-reset-request", version);
 
-  const email = normalizeEmail(body.email);
+  const parsedBody = await parseJsonBody(req, version);
+  if (!parsedBody.ok) return errorResponse(parsedBody, cors);
+
+  const validation = validateContract(
+    getSchema("password-reset-request", version),
+    parsedBody.value,
+    version,
+  );
+  if (!validation.ok) return errorResponse(validation, cors);
+
+  // O schema já normaliza (trim + lowercase); o `normalizeEmail` continua
+  // como rede de segurança do que é gravado e contado no rate limit.
+  const email = normalizeEmail((validation.data as { email: string }).email);
   if (!email) {
     return new Response(JSON.stringify({ error: "E-mail inválido" }), {
       status: 400,

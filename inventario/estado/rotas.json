@@ -892,7 +892,9 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "password-reset-request"
+      ],
       "rpcs": [],
       "tabelas": [],
       "imports_quebrados": []
