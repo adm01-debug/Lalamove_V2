@@ -223,7 +223,7 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
 - [x] 039 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado — onda 1 — Média
   > Os dois triggers passam a fazer `RETURNING id` + `add_job('notification', …, 9|7, …)`; corrige também a escala do `usage_ratio` (0-100, não 0-1). PR #451 (DDL, aguarda o dono).
 - [x] 040 — Fila de aprovação de reset de senha não tem produtor: a única policy de INSERT exige usuário logado, mas o fluxo é pré-login — onda 1 — Média
-  > Edge pública `password-reset-request` (+ RPC `email_has_account`) grava a solicitação com service_role; sempre responde 202. PR #452 (DDL + edge nova, aguarda o dono).
+  > Edge pública `password-reset-request` (+ RPC `email_has_account`) grava a solicitação com service_role; sempre responde 202. A PR #452 foi fechada sem merge (nada disso chegou à main, ver QA-040 em `docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md`); refeito na PR #1014 — edge, `verify_jwt = false` em `config.toml`, formulário `/forgot-password` chamando a edge e a migration `20261228140000_email_has_account.sql` (DDL, aguarda o dono).
 - [x] 041 — geo_blocks: tabela usada pelo front não é criada por nenhuma migration, não tem ENABLE RLS nem policy de SELECT no repo, e quebra o banco descartável — onda 1 — Média
   > Nenhuma das 216 migrations criava `geo_blocks` (drift de sync Lovable): 20260108144121:228 abortava com
   > `relation public.geo_blocks does not exist` em banco novo. Migration `20261128200000_geo_blocks_baseline.sql`

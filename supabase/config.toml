@@ -201,6 +201,13 @@ verify_jwt = false
 [functions.passkey-login]
 verify_jwt = true
 
+# Produtor da fila password_reset_requests: chamado por /forgot-password, onde
+# ainda nao existe sessao — dai verify_jwt = false. Grava com service_role,
+# responde igual exista ou nao a conta (sem enumeracao) e limita por IP e por
+# e-mail no proprio codigo.
+[functions.password-reset-request]
+verify_jwt = false
+
 # Rotacao de tokens, operacao administrativa (admin/manager no codigo).
 [functions.rotate-tokens]
 verify_jwt = true
