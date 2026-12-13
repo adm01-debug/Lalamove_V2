@@ -225,3 +225,24 @@ apagado, e o veredito registra onde a regra vive hoje.
 | `src/lib/guardianSignals.ts` (`5a480296`) | `isStalled`, `stalledMinutes`, `isOffRoute`, `guardianAlert` | superado — `ordersTable/config.ts:65-78` (`getGuardianAlert`) emite os selos Motorista Parado / Desvio de Rota / Falta POD lendo o **alerta aberto**, que é a mesma correção de M-046 (não comparar tolerância configurada), com contraprova em `OrdersTable.test.tsx:92` |
 | `src/hooks/sloCalculo.ts` (`542b168b`) | `calcularDisponibilidade`, `calcularTaxaFalha` | superado — `useSLOMetrics.ts:157-166` (`availabilityPercent`/`failureRatePercent`) já limita falhas a requisições e mantém `frontendErrors` fora do denominador, coberto por `useSLOAvailability.test.ts` (A-044) |
 | `src/__tests__/improvements-validation.test.tsx` (`0caf360e`) | — | descartado com razão — o arquivo testa a si mesmo: declara `const getQueryClient = () => ...` e `const hasRequiredRole = ...` dentro do próprio teste e valida esses mocks, sem importar nenhum módulo de produção |
+### Testes de edge ausentes na `main` (varredura de 14/12)
+
+132 caminhos `supabase/functions/**/*.test.ts` aparecem em alguma ref; 118 estão na
+`main`. Os 14 restantes, um a um:
+
+| Arquivo na ref | Veredito |
+| --- | --- |
+| `_shared/order-status.test.ts` | renomeado — vive como `_shared/orderStatus.test.ts` |
+| `lalamove-api/vehicleType.test.ts` | renomeado — vive como `_shared/vehicleType.test.ts` |
+| `test-notification/recipients.test.ts` | renomeado — vive como `send-notification/recipients.test.ts` |
+| `check-driver-alerts/limiares.test.ts` | renomeado — vive como `check-driver-alerts/thresholds.test.ts` |
+| `check-driver-alerts/liveOrder.test.ts` | descartado com razão — o arquivo **replica** `function pedidoVivo(status)` dentro do próprio teste e valida esse clone; não importa o fonte. A regra (M-053) vive em `_shared/orderStatus.ts` e no filtro de `check-driver-alerts/index.ts` |
+| `check-driver-alerts/rule-config.test.ts` | superado — `_shared/alert-rule.test.ts` cobre a mesma regra consolidada ("a linha do canal da regra vence, em qualquer ordem") |
+| `evaluate-driver/persistencia.test.ts` | causa raiz já corrigida — `saveEvaluation` na `main` desestrutura `error` e loga (comentário no próprio código), e o dado crítico (risco no motorista) usa `throw` em `driverUpdateError`. O retorno booleano da ref não tem consumidor e a guarda de nomes divergiu (`blockAlertError`/`approvalQueueError` não existem) |
+| `evaluate-driver/score.test.ts` | obsoleto — `score.ts`/`applyRuleBonus` não existem; a soma integral da regra está inline em `evaluate-driver/index.ts` (`ruleBonus += score_impact`) |
+| `lalamove-api/no-content-status.test.ts` | superado — `cancel-204.test.ts` cobre a mesma causa raiz (204 com corpo) e inclui `change-driver` |
+| `lalamove-api/service-type.test.ts` | superado — `_shared/vehicleType.test.ts` cobre "LALAGO (padrão da tela) não derruba mais o insert" e o CHECK dos 14 tipos |
+| `lalamove-gateway/rateLimit.test.ts` | **não portar** — a ref exige `usageRatio === 90` (percentual). O contrato vigente é fração 0-1 desde a etapa 205: `_shared/lalamove-rate-limits.ts:15`, trigger `>= 0.95` (`20260723132258`) e UI `* 100` (`LalamoveQuotaPage.tsx:285`), coberto por `useLalamoveQuota.test.ts:100` |
+| `lalamove-webhook/podPreserve.test.ts` | obsoleto — replica `mergeEvent` localmente; o webhook da `main` não trata POD (`pod_url` só existe em `src/`) |
+| `new-device-alert/ordem-cliente.test.ts` | superado — `_shared/contract-catch-scope.test.ts` barra a mesma classe de defeito de forma global |
+| `password-reset-request/rules.test.ts` | pertence à PR #1014 |
