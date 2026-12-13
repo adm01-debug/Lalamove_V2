@@ -9,9 +9,13 @@
 -- `authenticated`. Materialized view nao aceita policy de RLS, entao a saida e
 -- tirar o grant do papel e servir pelo caminho que sabe checar papel.
 --
--- Correcao: RPC `driver_stats_manager`, `SECURITY DEFINER`, com a mesma checagem
--- `has_role` usada em `listar_operadores_mensagem`, e `SELECT` revogado de
--- `authenticated`. `service_role` (edge/refresh) continua com acesso a MV.
+-- Correcao em duas etapas (esta e a 1a):
+--   A) cria a RPC `driver_stats_manager` (`SECURITY DEFINER`, mesma checagem
+--      `has_role` de `listar_operadores_mensagem`) e o front passa a ler por ela,
+--      SEM revogar nada -- assim nada quebra enquanto o codigo novo nao esta em
+--      producao;
+--   B) `20261228092100_driver_stats_cache_encerra_grant.sql` revoga o `SELECT`
+--      de `authenticated` na MV, depois que o front novo ja esta no ar.
 --
 -- As outras duas MVs de metricas (`delivery_metrics_cache`, `hourly_metrics_cache`)
 -- ficam como estao: so tem agregado (contagem e valor por dia/hora), sem dado
@@ -69,21 +73,20 @@ REVOKE ALL   ON FUNCTION public.driver_stats_manager(text, integer) FROM PUBLIC,
 GRANT EXECUTE ON FUNCTION public.driver_stats_manager(text, integer) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.driver_stats_manager(text, integer) TO service_role;
 
--- O front nao le mais a MV direto; quem precisa dela e o refresh e as edges.
-REVOKE ALL   ON TABLE public.driver_stats_cache FROM PUBLIC, anon, authenticated;
-GRANT SELECT ON TABLE public.driver_stats_cache TO service_role;
+-- A revogacao do `SELECT` de `authenticated` na MV NAO acontece aqui: ela fica
+-- para `20261228092100_driver_stats_cache_encerra_grant.sql`, aplicada depois que
+-- esta versao do front (que ja usa a RPC) esta em producao. Revogar nesta mesma
+-- migration derrubaria o painel `/cache-monitoring` no intervalo entre aplicar o
+-- banco e o deploy do front.
 
--- Falha alto (e desfaz) se o dado pessoal continuar alcancavel sem papel.
+-- Falha alto (e desfaz) se a RPC nao tiver ficado utilizavel pelo painel.
 DO $$
 BEGIN
-  IF has_table_privilege('authenticated', 'public.driver_stats_cache', 'SELECT') THEN
-    RAISE EXCEPTION 'authenticated ainda le driver_stats_cache direto';
-  END IF;
   IF NOT has_function_privilege('authenticated', 'public.driver_stats_manager(text, integer)', 'EXECUTE') THEN
     RAISE EXCEPTION 'authenticated perdeu a RPC driver_stats_manager; o painel de cache pararia';
   END IF;
-  IF has_table_privilege('anon', 'public.driver_stats_cache', 'SELECT') THEN
-    RAISE EXCEPTION 'anon ainda le driver_stats_cache';
+  IF has_function_privilege('anon', 'public.driver_stats_manager(text, integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'anon nao pode executar driver_stats_manager';
   END IF;
 END;
 $$;
