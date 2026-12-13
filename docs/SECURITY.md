@@ -31,6 +31,21 @@ CREATE POLICY "drivers_select" ON drivers
 FOR SELECT USING (auth.uid() IS NOT NULL);
 ```
 
+### Views e materialized views:
+View comum roda com o privilégio do **owner** (`postgres`), o que anula a RLS das tabelas que ela lê.
+Toda view nova que atravessa uma tabela com RLS precisa nascer com `security_invoker`:
+
+```sql
+CREATE VIEW public.minha_view WITH (security_invoker = true) AS ...;
+-- view que já existe:
+ALTER VIEW public.minha_view SET (security_invoker = true);
+```
+
+Caso servido: `public.cache_status` (migration `20261228120000`) lia `cache_refresh_log`, cuja policy é
+"somente `has_role(auth.uid(), 'admin')`" — e entregava `last_refresh`/`row_count` a qualquer autenticado.
+Depois do `security_invoker`, quem não é admin recebe o join nulo; por isso a UI trata
+`last_refresh IS NULL` como **frescor desconhecido**, não como cache vencido.
+
 ### Materialized views
 Materialized view **não aceita** `CREATE POLICY` — `ALTER MATERIALIZED VIEW ... ENABLE ROW LEVEL SECURITY`
 falha. A única defesa é o `GRANT`: se a view carrega dado pessoal, `authenticated` não recebe `SELECT`,

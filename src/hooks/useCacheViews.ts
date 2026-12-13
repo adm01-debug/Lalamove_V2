@@ -59,10 +59,12 @@ export function useCacheStats() {
 
       return (data || []).map((row) => ({
         view_name: row.view_name ?? '',
+        // security_invoker + RLS admin em cache_refresh_log: sem permissão o join
+        // vem nulo e is_stale vira true — não há refresh conhecido para vencer.
         last_refresh: row.last_refresh,
         refresh_duration_ms: row.refresh_duration_ms,
         row_count: row.row_count,
-        is_stale: row.is_stale ?? false,
+        is_stale: row.last_refresh == null ? false : (row.is_stale ?? false),
         status: (row.status ?? 'never_refreshed') as CacheStats['status'],
       }));
     },
