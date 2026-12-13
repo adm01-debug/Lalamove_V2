@@ -192,3 +192,22 @@ Os quadros `dashboard-desktop-light-chromium-linux.png` e
 reforma do dashboard. Versioná-los transformaria `e2e/visual.e2e.ts` em vermelho
 por diferença de layout: baseline se regenera com `--update-snapshots` quando
 houver sessão (`E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD`). Teste e ref documentados.
+
+### Testes de unidade que só existiam nas refs (varredura de 13/12)
+
+375 caminhos `*.test.ts(x)` aparecem em alguma ref; 34 não existem na `main`.
+Triagem um a um:
+
+| Arquivo | Veredito |
+| --- | --- |
+| `src/lib/__tests__/privilegedRoutesMfa.test.ts` | **portado, com correção** — a versão original usava `toContain('requireMFA')`, que aceita `requireMFA={false}` (MFA desligado). O regex agora exige o atributo ativo; contraprova feita nos dois formatos. |
+| `src/utils/__tests__/circuitBreaker.test.ts` | já portado (`029ae947`), byte-idêntico ao blob `cd844aed` |
+| `src/hooks/__tests__/useOfflineStorage.test.ts` | já portado, byte-idêntico ao blob `4c3f44e1` |
+| `src/services/errorMonitoring.test.ts` | **portado e adaptado** — a escrita saiu do `fetch` REST para o RPC `upsert_runtime_error`; o teste trava a guarda `session.access_token` (contraprova: sem ela, 2 dos 3 casos falham) |
+| `src/pages/PermissionsPage.test.ts` | superado — os 5 casos são idênticos aos de `src/lib/permissionKey.test.ts` (a lógica migrou de página para `lib`) |
+| `src/hooks/useAlertSettings.test.ts` | superado — `mapAlertSettings` foi inlinado em `fetchSettings` e o recorte por canal virou `pickAlertRuleRows`, com `src/lib/alertRuleChannel.test.ts` cobrindo os mesmos casos |
+| `src/utils/__tests__/exportUtils.test.ts` | superado — módulo vive em `src/lib/exportUtils.ts`, com teste próprio |
+| `src/hooks/__tests__/{useJobQueue,useOfflineStorage*,useAnalyticsData,permissionKey}.test.ts` | variantes de path: o mesmo arquivo existe na `main` |
+| `_arquivo_local_3dez/src/utils/__tests__/exportUtils.test.ts` | cópia local (`_arquivo_local_3dez`), não é fonte |
+| `supabase/functions/*/…test.ts` | testes de edge que já estão na `main` no caminho vigente (ou, no caso de `password-reset-request/rules.test.ts`, pertencem à PR #1014) |
+
