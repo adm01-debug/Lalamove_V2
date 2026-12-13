@@ -45,7 +45,9 @@ def block(path, name):
 
 FOUNDATION = '20261122130100_geo_foundation.sql'
 JOBQUEUE = '20261122120200_job_queue_system.sql'
-ETA = '20261122131000_geo_eta_delay.sql'
+# Etapa 246 (PR #537): o corpo vigente do trigger saiu da 20261122131000 para a
+# versao que fecha o vocabulario de status (PENDING na coleta, DELIVERING na entrega).
+ETA = '20261228150000_geo_status_live_vocabulary.sql'
 # Lockout de login (etapa 184): as duas RPCs que o front chama e o reset de sucesso.
 LOCKOUT = '20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql'
 # Etapa 234: versao canonica (ACTIVE/ENDED) do encerramento de tracking.
