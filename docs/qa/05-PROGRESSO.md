@@ -24,11 +24,20 @@ Total: **300 etapas** · 79 aguardam aprovação humana.
     Correção do achado: eram **11** arquivos, não 10 — o `.docx` carregava a credencial dentro do zip e
     o grep original não leu arquivos compactados. `lalamove_suplemento_v2.docx` e
     `lalamove_documentacao_completa.md.pdf` conferidos e limpos (streams descomprimidos e por fragmento).
+  - **Lacuna fechada em 13/12/2026 — PR [#1000](https://github.com/adm01-debug/Lalamove_V2/pull/1000).**
+    O guarda listava `.docx` em `EXTENSOES` mas pulava o arquivo em `varrer()`
+    (`if (arquivo.endsWith('.docx')) continue;`, com o comentário "o binário não é decodificado como utf-8;
+    o formato textual já cobre os casos"). Isso é falso e é exatamente o vetor do vazamento original: a
+    credencial estava **dentro do zip** do `lalamove_documentacao_completa.docx`. Agora `lerZipTexto()`
+    infla as entradas `*.xml/*.rels` com `node:zlib` (sem depender de `unzip` na máquina/CI), `.xlsx` e
+    `.pptx` entraram em `EXTENSOES`, e a violação aponta `arquivo:entrada:linha`. Evidência:
+    `node --test scripts/ci/check-repo-secrets.unit.mjs` → 9/9 pass (4 casos novos, com os containers
+    montados por zip sintético); `node scripts/ci/check-repo-secrets.mjs` no repo real → exit 0.
+    A alínea anterior desta nota citava `check-bundle-secrets.mjs` varrendo `*.md/*.json/*.html/*.py` da
+    raiz: nome errado — esse escopo é do `check-repo-secrets.mjs` e já estava coberto desde 05/12.
   - **NÃO feito, segue aberto:** (a) a etapa 001 (rotação da chave e do segredo no painel da Lalamove) —
     o dono optou por postergar; enquanto não rotacionar, quem já copiou do histórico público continua
-    com acesso à conta Lalamove e consegue forjar webhook; (b) a extensão do
-    `scripts/ci/check-bundle-secrets.mjs` para varrer `*.md/*.json/*.html/*.py` da raiz, que era a parte
-    de "travar reincidência" desta etapa — fora do pedido "só apaga".
+    com acesso à conta Lalamove e consegue forjar webhook.
 - [x] 003 — O repositório está PÚBLICO no GitHub, com credenciais de produção no histórico — onda 1 — Crítica
   - **Concluída em 05/12/2026.** Repositório agora `"private": true` (`gh api repos/adm01-debug/Lalamove_V2`), baseline do guard atualizado (`scripts/ci/github-settings-baseline.json`).
   - **Trade-off obrigatório:** no plano Free do GitHub, repositório privado **não tem** secret scanning, push protection nem alerta de senha vazada — `PATCH .../security_and_analysis[secret_scanning]` responde `422 "Secret scanning is not available for this repository"`, `GET secret-scanning/alerts` → 404. Antes era público e ganhava o secret scanning de graça. A proteção de reincidência passou a ser exclusivamente o `scripts/ci/check-repo-secrets.mjs` no job `security` (bloqueia merge) + `scripts/pre-commit-secrets.sh`. Dependabot alerts segue ativo (0 alertas).

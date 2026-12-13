@@ -1067,14 +1067,15 @@ enquanto houver seis fontes de verdade (N11), qualquer correção de breadcrumb 
 - Benefícios: acessibilidade que não tem teste volta em 2 sprints — o patch global (N21) é prova disso.
 - Evidência: 8 testes verdes; remover o foco no `h1` deixa vermelho.
 
-### 116 — [T] Checklist WCAG 2.2 da navegação na PR
+### 116 — [T] Checklist WCAG 2.2 da navegação na PR ✅
 - Descrição: adicionar ao `.github/PULL_REQUEST_TEMPLATE.md` um bloco curto para PRs que tocam navegação:
   2.4.1, 2.4.3, 2.4.4, 2.4.5, 2.4.7, 2.4.8, 2.4.11, 3.2.3, 3.2.4, 2.5.8 — marcado só com evidência. 🔒 (mexe em
   arquivo de `.github/`)
 - Exemplo prático: `- [ ] 2.4.3 Ordem de foco verificada (como: …)`.
 - Benefícios: transforma os critérios em verificação de rotina em vez de auditoria anual.
-- Evidência: template atualizado; a primeira PR de navegação seguinte traz o bloco preenchido.
-
+- **Evidência (verificado em 13/12/2026):** o bloco `## Acessibilidade da navegação (WCAG 2.2)` já está em
+  `.github/PULL_REQUEST_TEMPLATE.md` com os 10 critérios e a instrução de marcar só com evidência. Etapa
+  fechada; a primeira PR de navegação seguinte traz o bloco preenchido.
 ## Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)
 
 ### 117 — [F] `NewOrderDialog` virar wizard declarado em 4 passos

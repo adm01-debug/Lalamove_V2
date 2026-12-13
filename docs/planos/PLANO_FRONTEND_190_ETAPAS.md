@@ -278,7 +278,16 @@ string → 422. Chamadores do front já tratam qualquer não-2xx igual (`if (err
 ### 40 — [E] Versionamento: `v2` como padrão e `v1` com sunset (D5) 🔒
 - [ ] Na data de sunset: `DEFAULT_VERSION = 'v2'` (`contract.ts:20`), `v1` sai de `SUPPORTED_VERSIONS` e passa a responder `UNSUPPORTED_VERSION` (422) com `Link` para o guia; antes disso, aviso aos integradores (n8n, Bitrix) registrado em `docs/API_CONTRACTS.md`.
 - **Evidência:** `contract_usage` sem `v1` nos 7 dias anteriores; teste `v1 → UNSUPPORTED_VERSION` verde.
-
+- **Medição de 13/12/2026 — a premissa NÃO é satisfeita, não executar.** Consulta em produção
+  (`contract_version_usage`, últimos 7 dias): **`v1` = 11.014 chamadas em 9 contratos**, `v2` = 0. Os
+  maiores consumidores são `check-driver-alerts` (4.304), `new-device-alert` (4.241), `escalate-alerts`
+  (1.747), `job-worker` (203), `lalamove-api` (202), `lalamove-token-refresh` (147), `rotate-tokens` (147),
+  `geo-gateway` (22) e `send-notification` (1) — todos com `last_seen_at` de 12–13/12/2026.
+  `DEFAULT_VERSION` segue `v1` e `v1` está em `DEPRECATED_VERSIONS` com `sunsetDate` 2026-12-31, então
+  toda chamada sem header já recebe os headers `Warning: 299` e `Sunset`. Trocar o default agora obrigaria
+  9 integrações a migrar no mesmo dia e derrubaria o que ninguém migrou. **Condição para reabrir:** duas
+  semanas seguidas com `v1` = 0, ou migração explícita de cada contrato acima registrada em
+  `docs/API_CONTRACTS.md`.
 ### 41 — [E] Rota de descoberta `GET /functions/v1/<edge>?contract=schema` ✅
 - [x] Helper `describeContract(name)` que devolve o JSON Schema de v1/v2, versão default e deprecação, servido por `GET <edge>?contract=schema`.
   **Entregue por outra via:** o helper vive em `_shared/describe.ts` (não em `contract.ts`) com conversor próprio `zodToJsonSchema` — sem `zod-to-json-schema`, para não acrescentar dependência. As regras de validação (`min`, `max`, `uuid`) vão em `rules` em vez de virarem constraints do schema. O ponto de entrada é `contractSchemaResponse(req, name)`, já chamado por **30 edges**.
