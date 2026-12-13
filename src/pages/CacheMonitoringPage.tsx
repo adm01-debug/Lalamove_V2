@@ -6,7 +6,9 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Progress } from '@/components/ui/progress';
 import { QueryState } from '@/components/ui/query-state';
 import { useCacheStats, useCacheViews, useRefreshCache, CacheView } from '@/hooks/useCacheViews';
-import { useCachedStats, useDashboardSummary } from '@/hooks/useCachedStats';
+import { useCachedStats, useDashboardSummary, useTopDrivers } from '@/hooks/useCachedStats';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -43,12 +45,34 @@ function getStatusLabel(status: string): string {
   }
 }
 
+type MetricaTop = 'total_deliveries' | 'avg_rating';
+
+const METRICAS_TOP: { value: MetricaTop; label: string }[] = [
+  { value: 'total_deliveries', label: 'Mais entregas' },
+  { value: 'avg_rating', label: 'Melhor avaliação' },
+];
+
+/** Valor exibido ao lado do nome, conforme a métrica escolhida no seletor. */
+function valorDaMetrica(valor: number, metrica: MetricaTop): string {
+  if (metrica === 'avg_rating') {
+    return valor > 0 ? `${valor.toFixed(1)} ★` : 'sem nota';
+  }
+  return `${valor} entregas`;
+}
+
 export function CacheMonitoringPage() {
   const { data: stats, isLoading: statsLoading, isError: statsFailed, error: statsError, refetch } = useCacheStats();
   const { data: views, isLoading: viewsLoading } = useCacheViews();
   const { data: cachedData } = useCachedStats();
   const summary = useDashboardSummary();
   const refreshCache = useRefreshCache();
+  // Ranking do card "Motoristas no Cache": a metrica e escolhida aqui e resolvida
+  // no banco (`useTopDrivers`), entao trocar de metrica nao recarrega a pagina.
+  const [metricaTop, setMetricaTop] = useState<MetricaTop>('total_deliveries');
+  const { data: topDrivers = [] } = useTopDrivers(metricaTop, 5);
+  // Rede de seguranca: sem o ranking (papel sem acesso ou falha da RPC), o card
+  // cai na lista por total de entregas que ele ja mostrava antes.
+  const rankingMotoristas = topDrivers.length > 0 ? topDrivers : null;
 
   const isLoading = statsLoading || viewsLoading;
 
@@ -247,19 +271,43 @@ export function CacheMonitoringPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Motoristas no Cache</CardTitle>
-            <CardDescription>{cachedData.driverStats.length} motoristas cacheados</CardDescription>
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <CardTitle className="text-base">Motoristas no Cache</CardTitle>
+                <CardDescription>{cachedData.driverStats.length} motoristas cacheados</CardDescription>
+              </div>
+              <Select value={metricaTop} onValueChange={(v) => setMetricaTop(v as MetricaTop)}>
+                <SelectTrigger className="h-8 w-[150px] text-xs" aria-label="Métrica do ranking de motoristas">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {METRICAS_TOP.map((m) => (
+                    <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {cachedData.driverStats.slice(0, 5).map((driver) => (
-                <div key={driver.id} className="flex justify-between text-sm">
-                  <span title={driver.name} className="truncate flex-1">{driver.name}</span>
-                  <span className="text-muted-foreground">{driver.total_deliveries} entregas</span>
-                </div>
-              ))}
+              {rankingMotoristas
+                ? rankingMotoristas.map((driver) => (
+                    <div key={driver.id} className="flex justify-between text-sm">
+                      <span title={driver.name} className="truncate flex-1">{driver.name}</span>
+                      <span className="text-muted-foreground">{valorDaMetrica(driver.metric_value, metricaTop)}</span>
+                    </div>
+                  ))
+                : cachedData.driverStats.slice(0, 5).map((driver) => (
+                    <div key={driver.id} className="flex justify-between text-sm">
+                      <span title={driver.name} className="truncate flex-1">{driver.name}</span>
+                      <span className="text-muted-foreground">{driver.total_deliveries} entregas</span>
+                    </div>
+                  ))}
               {cachedData.driverStats.length === 0 && (
                 <p className="text-sm text-muted-foreground">Nenhum motorista no cache.</p>
+              )}
+              {!rankingMotoristas && cachedData.driverStats.length > 0 && (
+                <p className="text-xs text-muted-foreground">Ranking indisponível; lista por total de entregas.</p>
               )}
             </div>
           </CardContent>
