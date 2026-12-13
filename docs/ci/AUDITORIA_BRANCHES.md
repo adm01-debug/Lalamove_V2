@@ -368,3 +368,24 @@ Os 12 arquivos de `src/` que existiam em branch e nunca chegaram à `main`, com 
 | `src/components/approvals/SwipeableApprovalCard.tsx`, `src/utils/circuitBreaker.ts`, `src/hooks/useOfflineStorage.ts` | — | recuperados | PR #1013 (mergeado na `main` por `84cb1cc6`) |
 
 Os únicos testes órfãos que apontavam para módulos **existentes** na `main` (`useLalamoveQuota.test.ts`, `useMapSettings.test.ts`, `useAlertSettings.test.ts`, `permissionKey.test.ts`, `PermissionsPage.test.ts`) já têm arquivo equivalente em `__tests__/` na `main`; os demais (`useAnalyticsData.test.ts`, `useJobQueue.test.ts`, `privilegedRoutesMfa.test.ts`, `errorMonitoring.test.ts`, `accessibility.spec.ts`) importam apenas caminhos inexistentes.
+
+## Testes de edge órfãos (só nas refs)
+
+12 arquivos de teste de `supabase/functions` que nunca chegaram à `main`. Foi rodado cada um contra o código atual (copiado para o diretório de origem como `__orfao__*.test.ts`, rodado com `deno test --allow-read --allow-env --allow-net` e removido em seguida). Falhar aqui não significa perda: significa que o teste exige um **nome de variável ou de função** que a `main` resolveu de outro jeito. O que importa é se a propriedade que ele protege existe.
+
+| Teste órfão | Resultado | Propriedade que ele protege | Situação na `main` |
+|---|---|---|---|
+| `evaluate-driver/persistencia.test.ts` | 2 falhas | `saveEvaluation` confere `error` antes de logar sucesso; updates de risco conferem `error` | atendida: `evaluate-driver/index.ts:698-704` (erro antes do log), `:588-589` (`driverUpdateError` **lança**), `:619-621` (`queueError`), `:635-647` (`approvalAlertError`) |
+| `check-driver-alerts/limiares.test.ts` | 2 falhas | limiar da tela vence o padrão da tabela; a linha de regra é sempre a mesma | atendida: `index.ts:41-48` (`warning_minutes`/`critical_minutes` com `DEFAULT_STOPPED_*`), `_shared/alert-rule.ts` (`ALERT_RULE_CHANNEL = "in_app"`) |
+| `check-driver-alerts/rule-config.test.ts` | falha | regra do alerta não é sobrescrita por linha de outro canal | atendida: `_shared/alert-rule.ts` é o mesmo módulo, com o canal `in_app` como precedência |
+| `evaluate-driver/score.test.ts` | falha | bônus da regra soma integral e o score para em 10 | atendida: `evaluate-driver/index.ts:559-562` |
+| `lalamove-api/service-type.test.ts` | falha | `serviceType` nunca vira valor fora do enum/CHECK | atendida: `_shared/vehicleType.ts` (`toVehicleTypeEnum`, `toServiceTypeColumn`), usado em `index.ts:855` |
+| `lalamove-api/no-content-status.test.ts` | falha | 204 do provedor não vira 500 depois do efeito | atendida: `lalamove-api/index.ts:1422-1430` + `cancel-204.test.ts` |
+| `lalamove-api/vehicleType.test.ts` | 1 ok / 1 falha | derivação moto/carro/van/caminhão | atendida: `_shared/vehicleType.ts:43` (`toVehicleTypeEnum`) |
+| `_shared/order-status.test.ts` | falha | vocabulário único de status | **era perda real**: recuperado em `_shared/order-status-vocabulary.ts` e ligado nos dois consumidores (ver seção anterior) |
+| `new-device-alert/ordem-cliente.test.ts` | 1 ok / 1 falha | sem `RESEND_API_KEY` a requisição inválida responde 422, não 500 | atendida: `new-device-alert/index.ts:56` valida antes, `:66-80` devolve 503 declarado antes de construir o cliente (`:82`) |
+| `lalamove-webhook/podPreserve.test.ts` | 3 ok | POD preservado na atualização de status | atendida (o teste passa contra a `main`) |
+| `check-driver-alerts/liveOrder.test.ts` | 2 ok | alerta só em pedido vivo | atendida (o teste passa contra a `main`) |
+| `lalamove-gateway/rateLimit.test.ts` | erro de tipo | rate limit do gateway | não portável como está: importa `./index.ts` da edge e o tipo do `deno test` da versão corrente não fecha |
+
+Nenhum desses testes foi portado: os dois que passam (`podPreserve`, `liveOrder`) são guardas de fonte e o CI só roda arquivos de edge listados explicitamente em `.github/workflows/ci.yml` — incluí-los é mudança de workflow, que pela regra do dono vai em PR própria.
