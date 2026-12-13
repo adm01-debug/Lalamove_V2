@@ -92,3 +92,54 @@ cobertas por PRs revisados.
 As branches não foram apagadas por esta sessão. Apagá-las é uma decisão de
 higiene separada e reversível (o GitHub mantém o SHA acessível por um tempo),
 mas o conteúdo já está íntegro na `main`.
+
+## Revisão 2026-12-13 — "sem consumidor" não é obsolescência
+
+A auditoria acima respondeu **"o conteúdo está duplicado?"**. A regra do dono do
+produto é outra: código sem consumidor é **trabalho de agente que parou no meio** —
+termina-se e liga-se, não se apaga. Cada uma das 5 exclusões da `#645` foi
+reconferida por dependência real (imports do arquivo contra a árvore da `main`) e
+por documento de regra que cite o arquivo:
+
+| Arquivo | Veredito | Evidência |
+|---|---|---|
+| `src/utils/circuitBreaker.ts` | **perda real — restaurado e ligado** | `docs/agentes/regras-dominio.md:83` afirma que "chamada externa passa por `src/utils/circuitBreaker.ts`". A `main` não tinha o arquivo: a regra existia sem implementação. Restaurado com mensagem em pt-BR, erro tipado `CircuitBreakerOpenError` e `isFailure` (erro de negócio 4xx não abre o circuito). Ligado em `src/lib/lalamove-api.ts` — `callLalamoveGateway` é o funil único de todas as chamadas ao gateway Lalamove, agora envolvido por `withCircuitBreaker` (5 falhas / 30s, um circuito por `target`). Teste: `src/utils/__tests__/circuitBreaker.test.ts`. |
+| `src/components/approvals/SwipeableApprovalCard.tsx` | **perda real — restaurado e ligado** | `ApprovalsPage` só renderizava `ApprovalCard` (sem gesto); o swipe existia apenas no dashboard (`ApprovalQueue.tsx:191-221`). Restaurado e ligado em mobile via `useIsMobile()`; desktop continua com `ApprovalCard`. Todas as dependências já existiam na `main` (`RiskScoreGauge`, `UrgencyRing`/`PriorityBadge`/`UrgencyIndicator`, `riskLevelFromScore`, `Card variant="glass"`, `Button size="icon-sm"`). |
+| `useApprovalActionsEnhanced.ts` | coberto | `ApprovalsPage.tsx:102,126,134` já usa `useApprovalAchievements` + `onApprovalSuccess`/`onRejectionSuccess`. |
+| `useOfflineStorage.ts` | parcial — bloqueado por dependência | Único dos cinco que exige pacote novo: `import { openDB, IDBPDatabase } from 'idb'` (`useOfflineStorage.ts:2`), ausente do `package.json`. Fila offline de mutações (`approve`/`reject`/`dismiss`/`update` com retries) é funcionalidade de campo, não experimento: recuperar do ref `arquivo/2026-12-03/automation-inventario-estado` e ligar exige decisão explícita de dependência. |
+| `AuditReportGenerator.tsx` (`src/components/debug/`) | obsoleto | Nunca foi funcional: `alert("PDF generation triggered. In a CI environment, this would use a tool like 'md-to-pdf'.")` com comentários "placeholder"/"In a real environment". Não gera arquivo nenhum. |
+| `CompactApprovalCard` (segundo export do `SwipeableApprovalCard.tsx`) | coberto | É a "compact version for lists"; o papel já é entregue por `ApprovalQueue.tsx:191-221` (`SwipeableListItem` + `ApprovalCard showActions={false}`). Restaurar criaria duas linhas compactas concorrentes. |
+
+### Defeito no Filtro 1 deste documento
+
+`git diff "origin/main:$f" "origin/<branch>:$f"` só considera arquivos que
+existem **nos dois lados**. Arquivo que existe na branch e **não existe** na
+`main` não entra na conta — foi exatamente por isso que os 5 arquivos acima
+aparecem como "sem consumidor" em vez de "removidos do produto". O filtro correto
+para essa classe é o do conjunto de objetos:
+
+```bash
+git rev-list --objects origin/main | cut -d' ' -f1 | sort > /tmp/main-objs
+git ls-tree -r origin/<branch> | cut -f1 | sort -u > /tmp/branch-blobs
+comm -13 /tmp/main-objs /tmp/branch-blobs   # blobs que nunca existiram na main
+```
+
+Rodado em 2026-12-13 sobre **949 refs** (138 branches remotas, 813 tags, 12
+locais) contra os **16.055 objetos** da `main`: 480 refs tinham blob ausente,
+720 blobs distintos. Desses, 345 eram arquivos com caminho inexistente na `main`
+e 336 tinham linhas novas em arquivo existente; o restante (39) era subconjunto.
+A triagem por símbolo exportado cobriu os casos ambíguos (`normalizedScore`,
+`alertSuffix`, `vehicleTypeFor`, `describeOrderChanges`, `exportToExcel`,
+`CacheStatusPage`, `SystemHealthExpandedPage`, `hero-metric`): todos têm
+equivalente mais novo na `main` (`EnhancedMetricCard` em
+`DashboardHeroSection.tsx` cobre `hero-metric` com sparkline e comparação).
+
+### Snapshots visuais das telas internas
+
+Os quadros `dashboard-desktop-light-chromium-linux.png` e
+`orders-desktop-light-chromium-linux.png` existem em
+`refs/autosave/claude/feat-testes-visuais-261209-1450` (e na tag
+`arquivo/20261216/feat-testes-visuais-261209-1450`), mas são **anteriores** à
+reforma do dashboard. Versioná-los transformaria `e2e/visual.e2e.ts` em vermelho
+por diferença de layout: baseline se regenera com `--update-snapshots` quando
+houver sessão (`E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD`). Teste e ref documentados.

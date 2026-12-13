@@ -35,6 +35,8 @@ import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
 import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
+import { SwipeableApprovalCard } from '@/components/approvals/SwipeableApprovalCard';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { qk } from '@/lib/queryKeys';
 import { useHighlightParam } from '@/hooks/useHighlightParam';
 import { useHighlightScroll } from '@/hooks/useHighlightScroll';
@@ -114,6 +116,7 @@ export function ApprovalsPage() {
   const { approveMutation, rejectMutation, whitelistMutation, blacklistMutation } =
     useApprovalActions();
   const { onApprovalSuccess, onRejectionSuccess } = useApprovalAchievements();
+  const isMobile = useIsMobile();
   useApprovalRealtime();
 
   const isProcessing =
@@ -401,14 +404,25 @@ export function ApprovalsPage() {
                         layout
                         exit={{ opacity: 0, x: -50, transition: { duration: 0.3 } }}
                       >
-                        <ApprovalCard
-                          approval={approval}
-                          onApprove={handleApprove}
-                          onReject={handleReject}
-                          onWhitelist={handleWhitelist}
-                          onBlacklist={handleBlacklist}
-                          isProcessing={isProcessing}
-                        />
+                        {isMobile ? (
+                          <SwipeableApprovalCard
+                            approval={approval}
+                            onApprove={handleApprove}
+                            onReject={handleReject}
+                            onWhitelist={handleWhitelist}
+                            onBlacklist={handleBlacklist}
+                            isProcessing={isProcessing}
+                          />
+                        ) : (
+                          <ApprovalCard
+                            approval={approval}
+                            onApprove={handleApprove}
+                            onReject={handleReject}
+                            onWhitelist={handleWhitelist}
+                            onBlacklist={handleBlacklist}
+                            isProcessing={isProcessing}
+                          />
+                        )}
                       </motion.div>
                     ))}
                   </AnimatePresence>
