@@ -1,4 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { LedgerTab } from './messagingSettings/LedgerTab';
 import { MetricasTab } from './messagingSettings/MetricasTab';
 import { OptoutsTab } from './messagingSettings/OptoutsTab';
@@ -8,6 +9,10 @@ import { TemplatesTab } from './messagingSettings/TemplatesTab';
 import { UsageTab } from './messagingSettings/UsageTab';
 
 export default function MessagingSettingsPage() {
+  // UX-154: a aba aberta vive na URL (`?aba=`), para o F5 e o link copiado
+  // reabrirem a mesma secao em vez de voltar sempre para a primeira.
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'provedores', ['provedores', 'custo', 'metricas', 'rotas', 'templates', 'optouts', 'ledger'] as const);
+
   return (
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -19,7 +24,7 @@ export default function MessagingSettingsPage() {
         </div>
       </div>
 
-      <Tabs defaultValue="provedores" className="space-y-4">
+      <Tabs value={aba} onValueChange={setAba} className="space-y-4">
         <TabsList className="flex flex-wrap h-auto">
           <TabsTrigger value="provedores">Provedores</TabsTrigger>
           <TabsTrigger value="custo">Uso e custo</TabsTrigger>
