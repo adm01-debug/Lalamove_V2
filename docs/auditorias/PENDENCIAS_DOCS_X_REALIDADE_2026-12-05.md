@@ -30,19 +30,19 @@
   - Evidência: PR #622 mergeada. PR #497 (texto do AGENTS.md) fechada sem merge. AGENTS.md:87-88 ainda diz 'CI da main está verde desde 21/11/2026'. gh api actions/runs da main: o CI/CD do commit 891b607 terminou em failure, e os últimos ~25 runs são failure ou cancelled. Quem falha é o job 'Deno Edge Function I/O Integration Tests': '37 passed | 2 failed', nos testes external-db-bridge/index.test.ts:218 e :229.
   - Falta: Corrigir ou isolar os 2 testes do external-db-bridge que rodam contra a produção. Trocar a frase de estado do AGENTS.md:87-88 pelo comando que mede o estado.
   - **Resolvido**: PR #918 mergeada em 11/12/2026 (`state=MERGED`, `mergedAt=2026-12-11T03:23:12Z`). Os 6 testes de integração do `external-db-bridge` ficaram opt-in (`index.test.ts:34`, `const SKIP_INTEGRATION = Deno.env.get("EXTERNAL_DB_INTEGRATION") !== "1"`), então o job deixou de falhar por deriva do deploy. Diagnóstico registrado: o 401 responde corpo vazio e o assert exigia `unauthorized`/`error` no corpo. A frase de estado do `AGENTS.md` também mudou: não afirma mais "verde desde 21/11" — agora diz "Não presuma que a `main` está verde — meça antes de mergear, com `gh run list --repo adm01-debug/Lalamove_V2 --branch main --limit 5`, e leia o job que falhou". O documento passou a apontar o comando que mede, que era o que faltava.
-- **[alta] Edge zapp-callback autenticada por HMAC** — ids: MSG-096
+- **[alta] Edge zapp-callback autenticada por HMAC** — ids: MSG-096 — **Resolvido**
   - Evidência: `config.toml:146-147` declara `[functions.zapp-callback]` com `verify_jwt = false` e o comentário de que a verificação é HMAC no corpo.
   - **Resolvido**: `zapp-callback/index.ts:21` importa `verifyCallbackSignature` de `security.ts`, exige o header `x-zapp-signature` (`:76`) e devolve 401 sem detalhe do motivo (`:51`, `:82`). O segredo vem de `ZAPP_CALLBACK_SECRET` (`:36`).
   - Falta: nada neste item.
-- **[alta] Janela anti-replay do webhook de 24 h (retentativas da Lalamove)** — ids: AI-B20
+- **[alta] Janela anti-replay do webhook de 24 h (retentativas da Lalamove)** — ids: AI-B20 — **Resolvido**
   - Evidência: `lalamove-webhook/index.ts:92` recusava entrega com mais de 5 min, o que derruba retentativa legítima da Lalamove e leva à desativação da URL após 10 falhas.
   - **Resolvido**: `WEBHOOK_MAX_AGE_MS` agora é `24 * 60 * 60 * 1000` (`index.ts:82`) e a deduplicação usa `eventIdentity`/`dedupeKey` chaveando por `eventId` (`:102-127`, `:372`) — a retentativa com `timestamp` novo cai na mesma chave e não duplica efeito.
   - Falta: nada neste item.
-- **[alta] requireAdmin em refresh-token e bulk-import do lalamove-uapi** — ids: AI-B9
+- **[alta] requireAdmin em refresh-token e bulk-import do lalamove-uapi** — ids: AI-B9 — **Resolvido**
   - Evidência: As duas ações administrativas do `lalamove-uapi` passaram a exigir papel `admin`.
   - **Resolvido**: `lalamove-uapi/index.ts:1086` barra `bulk-import` e `:1100` barra `refresh-token` com `requireRole(req, ['admin'], corsFor(req))`, o mesmo guarda das ações `set-token` e `token-status`. O `requireRole` de `_shared/auth.ts` é importado em `:13`.
   - Falta: nada neste item.
-- **[alta] Três edges públicas sem autenticação em produção (check-driver-alerts, escalate-alerts, bitrix24-process-queue)** — ids: DT-04
+- **[alta] Três edges públicas sem autenticação em produção (check-driver-alerts, escalate-alerts, bitrix24-process-queue)** — ids: DT-04 — **Resolvido**
   - Evidência: `config.toml` declara as três com `verify_jwt = false` e o comentário de que a autorização real está no código.
   - **Resolvido**: `_shared/dispatcher.ts:43` publica `requireCronCaller`, que recusa 401 sem o Bearer `DISPATCHER_KEY`, e as três edges o chamam logo na entrada do handler: `check-driver-alerts/index.ts:90`, `escalate-alerts/index.ts:46`, `bitrix24-process-queue/index.ts:28`. Coberto por `_shared/dispatcher.test.ts:80` e declarado em `supabase/config.toml`.
   - Falta: nada neste item.
@@ -96,14 +96,14 @@
 - **[media] Limitar e paginar as consultas de motorista e avaliação (useDrivers, useReportData)** — ids: QA-175
   - Evidência: src/hooks/useDrivers.ts:52-57 e src/pages/reports/useReportData.ts:85-90 só trocaram por .limit(5000). O PostgREST corta em max_rows, que no padrão é 1000 (supabase/config.toml não define max_rows). Com isso o corte continua silencioso e o aviso de useDrivers.ts:65 (length >= 5000) nunca dispara. useReportData.ts:75-82 ainda lê lalamove_orders e drivers sem range/limit. O próprio comentário em use
   - Falta: Contar incidentes por motorista no banco (RPC com GROUP BY ou count exact por motorista) em vez de ler linhas. Paginar ou agregar orders e drivers em useReportData. Ajustar o teto do aviso ao max_rows real (1000).
-- **[media] Prazo (timeout) em todas as chamadas a terceiros nos 9 arquivos de integração** — ids: QA-183
+- **[media] Prazo (timeout) em todas as chamadas a terceiros nos 9 arquivos de integração** — ids: QA-183 — **Resolvido**
   - Evidência: Quase tudo recebeu prazo: geo-gateway providers via comPrazo, route-analyzer, geo-admin e bitrix24-process-queue. Mas supabase/functions/bitrix24-sync/index.ts:406-413 (crm.deal.list) continua com fetch sem signal; os únicos AbortSignal.timeout do arquivo estão em :119, :313 e :333. Fora da lista da etapa, também ficaram sem prazo rotate-tokens/index.ts:142, llm-wh/index.ts:73 e lalamove-webhook/i
   - **Resolvido (PR #1056)**: os cinco pontos que faltavam receberam prazo — `bitrix24-sync/index.ts` no `crm.deal.list`, `rotate-tokens/index.ts` no refresh do token, `llm-wh/index.ts` no encaminhamento ao `lalamove-webhook`, e `lalamove-webhook/index.ts` no `send-notification` (`TIMEOUT_CURTO_MS`) e no `evaluate-driver` (`TIMEOUT_MEDIO_MS`). Além disso entrou uma guarda estática, `supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts`, que conta `await fetch(` e `signal:` nos quatro arquivos e falha se algum fetch voltar a nascer sem prazo. Verificado: `deno check` nos 4 arquivos = 0 erro; `deno test` da guarda + `httpTimeout.test.ts` = **5 passed / 0 failed**.
   - Falta: nada neste item.
 - **[media] useSLAMetrics recria o canal realtime a cada render** — ids: QA-223
   - Evidência: src/hooks/useSLAMetrics.ts:197-199 continua `const handleUpdate = useCallback(() => { query.refetch(); }, [query]);`, que é exatamente a causa citada no título (handleUpdate depende do objeto da query). O resultado de useQuery muda de identidade a cada atualização (refetchInterval de 15 s), e useSLAMetricsRealtime (useRealtimeSubscriptions.ts:408-433, deps [onUpdate]) refaz o canal. O corpo da PR 
   - Falta: Trocar a dependência por query.refetch (estável) ou queryClient.invalidateQueries({queryKey:['sla-metrics']}); confirmar pelo log '[SLARealtime] Setting up' uma vez por montagem e corrigir a marcação no 05-PROGRESSO.
-- **[media] Busca de pedidos sem escape: vírgula ou parêntese quebram o filtro (M-123)** — ids: QA-247
+- **[media] Busca de pedidos sem escape: vírgula ou parêntese quebram o filtro (M-123)** — ids: QA-247 — **Resolvido**
   - Evidência: `src/hooks/useRecentOrders.ts:38-39` usa `buildOrdersFilter` de `src/lib/orderSearch.ts`, que hoje envolve o valor em aspas duplas e escapa só `"` e `\` (`escapeFilterValue`, `:33-36`).
   - **Resolvido**: `escapeFilterValue` passou a devolver `"%termo%"` e `buildOrdersFilter` monta `and(or(...),or(...))` quando há mais de uma palavra (E entre termos, OU entre colunas). `src/lib/postgrest.ts:escapeIlike` delega para o mesmo helper, então não há segunda implementação. Coberto por `src/lib/__tests__/orderSearch.test.ts:34-48` e `src/lib/__tests__/postgrest.test.ts:26-30`; o comentário em `orderSearch.ts:28-31` registra a verificação contra o banco em 12/12/2026, quando a barra invertida fora de aspas devolvia PGRST100.
   - Falta: nada neste item.
@@ -208,7 +208,7 @@
 - **[alta] Aprovação de motorista atômica e com registro do autor** — ids: QA-122, PR-533, FE-066 — **Resolvido**
   - Evidência: PR #533 (RPC transacional) fechada sem merge. src/hooks/useApprovalActions.ts:124,167,207,239 grava status, reviewed_at e decision_notes, mas não reviewed_by. Fila e motorista seguem em updates separados.
   - Resolvido (11/12/2026): `useApprovalActions.ts` deixou de fazer dois `update` e passou a chamar as RPCs `aprovar_motorista_da_fila` / `rejeitar_motorista_da_fila` / `classificar_motorista_da_fila` (fila + motorista na mesma transação), com `ALREADY_DECIDED` tratado e desfazer via `showUndoToast`. Prova em produção: as três funções existem em `public` e todas gravam `reviewed_by` (`position('reviewed_by' in pg_get_functiondef(...)) > 0` = true nas três).
-- **[alta] Fallback temporizado WhatsApp→SMS sem consumidor** — ids: QA-147, MSG-090
+- **[alta] Fallback temporizado WhatsApp→SMS sem consumidor** — ids: QA-147, MSG-090 — **Resolvido**
   - Evidência: `grep shouldFallback|resolveChannels|applyQuietHours|suppressionReason` fora dos testes só achava as definições em `_shared/messaging/router.ts:132,172,254,328` — decisões puras sem chamador.
   - **Resolvido**: A opção (a) está implementada e ligada ponta a ponta: `_shared/messaging/fallback.ts:69-101` monta o job `message_fallback` com `dedup_key = message_fallback:<ledgerId>`; `notify-driver.ts:629-655` enfileira quando o WhatsApp saiu sem SMS no mesmo despacho (skip se `smsJaSaiu`); `job-worker/index.ts:1324` executa `processMessageFallback`, que confere o ledger antes de gastar (pula `ja_entregue`, `fallback_ja_enviado` via `fallback_of`, `sms_desligado`, `cedo_demais`, `sem_telefone`) e grava a linha filha. Rodado agora: `deno test _shared/messaging/fallback.test.ts job-worker/message-fallback.test.ts` = **12 passed / 0 failed**.
   - Falta: nada neste item. O cancelamento explícito no `zapp-callback` ficou desnecessário: o guard `ja_entregue` do próprio worker impede o SMS duplicado quando a entrega chega antes do prazo.
@@ -296,7 +296,7 @@
   - Evidência: A policy `audit_log_insert` (`FOR INSERT TO authenticated WITH CHECK (user_id = auth.uid())`, migration `20261126190000:33-40`) deixava qualquer usuário logado forjar trilha de auditoria em nome próprio. Os três produtores reais (`geo_audit_config`, `create_audit_log` service_role-only, edge `geo-admin`) ignoram RLS.
   - **Resolvido**: PR #1034 (`supabase/migrations/20261228141000_audit_log_insert_fechado.sql`) dropa `audit_log_insert` e levanta exceção, revertendo, se sobrar policy de INSERT para `public`/`anon`/`authenticated`. A leitura já estava restrita a admin/manager desde a `20261126190000:42-47`.
   - Falta: A PR é DDL e aguarda o "ok" do dono para o apply. · depende do dono
-- **[alta] Fila de aprovação aceita decisão sobre decisão / desfazer destrava blacklist** — ids: QA-094
+- **[alta] Fila de aprovação aceita decisão sobre decisão / desfazer destrava blacklist** — ids: QA-094 — **Resolvido**
   - Evidência: PR #505 mergeada deixou guardas `.eq('status','PENDING')` em `src/hooks/useApprovalActions.ts`, mas ainda eram dois `update` separados (fila e motorista), sem transação.
   - **Resolvido**: `supabase/migrations/20261208090000_aprovacao_motorista_transacional.sql` cria as RPCs `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila` e `classificar_motorista_da_fila`, que decidem fila e motorista na mesma transação. O hook abandonou os dois updates e chama `supabase.rpc` (`useApprovalActions.ts:32,49`), traduz `ALREADY_DECIDED` (`:17-21`) para não deixar decisão sobre decisão passar silenciosa, e mantém o desfazer via `showUndoToast` (`:145,181,227,262`).
   - Falta: nada neste item.
@@ -307,7 +307,7 @@
   - Evidência: O bloqueio vivia só no cliente e `clear_login_attempts`/`record_failed_login_v2` eram executáveis por `authenticated`/`anon`.
   - **Resolvido**: Duas camadas: (a) `supabase/functions/login-guard` existe e é o caminho do front (`useLoginLockout.ts:27` invoca a edge): o IP vem de `x-forwarded-for` (`login-guard/request.ts`), valor do corpo é ignorado, `verify_jwt = false` em `supabase/config.toml:125-126`; (b) PR #1035 (`supabase/migrations/20261228150000_login_lockout_so_service_role.sql`) revoga `EXECUTE` de `record_failed_login_v2(text, inet, text)` e `clear_login_attempts(text)` para `PUBLIC`/`anon`/`authenticated`, deixa só `service_role` e fecha com bloco `DO` que reverte se sobrar papel de navegador. A `20261219092000` já havia tirado o IP do parâmetro e o `clear` da sessão.
   - Falta: A PR #1035 é DDL e aguarda o "ok" do dono para o apply. O hook de verificação de senha do GoTrue (`hook_password_verification_attempt_enabled=false`) continua no painel do Supabase — configuração de projeto, não código. · depende do dono
-- **[alta] errorMonitoring sem escrita anônima** — ids: FE-008
+- **[alta] errorMonitoring sem escrita anônima** — ids: FE-008 — **Resolvido**
   - Evidência: O padrão ler-somar-gravar via `fetch` REST (`errorMonitoring.ts:73-96`) tinha corrida e deixava `user_id` vir do cliente.
   - **Resolvido**: Existe a RPC SECURITY DEFINER `upsert_runtime_error` (`supabase/migrations/20261219091000_runtime_error_upsert_rpc.sql:15`), com `REVOKE ... FROM PUBLIC, anon` e `GRANT ... TO authenticated` (`:71-72`), que exige sessão (`:40`) e incrementa o contador no banco. O front abandonou o `fetch` e chama `supabase.rpc('upsert_runtime_error', ...)` (`errorMonitoring.ts:64-82`), sem campo `user_id` no payload.
   - Falta: nada neste item.
@@ -315,7 +315,7 @@
   - Evidência: `vercel.json` tem `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS com `preload`, `immutable` em `/assets` e o fallback SPA.
   - **Resolvido**: Todos os headers de segurança estão declarados; a CSP também já está com `report-uri` apontando para a edge viva.
   - Falta: Trocar `Content-Security-Policy` para enforce depois dos 7 dias de report-only (decisão D7). O código não depende disto. · depende do dono
-- **[alta] Testes de autenticação e RBAC** — ids: FE-182
+- **[alta] Testes de autenticação e RBAC** — ids: FE-182 — **Resolvido**
   - Evidência: Faltava o teste do hook `useMFA`: só existia `ProtectedRoute.mfaDefault.test.tsx`.
   - **Resolvido**: `src/hooks/__tests__/useMFA.test.ts` existe na `main` e cobre o hook.
   - Falta: nada neste item.
@@ -687,14 +687,14 @@
 - **[baixa] vite.config.ts com build explícito** — ids: FE-086
   - Evidência: target/sourcemap/chunkSizeWarningLimit/manualChunks presentes (vite.config.ts:13-18). O bloco 'test:' duplicado, que deveria sair, continua em vite.config.ts:29-32 (há vitest.config.ts).
   - Falta: Remover o bloco test do vite.config.ts.
-- **[baixa] Health check sem invocar edge do token Mapbox** — ids: FE-093
+- **[baixa] Health check sem invocar edge do token Mapbox** — ids: FE-093 — **Resolvido**
   - **Resolvido**
   - Evidência: a tela real é `SystemHealthPage.tsx:33`, que usava `useSystemHealthExpanded(30000)` — `useSystemHealth.ts` era órfão (nenhum importador). Cada rodada invocava `get-mapbox-token` (`checkEdgeFunctions`) e `check-external-api` 4x (`checkLalamoveAPI`/`checkBitrix24API`/`checkEvolutionAPI`/`checkMapboxAPI`), que faz probe real: ~120 invocações/hora por aba.
   - Solução (PR #1046, branch `claude/perf-probes-saude-261216-1600`): `comCacheDeSonda` em `healthChecks.ts` — resultado bom vale 5 min, ruim vale 1 min, sonda que lança não é guardada; as 5 sondas externas passam por ele em `useSystemHealthExpanded.ts:36-40`; intervalo padrão 60 s; `useSystemHealth.ts` e `qk.systemHealth` removidos (100% subsumidos por `useSystemHealthExpanded`, que roda os mesmos checks mais cache, fila e as 4 APIs).
   - Verificado: `tsc --noEmit` 0 erro; `healthChecks.probesCache.test.ts` 7 casos provam que a 2ª rodada dentro do TTL não invoca a edge; `error-state` 8 e `queryKeysCentralizadas` 3 verdes.
   - Ressalva: não existe tabela `system_health` no banco (`grep` em `supabase/migrations` = 0), então a alternativa "ler de uma tabela" nunca teve lastro — o cache em memória resolve o custo sem schema novo.
   - Falta: nada neste item.
-- **[baixa] Cabeçalhos de tabela com scope** — ids: FE-123
+- **[baixa] Cabeçalhos de tabela com scope** — ids: FE-123 — **Resolvido**
   - **Resolvido**
   - Evidência: `TableHead` do shadcn já emite `scope="col"` por padrão (`src/components/ui/table.tsx:48`), então toda tabela que usa o componente herda o cabeçalho correto; a matriz de `MatrixTab.tsx:108` usa `<th scope="row">`. O `UapiStatementPanel.tsx:72-75` era o único caso manual e continua válido.
   - Ressalva: `<th>` escrito à mão fora do `TableHead` não ganha o atributo — a varredura encontrou só a matriz, que já está correta.
@@ -704,17 +704,17 @@
   - Evidência: o `CommandDialog` agora renderiza `DialogTitle` e `DialogDescription` `sr-only` (`src/components/ui/command.tsx:36-37`, comentário "Etapa 127"), então o aviso do Radix sumiu em todos os diálogos.
   - Foco depois de excluir: `grep` por `focusReturn|devolverFoco|restaurarFoco` em `src` = **0 resultado**, e nenhum `refocus` após mutação. Não implementado.
   - Falta: devolver o foco ao elemento de origem depois de excluir um item de lista/tabela (hoje o foco cai no `<body>` e o usuário de teclado perde a posição). Baixa prioridade: nenhuma tela bloqueia.
-- **[baixa] aria-live em toasts e loaders** — ids: FE-128
+- **[baixa] aria-live em toasts e loaders** — ids: FE-128 — **Resolvido**
   - **Resolvido**
   - Evidência: `PageLoader` tem `role="status"` + `aria-live="polite"` (`src/components/ui/page-loader.tsx:12-13`) e mostra a mensagem em texto visível; `InlineLoader` (`:48-50`) tem a mesma região mais `<span className="sr-only">Carregando...</span>`. O spinner e os pontos de progresso são `aria-hidden="true"` (`:24`, `:34`), então o leitor de tela não anuncia ícone.
   - Ressalva: o Toaster é o sonner, que traz a própria região `aria-live` (padrão da lib, comportamento não verificado em runtime com leitor de tela real).
   - Falta: nada neste item.
-- **[baixa] Textos alternativos** — ids: FE-129
+- **[baixa] Textos alternativos** — ids: FE-129 — **Resolvido**
   - **Resolvido pelo portão automático**
   - Evidência: `e2e/a11y.e2e.ts` (comentário "Etapa 134") roda `@axe-core/playwright` com `wcag2a/wcag2aa/wcag21a/wcag21aa` em 8 rotas e reprova em `serious`/`critical` (`:65` login, `:82` por rota). `image-alt` é `critical` no axe, então `<img>` sem `alt` derruba o CI. As 3 `<img>` citadas tinham o `alt` na linha seguinte e continuam corretas. `aria-hidden` aparece 65 vezes em `src`, sistemático nos ícones decorativos.
   - Ressalva: ícone decorativo novo só é pego pelo axe se a rota estiver na lista de 8. Cobertura de rota, não de componente.
   - Falta: nada neste item.
-- **[baixa] Registro único de atalhos** — ids: FE-133
+- **[baixa] Registro único de atalhos** — ids: FE-133 — **Resolvido**
   - **Resolvido**
   - Evidência: `src/lib/shortcuts.ts` existe e é o registro único (`SHORTCUTS`, `SHORTCUT_CATEGORY_ORDER`, `NAVEGACAO_POR_LETRA`, comentário "Etapa 133"). Três consumidores leem dele: `keyboard-shortcuts-help.tsx:17,29,33`, `keyboard-shortcuts-modal.tsx:4,26` e `AppLayout.tsx:22` (navegação `G + letra`). Há teste do registro em `src/lib/__tests__/shortcuts.test.ts`, que é o teste de duplicata que faltava.
   - Falta: nada neste item.
@@ -1275,11 +1275,11 @@
 - **[alta] Zapp: IA desligada para contatos lalamove** — ids: MSG-071
   - Evidência: Não há contatos com tag lalamove. Exclusão em chatbot-l1/copilot-live: NÃO VERIFICADO no código.
   - Falta: Excluir a tag lalamove das respostas automáticas.
-- **[alta] Edge sms-callback** — ids: MSG-126
+- **[alta] Edge sms-callback** — ids: MSG-126 — **Resolvido**
   - Evidência: `supabase/functions/sms-callback` não existia e `parseDeliveryReport` estava sem consumidor.
   - **Resolvido**: `sms-callback/index.ts` existe: exige `SMS_WEBHOOK_SECRET` (fail-closed, `503 server_misconfigured` quando ausente), compara o segredo do header em tempo constante (`timingSafeEqual`) e grava o DLR no ledger `notification_messages` via `applyCallback` (mesma regra do `zapp-callback`: status nunca regride). `supabase/config.toml:138-139` declara `[functions.sms-callback] verify_jwt = false`.
   - Falta: nada neste item.
-- **[alta] Aba Comunicação no pedido** — ids: MSG-131
+- **[alta] Aba Comunicação no pedido** — ids: MSG-131 — **Resolvido**
   - Evidência: `grep 'Comunica'` em `src/*.tsx` não achava nada e `notification_messages` só era lido em `useMessaging`/`useNotificationHistory`.
   - **Resolvido**: `src/hooks/useOrderMessages.ts` lê o ledger por `order_id` (evento, papel, canal, status, corpo, custo, motivo, operador via `listar_operadores_mensagem`) e assina `postgres_changes` filtrado por `order_id` com polling de 30 s como rede de segurança; `notification_messages` está na publicação `supabase_realtime` (`20261227100000_realtime_notification_messages.sql`). A seção está montada: `OrderDetailModal.tsx:14,46` renderiza `CommunicationSection`, coberto por `CommunicationSection.test.tsx`, `useOrderMessages.test.tsx` e `aguardandoOperador.test.ts`.
   - Falta: nada neste item.
@@ -1348,7 +1348,7 @@
 - **[media] Prova de entrega sem stopIndex sobrescreve todas as paradas do pedido (M-118)** — ids: QA-242
   - Evidência: supabase/functions/lalamove-webhook/index.ts:796 `const stopIndex = typeof podData.stopIndex === 'number' ? podData.stopIndex : null;` e :811 `if (stopIndex !== null) q = q.eq('stop_index', stopIndex);`: sem stopIndex, o UPDATE vale para o pedido inteiro. O stopId (:797) nunca é usado para filtrar. Na produção, 0 linhas de lalamove_stops têm stop_id preenchido (SQL), então resolver a parada por st
   - Falta: Resolver a parada antes do UPDATE (por stop_index, ou por stop_id quando ele vier) e, sem linha única, não gravar e deixar log. Cobrir também o upsert em lalamove_stop_proofs (:817). Preencher stop_id na criação das paradas, senão o fallback por stop_id não funciona.
-- **[media] Tema agendado só funciona com a tela de preferências aberta: dois hooks de tema com chaves diferentes (M-119)** — ids: QA-243
+- **[media] Tema agendado só funciona com a tela de preferências aberta: dois hooks de tema com chaves diferentes (M-119)** — ids: QA-243 — **Resolvido**
   - Evidência: src/hooks/useTheme.ts:7 THEME_KEY='lalamove-guardian-theme' não tem modo 'scheduled'. src/hooks/useScheduledTheme.ts:4/:27/:126 usa a chave 'theme-settings'. src/pages/UserPreferencesPage.tsx:41 ainda consome useScheduledTheme.
   - **Resolvido**: a unificação já está na árvore. `src/hooks/useTheme.ts:36-46` é a **fonte única** do tema: o comentário da etapa 243 registra a chave antiga (`lalamove-guardian-theme`) e a legada (`theme-settings`), lê o estado por `lerThemeState()` (`themeSettings.ts`) e reexporta `isInDarkModeSchedule` em `:20`. `src/hooks/useScheduledTheme.ts:6` virou `export { useTheme as useScheduledTheme, ... } from './useTheme'`, e `UserPreferencesPage.tsx:16` consome esse reexport — ou seja, a tela edita o mesmo estado global, e sair dela não devolve o tema ao anterior. O `theme` que o sonner usa e o atalho Ctrl+Shift+T continuam no mesmo hook.
   - Falta: nada neste item.
@@ -1559,11 +1559,11 @@
 - **[media] Contraste AA na navegação** — ids: UX-085
   - Evidência: MobileBottomNav.tsx:221 rótulo `text-[10px]` em muted-foreground; sem auditoria axe
   - Falta: Subir para 11px/cor forte e auditar
-- **[media] Guia de atalhos só com atalhos que existem** — ids: UX-091
+- **[media] Guia de atalhos só com atalhos que existem** — ids: UX-091 — **Resolvido**
   - Evidência: keyboard-shortcuts-help.tsx:38-52 ainda lista Ctrl+Shift+T, r, Ctrl+/, a, x, j/k, Ctrl+A, Ctrl+E, f; src/lib/shortcuts.ts inexistente
   - **Resolvido (etapa 133 do plano frontend, já na `main`)**: `src/lib/shortcuts.ts` é o registro único e a ajuda só mostra o que existe nele; `validarAtalhos()` barra id/combo duplicado e é exercitada por `src/lib/__tests__/shortcuts.test.ts`. Cada entrada — `?`, `Ctrl+Space`, `1 a 5`, `Esc`, `G+letra` — tem handler em `src/components/layout/AppLayout.tsx:220-252`. `a/x/j/k` entram no registro pela PR #1058, junto do handler da fila.
   - Falta: nada neste item.
-- **[media] Dois modais de atalhos viram um** — ids: UX-092
+- **[media] Dois modais de atalhos viram um** — ids: UX-092 — **Resolvido**
   - Evidência: App.tsx:14,142 monta KeyboardShortcutsHelp e AppLayout.tsx:12,396 monta KeyboardShortcutsModal — ambos com '?'
   - **Resolvido (etapa 133 do plano frontend, já na `main`)**: `KeyboardShortcutsHelp` deixou de escutar `?` (registrado no próprio arquivo, `src/components/ui/keyboard-shortcuts-help.tsx:20-23`) e só abre pelo botão flutuante; `?` tem um dono só, `AppLayout.tsx:230`, que abre o `KeyboardShortcutsModal` (`:393`). Os dois nunca abrem juntos; os componentes continuam existindo porque a ajuda tem busca fuzzy e o modal é o do atalho.
   - Falta: nada neste item.
@@ -1586,7 +1586,7 @@
 - **[media] Rascunho mínimo e apagado no logout** — ids: UX-121
   - Evidência: Não há rascunho; signOut não limpa chaves *draft* (grep = 0)
   - Falta: Limpeza das chaves lalamove:*draft* no signOut (depende de UX-120)
-- **[media] Esc no wizard respeita a confirmação** — ids: UX-124
+- **[media] Esc no wizard respeita a confirmação** — ids: UX-124 — **Resolvido**
   - Evidência: Sem onEscapeKeyDown no DialogContent do NewOrderDialog (grep = 0)
   - **Resolvido (PR #1057)**: `NewOrderDialog.tsx` ganhou `onEscapeKeyDown` no `DialogContent`: com formulário sujo, `preventDefault()` e abre `ConfirmarDescarte`; limpo, o Radix fecha como antes. Coberto por `NewOrderDialog.escape.test.tsx` (3 casos: sujo, limpo e confirmação aceita).
   - Falta: nada neste item.
@@ -1597,11 +1597,11 @@
   - Evidência: ApprovalsPage/approvals/* sem searchParams nem avanço para o próximo item (grep = 0)
   - **Resolvido**: PR #1052. `src/lib/filaAprovacoes.ts` (`proximoDaFila`) avanca o foco para o proximo item e `useSearchParamsState('item')` guarda o item em foco na URL (`?item=<id>`), entao F5 e link copiado reabrem a mesma linha. 17 testes (`filaAprovacoes.test.ts`, `atalhosFila.test.ts`).
   - Falta: nada neste item.
-- **[media] Fila de aprovação com atalhos reais (a/x/j/k)** — ids: UX-133
+- **[media] Fila de aprovação com atalhos reais (a/x/j/k)** — ids: UX-133 — **Resolvido**
   - Evidência: Guia ainda promete a, x, j/k (keyboard-shortcuts-help.tsx:44-47) e também Ctrl+A/Ctrl+E/f/r (:39,50-52); nenhum handler em src/pages/ApprovalsPage.tsx nem src/pages/approvals/*; src/lib/shortcuts.ts não existe
   - **Resolvido (PR #1058)**: `src/lib/atalhosFila.ts` decide a ação (`a` aprovar, `x` rejeitar, `j`/`k` próximo/anterior) ignorando Ctrl/Meta/Alt e campos de texto; `ApprovalsPage.tsx` instala o listener e navega pela fila selecionada. As 4 entradas `fila-*` estão em `src/lib/shortcuts.ts` (categoria "Aprovações"), então o guia passa a descrever atalho com handler. Coberto por `atalhosFila.test.ts` (12 casos).
   - Falta: nada neste item.
-- **[media] MapsSettingsPage sem cabeçalho concorrente e com guarda** — ids: UX-137
+- **[media] MapsSettingsPage sem cabeçalho concorrente e com guarda** — ids: UX-137 — **Resolvido**
   - Evidência: Ainda tem <Link to="/settings"> próprio (MapsSettingsPage.tsx:381) e <h1> próprio (:386); PageHeader não existe em src
   - **Resolvido (PR #1054)**: `src/components/layout/PageHeader.tsx` (novo) virou o cabeçalho padrão de página — `titulo` (o único `<h1>`), `descricao`, `voltarRotulo`+`onVoltar`, `aviso` e `acoes`. `MapsSettingsPage.tsx` passou a usá-lo e mantém `pedirSaida`, que abre `ConfirmarDescarte` com dado não salvo; a guarda de saída já existia (`useDirtyTracker`/`useGuardDeSaida` são importados no arquivo). Coberto por `PageHeader.test.tsx` (4 casos).
   - Falta: nada neste item.
@@ -2061,7 +2061,7 @@
 - **[baixa] Esc fecha o overlay e limpa o parâmetro** — ids: UX-150
   - Evidência: Não há parâmetro de overlay para limpar
   - Falta: close() removendo o parâmetro (depende de UX-146)
-- **[baixa] Abas internas na URL** — ids: UX-154
+- **[baixa] Abas internas na URL** — ids: UX-154 — **Resolvido**
   - Evidência: grep get('tab')/get('aba') em src = 0
   - **Resolvido (PR #1059)**: as 9 telas com `<Tabs>` leem `?aba=` por `useSearchParamsState` com lista de valores válidos (`MessagingSettingsPage`, `Bitrix24Page`, `MapToolsPage`, `ReportsPage`, `RolesPage`, `UserPreferencesPage`, `ApprovalsPage`, `RateLimitDashboardPage`, `AdvancedReportsPage`); `Tabs` virou controlada. Os três arquivos citados na evidência original (`OrderDetailModal`, `SettingsPage`, `SecurityDashboardPage`) não têm `<Tabs>` — a pendência estava endereçada errado. Painéis/modais com aba própria ficam fora de propósito: `?aba=` é global e competiriam pela mesma chave. Coberto por `abaNaUrl.test.ts` (19 casos).
   - Falta: nada neste item.
