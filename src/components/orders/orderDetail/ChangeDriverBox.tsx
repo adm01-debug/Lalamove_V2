@@ -77,10 +77,10 @@ export function ChangeDriverBox({ c }: { c: OrderActionsController }) {
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
-                if (!c.order.driverId || !c.changeDriverReason) return;
+                if (!c.order.driverLalamoveId || !c.changeDriverReason) return;
                 c.changeDriverMutation.mutate({
                   orderId: c.order.lalamoveId,
-                  driverId: c.order.driverId,
+                  driverLalamoveId: c.order.driverLalamoveId,
                   reason: c.changeDriverReason,
                 });
               }}
