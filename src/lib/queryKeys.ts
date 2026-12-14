@@ -101,6 +101,7 @@ export const qk = {
   runtimeErrorStats: { all: () => ['runtime-error-stats'] as const },
   sidebarCounts: { all: () => ['sidebar-count'] as const },
   slaMetrics: { all: () => ['sla-metrics'] as const },
+  systemHealth: { all: () => ['system-health'] as const },
   systemHealthExpanded: { all: () => ['system-health-expanded'] as const },
   uapi: { all: () => ['uapi'] as const },
   userDevices: { all: () => ['user-devices'] as const },
