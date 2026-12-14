@@ -5,8 +5,8 @@
       "description": "Medido em 2026-12-07 (426,7 KB gzip) + 1 KB de folga."
     },
     "initial-css": {
-      "maxKB": 21.6,
-      "description": "Medido em 2026-12-16 na main (40f4d898): 20,6 KB gzip, exatamente no teto de 20,6 KB herdado de 2026-12-07 (20,3 KB medido + folga). Teto atual = 20,6 medido + 1 KB de folga."
+      "maxKB": 21.7,
+      "description": "Medido em 2026-12-16 na main (40f4d898): 20,6 KB gzip, exatamente no teto de 20,6 KB herdado de 2026-12-07 (20,3 KB medido + folga). Teto atual = 20,6 medido + 1 KB de folga Regerado em 2026-12-29 (PR #1013): o SwipeableApprovalCard volta ligado e traz 5 utilitarios de gradiente; teto 21,7 KB."
     },
     "largest-chunk": {
       "maxKB": 512,
