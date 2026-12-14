@@ -58,7 +58,17 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
         if (!v) c.resetAll();
       }}
     >
-      <DialogContent className="sm:max-w-lg max-h-[95vh] overflow-y-auto">
+      {/* UX-124: o Esc e tratado pelo Radix e fechava o wizard sem passar
+          pelo `onOpenChange`; com dado digitado ele agora pede a mesma
+          confirmacao de descarte que o X e o botao Cancelar. */}
+      <DialogContent
+        className="sm:max-w-lg max-h-[95vh] overflow-y-auto"
+        onEscapeKeyDown={(e) => {
+          if (!sujo) return;
+          e.preventDefault();
+          setConfirmarSaida(true);
+        }}
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Zap className="w-5 h-5 text-primary animate-pulse" />
