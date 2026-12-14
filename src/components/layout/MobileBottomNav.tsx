@@ -178,6 +178,7 @@ export function MobileBottomNav() {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.path)}
+                aria-current={active ? 'page' : undefined}
                 aria-label={item.badge && item.badge > 0 ? `${item.label}, ${item.badge} pendências` : undefined}
                 className={cn(
                   "flex flex-col items-center justify-center flex-1 min-h-16 min-w-0 py-1.5 px-1 relative transition-all duration-200",
@@ -288,6 +289,7 @@ export function MobileBottomNav() {
                       <button
                         key={item.id}
                         onClick={() => handleNavigation(item.path)}
+                        aria-current={active ? 'page' : undefined}
                         {...prefetchHandlers}
                         className={cn(
                           "flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200",
