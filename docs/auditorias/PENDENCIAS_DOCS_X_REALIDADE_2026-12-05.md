@@ -287,14 +287,16 @@
   - Evidência: Prod: existem check_login_lockout_v2/record_failed_login_v2 (SECURITY DEFINER), mas is_login_locked não existe. clear_login_attempts: anon=false, mas authenticated=true. O front ainda chama clear_login_attempts e ignora o error (src/hooks/useLoginLockout.ts:77). O bloqueio continua só no cliente: /config/auth com hook_password_verification_attempt_enabled=false, então quem chama o GoTrue direto nã
   - Falta: Fazer o bloqueio valer no servidor (hook de verificação de senha do GoTrue ou edge de login), revogar EXECUTE de clear_login_attempts para authenticated, tirar a chamada clear_* do front e limitar o abuso de record_failed_login_v2 por anon. · depende do dono
 - **[alta] errorMonitoring sem escrita anônima** — ids: FE-008
-  - Evidência: Feito: pg_policies de runtime_error_logs só para authenticated (INSERT para todos; SELECT só admin/manager; UPDATE/DELETE só admin), e o front usa o token da sessão (src/services/errorMonitoring.ts:69). Falta: o padrão ler-somar-gravar continua via fetch REST (:73-96); a RPC upsert_runtime_error não existe em produção; user_id vem do cliente (:125). Como o UPDATE é só de admin, um operador não con
-  - Falta: Criar a RPC upsert_runtime_error SECURITY DEFINER (incremento atômico, user_id=auth.uid()) e usá-la no front. · depende do dono
+  - Evidência: O padrão ler-somar-gravar via `fetch` REST (`errorMonitoring.ts:73-96`) tinha corrida e deixava `user_id` vir do cliente.
+  - **Resolvido**: Existe a RPC SECURITY DEFINER `upsert_runtime_error` (`supabase/migrations/20261219091000_runtime_error_upsert_rpc.sql:15`), com `REVOKE ... FROM PUBLIC, anon` e `GRANT ... TO authenticated` (`:71-72`), que exige sessão (`:40`) e incrementa o contador no banco. O front abandonou o `fetch` e chama `supabase.rpc('upsert_runtime_error', ...)` (`errorMonitoring.ts:64-82`), sem campo `user_id` no payload.
+  - Falta: nada neste item.
 - **[alta] Headers de segurança e cache no Vercel** — ids: FE-159
   - Evidência: vercel.json já tem nosniff, Referrer-Policy, Permissions-Policy, HSTS, immutable em /assets e SPA fallback; a CSP só está em Content-Security-Policy-Report-Only (enforce depende das etapas 6-7)
   - Falta: Passar a CSP para enforce depois do período de report-only (decisão D7) · depende do dono
 - **[alta] Testes de autenticação e RBAC** — ids: FE-182
-  - Evidência: Existem ProtectedRoute.test.tsx, ProtectedRoute.mfaDefault.test.tsx, useAuth.cache.test.tsx, useLoginLockout.test.ts e usePermissions.test.ts; falta o teste de useMFA (find *mfa* só acha o do ProtectedRoute)
-  - Falta: Teste do hook useMFA
+  - Evidência: Faltava o teste do hook `useMFA`: só existia `ProtectedRoute.mfaDefault.test.tsx`.
+  - **Resolvido**: `src/hooks/__tests__/useMFA.test.ts` existe na `main` e cobre o hook.
+  - Falta: nada neste item.
 - **[alta] Cabeçalho lê o título da config** — ids: UX-003
   - Evidência: AppLayout.tsx:56-68 (etapa 213 de outro plano) faz lookup exato `pageConfig[pathname] ?? menuTitleByPath[pathname] ?? 'Dashboard'`. Verificado: **nenhuma das 51 rotas internas de App.tsx tem parâmetro** (grep por `path="` com `:` = 0; são 57 `path=` no total, sendo 6 públicas fora do AppLayout, 3 de redirect e `*`), então o caso "rota com parâmetro cai em 'Dashboard'" **não se materializa hoje** e trocar por `matchPath` não mudaria resultado nenhum. O que faltava de verdade era prova de que toda rota tem título.
   - **Resolvido (prova)**: `src/components/layout/__tests__/tituloDaPagina.test.ts` (novo) percorre as linhas `<Route path=...>` de `App.tsx`, descarta `*`, `<Navigate>` e as públicas (fora do `<ProtectedRoute>`), e falha se alguma rota interna cair no literal `'Dashboard'` — hoje só `/` e `/dashboard`, que são o dashboard de verdade. Também exige >30 títulos distintos, para pegar colapso de nome. Para isso `tituloDaPagina` em `AppLayout.tsx:66` passou de função local a `export function` (mesma assinatura, zero mudança de comportamento).
