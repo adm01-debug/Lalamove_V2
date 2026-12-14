@@ -1,0 +1,26 @@
+fix(edges): chamada a terceiro ganha prazo nos pontos que faltavam (QA-183)
+
+`_shared/httpTimeout.ts` existe desde a etapa 183, mas quatro edges de
+integracao ainda chamavam `fetch` sem `signal`:
+
+- `bitrix24-sync/index.ts` no `crm.deal.list` (os outros tres pontos ja tinham);
+- `rotate-tokens/index.ts` no refresh do token Bitrix;
+- `llm-wh/index.ts` no encaminhamento para o `lalamove-webhook`;
+- `lalamove-webhook/index.ts` no `send-notification` e no `evaluate-driver`.
+
+Sem prazo, um provedor que aceita a conexao e nunca responde prende a invocacao
+ate o limite de parede da plataforma, e onde existe retry cada tentativa pendura
+de novo. Os prazos seguem o mapa do proprio `httpTimeout.ts`: `TIMEOUT_CURTO_MS`
+(10 s) para notificacao, `TIMEOUT_MEDIO_MS` (25 s) para Bitrix, refresh e
+evaluate-driver.
+
+- `supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts` (novo): guarda
+  estatica — conta `await fetch(` e `signal:` nos quatro arquivos e falha se
+  algum fetch voltar a nascer sem prazo.
+
+Verificado: `deno check --node-modules-dir=auto` nos 4 arquivos -> 0 erro;
+`deno test` (guarda nova + `httpTimeout.test.ts`) -> 5/5 verdes; `deno lint`
+mantem os 24 achados herdados de `no-import-prefix` (padrao do repo para import
+https em teste Deno).
+
+Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
