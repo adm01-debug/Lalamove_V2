@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { toast } from "sonner";
-import { normalizePhone } from "../../../supabase/functions/_shared/phone";
+import { normalizePhone, isWhatsAppGroupJid } from "../../../supabase/functions/_shared/phone";
 import {
   Bell,
   Edit,
@@ -100,6 +100,12 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     const validNumbers: string[] = [];
     const invalidNumbers: string[] = [];
     for (const typed of typedNumbers) {
+      // Grupo de trabalho vai por WhatsApp do Zapp e não tem telefone: o destino
+      // é o JID `<id>@g.us`. Sobrevive à normalização sem alteração.
+      if (isWhatsAppGroupJid(typed)) {
+        validNumbers.push(typed.trim().toLowerCase());
+        continue;
+      }
       const normalized = normalizePhone(typed);
       if (normalized) validNumbers.push(normalized);
       else invalidNumbers.push(typed);
