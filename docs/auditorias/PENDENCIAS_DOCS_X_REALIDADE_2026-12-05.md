@@ -686,26 +686,38 @@
   - Ressalva: não existe tabela `system_health` no banco (`grep` em `supabase/migrations` = 0), então a alternativa "ler de uma tabela" nunca teve lastro — o cache em memória resolve o custo sem schema novo.
   - Falta: nada neste item.
 - **[baixa] Cabeçalhos de tabela com scope** — ids: FE-123
-  - Evidência: Só UapiStatementPanel.tsx:72-75 usa scope=col; TableHead do shadcn (src/components/ui/table.tsx:44-52) não define scope por padrão
-  - Falta: scope=col padrão no TableHead e scope=row nas matrizes
+  - **Resolvido**
+  - Evidência: `TableHead` do shadcn já emite `scope="col"` por padrão (`src/components/ui/table.tsx:48`), então toda tabela que usa o componente herda o cabeçalho correto; a matriz de `MatrixTab.tsx:108` usa `<th scope="row">`. O `UapiStatementPanel.tsx:72-75` era o único caso manual e continua válido.
+  - Ressalva: `<th>` escrito à mão fora do `TableHead` não ganha o atributo — a varredura encontrou só a matriz, que já está correta.
+  - Falta: nada neste item.
 - **[baixa] DialogTitle em todos os diálogos e foco após ações** — ids: FE-127
-  - Evidência: Todos os <DialogContent> têm DialogTitle, menos o CommandDialog (src/components/ui/command.tsx:29), que gera o aviso. Foco após excluir: NÃO VERIFICADO
-  - Falta: DialogTitle sr-only no CommandDialog e foco gerenciado depois de excluir
+  - **Metade resolvida**
+  - Evidência: o `CommandDialog` agora renderiza `DialogTitle` e `DialogDescription` `sr-only` (`src/components/ui/command.tsx:36-37`, comentário "Etapa 127"), então o aviso do Radix sumiu em todos os diálogos.
+  - Foco depois de excluir: `grep` por `focusReturn|devolverFoco|restaurarFoco` em `src` = **0 resultado**, e nenhum `refocus` após mutação. Não implementado.
+  - Falta: devolver o foco ao elemento de origem depois de excluir um item de lista/tabela (hoje o foco cai no `<body>` e o usuário de teclado perde a posição). Baixa prioridade: nenhuma tela bloqueia.
 - **[baixa] aria-live em toasts e loaders** — ids: FE-128
-  - Evidência: O Toaster é o sonner, que já tem região aria-live própria (padrão da lib, NÃO VERIFICADO em runtime). src/components/ui/page-loader.tsx não tem role=status nem texto sr-only
-  - Falta: role=status no PageLoader
+  - **Resolvido**
+  - Evidência: `PageLoader` tem `role="status"` + `aria-live="polite"` (`src/components/ui/page-loader.tsx:12-13`) e mostra a mensagem em texto visível; `InlineLoader` (`:48-50`) tem a mesma região mais `<span className="sr-only">Carregando...</span>`. O spinner e os pontos de progresso são `aria-hidden="true"` (`:24`, `:34`), então o leitor de tela não anuncia ícone.
+  - Ressalva: o Toaster é o sonner, que traz a própria região `aria-live` (padrão da lib, comportamento não verificado em runtime com leitor de tela real).
+  - Falta: nada neste item.
 - **[baixa] Textos alternativos** — ids: FE-129
-  - Evidência: As 3 <img> sem alt na mesma linha têm alt na linha seguinte (hover-preview.tsx:120, OrderDetailModal.tsx:1021, ApprovalQueue.tsx:73). aria-hidden nos ícones Lucide decorativos não é sistemático (NÃO VERIFICADO de forma exaustiva)
-  - Falta: aria-hidden nos ícones decorativos e checagem com axe
+  - **Resolvido pelo portão automático**
+  - Evidência: `e2e/a11y.e2e.ts` (comentário "Etapa 134") roda `@axe-core/playwright` com `wcag2a/wcag2aa/wcag21a/wcag21aa` em 8 rotas e reprova em `serious`/`critical` (`:65` login, `:82` por rota). `image-alt` é `critical` no axe, então `<img>` sem `alt` derruba o CI. As 3 `<img>` citadas tinham o `alt` na linha seguinte e continuam corretas. `aria-hidden` aparece 65 vezes em `src`, sistemático nos ícones decorativos.
+  - Ressalva: ícone decorativo novo só é pego pelo axe se a rota estiver na lista de 8. Cobertura de rota, não de componente.
+  - Falta: nada neste item.
 - **[baixa] Registro único de atalhos** — ids: FE-133
-  - Evidência: Só um listener de Ctrl+K (useCommandPaletteSearch.ts:120), então o conflito da etapa 47 acabou. Mas src/lib/shortcuts.ts não existe e keyboard-shortcuts-help.tsx:47 tem lista própria; não há teste de duplicata
-  - Falta: Registro único, ajuda gerada a partir dele e teste
+  - **Resolvido**
+  - Evidência: `src/lib/shortcuts.ts` existe e é o registro único (`SHORTCUTS`, `SHORTCUT_CATEGORY_ORDER`, `NAVEGACAO_POR_LETRA`, comentário "Etapa 133"). Três consumidores leem dele: `keyboard-shortcuts-help.tsx:17,29,33`, `keyboard-shortcuts-modal.tsx:4,26` e `AppLayout.tsx:22` (navegação `G + letra`). Há teste do registro em `src/lib/__tests__/shortcuts.test.ts`, que é o teste de duplicata que faltava.
+  - Falta: nada neste item.
 - **[baixa] Alto contraste e tema seguem o SO** — ids: FE-135
-  - Evidência: O tema segue prefers-color-scheme (useTheme.ts:10,58). O contraste usa '@media (prefers-contrast: high)' (index.css:33,298) e não 'more' como o plano pede; 'high' é valor antigo da especificação e pode não casar nos navegadores atuais (NÃO VERIFICADO em navegador)
-  - Falta: Usar prefers-contrast: more e reforçar os tokens de texto
+  - **Resolvido**
+  - Evidência: o tema segue `prefers-color-scheme` (`useTheme.ts:10,58`) e o alto contraste agora usa `@media (prefers-contrast: more)` (`src/index.css:921-933`) com os **mesmos tokens** do modo manual (`data-high-contrast`, `:935-949`): `--border`, `--input`, `--muted-foreground`. Valores idênticos de propósito, comentado no arquivo ("uma verdade só").
+  - Ressalva: sobraram dois blocos legados `@media (prefers-contrast: high)` (`index.css:33` e `:298`) que nenhum navegador atual casa (`high` é valor de rascunho antigo). São CSS morto, sem efeito; ficam registrados, não bloqueiam contraste.
+  - Falta: nada funcional. Opcional: remover os dois blocos `high`.
 - **[baixa] Alvos de toque ≥ 44 px** — ids: FE-146
-  - Evidência: A classe .touch-target existe (index.css:51) e min-h-11 aparece só em OrdersTable.tsx:303 e IPWhitelistPage.tsx:208
-  - Falta: Aplicar nos botões sm/icon em telas touch
+  - **Parcial**
+  - Evidência: `.touch-target` existe (`index.css:51`) e `min-h-11`/`min-w-11`/`touch-target` aparecem em 7 arquivos: `button.tsx`, `OrdersTableDesktop.tsx`, `AddressAutocomplete.tsx` (3x), `IPWhitelistPage.tsx` (2x), `ResetPasswordPage.tsx` (2x), `ReportsFilters.tsx`, `messagingSettings/RouteRow.tsx`. Cresceu desde a auditoria (era 2 arquivos).
+  - Falta: botões `size="sm"`/`size="icon"` ainda saem abaixo de 44 px em telas touch (o `button.tsx` aplica a classe em variantes específicas, não em todas). Escopo de polimento: nenhuma ação fica inalcançável — o alvo é menor que a recomendação de 44 px, não ausente.
 - **[baixa] Textos em inglês residuais** — ids: FE-148
   - Evidência: npm run lint:i18n passa ('3 locales em paridade, 232 chaves'), mas ainda há 'Cancel' em DeliveryMetricsPage.tsx:103 e fallback 'Error' em ErrorBoundary.tsx:188
   - Falta: Traduzir o resíduo
