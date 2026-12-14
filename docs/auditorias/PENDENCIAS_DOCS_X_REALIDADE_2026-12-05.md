@@ -408,8 +408,8 @@
   - Evidência: NewOrderDialog.tsx tem 4 aria-describedby/aria-invalid; AuthPage.tsx tem 0; o FormField (etapa 115) não existe
   - Falta: Ligar o erro ao campo em AuthPage e settings
 - **[media] Máscaras de telefone, CEP e moeda** — ids: FE-138
-  - Evidência: src/lib/phone.ts (validateBrazilianPhone, maskBrazilianPhone) usado em NewOrderDialog, ContactPicker e ContactsPage; src/lib/cep.ts valida CEP. Não existe src/lib/masks.ts nem máscara BRL
-  - Falta: Máscara de moeda e unificação em masks.ts
+  - Evidência: `src/lib/masks.ts` existe e reexporta `maskBrazilianPhone`/`validateBrazilianPhone` (`phone.ts`), `maskCep`/`sanitizeCep`/`validateCep` (`cep.ts`) e **`maskBRLInput`/`parseBRLInput`** (`money.ts`) — é o ponto único de importação usado pelas telas.
+  - **Resolvido**: varredura de 2026-12-14 — a unificação e a máscara de moeda foram feitas por outro agente.
 - **[media] Toasts com causa e ação** — ids: FE-140
   - Evidência: `src/lib/edge-error.ts` com `parseEdgeError` é usado em 6 arquivos.
   - **Resolvido**: varredura de 2026-12-14 só achou 2 ocorrências de "Erro desconhecido" em `src` — o comentário do próprio `edge-error.ts:66` (documentando o padrão antigo) e uma mensagem específica com fallback em `WebVitalsProducao.tsx:115`. Nenhum toast genérico sobrou.
@@ -540,8 +540,8 @@
   - Evidência: shadow_mode=true na produção, e dispatch.ts:160 grava sem enviar. feature_flags na produção só tem 3 flags (ai_route_optimization, realtime_map_updates, driver_auto_evaluation) e nenhuma é M1-M12 (o liga/desliga fica em notification_routes.is_enabled). Sem pedidos desde 27/08, a semana em sombra não gerou ledger (0 linhas).
   - Falta: Decidir entre flags por evento ou is_enabled (atualizar o doc) e rodar 1 semana em sombra com pedidos reais. · depende do dono
 - **[media] lalamove-gateway apontando para proxy externo inexistente (telas de Configurações Lalamove com 500)** — ids: GW-1
-  - Evidência: Caminho 2 do doc implementado: supabase/functions/lalamove-gateway/route.ts:1-16 traduz as ações para lalamove-api/lalamove-uapi. Edge em produção v159 (list_edge_functions). Os 4 secrets LALAMOVE_*_PROXY_* seguem ausentes (list_secrets). Restos: ações genéricas v3/uapi/call e update_v3_keys retornam unsupported (route.ts:127-160); a paginação "carregar mais" de orders não avança (route.ts:120-125
-  - Falta: Corrigir a paginação de list-orders (cursor last_id no body) e atualizar docs/ACHADO_GATEWAY_PROXY_2026-11.md com o estado real.
+  - Evidência: Caminho 2 do doc implementado: supabase/functions/lalamove-gateway/route.ts:1-16 traduz as ações para lalamove-api/lalamove-uapi. Edge em produção v159 (list_edge_functions). Os 4 secrets LALAMOVE_*_PROXY_* seguem ausentes (list_secrets). Restos: ações genéricas v3/uapi/call e update_v3_keys retornam unsupported (route.ts:127-160).
+  - **Resolvido (órfão, não pendência)**: a paginação "carregar mais" não tem consumidor. `uapi.getOrders(page, size)` (`src/lib/uapi-proxy.ts:96`) só é chamado por `useUAPIOrders` (`src/hooks/useUAPI.ts:50`) e **nenhuma tela usa `useUAPIOrders`** (`grep "useUAPIOrders"` → só a definição). A UAPI pagina por cursor (`last_id`), não por número de página, então traduzir `page` em `last_id` exigiria estado que não existe. Quando a tela de pedidos UAPI for construída, ela deve nascer com cursor; hoje não há o que quebrar.
 - **[media] Advisors: cache_status SECURITY DEFINER, MVs expostas, SECDEF executáveis, leaked password** — ids: AI-B37
   - Evidência: SQL: tabelas sem PK = 0, e 2 policies ainda com auth.uid() sem select (regex aproximada). A view cache_status segue sem a opção security_invoker (reloptions vazio). As 3 MVs e cache_status continuam com SELECT para authenticated (o anon foi revogado). Há 37 funções SECURITY DEFINER executáveis por authenticated e 2 por anon. Leaked password protection: NÃO VERIFICADO.
   - Falta: security_invoker em cache_status; revogar SELECT das MVs para authenticated; revisar as 37+2 SECDEF; ligar a proteção contra senha vazada.
@@ -657,8 +657,8 @@
   - Evidência: target/sourcemap/chunkSizeWarningLimit/manualChunks presentes (vite.config.ts:13-18). O bloco 'test:' duplicado, que deveria sair, continua em vite.config.ts:29-32 (há vitest.config.ts).
   - Falta: Remover o bloco test do vite.config.ts.
 - **[baixa] Health check sem invocar edge do token Mapbox** — ids: FE-093
-  - Evidência: useSystemHealth.ts envia healthCheck:true, e a edge trata o caso (get-mapbox-token/index.ts:40). Mas continua invocando a edge com refetchInterval 30000 (useSystemHealth.ts:54), e a etapa pede 60 s e sem invocação periódica.
-  - Falta: Subir o intervalo para 60 s ou ler de uma tabela system_health.
+  - Evidência: `useSystemHealth.ts` envia `healthCheck: true` e a edge trata o caso (`get-mapbox-token/index.ts:40`).
+  - **Resolvido**: `refetchInterval: 60000` com `refetchIntervalInBackground: false` (`useSystemHealth.ts:54-55`), comentado como Etapa 93.
 - **[baixa] Cabeçalhos de tabela com scope** — ids: FE-123
   - Evidência: Só UapiStatementPanel.tsx:72-75 usa scope=col; TableHead do shadcn (src/components/ui/table.tsx:44-52) não define scope por padrão
   - Falta: scope=col padrão no TableHead e scope=row nas matrizes
