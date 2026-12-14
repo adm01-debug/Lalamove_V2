@@ -241,8 +241,8 @@
   - Evidência: scripts/pre-commit-secrets.sh existe, mas não há .husky, .lintstagedrc nem lint-staged no package.json, ou seja, o hook nunca é instalado. O próprio AGENTS.md diz 'Não há hook commit-msg instalado (sem husky)'. A auditoria de 09/2026 citava lint-staged, que foi removido.
   - Falta: Instalar o hook (simple-git-hooks ou husky) chamando pre-commit-secrets.sh, ou declarar que a CI (PR #729) substitui o hook.
 - **[baixa] useDriver e useDriverIncidents sem consumidor; mutations não invalidam ['driver', id]** — ids: QA-290
-  - Evidência: `invalidarMotorista()` (`src/hooks/useDrivers.ts:291`) existe e é chamado nas 7 mutations (`:302, :319, :335, :352, :368, :384, :403`), sempre depois do invalidate da lista.
-  - **Resolvido**: varredura de 2026-12-14 — a invalidação por id foi restaurada num commit posterior à #714, hoje encapsulada em `invalidarMotorista()`. `useDriver`/`useDriverIncidents` seguem sem consumidor direto, mas o custo é zero: não há chamada de rede sem `enabled`.
+  - Evidência: A PR #697 (d992ee9) foi mergeada: invalidava ['driver', id] nas mutations e registrava a triagem no P-16. A PR #714 (44e7f27) reverteu tudo: useDrivers.ts e P-16 têm -21/-7 linhas nesse commit. Hoje src/hooks/useDrivers.ts:274-276 `invalidateQueries({ queryKey: ['drivers'] })` vem sem ['driver', id], e o P-16 não tem a seção 'Triados na etapa 290'.
+  - Falta: Reaplicar o diff da #697 (useDrivers.ts + P-16) ou apagar os dois hooks com fetchDriverById/fetchIncidentsByDriver.
 - **[baixa] Scripts legados que criam policy USING(true) / GRANT ALL TO anon ainda no repo** — ids: PD-SCRIPTS-PERMISSIVOS
   - Evidência: scripts/apply-sql-via-management-api.ts tem 3 ocorrências de "TO anon"/"USING (true)". Os irmãos (apply-rls-fix.ts, apply-final-sql.ts, fix-dashboard-via-api.ts etc.) seguem soltos em scripts/. Nenhum segredo literal hoje (grep por JWT/sbp_/sb_secret só acha o detector e a fixture).
   - Falta: Remover ou arquivar os scripts one-off perigosos de scripts/ (ou mover para scripts/legacy com aviso). Hoje só documentados.
@@ -357,8 +357,8 @@
   - Evidência: geo-admin/index.ts:88 usa .eq("role", "admin") (item 1 ok, PR #457 mergeada). O item 2 (tirar new_token do corpo da resposta) não foi feito de propósito. O 05-PROGRESSO.md:245-249 diz que gravar direto no secret exigiria PAT sbp_ como segredo da edge, decisão do dono.
   - Falta: O dono decide se a rotação grava o novo sk. direto como secret (via PAT) ou se o token continua voltando ao navegador do admin. · depende do dono
 - **[media] Contagens de inventário erradas nos docs de agentes** — ids: QA-100
-  - Evidência: PR #730 mergeada: a contagem de migrations passou a sair de comando (docs/agentes/mapa-repo.md:41). Mas mapa-repo.md:40 ainda diz '27 edge functions', e o real é 28 (ls supabase/functions, e list_edge_functions devolve 28). E mapa-repo.md:43 cita 4 specs e2e, quando ls e2e/*.e2e.ts dá 7.
-  - Falta: Trocar os números fixos de mapa-repo.md:40 e :43 pelo comando de contagem. Marcar a etapa no progresso.
+  - Evidência: `mapa-repo.md:40` (edge functions), `:41` (migrations) e `:43` (specs e2e) agora trazem o comando de contagem ao lado do número medido em 2026-12-14: 37 edges (excluindo `_shared/`), 277 migrations, 17 specs `*.e2e.ts`.
+  - **Resolvido**: os três números fixos viraram comando; qualquer agente reconta antes de citar.
 - **[media] rotate-tokens sem gate de service_role e sem agendador** — ids: QA-105
   - Evidência: A PR #516 (service_role + cron) foi fechada sem merge. supabase/functions/rotate-tokens/index.ts:17,92 continua com requireAdmin (vem da PR #427). Na produção, cron.job não tem job '%rotate%' e a migration 20261201000000_rotate_tokens_cron.sql não existe no repo nem no ledger. A seção do progresso (720-733) descreve uma correção que não está na main. || VERIFICADOR: A main avançou: o commit 147677
   - Falta: Reabrir a correção: gate service_role, cron horário via invoke_edge e não ecoar o erro do Bitrix. Inclui DDL e cron, então precisa do dono. Corrigir também o registro enganoso no 05-PROGRESSO. · depende do dono
@@ -378,8 +378,8 @@
   - Evidência: O corpo da PR #736 (mergeada em 05/12 01:45) promete 'DROP FUNCTION IF EXISTS' com +8 linhas em 20251226010001 e +9 em 20261122090000. O merge, porém, só contém 3 renomeações para supabase/migrations/_superseded/ mais o README (gh api pulls/736/files; commit 891b607). Duas colisões de cache saíram junto com os arquivos aposentados. A colisão de process_job_queue continua: 20251226000003_create_job
   - Falta: Pôr `DROP FUNCTION IF EXISTS process_job_queue();` imediatamente antes do CREATE em supabase/migrations/20251226010001_configure_pg_cron.sql, rodar supabase db reset em banco descartável até a última migration e corrigir o 05-PROGRESSO. Atenção: o corpo da PR #736 descreve uma mudança que não entrou · depende do dono
 - **[media] Cartões de estatística das aprovações de senha contam só a lista filtrada (M-122)** — ids: QA-246
-  - Evidência: Contagem independente em `src/pages/PasswordResetApprovalsPage.tsx:54-66` (query `password-reset-request-counts` com count exact/head por status, PR #661).
-  - **Resolvido**: `usePasswordResetActions.ts` invalida `qk.passwordResetRequestCounts.all()` e `qk.passwordResetRequests.all()` no `onSuccess` de aprovar/rejeitar, e o handler de realtime da página invalida os dois grupos — os cartões não ficam mais presos até a troca de tela.
+  - Evidência: Já existe contagem independente: src/pages/PasswordResetApprovalsPage.tsx:54-66, uma query 'password-reset-request-counts' com count exact/head por status, vinda da PR #661, mergeada. Falta o cuidado (1) do revisor: o realtime (:69-75) chama só o `refetch` da lista (:36), e não há invalidateQueries nos contadores (grep vazio). Depois de aprovar ou rejeitar, os cartões ficam desatualizados até a te
+  - Falta: Refazer a consulta dos contadores (ou invalidar 'password-reset-request-counts') no handler do realtime e nas ações de aprovar/rejeitar, e marcar a etapa no 05-PROGRESSO.
 - **[media] Rate Limiting: 'Total Requests' conta linhas de log ignorando request_count, e o gráfico de 24h são os últimos 24 registros** — ids: QA-252
   - Evidência: O teto de 500 caiu: src/hooks/useRateLimiting.ts:20-27 pagina com count exact, e o comentário em :83 cita a etapa 177 (PR #661, mergeada). Continua errado: totalRequests (:125) é `logsPage.count`, o número de linhas sem soma de request_count e sem janela de 24h. src/pages/RateLimitDashboardPage.tsx:78 `rateLimitLogs?.slice(0, 24)` ainda rotulado 'Últimas 24 horas' (:244). Produção: rate_limit_logs
   - Falta: Calcular sum(request_count) com created_at > now()-24h (RPC ou agregação) e montar o gráfico em buckets por hora em vez dos últimos 24 registros.
@@ -408,14 +408,14 @@
   - Evidência: NewOrderDialog.tsx tem 4 aria-describedby/aria-invalid; AuthPage.tsx tem 0; o FormField (etapa 115) não existe
   - Falta: Ligar o erro ao campo em AuthPage e settings
 - **[media] Máscaras de telefone, CEP e moeda** — ids: FE-138
-  - Evidência: `src/lib/masks.ts` existe e reexporta `maskBrazilianPhone`/`validateBrazilianPhone` (`phone.ts`), `maskCep`/`sanitizeCep`/`validateCep` (`cep.ts`) e **`maskBRLInput`/`parseBRLInput`** (`money.ts`) — é o ponto único de importação usado pelas telas.
-  - **Resolvido**: varredura de 2026-12-14 — a unificação e a máscara de moeda foram feitas por outro agente.
+  - Evidência: src/lib/phone.ts (validateBrazilianPhone, maskBrazilianPhone) usado em NewOrderDialog, ContactPicker e ContactsPage; src/lib/cep.ts valida CEP. Não existe src/lib/masks.ts nem máscara BRL
+  - Falta: Máscara de moeda e unificação em masks.ts
 - **[media] Toasts com causa e ação** — ids: FE-140
-  - Evidência: `src/lib/edge-error.ts` com `parseEdgeError` é usado em 6 arquivos.
-  - **Resolvido**: varredura de 2026-12-14 só achou 2 ocorrências de "Erro desconhecido" em `src` — o comentário do próprio `edge-error.ts:66` (documentando o padrão antigo) e uma mensagem específica com fallback em `WebVitalsProducao.tsx:115`. Nenhum toast genérico sobrou.
+  - Evidência: src/lib/edge-error.ts existe e parseEdgeError é usado em 5 arquivos, mas ainda há 10 'Erro desconhecido' em src
+  - Falta: Padronizar os toasts com parseEdgeError e ação 'Tentar de novo'
 - **[media] Tabelas responsivas** — ids: FE-143
-  - Evidência: `OrdersPage` usa `OrderCard`; `DriversPage:215` é grid `grid-cols-1 sm:grid-cols-2 xl:grid-cols-3` (cards em qualquer largura).
-  - **Resolvido**: `AdminTelemetriaPage:383` e `WebhooksPage` usam a classe `.tabela-responsiva` (`src/index.css:762`) com `data-label` em cada `<td>`, que vira cartão empilhado abaixo do breakpoint. Não sobrou tabela fixa sem versão mobile.
+  - Evidência: O <Table> do shadcn já envolve em overflow-auto (table.tsx:7) e OrdersPage tem OrderCard; não há versão em cards abaixo de md para Drivers, Webhooks e AdminTelemetria
+  - Falta: Cards no mobile e e2e a 360 px
 - **[media] Diálogos que cabem em 360 px** — ids: FE-145
   - Evidência: NewOrderDialog.tsx:578 (max-h-[95vh] overflow-y-auto) e OrderDetailModal.tsx:595 (max-h-[90vh]); sem w-[calc(100vw-2rem)] nem footer fixo
   - Falta: Largura mobile, footer fixo e screenshots
@@ -426,8 +426,8 @@
   - Evidência: ImportCSVDialog.tsx não tem limite de tamanho, checagem de tipo nem schema zod por linha (grep 5*1024|text/csv|safeParse: 0); chama a lalamove-api em lote (:120) || VERIFICADOR: A validação existe em parte: src/components/orders/csvImport.ts:9 fixa CSV_MAX_ROWS=500 com aviso de corte (ImportCSVDialog.tsx:58); detectIdColumn não adivinha a coluna e o operador escolhe (:242); looksLikeLalamoveId avi
   - Falta: Limite de 5 MB, tipo, zod por linha e preview de erros antes de enviar
 - **[media] ErrorBoundary por rota** — ids: FE-175
-  - Evidência: Há um ErrorBoundary global (App.tsx:132-221) que reporta via captureError (ErrorBoundary.tsx:68).
-  - **Resolvido**: o `ErrorBoundary` já tinha a prop `scope` com o cartão "Esta tela falhou" (`ErrorBoundary.tsx:129-190`) e o teste `ErrorBoundary.rota.test.tsx`, mas nenhuma rota passava `scope`. Agora o `SuspenseWrapper` (usado por todas as rotas) envolve o `Suspense` num `<ErrorBoundary key={pathname} scope={pathname}>` — erro de página vira cartão e o layout sobrevive; a `key` remonta o boundary ao navegar. Travado por 2 testes estáticos em `src/__tests__/appRoutesSuspense.test.ts`.
+  - Evidência: Há um ErrorBoundary global (App.tsx:132-221) que reporta via captureError (ErrorBoundary.tsx:68); o SuspenseWrapper (App.tsx:107-113) não tem boundary por rota, então um erro numa página derruba o layout
+  - Falta: Boundary dentro do SuspenseWrapper de cada rota
 - **[media] Menu mobile 'Mais' derivado da config** — ids: UX-007
   - Evidência: MobileBottomNav.tsx:42-80 (etapa 258 de outro plano): RBAC por path vindo do sidebar-config (roleByPath) e filtro por papel; mas moreMenuItems continua lista manual de ~15 itens, sem /lalamove-operacoes nem /contacts
   - Falta: Montar a gaveta a partir da config (todas as rotas não link-only) agrupada por seção
@@ -438,8 +438,8 @@
   - Evidência: /map já é redirect (App.tsx:191). Mas /dashboard continua rota completa duplicada (App.tsx:156) e foi posta NO MENU como 'Dashboard (alias)' (sidebar-config.ts:36) — o contrário do pedido; usePrefetch.ts:6 também lista /dashboard; saveRecentPage não filtra alias (breadcrumb-config.ts:97-104)
   - **Resolvido**: `ALIASES_DE_ROTA` em `route-config.ts`; `App.tsx` serve `/dashboard` como `<Navigate to="/" replace />`, o item saiu de `sidebar-config.ts`, `usePrefetch.ts` perdeu a entrada e `saveRecentPage` canoniza o alias antes de gravar. Prova: `tituloDaPagina.test.ts` e `ProtectedRoute.test.tsx` ajustados ao contrato.
 - **[media] Sidebar destaca a cadeia inteira** — ids: UX-050
-  - Evidência: `route-config.ts` declara `PAIS_FORA_DO_PREFIXO` (`/alert-configurations → /alerts`) e expõe `cadeiaDeAncestrais()`; `Sidebar.tsx` e `MobileSidebar.tsx` destacam a cadeia (`bg-secondary/40`) mantendo `aria-current="page"` só na rota atual. Categoria abre quando há ancestral ativo.
-  - **Resolvido**: PR #1026, com 4 testes novos (`Sidebar.ancestrais.test.tsx` renderizando desktop e mobile + `route-config.test.ts`).
+  - Evidência: Sidebar.tsx:37 e MobileSidebar.tsx:184-186 já usam `matchPath({ path, end: false })` e abrem a categoria ativa (Sidebar.tsx:40) — N16 resolvido via etapa 54 do FRONTEND_190; falta ancestrais por parent (ex.: /alert-configurations não acende /alerts) e e2e
+  - Falta: Ativo por ancestors da config + e2e /reports/advanced
 - **[media] Landmarks corretos e únicos** — ids: UX-104
   - Evidência: os três `<nav>` já estavam nomeados (`MobileBottomNav.tsx` "Navegação inferior", `Sidebar.tsx` "Navegação principal", `MobileSidebar.tsx` "Navegação principal (mobile)"), o `aria-expanded` inválido saiu do `<aside>` e foi para o `<Button>` que recolhe o menu, e o `<aside>` tem `aria-label`.
   - **Resolvido**: removido o `role="main"` redundante do `<main id="main-content">` em `AppLayout.tsx` — um `<main>` já é landmark por si, e dois papéis no mesmo elemento confundem o leitor de tela. Prova: 61 testes de `src/components/layout` e `src/pages/__tests__` verdes; lint-ratchet 111/0 novas.
@@ -540,8 +540,8 @@
   - Evidência: shadow_mode=true na produção, e dispatch.ts:160 grava sem enviar. feature_flags na produção só tem 3 flags (ai_route_optimization, realtime_map_updates, driver_auto_evaluation) e nenhuma é M1-M12 (o liga/desliga fica em notification_routes.is_enabled). Sem pedidos desde 27/08, a semana em sombra não gerou ledger (0 linhas).
   - Falta: Decidir entre flags por evento ou is_enabled (atualizar o doc) e rodar 1 semana em sombra com pedidos reais. · depende do dono
 - **[media] lalamove-gateway apontando para proxy externo inexistente (telas de Configurações Lalamove com 500)** — ids: GW-1
-  - Evidência: Caminho 2 do doc implementado: supabase/functions/lalamove-gateway/route.ts:1-16 traduz as ações para lalamove-api/lalamove-uapi. Edge em produção v159 (list_edge_functions). Os 4 secrets LALAMOVE_*_PROXY_* seguem ausentes (list_secrets). Restos: ações genéricas v3/uapi/call e update_v3_keys retornam unsupported (route.ts:127-160).
-  - **Resolvido (órfão, não pendência)**: a paginação "carregar mais" não tem consumidor. `uapi.getOrders(page, size)` (`src/lib/uapi-proxy.ts:96`) só é chamado por `useUAPIOrders` (`src/hooks/useUAPI.ts:50`) e **nenhuma tela usa `useUAPIOrders`** (`grep "useUAPIOrders"` → só a definição). A UAPI pagina por cursor (`last_id`), não por número de página, então traduzir `page` em `last_id` exigiria estado que não existe. Quando a tela de pedidos UAPI for construída, ela deve nascer com cursor; hoje não há o que quebrar.
+  - Evidência: Caminho 2 do doc implementado: supabase/functions/lalamove-gateway/route.ts:1-16 traduz as ações para lalamove-api/lalamove-uapi. Edge em produção v159 (list_edge_functions). Os 4 secrets LALAMOVE_*_PROXY_* seguem ausentes (list_secrets). Restos: ações genéricas v3/uapi/call e update_v3_keys retornam unsupported (route.ts:127-160); a paginação "carregar mais" de orders não avança (route.ts:120-125
+  - Falta: Corrigir a paginação de list-orders (cursor last_id no body) e atualizar docs/ACHADO_GATEWAY_PROXY_2026-11.md com o estado real.
 - **[media] Advisors: cache_status SECURITY DEFINER, MVs expostas, SECDEF executáveis, leaked password** — ids: AI-B37
   - Evidência: SQL: tabelas sem PK = 0, e 2 policies ainda com auth.uid() sem select (regex aproximada). A view cache_status segue sem a opção security_invoker (reloptions vazio). As 3 MVs e cache_status continuam com SELECT para authenticated (o anon foi revogado). Há 37 funções SECURITY DEFINER executáveis por authenticated e 2 por anon. Leaked password protection: NÃO VERIFICADO.
   - Falta: security_invoker em cache_status; revogar SELECT das MVs para authenticated; revisar as 37+2 SECDEF; ligar a proteção contra senha vazada.
@@ -657,8 +657,8 @@
   - Evidência: target/sourcemap/chunkSizeWarningLimit/manualChunks presentes (vite.config.ts:13-18). O bloco 'test:' duplicado, que deveria sair, continua em vite.config.ts:29-32 (há vitest.config.ts).
   - Falta: Remover o bloco test do vite.config.ts.
 - **[baixa] Health check sem invocar edge do token Mapbox** — ids: FE-093
-  - Evidência: `useSystemHealth.ts` envia `healthCheck: true` e a edge trata o caso (`get-mapbox-token/index.ts:40`).
-  - **Resolvido**: `refetchInterval: 60000` com `refetchIntervalInBackground: false` (`useSystemHealth.ts:54-55`), comentado como Etapa 93.
+  - Evidência: useSystemHealth.ts envia healthCheck:true, e a edge trata o caso (get-mapbox-token/index.ts:40). Mas continua invocando a edge com refetchInterval 30000 (useSystemHealth.ts:54), e a etapa pede 60 s e sem invocação periódica.
+  - Falta: Subir o intervalo para 60 s ou ler de uma tabela system_health.
 - **[baixa] Cabeçalhos de tabela com scope** — ids: FE-123
   - Evidência: Só UapiStatementPanel.tsx:72-75 usa scope=col; TableHead do shadcn (src/components/ui/table.tsx:44-52) não define scope por padrão
   - Falta: scope=col padrão no TableHead e scope=row nas matrizes
