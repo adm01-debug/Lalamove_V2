@@ -129,7 +129,7 @@ export function IncidentDesktopTable({
                           size="sm"
                           variant="ghost"
                           aria-label="Editar incidente"
-                          className="text-muted-foreground hover:text-primary hover:bg-primary/10"
+                          className="text-muted-foreground hover:text-foreground hover:bg-primary/10"
                           onClick={() => onEdit(incident)}
                         >
                           <Pencil className="w-4 h-4" />

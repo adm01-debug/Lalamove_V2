@@ -119,7 +119,7 @@ export function IncidentMobileList({
                         size="sm"
                         variant="ghost"
                         aria-label="Editar incidente"
-                        className="text-muted-foreground hover:text-primary hover:bg-primary/10 h-7 w-7 p-0"
+                        className="text-muted-foreground hover:text-foreground hover:bg-primary/10 h-7 w-7 p-0"
                         onClick={() => onEdit(incident)}
                       >
                         <Pencil className="w-3.5 h-3.5" />
