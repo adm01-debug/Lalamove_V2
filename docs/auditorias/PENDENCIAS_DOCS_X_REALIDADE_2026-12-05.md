@@ -308,8 +308,9 @@
   - Evidência: O lado Lalamove já envia client_message_id, correlation e expires_at (TTL de 30 min) em _shared/channels/zapp.ts:113-135,289-316. Mas correlation é uma string (zapp.ts:49), não o objeto {source, order_id, event, role, recipient_ref}, e não envia priority/instance. Não há schema em YAML nem receptor no Zapp.
   - Falta: Alinhar correlation ao objeto do contrato, publicar o schema no YAML e implementar a validação no Zapp.
 - **[alta] Callback de status assinado (X-Zapp-Signature, anti-replay 5 min)** — ids: MSG-015
-  - Evidência: O receptor no Lalamove está pronto: zapp-callback/security.ts:5,17 (formato t=,v1= e REPLAY_WINDOW_SECONDS=5*60) e payload.ts:12 aceita message.status com sequence (:150). Nada emite do lado Zapp. Defeito achado: na produção a edge zapp-callback está com verify_jwt=true (list_edge_functions, v32) e supabase/config.toml não tem entrada para ela. Um callback do Zapp só com HMAC seria recusado com 40
-  - Falta: Implementar o emissor assinado no Zapp. Definir verify_jwt=false para zapp-callback em config.toml (a autenticação é o HMAC) ou combinar o envio de um JWT pelo Zapp.
+  - Evidência: O receptor no Lalamove está pronto (`zapp-callback/security.ts`, `payload.ts`), mas a edge estava `verify_jwt=true` em produção e o `config.toml` não tinha bloco — callback só com HMAC morreria no 401 do gateway.
+  - **Resolvido**: `supabase/config.toml` declara `[functions.zapp-callback] verify_jwt = false` (bloco das 13/12/2026, que impede o próximo deploy de voltar para `true`) e o receptor aplica HMAC com janela de 5 min. No lado Zapp, o contrato de emissão está descrito em `docs/integracoes/zapp-messaging-api.yaml` (seção `webhooks:`).
+  - Falta: O emissor assinado vive no repo do Zapp (outro sistema) — nada a fazer neste repositório.
 - **[alta] Callback de resposta (message.inbound)** — ids: MSG-016
   - Evidência: O receptor no Lalamove existe: payload.ts:186 trata message.inbound, e inbound-event.ts/inbound-exec.ts executam a ação. O Zapp não emite: no banco Zapp, 0 contatos com tag 'lalamove' e não há dispatcher. Não há exemplos no YAML.
   - Falta: Emissor no Zapp e exemplos de texto, opção, foto e localização.
@@ -1174,8 +1175,9 @@
   - Evidência: failover.ts e failover.test.ts existem. Mas em produção fallback_provider='mapbox' (igual ao primário) em autocomplete, geocode, matrix, reverse, route, snap e static. Só tiles tem google (SQL geo_settings). Com um 5xx do Mapbox não haveria queda para o Google, ao contrário do que dizem docs/MAPBOX.md ('fallback_provider = google') e RUNBOOK_MAPBOX.md §3.
   - Falta: Ajustar fallback_provider=google nas funções que o Google atende (é dado de configuração, admin pela tela), simular um 5xx e registrar o log do gateway.
 - **[alta] OpenAPI da API de mensageria (zapp-messaging-api.yaml)** — ids: MSG-011
-  - Evidência: grep 'zapp-messaging|integration-messages' em docs/ não acha nenhum YAML. docs/integracoes do Lalamove tem só README.md, e docs/integracoes do Zapp tem só o plano de 102 etapas.
-  - Falta: Escrever o YAML com rotas, autenticação, corpos, erros e callbacks, e validar com redocly lint.
+  - Evidência: `grep` por `zapp-messaging|integration-messages` em `docs/` não achava nenhum YAML.
+  - **Resolvido**: `docs/integracoes/zapp-messaging-api.yaml` (592 linhas) existe na `main`: OpenAPI `3.1.0`, 7 rotas (`send-text`, `send-media`, `send-location`, `send-contact`, `send-choice`, `{messageId}`, `health`), 5 schemas em `components`, seção `webhooks:` com os 3 callbacks e os mapas `x-error-actions`/`x-http-status-map`. Sintaxe validada agora com `yaml.safe_load`: `paths 7`, `schemas 5`. `redocly lint` não rodou (sem rede/tool no ambiente).
+  - Falta: Rodar `redocly lint` no arquivo quando houver rede — é a única verificação que o item pedia e ficou de fora.
 - **[alta] Idempotência no Zapp (200 idempotent / 409 conflict)** — ids: MSG-017
   - Evidência: Não existe a edge integration-messages no Zapp (listagem de supabase/functions com 96 pastas, sem integration-*). O Lalamove só gera o client_message_id (send-notification/message-id.ts).
   - Falta: Implementar a deduplicação por (cliente, client_message_id) no Zapp, com teste.
