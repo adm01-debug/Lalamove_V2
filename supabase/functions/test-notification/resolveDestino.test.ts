@@ -90,17 +90,25 @@ Deno.test("alerta sem destinatario configurado recusa envio ad-hoc", async () =>
   assertEquals((await resolveDestino(fake(null, new Error("x")).client, "X", "slack", ["#geral"])).ok, false);
 });
 
-Deno.test("canal n8n e bitrix24 nao passam pela checagem de destinatario", async () => {
+Deno.test("canal n8n nao passa pela checagem de destinatario", async () => {
   const { client, calls } = fake(WHATSAPP);
   assertEquals(await resolveDestino(client, "X", "n8n", ["qualquer"]), {
     ok: true,
     recipients: ["qualquer"],
   });
-  assertEquals(await resolveDestino(client, "X", "bitrix24", []), {
-    ok: true,
-    recipients: undefined,
-  });
   assertEquals(calls.length, 0);
+});
+
+Deno.test("canal zapp checa destinatario contra zapp_recipients", async () => {
+  const { client, calls } = fake([
+    { zapp_recipients: ["+5511999990000", "120363000000000000@g.us"] },
+  ]);
+  assertEquals(
+    await resolveDestino(client, "X", "zapp", ["120363000000000000@g.us"]),
+    { ok: true, recipients: ["120363000000000000@g.us"] },
+  );
+  assertEquals(calls[1], "select:zapp_recipients");
+  assertEquals((await resolveDestino(fake(null).client, "X", "zapp", ["+5511999990000"])).ok, false);
 });
 
 Deno.test("alerta com mais de uma linha por canal: uniao das linhas e aceita", async () => {

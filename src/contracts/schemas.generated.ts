@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 a3718f85cd139933aca1f0f8942292298c8d7ff478874d41ff7d963eb0f81a80)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 7cdd9d0a775250ec31f5811c61dc585fe12e5300c2d428d5b5b872e32ac997aa)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -71,7 +71,7 @@ const sendNotificationV1 = z.object({
 
 const sendNotificationV2 = sendNotificationV1.extend({
   channels: z
-    .array(z.enum(["whatsapp", "email", "slack", "bitrix24", "n8n"]))
+    .array(z.enum(["whatsapp", "email", "slack", "zapp", "n8n"]))
     .optional(),
   // Etapa 66: destinatários do pedido no corpo (o v1 só aceitava via
   // `metadata.recipients`). São **unidos** aos de `alert_configurations`,
@@ -148,7 +148,7 @@ const checkExternalApiV2 = checkExternalApiV1;
 // ── test-notification ────────────────────────────────────────────────────────
 
 const testNotificationV1 = z.object({
-  channel: z.enum(["whatsapp", "email", "slack", "bitrix24", "n8n"]),
+  channel: z.enum(["whatsapp", "email", "slack", "zapp", "n8n"]),
   alertType: z.string().min(1, "alertType é obrigatório"),
   recipients: z.array(z.string()).optional(),
   webhookUrl: z.string().url().optional(),

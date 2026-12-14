@@ -167,7 +167,7 @@ export function AlertConfigurationsPage() {
         notify_whatsapp: newWhatsapp.trim().length > 0,
         notify_email: newEmails.trim().length > 0,
         notify_slack: newSlack.trim().length > 0,
-        notify_bitrix24_task: false,
+        notify_zapp_message: false,
         notify_n8n_webhook: false,
         notify_sms: false,
         sms_numbers: [],
@@ -189,7 +189,7 @@ export function AlertConfigurationsPage() {
               .map((s) => s.trim())
               .filter(Boolean)
           : [],
-        bitrix24_user_ids: [],
+        zapp_recipients: [],
         n8n_webhook_url: null,
         min_interval_seconds: 300,
         dedup_window_seconds: 300,

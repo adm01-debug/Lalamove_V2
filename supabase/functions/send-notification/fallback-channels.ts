@@ -1,7 +1,8 @@
-// Canais que `dispatch` (index.ts) sabe enviar. O Bitrix24 fica de fora de
-// proposito: ele precisa de bitrix24_user_ids numericos (notify_bitrix24_task),
-// nao de um destinatario em texto — por isso nao serve como fallback_channel,
-// embora o CHECK do banco ainda o aceite (migration 20260712221144).
+// Canais que `dispatch` (index.ts) sabe enviar. O Zapp fica de fora de
+// proposito: o CHECK de `fallback_channel` no banco nao aceita 'zapp'
+// (migration 20260712221144), entao gravar esse valor seria recusado antes de
+// o despacho acontecer. Mensagens aos colaboradores saem pelo Zapp via
+// `notify_zapp_message` + `zapp_recipients`, nao como fallback.
 export const FALLBACK_CHANNELS = ["whatsapp", "email", "slack", "sms", "n8n"] as const;
 export type FallbackChannel = (typeof FALLBACK_CHANNELS)[number];
 

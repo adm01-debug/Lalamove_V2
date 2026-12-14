@@ -2,7 +2,7 @@ import {
   Mail,
   MessageCircle,
   Hash,
-  Briefcase,
+  Smartphone,
   Webhook,
   CheckCircle2,
   XCircle,
@@ -21,7 +21,7 @@ export const channelIcons: Record<string, React.ElementType> = {
   sms: MessageSquare,
   email: Mail,
   slack: Hash,
-  bitrix24: Briefcase,
+  zapp: Smartphone,
   n8n: Webhook,
 };
 
@@ -30,7 +30,7 @@ export const channelLabels: Record<string, string> = {
   sms: 'SMS',
   email: 'Email',
   slack: 'Slack',
-  bitrix24: 'Bitrix24',
+  zapp: 'Zapp / WhatsApp',
   n8n: 'N8N',
 };
 
@@ -39,7 +39,7 @@ export const channelColors: Record<string, string> = {
   sms: 'bg-primary/10 text-primary border-primary/30',
   email: 'bg-info/10 text-info border-info/30',
   slack: 'bg-accent/10 text-accent border-accent/30',
-  bitrix24: 'bg-warning/10 text-warning border-warning/30',
+  zapp: 'bg-success/10 text-success border-success/30',
   n8n: 'bg-primary/10 text-primary border-primary/30',
 };
 

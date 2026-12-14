@@ -26,6 +26,7 @@ export type alerts_t = {
           n8n_webhook_url: string | null
           name: string | null
           notify_bitrix24_task: boolean | null
+          notify_zapp_message: boolean | null
           notify_email: boolean | null
           notify_n8n_webhook: boolean | null
           notify_slack: boolean | null
@@ -36,6 +37,7 @@ export type alerts_t = {
           sms_numbers: string[] | null
           updated_at: string
           whatsapp_numbers: string[] | null
+          zapp_recipients: string[] | null
         }
         Insert: {
           alert_type: Database["public"]["Enums"]["alert_type"]
@@ -61,6 +63,7 @@ export type alerts_t = {
           n8n_webhook_url?: string | null
           name?: string | null
           notify_bitrix24_task?: boolean | null
+          notify_zapp_message?: boolean | null
           notify_email?: boolean | null
           notify_n8n_webhook?: boolean | null
           notify_slack?: boolean | null
@@ -71,6 +74,7 @@ export type alerts_t = {
           sms_numbers?: string[] | null
           updated_at?: string
           whatsapp_numbers?: string[] | null
+          zapp_recipients?: string[] | null
         }
         Update: {
           alert_type?: Database["public"]["Enums"]["alert_type"]
@@ -96,6 +100,7 @@ export type alerts_t = {
           n8n_webhook_url?: string | null
           name?: string | null
           notify_bitrix24_task?: boolean | null
+          notify_zapp_message?: boolean | null
           notify_email?: boolean | null
           notify_n8n_webhook?: boolean | null
           notify_slack?: boolean | null
@@ -106,6 +111,7 @@ export type alerts_t = {
           sms_numbers?: string[] | null
           updated_at?: string
           whatsapp_numbers?: string[] | null
+          zapp_recipients?: string[] | null
         }
         Relationships: []
   },

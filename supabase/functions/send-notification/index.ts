@@ -9,7 +9,6 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
-import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
 import {
   escapeHtml,
   missingTemplateVars,
@@ -437,6 +436,20 @@ serve(async (req) => {
             driver_id ?? undefined,
           );
           break;
+        case "zapp":
+          result = await sendZappMessage(recipient, severity, title, effectiveMessage, {
+            clientMessageId: buildClientMessageId({
+              orderId: order_id,
+              event: type,
+              role,
+              phone: recipient,
+            }),
+            correlation: buildCorrelation(
+              { orderId: order_id, event: type, role, phone: recipient },
+              "zapp",
+            ),
+          });
+          break;
         case "sms":
           result = await sendSms(
             recipient,
@@ -540,7 +553,7 @@ serve(async (req) => {
       sms: "notify_sms",
       email: "notify_email",
       slack: "notify_slack",
-      bitrix24: "notify_bitrix24_task",
+      zapp: "notify_zapp_message",
       n8n: "notify_n8n_webhook",
     };
     // A channel is "explicitly disabled" when configs exist for this alert type
@@ -853,8 +866,8 @@ serve(async (req) => {
         email_addresses?: string[];
         notify_slack?: boolean;
         slack_channels?: string[];
-        notify_bitrix24_task?: boolean;
-        bitrix24_user_ids?: number[];
+        notify_zapp_message?: boolean;
+        zapp_recipients?: string[];
         notify_n8n_webhook?: boolean;
         n8n_webhook_url?: string;
         escalation_email_addresses?: string[];
@@ -921,7 +934,12 @@ serve(async (req) => {
         // para o provedor, que descartava `(41) 99999-8888` sem DDI. Aqui o
         // destino é reatribuído uma única vez, como no laço ad-hoc.
         let destination = rawDestination;
-        if (channel === "whatsapp" || channel === "sms") {
+        // Grupo do Zapp (`...@g.us`) não é telefone: passa intacto.
+        const isZappGroup = channel === "zapp" && destination.includes("@g.us");
+        if (
+          channel === "whatsapp" || channel === "sms" ||
+          (channel === "zapp" && !isZappGroup)
+        ) {
           const normalized = normalizePhone(rawDestination);
           if (!normalized) {
             logger.log(
@@ -957,7 +975,10 @@ serve(async (req) => {
         // destinatários ad-hoc. Antes disso, quem pedia para parar de receber
         // continuava sendo avisado quando o telefone vinha de
         // `alert_configurations` — o caminho mais comum em produção.
-        if (channel === "whatsapp" || channel === "sms") {
+        if (
+          channel === "whatsapp" || channel === "sms" ||
+          (channel === "zapp" && !isZappGroup)
+        ) {
           const optedPhone = destination;
           if (await isPhoneOptedOut(optedPhone)) {
             logger.log(
@@ -1013,29 +1034,14 @@ serve(async (req) => {
         }
       }
 
-      // Bitrix24
-      const bitrixUserIds = cfg.bitrix24_user_ids ?? [];
-      if (cfg.notify_bitrix24_task && bitrixUserIds.length > 0) {
-        anyAttempted = true;
-        const result = await sendBitrix24Task(
-          supabase,
-          bitrixUserIds,
-          severity,
-          title,
-          effectiveMessage,
-          order_id ?? undefined,
-        );
-        results.push({ channel: "bitrix24", ...result });
-        acct(result.success, result.error);
-        await recordNotificationLog(
-          supabase,
-          alert_id,
-          "bitrix24",
-          bitrixUserIds.join(","),
-          result.success,
-          result.error,
-        );
-        anySucceeded = anySucceeded || result.success;
+      // Zapp Web — canal de mensagem para colaboradores (substitui o Bitrix24).
+      // Aceita telefone com DDI ou id de grupo (`...@g.us`): o Zapp entrega a
+      // mensagem no contato ou no grupo de trabalho da Promo.
+      const zappRecipients = cfg.zapp_recipients ?? [];
+      if (cfg.notify_zapp_message && zappRecipients.length > 0) {
+        for (const recipient of zappRecipients) {
+          await dispatchIfNew("zapp", recipient);
+        }
       }
 
       // N8N Webhook
@@ -1061,14 +1067,14 @@ serve(async (req) => {
       if (needFallback && cfg.fallback_channel) {
         const fallbackRecipients = cfg.fallback_recipients ?? [];
         // O CHECK de fallback_channel aceita 'bitrix24' (migration 20260712221144),
-        // mas o Bitrix24 precisa de bitrix24_user_ids numericos, nao de um
-        // destinatario em texto: `dispatch` cairia no default com
-        // "Unsupported channel". Recusa aqui, com motivo, e registra em alerts_sent
+        // mas o Bitrix24 nao e canal de mensagem: nao aparece em `dispatch` e a
+        // mensagem aos colaboradores agora sai pelo Zapp (`notify_zapp_message` +
+        // `zapp_recipients`). Recusa aqui, com motivo, e registra em alerts_sent
         // para o alerta nao sumir sem rastro.
         if (!isFallbackChannelSuportado(cfg.fallback_channel)) {
           logger.error(
             `[Notification] fallback_channel '${cfg.fallback_channel}' nao e valido como canal de contingencia ` +
-              `(use notify_bitrix24_task + bitrix24_user_ids); nenhum fallback enviado`,
+              `(use notify_zapp_message + zapp_recipients para mensagem no Zapp); nenhum fallback enviado`,
           );
           await recordNotificationLog(
             supabase,
@@ -1247,6 +1253,45 @@ function getSeverityEmoji(severity: string): string {
     default:
       return "📢";
   }
+}
+
+// Zapp Web — canal de mensagem (zappChannelFromEnv)
+async function sendZappMessage(
+  recipient: string,
+  severity: string,
+  title: string,
+  message: string,
+  options?: SendOptions,
+): Promise<{ success: boolean; error?: string; errorCode?: string }> {
+  // Sem as credenciais do Zapp não há contingência: cair no Evolution com um id
+  // de grupo (`...@g.us`) mandaria a mensagem para um numero inexistente.
+  const zapp = zappChannelFromEnv();
+  if (!zapp) {
+    logger.error(
+      "[Zapp] Canal nao configurado (ZAPP_API_URL/ZAPP_API_KEY ausentes) — mensagem para colaborador nao enviada",
+    );
+    return { success: false, error: "Zapp channel not configured" };
+  }
+
+  const emoji = getSeverityEmoji(severity);
+  const text = `${emoji} *${title}*\n\n${message}\n\n⏰ ${
+    new Date().toLocaleString("pt-BR")
+  }`;
+
+  const r = await zapp.sendText(recipient, text, options);
+  if (r.success) {
+    logger.log(
+      `[Zapp] Mensagem enviada para ${
+        recipient.includes("@g.us") ? "grupo" : (maskPhone(recipient) ?? "numero invalido")
+      }` + (r.providerMessageId ? ` id=${r.providerMessageId}` : ""),
+    );
+  } else {
+    logger.error(
+      `[Zapp] Erro (${r.errorCode ?? "sem-codigo"}/${r.action ?? "sem-acao"}):`,
+      r.error,
+    );
+  }
+  return { success: r.success, error: r.error, errorCode: r.errorCode };
 }
 
 // WhatsApp via Evolution API
@@ -1523,89 +1568,6 @@ async function sendSlack(
     return { success: true };
   } catch (error: any) {
     logger.error("[Slack] Error:", error);
-    return { success: false, error: error?.message || "Unknown error" };
-  }
-}
-
-// Bitrix24 Task
-async function sendBitrix24Task(
-  supabase: any,
-  userIds: number[],
-  severity: string,
-  title: string,
-  message: string,
-  orderId?: string,
-  fetchImpl: typeof fetch = fetch,
-): Promise<{ success: boolean; error?: string }> {
-  try {
-    const { data: tokenData } = await supabase
-      .from("bitrix24_tokens")
-      .select("*")
-      .order("updated_at", { ascending: false })
-      .limit(1)
-      .single();
-
-    if (!tokenData) {
-      return { success: false, error: "Bitrix24 not connected" };
-    }
-
-    const token = tokenData as { access_token: string; domain: string };
-
-    // C-007: nao confiar no dominio gravado; o secret manda.
-    const dominio = resolverDominioBitrix24(Deno.env, token.domain);
-    if (!dominio.ok) {
-      return { success: false, error: dominio.motivo };
-    }
-    const priorityMap: Record<string, number> = {
-      "CRITICAL": 2,
-      "WARNING": 1,
-      "INFO": 0,
-    };
-
-    const taskData = {
-      fields: {
-        TITLE: `[${severity}] ${title}`,
-        DESCRIPTION: message + (orderId ? `\n\nPedido: ${orderId}` : ""),
-        RESPONSIBLE_ID: userIds[0] || 1,
-        ACCOMPLICES: userIds.slice(1),
-        PRIORITY: priorityMap[severity] || 0,
-        DEADLINE: new Date(
-          Date.now() + (severity === "CRITICAL" ? 3600000 : 86400000),
-        ).toISOString(),
-      },
-    };
-
-    const response = await postRaw(
-      `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add.json`,
-      {
-        headers: { "Content-Type": "application/json" },
-        // O auth vai no corpo: na query string ele entra na URL, e a mensagem de
-        // erro do fetch no Deno inclui a URL (token vazaria para o log).
-        body: JSON.stringify({ auth: token.access_token, ...taskData }),
-      },
-      DEFAULT_TIMEOUT_MS,
-      fetchImpl,
-    );
-
-    if (!response.ok) {
-      throw new Error(`Bitrix24 error: ${response.statusText}`);
-    }
-
-    // Etapa 244: a REST do Bitrix24 devolve HTTP 200 com {error, error_description}
-    // para erro de negocio (token vencido, usuario inexistente). Sem ler o corpo,
-    // tarefa nao criada voltava como sucesso e o responsavel nao era avisado.
-    // Truncar: error_description pode carregar contexto do portal.
-    const corpo = await response.json().catch(() => ({}));
-    if (!corpo?.result) {
-      const motivo = String(corpo?.error_description ?? corpo?.error ?? "tasks.task.add sem result").slice(0, 300);
-      logger.error(`[Bitrix24] Task nao criada: ${motivo}`);
-      return { success: false, error: motivo };
-    }
-
-    logger.log("[Bitrix24] Task created");
-    return { success: true };
-  } catch (error: any) {
-    logger.error("[Bitrix24] Error:", error?.message || "Unknown error");
     return { success: false, error: error?.message || "Unknown error" };
   }
 }

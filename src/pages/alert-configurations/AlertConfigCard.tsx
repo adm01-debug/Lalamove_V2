@@ -83,7 +83,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
       sms: 'notify_sms',
       email: 'notify_email',
       slack: 'notify_slack',
-      bitrix24: 'notify_bitrix24_task',
+      zapp: 'notify_zapp_message',
       n8n: 'notify_n8n_webhook',
     };
     updateMutation.mutate({ id: config.id, updates: { [fieldMap[channel]]: !currentValue } });
@@ -165,6 +165,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     if (channelKey === 'whatsapp') recipients = config.whatsapp_numbers || [];
     else if (channelKey === 'email') recipients = config.email_addresses || [];
     else if (channelKey === 'slack') recipients = config.slack_channels || [];
+    else if (channelKey === 'zapp') recipients = config.zapp_recipients || [];
     else if (channelKey === 'n8n') webhookUrl = config.n8n_webhook_url || undefined;
     testMutation.mutate({
       channel: channelKey,
@@ -180,9 +181,9 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     { key: 'email', enabled: config.notify_email, recipients: config.email_addresses },
     { key: 'slack', enabled: config.notify_slack, recipients: config.slack_channels },
     {
-      key: 'bitrix24',
-      enabled: config.notify_bitrix24_task,
-      recipients: config.bitrix24_user_ids?.map(String),
+      key: 'zapp',
+      enabled: config.notify_zapp_message,
+      recipients: config.zapp_recipients,
     },
     {
       key: 'n8n',

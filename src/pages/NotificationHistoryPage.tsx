@@ -18,7 +18,7 @@ import { StatsCards } from './notificationHistory/StatsCards';
 import { NotificationRow } from './notificationHistory/NotificationRow';
 import { PendingGeoEventsCard } from './notificationHistory/PendingGeoEventsCard';
 
-const CANAIS = ['ALL', 'whatsapp', 'sms', 'email', 'slack', 'bitrix24', 'n8n'] as const;
+const CANAIS = ['ALL', 'whatsapp', 'sms', 'email', 'slack', 'zapp', 'n8n'] as const;
 const STATUS_ENVIO = [
   'ALL',
   'pending',
@@ -100,7 +100,7 @@ export function NotificationHistoryPage() {
                   <SelectItem value="sms">SMS</SelectItem>
                   <SelectItem value="email">Email</SelectItem>
                   <SelectItem value="slack">Slack</SelectItem>
-                  <SelectItem value="bitrix24">Bitrix24</SelectItem>
+                  <SelectItem value="zapp">Zapp / WhatsApp</SelectItem>
                   <SelectItem value="n8n">N8N</SelectItem>
                 </SelectContent>
               </Select>
