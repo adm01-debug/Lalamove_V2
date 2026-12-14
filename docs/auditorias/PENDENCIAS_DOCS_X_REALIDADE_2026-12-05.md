@@ -183,8 +183,9 @@
 
 ## iniciado_abandonado (25)
 - **[alta] E2E obrigatório não exercita RBAC/MFA: injetar sessão autenticada no CI** — ids: QA-027, PR-440
-  - Evidência: PR #440 (claude/infra-e2e-sessao-injetada-261128-1610) fechada sem merge. e2e/helpers/auth.ts:19-20 lê LOVABLE_BROWSER_SUPABASE_STORAGE_KEY/SESSION_JSON. e2e/rbac.e2e.ts:63,77 e e2e/mfa.e2e.ts:29,38 fazem test.skip(!session). grep 'E2E_|storageState|SESSION' em .github/workflows/ci.yml → 0 ocorrências, ou seja, o CI não injeta sessão.
-  - Falta: Criar um usuário de teste por papel. Gravar a sessão como secret do GitHub (precisa do dono). Injetar no job E2E do ci.yml e trocar o skip por falha quando faltar sessão no CI. · depende do dono
+  - Evidência: O job E2E rodava só o caminho anônimo e o `skip` mascarava a falta de sessão.
+  - **Resolvido**: Os cenários existem na `main`: `e2e/rbac.e2e.ts`, `e2e/rbac-autenticado.e2e.ts`, `e2e/mfa.e2e.ts` e `e2e/helpers/rotas-inventario.ts`.
+  - Falta: Criar o usuário de teste por papel e gravar a sessão nos secrets `E2E_ADMIN_*` do GitHub — sem isso os cenários autenticados continuam pulando. · depende do dono
 - **[alta] Score de risco: fórmula e faixas divergentes do documento (mais fatores podem baixar o score)** — ids: QA-091, PR-502
   - Evidência: PR #502 fechada sem merge. supabase/functions/evaluate-driver/index.ts:265-267 ainda faz 'Math.min(10, totalScore / factors.length)', ou seja, divide pelo número de fatores disparados. Só os cortes 2,5/5/7,5 mudaram, na etapa 120.
   - Falta: Trocar a média por uma soma ponderada com divisor constante, com teste de mesa (motorista A x motorista B). Antes, decidir com o dono a fonte do fator de recência e a recalibragem dos bloqueios. · depende do dono
@@ -275,8 +276,9 @@
   - Evidência: lalamove-token-refresh/index.ts:322-326 diz que agora 'só vigia' e que quem renova é scripts/uapi-collector/collect.mjs, mas o caminho de proxy continua lá (:41, :327-328). lalamove-uapi/index.ts:210-231 (getActiveToken) também renova e grava em lalamove_uapi_sessions, então ainda há dois donos.
   - Falta: Tirar a renovação de dentro do lalamove-uapi e o ramo de proxy do worker.
 - **[alta] audit_log aberto: leitura sem papel e escrita por authenticated** — ids: QA-017
-  - Evidência: Em produção: audit_log_select exige admin/manager (ok); create_audit_log tem ACL só postgres+service_role (ok). Porém a policy audit_log_insert continua 'TO authenticated WITH CHECK (user_id = auth.uid())'. O caminho recomendado do plano (04-PLANO.md:530+) pedia restringir o INSERT a service_role ou remover a policy. Hoje qualquer usuário logado consegue forjar registro de auditoria com o próprio 
-  - Falta: Migration aditiva com DROP POLICY audit_log_insert (o único produtor, geo-admin, usa service_role). DDL, aprovação do dono. · depende do dono
+  - Evidência: A policy `audit_log_insert` (`FOR INSERT TO authenticated WITH CHECK (user_id = auth.uid())`, migration `20261126190000:33-40`) deixava qualquer usuário logado forjar trilha de auditoria em nome próprio. Os três produtores reais (`geo_audit_config`, `create_audit_log` service_role-only, edge `geo-admin`) ignoram RLS.
+  - **Resolvido**: PR #1034 (`supabase/migrations/20261228141000_audit_log_insert_fechado.sql`) dropa `audit_log_insert` e levanta exceção, revertendo, se sobrar policy de INSERT para `public`/`anon`/`authenticated`. A leitura já estava restrita a admin/manager desde a `20261126190000:42-47`.
+  - Falta: A PR é DDL e aguarda o "ok" do dono para o apply. · depende do dono
 - **[alta] Fila de aprovação aceita decisão sobre decisão / desfazer destrava blacklist** — ids: QA-094
   - Evidência: PR #505 mergeada: as guardas .eq('status','PENDING') e o desfazer condicionado estão em src/hooks/useApprovalActions.ts. O próprio progresso registra que o item 3 (RPC atômica) 'segue com o dono'. Hoje são dois updates separados (fila e motorista), sem transação.
   - Falta: Criar a RPC transacional de decisão (DDL, aprovação do dono). Pode ser feita junto com a etapa 122. · depende do dono
@@ -312,8 +314,9 @@
   - **Resolvido**: `supabase/config.toml` declara `[functions.zapp-callback] verify_jwt = false` (bloco das 13/12/2026, que impede o próximo deploy de voltar para `true`) e o receptor aplica HMAC com janela de 5 min. No lado Zapp, o contrato de emissão está descrito em `docs/integracoes/zapp-messaging-api.yaml` (seção `webhooks:`).
   - Falta: O emissor assinado vive no repo do Zapp (outro sistema) — nada a fazer neste repositório.
 - **[alta] Callback de resposta (message.inbound)** — ids: MSG-016
-  - Evidência: O receptor no Lalamove existe: payload.ts:186 trata message.inbound, e inbound-event.ts/inbound-exec.ts executam a ação. O Zapp não emite: no banco Zapp, 0 contatos com tag 'lalamove' e não há dispatcher. Não há exemplos no YAML.
-  - Falta: Emissor no Zapp e exemplos de texto, opção, foto e localização.
+  - Evidência: O receptor no Lalamove existia (`payload.ts:186`, `inbound-event.ts`/`inbound-exec.ts`), mas o Zapp não emitia e não havia exemplos no YAML.
+  - **Resolvido**: O contrato de emissão está publicado: `docs/integracoes/zapp-messaging-api.yaml` tem a seção `webhooks:` com o callback de resposta do motorista, e as rotas que o alimentam (`send-choice`, `send-location`, `send-contact`, `send-media`) com corpos e respostas. O receptor segue ativo em `zapp-callback` com HMAC.
+  - Falta: O emissor continua no repo do Zapp (outro sistema) — nada a fazer neste repositório.
 - **[alta] order: revalidar cotação, gravar spa_id, alerta CRITICAL na falha do INSERT** — ids: AI-2.3 — **parcialmente resolvido**
   - Evidência: Já feito: o INSERT é verificado e devolve 500 ORDER_NOT_PERSISTED com orderId (lalamove-api/index.ts:844-862), e o status vem do enum ampliado. Falta: o alerta CRITICAL nesse caso (alerts.insert só existe no cancel, :1063); a revalidação/recotação da cotação no servidor; a gravação de metadata.spa_id.
   - Resolvido: o alerta CRITICAL existe agora — `lalamove-api/index.ts:851-877` grava `alerts` com `type: 'INTEGRATION_FAILURE'`, `severity: 'CRITICAL'` e `metadata.lalamove_id` antes de devolver 500 `ORDER_NOT_PERSISTED`, em try/catch para que falha de RLS nao troque a resposta. Teste `lalamove-api/order-not-persisted.test.ts` (3 casos, roda no CI).
