@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
@@ -36,6 +36,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
 import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
 import { qk } from '@/lib/queryKeys';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+import { proximoDaFila } from '@/lib/filaAprovacoes';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -85,6 +87,9 @@ export function ApprovalsPage() {
     approval: DriverApproval;
   } | null>(null);
   const [page, setPage] = useState(1);
+  // UX-132: o item em foco vive na URL (`?item=<id>`), para o F5 e o link copiado
+  // reabrirem a mesma linha da fila.
+  const [itemFoco, setItemFoco] = useSearchParamsState<string>('item', '');
   const queryClient = useQueryClient();
   const { data: pendingData, isLoading, error, refetch, isFetching } = usePendingApprovals(page);
   const pendingApprovals = pendingData?.approvals ?? [];
@@ -113,17 +118,36 @@ export function ApprovalsPage() {
     pendingData && pendingData.approvals.length === 0 && totalPending > 0
       ? Math.max(1, Math.min(page - 1, totalPages))
       : page;
+  // UX-132: o item da URL e o foco de quem decide -- rola ate ele e devolve o foco
+  // do teclado, para o fluxo aprovar-seguinte nao exigir mouse.
+  useEffect(() => {
+    if (!itemFoco) return;
+    const alvo = document.getElementById(`aprovacao-${itemFoco}`);
+    if (!alvo) return;
+    alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    alvo.focus({ preventScroll: true });
+  }, [itemFoco, pendingApprovals.length]);
   const handleRefresh = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
     await queryClient.invalidateQueries({ queryKey: qk.approvalHistory.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
   // Conquistas (etapa 170): riskScore do pedido vai de 0-100 e o hook espera 0-10.
+  // UX-132: decidido o item, o foco anda para quem assume o lugar dele.
+  const avancarNaFila = useCallback(
+    (decidido: DriverApproval) => {
+      setItemFoco(proximoDaFila(pendingData?.approvals ?? [], decidido.id)?.id ?? '');
+    },
+    [pendingData, setItemFoco],
+  );
   const handleApprove = (approval: DriverApproval, notes?: string) => {
     approveMutation.mutate(
       { approvalId: approval.id, driverId: approval.driverId, notes },
       {
-        onSuccess: () => onApprovalSuccess(approval.riskScore / 10),
+        onSuccess: () => {
+          onApprovalSuccess(approval.riskScore / 10);
+          avancarNaFila(approval);
+        },
       },
     );
   };
@@ -131,7 +155,10 @@ export function ApprovalsPage() {
     rejectMutation.mutate(
       { approvalId: approval.id, driverId: approval.driverId, notes },
       {
-        onSuccess: () => onRejectionSuccess(approval.riskScore / 10),
+        onSuccess: () => {
+          onRejectionSuccess(approval.riskScore / 10);
+          avancarNaFila(approval);
+        },
       },
     );
   };
@@ -385,6 +412,9 @@ export function ApprovalsPage() {
                         variants={itemVariants}
                         layout
                         exit={{ opacity: 0, x: -50, transition: { duration: 0.3 } }}
+                        onFocusCapture={() => {
+                          if (itemFoco !== approval.id) setItemFoco(approval.id);
+                        }}
                       >
                         <ApprovalCard
                           approval={approval}
@@ -393,6 +423,7 @@ export function ApprovalsPage() {
                           onWhitelist={handleWhitelist}
                           onBlacklist={handleBlacklist}
                           isProcessing={isProcessing}
+                          selecionado={itemFoco === approval.id}
                         />
                       </motion.div>
                     ))}

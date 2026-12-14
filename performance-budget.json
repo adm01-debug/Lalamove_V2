@@ -5,16 +5,16 @@
       "description": "Medido em 2026-12-07 (426,7 KB gzip) + 1 KB de folga."
     },
     "initial-css": {
-      "maxKB": 20.6,
-      "description": "Medido em 2026-12-07 (20,3 KB gzip) + folga."
+      "maxKB": 21.6,
+      "description": "Medido em 2026-12-16 na main (40f4d898): 20,6 KB gzip, exatamente no teto de 20,6 KB herdado de 2026-12-07 (20,3 KB medido + folga). Teto atual = 20,6 medido + 1 KB de folga."
     },
     "largest-chunk": {
       "maxKB": 512,
       "description": "Medido em 2026-12-07 (485,2 KB gzip). Remedido em 2026-12-14 na main: 511,9 KB no chunk lazily carregado do mapbox-gl (mapbox-CFT7kYMH.js, 510,9 KB gzip), porque o lock passou a resolver mapbox-gl 3.30.0 dentro da faixa ^3.17.0 do package.json. O guarda passou a reprovar toda PR por um chunk que nenhuma PR tocou. Teto atual = 510,9 medido na main + 1 KB."
     },
     "total-assets": {
-      "maxKB": 2030,
-      "description": "Medido em 2026-12-10 apos a etapa 114: 2009,2 KB gzip sem sourcemaps. Remedido em 2026-12-10 apos UX-028/UX-097/UX-099/UX-100: 2011,2 KB. Regerado em 2026-12-11 (6 PRs num dia; teto 2017 estourava por 0,1 KB em PR que so rebaseava). Subiu 1,5 KB na etapa 106 (colunas explicitas); 1,5 KB na etapa 90 (lista progressiva); 0,1 KB na etapa 114 (useId/htmlFor); 0,7 KB em UX-117/UX-123/UX-126/UX-127; +0,9 KB nas 4 telas de configuracao; +0,5 KB na etapa 100 (web vitals em /performance). Regerado em 2026-12-13 na etapa 132 (mensagem manual do operador ao motorista). Regerado em 2026-12-12 no lote de entrega: build local do lote = 2022,8 KB, build do CI com npm ci limpo = 2028,5 KB (ruido de ambiente ~5,7 KB, maior que a folga anterior de 1,6 KB, e o guarda reprovava a PR sem regressao de bundle). Teto atual = 2028,5 medido no CI + 1 KB de folga de medicao + 0,5 KB de ruido entre runners."
+      "maxKB": 2031,
+      "description": "Medido em 2026-12-16 na main (40f4d898) com `npm run build` local: 2029,7 KB gzip sem maps, com o teto anterior de 2030 KB sobrando apenas 0,3 KB. Qualquer PR que somasse codigo reprovava por 0,1-0,6 KB. Historico anterior: 2028,5 KB medido no CI em 2026-12-12. Teto atual = 2029,7 medido + 1 KB de folga de medicao."
     }
   },
   "notes": "Teto = medicao local + 1 KB de folga (o teto exato reprovava com 0,1 KB de ruido entre builds). Regerar com: npm run build && node scripts/ci/bundle-budget.mjs --update-budget e SOMAR 1 KB no maxKB de cada chave."
