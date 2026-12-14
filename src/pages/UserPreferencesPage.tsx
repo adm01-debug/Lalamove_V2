@@ -17,6 +17,7 @@ import { useScheduledTheme } from '@/hooks/useScheduledTheme';
 import { useSoundSettings } from '@/hooks/useSoundSettings';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { useAccessibilitySettings } from '@/hooks/useAccessibilitySettings';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -32,6 +33,10 @@ const itemVariants = {
 };
 
 export default function UserPreferencesPage() {
+  // UX-154: a aba aberta vive na URL (`?aba=`), para o F5 e o link copiado
+  // reabrirem a mesma secao em vez de voltar sempre para a primeira.
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'appearance', ['appearance', 'language', 'notifications', 'accessibility'] as const);
+
   const { t, i18n } = useTranslation();
   const theme = useScheduledTheme();
   const sound = useSoundSettings();
@@ -79,7 +84,7 @@ export default function UserPreferencesPage() {
         </Button>
       </motion.div>
 
-      <Tabs defaultValue="appearance" className="space-y-6">
+      <Tabs value={aba} onValueChange={setAba} className="space-y-6">
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto gap-1">
           <TabsTrigger value="appearance" className="gap-2">
             <Palette className="w-4 h-4" />

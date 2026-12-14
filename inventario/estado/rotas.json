@@ -340,7 +340,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -463,11 +463,15 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useBitrix24",
           "arquivo": "src/hooks/useBitrix24.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
@@ -1400,7 +1404,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useMapboxDirections",
@@ -1429,6 +1433,10 @@
         {
           "nome": "useMapboxTilequery",
           "arquivo": "src/hooks/useMapbox.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
@@ -1841,7 +1849,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAccessibilitySettings",
@@ -1858,6 +1866,10 @@
         {
           "nome": "useScheduledTheme",
           "arquivo": "src/hooks/useScheduledTheme.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         },
         {
           "nome": "useSoundSettings",
@@ -1956,7 +1968,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1973,6 +1985,10 @@
         {
           "nome": "useRateLimiting",
           "arquivo": "src/hooks/useRateLimiting.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
@@ -2012,11 +2028,15 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useReportData",
           "arquivo": "src/pages/reports/useReportData.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
@@ -2050,7 +2070,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2067,6 +2087,10 @@
         {
           "nome": "useReportPresets",
           "arquivo": "src/hooks/useReportPresets.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
@@ -2179,7 +2203,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2196,6 +2220,10 @@
         {
           "nome": "useRole",
           "arquivo": "src/hooks/useRole.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
@@ -2547,7 +2575,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useAddNotificationOptout",
@@ -2596,6 +2624,10 @@
         {
           "nome": "useSaveTemplateVersion",
           "arquivo": "src/hooks/useMessaging.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         },
         {
           "nome": "useSendTestWhatsApp",
@@ -4012,9 +4044,17 @@
       "arquivo": "src/hooks/useSearchParamsState.ts",
       "rotas": [
         "/approvals",
+        "/bitrix24",
         "/contacts",
         "/drivers",
-        "/notification-history"
+        "/map-tools",
+        "/notification-history",
+        "/preferences",
+        "/rate-limiting",
+        "/reports",
+        "/reports/advanced",
+        "/roles",
+        "/settings/messaging"
       ]
     },
     "useSecurityPushNotifications": {
