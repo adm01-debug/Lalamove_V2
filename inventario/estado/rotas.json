@@ -383,6 +383,10 @@
           "arquivo": "src/hooks/usePushNotifications.ts"
         },
         {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
+        },
+        {
           "nome": "useSoundSettings",
           "arquivo": "src/hooks/useSoundSettings.ts"
         }
@@ -4007,6 +4011,7 @@
     "useSearchParamsState": {
       "arquivo": "src/hooks/useSearchParamsState.ts",
       "rotas": [
+        "/approvals",
         "/contacts",
         "/drivers",
         "/notification-history"
