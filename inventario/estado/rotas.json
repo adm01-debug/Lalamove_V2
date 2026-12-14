@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 52,
+      "arquivos_lidos": 53,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -226,7 +226,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -340,7 +340,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -409,7 +409,7 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1072,7 +1072,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1489,7 +1489,7 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1524,7 +1524,7 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1788,7 +1788,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1837,7 +1837,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAccessibilitySettings",
@@ -1893,7 +1893,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1952,7 +1952,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2175,7 +2175,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2229,7 +2229,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2427,7 +2427,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
