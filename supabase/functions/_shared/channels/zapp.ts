@@ -11,6 +11,8 @@
  * caminho que já funciona em produção hoje.
  */
 
+import { isWhatsAppGroupJid } from "../phone.ts";
+
 /**
  * Etapa 14: código de erro do provedor -> ação no Lalamove.
  * `fallback` = tentar SMS na hora, `retry` = nova tentativa, `give_up` =
@@ -116,6 +118,16 @@ export function normalizeZappNumber(number: string): string {
 }
 
 /**
+ * Destino aceito pelo Zapp: telefone vira dígitos (mesma regra do Evolution) e
+ * JID de grupo `<digitos>@g.us` passa intacto. Sem essa distinção a mensagem
+ * para o grupo de trabalho era enviada a um número inexistente, porque
+ * `normalizeZappNumber` removia o `@g.us`.
+ */
+export function normalizeZappDestination(number: string): string {
+  const value = (number ?? "").trim();
+  if (isWhatsAppGroupJid(value)) return value;
+  return value.replace(/\D/g, "");
+
  * Grupo de WhatsApp é identificado pelo JID `<digitos>@g.us`, não por telefone.
  * Aceita o JID completo ou só os dígitos (o operador costuma colar o id sem o
  * sufixo). Qualquer `@` que não seja `@g.us` é recusado: mandar um `@s.whatsapp.net`
@@ -130,6 +142,7 @@ export function normalizeZappGroupId(groupId: string): string | null {
   // é digitação faltando dígito, id longo demais não é grupo do WhatsApp.
   if (compact.length < 10 || compact.length > 25) return null;
   return `${compact}@g.us`;
+
 }
 
 /**
@@ -308,7 +321,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
       text: string,
       options?: SendOptions,
     ): Promise<TextChannelResult> {
-      const formattedNumber = normalizeZappNumber(number);
+      const formattedNumber = normalizeZappDestination(number);
       if (!formattedNumber) {
         return { success: false, error: "Destinatário vazio ou inválido", errorCode: "invalid_number", action: "fallback" };
       }
@@ -326,7 +339,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
       caption?: string,
       options?: SendOptions,
     ): Promise<TextChannelResult> {
-      const formattedNumber = normalizeZappNumber(number);
+      const formattedNumber = normalizeZappDestination(number);
       if (!formattedNumber) {
         return { success: false, error: "Destinatário vazio ou inválido", errorCode: "invalid_number", action: "fallback" };
       }
