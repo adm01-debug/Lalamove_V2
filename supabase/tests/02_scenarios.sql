@@ -780,6 +780,91 @@ BEGIN
 END;
 $test$;
 
+-- ============================================================================
+-- Cenario 19 (etapa 61): job travado incrementa `attempts` e vira FAILED
+--
+-- A versao antiga de process_job_queue devolvia o job preso para PENDING sem
+-- somar a tentativa: o job que sempre morre em PROCESSING era redisparado
+-- indefinidamente. Aqui a funcao real de 20261228140000 e exercitada com vault,
+-- net.http_post e get_next_jobs stubados (o teste nao tem rede nem a extension).
+-- ============================================================================
+DO $test$
+DECLARE
+  v_job  uuid;
+  v_att  integer;
+  v_st   text;
+BEGIN
+  CREATE SCHEMA IF NOT EXISTS vault;
+  CREATE TABLE IF NOT EXISTS vault.decrypted_secrets (name text, decrypted_secret text);
+  DELETE FROM vault.decrypted_secrets WHERE name = 'dispatcher_key';
+  INSERT INTO vault.decrypted_secrets (name, decrypted_secret)
+  VALUES ('dispatcher_key', 'chave-de-teste');
+
+  CREATE SCHEMA IF NOT EXISTS net;
+  CREATE OR REPLACE FUNCTION net.http_post(url text, headers jsonb DEFAULT '{}'::jsonb,
+      body jsonb DEFAULT '{}'::jsonb, timeout_milliseconds integer DEFAULT 5000)
+  RETURNS bigint LANGUAGE sql AS $stub$ SELECT 1::bigint $stub$;
+
+  -- Colunas que a funcao real usa e o stub minimo de 00_stubs.sql nao tem.
+  ALTER TABLE public.job_queue
+    ADD COLUMN IF NOT EXISTS error_message text,
+    ADD COLUMN IF NOT EXISTS error_stack text,
+    ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
+
+  CREATE TABLE IF NOT EXISTS public.job_queue_processing_log (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    processed integer, succeeded integer, failed integer, skipped integer,
+    duration_ms integer, metadata jsonb DEFAULT '{}'::jsonb, created_at timestamptz DEFAULT now()
+  );
+
+  -- Reserva a linha como o dispatcher real faz.
+  CREATE OR REPLACE FUNCTION public.mark_job_processing(p_job_id uuid)
+  RETURNS boolean LANGUAGE plpgsql AS $body$
+  BEGIN
+    UPDATE public.job_queue SET status = 'PROCESSING', started_at = now()
+     WHERE id = p_job_id AND status = 'PENDING';
+    RETURN FOUND;
+  END; $body$;
+
+  -- get_next_jobs devolve sempre o mesmo job: e o pior caso do laco infinito.
+  CREATE OR REPLACE FUNCTION public.get_next_jobs(p_limit integer, p_types text[] DEFAULT NULL)
+  RETURNS SETOF public.job_queue LANGUAGE sql STABLE AS $body$
+    SELECT * FROM public.job_queue
+     WHERE status = 'PENDING'
+     ORDER BY id
+     LIMIT p_limit;
+  $body$;
+
+  DELETE FROM job_queue WHERE dedup_key = 'qa061:travado';
+  INSERT INTO job_queue (type, payload, status, attempts, max_attempts, dedup_key, started_at)
+  VALUES ('eta_refresh', '{}'::jsonb, 'PROCESSING', 0, 3, 'qa061:travado', now() - interval '30 minutes')
+  RETURNING id INTO v_job;
+
+  PERFORM process_job_queue(1);
+
+  SELECT attempts, status INTO v_att, v_st FROM job_queue WHERE id = v_job;
+  ASSERT v_att = 1, format('job travado deveria sair com attempts=1, veio %s', v_att);
+  ASSERT v_st = 'PENDING', format('job travado com folga deveria voltar para PENDING, veio %s', v_st);
+
+  -- Segunda rodada: agora ele ja foi executado (PENDING -> PROCESSING) e travou de novo.
+  UPDATE job_queue SET status = 'PROCESSING', started_at = now() - interval '30 minutes' WHERE id = v_job;
+  PERFORM process_job_queue(1);
+  SELECT attempts, status INTO v_att, v_st FROM job_queue WHERE id = v_job;
+  ASSERT v_att = 2, format('segunda travada deveria somar a 2a tentativa, veio %s', v_att);
+  ASSERT v_st = 'PENDING', format('com 2 de 3 tentativas ainda deveria ser PENDING, veio %s', v_st);
+
+  -- Terceira: atingiu max_attempts, para de rodar.
+  UPDATE job_queue SET status = 'PROCESSING', started_at = now() - interval '30 minutes' WHERE id = v_job;
+  PERFORM process_job_queue(1);
+  SELECT attempts, status INTO v_att, v_st FROM job_queue WHERE id = v_job;
+  ASSERT v_att = 3, format('terceira travada deveria chegar a attempts=3, veio %s', v_att);
+  ASSERT v_st = 'FAILED', format('ao atingir max_attempts o job para de rodar e vira FAILED, veio %s', v_st);
+
+  DELETE FROM job_queue WHERE id = v_job;
+  RAISE NOTICE 'cenario 19 (etapa 61): job travado incrementa attempts e vira FAILED OK';
+END;
+$test$;
+
 \echo '================================================'
 \echo ' TUDO OK — todos os cenarios passaram'
 \echo '================================================'
