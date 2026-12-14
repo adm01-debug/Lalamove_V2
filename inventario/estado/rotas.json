@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 199,
+    "hooks_distintos": 200,
     "problemas": 0
   },
   "rotas": [
@@ -681,7 +681,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -702,6 +702,10 @@
         {
           "nome": "useDebouncedValue",
           "arquivo": "src/hooks/useDebouncedValue.ts"
+        },
+        {
+          "nome": "useDriverIncidents",
+          "arquivo": "src/hooks/useIncidents.ts"
         },
         {
           "nome": "useDrivers",
@@ -737,7 +741,9 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "evaluate-driver"
+      ],
       "rpcs": [
         "upsert_runtime_error"
       ],
@@ -3299,6 +3305,12 @@
       "arquivo": "src/components/orders/orderDetail/useDriverEvaluation.ts",
       "rotas": [
         "/orders"
+      ]
+    },
+    "useDriverIncidents": {
+      "arquivo": "src/hooks/useIncidents.ts",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useDriverMetrics": {
