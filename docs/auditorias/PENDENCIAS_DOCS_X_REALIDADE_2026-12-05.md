@@ -513,8 +513,9 @@
   - Evidência: Os templates M3 existem na produção para DRIVER_ASSIGNED, mas registry.ts:241-245 escolhe o template de menor key (M1_BRIEFING_ATRIBUICAO), então o M3 nunca sai. send-location/send-contact não existem.
   - Falta: Disparo próprio do M3 com outro seq após o M1, ou envio de localização e contato pelo Zapp.
 - **[media] M8 Cancelamento ignora teto** — ids: MSG-108
-  - Evidência: A rota ORDER_CANCELLED=[sms,whatsapp] está na produção. Mas dispatch.ts:150-156 corta o SMS de qualquer evento quando o teto estoura, sem exceção para o M8. Hoje sms_provider=none e o SMS fica filtrado.
-  - Falta: Isentar o ORDER_CANCELLED do teto em dispatch.ts e mandar SMS e WhatsApp em paralelo.
+  - Evidência: a rota ORDER_CANCELLED=[whatsapp,sms] está na produção e o roteador já a declara.
+  - **Resolvido**: `_shared/messaging/router.ts` publica `BUDGET_EXEMPT_EVENTS` e `MULTI_CHANNEL_EVENTS` com `ORDER_CANCELLED`; `dispatch.ts:173` isenta o evento do teto mensal e `dispatch.ts:326` não para no primeiro canal que dá certo, tentando todos os da rota. Coberto por `dispatch.test.ts:129` (sai pelos dois, na ordem da rota) e `:287` (ignora o teto e manda WhatsApp e SMS).
+  - Falta: nada neste item; o disparo em série (não em paralelo) foi a escolha — a semântica que importa é avisar pelos dois canais.
 - **[media] M9 Lembrete de comprovante** — ids: MSG-109
   - Evidência: check-driver-alerts/index.ts:320 chama avisarMotorista('MISSING_POD'), ou seja, o disparo existe (divergência a favor do doc). Mas a foto recebida não encerra o lembrete: stop_proof é ignorado em zapp-callback/inbound-exec.ts:169-174.
   - Falta: Foto recebida gravar em lalamove_stop_proofs e encerrar o lembrete.
