@@ -1230,11 +1230,13 @@
   - Evidência: Não há contatos com tag lalamove. Exclusão em chatbot-l1/copilot-live: NÃO VERIFICADO no código.
   - Falta: Excluir a tag lalamove das respostas automáticas.
 - **[alta] Edge sms-callback** — ids: MSG-126
-  - Evidência: Não existe supabase/functions/sms-callback (ls) e ela não aparece em list_edge_functions. parseDeliveryReport existe em sms.ts, mas sem consumidor.
-  - Falta: Criar a edge com verificação de assinatura, gravação do DLR no ledger e verify_jwt=false.
+  - Evidência: `supabase/functions/sms-callback` não existia e `parseDeliveryReport` estava sem consumidor.
+  - **Resolvido**: `sms-callback/index.ts` existe: exige `SMS_WEBHOOK_SECRET` (fail-closed, `503 server_misconfigured` quando ausente), compara o segredo do header em tempo constante (`timingSafeEqual`) e grava o DLR no ledger `notification_messages` via `applyCallback` (mesma regra do `zapp-callback`: status nunca regride). `supabase/config.toml:138-139` declara `[functions.sms-callback] verify_jwt = false`.
+  - Falta: nada neste item.
 - **[alta] Aba Comunicação no pedido** — ids: MSG-131
-  - Evidência: grep 'Comunica' em src/*.tsx não acha nada. notification_messages só é lido em useMessaging/useNotificationHistory.
-  - Falta: Timeline do ledger por pedido, com realtime, na tela de pedidos.
+  - Evidência: `grep 'Comunica'` em `src/*.tsx` não achava nada e `notification_messages` só era lido em `useMessaging`/`useNotificationHistory`.
+  - **Resolvido**: `src/hooks/useOrderMessages.ts` lê o ledger por `order_id` (evento, papel, canal, status, corpo, custo, motivo, operador via `listar_operadores_mensagem`) e assina `postgres_changes` filtrado por `order_id` com polling de 30 s como rede de segurança; `notification_messages` está na publicação `supabase_realtime` (`20261227100000_realtime_notification_messages.sql`). A seção está montada: `OrderDetailModal.tsx:14,46` renderiza `CommunicationSection`, coberto por `CommunicationSection.test.tsx`, `useOrderMessages.test.tsx` e `aguardandoOperador.test.ts`.
+  - Falta: nada neste item.
 - **[alta] Revisão de segurança** — ids: MSG-143
   - Evidência: Não há checklist em PR. Achado concreto: zapp-callback com verify_jwt=true na produção, fora do config.toml (ver MSG-096).
   - Falta: Checklist de HMAC nos dois sentidos, teste de rotação, MFA e VITE_*.
