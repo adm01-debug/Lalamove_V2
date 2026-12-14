@@ -31,11 +31,13 @@ export type alerts_t = {
           notify_slack: boolean | null
           notify_sms: boolean | null
           notify_whatsapp: boolean | null
+          notify_zapp_group: boolean
           recipients: string[] | null
           slack_channels: string[] | null
           sms_numbers: string[] | null
           updated_at: string
           whatsapp_numbers: string[] | null
+          zapp_group_jids: string[]
         }
         Insert: {
           alert_type: Database["public"]["Enums"]["alert_type"]
@@ -66,11 +68,13 @@ export type alerts_t = {
           notify_slack?: boolean | null
           notify_sms?: boolean | null
           notify_whatsapp?: boolean | null
+          notify_zapp_group?: boolean
           recipients?: string[] | null
           slack_channels?: string[] | null
           sms_numbers?: string[] | null
           updated_at?: string
           whatsapp_numbers?: string[] | null
+          zapp_group_jids?: string[]
         }
         Update: {
           alert_type?: Database["public"]["Enums"]["alert_type"]
@@ -101,11 +105,13 @@ export type alerts_t = {
           notify_slack?: boolean | null
           notify_sms?: boolean | null
           notify_whatsapp?: boolean | null
+          notify_zapp_group?: boolean
           recipients?: string[] | null
           slack_channels?: string[] | null
           sms_numbers?: string[] | null
           updated_at?: string
           whatsapp_numbers?: string[] | null
+          zapp_group_jids?: string[]
         }
         Relationships: []
   },

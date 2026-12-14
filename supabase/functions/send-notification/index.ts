@@ -445,6 +445,30 @@ serve(async (req) => {
             shareLink,
           );
           break;
+        case "zapp_grupo":
+          // Grupo de trabalho do WhatsApp: mesmo `client_message_id` estável do
+          // evento (o JID entra no hash), para reenvio do worker não duplicar.
+          result = await sendZappGroup(
+            recipient,
+            severity,
+            title,
+            effectiveMessage,
+            order_id ?? undefined,
+            driver_id ?? undefined,
+            {
+              clientMessageId: buildClientMessageId({
+                orderId: order_id,
+                event: type,
+                role,
+                phone: recipient,
+              }),
+              correlation: buildCorrelation(
+                { orderId: order_id, event: type, role, phone: recipient },
+                "zapp_grupo",
+              ),
+            },
+          );
+          break;
         case "n8n":
           result = await sendN8NWebhook(recipient, {
             type,
@@ -539,6 +563,7 @@ serve(async (req) => {
       sms: "notify_sms",
       email: "notify_email",
       slack: "notify_slack",
+      zapp_grupo: "notify_zapp_group",
       n8n: "notify_n8n_webhook",
     };
     // A channel is "explicitly disabled" when configs exist for this alert type
@@ -851,6 +876,8 @@ serve(async (req) => {
         email_addresses?: string[];
         notify_slack?: boolean;
         slack_channels?: string[];
+        notify_zapp_group?: boolean;
+        zapp_group_jids?: string[];
         notify_n8n_webhook?: boolean;
         n8n_webhook_url?: string;
         escalation_email_addresses?: string[];
@@ -1009,9 +1036,15 @@ serve(async (req) => {
         }
       }
 
-      // Bitrix24 saiu do despacho: aviso a colaborador interno e mensagem de
-      // WhatsApp, entregue pelo Zapp Web V2 (`_shared/channels/zapp.ts`), nao
-      // tarefa no CRM. Ver PR de canal zapp.
+      // Grupos de trabalho do WhatsApp (regra do dono, 14/12/2026: aviso a
+      // colaborador sai no contato e aviso a equipe sai no grupo, ambos pelo
+      // Zapp). O Bitrix24 segue fora do despacho (ver bloco acima).
+      const zappGroupJids = cfg.zapp_group_jids ?? [];
+      if (cfg.notify_zapp_group && zappGroupJids.length > 0) {
+        for (const jid of zappGroupJids) {
+          await dispatchIfNew("zapp_grupo", jid);
+        }
+      }
 
       // N8N Webhook
       if (cfg.notify_n8n_webhook && cfg.n8n_webhook_url) {
@@ -1324,6 +1357,48 @@ async function sendWhatsApp(
     logger.error("[WhatsApp] Error:", error);
     return { success: false, error: error?.message || "Unknown error" };
   }
+}
+
+// Mensagem em grupo de trabalho (regra do dono, 14/12/2026: aviso a equipe sai
+// no grupo do WhatsApp, pelo Zapp). Grupo nao tem fallback: o JID `<digitos>@g.us`
+// so existe no WhatsApp, entao sem canal Zapp o resultado e erro explicito — o
+// despacho registra a falha em vez de fingir entrega.
+async function sendZappGroup(
+  groupId: string,
+  severity: string,
+  title: string,
+  message: string,
+  orderId?: string,
+  driverId?: string,
+  options?: SendOptions,
+): Promise<{ success: boolean; error?: string }> {
+  const zapp = zappChannelFromEnv();
+  if (!zapp || !zapp.sendGroup) {
+    logger.log("[ZappGrupo] Zapp API not configured");
+    return { success: false, error: "Zapp API not configured" };
+  }
+
+  const emoji = getSeverityEmoji(severity);
+  const text = `${emoji} *${title}*\n\n${message}\n\n` +
+    (orderId ? `📦 *Pedido:* ${orderId}\n` : "") +
+    (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
+    `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
+
+  const result = await zapp.sendGroup(groupId, text, options);
+  if (result.success) {
+    logger.log(
+      `[ZappGrupo] Sent to ${groupId}` +
+        (result.providerMessageId ? ` id=${result.providerMessageId}` : ""),
+    );
+  } else {
+    logger.error(
+      `[ZappGrupo] Erro (${result.errorCode ?? "sem-codigo"}/${
+        result.action ?? "sem-acao"
+      }):`,
+      result.error,
+    );
+  }
+  return result;
 }
 
 // SMS de contingencia (etapas 119/120/124 do plano de mensageria). O canal so

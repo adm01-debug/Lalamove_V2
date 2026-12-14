@@ -44,6 +44,9 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
   const [editedEmails, setEditedEmails] = useState(config.email_addresses?.join(', ') || '');
   const [editedSms, setEditedSms] = useState(config.sms_numbers?.join(', ') || '');
   const [editedSlack, setEditedSlack] = useState(config.slack_channels?.join(', ') || '');
+  const [editedZappGroups, setEditedZappGroups] = useState(
+    config.zapp_group_jids?.join(', ') || '',
+  );
   const [editedN8nUrl, setEditedN8nUrl] = useState(config.n8n_webhook_url || '');
   const updateMutation = useUpdateAlertConfiguration();
   const deleteMutation = useDeleteAlertConfiguration();
@@ -60,6 +63,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     setEditedEmails(config.email_addresses?.join(', ') || '');
     setEditedSms(config.sms_numbers?.join(', ') || '');
     setEditedSlack(config.slack_channels?.join(', ') || '');
+    setEditedZappGroups(config.zapp_group_jids?.join(', ') || '');
     setEditedN8nUrl(config.n8n_webhook_url || '');
     setVersaoCarregada(config.updated_at ?? null);
     setIsEditing(true);
@@ -84,6 +88,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
       email: 'notify_email',
       slack: 'notify_slack',
       n8n: 'notify_n8n_webhook',
+      zapp_grupo: 'notify_zapp_group',
     };
     updateMutation.mutate({ id: config.id, updates: { [fieldMap[channel]]: !currentValue } });
   };
@@ -124,6 +129,29 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
           : `${invalidNumbers.length} números ignorados por não serem telefones brasileiros válidos: ${invalidNumbers.join(', ')}`,
       );
     }
+    // Zapp (grupos): o CHECK do banco só aceita `<digitos>@g.us` com 10-25
+    // dígitos. Normaliza aqui para o operador poder colar só o id numérico, e
+    // avisa o que foi rejeitado em vez de o update falhar com erro de constraint.
+    const validGroups: string[] = [];
+    const invalidGroups: string[] = [];
+    for (const typed of editedZappGroups
+      .split(',')
+      .map((s: string) => s.trim())
+      .filter(Boolean)) {
+      const digits = (typed.includes('@') ? typed.slice(0, typed.indexOf('@')) : typed).replace(
+        /\D/g,
+        '',
+      );
+      if (digits.length >= 10 && digits.length <= 25) validGroups.push(`${digits}@g.us`);
+      else invalidGroups.push(typed);
+    }
+    if (invalidGroups.length > 0) {
+      toast.warning(
+        invalidGroups.length === 1
+          ? `Grupo do Zapp ignorado por não ser um JID válido: ${invalidGroups[0]}`
+          : `${invalidGroups.length} grupos do Zapp ignorados por não serem JIDs válidos: ${invalidGroups.join(', ')}`,
+      );
+    }
     // `.filter(Boolean)`: texto terminando em virgula gravava destinatario vazio.
     updateMutation.mutate(
       {
@@ -144,6 +172,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
                 .map((s: string) => s.trim())
                 .filter(Boolean)
             : null,
+          zapp_group_jids: validGroups,
           n8n_webhook_url: editedN8nUrl || null,
         },
         esperadoUpdatedAt: versaoCarregada,
@@ -153,6 +182,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
         // e uma falha de rede descartava o que o gestor tinha digitado.
         onSuccess: () => {
           setEditedWhatsapp(validNumbers.join(', '));
+          setEditedZappGroups(validGroups.join(', '));
           setIsEditing(false);
         },
       },
@@ -164,6 +194,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     if (channelKey === 'whatsapp') recipients = config.whatsapp_numbers || [];
     else if (channelKey === 'email') recipients = config.email_addresses || [];
     else if (channelKey === 'slack') recipients = config.slack_channels || [];
+    else if (channelKey === 'zapp_grupo') recipients = config.zapp_group_jids || [];
     else if (channelKey === 'n8n') webhookUrl = config.n8n_webhook_url || undefined;
     testMutation.mutate({
       channel: channelKey,
@@ -182,6 +213,12 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
       key: 'n8n',
       enabled: config.notify_n8n_webhook,
       recipients: config.n8n_webhook_url ? ['Webhook configurado'] : null,
+    },
+    {
+      // Canal interno da Promo: grupo de trabalho recebe pelo Zapp Web V2.
+      key: 'zapp_grupo',
+      enabled: config.notify_zapp_group,
+      recipients: config.zapp_group_jids,
     },
   ];
   const activeChannels = channels.filter((c) => c.enabled);
@@ -333,6 +370,8 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
         onEmailsChange={setEditedEmails}
         slack={editedSlack}
         onSlackChange={setEditedSlack}
+        zappGroups={editedZappGroups}
+        onZappGroupsChange={setEditedZappGroups}
         n8nUrl={editedN8nUrl}
         onN8nUrlChange={setEditedN8nUrl}
         onSave={handleSaveEdit}
