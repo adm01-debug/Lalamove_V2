@@ -107,6 +107,12 @@ Deno.test("fail-open: resposta sem `allowed` booleano nao bloqueia", async () =>
   assertEquals(acesso.allowed, true);
 });
 
+Deno.test("mensagem de recusa de IP bloqueado nao vaza a configuracao nem o motivo interno", () => {
+  const msg = mensagemDeRecusa({ allowed: false, reason: "IP_BLOCKED", whitelistActive: false, ipChecked: true });
+  assertEquals(msg.toLowerCase().includes("bloqueado"), true);
+  assertEquals(msg.includes("blocked_ips"), false);
+});
+
 Deno.test("mensagem de recusa nao vaza a configuracao interna", () => {
   const msg = mensagemDeRecusa({ allowed: false, reason: "IP_NOT_WHITELISTED", whitelistActive: true, ipChecked: true });
   assertEquals(msg.includes("whitelist"), false);

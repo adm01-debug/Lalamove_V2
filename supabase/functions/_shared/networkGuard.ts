@@ -14,6 +14,7 @@ export type NetworkGuardReason =
   | 'OK'
   | 'COUNTRY_BLOCKED'
   | 'IP_NOT_WHITELISTED'
+  | 'IP_BLOCKED'
   | 'WHITELIST_DISABLED';
 
 export interface NetworkAccess {
@@ -137,6 +138,9 @@ export async function checkNetworkAccess(
 
 /** Mensagem para o usuario final — sem revelar a configuracao de rede interna. */
 export function mensagemDeRecusa(acesso: NetworkAccess): string {
+  if (acesso.reason === 'IP_BLOCKED') {
+    return 'Acesso negado: este endereço de rede está bloqueado para esta operação.';
+  }
   if (acesso.reason === 'COUNTRY_BLOCKED') {
     return 'Acesso negado: a região deste acesso está bloqueada para esta operação.';
   }
