@@ -1,0 +1,9 @@
+{
+  "_nota": "Evento especifico de coleta (contrato v1, ainda aceito). Efeito: marca completed_at na parada e dispara o briefing da proxima parada.",
+  "event": "ORDER_PICKED_UP",
+  "orderId": "3372194820221000001",
+  "timestamp": "2026-12-14T11:41:00.000Z",
+  "data": {
+    "stopIndex": 0
+  }
+}
