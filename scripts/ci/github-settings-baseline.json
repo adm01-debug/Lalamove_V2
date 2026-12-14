@@ -51,6 +51,7 @@
   "environments": [
     "Preview",
     "Production",
+    "Production – lalamove-v2",
     "copilot"
   ],
   "nao_verificavel_automaticamente": {
