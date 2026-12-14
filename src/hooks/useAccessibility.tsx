@@ -80,24 +80,27 @@ function createAnnouncer() {
  * Componente Skip Link para navegação por teclado
  */
 export function SkipLink() {
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const pularPara = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const main = document.getElementById('main-content');
-    if (main) {
-      main.setAttribute('tabindex', '-1');
-      main.focus();
-      main.scrollIntoView({ behavior: 'smooth' });
-    }
+    const alvo = document.getElementById(id);
+    if (!alvo) return;
+    alvo.setAttribute('tabindex', '-1');
+    alvo.focus();
+    alvo.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <a 
-      href="#main-content" 
-      className="skip-link"
-      onClick={handleClick}
-    >
-      Pular para o conteúdo principal
-    </a>
+    <div className="skip-links">
+      <a href="#main-content" className="skip-link" onClick={pularPara('main-content')}>
+        Pular para o conteúdo principal
+      </a>
+      <a href="#primary-nav" className="skip-link" onClick={pularPara('primary-nav')}>
+        Pular para a navegação
+      </a>
+      <a href="#global-search" className="skip-link" onClick={pularPara('global-search')}>
+        Pular para a busca
+      </a>
+    </div>
   );
 }
 
