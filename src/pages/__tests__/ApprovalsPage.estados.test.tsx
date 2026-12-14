@@ -20,7 +20,10 @@ vi.mock('@/hooks/usePendingApprovals', async () => {
   };
 });
 
-vi.mock('@/hooks/useAchievementsSystem', () => ({ useApprovalAchievements: () => ({ data: [] }) }));
+vi.mock('@/hooks/useAchievementsSystem', () => ({
+  useApprovalAchievements: () => ({ data: [] }),
+  AchievementPoints: () => <span data-testid="placar-conquistas">0 pts</span>,
+}));
 vi.mock('@/hooks/useApprovalRealtime', () => ({ useApprovalRealtime: () => undefined }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: vi.fn(), channel: vi.fn(), removeChannel: vi.fn() },

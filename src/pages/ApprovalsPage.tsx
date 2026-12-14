@@ -28,7 +28,7 @@ import {
   useApprovalStats,
   useApprovalActions,
 } from '@/hooks/usePendingApprovals';
-import { useApprovalAchievements } from '@/hooks/useAchievementsSystem';
+import { AchievementPoints, useApprovalAchievements } from '@/hooks/useAchievementsSystem';
 import { useApprovalRealtime } from '@/hooks/useApprovalRealtime';
 import { DriverApproval } from '@/types';
 import { cn } from '@/lib/utils';
@@ -215,6 +215,10 @@ export function ApprovalsPage() {
               </p>
             </div>
           </div>
+          {/* Etapa 170: placar das conquistas. O contexto era montado no App e
+              alimentado em handleApprove/handleReject, mas nenhuma tela exibia
+              pontos nem progresso — o placar liga o sistema que ja funcionava. */}
+          <AchievementPoints className="text-xs sm:text-sm whitespace-nowrap" />
           <div className="sm:hidden">
             <DataRefreshIndicator
               lastUpdated={lastUpdated}
