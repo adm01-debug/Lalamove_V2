@@ -295,6 +295,28 @@ jobs:
           fi
           [ -s "$LEDGER" ] || { echo "::error::$LEDGER vazio"; exit 1; }
 
+          # Versao repetida passa silenciosamente neste gate: o segundo arquivo da
+          # mesma versao casa com o ledger so porque o primeiro ja foi aplicado, e
+          # a producao fica sem o SQL dele. Foi assim que a guarda de rede do QA-143
+          # (20261228120000_network_access_guard.sql) nunca chegou ao banco.
+          duplicadas=$(basename -a supabase/migrations/*.sql | cut -d_ -f1 | sort | uniq -d \
+            | while read -r version; do
+              echo "$version: $(basename -a supabase/migrations/"${version}"_*.sql | tr '\n' ' ')"
+            done)
+          if [ -n "$duplicadas" ]; then
+            {
+              echo "### Versao de migration duplicada no repositorio"
+              echo ""
+              echo '```'
+              echo "$duplicadas"
+              echo '```'
+              echo ""
+              echo "Renomeie o arquivo mais novo dessa versao para um timestamp livre e maior que o ultimo do ledger antes de aplicar."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::versao de migration duplicada no repositorio — detalhes no resumo do job"
+            exit 1
+          fi
+
           pendentes=""
           for path in supabase/migrations/*.sql; do
             [ -e "$path" ] || continue
