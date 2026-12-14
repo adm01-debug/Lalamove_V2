@@ -39,7 +39,7 @@ export function Stepper({ etapas, atual, rotuloAcessivel = 'Etapas', className }
             <span
               aria-hidden="true"
               className={cn(
-                'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold',
+                'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs font-semibold',
                 concluida && 'border-primary bg-primary text-primary-foreground',
                 corrente && 'border-primary text-primary',
                 estado === 'pendente' && 'border-border text-muted-foreground',
