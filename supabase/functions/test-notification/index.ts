@@ -9,6 +9,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { whatsAppTestSender, WHATSAPP_TEST_MISSING_CONFIG } from "../_shared/channels/whatsapp-test.ts";
+import { zappChannelFromEnv } from "../_shared/channels/zapp.ts";
 import { requireRole } from "../_shared/auth.ts";
 import {
   listKnownWebhookHosts,
@@ -22,7 +23,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface TestRequest {
-  channel: 'whatsapp' | 'email' | 'slack' | 'n8n';
+  channel: 'whatsapp' | 'email' | 'slack' | 'n8n' | 'zapp_grupo';
   alertType: string;
   recipients?: string[];
   webhookUrl?: string;
@@ -97,6 +98,11 @@ serve(async (req) => {
         break;
       case 'slack':
         result = await testSlack(testMessage, destinatarios);
+        break;
+      case 'zapp_grupo':
+        // Grupo testado pelo mesmo canal do despacho real (send-notification),
+        // senao validar a entrega no painel nao prova nada sobre o motor.
+        result = await testZappGroup(testMessage, destinatarios);
         break;
       case 'n8n':
         result = await testN8N(supabase, testMessage, alertType, webhookUrl);
@@ -226,6 +232,30 @@ async function testSlack(message: string, channels?: string[]): Promise<{ succes
   }
 }
 
+async function testZappGroup(
+  message: string,
+  recipients?: string[],
+): Promise<{ success: boolean; message: string }> {
+  const zapp = zappChannelFromEnv();
+  if (!zapp || !zapp.sendGroup) {
+    return {
+      success: false,
+      message: "Canal Zapp nao configurado. Configure ZAPP_API_URL e ZAPP_API_KEY nas secrets do projeto.",
+    };
+  }
+  if (!recipients || recipients.length === 0) {
+    return { success: false, message: "Nenhum grupo do Zapp configurado neste alerta" };
+  }
+
+  const jid = recipients[0];
+  const result = await zapp.sendGroup(jid, message);
+  if (result.success) {
+    const id = result.providerMessageId ? ` (id ${result.providerMessageId})` : "";
+    return { success: true, message: `Mensagem de teste enviada via ${zapp.name} para o grupo ${jid}${id}` };
+  }
+  const detail = [result.errorCode, result.action, result.error].filter(Boolean).join(" / ");
+  return { success: false, message: `Erro no ${zapp.name}: ${detail || "falha sem detalhe"}` };
+}
 async function testN8N(
   supabase: WebhookLookupClient,
   message: string,
