@@ -7,11 +7,30 @@
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
--- auth.uid() existe no Supabase; aqui devolve NULL (nenhum usuario logado no teste).
+-- auth.uid() existe no Supabase; aqui lê o JWT simulado e devolve NULL quando
+-- ninguém está logado (comportamento dos cenários que não fazem SET ROLE).
 CREATE SCHEMA IF NOT EXISTS auth;
-CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;
+CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
+  SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
+$$;
 
-DO $$ BEGIN CREATE TYPE public.app_role AS ENUM ('admin','user'); EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+-- Roles do Supabase, para o teste negativo de RLS (04_rls_negativa.sql) poder
+-- dizer "sou anon" ou "sou o viewer X". Nada aqui existe em produção por este arquivo.
+DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+
+DO $$ BEGIN CREATE TYPE public.app_role AS ENUM ('admin','manager','operator','viewer','user'); EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- Stub da tabela que has_role() consulta (20260712210653:8-16).
+CREATE TABLE IF NOT EXISTS public.user_roles (
+  id       uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id  uuid NOT NULL,
+  role     public.app_role NOT NULL,
+  is_active boolean NOT NULL DEFAULT true,
+  expires_at timestamptz
+);
 
 DO $$ BEGIN
   CREATE TYPE public.alert_type AS ENUM (
@@ -172,6 +191,26 @@ CREATE TABLE IF NOT EXISTS public.blocked_ips (
   last_attempt_at timestamp with time zone,
   metadata jsonb DEFAULT '{}'::jsonb,
   created_at timestamp with time zone DEFAULT now()
+);
+
+-- Stubs mínimos das tabelas que o teste negativo de RLS (04_rls_negativa.sql)
+-- só precisa provar inacessíveis. As policies reais dessas tabelas filtram por
+-- has_role(), então a coluna id basta: nenhuma expressão USING depende de outra.
+DO $stub$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['drivers', 'tracking_events', 'lalamove_status_history', 'driver_incidents', 'alerts_sent'] LOOP
+    EXECUTE format('CREATE TABLE IF NOT EXISTS public.%I (id uuid PRIMARY KEY DEFAULT gen_random_uuid())', t);
+  END LOOP;
+END $stub$;
+
+-- Stub mínimo da fila de aprovação de motorista: o teste negativo de RLS só
+-- precisa provar que anon não lê nada dela (colunas reais: 20260108144121).
+CREATE TABLE IF NOT EXISTS public.driver_approval_queue (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  driver_id uuid,
+  status text DEFAULT 'PENDING',
+  created_at timestamptz NOT NULL DEFAULT now()
 );
 
 INSERT INTO public.geo_defaults (id) VALUES (true) ON CONFLICT DO NOTHING;
