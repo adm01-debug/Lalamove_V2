@@ -66,9 +66,9 @@
 - **[media] Guarda de transição de status do pedido no banco (regra só na edge)** — ids: QA-127, PR-539
   - Evidência: A PR #539 foi fechada sem merge. Na produção, pg_trigger de lalamove_orders não tem trg_guard_order_status_transition (só on_order_status_change_sync_bitrix24, trg_close_tracking_on_order_end e update_orders_updated_at). shouldApplyStatusTransition continua só em lalamoveGuards.ts:72 e no teste. Há uma mitigação parcial: o webhook usa decideTransition (lalamove-webhook/orderStatusUpdate.ts:75). Ma
   - Falta: Escolher a trava única: trigger no banco (precisa do dono) ou decideTransition também no sync da lalamove-api. Apagar ou ligar shouldApplyStatusTransition. Corrigir a nota do progresso. · depende do dono
-- **[media] POD repetido/fora de ordem apaga foto e data de entrega** — ids: QA-128, PR-540
+- **[media] POD repetido/fora de ordem apaga foto e data de entrega** — ids: QA-128, PR-540 — **Resolvido**
   - Evidência: PR #540 fechada sem merge. lalamove-webhook/index.ts:805-809 ainda faz update com 'pod_image_url: imageUrl ?? null' e 'pod_delivered_at: deliveredIso' (null quando o evento não traz dado), e o upsert em lalamove_stop_proofs (:827-828) faz o mesmo. Não existe podPreserve.test.ts.
-  - Falta: Gravar só os campos presentes no evento e adicionar o teste podPreserve. Desmarcar o [x].
+  - **Resolvido**: comportamento em `lalamove-webhook/index.ts:945-978` (`if (imageUrl)`, `if (deliveredIso)`, `?? proofAtual?.pod_image_url`) e teste de nao-regressao novo: `lalamove-webhook/podPreserve.test.ts` (3 casos, PR #1072).
 - **[media] Troca de motorista duplica pedidos de aprovação** — ids: QA-131, PR-541
   - Evidência: PR #541 fechada sem merge. Na produção, pg_indexes de driver_approval_queue não tem uq_driver_approval_queue_pendente. evaluate-driver/index.ts:828 faz insert simples, sem upsert e sem checar se já existe pendente.
   - Falta: Índice único parcial (driver_id, order_id) WHERE status='PENDING' (DDL, precisa do dono) mais upsert ou checagem na edge. Desmarcar o [x]. · depende do dono
