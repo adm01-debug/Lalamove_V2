@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { PageHeader } from '../PageHeader';
 
 describe('PageHeader', () => {
@@ -10,10 +9,10 @@ describe('PageHeader', () => {
     expect(screen.getByText('A troca vale imediatamente.')).toBeTruthy();
   });
 
-  it('o botao de voltar chama quem decide a saida (guarda de dado nao salvo)', async () => {
+  it('o botao de voltar chama quem decide a saida (guarda de dado nao salvo)', () => {
     const onVoltar = vi.fn();
     render(<PageHeader titulo="Provedores" voltarRotulo="Configuracoes" onVoltar={onVoltar} />);
-    await userEvent.click(screen.getByRole('button', { name: /Configuracoes/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Configuracoes/ }));
     expect(onVoltar).toHaveBeenCalledTimes(1);
   });
 
