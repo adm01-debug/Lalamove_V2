@@ -3,7 +3,7 @@
 - worktree: /home/joaquim_ataides/projetos/_worktrees/Lalamove_V2/network-guard-261216
 - branch: 
 - HEAD: 
-- capturado em: 2026-12-15
+- capturado em: 2026-12-15 (refresh 19:56)
 
 ## git status --porcelain
 ```

@@ -207,7 +207,7 @@ export async function buscarUsuariosBitrix(
   const fetchImpl = opcoes.fetchImpl ?? fetch;
   const timeoutMs = opcoes.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
-  const dominio = resolverDominioBitrix24(env, opcoes.token.domain);
+  const dominio = resolverDominioBitrix24({ get: env }, opcoes.token.domain);
   if (!dominio.ok) return { contatos: [], erro: dominio.motivo };
 
   // `user.get` aceita `FILTER[ID][]=`. Acima disso o portal trunca; a lista de

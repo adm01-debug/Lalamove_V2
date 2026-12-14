@@ -1,3 +1,146 @@
+diff --git a/src/contracts/formularios.test.ts b/src/contracts/formularios.test.ts
+index 1025b266..6cd66844 100644
+--- a/src/contracts/formularios.test.ts
++++ b/src/contracts/formularios.test.ts
+@@ -25,7 +25,7 @@ describe('payloads do formulario de notificacao (etapa 43)', () => {
+   });
+ 
+   it('todos os canais que o hook de teste usa existem no enum do contrato', () => {
+-    const canais = ['whatsapp', 'email', 'slack', 'bitrix24', 'n8n'] as const;
++    const canais = ['whatsapp', 'email', 'slack', 'n8n'] as const;
+     for (const channel of canais) {
+       expect(
+         aceita(payloadTestNotification({ channel, alertType: 'TESTE_PAINEL' })),
+diff --git a/src/contracts/schemas.generated.ts b/src/contracts/schemas.generated.ts
+index 0518e595..5bf38630 100644
+--- a/src/contracts/schemas.generated.ts
++++ b/src/contracts/schemas.generated.ts
+@@ -1,5 +1,5 @@
+ // ARQUIVO GERADO — nao edite a mao.
+-// Fonte: supabase/functions/_shared/schemas.ts (sha256 a3718f85cd139933aca1f0f8942292298c8d7ff478874d41ff7d963eb0f81a80)
++// Fonte: supabase/functions/_shared/schemas.ts (sha256 76bcf90109ff1c4f1c087b3fd46367f116a33c725f832d239dcb0af655266586)
+ // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
+ // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
+ // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
+@@ -71,7 +71,7 @@ const sendNotificationV1 = z.object({
+ 
+ const sendNotificationV2 = sendNotificationV1.extend({
+   channels: z
+-    .array(z.enum(["whatsapp", "email", "slack", "bitrix24", "n8n"]))
++    .array(z.enum(["whatsapp", "email", "slack", "n8n"]))
+     .optional(),
+   // Etapa 66: destinatários do pedido no corpo (o v1 só aceitava via
+   // `metadata.recipients`). São **unidos** aos de `alert_configurations`,
+@@ -148,7 +148,7 @@ const checkExternalApiV2 = checkExternalApiV1;
+ // ── test-notification ────────────────────────────────────────────────────────
+ 
+ const testNotificationV1 = z.object({
+-  channel: z.enum(["whatsapp", "email", "slack", "bitrix24", "n8n"]),
++  channel: z.enum(["whatsapp", "email", "slack", "n8n"]),
+   alertType: z.string().min(1, "alertType é obrigatório"),
+   recipients: z.array(z.string()).optional(),
+   webhookUrl: z.string().url().optional(),
+diff --git a/src/hooks/useTestNotification.ts b/src/hooks/useTestNotification.ts
+index aed2f259..0fb47b0d 100644
+--- a/src/hooks/useTestNotification.ts
++++ b/src/hooks/useTestNotification.ts
+@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
+ import { supabase } from '@/integrations/supabase/client';
+ import { toast } from 'sonner';
+ 
+-export type TestNotificationChannel = 'whatsapp' | 'email' | 'slack' | 'bitrix24' | 'n8n';
++export type TestNotificationChannel = 'whatsapp' | 'email' | 'slack' | 'n8n';
+ 
+ export interface TestNotificationParams {
+   channel: TestNotificationChannel;
+diff --git a/src/pages/NotificationHistoryPage.tsx b/src/pages/NotificationHistoryPage.tsx
+index b8485c1b..5116085c 100644
+--- a/src/pages/NotificationHistoryPage.tsx
++++ b/src/pages/NotificationHistoryPage.tsx
+@@ -100,7 +100,7 @@ export function NotificationHistoryPage() {
+                   <SelectItem value="sms">SMS</SelectItem>
+                   <SelectItem value="email">Email</SelectItem>
+                   <SelectItem value="slack">Slack</SelectItem>
+-                  <SelectItem value="bitrix24">Bitrix24</SelectItem>
++                  <SelectItem value="bitrix24">Bitrix24 (desativado)</SelectItem>
+                   <SelectItem value="n8n">N8N</SelectItem>
+                 </SelectContent>
+               </Select>
+diff --git a/src/pages/alert-configurations/AlertConfigCard.tsx b/src/pages/alert-configurations/AlertConfigCard.tsx
+index b0130983..8440d96e 100644
+--- a/src/pages/alert-configurations/AlertConfigCard.tsx
++++ b/src/pages/alert-configurations/AlertConfigCard.tsx
+@@ -83,7 +83,6 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
+       sms: 'notify_sms',
+       email: 'notify_email',
+       slack: 'notify_slack',
+-      bitrix24: 'notify_bitrix24_task',
+       n8n: 'notify_n8n_webhook',
+     };
+     updateMutation.mutate({ id: config.id, updates: { [fieldMap[channel]]: !currentValue } });
+@@ -179,11 +178,6 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
+     { key: 'sms', enabled: config.notify_sms, recipients: config.sms_numbers },
+     { key: 'email', enabled: config.notify_email, recipients: config.email_addresses },
+     { key: 'slack', enabled: config.notify_slack, recipients: config.slack_channels },
+-    {
+-      key: 'bitrix24',
+-      enabled: config.notify_bitrix24_task,
+-      recipients: config.bitrix24_user_ids?.map(String),
+-    },
+     {
+       key: 'n8n',
+       enabled: config.notify_n8n_webhook,
+diff --git a/src/pages/alert-configurations/alertConfigCard/constantes.ts b/src/pages/alert-configurations/alertConfigCard/constantes.ts
+index 5bb81bbe..aa6e551b 100644
+--- a/src/pages/alert-configurations/alertConfigCard/constantes.ts
++++ b/src/pages/alert-configurations/alertConfigCard/constantes.ts
+@@ -4,7 +4,6 @@ import {
+   MessageCircle,
+   MessageSquare,
+   Hash,
+-  Briefcase,
+   Webhook,
+   Clock,
+   Zap,
+@@ -113,7 +112,6 @@ export const channelIcons = {
+   sms: MessageSquare,
+   email: Mail,
+   slack: Hash,
+-  bitrix24: Briefcase,
+   n8n: Webhook,
+ };
+ export const channelLabels = {
+@@ -121,7 +119,6 @@ export const channelLabels = {
+   sms: 'SMS',
+   email: 'Email',
+   slack: 'Slack',
+-  bitrix24: 'Bitrix24',
+   n8n: 'N8N Webhook',
+ };
+ 
+diff --git a/src/pages/notificationHistory/labels.ts b/src/pages/notificationHistory/labels.ts
+index c00492b8..c0b16e76 100644
+--- a/src/pages/notificationHistory/labels.ts
++++ b/src/pages/notificationHistory/labels.ts
+@@ -21,6 +21,9 @@ export const channelIcons: Record<string, React.ElementType> = {
+   sms: MessageSquare,
+   email: Mail,
+   slack: Hash,
++  // 'bitrix24' fica so como rotulo de historico: o canal saiu do despacho
++  // (aviso interno agora e WhatsApp pelo Zapp Web V2). Linhas antigas de
++  // alerts_sent continuam legiveis.
+   bitrix24: Briefcase,
+   n8n: Webhook,
+ };
+@@ -30,7 +33,7 @@ export const channelLabels: Record<string, string> = {
+   sms: 'SMS',
+   email: 'Email',
+   slack: 'Slack',
+-  bitrix24: 'Bitrix24',
++  bitrix24: 'Bitrix24 (desativado)',
+   n8n: 'N8N',
+ };
+ 
 diff --git a/supabase/functions/_shared/schemas.ts b/supabase/functions/_shared/schemas.ts
 index 7bee41b2..b7ded50f 100644
 --- a/supabase/functions/_shared/schemas.ts

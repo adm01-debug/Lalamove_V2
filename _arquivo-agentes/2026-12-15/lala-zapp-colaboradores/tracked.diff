@@ -1,3 +1,130 @@
+diff --git a/src/hooks/useAlertConfigurations.ts b/src/hooks/useAlertConfigurations.ts
+index 2afbe3a8f..39e955282 100644
+--- a/src/hooks/useAlertConfigurations.ts
++++ b/src/hooks/useAlertConfigurations.ts
+@@ -29,11 +29,15 @@ export interface AlertConfiguration {
+   notify_bitrix24_task: boolean | null;
+   notify_n8n_webhook: boolean | null;
+   notify_sms: boolean | null;
++  // Canal Zapp (grupos de trabalho da Promo): o aviso a colaborador sai pelo
++  // Zapp Web V2, nunca mais pelo Bitrix24.
++  notify_zapp_group: boolean;
+   whatsapp_numbers: string[] | null;
+   email_addresses: string[] | null;
+   slack_channels: string[] | null;
+   sms_numbers: string[] | null;
+   bitrix24_user_ids: number[] | null;
++  zapp_group_jids: string[];
+   n8n_webhook_url: string | null;
+   min_interval_seconds: number | null;
+   dedup_window_seconds: number;
+@@ -52,7 +56,7 @@ export interface AlertConfiguration {
+ async function fetchAlertConfigurations(): Promise<AlertConfiguration[]> {
+   const { data, error } = await supabase
+     .from('alert_configurations')
+-    .select('alert_type,bitrix24_user_ids,channel,conditions,config,created_at,created_by,dedup_window_seconds,email_addresses,escalation_after_seconds,escalation_email_addresses,escalation_enabled,escalation_slack_channels,escalation_whatsapp_numbers,fallback_channel,fallback_recipients,id,is_enabled,message_template,min_interval_seconds,n8n_webhook_url,name,notify_bitrix24_task,notify_email,notify_n8n_webhook,notify_slack,notify_sms,notify_whatsapp,recipients,slack_channels,sms_numbers,updated_at,whatsapp_numbers')
++    .select('alert_type,bitrix24_user_ids,channel,conditions,config,created_at,created_by,dedup_window_seconds,email_addresses,escalation_after_seconds,escalation_email_addresses,escalation_enabled,escalation_slack_channels,escalation_whatsapp_numbers,fallback_channel,fallback_recipients,id,is_enabled,message_template,min_interval_seconds,n8n_webhook_url,name,notify_bitrix24_task,notify_email,notify_n8n_webhook,notify_slack,notify_sms,notify_whatsapp,notify_zapp_group,recipients,slack_channels,sms_numbers,updated_at,whatsapp_numbers,zapp_group_jids')
+     .order('alert_type');
+ 
+   if (error) throw error;
+@@ -99,6 +103,8 @@ async function createAlertConfiguration(
+     notify_slack: config.notify_slack,
+     notify_bitrix24_task: config.notify_bitrix24_task,
+     notify_n8n_webhook: config.notify_n8n_webhook,
++    notify_zapp_group: config.notify_zapp_group,
++    zapp_group_jids: config.zapp_group_jids,
+     whatsapp_numbers: config.whatsapp_numbers,
+     email_addresses: config.email_addresses,
+     slack_channels: config.slack_channels,
+diff --git a/src/integrations/supabase/types/alerts.tables.ts b/src/integrations/supabase/types/alerts.tables.ts
+index b4840099f..101e4bb54 100644
+--- a/src/integrations/supabase/types/alerts.tables.ts
++++ b/src/integrations/supabase/types/alerts.tables.ts
+@@ -31,11 +31,13 @@ export type alerts_t = {
+           notify_slack: boolean | null
+           notify_sms: boolean | null
+           notify_whatsapp: boolean | null
++          notify_zapp_group: boolean
+           recipients: string[] | null
+           slack_channels: string[] | null
+           sms_numbers: string[] | null
+           updated_at: string
+           whatsapp_numbers: string[] | null
++          zapp_group_jids: string[]
+         }
+         Insert: {
+           alert_type: Database["public"]["Enums"]["alert_type"]
+@@ -66,11 +68,13 @@ export type alerts_t = {
+           notify_slack?: boolean | null
+           notify_sms?: boolean | null
+           notify_whatsapp?: boolean | null
++          notify_zapp_group?: boolean
+           recipients?: string[] | null
+           slack_channels?: string[] | null
+           sms_numbers?: string[] | null
+           updated_at?: string
+           whatsapp_numbers?: string[] | null
++          zapp_group_jids?: string[]
+         }
+         Update: {
+           alert_type?: Database["public"]["Enums"]["alert_type"]
+@@ -101,11 +105,13 @@ export type alerts_t = {
+           notify_slack?: boolean | null
+           notify_sms?: boolean | null
+           notify_whatsapp?: boolean | null
++          notify_zapp_group?: boolean
+           recipients?: string[] | null
+           slack_channels?: string[] | null
+           sms_numbers?: string[] | null
+           updated_at?: string
+           whatsapp_numbers?: string[] | null
++          zapp_group_jids?: string[]
+         }
+         Relationships: []
+   },
+diff --git a/src/pages/alert-configurations/alertConfigCard/ChannelGrid.tsx b/src/pages/alert-configurations/alertConfigCard/ChannelGrid.tsx
+index e6c2ea7bb..619307aa6 100644
+--- a/src/pages/alert-configurations/alertConfigCard/ChannelGrid.tsx
++++ b/src/pages/alert-configurations/alertConfigCard/ChannelGrid.tsx
+@@ -29,7 +29,7 @@ export function ChannelGrid({
+           <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+             Canais de Notificação
+           </Label>
+-          <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
++          <div className="grid grid-cols-2 md:grid-cols-7 gap-2">
+             <TooltipProvider>
+               {channels.map((channel) => {
+                 const Icon = channelIcons[channel.key as keyof typeof channelIcons];
+diff --git a/src/pages/alert-configurations/alertConfigCard/constantes.ts b/src/pages/alert-configurations/alertConfigCard/constantes.ts
+index 5bb81bbef..3765ccda9 100644
+--- a/src/pages/alert-configurations/alertConfigCard/constantes.ts
++++ b/src/pages/alert-configurations/alertConfigCard/constantes.ts
+@@ -14,6 +14,7 @@ import {
+   MapPin,
+   FileWarning,
+   UserMinus,
++  Users,
+   Wallet,
+ } from "lucide-react";
+ 
+@@ -115,6 +116,9 @@ export const channelIcons = {
+   slack: Hash,
+   bitrix24: Briefcase,
+   n8n: Webhook,
++  // Grupos de trabalho da Promo: o Zapp Web V2 e o dono unico do WhatsApp
++  // interno (ADR 006). `Users` diferencia grupo de contato individual.
++  zapp_grupo: Users,
+ };
+ export const channelLabels = {
+   whatsapp: 'WhatsApp',
+@@ -123,6 +127,7 @@ export const channelLabels = {
+   slack: 'Slack',
+   bitrix24: 'Bitrix24',
+   n8n: 'N8N Webhook',
++  zapp_grupo: 'Zapp (grupos)',
+ };
+ 
+ /**
 diff --git a/supabase/functions/_shared/channels/zapp.ts b/supabase/functions/_shared/channels/zapp.ts
 index 4f7104015..5127a0e78 100644
 --- a/supabase/functions/_shared/channels/zapp.ts
