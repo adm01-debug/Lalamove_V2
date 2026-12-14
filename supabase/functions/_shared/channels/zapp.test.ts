@@ -1,6 +1,7 @@
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   createZappChannel,
+  isWhatsAppGroupJid,
   normalizeZappDestination,
   normalizeZappNumber,
   zappChannelFromEnv,
@@ -387,4 +388,17 @@ Deno.test("zapp: JID que não é @g.us é recusado como destinatário", async ()
   assertEquals(normalizeZappDestination("5541999998888@s.whatsapp.net"), "5541999998888");
   assertEquals(normalizeZappDestination("120363021234567890@g.us"), "120363021234567890@g.us");
   assertEquals(called, false);
+});
+
+Deno.test("grupo de trabalho: telefone vira só dígitos e grupo passa pela normalização de destino", () => {
+  assertEquals(normalizeZappDestination("+55 (41) 99999-8888"), "5541999998888");
+  assertEquals(normalizeZappNumber("  120363000000000000@g.us "), "120363000000000000");
+});
+
+Deno.test("grupo de trabalho: isWhatsAppGroupJid distingue JID de telefone", () => {
+  assertEquals(isWhatsAppGroupJid("120363000000000000@g.us"), true);
+  assertEquals(isWhatsAppGroupJid("120363000000000000@G.US"), true);
+  assertEquals(isWhatsAppGroupJid("5511999999999"), false);
+  assertEquals(isWhatsAppGroupJid("abc@g.us"), false);
+  assertEquals(isWhatsAppGroupJid(null), false);
 });
