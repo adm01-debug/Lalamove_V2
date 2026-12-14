@@ -5,8 +5,8 @@
       "description": "Medido em 2026-12-07 (426,7 KB gzip) + 1 KB de folga."
     },
     "initial-css": {
-      "maxKB": 20.6,
-      "description": "Medido em 2026-12-07 (20,3 KB gzip) + folga."
+      "maxKB": 21.7,
+      "description": "Medido em 2026-12-07 (20,3 KB gzip) + folga. Regerado em 2026-12-14: a main mede 20,5977 KB, 2,3 bytes abaixo do teto de 20,6, entao qualquer PR que traga CSS legitimo reprovava por arredondamento. Esta PR recupera o SwipeableApprovalCard (ligado em ApprovalsPage) e adiciona 5 utilitarios de gradiente (bg-gradient-to-l, via-success/80, via-destructive/80, to-success/60, to-destructive/60): 20,635 KB medidos. Teto = 20,635 medido + 1 KB de folga, pela mesma politica das outras chaves."
     },
     "largest-chunk": {
       "maxKB": 512,
