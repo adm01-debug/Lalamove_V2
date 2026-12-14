@@ -100,7 +100,7 @@ export function NotificationHistoryPage() {
                   <SelectItem value="sms">SMS</SelectItem>
                   <SelectItem value="email">Email</SelectItem>
                   <SelectItem value="slack">Slack</SelectItem>
-                  <SelectItem value="bitrix24">Bitrix24</SelectItem>
+                  <SelectItem value="bitrix24">Bitrix24 (desativado)</SelectItem>
                   <SelectItem value="n8n">N8N</SelectItem>
                 </SelectContent>
               </Select>
