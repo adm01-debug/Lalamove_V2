@@ -916,7 +916,8 @@
   - Falta: 1 semana com M1, M5 e M8 e fallback SMS, mais o relatório. · depende do dono
 - **[alta] Capturar o contrato real de webhook no sandbox (fixtures)** — ids: AI-0.4
   - Evidência: Não há diretório supabase/functions/lalamove-webhook/fixtures nem secrets de sandbox (list_secrets). webhook_events não tem nenhum evento real.
-  - Falta: O dono validar as credenciais de sandbox; depois capturar as fixtures. · depende do dono
+  - **Resolvido (a metade que não depende do dono)**: PR #1043 criou `supabase/functions/lalamove-webhook/fixtures/` com 5 payloads (driver-assigned v2, order-status-changed v3, order-picked-up v1, order-cancelled v1, unknown-status v2), README com a origem de cada campo (`_shared/schemas.ts:16` + os `case` do handler) e `contract.test.ts` — 15 testes validando cada arquivo no schema v1 **e** v2 e conferindo que `mapLalamoveStatus` aceita os status reais e recusa o desconhecido. Como não há credencial de sandbox, as fixtures são reconstruídas do código, não capturadas de rede — o teste protege o que importa: renomear um campo lido pelo parser quebra o teste, não a produção.
+  - Falta: Substituir o conteúdo dos JSON pelas capturas reais quando o dono validar as credenciais de sandbox (é o mesmo bloqueio do AI-2.9). O teste não muda. · depende do dono
 - **[alta] LALAMOVE_BASE_URL por ambiente + secrets de sandbox** — ids: AI-2.9
   - Evidência: lalamove-api/index.ts:30 lê um LALAMOVE_BASE_URL único. Não existem LALAMOVE_SANDBOX_KEY/SECRET (list_secrets).
   - Falta: Credenciais de sandbox (dono) e seleção de ambiente na edge. · depende do dono
