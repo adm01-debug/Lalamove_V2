@@ -1554,9 +1554,9 @@
   - **Resolvido (etapa 133 do plano frontend, já na `main`)**: `src/lib/shortcuts.ts` é o registro único e a ajuda só mostra o que existe nele; `validarAtalhos()` barra id/combo duplicado e é exercitada por `src/lib/__tests__/shortcuts.test.ts`. Cada entrada — `?`, `Ctrl+Space`, `1 a 5`, `Esc`, `G+letra` — tem handler em `src/components/layout/AppLayout.tsx:220-252`. `a/x/j/k` entram no registro pela PR #1058, junto do handler da fila.
   - Falta: nada neste item.
 - **[media] Dois modais de atalhos viram um** — ids: UX-092
-  - **Resolvido (etapa 133 do plano frontend, já na `main`)**: `KeyboardShortcutsHelp` deixou de escutar `?` (o próprio arquivo registra isso em `src/components/ui/keyboard-shortcuts-help.tsx:20-23`) e só abre pelo botão flutuante; `?` é tratado num lugar só, em `AppLayout.tsx:230`, que abre `KeyboardShortcutsModal` (`:393`). Os dois nunca abrem juntos.
   - Evidência: App.tsx:14,142 monta KeyboardShortcutsHelp e AppLayout.tsx:12,396 monta KeyboardShortcutsModal — ambos com '?'
-  - Falta: Manter só um
+  - **Resolvido (etapa 133 do plano frontend, já na `main`)**: `KeyboardShortcutsHelp` deixou de escutar `?` (registrado no próprio arquivo, `src/components/ui/keyboard-shortcuts-help.tsx:20-23`) e só abre pelo botão flutuante; `?` tem um dono só, `AppLayout.tsx:230`, que abre o `KeyboardShortcutsModal` (`:393`). Os dois nunca abrem juntos; os componentes continuam existindo porque a ajuda tem busca fuzzy e o modal é o do atalho.
+  - Falta: nada neste item.
 - **[media] Links de navegação como <a>** — ids: UX-094
   - Evidência: grep "onClick={() => navigate(" em src/components/layout e ui = 9; bottom nav usa <button> (MobileBottomNav.tsx:177)
   - Falta: Trocar por <Link>
