@@ -336,7 +336,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -369,6 +369,10 @@
         {
           "nome": "usePushNotifications",
           "arquivo": "src/hooks/usePushNotifications.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         },
         {
           "nome": "useSoundSettings",
@@ -3972,6 +3976,7 @@
     "useSearchParamsState": {
       "arquivo": "src/hooks/useSearchParamsState.ts",
       "rotas": [
+        "/approvals",
         "/contacts",
         "/drivers",
         "/notification-history"
