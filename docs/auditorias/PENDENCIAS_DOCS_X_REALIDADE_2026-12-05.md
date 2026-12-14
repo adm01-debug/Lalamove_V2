@@ -271,8 +271,9 @@
   - Evidência: PRs #506 e #561 fechadas sem merge. As edges foram unificadas por outra via (PR #680, etapa 205): _shared/lalamove-rate-limits.ts:15,72 grava uma fração de 0 a 1, e o trigger usa >= 0.95. Mas src/pages/LalamoveQuotaPage.tsx:226,294 exibe `${usage_ratio}%`, então 0,9 aparece como '0.9%', e useLalamoveQuota.ts:181 arredonda a fração com toFixed(1). A coluna é NUMERIC(5,2). lalamove_rate_limits está 
   - Resolvido: `useLalamoveQuota.ts:152-156` converte a fração em percentual no `avgUsageRatio`, a timeline (`:179-180`) e a tabela de requisições (`LalamoveQuotaPage.tsx:294`) também multiplicam por 100, e o card calcula `(limite-remaining)/limite` (`:60-61`). O teste pedido existe: `useLalamoveQuota.test.ts:100-125` alimenta 0.9 e exige 90 em `avgUsageRatio` e `timeline[0].usage`.
 - **[alta] CSP: headers em report-only e depois enforce** — ids: FE-006, FE-007, DT-24
-  - Evidência: vercel.json:19 já tem Content-Security-Policy-Report-Only com report-uri para a edge telemetry-csp-report, que está ACTIVE em produção. O <script> inline continua em index.html:41-56, e os onload inline das fontes em index.html:75-76 também. Com isso, script-src 'self' vai gerar violação. Header em produção NÃO VERIFICADO: curl na URL de produção recebeu 302.
-  - Falta: Tirar o script inline do manifest e os onload inline; confirmar o header em produção e acompanhar 7 dias de violações. · depende do dono
+  - Evidência: `index.html` não tem mais script inline nem `onload=` inline: o manifest virou `<link rel="manifest">` (index.html:46) e o `media="print"` das fontes é trocado por `src/lib/fontes.ts:6-12`, chamado em `src/main.tsx:9`. Resta só o `<script type="module" src="/src/main.tsx">` (index.html:67), que é arquivo externo.
+  - **Resolvido**: Pré-requisito de código do enforce está fechado (etapa 106). `vercel.json:19` já traz `Content-Security-Policy` com `report-uri` para a edge `telemetry-csp-report`.
+  - Falta: A decisão D7 (ligar o modo enforce) é do dono, e o acompanhamento de 7 dias de violação depende de tráfego real. Header em produção NÃO VERIFICADO (curl recebe 302). · depende do dono
 - **[alta] Dono único do token UAPI (UAPI Session Worker)** — ids: AI-B8, AI-4.2r
   - Evidência: lalamove-token-refresh/index.ts:322-326 diz que agora 'só vigia' e que quem renova é scripts/uapi-collector/collect.mjs, mas o caminho de proxy continua lá (:41, :327-328). lalamove-uapi/index.ts:210-231 (getActiveToken) também renova e grava em lalamove_uapi_sessions, então ainda há dois donos.
   - Falta: Tirar a renovação de dentro do lalamove-uapi e o ramo de proxy do worker.
@@ -296,8 +297,9 @@
   - **Resolvido**: Existe a RPC SECURITY DEFINER `upsert_runtime_error` (`supabase/migrations/20261219091000_runtime_error_upsert_rpc.sql:15`), com `REVOKE ... FROM PUBLIC, anon` e `GRANT ... TO authenticated` (`:71-72`), que exige sessão (`:40`) e incrementa o contador no banco. O front abandonou o `fetch` e chama `supabase.rpc('upsert_runtime_error', ...)` (`errorMonitoring.ts:64-82`), sem campo `user_id` no payload.
   - Falta: nada neste item.
 - **[alta] Headers de segurança e cache no Vercel** — ids: FE-159
-  - Evidência: vercel.json já tem nosniff, Referrer-Policy, Permissions-Policy, HSTS, immutable em /assets e SPA fallback; a CSP só está em Content-Security-Policy-Report-Only (enforce depende das etapas 6-7)
-  - Falta: Passar a CSP para enforce depois do período de report-only (decisão D7) · depende do dono
+  - Evidência: `vercel.json` tem `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS com `preload`, `immutable` em `/assets` e o fallback SPA.
+  - **Resolvido**: Todos os headers de segurança estão declarados; a CSP também já está com `report-uri` apontando para a edge viva.
+  - Falta: Trocar `Content-Security-Policy` para enforce depois dos 7 dias de report-only (decisão D7). O código não depende disto. · depende do dono
 - **[alta] Testes de autenticação e RBAC** — ids: FE-182
   - Evidência: Faltava o teste do hook `useMFA`: só existia `ProtectedRoute.mfaDefault.test.tsx`.
   - **Resolvido**: `src/hooks/__tests__/useMFA.test.ts` existe na `main` e cobre o hook.
