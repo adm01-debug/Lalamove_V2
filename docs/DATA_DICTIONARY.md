@@ -12,9 +12,17 @@
 `APPROVED`, `PENDING_APPROVAL`, `BLOCKED`, `WHITELIST`, `BLACKLIST`
 — `supabase/migrations/20251224143803_….sql:26`.
 
-### `order_status`
-`PENDING`, `MATCHED`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED`
-— `supabase/migrations/20251224143803_….sql:6`.
+### `order_status` (11 valores)
+`PENDING`, `MATCHED`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED`,
+`QUOTED`, `ASSIGNING_DRIVER`, `DELIVERING`
+— base em `supabase/migrations/20251224143803_….sql:6`; os 3 últimos em
+`supabase/migrations/20261122120000_baseline_order_status_values.sql:17-19` (a API v3 escreve
+`ASSIGNING_DRIVER`/`DELIVERING` e a cotação local usa `QUOTED`).
+
+> **Escala de `risk_score`:** `drivers.risk_score` é `0-10` (CHECK em
+> `20251224143803_….sql:87`), mas `driver_approval_queue` e `driver_evaluations` usam
+> `0-100` (`20260712112936_….sql` e `20260712113111_….sql`). Converter entre as duas
+> escalas é responsabilidade de quem compara — não são o mesmo número.
 
 ### `vehicle_type`
 `MOTORCYCLE`, `CAR`, `VAN`, `TRUCK` — migration mesma, `:19`.
