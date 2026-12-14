@@ -21,6 +21,9 @@ export interface NetworkAccess {
   reason: NetworkGuardReason;
   whitelistActive: boolean;
   ipChecked: boolean;
+  /** IP e país que a decisão usou — a edge registra os mesmos valores em `rate_limit_logs`. */
+  ip?: string | null;
+  country?: string | null;
 }
 
 // Aceita o `rpc` do supabase-js, que devolve um query builder "thenable" e nao
@@ -67,7 +70,7 @@ export function clientCountry(headers: Headers): string | null {
   return null;
 }
 
-function normalizar(data: unknown): NetworkAccess | null {
+function normalizar(data: unknown, ip: string | null, country: string | null): NetworkAccess | null {
   if (!data || typeof data !== 'object') return null;
   const d = data as Record<string, unknown>;
   if (typeof d.allowed !== 'boolean') return null;
@@ -77,6 +80,8 @@ function normalizar(data: unknown): NetworkAccess | null {
     reason,
     whitelistActive: d.whitelist_active === true,
     ipChecked: d.ip_checked === true,
+    ip,
+    country,
   };
 }
 
@@ -107,7 +112,7 @@ export async function checkNetworkAccess(
       });
       return { allowed: true, reason: 'OK', whitelistActive: false, ipChecked: false };
     }
-    const acesso = normalizar(data);
+    const acesso = normalizar(data, ip, country);
     if (!acesso) {
       options.log?.('[network-guard] resposta inesperada, seguindo sem a guarda', { ip, country, data });
       return { allowed: true, reason: 'OK', whitelistActive: false, ipChecked: false };
