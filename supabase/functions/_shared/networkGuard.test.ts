@@ -107,9 +107,78 @@ Deno.test("fail-open: resposta sem `allowed` booleano nao bloqueia", async () =>
   assertEquals(acesso.allowed, true);
 });
 
+Deno.test("IP bloqueado devolve allowed=false com o motivo cadastrado", async () => {
+  const acesso = await checkNetworkAccess(
+    cliente({
+      data: {
+        allowed: false,
+        reason: "IP_BLOCKED",
+        blocked_reason: "brute force",
+        whitelist_active: false,
+        ip_checked: true,
+      },
+    }),
+    h({ "x-forwarded-for": "203.0.113.9" }),
+    { log },
+  );
+  assertEquals(acesso.allowed, false);
+  assertEquals(acesso.reason, "IP_BLOCKED");
+  assertEquals(acesso.blockedReason, "brute force");
+});
+
+Deno.test("IP_BLOCKED conta a tentativa sem segurar a resposta", async () => {
+  const chamadas: Array<{ fn: string; args: Record<string, unknown> }> = [];
+  const client: NetworkGuardClient = {
+    rpc: (fn, args) => {
+      chamadas.push({ fn, args });
+      if (fn === "record_blocked_attempt") return Promise.reject(new Error("banco fora"));
+      return Promise.resolve({
+        data: { allowed: false, reason: "IP_BLOCKED", whitelist_active: false, ip_checked: true },
+        error: null,
+      });
+    },
+  };
+
+  const acesso = await checkNetworkAccess(client, h({ "x-forwarded-for": "203.0.113.9" }), { log });
+
+  assertEquals(acesso.allowed, false);
+  const contagem = chamadas.find((c) => c.fn === "record_blocked_attempt");
+  assertEquals(contagem?.args.p_ip, "203.0.113.9");
+});
+
+Deno.test("recusa que nao e de IP bloqueado nao conta tentativa", async () => {
+  const chamadas: string[] = [];
+  const client: NetworkGuardClient = {
+    rpc: (fn) => {
+      chamadas.push(fn);
+      return Promise.resolve({
+        data: { allowed: false, reason: "COUNTRY_BLOCKED", whitelist_active: false, ip_checked: true },
+        error: null,
+      });
+    },
+  };
+
+  await checkNetworkAccess(client, h({ "cf-ipcountry": "KP" }), { log });
+
+  assertEquals(chamadas, ["check_network_access"]);
+});
+
 Deno.test("mensagem de recusa nao vaza a configuracao interna", () => {
   const msg = mensagemDeRecusa({ allowed: false, reason: "IP_NOT_WHITELISTED", whitelistActive: true, ipChecked: true });
   assertEquals(msg.includes("whitelist"), false);
   assertEquals(msg.includes("ip_whitelist"), false);
   assertEquals(msg.toLowerCase().includes("autorizado"), true);
+});
+
+Deno.test("mensagem de recusa de IP bloqueado nao vaza a configuracao nem o motivo interno", () => {
+  const msg = mensagemDeRecusa({
+    allowed: false,
+    reason: "IP_BLOCKED",
+    whitelistActive: false,
+    ipChecked: true,
+    blockedReason: "brute force",
+  });
+  assertEquals(msg.toLowerCase().includes("bloqueado"), true);
+  assertEquals(msg.includes("brute force"), false);
+  assertEquals(msg.includes("blocked_ips"), false);
 });
