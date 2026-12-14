@@ -28,6 +28,8 @@ function makeConfig(over: Partial<AlertConfiguration> = {}): AlertConfiguration 
     notify_slack: false,
     notify_bitrix24_task: false,
     notify_n8n_webhook: false,
+    notify_zapp_group: false,
+    zapp_group_jids: [],
     whatsapp_numbers: null,
     email_addresses: null,
     slack_channels: null,

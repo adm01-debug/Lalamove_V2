@@ -80,6 +80,16 @@ export interface TextChannel {
     caption?: string,
     options?: SendOptions,
   ): Promise<TextChannelResult>;
+  /**
+   * Mensagem em grupo de trabalho. `groupId` é o JID do WhatsApp
+   * (`<numeros>@g.us`), não um telefone: normalizar para dígitos destruiria o
+   * sufixo e o Zapp mandaria para um número inexistente.
+   */
+  sendGroup?(
+    groupId: string,
+    text: string,
+    options?: SendOptions,
+  ): Promise<TextChannelResult>;
 }
 
 export interface ZappConfig {
@@ -103,6 +113,23 @@ const DEFAULT_TTL_MINUTES = 30;
  */
 export function normalizeZappNumber(number: string): string {
   return (number ?? "").replace(/\D/g, "");
+}
+
+/**
+ * Grupo de WhatsApp é identificado pelo JID `<digitos>@g.us`, não por telefone.
+ * Aceita o JID completo ou só os dígitos (o operador costuma colar o id sem o
+ * sufixo). Qualquer `@` que não seja `@g.us` é recusado: mandar um `@s.whatsapp.net`
+ * aqui viraria conversa de grupo inexistente.
+ */
+export function normalizeZappGroupId(groupId: string): string | null {
+  const raw = (groupId ?? "").trim();
+  if (!raw) return null;
+  const digits = raw.includes("@") ? raw.slice(0, raw.indexOf("@")) : raw;
+  const compact = digits.replace(/\D/g, "");
+  // Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais
+  // é digitação faltando dígito, id longo demais não é grupo do WhatsApp.
+  if (compact.length < 10 || compact.length > 25) return null;
+  return `${compact}@g.us`;
 }
 
 /**
@@ -313,6 +340,28 @@ export function createZappChannel(config: ZappConfig): TextChannel {
         mimetype: dataUrl.slice(5, dataUrl.indexOf(";")),
         media: dataUrl.slice(dataUrl.indexOf(",") + 1),
         ...(caption ? { caption } : {}),
+        ...correlationFields(options),
+      });
+    },
+
+    async sendGroup(
+      groupId: string,
+      text: string,
+      options?: SendOptions,
+    ): Promise<TextChannelResult> {
+      const jid = normalizeZappGroupId(groupId);
+      if (!jid) {
+        return {
+          success: false,
+          error: "Grupo vazio ou JID inválido (esperado <digitos>@g.us)",
+          errorCode: "invalid_number",
+          action: "fallback",
+        };
+      }
+
+      return await post("/messages/send-text", {
+        number: jid,
+        text,
         ...correlationFields(options),
       });
     },
