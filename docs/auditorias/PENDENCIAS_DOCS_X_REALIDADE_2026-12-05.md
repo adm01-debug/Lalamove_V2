@@ -585,8 +585,8 @@
   - Evidência: O x-request-id já cobre o caminho Lalamove: src/lib/lalamove-api.ts, lalamove-gateway/index.ts:76,154 grava request_id em query_telemetry e _shared/cors.ts:38 libera o header. Não há propagação para bitrix24-*, send-notification, n8n ou job-worker.
   - Falta: Propagar o request-id do _shared para send-notification, bitrix24-sync/process-queue e job-worker, e persistir o ID nas tabelas de log.
 - **[media] Deploy real e rollback documentado/automatizado** — ids: AT-15
-  - Evidência: O deploy existe: .github/workflows/deploy-edges.yml publica as edges com health check, e o front sai pelo Vercel. O rollback continua em docs/DEPLOYMENT.md:90-100, que descreve 'Via Lovable UI' e git revert; não há rollback das edges nem de migration.
-  - Falta: Reescrever a seção Rollback de docs/DEPLOYMENT.md e de docs/agentes/deploy.md para Vercel (promote do deploy anterior) e para as edges (redeploy de um SHA anterior via dispatch).
+  - Evidência: `docs/DEPLOYMENT.md` > Rollback agora separa front (Vercel: `npx vercel rollback` / *Promote to Production* no deploy anterior), edges (`git revert` + push, o `deploy-edges.yml` republica todas as funções do novo HEAD) e migrations (sem rollback — nova migration reversa pelo `apply-migrations.yml`). `docs/agentes/deploy.md` ganhou a tabela com o mesmo contrato e o aviso de que `git revert` não desfaz migration nem deploy promovido.
+  - **Resolvido**: a seção "Via Lovable UI" (que não existe mais) saiu dos dois docs.
 - **[media] Circuit breakers por integração e feature_flags como kill-switch** — ids: AT-16
   - Evidência: O geo já tem failover Mapbox→Google (geo-gateway/failover.ts, fallback_provider). Não há circuit breaker (grep -i circuit vazio) para Lalamove, Bitrix24 ou Zapp. feature_flags só é lido no front (useFeatureFlags em AIRouteChatbot e LiveMapPage); nenhuma edge consulta feature_flags.
   - Falta: Fazer as edges de integração (lalamove-gateway, send-notification, bitrix24-*) lerem um flag de kill-switch e abrirem o circuito após N falhas.

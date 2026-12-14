@@ -73,6 +73,22 @@ merge sobe, confirme no painel do Vercel — nao repita o doc.
   (ver secao de migrations em `banco.md`). Edge nova que le coluna nova precisa da migration aplicada
   antes, senao falha em runtime com coluna inexistente.
 
+## Rollback
+
+Três peças, três caminhos. O detalhe operacional completo está em `docs/DEPLOYMENT.md` > Rollback; aqui
+fica o que muda a decisão do agente.
+
+| Peça | Como volta | O que NÃO volta |
+|---|---|---|
+| Front (Vercel) | `npx vercel rollback <url-do-deploy-anterior>` ou painel > Deployments > `⋯` > Promote to Production no build antigo | nada — o código da `main` continua o novo |
+| Edge functions | `git revert <sha>` + push em `main` (o `deploy-edges.yml` republica todas as funções do novo HEAD) | publicar um SHA antigo sem revert exige `SUPABASE_ACCESS_TOKEN` local e é manual |
+| Migration | **não tem rollback**: escreva outra migration que desfaça o DDL e aplique por `apply-migrations.yml` | o ledger (`schema_migrations`) não apaga a versão aplicada |
+
+- `git revert` restaura código, **não** desfaz migration aplicada nem deploy já promovido. Depois do
+  revert, confirme os três: run de `deploy-edges.yml` verde, Vercel promovido, ledger sem surpresa.
+- Rollback de front **não** reverte edge publicada — são gatilhos separados (tabela em
+  `docs/DEPLOYMENT.md` > Deploy Process).
+
 ## Regras de env var no Vercel
 
 - **Nunca** chave de servidor: este front é SPA estático, não há serverless neste projeto.
