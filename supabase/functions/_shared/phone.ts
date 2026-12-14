@@ -15,6 +15,19 @@
 const MASK_CHARS = /[*#xX]/;
 
 /**
+ * Decisão do dono (14/12/2026): mensagem a colaborador e a grupo de trabalho sai
+ * pelo WhatsApp do Zapp Web V2. Grupo no WhatsApp não tem telefone — o destino é
+ * o JID `<id>@g.us`. Vive aqui (e não em `channels/zapp.ts`) porque o front
+ * também precisa distinguir os dois ao salvar destinatários.
+ */
+const GROUP_JID = /^\d{6,}@g\.us$/i;
+
+/** Destino é grupo de WhatsApp (JID `@g.us`), não telefone. */
+export function isWhatsAppGroupJid(raw: unknown): boolean {
+  return typeof raw === "string" && GROUP_JID.test(raw.trim());
+}
+
+/**
  * Telefone brasileiro em E.164. Aceita fixo (10 dígitos) e celular (11), com ou
  * sem DDI 55 e com ou sem o `0` de discagem. Devolve `null` quando não há número
  * utilizável — quem chama decide o que fazer (log, `no_recipient`, fallback).
