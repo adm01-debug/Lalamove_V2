@@ -1572,7 +1572,8 @@
   - Falta: Limpeza das chaves lalamove:*draft* no signOut (depende de UX-120)
 - **[media] Esc no wizard respeita a confirmação** — ids: UX-124
   - Evidência: Sem onEscapeKeyDown no DialogContent do NewOrderDialog (grep = 0)
-  - Falta: onEscapeKeyDown voltando um passo ou abrindo a confirmação
+  - **Resolvido (PR #1057)**: `NewOrderDialog.tsx` ganhou `onEscapeKeyDown` no `DialogContent`: com formulário sujo, `preventDefault()` e abre `ConfirmarDescarte`; limpo, o Radix fecha como antes. Coberto por `NewOrderDialog.escape.test.tsx` (3 casos: sujo, limpo e confirmação aceita).
+  - Falta: nada neste item.
 - **[media] Ação destrutiva com consequência escrita** — ids: UX-130
   - Evidência: Texto de consequência só existe dentro dos window.confirm (AlertConfigCard.tsx:194, ProfilePage.tsx:398); sem AlertDialog
   - Falta: Corpo do AlertDialog com efeito concreto nos 6 casos (junto de UX-129)
@@ -1581,7 +1582,8 @@
   - Falta: Avançar para o próximo item e guardar o item na URL
 - **[media] Fila de aprovação com atalhos reais (a/x/j/k)** — ids: UX-133
   - Evidência: Guia ainda promete a, x, j/k (keyboard-shortcuts-help.tsx:44-47) e também Ctrl+A/Ctrl+E/f/r (:39,50-52); nenhum handler em src/pages/ApprovalsPage.tsx nem src/pages/approvals/*; src/lib/shortcuts.ts não existe
-  - Falta: Handlers por rota ou retirar do guia os atalhos sem handler
+  - **Resolvido (PR #1058)**: `src/lib/atalhosFila.ts` decide a ação (`a` aprovar, `x` rejeitar, `j`/`k` próximo/anterior) ignorando Ctrl/Meta/Alt e campos de texto; `ApprovalsPage.tsx` instala o listener e navega pela fila selecionada. As 4 entradas `fila-*` estão em `src/lib/shortcuts.ts` (categoria "Aprovações"), então o guia passa a descrever atalho com handler. Coberto por `atalhosFila.test.ts` (12 casos).
+  - Falta: nada neste item.
 - **[media] MapsSettingsPage sem cabeçalho concorrente e com guarda** — ids: UX-137
   - Evidência: Ainda tem <Link to="/settings"> próprio (MapsSettingsPage.tsx:381) e <h1> próprio (:386); PageHeader não existe em src
   - **Resolvido (PR #1054)**: `src/components/layout/PageHeader.tsx` (novo) virou o cabeçalho padrão de página — `titulo` (o único `<h1>`), `descricao`, `voltarRotulo`+`onVoltar`, `aviso` e `acoes`. `MapsSettingsPage.tsx` passou a usá-lo e mantém `pedirSaida`, que abre `ConfirmarDescarte` com dado não salvo; a guarda de saída já existia (`useDirtyTracker`/`useGuardDeSaida` são importados no arquivo). Coberto por `PageHeader.test.tsx` (4 casos).
@@ -2044,7 +2046,8 @@
   - Falta: close() removendo o parâmetro (depende de UX-146)
 - **[baixa] Abas internas na URL** — ids: UX-154
   - Evidência: grep get('tab')/get('aba') em src = 0
-  - Falta: ?aba= em OrderDetailModal, SettingsPage, SecurityDashboardPage
+  - **Resolvido (PR #1059)**: as 9 telas com `<Tabs>` leem `?aba=` por `useSearchParamsState` com lista de valores válidos (`MessagingSettingsPage`, `Bitrix24Page`, `MapToolsPage`, `ReportsPage`, `RolesPage`, `UserPreferencesPage`, `ApprovalsPage`, `RateLimitDashboardPage`, `AdvancedReportsPage`); `Tabs` virou controlada. Os três arquivos citados na evidência original (`OrderDetailModal`, `SettingsPage`, `SecurityDashboardPage`) não têm `<Tabs>` — a pendência estava endereçada errado. Painéis/modais com aba própria ficam fora de propósito: `?aba=` é global e competiriam pela mesma chave. Coberto por `abaNaUrl.test.ts` (19 casos).
+  - Falta: nada neste item.
 - **[baixa] Abrir em nova aba em itens de lista** — ids: UX-155
   - Evidência: Sem <a href> de detalhe nas linhas (depende de ?pedido=, inexistente)
   - Falta: Links reais nas linhas com interceptação do clique normal
