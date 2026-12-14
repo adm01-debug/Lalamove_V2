@@ -340,7 +340,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
