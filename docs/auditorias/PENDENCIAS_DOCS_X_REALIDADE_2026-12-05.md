@@ -1559,9 +1559,13 @@
   - Falta: nada neste item.
 - **[media] Links de navegação como <a>** — ids: UX-094
   - Evidência: grep "onClick={() => navigate(" em src/components/layout e ui = 9; bottom nav usa <button> (MobileBottomNav.tsx:177)
-  - Falta: Trocar por <Link>
+  - **Resolvido (PR #1060)**: ações rápidas da trilha, item pai e "Voltar" (`smart-breadcrumbs.tsx`) e o "Ver todos os alertas" (`HeaderNotifications.tsx`) passaram a `<Button asChild><Link to=.../></Button>` — mesmo estilo, agora `<a href>` com Ctrl+clique e nova aba. Coberto por `smart-breadcrumbs.links.test.tsx` (2 casos).
+  - **Em PR #1049**: `Sidebar.tsx` (menu principal) — a PR também troca `<button>` por link e adiciona `id="primary-nav"`.
+  - **Em PR #1053**: `MobileBottomNav.tsx` (barra inferior).
+  - Falta: nada que não esteja em PR aberta.
 - **[media] Skip links para as três regiões** — ids: UX-102
   - Evidência: Só existe 'Pular para o conteúdo principal' (src/hooks/useAccessibility.tsx:108, montado em AppLayout.tsx:304); grep 'primary-nav|global-search' = 0
+  - **Em PR #1049**: `useAccessibility.tsx` passa a emitir os três skip links (`#main-content`, `#primary-nav`, `#global-search`) e `Sidebar.tsx`/`HeaderSearch.tsx` ganham os `id` de destino; `src/__tests__/a11y-landmarks.test.ts` trava a regressão. Falta só mergear — não abrir PR nova sobre esses arquivos.
   - Falta: Adicionar links para #primary-nav e #global-search e os ids nos alvos
 - **[media] Zoom 200% e fonte ajustável sem quebrar a navegação** — ids: UX-111
   - Evidência: Header ainda com altura fixa h-14 md:h-16 (Header.tsx:113); bottom nav com text-[10px] (3 ocorrências em MobileBottomNav.tsx), que não escala com o font-size da raiz
