@@ -1,0 +1,206 @@
+diff --git a/supabase/functions/_shared/channels/zapp.ts b/supabase/functions/_shared/channels/zapp.ts
+index 4f7104015..5127a0e78 100644
+--- a/supabase/functions/_shared/channels/zapp.ts
++++ b/supabase/functions/_shared/channels/zapp.ts
+@@ -80,6 +80,16 @@ export interface TextChannel {
+     caption?: string,
+     options?: SendOptions,
+   ): Promise<TextChannelResult>;
++  /**
++   * Mensagem em grupo de trabalho. `groupId` é o JID do WhatsApp
++   * (`<numeros>@g.us`), não um telefone: normalizar para dígitos destruiria o
++   * sufixo e o Zapp mandaria para um número inexistente.
++   */
++  sendGroup?(
++    groupId: string,
++    text: string,
++    options?: SendOptions,
++  ): Promise<TextChannelResult>;
+ }
+ 
+ export interface ZappConfig {
+@@ -105,6 +115,23 @@ export function normalizeZappNumber(number: string): string {
+   return (number ?? "").replace(/\D/g, "");
+ }
+ 
++/**
++ * Grupo de WhatsApp é identificado pelo JID `<digitos>@g.us`, não por telefone.
++ * Aceita o JID completo ou só os dígitos (o operador costuma colar o id sem o
++ * sufixo). Qualquer `@` que não seja `@g.us` é recusado: mandar um `@s.whatsapp.net`
++ * aqui viraria conversa de grupo inexistente.
++ */
++export function normalizeZappGroupId(groupId: string): string | null {
++  const raw = (groupId ?? "").trim();
++  if (!raw) return null;
++  const digits = raw.includes("@") ? raw.slice(0, raw.indexOf("@")) : raw;
++  const compact = digits.replace(/\D/g, "");
++  // Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais
++  // é digitação faltando dígito, id longo demais não é grupo do WhatsApp.
++  if (compact.length < 10 || compact.length > 25) return null;
++  return `${compact}@g.us`;
++}
++
+ /**
+  * Etapa 86: monta os metadados de correlação do corpo da requisição. Devolve
+  * um objeto vazio quando nenhum campo foi informado, para o payload de canais
+@@ -316,6 +343,28 @@ export function createZappChannel(config: ZappConfig): TextChannel {
+         ...correlationFields(options),
+       });
+     },
++
++    async sendGroup(
++      groupId: string,
++      text: string,
++      options?: SendOptions,
++    ): Promise<TextChannelResult> {
++      const jid = normalizeZappGroupId(groupId);
++      if (!jid) {
++        return {
++          success: false,
++          error: "Grupo vazio ou JID inválido (esperado <digitos>@g.us)",
++          errorCode: "invalid_number",
++          action: "fallback",
++        };
++      }
++
++      return await post("/messages/send-text", {
++        number: jid,
++        text,
++        ...correlationFields(options),
++      });
++    },
+   };
+ }
+ 
+diff --git a/supabase/functions/send-notification/index.ts b/supabase/functions/send-notification/index.ts
+index 41f57f938..bd7870c6c 100644
+--- a/supabase/functions/send-notification/index.ts
++++ b/supabase/functions/send-notification/index.ts
+@@ -446,6 +446,30 @@ serve(async (req) => {
+             shareLink,
+           );
+           break;
++        case "zapp_grupo":
++          // Grupo de trabalho do WhatsApp: mesmo `client_message_id` estável do
++          // evento (o JID entra no hash), para reenvio do worker não duplicar.
++          result = await sendZappGroup(
++            recipient,
++            severity,
++            title,
++            effectiveMessage,
++            order_id ?? undefined,
++            driver_id ?? undefined,
++            {
++              clientMessageId: buildClientMessageId({
++                orderId: order_id,
++                event: type,
++                role,
++                phone: recipient,
++              }),
++              correlation: buildCorrelation(
++                { orderId: order_id, event: type, role, phone: recipient },
++                "zapp_grupo",
++              ),
++            },
++          );
++          break;
+         case "n8n":
+           result = await sendN8NWebhook(recipient, {
+             type,
+@@ -541,6 +565,7 @@ serve(async (req) => {
+       email: "notify_email",
+       slack: "notify_slack",
+       bitrix24: "notify_bitrix24_task",
++      zapp_grupo: "notify_zapp_group",
+       n8n: "notify_n8n_webhook",
+     };
+     // A channel is "explicitly disabled" when configs exist for this alert type
+@@ -855,6 +880,8 @@ serve(async (req) => {
+         slack_channels?: string[];
+         notify_bitrix24_task?: boolean;
+         bitrix24_user_ids?: number[];
++        notify_zapp_group?: boolean;
++        zapp_group_jids?: string[];
+         notify_n8n_webhook?: boolean;
+         n8n_webhook_url?: string;
+         escalation_email_addresses?: string[];
+@@ -1013,7 +1040,20 @@ serve(async (req) => {
+         }
+       }
+ 
+-      // Bitrix24
++      // Grupos de trabalho do WhatsApp (regra do dono, 14/12/2026: aviso a
++      // colaborador sai no contato e aviso a equipe sai no grupo, ambos pelo
++      // Zapp). Substitui o Bitrix24 como canal de mensagem; `notify_bitrix24_task`
++      // e `sendBitrix24Task` continuam existindo (deprecados) para não descartar
++      // configuracao historica nem o trabalho que os criou — apenas nao recebem
++      // mais mensagem nova daqui.
++      const zappGroupJids = cfg.zapp_group_jids ?? [];
++      if (cfg.notify_zapp_group && zappGroupJids.length > 0) {
++        for (const jid of zappGroupJids) {
++          await dispatchIfNew("zapp_grupo", jid);
++        }
++      }
++
++      // Bitrix24 (deprecado como mensagem — ver bloco acima)
+       const bitrixUserIds = cfg.bitrix24_user_ids ?? [];
+       if (cfg.notify_bitrix24_task && bitrixUserIds.length > 0) {
+         anyAttempted = true;
+@@ -1352,6 +1392,48 @@ async function sendWhatsApp(
+   }
+ }
+ 
++// Mensagem em grupo de trabalho (regra do dono, 14/12/2026: aviso a equipe sai
++// no grupo do WhatsApp, pelo Zapp). Grupo nao tem fallback: o JID `<digitos>@g.us`
++// so existe no WhatsApp, entao sem canal Zapp o resultado e erro explicito — o
++// despacho registra a falha em vez de fingir entrega.
++async function sendZappGroup(
++  groupId: string,
++  severity: string,
++  title: string,
++  message: string,
++  orderId?: string,
++  driverId?: string,
++  options?: SendOptions,
++): Promise<{ success: boolean; error?: string }> {
++  const zapp = zappChannelFromEnv();
++  if (!zapp || !zapp.sendGroup) {
++    logger.log("[ZappGrupo] Zapp API not configured");
++    return { success: false, error: "Zapp API not configured" };
++  }
++
++  const emoji = getSeverityEmoji(severity);
++  const text = `${emoji} *${title}*\n\n${message}\n\n` +
++    (orderId ? `📦 *Pedido:* ${orderId}\n` : "") +
++    (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
++    `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
++
++  const result = await zapp.sendGroup(groupId, text, options);
++  if (result.success) {
++    logger.log(
++      `[ZappGrupo] Sent to ${groupId}` +
++        (result.providerMessageId ? ` id=${result.providerMessageId}` : ""),
++    );
++  } else {
++    logger.error(
++      `[ZappGrupo] Erro (${result.errorCode ?? "sem-codigo"}/${
++        result.action ?? "sem-acao"
++      }):`,
++      result.error,
++    );
++  }
++  return result;
++}
++
+ // SMS de contingencia (etapas 119/120/124 do plano de mensageria). O canal so
+ // existe quando `SMS_PROVIDER_API_KEY` esta configurado: sem ele o despacho
+ // devolve erro explicito em vez de fingir que enviou.
+diff --git a/supabase/migrations-ledger.txt b/supabase/migrations-ledger.txt
+index d13c0039e..6eed9c07d 100755
+--- a/supabase/migrations-ledger.txt
++++ b/supabase/migrations-ledger.txt
+@@ -278,3 +278,4 @@
+ 20261228092100
+ 20261228120000
+ 20261228130000
++20261231100000
