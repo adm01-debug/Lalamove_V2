@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
 import { Button } from '@/components/ui/button';
 import {
@@ -32,6 +33,10 @@ const itemVariants = {
 };
 
 export function ReportsPage() {
+  // UX-154: a aba aberta vive na URL (`?aba=`), para o F5 e o link copiado
+  // reabrirem a mesma secao em vez de voltar sempre para a primeira.
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'overview', ['overview', 'drivers', 'distribution'] as const);
+
   const [period, setPeriod] = useState('7');
   const {
     loading,
@@ -219,7 +224,7 @@ export function ReportsPage() {
 
       {/* Charts */}
       <motion.div variants={itemVariants}>
-        <Tabs defaultValue="overview" className="space-y-6">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
           <TabsList className="backdrop-blur-xl bg-card/50 border border-border/50 p-1">
             <TabsTrigger
               value="overview"

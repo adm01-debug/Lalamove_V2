@@ -40,6 +40,8 @@ import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { proximoDaFila } from '@/lib/filaAprovacoes';
 import { decidirAtalhoFila, vizinhoNaFila } from '@/lib/atalhosFila';
 
+const ABA_VALIDAS = ['pending', 'history'] as const;
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
@@ -88,9 +90,9 @@ export function ApprovalsPage() {
     approval: DriverApproval;
   } | null>(null);
   const [page, setPage] = useState(1);
-  // UX-133: a aba passa a ser controlada para os atalhos da fila valerem so
-  // na lista de pendentes (no historico `a`/`x` nao decidem nada).
-  const [aba, setAba] = useState('pending');
+  // UX-133/UX-154: a aba e controlada (atalhos da fila valem so na lista de
+  // pendentes) e vive na URL, para o F5 e o link copiado reabrirem a mesma aba.
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'pending', ABA_VALIDAS);
   // UX-132: o item em foco vive na URL (`?item=<id>`), para o F5 e o link copiado
   // reabrirem a mesma linha da fila.
   const [itemFoco, setItemFoco] = useSearchParamsState<string>('item', '');
