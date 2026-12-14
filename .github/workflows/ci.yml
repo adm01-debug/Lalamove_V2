@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push em main/develop e pull request para main
-#   prova: tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes e as suites SQL de geo passam; na main roda tambem o teste de I/O das edges e o deploy
+#   prova: tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes e as suites SQL de geo passam; na main roda tambem o teste de I/O das edges (o deploy de verdade sai pelo deploy-edges.yml e pelo Vercel/Lovable)
 #   falha: o job fica vermelho e o required check da PR bloqueia o merge enquanto nao ficar verde
 #   avisa: o autor do push pelo PR e pelo e-mail do GitHub Actions; o dono, pelo run vermelho em main
 name: CI/CD
@@ -12,7 +12,8 @@ on:
     branches: [main]
 
 # Mesma trava dos outros workflows: um push novo cancela o run anterior da
-# mesma branch, menos na main, onde o deploy roda neste mesmo arquivo.
+# mesma branch, menos na main, que e o resultado publicado e nao pode ser
+# cancelado no meio.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
