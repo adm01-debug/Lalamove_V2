@@ -76,6 +76,18 @@ export function maskPhone(raw: unknown): string | null {
   return `+55 ${ddd} ${first}${hidden}-${last}`;
 }
 
+/**
+ * Zapp Web V2 (regra de negocio do dono, 14/12/2026): mensagem para a equipe da
+ * Promo sai no grupo de trabalho. O destino de grupo e o JID do WhatsApp
+ * (`<digitos>@g.us`), que nao e telefone: `normalizePhone` o reduziria a digitos
+ * soltos e o provedor entregaria em numero inexistente.
+ */
+export const WHATSAPP_GROUP_JID = /^\d{10,25}@g\.us$/;
+
+export function isWhatsAppGroupJid(raw: unknown): boolean {
+  return typeof raw === "string" && WHATSAPP_GROUP_JID.test(raw.trim());
+}
+
 /** Telefone utilizável? Atalho para os pontos que só precisam decidir. */
 export function isDeliverablePhone(raw: unknown): boolean {
   return normalizePhone(raw) !== null;
