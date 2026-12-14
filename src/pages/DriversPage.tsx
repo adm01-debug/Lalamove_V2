@@ -17,6 +17,8 @@ import { LoadingSkeleton } from './drivers/LoadingSkeleton';
 import { statusLabels } from './drivers/statusLabels';
 import { useDriversPageController } from './drivers/useDriversPageController';
 import type { DriverStatus } from '@/types';
+import { useEffect } from 'react';
+import { useHighlightParam } from '@/hooks/useHighlightParam';
 
 export function DriversPage() {
   const {
@@ -34,6 +36,17 @@ export function DriversPage() {
     removeWhitelistMutation, removeBlacklistMutation,
     getSwipeActions, openDialog, handleDialogConfirm,
   } = useDriversPageController();
+
+  // UX-146: `?highlight=<id>` vem da busca global. Antes o link caía na lista sem
+  // abrir nada; agora abre o perfil do motorista assim que ele chega do servidor.
+  const { highlightId, clearHighlight } = useHighlightParam();
+  useEffect(() => {
+    if (!highlightId || !filteredDrivers.length) return;
+    const alvo = filteredDrivers.find((d) => d.id === highlightId);
+    if (!alvo) return;
+    setProfileDriver(alvo);
+    clearHighlight();
+  }, [highlightId, filteredDrivers, setProfileDriver, clearHighlight]);
 
   if (isLoading) return <LoadingSkeleton />;
   if (error)
