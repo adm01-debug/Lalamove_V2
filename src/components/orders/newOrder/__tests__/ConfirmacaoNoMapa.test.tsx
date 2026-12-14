@@ -35,7 +35,7 @@ describe("ConfirmacaoNoMapa", () => {
 
   it("nao renderiza nada sem endereco resolvido", () => {
     const { container } = render(<ConfirmacaoNoMapa geo={null} lado="coleta" />);
-    expect(container).toBeEmptyDOMElement();
+    expect(container.childElementCount).toBe(0);
     expect(mutate).not.toHaveBeenCalled();
   });
 
@@ -43,7 +43,7 @@ describe("ConfirmacaoNoMapa", () => {
     const { container } = render(
       <ConfirmacaoNoMapa geo={geo({ location: null, routable_point: null })} lado="entrega" />,
     );
-    expect(container).toBeEmptyDOMElement();
+    expect(container.childElementCount).toBe(0);
     expect(mutate).not.toHaveBeenCalled();
   });
 
@@ -63,30 +63,28 @@ describe("ConfirmacaoNoMapa", () => {
     );
     await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
     expect(mutate.mock.calls[0][0].center).toEqual({ lat: -25.43, lng: -49.27 });
-    expect(
-      screen.getByText(/ponto de parada do veículo/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/ponto de parada do veículo/i)).toBeTruthy();
   });
 
   it("precisao exata nao pede conferencia", async () => {
     render(<ConfirmacaoNoMapa geo={geo({ precision: "exact" })} lado="coleta" />);
     await waitFor(() => expect(mutate).toHaveBeenCalled());
-    expect(screen.getByText("Número exato")).toBeInTheDocument();
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByText("Número exato")).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
   });
 
   it("precisao baixa avisa que o numero nao foi localizado", async () => {
     render(<ConfirmacaoNoMapa geo={geo({ precision: "low" })} lado="entrega" />);
     await waitFor(() => expect(mutate).toHaveBeenCalled());
-    expect(screen.getByText("Só a rua")).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(/não localizou o número exato/i);
+    expect(screen.getByText("Só a rua")).toBeTruthy();
+    expect(screen.getByRole("status").textContent ?? "").toMatch(/não localizou o número exato/i);
   });
 
   it("precisao ausente cai em 'Nao informado' e avisa", async () => {
     render(<ConfirmacaoNoMapa geo={geo({ precision: undefined })} lado="coleta" />);
     await waitFor(() => expect(mutate).toHaveBeenCalled());
-    expect(screen.getByText("Não informado")).toBeInTheDocument();
-    expect(screen.getByRole("status")).toBeInTheDocument();
+    expect(screen.getByText("Não informado")).toBeTruthy();
+    expect(screen.getByRole("status")).toBeTruthy();
   });
 
   it("mostra o pino assim que o provedor devolve a imagem", async () => {
@@ -96,6 +94,6 @@ describe("ConfirmacaoNoMapa", () => {
     };
     render(<ConfirmacaoNoMapa geo={geo()} lado="coleta" />);
     const img = await screen.findByAltText(/Mapa do ponto de coleta/i);
-    expect(img).toHaveAttribute("src", "data:image/png;base64,AAA");
+    expect(img.getAttribute("src")).toBe("data:image/png;base64,AAA");
   });
 });
