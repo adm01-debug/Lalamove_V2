@@ -18,6 +18,22 @@
   @apply absolute left-0 top-0 z-[9999] -translate-y-full bg-primary px-4 py-2 text-primary-foreground font-medium transition-transform focus:translate-y-0;
 }
 
+/* UX-102: pilha com conteudo, menu e busca. A pilha inteira sai da tela ate o
+   teclado entrar nela, para os tres links aparecerem juntos e nao sobrepostos. */
+.skip-links {
+  @apply absolute left-2 top-2 z-[9999] flex flex-col gap-2;
+  transform: translateY(-200%);
+}
+
+.skip-links:focus-within {
+  transform: translateY(0);
+}
+
+.skip-links .skip-link {
+  position: static;
+  transform: none;
+}
+
 /* Screen reader only content */
 .sr-only {
   @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;

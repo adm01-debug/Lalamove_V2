@@ -230,7 +230,7 @@ export function Sidebar() {
         </div>
 
         {/* Nav */}
-        <nav aria-label="Navegação principal" className="flex-1 px-3 py-3 space-y-1 overflow-y-auto scrollbar-thin scrollbar-thumb-border">
+        <nav id="primary-nav" aria-label="Navegação principal" tabIndex={-1} className="flex-1 px-3 py-3 space-y-1 overflow-y-auto scrollbar-thin scrollbar-thumb-border">
           {filteredCategories.map((category) => {
             const isOpen = openCategories.includes(category.id);
             const hasActiveItem = category.items.some((item) => isActive(item.path) || isAncestral(item.path));
