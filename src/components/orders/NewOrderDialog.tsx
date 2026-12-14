@@ -109,6 +109,17 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
 
         {/* Form */}
         {c.step === 'form' && <NewOrderFormView controller={c} onCancel={pedirFechamento} />}
+        {/* UX-122: o operador precisa saber que o pedido digitado esta guardado. */}
+        {c.step === 'form' && (
+          <p className="text-right text-xs text-muted-foreground" aria-live="polite">
+            {c.rascunhoSalvoEm
+              ? `Rascunho salvo às ${new Date(c.rascunhoSalvoEm).toLocaleTimeString('pt-BR', {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}`
+              : ''}
+          </p>
+        )}
       </DialogContent>
     </Dialog>
 
