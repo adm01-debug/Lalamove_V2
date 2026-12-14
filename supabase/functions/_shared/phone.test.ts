@@ -4,6 +4,7 @@ import {
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   isDeliverablePhone,
+  isWhatsAppGroupJid,
   maskPhone,
   normalizePhone,
   resolveGeoRecipient,
@@ -135,4 +136,12 @@ Deno.test("etapa 142: mascara nao deixa vazar o numero completo", () => {
   const masked = maskPhone("+5541999998888")!;
   assertEquals(masked.includes("99999"), false);
   assertEquals(masked.includes("9999"), false);
+});
+
+Deno.test("zapp: reconhece JID de grupo de trabalho do WhatsApp", () => {
+  assertEquals(isWhatsAppGroupJid("120363021234567890@g.us"), true);
+  assertEquals(isWhatsAppGroupJid(" 120363021234567890@g.us "), true);
+  assertEquals(isWhatsAppGroupJid("5541999998888@s.whatsapp.net"), false);
+  assertEquals(isWhatsAppGroupJid("5541999998888"), false);
+  assertEquals(isWhatsAppGroupJid(null), false);
 });

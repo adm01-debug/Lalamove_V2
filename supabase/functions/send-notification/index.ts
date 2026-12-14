@@ -40,9 +40,10 @@ import {
 } from "../_shared/messaging/router.ts";
 
 import { buildClientMessageId, buildCorrelation } from "./message-id.ts";
-import { maskPhone, normalizePhone } from "../_shared/phone.ts";
+import { isWhatsAppGroupJid, maskPhone, normalizePhone } from "../_shared/phone.ts";
 import {
   normalizeRecipients,
+  resolveChannelDestination,
   recipientKey,
   unionRecipients,
 } from "./recipients.ts";
@@ -921,8 +922,10 @@ serve(async (req) => {
         // para o provedor, que descartava `(41) 99999-8888` sem DDI. Aqui o
         // destino é reatribuído uma única vez, como no laço ad-hoc.
         let destination = rawDestination;
+        // Zapp Web V2: grupo de trabalho é JID (`<digitos>@g.us`), não
+        // telefone — a resolução em `resolveChannelDestination` preserva o JID.
         if (channel === "whatsapp" || channel === "sms") {
-          const normalized = normalizePhone(rawDestination);
+          const normalized = resolveChannelDestination(channel, rawDestination);
           if (!normalized) {
             logger.log(
               `[Notification] Destinatário da configuração com telefone inutilizável foi descartado: ${
@@ -957,7 +960,11 @@ serve(async (req) => {
         // destinatários ad-hoc. Antes disso, quem pedia para parar de receber
         // continuava sendo avisado quando o telefone vinha de
         // `alert_configurations` — o caminho mais comum em produção.
-        if (channel === "whatsapp" || channel === "sms") {
+        // Grupo não tem opt-out (quem sai é o participante, não o destino).
+        if (
+          (channel === "whatsapp" || channel === "sms") &&
+          !isWhatsAppGroupJid(destination)
+        ) {
           const optedPhone = destination;
           if (await isPhoneOptedOut(optedPhone)) {
             logger.log(
@@ -1249,6 +1256,17 @@ function getSeverityEmoji(severity: string): string {
   }
 }
 
+/**
+ * Destino para log: telefone mascarado (LGPD) ou rótulo de grupo. O JID de
+ * grupo identifica a equipe, não uma pessoa - mascarar não faria sentido e o
+ * `maskPhone` devolvia `null`, que virava "numero invalido" no log.
+ */
+function describirDestino(number: string): string {
+  return isWhatsAppGroupJid(number)
+    ? "grupo"
+    : (maskPhone(number) ?? "numero invalido");
+}
+
 // WhatsApp via Evolution API
 async function sendWhatsApp(
   number: string,
@@ -1283,9 +1301,7 @@ async function sendWhatsApp(
       : await zapp.sendText(number, text, options);
     if (zappResult.success) {
       logger.log(
-        `[WhatsApp] Sent via Zapp to ${
-          maskPhone(number) ?? "numero invalido"
-        }${
+        `[WhatsApp] Sent via Zapp to ${describirDestino(number)}${
           mediaDataUrl ? " (com imagem)" : ""
         }` +
           (zappResult.providerMessageId
@@ -1341,7 +1357,7 @@ async function sendWhatsApp(
 
     // Etapa 142 (LGPD): o numero completo nao vai para o log.
     logger.log(
-      `[WhatsApp] Sent to ${maskPhone(number) ?? "numero invalido"}${
+      `[WhatsApp] Sent to ${describirDestino(number)}${
         mediaDataUrl ? " (com imagem)" : ""
       }`,
     );

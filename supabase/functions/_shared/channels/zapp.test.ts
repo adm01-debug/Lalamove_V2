@@ -1,5 +1,10 @@
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { createZappChannel, normalizeZappNumber, zappChannelFromEnv } from "./zapp.ts";
+import {
+  createZappChannel,
+  normalizeZappDestination,
+  normalizeZappNumber,
+  zappChannelFromEnv,
+} from "./zapp.ts";
 
 function fakeFetch(status: number, body = "", captured: { url?: string; init?: RequestInit } = {}): typeof fetch {
   return ((url: string | URL | Request, init?: RequestInit) => {
@@ -323,4 +328,63 @@ Deno.test("etapa 86: código desconhecido pede alerta à operação", async () =
 
   const result = await channel.sendText("5541999998888", "oi");
   assertEquals(result.action, "alert");
+});
+
+Deno.test("zapp: grupo de trabalho preserva o JID @g.us em vez de virar dígitos", async () => {
+  const captured: { url?: string; init?: RequestInit } = {};
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(200, "{}", captured),
+  });
+
+  const result = await channel.sendText(
+    "120363021234567890@g.us",
+    "Fechamento às 17h",
+  );
+
+  assertEquals(result.success, true);
+  assertEquals(
+    JSON.parse(String(captured.init!.body)).number,
+    "120363021234567890@g.us",
+  );
+});
+
+Deno.test("zapp: grupo de trabalho também vale para mídia", async () => {
+  const captured: { url?: string; init?: RequestInit } = {};
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(200, "{}", captured),
+  });
+
+  await channel.sendMedia!(
+    "120363021234567890@g.us",
+    "data:image/png;base64,AAA",
+    "Rota do dia",
+  );
+
+  assertEquals(
+    JSON.parse(String(captured.init!.body)).number,
+    "120363021234567890@g.us",
+  );
+});
+
+Deno.test("zapp: JID que não é @g.us é recusado como destinatário", async () => {
+  let called = false;
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: ((..._a: unknown[]) => {
+      called = true;
+      return Promise.resolve(new Response("", { status: 200 }));
+    }) as unknown as typeof fetch,
+  });
+
+  // `@c.us` e `@lid` não são grupo e não são telefone: seguir adiante mandaria a
+  // mensagem para um número inexistente.
+  assertEquals(normalizeZappDestination("5541999998888@c.us"), "5541999998888");
+  assertEquals(normalizeZappDestination("5541999998888@s.whatsapp.net"), "5541999998888");
+  assertEquals(normalizeZappDestination("120363021234567890@g.us"), "120363021234567890@g.us");
+  assertEquals(called, false);
 });
