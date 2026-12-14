@@ -701,7 +701,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -722,6 +722,10 @@
         {
           "nome": "useDebouncedValue",
           "arquivo": "src/hooks/useDebouncedValue.ts"
+        },
+        {
+          "nome": "useDriverIncidents",
+          "arquivo": "src/hooks/useIncidents.ts"
         },
         {
           "nome": "useDrivers",
@@ -761,7 +765,9 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "evaluate-driver"
+      ],
       "rpcs": [
         "upsert_runtime_error"
       ],
@@ -3359,6 +3365,12 @@
       "arquivo": "src/components/orders/orderDetail/useDriverEvaluation.ts",
       "rotas": [
         "/orders"
+      ]
+    },
+    "useDriverIncidents": {
+      "arquivo": "src/hooks/useIncidents.ts",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useDriverMetrics": {
