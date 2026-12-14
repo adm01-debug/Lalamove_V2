@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -27,6 +27,7 @@ import {
 } from '@/components/alerts/AlertsAdvanced';
 import { useQueryClient } from '@tanstack/react-query';
 import { qk } from '@/lib/queryKeys';
+import { useHighlightParam } from '@/hooks/useHighlightParam';
 
 export function AlertsPage() {
   const queryClient = useQueryClient();
@@ -55,6 +56,20 @@ export function AlertsPage() {
       return severityFilter === 'ALL' || alert.severity === severityFilter;
     });
   }, [alerts, severityFilter]);
+
+  // UX-146: `?highlight=<id>` vem da busca global; abrir o detalhe do alerta
+  // encontrado (antes o link caía na lista sem destacar nada).
+  const { highlightId, clearHighlight } = useHighlightParam();
+  useEffect(() => {
+    if (!highlightId || !alerts.length) return;
+    const alvo = alerts.find((a) => a.id === highlightId);
+    if (!alvo) return;
+    // Regra desligada: o modal e estado da UI aberto em reacao a URL (?highlight=),
+    // nao ha sistema externo para sincronizar aqui.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDetailAlert(alvo);
+    clearHighlight();
+  }, [highlightId, alerts, clearHighlight]);
 
   const { 
     selectedIds, 

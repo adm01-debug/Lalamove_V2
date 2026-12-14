@@ -35,9 +35,11 @@ import { Input } from '@/components/ui/input';
 import { usesUnsupportedOperator } from '@/lib/orderSearch';
 import { OrderCard, statusConfig } from './orders/OrderCard';
 import { qk } from '@/lib/queryKeys';
+import { useHighlightParam } from '@/hooks/useHighlightParam';
 
 export function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { highlightId, clearHighlight } = useHighlightParam();
   
   const q = searchParams.get('q') || '';
   const statusFilter = (searchParams.get('status') as OrderStatus | 'ALL') || 'ALL';
@@ -130,6 +132,20 @@ export function OrdersPage() {
     await queryClient.invalidateQueries({ queryKey: qk.recentOrders.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
+
+  // UX-146: a busca global manda `?highlight=<id>` para cá. Sem isto o resultado
+  // caía na lista sem abrir nada. Abre o detalhe assim que o pedido aparece na
+  // página carregada e limpa o parâmetro para não reabrir a cada render.
+  useEffect(() => {
+    if (!highlightId || !ordersData) return;
+    const alvo = ordersData.orders?.find((o) => o.id === highlightId);
+    if (!alvo) return;
+    // Regra desligada: o modal e estado da UI aberto em reacao a URL (?highlight=),
+    // nao ha sistema externo para sincronizar aqui.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    abrirDetalhe(alvo);
+    clearHighlight();
+  }, [highlightId, ordersData, abrirDetalhe, clearHighlight]);
 
   // A busca é feita no banco (useRecentOrders), que pagina de 20 em 20: filtrar
   // de novo aqui esconderia pedidos de outras páginas.
