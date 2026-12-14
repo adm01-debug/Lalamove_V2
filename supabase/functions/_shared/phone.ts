@@ -82,7 +82,7 @@ export function maskPhone(raw: unknown): string | null {
  * (`<digitos>@g.us`), que nao e telefone: `normalizePhone` o reduziria a digitos
  * soltos e o provedor entregaria em numero inexistente.
  */
-export const WHATSAPP_GROUP_JID = /^\d{10,25}@g\.us$/;
+export const WHATSAPP_GROUP_JID = /^\d{10,25}@g\.us$/i;
 
 export function isWhatsAppGroupJid(raw: unknown): boolean {
   return typeof raw === "string" && WHATSAPP_GROUP_JID.test(raw.trim());

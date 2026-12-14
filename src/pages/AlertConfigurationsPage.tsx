@@ -344,12 +344,12 @@ export function AlertConfigurationsPage() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor={`${newAlertUid}-whatsapp`}>WhatsApp (números, separados por vírgula)</Label>
+              <Label htmlFor={`${newAlertUid}-whatsapp`}>WhatsApp (números ou grupo, separados por vírgula)</Label>
               <Input
                 id={`${newAlertUid}-whatsapp`}
                 value={newWhatsapp}
                 onChange={(e) => setNewWhatsapp(e.target.value)}
-                placeholder="5511999999999"
+                placeholder="5511999999999, 120363000000000000@g.us"
               />
             </div>
             <div className="space-y-2">

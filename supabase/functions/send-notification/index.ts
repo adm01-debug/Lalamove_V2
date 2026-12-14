@@ -26,6 +26,10 @@ import {
   type SendOptions,
   zappChannelFromEnv,
 } from "../_shared/channels/zapp.ts";
+import {
+  resolverColaboradoresParaZapp,
+  type TokenBitrix,
+} from "../_shared/messaging/bitrix-colaboradores.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
 import { DEFAULT_TIMEOUT_MS, postRaw } from "../_shared/http.ts";
 import { dispatchSms } from "./sms-dispatch.ts";
@@ -355,7 +359,8 @@ serve(async (req) => {
       effectiveMessage: string,
       role: string = "recipient",
     ): Promise<{ success: boolean; error?: string }> => {
-      if (channel === "whatsapp" || channel === "sms") {
+      const isGroupDestination = channel === "whatsapp" && isWhatsAppGroupJid(recipient);
+      if (!isGroupDestination && (channel === "whatsapp" || channel === "sms")) {
         if (await isPhoneOptedOut(recipient)) {
           logger.log(
             `[Notification] Destinatário em opt-out ignorado no despacho: ${channel}`,
@@ -492,7 +497,8 @@ serve(async (req) => {
       // o cliente liga. Motivo transitorio (429/5xx) continua no WhatsApp.
       const waErrorCode = (result as { errorCode?: string }).errorCode;
       if (
-        channel === "whatsapp" && !result.success &&
+        // Grupo não tem telefone: JID `@g.us` nunca vira SMS.
+        channel === "whatsapp" && !isGroupDestination && !result.success &&
         // Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui.
         deveFallbackImediatoSms({
           waErrorCode,
@@ -949,8 +955,9 @@ serve(async (req) => {
         // para o provedor, que descartava `(41) 99999-8888` sem DDI. Aqui o
         // destino é reatribuído uma única vez, como no laço ad-hoc.
         let destination = rawDestination;
-        // Zapp Web V2: grupo de trabalho é JID (`<digitos>@g.us`), não
-        // telefone — a resolução em `resolveChannelDestination` preserva o JID.
+        // Grupo de trabalho: JID `@g.us` não é telefone — `resolveChannelDestination`
+        // o preserva; telefone da configuração vira E.164.
+        const isGroupDestination = channel === "whatsapp" && isWhatsAppGroupJid(rawDestination);
         if (channel === "whatsapp" || channel === "sms") {
           const normalized = resolveChannelDestination(channel, rawDestination);
           if (!normalized) {
@@ -990,7 +997,7 @@ serve(async (req) => {
         // Grupo não tem opt-out (quem sai é o participante, não o destino).
         if (
           (channel === "whatsapp" || channel === "sms") &&
-          !isWhatsAppGroupJid(destination)
+          !isGroupDestination
         ) {
           const optedPhone = destination;
           if (await isPhoneOptedOut(optedPhone)) {
@@ -1064,28 +1071,61 @@ serve(async (req) => {
       // contingencia: so age enquanto o canal Zapp nao esta configurado, para
       // nenhum aviso se perder no periodo em que o secret do Zapp ainda nao
       // existe em producao. Com Zapp configurado, a mensagem sai so por ele.
+      // Bitrix24: colaboradores responsáveis — decisão do dono (14/12/2026): mensagem a
+      // colaborador da Promo Brindes sai pelo WhatsApp do Zapp Web V2, não por
+      // tarefa no Bitrix24. Os IDs de `bitrix24_user_ids` são resolvidos para
+      // telefone (portal + espelho do DP) e o aviso vai pelo canal `whatsapp`,
+      // que já prefere o Zapp (e mantém opt-out, teto de motorista e ledger).
+      //
+      // A tarefa no Bitrix fica só como contingência de quem não tem telefone
+      // resolvido: sem isso o responsável deixaria de ser avisado — regressão.
       const bitrixUserIds = cfg.bitrix24_user_ids ?? [];
       if (cfg.notify_bitrix24_task && bitrixUserIds.length > 0 && !zappChannelFromEnv()) {
         anyAttempted = true;
-        const result = await sendBitrix24Task(
+
+        const resolucao = await resolverColaboradoresParaZapp({
           supabase,
-          bitrixUserIds,
-          severity,
-          title,
-          effectiveMessage,
-          order_id ?? undefined,
-        );
-        results.push({ channel: "bitrix24", ...result });
-        acct(result.success, result.error);
-        await recordNotificationLog(
-          supabase,
-          alert_id,
-          "bitrix24",
-          bitrixUserIds.join(","),
-          result.success,
-          result.error,
-        );
-        anySucceeded = anySucceeded || result.success;
+          ids: bitrixUserIds,
+          token: await carregarTokenBitrix(supabase),
+        });
+        if (resolucao.erro) {
+          logger.log(
+            `[Notification] Colaborador sem resolucao no Bitrix (${resolucao.erro}); segue o espelho do DP`,
+          );
+        }
+
+        for (const destino of resolucao.destinos) {
+          await dispatchIfNew("whatsapp", destino.phone);
+        }
+
+        // `recipient_unmapped`: sem telefone em nenhuma fonte, o motivo fica
+        // explícito no ledger do alerta em vez de silêncio.
+        const semDestino = [
+          ...resolucao.semTelefone.map((c) => c.bitrixUserId),
+          ...resolucao.faltando,
+        ].filter((id, i, lista) => lista.indexOf(id) === i);
+
+        if (semDestino.length > 0) {
+          const result = await sendBitrix24Task(
+            supabase,
+            semDestino,
+            severity,
+            title,
+            effectiveMessage,
+            order_id ?? undefined,
+          );
+          results.push({ channel: "bitrix24", ...result });
+          acct(result.success, result.error);
+          await recordNotificationLog(
+            supabase,
+            alert_id,
+            "bitrix24",
+            semDestino.join(","),
+            result.success,
+            result.success ? undefined : (result.error ?? "recipient_unmapped"),
+          );
+          anySucceeded = anySucceeded || result.success;
+        }
       }
 
       // N8N Webhook
@@ -1369,7 +1409,11 @@ async function sendWhatsApp(
 
   try {
     const emoji = getSeverityEmoji(severity);
-    const formattedNumber = number.replace(/\D/g, "");
+    // Grupo de trabalho: o Evolution também aceita JID; normalizar para dígitos
+    // transformaria `...@g.us` num telefone inexistente.
+    const formattedNumber = isWhatsAppGroupJid(number)
+      ? number.trim()
+      : number.replace(/\D/g, "");
 
     const text = `${emoji} *${title}*\n\n${message}\n\n` +
       (orderId ? `📦 *Pedido:* ${orderId}\n` : "") +
@@ -1626,6 +1670,27 @@ async function sendSlack(
     logger.error("[Slack] Error:", error);
     return { success: false, error: error?.message || "Unknown error" };
   }
+}
+
+// Bitrix24 — credencial do portal
+/**
+ * Token mais recente do portal. Devolve `null` quando o Bitrix não está
+ * conectado: quem chama decide (o aviso a colaborador não pode depender disso).
+ */
+async function carregarTokenBitrix(
+  supabase: any,
+): Promise<TokenBitrix | null> {
+  const { data } = await supabase
+    .from("bitrix24_tokens")
+    .select("access_token,domain")
+    .order("updated_at", { ascending: false })
+    .limit(1)
+    .single();
+  if (!data?.access_token) return null;
+  return {
+    access_token: String(data.access_token),
+    domain: String(data.domain ?? ""),
+  };
 }
 
 // Bitrix24 Task
