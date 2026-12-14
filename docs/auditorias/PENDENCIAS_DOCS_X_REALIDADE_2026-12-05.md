@@ -1227,6 +1227,7 @@
   - Evidência: `grep` por `zapp-messaging|integration-messages` em `docs/` não achava nenhum YAML.
   - **Resolvido**: `docs/integracoes/zapp-messaging-api.yaml` (592 linhas) existe na `main`: OpenAPI `3.1.0`, 7 rotas (`send-text`, `send-media`, `send-location`, `send-contact`, `send-choice`, `{messageId}`, `health`), 5 schemas em `components`, seção `webhooks:` com os 3 callbacks e os mapas `x-error-actions`/`x-http-status-map`. Sintaxe validada agora com `yaml.safe_load`: `paths 7`, `schemas 5`. `redocly lint` não rodou (sem rede/tool no ambiente).
   - Falta: Rodar `redocly lint` no arquivo quando houver rede — é a única verificação que o item pedia e ficou de fora.
+  - **Resolvido**: `npx @redocly/cli@1 lint docs/integracoes/zapp-messaging-api.yaml` → "Your API description is valid", 38 ms, exit 0 (29/12/2026). A verificação que o item pedia foi feita; nada resta aqui.
 - **[alta] Idempotência no Zapp (200 idempotent / 409 conflict)** — ids: MSG-017
   - Evidência: Não existe a edge integration-messages no Zapp (listagem de supabase/functions com 96 pastas, sem integration-*). O Lalamove só gera o client_message_id (send-notification/message-id.ts).
   - Falta: Implementar a deduplicação por (cliente, client_message_id) no Zapp, com teste.
