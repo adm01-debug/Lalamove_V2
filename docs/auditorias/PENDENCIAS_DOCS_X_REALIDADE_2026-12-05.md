@@ -836,8 +836,9 @@
   - Evidência: _shared/contract.ts:20 tem DEFAULT_VERSION='v1'; o sunset é 2026-12-31 (:47). Em contract_version_usage dos últimos 7 dias: v1 = 7.356 chamadas em 10 contratos; v2 = 480 chamadas em 4 contratos. docs/API_CONTRACTS.md não registra aviso aos integradores.
   - Falta: O dono avisa os integradores (n8n/Bitrix), migra os chamadores para v2 e decide manter ou adiar o sunset de 31/12. Faltam 26 dias e o v1 ainda é a maioria do tráfego. · depende do dono
 - **[alta] Token pk. do Mapbox restrito por allowedUrls (configurar e verificar em produção)** — ids: MB-002, MB-088
-  - Evidência: GEO_PENDENCIAS.md:30 diz que o token público 'aceita qualquer origem'. O [x] é falso: grep por 'pk.' e por startsWith em src/pages/HeatmapPage.tsx, useMapboxToken.ts e get-mapbox-token/index.ts não acha nada. Nenhum ponto do código valida o prefixo pk.
-  - Falta: O dono cria o token `lalamove-v2-web` com allowedUrls no painel Mapbox e troca MAPBOX_ACCESS_TOKEN. Também é preciso corrigir o [x] falso, ou implementar a checagem do prefixo pk. no get-mapbox-token. · depende do dono
+  - Evidência: `GEO_PENDENCIAS.md:30` afirma que o token público aceita qualquer origem e nada no código checava o prefixo (`grep` por `pk.`/`startsWith` em `HeatmapPage.tsx`, `useMapboxToken.ts` e `get-mapbox-token/index.ts` = 0 linhas).
+  - **Resolvido**: A checagem no código existe na PR #1033: `get-mapbox-token/token-guard.ts` (`checkPublicMapboxToken`) recusa token que não comece com `pk.` e `index.ts` devolve 500 `Mapbox token is not public` em vez de entregar o secret ao navegador; `token-guard.test.ts` cobre 4 casos (verde).
+  - Falta: O dono ainda precisa criar o token `lalamove-v2-web` com `allowedUrls` no painel Mapbox e trocar o secret `MAPBOX_ACCESS_TOKEN` — restrição de origem não se resolve por código. · depende do dono
 - **[alta] Token sk. do Mapbox com scopes mínimos (configurar e verificar)** — ids: MB-003, MB-089
   - Evidência: list_secrets em produção não traz MAPBOX_SERVER_TOKEN. geo-gateway/index.ts:29 cai para MAPBOX_ACCESS_TOKEN (o pk.), então todo o tráfego de servidor sai com o token público (docs/MAPBOX.md 'Estado real').
   - Falta: Criar `lalamove-v2-server` (sk., sem *:write) e `lalamove-v2-rotation` no painel Mapbox. · depende do dono
