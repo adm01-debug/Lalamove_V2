@@ -31,3 +31,14 @@ Deno.test("[bulk-import] código desconhecido da UAPI não mexe na coluna", () =
 Deno.test("[bulk-import] o mapa da UAPI só tem os 4 códigos confirmados", () => {
   assertEquals(Object.keys(UAPI_STATUS_PARA_LOCAL).sort(), ["0", "1", "2", "3"]);
 });
+
+Deno.test("[bulk-import] cancelado da UAPI usa a grafia do enum order_status (CANCELLED)", () => {
+  // Com "CANCELED" o insert em lalamove_orders.status (enum order_status) falhava.
+  assertEquals(UAPI_STATUS_PARA_LOCAL[3], "CANCELLED");
+  assertEquals(statusPodeAvancar("ON_GOING", 3), { avanca: true, status: "CANCELLED" });
+});
+
+Deno.test("[bulk-import] CANCELLED gravado no banco é terminal", () => {
+  assertEquals(statusPodeAvancar("CANCELLED", 1).avanca, false);
+  assertEquals(statusPodeAvancar("CANCELLED", 2).avanca, false);
+});
