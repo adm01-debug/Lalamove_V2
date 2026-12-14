@@ -88,9 +88,9 @@
 - **[media] deploy.md dá CI/build como quebrados, em contradição com o AGENTS.md** — ids: QA-102
   - Evidência: PR #513 mergeada e deploy.md:17 atualizado. Mas deploy.md:81-84 ainda afirma 'Build do Vercel quebrado desde 9e04fd9' e 'CI do GitHub vermelho desde 2026-10-03', contradizendo a linha 17 do mesmo arquivo.
   - Falta: Remover ou datar como histórico o item 3 de deploy.md:81-84 e alinhar com o estado medido.
-- **[media] github-ci.md descreve workflows/jobs/required errados** — ids: QA-104
+- **[media] github-ci.md descreve workflows/jobs/required errados** — ids: QA-104 — **Resolvido**
   - Evidência: github-ci.md:85 diz '12 jobs', mas ci.yml tem 11. github-ci.md:86 diz 'Os 7 marcados como required', enquanto :32 e :45 do mesmo arquivo dizem 10. O workflow novo migrations-pendentes.yml (são 6 em .github/workflows) não aparece no doc (grep -c = 0). AGENTS.md também ainda fala em '7 required checks'.
-  - Falta: Atualizar a tabela de workflows e jobs para 6 e 11 e unificar o número de required checks em github-ci.md e AGENTS.md. Não foi possível confirmar 7 ou 10 pela API: a branch protection devolveu 403 a este token.
+  - **Resolvido**: PR #1075: `docs/agentes/github-ci.md` passou a 7 workflows / 15 jobs / 10 required (os 10 contexts conferidos por `gh api .../branches/main/protection`), tabela de jobs refeita sem o job `deploy` e com os 6 que faltavam.
 - **[media] Banner 'Secrets de notificação pendentes' fixo e botão Configurar que não faz nada (M-073)** — ids: QA-155 — **Resolvido**
   - Evidência: O banner deixou de ser fixo: agora é calculado em src/pages/AlertConfigurationsPage.tsx:64 (pendingChannels) e só aparece com canal ligado sem destino (:142). Mas o botão continua sem efeito: `<a href="#configuracoes">Configurar</a>` (:161) aponta para uma âncora que não existe (`grep -rn configuracoes src` acha só essa linha). Além disso, o cálculo olha destinatários cadastrados, não se o secret 
   - **Resolvido**: `AlertConfigurationsPage.tsx`: cada canal pendente carrega o id do primeiro alerta sem destino, o botao aponta para `#alerta-<id>` e o cartao ganhou esse id; teste `pages/__tests__/AlertConfigurationsPage.banner.test.tsx` (2 casos verdes, PR #1073).
@@ -369,9 +369,9 @@
 - **[media] E2E de RBAC cobrindo rotas × papéis** — ids: FE-060, UX-186
   - Evidência: e2e/rbac.e2e.ts:19 tem PROTECTED_ROUTES manual; e2e/fixtures/ não existe; não há storageState por papel.
   - Falta: Exportar as rotas tipadas de App.tsx, criar fixtures por papel e montar a matriz no CI.
-- **[media] Orçamento/monitoramento do tamanho do bundle na CI** — ids: FE-101, AT-19
+- **[media] Orçamento/monitoramento do tamanho do bundle na CI** — ids: FE-101, AT-19 — **Resolvido**
   - Evidência: scripts/ci/performance-budget.json e bundle-budget.mjs existem, mas o .github/workflows/ci.yml não chama bundle-budget (grep vazio)
-  - Falta: Ligar node scripts/ci/bundle-budget.mjs no job build (PR de CI fica para o dono) · depende do dono
+  - **Resolvido**: `ci.yml:250` roda `node scripts/ci/bundle-budget.mjs` no job `guards-qualidade`, depois do `build` (o comentario `:237` explica que a guarda le o `dist/` medido).
 - **[media] Quebrar god pages (>400-500 linhas)** — ids: FE-169, AT-22
   - Evidência: MapsSettingsPage 1032, AdvancedReportsPage 763, AlertsPage 618, useAdvancedReports 557, mais MessagingSettingsPage 1129 (nova); 12 .tsx acima de 500 linhas
   - Falta: Um arquivo por seção
@@ -396,9 +396,9 @@
 - **[media] rotate-tokens sem gate de service_role e sem agendador** — ids: QA-105
   - Evidência: A PR #516 (service_role + cron) foi fechada sem merge. supabase/functions/rotate-tokens/index.ts:17,92 continua com requireAdmin (vem da PR #427). Na produção, cron.job não tem job '%rotate%' e a migration 20261201000000_rotate_tokens_cron.sql não existe no repo nem no ledger. A seção do progresso (720-733) descreve uma correção que não está na main. || VERIFICADOR: A main avançou: o commit 147677
   - Falta: Reabrir a correção: gate service_role, cron horário via invoke_edge e não ecoar o erro do Bitrix. Inclui DDL e cron, então precisa do dono. Corrigir também o registro enganoso no 05-PROGRESSO. · depende do dono
-- **[media] Ratchets de tipo com baseline desatualizado** — ids: QA-118
+- **[media] Ratchets de tipo com baseline desatualizado** — ids: QA-118 — **Resolvido**
   - Evidência: As baselines foram zeradas: implicit-any-baseline.json = {baseline:0} e typecheck-baseline.json sem issues. Mas nenhum workflow roda typecheck-ratchet nem implicit-any-ratchet (grep ratchet em ci.yml só acha lint-ratchet, :136). Então um implicit any pode voltar com a CI verde. A PR #729, que liga isso, está aberta e com estado blocked.
-  - Falta: O dono precisa mergear a PR #729 (guards-qualidade com typecheck/implicit-any/bundle-budget). · depende do dono
+  - **Resolvido**: `ci.yml:240-246` roda `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet` e `a11y-button-name-ratchet` no job `guards-qualidade` — a PR #729 (guards-qualidade) foi mergeada. Rodados agora: `implicit-any-ratchet` = 0 (baseline 0), `typecheck-ratchet` = baseline 0 / atual 0.
 - **[media] Faixa de risco com cortes diferentes em vários lugares** — ids: QA-120 — **Resolvido**
   - Evidência: A PR #531 foi mergeada: riskLevelFromScore está em _shared/risk.ts e src/lib/riskLevel.ts, usada em RiskScoreGauge, ApprovalQueue e ApprovalCard. Mas src/pages/DashboardRedesigned.tsx:122 conta motoristas de alto risco com 'a.riskScore >= 70' numa escala de 0 a 10 (usePendingApprovals.ts:59), e o resultado é sempre 0. useAchievementsSystem.tsx:414 usa >= 7.
   - **Resolvido (10/12/2026):** `src/pages/dashboard/useDashboardDerived.ts` passou a cortar em `RISK_HIGH_FROM` (5) de `src/lib/riskLevel.ts`, importado do módulo central em vez de um número solto — o cartão de alto risco deixou de contar 0 para sempre. `useAchievementsSystem.tsx` já usava `>= 7` na mesma escala (o texto antigo citava `:414`, a linha atual é `:398`), então não havia divergência ali. 2 testes em `src/pages/dashboard/__tests__/useDashboardDerived.test.ts`.
@@ -423,9 +423,9 @@
 - **[media] Ações destrutivas lalamove-api só para manager/admin (D6)** — ids: FE-018
   - Evidência: _shared/auth.ts tem requireRole, aplicado por ação em lalamove-api/index.ts:732-758. Divergência com D6: cancel e edit-order exigem só 'operator' (:740-741), enquanto D6 manda manager/admin. change-driver e priority-fee estão em manager; set-webhook em admin. Não existe lalamove-api/auth.test.ts.
   - Falta: Confirmar com o dono se operator pode cancelar pedido. Se não, subir cancel e edit-order para manager. Criar teste Deno viewer→403 / manager→200. · depende do dono
-- **[media] 500 nunca vaza mensagem interna** — ids: FE-036
+- **[media] 500 nunca vaza mensagem interna** — ids: FE-036 — **Resolvido**
   - Evidência: scripts/ci/check-edge-error-exposure-baseline.json ainda lista 4 edges com .message em resposta 5xx (external-companies, lalamove-uapi, llm-wh, test-notification). mcp-query/index.ts:224 devolve error.message.
-  - Falta: Padronizar o catch final com buildErrorBody(INTERNAL_ERROR) nas 4 edges e zerar o baseline.
+  - **Resolvido**: `node scripts/ci/check-edge-error-exposure.mjs` -> 138 arquivo(s) varridos, 0 ocorrencia(s), baseline=0, novas=0; `check-edge-error-exposure-baseline.json` = `{"ocorrencias":[]}`. As 4 edges citadas devolvem mensagem fixa em 5xx (ex.: `llm-wh/index.ts:31` 'Server configuration error', `mcp-query/index.ts:175` 'Falha ao verificar permissoes') e o `error.message` de `mcp-query/index.ts:233` sai com **422**, nao 5xx.
 - **[media] Tipos gerados e fim do fetch REST cru** — ids: FE-079
   - Evidência: types.ts menciona runtime_error_logs 1×. rest/v1 ainda aparece em src/services/errorMonitoring.ts:73,86,106, src/pages/AdminTelemetriaPage.tsx:84,112 e src/hooks/useErrorLogs.ts:38.
   - Falta: Regerar os tipos e trocar os 3 arquivos por supabase.from tipado.
@@ -671,9 +671,9 @@
 - **[baixa] Comentário do workflow de contexto diz 'a cada 10 min'; agendamento é horário** — ids: QA-235
   - Evidência: O cabeçalho foi corrigido: .github/workflows/contexto.yml:2 diz 'a cada hora (minuto 3)', e `node scripts/ci/render-workflow-docs.mjs --check` retorna OK com exit 0. Porém a mesma informação falsa continua em dois lugares: contexto.yml:11 `name: Contexto para agentes de IA (10 min)` (o nome que aparece na aba Actions) e :411-412, o README publicado na branch contexto, que diz 'regeradas a cada 10 
   - Falta: Trocar '(10 min)' do name: e o texto do README gerado (contexto.yml:411-412) para 'a cada hora'. · depende do dono
-- **[baixa] Job deploy do ci.yml só imprimia uma frase** — ids: QA-238
+- **[baixa] Job deploy do ci.yml só imprimia uma frase** — ids: QA-238 — **Resolvido**
   - Evidência: O job foi removido: commit 68d2df4 (PR #725) apaga 10 linhas de ci.yml, e grep por '^  deploy:' em .github/workflows/ci.yml não encontra nada. Mas o cabeçalho continua dizendo o contrário: ci.yml:3 'na main roda tambem o teste de I/O das edges e o deploy' e :14-15 'menos na main, onde o deploy roda neste mesmo arquivo' (justificativa do cancel-in-progress), que é o mesmo tipo de documentação engan
-  - Falta: Atualizar o bloco docs (ci.yml:3) e o comentário de concurrency (ci.yml:14-15), e rodar render-workflow-docs.mjs para o docs/ci/README.md. · depende do dono
+  - **Resolvido**: PR #1075: o bloco `# docs:` (`ci.yml:3`) e o comentario do `concurrency` (`:14-17`) deixaram de prometer deploy nesse arquivo e apontam `deploy-edges.yml` + Vercel/Lovable; `docs/ci/README.md` regerado (`render-workflow-docs.mjs --check` = OK).
 - **[baixa] A PR automática do inventário semanal nasce sem CI e não tem como ser mergeada** — ids: QA-292
   - Evidência: inventario-estado-semanal.yml:19-23 só documenta o contorno de fechar e reabrir a PR. A causa (PR aberta com GITHUB_TOKEN não dispara o ci.yml) segue igual. A opção (a), um PAT ou GitHub App, não foi aplicada por envolver segredo (regra do dono).
   - Falta: Decisão do dono: criar um PAT ou App para a PR do inventário, ou aceitar o contorno manual. · depende do dono
@@ -786,9 +786,9 @@
 - **[baixa] Remover código morto de navegação** — ids: UX-196
   - Evidência: SwipeableApprovalCard já não existe em src (find/grep = 0); mas pageConfig (AppLayout.tsx), moreMenuItems (MobileBottomNav.tsx) e routeLabels (breadcrumb-config.ts, smart-breadcrumbs.tsx) continuam, porque as etapas que os substituem não foram feitas
   - Falta: Remover após o bloco 0
-- **[baixa] Acessibilidade e i18n — guardas fora do CI** — ids: GM-082
+- **[baixa] Acessibilidade e i18n — guardas fora do CI** — ids: GM-082 — **Resolvido**
   - Evidência: package.json:11-12 tem lint:i18n e lint:a11y; grep em .github/ por lint:i18n|lint:a11y|check-i18n|a11y-button → vazio. Chaves e aria-label existem, mas a regressão não é barrada.
-  - Falta: Incluir check-i18n-parity e a11y-button-name-ratchet no ci.yml (mudança de workflow — chamar o dono). · depende do dono
+  - **Resolvido**: `ci.yml:246` roda `a11y-button-name-ratchet.mjs` (0 violacoes, baseline 0) e `:248` roda `check-i18n-parity.mjs` (3 locales, 232 chaves cada) — as duas guardas estao no CI.
 - **[baixa] Testes do provedor com fixtures reais** — ids: MB-034
   - Evidência: A CI roda os testes do geo-gateway (ci.yml:199-200, `deno test supabase/functions/geo-gateway/`) e mapbox.test.ts tem 22 testes. Mas não existe nenhuma fixture gravada: `find -name '*fixture*'` só acha supabase/tests/fixtures (rota SQL), e o `__fixtures__/mapbox-suggest-curitiba.json` citado como evidência da etapa 20 não existe. Os testes usam respostas montadas à mão.
   - Falta: Gravar as fixtures reais (suggest/retrieve/forward/reverse/directions/matrix/matching/static) com um token de dev e usar nos testes, ou corrigir a evidência das etapas 20 e 34.
