@@ -116,9 +116,10 @@
 - **[media] Gravação conforme M2 (coordenada da cotação, geocode_provider='lalamove')** — ids: MB-039
   - Evidência: lalamove-api/coordinates.ts:74 e :86 usam `preferred?.pickupGeocodeProvider ?? 'lalamove'`, e lalamove-api/index.ts:879-881 passa `requestMetadata.geocodeProvider` (NewOrderDialog.tsx:459 manda pickupGeo.provider). Resultado: um pedido do formulário grava geocode_provider='mapbox' numa coordenada que veio da cotação Lalamove. Isso contradiz as etapas 17/39 e torna a query de aceite da etapa 97 fal
   - Falta: Separar o 'provedor do endereço' do 'provedor da coordenada' (gravar o autocomplete só em place_id/metadata e manter geocode_provider='lalamove'), usar o provedor certo da entrega e testar com um pedido real.
-- **[media] Tela /settings/maps: célula desabilitada quando o provedor não oferece a função** — ids: MB-063
+- **[media] Tela /settings/maps: célula desabilitada quando o provedor não oferece a função** — ids: MB-063 — **Resolvido (PR citada abaixo)**
   - Evidência: A rota existe (App.tsx:200) e o menu também (sidebar-config.ts:82). Mas MapsSettingsPage.tsx:75 declara `snap: { mapbox: true, google: true }`, enquanto providers/google.ts:62-64 não inclui snap em `supports`. A UI deixa o admin escolher Google para snap, e o gateway não atende; GEO_PENDENCIAS.md:12 confirma que snap é só Mapbox. O PARITY_ROWS (:117-121) também sugere que o Google faz snap via Roa
-  - Falta: Mudar FUNCTION_SUPPORT.snap.google para false (com tooltip), ou implementar snap no provider Google.
+  - **Resolvido**: PR #1065. A matriz de `/settings/maps` passou a espelhar o `geo-gateway`: `snap` e `tiles` ficam desabilitados no Google, que nao oferece essas funcoes.
+  - Falta: nada neste item.
 - **[media] Mídia recebida → lalamove_stop_proofs** — ids: MSG-116
   - Evidência: O doc diz que a foto vai para lalamove_stop_proofs, mas zapp-callback/inbound-exec.ts:169-174 devolve skipped 'comprovante_sem_tipificacao' e não grava nada. A foto de avaria também não é anexada ao incidente.
   - Falta: Tipificar a parada (POP/POD), gravar em lalamove_stop_proofs e anexar a avaria ao driver_incidents.
@@ -143,21 +144,25 @@
 - **[baixa] Docs de deploy (DEPLOYMENT.md/README) ainda descrevem produção e rollback pela Lovable** — ids: QA-064, DT-44
   - Evidência: PR #476 mergeada. banco.md não cita mais DEPLOYMENT.md como fonte (banco.md:52 aponta apply-migrations.yml). DEPLOYMENT.md:3-6 marca o fluxo Lovable como antigo e :56 removeu o /health. README.md:31-41 tem a tabela de gatilhos real. Sobra docs/DEPLOYMENT.md:98-101 '### Via Lovable UI — Acessar Deployments / Redeploy' como rollback vigente, mas o front hoje está no Vercel.
   - Falta: Trocar o rollback 'Via Lovable UI' de docs/DEPLOYMENT.md:98-101 pelo rollback do Vercel (promote do deploy anterior) e, para edges, pelo revert + deploy-edges.yml.
-- **[baixa] bitrix24-process-queue processa a fila sem reservar a linha** — ids: QA-199
+- **[baixa] bitrix24-process-queue processa a fila sem reservar a linha** — ids: QA-199 — **Resolvido (PR citada abaixo)**
   - Evidência: O refresh de token ficou condicional (bitrix24-process-queue/index.ts:142-148), mas a linha da fila continua sem reserva: o código busca sync_status='pending' em :43-46 e processa em :192 sem passar para 'processing' e sem FOR UPDATE SKIP LOCKED. A deduplicação de atividade (:247-252) lê as atividades existentes e só depois chama crm.activity.add. Duas execuções simultâneas leem antes de qualquer 
-  - Falta: Reservar a linha antes de processar: UPDATE ... SET sync_status='processing' WHERE id=? AND sync_status='pending' RETURNING (ou RPC com SKIP LOCKED). Só processar o que foi reservado.
-- **[baixa] docs/DATA_DICTIONARY.md diverge do schema (escala do score de risco e enums)** — ids: QA-287
+  - **Resolvido**: PR #1068. `concurrency.ts` ganhou `reservarLinhaDeSync()` (`UPDATE ... SET sync_status='processing' WHERE id=$1 AND sync_status='pending' RETURNING id`) e `index.ts` passou a chamar o claim no topo do `for`, pulando a linha que outro worker ja pegou (`skipped` na resposta); os 4 updates de resultado agora exigem `sync_status='processing'`. A migration `20261229120000_bitrix24_sync_claim_devolve_pending.sql` devolve para `pending` a linha que ficou `processing` e cria `devolver_bitrix24_sync_travado(p_idade_minutos)`, chamada em best-effort na entrada. Teste novo em `concurrency.test.ts` (11 passed).
+  - Falta: nada neste item.
+- **[baixa] docs/DATA_DICTIONARY.md diverge do schema (escala do score de risco e enums)** — ids: QA-287 — **Resolvido (PR citada abaixo)**
   - Evidência: risk_score e alert_type (17) batem com a produção. Mas DATA_DICTIONARY.md:14-16 lista 8 valores de order_status, e enum_range(null::order_status) na produção devolve 11: QUOTED, ASSIGNING_DRIVER e DELIVERING estão faltando. O próprio 05 registra 'order_status de 4 para 8'. Na produção, driver_approval_queue e driver_evaluations têm CHECK risk_score 0-100, e drivers tem 0-10. O dicionário não regis
-  - Falta: Acrescentar os 3 valores de order_status e registrar que as tabelas driver_approval_queue e driver_evaluations usam 0-100.
+  - **Resolvido**: PR #1067. `docs/DATA_DICTIONARY.md` passou a listar os valores reais de `order_status` (o enum tem mais valores que os 8 documentados) e a registrar que `driver_approval_queue` e `driver_evaluations` usam escala 0-100 em `risk_score`.
+  - Falta: nada neste item.
 - **[baixa] /unauthorized com botão solicitar acesso** — ids: FE-059
   - Evidência: src/pages/UnauthorizedPage.tsx:77: o mailto vai para 'admin@lalamove.local', domínio .local fixo no código que não entrega e-mail. O doc pedia 'e-mail/Slack configurado'.
   - Falta: Ler o destino de config/env (e-mail real do admin ou Slack). · depende do dono
-- **[baixa] Link de rastreamento pela fonte oficial** — ids: FE-076
+- **[baixa] Link de rastreamento pela fonte oficial** — ids: FE-076 — **Resolvido (PR citada abaixo)**
   - Evidência: src/components/dashboard/BatchActionsToolbar.tsx:62 ainda monta o fallback `https://track.lalamove.com/${o.lalamoveId}`. A evidência do doc ('rg só em phone.ts') é falsa.
-  - Falta: Remover o fallback e omitir pedidos sem shareLink.
-- **[baixa] escapeHtml unificado em src/lib/html.ts** — ids: FE-002
+  - **Resolvido**: PR #1064. `BatchActionsToolbar.tsx` deixou de montar `https://track.lalamove.com/<id>` quando o pedido nao traz `shareLink` — o link de rastreamento passa a vir so da fonte oficial.
+  - Falta: nada neste item.
+- **[baixa] escapeHtml unificado em src/lib/html.ts** — ids: FE-002 — **Resolvido (PR citada abaixo)**
   - Evidência: rg 'function escapeHtml' src retorna 2: src/lib/html.ts:8 e uma cópia nova em src/utils/exportUtils.ts:90. A evidência do doc ('1 ocorrência') é falsa hoje.
-  - Falta: Fazer exportUtils importar de @/lib/html e apagar a cópia.
+  - **Resolvido**: PR #1064. `escapeHtml` tem uma fonte unica em `src/lib/html.ts`; `exportUtils.ts` importa dela e a copia local foi apagada.
+  - Falta: nada neste item.
 - **[baixa] Fechamento — docs com estado real** — ids: GM-100
   - Evidência: Docs contraditórios com a produção: docs/GEO_PENDENCIAS.md:16-17 diz 'Google nunca ativado, falta GOOGLE_MAPS_SERVER_KEY' — o secret existe (list_secrets) e houve 62 chamadas Google em 21-22/11 (geo_usage); GEO_PENDENCIAS.md item 4 manda remover mapbox-proxy em produção — ela já não existe (list_edge_functions). PLANO linha 247 diz que o apply de 20261122130100 está pendente — está aplicado. ANALI
   - Falta: Reescrever GEO_PENDENCIAS.md e trechos do PLANO/ANALISE/GOOGLE_MAPS.md com o estado verificado.
@@ -170,9 +175,10 @@
 - **[baixa] Runbook docs/agentes/mensageria.md** — ids: MSG-144
   - Evidência: O runbook existe, mas está desatualizado: mensageria.md:43 diz que messaging_usage está 'pendente de DDL' e :71 diz que a tela de Opt-outs está 'pendente de DDL'. As duas já existem na produção.
   - Falta: Atualizar o runbook com o estado real.
-- **[baixa] CRON_JOBS.md diverge de cron.job em produção** — ids: DT-08
+- **[baixa] CRON_JOBS.md diverge de cron.job em produção** — ids: DT-08 — **Resolvido (PR citada abaixo)**
   - Evidência: Produção tem cleanup_observability_logs_daily, geo-budget-notify (0 */6), notification_messages_scrub_bodies (25 4), rollup-contract-version-usage (30 0 3 * *) que o doc não lista; doc lista cleanup-processing-logs '0 4 * * *' mas o real é cleanup_processing_logs_daily '35 3 * * *' (jobid 50, nunca executou ainda); cleanup-old-jobs listado mas inexistente.
-  - Falta: Regenerar a tabela a partir de cron.job.
+  - **Resolvido**: PR #1066. `docs/CRON_JOBS.md` foi regenerado a partir do `cron.job` real da producao (18 jobs), com horario e comando de cada um.
+  - Falta: nada neste item.
 - **[baixa] Docs de fila citam RPCs e hooks que não existem / não fazem o que dizem** — ids: DT-14
   - Evidência: pg_proc não tem get_queue_stats, monitor_queue_health, get_queue_statistics, cron_job_run_history; useProcessQueue (src/hooks/useJobQueue.ts:233-244) só invalida cache, não processa a fila.
   - Falta: Corrigir docs para get_next_jobs/get_cron_jobs_health/useQueueStatistics reais ou criar as RPCs.
@@ -182,9 +188,10 @@
 - **[baixa] README descreve camada de serviços e rotas que não existem** — ids: DT-40
   - Evidência: src/services só tem errorMonitoring.ts — ApprovalService, DriverEvaluatorService, IncidentService, RiskCalculatorService não existem (grep = 0; score vive em evaluate-driver). Rotas /sla-dashboard e /notifications não existem (reais: /sla, /notification-history); ~30 rotas reais ausentes da tabela.
   - Falta: Atualizar README.
-- **[baixa] route-analyzer libera operator, mas a UI e o comentário dizem admin/manager** — ids: DT-45
+- **[baixa] route-analyzer libera operator, mas a UI e o comentário dizem admin/manager** — ids: DT-45 — **Resolvido (PR citada abaixo)**
   - Evidência: route-analyzer/index.ts:67 requireRole(['admin','manager','operator']) vs AIRouteChatbot.tsx:30-32 ('A edge route-analyzer exige admin/manager') e gate isManagerOrAbove — operator consegue chamar a IA paga direto.
-  - Falta: Alinhar o papel na edge (tirar operator) ou corrigir o comentário/UI.
+  - **Resolvido**: PR #1069. `route-analyzer/index.ts` chamava `requireManagerOrServiceRole` (admin/manager ativo e nao expirado, teto de 10 chamadas/min) e, 20 linhas depois, `requireRole(req, ['admin','manager','operator'])`. A segunda checagem foi removida: `operator` nao passa mais por nenhum caminho e o comentario de guarda aponta para `gate.ts:97` (`in(['admin','manager'])`), que ja e o que a UI `AIRouteChatbot.tsx:118` assume.
+  - Falta: nada neste item.
 
 ## iniciado_abandonado (25)
 - **[alta] E2E obrigatório não exercita RBAC/MFA: injetar sessão autenticada no CI** — ids: QA-027, PR-440
@@ -1507,15 +1514,18 @@
 - **[media] Recentes sem alias e sem rota proibida** — ids: UX-047
   - Evidência: breadcrumb-config.ts:97-104 saveRecentPage grava qualquer path, sem filtro de alias/papel
   - Falta: Filtrar alias, públicas e rotas sem acesso
-- **[media] Breadcrumb mobile = seção + título** — ids: UX-049
+- **[media] Breadcrumb mobile = seção + título** — ids: UX-049 — **Resolvido (PR citada abaixo)**
   - Evidência: smart-breadcrumbs.tsx:129-138 MobileBreadcrumbs ainda navega e usa motion.nav
-  - Falta: Remover botão e motion
-- **[media] aria-current só pelo React, sem varredura de DOM** — ids: UX-055
+  - **Resolvido**: PR #1063. `MobileBreadcrumbs` ficou so com secao e titulo: sem botao de navegacao e sem `motion.nav`.
+  - Falta: nada neste item.
+- **[media] aria-current só pelo React, sem varredura de DOM** — ids: UX-055 — **Resolvido (PR citada abaixo)**
   - Evidência: useAccessibility.tsx:41-51 ainda faz querySelectorAll('nav a') e reescreve aria-current; MobileSidebar/MobileBottomNav sem aria-current (grep = 0)
-  - Falta: Apagar o efeito e declarar aria-current nos 4 componentes
-- **[media] document.title com prefixo da seção** — ids: UX-056
+  - **Resolvido**: PR #1062. O efeito que varria o DOM (`querySelectorAll('nav a')`) saiu; `aria-current` passou a ser declarado pelo React na barra inferior.
+  - Falta: nada neste item.
+- **[media] document.title com prefixo da seção** — ids: UX-056 — **Resolvido (PR citada abaixo)**
   - Evidência: grep useDocumentTitle em src = 0
-  - Falta: Título '<Tela> · <Seção> · Lalamove Hub'
+  - **Resolvido**: PR #1061. O titulo da aba passou a mostrar `<Tela> · <Secao> · Lalamove Hub`.
+  - Falta: nada neste item.
 - **[media] Animação de rota em CSS/View Transitions (U9)** — ids: UX-060
   - Evidência: AppLayout.tsx:20 importa framer-motion e anima a rota (:341-352); grep startViewTransition = 0. U9 sem decisão registrada
   - Falta: Trocar por CSS + View Transitions; registrar U9 · depende do dono
@@ -1583,9 +1593,10 @@
 - **[media] Ação destrutiva com consequência escrita** — ids: UX-130
   - Evidência: Texto de consequência só existe dentro dos window.confirm (AlertConfigCard.tsx:194, ProfilePage.tsx:398); sem AlertDialog
   - Falta: Corpo do AlertDialog com efeito concreto nos 6 casos (junto de UX-129)
-- **[media] Aprovação com próximo-da-fila explícito** — ids: UX-132
+- **[media] Aprovação com próximo-da-fila explícito** — ids: UX-132 — **Resolvido (PR citada abaixo)**
   - Evidência: ApprovalsPage/approvals/* sem searchParams nem avanço para o próximo item (grep = 0)
-  - Falta: Avançar para o próximo item e guardar o item na URL
+  - **Resolvido**: PR #1052. `src/lib/filaAprovacoes.ts` (`proximoDaFila`) avanca o foco para o proximo item e `useSearchParamsState('item')` guarda o item em foco na URL (`?item=<id>`), entao F5 e link copiado reabrem a mesma linha. 17 testes (`filaAprovacoes.test.ts`, `atalhosFila.test.ts`).
+  - Falta: nada neste item.
 - **[media] Fila de aprovação com atalhos reais (a/x/j/k)** — ids: UX-133
   - Evidência: Guia ainda promete a, x, j/k (keyboard-shortcuts-help.tsx:44-47) e também Ctrl+A/Ctrl+E/f/r (:39,50-52); nenhum handler em src/pages/ApprovalsPage.tsx nem src/pages/approvals/*; src/lib/shortcuts.ts não existe
   - **Resolvido (PR #1058)**: `src/lib/atalhosFila.ts` decide a ação (`a` aprovar, `x` rejeitar, `j`/`k` próximo/anterior) ignorando Ctrl/Meta/Alt e campos de texto; `ApprovalsPage.tsx` instala o listener e navega pela fila selecionada. As 4 entradas `fila-*` estão em `src/lib/shortcuts.ts` (categoria "Aprovações"), então o guia passa a descrever atalho com handler. Coberto por `atalhosFila.test.ts` (12 casos).
