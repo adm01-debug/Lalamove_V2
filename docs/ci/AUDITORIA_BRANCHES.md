@@ -391,6 +391,17 @@ Os 12 arquivos de `src/` que existiam em branch e nunca chegaram à `main`, com 
 
 Os únicos testes órfãos que apontavam para módulos **existentes** na `main` (`useLalamoveQuota.test.ts`, `useMapSettings.test.ts`, `useAlertSettings.test.ts`, `permissionKey.test.ts`, `PermissionsPage.test.ts`) já têm arquivo equivalente em `__tests__/` na `main`; os demais (`useAnalyticsData.test.ts`, `useJobQueue.test.ts`, `privilegedRoutesMfa.test.ts`, `errorMonitoring.test.ts`, `accessibility.spec.ts`) importam apenas caminhos inexistentes.
 
+## Órfãos dentro da `main` (varredura de 14/12)
+
+Arquivos que já estão na `main` mas não têm consumidor. Pela regra de que "sem consumidor não é
+obsolescência", cada um foi aberto e classificado.
+
+| Arquivo | Situação | Decisão |
+|---|---|---|
+| `hooks/useAchievementsSystem.tsx` (`AchievementPoints`) | **estava ligado pela metade**: `AchievementsProvider` montado em `App.tsx:135`, conquistas desbloqueadas em `ApprovalsPage.tsx:141-176`, mas o placar de pontos nunca era renderizado | **ligado** na PR #1018 (`<AchievementPoints />` no cabeçalho de `ApprovalsPage`, com o mock do teste de estados) |
+| `components/ui/chart.tsx` | zero importações de `ui/chart`; as 10 telas com recharts (`TelemetryCharts`, `AnalyticsDashboardPage`, `SLODashboardPage`, `RateLimitDashboardPage`, `LalamoveQuotaPage`…) montam `ResponsiveContainer` direto | **mantido**: é o wrapper shadcn (`ChartContainer`) sem uso. Migrar 10 telas é refactor de escopo próprio, não desta recuperação — registrado aqui para não voltar a aparecer como "arquivo morto" |
+| `components/ui/hero-metric.tsx` | nenhuma referência em nenhuma ref | descartado com motivo (ver tabela acima) |
+
 ## Testes de edge órfãos (só nas refs)
 
 12 arquivos de teste de `supabase/functions` que nunca chegaram à `main`. Foi rodado cada um contra o código atual (copiado para o diretório de origem como `__orfao__*.test.ts`, rodado com `deno test --allow-read --allow-env --allow-net` e removido em seguida). Falhar aqui não significa perda: significa que o teste exige um **nome de variável ou de função** que a `main` resolveu de outro jeito. O que importa é se a propriedade que ele protege existe.
