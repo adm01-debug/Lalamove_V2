@@ -1,6 +1,6 @@
 import type { WebhookLookupClient } from "./webhook.ts";
 
-export type Canal = "whatsapp" | "email" | "slack" | "bitrix24" | "zapp_grupo" | "n8n";
+export type Canal = "whatsapp" | "email" | "slack" | "zapp_grupo" | "n8n";
 
 type ColunasAlerta = {
   whatsapp_numbers: string[] | null;
@@ -24,7 +24,7 @@ export async function resolveDestino(
   { ok: true; recipients: string[] | undefined } | { ok: false; message: string }
 > {
   const pedidos = (recipients ?? []).map((r) => String(r).trim()).filter(Boolean);
-  if (channel === "n8n" || channel === "bitrix24") {
+  if (channel === "n8n") {
     return { ok: true, recipients: pedidos.length ? pedidos : undefined };
   }
   if (pedidos.length === 0) return { ok: true, recipients: undefined };

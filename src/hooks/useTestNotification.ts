@@ -6,7 +6,6 @@ export type TestNotificationChannel =
   | 'whatsapp'
   | 'email'
   | 'slack'
-  | 'bitrix24'
   | 'zapp_grupo'
   | 'n8n';
 
