@@ -138,9 +138,10 @@
 - **[media] Sistema de cache descrito não bate com o real (hooks, frequência, doc completo)** — ids: DT-16
   - Evidência: MVs reais: driver_stats_cache, delivery_metrics_cache, hourly_metrics_cache; refresh-cache-views roda '3 * * * *' (horário); useRiskDistribution/useDriverStats/useHourlyStats não existem (src/hooks/useCachedStats.ts:63-293 tem outros nomes); docs/CACHE_SYSTEM_FULL.md inexistente; useCachedStats só é usado em src/pages/CacheStatusPage.tsx (dashboard não consome o cache).
   - Falta: Ligar dashboards às MVs ou corrigir o doc; remover link para CACHE_SYSTEM_FULL.
-- **[media] Rate limit documentado em evaluate-driver e route-analyzer não existe** — ids: DT-25
+- **[media] Rate limit documentado em evaluate-driver e route-analyzer não existe** — ids: DT-25 — **Resolvido**
   - Evidência: grep rate/429 em evaluate-driver/index.ts e route-analyzer/index.ts: nenhum limitador (route-analyzer só repassa o 429 do provedor, index.ts:208); só lalamove-webhook tem limite em memória (index.ts:29-32). route-analyzer consome IA paga.
   - Falta: Implementar limite por usuário em route-analyzer (no mínimo) ou corrigir o doc.
+  - **Resolvido**: `route-analyzer/gate.ts:25` define `AI_REQUESTS_PER_MINUTE = 10` e `:34` barra quando `b.count >= 10`; o limite vale para quem consome a IA paga (e o `gate` roda antes de chamar o provedor).
 - **[media] Levantamento/Funcionalidades listam componentes, hooks e dados que não existem mais** — ids: DT-39
   - Evidência: Arquivos inexistentes: SwipeableApprovalCard.tsx (swipe de aprovação mobile), useOfflineStorage.ts (armazenamento offline), GlobalSearchAdvanced.tsx, HeroMetric.tsx, useApprovalActionsEnhanced.ts, useDriverEvaluations.ts, RiskCalculatorService.ts, RealtimeAlerts.tsx, HeatMap.tsx etc. Tabela de edges marca JWT ❌ em todas, mas config.toml declara verify_jwt=true para get-mapbox-token, lalamove-api, 
   - Falta: Regenerar o inventário a partir do código (scripts/inventario) e apagar o que foi removido.
@@ -275,10 +276,11 @@
 - **[baixa] Sistema de conquistas (gamificação) é código morto** — ids: DT-38
   - Evidência: AchievementsProvider (useAchievementsSystem.tsx:253) nunca é montado e useApprovalAchievements (:376) nunca é chamado — único outro arquivo que cita o hook é um comentário em useAuth.tsx:30.
   - Falta: Ligar o provider e os gatilhos de aprovação ou remover o código.
-- **[baixa] Flag driver_auto_evaluation existe mas nenhum código a lê** — ids: DT-41
+- **[baixa] Flag driver_auto_evaluation existe mas nenhum código a lê** — ids: DT-41 — **Resolvido**
   - Evidência: SQL feature_flags: driver_auto_evaluation is_enabled=false; grep em src/supabase só acha testes; lalamove-webhook/index.ts:593-598 avalia sempre, ignorando a flag.
   - Falta: Respeitar a flag no webhook ou apagá-la.
 
+  - **Resolvido**: `lalamove-webhook/featureFlag.ts` le `public.feature_flags.driver_auto_evaluation` e `index.ts:706-760` respeita o kill-switch (log explicito quando desligado), coberto por `featureFlag.test.ts`.
 ## parcial (179)
 - **[alta] Tradução única de status Lalamove→enum aplicada em todos os pontos de escrita** — ids: QA-074, QA-075, QA-076, PR-486-487 — **Resolvido**
   - Evidência: O código já estava corrigido (PR #620). A sincronização periódica também já existe: `supabase/migrations/20261221094000_cron_sync_lalamove_reconciliacao.sql` cria `enqueue_lalamove_sync()` (a cada 10 min, job `lalamove_sync` com dedup por slot) e `monitor_stale_active_orders()` (pedido ativo sem sinal há 1 h → reenfileira o sync + alerta `INTEGRATION_FAILURE`).
