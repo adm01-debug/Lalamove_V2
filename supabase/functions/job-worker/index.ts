@@ -1386,6 +1386,7 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
 // ============================================================================
 
 import { corsFor } from "../_shared/cors.ts";
+import { requireCronCaller } from "../_shared/dispatcher.ts";
 
 Deno.serve(async (req: Request) => {
   const contractRes = contractSchemaResponse(req, "job-worker");
@@ -1399,12 +1400,13 @@ Deno.serve(async (req: Request) => {
     });
   }
   
+  // B-EDGE-13: com verify_jwt=true qualquer JWT de usuario logado passava pelo
+  // gateway e o worker rodava o job com service_role (WhatsApp/SMS/e-mail para
+  // qualquer numero). So o agendador (process_job_queue) ou o service_role.
+  const semPermissao = await requireCronCaller(req);
+  if (semPermissao) return semPermissao;
+
   try {
-    // Verificar autenticação (apenas service role ou autenticado)
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      throw new Error('Missing Authorization header');
-    }
     
     // Contrato de entrada (422 no formato único + versão v1/v2). O contrato
     // valida SÓ o envelope { jobId, type, payload }: as regras por tipo (ex.:
