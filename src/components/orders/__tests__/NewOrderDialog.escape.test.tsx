@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 // UX-124: o Esc do Radix fechava o wizard por fora do `onOpenChange`, entao
 // dado digitado era descartado sem confirmacao. O teste liga/desliga o estado
@@ -50,7 +49,7 @@ describe('NewOrderDialog: Esc com dado digitado (UX-124)', () => {
     const { onOpenChange } = montar();
     expect(await screen.findByText('formulario')).toBeTruthy();
 
-    await userEvent.keyboard('{Escape}');
+    fireEvent.keyDown(document, { key: 'Escape', code: 'Escape' });
 
     expect(await screen.findByText('Descartar este pedido?')).toBeTruthy();
     expect(onOpenChange).not.toHaveBeenCalled();
@@ -60,7 +59,7 @@ describe('NewOrderDialog: Esc com dado digitado (UX-124)', () => {
     const { onOpenChange } = montar();
     expect(await screen.findByText('formulario')).toBeTruthy();
 
-    await userEvent.keyboard('{Escape}');
+    fireEvent.keyDown(document, { key: 'Escape', code: 'Escape' });
 
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
     expect(screen.queryByText('Descartar este pedido?')).toBeNull();
@@ -71,8 +70,8 @@ describe('NewOrderDialog: Esc com dado digitado (UX-124)', () => {
     const { onOpenChange } = montar();
     expect(await screen.findByText('formulario')).toBeTruthy();
 
-    await userEvent.keyboard('{Escape}');
-    await userEvent.click(await screen.findByRole('button', { name: 'Descartar' }));
+    fireEvent.keyDown(document, { key: 'Escape', code: 'Escape' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Descartar' }));
 
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
   });
