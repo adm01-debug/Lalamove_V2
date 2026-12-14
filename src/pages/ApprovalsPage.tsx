@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
@@ -38,6 +38,7 @@ import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
 import { qk } from '@/lib/queryKeys';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { proximoDaFila } from '@/lib/filaAprovacoes';
+import { decidirAtalhoFila, vizinhoNaFila } from '@/lib/atalhosFila';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -87,12 +88,17 @@ export function ApprovalsPage() {
     approval: DriverApproval;
   } | null>(null);
   const [page, setPage] = useState(1);
+  // UX-133: a aba passa a ser controlada para os atalhos da fila valerem so
+  // na lista de pendentes (no historico `a`/`x` nao decidem nada).
+  const [aba, setAba] = useState('pending');
   // UX-132: o item em foco vive na URL (`?item=<id>`), para o F5 e o link copiado
   // reabrirem a mesma linha da fila.
   const [itemFoco, setItemFoco] = useSearchParamsState<string>('item', '');
   const queryClient = useQueryClient();
   const { data: pendingData, isLoading, error, refetch, isFetching } = usePendingApprovals(page);
-  const pendingApprovals = pendingData?.approvals ?? [];
+  // A lista alimenta o efeito dos atalhos: sem memo ela vira identidade nova a
+  // cada render e o listener seria religado o tempo todo.
+  const pendingApprovals = useMemo(() => pendingData?.approvals ?? [], [pendingData]);
   const totalPending = pendingData?.totalCount ?? 0;
   const totalPages = pendingData?.totalPages ?? 1;
   const {
@@ -140,28 +146,34 @@ export function ApprovalsPage() {
     },
     [pendingData, setItemFoco],
   );
-  const handleApprove = (approval: DriverApproval, notes?: string) => {
-    approveMutation.mutate(
-      { approvalId: approval.id, driverId: approval.driverId, notes },
-      {
-        onSuccess: () => {
-          onApprovalSuccess(approval.riskScore / 10);
-          avancarNaFila(approval);
+  const handleApprove = useCallback(
+    (approval: DriverApproval, notes?: string) => {
+      approveMutation.mutate(
+        { approvalId: approval.id, driverId: approval.driverId, notes },
+        {
+          onSuccess: () => {
+            onApprovalSuccess(approval.riskScore / 10);
+            avancarNaFila(approval);
+          },
         },
-      },
-    );
-  };
-  const handleReject = (approval: DriverApproval, notes?: string) => {
-    rejectMutation.mutate(
-      { approvalId: approval.id, driverId: approval.driverId, notes },
-      {
-        onSuccess: () => {
-          onRejectionSuccess(approval.riskScore / 10);
-          avancarNaFila(approval);
+      );
+    },
+    [approveMutation, onApprovalSuccess, avancarNaFila],
+  );
+  const handleReject = useCallback(
+    (approval: DriverApproval, notes?: string) => {
+      rejectMutation.mutate(
+        { approvalId: approval.id, driverId: approval.driverId, notes },
+        {
+          onSuccess: () => {
+            onRejectionSuccess(approval.riskScore / 10);
+            avancarNaFila(approval);
+          },
         },
-      },
-    );
-  };
+      );
+    },
+    [rejectMutation, onRejectionSuccess, avancarNaFila],
+  );
   const handleWhitelist = (approval: DriverApproval) => {
     setPermanent({ kind: 'whitelist', approval });
   };
@@ -176,6 +188,40 @@ export function ApprovalsPage() {
       whitelistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId });
     else blacklistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, reason });
   };
+
+  // UX-133 / UX-132: `j`/`k` andam o foco (que vive em `?item=`), `a`/`x` decidem
+  // o item em foco. Ignorado com modificador, dentro de campo de texto e com o
+  // dialogo de decisao permanente aberto.
+  useEffect(() => {
+    if (aba !== 'pending') return;
+    const aoTeclar = (evento: KeyboardEvent) => {
+      const acao = decidirAtalhoFila({
+        tecla: evento.key,
+        alvo: evento.target,
+        ctrlKey: evento.ctrlKey,
+        metaKey: evento.metaKey,
+        altKey: evento.altKey,
+      });
+      if (!acao) return;
+      evento.preventDefault();
+      if (acao === 'proximo' || acao === 'anterior') {
+        const proximo = vizinhoNaFila(
+          pendingApprovals,
+          itemFoco,
+          acao === 'proximo' ? 1 : -1,
+        );
+        if (proximo) setItemFoco(proximo);
+        return;
+      }
+      if (isProcessing || permanent) return;
+      const alvo = pendingApprovals.find((a) => a.id === itemFoco);
+      if (!alvo) return;
+      if (acao === 'aprovar') handleApprove(alvo);
+      else handleReject(alvo);
+    };
+    window.addEventListener('keydown', aoTeclar);
+    return () => window.removeEventListener('keydown', aoTeclar);
+  }, [aba, itemFoco, pendingApprovals, isProcessing, permanent, setItemFoco, handleApprove, handleReject]);
 
   const statsCards = [
     {
@@ -319,7 +365,7 @@ export function ApprovalsPage() {
 
         {/* Tabs */}
         <motion.div variants={itemVariants} className="flex-1 flex flex-col">
-          <Tabs defaultValue="pending" className="flex-1 flex flex-col">
+          <Tabs value={aba} onValueChange={setAba} className="flex-1 flex flex-col">
             <TabsList className="bg-background/80 backdrop-blur-sm border border-border/50 p-1 w-fit">
               <TabsTrigger
                 value="pending"
