@@ -98,13 +98,13 @@ export function EditDialog({
               <div className="space-y-2">
                 <Label htmlFor={`${uid}-whatsapp`} className="flex items-center gap-2">
                   <MessageCircle className="w-4 h-4 text-success" />
-                  WhatsApp (números)
+                  WhatsApp (números ou grupo)
                 </Label>
                 <Input
                   id={`${uid}-whatsapp`}
                   value={whatsapp}
                   onChange={(e) => onWhatsappChange(e.target.value)}
-                  placeholder="5511999999999, 5511888888888"
+                  placeholder="5511999999999, 120363000000000000@g.us"
                 />
               </div>
               <div className="space-y-2">

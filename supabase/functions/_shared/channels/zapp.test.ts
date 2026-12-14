@@ -1,5 +1,5 @@
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { createZappChannel, normalizeZappNumber, zappChannelFromEnv } from "./zapp.ts";
+import { createZappChannel, isWhatsAppGroupJid, normalizeZappNumber, zappChannelFromEnv } from "./zapp.ts";
 
 function fakeFetch(status: number, body = "", captured: { url?: string; init?: RequestInit } = {}): typeof fetch {
   return ((url: string | URL | Request, init?: RequestInit) => {
@@ -323,4 +323,22 @@ Deno.test("etapa 86: código desconhecido pede alerta à operação", async () =
 
   const result = await channel.sendText("5541999998888", "oi");
   assertEquals(result.action, "alert");
+});
+
+Deno.test("grupo de trabalho: normalizeZappNumber preserva o JID @g.us", () => {
+  // Antes o filtro de dígitos devolvia "" e o aviso ao grupo morria como
+  // "recipient sem telefone".
+  assertEquals(normalizeZappNumber("  120363000000000000@g.us "), "120363000000000000@g.us");
+});
+
+Deno.test("grupo de trabalho: telefone continua virando só dígitos", () => {
+  assertEquals(normalizeZappNumber("+55 (41) 99999-8888"), "5541999998888");
+});
+
+Deno.test("grupo de trabalho: isWhatsAppGroupJid distingue JID de telefone", () => {
+  assertEquals(isWhatsAppGroupJid("120363000000000000@g.us"), true);
+  assertEquals(isWhatsAppGroupJid("120363000000000000@G.US"), true);
+  assertEquals(isWhatsAppGroupJid("5511999999999"), false);
+  assertEquals(isWhatsAppGroupJid("abc@g.us"), false);
+  assertEquals(isWhatsAppGroupJid(null), false);
 });

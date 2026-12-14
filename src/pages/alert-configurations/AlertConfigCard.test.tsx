@@ -113,7 +113,7 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
 
     abrirEdicao();
     expect(campo(/^5511/).value).toBe('5511999999999');
-    expect(campo(/@/).value).toBe('a@b.com');
+    expect(campo(/@empresa/).value).toBe('a@b.com');
   });
 
   it('mantém o diálogo aberto enquanto salva e só fecha no sucesso', () => {
@@ -145,7 +145,7 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
     const config = makeConfig({ updated_at: '2026-03-01T10:00:00Z' });
     render(<AlertConfigCard config={config} index={0} />);
     abrirEdicao();
-    fireEvent.change(campo(/@/), { target: { value: 'x@y.com, ' } });
+    fireEvent.change(campo(/@empresa/), { target: { value: 'x@y.com, ' } });
     fireEvent.change(campo(/^#/), { target: { value: '#alertas,' } });
     fireEvent.click(screen.getByText('Salvar'));
 
@@ -153,6 +153,24 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
     expect(payload.esperadoUpdatedAt).toBe('2026-03-01T10:00:00Z');
     expect(payload.updates.email_addresses).toEqual(['x@y.com']);
     expect(payload.updates.slack_channels).toEqual(['#alertas']);
+  });
+
+  it('salva grupo de trabalho (@g.us) junto com telefone, sem descartar o grupo', () => {
+    // Decisão do dono (14/12/2026): aviso a grupo de trabalho sai pelo WhatsApp
+    // do Zapp. Antes o group JID era descartado como "telefone inválido" e o
+    // operador não tinha como cadastrar o grupo.
+    render(<AlertConfigCard config={makeConfig()} index={0} />);
+    abrirEdicao();
+    fireEvent.change(campo(/^5511/), {
+      target: { value: '(41) 99999-8888, 120363000000000000@g.us' },
+    });
+    fireEvent.click(screen.getByText('Salvar'));
+
+    const [payload] = mockMutate.mock.calls[0];
+    expect(payload.updates.whatsapp_numbers).toEqual([
+      '+5541999998888',
+      '120363000000000000@g.us',
+    ]);
   });
 });
 

@@ -97,11 +97,19 @@ const DEFAULT_TIMEOUT_MS = 15_000;
 /** TTL padrão de entrega: alerta de pedido não serve depois de 30 min. */
 const DEFAULT_TTL_MINUTES = 30;
 
+import { isWhatsAppGroupJid } from "../phone.ts";
+
+export { isWhatsAppGroupJid };
+
 /**
  * Normaliza para dígitos, como o Evolution faz hoje. O número de destino do Zapp
  * é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais.
+ *
+ * JID de grupo é a exceção: tirar os não-dígitos transformaria `1203...@g.us`
+ * num telefone inexistente e a mensagem do grupo de trabalho iria para o vazio.
  */
 export function normalizeZappNumber(number: string): string {
+  if (isWhatsAppGroupJid(number)) return number.trim().toLowerCase();
   return (number ?? "").replace(/\D/g, "");
 }
 
