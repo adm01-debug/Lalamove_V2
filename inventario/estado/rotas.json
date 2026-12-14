@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 199,
+    "hooks_distintos": 200,
     "problemas": 0
   },
   "rotas": [
@@ -1021,6 +1021,10 @@
         },
         {
           "nome": "useResolveIncident",
+          "arquivo": "src/hooks/useIncidents.ts"
+        },
+        {
+          "nome": "useUpdateIncident",
           "arquivo": "src/hooks/useIncidents.ts"
         }
       ],
@@ -4101,6 +4105,12 @@
       "arquivo": "src/hooks/useGeoAdmin.ts",
       "rotas": [
         "/settings/maps"
+      ]
+    },
+    "useUpdateIncident": {
+      "arquivo": "src/hooks/useIncidents.ts",
+      "rotas": [
+        "/incidents"
       ]
     },
     "useUpdateMessagingSettings": {
