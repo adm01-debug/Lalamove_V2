@@ -43,14 +43,14 @@ describe("lateral acende a cadeia de pais (UX-050)", () => {
     const { container } = renderLateral("/alert-configurations");
     const alertas = linkPara(container, "/alerts");
     const config = linkPara(container, "/alert-configurations");
-    expect(config).toHaveAttribute("aria-current", "page");
-    expect(alertas).not.toHaveAttribute("aria-current");
+    expect(config.getAttribute("aria-current")).toBe("page");
+    expect(alertas.hasAttribute("aria-current")).toBe(false);
     expect(alertas.className).toContain("bg-secondary/40");
   });
 
   it("em /alerts nada mais fica destacado por ancestral", () => {
     const { container } = renderLateral("/alerts");
-    expect(linkPara(container, "/alerts")).toHaveAttribute("aria-current", "page");
+    expect(linkPara(container, "/alerts").getAttribute("aria-current")).toBe("page");
     expect(linkPara(container, "/alert-configurations").className).not.toContain("bg-secondary/40");
   });
 
@@ -64,6 +64,6 @@ describe("lateral acende a cadeia de pais (UX-050)", () => {
     );
     // o drawer monta em portal (document.body), fora do container do render
     expect(linkPara(document.body, "/alerts").className).toContain("bg-secondary/40");
-    expect(linkPara(document.body, "/alert-configurations")).toHaveAttribute("aria-current", "page");
+    expect(linkPara(document.body, "/alert-configurations").getAttribute("aria-current")).toBe("page");
   });
 });
