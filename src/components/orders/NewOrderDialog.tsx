@@ -1,12 +1,20 @@
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
+import { Stepper } from '@/components/ui/stepper';
 import { CheckCircle2, Loader2, Zap } from 'lucide-react';
 import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 import { NewOrderFormView } from './newOrder/NewOrderFormView';
 import { QuotedStep } from './newOrder/QuotedStep';
 import { initialNewOrderForm } from './newOrder/constantes';
 import { useNewOrderController } from './newOrder/useNewOrderController';
+
+/** UX-118: etapas visiveis no wizard; `quoting`/`quoted` caem na cotacao. */
+const ETAPAS_PEDIDO = [
+  { id: 'dados', rotulo: 'Dados' },
+  { id: 'cotacao', rotulo: 'Cotação' },
+  { id: 'pedido', rotulo: 'Pedido' },
+] as const;
 
 interface NewOrderDialogProps {
   open: boolean;
@@ -22,6 +30,8 @@ interface NewOrderDialogProps {
 export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialogProps) {
   const c = useNewOrderController({ onOpenChange, onSuccess });
   const busy = c.step === 'quoting' || c.step === 'creating';
+  const etapaAtual =
+    c.step === 'form' ? 'dados' : c.step === 'creating' || c.step === 'done' ? 'pedido' : 'cotacao';
   // UX-123 / UX-126: fechar com dado digitado pede confirmacao, e F5/fechar aba
   // avisa enquanto houver dado no formulario.
   const sujo = useDirtyTracker(c.form, initialNewOrderForm);
@@ -72,6 +82,8 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
             {c.step === 'done' && 'Pedido criado com sucesso!'}
           </DialogDescription>
         </DialogHeader>
+
+        <Stepper etapas={ETAPAS_PEDIDO} atual={etapaAtual} rotuloAcessivel="Etapas do novo pedido" className="px-1" />
 
         {/* Success State */}
         {c.step === 'done' && (
