@@ -579,8 +579,9 @@
   - Evidência: _shared/specialRequests.ts, orderStatus.ts, phone.ts, vehicleType.ts e lalamove-rate-limits.ts existem. O cliente HMAC e o parser de webhook continuam dentro de lalamove-api e lalamove-webhook (normalize.ts).
   - Falta: Consolidar o cliente HMAC e o parser em _shared.
 - **[media] Gate de cobertura na CI e testes negativos de RLS** — ids: AT-12
-  - Evidência: Gate existe: vitest.config.ts:15-20 com thresholds lines 51/functions 40/branches 43/statements 49, e ci.yml:50 roda vitest --coverage. Testes negativos de RLS não existem: supabase/tests só tem suítes de geo (geo_functions/geo_trigger) e e2e/ só rbac/mfa/lockout.
-  - Falta: Criar uma suíte SQL de RLS negativa (anon, viewer e operator tentando ler e escrever tabelas sensíveis) em supabase/tests e ligá-la à CI. Subir o piso de cobertura.
+  - Evidência: Gate existe: vitest.config.ts:15-20 com thresholds lines 51/functions 40/branches 43/statements 49, e ci.yml:50 roda vitest --coverage.
+  - **Resolvido (RLS)**: `supabase/tests/04_rls_negativa.sql` prova a recusa, não o cálculo: `anon` não lê `active_tracking`/`alert_configurations`/`alerts`/`driver_approval_queue` nem insere nelas, `authenticated` sem papel continua bloqueado, `operator` insere alerta mas não apaga, `admin` apaga e `service_role` lê tudo. As policies vêm **literais** das migrations (`05_policies_rls.sql`, gerado pelo `run.sh`, com os `DROP` das correções). Roda no `run.sh` (`ci.yml:495`) e foi validado por mutação: desligar RLS em `active_tracking` e recriar a policy pública de `alerts` fazem o teste falhar. PR #1030.
+  - Falta: Subir o piso de cobertura (parte não coberta por esta entrega).
 - **[media] Distributed tracing com request-id ponta a ponta (n8n, Supabase, Bitrix24)** — ids: AT-14
   - Evidência: O x-request-id já cobre o caminho Lalamove: src/lib/lalamove-api.ts, lalamove-gateway/index.ts:76,154 grava request_id em query_telemetry e _shared/cors.ts:38 libera o header. Não há propagação para bitrix24-*, send-notification, n8n ou job-worker.
   - Falta: Propagar o request-id do _shared para send-notification, bitrix24-sync/process-queue e job-worker, e persistir o ID nas tabelas de log.
@@ -597,7 +598,7 @@
   - Evidência: SQL: das funções que escrevem em audit_log, admin_revoke_user_role grava e admin_assign_user_role não grava (só assigned_by). Não há trigger de auditoria em nenhuma tabela pública (information_schema.triggers vazio para %audit%). audit_log tem 19 linhas.
   - Falta: Gravar audit_log em admin_assign_user_role e nas decisões da fila de aprovação de motorista (bypass/override).
 - **[media] Teste mensal de integridade de RLS via SQL** — ids: AR-8
-  - Evidência: supabase/tests/ tem só suítes de geo (geo_functions.test.sql, geo_trigger.test.sql). Não há suíte de RLS nem rotina agendada.
+  - Evidência: a suíte de RLS existe desde a AT-12 (`supabase/tests/04_rls_negativa.sql`, PR #1030) e roda em todo push pelo `run.sh`. Não há rotina agendada (cron mensal) que a execute contra o banco real de produção.
   - Falta: O mesmo do AT-12: suíte SQL de RLS rodando na CI.
 - **[media] Diagnóstico de clock skew no HMAC v3** — ids: LM-A2
   - Evidência: Não há detecção automática: grep skew em supabase/functions/_shared e lalamove-gateway volta vazio. O tema só aparece no RUNBOOK_LALAMOVE.md:104 ('Replay rejeitado: geralmente clock skew').
