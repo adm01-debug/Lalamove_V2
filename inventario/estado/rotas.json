@@ -1136,7 +1136,7 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "mark_job_failed"
+        "retry_job"
       ],
       "tabelas": [
         "job_queue"
