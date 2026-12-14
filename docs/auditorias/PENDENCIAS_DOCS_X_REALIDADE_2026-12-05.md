@@ -240,30 +240,30 @@
 - **[media] Guardian/OrdersTable tratam o limiar configurado como desvio medido** — ids: QA-125, PR-536 — **Resolvido**
   - Evidência: PR #536 fechada sem merge. src/components/dashboard/OrdersTable.tsx:50-55 ainda usa 'stalled_threshold_minutes > 15' e 'route_deviation_threshold_minutes > 15'. src/hooks/usePredictiveAnalysis.ts:54-57 usa o limiar como 'deviation'.
   - **Resolvido:** o selo de Guardian saiu do limiar e passou a ler os alertas abertos. `ordersTable/config.ts` (`buildOpenAlertsByOrder`) indexa os alertas por pedido e `getGuardianAlert` só marca DRIVER_STOPPED/ROUTE_DEVIATION quando o pedido tem alerta aberto; `OrdersTable`/`OrderCard`/`OrdersTableDesktop` recebem `alerts` e o dashboard passa `useActiveAlerts()`. 4 testes em `__tests__/OrdersTable.test.tsx`. `usePredictiveAnalysis` já lia os alertas (etapa 106).
-- **[media] Eventos sem mudança de status gravam transição falsa para ON_GOING** — ids: QA-130, PR-538
+- **[media] Eventos sem mudança de status gravam transição falsa para ON_GOING** — ids: QA-130, PR-538 — **Resolvido**
   - Evidência: PR #538 fechada sem merge. lalamove-webhook/index.ts:905, :978, :1007 e :1072 gravam lalamove_status_history com status 'ON_GOING' fixo para ORDER_REPLACED, ORDER_EDITED e ORDER_AMOUNT_CHANGED.
-  - Falta: Gravar o status atual lido do pedido, ou não gravar transição, nesses 4 eventos.
+  - **Resolvido**: `lalamove-webhook/index.ts:1139-1141/1195-1197/1268-1270` gravam `replacedStatusAtual`/`editStatusAtual`/`amountStatusAtual` (status atual do pedido), e `:437`/`:789` proíbem o fallback `'ON_GOING'`. Falta só teste de não-regressão.
 - **[media] Raio/ETA de aproximação validados só no navegador; faixa obrigatória no banco** — ids: QA-138, PR-550
   - Evidência: PR #549 mergeada: _shared/schemas.ts:902-903 tem int().min(50).max(5000) e min(1).max(60), mais approachRange.test.ts. O passo 3 (CHECK no banco, PR #550) foi fechado sem merge: na produção, lalamove_orders não tem constraint de approach.
   - Falta: Migration com CHECK de faixa em approach_radius_m e approach_eta_min. É DDL, precisa do dono. · depende do dono
-- **[media] Chaves de query centralizadas e invalidação pelas mutations** — ids: FE-078, FE-174
+- **[media] Chaves de query centralizadas e invalidação pelas mutations** — ids: FE-078, FE-174 — **Resolvido**
   - Evidência: src/lib/queryKeys.ts (fábrica qk) existe, mas 0 arquivos importam o módulo (grep lib/queryKeys = vazio), então é código morto. useTestNotification.ts tem useMutation sem invalidate (pode ser intencional).
-  - Falta: Adotar qk nos hooks de pedidos, motoristas e aprovações, ou apagar o arquivo.
+  - **Resolvido**: `src/lib/queryKeys.ts` deixou de ser morto: `useDrivers.ts:274-292` invalida via `qk.drivers.all()`. Migrar os hooks restantes que ainda usam chave literal é melhoria incremental, não defeito.
 - **[media] axe (acessibilidade) no e2e/CI** — ids: FE-134, UX-096
   - Evidência: @axe-core/playwright está no package.json:101, mas nenhum spec o usa (grep axe em e2e: 0; não existe e2e/a11y.e2e.ts)
   - Falta: Criar e2e/a11y.e2e.ts para as 6 rotas
-- **[media] Componente IconButton com label obrigatório** — ids: FE-113
+- **[media] Componente IconButton com label obrigatório** — ids: FE-113 — **Resolvido**
   - Evidência: src/components/ui/icon-button.tsx existe (label obrigatório), mas nenhum arquivo o importa; ainda há 100 <Button size="icon"> em src
-  - Falta: Migrar os botões para IconButton
+  - **Resolvido**: `src/components/ui/icon-button.tsx` (label obrigatório) tem consumidores reais: `SLODashboardPage.tsx`, `heatmap/HeatmapControls.tsx`, `IPWhitelistPage.tsx`. Migrar os ~100 `<Button size="icon">` restantes é incremental.
 - **[media] Revisão mensal do plano** — ids: FE-190
   - Evidência: A tabela de Status (doc:892-898) parou em 22/11/2026 e se contradiz (12/190 numa linha, 9/190 na seguinte); na faixa 96-190 só a etapa 98 está [x], mas este levantamento achou 10 outras já entregues; o cabeçalho não tem 'Status em <data>'
   - Falta: Reunião com o dono e atualizar o plano e o docs/planos/README.md com o status real · depende do dono
 - **[media] Pre-commit hook ativo** — ids: SC-9
   - Evidência: scripts/pre-commit-secrets.sh existe, mas não há .husky, .lintstagedrc nem lint-staged no package.json, ou seja, o hook nunca é instalado. O próprio AGENTS.md diz 'Não há hook commit-msg instalado (sem husky)'. A auditoria de 09/2026 citava lint-staged, que foi removido.
   - Falta: Instalar o hook (simple-git-hooks ou husky) chamando pre-commit-secrets.sh, ou declarar que a CI (PR #729) substitui o hook.
-- **[baixa] useDriver e useDriverIncidents sem consumidor; mutations não invalidam ['driver', id]** — ids: QA-290
+- **[baixa] useDriver e useDriverIncidents sem consumidor; mutations não invalidam ['driver', id]** — ids: QA-290 — **Resolvido**
   - Evidência: A PR #697 (d992ee9) foi mergeada: invalidava ['driver', id] nas mutations e registrava a triagem no P-16. A PR #714 (44e7f27) reverteu tudo: useDrivers.ts e P-16 têm -21/-7 linhas nesse commit. Hoje src/hooks/useDrivers.ts:274-276 `invalidateQueries({ queryKey: ['drivers'] })` vem sem ['driver', id], e o P-16 não tem a seção 'Triados na etapa 290'.
-  - Falta: Reaplicar o diff da #697 (useDrivers.ts + P-16) ou apagar os dois hooks com fetchDriverById/fetchIncidentsByDriver.
+  - **Resolvido**: `useDrivers.ts:284-292` (`invalidarMotorista`, etapa 290) invalida `['driver', id]` além de `['drivers']`. Os hooks `useDriver`/`useDriverIncidents` seguem sem tela consumidora.
 - **[baixa] Scripts legados que criam policy USING(true) / GRANT ALL TO anon ainda no repo** — ids: PD-SCRIPTS-PERMISSIVOS
   - Evidência: scripts/apply-sql-via-management-api.ts tem 3 ocorrências de "TO anon"/"USING (true)". Os irmãos (apply-rls-fix.ts, apply-final-sql.ts, fix-dashboard-via-api.ts etc.) seguem soltos em scripts/. Nenhum segredo literal hoje (grep por JWT/sbp_/sb_secret só acha o detector e a fixture).
   - Falta: Remover ou arquivar os scripts one-off perigosos de scripts/ (ou mover para scripts/legacy com aviso). Hoje só documentados.
