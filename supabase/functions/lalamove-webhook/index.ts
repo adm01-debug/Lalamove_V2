@@ -27,6 +27,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { shouldSendNextStop } from "../_shared/messaging/auto-notices.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { driverAutoEvaluationEnabled } from "./featureFlag.ts";
 
 // ── Types ──
 interface WebhookRecord { id: string }
@@ -702,53 +703,61 @@ serve(async (req) => {
             }
           }
           
-          // Evaluate driver
-          logger.log(`[Webhook] Starting driver evaluation...`);
-          const evalStartTime = Date.now();
+          // DT-41/P-16: `driver_auto_evaluation` e um kill-switch de produto e
+          // esta desligada em producao; sem esta leitura o webhook avaliava
+          // sempre e a flag nao decidia nada. Sem linha na tabela = avalia
+          // (mesmo default do seed da migration 20260513180430).
+          const avaliaAutomaticamente = await driverAutoEvaluationEnabled(supabase);
+          if (avaliaAutomaticamente) {
+            logger.log(`[Webhook] Starting driver evaluation...`);
+            const evalStartTime = Date.now();
           
-          try {
-            const evalResponse = await fetch(
-              `${Deno.env.get("SUPABASE_URL")}/functions/v1/evaluate-driver`,
-              {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}` },
-                body: JSON.stringify({ driverId, orderId: orderUuid, driverName: driverData.driverName }),
-              }
-            );
+            try {
+              const evalResponse = await fetch(
+                `${Deno.env.get("SUPABASE_URL")}/functions/v1/evaluate-driver`,
+                {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}` },
+                  body: JSON.stringify({ driverId, orderId: orderUuid, driverName: driverData.driverName }),
+                }
+              );
             
-            const evalDuration = Date.now() - evalStartTime;
-            const evalResultText = await evalResponse.text();
-            logger.log(`[Webhook] Evaluation completed in ${evalDuration}ms (HTTP ${evalResponse.status})`);
+              const evalDuration = Date.now() - evalStartTime;
+              const evalResultText = await evalResponse.text();
+              logger.log(`[Webhook] Evaluation completed in ${evalDuration}ms (HTTP ${evalResponse.status})`);
             
-            if (evalResponse.ok) {
-              try {
-                const evalResult = JSON.parse(evalResultText);
-                logger.log(`[Webhook] ===== EVALUATION: ${evalResult.driver?.name || 'Unknown'} =====`);
-                logger.log(`[Webhook] Approved: ${evalResult.evaluation?.approved}, Score: ${evalResult.evaluation?.riskAnalysis?.score?.toFixed(2)}, Level: ${evalResult.evaluation?.riskAnalysis?.level}`);
+              if (evalResponse.ok) {
+                try {
+                  const evalResult = JSON.parse(evalResultText);
+                  logger.log(`[Webhook] ===== EVALUATION: ${evalResult.driver?.name || 'Unknown'} =====`);
+                  logger.log(`[Webhook] Approved: ${evalResult.evaluation?.approved}, Score: ${evalResult.evaluation?.riskAnalysis?.score?.toFixed(2)}, Level: ${evalResult.evaluation?.riskAnalysis?.level}`);
                 
-                if (evalResult.evaluation?.riskAnalysis?.factors?.length > 0) {
-                  for (const factor of evalResult.evaluation.riskAnalysis.factors) {
-                    logger.log(`[Webhook]   - ${factor.name}: ${factor.score?.toFixed(2)} (weight: ${factor.weight})`);
+                  if (evalResult.evaluation?.riskAnalysis?.factors?.length > 0) {
+                    for (const factor of evalResult.evaluation.riskAnalysis.factors) {
+                      logger.log(`[Webhook]   - ${factor.name}: ${factor.score?.toFixed(2)} (weight: ${factor.weight})`);
+                    }
                   }
-                }
                 
-                if (evalResult.evaluation?.autoBlocked) {
-                  await sendNotification('DRIVER_BLOCKED', 'Motorista Bloqueado', 
-                    `${evalResult.driver?.name || 'Motorista'} bloqueado. Risco: ${evalResult.evaluation?.riskAnalysis?.score?.toFixed(1)}`,
-                    'CRITICAL', driverId, orderUuid || undefined);
-                } else if (evalResult.evaluation?.requiresManualApproval) {
-                  await sendNotification('APPROVAL_REQUIRED', 'Aprovação Necessária',
-                    `${evalResult.driver?.name || 'Motorista'} requer aprovação. ${evalResult.evaluation?.recommendation}`,
-                    'WARNING', driverId, orderUuid || undefined);
+                  if (evalResult.evaluation?.autoBlocked) {
+                    await sendNotification('DRIVER_BLOCKED', 'Motorista Bloqueado', 
+                      `${evalResult.driver?.name || 'Motorista'} bloqueado. Risco: ${evalResult.evaluation?.riskAnalysis?.score?.toFixed(1)}`,
+                      'CRITICAL', driverId, orderUuid || undefined);
+                  } else if (evalResult.evaluation?.requiresManualApproval) {
+                    await sendNotification('APPROVAL_REQUIRED', 'Aprovação Necessária',
+                      `${evalResult.driver?.name || 'Motorista'} requer aprovação. ${evalResult.evaluation?.recommendation}`,
+                      'WARNING', driverId, orderUuid || undefined);
+                  }
+                } catch (parseError) {
+                  logger.error(`[Webhook] Failed to parse evaluation: ${parseError}`);
                 }
-              } catch (parseError) {
-                logger.error(`[Webhook] Failed to parse evaluation: ${parseError}`);
+              } else {
+                logger.error(`[Webhook] Evaluation failed: ${evalResultText.substring(0, 500)}`);
               }
-            } else {
-              logger.error(`[Webhook] Evaluation failed: ${evalResultText.substring(0, 500)}`);
+            } catch (evalError) {
+              logger.error(`[Webhook] Evaluation request failed: ${evalError}`);
             }
-          } catch (evalError) {
-            logger.error(`[Webhook] Evaluation request failed: ${evalError}`);
+          } else {
+            logger.log(`[Webhook] Avaliacao automatica desligada pela flag driver_auto_evaluation.`);
           }
 
           // M1 (etapa 96 do plano de mensageria): briefing da atribuicao sai
