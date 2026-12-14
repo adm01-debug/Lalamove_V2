@@ -438,8 +438,8 @@
   - Evidência: /map já é redirect (App.tsx:191). Mas /dashboard continua rota completa duplicada (App.tsx:156) e foi posta NO MENU como 'Dashboard (alias)' (sidebar-config.ts:36) — o contrário do pedido; usePrefetch.ts:6 também lista /dashboard; saveRecentPage não filtra alias (breadcrumb-config.ts:97-104)
   - **Resolvido**: `ALIASES_DE_ROTA` em `route-config.ts`; `App.tsx` serve `/dashboard` como `<Navigate to="/" replace />`, o item saiu de `sidebar-config.ts`, `usePrefetch.ts` perdeu a entrada e `saveRecentPage` canoniza o alias antes de gravar. Prova: `tituloDaPagina.test.ts` e `ProtectedRoute.test.tsx` ajustados ao contrato.
 - **[media] Sidebar destaca a cadeia inteira** — ids: UX-050
-  - Evidência: Sidebar.tsx:37 e MobileSidebar.tsx:184-186 já usam `matchPath({ path, end: false })` e abrem a categoria ativa (Sidebar.tsx:40) — N16 resolvido via etapa 54 do FRONTEND_190; falta ancestrais por parent (ex.: /alert-configurations não acende /alerts) e e2e
-  - Falta: Ativo por ancestors da config + e2e /reports/advanced
+  - Evidência: `route-config.ts` declara `PAIS_FORA_DO_PREFIXO` (`/alert-configurations → /alerts`) e expõe `cadeiaDeAncestrais()`; `Sidebar.tsx` e `MobileSidebar.tsx` destacam a cadeia (`bg-secondary/40`) mantendo `aria-current="page"` só na rota atual. Categoria abre quando há ancestral ativo.
+  - **Resolvido**: PR #1026, com 4 testes novos (`Sidebar.ancestrais.test.tsx` renderizando desktop e mobile + `route-config.test.ts`).
 - **[media] Landmarks corretos e únicos** — ids: UX-104
   - Evidência: os três `<nav>` já estavam nomeados (`MobileBottomNav.tsx` "Navegação inferior", `Sidebar.tsx` "Navegação principal", `MobileSidebar.tsx` "Navegação principal (mobile)"), o `aria-expanded` inválido saiu do `<aside>` e foi para o `<Button>` que recolhe o menu, e o `<aside>` tem `aria-label`.
   - **Resolvido**: removido o `role="main"` redundante do `<main id="main-content">` em `AppLayout.tsx` — um `<main>` já é landmark por si, e dois papéis no mesmo elemento confundem o leitor de tela. Prova: 61 testes de `src/components/layout` e `src/pages/__tests__` verdes; lint-ratchet 111/0 novas.
