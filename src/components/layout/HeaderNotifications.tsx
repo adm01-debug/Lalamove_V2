@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Bell, CheckCircle, Clock, ChevronRight, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +17,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
  * a busca e o menu do usuario ficam parados.
  */
 export function HeaderNotifications() {
-  const navigate = useNavigate();
   const { data: alerts = [], isLoading: alertsLoading } = useActiveAlerts();
   const { dismissMutation, restoreMutation, markAsReadMutation, markAsUnreadMutation } = useAlertActions();
 
@@ -187,13 +186,15 @@ export function HeaderNotifications() {
           {/* Footer */}
           {alerts.length > 0 && (
             <div className="p-3 border-t border-border/30 bg-gradient-to-r from-secondary/30 to-secondary/10">
-              <Button 
-                variant="ghost" 
+              <Button
+                asChild
+                variant="ghost"
                 className="w-full justify-between text-sm text-muted-foreground hover:text-foreground"
-                onClick={() => navigate('/alerts')}
               >
-                Ver todos os alertas
-                <ChevronRight className="w-4 h-4" />
+                <Link to="/alerts">
+                  Ver todos os alertas
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
               </Button>
             </div>
           )}
