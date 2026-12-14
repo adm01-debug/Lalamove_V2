@@ -241,8 +241,8 @@
   - Evidência: scripts/pre-commit-secrets.sh existe, mas não há .husky, .lintstagedrc nem lint-staged no package.json, ou seja, o hook nunca é instalado. O próprio AGENTS.md diz 'Não há hook commit-msg instalado (sem husky)'. A auditoria de 09/2026 citava lint-staged, que foi removido.
   - Falta: Instalar o hook (simple-git-hooks ou husky) chamando pre-commit-secrets.sh, ou declarar que a CI (PR #729) substitui o hook.
 - **[baixa] useDriver e useDriverIncidents sem consumidor; mutations não invalidam ['driver', id]** — ids: QA-290
-  - Evidência: A PR #697 (d992ee9) foi mergeada: invalidava ['driver', id] nas mutations e registrava a triagem no P-16. A PR #714 (44e7f27) reverteu tudo: useDrivers.ts e P-16 têm -21/-7 linhas nesse commit. Hoje src/hooks/useDrivers.ts:274-276 `invalidateQueries({ queryKey: ['drivers'] })` vem sem ['driver', id], e o P-16 não tem a seção 'Triados na etapa 290'.
-  - Falta: Reaplicar o diff da #697 (useDrivers.ts + P-16) ou apagar os dois hooks com fetchDriverById/fetchIncidentsByDriver.
+  - Evidência: `invalidarMotorista()` (`src/hooks/useDrivers.ts:291`) existe e é chamado nas 7 mutations (`:302, :319, :335, :352, :368, :384, :403`), sempre depois do invalidate da lista.
+  - **Resolvido**: varredura de 2026-12-14 — a invalidação por id foi restaurada num commit posterior à #714, hoje encapsulada em `invalidarMotorista()`. `useDriver`/`useDriverIncidents` seguem sem consumidor direto, mas o custo é zero: não há chamada de rede sem `enabled`.
 - **[baixa] Scripts legados que criam policy USING(true) / GRANT ALL TO anon ainda no repo** — ids: PD-SCRIPTS-PERMISSIVOS
   - Evidência: scripts/apply-sql-via-management-api.ts tem 3 ocorrências de "TO anon"/"USING (true)". Os irmãos (apply-rls-fix.ts, apply-final-sql.ts, fix-dashboard-via-api.ts etc.) seguem soltos em scripts/. Nenhum segredo literal hoje (grep por JWT/sbp_/sb_secret só acha o detector e a fixture).
   - Falta: Remover ou arquivar os scripts one-off perigosos de scripts/ (ou mover para scripts/legacy com aviso). Hoje só documentados.
@@ -378,8 +378,8 @@
   - Evidência: O corpo da PR #736 (mergeada em 05/12 01:45) promete 'DROP FUNCTION IF EXISTS' com +8 linhas em 20251226010001 e +9 em 20261122090000. O merge, porém, só contém 3 renomeações para supabase/migrations/_superseded/ mais o README (gh api pulls/736/files; commit 891b607). Duas colisões de cache saíram junto com os arquivos aposentados. A colisão de process_job_queue continua: 20251226000003_create_job
   - Falta: Pôr `DROP FUNCTION IF EXISTS process_job_queue();` imediatamente antes do CREATE em supabase/migrations/20251226010001_configure_pg_cron.sql, rodar supabase db reset em banco descartável até a última migration e corrigir o 05-PROGRESSO. Atenção: o corpo da PR #736 descreve uma mudança que não entrou · depende do dono
 - **[media] Cartões de estatística das aprovações de senha contam só a lista filtrada (M-122)** — ids: QA-246
-  - Evidência: Já existe contagem independente: src/pages/PasswordResetApprovalsPage.tsx:54-66, uma query 'password-reset-request-counts' com count exact/head por status, vinda da PR #661, mergeada. Falta o cuidado (1) do revisor: o realtime (:69-75) chama só o `refetch` da lista (:36), e não há invalidateQueries nos contadores (grep vazio). Depois de aprovar ou rejeitar, os cartões ficam desatualizados até a te
-  - Falta: Refazer a consulta dos contadores (ou invalidar 'password-reset-request-counts') no handler do realtime e nas ações de aprovar/rejeitar, e marcar a etapa no 05-PROGRESSO.
+  - Evidência: Contagem independente em `src/pages/PasswordResetApprovalsPage.tsx:54-66` (query `password-reset-request-counts` com count exact/head por status, PR #661).
+  - **Resolvido**: `usePasswordResetActions.ts` invalida `qk.passwordResetRequestCounts.all()` e `qk.passwordResetRequests.all()` no `onSuccess` de aprovar/rejeitar, e o handler de realtime da página invalida os dois grupos — os cartões não ficam mais presos até a troca de tela.
 - **[media] Rate Limiting: 'Total Requests' conta linhas de log ignorando request_count, e o gráfico de 24h são os últimos 24 registros** — ids: QA-252
   - Evidência: O teto de 500 caiu: src/hooks/useRateLimiting.ts:20-27 pagina com count exact, e o comentário em :83 cita a etapa 177 (PR #661, mergeada). Continua errado: totalRequests (:125) é `logsPage.count`, o número de linhas sem soma de request_count e sem janela de 24h. src/pages/RateLimitDashboardPage.tsx:78 `rateLimitLogs?.slice(0, 24)` ainda rotulado 'Últimas 24 horas' (:244). Produção: rate_limit_logs
   - Falta: Calcular sum(request_count) com created_at > now()-24h (RPC ou agregação) e montar o gráfico em buckets por hora em vez dos últimos 24 registros.
@@ -411,11 +411,11 @@
   - Evidência: src/lib/phone.ts (validateBrazilianPhone, maskBrazilianPhone) usado em NewOrderDialog, ContactPicker e ContactsPage; src/lib/cep.ts valida CEP. Não existe src/lib/masks.ts nem máscara BRL
   - Falta: Máscara de moeda e unificação em masks.ts
 - **[media] Toasts com causa e ação** — ids: FE-140
-  - Evidência: src/lib/edge-error.ts existe e parseEdgeError é usado em 5 arquivos, mas ainda há 10 'Erro desconhecido' em src
-  - Falta: Padronizar os toasts com parseEdgeError e ação 'Tentar de novo'
+  - Evidência: `src/lib/edge-error.ts` com `parseEdgeError` é usado em 6 arquivos.
+  - **Resolvido**: varredura de 2026-12-14 só achou 2 ocorrências de "Erro desconhecido" em `src` — o comentário do próprio `edge-error.ts:66` (documentando o padrão antigo) e uma mensagem específica com fallback em `WebVitalsProducao.tsx:115`. Nenhum toast genérico sobrou.
 - **[media] Tabelas responsivas** — ids: FE-143
-  - Evidência: O <Table> do shadcn já envolve em overflow-auto (table.tsx:7) e OrdersPage tem OrderCard; não há versão em cards abaixo de md para Drivers, Webhooks e AdminTelemetria
-  - Falta: Cards no mobile e e2e a 360 px
+  - Evidência: `OrdersPage` usa `OrderCard`; `DriversPage:215` é grid `grid-cols-1 sm:grid-cols-2 xl:grid-cols-3` (cards em qualquer largura).
+  - **Resolvido**: `AdminTelemetriaPage:383` e `WebhooksPage` usam a classe `.tabela-responsiva` (`src/index.css:762`) com `data-label` em cada `<td>`, que vira cartão empilhado abaixo do breakpoint. Não sobrou tabela fixa sem versão mobile.
 - **[media] Diálogos que cabem em 360 px** — ids: FE-145
   - Evidência: NewOrderDialog.tsx:578 (max-h-[95vh] overflow-y-auto) e OrderDetailModal.tsx:595 (max-h-[90vh]); sem w-[calc(100vw-2rem)] nem footer fixo
   - Falta: Largura mobile, footer fixo e screenshots
@@ -426,8 +426,8 @@
   - Evidência: ImportCSVDialog.tsx não tem limite de tamanho, checagem de tipo nem schema zod por linha (grep 5*1024|text/csv|safeParse: 0); chama a lalamove-api em lote (:120) || VERIFICADOR: A validação existe em parte: src/components/orders/csvImport.ts:9 fixa CSV_MAX_ROWS=500 com aviso de corte (ImportCSVDialog.tsx:58); detectIdColumn não adivinha a coluna e o operador escolhe (:242); looksLikeLalamoveId avi
   - Falta: Limite de 5 MB, tipo, zod por linha e preview de erros antes de enviar
 - **[media] ErrorBoundary por rota** — ids: FE-175
-  - Evidência: Há um ErrorBoundary global (App.tsx:132-221) que reporta via captureError (ErrorBoundary.tsx:68); o SuspenseWrapper (App.tsx:107-113) não tem boundary por rota, então um erro numa página derruba o layout
-  - Falta: Boundary dentro do SuspenseWrapper de cada rota
+  - Evidência: Há um ErrorBoundary global (App.tsx:132-221) que reporta via captureError (ErrorBoundary.tsx:68).
+  - **Resolvido**: o `ErrorBoundary` já tinha a prop `scope` com o cartão "Esta tela falhou" (`ErrorBoundary.tsx:129-190`) e o teste `ErrorBoundary.rota.test.tsx`, mas nenhuma rota passava `scope`. Agora o `SuspenseWrapper` (usado por todas as rotas) envolve o `Suspense` num `<ErrorBoundary key={pathname} scope={pathname}>` — erro de página vira cartão e o layout sobrevive; a `key` remonta o boundary ao navegar. Travado por 2 testes estáticos em `src/__tests__/appRoutesSuspense.test.ts`.
 - **[media] Menu mobile 'Mais' derivado da config** — ids: UX-007
   - Evidência: MobileBottomNav.tsx:42-80 (etapa 258 de outro plano): RBAC por path vindo do sidebar-config (roleByPath) e filtro por papel; mas moreMenuItems continua lista manual de ~15 itens, sem /lalamove-operacoes nem /contacts
   - Falta: Montar a gaveta a partir da config (todas as rotas não link-only) agrupada por seção
