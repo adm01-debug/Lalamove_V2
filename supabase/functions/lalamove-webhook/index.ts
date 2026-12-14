@@ -707,54 +707,23 @@ serve(async (req) => {
           // esta desligada em producao; sem esta leitura o webhook avaliava
           // sempre e a flag nao decidia nada. Sem linha na tabela = avalia
           // (mesmo default do seed da migration 20260513180430).
+          // AI-B19/DT-06: a avaliacao sai pela fila, nao por fetch sincrono —
+          // `evaluate-driver` lento fazia a Lalamove reenviar o evento.
           const avaliaAutomaticamente = await driverAutoEvaluationEnabled(supabase);
           if (avaliaAutomaticamente) {
-            logger.log(`[Webhook] Starting driver evaluation...`);
-            const evalStartTime = Date.now();
-          
-            try {
-              const evalResponse = await fetch(
-                `${Deno.env.get("SUPABASE_URL")}/functions/v1/evaluate-driver`,
-                {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}` },
-                  body: JSON.stringify({ driverId, orderId: orderUuid, driverName: driverData.driverName }),
-                }
-              );
-            
-              const evalDuration = Date.now() - evalStartTime;
-              const evalResultText = await evalResponse.text();
-              logger.log(`[Webhook] Evaluation completed in ${evalDuration}ms (HTTP ${evalResponse.status})`);
-            
-              if (evalResponse.ok) {
-                try {
-                  const evalResult = JSON.parse(evalResultText);
-                  logger.log(`[Webhook] ===== EVALUATION: ${evalResult.driver?.name || 'Unknown'} =====`);
-                  logger.log(`[Webhook] Approved: ${evalResult.evaluation?.approved}, Score: ${evalResult.evaluation?.riskAnalysis?.score?.toFixed(2)}, Level: ${evalResult.evaluation?.riskAnalysis?.level}`);
-                
-                  if (evalResult.evaluation?.riskAnalysis?.factors?.length > 0) {
-                    for (const factor of evalResult.evaluation.riskAnalysis.factors) {
-                      logger.log(`[Webhook]   - ${factor.name}: ${factor.score?.toFixed(2)} (weight: ${factor.weight})`);
-                    }
-                  }
-                
-                  if (evalResult.evaluation?.autoBlocked) {
-                    await sendNotification('DRIVER_BLOCKED', 'Motorista Bloqueado', 
-                      `${evalResult.driver?.name || 'Motorista'} bloqueado. Risco: ${evalResult.evaluation?.riskAnalysis?.score?.toFixed(1)}`,
-                      'CRITICAL', driverId, orderUuid || undefined);
-                  } else if (evalResult.evaluation?.requiresManualApproval) {
-                    await sendNotification('APPROVAL_REQUIRED', 'Aprovação Necessária',
-                      `${evalResult.driver?.name || 'Motorista'} requer aprovação. ${evalResult.evaluation?.recommendation}`,
-                      'WARNING', driverId, orderUuid || undefined);
-                  }
-                } catch (parseError) {
-                  logger.error(`[Webhook] Failed to parse evaluation: ${parseError}`);
-                }
-              } else {
-                logger.error(`[Webhook] Evaluation failed: ${evalResultText.substring(0, 500)}`);
-              }
-            } catch (evalError) {
-              logger.error(`[Webhook] Evaluation request failed: ${evalError}`);
+            const { error: evalQueueError } = await supabase.rpc('add_job', {
+              p_type: 'evaluation',
+              p_payload: { driverId, orderId: orderUuid, driverName: driverData.driverName },
+              // Prioridade 3: acima do geo (2), abaixo da notificacao (5).
+              p_priority: 3,
+              p_max_attempts: 3,
+              p_dedup_key: `evaluation:${driverId}:${orderUuid ?? 'sem-pedido'}`,
+              p_metadata: { source: 'lalamove-webhook', event: eventType },
+            });
+            if (evalQueueError) {
+              logger.error(`[Webhook] Falha ao enfileirar avaliacao do motorista ${driverId}:`, evalQueueError);
+            } else {
+              logger.log(`[Webhook] Avaliacao do motorista ${driverId} enfileirada`);
             }
           } else {
             logger.log(`[Webhook] Avaliacao automatica desligada pela flag driver_auto_evaluation.`);
