@@ -1248,8 +1248,9 @@
   - Evidência: n8n/workflows/f01-cotacao.json e f02-pedido.json ainda chamam rest.lalamove.com direto (1 ocorrência cada) e assinam HMAC (n8n/README.md). O f03-rastreamento.json ainda usa x-llm-signature e os eventos ORDER_ACCEPTED/DRIVER_ARRIVED.
   - Falta: Reescrever os flows para chamar a lalamove-api com JWT de serviço.
 - **[alta] driverId local (UUID) enviado à Lalamove e à UAPI como driverId/driver_fid** — ids: AI-B27
-  - Evidência: src/hooks/useRecentOrders.ts:69 faz driverId = order.driver_id (UUID de drivers). Esse UUID é enviado em change-driver (OrderDetailModal.tsx:326-328) e como driverFid na frota (:142). O comentário em :133-134 diz que os IDs são iguais (falso, segundo o doc). A coluna driver_lalamove_id existe, mas não é mapeada no front.
-  - Falta: Mapear driver_lalamove_id/drivers.lalamove_id; esconder a frota até haver driver_fid.
+  - Evidência: `useRecentOrders.ts` trazia só `drivers (name, phone)`; `ChangeDriverBox.tsx` mandava `driverId: c.order.driverId` (UUID de `drivers.id`) ao action `change-driver` da edge `lalamove-api`, e `useOrderActionsController.ts` mandava `driverFid: order.driverId` à UAPI de favoritos/bloqueados. `drivers.lalamove_id` é o único identificador que a Lalamove/UAPI reconhecem (`UapiFleetPanel.tsx:35,80` usa `driver.driver_fid`; `useDrivers.ts:37` já lê `lalamove_id`).
+  - **Resolvido**: PR #1036 (`claude/fix-driver-lalamove-id-261214-0245`): `Order.driverLalamoveId`, join de `useRecentOrders` com `lalamove_id` nas duas queries, `ChangeDriverBox` e `useOrderActionsController` passam `driverLalamoveId`, `FleetActionsBox` só renderiza com ele. `npx tsc --noEmit` limpo e `vitest` 44/44 em `src/components/orders/orderDetail` + `useRecentOrders`.
+  - Falta: NÃO VERIFICADO contra a v3/UAPI reais (exige pedido ativo em produção). A PR #1036 está aberta e o CI espera o runner voltar.
 - **[alta] Teste de restore mensal** — ids: SC-16
   - Evidência: Nenhum doc ou script de restore drill (grep restore/PITR em docs sem procedimento). A auditoria de 09/2026 já apontava 'sem DR testado'.
   - Falta: Procedimento documentado e um restore de teste num projeto descartável. · depende do dono
