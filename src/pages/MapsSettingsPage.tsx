@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  ArrowLeft,
   Layers,
   ShieldAlert,
   Zap,
@@ -17,6 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
 import { QueryState } from '@/components/ui/query-state';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 import { fmtMoney, providerLabel } from './mapsSettings/constantes';
 import { formatDateTime } from '@/lib/format';
@@ -76,22 +76,19 @@ export default function MapsSettingsPage() {
 
   return (
     <div className="container mx-auto py-6 space-y-6">
-      <div className="flex items-center gap-3">
-        <Button variant="ghost" size="sm" onClick={pedirSaida}>
-          <ArrowLeft className="w-4 h-4 mr-1" /> Configurações
-        </Button>
-        <div>
-          <h1 className="text-2xl font-bold">Provedores de mapa</h1>
-          <p className="text-sm text-muted-foreground">
-            Escolha qual serviço de mapa e endereço o sistema usa. A troca vale imediatamente, sem deploy.
-          </p>
-          {!canWrite && (
+      <PageHeader
+        titulo="Provedores de mapa"
+        voltarRotulo="Configurações"
+        onVoltar={pedirSaida}
+        descricao="Escolha qual serviço de mapa e endereço o sistema usa. A troca vale imediatamente, sem deploy."
+        aviso={
+          !canWrite ? (
             <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
               Você está em modo leitura: só o administrador pode trocar provedor e editar tetos de orçamento.
             </p>
-          )}
-        </div>
-      </div>
+          ) : null
+        }
+      />
 
       {/* Saúde e orçamento por provedor */}
       {geoFailed && <QueryState isError error={geoError} onRetry={retryGeo} />}
