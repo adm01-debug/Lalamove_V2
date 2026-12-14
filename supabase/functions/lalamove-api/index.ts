@@ -19,6 +19,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { checkNetworkAccess, mensagemDeRecusa } from "../_shared/networkGuard.ts";
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
@@ -782,6 +783,23 @@ serve(async (req) => {
     if (papeisAceitos && !chamadorServico) {
       const authCheck = await requireRole(req, papeisAceitos, corsFor(req));
       if (authCheck.error) return authCheck.error;
+    }
+
+    // QA-143 (A-058): ate aqui `ip_whitelist` e `geo_blocks` eram telas que nada
+    // aplicava — IP fora da lista criava pedido pago. A guarda roda depois do
+    // papel (nao gasta um round-trip com quem ja foi barrado) e antes da acao.
+    // Fail-open deliberado dentro de `checkNetworkAccess`: falha da RPC nao pode
+    // derrubar a operacao inteira.
+    if (!chamadorServico) {
+      const acesso = await checkNetworkAccess(supabase, req.headers, {
+        log: (msg, meta) => console.warn(msg, JSON.stringify(meta)),
+      });
+      if (!acesso.allowed) {
+        return new Response(
+          JSON.stringify({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }),
+          { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+        );
+      }
     }
 
     let result: ApiResult;

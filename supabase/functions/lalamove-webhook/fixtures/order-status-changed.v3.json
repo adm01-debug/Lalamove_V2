@@ -1,0 +1,17 @@
+{
+  "_nota": "Formato da v3 (etapa 068): nao ha evento especifico por status, tudo vem como ORDER_STATUS_CHANGED com o status dentro de data.order.status.",
+  "apiVersion": "v3",
+  "eventId": "evt_01HZX0000000000000000000A2",
+  "event": "ORDER_STATUS_CHANGED",
+  "orderId": "3372194820221000001",
+  "timestamp": "2026-12-14T11:40:05.000Z",
+  "data": {
+    "status": "PICKED_UP",
+    "previousStatus": "ON_GOING",
+    "order": {
+      "orderId": "3372194820221000001",
+      "status": "PICKED_UP",
+      "stopIndex": 0
+    }
+  }
+}
