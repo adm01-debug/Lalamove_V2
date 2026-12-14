@@ -10,6 +10,7 @@ import { useState, useEffect } from 'react';
 import { BackButton } from '@/components/ui/back-button';
 import { getHighestRole } from '@/lib/roles';
 import { buildVisibleCategories, menuCategories } from '@/components/layout/sidebar-config';
+import { cadeiaDeAncestrais } from '@/routes/route-config';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
@@ -57,6 +58,9 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
     if (path === '/') return location.pathname === '/';
     return matchPath({ path, end: false }, location.pathname) !== null;
   };
+  // UX-050: pais declarados (ex.: /alerts quando se esta em /alert-configurations).
+  const ancestraisAtivos = new Set(cadeiaDeAncestrais(location.pathname));
+  const isAncestral = (path: string) => !isActive(path) && ancestraisAtivos.has(path);
 
   const toggleCategory = (categoryId: string) => {
     setOpenCategories(prev => 
@@ -95,7 +99,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
           <nav aria-label="Navegação principal (mobile)" className="p-3 space-y-1">
             {filteredCategories.map((category) => {
               const isOpen = openCategories.includes(category.id);
-              const hasActiveItem = category.items.some(item => isActive(item.path));
+              const hasActiveItem = category.items.some(item => isActive(item.path) || isAncestral(item.path));
               const CategoryIcon = category.icon;
 
               return (
@@ -124,6 +128,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                     >
                       {category.items.map((item) => {
                         const active = isActive(item.path);
+                        const ancestral = isAncestral(item.path);
                         const badgeCount = getBadgeCount(item.badgeType);
                         const showBadge = badgeCount > 0;
 
@@ -132,11 +137,14 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                             key={item.id}
                             to={item.path}
                             onClick={() => handleNavigation(item.path)}
+                            aria-current={active ? 'page' : undefined}
                             className={cn(
                               "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all touch-manipulation min-h-[44px]",
-                              active 
-                                ? "bg-primary/15 text-primary" 
-                                : "text-muted-foreground active:bg-secondary/70"
+                              active
+                                ? "bg-primary/15 text-primary"
+                                : ancestral
+                                  ? "bg-secondary/40 text-foreground"
+                                  : "text-muted-foreground active:bg-secondary/70"
                             )}
                           >
                             {active && (
