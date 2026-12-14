@@ -29,13 +29,13 @@
   - Falta: Corrigir ou isolar os 2 testes do external-db-bridge que rodam contra a produção. Trocar a frase de estado do AGENTS.md:87-88 pelo comando que mede o estado.
   - **Em correcao em 11/12/2026:** PR #918 torna opt-in os 6 testes de integracao do `external-db-bridge` (`EXTERNAL_DB_INTEGRATION=1` para rodar contra o deploy) e troca a frase de estado do `AGENTS.md:87-88` pelo comando que mede. Medido em producao: o 401 responde corpo vazio, e o assert exigia `unauthorized`/`error` no corpo — a falha era deriva do deploy, nao regressao.
 - **[alta] Edge zapp-callback autenticada por HMAC** — ids: MSG-096
-  - Evidência: A edge zapp-callback está deployada na produção com verify_jwt=true (list_edge_functions, v32), e supabase/config.toml não tem [functions.zapp-callback] com verify_jwt=false, ao contrário do lalamove-webhook (config.toml:52-53). Assim o gateway recusa (401) um callback autenticado só por HMAC antes de o código rodar. Se o Zapp manda Bearer com a anon key: NÃO VERIFICADO.
-  - Falta: Adicionar [functions.zapp-callback] verify_jwt=false no config.toml, redeployar e confirmar com um callback real assinado.
-  - **Em correcao em 11/12/2026:** PR #917 adiciona `[functions.zapp-callback] verify_jwt = false` em `supabase/config.toml`. Falta o redeploy da edge (verify_jwt=true hoje, v44) — o valor so muda no gateway depois disso.
+  - Evidência: `config.toml:146-147` declara `[functions.zapp-callback]` com `verify_jwt = false` e o comentário de que a verificação é HMAC no corpo.
+  - **Resolvido**: `zapp-callback/index.ts:21` importa `verifyCallbackSignature` de `security.ts`, exige o header `x-zapp-signature` (`:76`) e devolve 401 sem detalhe do motivo (`:51`, `:82`). O segredo vem de `ZAPP_CALLBACK_SECRET` (`:36`).
+  - Falta: nada neste item.
 - **[alta] Janela anti-replay do webhook de 24 h (retentativas da Lalamove)** — ids: AI-B20
-  - Evidência: supabase/functions/lalamove-webhook/index.ts:132 continua com WEBHOOK_MAX_AGE_MS = 5*60*1000, e :280-306 deixou o frescor OBRIGATÓRIO (etapa 049) devolvendo 409 REPLAY_REJECTED. Isso contraria o plano: retentativa legítima com mais de 5 min é recusada, e a Lalamove desativa a URL depois de 10 falhas.
-  - Falta: Aceitar até 24 h quando a assinatura confere e o eventId é inédito (deduplicar por eventId), em vez de recusar pela idade.
-  - **Em correcao em 11/12/2026:** a janela de 5 min confirma-se como divergencia do plano e risco de desativacao da URL pela Lalamove (10 falhas). A janela de 24 h com dedupe por eventId esta sendo implementada em PR propria.
+  - Evidência: `lalamove-webhook/index.ts:92` recusava entrega com mais de 5 min, o que derruba retentativa legítima da Lalamove e leva à desativação da URL após 10 falhas.
+  - **Resolvido**: `WEBHOOK_MAX_AGE_MS` agora é `24 * 60 * 60 * 1000` (`index.ts:82`) e a deduplicação usa `eventIdentity`/`dedupeKey` chaveando por `eventId` (`:102-127`, `:372`) — a retentativa com `timestamp` novo cai na mesma chave e não duplica efeito.
+  - Falta: nada neste item.
 - **[alta] requireAdmin em refresh-token e bulk-import do lalamove-uapi** — ids: AI-B9
   - Evidência: As duas ações administrativas do `lalamove-uapi` passaram a exigir papel `admin`.
   - **Resolvido**: `lalamove-uapi/index.ts:1086` barra `bulk-import` e `:1100` barra `refresh-token` com `requireRole(req, ['admin'], corsFor(req))`, o mesmo guarda das ações `set-token` e `token-status`. O `requireRole` de `_shared/auth.ts` é importado em `:13`.
