@@ -14,6 +14,8 @@ const PAGINAS = [
   'RolesPage.tsx',
   'UserPreferencesPage.tsx',
   'ApprovalsPage.tsx',
+  'RateLimitDashboardPage.tsx',
+  'AdvancedReportsPage.tsx',
 ];
 
 function fonte(pagina: string): string {
