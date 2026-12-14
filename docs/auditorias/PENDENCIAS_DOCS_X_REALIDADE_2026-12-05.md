@@ -74,6 +74,7 @@
 - **[media] Preferências de acessibilidade (reduzir animações etc.) só aplicadas com a tela de preferências aberta** — ids: QA-154, UX-075
   - Evidência: A PR #639 foi mergeada e criou src/hooks/useAccessibilitySettings.ts com as regras CSS em src/index.css:784-826. Só que `applyAccessibility` (useAccessibilitySettings.ts:44-53) roda apenas dentro do useEffect do hook (:58), e o hook só é usado em src/pages/UserPreferencesPage.tsx:45. Nada aplica a preferência salva na abertura do app: `getAccessibilitySettings` não tem chamador fora do hook; main.
   - Falta: Aplicar as preferências salvas na abertura do app: chamar applyAccessibility(getAccessibilitySettings()) em src/main.tsx ou montar o hook em AppLayout.tsx. Depois, teste de recarga em outra rota.
+  - **Resolvido (PR #1055)**: `applyAccessibility` passou a ser exportada e, sem argumento, lê o que está salvo (`getAccessibilitySettings()`); `src/main.tsx` chama `applyAccessibility()` antes de `createRoot`, então o primeiro paint nasce com a preferência. Coberto por `src/hooks/__tests__/useAccessibilitySettings.test.tsx` (5 casos, incluindo a guarda de que `main.tsx` chama antes de `createRoot`).
 - **[media] E2E/Playwright do pedido com autocomplete Mapbox e rota no mapa** — ids: MB-044, MB-085
   - Evidência: e2e/new-order-autocomplete.e2e.ts:64 e e2e/autocomplete.e2e.ts:50 fazem test.skip(!session). A sessão vem de LOVABLE_BROWSER_SUPABASE_SESSION_JSON (e2e/helpers/auth.ts:19-20), que o job E2E do ci.yml:66-70 não define. Os specs são pulados sempre na CI, então 'CI verde' não prova nada.
   - Falta: Injetar uma sessão de teste (secret de CI) no job E2E, ou um mock do geo-gateway, para os specs rodarem de fato. · depende do dono
@@ -97,7 +98,8 @@
   - Falta: Contar incidentes por motorista no banco (RPC com GROUP BY ou count exact por motorista) em vez de ler linhas. Paginar ou agregar orders e drivers em useReportData. Ajustar o teto do aviso ao max_rows real (1000).
 - **[media] Prazo (timeout) em todas as chamadas a terceiros nos 9 arquivos de integração** — ids: QA-183
   - Evidência: Quase tudo recebeu prazo: geo-gateway providers via comPrazo, route-analyzer, geo-admin e bitrix24-process-queue. Mas supabase/functions/bitrix24-sync/index.ts:406-413 (crm.deal.list) continua com fetch sem signal; os únicos AbortSignal.timeout do arquivo estão em :119, :313 e :333. Fora da lista da etapa, também ficaram sem prazo rotate-tokens/index.ts:142, llm-wh/index.ts:73 e lalamove-webhook/i
-  - Falta: Colocar signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS) no fetch de bitrix24-sync/index.ts:406. Avaliar também rotate-tokens:142, llm-wh:73 e lalamove-webhook:597.
+  - **Resolvido (PR #1056)**: os cinco pontos que faltavam receberam prazo — `bitrix24-sync/index.ts` no `crm.deal.list`, `rotate-tokens/index.ts` no refresh do token, `llm-wh/index.ts` no encaminhamento ao `lalamove-webhook`, e `lalamove-webhook/index.ts` no `send-notification` (`TIMEOUT_CURTO_MS`) e no `evaluate-driver` (`TIMEOUT_MEDIO_MS`). Além disso entrou uma guarda estática, `supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts`, que conta `await fetch(` e `signal:` nos quatro arquivos e falha se algum fetch voltar a nascer sem prazo. Verificado: `deno check` nos 4 arquivos = 0 erro; `deno test` da guarda + `httpTimeout.test.ts` = **5 passed / 0 failed**.
+  - Falta: nada neste item.
 - **[media] useSLAMetrics recria o canal realtime a cada render** — ids: QA-223
   - Evidência: src/hooks/useSLAMetrics.ts:197-199 continua `const handleUpdate = useCallback(() => { query.refetch(); }, [query]);`, que é exatamente a causa citada no título (handleUpdate depende do objeto da query). O resultado de useQuery muda de identidade a cada atualização (refetchInterval de 15 s), e useSLAMetricsRealtime (useRealtimeSubscriptions.ts:408-433, deps [onUpdate]) refaz o canal. O corpo da PR 
   - Falta: Trocar a dependência por query.refetch (estável) ou queryClient.invalidateQueries({queryKey:['sla-metrics']}); confirmar pelo log '[SLARealtime] Setting up' uma vez por montagem e corrigir a marcação no 05-PROGRESSO.
@@ -1341,7 +1343,8 @@
   - Falta: Resolver a parada antes do UPDATE (por stop_index, ou por stop_id quando ele vier) e, sem linha única, não gravar e deixar log. Cobrir também o upsert em lalamove_stop_proofs (:817). Preencher stop_id na criação das paradas, senão o fallback por stop_id não funciona.
 - **[media] Tema agendado só funciona com a tela de preferências aberta: dois hooks de tema com chaves diferentes (M-119)** — ids: QA-243
   - Evidência: src/hooks/useTheme.ts:7 THEME_KEY='lalamove-guardian-theme' não tem modo 'scheduled'. src/hooks/useScheduledTheme.ts:4/:27/:126 usa a chave 'theme-settings'. src/pages/UserPreferencesPage.tsx:41 ainda consome useScheduledTheme.
-  - Falta: Unificar em useTheme (modo scheduled mais isInDarkModeSchedule, migrando o JSON de theme-settings), reexportar useScheduledTheme e fazer UserPreferencesPage usar o hook global. Manter o `theme` que o sonner.tsx usa e o atalho Ctrl+Shift+T.
+  - **Resolvido**: a unificação já está na árvore. `src/hooks/useTheme.ts:36-46` é a **fonte única** do tema: o comentário da etapa 243 registra a chave antiga (`lalamove-guardian-theme`) e a legada (`theme-settings`), lê o estado por `lerThemeState()` (`themeSettings.ts`) e reexporta `isInDarkModeSchedule` em `:20`. `src/hooks/useScheduledTheme.ts:6` virou `export { useTheme as useScheduledTheme, ... } from './useTheme'`, e `UserPreferencesPage.tsx:16` consome esse reexport — ou seja, a tela edita o mesmo estado global, e sair dela não devolve o tema ao anterior. O `theme` que o sonner usa e o atalho Ctrl+Shift+T continuam no mesmo hook.
+  - Falta: nada neste item.
 - **[media] Erro do Bitrix24 chega em HTTP 200 e é contado como sucesso em três pontos (M-120)** — ids: QA-244
   - Evidência: supabase/functions/send-notification/index.ts:1531-1536 só testa `!response.ok` e devolve `{ success: true }` sem ler `result`/`error`. supabase/functions/bitrix24-sync/index.ts:361-362 `success: true, deal_updated: updateResult.result`. bitrix24-process-queue/index.ts:304 faz `processed++` mesmo quando o sync_status foi marcado como erro.
   - Falta: Ler o JSON da resposta nos três pontos e devolver success:false com error_description truncado, sem registrar no log a URL com o token. Contar como erro em process-queue quando não houver updateResult.result.
@@ -1581,7 +1584,8 @@
   - Falta: Handlers por rota ou retirar do guia os atalhos sem handler
 - **[media] MapsSettingsPage sem cabeçalho concorrente e com guarda** — ids: UX-137
   - Evidência: Ainda tem <Link to="/settings"> próprio (MapsSettingsPage.tsx:381) e <h1> próprio (:386); PageHeader não existe em src
-  - Falta: Migrar para PageHeader (etapa 79/80) e guarda de saída
+  - **Resolvido (PR #1054)**: `src/components/layout/PageHeader.tsx` (novo) virou o cabeçalho padrão de página — `titulo` (o único `<h1>`), `descricao`, `voltarRotulo`+`onVoltar`, `aviso` e `acoes`. `MapsSettingsPage.tsx` passou a usá-lo e mantém `pedirSaida`, que abre `ConfirmarDescarte` com dado não salvo; a guarda de saída já existia (`useDirtyTracker`/`useGuardDeSaida` são importados no arquivo). Coberto por `PageHeader.test.tsx` (4 casos).
+  - Falta: nada neste item.
 - **[media] Troca de motorista com confirmação específica** — ids: UX-138
   - Evidência: OrderDetailModal.tsx:325 continua confirm('Confirmar solicitação de troca de motorista?') sem pedido/motorista/taxa
   - Falta: AlertDialog com pedido, motorista, placa e aviso de taxa
