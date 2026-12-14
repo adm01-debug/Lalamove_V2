@@ -84,6 +84,11 @@ export async function applyOrderStatusUpdate(
       }
 
       const updateData: Record<string, unknown> = { status: newStatus, updated_at: new Date().toISOString() };
+      // QA-126: `lalamove_status` guarda o status CRU da Lalamove e ficava sempre
+      // NULL porque o metadata so ia para o historico. Sem isto a coluna nao
+      // serve a mapeamentos (bitrix24_stage_mappings) nem a relatorios.
+      const cru = metadata?.lalamove_status;
+      if (typeof cru === 'string' && cru.length > 0) updateData.lalamove_status = cru;
       if (newStatus === 'COMPLETED') updateData.actual_delivery = new Date().toISOString();
       
       // UPDATE condicional: duas entregas concorrentes do mesmo pedido nao se
