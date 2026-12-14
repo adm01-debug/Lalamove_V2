@@ -7,6 +7,7 @@ import "./i18n";
 import { initWebVitals } from "./utils/webVitals";
 import { initErrorMonitoring } from "./services/errorMonitoring";
 import { ativarFontes } from "./lib/fontes";
+import { applyAccessibility } from "./hooks/useAccessibilitySettings";
 
 // Zod 4 monta os parsers com `new Function` para ir mais rápido. Com a CSP de
 // bloqueio ligada (script-src sem 'unsafe-eval') esse caminho é barrado e cada
@@ -27,6 +28,11 @@ initWebVitals({
 // Fontes: o stylesheet entra com media="print" e passa para "all" aqui —
 // sem handler inline, que a CSP (script-src 'self') bloquearia.
 ativarFontes();
+
+// Preferencias de acessibilidade salvas valem desde o primeiro paint: o efeito
+// do hook so roda com a tela de preferencias montada, entao sem esta chamada a
+// fonte grande e a reducao de animacao apareciam so ali dentro (QA-154).
+applyAccessibility();
 
 // Initialize runtime error monitoring
 const cleanupErrorMonitoring = initErrorMonitoring();
