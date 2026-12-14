@@ -38,7 +38,7 @@ import {
   type RecentPage,
   type FavoritePage,
 } from './breadcrumb-config';
-import { breadcrumbDoPath, destinoDeVoltar } from '@/routes/route-config';
+import { breadcrumbDoPath } from '@/routes/route-config';
 
 interface SmartBreadcrumbsProps {
   className?: string;
@@ -362,23 +362,11 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
     const currentPage = routeLabels[currentSegment]?.label || currentSegment;
     const currentSection = routeToSection[currentSegment];
     const sectionInfo = currentSection ? sectionConfig[currentSection] : null;
-    const parentPath = destinoDeVoltar(location.pathname, null);
     return (
       <nav
         aria-label="Navegação"
-        className={cn('flex items-center gap-2 animate-fade-in', className)}
+        className={cn('flex items-center gap-2', className)}
       >
-        <Button
-          asChild
-          variant="ghost"
-          size="icon"
-          aria-label="Voltar"
-          className="h-8 w-8 shrink-0"
-        >
-          <Link to={parentPath} aria-label="Voltar">
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
-        </Button>
         {sectionInfo && (
           <Badge variant="outline" className={cn('text-xs shrink-0', sectionInfo.color)}>
             {sectionInfo.label}
