@@ -30,7 +30,7 @@
 | `lalamove-gateway` | `alerts`, `lalamove_rate_limits`, `query_telemetry` |
 | `lalamove-token-refresh` | `alerts`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot` |
 | `lalamove-uapi` | `lalamove_orders`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `lalamove_uapi_statement_item` |
-| `lalamove-webhook` | `active_tracking`, `alerts`, `driver_locations`, `drivers`, `lalamove_order_replacements`, `lalamove_orders`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `tracking_events`, `webhook_events` |
+| `lalamove-webhook` | `active_tracking`, `alerts`, `driver_locations`, `drivers`, `feature_flags`, `lalamove_order_replacements`, `lalamove_orders`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `tracking_events`, `webhook_events` |
 | `llm-wh` | — |
 | `login-guard` | — |
 | `mcp-query` | `query_telemetry` |
@@ -76,6 +76,7 @@
 | `ext_empresas` | `singu-sync` |
 | `ext_fornecedores` | `singu-sync` |
 | `ext_transportadoras` | `singu-sync` |
+| `feature_flags` | `lalamove-webhook` |
 | `geo_budget` | `geo-gateway` |
 | `geo_cache` | `geo-gateway` |
 | `geo_defaults` | `job-worker`, `send-notification` |
