@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
@@ -51,19 +51,11 @@ export function useUserPreferences(): UseUserPreferencesRetorno {
     },
     select: (server) => {
       if (!server) return local;
-      // `select` roda a cada mudanca de cache (refetch, setQueryData, foco da
-      // janela) e nao pode escrever no localStorage: `local` e lido uma unica
-      // vez na montagem, entao depois que o usuario troca o tema ele ainda tem
-      // o valor antigo e a escrita desfazia a escolha. A gravacao no navegador
-      // fica no efeito abaixo, so quando o dado do servidor muda de verdade.
-      return mesclarPreferencias(local, server);
+      const mescladas = mesclarPreferencias(local, server);
+      aplicarPreferenciasNoNavegador(mescladas);
+      return mescladas;
     },
   });
-
-  const doServidor = consulta.data;
-  useEffect(() => {
-    if (doServidor) aplicarPreferenciasNoNavegador(doServidor);
-  }, [doServidor]);
 
   const mutacao = useMutation({
     mutationFn: async (proximas: UserPreferences) => {

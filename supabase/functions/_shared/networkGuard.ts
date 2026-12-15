@@ -124,12 +124,6 @@ export async function checkNetworkAccess(
         country,
         reason: acesso.reason,
       });
-      // A tela de bloqueio mostra "Tentativas" e "Ultima tentativa" por IP. Sem
-      // este registro o contador ficava em 0 para sempre. Fire-and-forget: conta
-      // tentativa e telemetria e nunca pode segurar nem derrubar a resposta.
-      if (acesso.reason === 'IP_BLOCKED' && ip) {
-        void Promise.resolve(client.rpc('record_blocked_attempt', { p_ip: ip })).catch(() => undefined);
-      }
     }
     return acesso;
   } catch (err) {
