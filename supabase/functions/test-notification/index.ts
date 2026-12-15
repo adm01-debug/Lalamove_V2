@@ -18,6 +18,7 @@ import {
   type WebhookLookupClient,
 } from "./webhook.ts";
 import { resolveDestino } from "./resolveDestino.ts";
+import { TIMEOUT_CURTO_MS, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";

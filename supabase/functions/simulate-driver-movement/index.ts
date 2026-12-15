@@ -279,7 +279,10 @@ serve(async (req) => {
         headers: {
           'Authorization': `Bearer ${supabaseKey}`,
           'Content-Type': 'application/json'
-        }
+        },
+        // Item 776: sem prazo, a funcao do outro lado travada prende a rodada
+        // inteira de posicoes (o lote vale mais que o alerta da rodada).
+        signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
       });
       const alertsResult = await alertsResponse.json();
       console.log('Alerts check result:', alertsResult);
