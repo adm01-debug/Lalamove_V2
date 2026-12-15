@@ -16,6 +16,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { authorizeCaller } from "./authorize.ts";
 import { clientIpFrom } from "./client-ip.ts";
+import { resolveResendKey } from "../_shared/resend-key.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -63,7 +64,20 @@ const handler = async (req: Request): Promise<Response> => {
     // Sem a chave do Resend o cliente lancava no construtor e TODA requisicao
     // (inclusive a invalida) virava 500 generico. A ausencia precisa ser
     // declarada: o alerta existe justamente para avisar login desconhecido.
-    const resendKey = Deno.env.get("RESEND_API_KEY");
+    // A chave pode estar no secret da edge ou no cofre `edge_secrets`
+    // (`20261229100000_edge_secrets_resend.sql`). Sem nenhuma das duas o alerta
+    // avisa 503 em vez de sumir.
+    const resendKey = await resolveResendKey(
+      () => Deno.env.get("RESEND_API_KEY"),
+      async () => {
+        const { data, error } = await supabase.rpc("edge_secret", { p_name: "RESEND_API_KEY" });
+        if (error) {
+          logger.error("cofre edge_secrets indisponivel ao buscar RESEND_API_KEY", { error: error.message });
+          return null;
+        }
+        return (data as string | null) ?? null;
+      },
+    );
     if (!resendKey) {
       logger.error(
         "RESEND_API_KEY ausente: alerta de novo dispositivo nao pode ser enviado por e-mail",
