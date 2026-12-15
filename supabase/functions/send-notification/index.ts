@@ -74,7 +74,9 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
  * confiar no que o chamador mandou.
  */
 async function nomeDoContatoDoPedido(
-  supabase: ReturnType<typeof createClient>,
+  // `createClient` devolve SupabaseClient<any, "public">; anotar o tipo exato
+  // quebraria o check (schema "public" nao cabe em `never`).
+  supabase: { from: ReturnType<typeof createClient>["from"] },
   metadata: Record<string, unknown> | null | undefined,
 ): Promise<string | null> {
   const md = (metadata ?? {}) as Record<string, unknown>;
