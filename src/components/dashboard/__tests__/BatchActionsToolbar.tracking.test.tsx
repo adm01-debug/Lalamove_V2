@@ -41,7 +41,9 @@ const pedido = (over: Partial<Order>): Order => ({
   ...over,
 });
 
-const writeText = vi.fn(async () => undefined);
+const writeText = vi.fn(async (texto: string) => {
+  expect(typeof texto).toBe('string');
+});
 
 beforeEach(() => {
   vi.clearAllMocks();
