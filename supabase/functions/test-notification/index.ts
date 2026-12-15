@@ -168,6 +168,16 @@ async function testEmail(message: string, alertType: string, recipients?: string
     return { success: false, message: "Nenhum endereço de email configurado" };
   }
 
+  const remetente = Deno.env.get("EMAIL_FROM")?.trim();
+  // Tarefa do coordenador (15/12): `@resend.dev` entrega so ao dono da conta da
+  // Resend, entao o teste tambem exige remetente no dominio oficial.
+  if (!remetente || /@resend\.dev\b/i.test(remetente)) {
+    return {
+      success: false,
+      message: "Remetente de email nao configurado. Defina EMAIL_FROM no dominio oficial.",
+    };
+  }
+
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -176,7 +186,7 @@ async function testEmail(message: string, alertType: string, recipients?: string
         "Authorization": `Bearer ${resendApiKey}`,
       },
       body: JSON.stringify({
-        from: "Alertas <onboarding@resend.dev>",
+        from: remetente,
         to: recipients,
         subject: `[TESTE] Alerta: ${alertType}`,
         html: `

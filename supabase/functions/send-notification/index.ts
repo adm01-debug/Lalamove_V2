@@ -1590,6 +1590,15 @@ async function sendEmail(
     return { success: false, error: "Resend API not configured" };
   }
 
+  const remetente = Deno.env.get("EMAIL_FROM")?.trim();
+  // Tarefa do coordenador (15/12): `@resend.dev` entrega so ao dono da conta da
+  // Resend. Sem `EMAIL_FROM` no dominio oficial o e-mail falha declarado, em vez
+  // de tentar o endereco de teste.
+  if (!remetente || /@resend\.dev\b/i.test(remetente)) {
+    logger.error("[Email] Remetente nao configurado (EMAIL_FROM no dominio oficial)");
+    return { success: false, error: "Remetente de email nao configurado" };
+  }
+
   try {
     const colorMap: Record<string, string> = {
       "CRITICAL": "#dc2626",
@@ -1632,7 +1641,7 @@ async function sendEmail(
         "Authorization": `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: Deno.env.get("EMAIL_FROM") || "Alertas <noreply@resend.dev>",
+        from: remetente,
         to: [email],
         subject: `[${severity}] ${title}`,
         html,
@@ -1669,6 +1678,15 @@ async function sendSlack(
   if (!url) {
     logger.log("[Slack] Webhook URL not configured");
     return { success: false, error: "Slack webhook not configured" };
+  }
+
+  const remetente = Deno.env.get("EMAIL_FROM")?.trim();
+  // Tarefa do coordenador (15/12): `@resend.dev` entrega so ao dono da conta da
+  // Resend. Sem `EMAIL_FROM` no dominio oficial o e-mail falha declarado, em vez
+  // de tentar o endereco de teste.
+  if (!remetente || /@resend\.dev\b/i.test(remetente)) {
+    logger.error("[Email] Remetente nao configurado (EMAIL_FROM no dominio oficial)");
+    return { success: false, error: "Remetente de email nao configurado" };
   }
 
   try {
