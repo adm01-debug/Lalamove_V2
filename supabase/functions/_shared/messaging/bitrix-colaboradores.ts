@@ -35,6 +35,12 @@ export interface DestinoColaborador {
   /** E.164 (`+55...`). */
   phone: string;
   origem: "bitrix_user" | "espelho_dp";
+  /**
+   * E-mail do colaborador no portal — mesma chave usada para casar o espelho do
+   * DP. É o endereço que a porta do Zapp aceita (`recipients:[{email}]`); sem
+   * ele a porta recusa o telefone cru.
+   */
+  email: string | null;
 }
 
 export interface ResolucaoColaboradores {
@@ -153,6 +159,7 @@ export function resolverDestinos(
           nome: contato.nome,
           phone: doPortal,
           origem: "bitrix_user",
+          email: contato.email,
         });
       }
       continue;
@@ -170,6 +177,7 @@ export function resolverDestinos(
           nome: linha?.nome ?? contato.nome,
           phone: doEspelho,
           origem: "espelho_dp",
+          email: contato.email ?? linha?.email ?? null,
         });
       }
       continue;
