@@ -71,6 +71,9 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
     );
   };
 
+  // Item 278: menu mobile pergunta antes de descartar formulario sujo.
+  const { sairPara } = useSaidaProtegida();
+
   const handleNavigation = (path: string) => {
     onOpenChange(false);
     sairPara(path);
