@@ -11,6 +11,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { checkNetworkAccess, mensagemDeRecusa } from "../_shared/networkGuard.ts";
 import { riskLevelFromScore, type RiskLevel } from "../_shared/risk.ts";
 import { calculateRiskAnalysis, type RiskAnalysis, type RiskFactor } from "./risk.ts";
+import { evaluateCondition, type CondicaoDeRegra } from "./condicao.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // ============= TYPES =============
@@ -200,96 +201,6 @@ function calculateStatsFromDriver(driver: Driver): DriverStats {
 }
 
 // ============= RULE EVALUATOR =============
-
-function evaluateCondition(driver: Driver, incidentCount: number, rule: RiskRule): boolean {
-  const { field, operator, value } = rule.condition;
-  
-  let fieldValue: number;
-  
-  switch (field) {
-    case 'total_deliveries':
-      fieldValue = driver.total_deliveries || 0;
-      break;
-    case 'completed_deliveries':
-      fieldValue = driver.completed_deliveries || 0;
-      break;
-    case 'failed_deliveries':
-      fieldValue = driver.failed_deliveries || 0;
-      break;
-    case 'cancelled_deliveries':
-      fieldValue = driver.cancelled_deliveries || 0;
-      break;
-    case 'rating':
-      fieldValue = driver.rating || 5;
-      break;
-    case 'risk_score':
-      fieldValue = driver.risk_score || 0;
-      break;
-    case 'failure_rate':
-      fieldValue = driver.failure_rate || 0;
-      break;
-    case 'success_rate':
-      fieldValue = driver.success_rate || 100;
-      break;
-    case 'avg_delay_minutes':
-      fieldValue = driver.avg_delay_minutes || 0;
-      break;
-    case 'incident_count':
-      fieldValue = incidentCount;
-      break;
-    // A-040: estes três eram oferecidos na tela de regras e caíam no `default`,
-    // deixando a regra "Ativa" e muda. Implementados aqui, que é quem decide.
-    case 'completion_rate': {
-      const base = driver.total_deliveries || 0;
-      // Sem histórico não há taxa a acusar: regra não casa em vez de punir o novo.
-      if (base === 0) return false;
-      fieldValue = ((driver.completed_deliveries || 0) / base) * 100;
-      break;
-    }
-    case 'days_since_registration': {
-      const cadastro = driver.created_at ? new Date(driver.created_at).getTime() : NaN;
-      // Sem data de cadastro não há como afirmar que o motorista é novo: regra não casa.
-      if (!Number.isFinite(cadastro)) return false;
-      fieldValue = (Date.now() - cadastro) / 86_400_000;
-      break;
-    }
-    case 'external_rating':
-      fieldValue = driver.external_rating ?? 0;
-      break;
-    case 'external_total_deliveries':
-      fieldValue = driver.external_total_deliveries ?? 0;
-      break;
-    case 'external_success_rate':
-      fieldValue = driver.external_success_rate ?? 0;
-      break;
-    default:
-      return false;
-  }
-
-  switch (operator) {
-    case 'less_than':
-    case '<':
-      return fieldValue < value;
-    case 'less_than_or_equal':
-    case '<=':
-      return fieldValue <= value;
-    case 'greater_than':
-    case '>':
-      return fieldValue > value;
-    case 'greater_than_or_equal':
-    case '>=':
-      return fieldValue >= value;
-    case 'equals':
-    case '=':
-    case '==':
-      return fieldValue === value;
-    case 'not_equals':
-    case '!=':
-      return fieldValue !== value;
-    default:
-      return false;
-  }
-}
 
 // ============= MAIN HANDLER =============
 
@@ -555,7 +466,7 @@ serve(async (req) => {
 
     for (const rule of (rules || [])) {
       try {
-        if (evaluateCondition(evaluatedDriver, incidentCount, rule as RiskRule)) {
+        if (evaluateCondition(evaluatedDriver, incidentCount, rule.condition as unknown as CondicaoDeRegra)) {
           ruleBonus += (rule as RiskRule).score_impact;
           ruleFactors.push(`Regra "${rule.name}": +${rule.score_impact} pontos`);
           logger.log(`[evaluate-driver] Rule "${rule.name}" matched, impact: ${rule.score_impact}`);
