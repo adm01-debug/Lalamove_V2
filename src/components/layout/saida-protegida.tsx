@@ -54,7 +54,9 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
   const confirmarDescarte = () => {
     const destino = destinoPendenteRef.current;
     destinoPendenteRef.current = null;
+    console.log('CHAMANDO', typeof registro.current.atual);
     registro.current.atual?.();
+    console.log('CHAMOU');
     setDestinoPendente(null);
     if (destino) navigate(destino);
   };

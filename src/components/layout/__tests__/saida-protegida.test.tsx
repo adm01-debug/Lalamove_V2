@@ -5,7 +5,6 @@ import { SaidaProtegidaProvider, useSaidaProtegida } from '../saida-protegida';
 import { useBloqueioDeSaida } from '@/hooks/useDirtyTracker';
 
 function Tela({ sujo, aoDescartar }: { sujo: boolean; aoDescartar: () => void }) {
-  console.log('TELA RENDER', (aoDescartar as any).mock?.calls?.length);
   useBloqueioDeSaida(sujo, aoDescartar);
   const { sairPara } = useSaidaProtegida();
   return (
@@ -62,6 +61,7 @@ describe('SaidaProtegidaProvider (item 278)', () => {
 
   it('sair sem salvar descarta o formulario e conclui a navegacao', async () => {
     const descartar = montar(true);
+    console.log('MOCK INICIAL', descartar.mock.calls.length);
     fireEvent.click(screen.getByRole('button', { name: /ir para outra/i }));
     fireEvent.click(screen.getByRole('button', { name: /sair sem salvar/i }));
     // O `AlertDialogAction` e um `Close` do Radix e tira o alerta da tela antes
