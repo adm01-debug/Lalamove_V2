@@ -64,6 +64,7 @@ import {
   payloadDoReenvio,
 } from "./quiet-hours-payload.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { remetenteObrigatorio } from "../_shared/emailSender.ts";
 
 /**
  * Nome do contato do pedido para o reenvio noturno (item 763).
@@ -1632,7 +1633,7 @@ async function sendEmail(
         "Authorization": `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: Deno.env.get("EMAIL_FROM") || "Alertas <noreply@resend.dev>",
+        from: remetenteObrigatorio(),
         to: [email],
         subject: `[${severity}] ${title}`,
         html,
