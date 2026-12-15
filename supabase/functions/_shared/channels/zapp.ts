@@ -46,6 +46,12 @@ export function actionForErrorCode(code: string | null | undefined): ErrorAction
  * idempotência que o ledger usa; `correlation` liga a mensagem ao evento de
  * origem; `expiresAt` impede entrega de alerta já vencido (o Zapp recusa).
  */
+/**
+ * Teto do campo `media.url` no contrato da porta (`external-send-message`).
+ * Imagem acima disso é recusada: a porta não aceita base64.
+ */
+const PORT_MEDIA_URL_MAX = 2048;
+
 export interface SendOptions {
   clientMessageId?: string;
   correlation?: string;
@@ -59,11 +65,17 @@ export interface SendOptions {
    */
   groupKey?: string;
   /**
-   * Público da porta (`collaborator` | `driver`). Motorista não é colaborador:
-   * a porta aplica regra de sistema e opt-out próprios por público (item 3 do
-   * REPROVADO da #1088).
+   * Endereço de colaborador aceito pela porta: e-mail do espelho do DP
+   * (`external_collaborators`, alimentado por `colaborador.*`). É o único
+   * endereço de pessoa física que a porta conhece — quem resolve o número é o
+   * Zapp. Sem ele, telefone cru é RECUSADO (item 5 do REPROVADO da #1088).
    */
-  audience?: "collaborator" | "driver";
+  collaboratorEmail?: string;
+  /**
+   * Telefone E.164 quando não há e-mail: o contrato aceita `recipients[].phone`,
+   * mas o caminho normal é o e-mail (a porta aplica as regras do DP por ele).
+   */
+  collaboratorPhone?: string;
 }
 
 export interface TextChannelResult {
@@ -362,6 +374,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     formattedDestination: string,
     text: string,
     options: SendOptions | undefined,
+    media?: { dataUrl: string; caption?: string },
   ): Promise<TextChannelResult | null> {
     const port = config.externalSend;
     if (!port) return null;
@@ -369,23 +382,30 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     const isGroup = isWhatsAppGroupJid(formattedDestination);
     // Chave do grupo no cadastro do Zapp: o sufixo `@g.us` é do WhatsApp, não
     // do `group_keys` (o JID cru é o que o item 5 do REPROVADO recusa).
-    const groupKey = options?.groupKey ??
-      (isGroup ? formattedDestination.replace(/@g\.us$/i, "") : undefined);
-    // Telefone não é endereço aceito pela porta: quem resolve o número é o Zapp
-    // a partir do e-mail/DP do colaborador (decisão do coordenador 15/12). Sem
-    // endereço aceito a recusa é explícita — `null` aqui viraria transporte
-    // direto, que é o caminho alternativo reprovado (item 2 da #1088).
-    if (!isGroup && !groupKey) {
-      return {
-        success: false,
-        error: "Endereço não aceito pela porta do Zapp: use e-mail/id de colaborador ou group_keys",
-        errorCode: "invalid_number",
-        action: "fallback",
-      };
-    }
+    const groupKey = isGroup ? options?.groupKey : undefined;
+    // Pessoa: o contrato aceita e-mail (caminho normal, resolve o colaborador
+    // no espelho do DP) e também telefone E.164 para quem não tem e-mail.
+    const contato = !isGroup
+      ? (options?.collaboratorEmail
+        ? { email: options.collaboratorEmail }
+        : { phone: formattedDestination })
+      : null;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
+      // A porta transporta mídia só por URL (`media.url`, até
+      // PORT_MEDIA_URL_MAX): data URL maior que isso não cabe no contrato e é
+      // recusada em vez de virar transporte direto.
+      const mediaUrl = media && media.dataUrl.length <= PORT_MEDIA_URL_MAX ? media.dataUrl : null;
+      if (media && !mediaUrl) {
+        return {
+          success: false,
+          error:
+            "Porta do Zapp transporta mídia só por URL: imagem maior que o limite do contrato",
+          errorCode: "media_unsupported_by_port",
+          action: "alert",
+        };
+      }
       const response = await doFetch(port.url, {
         method: "POST",
         headers: {
@@ -396,14 +416,25 @@ export function createZappChannel(config: ZappConfig): TextChannel {
         body: JSON.stringify({
           action: "send",
           project: port.project ?? "lalamove",
-          text,
-          ...(groupKey
-            ? { group_keys: [groupKey] }
-            : { group_jids: [formattedDestination] }),
-          // Grupo de trabalho não tem "audience" de colaborador: a porta separa
-          // os dois públicos para aplicar regra de sistema e de opt-out.
-          ...(isGroup ? {} : { audience: options?.audience ?? port.audience ?? "collaborator" }),
+          // Com mídia, o texto vai como legenda (contrato: `text` = caption).
+          text: media ? (media.caption ?? "") : text,
+          // Público é obrigatório no contrato: `group` manda por chave/JID de
+          // grupo, `collaborator` por e-mail do espelho do DP (item 1 da #1180).
+          audience: isGroup ? "group" : "collaborator",
+          ...(isGroup
+            ? (groupKey ? { group_keys: [groupKey] } : { group_jids: [formattedDestination] })
+            : { recipients: [contato!] }),
           // Idempotência do Zapp: repetir o mesmo alerta não duplica a mensagem.
+          ...(mediaUrl
+            ? {
+              media: {
+                url: mediaUrl,
+                ...(media?.dataUrl.includes(";")
+                  ? { mimetype: media.dataUrl.slice(5, media.dataUrl.indexOf(";")) }
+                  : {}),
+              },
+            }
+            : {}),
           ...(options?.clientMessageId ? { request_id: options.clientMessageId } : {}),
         }),
         signal: controller.signal,
@@ -496,6 +527,22 @@ export function createZappChannel(config: ZappConfig): TextChannel {
         return { success: false, error: "Mídia não é um data URL de imagem", errorCode: "media_invalid", action: "alert" };
       }
 
+      // Mídia sai pela mesma porta do texto (item 3 da #1180): o caminho
+      // direto escapava da resolução de destinatário e do registro de tentativa.
+      const viaPort = await postViaPort(formattedNumber, caption ?? "", options, {
+        dataUrl,
+        ...(caption ? { caption } : {}),
+      });
+      if (viaPort) return viaPort;
+      if (config.externalSend) {
+        return {
+          success: false,
+          error: "Porta do Zapp não configurada para mídia (sem fallback direto)",
+          errorCode: "media_unsupported_by_port",
+          action: "alert",
+        };
+      }
+
       return await post("/messages/send-media", {
         number: formattedNumber,
         mediatype: "image",
@@ -525,11 +572,14 @@ export function createZappChannel(config: ZappConfig): TextChannel {
       // porta configurada não existe caminho direto: sem chave de grupo
       // cadastrada, a recusa é explícita.
       if (config.externalSend) {
-        const viaPort = await postViaPort(jid, text, { ...options, groupKey: options?.groupKey ?? jid });
+        // Sem chave cadastrada o grupo sai por `group_jids` (JID é endereço
+        // aceito pelo contrato). Inventar `group_key` a partir do JID, como
+        // antes, mandava uma chave que não existe no Zapp (item 4 da #1180).
+        const viaPort = await postViaPort(jid, text, options);
         if (viaPort) return viaPort;
         return {
           success: false,
-          error: "Grupo sem chave cadastrada no Zapp (use group_keys)",
+          error: "Grupo não aceito pela porta do Zapp (use group_keys ou JID @g.us)",
           errorCode: "invalid_number",
           action: "fallback",
         };
