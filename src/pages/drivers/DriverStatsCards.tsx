@@ -57,7 +57,7 @@ export function DriverStatsCards({ stats }: DriverStatsCardsProps) {
                 <div className="flex items-center gap-2 justify-between">
                   <p title={stat.label} className="text-xs sm:text-xs text-muted-foreground font-medium truncate">{stat.label}</p>
                   {rodape(stat, stats) && (
-                    <span className="text-[10px] font-medium text-muted-foreground whitespace-nowrap">{rodape(stat, stats)}</span>
+                    <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">{rodape(stat, stats)}</span>
                   )}
                 </div>
               </div>
