@@ -23,11 +23,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface TestRequest {
-<<<<<<< HEAD
   channel: 'whatsapp' | 'email' | 'slack' | 'bitrix24' | 'zapp_grupo' | 'n8n';
-=======
-  channel: 'whatsapp' | 'email' | 'slack' | 'n8n';
->>>>>>> origin/main
   alertType: string;
   recipients?: string[];
   webhookUrl?: string;
@@ -103,7 +99,6 @@ serve(async (req) => {
       case 'slack':
         result = await testSlack(testMessage, destinatarios);
         break;
-<<<<<<< HEAD
       case 'bitrix24':
         result = await testBitrix24(testMessage, alertType);
         break;
@@ -112,8 +107,6 @@ serve(async (req) => {
         // senao validar a entrega no painel nao prova nada sobre o motor.
         result = await testZappGroup(testMessage, destinatarios);
         break;
-=======
->>>>>>> origin/main
       case 'n8n':
         result = await testN8N(supabase, testMessage, alertType, webhookUrl);
         break;
@@ -242,7 +235,6 @@ async function testSlack(message: string, channels?: string[]): Promise<{ succes
   }
 }
 
-<<<<<<< HEAD
 async function testBitrix24(message: string, alertType: string): Promise<{ success: boolean; message: string }> {
   // Bitrix24 requires OAuth tokens - just check if configured
   const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.39.3");
@@ -317,8 +309,6 @@ async function testZappGroup(
   return { success: false, message: `Erro no ${zapp.name}: ${detail || "falha sem detalhe"}` };
 }
 
-=======
->>>>>>> origin/main
 async function testN8N(
   supabase: WebhookLookupClient,
   message: string,
