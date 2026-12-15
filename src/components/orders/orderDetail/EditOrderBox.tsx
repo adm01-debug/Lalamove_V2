@@ -6,8 +6,8 @@ import type { OrderActionsController } from './useOrderActionsController';
 /**
  * Edicao do pedido pela tela (PATCH /v3/orders/{id}).
  *
- * O backend existia desde a etapa 107 ? `edit-order` na lalamove-api e o
- * handler de `ORDER_EDITED` no webhook ?, mas nenhuma tela chamava: o operador
+ * O backend existia desde a etapa 107 — `edit-order` na lalamove-api e o
+ * handler de `ORDER_EDITED` no webhook —, mas nenhuma tela chamava: o operador
  * so via "Editar: motivo" quando a janela estava fechada.
  */
 export function EditOrderBox({ c }: { c: OrderActionsController }) {
@@ -29,20 +29,20 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
           <Pencil className="w-4 h-4 text-muted-foreground" /> Editar pedido
         </p>
         <p className="text-xs text-muted-foreground">
-          A Lalamove aplica a altera??o na hora e avisa o motorista. Endere?o novo exige confirma??o
-          por telefone com o destinat?rio ? o app registra o resumo em <code>ORDER_EDITED</code>.
+          A Lalamove aplica a alteração na hora e avisa o motorista. Endereço novo exige
+          confirmação por telefone com o destinatário — o app registra o resumo em <code>ORDER_EDITED</code>.
         </p>
       </div>
 
       {c.editStopsLoading && (
         <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-          <Loader2 className="w-3.5 h-3.5 animate-spin" /> Carregando paradas?
+          <Loader2 className="w-3.5 h-3.5 animate-spin" /> Carregando paradas…
         </p>
       )}
 
       {!c.editStopsLoading && c.editedStops.length === 0 && (
         <p className="text-xs text-destructive" role="alert">
-          Este pedido n?o tem paradas registradas ? n?o h? o que editar por aqui.
+          Este pedido não tem paradas registradas — não há o que editar por aqui.
         </p>
       )}
 
@@ -55,8 +55,8 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
           <Input
             value={stop.address}
             onChange={(e) => c.updateStop(stop.stopIndex, 'address', e.target.value)}
-            placeholder="Endere?o completo"
-            aria-label={`Endere?o da parada ${stop.stopIndex + 1}`}
+            placeholder="Endereço completo"
+            aria-label={`Endereço da parada ${stop.stopIndex + 1}`}
           />
           <div className="flex gap-2">
             <Input
@@ -78,9 +78,9 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
           <textarea
             value={stop.remarks}
             onChange={(e) => c.updateStop(stop.stopIndex, 'remarks', e.target.value.slice(0, 200))}
-            placeholder="Observa??o para o motorista (opcional, m?x. 200)"
+            placeholder="Observação para o motorista (opcional, máx. 200)"
             className="w-full min-h-14 rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={`Observa??o da parada ${stop.stopIndex + 1}`}
+            aria-label={`Observação da parada ${stop.stopIndex + 1}`}
           />
         </div>
       ))}
@@ -105,7 +105,7 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
           }
           disabled={c.editMutation.isPending || !c.editCheck.valid}
         >
-          {c.editMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirmar edi??o'}
+          {c.editMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirmar edição'}
         </Button>
       </div>
     </div>

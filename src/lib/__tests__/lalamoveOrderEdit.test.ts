@@ -169,7 +169,7 @@ describe('validateEditOrderStops', () => {
     expect(v.error).toContain('telefone');
   });
 
-  it('recusa endere?o curto demais', () => {
+  it('recusa endereço curto demais', () => {
     const edited = stops.map((s) => ({ ...s }));
     edited[0].address = 'Rua A';
     const v = validateEditOrderStops(stops, edited);
