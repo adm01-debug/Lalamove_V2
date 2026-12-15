@@ -41,7 +41,7 @@
 | `rotate-tokens` | `alerts`, `bitrix24_tokens` |
 | `route-analyzer` | `alerts`, `drivers`, `lalamove_orders`, `user_roles` |
 | `send-manual-message` | `lalamove_orders` |
-| `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` |
+| `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `bitrix24_tokens`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` |
 | `simulate-driver-movement` | `active_tracking`, `tracking_events`, `user_roles` |
 | `singu-sync` | `ext_contatos`, `ext_empresas`, `ext_fornecedores`, `ext_transportadoras` |
 | `sms-callback` | — |
@@ -64,7 +64,7 @@
 | `bitrix24_spa_sync` | `bitrix24-spa-sync` |
 | `bitrix24_stage_mappings` | `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync` |
 | `bitrix24_sync` | `bitrix24-process-queue`, `bitrix24-sync` |
-| `bitrix24_tokens` | `bitrix24-oauth-callback`, `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync`, `rotate-tokens` |
+| `bitrix24_tokens` | `bitrix24-oauth-callback`, `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync`, `rotate-tokens`, `send-notification` |
 | `driver_approval_queue` | `evaluate-driver` |
 | `driver_evaluations` | `evaluate-driver` |
 | `driver_incidents` | `evaluate-driver`, `zapp-callback` |
