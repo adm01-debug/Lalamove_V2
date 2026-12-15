@@ -20,7 +20,7 @@ const MASK_CHARS = /[*#xX]/;
  * o JID `<id>@g.us`. Vive aqui (e não em `channels/zapp.ts`) porque o front
  * também precisa distinguir os dois ao salvar destinatários.
  */
-const GROUP_JID = /^\d{6,}@g\.us$/i;
+const GROUP_JID = /^\d{10,25}@g\.us$/i;
 
 /** Destino é grupo de WhatsApp (JID `@g.us`), não telefone. */
 export function isWhatsAppGroupJid(raw: unknown): boolean {
@@ -120,12 +120,6 @@ export function maskPhone(raw: unknown): string | null {
  * (`<digitos>@g.us`), que nao e telefone: `normalizePhone` o reduziria a digitos
  * soltos e o provedor entregaria em numero inexistente.
  */
-export const WHATSAPP_GROUP_JID = /^\d{10,25}@g\.us$/;
-
-export function isWhatsAppGroupJid(raw: unknown): boolean {
-  return typeof raw === "string" && WHATSAPP_GROUP_JID.test(raw.trim());
-}
-
 /** Telefone utilizável? Atalho para os pontos que só precisam decidir. */
 export function isDeliverablePhone(raw: unknown): boolean {
   return normalizePhone(raw) !== null;
