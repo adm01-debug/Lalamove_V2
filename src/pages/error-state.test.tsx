@@ -4,10 +4,6 @@ import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const mockHealth = vi.fn();
-vi.mock('@/hooks/useSystemHealth', () => ({
-  useSystemHealth: () => mockHealth(),
-}));
-
 vi.mock('@/hooks/useSystemHealthExpanded', () => ({
   useSystemHealthExpanded: () => mockHealth(),
 }));

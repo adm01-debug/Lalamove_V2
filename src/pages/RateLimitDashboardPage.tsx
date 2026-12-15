@@ -16,8 +16,10 @@ import { PermissionGate } from '@/components/auth/PermissionGate';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { BlockIPDialog, WhitelistDialog } from './ratelimit/RateLimitDialogs';
 import { QueryState } from '@/components/ui/query-state';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 
 export default function RateLimitDashboardPage() {
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'blocked', ['blocked', 'whitelist', 'logs'] as const);
   const {
     rateLimitLogs,
     rateLimitWindow,
@@ -241,7 +243,7 @@ export default function RateLimitDashboardPage() {
         </Card>
 
         {/* Tabs */}
-        <Tabs defaultValue="blocked" className="space-y-4">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-4">
           <TabsList>
             <TabsTrigger value="blocked">
               <Ban className="mr-2 h-4 w-4" />

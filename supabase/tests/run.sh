@@ -86,7 +86,97 @@ sql = (
     f"INSERT INTO public.fixture_route_curitiba (rota) VALUES ('{rota}'::jsonb);\n"
 )
 (here / '03_fixture.sql').write_text(sql, encoding='utf-8')
-print(f"03_fixture.sql gerado a partir de fixtures/route_curitiba_geo.json ({len(pts)} pontos)")
+print('03_fixture.sql gerado a partir de fixtures/route_curitiba_geo.json (%d pontos)' % len(pts))
+PY
+
+# --- 2b. extrai as policies RLS reais das migrations (AT-12) ----------------
+# O teste negativo precisa das policies de producao, nao de uma parafrase.
+# Copia todo CREATE POLICY de public.<tabela alvo> ate o ';' de fim de comando,
+# pulando linhas de comentario '--'.
+python3 - "$MIG" "$HERE" <<'PY'
+import sys, pathlib, re
+mig, here = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+
+TABELAS = ('active_tracking', 'tracking_events', 'alerts', 'alerts_sent',
+           'lalamove_orders', 'lalamove_stops', 'drivers', 'driver_approval_queue',
+           'driver_incidents', 'lalamove_status_history')
+# DROP tambem: sem os DROP das migrations de correcao, policies permissivas
+# antigas sobrevivem e o teste acusaria um vazamento que a producao ja fechou.
+alvo = re.compile(r'^(?:CREATE|DROP) POLICY\b.*?\bON public\.(' + '|'.join(TABELAS) + r')\b', re.I)
+
+out = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
+       '-- Policies RLS reais, copiadas das migrations na ordem dos arquivos.', '']
+for path in sorted(mig.glob('*.sql')):
+    lines = path.read_text(encoding='utf-8', errors='replace').split('\n')
+    i = 0
+    while i < len(lines):
+        linha = lines[i]
+        if alvo.match(linha.strip()):
+            out.append(f'-- {path.name}:{i + 1}')
+            while True:
+                out.append(lines[i])
+                if lines[i].rstrip().endswith(';'):
+                    break
+                i += 1
+            out.append('')
+        i += 1
+if not out[2:]:
+    raise SystemExit('nenhuma policy RLS encontrada nas migrations — alvo do gerador errado?')
+(here / '05_policies_rls.sql').write_text('\n'.join(out) + '\n', encoding='utf-8')
+print('05_policies_rls.sql gerado com %d policies' % sum(1 for l in out if l.startswith('-- ') and '.sql:' in l))
+PY
+
+# --- 2c. has_role real, RLS ligada e GRANT nas tabelas do teste ------------
+python3 - "$MIG" "$HERE" <<'PY'
+import sys, pathlib
+mig, here = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+
+TABELAS = ('active_tracking', 'tracking_events', 'alerts', 'alerts_sent',
+           'lalamove_orders', 'lalamove_stops', 'drivers', 'driver_approval_queue',
+           'driver_incidents', 'lalamove_status_history')
+
+src = mig / '20260712210653_6e89d2ad-c5be-4089-8af5-661a47ae8899.sql'
+lines = src.read_text(encoding='utf-8').split('\n')
+start = next(i for i, l in enumerate(lines) if l.startswith('CREATE OR REPLACE FUNCTION public.has_role('))
+bloco = []
+import re
+FIM = re.compile(r'\$[A-Za-z_]*\$;\s*$')
+for l in lines[start:]:
+    bloco.append(l)
+    if FIM.search(l):  # termina em $$; ou $function$; / $body$;
+        break
+
+tabelas_sql = ',\n    '.join(f"'{t}'" for t in TABELAS)
+extra = f"""
+-- has_role() real (20260712210653), sem alteracao de logica.
+{chr(10).join(bloco)}
+-- O teste mede a RLS, nao a falta de GRANT: anon e authenticated recebem
+-- EXECUTE em has_role e DML nas tabelas, como no Supabase de producao.
+-- auth.uid() vive no schema auth: no Supabase, anon e authenticated tem USAGE nele.
+GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO anon, authenticated, service_role;
+
+DO $rls$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY[
+    {tabelas_sql}
+  ] LOOP
+    IF to_regclass('public.' || t) IS NOT NULL THEN
+      EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
+      EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO anon, authenticated, service_role', t);
+    END IF;
+  END LOOP;
+END $rls$;
+"""
+# has_role() tem de existir ANTES das policies: varias delas chamam
+# has_role(auth.uid(), 'admin') e o corpo da policy e validado no CREATE.
+gerado = (here / '05_policies_rls.sql').read_text(encoding='utf-8')
+policies = gerado.split('\n', 2)[2]
+(here / '05_policies_rls.sql').write_text(
+    '-- GERADO por supabase/tests/run.sh — nao editar a mao.\n' + extra + '\n' + policies,
+    encoding='utf-8')
+print('05_policies_rls.sql: has_role + RLS ligada')
 PY
 
 # --- 3. sobe o Postgres descartavel (ou usa o service container do CI) -----
@@ -114,7 +204,7 @@ fi
 # --- 4. roda stubs -> funcoes -> fixture -> cenarios ----------------------
 # geo_functions.test.sql vinha do job "Geo geometry SQL tests" da main; entrou
 # aqui para que a consolidacao dos jobs geo nao perca os 7 asserts de geometria.
-for f in 00_stubs.sql 01_functions.sql 03_fixture.sql 02_scenarios.sql; do
+for f in 00_stubs.sql 01_functions.sql 05_policies_rls.sql 03_fixture.sql 02_scenarios.sql; do
   echo "--- $f"
   run_sql < "$HERE/$f"
 done
@@ -130,5 +220,11 @@ fi
 
 echo "--- geo_functions.test.sql"
 run_sql < "$HERE/geo_functions.test.sql"
+
+# AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
+# (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso
+# rodasse antes; os cenarios rodam como superusuario e nao sao afetados.
+echo "--- 04_rls_negativa.sql"
+run_sql < "$HERE/04_rls_negativa.sql"
 
 echo "OK — harness completo"

@@ -8,6 +8,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { checkNetworkAccess, mensagemDeRecusa } from "../_shared/networkGuard.ts";
 import { riskLevelFromScore, type RiskLevel } from "../_shared/risk.ts";
 import { calculateRiskAnalysis, type RiskAnalysis, type RiskFactor } from "./risk.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -315,6 +316,32 @@ serve(async (req) => {
     if (!chamadorConfiavel) {
       const authCheck = await requireRole(req, ["admin", "manager", "operator"], corsFor(req));
       if (authCheck.error) return authCheck.error;
+    }
+
+    // QA-143 (A-058): a whitelist de IP e o bloqueio geografico existiam no banco
+    // sem ninguem consultar. Chamada interna (job-worker/webhook) segue direto
+    // porque nao tem IP de usuario; o painel passa pela guarda.
+    if (!chamadorConfiavel) {
+      const supabaseRede = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey);
+      const acesso = await checkNetworkAccess(supabaseRede, req.headers, {
+        log: (msg, meta) => console.warn(msg, JSON.stringify(meta)),
+      });
+      if (!acesso.allowed) {
+        if (acesso.ip) {
+          const { error: erroLog } = await supabaseRede.from('rate_limit_logs').insert({
+            ip_address: acesso.ip,
+            endpoint: 'evaluate-driver',
+            blocked: true,
+            user_agent: req.headers.get('user-agent')?.slice(0, 512) ?? null,
+            country_code: acesso.country,
+          });
+          if (erroLog) console.warn('[network-guard] nao registrou rate_limit_logs', erroLog.message);
+        }
+        return new Response(
+          JSON.stringify({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }),
+          { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+        );
+      }
     }
 
     const contractVersion = resolveContractVersion(req);

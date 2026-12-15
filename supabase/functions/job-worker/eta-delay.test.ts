@@ -26,10 +26,16 @@ function fakeSupabase(opts: {
   rpcError?: { message: string } | null;
 }) {
   const rpcCalls: Array<Record<string, unknown>> = [];
+  const selects: string[] = [];
   const client = {
     from(table: string) {
       if (table === "lalamove_orders") {
-        return { select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: opts.order, error: null }) }) }) };
+        return {
+          select: (cols: string) => {
+            selects.push(cols);
+            return { eq: () => ({ maybeSingle: () => Promise.resolve({ data: opts.order, error: null }) }) };
+          },
+        };
       }
       if (table === "alert_configurations") {
         return { select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: opts.cfg ?? null, error: null }) }) }) }) };
@@ -46,7 +52,7 @@ function fakeSupabase(opts: {
       return Promise.resolve({ data: opts.rpcReturnsSet ? opts.rpcReturns : (opts.rpcReturns ?? "uuid-evento"), error: opts.rpcError ?? null });
     },
   };
-  return { client, rpcCalls };
+  return { client, rpcCalls, selects };
 }
 
 const baseArgs = {
@@ -350,4 +356,19 @@ Deno.test("ETA_DELAY: limiar do canal whatsapp respeita o desligamento pela UI",
   };
   assertEquals(await maybeEmitEtaDelay(client, baseArgs), false);
   assertEquals(rpcCalls.length, 0);
+});
+
+Deno.test("GM-050: o select so pede colunas que existem em lalamove_orders", async () => {
+  // Pedir `delivery_contact_name`/`delivery_contact_phone` fazia o PostgREST
+  // responder 400, `order` chegava null e o emissor nunca disparava.
+  const { client, selects } = fakeSupabase({
+    order: { scheduled_at: isoIn(-120), status: "ON_GOING" },
+  });
+  await maybeEmitEtaDelay(client, baseArgs);
+  assertEquals(selects.length, 1);
+  const colunas = selects[0].split(",").map((c) => c.trim());
+  for (const inexistente of ["delivery_contact_name", "delivery_contact_phone"]) {
+    assertEquals(colunas.includes(inexistente), false, `select pediu ${inexistente}`);
+  }
+  assertEquals(colunas.includes("pickup_contact_phone"), true);
 });

@@ -30,14 +30,17 @@ export const PROVIDER_LABEL: Record<string, string> = {
  * Espelha `GeoProvider.supports` do `geo-gateway` (google ainda não implementado).
  */
 export const FUNCTION_SUPPORT: Record<GeoFunction, { mapbox: boolean; google: boolean; auto: boolean }> = {
-  tiles: { mapbox: true, google: true, auto: true },
+  // MB-063: o gateway devolve 501 para tiles no Google e snap so existe no
+  // Mapbox (Map Matching); o Google cobre snap pela Roads API. A celula
+  // desabilitada aqui e a mesma lista de `supports` de cada provider.
+  tiles: { mapbox: true, google: false, auto: true },
   autocomplete: { mapbox: true, google: true, auto: true },
   geocode: { mapbox: true, google: true, auto: true },
   reverse: { mapbox: true, google: true, auto: true },
   route: { mapbox: true, google: true, auto: true },
   matrix: { mapbox: true, google: true, auto: true },
   static: { mapbox: true, google: true, auto: true },
-  snap: { mapbox: true, google: true, auto: true },
+  snap: { mapbox: true, google: false, auto: true },
   validate: { mapbox: false, google: true, auto: true },
   isochrone: { mapbox: true, google: false, auto: false },
   optimization: { mapbox: true, google: false, auto: false },

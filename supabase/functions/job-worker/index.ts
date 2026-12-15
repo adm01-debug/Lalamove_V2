@@ -870,7 +870,11 @@ export async function maybeEmitEtaDelay(
 ): Promise<boolean> {
   const { data: order } = await supabase
     .from('lalamove_orders')
-    .select('scheduled_at, lalamove_id, driver_name, driver_plate, pickup_address, delivery_address, supplier_contact, pickup_contact_name, pickup_contact_phone, share_link, delivery_contact_name, delivery_contact_phone, status')
+    // GM-050: `delivery_contact_name`/`delivery_contact_phone` nunca existiram em
+    // `lalamove_orders` (nenhuma migration as cria; so `pickup_contact_phone` e
+    // `driver_phone`). Pedi-las no select fazia o PostgREST devolver 400, `order`
+    // vinha `null` e este emissor retornava `false` sempre, em silencio.
+    .select('scheduled_at, lalamove_id, driver_name, driver_plate, pickup_address, delivery_address, supplier_contact, pickup_contact_name, pickup_contact_phone, share_link, status')
     .eq('id', args.orderId)
     .maybeSingle();
   if (!order?.scheduled_at) return false;
@@ -940,9 +944,12 @@ export async function maybeEmitEtaDelay(
         ? [{ role: 'pickup_contact', channel: 'whatsapp',
              name: order.pickup_contact_name ?? order.supplier_contact,
              to: order.pickup_contact_phone ?? order.supplier_contact }]
+        // GM-050: o recebedor nao tem telefone no schema (`delivery_contact_phone`
+        // nao existe). O papel continua no envelope para o contrato do alerta, mas
+        // sem destinatario real — avisar o recebedor depende de coluna nova (DDL).
         : [{ role: 'delivery_contact', channel: 'whatsapp',
-             name: order.delivery_contact_name ?? null,
-             to: order.delivery_contact_phone ?? null }],
+             name: null,
+             to: null }],
     },
   });
 

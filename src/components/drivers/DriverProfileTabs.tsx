@@ -7,6 +7,9 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import type { DriverWithIncidents } from '@/hooks/useDrivers';
+import { useDriverIncidents } from '@/hooks/useIncidents';
+import { QueryState } from '@/components/ui/query-state';
+import { severityConfig, typeIcons, typeLabels } from '@/pages/incidents/incidentLabels';
 
 interface TabContentProps {
   driver: DriverWithIncidents;
@@ -212,5 +215,50 @@ export function HistoryTab({ driver }: Pick<TabContentProps, 'driver'>) {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export function IncidentsTab({ driverId }: { driverId: string }) {
+  const { data: incidents = [], isLoading, isError, error, refetch } = useDriverIncidents(driverId);
+
+  return (
+    <QueryState
+      isLoading={isLoading}
+      isError={isError}
+      error={error}
+      onRetry={() => refetch()}
+      isEmpty={incidents.length === 0}
+      loadingText="Carregando incidentes..."
+      errorText="Não foi possível carregar os incidentes."
+      emptyText="Nenhum incidente registrado para este motorista."
+    >
+      <div className="space-y-3">
+        {incidents.map((incident) => {
+          const severity = severityConfig[incident.severity] ?? severityConfig.LOW;
+          const TypeIcon = typeIcons[incident.type] ?? AlertTriangle;
+          return (
+            <Card key={incident.id} variant="glass" className={cn('border', severity.border)}>
+              <CardContent className="p-4 flex items-start gap-3">
+                <div className={cn('w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0', severity.bg)}>
+                  <TypeIcon className={cn('w-4 h-4', severity.color)} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-medium text-foreground">{typeLabels[incident.type] || incident.type}</p>
+                    <Badge variant={severity.variant}>{severity.label}</Badge>
+                    <Badge variant={incident.resolved ? 'success' : 'outline'}>{incident.resolved ? 'Resolvido' : 'Pendente'}</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-1 break-words">{incident.description}</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {format(incident.createdAt, "dd 'de' MMMM 'às' HH:mm", { locale: ptBR })}
+                    {incident.resolved && incident.resolutionNotes ? ` · ${incident.resolutionNotes}` : ''}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </QueryState>
   );
 }
