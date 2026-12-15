@@ -53,6 +53,15 @@ export default function RateLimitDashboardPage() {
   // Etapa 252: buckets horarios reais da janela de 24h, somando request_count.
   const chartData = useMemo(() => bucketsPorHora(rateLimitWindow ?? []), [rateLimitWindow]);
 
+  // Etapa 253: `rate_limit_logs` so recebe linha quando a edge RECUSA uma
+  // requisicao, entao toda linha tem `blocked = true` e o KPI "Bloqueados"
+  // devolvia exatamente o mesmo numero do total. A janela de 24h ja vem
+  // calculada para o grafico, entao o segundo KPI passa a mostrar recusas 24h.
+  const recusas24h = useMemo(
+    () => chartData.reduce((soma, bucket) => soma + bucket.requests, 0),
+    [chartData],
+  );
+
   // Fuzzy search with Fuse.js for blocked IPs - with match highlighting
   const blockedIPSearchKeys = useMemo(() => ['ip_address', 'reason'], []);
   const blockedIPSearchResults = useFuseSearchWithMatches(blockedIPs || [], blockedIPSearchKeys, searchTerm);
@@ -146,7 +155,7 @@ export default function RateLimitDashboardPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{stats.totalRequests}</p>
-                  <p className="text-sm text-muted-foreground">Total Requests</p>
+                  <p className="text-sm text-muted-foreground">Recusas Registradas</p>
                 </div>
               </div>
             </CardContent>
@@ -159,8 +168,8 @@ export default function RateLimitDashboardPage() {
                   <Ban className="h-5 w-5 text-destructive" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">{stats.blockedRequests}</p>
-                  <p className="text-sm text-muted-foreground">Bloqueados</p>
+                  <p className="text-2xl font-bold">{recusas24h}</p>
+                  <p className="text-sm text-muted-foreground">Recusas 24h</p>
                 </div>
               </div>
             </CardContent>
@@ -212,8 +221,8 @@ export default function RateLimitDashboardPage() {
         {/* Chart */}
         <Card className="glass-card">
           <CardHeader>
-            <CardTitle>Atividade de Requests</CardTitle>
-            <CardDescription>Últimas 24 horas</CardDescription>
+            <CardTitle>Recusas por hora</CardTitle>
+            <CardDescription>Últimas 24 horas — só requisições recusadas pela proteção de rede</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-[200px]">
@@ -234,7 +243,7 @@ export default function RateLimitDashboardPage() {
                     dataKey="requests" 
                     stroke="hsl(var(--primary))" 
                     fill="hsl(var(--primary) / 0.2)" 
-                    name="Requests"
+                    name="Recusas"
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -432,6 +441,16 @@ export default function RateLimitDashboardPage() {
                       </div>
                     </div>
                   ))}
+                  {!isLoading && (rateLimitLogs?.length ?? 0) === 0 && (
+                    <div className="flex flex-col items-center justify-center py-10 text-center">
+                      <Shield className="h-8 w-8 text-muted-foreground/50 mb-3" />
+                      <p className="text-sm font-medium">Nenhuma recusa registrada</p>
+                      <p className="text-xs text-muted-foreground mt-1 max-w-sm">
+                        Esta tabela só recebe linha quando a proteção de rede recusa uma requisição —
+                        IP bloqueado, país bloqueado ou fora da whitelist. Sem recusas, fica vazia.
+                      </p>
+                    </div>
+                  )}
                 </div>
                 {logsPage && logsPage.count > pageSize && (
                   <div className="flex items-center justify-between border-t border-border/50 pt-3 mt-3 text-sm text-muted-foreground">
