@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
+import { AUTH_FAILURE_LABEL, isAuthFailureStatus } from './authFailure.ts';
 import {
   authorizationHeader,
   bodyForSignature,
@@ -123,6 +124,8 @@ interface ApiResult {
   attempts?: number;
   /** Cancelamento: pedido cancelado na Lalamove mas gravacao local falhou. */
   warning?: string;
+  /** Etapa 28/item 808: credencial recusada — nao e indisponibilidade. */
+  auth_failure?: boolean;
   db_sync?: boolean;
 }
 
@@ -171,6 +174,47 @@ export async function fetchComTimeout(
  */
 const isRetryableStatus = (status: number): boolean =>
   status === 429 || status === 500 || status === 502 || status === 503 || status === 504;
+
+/**
+ * Alerta de credencial recusada (Etapa 28). Antes so o `lalamove-gateway`
+ * avisava, e os fluxos de pedido falam direto com esta edge — sem isto, chave
+ * revogada aparecia como "Lalamove indisponivel" e ninguem era avisado.
+ */
+async function raiseAuthFailureAlert(context: {
+  method: string;
+  endpoint: string;
+  detail: string;
+  requestId: string;
+}): Promise<void> {
+  try {
+    const { data, error } = await adminDb.rpc('claim_alert_notification', {
+      p_dedup_key: 'lalamove_auth_failure:lalamove-api',
+      p_alert_type: 'INTEGRATION_FAILURE',
+      p_window_seconds: 900,
+    });
+    if (error) {
+      logger.error('[lalamove-api] dedup do alerta de credencial falhou', error.message);
+      return;
+    }
+    const shouldSend = Array.isArray(data) ? data[0]?.should_send : undefined;
+    if (!shouldSend) return;
+
+    await adminDb.from('alerts').insert({
+      type: 'INTEGRATION_FAILURE',
+      severity: 'CRITICAL',
+      title: 'Falha de autenticação Lalamove (lalamove-api)',
+      message: `A ação "${context.method} ${context.endpoint}" falhou por autenticação: ${context.detail}. Renove LALAMOVE_API_KEY e LALAMOVE_API_SECRET.`,
+      metadata: {
+        subtype: 'LALAMOVE_AUTH_FAILURE',
+        target: 'lalamove-api',
+        action: `${context.method} ${context.endpoint}`,
+        request_id: context.requestId,
+      },
+    });
+  } catch (err) {
+    logger.error('[lalamove-api] alerta de credencial falhou', err);
+  }
+}
 
 async function lalamoveRequest(
   method: string,
@@ -259,6 +303,35 @@ let lastError = '';
 
         lastError = errorDetail;
         lastStatus = response.status;
+
+        // Etapa 28/item 808: credencial recusada nao e indisponibilidade —
+        // repetir nao conserta chave revogada, so queima cota e esconde a acao
+        // necessaria. Para aqui, avisa e devolve o rotulo de credencial.
+        if (isAuthFailureStatus(response.status, responseText)) {
+          const detalhe = `HTTP ${response.status}: ${errorDetail}`.slice(0, 500);
+          logger.error(`[lalamove-api] credencial recusada em ${method} ${endpoint}: ${detalhe}`);
+          await raiseAuthFailureAlert({
+            method,
+            endpoint,
+            detail: detalhe,
+            requestId,
+          });
+          persistRateLimit({
+            method,
+            endpoint,
+            status: response.status,
+            attempts: attempt,
+            requestId,
+            headers: rateLimits,
+          });
+          return {
+            error: AUTH_FAILURE_LABEL,
+            status: response.status,
+            rateLimits,
+            attempts: attempt,
+            auth_failure: true,
+          };
+        }
 
         // Retry only on transient statuses and if attempts remain.
         if (isRetryableStatus(response.status) && attempt < maxAttempts) {

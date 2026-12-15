@@ -23,7 +23,9 @@ Deno.test("insertError emite alerta CRITICAL antes de responder 500", () => {
 });
 
 Deno.test("o tipo de alerta usado existe no enum alert_type", () => {
-  const tiposUsados = [...fonte.matchAll(/type:\s*'([A-Z_]+)'/g)].map((m) => m[1]);
+  // `\btype:` (e nao `type:`) para nao confundir metadata `subtype:` — esse
+  // campo carrega subtipo de alerta, nao o enum alert_type.
+  const tiposUsados = [...fonte.matchAll(/\btype:\s*'([A-Z_]+)'/g)].map((m) => m[1]);
   assert(tiposUsados.length > 0, "nenhum alerta tipado encontrado no arquivo");
   for (const t of tiposUsados) {
     assert(
