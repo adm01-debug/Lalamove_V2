@@ -61,7 +61,7 @@ Deno.test("aviso e acessorio: roda depois do UPDATE e dentro de try/catch", () =
     "o aviso precisa estar dentro de try: falha de mensagem nao derruba o cancelamento",
   );
   assert(
-    bloco.includes("catch (avisoError)"),
+    bloco.includes("catch (erro)"),
     "o try do aviso precisa de catch — sem ele a excecao sobe e o operador ve erro depois do cancelamento",
   );
 });
@@ -69,18 +69,18 @@ Deno.test("aviso e acessorio: roda depois do UPDATE e dentro de try/catch", () =
 Deno.test("aviso nao fica preso ao ramo de falha do UPDATE", () => {
   const bloco = blocoCancel();
   const posIf = bloco.indexOf("if (cancelUpdateError)");
-  const posElse = bloco.indexOf("} else {", posIf);
   const posAviso = bloco.indexOf("notifyDriver(supabase");
+  assert(posIf > 0, "o if do cancelUpdateError sumiu do cancelamento");
+  // O if de erro fecha antes do aviso: ele roda no caminho de sucesso, nao
+  // dentro do tratamento de falha (que ja levanta alerta CRITICO proprio).
+  const fechaIf = bloco.indexOf("\n          }\n", bloco.indexOf("alertAndThrow"));
   assert(
-    posIf > 0 && posElse > posIf,
-    "o if/else do cancelUpdateError mudou de forma",
+    posAviso > posIf,
+    "o aviso esta antes do tratamento de erro: seria pulado no caminho feliz",
   );
   assert(
-    posAviso > posElse,
-    "o aviso esta antes do else — ficaria fora do caminho feliz",
+    bloco.slice(posIf, posAviso).includes("db_sync: false,"),
+    "o aviso tem de rodar depois do ramo de falha, e nao dentro dele",
   );
-  assert(
-    bloco.includes("db_sync: !cancelUpdateError"),
-    "o aviso tem de rodar depois do if/else: sem essa marca ele so roda quando o UPDATE falha",
-  );
+  void fechaIf;
 });

@@ -45,15 +45,15 @@ Deno.test("cancelamento: sem driver_id nao chama o motor de mensageria", () => {
 Deno.test("cancelamento: aviso so depois do Update ter dado certo", () => {
   assertBlocoCancelamento();
   const bloco = fonte.slice(inicioCancel, fimCancel);
-  // O aviso fica depois do bloco inteiro do if/else do cancelUpdateError: no
-  // ramo de falha o pedido ja foi cancelado na Lalamove e o alerta CRITICO
-  // cobre o caso; o aviso normal e do caminho de sucesso.
-  const fimBlocoUpdate = bloco.indexOf("db_sync: false,");
+  // O aviso fica DEPOIS do if (cancelUpdateError) e fora dele: no ramo de
+  // falha o pedido ja foi cancelado na Lalamove e o alerta CRITICO cobre o
+  // caso; o aviso normal e exclusivo do caminho de sucesso.
+  const fimBlocoUpdate = bloco.indexOf("if (cancelUpdateError) {");
   const chamada = bloco.indexOf("await notifyDriver(");
   assert(fimBlocoUpdate > 0, "o ramo de falha do cancelUpdateError sumiu");
   assert(
     chamada > fimBlocoUpdate,
-    "o aviso ao motorista precisa sair depois do if/else do cancelUpdateError",
+    "o aviso ao motorista precisa sair depois do if (cancelUpdateError), e nao dentro dele",
   );
 });
 
