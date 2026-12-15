@@ -102,6 +102,19 @@ export interface ZappConfig {
   /** Injetado nos testes; default `fetch` global. */
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  /**
+   * Porta única do ecossistema Promo: edge `external-send-message` do Zapp Web.
+   * Quando configurada, o texto sai por ela (`project`, idempotência por
+   * `request_id` e auditoria de envio no Zapp). O transporte direto
+   * `/messages/send-text` continua como reserva — se a porta recusar ou não
+   * estiver publicada, o alerta não pode ficar sem saída.
+   */
+  externalSend?: {
+    url: string;
+    secret: string;
+    /** Slug do consumidor na lista do Zapp; o Lalamove é `lalamove`. */
+    project?: string;
+  };
 }
 
 const DEFAULT_TIMEOUT_MS = 15_000;
@@ -322,6 +335,88 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     }
   }
 
+  /**
+   * Envia o texto pela porta única do ecossistema (`external-send-message`).
+   *
+   * `null` significa "a porta não deu resposta utilizável" e o chamador cai no
+   * transporte direto; um resultado com `success:false` é resposta da porta e
+   * vale como veredito (não se reenvia por baixo dela).
+   */
+  async function postViaPort(
+    formattedNumber: string,
+    text: string,
+    options: SendOptions | undefined,
+  ): Promise<TextChannelResult | null> {
+    const port = config.externalSend;
+    if (!port) return null;
+
+    const isGroup = isWhatsAppGroupJid(formattedNumber);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await doFetch(port.url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          // Contrato do canal: o único segredo aceito de fora do Zapp.
+          "x-cron-secret": port.secret,
+        },
+        body: JSON.stringify({
+          action: "send",
+          project: port.project ?? "lalamove",
+          audience: isGroup ? "group" : "collaborator",
+          text,
+          ...(isGroup
+            ? { group_jids: [formattedNumber] }
+            : { recipients: [{ phone: formattedNumber }] }),
+          // Idempotência do Zapp: repetir o mesmo alerta não duplica a mensagem.
+          ...(options?.clientMessageId ? { request_id: options.clientMessageId } : {}),
+        }),
+        signal: controller.signal,
+      });
+
+      const body = await response.text().catch(() => "");
+      if (!response.ok) {
+        // Porta não publicada/segredo ausente ou recusado: não é veredito sobre
+        // o destinatário. Registra e deixa o transporte direto entregar.
+        console.warn(
+          `[zapp] porta external-send-message indisponível (${response.status}); usando transporte direto`,
+        );
+        return null;
+      }
+
+      let parsed: Record<string, unknown> = {};
+      try {
+        parsed = JSON.parse(body) as Record<string, unknown>;
+      } catch {
+        // 2xx sem JSON: a porta aceitou, mas sem rastreio (igual ao direto).
+        return { success: true };
+      }
+
+      const results = Array.isArray(parsed.results) ? parsed.results as Array<Record<string, unknown>> : [];
+      const sent = results.find((r) => r.status === "sent");
+      const duplicate = results.find((r) => r.status === "duplicate");
+      if (sent || duplicate || (parsed.ok === true && Number(parsed.delivered ?? 0) > 0)) {
+        const messageId = typeof sent?.message_id === "string" ? sent.message_id : null;
+        return messageId ? { success: true, providerMessageId: messageId } : { success: true };
+      }
+
+      const failed = results.find((r) => r.status === "failed");
+      const errorCode = typeof failed?.error_code === "string" ? failed.error_code : "provider_rejected";
+      return {
+        success: false,
+        errorCode,
+        action: actionForErrorCode(errorCode) ?? "alert",
+        error: `Zapp external-send-message recusou: ${errorCode}`,
+      };
+    } catch (error) {
+      console.warn(`[zapp] porta external-send-message falhou: ${error instanceof Error ? error.message : String(error)}`);
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   return {
     name: "zapp",
 
@@ -334,6 +429,9 @@ export function createZappChannel(config: ZappConfig): TextChannel {
       if (!formattedNumber) {
         return { success: false, error: "Destinatário vazio ou inválido", errorCode: "invalid_number", action: "fallback" };
       }
+
+      const viaPort = await postViaPort(formattedNumber, text, options);
+      if (viaPort) return viaPort;
 
       return await post("/messages/send-text", {
         number: formattedNumber,
@@ -402,10 +500,19 @@ export function zappChannelFromEnv(
   const apiKey = env("ZAPP_API_KEY");
   if (!apiUrl || !apiKey) return null;
 
+  // Porta única do ecossistema (decisão do dono, 14/12): quando URL e segredo
+  // existem, o texto sai por `external-send-message`; sem eles o canal direto
+  // continua valendo, então nenhum ambiente fica sem envio.
+  const portUrl = env("ZAPP_EXTERNAL_SEND_URL");
+  const portSecret = env("ZAPP_EXTERNAL_SEND_SECRET");
+
   return createZappChannel({
     apiUrl,
     apiKey,
     instance: env("ZAPP_INSTANCE_NAME"),
     fetchImpl,
+    ...(portUrl && portSecret
+      ? { externalSend: { url: portUrl, secret: portSecret, project: env("ZAPP_EXTERNAL_SEND_PROJECT") ?? "lalamove" } }
+      : {}),
   });
 }

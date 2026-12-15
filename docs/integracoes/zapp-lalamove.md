@@ -72,3 +72,29 @@ o que é do Lalamove não vira "só mais uma tela" no Zapp.
 `integration-delivery-worker`, `integration-callbacks`, fila "Logística", correlação do
 inbound — etapas 21–72 do plano. Até lá o Lalamove grava `suppressed`/erro e a operação
 continua usando o fluxo atual.
+## Porta unica do ecossistema (decisao do dono, 14/12/2026)
+
+O coordenador do ecossistema determinou um endereco so para mensagem entre os sistemas Promo:
+`POST {ZAPP_EXTERNAL_SEND_URL}` = edge `external-send-message` do Zapp Web, header
+`x-cron-secret: <EXTERNAL_SEND_SECRET>`. Contrato completo em
+`Zapp_Web_V2/docs/integracoes/canal-mensagens-zapp.md`.
+
+Implementado em `_shared/channels/zapp.ts` (`postViaPort`):
+
+| Variavel | Papel |
+| --- | --- |
+| `ZAPP_EXTERNAL_SEND_URL` | URL da edge `external-send-message` |
+| `ZAPP_EXTERNAL_SEND_SECRET` | `EXTERNAL_SEND_SECRET` do Zapp (>= 16 caracteres) |
+| `ZAPP_EXTERNAL_SEND_PROJECT` | slug do consumidor; padrao `lalamove` (ja aceito pelo CHECK) |
+
+Payload montado pelo Lalamove: `action: "send"`, `project`, `audience` (`collaborator` para
+telefone, `group` para JID `@g.us`), `text`, `recipients: [{phone}]` ou `group_jids: [jid]` e
+`request_id` = `clientMessageId` do ledger (idempotencia: retentativa do mesmo alerta nao
+duplica mensagem).
+
+Sem as duas variaveis o canal continua no transporte direto `/messages/send-text` — nenhum
+ambiente fica sem envio. Se a porta responder 401/403/404/503 ou cair, o texto cai no
+transporte direto com `console.warn`; se a porta responder 2xx com o destinatario recusado
+(`results[].status = "failed"`), o veredito vale e **nao** ha reenvio por baixo dela.
+Imagem de trajeto (`sendMedia`) continua no `/messages/send-media`: a porta recebe `media.url`,
+nao o data URL base64 que o `geo-gateway` produz.
