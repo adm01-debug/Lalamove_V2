@@ -77,19 +77,19 @@ describe('OrderSummarySection', () => {
 
 describe('GuardianIntelligenceSection', () => {
   it('em andamento mostra monitoramento de parada com limite configurado', () => {
-    render(<GuardianIntelligenceSection order={makeOrder({ stalled_threshold_minutes: 30 })} />);
+    render(<GuardianIntelligenceSection order={makeOrder({ stalledThresholdMinutes: 30 })} />);
     expect(screen.getByText(/limite de 30 min/)).toBeTruthy();
     expect(screen.getByText(/Notificação manual configurada/)).toBeTruthy();
   });
 
   it('em andamento com aviso automatico escreve a mensagem de aviso ativo', () => {
-    render(<GuardianIntelligenceSection order={makeOrder({ auto_notify_supplier: true })} />);
+    render(<GuardianIntelligenceSection order={makeOrder({ autoNotifySupplier: true })} />);
     expect(screen.getByText(/Notificação automática de fornecedor ativa/)).toBeTruthy();
   });
 
   it('pedido que exige POD sem foto mostra alerta critico', () => {
     render(
-      <GuardianIntelligenceSection order={makeOrder({ status: 'PENDING', pod_required: true })} />,
+      <GuardianIntelligenceSection order={makeOrder({ status: 'PENDING', requiresPod: true })} />,
     );
     expect(screen.getByText(/Falta Prova de Entrega/)).toBeTruthy();
   });
