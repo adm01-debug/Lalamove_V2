@@ -58,6 +58,36 @@ const ALL_ALERT_TYPES: { value: string; label: string }[] = [
   { value: 'GEO_BUDGET_WARNING', label: 'Orçamento geo próximo do limite' },
 ];
 
+/**
+ * O campo rápido "WhatsApp (números ou grupo)" aceita os dois tipos na mesma
+ * lista: entrada com `@` é grupo de trabalho (JID `@g.us`) e vai para
+ * `zapp_group_jids`; o resto continua em `whatsapp_numbers`. Só entrada com `@`
+ * vira grupo — número com DDI também é longo, e adivinhar pelo tamanho
+ * transformaria telefone em grupo.
+ */
+export function separarDestinos(entrada: string): {
+  numeros: string[];
+  grupos: string[];
+  invalidos: string[];
+} {
+  const numeros: string[] = [];
+  const grupos: string[] = [];
+  const invalidos: string[] = [];
+  for (const item of entrada
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)) {
+    if (!item.includes('@')) {
+      numeros.push(item);
+      continue;
+    }
+    const jid = normalizeGroupJid(item);
+    if (jid) grupos.push(jid);
+    else invalidos.push(item);
+  }
+  return { numeros, grupos, invalidos };
+}
+
 function LoadingSkeleton() {
   return (
     <div className="space-y-4">
@@ -164,30 +194,10 @@ export function AlertConfigurationsPage() {
 
   const handleCreate = () => {
     if (!newType) return;
-    // O campo rápido aceita telefone e grupo na mesma lista: o que vem com `@`
-    // é grupo de trabalho (JID `@g.us`) e vai para `zapp_group_jids`; o resto
-    // continua em `whatsapp_numbers`. Só entrada com `@` vira grupo — número com
-    // DDI também é longo, e adivinhar pelo tamanho transformaria telefone em
-    // grupo. Grupo com JID inválido barra o salvar e avisa, em vez de sumir.
-    const digitados = newWhatsapp
-      ? newWhatsapp
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean)
-      : [];
-    const numeros: string[] = [];
-    const grupos: string[] = [];
-    for (const item of digitados) {
-      if (!item.includes('@')) {
-        numeros.push(item);
-        continue;
-      }
-      const jid = normalizeGroupJid(item);
-      if (jid) grupos.push(jid);
-      else {
-        toast.error(`Grupo do Zapp inválido: ${item}. Use <id do grupo>@g.us.`);
-        return;
-      }
+    const { numeros, grupos, invalidos } = separarDestinos(newWhatsapp);
+    if (invalidos.length > 0) {
+      toast.error(`Grupo do Zapp inválido: ${invalidos.join(', ')}. Use <id do grupo>@g.us.`);
+      return;
     }
     createMutation.mutate(
       {
