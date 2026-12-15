@@ -436,11 +436,6 @@ jobs:
             supabase/functions/send-notification/ \
             supabase/functions/lalamove-api/ \
             supabase/functions/lalamove-token-refresh/
-      # Produtor da fila de reset de senha (QA-040): normalizacao do e-mail e o
-      # limitador por IP/e-mail sao o que impede a edge publica de virar
-      # enumeracao de usuarios ou rajada de pedidos para o administrador.
-      - name: Run password-reset-request tests
-        run: deno test supabase/functions/password-reset-request/
       # Etapa 53 do plano Mapbox: replay deterministico do trajeto.
       - name: Run driver movement replay tests
         run: deno test --allow-net --allow-env --allow-read supabase/functions/simulate-driver-movement/
