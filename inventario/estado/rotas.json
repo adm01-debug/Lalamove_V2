@@ -701,7 +701,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
