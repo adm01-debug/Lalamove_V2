@@ -18,13 +18,12 @@ import {
   type WebhookLookupClient,
 } from "./webhook.ts";
 import { resolveDestino } from "./resolveDestino.ts";
-import { TIMEOUT_CURTO_MS, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface TestRequest {
-  channel: 'whatsapp' | 'email' | 'slack' | 'n8n' | 'zapp_grupo';
+  channel: 'whatsapp' | 'email' | 'slack' | 'zapp' | 'n8n';
   alertType: string;
   recipients?: string[];
   webhookUrl?: string;
@@ -100,10 +99,8 @@ serve(async (req) => {
       case 'slack':
         result = await testSlack(testMessage, destinatarios);
         break;
-      case 'zapp_grupo':
-        // Grupo testado pelo mesmo canal do despacho real (send-notification),
-        // senao validar a entrega no painel nao prova nada sobre o motor.
-        result = await testZappGroup(testMessage, destinatarios);
+      case 'zapp':
+        result = await testZapp(testMessage, destinatarios);
         break;
       case 'n8n':
         result = await testN8N(supabase, testMessage, alertType, webhookUrl);
@@ -189,9 +186,6 @@ async function testEmail(message: string, alertType: string, recipients?: string
           </div>
         `,
       }),
-      // Item 776: prazo. Provedor que aceita a conexao e nao responde prendia a
-      // tela de teste ate o limite da plataforma.
-      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
     });
 
     if (response.ok) {
@@ -223,7 +217,6 @@ async function testSlack(message: string, channels?: string[]): Promise<{ succes
         text: message,
         channel: channels?.[0] || undefined,
       }),
-      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
     });
 
     if (response.ok) {
@@ -237,29 +230,43 @@ async function testSlack(message: string, channels?: string[]): Promise<{ succes
   }
 }
 
-async function testZappGroup(
-  message: string,
-  recipients?: string[],
-): Promise<{ success: boolean; message: string }> {
+async function testZapp(message: string, recipients?: string[]): Promise<{ success: boolean; message: string }> {
+  // O Zapp aceita telefone com DDI e id de grupo (`...@g.us`). O Evolution nao
+  // serve de contingencia aqui: trataria o id do grupo como numero inexistente.
   const zapp = zappChannelFromEnv();
-  if (!zapp || !zapp.sendGroup) {
+  if (!zapp) {
     return {
       success: false,
-      message: "Canal Zapp nao configurado. Configure ZAPP_API_URL e ZAPP_API_KEY nas secrets do projeto.",
+      message:
+        "Zapp Web nao configurado: defina ZAPP_API_URL/ZAPP_API_KEY nas secrets do projeto.",
     };
   }
-  if (!recipients || recipients.length === 0) {
-    return { success: false, message: "Nenhum grupo do Zapp configurado neste alerta" };
+
+  const destino = recipients?.[0];
+  if (!destino) {
+    return {
+      success: false,
+      message: "Nenhum destinatario Zapp configurado para este alerta.",
+    };
   }
 
-  const jid = recipients[0];
-  const result = await zapp.sendGroup(jid, message);
-  if (result.success) {
-    const id = result.providerMessageId ? ` (id ${result.providerMessageId})` : "";
-    return { success: true, message: `Mensagem de teste enviada via ${zapp.name} para o grupo ${jid}${id}` };
+  const texto = `${message}\n\n⏰ ${new Date().toLocaleString("pt-BR")} (teste)`;
+  const r = await zapp.sendText(destino, texto);
+
+  if (r.success) {
+    return {
+      success: true,
+      message: `Mensagem de teste enviada via Zapp para ${
+        destino.includes("@g.us") ? "o grupo" : destino
+      }`,
+    };
   }
-  const detail = [result.errorCode, result.action, result.error].filter(Boolean).join(" / ");
-  return { success: false, message: `Erro no ${zapp.name}: ${detail || "falha sem detalhe"}` };
+
+  const detalhe = r.errorCode ? ` (${r.errorCode})` : "";
+  return {
+    success: false,
+    message: `Falha no Zapp${detalhe}: ${r.error ?? "sem detalhe"}`,
+  };
 }
 async function testN8N(
   supabase: WebhookLookupClient,
@@ -300,7 +307,6 @@ async function testN8N(
         timestamp: new Date().toISOString(),
         isTest: true,
       }),
-      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
     });
 
     if (response.ok) {

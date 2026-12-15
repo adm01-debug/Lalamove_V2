@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Hash, Mail, MessageCircle, MessageSquare, Save, Users, Webhook, X } from "lucide-react";
+import { Hash, Mail, MessageCircle, MessageSquare, Save, Webhook, X } from "lucide-react";
 import { TEMPLATE_VARIABLES, alertTypeLabels, renderPreview } from "./constantes";
 
 interface EditDialogProps {
@@ -28,8 +28,6 @@ interface EditDialogProps {
   onEmailsChange: (value: string) => void;
   slack: string;
   onSlackChange: (value: string) => void;
-  zappGroups: string;
-  onZappGroupsChange: (value: string) => void;
   n8nUrl: string;
   onN8nUrlChange: (value: string) => void;
   onSave: () => void;
@@ -52,8 +50,6 @@ export function EditDialog({
   onEmailsChange,
   slack,
   onSlackChange,
-  zappGroups,
-  onZappGroupsChange,
   n8nUrl,
   onN8nUrlChange,
   onSave,
@@ -102,13 +98,13 @@ export function EditDialog({
               <div className="space-y-2">
                 <Label htmlFor={`${uid}-whatsapp`} className="flex items-center gap-2">
                   <MessageCircle className="w-4 h-4 text-success" />
-                  WhatsApp (números ou grupo)
+                  WhatsApp (números)
                 </Label>
                 <Input
                   id={`${uid}-whatsapp`}
                   value={whatsapp}
                   onChange={(e) => onWhatsappChange(e.target.value)}
-                  placeholder="5511999999999, 120363000000000000@g.us"
+                  placeholder="5511999999999, 5511888888888"
                 />
               </div>
               <div className="space-y-2">
@@ -163,22 +159,6 @@ export function EditDialog({
                   placeholder="https://n8n.example.com/webhook/..."
                 />
               </div>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor={`${uid}-zapp-grupos`} className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-success" />
-                Zapp — grupos de trabalho (JIDs)
-              </Label>
-              <Input
-                id={`${uid}-zapp-grupos`}
-                value={zappGroups}
-                onChange={(e) => onZappGroupsChange(e.target.value)}
-                placeholder="120363123456789012@g.us, 120363987654321098@g.us"
-              />
-              <p className="text-xs text-muted-foreground">
-                ID do grupo no WhatsApp, no formato <code>{"<numero>@g.us"}</code> (só dígitos antes de
-                @g.us). O envio sai pelo Zapp Web V2; formato inválido é recusado ao salvar.
-              </p>
             </div>
           </div>
           <div className="flex justify-end gap-2">
