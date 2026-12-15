@@ -33,15 +33,20 @@ function montar(rota: string, overlay?: () => void) {
 describe('BackButton + overlay (UX-028)', () => {
   it('com overlay aberto fecha o overlay e nao navega', () => {
     const fechar = vi.fn();
-    montar('/orders', fechar);
+    montar('/system-health-expanded', fechar);
     act(() => screen.getByRole('button', { name: /voltar/i }).click());
     expect(fechar).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId('rota').textContent).toBe('/orders');
+    expect(screen.getByTestId('rota').textContent).toBe('/system-health-expanded');
   });
 
-  it('sem overlay navega para o destino hierarquico', () => {
-    montar('/orders');
+  it('sem overlay navega para o pai declarado no route-config', () => {
+    montar('/system-health-expanded');
     act(() => screen.getByRole('button', { name: /voltar/i }).click());
-    expect(screen.getByTestId('rota').textContent).toBe('/');
+    expect(screen.getByTestId('rota').textContent).toBe('/system-health');
+  });
+
+  it('UX-023: tela raiz sem anterior nao mostra Voltar', () => {
+    montar('/orders');
+    expect(screen.queryByRole('button', { name: /voltar/i })).toBeNull();
   });
 });
