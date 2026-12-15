@@ -19,16 +19,20 @@
 -- sao lidas por src/ (conferido por grep em 15/12/2026); RLS ligado sem policy
 -- nega o cliente, o que e o comportamento desejado.
 --
--- Cobertura por tabela (nome da policy antiga preservado para o DROP):
---   audit_log              -> policies restritas de 20261126190000
---   job_queue              -> "Managers and admins view jobs" (20261129170000)
---   webhook_events         -> "Admins manage webhooks" / "Managers view webhooks"
---   risk_rules             -> policies de papel da 20260215+
---   auth_logs              -> leitura propria/admin (20260501+)
---   feature_flags          -> leitura authenticated (20260501+)
---   user_preferences       -> dono (20260712+)
+-- Cobertura por tabela (nomes conferidos nas migrations citadas):
+--   audit_log        -> "audit_log_select" (admin/manager) e "audit_log_insert"
+--                       (user_id = auth.uid()) — 20261126190000
+--   job_queue        -> "Managers and admins view jobs" (admin/manager) — 20261129170000
+--   webhook_events   -> "Authorized roles can view webhook events" — 20260712202552
+--   risk_rules       -> "Managers/Admins can <op> risk rules" — 20260108144121
+--   auth_logs        -> "Users can view own auth logs" + "Admins can view all auth logs"
+--                       — 20251231115949
+--   feature_flags    -> "Feature flags are viewable by authenticated users" —
+--                       20260712202918 (ja e USING(true), mas so SELECT)
+--   user_preferences -> "user_preferences do proprio usuario" — 20261219090000
 --   cron_jobs, notification_history, notification_preferences, system_logs,
---   saved_views, dashboard_widgets -> sem consumidor no front; negado ao cliente.
+--   saved_views, dashboard_widgets -> sem consumidor em src/ (conferido por grep
+--   em 15/12/2026); RLS ligado sem policy nega o cliente, que e o desejado.
 --
 -- Idempotente: pode rodar mais de uma vez.
 
