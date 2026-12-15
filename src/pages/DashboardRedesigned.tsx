@@ -43,6 +43,7 @@ import {
   PredictionCard,
   PredictiveAlerts,
   DashboardHeroSection,
+  QuickActionsPanel,
   WelcomeBanner,
 } from './dashboard/lazyComponents';
 import { defaultStats, KPI_LABELS } from './dashboard/constants';
@@ -276,6 +277,13 @@ export function DashboardRedesigned() {
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
           <WelcomeBanner userName={user?.email} />
         </motion.div>
+      </CardBoundary>
+
+      <CardBoundary name="acoes rapidas" height="h-40">
+        <QuickActionsPanel
+          pendingApprovals={displayStats.pendingApprovals}
+          activeAlerts={displayStats.alertsCount}
+        />
       </CardBoundary>
 
       <CardBoundary name="carteira UAPI" height="h-32">
