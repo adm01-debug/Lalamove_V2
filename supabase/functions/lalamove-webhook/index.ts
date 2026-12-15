@@ -24,6 +24,7 @@ import { applyOrderStatusUpdate } from "./orderStatusUpdate.ts";
 import { diffOrderEdit, type StoredStop } from "./editSummary.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { corsFor } from "../_shared/cors.ts";
+import { TIMEOUT_CURTO_MS, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { shouldSendNextStop } from "../_shared/messaging/auto-notices.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -586,6 +587,7 @@ serve(async (req) => {
               driver_id: driverId ?? null, order_id: orderId ?? null,
               ...(recipients?.length ? { metadata: { recipients } } : {}),
             }),
+            signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
           });
         } catch (e) {
           logger.error('[Webhook] Notification dispatch failed:', e);

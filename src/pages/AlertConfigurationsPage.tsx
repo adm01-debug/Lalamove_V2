@@ -109,13 +109,18 @@ export function AlertConfigurationsPage() {
         : key === 'email'
           ? (c.email_addresses?.length ?? 0) > 0
           : (c.whatsapp_numbers?.length ?? 0) > 0;
+    // QA-155: o aviso precisa apontar para o cartao que resolve o problema. Antes o
+    // botao "Configurar" levava a `#configuracoes`, ancora que nao existe em nenhum
+    // lugar do app — clicar nao fazia nada. Cada entrada carrega o id do primeiro
+    // alerta que esta ligado sem destino.
     return defs
-      .filter((d) =>
-        (configs ?? []).some(
-          (c) => Boolean(c[d.enabled as keyof typeof c]) && !comDestino(c, d.key),
-        ),
-      )
-      .map((d) => ({ key: d.key, label: d.label, secret: d.secret }));
+      .map((d) => {
+        const c = (configs ?? []).find(
+          (cfg) => Boolean(cfg[d.enabled as keyof typeof cfg]) && !comDestino(cfg, d.key),
+        );
+        return c ? { key: d.key, label: d.label, secret: d.secret, alertaId: `alerta-${c.id}` } : null;
+      })
+      .filter((d): d is NonNullable<typeof d> => d !== null);
   }, [configs]);
   const [newSlack, setNewSlack] = useState('');
 
@@ -266,7 +271,7 @@ export function AlertConfigurationsPage() {
               </p>
             </div>
             <Button variant="warning" size="sm" asChild>
-              <a href="#configuracoes">Configurar</a>
+              <a href={`#${pendingChannels[0].alertaId}`}>Configurar</a>
             </Button>
           </CardContent>
         </Card>
@@ -308,8 +313,12 @@ export function AlertConfigurationsPage() {
         </Card>
       ) : (
         <div className="space-y-4">
+          {/* QA-155: id por cartao para o aviso de canal sem destino conseguir
+              levar o operador ate a configuracao que precisa ser corrigida. */}
           {configs?.map((config, index) => (
-            <AlertConfigCard key={config.id} config={config} index={index} />
+            <div key={config.id} id={`alerta-${config.id}`} className="scroll-mt-24">
+              <AlertConfigCard config={config} index={index} />
+            </div>
           ))}
         </div>
       )}

@@ -18,6 +18,8 @@ import {
 import { humanizeSpecialRequest, humanizeWeightRange } from '@/lib/lalamoveLabels';
 import type { LalamoveCityCode, LalamoveServiceType } from '@/types/lalamove';
 import { initialNewOrderForm, vehicleTypesForCity } from './constantes';
+import { lerRascunhoPedido } from '@/lib/rascunhoPedido';
+import { useRascunhoPedido } from '@/hooks/useRascunhoPedido';
 import type { NewOrderFormState, ScheduleValidation, ServerFieldError } from './tipos';
 
 export type PhoneValidation = ReturnType<typeof validateBrazilianPhone>;
@@ -29,15 +31,25 @@ export type ApproachValidation = ReturnType<typeof validateApproachRadius>;
  * que as seções da UI consomem.
  */
 export function useNewOrderForm() {
-  const [form, setForm] = useState<NewOrderFormState>(initialNewOrderForm);
+  // UX-120: rascunho retomavel. Lido uma unica vez, na montagem — o rascunho se
+  // funde ao estado inicial para campo novo do formulario ganhar o padrao e
+  // campo que sumiu do shape ser descartado.
+  const [rascunho] = useState(() => lerRascunhoPedido());
+  const [form, setForm] = useState<NewOrderFormState>(() =>
+    rascunho ? { ...initialNewOrderForm, ...(rascunho.form as Partial<NewOrderFormState>) } : initialNewOrderForm,
+  );
   const [serverFieldError, setServerFieldError] = useState<ServerFieldError | null>(null);
 
   // Etapa 35: coordenada escolhida no autocomplete. A cotação aceita só texto (a
   // Lalamove geocodifica para cobrar a distância), mas quando o operador já escolheu
   // uma sugestão nós mandamos a coordenada real: elimina divergência entre o ponto
   // que o operador viu e o que a API resolveu, e evita cair fora da área de serviço.
-  const [pickupGeo, setPickupGeo] = useState<GeoAddress | null>(null);
-  const [deliveryGeo, setDeliveryGeo] = useState<GeoAddress | null>(null);
+  const [pickupGeo, setPickupGeo] = useState<GeoAddress | null>(
+    (rascunho?.pickupGeo as GeoAddress | null) ?? null,
+  );
+  const [deliveryGeo, setDeliveryGeo] = useState<GeoAddress | null>(
+    (rascunho?.deliveryGeo as GeoAddress | null) ?? null,
+  );
 
   const updateField = (field: string, value: string | boolean | string[] | number) => {
     // Limpa o erro específico do servidor quando o campo relacionado é editado.
@@ -117,11 +129,25 @@ export function useNewOrderForm() {
     setServerFieldError(null);
   };
 
+  // UX-122: grava o rascunho com debounce enquanto houver algo digitado.
+  const sujo =
+    form !== initialNewOrderForm &&
+    (JSON.stringify(form) !== JSON.stringify(initialNewOrderForm) || pickupGeo !== null || deliveryGeo !== null);
+  const { rascunhoSalvoEm, esquecerRascunho } = useRascunhoPedido({
+    form: form as unknown as Record<string, unknown>,
+    pickupGeo,
+    deliveryGeo,
+    ativo: true,
+    sujo,
+  });
+
   const resetForm = () => {
     setServerFieldError(null);
     setPickupGeo(null);
     setDeliveryGeo(null);
     setForm(initialNewOrderForm);
+    // Pedido criado ou descartado: o rascunho nao pode sobreviver a isso.
+    esquecerRascunho();
   };
 
   const activeService: LalamoveServiceType = isServiceType(form.vehicleType)
@@ -182,6 +208,8 @@ export function useNewOrderForm() {
 
   return {
     form,
+    rascunhoSalvoEm,
+    esquecerRascunho,
     updateField,
     toggleSpecialRequest,
     applyContact,
