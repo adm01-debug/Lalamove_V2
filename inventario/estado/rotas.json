@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 205,
+    "hooks_distintos": 204,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 55,
+      "arquivos_lidos": 54,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -340,7 +340,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -373,14 +373,6 @@
         {
           "nome": "useHighlightScroll",
           "arquivo": "src/hooks/useHighlightScroll.ts"
-        },
-        {
-          "nome": "useIsMobile",
-          "arquivo": "src/hooks/use-mobile.tsx"
-        },
-        {
-          "nome": "useOfflineStorage",
-          "arquivo": "src/hooks/useOfflineStorage.ts"
         },
         {
           "nome": "usePendingApprovals",
@@ -1869,7 +1861,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAccessibilitySettings",
@@ -2413,7 +2405,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useLalamoveStatus",
@@ -2461,9 +2453,7 @@
         "lalamove-gateway",
         "lalamove-uapi"
       ],
-      "rpcs": [
-        "upsert_runtime_error"
-      ],
+      "rpcs": [],
       "tabelas": [],
       "imports_quebrados": []
     },
@@ -2712,7 +2702,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useUAPIStatus",
@@ -2736,9 +2726,7 @@
         "lalamove-gateway",
         "lalamove-uapi"
       ],
-      "rpcs": [
-        "upsert_runtime_error"
-      ],
+      "rpcs": [],
       "tabelas": [],
       "imports_quebrados": []
     },
@@ -3604,8 +3592,7 @@
     "useIsMobile": {
       "arquivo": "src/hooks/use-mobile.tsx",
       "rotas": [
-        "/",
-        "/approvals"
+        "/"
       ]
     },
     "useJobQueue": {
@@ -3835,12 +3822,6 @@
       "arquivo": "src/hooks/useNotificationHistory.ts",
       "rotas": [
         "/notification-history"
-      ]
-    },
-    "useOfflineStorage": {
-      "arquivo": "src/hooks/useOfflineStorage.ts",
-      "rotas": [
-        "/approvals"
       ]
     },
     "useOrderActionsController": {

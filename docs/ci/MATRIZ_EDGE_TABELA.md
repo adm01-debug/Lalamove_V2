@@ -26,8 +26,8 @@
 | `geo-gateway` | `alerts`, `geo_budget`, `geo_cache`, `geo_price_list`, `geo_settings`, `geo_usage_month`, `query_telemetry` |
 | `get-mapbox-token` | — |
 | `job-worker` | `active_tracking`, `alert_configurations`, `driver_locations`, `geo_defaults`, `lalamove_orders`, `lalamove_stops`, `notification_messages`, `tracking_events` |
-| `lalamove-api` | `alerts`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stops`, `rate_limit_logs` |
-| `lalamove-gateway` | `alerts`, `lalamove_rate_limits` |
+| `lalamove-api` | `active_tracking`, `alerts`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stops`, `rate_limit_logs` |
+| `lalamove-gateway` | `alerts`, `lalamove_rate_limits`, `query_telemetry` |
 | `lalamove-token-refresh` | `alerts`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot` |
 | `lalamove-uapi` | `lalamove_orders`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `lalamove_uapi_statement_item` |
 | `lalamove-webhook` | `active_tracking`, `alerts`, `driver_locations`, `drivers`, `feature_flags`, `lalamove_order_replacements`, `lalamove_orders`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `tracking_events`, `webhook_events` |
@@ -54,7 +54,7 @@
 
 | Tabela | Funções |
 |---|---|
-| `active_tracking` | `check-driver-alerts`, `job-worker`, `lalamove-webhook`, `send-notification`, `simulate-driver-movement`, `zapp-callback` |
+| `active_tracking` | `check-driver-alerts`, `job-worker`, `lalamove-api`, `lalamove-webhook`, `send-notification`, `simulate-driver-movement`, `zapp-callback` |
 | `alert_configurations` | `check-driver-alerts`, `job-worker`, `send-notification`, `test-notification` |
 | `alerts` | `check-driver-alerts`, `evaluate-driver`, `geo-gateway`, `lalamove-api`, `lalamove-gateway`, `lalamove-token-refresh`, `lalamove-webhook`, `rotate-tokens`, `route-analyzer`, `send-notification`, `zapp-callback` |
 | `alerts_sent` | `send-notification` |
@@ -101,7 +101,7 @@
 | `notification_optouts` | `zapp-callback` |
 | `order_geo_events` | `send-notification` |
 | `password_reset_requests` | `password-reset-request` |
-| `query_telemetry` | `external-db-bridge`, `geo-gateway`, `mcp-query` |
+| `query_telemetry` | `external-db-bridge`, `geo-gateway`, `lalamove-gateway`, `mcp-query` |
 | `rate_limit_logs` | `evaluate-driver`, `lalamove-api` |
 | `risk_rules` | `evaluate-driver` |
 | `tracking_events` | `job-worker`, `lalamove-webhook`, `simulate-driver-movement`, `zapp-callback` |
