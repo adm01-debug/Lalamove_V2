@@ -371,6 +371,15 @@ async function getQuotation(quotationId: string) {
  */
 const QUOTATION_REVALIDATE_AFTER_MS = 4 * 60 * 1000;
 /**
+ * Item 99: o limite de idade da cotacao e configuravel por chamada
+ * (`quotationMaxAgeMs` no body) para nao ficar cravado no codigo; o teto da
+ * Lalamove continua mandando — acima de TTL a cotacao esta vencida de qualquer jeito.
+ */
+function limiteDeIdadeDaCotacao(override: unknown): number {
+  const n = Number(override);
+  return Number.isFinite(n) && n > 0 ? n : QUOTATION_REVALIDATE_AFTER_MS;
+}
+/**
  * Validade default de uma cotacao Lalamove (5 min). A API nao informa quando a
  * cotacao nasceu, so quando expira; a idade sai de `expiresAt - validade`.
  */

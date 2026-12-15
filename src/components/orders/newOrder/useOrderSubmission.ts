@@ -173,6 +173,24 @@ export function useOrderSubmission({
     }
   };
 
+  // Item 99: o preco novo da recotacao chega no 409, sem `data`. Centralizado
+  // porque o mesmo corpo vem como erro HTTP e como 200 com `code`.
+  const aplicarPrecoRecotado = (body: Record<string, unknown>) => {
+    const novo: QuotationResult = {
+      quotationId: String(body.quotationId ?? ''),
+      stopIds: Array.isArray(body.stopIds) ? (body.stopIds as string[]) : [],
+      totalFee: String(body.totalFee ?? '0'),
+      totalFeeCurrency: typeof body.totalFeeCurrency === 'string' ? body.totalFeeCurrency : 'BRL',
+      expiresAt: typeof body.expiresAt === 'string' ? body.expiresAt : '',
+    };
+    setQuotation(novo);
+    setPriceChange({ from: String(body.previousTotal ?? '0'), to: novo.totalFee });
+    setStep('quoted');
+    toast.warning('O preço da cotação mudou', {
+      description: 'Revise o novo valor e confirme novamente para criar o pedido.',
+    });
+  };
+
   // Step 2: Create order from quotation
   const handleCreateOrder = async () => {
     if (!quotation) return;
@@ -270,8 +288,6 @@ export function useOrderSubmission({
         },
       });
 
-      if (fnError) throw new Error(fnError.message);
-
       const response = typeof data === 'string' ? JSON.parse(data) : data;
 
       // Etapa 015: a Lalamove pode aceitar o pedido e a gravacao local falhar. O
@@ -283,6 +299,19 @@ export function useOrderSubmission({
           const orderId = typeof info.raw?.orderId === 'string' ? info.raw.orderId : null;
           throw new Error(mensagemPedidoForaDoBanco(orderId));
         }
+        // Item 99: 409 nao traz `data`, so o body do erro — sem ler o codigo aqui
+        // o preco novo nunca chegava a tela.
+        if (info?.code === 'QUOTATION_PRICE_CHANGED') {
+          aplicarPrecoRecotado(info.raw ?? {});
+          return;
+        }
+        if (info?.code === 'QUOTATION_EXPIRED') {
+          toast.error('A cotação venceu', {
+            description: 'Cote novamente para seguir com o pedido.',
+          });
+          setStep('quoted');
+          return;
+        }
         throw new Error(await mensagemDeErro(fnError, 'Nao foi possivel criar o pedido'));
       }
 
@@ -293,19 +322,7 @@ export function useOrderSubmission({
       // Item 99: a edge recotou antes de criar o pedido. Se o preco mudou, nada foi
       // cobrado — mostra o valor novo e pede a confirmacao de novo.
       if (response?.code === 'QUOTATION_PRICE_CHANGED') {
-        const novo: QuotationResult = {
-          quotationId: response.quotationId,
-          stopIds: Array.isArray(response.stopIds) ? response.stopIds : [],
-          totalFee: String(response.totalFee ?? '0'),
-          totalFeeCurrency: response.totalFeeCurrency ?? 'BRL',
-          expiresAt: response.expiresAt ?? '',
-        };
-        setQuotation(novo);
-        setPriceChange({ from: String(response.previousTotal ?? '0'), to: novo.totalFee });
-        setStep('quoted');
-        toast.warning('O preço da cotação mudou', {
-          description: 'Revise o novo valor e confirme novamente para criar o pedido.',
-        });
+        aplicarPrecoRecotado(response);
         return;
       }
 
