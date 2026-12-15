@@ -56,4 +56,33 @@ describe('fetchAllOrders (etapa 193)', () => {
     expect(mockCalls.some(c => c.metodo === 'eq')).toBe(false);
     expect(mockCalls.some(c => c.metodo === 'or')).toBe(false);
   });
+
+  // Item 731: Guardian e selo de POD liam campos que o banco nao tem (`pod_required`/`pod_url`)
+  // e nunca mapeados (`supplier_contact`/`auto_notify_supplier`/`stalled_threshold_minutes`),
+  // entao o bloco Guardian e o selo "Falta POD" nunca apareciam.
+  it('mapeia os campos do Guardian e do POD com os nomes do banco', async () => {
+    mockRows.value = [{
+      ...linha('1'),
+      requires_pod: true,
+      pod_received: false,
+      supplier_contact: '11999998888',
+      auto_notify_supplier: true,
+      stalled_threshold_minutes: 25,
+    }];
+    const r = await fetchAllOrders('ALL', '');
+    expect(r[0].requiresPod).toBe(true);
+    expect(r[0].podReceived).toBe(false);
+    expect(r[0].supplierContact).toBe('11999998888');
+    expect(r[0].autoNotifySupplier).toBe(true);
+    expect(r[0].stalledThresholdMinutes).toBe(25);
+  });
+
+  it('sem os campos no banco deixa indefinido em vez de inventar valor', async () => {
+    mockRows.value = [linha('1')];
+    const r = await fetchAllOrders('ALL', '');
+    expect(r[0].requiresPod).toBeUndefined();
+    expect(r[0].podReceived).toBeUndefined();
+    expect(r[0].supplierContact).toBeUndefined();
+    expect(r[0].stalledThresholdMinutes).toBeUndefined();
+  });
 });

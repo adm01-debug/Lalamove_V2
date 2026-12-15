@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 203,
+    "hooks_distintos": 204,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 54,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -170,7 +170,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -303,7 +303,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useAnalyticsData",
@@ -701,7 +701,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -922,7 +922,9 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "password-reset-request"
+      ],
       "rpcs": [],
       "tabelas": [],
       "imports_quebrados": []
@@ -1023,7 +1025,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1196,7 +1198,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useDownloadReceipt",
@@ -1642,7 +1644,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 44,
+      "arquivos_lidos": 45,
       "hooks": [
         {
           "nome": "useDirtyTracker",
@@ -2038,7 +2040,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useReportData",
@@ -2080,7 +2082,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2159,7 +2161,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useCreateRiskRule",
@@ -2271,7 +2273,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2280,6 +2282,10 @@
         {
           "nome": "useAuthLogs",
           "arquivo": "src/hooks/useAuthLogs.ts"
+        },
+        {
+          "nome": "useEstadoChaveEmail",
+          "arquivo": "src/hooks/useEstadoChaveEmail.ts"
         },
         {
           "nome": "useFocusOnMount",
@@ -2319,6 +2325,7 @@
         "admin_assign_user_role",
         "admin_list_user_roles",
         "admin_revoke_user_role",
+        "alertas_email_sem_chave",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -2793,7 +2800,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useSLOMetrics",
@@ -2979,7 +2986,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useDeleteWebhook",
@@ -3408,6 +3415,12 @@
       "arquivo": "src/hooks/useErrorLogs.ts",
       "rotas": [
         "/error-monitoring"
+      ]
+    },
+    "useEstadoChaveEmail": {
+      "arquivo": "src/hooks/useEstadoChaveEmail.ts",
+      "rotas": [
+        "/security"
       ]
     },
     "useEventTypes": {

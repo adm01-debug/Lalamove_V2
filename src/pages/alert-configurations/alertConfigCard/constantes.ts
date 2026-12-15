@@ -13,6 +13,7 @@ import {
   MapPin,
   FileWarning,
   UserMinus,
+  Users,
   Wallet,
 } from "lucide-react";
 
@@ -113,6 +114,9 @@ export const channelIcons = {
   email: Mail,
   slack: Hash,
   n8n: Webhook,
+  // Grupos de trabalho da Promo: o Zapp Web V2 e o dono unico do WhatsApp
+  // interno (ADR 006). `Users` diferencia grupo de contato individual.
+  zapp_grupo: Users,
 };
 export const channelLabels = {
   whatsapp: 'WhatsApp',
@@ -120,6 +124,7 @@ export const channelLabels = {
   email: 'Email',
   slack: 'Slack',
   n8n: 'N8N Webhook',
+  zapp_grupo: 'Zapp (grupos)',
 };
 
 /**

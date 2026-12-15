@@ -84,6 +84,7 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
     order_id: "3f2b6d1e-0c4a-4d7a-9a1e-2b7c5d8e9f10",
     text: "Portao 2 fechado, use a entrada de tras.",
   },
+  "password-reset-request": { email: "motorista@example.com" },
 };
 
 /** Caso de falha por contrato: payload + campo que deve aparecer em `error.fields`. */
@@ -172,6 +173,10 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
     payload: { ...VALID_PAYLOADS["send-manual-message"], order_id: 42 },
     field: "order_id",
   },
+  "password-reset-request": {
+    payload: { email: 42 },
+    field: "email",
+  },
 };
 
 /**
@@ -250,6 +255,10 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   "send-manual-message": {
     payload: { ...VALID_PAYLOADS["send-manual-message"], text: "   " },
     field: "text",
+  },
+  "password-reset-request": {
+    payload: { email: "" },
+    field: "email",
   },
 };
 

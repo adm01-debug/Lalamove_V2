@@ -121,6 +121,21 @@ export function isLegacyRetry(row: { processed?: boolean | null; error_message?:
 }
 
 /**
+ * QA-186: a decisao de entrega repetida, separada da consulta ao banco para ser
+ * testavel. A mesma entrega duas vezes tem UM efeito: a primeira processa, a
+ * segunda cai em `duplicate`. Uma linha que ficou pela metade (`isLegacyRetry`)
+ * e reprocessada, nunca descartada como replay.
+ */
+export type DeliveryDecision = "new" | "legacy-retry" | "duplicate";
+
+export function decideDelivery(
+  row: { processed?: boolean | null; error_message?: string | null } | null,
+): DeliveryDecision {
+  if (!row) return "new";
+  return isLegacyRetry(row) ? "legacy-retry" : "duplicate";
+}
+
+/**
  * AI-B20: chave de deduplicacao gravada em `webhook_events.idempotency_key`.
  * Com `eventId`, a retentativa da Lalamove cai na mesma chave mesmo com
  * `timestamp` novo; sem `eventId`, sobra o hash do corpo.
@@ -380,8 +395,9 @@ serve(async (req) => {
       .maybeSingle();
     // AI-B20: retentativa de evento que NAO terminou (a edge caiu entre gravar e
     // concluir) e reprocessada em vez de virar replay.
-    const legacyRetry = isLegacyRetry(anterior) ? (anterior as { id: unknown }) : null;
-    const duplicate = legacyRetry ? null : (anterior as { id: unknown; processed?: boolean | null } | null);
+    const decisao = decideDelivery(anterior as { processed?: boolean | null; error_message?: string | null } | null);
+    const legacyRetry = decisao === "legacy-retry" ? (anterior as { id: unknown }) : null;
+    const duplicate = decisao === "duplicate" ? (anterior as { id: unknown; processed?: boolean | null } | null) : null;
     if (legacyRetry) {
       logger.log(`[Webhook] Legacy retry reprocessado (eventId=${eventId}, webhookId=${String(legacyRetry.id)})`);
       await supabase

@@ -247,6 +247,30 @@ Deno.test("isServiceRoleCaller: sem Authorization, false", async () => {
   assertEquals(await mod.isServiceRoleCaller(new Request("https://x/f")), false);
 });
 
+Deno.test("requireAdmin exige MFA por padrao (item 766)", async () => {
+  const token = tokenCom({ sub: "u8", role: "authenticated", aal: "aal1", exp: 4102444800 });
+  await withFetch(handlerComAal("u8", "aal1"), async () => {
+    const req = new Request(`${URL_}/functions/v1/x`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const { error } = await (await auth()).requireAdmin(req);
+    assert(error);
+    assertEquals(error!.status, 403);
+    assertEquals((await error!.json()).code, "MFA_REQUIRED");
+  });
+});
+
+Deno.test("requireAdmin respeita requireMfa:false explicito", async () => {
+  const token = tokenCom({ sub: "u9", role: "authenticated", aal: "aal1", exp: 4102444800 });
+  await withFetch(handlerComAal("u9", "aal1"), async () => {
+    const req = new Request(`${URL_}/functions/v1/x`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const { error } = await (await auth()).requireAdmin(req, {}, { requireMfa: false });
+    assertEquals(error, null);
+  });
+});
+
 Deno.test("requireAdmin existe e devolve 401 sem Authorization (TS2305 corrigido)", async () => {
   const mod = await auth();
   assertEquals(typeof mod.requireAdmin, "function");

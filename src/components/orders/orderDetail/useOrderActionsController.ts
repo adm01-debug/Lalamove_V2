@@ -15,6 +15,7 @@ import { changeDriverReasonOptions, cancelOrderReasonOptions } from '@/lib/lalam
 import { parseBRLInput } from '@/lib/money';
 import { useFleetMutation, UapiError } from '@/hooks/useLalamoveUapi';
 import { qk } from '@/lib/queryKeys';
+import { mensagemDeErro } from '@/lib/edge-error';
 
 /**
  * Estado, mutations e janelas de operacao do pedido.
@@ -116,11 +117,26 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
       const { data, error } = await supabase.functions.invoke('lalamove-api', {
         body: { action: 'cancel', orderId, reason, notes: notes || undefined },
       });
-      if (error) throw error;
+      // Item 844: o body do erro traz o motivo da edge; `error.message` sozinho
+      // vira "Edge Function returned a non-2xx status code".
+      if (error) throw new Error(await mensagemDeErro(error, 'Falha ao cancelar o pedido'));
       return data;
     },
-    onSuccess: (_data, vars) => {
-      toast.success('Pedido cancelado com sucesso');
+    onSuccess: (data, vars) => {
+      // Item 844: a Lalamove pode cancelar e a gravacao local falhar — a edge
+      // devolve `warning` + `db_sync: false`. Antes a tela dizia "sucesso" e o
+      // pedido continuava como ativo no painel ate o proximo sync.
+      const resposta = (typeof data === 'string' ? JSON.parse(data) : data) as
+        | { warning?: string; db_sync?: boolean }
+        | null;
+      if (resposta?.db_sync === false || resposta?.warning) {
+        toast.warning('Pedido cancelado na Lalamove, mas nao foi gravado aqui', {
+          description: resposta?.warning ?? 'A reconciliacao corrige no proximo sync.',
+          duration: 10000,
+        });
+      } else {
+        toast.success('Pedido cancelado com sucesso');
+      }
       setShowCancel(false);
       setCancelReason('');
       setCancelNotes('');

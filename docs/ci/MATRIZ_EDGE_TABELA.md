@@ -37,10 +37,11 @@
 | `mfa-session-log` | `mfa_sessions` |
 | `new-device-alert` | `auth_logs`, `new_device_alerts`, `user_devices` |
 | `passkey-login` | `user_passkeys`, `webauthn_challenges` |
+| `password-reset-request` | `password_reset_requests` |
 | `rotate-tokens` | `alerts`, `bitrix24_tokens` |
 | `route-analyzer` | `alerts`, `drivers`, `lalamove_orders`, `user_roles` |
 | `send-manual-message` | `lalamove_orders` |
-| `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` |
+| `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `bitrix24_tokens`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` |
 | `simulate-driver-movement` | `active_tracking`, `tracking_events`, `user_roles` |
 | `singu-sync` | `ext_contatos`, `ext_empresas`, `ext_fornecedores`, `ext_transportadoras` |
 | `sms-callback` | — |
@@ -63,7 +64,7 @@
 | `bitrix24_spa_sync` | `bitrix24-spa-sync` |
 | `bitrix24_stage_mappings` | `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync` |
 | `bitrix24_sync` | `bitrix24-process-queue`, `bitrix24-sync` |
-| `bitrix24_tokens` | `bitrix24-oauth-callback`, `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync`, `rotate-tokens` |
+| `bitrix24_tokens` | `bitrix24-oauth-callback`, `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync`, `rotate-tokens`, `send-notification` |
 | `driver_approval_queue` | `evaluate-driver` |
 | `driver_evaluations` | `evaluate-driver` |
 | `driver_incidents` | `evaluate-driver`, `zapp-callback` |
@@ -99,6 +100,7 @@
 | `notification_messages` | `bitrix24-spa-sync`, `job-worker`, `zapp-callback` |
 | `notification_optouts` | `zapp-callback` |
 | `order_geo_events` | `send-notification` |
+| `password_reset_requests` | `password-reset-request` |
 | `query_telemetry` | `external-db-bridge`, `geo-gateway`, `lalamove-gateway`, `mcp-query` |
 | `rate_limit_logs` | `evaluate-driver`, `lalamove-api` |
 | `risk_rules` | `evaluate-driver` |
