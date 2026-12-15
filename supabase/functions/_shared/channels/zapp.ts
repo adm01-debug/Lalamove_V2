@@ -90,6 +90,19 @@ export interface ZappConfig {
   /** Injetado nos testes; default `fetch` global. */
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  /**
+   * Porta única do ecossistema Promo: edge `external-send-message` do Zapp Web.
+   * Quando configurada, o texto sai por ela (`project`, idempotência por
+   * `request_id` e auditoria de envio no Zapp). O transporte direto
+   * `/messages/send-text` continua como reserva — se a porta recusar ou não
+   * estiver publicada, o alerta não pode ficar sem saída.
+   */
+  externalSend?: {
+    url: string;
+    secret: string;
+    /** Slug do consumidor na lista do Zapp; o Lalamove é `lalamove`. */
+    project?: string;
+  };
 }
 
 const DEFAULT_TIMEOUT_MS = 15_000;
