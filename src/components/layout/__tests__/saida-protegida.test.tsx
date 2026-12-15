@@ -6,7 +6,6 @@ import { SaidaProtegidaProvider, useSaidaProtegida } from '../saida-protegida';
 import { useBloqueioDeSaida } from '@/hooks/useDirtyTracker';
 
 function Tela({ sujo, aoDescartar }: { sujo: boolean; aoDescartar: () => void }) {
-  (window as any).__probe = () => console.log("PROBE CALLS", (aoDescartar as any).mock?.calls?.length, aoDescartar === aoDescartar);
   useBloqueioDeSaida(sujo, aoDescartar);
   const { sairPara } = useSaidaProtegida();
   const [contador, setContador] = useState(0);
@@ -68,13 +67,12 @@ describe('SaidaProtegidaProvider (item 278)', () => {
 
   it('sair sem salvar descarta o formulario e conclui a navegacao', async () => {
     const descartar = montar(true);
-    (globalThis as any).__dbg = () => (window as any).__probe?.();
     fireEvent.click(screen.getByRole('button', { name: /ir para outra/i }));
     fireEvent.click(screen.getByRole('button', { name: /sair sem salvar/i }));
-    // O `AlertDialogAction` e um `Close` do Radix: o alerta sai do DOM antes de
-    // rodar o `onClick`, entao o provider le o "descartar" da tela pelo registro
-    // em ref, nao pelo estado do React (que ainda estaria no render antigo).
-    await waitFor(() => expect(descartar).toHaveBeenCalledTimes(1));
+    // O `AlertDialogAction` e um `Close` do Radix: o provider le o "descartar"
+    // da tela pelo registro em ref, nao pelo estado do React (que ainda esta no
+    // render antigo na hora do clique). Aqui o descarte muda o documento.
+    expect(descartar).toHaveBeenCalledTimes(1);
     expect(await screen.findByText('estou em /outra')).toBeTruthy();
   });
 

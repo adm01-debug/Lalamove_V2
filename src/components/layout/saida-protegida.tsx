@@ -32,18 +32,25 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
     [marcar],
   );
 
+  // `telasSujas` tambem em ref: o `AlertDialogAction` e um `Close` do Radix e
+  // dispara o `onDescartar` antes do React repintar este componente, entao o
+  // `useCallback` antigo ainda enxergaria o contador de antes do clique.
+  const sujasRef = useRef(telasSujas);
+  sujasRef.current = telasSujas;
+
   const sairPara = useCallback((destino: string) => {
-    if (telasSujas > 0) {
+    if (sujasRef.current > 0) {
       setDestinoPendente(destino);
       return;
     }
     navigate(destino);
-  }, [navigate, telasSujas]);
+  }, [navigate]);
 
   const confirmarDescarte = () => {
     const destino = destinoPendente;
-    // MODO-DEBUG
-    if (process.env.NODE_ENV === 'test' && (globalThis as any).__dbg) (globalThis as any).__dbg();
+    // Le pelo ref, nao pelo estado: o `AlertDialogAction` e um `Close` do Radix e
+    // o clique pode chegar antes do React repintar o provider.
+    console.log('CONF', typeof registro.current.atual, telasSujas, sujasRef.current);
     registro.current.atual?.();
     setDestinoPendente(null);
     if (destino) navigate(destino);
