@@ -8,6 +8,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { corsFor } from "../_shared/cors.ts";
+import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -80,6 +81,9 @@ serve(async (req) => {
         method: req.method,
         headers: forwardHeaders,
         body: rawBody || undefined,
+        // Sem prazo, um lalamove-webhook que aceita a conexao e trava pendura o
+        // proxy ate o limite de parede da plataforma (etapa 183).
+        signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
       }
     );
 

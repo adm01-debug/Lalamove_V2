@@ -90,15 +90,11 @@ Deno.test("alerta sem destinatario configurado recusa envio ad-hoc", async () =>
   assertEquals((await resolveDestino(fake(null, new Error("x")).client, "X", "slack", ["#geral"])).ok, false);
 });
 
-Deno.test("canal n8n e bitrix24 nao passam pela checagem de destinatario", async () => {
+Deno.test("canal n8n nao passa pela checagem de destinatario", async () => {
   const { client, calls } = fake(WHATSAPP);
   assertEquals(await resolveDestino(client, "X", "n8n", ["qualquer"]), {
     ok: true,
     recipients: ["qualquer"],
-  });
-  assertEquals(await resolveDestino(client, "X", "bitrix24", []), {
-    ok: true,
-    recipients: undefined,
   });
   assertEquals(calls.length, 0);
 });

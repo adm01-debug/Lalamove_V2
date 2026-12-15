@@ -29,6 +29,7 @@ import {
   Package,
 } from 'lucide-react';
 import { useBitrix24 } from '@/hooks/useBitrix24';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { supabase } from '@/integrations/supabase/client';
@@ -37,6 +38,10 @@ import { StageMappingRow, LinkOrderRow } from './bitrix24/Bitrix24SubComponents'
 import { mensagemDeErro } from '@/lib/edge-error';
 
 export default function Bitrix24Page() {
+  // UX-154: a aba aberta vive na URL (`?aba=`), para o F5 e o link copiado
+  // reabrirem a mesma secao em vez de voltar sempre para a primeira.
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'link', ['link', 'mappings', 'history', 'settings'] as const);
+
   const [domain, setDomain] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const {
@@ -168,7 +173,7 @@ export default function Bitrix24Page() {
         </CardContent>
       </Card>
 
-      <Tabs defaultValue="link" className="space-y-4">
+      <Tabs value={aba} onValueChange={setAba} className="space-y-4">
         <TabsList>
           <TabsTrigger value="link" className="flex items-center gap-2">
             <Package className="h-4 w-4" />

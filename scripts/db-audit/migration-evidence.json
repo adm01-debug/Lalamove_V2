@@ -1,4 +1,86 @@
 {
   "schema_version": 2,
-  "exceptions": []
+  "exceptions": [
+    {
+      "version": "20241231000001",
+      "filename": "20241231000001_entity_versions.sql",
+      "ledger_name": "entity_versions",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "8790555dc56e8da6c271f71b20bda44adba326511fa054590aac2af67148201f",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Versao aplicada direto no banco, sem arquivo no repo na epoca. O ledger nao guardou statements e o objeto entity_versions nao existe em producao: o arquivo fica como stub inerte."
+    },
+    {
+      "version": "20250102000002",
+      "filename": "20250102000002_cache_system_complete.sql",
+      "ledger_name": "cache_system_complete",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "af92ad6eaf9715c02fc967c998ae3f93ce94ca1034aada7d80dd8bf2f3341e77",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Aplicada direto no banco antes de existir arquivo no repo e sem statements no ledger. O SQL original, da modelagem antiga, esta aposentado em _superseded/ e foi substituido por 20261122090000_cache_system_backend.sql."
+    },
+    {
+      "version": "20251226000004",
+      "filename": "20251226000004_create_cache_views.sql",
+      "ledger_name": "create_cache_views",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "af92ad6eaf9715c02fc967c998ae3f93ce94ca1034aada7d80dd8bf2f3341e77",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Aplicada direto no banco antes de existir arquivo no repo e sem statements no ledger. O SQL original, da modelagem antiga, esta aposentado em _superseded/ e foi substituido por 20261122090000_cache_system_backend.sql."
+    },
+    {
+      "version": "20260712195203",
+      "filename": "20260712195203_stub_aplicado_diretamente_no_banco.sql",
+      "ledger_name": "stub_aplicado_diretamente_no_banco",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "a9512f6c154962f67d64f0d7f0ec768e0293f9189d4bf809635bf0311ef6964c",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Versao aplicada por agente direto no banco via MCP, sem arquivo no repo e sem statements registrados no ledger. O stub mantem a versao na cadeia sem reexecutar DDL."
+    },
+    {
+      "version": "20260723174708",
+      "filename": "20260723174708_stub_aplicado_diretamente_no_banco_2.sql",
+      "ledger_name": "stub_aplicado_diretamente_no_banco_2",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "a9512f6c154962f67d64f0d7f0ec768e0293f9189d4bf809635bf0311ef6964c",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Versao aplicada por agente direto no banco via MCP, sem arquivo no repo e sem statements registrados no ledger. O stub mantem a versao na cadeia sem reexecutar DDL."
+    },
+    {
+      "version": "20260821130000",
+      "filename": "20260821130000_baseline_migracao_lovable_iecgydon.sql",
+      "ledger_name": "baseline_migracao_lovable_iecgydon",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "c4f110a15447565d7e883926fce67a48cb160fac1e25160e8b616ad252775413",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Baseline da migracao do Lovable aplicada fora do repo e sem statements no ledger. O stub existe para o Supabase Preview nao acusar versao remota sem arquivo local."
+    },
+    {
+      "version": "20260831204251",
+      "filename": "20260831204251_add_mcp_exec_helpers.sql",
+      "ledger_name": "add_mcp_exec_helpers",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "4abe8229d4f1c499312f6f87b620766e8a938270b83c924c938802984553aa60",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Helpers mcp_exec aplicados direto no banco antes de existir arquivo no repo, sem statements no ledger. O stub preserva a versao sem reexecutar DDL."
+    },
+    {
+      "version": "20261121190000",
+      "filename": "20261121190000_validate_service_type_constraint.sql",
+      "ledger_name": "validate_service_type_constraint",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "5af042ceffb1c974b02b9d8f2c81bddeea51dd7d9d7dc94787b438cb61d89bc9",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Constraint de service_type validada direto no banco, sem statements no ledger. O stub mantem a versao na cadeia e o estado real do banco ja tem a constraint."
+    },
+    {
+      "version": "20261121201800",
+      "filename": "20261121201800_indices_alert_id_created_by.sql",
+      "ledger_name": "indices_alert_id_created_by",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "6d0ebc73309e56737dc7d04af5c75405911621eddf365ef04dd473d9a2ce691d",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Aplicada direto no banco antes de existir arquivo no repo e sem statements no ledger. O SQL original, da modelagem antiga, esta aposentado em _superseded/ e foi substituido por 20261123170000_indices_fk_faltantes.sql."
+    }
+  ]
 }

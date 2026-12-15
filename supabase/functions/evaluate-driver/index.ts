@@ -327,6 +327,16 @@ serve(async (req) => {
         log: (msg, meta) => console.warn(msg, JSON.stringify(meta)),
       });
       if (!acesso.allowed) {
+        if (acesso.ip) {
+          const { error: erroLog } = await supabaseRede.from('rate_limit_logs').insert({
+            ip_address: acesso.ip,
+            endpoint: 'evaluate-driver',
+            blocked: true,
+            user_agent: req.headers.get('user-agent')?.slice(0, 512) ?? null,
+            country_code: acesso.country,
+          });
+          if (erroLog) console.warn('[network-guard] nao registrou rate_limit_logs', erroLog.message);
+        }
         return new Response(
           JSON.stringify({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }),
           { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },

@@ -19,7 +19,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
-import { checkNetworkAccess, mensagemDeRecusa } from "../_shared/networkGuard.ts";
+import { checkNetworkAccess, mensagemDeRecusa, type NetworkAccess } from "../_shared/networkGuard.ts";
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
@@ -698,6 +698,26 @@ async function syncActiveOrders(supabase: any): Promise<{ synced: number; errors
   return { synced, errors };
 }
 
+/** Grava a recusa em `rate_limit_logs` — a tela Proteção → Rate Limiting lia uma tabela que nada escrevia. */
+async function registrarRecusaDeRede(
+  db: { from: (t: string) => { insert: (v: Record<string, unknown>) => PromiseLike<{ error: unknown }> } },
+  headers: Headers,
+  acesso: NetworkAccess,
+  endpoint: string,
+): Promise<void> {
+  if (!acesso.ip) return;
+  const { error } = await db.from('rate_limit_logs').insert({
+    ip_address: acesso.ip,
+    endpoint,
+    blocked: true,
+    user_agent: headers.get('user-agent')?.slice(0, 512) ?? null,
+    country_code: acesso.country,
+  });
+  if (error) {
+    console.warn('[network-guard] nao registrou rate_limit_logs', String((error as { message?: string }).message ?? error));
+  }
+}
+
 // ========== Main Handler ==========
 serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "lalamove-api");
@@ -795,6 +815,7 @@ serve(async (req) => {
         log: (msg, meta) => console.warn(msg, JSON.stringify(meta)),
       });
       if (!acesso.allowed) {
+        await registrarRecusaDeRede(adminDb, req.headers, acesso, action);
         return new Response(
           JSON.stringify({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }),
           { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
