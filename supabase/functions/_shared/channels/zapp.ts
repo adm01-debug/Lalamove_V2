@@ -59,11 +59,18 @@ export interface SendOptions {
    */
   groupKey?: string;
   /**
-   * Público da porta (`collaborator` | `driver`). Motorista não é colaborador:
-   * a porta aplica regra de sistema e opt-out próprios por público (item 3 do
-   * REPROVADO da #1088).
+   * Endereço de colaborador aceito pela porta: e-mail do espelho do DP
+   * (`external_collaborators`, alimentado por `colaborador.*`). É o único
+   * endereço de pessoa física que a porta conhece — quem resolve o número é o
+   * Zapp. Sem ele, telefone cru é RECUSADO (item 5 do REPROVADO da #1088).
    */
-  audience?: "collaborator" | "driver";
+  collaboratorEmail?: string;
+  /**
+   * `driver` não é público da porta: pedir motorista por aqui é recusado com
+   * `needs_external_channel`, nunca convertido em colaborador em silêncio.
+   * O canal externo do Zapp (fornecedor/cliente/motorista) ainda não existe.
+   */
+  audience?: "driver";
 }
 
 export interface TextChannelResult {
@@ -362,23 +369,37 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     formattedDestination: string,
     text: string,
     options: SendOptions | undefined,
+    media?: { dataUrl: string; caption?: string },
   ): Promise<TextChannelResult | null> {
     const port = config.externalSend;
     if (!port) return null;
 
+    // Motorista e cliente não têm público na porta (`collaborator` | `group`).
+    // Mandar `driver` fazia a porta tratar como colaborador em silêncio.
+    if (options?.audience === "driver") {
+      return {
+        success: false,
+        error:
+          "Motorista não é público da porta do Zapp: é preciso o canal externo do Zapp (cliente/fornecedor/motorista)",
+        errorCode: "needs_external_channel",
+        action: "alert",
+      };
+    }
+
     const isGroup = isWhatsAppGroupJid(formattedDestination);
     // Chave do grupo no cadastro do Zapp: o sufixo `@g.us` é do WhatsApp, não
     // do `group_keys` (o JID cru é o que o item 5 do REPROVADO recusa).
-    const groupKey = options?.groupKey ??
-      (isGroup ? formattedDestination.replace(/@g\.us$/i, "") : undefined);
+    const groupKey = isGroup
+      ? options?.groupKey ?? formattedDestination.replace(/@g\.us$/i, "")
+      : undefined;
     // Telefone não é endereço aceito pela porta: quem resolve o número é o Zapp
-    // a partir do e-mail/DP do colaborador (decisão do coordenador 15/12). Sem
+    // a partir do e-mail do espelho do DP (decisão do coordenador 15/12). Sem
     // endereço aceito a recusa é explícita — `null` aqui viraria transporte
     // direto, que é o caminho alternativo reprovado (item 2 da #1088).
-    if (!isGroup && !groupKey) {
+    if (!isGroup && !options?.collaboratorEmail) {
       return {
         success: false,
-        error: "Endereço não aceito pela porta do Zapp: use e-mail/id de colaborador ou group_keys",
+        error: "Endereço não aceito pela porta do Zapp: use e-mail de colaborador ou group_keys",
         errorCode: "invalid_number",
         action: "fallback",
       };
