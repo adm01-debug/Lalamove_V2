@@ -177,7 +177,7 @@ export function EditDialog({
               />
               <p className="text-xs text-muted-foreground">
                 ID do grupo no WhatsApp, no formato <code>{"<numero>@g.us"}</code> (só dígitos antes de
-                @g.us). O envio sai pelo Zapp Web V2; formato inválido é recusado ao salvar.
+                num?rico ? o sistema completa o <code>@g.us</code>. O envio sai pelo Zapp Web V2; formato inválido é recusado ao salvar.
               </p>
             </div>
           </div>
