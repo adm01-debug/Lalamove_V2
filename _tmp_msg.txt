@@ -1,0 +1,23 @@
+fix(a11y): preferencia de acessibilidade salva vale desde a abertura do app (QA-154)
+
+`applyAccessibility` era privada e so rodava dentro do efeito de
+`useAccessibilitySettings`, entao `html[data-reduced-motion]`,
+`html[data-larger-text]`, `data-high-contrast` e `data-focus-indicators` so
+existiam enquanto a tela de preferencias estava montada. Quem salvou "reduzir
+animacoes" ou "fonte grande" e recarregava o app caia no padrao do sistema ate
+abrir `/preferences` de novo. O CSS ja estava pronto (`index.css:891-913`).
+
+- `useAccessibilitySettings.ts`: `applyAccessibility` passa a ser exportada e,
+  sem argumento, le o que esta salvo (`getAccessibilitySettings()`).
+- `main.tsx`: chama `applyAccessibility()` antes de `createRoot`, com o motivo
+  no comentario — o primeiro paint ja nasce com a preferencia aplicada.
+- `src/hooks/__tests__/useAccessibilitySettings.test.tsx` (novo): 5 casos —
+  salvo aplica sem tela montada, sem nada salvo cai no padrao, `auto` limpa o
+  atributo que o CSS le, o hook continua aplicando ao editar, e `main.tsx`
+  chama antes de `createRoot` (guarda contra a regressao).
+
+Verificado: `tsc --noEmit` 0 erro; `eslint` nos 3 arquivos 0 problema; `vitest`
+5/5; `npm run build` OK; `bundle-budget` OK (JS 396.9/428, CSS 20.6/21.6, total
+2023.7/2031).
+
+Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
