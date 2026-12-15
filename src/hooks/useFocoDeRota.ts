@@ -14,9 +14,10 @@ export function useAcessibilidadeDeRota(
   rota: string,
   titulo: string | null | undefined,
   anunciar: (m: string) => void,
+  secao?: string | null,
 ): void {
-  // Mesma rota que define o titulo da aba (UX-067).
-  useDocumentTitle(titulo);
+  // Mesma rota que define o titulo da aba (UX-067), com a secao do menu (UX-056).
+  useDocumentTitle(titulo, secao);
 
   useEffect(() => {
     document.querySelector<HTMLElement>('h1[data-titulo-da-rota]')?.focus({ preventScroll: true });

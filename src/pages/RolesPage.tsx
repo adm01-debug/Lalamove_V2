@@ -32,6 +32,7 @@ import {
 
 import { useRole } from '@/hooks/useRole';
 import { usePermissions, type AppRole } from '@/hooks/usePermissions';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { PermissionGate } from '@/components/auth/PermissionGate';
 import { QueryState } from '@/components/ui/query-state';
 
@@ -48,6 +49,10 @@ import { AddUserDialog } from './roles/AddUserDialog';
 import { RevokeRoleDialog } from './roles/RevokeRoleDialog';
 
 export default function RolesPage() {
+  // UX-154: a aba aberta vive na URL (`?aba=`), para o F5 e o link copiado
+  // reabrirem a mesma secao em vez de voltar sempre para a primeira.
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'users', ['users', 'permissions'] as const);
+
   const {
     rolesSummary,
     roleStats,
@@ -206,7 +211,7 @@ export default function RolesPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <Tabs defaultValue="users">
+              <Tabs value={aba} onValueChange={setAba}>
                 <TabsList className="grid w-full grid-cols-2">
                   <TabsTrigger value="users">
                     Usuários ({currentRoleData?.users.length || 0})

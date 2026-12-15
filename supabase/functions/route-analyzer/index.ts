@@ -9,7 +9,6 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
-import { requireRole } from "../_shared/auth.ts";
 
 import { requireManagerOrServiceRole } from "./gate.ts";
 
@@ -68,11 +67,9 @@ serve(async (req) => {
       return errorResponse(validation, corsFor(req));
     }
 
-    // C-011: a edge usava a service_role e nunca olhava o papel do chamador —
-    // qualquer conta logada puxava visão consolidada de risco de motorista.
-    // Chamadas internas (service_role) continuam liberadas, como em geo-admin.
-    const authGate = await requireRole(req, ["admin", "manager", "operator"], corsFor(req));
-    if (authGate.error) return authGate.error;
+    // C-011: a checagem de papel ja aconteceu acima (requireManagerOrServiceRole).
+    // Nao reintroduzir requireRole aqui: a lista anterior aceitava "operator",
+    // contradizendo gate.ts e a UI do chatbot — so admin/manager pode gastar IA.
 
     const { action, message, orderId } = validation.data as {
       action: "analyze-routes" | "analyze-order" | "analyze-drivers" | "analyze-alerts";
