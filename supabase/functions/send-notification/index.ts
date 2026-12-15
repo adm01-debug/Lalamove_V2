@@ -885,6 +885,8 @@ serve(async (req) => {
         slack_channels?: string[];
         notify_zapp_group?: boolean;
         zapp_group_jids?: string[];
+        notify_bitrix24_task?: boolean;
+        bitrix24_user_ids?: number[];
         notify_n8n_webhook?: boolean;
         n8n_webhook_url?: string;
         escalation_email_addresses?: string[];
@@ -1105,8 +1107,6 @@ serve(async (req) => {
             false,
             `recipient_unmapped: ${semDestino.join(",")}`,
           );
-        }
-      }
         }
       }
 
