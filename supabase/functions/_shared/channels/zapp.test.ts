@@ -402,16 +402,19 @@ Deno.test("grupo de trabalho: isWhatsAppGroupJid distingue JID de telefone", () 
   assertEquals(isWhatsAppGroupJid("abc@g.us"), false);
   assertEquals(isWhatsAppGroupJid(null), false);
 });
-Deno.test("porta unica: numero de colaborador sai pela external-send-message com request_id", async () => {
+Deno.test("porta unica: destino com group_key sai da porta com audience de colaborador", async () => {
   const captured: { url?: string; init?: RequestInit } = {};
   const channel = createZappChannel({
     apiUrl: "https://zapp.example.com",
     apiKey: "k",
-    fetchImpl: fakeFetch(200, '{"ok":true,"delivered":1,"results":[{"status":"sent","ref":"5541999998888","message_id":"m1"}]}', captured),
+    fetchImpl: fakeFetch(200, '{"ok":true,"delivered":1,"results":[{"status":"sent","ref":"logistica","message_id":"m1"}]}', captured),
     externalSend: { url: "https://zapp.supabase.co/functions/v1/external-send-message", secret: "s".repeat(16) },
   });
 
-  const result = await channel.sendText("+55 (41) 99999-8888", "Alerta", { clientMessageId: "alert-123" });
+  const result = await channel.sendText("+55 (41) 99999-8888", "Alerta", {
+    clientMessageId: "alert-123",
+    groupKey: "logistica",
+  });
 
   assertEquals(result, { success: true, providerMessageId: "m1" });
   assertEquals(captured.url, "https://zapp.supabase.co/functions/v1/external-send-message");
@@ -420,14 +423,48 @@ Deno.test("porta unica: numero de colaborador sai pela external-send-message com
   assertEquals(JSON.parse(String(captured.init!.body)), {
     action: "send",
     project: "lalamove",
-    audience: "collaborator",
     text: "Alerta",
-    recipients: [{ phone: "5541999998888" }],
+    group_keys: ["logistica"],
+    audience: "collaborator",
     request_id: "alert-123",
   });
 });
 
-Deno.test("porta unica: grupo de trabalho sai como group_jids", async () => {
+Deno.test("porta unica: motorista sai com audience driver", async () => {
+  const captured: { url?: string; init?: RequestInit } = {};
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(200, '{"ok":true,"delivered":1}', captured),
+    externalSend: { url: "https://port.example.com", secret: "s".repeat(16) },
+  });
+
+  await channel.sendText("5541999998888", "Rota", { groupKey: "motorista", audience: "driver" });
+
+  assertEquals(JSON.parse(String(captured.init!.body)).audience, "driver");
+});
+
+Deno.test("porta unica: telefone cru e recusado sem cair no transporte direto", async () => {
+  const urls: string[] = [];
+  const fetchImpl = ((url: string | URL | Request) => {
+    urls.push(String(url));
+    return Promise.resolve(new Response('{"message_id":"direct-1"}', { status: 200 }));
+  }) as typeof fetch;
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl,
+    externalSend: { url: "https://zapp.example.com/external-send-message", secret: "s".repeat(16) },
+  });
+
+  const result = await channel.sendText("5541999998888", "Alerta");
+
+  assertEquals(urls, []);
+  assertEquals(result.success, false);
+  assertEquals(result.errorCode, "invalid_number");
+});
+
+Deno.test("porta unica: grupo de trabalho sai por group_keys, sem audience de colaborador", async () => {
   const captured: { url?: string; init?: RequestInit } = {};
   const channel = createZappChannel({
     apiUrl: "https://zapp.example.com",
@@ -442,13 +479,12 @@ Deno.test("porta unica: grupo de trabalho sai como group_jids", async () => {
   assertEquals(JSON.parse(String(captured.init!.body)), {
     action: "send",
     project: "lalamove",
-    audience: "group",
     text: "Fechamento",
-    group_jids: ["120363012345678901@g.us"],
+    group_keys: ["120363012345678901"],
   });
 });
 
-Deno.test("porta unica: porta fora do ar cai no transporte direto", async () => {
+Deno.test("porta unica: porta fora do ar NAO cai no transporte direto", async () => {
   const urls: string[] = [];
   const fetchImpl = ((url: string | URL | Request) => {
     urls.push(String(url));
@@ -464,10 +500,11 @@ Deno.test("porta unica: porta fora do ar cai no transporte direto", async () => 
     externalSend: { url: "https://zapp.example.com/external-send-message", secret: "s".repeat(16) },
   });
 
-  const result = await channel.sendText("5541999998888", "Alerta");
+  const result = await channel.sendText("5541999998888", "Alerta", { groupKey: "logistica" });
 
-  assertEquals(urls, ["https://zapp.example.com/external-send-message", "https://zapp.example.com/messages/send-text"]);
-  assertEquals(result, { success: true, providerMessageId: "direct-1" });
+  // Porta fora = falha da entrega. Não existe segundo caminho (item 2 da #1088).
+  assertEquals(urls, ["https://zapp.example.com/external-send-message"]);
+  assertEquals(result.success, false);
 });
 
 Deno.test("porta unica: recusa do provedor nao reenvia pelo transporte direto", async () => {
@@ -486,7 +523,7 @@ Deno.test("porta unica: recusa do provedor nao reenvia pelo transporte direto", 
     externalSend: { url: "https://port.example.com", secret: "s".repeat(16) },
   });
 
-  const result = await channel.sendText("5541999998888", "Alerta");
+  const result = await channel.sendText("5541999998888", "Alerta", { groupKey: "logistica" });
 
   assertEquals(urls, ["https://port.example.com"]);
   assertEquals(result.success, false);
