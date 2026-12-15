@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useRef, useCallback, useState, useMemo } from 'react';
 import { Loader2, Package, Users, AlertTriangle, Map, Settings, FileText, ClipboardCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -80,7 +80,6 @@ export function tituloDaPagina(pathname: string): { title: string; subtitle?: st
 function AppLayoutInterno() {
   const { user, loading } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
   // Item 278: troca de tela passa pelo provider, que pergunta antes de
   // descartar formulario nao salvo.
   const { sairPara } = useSaidaProtegida();
