@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 203,
+    "hooks_distintos": 204,
     "problemas": 0
   },
   "rotas": [
@@ -2273,7 +2273,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2282,6 +2282,10 @@
         {
           "nome": "useAuthLogs",
           "arquivo": "src/hooks/useAuthLogs.ts"
+        },
+        {
+          "nome": "useEstadoChaveEmail",
+          "arquivo": "src/hooks/useEstadoChaveEmail.ts"
         },
         {
           "nome": "useFocusOnMount",
@@ -2321,6 +2325,7 @@
         "admin_assign_user_role",
         "admin_list_user_roles",
         "admin_revoke_user_role",
+        "alertas_email_sem_chave",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -3410,6 +3415,12 @@
       "arquivo": "src/hooks/useErrorLogs.ts",
       "rotas": [
         "/error-monitoring"
+      ]
+    },
+    "useEstadoChaveEmail": {
+      "arquivo": "src/hooks/useEstadoChaveEmail.ts",
+      "rotas": [
+        "/security"
       ]
     },
     "useEventTypes": {
