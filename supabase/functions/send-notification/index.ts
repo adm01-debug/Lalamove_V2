@@ -63,7 +63,7 @@ import {
 
 import { corsFor } from "../_shared/cors.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
-import { escalacaoAutorizada, isServiceRoleCaller } from "./escalation.ts";
+import { escalacaoAutorizada, isServiceRoleCaller, skipDedupAutorizado } from "./escalation.ts";
 import { payloadDoReenvio } from "./quiet-hours-payload.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -165,6 +165,17 @@ serve(async (req) => {
       );
     }
 
+    // Item 16: `skip_dedup` tambem pula a deduplicacao, entao vale a mesma
+    // regra da escalacao — so o chamador de servico. Pedido de sessao comum e
+    // ignorado (o alerta segue com dedup normal em vez de virar 403: quem ja
+    // mandava alerta continua mandando, sem poder repetir).
+    const furaDedup = skipDedupAutorizado(extra.skip_dedup, req);
+    if (extra.skip_dedup === true && !furaDedup) {
+      logger.warn(
+        "[Notification] skip_dedup ignorado: chamador nao e service_role",
+      );
+    }
+
     logger.log(
       `[Notification] Sending ${severity} alert: ${type}${
         isEscalation ? " (ESCALATION)" : ""
@@ -173,7 +184,7 @@ serve(async (req) => {
 
     // ── Deduplication ──────────────────────────────────────────────────────
     // Escalations always bypass dedup (they are intentional re-sends).
-    if (!isEscalation && extra.skip_dedup !== true) {
+    if (!isEscalation && !furaDedup) {
       // Etapa 94: evento de rastreio nao leva a severidade na chave — o ETA
       // oscila entre WARNING e CRITICAL a cada atualizacao de posicao e cada
       // oscilacao abria uma mensagem nova para o mesmo pedido.

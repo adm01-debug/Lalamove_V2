@@ -1,5 +1,5 @@
 import { assert, assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
-import { escalacaoAutorizada, isServiceRoleCaller } from "./escalation.ts";
+import { escalacaoAutorizada, isServiceRoleCaller, skipDedupAutorizado } from "./escalation.ts";
 
 function jwt(payload: Record<string, unknown>): string {
   const corpo = btoa(JSON.stringify(payload))
@@ -44,4 +44,24 @@ Deno.test("escalacaoAutorizada: sem o pedido explicito nao ha escalacao", () => 
   assertEquals(escalacaoAutorizada(undefined, req), false);
   assertEquals(escalacaoAutorizada(false, req), false);
   assertEquals(escalacaoAutorizada("true", req), false);
+});
+
+Deno.test("[item 16] skipDedupAutorizado: service_role pulando dedup passa", () => {
+  assert(skipDedupAutorizado(true, reqCom(jwt({ role: "service_role" }))));
+});
+
+Deno.test("[item 16] skipDedupAutorizado: sessao comum NAO pula a deduplicacao", () => {
+  assertEquals(
+    skipDedupAutorizado(true, reqCom(jwt({ role: "authenticated" }))),
+    false,
+  );
+  // Sem token no header tambem nao.
+  assertEquals(skipDedupAutorizado(true, reqCom()), false);
+});
+
+Deno.test("[item 16] skipDedupAutorizado: ausente ou falso nao autoriza", () => {
+  const deServico = reqCom(jwt({ role: "service_role" }));
+  assertEquals(skipDedupAutorizado(undefined, deServico), false);
+  assertEquals(skipDedupAutorizado(false, deServico), false);
+  assertEquals(skipDedupAutorizado("true", deServico), false);
 });

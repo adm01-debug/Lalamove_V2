@@ -173,6 +173,23 @@ export function useOrderSubmission({
     }
   };
 
+  // Item 99: o preco novo da recotacao chega no 409, sem `data`. Centralizado
+  // porque o mesmo corpo vem como erro HTTP e como 200 com `code`.
+  const aplicarPrecoRecotado = (body: Record<string, unknown>) => {
+    const novo: QuotationResult = {
+      quotationId: String(body.quotationId ?? ''),
+      stopIds: Array.isArray(body.stopIds) ? (body.stopIds as string[]) : [],
+      totalFee: String(body.totalFee ?? '0'),
+      totalFeeCurrency: typeof body.totalFeeCurrency === 'string' ? body.totalFeeCurrency : 'BRL',
+      expiresAt: typeof body.expiresAt === 'string' ? body.expiresAt : '',
+    };
+    setQuotation(novo);
+    setPriceChange({ from: String(body.previousTotal ?? '0'), to: novo.totalFee });
+    setStep('quoted');
+    toast.warning('O preço da cotação mudou', {
+      description: 'Revise o novo valor e confirme novamente para criar o pedido.',
+    });
+  };
   // Step 2: Create order from quotation
   const handleCreateOrder = async () => {
     if (!quotation) return;
@@ -190,6 +207,8 @@ export function useOrderSubmission({
       const cotacaoTemData = Boolean(activeQuotation.expiresAt);
       if (cotacaoTemData && !isQuotationFresh(activeQuotation)) {
         const refreshed = await requestQuotation();
+        // Item 99: a tela troca a cotacao inteira — com os `stopIds` da nova.
+        // Antes so o preco era atualizado e o pedido saia com os stops da velha.
         setQuotation(refreshed);
 
         const previousFee = Number.parseFloat(activeQuotation.totalFee);
@@ -273,19 +292,20 @@ export function useOrderSubmission({
       const response = typeof data === 'string' ? JSON.parse(data) : data;
       const info = fnError ? await parseEdgeError(fnError) : null;
 
-      // Item 99: 409 nao traz `data`, so o body do erro — antes o throw acima
-      // engolia o codigo e o preco novo da recotacao nunca chegava a tela.
-      if (info?.code === 'QUOTATION_PRICE_CHANGED') {
+      // Item 99: 409 nao traz `data`, so o body do erro — antes o throw engolia
+      // o codigo e o preco novo da recotacao nunca chegava a tela.
+      if (fnError && info?.code === 'QUOTATION_PRICE_CHANGED') {
         aplicarPrecoRecotado(info.raw ?? {});
         return;
       }
-      if (info?.code === 'QUOTATION_EXPIRED') {
+      if (fnError && info?.code === 'QUOTATION_EXPIRED') {
         toast.error('A cotação venceu', {
           description: 'Cote novamente para seguir com o pedido.',
         });
         setStep('quoted');
         return;
       }
+
       // Etapa 015: a Lalamove pode aceitar o pedido e a gravacao local falhar. O
       // operador NAO pode ver "sucesso" — o pedido existe, foi cobrado e nao esta
       // na lista. O ID vai na mensagem para ele conseguir localizar o chamado.
@@ -304,19 +324,7 @@ export function useOrderSubmission({
       // Item 99: a edge recotou antes de criar o pedido. Se o preco mudou, nada foi
       // cobrado — mostra o valor novo e pede a confirmacao de novo.
       if (response?.code === 'QUOTATION_PRICE_CHANGED') {
-        const novo: QuotationResult = {
-          quotationId: response.quotationId,
-          stopIds: Array.isArray(response.stopIds) ? response.stopIds : [],
-          totalFee: String(response.totalFee ?? '0'),
-          totalFeeCurrency: response.totalFeeCurrency ?? 'BRL',
-          expiresAt: response.expiresAt ?? '',
-        };
-        setQuotation(novo);
-        setPriceChange({ from: String(response.previousTotal ?? '0'), to: novo.totalFee });
-        setStep('quoted');
-        toast.warning('O preço da cotação mudou', {
-          description: 'Revise o novo valor e confirme novamente para criar o pedido.',
-        });
+        aplicarPrecoRecotado(response);
         return;
       }
 
