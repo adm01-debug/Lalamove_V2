@@ -21,10 +21,11 @@ import {
   type RateLimitState,
 } from "./replay.ts";
 import { applyOrderStatusUpdate } from "./orderStatusUpdate.ts";
+import { enfileirarNotificacao, descreverResultadoDaFila } from "./notificationQueue.ts";
 import { diffOrderEdit, type StoredStop } from "./editSummary.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { corsFor } from "../_shared/cors.ts";
-import { TIMEOUT_CURTO_MS, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
+import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { shouldSendNextStop } from "../_shared/messaging/auto-notices.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -593,18 +594,18 @@ serve(async (req) => {
       if (alertError) logger.error(`[Webhook] alerts insert failed (${type}):`, alertError.message);
       
       if (alert) {
+        // AI-B19/DT-06: a notificacao sai pela fila (process-job-queue, 1 min),
+        // nao por fetch sincrono. `send-notification` lento segurava a resposta
+        // do webhook — e a Lalamove trata demora como falha e desativa a URL.
         try {
-          // Contrato v1 do send-notification (_shared/schemas.ts): snake_case; metadata.recipients = ad-hoc
-          await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/send-notification`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}` },
-            body: JSON.stringify({
-              alert_id: (alert as AlertRecord).id, type, severity, title, message,
-              driver_id: driverId ?? null, order_id: orderId ?? null,
-              ...(recipients?.length ? { metadata: { recipients } } : {}),
-            }),
-            signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
+          const enfileirado = await enfileirarNotificacao(supabase, {
+            alertId: (alert as AlertRecord).id,
+            type, severity, title, message,
+            driverId: driverId ?? null, orderId: orderId ?? null,
+            recipients,
+            event: eventType,
           });
+          logger.log(`[Webhook] Notificacao ${type} ${descreverResultadoDaFila(enfileirado)}`);
         } catch (e) {
           logger.error('[Webhook] Notification dispatch failed:', e);
         }

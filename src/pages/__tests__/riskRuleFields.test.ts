@@ -26,7 +26,7 @@ describe('campos de regra de risco x avaliador da edge', () => {
   );
 
   it('encontrou o avaliador e os cases', () => {
-    expect(inicio).toBeGreaterThan(-1);
+    expect(fonte).toContain('export function evaluateCondition(');
     expect(cases.size).toBeGreaterThanOrEqual(10);
   });
 
