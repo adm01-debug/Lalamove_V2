@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { DriverStatus, VehicleType } from '@/types';
 import { qk } from '@/lib/queryKeys';
+import { exigirLinhasGravadas, mensagemDeErroGravacao } from '@/lib/writeGuard';
 
 
 export interface DriverWithIncidents {
@@ -159,19 +160,21 @@ export interface UpdateDriverInput {
 }
 
 async function updateDriver(id: string, input: UpdateDriverInput): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('drivers')
     .update(input)
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) {
     logger.error('Error updating driver:', error);
     throw error;
   }
+  exigirLinhasGravadas(data, 'atualizar este motorista');
 }
 
 async function addToWhitelist(id: string, reason?: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('drivers')
     .update({
       whitelisted: true,
@@ -179,25 +182,29 @@ async function addToWhitelist(id: string, reason?: string): Promise<void> {
       status: 'WHITELIST' as DriverStatus,
       notes: reason || 'Adicionado à whitelist',
     })
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'adicionar este motorista à whitelist');
 }
 
 async function removeFromWhitelist(id: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('drivers')
     .update({
       whitelisted: false,
       status: 'APPROVED' as DriverStatus,
     })
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'remover este motorista da whitelist');
 }
 
 async function addToBlacklist(id: string, reason: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('drivers')
     .update({
       blacklisted: true,
@@ -205,45 +212,53 @@ async function addToBlacklist(id: string, reason: string): Promise<void> {
       status: 'BLACKLIST' as DriverStatus,
       blacklist_reason: reason,
     })
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'adicionar este motorista à blacklist');
 }
 
 async function removeFromBlacklist(id: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('drivers')
     .update({
       blacklisted: false,
       status: 'PENDING_APPROVAL' as DriverStatus,
       blacklist_reason: null,
     })
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'remover este motorista da blacklist');
 }
 
 async function approveDriver(id: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('drivers')
     .update({
       status: 'APPROVED' as DriverStatus,
     })
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'aprovar este motorista');
 }
 
 async function blockDriver(id: string, reason?: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('drivers')
     .update({
       status: 'BLOCKED' as DriverStatus,
       notes: reason || 'Bloqueado manualmente',
     })
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'bloquear este motorista');
 }
 
 /**
@@ -305,7 +320,7 @@ export function useUpdateDriver() {
     },
     onError: (error) => {
       logger.error('Error updating driver:', error);
-      toast.error('Falha ao atualizar motorista.');
+      toast.error(mensagemDeErroGravacao(error, 'Falha ao atualizar motorista.'));
     },
   });
 }
@@ -322,7 +337,7 @@ export function useAddToWhitelist() {
     },
     onError: (error) => {
       logger.error('Error adding to whitelist:', error);
-      toast.error('Falha ao adicionar à whitelist.');
+      toast.error(mensagemDeErroGravacao(error, 'Falha ao adicionar à whitelist.'));
     },
   });
 }
@@ -338,7 +353,7 @@ export function useRemoveFromWhitelist() {
     },
     onError: (error) => {
       logger.error('Error removing from whitelist:', error);
-      toast.error('Falha ao remover da whitelist.');
+      toast.error(mensagemDeErroGravacao(error, 'Falha ao remover da whitelist.'));
     },
   });
 }
@@ -355,7 +370,7 @@ export function useAddToBlacklist() {
     },
     onError: (error) => {
       logger.error('Error adding to blacklist:', error);
-      toast.error('Falha ao adicionar à blacklist.');
+      toast.error(mensagemDeErroGravacao(error, 'Falha ao adicionar à blacklist.'));
     },
   });
 }
@@ -371,7 +386,7 @@ export function useRemoveFromBlacklist() {
     },
     onError: (error) => {
       logger.error('Error removing from blacklist:', error);
-      toast.error('Falha ao remover da blacklist.');
+      toast.error(mensagemDeErroGravacao(error, 'Falha ao remover da blacklist.'));
     },
   });
 }
@@ -389,7 +404,7 @@ export function useApproveDriver() {
     },
     onError: (error) => {
       logger.error('Error approving driver:', error);
-      toast.error('Falha ao aprovar motorista.');
+      toast.error(mensagemDeErroGravacao(error, 'Falha ao aprovar motorista.'));
     },
   });
 }
@@ -406,7 +421,7 @@ export function useBlockDriver() {
     },
     onError: (error) => {
       logger.error('Error blocking driver:', error);
-      toast.error('Falha ao bloquear motorista.');
+      toast.error(mensagemDeErroGravacao(error, 'Falha ao bloquear motorista.'));
     },
   });
 }

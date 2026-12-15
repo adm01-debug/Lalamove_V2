@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 import type { Database, Json } from '@/integrations/supabase/types';
 import { qk } from '@/lib/queryKeys';
 import type { AlertType } from '@/types';
@@ -127,12 +128,14 @@ async function createAlertConfiguration(
 }
 
 async function deleteAlertConfiguration(id: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('alert_configurations')
     .delete()
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'excluir esta configuração de alerta');
 }
 
 export function useAlertConfigurations() {
