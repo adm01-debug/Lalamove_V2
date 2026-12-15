@@ -9,7 +9,10 @@
 
 \set ON_ERROR_STOP on
 
--- has_role real consulta user_roles; aqui um stub equivalente basta.
+-- has_role real consulta user_roles; aqui um stub equivalente basta. Tem de ser
+-- SECURITY DEFINER como o original (20260712210653): 04_rls_negativa.sql roda
+-- como anon e as policies de produção chamam has_role, que sem definer daria
+-- "permission denied for table user_roles" e derrubaria o harness no fim.
 CREATE TABLE IF NOT EXISTS public.user_roles (
   id        uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id   uuid NOT NULL,
@@ -18,7 +21,8 @@ CREATE TABLE IF NOT EXISTS public.user_roles (
 );
 
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
-RETURNS boolean LANGUAGE sql STABLE AS $$
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path TO 'public' AS $$
   SELECT EXISTS (
     SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role
   )
