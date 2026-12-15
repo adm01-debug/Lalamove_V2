@@ -88,6 +88,15 @@ Deno.test("failoverFor: usa o fallback declarado, ignora o primÃ¡rio e exige usÃ
   assertEquals(await r.failoverFor("geocode", "mapbox"), "google");
 });
 
+// MB-096: hoje a producao tem `fallback_provider = 'mapbox'` nas funcoes cujo primario
+// tambem e `mapbox` - configuracao sem efeito. O failover de runtime nao depende dela:
+// `failoverFor` descarta o candidato igual ao primario e recorre ao outro provedor do par.
+// Sem este teste, a auditoria lia a config e concluia que nao havia queda para o Google.
+Deno.test("failoverFor: fallback_provider igual ao primario cai para o outro provedor do par", async () => {
+  const r = make({ settings: [S("geocode", "mapbox", "mapbox")], configured: ["mapbox", "google"] });
+  assertEquals(await r.failoverFor("geocode", "mapbox"), "google");
+});
+
 Deno.test("failoverFor: sem alternativa configurada devolve null (erro original sobe)", async () => {
   const r = make({ settings: [S("route", "mapbox", "google")], configured: ["mapbox"] });
   assertEquals(await r.failoverFor("route", "mapbox"), null);

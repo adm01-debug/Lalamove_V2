@@ -17,7 +17,7 @@ export function HeaderSearch() {
   return (
     <>
       {/* Command Palette Trigger - Desktop only */}
-      <div className="relative hidden lg:block group animate-fade-up">
+      <div id="global-search" tabIndex={-1} className="relative hidden lg:block group animate-fade-up">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/10 to-info/10 rounded-xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-300" />
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-hover:text-primary group-focus-within:text-primary transition-colors duration-200 pointer-events-none" />
         <button

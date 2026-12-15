@@ -37,6 +37,7 @@ import {
   type MenuItem,
 } from './sidebar-config';
 import { getHighestRole } from '@/lib/roles';
+import { cadeiaDeAncestrais } from '@/routes/route-config';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
@@ -60,6 +61,9 @@ export function Sidebar() {
   useSidebarCountsRealtime(refetchCounts);
   const isActive = (path: string) =>
     path === '/' ? location.pathname === '/' : !!matchPath({ path, end: false }, location.pathname);
+  // UX-050: pais declarados (ex.: /alerts quando se esta em /alert-configurations).
+  const ancestraisAtivos = new Set(cadeiaDeAncestrais(location.pathname));
+  const isAncestral = (path: string) => !isActive(path) && ancestraisAtivos.has(path);
 
   useEffect(() => {
     menuCategories.forEach((cat) => {
@@ -97,6 +101,7 @@ export function Sidebar() {
 
   const renderMenuItem = (item: MenuItem) => {
     const active = isActive(item.path);
+    const ancestral = isAncestral(item.path);
     const badgeCount = getBadgeCount(item.badgeType);
     const prefetchProps = getPrefetchProps(item.path);
     const link = (
@@ -112,7 +117,9 @@ export function Sidebar() {
           'flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 group relative',
           active
             ? 'bg-primary/15 text-primary'
-            : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
+            : ancestral
+              ? 'bg-secondary/40 text-foreground'
+              : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
         )}
       >
         {active && (
@@ -223,10 +230,10 @@ export function Sidebar() {
         </div>
 
         {/* Nav */}
-        <nav aria-label="Navegação principal" className="flex-1 px-3 py-3 space-y-1 overflow-y-auto scrollbar-thin scrollbar-thumb-border">
+        <nav id="primary-nav" aria-label="Navegação principal" tabIndex={-1} className="flex-1 px-3 py-3 space-y-1 overflow-y-auto scrollbar-thin scrollbar-thumb-border">
           {filteredCategories.map((category) => {
             const isOpen = openCategories.includes(category.id);
-            const hasActiveItem = category.items.some((item) => isActive(item.path));
+            const hasActiveItem = category.items.some((item) => isActive(item.path) || isAncestral(item.path));
             const CategoryIcon = category.icon;
             if (collapsed)
               return (

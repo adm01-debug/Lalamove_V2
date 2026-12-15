@@ -38,7 +38,7 @@ import {
   type RecentPage,
   type FavoritePage,
 } from './breadcrumb-config';
-import { breadcrumbDoPath, destinoDeVoltar } from '@/routes/route-config';
+import { breadcrumbDoPath } from '@/routes/route-config';
 
 interface SmartBreadcrumbsProps {
   className?: string;
@@ -214,13 +214,15 @@ export function SmartBreadcrumbs({
             {quickActions.slice(0, 2).map((action) => (
               <Button
                 key={action.path}
+                asChild
                 variant="ghost"
                 size="sm"
                 className="h-7 text-xs gap-1.5 text-muted-foreground hover:text-foreground"
-                onClick={() => navigate(action.path)}
               >
-                <action.icon className="w-3 h-3" />
-                {action.label}
+                <Link to={action.path}>
+                  <action.icon className="w-3 h-3" />
+                  {action.label}
+                </Link>
               </Button>
             ))}
           </div>
@@ -313,7 +315,6 @@ function CompactBreadcrumbs({
   isFav: boolean;
   onToggleFavorite: () => void;
 }) {
-  const navigate = useNavigate();
   const currentPage = breadcrumbs[breadcrumbs.length - 1];
   const parentPage = breadcrumbs.length > 1 ? breadcrumbs[breadcrumbs.length - 2] : null;
   return (
@@ -321,13 +322,15 @@ function CompactBreadcrumbs({
       <div className="flex items-center gap-2">
         {parentPage && (
           <Button
+            asChild
             variant="ghost"
             size="sm"
             className="h-8 gap-1.5 text-muted-foreground"
-            onClick={() => navigate(parentPage.path)}
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">{parentPage.label}</span>
+            <Link to={parentPage.path}>
+              <ArrowLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">{parentPage.label}</span>
+            </Link>
           </Button>
         )}
         {sectionInfo && (
@@ -353,28 +356,17 @@ function CompactBreadcrumbs({
 export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>(
   function MobileBreadcrumbs({ className }, _ref) {
     const location = useLocation();
-    const navigate = useNavigate();
     const pathSegments = location.pathname.split('/').filter(Boolean);
     if (pathSegments.length === 0) return null;
     const currentSegment = pathSegments[pathSegments.length - 1];
     const currentPage = routeLabels[currentSegment]?.label || currentSegment;
     const currentSection = routeToSection[currentSegment];
     const sectionInfo = currentSection ? sectionConfig[currentSection] : null;
-    const parentPath = destinoDeVoltar(location.pathname, null);
     return (
       <nav
         aria-label="Navegação"
-        className={cn('flex items-center gap-2 animate-fade-in', className)}
+        className={cn('flex items-center gap-2', className)}
       >
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Voltar"
-          className="h-8 w-8 shrink-0"
-          onClick={() => navigate(parentPath)}
-        >
-          <ArrowLeft className="w-4 h-4" />
-        </Button>
         {sectionInfo && (
           <Badge variant="outline" className={cn('text-xs shrink-0', sectionInfo.color)}>
             {sectionInfo.label}

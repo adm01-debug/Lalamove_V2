@@ -17,6 +17,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireAdmin, isServiceRoleCaller } from "../_shared/auth.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface BitrixToken {
@@ -155,6 +156,7 @@ Deno.serve(async (req) => {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: refreshParams.toString(),
+          signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
         });
 
         if (!refreshResponse.ok) {

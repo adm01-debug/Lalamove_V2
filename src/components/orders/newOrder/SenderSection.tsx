@@ -8,6 +8,7 @@ import { maskBrazilianPhone } from '@/lib/masks';
 import { AddressAutocomplete } from '../AddressAutocomplete';
 import { CepQuickFill } from '../CepQuickFill';
 import { ContactPicker } from '../ContactPicker';
+import { ConfirmacaoNoMapa } from './ConfirmacaoNoMapa';
 import type { FormFieldUpdater, NewOrderFormState, ServerFieldError } from './tipos';
 import type { PhoneValidation } from './useNewOrderForm';
 
@@ -132,6 +133,7 @@ export function SenderSection({
           customerPhone={form.senderPhone || null}
           placeholder="Endereço de coleta"
         />
+        <ConfirmacaoNoMapa geo={pickupGeo} lado="coleta" />
       </div>
     </div>
   );

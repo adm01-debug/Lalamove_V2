@@ -1,0 +1,14 @@
+{
+  "_nota": "DRIVER_ASSIGNED no contrato v2. Telefone em formato humano de proposito: e o caso que a etapa 99 normaliza para E.164 antes de gravar.",
+  "apiVersion": "v3",
+  "eventId": "evt_01HZX0000000000000000000A1",
+  "event": "DRIVER_ASSIGNED",
+  "orderId": "3372194820221000001",
+  "timestamp": "2026-12-14T11:02:33.000Z",
+  "data": {
+    "driverId": "drv_9f2c1a",
+    "driverName": "Carlos Pereira",
+    "driverPhone": "(41) 99999-8888",
+    "driverPlateNumber": "ABC1D23"
+  }
+}

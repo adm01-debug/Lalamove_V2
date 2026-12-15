@@ -23,7 +23,9 @@ gravado no banco de produção e o container é removido ao final.
 | `00_stubs.sql` | DDL mínimo das tabelas reais (`lalamove_orders`, `active_tracking`, `order_geo_events`, `job_queue`, …) com os tipos de produção. Não é migration. |
 | `01_functions.sql` | **Gerado.** Cópia literal das funções reais extraídas das migrations — garante que o teste exercita o código que vai para produção. |
 | `03_fixture.sql` | **Gerado.** Converte `fixtures/route_curitiba.json` em tabela. |
+| `05_policies_rls.sql` | **Gerado.** `DROP`/`CREATE POLICY` reais das tabelas sensíveis (na ordem das migrations) + `has_role()` real + RLS ligada. Alimenta o `04`. |
 | `02_scenarios.sql` | Os 18 cenários. Falha = `RAISE EXCEPTION` + `ON_ERROR_STOP`. |
+| `04_rls_negativa.sql` | Suíte **negativa** de RLS: prova que `anon`, usuário sem papel e `operator` são *bloqueados*. Só um teste que falha quando a RLS cai vale alguma coisa. |
 
 Porta padrão `55433`; use `PG_TEST_PORT` para trocar.
 
@@ -49,3 +51,31 @@ Porta padrão `55433`; use `PG_TEST_PORT` para trocar.
 Os cenários 14 a 16 vieram de `geo_trigger.test.sql` e `geo_functions.test.sql`, que eram
 executados por um job de CI que recortava a migration por faixa de linha fixa — qualquer
 linha nova no arquivo deslocava o recorte e o job passava a testar outra coisa (etapa 225).
+
+## Suíte negativa de RLS (`04_rls_negativa.sql`, AT-12)
+
+Os 18 cenários acima testam cálculo. Este arquivo testa **recusa**: assume um papel
+(`anon`, `authenticated` sem papel, `operator`, `admin`, `service_role`), aponta o JWT
+simulado (`request.jwt.claim.sub`, que o stub de `auth.uid()` lê) e prova o que cada um
+pode e o que não pode em `active_tracking`, `tracking_events`, `alerts`, `alerts_sent`,
+`lalamove_orders`, `lalamove_stops`, `drivers`, `driver_approval_queue`,
+`driver_incidents` e `lalamove_status_history`.
+
+Cobre:
+
+| Bloco | Prova |
+| --- | --- |
+| 1 | `anon` não lê nenhuma das tabelas sensíveis, não insere em `alerts` nem em `active_tracking` (o vetor do "mapa simulado dispara aviso real"), não altera nem apaga rastreamento. |
+| 2 | `authenticated` **sem nenhum papel** continua bloqueado (`has_role` falso). |
+| 3 | `operator` lê rastreamento e insere alerta (permitido), mas **não** apaga alerta. |
+| 4 | `admin` apaga. |
+| 5 | `service_role` lê tudo (`BYPASSRLS`). |
+| 6 | Regressão: nenhuma das tabelas pode ter policy para `anon` — foi o bug de `20260828000001_seed_fix_rls.sql`, corrigido em `20261122150100_fix_public_rls_bypass.sql`. |
+
+As policies vêm **literais** das migrations (`05_policies_rls.sql`), inclusive os `DROP` das
+migrations de correção: sem eles, policies permissivas antigas sobreviveriam no harness e o
+teste acusaria um vazamento que a produção já fechou.
+
+Validado por mutação (2026-12-13): desligar RLS em `active_tracking` faz o teste falhar com
+`anon leu 1 rastreamentos ao vivo`; recriar a policy `"Public can view alerts"` faz falhar
+com `anon leu 1 alertas`. Um teste que continua verde nos dois casos não protege nada.

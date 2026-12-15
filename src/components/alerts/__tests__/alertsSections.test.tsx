@@ -44,6 +44,14 @@ describe('AlertsHeader', () => {
     const button = screen.getByRole('button', { name: /Marcar todos/i });
     expect(button).toHaveProperty('disabled', true);
   });
+
+  it('"Configurar" abre as preferências de notificação', async () => {
+    // O painel de som usa o Slider do Radix, que precisa de ResizeObserver (ausente no jsdom).
+    globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
+    render(<MemoryRouter><AlertsHeader {...base} /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: /Configurar/i }));
+    expect(await screen.findByText(/Preferências de Notificação/i)).toBeTruthy();
+  });
 });
 
 describe('AlertsStatsCards', () => {

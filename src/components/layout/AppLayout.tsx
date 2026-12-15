@@ -19,6 +19,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { Badge } from '@/components/ui/badge';
 import { menuCategories } from '@/components/layout/sidebar-config';
 import { cn } from '@/lib/utils';
+import { rotaPorPath } from '@/routes/route-config';
 import { NAVEGACAO_POR_LETRA } from '@/lib/shortcuts';
 
 const pageConfig: Record<string, { title: string; subtitle?: string }> = {
@@ -101,7 +102,12 @@ export function AppLayout() {
   useAccessibility();
   useContextualHints();
   const { announce } = useAnnounce();
-  useAcessibilidadeDeRota(location.pathname, config.title, announce);
+  useAcessibilidadeDeRota(
+    location.pathname,
+    config.title,
+    announce,
+    rotaPorPath(location.pathname)?.section,
+  );
 
   // Enable audio on first user interaction (required by browsers)
   useEffect(() => {
