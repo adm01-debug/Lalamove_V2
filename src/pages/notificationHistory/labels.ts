@@ -21,6 +21,9 @@ export const channelIcons: Record<string, React.ElementType> = {
   sms: MessageSquare,
   email: Mail,
   slack: Hash,
+  // 'bitrix24' fica só como rótulo de histórico: o canal saiu do despacho
+  // (aviso interno agora é WhatsApp pelo Zapp Web V2). Linhas antigas de
+  // alerts_sent continuam legíveis.
   bitrix24: Briefcase,
   n8n: Webhook,
 };
@@ -30,7 +33,7 @@ export const channelLabels: Record<string, string> = {
   sms: 'SMS',
   email: 'Email',
   slack: 'Slack',
-  bitrix24: 'Bitrix24',
+  bitrix24: 'Bitrix24 (desativado)',
   n8n: 'N8N',
 };
 
