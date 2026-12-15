@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
@@ -36,6 +36,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
 import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
 import { qk } from '@/lib/queryKeys';
+import { useHighlightParam } from '@/hooks/useHighlightParam';
+import { useHighlightScroll } from '@/hooks/useHighlightScroll';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { proximoDaFila } from '@/lib/filaAprovacoes';
 import { decidirAtalhoFila, vizinhoNaFila } from '@/lib/atalhosFila';
@@ -103,6 +105,18 @@ export function ApprovalsPage() {
   const pendingApprovals = useMemo(() => pendingData?.approvals ?? [], [pendingData]);
   const totalPending = pendingData?.totalCount ?? 0;
   const totalPages = pendingData?.totalPages ?? 1;
+
+  // UX-146: `?highlight=<id>` vem da busca global. Esta página não tem modal de
+  // detalhe, então rola até o card pedido e o destaca.
+  const { highlightId, clearHighlight } = useHighlightParam();
+  useHighlightScroll(highlightId);
+  const highlightConsumidoRef = useRef(false);
+  useEffect(() => {
+    if (!highlightId || highlightConsumidoRef.current || !pendingApprovals.length) return;
+    if (!pendingApprovals.some((a) => a.id === highlightId)) return;
+    highlightConsumidoRef.current = true;
+    clearHighlight();
+  }, [highlightId, pendingApprovals, clearHighlight]);
   const {
     data: historyApprovals = [],
     isLoading: historyLoading,
@@ -457,6 +471,7 @@ export function ApprovalsPage() {
                     {pendingApprovals.map((approval) => (
                       <motion.div
                         key={approval.id}
+                        data-highlight-id={approval.id}
                         variants={itemVariants}
                         layout
                         exit={{ opacity: 0, x: -50, transition: { duration: 0.3 } }}

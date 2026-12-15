@@ -25,6 +25,10 @@ Script PowerShell extraiu todos os `export function use*` de `src/hooks/*` e tes
   1. Nao existe fluxo de atribuicao de motorista no front: a Lalamove atribui automaticamente. `grep` por `action: 'assign'` so encontra atribuicao de **role** (`useRole.ts:66`, `RolesPage.tsx:84`).
   2. O edge `evaluate-driver/index.ts` recalcula as estatisticas no servidor (`calculateStatsFromDriver`, ~linha 631) e ignora `totalDeliveries`/`rating` que o hook enviaria.
   3. A flag `driver_auto_evaluation` esta **desligada** em producao — decisao de produto ja tomada.
+     Ate 14/12/2026 ela era apenas um registro: o webhook chamava `evaluate-driver` em todo
+     `DRIVER_ASSIGNED`/`DRIVER_CHANGED` sem ler a flag. Agora `lalamove-webhook/featureFlag.ts`
+     respeita o valor (flag ausente ou leitura que falha mantem a avaliacao) e
+     `featureFlag.test.ts` cobre os quatro casos (DT-41).
   4. A acao manual equivalente ja existe em `OrderDetailModal.tsx` (mutacao `handleEvaluateDriver` + botao "Avaliar"). Ate a etapa 070 o botao avaliava mas NAO mostrava resultado (lia um envelope que a edge nunca devolveu); corrigido na mesma etapa.
   Conclusao: o codigo nao representa trabalho perdido, representa uma intencao de automacao descartada. Se a V3 passar a atribuir motorista no front, o hook volta a ser util.
 

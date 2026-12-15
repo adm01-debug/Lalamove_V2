@@ -8,6 +8,7 @@ import { maskBrazilianPhone } from '@/lib/masks';
 import { AddressAutocomplete } from '../AddressAutocomplete';
 import { CepQuickFill } from '../CepQuickFill';
 import { ContactPicker } from '../ContactPicker';
+import { ConfirmacaoNoMapa } from './ConfirmacaoNoMapa';
 import type { FormFieldUpdater, NewOrderFormState, ServerFieldError } from './tipos';
 import type { PhoneValidation } from './useNewOrderForm';
 
@@ -103,6 +104,7 @@ export function RecipientSection({
           customerPhone={pickupGeo ? form.senderPhone || null : null}
           placeholder="Endereço de entrega"
         />
+        <ConfirmacaoNoMapa geo={deliveryGeo} lado="entrega" />
       </div>
       <div className="space-y-1">
         <Label htmlFor={`${uid}-remarks`} className="text-xs">Observações para o motorista</Label>
