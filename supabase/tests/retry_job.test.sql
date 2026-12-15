@@ -9,24 +9,16 @@
 
 \set ON_ERROR_STOP on
 
--- has_role real consulta user_roles; aqui um stub equivalente basta. Tem de ser
--- SECURITY DEFINER como o original (20260712210653): 04_rls_negativa.sql roda
--- como anon e as policies de produção chamam has_role, que sem definer daria
--- "permission denied for table user_roles" e derrubaria o harness no fim.
+-- has_role() e auth.uid() vem do harness (05_policies_rls.sql e 00_stubs.sql);
+-- redefinir aqui trocava a GUC do JWT simulado e derrubava 04_rls_negativa.sql.
 CREATE TABLE IF NOT EXISTS public.user_roles (
   id        uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id   uuid NOT NULL,
   role      public.app_role NOT NULL,
+  is_active boolean NOT NULL DEFAULT true,
+  expires_at timestamptz,
   UNIQUE (user_id, role)
 );
-
-CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
-RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER
-SET search_path TO 'public' AS $$
-  SELECT EXISTS (
-    SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role
-  )
-$$;
 
 -- Colunas canonicas de job_queue (20261122120200_job_queue_system.sql:17) que o
 -- stub de 00_stubs.sql, reduzido para os cenarios de geo, nao declara.
@@ -34,11 +26,6 @@ ALTER TABLE public.job_queue
   ADD COLUMN IF NOT EXISTS error_message text,
   ADD COLUMN IF NOT EXISTS error_stack   text,
   ADD COLUMN IF NOT EXISTS updated_at    timestamptz NOT NULL DEFAULT now();
-
--- auth.uid() do harness devolve NULL; aqui vem de uma GUC para trocar de ator.
-CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
-  SELECT NULLIF(current_setting('test.uid', true), '')::uuid
-$$;
 
 DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
@@ -59,7 +46,7 @@ DECLARE
   v_done   timestamptz;
   v_legado boolean;
 BEGIN
-  PERFORM set_config('test.uid', v_admin::text, false);
+  PERFORM set_config('request.jwt.claim.sub', v_admin::text, false);
 
   -- Caso 1: job FAILED e' reenviado e o ciclo recomeca do zero.
   INSERT INTO public.job_queue (type, payload, status, attempts, max_attempts, error_message, completed_at)
@@ -118,7 +105,7 @@ BEGIN
 
   -- Caso 4: quem nao e' admin nao reenvia.
   UPDATE public.job_queue SET status = 'FAILED', attempts = 3 WHERE id = v_id;
-  PERFORM set_config('test.uid', v_estranho::text, false);
+  PERFORM set_config('request.jwt.claim.sub', v_estranho::text, false);
   v_res := public.retry_job(v_id);
   IF (v_res ->> 'reason') <> 'sem_permissao' THEN
     RAISE EXCEPTION 'FALHOU: usuario sem papel admin conseguiu reenviar: %', v_res;
@@ -130,7 +117,7 @@ BEGIN
   RAISE NOTICE 'ok: caso 4 - usuario sem papel admin recusado';
 
   -- Caso 5: job inexistente.
-  PERFORM set_config('test.uid', v_admin::text, false);
+  PERFORM set_config('request.jwt.claim.sub', v_admin::text, false);
   v_res := public.retry_job(gen_random_uuid());
   IF (v_res ->> 'reason') <> 'nao_encontrado' THEN
     RAISE EXCEPTION 'FALHOU: retry_job com id inexistente devolveu %', v_res;
