@@ -21,12 +21,17 @@ export interface Order {
   totalCost: number;
   currency: string;
   tags: string[];
-  supplier_contact?: string;
-  auto_notify_supplier?: boolean;
-  stalled_threshold_minutes?: number;
+  /** `lalamove_orders.supplier_contact`: telefone do fornecedor para aviso manual. */
+  supplierContact?: string;
+  /** `lalamove_orders.auto_notify_supplier`: aviso de parada ao fornecedor e automatico. */
+  autoNotifySupplier?: boolean;
+  /** `lalamove_orders.stalled_threshold_minutes`: limiar configurado de parada. */
+  stalledThresholdMinutes?: number;
   route_deviation_threshold_minutes?: number;
-  pod_required?: boolean;
-  pod_url?: string;
+  /** `lalamove_orders.requires_pod`: o pedido exige comprovante fotografico de entrega. */
+  requiresPod?: boolean;
+  /** `lalamove_orders.pod_received`: o comprovante ja foi recebido. */
+  podReceived?: boolean;
   shareLink?: string;
   createdAt: Date;
   updatedAt: Date;
