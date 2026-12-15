@@ -91,3 +91,10 @@ $function$;
 
 COMMENT ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) IS
   'Enfileira job em job_queue. 20270105091000: tipos de envio externo (webhook, notification, email, whatsapp, slack) exigem admin; priority e max_attempts limitados a 1..10.';
+
+-- Least privilege: o CREATE OR REPLACE acima nao traz o REVOKE que o guard
+-- exige toda SECURITY DEFINER nova a ter no mesmo arquivo. `anon` nunca teve
+-- motivo para enfileirar job: a funcao e ferramenta operacional (gerente/admin).
+REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) TO service_role;
