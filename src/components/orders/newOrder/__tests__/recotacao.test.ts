@@ -87,8 +87,6 @@ describe('useOrderSubmission — cotacao recotada pela edge (item 99)', () => {
     expect(invoke.mock.calls[0][1].body.action).toBe('quotation');
     expect(invoke.mock.calls[1][1].body.action).toBe('order');
   });
-<<<<<<< HEAD
-=======
 
   it('409 QUOTATION_PRICE_CHANGED chega a tela (o error nao pode ser lancado antes)', async () => {
     const { FunctionsHttpError } = await import('@supabase/supabase-js');
@@ -151,5 +149,4 @@ describe('useOrderSubmission — cotacao recotada pela edge (item 99)', () => {
     expect(result.current.step).toBe('quoted');
     expect(result.current.error).toBeNull();
   });
->>>>>>> 79e23187 (fix(pedidos): pedido recotado usa os stopId da cotacao nova e o limite de idade fica no servidor)
 });

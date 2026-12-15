@@ -56,9 +56,10 @@ Deno.test("resolverDestinos: portal vence o espelho e celular vence telefone", (
     [1, 2, 3, 4],
   );
 
+  // O e-mail e o endereco que a porta do Zapp aceita: vai junto com o telefone.
   assertEquals(resolucao.destinos, [
-    { bitrixUserId: 1, nome: "Ana", phone: "+5541999998888", origem: "bitrix_user" },
-    { bitrixUserId: 2, nome: "Bruno Lima", phone: "+5541922223333", origem: "espelho_dp" },
+    { bitrixUserId: 1, nome: "Ana", phone: "+5541999998888", origem: "bitrix_user", email: "ana@promo.com" },
+    { bitrixUserId: 2, nome: "Bruno Lima", phone: "+5541922223333", origem: "espelho_dp", email: "bruno@promo.com" },
   ]);
   assertEquals(resolucao.semTelefone.map((c) => c.bitrixUserId), [3]);
   // ID removido do portal nao aparece no user.get: fica explicito em `faltando`.
