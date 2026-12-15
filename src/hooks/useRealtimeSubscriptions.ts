@@ -15,8 +15,7 @@ import { toast } from 'sonner';
 import { playAlertSound, enableAudioOnInteraction } from '@/utils/alertSounds';
 import { uniqueTopic } from '@/lib/realtimeTopic';
 import { showNotification, showCriticalAlertNotification, getNotificationPermission, getPushSettings } from '@/hooks/usePushNotifications';
-import { isInQuietHours } from '@/components/notifications/quietHours';
-import { isTypeEnabled } from '@/components/notifications/typePreferences';
+import { isInQuietHours, isTypeEnabled } from '@/components/notifications/NotificationPreferences';
 import { qk } from '@/lib/queryKeys';
 
 

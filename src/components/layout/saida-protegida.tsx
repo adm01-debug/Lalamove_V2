@@ -1,8 +1,14 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { CtxBloqueio, type ContextoBloqueio } from '@/hooks/useDirtyTracker';
-import { CtxSaida } from '@/components/layout/saida-protegida-contexto';
+
+interface SaidaProtegida {
+  /** Navega, pedindo confirmacao antes se a tela atual tiver dado nao salvo. */
+  sairPara: (destino: string) => void;
+}
+
+const CtxSaida = createContext<SaidaProtegida | null>(null);
 
 /**
  * Item 278 / UX-125: o `BrowserRouter` nao tem `useBlocker`, entao trocar de
@@ -75,4 +81,11 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
       </CtxBloqueio.Provider>
     </CtxSaida.Provider>
   );
+}
+
+/** Fora do provider (testes, telas soltas) navega direto, sem bloquear. */
+export function useSaidaProtegida(): SaidaProtegida {
+  const ctx = useContext(CtxSaida);
+  const navigate = useNavigate();
+  return ctx ?? { sairPara: (destino: string) => navigate(destino) };
 }
