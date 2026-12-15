@@ -403,6 +403,17 @@ serve(async (req) => {
       let result: { success: boolean; error?: string };
       switch (channel) {
         case "whatsapp":
+          // Regra do dono (14/12/2026) + item 5 do REPROVADO da #1088: a porta
+          // do Zapp atende colaborador (e-mail/id) e grupo (group_keys).
+          // Motorista e cliente NÃO são público da porta — até existir o canal
+          // externo do Zapp a recusa é explícita, para a equipe ser avisada.
+          if (role === "driver" || role === "customer") {
+            result = {
+              success: false,
+              error: "canal_externo_zapp_ausente: motorista/cliente nao atendido pela porta",
+            };
+            break;
+          }
           // Etapa 86/89: id estável do evento + correlação, para o callback do
           // Zapp (etapa 96) casar a linha do ledger e não duplicar mensagem.
           result = await sendWhatsApp(
@@ -425,6 +436,9 @@ serve(async (req) => {
                 { orderId: order_id, event: type, role, phone: recipient },
                 "whatsapp",
               ),
+              // Colaborador sai pelo endereço dele na porta, nunca por telefone cru.
+              ...(role === "collaborator" ? { collaboratorEmail: recipient } : {}),
+              audience: "collaborator",
             },
           );
           break;
@@ -1461,7 +1475,7 @@ async function sendWhatsApp(
  * configuração do alerta; sem ela, o próprio id canônico do grupo (`<digitos>`)
  * é usado — o sufixo `@g.us` é do WhatsApp, não do cadastro do Zapp.
  */
-function chaveDeGrupo(jid: string): string {
+export function chaveDeGrupo(jid: string): string {
   return jid.replace(/\@g\.us$/i, "");
 }
 
@@ -1497,7 +1511,10 @@ async function sendZappGroup(
     : (normalizeGroupJid(groupId) ?? groupId);
   const result = await zapp.sendGroup(jid, text, {
     ...options,
-    groupKey: chaveDeGrupo(jid),
+    // Chave é a cadastrada no Zapp; o JID só serve de chave quando ele é a
+    // própria chave. A config do alerta pode trazer `group_keys` explícito.
+    groupKey: options?.groupKey ?? chaveDeGrupo(jid),
+    audience: "group",
   });
   if (result.success) {
     logger.log(

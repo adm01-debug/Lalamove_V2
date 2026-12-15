@@ -59,11 +59,17 @@ export interface SendOptions {
    */
   groupKey?: string;
   /**
-   * Público da porta (`collaborator` | `driver`). Motorista não é colaborador:
-   * a porta aplica regra de sistema e opt-out próprios por público (item 3 do
-   * REPROVADO da #1088).
+   * Público da porta (`collaborator` | `group`). Motorista e cliente não são
+   * público da porta: ficam fora até existir o canal externo do Zapp.
    */
-  audience?: "collaborator" | "driver";
+  audience?: "collaborator" | "group";
+  /**
+   * Endereço do colaborador para a porta: e-mail ou id do cadastro do Zapp.
+   * Telefone cru não é aceito (quem resolve o número é o Zapp a partir do
+   * e-mail/DP do colaborador).
+   */
+  collaboratorEmail?: string;
+  collaboratorId?: string;
 }
 
 export interface TextChannelResult {
@@ -131,7 +137,7 @@ export interface ZappConfig {
     /** Slug do consumidor na lista do Zapp; o Lalamove é `lalamove`. */
     project?: string;
     /** Público da porta para mensagem a colaborador. */
-    audience?: "collaborator" | "driver";
+    audience?: "collaborator" | "group";
   };
 }
 
@@ -369,18 +375,29 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     const isGroup = isWhatsAppGroupJid(formattedDestination);
     // Chave do grupo no cadastro do Zapp: o sufixo `@g.us` é do WhatsApp, não
     // do `group_keys` (o JID cru é o que o item 5 do REPROVADO recusa).
-    const groupKey = options?.groupKey ??
-      (isGroup ? formattedDestination.replace(/@g\.us$/i, "") : undefined);
+    const groupKey = isGroup
+      ? (options?.groupKey ?? formattedDestination.replace(/@g\.us$/i, ""))
+      : undefined;
     // Telefone não é endereço aceito pela porta: quem resolve o número é o Zapp
-    // a partir do e-mail/DP do colaborador (decisão do coordenador 15/12). Sem
+    // a partir do e-mail/id do colaborador (decisão do coordenador 15/12). Sem
     // endereço aceito a recusa é explícita — `null` aqui viraria transporte
     // direto, que é o caminho alternativo reprovado (item 2 da #1088).
-    if (!isGroup && !groupKey) {
+    const collaborator: Record<string, string> | null = !isGroup
+      ? (options?.collaboratorId
+        ? { collaborator_id: options.collaboratorId }
+        : (options?.collaboratorEmail ? { email: options.collaboratorEmail } : null))
+      : null;
+    // Motorista e cliente não são público da porta (item 5 do REPROVADO): a
+    // recusa é explícita e a equipe é avisada, em vez de virar colaborador em
+    // silêncio.
+    if (!isGroup && (!collaborator || (options?.audience && options.audience !== "collaborator"))) {
       return {
         success: false,
-        error: "Endereço não aceito pela porta do Zapp: use e-mail/id de colaborador ou group_keys",
+        error: options?.audience && options.audience !== "collaborator"
+          ? "Porta do Zapp nao atende motorista/cliente: avise a equipe"
+          : "Endereço não aceito pela porta do Zapp: use e-mail/id de colaborador ou group_keys",
         errorCode: "invalid_number",
-        action: "fallback",
+        action: options?.audience && options.audience !== "collaborator" ? "alert" : "fallback",
       };
     }
     const controller = new AbortController();
@@ -397,12 +414,12 @@ export function createZappChannel(config: ZappConfig): TextChannel {
           action: "send",
           project: port.project ?? "lalamove",
           text,
+          // A porta separa os públicos e só lê `group_*` com `audience:"group"`
+          // (item 1 do REPROVADO).
+          audience: isGroup ? "group" : "collaborator",
           ...(groupKey
             ? { group_keys: [groupKey] }
-            : { group_jids: [formattedDestination] }),
-          // Grupo de trabalho não tem "audience" de colaborador: a porta separa
-          // os dois públicos para aplicar regra de sistema e de opt-out.
-          ...(isGroup ? {} : { audience: options?.audience ?? port.audience ?? "collaborator" }),
+            : { recipients: [collaborator] }),
           // Idempotência do Zapp: repetir o mesmo alerta não duplica a mensagem.
           ...(options?.clientMessageId ? { request_id: options.clientMessageId } : {}),
         }),
@@ -494,6 +511,14 @@ export function createZappChannel(config: ZappConfig): TextChannel {
       }
       if (!dataUrl.startsWith("data:image/")) {
         return { success: false, error: "Mídia não é um data URL de imagem", errorCode: "media_invalid", action: "alert" };
+      }
+
+      // Item 3 do REPROVADO da #1088: com a porta ligada não existe caminho
+      // direto — a mídia sai por ela como texto (a porta entrega `media.url`);
+      // sem isso o alerta com mapa escapava da idempotência pelo telefone cru.
+      if (config.externalSend) {
+        const viaPort = await postViaPort(formattedNumber, caption ?? "", options);
+        if (viaPort) return viaPort;
       }
 
       return await post("/messages/send-media", {

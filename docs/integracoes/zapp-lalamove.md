@@ -87,9 +87,15 @@ Implementado em `_shared/channels/zapp.ts` (`postViaPort`):
 | `ZAPP_EXTERNAL_SEND_SECRET` | `EXTERNAL_SEND_SECRET` do Zapp (>= 16 caracteres) |
 | `ZAPP_EXTERNAL_SEND_PROJECT` | slug do consumidor; padrao `lalamove` (ja aceito pelo CHECK) |
 
-Payload montado pelo Lalamove: `action: "send"`, `project`, `text`, `group_keys: [chave]`
-(grupo de trabalho) ou `audience: "collaborator" | "driver"` (colaborador/motorista, resolvido
-pelo Zapp) e `request_id` = `clientMessageId` do ledger — que agora inclui o **id do alerta**,
+Payload montado pelo Lalamove: `action: "send"`, `project`, `text` e `request_id` =
+`clientMessageId` do ledger. O destinatario vai numa de duas formas:
+
+- `audience: "group"` + `group_keys: [chave]` (grupo de trabalho; a chave perde o sufixo `@g.us`);
+- `audience: "collaborator"` + `recipients: [{ email }]` ou `[{ collaborator_id }]`.
+
+`audience` sem valor cai em `collaborator`, e `group_jids`/`group_keys` so sao lidos com
+`audience: "group"`. **Motorista e cliente nao sao publico da porta**: `send-notification`
+recusa os dois com `canal_externo_zapp_ausente` e avisa a equipe pelo mesmo canal. — que agora inclui o **id do alerta**,
 para que dois alertas do mesmo tipo no mesmo pedido sejam dois avisos (antes o segundo voltava
 `duplicate` e contava como sucesso).
 

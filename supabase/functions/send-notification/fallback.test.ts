@@ -114,3 +114,34 @@ Deno.test("etapa 236: os canais fora dos lacos tambem contam o desfecho", () => 
     );
   }
 });
+
+// ── Regra do dono (14/12/2026): Bitrix24 fora, Zapp Web V2 dentro ────────────
+// A porta do Zapp atende colaborador (e-mail/id) e grupo (group_keys).
+// Motorista e cliente nao sao publico da porta: a recusa precisa ser explicita
+// e avisar a equipe, nunca virar colaborador em silencio.
+const casoWhatsapp = (() => {
+  const i = fonte.indexOf('case "whatsapp":');
+  assert(i > 0, "o case whatsapp sumiu do dispatch");
+  // O case termina no proximo `case`/`default`, nao no primeiro `break;`.
+  const fim = fonte.slice(i + 1).search(/\n        case "|\n        default:/);
+  return fonte.slice(i, i + 1 + (fim > 0 ? fim : fonte.length));
+})();
+
+Deno.test("motorista e cliente sao recusados com aviso para a equipe", () => {
+  assert(casoWhatsapp.includes('role === "driver"'), "motorista passou a sair pelo canal de colaborador");
+  assert(casoWhatsapp.includes('role === "customer"'), "cliente passou a sair pelo canal de colaborador");
+  assert(casoWhatsapp.includes("canal_externo_zapp_ausente"), "a recusa nao tem motivo legivel no ledger");
+});
+
+Deno.test("colaborador sai pelo endereco dele na porta, nao por telefone cru", () => {
+  assert(casoWhatsapp.includes("collaboratorEmail"), "o despacho nao manda o e-mail do colaborador");
+  assert(casoWhatsapp.includes('audience: "collaborator"'));
+});
+
+Deno.test("o grupo sai com audience group e pela chave cadastrada", () => {
+  const i = fonte.indexOf("async function sendZappGroup(");
+  assert(i > 0, "sendZappGroup sumiu");
+  const corpo = fonte.slice(i, fonte.indexOf("return result;", i));
+  assert(corpo.includes('audience: "group"'), "grupo sai sem audience group (a porta recusa)");
+  assert(corpo.includes("chaveDeGrupo("), "a chave do grupo ainda carrega o sufixo @g.us");
+});
