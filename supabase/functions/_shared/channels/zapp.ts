@@ -72,11 +72,10 @@ export interface SendOptions {
    */
   collaboratorEmail?: string;
   /**
-   * `driver` não é público da porta: pedir motorista por aqui é recusado com
-   * `needs_external_channel`, nunca convertido em colaborador em silêncio.
-   * O canal externo do Zapp (fornecedor/cliente/motorista) ainda não existe.
+   * Telefone E.164 quando não há e-mail: o contrato aceita `recipients[].phone`,
+   * mas o caminho normal é o e-mail (a porta aplica as regras do DP por ele).
    */
-  audience?: "driver";
+  collaboratorPhone?: string;
 }
 
 export interface TextChannelResult {
@@ -380,34 +379,17 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     const port = config.externalSend;
     if (!port) return null;
 
-    // Motorista e cliente não têm público na porta (`collaborator` | `group`).
-    // Mandar `driver` fazia a porta tratar como colaborador em silêncio.
-    if (options?.audience === "driver") {
-      return {
-        success: false,
-        error:
-          "Motorista não é público da porta do Zapp: é preciso o canal externo do Zapp (cliente/fornecedor/motorista)",
-        errorCode: "needs_external_channel",
-        action: "alert",
-      };
-    }
-
     const isGroup = isWhatsAppGroupJid(formattedDestination);
     // Chave do grupo no cadastro do Zapp: o sufixo `@g.us` é do WhatsApp, não
     // do `group_keys` (o JID cru é o que o item 5 do REPROVADO recusa).
     const groupKey = isGroup ? options?.groupKey : undefined;
-    // Telefone não é endereço aceito pela porta: quem resolve o número é o Zapp
-    // a partir do e-mail do espelho do DP (decisão do coordenador 15/12). Sem
-    // endereço aceito a recusa é explícita — `null` aqui viraria transporte
-    // direto, que é o caminho alternativo reprovado (item 2 da #1088).
-    if (!isGroup && !options?.collaboratorEmail) {
-      return {
-        success: false,
-        error: "Endereço não aceito pela porta do Zapp: use e-mail de colaborador ou group_keys",
-        errorCode: "invalid_number",
-        action: "fallback",
-      };
-    }
+    // Pessoa: o contrato aceita e-mail (caminho normal, resolve o colaborador
+    // no espelho do DP) e também telefone E.164 para quem não tem e-mail.
+    const contato = !isGroup
+      ? (options?.collaboratorEmail
+        ? { email: options.collaboratorEmail }
+        : { phone: formattedDestination })
+      : null;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -441,7 +423,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
           audience: isGroup ? "group" : "collaborator",
           ...(isGroup
             ? (groupKey ? { group_keys: [groupKey] } : { group_jids: [formattedDestination] })
-            : { recipients: [{ email: options!.collaboratorEmail }] }),
+            : { recipients: [contato!] }),
           // Idempotência do Zapp: repetir o mesmo alerta não duplica a mensagem.
           ...(mediaUrl
             ? {

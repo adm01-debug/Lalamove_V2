@@ -95,10 +95,15 @@ mesmo pedido sao dois avisos) e o publico, sempre explicito:
 | --- | --- |
 | Grupo de trabalho | `audience: "group"` + `group_keys: [chave cadastrada]`; sem chave cadastrada, `group_jids: ["<digitos>@g.us"]` |
 | Colaborador | `audience: "collaborator"` + `recipients: [{ email }]` (e-mail do portal/espelho do DP) |
-| Motorista / cliente | **recusado** (`needs_external_channel`): `driver` nao e publico do contrato |
+| Motorista / cliente, colaborador sem e-mail | `audience: "collaborator"` + `recipients: [{ phone }]` (E.164) |
 
-Telefone cru nao e endereco aceito: a porta resolve o colaborador pelo e-mail, e quem nao tem
-e-mail registrado recebe recusa explicita em vez de mensagem para um numero arbitrario.
+`driver` **nao existe** como publico no contrato: motorista e cliente sempre saem como pessoa
+(`audience: "collaborator"`), identificados pelo telefone. O e-mail e o caminho normal — ele
+resolve o colaborador em `external_collaborators` (ativo), enquanto o telefone E.164 funciona
+como caminho legado e depende de o numero ja estar vinculado a uma instancia. Por isso o
+Lalamove manda e-mail quando o colaborador tem um, e cai no telefone so quando nao tem;
+sem telefone **e** sem e-mail o destino vira `recipient_unmapped`. Telefone nunca e inferido a
+partir do e-mail (o Zapp nao faz essa ponte).
 
 Com a porta configurada **nao existe caminho alternativo**: porta fora do ar ou recusa e falha
 da entrega (registrada no ledger), nunca transporte direto. Sem
