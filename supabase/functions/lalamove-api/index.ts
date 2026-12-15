@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
+import { upsertDriverPosition, lerPosicao } from './driverPosition.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
 import { AUTH_FAILURE_LABEL, isAuthFailureStatus } from './authFailure.ts';
 import {
@@ -668,6 +669,12 @@ async function syncOrderToDatabase(
     updated_at: new Date().toISOString(),
   };
 
+  // Item 840: getDriver e a UNICA chamada da API que traz `location` do motorista
+  // (coordenada, heading e speed). Ate aqui ela era descartada e o mapa ao vivo,
+  // o ETA e os alertas de motorista parado dependiam de um evento
+  // DRIVER_LOCATION_UPDATED que a v3 nao emite - nunca chegava posicao real.
+  let posicao: ReturnType<typeof lerPosicao> | null = null;
+
   // ERRATA: driverId is always string, "" when no driver, never null
   const driverIdStr = orderData.driverId as string;
   if (driverIdStr && driverIdStr !== "") {
@@ -696,6 +703,8 @@ async function syncOrderToDatabase(
         .select('id')
         .eq('lalamove_id', driverIdStr)
         .single();
+
+      posicao = lerPosicao(driverData?.location);
 
       if (driverRecord) {
         order.driver_id = driverRecord.id;
@@ -734,6 +743,21 @@ async function syncOrderToDatabase(
     updatedOrder.id as string,
     orderData.stops as Array<Record<string, unknown>> | undefined,
   );
+
+  // Item 840: a posicao so pode ser gravada depois que o pedido existe:
+  // `active_tracking` precisa do order_id em UUID.
+  if (posicao && updatedOrder.id) {
+    await upsertDriverPosition(supabase, {
+      orderUuid: updatedOrder.id as string,
+      lalamoveOrderId: orderData.orderId as string,
+      driverId: (updatedOrder.driver_id as string | null) ?? null,
+      latitude: posicao.latitude,
+      longitude: posicao.longitude,
+      heading: posicao.heading,
+      speed: posicao.speed,
+      source: 'get-driver',
+    });
+  }
 
   return { order: updatedOrder, paradas };
 }
