@@ -87,4 +87,69 @@ describe('useOrderSubmission — cotacao recotada pela edge (item 99)', () => {
     expect(invoke.mock.calls[0][1].body.action).toBe('quotation');
     expect(invoke.mock.calls[1][1].body.action).toBe('order');
   });
+<<<<<<< HEAD
+=======
+
+  it('409 QUOTATION_PRICE_CHANGED chega a tela (o error nao pode ser lancado antes)', async () => {
+    const { FunctionsHttpError } = await import('@supabase/supabase-js');
+    const body = {
+      error: 'O preco da cotacao mudou. Revise o novo valor e confirme de novo.',
+      code: 'QUOTATION_PRICE_CHANGED',
+      quotationId: 'q2',
+      stopIds: ['s1', 's2'],
+      previousTotal: '50.00',
+      totalFee: '57.50',
+      totalFeeCurrency: 'BRL',
+      expiresAt: new Date(Date.now() + 3 * 60_000).toISOString(),
+    };
+    const err = new FunctionsHttpError(
+      new Response(JSON.stringify(body), { status: 409, headers: { 'Content-Type': 'application/json' } }),
+    );
+    invoke.mockResolvedValueOnce({
+      data: {
+        data: {
+          quotationId: 'q1',
+          stops: [{ stopId: 's1' }, { stopId: 's2' }],
+          priceBreakdown: { total: '50.00', currency: 'BRL' },
+          expiresAt: new Date(Date.now() + 3 * 60_000).toISOString(),
+        },
+      },
+      error: null,
+    });
+    const { result } = montar();
+    await act(async () => { await result.current.handleGetQuotation(); });
+    invoke.mockResolvedValueOnce({ data: null, error: err });
+    await act(async () => { await result.current.handleCreateOrder(); });
+    expect(result.current.step).toBe('quoted');
+    expect(result.current.quotation?.quotationId).toBe('q2');
+    expect(result.current.priceChange).toEqual({ from: '50.00', to: '57.50' });
+  });
+
+  it('409 QUOTATION_EXPIRED pede nova cotacao em vez de erro generico', async () => {
+    const { FunctionsHttpError } = await import('@supabase/supabase-js');
+    const err = new FunctionsHttpError(
+      new Response(
+        JSON.stringify({ error: 'A cotacao venceu.', code: 'QUOTATION_EXPIRED' }),
+        { status: 409, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+    invoke.mockResolvedValueOnce({
+      data: {
+        data: {
+          quotationId: 'q1',
+          stops: [{ stopId: 's1' }, { stopId: 's2' }],
+          priceBreakdown: { total: '50.00', currency: 'BRL' },
+          expiresAt: new Date(Date.now() + 3 * 60_000).toISOString(),
+        },
+      },
+      error: null,
+    });
+    const { result } = montar();
+    await act(async () => { await result.current.handleGetQuotation(); });
+    invoke.mockResolvedValueOnce({ data: null, error: err });
+    await act(async () => { await result.current.handleCreateOrder(); });
+    expect(result.current.step).toBe('quoted');
+    expect(result.current.error).toBeNull();
+  });
+>>>>>>> 79e23187 (fix(pedidos): pedido recotado usa os stopId da cotacao nova e o limite de idade fica no servidor)
 });
