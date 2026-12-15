@@ -194,7 +194,8 @@ function AppLayoutInterno() {
       }));
   }, [location.pathname, sairPara, badgeCounts, allActions]);
 
-  const fabActions = getContextualActions();
+  // Memoizado: recriado a cada render, invalidava o listener de teclado.
+  const fabActions = useMemo(() => getContextualActions(), [getContextualActions]);
 
   // Keyboard shortcut: Ctrl+Space to toggle FAB, 1-5 to select actions, ? for help, G+letter for navigation
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
