@@ -32,7 +32,7 @@ import {
 import { AlertConfigCard } from './alert-configurations/AlertConfigCard';
 import { separarDestinos } from './alert-configurations/separarDestinos';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
-import { useGuardDeSaida } from '@/hooks/useDirtyTracker';
+import { useBloqueioDeSaida, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 
 // O par (alert_type, channel) e unico no banco. Alertas sem configuracao nao
 // podem ser desligados nem escalados, por isso a tela precisa permitir criar.
@@ -161,6 +161,9 @@ export function AlertConfigurationsPage() {
     setIsCreating(false);
     limparNovos();
   };
+
+  // Item 278: sair pelo menu com configuracao em digitacao tambem avisa.
+  useBloqueioDeSaida(sujo && isCreating, descartar);
 
   const handleCreate = () => {
     if (!newType) return;

@@ -25,6 +25,7 @@ import { menuCategories } from './sidebar-config';
 import { destinoDeVoltar } from '@/routes/route-config';
 import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida';
 
 interface NavItem {
   id: string;
@@ -86,6 +87,8 @@ export function MobileBottomNav() {
   const navigate = useNavigate();
   const [previous] = useNavigationHistory();
   const { fecharTopo } = useOverlayStack();
+  // Item 278: barra inferior pergunta antes de descartar formulario sujo.
+  const { sairPara } = useSaidaProtegida();
   const [moreOpen, setMoreOpen] = useState(false);
   useOverlayRegistrado(moreOpen, () => setMoreOpen(false));
   // quickActionsOpen removed
@@ -148,9 +151,9 @@ export function MobileBottomNav() {
       navigate(destinoDeVoltar(location.pathname, previous));
       return;
     }
-    navigate(path);
+    sairPara(path);
     setMoreOpen(false);
-  }, [navigate, location.pathname, previous, fecharTopo]);
+  }, [sairPara, location.pathname, previous, fecharTopo]);
 
   // Group more menu items by category
   const visibleMoreMenuItems = moreMenuItems.filter((item) =>

@@ -5,6 +5,7 @@ import { BounceBadge } from '@/components/ui/micro-interactions';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useOverlayRegistrado } from '@/hooks/navegacao';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState, useEffect } from 'react';
 import { BackButton } from '@/components/ui/back-button';
@@ -136,7 +137,11 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                           <Link
                             key={item.id}
                             to={item.path}
-                            onClick={() => handleNavigation(item.path)}
+                            onClick={(evento) => {
+                              // Item 278: mesma pergunta do menu desktop.
+                              evento.preventDefault();
+                              handleNavigation(item.path);
+                            }}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
                               "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all touch-manipulation min-h-[44px]",
