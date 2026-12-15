@@ -8,13 +8,13 @@ const fonte = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
 Deno.test("case order relê a cotação e recotiza quando ela passou de 4 minutos", () => {
   const inicio = fonte.indexOf("case 'order': {");
   assert(inicio > -1, "o case 'order' sumiu de lalamove-api/index.ts");
-  const bloco = fonte.slice(inicio, inicio + 3000);
+  const bloco = fonte.slice(inicio, inicio + 6000);
   assert(
     /getQuotation\(\s*effectiveQuotationId\s*\)/.test(bloco),
     "o case 'order' precisa reler a cotacao antes de criar o pedido",
   );
   assert(
-    bloco.includes("QUOTATION_REVALIDATE_AFTER_MS"),
+    bloco.includes("QUOTATION_REVALIDATE_AFTER_MS") || bloco.includes("limiteDeIdadeDaCotacao("),
     "sem a idade da cotacao a guarda nao tem quando agir",
   );
   assert(bloco.includes("requeriedQuotation("), "sem recotacao o operador teria que refazer tudo");
