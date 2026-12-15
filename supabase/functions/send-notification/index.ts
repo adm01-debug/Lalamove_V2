@@ -44,7 +44,6 @@ import {
 
 import { buildClientMessageId, buildCorrelation } from "./message-id.ts";
 import {
-  chaveDeGrupo,
   isWhatsAppGroupJid,
   maskPhone,
   normalizeGroupJid,

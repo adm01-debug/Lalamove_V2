@@ -402,7 +402,7 @@ Deno.test("grupo de trabalho: isWhatsAppGroupJid distingue JID de telefone", () 
   assertEquals(isWhatsAppGroupJid("abc@g.us"), false);
   assertEquals(isWhatsAppGroupJid(null), false);
 });
-Deno.test("porta unica: destino com group_key sai da porta com audience de colaborador", async () => {
+Deno.test("porta unica: colaborador sai com recipients e audience collaborator", async () => {
   const captured: { url?: string; init?: RequestInit } = {};
   const channel = createZappChannel({
     apiUrl: "https://zapp.example.com",
@@ -413,7 +413,7 @@ Deno.test("porta unica: destino com group_key sai da porta com audience de colab
 
   const result = await channel.sendText("+55 (41) 99999-8888", "Alerta", {
     clientMessageId: "alert-123",
-    groupKey: "logistica",
+    collaboratorEmail: "fulano@promobrindes.com.br",
   });
 
   assertEquals(result, { success: true, providerMessageId: "m1" });
@@ -424,13 +424,13 @@ Deno.test("porta unica: destino com group_key sai da porta com audience de colab
     action: "send",
     project: "lalamove",
     text: "Alerta",
-    group_keys: ["logistica"],
     audience: "collaborator",
+    recipients: [{ email: "fulano@promobrindes.com.br" }],
     request_id: "alert-123",
   });
 });
 
-Deno.test("porta unica: motorista sai com audience driver", async () => {
+Deno.test("porta unica: motorista e cliente nao sao publico da porta", async () => {
   const captured: { url?: string; init?: RequestInit } = {};
   const channel = createZappChannel({
     apiUrl: "https://zapp.example.com",
@@ -439,9 +439,16 @@ Deno.test("porta unica: motorista sai com audience driver", async () => {
     externalSend: { url: "https://port.example.com", secret: "s".repeat(16) },
   });
 
-  await channel.sendText("5541999998888", "Rota", { groupKey: "motorista", audience: "driver" });
+  const result = await channel.sendText("5541999998888", "Rota", {
+    collaboratorEmail: "motorista@exemplo.com",
+    audience: "group",
+  });
 
-  assertEquals(JSON.parse(String(captured.init!.body)).audience, "driver");
+  // Público fora da porta vira recusa explícita + alerta, nunca colaborador em
+  // silêncio (item 5 do REPROVADO da #1088).
+  assertEquals(captured.url, undefined);
+  assertEquals(result.success, false);
+  assertEquals(result.action, "alert");
 });
 
 Deno.test("porta unica: telefone cru e recusado sem cair no transporte direto", async () => {
@@ -464,7 +471,7 @@ Deno.test("porta unica: telefone cru e recusado sem cair no transporte direto", 
   assertEquals(result.errorCode, "invalid_number");
 });
 
-Deno.test("porta unica: grupo de trabalho sai por group_keys, sem audience de colaborador", async () => {
+Deno.test("porta unica: grupo de trabalho sai por group_keys com audience group", async () => {
   const captured: { url?: string; init?: RequestInit } = {};
   const channel = createZappChannel({
     apiUrl: "https://zapp.example.com",
@@ -480,6 +487,7 @@ Deno.test("porta unica: grupo de trabalho sai por group_keys, sem audience de co
     action: "send",
     project: "lalamove",
     text: "Fechamento",
+    audience: "group",
     group_keys: ["120363012345678901"],
   });
 });
