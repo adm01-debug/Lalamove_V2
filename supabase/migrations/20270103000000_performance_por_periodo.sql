@@ -55,8 +55,10 @@ AS $$
       o.actual_delivery,
       o.scheduled_at,
       o.estimated_delivery,
+      -- enum order_status em producao: PENDING, MATCHED, PICKED_UP, ON_GOING,
+      -- COMPLETED, CANCELLED, REJECTED, EXPIRED. Nao existe DELIVERED/FINISHED.
       (o.actual_delivery IS NOT NULL
-        AND o.status IN ('COMPLETED', 'DELIVERED', 'FINISHED'))                    AS entregue,
+        AND o.status = 'COMPLETED')                                                AS entregue,
       -- isCompleted de tipos.ts considera so COMPLETED; as taxas do card de
       -- Performance usam essa definicao, e a pontualidade usa `entregue` acima.
       (o.status = 'COMPLETED')                                                     AS concluido,
