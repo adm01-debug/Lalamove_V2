@@ -1,0 +1,12 @@
+{
+  "_nota": "Status que mapLalamoveStatus NAO conhece. O handler deve ignorar e registrar UNKNOWN_STATUS_IGNORED — nunca cair para ON_GOING, que ressuscitava pedido concluido.",
+  "apiVersion": "v3",
+  "eventId": "evt_01HZX0000000000000000000A3",
+  "event": "ORDER_STATUS_CHANGED",
+  "orderId": "3372194820221000001",
+  "timestamp": "2026-12-14T12:10:00.000Z",
+  "data": {
+    "status": "SOMETHING_NEW_FROM_LALAMOVE",
+    "previousStatus": "ON_GOING"
+  }
+}

@@ -28,6 +28,40 @@ export interface SystemHealth {
   queue: ComponentHealth;
 }
 
+// FE-093: sonda de edge e de API de terceiro custa requisicao paga e conta no
+// rate limit do provedor. O painel de saude refaz a rodada a cada minuto; sem
+// memoria, uma aba deixada aberta vira milhares de probes por dia (Lalamove tem
+// limite de chamadas). Resultado bom vale 5 min; resultado ruim vale 1 min para
+// a recuperacao aparecer no ciclo seguinte.
+const SONDA_TTL_BOM_MS = 5 * 60 * 1000;
+const SONDA_TTL_RUIM_MS = 60 * 1000;
+
+interface SondaGuardada {
+  em: number;
+  ttlMs: number;
+  valor: ComponentHealth;
+}
+
+const sondas = new Map<string, SondaGuardada>();
+
+export async function comCacheDeSonda(
+  chave: string,
+  sonda: () => Promise<ComponentHealth>,
+): Promise<ComponentHealth> {
+  const agora = Date.now();
+  const guardada = sondas.get(chave);
+  if (guardada && agora - guardada.em < guardada.ttlMs) return guardada.valor;
+
+  const valor = await sonda();
+  const boa = valor.status === 'ok' || valor.status === 'degraded';
+  sondas.set(chave, { em: Date.now(), ttlMs: boa ? SONDA_TTL_BOM_MS : SONDA_TTL_RUIM_MS, valor });
+  return valor;
+}
+
+export function esquecerSondas(): void {
+  sondas.clear();
+}
+
 export async function checkDatabase(): Promise<ComponentHealth> {
   const startTime = performance.now();
   try {
@@ -89,18 +123,29 @@ export async function checkCache(): Promise<ComponentHealth> {
     // correto, e medir por updated_at do último pedido acusava degradação falsa.
     const { data: cacheStatus, error: cacheError } = await supabase
       .from('cache_status')
-      .select('view_name, is_stale');
+      .select('view_name, is_stale, last_refresh');
     if (cacheError) {
       return { status: 'degraded', latency, message: 'Status do cache indisponível', lastChecked: new Date().toISOString() };
     }
     const views = cacheStatus || [];
-    const staleViews = views.filter((view) => view.is_stale);
+    if (views.length === 0) {
+      // cache_status tem 3 linhas fixas; lista vazia = RLS bloqueou (só admin lê
+      // cache_refresh_log) ou a view sumiu. Sem linha, "0 views atualizadas" mentiria.
+      return { status: 'degraded', latency, message: 'Status do cache vazio — sem permissão ou view ausente', lastChecked: new Date().toISOString() };
+    }
+    // security_invoker: sem permissão em cache_refresh_log o join vem nulo e
+    // is_stale vira true. Frescor desconhecido não é frescor vencido.
+    const conhecidas = views.filter((view) => view.last_refresh != null);
+    if (conhecidas.length === 0) {
+      return { status: 'ok', latency, message: `Frescor do cache indisponível para este perfil · ${(ordersCount || 0) + (driversCount || 0)} registros`, lastChecked: new Date().toISOString() };
+    }
+    const staleViews = conhecidas.filter((view) => view.is_stale);
     return {
       status: staleViews.length > 0 ? 'degraded' : 'ok',
       latency,
       message: staleViews.length > 0
-        ? `${staleViews.length} de ${views.length} views de cache desatualizadas`
-        : `${views.length} views de cache atualizadas · ${(ordersCount || 0) + (driversCount || 0)} registros`,
+        ? `${staleViews.length} de ${conhecidas.length} views de cache desatualizadas`
+        : `${conhecidas.length} views de cache atualizadas · ${(ordersCount || 0) + (driversCount || 0)} registros`,
       lastChecked: new Date().toISOString(),
     };
   } catch (error) {

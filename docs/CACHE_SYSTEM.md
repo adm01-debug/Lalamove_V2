@@ -24,6 +24,10 @@ const { data: risks } = useRiskDistribution();
 
 Todos os hooks usam **materialized views** pre-calculadas que atualizam automaticamente!
 
+> **Permissão:** `cache_status` roda com `security_invoker = true` (migration `20261228120000`); o histórico
+> de refresh (`cache_refresh_log`) é visível só para `admin` via RLS. Para os demais perfis os hooks recebem
+> `last_refresh = null` e tratam como **frescor desconhecido** em vez de "cache vencido".
+
 ---
 
 ## 📊 Benchmarks

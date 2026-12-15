@@ -3,6 +3,7 @@ import { useState, useEffect, createContext, useContext, ReactNode, useMemo, use
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { useQueryClient, QueryClient } from '@tanstack/react-query';
+import { limparRascunhosDePedido } from '@/lib/rascunhoPedido';
 
 interface AuthContextType {
   user: User | null;
@@ -24,6 +25,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 function encerrarEstadoDaSessao(queryClient: QueryClient, userId: string | null) {
   queryClient.clear();
   supabase.removeAllChannels();
+  // UX-121: o rascunho de pedido tem nome, telefone e endereco de terceiros; nao
+  // pode ficar no navegador para o proximo login.
+  limparRascunhosDePedido();
   if (!userId) return;
   try {
     // As conquistas são gravadas com o id no nome da chave

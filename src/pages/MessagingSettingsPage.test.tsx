@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
 
 const mockSettings = vi.fn();
 const mockUsage = vi.fn();
@@ -56,9 +57,11 @@ const SETTINGS_ROW = {
 function renderPage() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <QueryClientProvider client={qc}>
-      <MessagingSettingsPage />
-    </QueryClientProvider>,
+    <MemoryRouter initialEntries={['/messaging-settings']}>
+      <QueryClientProvider client={qc}>
+        <MessagingSettingsPage />
+      </QueryClientProvider>
+    </MemoryRouter>,
   );
 }
 

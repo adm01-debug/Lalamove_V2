@@ -29,6 +29,14 @@ describe("skip-link e landmarks (etapa 126)", () => {
     expect(fonte).toMatch(/<main\b[^>]*\bid="main-content"/s);
   });
 
+  it("UX-102: o teclado tambem pula direto para o menu e para a busca", () => {
+    const fonte = ler("hooks/useAccessibility.tsx");
+    expect(fonte).toContain('href="#primary-nav"');
+    expect(fonte).toContain('href="#global-search"');
+    expect(ler("components/layout/Sidebar.tsx")).toContain('id="primary-nav"');
+    expect(ler("components/layout/HeaderSearch.tsx")).toContain('id="global-search"');
+  });
+
   it("toda navegacao tem nome acessivel distinto", () => {
     expect(ler("components/layout/Sidebar.tsx")).toContain('aria-label="Navegação principal"');
     expect(ler("components/layout/MobileSidebar.tsx")).toContain('aria-label="Navegação principal (mobile)"');

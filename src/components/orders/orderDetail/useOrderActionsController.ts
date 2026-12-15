@@ -54,15 +54,18 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
   const changeDriverMutation = useMutation({
     mutationFn: async ({
       orderId,
-      driverId,
+      driverLalamoveId,
       reason,
     }: {
       orderId: string;
-      driverId: string;
+      driverLalamoveId: string;
       reason: string;
     }) => {
+      // A v3 só conhece o `driverId` da Lalamove. O UUID local de `drivers.id`
+      // (usado em `order.driverId`) é recusado, então a troca sai com o
+      // `drivers.lalamove_id` lido pelo `useRecentOrders`.
       const { data, error } = await supabase.functions.invoke('lalamove-api', {
-        body: { action: 'change-driver', orderId, driverId, reason },
+        body: { action: 'change-driver', orderId, driverId: driverLalamoveId, reason },
       });
       if (error) throw error;
       return data;
@@ -76,14 +79,14 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
     onError: (err: Error) => toast.error('Erro ao trocar motorista', { description: err.message }),
   });
 
-  // Frota enterprise no contexto do pedido: o `driverId` da v3 e o mesmo
-  // identificador aceito pelas listas de favoritos/bloqueados da UAPI.
+  // Frota enterprise no contexto do pedido: a UAPI aceita `driver_fid`, que é o
+  // `lalamove_id` do motorista — nunca o UUID local de `drivers.id`.
   const fleetMutation = useFleetMutation();
 
   const handleFleetAction = async (action: 'add' | 'block') => {
-    if (!order.driverId) return;
+    if (!order.driverLalamoveId) return;
     try {
-      await fleetMutation.mutateAsync({ driverFid: order.driverId, action });
+      await fleetMutation.mutateAsync({ driverFid: order.driverLalamoveId, action });
       void queryClient.invalidateQueries({ queryKey: qk.uapi.all() });
       toast.success(
         action === 'add'

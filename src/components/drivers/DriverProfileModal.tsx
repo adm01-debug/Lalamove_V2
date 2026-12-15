@@ -6,14 +6,14 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { RiskScoreGauge } from '@/components/dashboard/RiskScoreGauge';
 import {
-  Phone, Car, CheckCircle2, Clock, Shield, Ban, Activity, BarChart3, History, Calendar
+  Phone, Car, CheckCircle2, Clock, Shield, Ban, Activity, BarChart3, History, Calendar, AlertTriangle
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import type { DriverWithIncidents } from '@/hooks/useDrivers';
 import type { DriverStatus } from '@/types';
-import { OverviewTab, PerformanceTab, HistoryTab } from './DriverProfileTabs';
+import { OverviewTab, PerformanceTab, HistoryTab, IncidentsTab } from './DriverProfileTabs';
 
 
 interface DriverProfileModalProps {
@@ -107,6 +107,7 @@ export function DriverProfileModal({ driver, open, onOpenChange, onApprove, onBl
                 { value: 'overview', icon: BarChart3, label: 'Visão Geral' },
                 { value: 'performance', icon: Activity, label: 'Performance' },
                 { value: 'history', icon: History, label: 'Histórico' },
+                { value: 'incidents', icon: AlertTriangle, label: 'Incidentes' },
               ].map(tab => (
                 <TabsTrigger key={tab.value} value={tab.value} className="relative h-12 px-0 bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none">
                   <span className="flex items-center gap-2"><tab.icon className="w-4 h-4" />{tab.label}</span>
@@ -124,6 +125,9 @@ export function DriverProfileModal({ driver, open, onOpenChange, onApprove, onBl
             </TabsContent>
             <TabsContent value="history" className="mt-0">
               <HistoryTab driver={driver} />
+            </TabsContent>
+            <TabsContent value="incidents" className="mt-0">
+              <IncidentsTab driverId={driver.id} />
             </TabsContent>
           </div>
         </Tabs>

@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Plus, CheckCircle2, Loader2 } from 'lucide-react';
+import { Plus, CheckCircle2, Loader2, Pencil } from 'lucide-react';
 import type { DriverWithIncidents } from '@/hooks/useDrivers';
+import type { Incident, UpdateIncidentInput } from '@/hooks/useIncidents';
 
 const typeLabels: Record<string, string> = {
   ROUTE_DEVIATION: 'Desvio de Rota', LONG_STOP: 'Parada Longa', LATE_DELIVERY: 'Atraso na Entrega',
@@ -106,5 +108,68 @@ export function ResolveIncidentDialog({ open, onOpenChange, resolutionNotes, onN
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+interface EditIncidentDialogProps {
+  incident: Incident | null;
+  onOpenChange: (open: boolean) => void;
+  onSave: (data: UpdateIncidentInput) => void;
+  isPending: boolean;
+}
+
+export function EditIncidentDialog({ incident, onOpenChange, onSave, isPending }: EditIncidentDialogProps) {
+  return (
+    <Dialog open={!!incident} onOpenChange={onOpenChange}>
+      {incident && (
+        // key: cada incidente abre o formulario com os proprios valores.
+        <EditIncidentForm key={incident.id} incident={incident} onOpenChange={onOpenChange} onSave={onSave} isPending={isPending} />
+      )}
+    </Dialog>
+  );
+}
+
+function EditIncidentForm({ incident, onOpenChange, onSave, isPending }: EditIncidentDialogProps & { incident: Incident }) {
+  const [type, setType] = useState<string>(incident.type);
+  const [severity, setSeverity] = useState<string>(incident.severity);
+  const [description, setDescription] = useState<string>(incident.description);
+
+  const canSave = !!type && !!severity && description.trim().length > 0;
+
+  return (
+      <DialogContent className="bg-background/95 backdrop-blur-xl border-border/50">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center"><Pencil className="w-4 h-4 text-primary" /></div>
+            Editar Incidente
+          </DialogTitle>
+          <DialogDescription>Corrija o tipo, a severidade ou a descrição</DialogDescription>
+        </DialogHeader>
+        <div className="space-y-4 py-4">
+          <Select value={type} onValueChange={setType}>
+            <SelectTrigger aria-label="Tipo de incidente" className="bg-secondary/30 border-border/50"><SelectValue placeholder="Tipo de incidente" /></SelectTrigger>
+            <SelectContent className="bg-background/95 backdrop-blur-xl border-border/50">
+              {Object.entries(typeLabels).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={severity} onValueChange={setSeverity}>
+            <SelectTrigger aria-label="Severidade" className="bg-secondary/30 border-border/50"><SelectValue placeholder="Severidade" /></SelectTrigger>
+            <SelectContent className="bg-background/95 backdrop-blur-xl border-border/50">
+              {Object.entries(severityLabels).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Textarea aria-label="Descrição do incidente" placeholder="Descrição do incidente" value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="bg-secondary/30 border-border/50 focus:border-primary/50 focus:ring-2 focus:ring-primary/20" />
+        </div>
+        <DialogFooter>
+          <Button variant="outline" onClick={() => onOpenChange(false)} className="bg-background/50 border-border/50">Cancelar</Button>
+          <Button
+            onClick={() => onSave({ type: type as UpdateIncidentInput['type'], severity: severity as UpdateIncidentInput['severity'], description: description.trim() })}
+            disabled={isPending || !canSave}
+            className="bg-gradient-to-r from-primary to-primary/80 shadow-lg shadow-primary/20"
+          >
+            {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar'}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
   );
 }

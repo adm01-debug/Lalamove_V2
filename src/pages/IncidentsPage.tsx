@@ -9,6 +9,7 @@ import {
   useCreateIncident,
   useResolveIncident,
   useDeleteIncident,
+  useUpdateIncident,
   type Incident,
   type CreateIncidentInput,
 } from '@/hooks/useIncidents';
@@ -19,7 +20,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
 import { QueryState } from '@/components/ui/query-state';
-import { CreateIncidentDialog, ResolveIncidentDialog } from './incidents/IncidentDialogs';
+import { CreateIncidentDialog, EditIncidentDialog, ResolveIncidentDialog } from './incidents/IncidentDialogs';
 import { IncidentMobileList } from './incidents/IncidentMobileList';
 import { IncidentDesktopTable } from './incidents/IncidentDesktopTable';
 import { Card, CardContent } from '@/components/ui/card';
@@ -31,6 +32,7 @@ export function IncidentsPage() {
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [resolveDialogOpen, setResolveDialogOpen] = useState(false);
   const [selectedIncident, setSelectedIncident] = useState<Incident | null>(null);
+  const [editingIncident, setEditingIncident] = useState<Incident | null>(null);
   const [resolutionNotes, setResolutionNotes] = useState('');
   const [formDriverId, setFormDriverId] = useState('');
   const [formType, setFormType] = useState('');
@@ -45,6 +47,7 @@ export function IncidentsPage() {
   const createMutation = useCreateIncident();
   const resolveMutation = useResolveIncident();
   const deleteMutation = useDeleteIncident();
+  const updateMutation = useUpdateIncident();
   const queryClient = useQueryClient();
 
   const handleRefresh = useCallback(async () => {
@@ -305,6 +308,7 @@ export function IncidentsPage() {
             incidents={filteredIncidents}
             searchQuery={searchQuery}
             onResolve={openResolveDialog}
+            onEdit={setEditingIncident}
             onDelete={(id) => deleteMutation.mutate(id)}
           />
         </div>
@@ -314,6 +318,7 @@ export function IncidentsPage() {
           <IncidentDesktopTable
             incidents={filteredIncidents}
             onResolve={openResolveDialog}
+            onEdit={setEditingIncident}
             onDelete={(id) => deleteMutation.mutate(id)}
           />
         </div>
@@ -332,6 +337,18 @@ export function IncidentsPage() {
           onDescriptionChange={setFormDescription}
           onCreate={handleCreate}
           isPending={createMutation.isPending}
+        />
+        <EditIncidentDialog
+          incident={editingIncident}
+          onOpenChange={(open) => { if (!open) setEditingIncident(null); }}
+          onSave={(data) => {
+            if (!editingIncident) return;
+            updateMutation.mutate(
+              { id: editingIncident.id, data },
+              { onSuccess: () => setEditingIncident(null) },
+            );
+          }}
+          isPending={updateMutation.isPending}
         />
         <ResolveIncidentDialog
           open={resolveDialogOpen}
