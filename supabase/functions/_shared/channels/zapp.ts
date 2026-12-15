@@ -109,11 +109,17 @@ const DEFAULT_TIMEOUT_MS = 15_000;
 /** TTL padrão de entrega: alerta de pedido não serve depois de 30 min. */
 const DEFAULT_TTL_MINUTES = 30;
 
+export { isWhatsAppGroupJid };
+
 /**
  * Normaliza para dígitos, como o Evolution faz hoje. O número de destino do Zapp
  * é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais.
+ *
+ * JID de grupo é a exceção: tirar os não-dígitos transformaria `1203...@g.us`
+ * num telefone inexistente e a mensagem do grupo de trabalho iria para o vazio.
  */
 export function normalizeZappNumber(number: string): string {
+  if (isWhatsAppGroupJid(number)) return number.trim().toLowerCase();
   return (number ?? "").replace(/\D/g, "");
 }
 
@@ -127,7 +133,9 @@ export function normalizeZappDestination(number: string): string {
   const value = (number ?? "").trim();
   if (isWhatsAppGroupJid(value)) return value;
   return value.replace(/\D/g, "");
+}
 
+/**
  * Grupo de WhatsApp é identificado pelo JID `<digitos>@g.us`, não por telefone.
  * Aceita o JID completo ou só os dígitos (o operador costuma colar o id sem o
  * sufixo). Qualquer `@` que não seja `@g.us` é recusado: mandar um `@s.whatsapp.net`
@@ -142,7 +150,6 @@ export function normalizeZappGroupId(groupId: string): string | null {
   // é digitação faltando dígito, id longo demais não é grupo do WhatsApp.
   if (compact.length < 10 || compact.length > 25) return null;
   return `${compact}@g.us`;
-
 }
 
 /**

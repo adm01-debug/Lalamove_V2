@@ -170,6 +170,8 @@ export function AlertConfigurationsPage() {
         notify_bitrix24_task: false,
         notify_n8n_webhook: false,
         notify_sms: false,
+        notify_zapp_group: false,
+        zapp_group_jids: [],
         sms_numbers: [],
         whatsapp_numbers: newWhatsapp
           ? newWhatsapp
@@ -344,12 +346,12 @@ export function AlertConfigurationsPage() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor={`${newAlertUid}-whatsapp`}>WhatsApp (números, separados por vírgula)</Label>
+              <Label htmlFor={`${newAlertUid}-whatsapp`}>WhatsApp (números ou grupo, separados por vírgula)</Label>
               <Input
                 id={`${newAlertUid}-whatsapp`}
                 value={newWhatsapp}
                 onChange={(e) => setNewWhatsapp(e.target.value)}
-                placeholder="5511999999999"
+                placeholder="5511999999999, 120363000000000000@g.us"
               />
             </div>
             <div className="space-y-2">

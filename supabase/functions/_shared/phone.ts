@@ -15,6 +15,19 @@
 const MASK_CHARS = /[*#xX]/;
 
 /**
+ * Decisão do dono (14/12/2026): mensagem a colaborador e a grupo de trabalho sai
+ * pelo WhatsApp do Zapp Web V2. Grupo no WhatsApp não tem telefone — o destino é
+ * o JID `<id>@g.us`. Vive aqui (e não em `channels/zapp.ts`) porque o front
+ * também precisa distinguir os dois ao salvar destinatários.
+ */
+const GROUP_JID = /^\d{10,25}@g\.us$/i;
+
+/** Destino é grupo de WhatsApp (JID `@g.us`), não telefone. */
+export function isWhatsAppGroupJid(raw: unknown): boolean {
+  return typeof raw === "string" && GROUP_JID.test(raw.trim());
+}
+
+/**
  * Telefone brasileiro em E.164. Aceita fixo (10 dígitos) e celular (11), com ou
  * sem DDI 55 e com ou sem o `0` de discagem. Devolve `null` quando não há número
  * utilizável — quem chama decide o que fazer (log, `no_recipient`, fallback).
@@ -74,18 +87,6 @@ export function maskPhone(raw: unknown): string | null {
   const last = subscriber.slice(-4);
   const hidden = "*".repeat(Math.max(subscriber.length - 5, 0));
   return `+55 ${ddd} ${first}${hidden}-${last}`;
-}
-
-/**
- * Zapp Web V2 (regra de negocio do dono, 14/12/2026): mensagem para a equipe da
- * Promo sai no grupo de trabalho. O destino de grupo e o JID do WhatsApp
- * (`<digitos>@g.us`), que nao e telefone: `normalizePhone` o reduziria a digitos
- * soltos e o provedor entregaria em numero inexistente.
- */
-export const WHATSAPP_GROUP_JID = /^\d{10,25}@g\.us$/;
-
-export function isWhatsAppGroupJid(raw: unknown): boolean {
-  return typeof raw === "string" && WHATSAPP_GROUP_JID.test(raw.trim());
 }
 
 /** Telefone utilizável? Atalho para os pontos que só precisam decidir. */

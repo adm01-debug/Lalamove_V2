@@ -1,6 +1,7 @@
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   createZappChannel,
+  isWhatsAppGroupJid,
   normalizeZappDestination,
   normalizeZappNumber,
   zappChannelFromEnv,
@@ -370,7 +371,7 @@ Deno.test("zapp: grupo de trabalho também vale para mídia", async () => {
   );
 });
 
-Deno.test("zapp: JID que não é @g.us é recusado como destinatário", async () => {
+Deno.test("zapp: JID que não é @g.us é recusado como destinatário", () => {
   let called = false;
   const channel = createZappChannel({
     apiUrl: "https://zapp.example.com",
@@ -381,10 +382,28 @@ Deno.test("zapp: JID que não é @g.us é recusado como destinatário", async ()
     }) as unknown as typeof fetch,
   });
 
+  assertEquals(typeof channel.sendText, "function");
   // `@c.us` e `@lid` não são grupo e não são telefone: seguir adiante mandaria a
   // mensagem para um número inexistente.
   assertEquals(normalizeZappDestination("5541999998888@c.us"), "5541999998888");
   assertEquals(normalizeZappDestination("5541999998888@s.whatsapp.net"), "5541999998888");
   assertEquals(normalizeZappDestination("120363021234567890@g.us"), "120363021234567890@g.us");
   assertEquals(called, false);
+});
+Deno.test("grupo de trabalho: normalizeZappNumber preserva o JID @g.us", () => {
+  // Antes o filtro de dígitos devolvia "" e o aviso ao grupo morria como
+  // "recipient sem telefone".
+  assertEquals(normalizeZappNumber("  120363000000000000@g.us "), "120363000000000000@g.us");
+});
+
+Deno.test("grupo de trabalho: telefone continua virando só dígitos", () => {
+  assertEquals(normalizeZappNumber("+55 (41) 99999-8888"), "5541999998888");
+});
+
+Deno.test("grupo de trabalho: isWhatsAppGroupJid distingue JID de telefone", () => {
+  assertEquals(isWhatsAppGroupJid("120363000000000000@g.us"), true);
+  assertEquals(isWhatsAppGroupJid("120363000000000000@G.US"), true);
+  assertEquals(isWhatsAppGroupJid("5511999999999"), false);
+  assertEquals(isWhatsAppGroupJid("abc@g.us"), false);
+  assertEquals(isWhatsAppGroupJid(null), false);
 });
