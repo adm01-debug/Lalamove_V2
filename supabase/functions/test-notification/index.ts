@@ -22,7 +22,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 interface TestRequest {
-  channel: 'whatsapp' | 'email' | 'slack' | 'bitrix24' | 'n8n';
+  channel: 'whatsapp' | 'email' | 'slack' | 'n8n';
   alertType: string;
   recipients?: string[];
   webhookUrl?: string;
@@ -97,9 +97,6 @@ serve(async (req) => {
         break;
       case 'slack':
         result = await testSlack(testMessage, destinatarios);
-        break;
-      case 'bitrix24':
-        result = await testBitrix24(testMessage, alertType);
         break;
       case 'n8n':
         result = await testN8N(supabase, testMessage, alertType, webhookUrl);
@@ -223,55 +220,6 @@ async function testSlack(message: string, channels?: string[]): Promise<{ succes
     } else {
       const errorText = await response.text();
       return { success: false, message: `Erro Slack: ${errorText}` };
-    }
-  } catch (error: any) {
-    return { success: false, message: `Erro ao conectar: ${error.message}` };
-  }
-}
-
-async function testBitrix24(message: string, alertType: string): Promise<{ success: boolean; message: string }> {
-  // Bitrix24 requires OAuth tokens - just check if configured
-  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.39.3");
-  
-  const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-  );
-
-  const { data: tokens } = await supabase
-    .from("bitrix24_tokens")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(1);
-
-  if (!tokens || tokens.length === 0) {
-    return { 
-      success: false, 
-      message: "Nenhum token Bitrix24 configurado. Configure a integração OAuth primeiro." 
-    };
-  }
-
-  const token = tokens[0];
-  
-  try {
-    const response = await fetch(`https://${token.domain}/rest/task.item.add`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        auth: token.access_token,
-        fields: {
-          TITLE: `[TESTE] Alerta: ${alertType}`,
-          DESCRIPTION: message,
-          RESPONSIBLE_ID: 1,
-          PRIORITY: 1,
-        },
-      }),
-    });
-
-    if (response.ok) {
-      return { success: true, message: "Tarefa de teste criada no Bitrix24" };
-    } else {
-      return { success: false, message: "Erro ao criar tarefa no Bitrix24. Token pode estar expirado." };
     }
   } catch (error: any) {
     return { success: false, message: `Erro ao conectar: ${error.message}` };

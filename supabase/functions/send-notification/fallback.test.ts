@@ -1,6 +1,7 @@
-// B-043 / etapa 263: o CHECK de fallback_channel aceita 'bitrix24', mas o
-// Bitrix24 nao e despachavel pelo `dispatch` (precisa de ids numericos). Antes,
-// o alerta caia no default com "Unsupported channel: bitrix24" e nao saia nada.
+// B-043 / etapa 263: o CHECK de fallback_channel aceita 'bitrix24', mas o canal
+// Bitrix24 saiu do despacho (aviso interno agora e WhatsApp pelo Zapp Web V2).
+// Antes, o alerta caia no default com "Unsupported channel: bitrix24" e nao saia
+// nada.
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { FALLBACK_CHANNELS, isFallbackChannelSuportado } from "./fallback-channels.ts";
 
@@ -102,10 +103,10 @@ Deno.test("etapa 236: a contingencia exige zero entregue E zero suprimido", () =
 });
 
 Deno.test("etapa 236: os canais fora dos lacos tambem contam o desfecho", () => {
-  for (const canal of ["bitrix24", "n8n"]) {
-    const i = fonte.indexOf(`"${canal}"`, fonte.indexOf("// Bitrix24"));
+  for (const canal of ["n8n"]) {
+    const i = fonte.indexOf(`"${canal}"`, fonte.indexOf("// N8N Webhook"));
     assert(i > 0, `${canal} nao encontrado`);
-    const proximoBloco = fonte.indexOf("// N8N Webhook", i);
+    const proximoBloco = fonte.indexOf("sendN8NWebhook", i + 1);
     const trecho = fonte.slice(Math.max(0, i - 400), proximoBloco > i ? proximoBloco : i + 900);
     assert(
       trecho.includes("acct("),
