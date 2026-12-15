@@ -651,6 +651,32 @@
       }
     },
     {
+      "contrato": "password-reset-request",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "email": "motorista@example.com"
+      }
+    },
+    {
+      "contrato": "password-reset-request",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "email",
+      "payload": {
+        "email": 42
+      }
+    },
+    {
+      "contrato": "password-reset-request",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "email",
+      "payload": {
+        "email": ""
+      }
+    },
+    {
       "contrato": "rotate-tokens",
       "versao": "v1",
       "tipo": "valido",
