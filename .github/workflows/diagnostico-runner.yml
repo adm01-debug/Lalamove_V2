@@ -1,0 +1,11 @@
+﻿name: diagnostico runner
+on:
+  push:
+    branches: ["claude/diag-runner-*"]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - run: echo "runner ok"
