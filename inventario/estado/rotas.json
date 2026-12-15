@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 55,
+      "arquivos_lidos": 56,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -108,16 +108,8 @@
           "arquivo": "src/hooks/usePredictiveAnalysis.ts"
         },
         {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
-        {
           "nome": "useRecentOrders",
           "arquivo": "src/hooks/useRecentOrders.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
         },
         {
           "nome": "useWallet",
@@ -177,6 +169,10 @@
           "arquivo": "src/hooks/useAlertConfigurations.ts"
         },
         {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useCreateAlertConfiguration",
           "arquivo": "src/hooks/useAlertConfigurations.ts"
         },
@@ -226,7 +222,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -340,7 +336,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -387,16 +383,8 @@
           "arquivo": "src/hooks/usePendingApprovals.ts"
         },
         {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
-        {
           "nome": "useSearchParamsState",
           "arquivo": "src/hooks/useSearchParamsState.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
         }
       ],
       "buckets": [],
@@ -1105,6 +1093,10 @@
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useDirtyTracker",
@@ -1874,7 +1866,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAccessibilitySettings",
@@ -2176,6 +2168,10 @@
       },
       "arquivos_lidos": 9,
       "hooks": [
+        {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
         {
           "nome": "useCreateRiskRule",
           "arquivo": "src/hooks/useRiskRules.ts"
@@ -2498,6 +2494,10 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useDirtyTracker",
           "arquivo": "src/hooks/useDirtyTracker.ts"
         },
@@ -2766,12 +2766,8 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
-        {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
         {
           "nome": "useSLAMetrics",
           "arquivo": "src/hooks/useSLAMetrics.ts"
@@ -2779,10 +2775,6 @@
         {
           "nome": "useSLAMetricsRealtime",
           "arquivo": "src/hooks/useRealtimeSubscriptions.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
         }
       ],
       "buckets": [],
@@ -3222,6 +3214,15 @@
       "arquivo": "src/hooks/useDrivers.ts",
       "rotas": [
         "/drivers"
+      ]
+    },
+    "useBloqueioDeSaida": {
+      "arquivo": "src/hooks/useDirtyTracker.ts",
+      "rotas": [
+        "/alert-configurations",
+        "/ip-whitelist",
+        "/risk-rules",
+        "/settings/maps"
       ]
     },
     "useCacheStats": {
@@ -3937,12 +3938,9 @@
     "usePushNotifications": {
       "arquivo": "src/hooks/usePushNotifications.ts",
       "rotas": [
-        "/",
         "/alerts",
-        "/approvals",
         "/preferences",
-        "/settings",
-        "/sla"
+        "/settings"
       ]
     },
     "useQueryTelemetry": {
@@ -4137,12 +4135,9 @@
     "useSoundSettings": {
       "arquivo": "src/hooks/useSoundSettings.ts",
       "rotas": [
-        "/",
         "/alerts",
-        "/approvals",
         "/preferences",
-        "/settings",
-        "/sla"
+        "/settings"
       ]
     },
     "useSystemHealthExpanded": {
