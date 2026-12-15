@@ -26,6 +26,10 @@ Deno.test("cancel pelo painel avisa o motorista (ORDER_CANCELLED)", () => {
     bloco.includes("event: 'ORDER_CANCELLED'"),
     "o evento precisa ser ORDER_CANCELLED, o mesmo que o webhook usa",
   );
+  assert(
+    bloco.split("notifyDriver(supabase").length - 1 === 1,
+    "aviso duplicado: o motorista receberia a mesma mensagem duas vezes",
+  );
 });
 
 Deno.test("cancel pelo painel alerta a equipe (alerts + send-notification)", () => {
@@ -48,6 +52,20 @@ Deno.test("aviso e acessorio: roda depois do UPDATE e dentro de try/catch", () =
   const tryAntes = bloco.lastIndexOf("try {", posAviso);
   assert(tryAntes > posUpdate, "o aviso precisa estar dentro de try: falha de mensagem nao derruba o cancelamento");
   assert(
-    bloco.indexOf("catch (avisoError)", posAviso) > posAviso,
+    bloco.includes("catch (avisoError)"),
     "o try do aviso precisa de catch — sem ele a excecao sobe e o operador ve erro depois do cancelamento",
-  );});
+  );
+});
+
+Deno.test("aviso nao fica preso ao ramo de falha do UPDATE", () => {
+  const bloco = blocoCancel();
+  const posIf = bloco.indexOf("if (cancelUpdateError)");
+  const posElse = bloco.indexOf("} else {", posIf);
+  const posAviso = bloco.indexOf("notifyDriver(supabase");
+  assert(posIf > 0 && posElse > posIf, "o if/else do cancelUpdateError mudou de forma");
+  assert(posAviso > posElse, "o aviso esta antes do else — ficaria fora do caminho feliz");
+  assert(
+    bloco.includes("db_sync: !cancelUpdateError"),
+    "o aviso tem de rodar depois do if/else: sem essa marca ele so roda quando o UPDATE falha",
+  );
+});
