@@ -1,4 +1,3 @@
-import { logger } from '@/utils/logger';
 import { useState, useEffect } from 'react';
 import {
   Bell,
@@ -7,9 +6,6 @@ import {
   Volume2,
   VolumeX,
   Settings,
-  AlertTriangle,
-  AlertCircle,
-  Info,
   Clock,
   Moon,
   Sun,
@@ -34,108 +30,12 @@ import { useSoundSettings } from '@/hooks/useSoundSettings';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { SoundSettingsPanel } from './SoundSettingsPanel';
 
-const NOTIFICATION_TYPES = [
-  {
-    id: 'approval_request',
-    label: 'Solicitações de Aprovação',
-    description: 'Novas solicitações de aprovação de motoristas',
-    icon: AlertCircle,
-    defaultEnabled: true,
-  },
-  {
-    id: 'critical_alert',
-    label: 'Alertas Críticos',
-    description: 'Alertas de segurança e incidentes graves',
-    icon: AlertTriangle,
-    defaultEnabled: true,
-  },
-  {
-    id: 'driver_update',
-    label: 'Atualizações de Motoristas',
-    description: 'Mudanças de status e avaliações',
-    icon: Bell,
-    defaultEnabled: true,
-  },
-  {
-    id: 'order_status',
-    label: 'Status de Pedidos',
-    description: 'Atualizações de entregas em andamento',
-    icon: Info,
-    defaultEnabled: false,
-  },
-  {
-    id: 'system_notification',
-    label: 'Notificações do Sistema',
-    description: 'Manutenção e atualizações do sistema',
-    icon: Settings,
-    defaultEnabled: false,
-  },
-];
+import { NOTIFICATION_TYPES } from './notificationTypes';
+import type { QuietHours } from './quietHours';
+import type { TypePreferences } from './typePreferences';
 
-const QUIET_HOURS_KEY = 'notification_quiet_hours';
-
-interface QuietHours {
-  enabled: boolean;
-  startHour: number;
-  endHour: number;
-}
-
-interface TypePreferences {
-  [typeId: string]: boolean;
-}
-
-const getQuietHours = (): QuietHours => {
-  try {
-    const stored = localStorage.getItem(QUIET_HOURS_KEY);
-    if (stored) return JSON.parse(stored);
-  } catch (e) {
-    logger.error('Error reading quiet hours:', e);
-  }
-  return { enabled: false, startHour: 22, endHour: 7 };
-};
-
-const saveQuietHours = (hours: QuietHours) => {
-  localStorage.setItem(QUIET_HOURS_KEY, JSON.stringify(hours));
-};
-
-const TYPE_PREFS_KEY = 'notification_type_preferences';
-
-const getTypePreferences = (): TypePreferences => {
-  try {
-    const stored = localStorage.getItem(TYPE_PREFS_KEY);
-    if (stored) return JSON.parse(stored);
-  } catch (e) {
-    logger.error('Error reading type preferences:', e);
-  }
-  const defaults: TypePreferences = {};
-  NOTIFICATION_TYPES.forEach(t => {
-    defaults[t.id] = t.defaultEnabled;
-  });
-  return defaults;
-};
-
-const saveTypePreferences = (prefs: TypePreferences) => {
-  localStorage.setItem(TYPE_PREFS_KEY, JSON.stringify(prefs));
-};
-
-// Check if currently in quiet hours
-export const isInQuietHours = (): boolean => {
-  const hours = getQuietHours();
-  if (!hours.enabled) return false;
-  
-  const now = new Date().getHours();
-  if (hours.startHour > hours.endHour) {
-    // Wraps around midnight
-    return now >= hours.startHour || now < hours.endHour;
-  }
-  return now >= hours.startHour && now < hours.endHour;
-};
-
-// Check if a notification type is enabled
-export const isTypeEnabled = (typeId: string): boolean => {
-  const prefs = getTypePreferences();
-  return prefs[typeId] ?? true;
-};
+import { isInQuietHours, getQuietHours, saveQuietHours } from './quietHours';
+import { getTypePreferences, saveTypePreferences } from './typePreferences';
 
 const QuietHoursConfig = () => {
   const [hours, setHours] = useState<QuietHours>(getQuietHours);

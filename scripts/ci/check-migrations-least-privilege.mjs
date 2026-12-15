@@ -43,7 +43,13 @@ export function funcoesSecurityDefiner(sql) {
 
 /** O arquivo revoga execute da funcao de `anon` e de `PUBLIC`? */
 export function revogaAnonEPublic(sql, nome) {
-  const alvo = new RegExp(`\\b${nome}\\s*\\(`, 'i');
+  const alvo = new RegExp(`\\b(?:public\\.)?${nome}\\s*\\(`, 'i');
+  // DUAS formas validas de revogar uma funcao no Postgres, e o repo usa as duas:
+  //   revoke execute on function public.x() from public, anon;   (sem ALL)
+  //   revoke all on function public.x() from public, anon;       (com ALL)
+  // Exigir a linha comecando por `revoke <nome>(` reprovava a forma com ALL —
+  // foi assim que 20261229000000 (get_pending_escalations) ficou vermelho com o
+  // REVOKE correto escrito. A linha precisa ser um REVOKE e citar a funcao.
   const linhas = sql
     .split('\n')
     .map((l) => l.trim())
