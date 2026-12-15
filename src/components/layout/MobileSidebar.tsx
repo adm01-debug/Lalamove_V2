@@ -5,7 +5,6 @@ import { BounceBadge } from '@/components/ui/micro-interactions';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useOverlayRegistrado } from '@/hooks/navegacao';
-import { useSaidaProtegida } from '@/components/layout/saida-protegida';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState, useEffect } from 'react';
 import { BackButton } from '@/components/ui/back-button';

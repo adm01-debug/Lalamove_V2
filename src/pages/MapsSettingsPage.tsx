@@ -68,7 +68,7 @@ export default function MapsSettingsPage() {
   // Item 278: trocar de tela pelo menu tambem pergunta antes de perder os tetos.
   useBloqueioDeSaida(sujo, () => {
     setConfirmarDescarte(false);
-    setDefaultsEdits(defaults);
+    setDefaultsEdits({});
   });
 
   const pedirSaida = () => {
