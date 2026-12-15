@@ -31,6 +31,7 @@ vi.mock('sonner', () => ({
 }));
 
 import { AlertConfigurationsPage } from '../AlertConfigurationsPage';
+import { separarDestinos } from '../alert-configurations/separarDestinos';
 
 function configComCanalSemDestino(id: string) {
   return {
@@ -98,5 +99,40 @@ describe('AlertConfigurationsPage — aviso de canal sem destino (QA-155)', () =
     });
     renderizar();
     expect(screen.queryByText('Configurar')).toBeNull();
+  });
+});
+
+/**
+ * Campo rápido da criação: o rótulo promete "números ou grupo". Antes tudo caía
+ * em `whatsapp_numbers` e o grupo nunca era enviado (o canal de grupo ficava
+ * desligado). Agora o JID vai para `zapp_group_jids`.
+ */
+describe('AlertConfigurationsPage — destino único do campo WhatsApp', () => {
+  it('separa telefone de grupo na mesma lista', () => {
+    expect(separarDestinos('5541999998888, 120363021234567890@g.us')).toEqual({
+      numeros: ['5541999998888'],
+      grupos: ['120363021234567890@g.us'],
+      invalidos: [],
+    });
+  });
+
+  it('numero com DDI nao vira grupo (so entrada com `@` e grupo)', () => {
+    expect(separarDestinos('+55 41 99999-8888')).toEqual({
+      numeros: ['+55 41 99999-8888'],
+      grupos: [],
+      invalidos: [],
+    });
+  });
+
+  it('grupo com JID invalido vira invalido, nao some', () => {
+    expect(separarDestinos('120363021234567890@s.whatsapp.net')).toEqual({
+      numeros: [],
+      grupos: [],
+      invalidos: ['120363021234567890@s.whatsapp.net'],
+    });
+  });
+
+  it('lista vazia ou so virgulas nao cria destino', () => {
+    expect(separarDestinos(' , ')).toEqual({ numeros: [], grupos: [], invalidos: [] });
   });
 });

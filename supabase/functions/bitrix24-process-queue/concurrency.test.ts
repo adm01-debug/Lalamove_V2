@@ -2,6 +2,7 @@ import { assertEquals } from "jsr:@std/assert@1";
 import {
   gravarTokenSeNinguemRenovou,
   planejarAtividade,
+  reservarLinhaDeSync,
 } from "./concurrency.ts";
 
 // Etapa 199 (B-017).
@@ -122,5 +123,72 @@ Deno.test("token: erro do banco nao e confundido com derrota na corrida", async 
     renovado,
   );
   assertEquals(r.ganhou, false);
+  assertEquals(r.erro, { message: "boom" });
+});
+
+
+// ---------------------------------------------------------------------------
+// QA-199: claim da fila
+// ---------------------------------------------------------------------------
+
+/** Client falso: devolve o que o `select` do Supabase devolveria no update. */
+function clienteQueDevolve(ids: string[] | null) {
+  const chamadas: { tabela: string; valores: Record<string, unknown>; filtros: [string, string][] }[] = [];
+  const client = {
+    from(tabela: string) {
+      const chamada = { tabela, valores: {} as Record<string, unknown>, filtros: [] as [string, string][] };
+      chamadas.push(chamada);
+      const passo = {
+        update(valores: Record<string, unknown>) {
+          chamada.valores = valores;
+          return passo;
+        },
+        eq(coluna: string, valor: string) {
+          chamada.filtros.push([coluna, valor]);
+          return passo;
+        },
+        select() {
+          return Promise.resolve({ data: ids === null ? null : ids.map((id) => ({ id })), error: null });
+        },
+      };
+      return passo;
+    },
+  };
+  return { client, chamadas };
+}
+
+Deno.test("claim: linha pending vira processing e conta como reservada", async () => {
+  const { client, chamadas } = clienteQueDevolve(["sync-1"]);
+  const r = await reservarLinhaDeSync(client as never, "sync-1");
+  assertEquals(r.reservou, true);
+  assertEquals(chamadas[0].tabela, "bitrix24_sync");
+  assertEquals(chamadas[0].valores.sync_status, "processing");
+  // Os dois filtros sao o que torna a reserva atomica.
+  assertEquals(chamadas[0].filtros, [
+    ["id", "sync-1"],
+    ["sync_status", "pending"],
+  ]);
+});
+
+Deno.test("claim: quem perde a corrida NAO reserva (select volta vazio)", async () => {
+  const { client } = clienteQueDevolve([]);
+  const r = await reservarLinhaDeSync(client as never, "sync-1");
+  assertEquals(r.reservou, false);
+});
+
+Deno.test("claim: erro do banco nao vira reserva", async () => {
+  const client = {
+    from: () => ({
+      update: () => ({
+        eq: () => ({
+          eq: () => ({
+            select: () => Promise.resolve({ data: null, error: { message: "boom" } }),
+          }),
+        }),
+      }),
+    }),
+  };
+  const r = await reservarLinhaDeSync(client as never, "sync-1");
+  assertEquals(r.reservou, false);
   assertEquals(r.erro, { message: "boom" });
 });

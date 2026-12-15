@@ -789,7 +789,101 @@ $test$;
 -- aparecia no arquivo antigo, que nao roda mais no harness.
 -- ===========================================================================
 
--- Cenario 19 — aproximacao: 1 evento, 1 job com chave `geo:`, destinatario da
+-- Cenario 19 (etapa 61): job travado incrementa `attempts` e vira FAILED
+--
+-- A versao antiga de process_job_queue devolvia o job preso para PENDING sem
+-- somar a tentativa: o job que sempre morre em PROCESSING era redisparado
+-- indefinidamente. Aqui a funcao real de 20261231140000 e exercitada com vault,
+-- net.http_post e get_next_jobs stubados (o teste nao tem rede nem a extension).
+-- ============================================================================
+DO $test$
+DECLARE
+  v_job   uuid;
+  v_att   integer;
+  v_st    text;
+  v_start timestamptz;
+BEGIN
+  CREATE SCHEMA IF NOT EXISTS vault;
+  CREATE TABLE IF NOT EXISTS vault.decrypted_secrets (name text, decrypted_secret text);
+  DELETE FROM vault.decrypted_secrets WHERE name = 'dispatcher_key';
+  INSERT INTO vault.decrypted_secrets (name, decrypted_secret)
+  VALUES ('dispatcher_key', 'chave-de-teste');
+
+  CREATE SCHEMA IF NOT EXISTS net;
+  CREATE OR REPLACE FUNCTION net.http_post(url text, headers jsonb DEFAULT '{}'::jsonb,
+      body jsonb DEFAULT '{}'::jsonb, timeout_milliseconds integer DEFAULT 5000)
+  RETURNS bigint LANGUAGE sql AS $stub$ SELECT 1::bigint $stub$;
+
+  -- Colunas que a funcao real usa e o stub minimo de 00_stubs.sql nao tem.
+  ALTER TABLE public.job_queue
+    ADD COLUMN IF NOT EXISTS error_message text,
+    ADD COLUMN IF NOT EXISTS error_stack text,
+    ADD COLUMN IF NOT EXISTS updated_at timestamptz DEFAULT now();
+
+  CREATE TABLE IF NOT EXISTS public.job_queue_processing_log (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    processed integer, succeeded integer, failed integer, skipped integer,
+    duration_ms integer, metadata jsonb DEFAULT '{}'::jsonb, created_at timestamptz DEFAULT now()
+  );
+
+  -- Reserva a linha como o dispatcher real faz.
+  CREATE OR REPLACE FUNCTION public.mark_job_processing(p_job_id uuid)
+  RETURNS boolean LANGUAGE plpgsql AS $body$
+  BEGIN
+    UPDATE public.job_queue SET status = 'PROCESSING', started_at = now()
+     WHERE id = p_job_id AND status = 'PENDING';
+    RETURN FOUND;
+  END; $body$;
+
+  -- get_next_jobs devolve sempre o mesmo job: e o pior caso do laco infinito.
+  CREATE OR REPLACE FUNCTION public.get_next_jobs(p_limit integer, p_types text[] DEFAULT NULL)
+  RETURNS SETOF public.job_queue LANGUAGE sql STABLE AS $body$
+    SELECT * FROM public.job_queue
+     WHERE status = 'PENDING'
+     ORDER BY id
+     LIMIT p_limit;
+  $body$;
+
+  DELETE FROM job_queue WHERE dedup_key = 'qa061:travado';
+  INSERT INTO job_queue (type, payload, status, attempts, max_attempts, dedup_key, started_at)
+  VALUES ('eta_refresh', '{}'::jsonb, 'PROCESSING', 0, 3, 'qa061:travado', now() - interval '30 minutes')
+  RETURNING id INTO v_job;
+
+  PERFORM process_job_queue(1);
+
+  -- O dreno real redespacha o job reenfileirado na mesma rodada: ele fica
+  -- PENDING aguardando, ou volta a PROCESSING com started_at fresco. O que nao
+  -- pode acontecer e continuar travado com o started_at antigo.
+  SELECT attempts, status, started_at INTO v_att, v_st, v_start FROM job_queue WHERE id = v_job;
+  ASSERT v_att = 1, format('job travado deveria sair com attempts=1, veio %s', v_att);
+  ASSERT v_st = 'PENDING' OR (v_st = 'PROCESSING' AND v_start > now() - interval '5 minutes'),
+    format('job travado com folga deveria voltar para PENDING ou ser redesparado, veio %s com started_at %s', v_st, v_start);
+
+  -- Segunda rodada: agora ele ja foi executado (PENDING -> PROCESSING) e travou de novo.
+  UPDATE job_queue SET status = 'PROCESSING', started_at = now() - interval '30 minutes' WHERE id = v_job;
+  PERFORM process_job_queue(1);
+  SELECT attempts, status, started_at INTO v_att, v_st, v_start FROM job_queue WHERE id = v_job;
+  ASSERT v_att = 2, format('segunda travada deveria somar a 2a tentativa, veio %s', v_att);
+  ASSERT v_st = 'PENDING' OR (v_st = 'PROCESSING' AND v_start > now() - interval '5 minutes'),
+    format('com 2 de 3 tentativas ainda deveria seguir rodando, veio %s com started_at %s', v_st, v_start);
+
+  -- Terceira: atingiu max_attempts, para de rodar.
+  UPDATE job_queue SET status = 'PROCESSING', started_at = now() - interval '30 minutes' WHERE id = v_job;
+  PERFORM process_job_queue(1);
+  SELECT attempts, status INTO v_att, v_st FROM job_queue WHERE id = v_job;
+  ASSERT v_att = 3, format('terceira travada deveria chegar a attempts=3, veio %s', v_att);
+  ASSERT v_st = 'FAILED', format('ao atingir max_attempts o job para de rodar e vira FAILED, veio %s', v_st);
+
+  DELETE FROM job_queue WHERE id = v_job;
+  RAISE NOTICE 'cenario 19 (etapa 61): job travado incrementa attempts e vira FAILED OK';
+END;
+$test$;
+
+\echo '================================================'
+\echo ' TUDO OK — todos os cenarios passaram'
+\echo '================================================'
+
+-- Cenario 24 — aproximacao: 1 evento, 1 job com chave `geo:`, destinatario da
 --               coleta e idempotencia; "chegou" so no 2o ciclo dentro do raio.
 DO $test$
 DECLARE
@@ -798,6 +892,19 @@ DECLARE
   v_job text;
   v_to text;
   v_dist numeric;
+
+-- Cenario 22 — etapa 246 (PR #537): PENDING recebe o aviso de COLETA.
+-- `_shared/orderStatus.ts` traduz ASSIGNING_DRIVER -> PENDING, entao `PENDING` e o
+-- status que lalamove-webhook grava durante toda a janela em que o motorista esta
+-- indo buscar o pedido. Antes desta etapa a lista de coleta nao o incluía: nenhum
+-- DRIVER_APPROACHING_PICKUP saia justamente no trecho mais comum do fluxo.
+-- `lalamove_status` fica NULL de proposito: e o estado real da coluna em producao
+-- (nenhum caminho de codigo a escreve), entao o trigger le o enum em `status`.
+-- ===========================================================================
+DO $test$
+DECLARE
+  v_order uuid := '77777777-0000-4000-8000-000000000024';
+  v_n integer;
 BEGIN
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
@@ -819,44 +926,44 @@ BEGIN
 
   SELECT count(*) INTO v_n FROM order_geo_events
    WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_PICKUP';
-  ASSERT v_n = 1, format('cenario 19: 1 evento de aproximacao no 1o ciclo, veio %s', v_n);
+  ASSERT v_n = 1, format('cenario 24: 1 evento de aproximacao no 1o ciclo, veio %s', v_n);
 
   SELECT distance_to_next_stop_m INTO v_dist FROM active_tracking WHERE order_id = v_order;
   ASSERT v_dist IS NOT NULL AND v_dist < 500,
-    format('cenario 19: distancia a coleta deve ser < 500 m, veio %s', v_dist);
+    format('cenario 24: distancia a coleta deve ser < 500 m, veio %s', v_dist);
 
   SELECT j.dedup_key INTO v_job FROM job_queue j
     JOIN order_geo_events e ON e.job_id = j.id
    WHERE e.order_id = v_order AND e.event_type = 'DRIVER_APPROACHING_PICKUP';
   ASSERT v_job IS NOT NULL AND v_job LIKE 'geo:%',
-    format('cenario 19: job de notificacao com chave geo: esperado, veio %s', v_job);
+    format('cenario 24: job de notificacao com chave geo: esperado, veio %s', v_job);
 
   SELECT e.payload -> 'recipients' -> 0 ->> 'to' INTO v_to FROM order_geo_events e
    WHERE e.order_id = v_order AND e.event_type = 'DRIVER_APPROACHING_PICKUP';
   ASSERT v_to = '+5541999998888',
-    format('cenario 19: destinatario da coleta deve ser o telefone do pedido, veio %s', v_to);
+    format('cenario 24: destinatario da coleta deve ser o telefone do pedido, veio %s', v_to);
 
   -- 1 ciclo dentro de 100 m ainda nao e "chegou": um ping solto pode ser ruido de GPS.
   SELECT count(*) INTO v_n FROM order_geo_events
    WHERE order_id = v_order AND event_type = 'DRIVER_ARRIVED_PICKUP';
-  ASSERT v_n = 0, format('cenario 19: 1 ciclo nao deve emitir "chegou", veio %s', v_n);
+  ASSERT v_n = 0, format('cenario 24: 1 ciclo nao deve emitir "chegou", veio %s', v_n);
 
   UPDATE active_tracking SET current_latitude = -25.4296600 WHERE order_id = v_order;   -- 2o ciclo
 
   SELECT count(*) INTO v_n FROM order_geo_events
    WHERE order_id = v_order AND event_type = 'DRIVER_ARRIVED_PICKUP';
-  ASSERT v_n = 1, format('cenario 19: 2 ciclos dentro de 100 m devem emitir "chegou", veio %s', v_n);
+  ASSERT v_n = 1, format('cenario 24: 2 ciclos dentro de 100 m devem emitir "chegou", veio %s', v_n);
 
   -- idempotencia: outro ping dentro do raio nao duplica o aviso de aproximacao
   UPDATE active_tracking SET current_latitude = -25.4296700 WHERE order_id = v_order;
   SELECT count(*) INTO v_n FROM order_geo_events
    WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_PICKUP';
-  ASSERT v_n = 1, format('cenario 19: aproximacao nao duplica em pings seguidos, veio %s', v_n);
+  ASSERT v_n = 1, format('cenario 24: aproximacao nao duplica em pings seguidos, veio %s', v_n);
 
-  RAISE NOTICE 'cenario 19: aproximacao + chegou em 2 ciclos OK';
+  RAISE NOTICE 'cenario 24: aproximacao + chegou em 2 ciclos OK';
 END; $test$;
 
--- Cenario 20 — notificacao da ENTREGA: com notify_delivery_contact=false o
+-- Cenario 25 — notificacao da ENTREGA: com notify_delivery_contact=false o
 --               evento fica registrado mas sem job ('skipped'); com true,
 --               enfileira com chave `geo:`. Cobre a perda de v_notify_del na
 --               reescrita da 20261122131000 (corrigida em 20261128230000).
@@ -887,12 +994,12 @@ BEGIN
 
   SELECT notification_status INTO v_status FROM order_geo_events
    WHERE order_id = v_off AND event_type = 'DRIVER_APPROACHING_DELIVERY';
-  ASSERT v_status = 'skipped', format('cenario 20: entrega desligada deve registrar skipped, veio %s', v_status);
+  ASSERT v_status = 'skipped', format('cenario 25: entrega desligada deve registrar skipped, veio %s', v_status);
 
   SELECT j.dedup_key INTO v_job FROM job_queue j
     JOIN order_geo_events e ON e.job_id = j.id
    WHERE e.order_id = v_off AND e.event_type = 'DRIVER_APPROACHING_DELIVERY';
-  ASSERT v_job IS NULL, format('cenario 20: entrega desligada nao pode enfileirar, veio %s', v_job);
+  ASSERT v_job IS NULL, format('cenario 25: entrega desligada nao pode enfileirar, veio %s', v_job);
 
   -- 20b: entrega ligada — precisa enfileirar, senao o cliente nunca recebe o aviso.
   INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
@@ -908,24 +1015,57 @@ BEGIN
 
   SELECT notification_status INTO v_status FROM order_geo_events
    WHERE order_id = v_on AND event_type = 'DRIVER_APPROACHING_DELIVERY';
-  ASSERT v_status = 'queued', format('cenario 20: entrega ligada deve ficar queued, veio %s', v_status);
+  ASSERT v_status = 'queued', format('cenario 25: entrega ligada deve ficar queued, veio %s', v_status);
 
   SELECT j.dedup_key INTO v_job FROM job_queue j
     JOIN order_geo_events e ON e.job_id = j.id
    WHERE e.order_id = v_on AND e.event_type = 'DRIVER_APPROACHING_DELIVERY';
   ASSERT v_job IS NOT NULL AND v_job LIKE 'geo:%',
-    format('cenario 20: entrega ligada deve enfileirar com chave geo:, veio %s', v_job);
+    format('cenario 25: entrega ligada deve enfileirar com chave geo:, veio %s', v_job);
 
-  RAISE NOTICE 'cenario 20: notificacao de entrega ligada/desligada OK';
+  RAISE NOTICE 'cenario 25: notificacao de entrega ligada/desligada OK';
 END; $test$;
 
--- Cenario 21 — pedido sem coordenada de parada: nenhum evento e nenhuma
+-- Cenario 26 — pedido sem coordenada de parada: nenhum evento e nenhuma
 --               excecao. Sem ponto de referencia a distancia seria inventada.
 DO $test$
 DECLARE
   v_order uuid := '77777777-0000-4000-8000-000000000022';
   v_n integer;
   v_dist numeric;
+
+      scheduled_at, driver_name, driver_plate)
+  VALUES (v_order, 'LM-PEND-22', NULL, 'PENDING',
+      -25.4295963, -49.2712724, -25.4433, -49.2288, now() + interval '1 hour',
+      'Motorista Pendente', 'PND1C23');
+
+  INSERT INTO lalamove_stops (order_id, stop_index, latitude, longitude, contact_name, contact_phone)
+  VALUES (v_order, 0, -25.4295963, -49.2712724, 'Fornecedor', '+5541999990031'),
+         (v_order, 1, -25.4433, -49.2288, 'Cliente', '+5541999990032');
+
+  -- Motorista a ~130 m da coleta, ETA 5 min: dentro do raio de aproximacao.
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status, next_stop_index)
+  VALUES (v_order, '66666666-1111-4000-8000-000000000024',
+      -25.43070, -49.27110, 5, 'ACTIVE', 0);
+
+  SELECT count(*) INTO v_n FROM order_geo_events
+   WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_PICKUP';
+  PERFORM public.assert_true(v_n = 1,
+    'cenario 22: PENDING (ASSIGNING_DRIVER) emite DRIVER_APPROACHING_PICKUP (recebido '||v_n||')');
+END;
+$test$;
+
+-- ===========================================================================
+-- Cenario 23 — etapa 246 (PR #537): DELIVERING recebe o aviso de ENTREGA.
+-- `DELIVERING` e o valor do enum para "coletado, em rota". O bloco de entrega
+-- aceitava so PICKED_UP/ON_GOING, entao o cliente nao era avisado de que o
+-- motorista estava chegando com o pedido.
+-- ===========================================================================
+DO $test$
+DECLARE
+  v_order uuid := '77777777-0000-4000-8000-000000000025';
+  v_n integer;
 BEGIN
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
@@ -941,13 +1081,36 @@ BEGIN
   VALUES (v_order, '77777777-1111-4000-8000-000000000022', -25.4284, -49.2733, 2, 'ACTIVE');
 
   SELECT count(*) INTO v_n FROM order_geo_events WHERE order_id = v_order;
-  ASSERT v_n = 0, format('cenario 21: sem coordenada de parada nao deve emitir, veio %s', v_n);
+  ASSERT v_n = 0, format('cenario 26: sem coordenada de parada nao deve emitir, veio %s', v_n);
 
   SELECT distance_to_next_stop_m INTO v_dist FROM active_tracking WHERE order_id = v_order;
-  ASSERT v_dist IS NULL, format('cenario 21: distancia deve ficar nula, veio %s', v_dist);
+  ASSERT v_dist IS NULL, format('cenario 26: distancia deve ficar nula, veio %s', v_dist);
 
-  RAISE NOTICE 'cenario 21: pedido sem coordenada nao emite OK';
+  RAISE NOTICE 'cenario 26: pedido sem coordenada nao emite OK';
 END; $test$;
-\echo '================================================'
-\echo ' TUDO OK — todos os cenarios passaram'
-\echo '================================================'
+
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
+      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
+      scheduled_at, driver_name, driver_plate)
+  VALUES (v_order, 'LM-DLV-23', 'DELIVERING', 'DELIVERING',
+      -25.4295963, -49.2712724, -25.4433, -49.2288, now() + interval '1 hour',
+      'Motorista Rota', 'DLV1D23');
+
+  INSERT INTO lalamove_stops (order_id, stop_index, latitude, longitude, contact_name, contact_phone)
+  VALUES (v_order, 0, -25.4295963, -49.2712724, 'Fornecedor', '+5541999990041'),
+         (v_order, 1, -25.4433, -49.2288, 'Cliente', '+5541999990042');
+
+  -- Coleta ja consumida: a parada perseguida e a 1 (entrega), a ~130 m.
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status, next_stop_index, distance_to_next_stop_m)
+  VALUES (v_order, '66666666-1111-4000-8000-000000000025',
+      -25.44220, -49.22880, 5, 'ACTIVE', 1, 130);
+
+  SELECT count(*) INTO v_n FROM order_geo_events
+   WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_DELIVERY';
+  PERFORM public.assert_true(v_n = 1,
+    'cenario 23: DELIVERING emite DRIVER_APPROACHING_DELIVERY (recebido '||v_n||')');
+END;
+$test$;
+
+-- ============================================================================

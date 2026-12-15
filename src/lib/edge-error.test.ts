@@ -71,6 +71,41 @@ describe('parseEdgeError', () => {
   });
 });
 
+describe('parseEdgeError — body com codigo no topo (item 844)', () => {
+  function httpErrorComBody(status: number, body: unknown): FunctionsHttpError {
+    return new FunctionsHttpError(new Response(JSON.stringify(body), {
+      status,
+      headers: { 'Content-Type': 'application/json' },
+    }));
+  }
+
+  it('preserva o `code` do topo do body em vez de virar LEGACY_ERROR', async () => {
+    const info = await parseEdgeError(httpErrorComBody(500, {
+      error: 'O pedido foi criado na Lalamove, mas nao foi possivel grava-lo aqui.',
+      code: 'ORDER_NOT_PERSISTED',
+      orderId: 'LALA-123',
+      shareLink: 'https://share/abc',
+    }));
+
+    expect(info?.code).toBe('ORDER_NOT_PERSISTED');
+    expect(info?.raw?.orderId).toBe('LALA-123');
+    expect(info?.raw?.shareLink).toBe('https://share/abc');
+  });
+
+  it('mantem LEGACY_ERROR quando o body legado nao traz `code`', async () => {
+    const info = await parseEdgeError(httpErrorComBody(401, { error: 'No active UAPI session' }));
+    expect(info?.code).toBe('LEGACY_ERROR');
+  });
+
+  it('expoe o body cru tambem no formato de erro objeto', async () => {
+    const info = await parseEdgeError(httpErrorComBody(422, {
+      error: { code: 'VALIDATION_FAILED', message: 'falhou', fields: [] },
+      meta: { contractVersion: 'v2' },
+    }));
+    expect(info?.code).toBe('VALIDATION_FAILED');
+    expect(info?.raw?.meta).toEqual({ contractVersion: 'v2' });
+  });
+});
 describe('formatEdgeError', () => {
   it('usa field: message quando há campos', () => {
     expect(formatEdgeError({
