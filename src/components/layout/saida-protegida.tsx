@@ -27,8 +27,11 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
     setTelasSujas((atual) => Math.max(0, atual + (sujo ? 1 : -1)));
   }, []);
 
+  // `.current` (e nao o ref inteiro): a tela escreve em `registro.atual`, e o
+  // aviso le o mesmo objeto — passar o ref faria as duas pontas apontarem para
+  // caixas diferentes.
   const bloqueio = useMemo<ContextoBloqueio>(
-    () => ({ marcar, registro }),
+    () => ({ marcar, registro: registro.current }),
     [marcar],
   );
 
@@ -54,9 +57,7 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
   const confirmarDescarte = () => {
     const destino = destinoPendenteRef.current;
     destinoPendenteRef.current = null;
-    console.log('CHAMANDO', typeof registro.current.atual);
     registro.current.atual?.();
-    console.log('CHAMOU');
     setDestinoPendente(null);
     if (destino) navigate(destino);
   };
