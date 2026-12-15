@@ -46,3 +46,9 @@ $function$;
 
 COMMENT ON FUNCTION public.get_pending_escalations() IS
   'P-15/PE-7: alertas das ultimas 24h com configuracao ligada E destinatario (notify_* + lista nao vazia). 20270105090000: reconhece Zapp direto (zapp_recipients) E grupo de trabalho (zapp_group_jids); bitrix24 removido.';
+
+-- Least privilege: o REVOKE precisa citar a propria funcao e cobrir anon e
+-- PUBLIC, senao o grant direto do default privilegios do Supabase deixa a
+-- funcao SECURITY DEFINER chamavel pelo cliente anon.
+REVOKE ALL ON FUNCTION public.get_pending_escalations() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_pending_escalations() TO service_role;
