@@ -18,7 +18,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
-import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
+import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { checkNetworkAccess, mensagemDeRecusa, type NetworkAccess } from "../_shared/networkGuard.ts";
@@ -40,6 +40,26 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
 // Admin client for internal writes (telemetry, rate limits) — bypasses RLS safely.
+/**
+ * Item 803: o gateway ja gravava `query_telemetry` por endpoint; criar, cancela
+ * e consultar pedido saem por aqui e nao deixavam rastro. Best-effort.
+ */
+function recordEndpointTelemetry(
+  endpoint: string,
+  startedAt: number,
+  status: number,
+  errorMessage?: string | null,
+): void {
+  void recordQueryTelemetry({
+    operation: 'lalamove',
+    tableName: 'lalamove_api',
+    action: endpoint,
+    durationMs: Date.now() - startedAt,
+    status,
+    errorMessage,
+  });
+}
+
 const adminDb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
@@ -227,6 +247,7 @@ async function lalamoveRequest(
   const baseUrl = LALAMOVE_BASE_URL.replace(/\/v3\/?$/, '');
   const url = `${baseUrl}${path}`;
 
+  const startedAt = Date.now();
   const maxAttempts = options.noRetry ? 1 : Math.max(1, options.maxAttempts ?? 3);
   const baseDelay = Math.max(100, options.baseDelayMs ?? 500);
 
@@ -275,6 +296,7 @@ let lastError = '';
       // DELETE returns 204 No Content with empty body
       if (response.status === 204) {
         persistRateLimit({ method, endpoint, status: 204, attempts: attempt, requestId, headers: rateLimits });
+        recordEndpointTelemetry(endpoint, startedAt, 204);
         return { data: { success: true }, status: 204, rateLimits, attempts: attempt };
       }
 
@@ -344,6 +366,7 @@ let lastError = '';
           if (Date.now() + backoff >= deadlineAt) {
             logger.error(`Desistindo apos ${backoff}ms de espera: deadline de ${DEADLINE_MS}ms nao cabe`);
             persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
+            recordEndpointTelemetry(endpoint, startedAt, response.status, errorDetail);
             return { error: errorDetail, status: response.status, rateLimits, attempts: attempt };
           }
           logger.log(`Retrying after ${backoff}ms (status ${response.status})`);
@@ -352,11 +375,13 @@ let lastError = '';
         }
 
         persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
+        recordEndpointTelemetry(endpoint, startedAt, response.status, errorDetail);
         return { error: errorDetail, status: response.status, rateLimits, attempts: attempt };
       }
 
       const data = responseText ? JSON.parse(responseText) : {};
       persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
+      recordEndpointTelemetry(endpoint, startedAt, response.status);
       return { data, status: response.status, rateLimits, attempts: attempt };
     } catch (error) {
       // Network-level failure — always retryable if attempts remain.
@@ -377,6 +402,8 @@ let lastError = '';
     }
   }
 
+  // Item 803: rede/deadline esgotados tambem precisam aparecer no painel.
+  recordEndpointTelemetry(endpoint, startedAt, lastStatus || 500, lastError || 'Unknown error');
   return {
     error: lastError || 'Unknown error',
     status: lastStatus || 500,
