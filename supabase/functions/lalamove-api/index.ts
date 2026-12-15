@@ -2,7 +2,11 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
+<<<<<<< HEAD
 import { upsertDriverPosition, lerPosicao } from './driverPosition.ts';
+=======
+import { upsertDriverPosition } from './driverPosition.ts';
+>>>>>>> origin/claude/fix-posicao-real-motorista-261215-1730
 import { geocodeOrderFallback } from './geocode-fallback.ts';
 import { AUTH_FAILURE_LABEL, isAuthFailureStatus } from './authFailure.ts';
 import {
@@ -669,11 +673,17 @@ async function syncOrderToDatabase(
     updated_at: new Date().toISOString(),
   };
 
+<<<<<<< HEAD
   // Item 840: getDriver e a UNICA chamada da API que traz `location` do motorista
   // (coordenada, heading e speed). Ate aqui ela era descartada e o mapa ao vivo,
   // o ETA e os alertas de motorista parado dependiam de um evento
   // DRIVER_LOCATION_UPDATED que a v3 nao emite - nunca chegava posicao real.
   let posicao: ReturnType<typeof lerPosicao> | null = null;
+=======
+  // Item 840: `getDriver` e a unica chamada que traz `location`; sem ler
+  // daqui a posicao do motorista nunca chegava ao banco.
+  let posicao = lerPosicao(null);
+>>>>>>> origin/claude/fix-posicao-real-motorista-261215-1730
 
   // ERRATA: driverId is always string, "" when no driver, never null
   const driverIdStr = orderData.driverId as string;
@@ -682,6 +692,7 @@ async function syncOrderToDatabase(
     const driverResult = await getDriver(orderData.orderId as string, driverIdStr);
     if (driverResult.data && !driverResult.error) {
       const driverData = (driverResult.data as Record<string, unknown>).data as Record<string, unknown>;
+      posicao = lerPosicao(driverData?.location);
       
       // Upsert driver
       // Etapa 7 do plano de mensageria: a UAPI manda telefone cru. Gravar assim
@@ -744,9 +755,15 @@ async function syncOrderToDatabase(
     orderData.stops as Array<Record<string, unknown>> | undefined,
   );
 
+<<<<<<< HEAD
   // Item 840: a posicao so pode ser gravada depois que o pedido existe:
   // `active_tracking` precisa do order_id em UUID.
   if (posicao && updatedOrder.id) {
+=======
+  // A posicao so pode ser gravada depois que o pedido existe: active_tracking
+  // precisa do order_id em UUID.
+  if (posicao && updatedOrder) {
+>>>>>>> origin/claude/fix-posicao-real-motorista-261215-1730
     await upsertDriverPosition(supabase, {
       orderUuid: updatedOrder.id as string,
       lalamoveOrderId: orderData.orderId as string,
@@ -763,6 +780,27 @@ async function syncOrderToDatabase(
 }
 
 // Resultado da gravação das paradas (coordinates.ts) e da sincronização do pedido.
+/** `location` da UAPI: coordenada chega como string e pode vir ausente. */
+function lerPosicao(location: unknown): {
+  latitude: number | null; longitude: number | null; heading: number | null; speed: number | null;
+} {
+  const loc = (location ?? {}) as Record<string, unknown>;
+  const num = (v: unknown): number | null => {
+    const n = Number.parseFloat(String(v));
+    return Number.isFinite(n) ? n : null;
+  };
+  const latitude = num(loc.lat);
+  const longitude = num(loc.lng);
+  // 0,0 e o placeholder que a Lalamove manda quando nao sabe onde esta o motorista.
+  const valido = latitude !== null && longitude !== null && !(latitude === 0 && longitude === 0);
+  return {
+    latitude: valido ? latitude : null,
+    longitude: valido ? longitude : null,
+    heading: num(loc.heading),
+    speed: num(loc.speed),
+  };
+}
+
 type ParadasResultado =
   | { ok: true; paradas: number }
   | { ok: false; erro: string; mensagem: string };
@@ -806,12 +844,17 @@ async function upsertOrderToDatabase(
     updated_at: new Date().toISOString(),
   };
 
+  // Item 840: `getDriver` e a unica chamada que traz `location`; sem ler
+  // daqui a posicao do motorista nunca chegava ao banco.
+  let posicao = lerPosicao(null);
+
   // Handle driver
   const driverIdStr = orderData.driverId as string;
   if (driverIdStr && driverIdStr !== "") {
     const driverResult = await getDriver(orderData.orderId as string, driverIdStr);
     if (driverResult.data && !driverResult.error) {
       const driverData = (driverResult.data as Record<string, unknown>).data as Record<string, unknown>;
+      posicao = lerPosicao(driverData?.location);
       // Etapa 7 do plano de mensageria: a UAPI manda telefone cru. Gravar assim
       // deixaria `drivers.phone` fora de E.164 e o motor de mensageria nao
       // conseguiria enviar. `phone` so entra no upsert quando normaliza: sem
@@ -857,6 +900,21 @@ async function upsertOrderToDatabase(
   if (!upsertedOrder?.id) return null;
 
   const paradas = await persistOrderCoordinates(supabase, upsertedOrder.id as string, stops);
+
+  // A posicao so pode ser gravada depois que o pedido existe: active_tracking
+  // precisa do order_id em UUID.
+  if (posicao && upsertedOrder) {
+    await upsertDriverPosition(supabase, {
+      orderUuid: upsertedOrder.id as string,
+      lalamoveOrderId: orderData.orderId as string,
+      driverId: (upsertedOrder.driver_id as string | null) ?? null,
+      latitude: posicao.latitude,
+      longitude: posicao.longitude,
+      heading: posicao.heading,
+      speed: posicao.speed,
+      source: 'get-driver',
+    });
+  }
 
   return { order: upsertedOrder, paradas };
 }
