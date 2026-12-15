@@ -473,6 +473,15 @@ async function getQuotation(quotationId: string) {
  */
 const QUOTATION_REVALIDATE_AFTER_MS = 4 * 60 * 1000;
 /**
+ * Item 99: o limite de idade da cotacao e do servidor. Antes vinha do corpo da
+ * requisicao, entao o cliente podia inflar o valor e mandar cotacao velha como
+ * se fosse nova. Env menor encurta o limite; env maior nunca passa do padrao.
+ */
+function limiteDeIdadeDaCotacao(): number {
+  const n = Number(Deno.env.get('QUOTATION_REVALIDATE_AFTER_MS'));
+  return Number.isFinite(n) && n > 0 ? Math.min(n, QUOTATION_REVALIDATE_AFTER_MS) : QUOTATION_REVALIDATE_AFTER_MS;
+}
+/**
  * Validade default de uma cotacao Lalamove (5 min). A API nao informa quando a
  * cotacao nasceu, so quando expira; a idade sai de `expiresAt - validade`.
  */
@@ -506,7 +515,9 @@ async function requeriedQuotation(previous: Record<string, unknown>): Promise<Re
   if (stops.length < 2) return null;
   // A Lalamove responde 422 ERR_OUT_OF_SERVICE_AREA para coordenada 0,0
   // (verificado em producao 21/11/2026) — sem coordenada real, nao recotiza.
-  const validas = stops.slice(0, 2).every((s) => {
+  // Item 99: todos os stops, nao so os dois primeiros — rota multi-parada perdia
+  // as paradas extras na recotacao.
+  const validas = stops.every((s) => {
     const lat = Number(s.coordinates?.lat);
     const lng = Number(s.coordinates?.lng);
     return Number.isFinite(lat) && lat !== 0 && Number.isFinite(lng) && lng !== 0;
@@ -519,7 +530,7 @@ async function requeriedQuotation(previous: Record<string, unknown>): Promise<Re
     language: typeof previous.language === 'string' ? previous.language : 'pt_BR',
     ...(typeof previous.scheduleAt === 'string' && { scheduleAt: previous.scheduleAt }),
     specialRequests: Array.isArray(previous.specialRequests) ? (previous.specialRequests as string[]) : undefined,
-    stops: stops.slice(0, 2).map((s) => ({
+    stops: stops.map((s) => ({
       address: s.address ?? '',
       coordinates: {
         lat: String(s.coordinates?.lat ?? ''),
@@ -1045,7 +1056,7 @@ serve(async (req) => {
         if (cotacaoDados) {
           const vencida = quotationExpired(cotacaoDados.expiresAt);
           const idade = quotationAgeMs(cotacaoDados.expiresAt);
-          if (vencida || (idade !== null && idade > QUOTATION_REVALIDATE_AFTER_MS)) {
+          if (vencida || (idade !== null && idade > limiteDeIdadeDaCotacao())) {
             const recotacao = await requeriedQuotation(cotacaoDados);
             if (!recotacao?.quotationId) {
               return new Response(
@@ -1082,6 +1093,25 @@ serve(async (req) => {
               );
             }
             effectiveQuotationId = recotacao.quotationId as string;
+            // O stopId e da cotacao: createOrder com o stopId da cotacao antiga
+            // aponta para parada que a Lalamove nao conhece na nova. Os stops
+            // recotados vem do que a cotacao guardou (remetente + destinatarios,
+            // na ordem), entao troca so o id de cada parada correspondente.
+            const stopsRecotados = Array.isArray(recotacao.stops)
+              ? (recotacao.stops as Array<{ stopId?: string }>)
+              : [];
+            if (stopsRecotados.length >= 2) {
+              const stopIdDe = (indice: number) =>
+                typeof stopsRecotados[indice]?.stopId === 'string' ? stopsRecotados[indice].stopId : null;
+              const pedidoMutavel = body as unknown as OrderRequest;
+              const remetente = stopIdDe(0);
+              if (remetente && pedidoMutavel.sender) pedidoMutavel.sender.stopId = remetente;
+              const destinatarios = Array.isArray(pedidoMutavel.recipients) ? pedidoMutavel.recipients : [];
+              destinatarios.forEach((destinatario, indice) => {
+                const novo = stopIdDe(indice + 1);
+                if (novo) destinatario.stopId = novo;
+              });
+            }
           }
         }
 
