@@ -30,7 +30,8 @@ vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { info: vi.fn(), success: vi.fn(), error: vi.fn() }),
 }));
 
-import { AlertConfigurationsPage, separarDestinos } from '../AlertConfigurationsPage';
+import { AlertConfigurationsPage } from '../AlertConfigurationsPage';
+import { separarDestinos } from '../alert-configurations/separarDestinos';
 
 function configComCanalSemDestino(id: string) {
   return {

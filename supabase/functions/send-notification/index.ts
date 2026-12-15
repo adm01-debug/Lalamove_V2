@@ -9,7 +9,6 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
-import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
 import {
   escapeHtml,
   missingTemplateVars,
@@ -23,6 +22,7 @@ import {
   type QuietHours,
 } from "./quiet-hours.ts";
 import {
+  isWhatsAppGroupJid,
   type SendOptions,
   zappChannelFromEnv,
 } from "../_shared/channels/zapp.ts";
@@ -571,7 +571,6 @@ serve(async (req) => {
       sms: "notify_sms",
       email: "notify_email",
       slack: "notify_slack",
-      bitrix24: "notify_bitrix24_task",
       zapp_grupo: "notify_zapp_group",
       n8n: "notify_n8n_webhook",
     };
@@ -885,8 +884,6 @@ serve(async (req) => {
         email_addresses?: string[];
         notify_slack?: boolean;
         slack_channels?: string[];
-        notify_bitrix24_task?: boolean;
-        bitrix24_user_ids?: number[];
         notify_zapp_group?: boolean;
         zapp_group_jids?: string[];
         notify_n8n_webhook?: boolean;
@@ -955,8 +952,8 @@ serve(async (req) => {
         // para o provedor, que descartava `(41) 99999-8888` sem DDI. Aqui o
         // destino é reatribuído uma única vez, como no laço ad-hoc.
         let destination = rawDestination;
-        // Zapp Web V2: grupo de trabalho é JID (`<digitos>@g.us`), não
-        // telefone — a resolução em `resolveChannelDestination` preserva o JID.
+        // Grupo de trabalho: JID `@g.us` não é telefone — a resolução em
+        // `resolveChannelDestination` preserva o JID nos dois ramos.
         if (channel === "whatsapp" || channel === "sms") {
           const normalized = resolveChannelDestination(channel, rawDestination);
           if (!normalized) {
@@ -1026,14 +1023,7 @@ serve(async (req) => {
       // WhatsApp
       if (cfg.notify_whatsapp && whatsappNumbers.length > 0) {
         for (const number of whatsappNumbers) {
-          // JID de grupo colado no campo de WhatsApp entra no mesmo canal da
-          // lista dedicada (`zapp_group_jids`): a dedup passa a ver
-          // `zapp_grupo:<jid>` nos dois caminhos e o grupo nao recebe a mesma
-          // mensagem duas vezes.
-          await dispatchIfNew(
-            isWhatsAppGroupJid(number) ? "zapp_grupo" : "whatsapp",
-            number,
-          );
+          await dispatchIfNew("whatsapp", number);
         }
       }
 
@@ -1062,10 +1052,7 @@ serve(async (req) => {
 
       // Grupos de trabalho do WhatsApp (regra do dono, 14/12/2026: aviso a
       // colaborador sai no contato e aviso a equipe sai no grupo, ambos pelo
-      // Zapp). Substitui o Bitrix24 como canal de mensagem; `notify_bitrix24_task`
-      // e `sendBitrix24Task` continuam existindo (deprecados) para não descartar
-      // configuracao historica nem o trabalho que os criou — so nao despacham
-      // mais quando o canal Zapp esta configurado (ver bloco abaixo).
+      // Zapp). O Bitrix24 segue fora do despacho (ver bloco acima).
       const zappGroupJids = cfg.zapp_group_jids ?? [];
       if (cfg.notify_zapp_group && zappGroupJids.length > 0) {
         for (const jid of zappGroupJids) {
@@ -1073,20 +1060,13 @@ serve(async (req) => {
         }
       }
 
-      // Bitrix24 (deprecado como mensagem — ver bloco acima). Fica como
-      // contingencia: so age enquanto o canal Zapp nao esta configurado, para
-      // nenhum aviso se perder no periodo em que o secret do Zapp ainda nao
-      // existe em producao. Com Zapp configurado, a mensagem sai so por ele.
       // Bitrix24: colaboradores responsáveis — decisão do dono (14/12/2026): mensagem a
       // colaborador da Promo Brindes sai pelo WhatsApp do Zapp Web V2, não por
       // tarefa no Bitrix24. Os IDs de `bitrix24_user_ids` são resolvidos para
       // telefone (portal + espelho do DP) e o aviso vai pelo canal `whatsapp`,
       // que já prefere o Zapp (e mantém opt-out, teto de motorista e ledger).
-      //
-      // A tarefa no Bitrix fica só como contingência de quem não tem telefone
-      // resolvido: sem isso o responsável deixaria de ser avisado — regressão.
       const bitrixUserIds = cfg.bitrix24_user_ids ?? [];
-      if (cfg.notify_bitrix24_task && bitrixUserIds.length > 0 && !zappChannelFromEnv()) {
+      if (cfg.notify_bitrix24_task && bitrixUserIds.length > 0) {
         anyAttempted = true;
 
         const resolucao = await resolverColaboradoresParaZapp({
@@ -1112,25 +1092,22 @@ serve(async (req) => {
         ].filter((id, i, lista) => lista.indexOf(id) === i);
 
         if (semDestino.length > 0) {
-          const result = await sendBitrix24Task(
-            supabase,
-            semDestino,
-            severity,
-            title,
-            effectiveMessage,
-            order_id ?? undefined,
-          );
-          results.push({ channel: "bitrix24", ...result });
-          acct(result.success, result.error);
+          // Sem telefone em nenhuma fonte o responsável não recebe: a tarefa no
+          // Bitrix24 também não é canal de mensagem (regra do dono, 14/12/2026 —
+          // aviso a colaborador sai pelo WhatsApp do Zapp). A falha fica
+          // registrada no ledger do alerta em vez de silêncio.
+          results.push({ channel: "bitrix24", success: false, error: "recipient_unmapped" });
+          acct(false, "recipient_unmapped");
           await recordNotificationLog(
             supabase,
             alert_id,
             "bitrix24",
             semDestino.join(","),
-            result.success,
-            result.success ? undefined : (result.error ?? "recipient_unmapped"),
+            false,
+            `recipient_unmapped: ${semDestino.join(",")}`,
           );
-          anySucceeded = anySucceeded || result.success;
+        }
+      }
         }
       }
 
@@ -1156,15 +1133,14 @@ serve(async (req) => {
       const needFallback = deliveredCount === 0 && suppressedCount === 0;
       if (needFallback && cfg.fallback_channel) {
         const fallbackRecipients = cfg.fallback_recipients ?? [];
-        // O CHECK de fallback_channel aceita 'bitrix24' (migration 20260712221144),
-        // mas o Bitrix24 precisa de bitrix24_user_ids numericos, nao de um
-        // destinatario em texto: `dispatch` cairia no default com
-        // "Unsupported channel". Recusa aqui, com motivo, e registra em alerts_sent
-        // para o alerta nao sumir sem rastro.
+        // O CHECK de fallback_channel ainda aceita 'bitrix24' (migration
+        // 20260712221144), mas o canal Bitrix24 saiu do despacho: aviso interno
+        // agora e WhatsApp pelo Zapp Web V2. Recusa aqui, com motivo, e registra
+        // em alerts_sent para o alerta nao sumir sem rastro.
         if (!isFallbackChannelSuportado(cfg.fallback_channel)) {
           logger.error(
             `[Notification] fallback_channel '${cfg.fallback_channel}' nao e valido como canal de contingencia ` +
-              `(use notify_bitrix24_task + bitrix24_user_ids); nenhum fallback enviado`,
+              `(use WhatsApp via Zapp: notify_whatsapp + whatsapp_numbers); nenhum fallback enviado`,
           );
           await recordNotificationLog(
             supabase,
@@ -1357,6 +1333,13 @@ function describirDestino(number: string): string {
 }
 
 // WhatsApp via Evolution API
+/**
+ * Destino para log: telefone mascarado (LGPD) ou `grupo` quando o destino é JID
+ * de grupo de trabalho — grupo não tem telefone para mascarar.
+ */
+function maskDestino(raw: string): string {
+  return maskPhone(raw) ?? (isWhatsAppGroupJid(raw) ? "grupo" : "numero invalido");
+}
 
 async function sendWhatsApp(
   number: string,
@@ -1682,7 +1665,8 @@ async function sendSlack(
 // Bitrix24 — credencial do portal
 /**
  * Token mais recente do portal. Devolve `null` quando o Bitrix não está
- * conectado: quem chama decide (o aviso a colaborador não pode depender disso).
+ * conectado: o aviso a colaborador não pode depender disso (o espelho do DP
+ * resolve o telefone sem portal).
  */
 async function carregarTokenBitrix(
   supabase: any,
@@ -1698,89 +1682,6 @@ async function carregarTokenBitrix(
     access_token: String(data.access_token),
     domain: String(data.domain ?? ""),
   };
-}
-
-// Bitrix24 Task
-async function sendBitrix24Task(
-  supabase: any,
-  userIds: number[],
-  severity: string,
-  title: string,
-  message: string,
-  orderId?: string,
-  fetchImpl: typeof fetch = fetch,
-): Promise<{ success: boolean; error?: string }> {
-  try {
-    const { data: tokenData } = await supabase
-      .from("bitrix24_tokens")
-      .select("*")
-      .order("updated_at", { ascending: false })
-      .limit(1)
-      .single();
-
-    if (!tokenData) {
-      return { success: false, error: "Bitrix24 not connected" };
-    }
-
-    const token = tokenData as { access_token: string; domain: string };
-
-    // C-007: nao confiar no dominio gravado; o secret manda.
-    const dominio = resolverDominioBitrix24(Deno.env, token.domain);
-    if (!dominio.ok) {
-      return { success: false, error: dominio.motivo };
-    }
-    const priorityMap: Record<string, number> = {
-      "CRITICAL": 2,
-      "WARNING": 1,
-      "INFO": 0,
-    };
-
-    const taskData = {
-      fields: {
-        TITLE: `[${severity}] ${title}`,
-        DESCRIPTION: message + (orderId ? `\n\nPedido: ${orderId}` : ""),
-        RESPONSIBLE_ID: userIds[0] || 1,
-        ACCOMPLICES: userIds.slice(1),
-        PRIORITY: priorityMap[severity] || 0,
-        DEADLINE: new Date(
-          Date.now() + (severity === "CRITICAL" ? 3600000 : 86400000),
-        ).toISOString(),
-      },
-    };
-
-    const response = await postRaw(
-      `${urlPortalBitrix24(dominio.domain)}/rest/tasks.task.add.json`,
-      {
-        headers: { "Content-Type": "application/json" },
-        // O auth vai no corpo: na query string ele entra na URL, e a mensagem de
-        // erro do fetch no Deno inclui a URL (token vazaria para o log).
-        body: JSON.stringify({ auth: token.access_token, ...taskData }),
-      },
-      DEFAULT_TIMEOUT_MS,
-      fetchImpl,
-    );
-
-    if (!response.ok) {
-      throw new Error(`Bitrix24 error: ${response.statusText}`);
-    }
-
-    // Etapa 244: a REST do Bitrix24 devolve HTTP 200 com {error, error_description}
-    // para erro de negocio (token vencido, usuario inexistente). Sem ler o corpo,
-    // tarefa nao criada voltava como sucesso e o responsavel nao era avisado.
-    // Truncar: error_description pode carregar contexto do portal.
-    const corpo = await response.json().catch(() => ({}));
-    if (!corpo?.result) {
-      const motivo = String(corpo?.error_description ?? corpo?.error ?? "tasks.task.add sem result").slice(0, 300);
-      logger.error(`[Bitrix24] Task nao criada: ${motivo}`);
-      return { success: false, error: motivo };
-    }
-
-    logger.log("[Bitrix24] Task created");
-    return { success: true };
-  } catch (error: any) {
-    logger.error("[Bitrix24] Error:", error?.message || "Unknown error");
-    return { success: false, error: error?.message || "Unknown error" };
-  }
 }
 
 // N8N Webhook

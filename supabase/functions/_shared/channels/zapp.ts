@@ -122,6 +122,8 @@ const DEFAULT_TIMEOUT_MS = 15_000;
 /** TTL padrão de entrega: alerta de pedido não serve depois de 30 min. */
 const DEFAULT_TTL_MINUTES = 30;
 
+import { isWhatsAppGroupJid } from "../phone.ts";
+
 export { isWhatsAppGroupJid };
 
 /**
@@ -134,18 +136,6 @@ export { isWhatsAppGroupJid };
 export function normalizeZappNumber(number: string): string {
   if (isWhatsAppGroupJid(number)) return number.trim().toLowerCase();
   return (number ?? "").replace(/\D/g, "");
-}
-
-/**
- * Destino aceito pelo Zapp: telefone vira dígitos (mesma regra do Evolution) e
- * JID de grupo `<digitos>@g.us` passa intacto. Sem essa distinção a mensagem
- * para o grupo de trabalho era enviada a um número inexistente, porque
- * `normalizeZappNumber` removia o `@g.us`.
- */
-export function normalizeZappDestination(number: string): string {
-  const value = (number ?? "").trim();
-  if (isWhatsAppGroupJid(value)) return value;
-  return value.replace(/\D/g, "");
 }
 
 /**
@@ -163,6 +153,18 @@ export function normalizeZappGroupId(groupId: string): string | null {
   // é digitação faltando dígito, id longo demais não é grupo do WhatsApp.
   if (compact.length < 10 || compact.length > 25) return null;
   return `${compact}@g.us`;
+}
+
+/**
+ * Destino aceito pelo Zapp: telefone vira dígitos (mesma regra do Evolution) e
+ * JID de grupo `<digitos>@g.us` passa intacto. Sem essa distinção a mensagem
+ * para o grupo de trabalho era enviada a um número inexistente, porque
+ * `normalizeZappNumber` removia o `@g.us`.
+ */
+export function normalizeZappDestination(number: string): string {
+  const value = (number ?? "").trim();
+  if (isWhatsAppGroupJid(value)) return value;
+  return value.replace(/\D/g, "");
 }
 
 /**

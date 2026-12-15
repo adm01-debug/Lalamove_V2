@@ -30,7 +30,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { AlertConfigCard } from './alert-configurations/AlertConfigCard';
-import { normalizeGroupJid } from '../../supabase/functions/_shared/phone';
+import { separarDestinos } from './alert-configurations/separarDestinos';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { useGuardDeSaida } from '@/hooks/useDirtyTracker';
 
@@ -57,36 +57,6 @@ const ALL_ALERT_TYPES: { value: string; label: string }[] = [
   { value: 'MISSING_POD', label: 'POD não anexado' },
   { value: 'GEO_BUDGET_WARNING', label: 'Orçamento geo próximo do limite' },
 ];
-
-/**
- * O campo rápido "WhatsApp (números ou grupo)" aceita os dois tipos na mesma
- * lista: entrada com `@` é grupo de trabalho (JID `@g.us`) e vai para
- * `zapp_group_jids`; o resto continua em `whatsapp_numbers`. Só entrada com `@`
- * vira grupo — número com DDI também é longo, e adivinhar pelo tamanho
- * transformaria telefone em grupo.
- */
-export function separarDestinos(entrada: string): {
-  numeros: string[];
-  grupos: string[];
-  invalidos: string[];
-} {
-  const numeros: string[] = [];
-  const grupos: string[] = [];
-  const invalidos: string[] = [];
-  for (const item of entrada
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean)) {
-    if (!item.includes('@')) {
-      numeros.push(item);
-      continue;
-    }
-    const jid = normalizeGroupJid(item);
-    if (jid) grupos.push(jid);
-    else invalidos.push(item);
-  }
-  return { numeros, grupos, invalidos };
-}
 
 function LoadingSkeleton() {
   return (

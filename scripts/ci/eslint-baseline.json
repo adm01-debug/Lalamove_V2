@@ -62,7 +62,7 @@
     },
     {
       "path": "src/components/layout/AppLayout.tsx",
-      "sha256": "a50e2a856a7d8bdfff476154cad45e4d48a3af6a810922c2c0a7296a9f264e7a"
+      "sha256": "12bd44474b723bf0bdf65a59684e64aa08bf8811e3b670cbb6ce2a34cff8a747"
     },
     {
       "path": "src/components/layout/MobileSidebar.tsx",
@@ -142,7 +142,7 @@
     },
     {
       "path": "src/components/ui/smart-breadcrumbs.tsx",
-      "sha256": "54aa1573ce3e866c5d0f65b65e2c9a01366e05e8ed9af6157c3c700ef72d65a2"
+      "sha256": "023eb797e51b669ffda8ed18fe6ca560ac2bc03cf6db447e8ad9cd063dc20229"
     },
     {
       "path": "src/components/ui/sonner.tsx",
@@ -166,11 +166,11 @@
     },
     {
       "path": "src/hooks/healthChecks.ts",
-      "sha256": "54fdfa7d70ca3e41ec04b3d4ef2251b0f97e537080eda4e1db8867455ee06f7b"
+      "sha256": "c7d89bb7d574b033d3966947daf500517e6d83bc92d0aabcad6e782f5538387e"
     },
     {
       "path": "src/hooks/useAccessibility.tsx",
-      "sha256": "8f47e091d3de0e2a2a52ef1551e82b42ade5a347ffc2382699b21b18126b7c45"
+      "sha256": "c3bea2e165bb1e67c6625255e2f7d35960fb06980a549ed3d1831980cc6f61ed"
     },
     {
       "path": "src/hooks/useAchievementsSystem.tsx",
@@ -178,7 +178,7 @@
     },
     {
       "path": "src/hooks/useAuth.tsx",
-      "sha256": "6d3bdfc245a3ea2edbd5fb58be4605796b643366f966678751300994186dcc71"
+      "sha256": "7e996b6d4c2b32444a251f2ae6f42ab01a826df98460f294c331e33343790c57"
     },
     {
       "path": "src/hooks/useDataRefresh.ts",
@@ -518,9 +518,9 @@
     },
     {
       "file": "src/components/layout/AppLayout.tsx",
-      "line": 191,
+      "line": 185,
       "column": 6,
-      "endLine": 191,
+      "endLine": 185,
       "endColumn": 48,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -532,9 +532,9 @@
     },
     {
       "file": "src/components/layout/AppLayout.tsx",
-      "line": 263,
+      "line": 257,
       "column": 6,
-      "endLine": 263,
+      "endLine": 257,
       "endColumn": 71,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1372,9 +1372,9 @@
     },
     {
       "file": "src/hooks/healthChecks.ts",
-      "line": 190,
+      "line": 156,
       "column": 12,
-      "endLine": 190,
+      "endLine": 156,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1386,9 +1386,9 @@
     },
     {
       "file": "src/hooks/useAccessibility.tsx",
-      "line": 101,
+      "line": 110,
       "column": 17,
-      "endLine": 101,
+      "endLine": 110,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1400,9 +1400,9 @@
     },
     {
       "file": "src/hooks/useAccessibility.tsx",
-      "line": 39,
+      "line": 48,
       "column": 17,
-      "endLine": 39,
+      "endLine": 48,
       "endColumn": 28,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1484,9 +1484,9 @@
     },
     {
       "file": "src/hooks/useAuth.tsx",
-      "line": 126,
+      "line": 122,
       "column": 17,
-      "endLine": 126,
+      "endLine": 122,
       "endColumn": 24,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",

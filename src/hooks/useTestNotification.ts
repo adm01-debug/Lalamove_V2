@@ -2,13 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
-export type TestNotificationChannel =
-  | 'whatsapp'
-  | 'email'
-  | 'slack'
-  | 'bitrix24'
-  | 'zapp_grupo'
-  | 'n8n';
+export type TestNotificationChannel = 'whatsapp' | 'email' | 'slack' | 'n8n' | 'zapp_grupo';
 
 export interface TestNotificationParams {
   channel: TestNotificationChannel;
