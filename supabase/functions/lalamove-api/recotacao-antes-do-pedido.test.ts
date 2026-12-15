@@ -1,11 +1,11 @@
 // Item 99 (AI-2.3): a cotacao vence em 5 min e o operador pode levar mais que
 // isso preenchendo remetente/destinatario. A tela revalida, mas a edge era o
-// unico caminho sem guarda — e a aba pode estar aberta desde ontem.
+// unico caminho sem guarda Ã¢â‚¬â€ e a aba pode estar aberta desde ontem.
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 const fonte = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
 
-Deno.test("case order relê a cotação e recotiza quando ela passou de 4 minutos", () => {
+Deno.test("case order relÃƒÂª a cotaÃƒÂ§ÃƒÂ£o e recotiza quando ela passou de 4 minutos", () => {
   const inicio = fonte.indexOf("case 'order': {");
   assert(inicio > -1, "o case 'order' sumiu de lalamove-api/index.ts");
   const bloco = fonte.slice(inicio, inicio + 6000);
@@ -42,7 +42,7 @@ Deno.test("o pedido usa o quotationId recotado, nao o vencido", () => {
   );
 });
 
-Deno.test("preço novo vira 409 QUOTATION_PRICE_CHANGED em vez de cobrar sem aviso", () => {
+Deno.test("preÃƒÂ§o novo vira 409 QUOTATION_PRICE_CHANGED em vez de cobrar sem aviso", () => {
   const inicio = fonte.indexOf("case 'order': {");
   const bloco = fonte.slice(inicio, inicio + 3000);
   assert(bloco.includes("QUOTATION_PRICE_CHANGED"), "mudanca de preco precisa parar o pedido");
