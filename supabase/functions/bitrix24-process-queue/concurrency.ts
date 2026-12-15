@@ -48,28 +48,56 @@ export function planejarAtividade(
   return { criar: true, type: "auto_status_update", subject };
 }
 
+/** Recorte do client do Supabase que os helpers precisam (update condicional). */
+export interface ClienteDeEscrita {
+  from: (t: string) => {
+    update: (v: Record<string, unknown>) => {
+      eq: (c: string, v: string) => {
+        eq: (
+          c: string,
+          v: string,
+        ) => {
+          select: (
+            c: string,
+          ) => PromiseLike<{ data: unknown[] | null; error: unknown }>;
+        };
+      };
+    };
+  };
+}
+
+/**
+ * Reserva atômica de uma linha da fila (QA-199). O update só vale se a linha
+ * ainda estiver `pending`: duas execuções sobrepostas não pegam a mesma linha,
+ * porque o `select` de volta vem vazio para quem perdeu a corrida. Quem perde
+ * deve pular a linha, e não processá-la.
+ */
+export async function reservarLinhaDeSync(
+  supabase: ClienteDeEscrita,
+  id: string,
+): Promise<{ reservou: boolean; erro: unknown }> {
+  const { data, error } = await supabase
+    .from("bitrix24_sync")
+    .update({
+      sync_status: "processing",
+      last_synced_at: new Date().toISOString(),
+    })
+    .eq("id", id)
+    .eq("sync_status", "pending")
+    .select("id");
+  return {
+    reservou: !error && Array.isArray(data) && data.length > 0,
+    erro: error,
+  };
+}
+
 /**
  * Grava o token renovado só se ninguém renovou antes. Devolve `true` quando
  * este processo ganhou a corrida; `false` quando outra execução já gravou
  * (aí o chamador deve RELER o token, e não renovar de novo).
  */
 export async function gravarTokenSeNinguemRenovou(
-  supabase: {
-    from: (t: string) => {
-      update: (v: Record<string, unknown>) => {
-        eq: (c: string, v: string) => {
-          eq: (
-            c: string,
-            v: string,
-          ) => {
-            select: (
-              c: string,
-            ) => PromiseLike<{ data: unknown[] | null; error: unknown }>;
-          };
-        };
-      };
-    };
-  },
+  supabase: ClienteDeEscrita,
   token: { id: string; expires_at: string },
   renovado: { access_token: string; refresh_token: string; expires_at: string },
 ): Promise<{ ganhou: boolean; erro: unknown }> {
