@@ -13,6 +13,29 @@
  */
 import { logger } from '../_shared/logger.ts';
 
+/**
+ * Le `location` do getDriver. A Lalamove manda 0,0 quando nao sabe onde o
+ * motorista esta: gravar isso colocaria o pino no Golfo da Guine.
+ */
+export function lerPosicao(location: unknown): {
+  latitude: number | null; longitude: number | null; heading: number | null; speed: number | null;
+} {
+  const loc = (location ?? {}) as Record<string, unknown>;
+  const num = (v: unknown): number | null => {
+    const n = Number.parseFloat(String(v));
+    return Number.isFinite(n) ? n : null;
+  };
+  const latitude = num(loc.lat);
+  const longitude = num(loc.lng);
+  const valido = latitude !== null && longitude !== null && !(latitude === 0 && longitude === 0);
+  return {
+    latitude: valido ? latitude : null,
+    longitude: valido ? longitude : null,
+    heading: num(loc.heading),
+    speed: num(loc.speed),
+  };
+}
+
 export type PosicaoMotorista = {
   /** UUID do pedido em `lalamove_orders`. */
   orderUuid: string | null;

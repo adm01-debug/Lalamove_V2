@@ -9,13 +9,13 @@ import { RISK_RULE_FIELDS } from '@/pages/RiskRulesPage.dialogs';
  * disparava (caíam no `default: return false`). Este teste trava a divergência.
  */
 describe('campos de regra de risco x avaliador da edge', () => {
+  // Item 888: o avaliador saiu de `index.ts` para `condicao.ts` (modulo puro,
+  // testavel sem subir o servidor). O teste segue o codigo real.
   const fonte = readFileSync(
-    resolve(__dirname, '../../../supabase/functions/evaluate-driver/index.ts'),
+    resolve(__dirname, '../../../supabase/functions/evaluate-driver/condicao.ts'),
     'utf8',
   );
-  const inicio = fonte.indexOf('function evaluateCondition(');
-  const fim = fonte.indexOf('// ============= MAIN HANDLER', inicio);
-  const avaliador = fonte.slice(inicio, fim);
+  const avaliador = fonte;
   const operadores = [
     'less_than', 'less_than_or_equal', 'greater_than', 'greater_than_or_equal', 'equals', 'not_equals',
   ];
