@@ -2,6 +2,7 @@ import { logger } from '@/utils/logger';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { exigirLinhasGravadas, mensagemDeErroGravacao } from '@/lib/writeGuard';
 import type { IncidentType, IncidentSeverity } from '@/types';
 import type { TablesUpdate } from '@/integrations/supabase/types';
 import { qk } from '@/lib/queryKeys';
@@ -215,15 +216,17 @@ async function deleteIncident(id: string): Promise<void> {
     .eq('id', id)
     .single();
 
-  const { error } = await supabase
+  const { data: removidas, error } = await supabase
     .from('driver_incidents')
     .delete()
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) {
     logger.error('Error deleting incident:', error);
     throw error;
   }
+  exigirLinhasGravadas(removidas, 'excluir este incidente');
 
   // Recalculate driver risk score
   if (incident) {
@@ -344,7 +347,7 @@ export function useDeleteIncident() {
     },
     onError: (error) => {
       logger.error('Error deleting incident:', error);
-      toast.error('Falha ao excluir incidente.');
+      toast.error(mensagemDeErroGravacao(error, 'Falha ao excluir incidente.'));
     },
   });
 }

@@ -1,4 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 import { supabase } from '@/integrations/supabase/client';
 import type { TablesUpdate } from '@/integrations/supabase/types';
 import { qk } from '@/lib/queryKeys';
@@ -83,12 +85,14 @@ async function updateRiskRule(id: string, input: Partial<RiskRuleInput>): Promis
 }
 
 async function deleteRiskRule(id: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('risk_rules')
     .delete()
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'excluir esta regra de risco');
 }
 
 export function useRiskRules() {
@@ -129,6 +133,9 @@ export function useDeleteRiskRule() {
     mutationFn: deleteRiskRule,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.riskRules.all() });
+    },
+    onError: (error) => {
+      toast.error(error.message);
     },
   });
 }
