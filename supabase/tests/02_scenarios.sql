@@ -781,14 +781,91 @@ END;
 $test$;
 
 -- ===========================================================================
--- Cenarios 19 a 21 — fecham a absorcao de supabase/tests/geo_trigger.test.sql
--- (etapa 225). A absorcao levou so os casos 3 e 4 (por raio/ETA); ficaram de
--- fora o enfileiramento com chave `geo:`, a idempotencia da aproximacao, o
--- "chegou" exigindo 2 ciclos, a notificacao de ENTREGA (ligada e desligada) e o
--- pedido sem coordenada de parada. Sem eles, uma regressao nesses caminhos so
--- aparecia no arquivo antigo, que nao roda mais no harness.
+-- Cenario 22 — etapa 246 (PR #537): PENDING recebe o aviso de COLETA.
+-- `_shared/orderStatus.ts` traduz ASSIGNING_DRIVER -> PENDING, entao `PENDING` e o
+-- status que lalamove-webhook grava durante toda a janela em que o motorista esta
+-- indo buscar o pedido. Antes desta etapa a lista de coleta nao o incluía: nenhum
+-- DRIVER_APPROACHING_PICKUP saia justamente no trecho mais comum do fluxo.
+-- `lalamove_status` fica NULL de proposito: e o estado real da coluna em producao
+-- (nenhum caminho de codigo a escreve), entao o trigger le o enum em `status`.
 -- ===========================================================================
+DO $test$
+DECLARE
+  v_order uuid := '77777777-0000-4000-8000-000000000024';
+  v_n integer;
+BEGIN
+  DELETE FROM active_tracking WHERE order_id = v_order;
+  DELETE FROM order_geo_events WHERE order_id = v_order;
+  DELETE FROM alerts WHERE order_id = v_order;
+  DELETE FROM lalamove_stops WHERE order_id = v_order;
+  DELETE FROM lalamove_orders WHERE id = v_order;
 
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
+      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
+      scheduled_at, driver_name, driver_plate)
+  VALUES (v_order, 'LM-PEND-22', NULL, 'PENDING',
+      -25.4295963, -49.2712724, -25.4433, -49.2288, now() + interval '1 hour',
+      'Motorista Pendente', 'PND1C23');
+
+  INSERT INTO lalamove_stops (order_id, stop_index, latitude, longitude, contact_name, contact_phone)
+  VALUES (v_order, 0, -25.4295963, -49.2712724, 'Fornecedor', '+5541999990031'),
+         (v_order, 1, -25.4433, -49.2288, 'Cliente', '+5541999990032');
+
+  -- Motorista a ~130 m da coleta, ETA 5 min: dentro do raio de aproximacao.
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status, next_stop_index)
+  VALUES (v_order, '66666666-1111-4000-8000-000000000024',
+      -25.43070, -49.27110, 5, 'ACTIVE', 0);
+
+  SELECT count(*) INTO v_n FROM order_geo_events
+   WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_PICKUP';
+  PERFORM public.assert_true(v_n = 1,
+    'cenario 22: PENDING (ASSIGNING_DRIVER) emite DRIVER_APPROACHING_PICKUP (recebido '||v_n||')');
+END;
+$test$;
+
+-- ===========================================================================
+-- Cenario 23 — etapa 246 (PR #537): DELIVERING recebe o aviso de ENTREGA.
+-- `DELIVERING` e o valor do enum para "coletado, em rota". O bloco de entrega
+-- aceitava so PICKED_UP/ON_GOING, entao o cliente nao era avisado de que o
+-- motorista estava chegando com o pedido.
+-- ===========================================================================
+DO $test$
+DECLARE
+  v_order uuid := '77777777-0000-4000-8000-000000000025';
+  v_n integer;
+BEGIN
+  DELETE FROM active_tracking WHERE order_id = v_order;
+  DELETE FROM order_geo_events WHERE order_id = v_order;
+  DELETE FROM alerts WHERE order_id = v_order;
+  DELETE FROM lalamove_stops WHERE order_id = v_order;
+  DELETE FROM lalamove_orders WHERE id = v_order;
+
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
+      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
+      scheduled_at, driver_name, driver_plate)
+  VALUES (v_order, 'LM-DLV-23', 'DELIVERING', 'DELIVERING',
+      -25.4295963, -49.2712724, -25.4433, -49.2288, now() + interval '1 hour',
+      'Motorista Rota', 'DLV1D23');
+
+  INSERT INTO lalamove_stops (order_id, stop_index, latitude, longitude, contact_name, contact_phone)
+  VALUES (v_order, 0, -25.4295963, -49.2712724, 'Fornecedor', '+5541999990041'),
+         (v_order, 1, -25.4433, -49.2288, 'Cliente', '+5541999990042');
+
+  -- Coleta ja consumida: a parada perseguida e a 1 (entrega), a ~130 m.
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status, next_stop_index, distance_to_next_stop_m)
+  VALUES (v_order, '66666666-1111-4000-8000-000000000025',
+      -25.44220, -49.22880, 5, 'ACTIVE', 1, 130);
+
+  SELECT count(*) INTO v_n FROM order_geo_events
+   WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_DELIVERY';
+  PERFORM public.assert_true(v_n = 1,
+    'cenario 23: DELIVERING emite DRIVER_APPROACHING_DELIVERY (recebido '||v_n||')');
+END;
+$test$;
+
+-- ============================================================================
 -- Cenario 19 (etapa 61): job travado incrementa `attempts` e vira FAILED
 --
 -- A versao antiga de process_job_queue devolvia o job preso para PENDING sem
@@ -879,32 +956,25 @@ BEGIN
 END;
 $test$;
 
-\echo '================================================'
-\echo ' TUDO OK — todos os cenarios passaram'
-\echo '================================================'
+
+-- ===========================================================================
+-- Cenarios 24 a 26 — fecham a absorcao de supabase/tests/geo_trigger.test.sql
+-- (etapa 225). A absorcao levou so os casos 3 e 4 (por raio/ETA); ficaram de
+-- fora o enfileiramento com chave `geo:`, a idempotencia da aproximacao, o
+-- "chegou" exigindo 2 ciclos, a notificacao de ENTREGA (ligada e desligada) e o
+-- pedido sem coordenada de parada. Sem eles, uma regressao nesses caminhos so
+-- aparecia no arquivo antigo, que nao roda mais no harness.
+-- ===========================================================================
 
 -- Cenario 24 — aproximacao: 1 evento, 1 job com chave `geo:`, destinatario da
 --               coleta e idempotencia; "chegou" so no 2o ciclo dentro do raio.
 DO $test$
 DECLARE
-  v_order uuid := '77777777-0000-4000-8000-000000000019';
+  v_order uuid := '77777777-0000-4000-8000-000000000027';
   v_n integer;
   v_job text;
   v_to text;
   v_dist numeric;
-
--- Cenario 22 — etapa 246 (PR #537): PENDING recebe o aviso de COLETA.
--- `_shared/orderStatus.ts` traduz ASSIGNING_DRIVER -> PENDING, entao `PENDING` e o
--- status que lalamove-webhook grava durante toda a janela em que o motorista esta
--- indo buscar o pedido. Antes desta etapa a lista de coleta nao o incluía: nenhum
--- DRIVER_APPROACHING_PICKUP saia justamente no trecho mais comum do fluxo.
--- `lalamove_status` fica NULL de proposito: e o estado real da coluna em producao
--- (nenhum caminho de codigo a escreve), entao o trigger le o enum em `status`.
--- ===========================================================================
-DO $test$
-DECLARE
-  v_order uuid := '77777777-0000-4000-8000-000000000024';
-  v_n integer;
 BEGIN
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
@@ -969,8 +1039,8 @@ END; $test$;
 --               reescrita da 20261122131000 (corrigida em 20261128230000).
 DO $test$
 DECLARE
-  v_off uuid := '77777777-0000-4000-8000-000000000020';
-  v_on  uuid := '77777777-0000-4000-8000-000000000021';
+  v_off uuid := '77777777-0000-4000-8000-000000000028';
+  v_on  uuid := '77777777-0000-4000-8000-000000000029';
   v_status text;
   v_job text;
 BEGIN
@@ -1030,42 +1100,9 @@ END; $test$;
 --               excecao. Sem ponto de referencia a distancia seria inventada.
 DO $test$
 DECLARE
-  v_order uuid := '77777777-0000-4000-8000-000000000022';
+  v_order uuid := '77777777-0000-4000-8000-000000000030';
   v_n integer;
   v_dist numeric;
-
-      scheduled_at, driver_name, driver_plate)
-  VALUES (v_order, 'LM-PEND-22', NULL, 'PENDING',
-      -25.4295963, -49.2712724, -25.4433, -49.2288, now() + interval '1 hour',
-      'Motorista Pendente', 'PND1C23');
-
-  INSERT INTO lalamove_stops (order_id, stop_index, latitude, longitude, contact_name, contact_phone)
-  VALUES (v_order, 0, -25.4295963, -49.2712724, 'Fornecedor', '+5541999990031'),
-         (v_order, 1, -25.4433, -49.2288, 'Cliente', '+5541999990032');
-
-  -- Motorista a ~130 m da coleta, ETA 5 min: dentro do raio de aproximacao.
-  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
-      eta_minutes, tracking_status, next_stop_index)
-  VALUES (v_order, '66666666-1111-4000-8000-000000000024',
-      -25.43070, -49.27110, 5, 'ACTIVE', 0);
-
-  SELECT count(*) INTO v_n FROM order_geo_events
-   WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_PICKUP';
-  PERFORM public.assert_true(v_n = 1,
-    'cenario 22: PENDING (ASSIGNING_DRIVER) emite DRIVER_APPROACHING_PICKUP (recebido '||v_n||')');
-END;
-$test$;
-
--- ===========================================================================
--- Cenario 23 — etapa 246 (PR #537): DELIVERING recebe o aviso de ENTREGA.
--- `DELIVERING` e o valor do enum para "coletado, em rota". O bloco de entrega
--- aceitava so PICKED_UP/ON_GOING, entao o cliente nao era avisado de que o
--- motorista estava chegando com o pedido.
--- ===========================================================================
-DO $test$
-DECLARE
-  v_order uuid := '77777777-0000-4000-8000-000000000025';
-  v_n integer;
 BEGIN
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
@@ -1078,7 +1115,7 @@ BEGIN
 
   INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
       eta_minutes, tracking_status)
-  VALUES (v_order, '77777777-1111-4000-8000-000000000022', -25.4284, -49.2733, 2, 'ACTIVE');
+  VALUES (v_order, '77777777-1111-4000-8000-000000000030', -25.4284, -49.2733, 2, 'ACTIVE');
 
   SELECT count(*) INTO v_n FROM order_geo_events WHERE order_id = v_order;
   ASSERT v_n = 0, format('cenario 26: sem coordenada de parada nao deve emitir, veio %s', v_n);
@@ -1089,28 +1126,6 @@ BEGIN
   RAISE NOTICE 'cenario 26: pedido sem coordenada nao emite OK';
 END; $test$;
 
-  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
-      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
-      scheduled_at, driver_name, driver_plate)
-  VALUES (v_order, 'LM-DLV-23', 'DELIVERING', 'DELIVERING',
-      -25.4295963, -49.2712724, -25.4433, -49.2288, now() + interval '1 hour',
-      'Motorista Rota', 'DLV1D23');
-
-  INSERT INTO lalamove_stops (order_id, stop_index, latitude, longitude, contact_name, contact_phone)
-  VALUES (v_order, 0, -25.4295963, -49.2712724, 'Fornecedor', '+5541999990041'),
-         (v_order, 1, -25.4433, -49.2288, 'Cliente', '+5541999990042');
-
-  -- Coleta ja consumida: a parada perseguida e a 1 (entrega), a ~130 m.
-  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
-      eta_minutes, tracking_status, next_stop_index, distance_to_next_stop_m)
-  VALUES (v_order, '66666666-1111-4000-8000-000000000025',
-      -25.44220, -49.22880, 5, 'ACTIVE', 1, 130);
-
-  SELECT count(*) INTO v_n FROM order_geo_events
-   WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_DELIVERY';
-  PERFORM public.assert_true(v_n = 1,
-    'cenario 23: DELIVERING emite DRIVER_APPROACHING_DELIVERY (recebido '||v_n||')');
-END;
-$test$;
-
--- ============================================================================
+\echo '================================================'
+\echo ' TUDO OK — todos os cenarios passaram'
+\echo '================================================'
