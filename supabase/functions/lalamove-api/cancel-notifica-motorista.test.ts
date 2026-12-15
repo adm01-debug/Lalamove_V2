@@ -12,7 +12,10 @@ const fonte = await Deno.readTextFile(
 function blocoCancel(): string {
   const inicio = fonte.indexOf("case 'cancel'");
   const fim = fonte.indexOf("case 'priority-fee'");
-  assert(inicio > 0 && fim > inicio, "os cases cancel e priority-fee mudaram de lugar");
+  assert(
+    inicio > 0 && fim > inicio,
+    "os cases cancel e priority-fee mudaram de lugar",
+  );
   return fonte.slice(inicio, fim);
 }
 
@@ -48,9 +51,15 @@ Deno.test("aviso e acessorio: roda depois do UPDATE e dentro de try/catch", () =
   const bloco = blocoCancel();
   const posUpdate = bloco.indexOf("cancelUpdateError");
   const posAviso = bloco.indexOf("notifyDriver(supabase");
-  assert(posUpdate > 0 && posAviso > posUpdate, "o aviso nao pode rodar antes da gravacao local");
+  assert(
+    posUpdate > 0 && posAviso > posUpdate,
+    "o aviso nao pode rodar antes da gravacao local",
+  );
   const tryAntes = bloco.lastIndexOf("try {", posAviso);
-  assert(tryAntes > posUpdate, "o aviso precisa estar dentro de try: falha de mensagem nao derruba o cancelamento");
+  assert(
+    tryAntes > posUpdate,
+    "o aviso precisa estar dentro de try: falha de mensagem nao derruba o cancelamento",
+  );
   assert(
     bloco.includes("catch (avisoError)"),
     "o try do aviso precisa de catch — sem ele a excecao sobe e o operador ve erro depois do cancelamento",
@@ -62,8 +71,14 @@ Deno.test("aviso nao fica preso ao ramo de falha do UPDATE", () => {
   const posIf = bloco.indexOf("if (cancelUpdateError)");
   const posElse = bloco.indexOf("} else {", posIf);
   const posAviso = bloco.indexOf("notifyDriver(supabase");
-  assert(posIf > 0 && posElse > posIf, "o if/else do cancelUpdateError mudou de forma");
-  assert(posAviso > posElse, "o aviso esta antes do else — ficaria fora do caminho feliz");
+  assert(
+    posIf > 0 && posElse > posIf,
+    "o if/else do cancelUpdateError mudou de forma",
+  );
+  assert(
+    posAviso > posElse,
+    "o aviso esta antes do else — ficaria fora do caminho feliz",
+  );
   assert(
     bloco.includes("db_sync: !cancelUpdateError"),
     "o aviso tem de rodar depois do if/else: sem essa marca ele so roda quando o UPDATE falha",
