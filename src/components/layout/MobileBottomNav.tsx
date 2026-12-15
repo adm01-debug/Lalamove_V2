@@ -25,6 +25,7 @@ import { menuCategories } from './sidebar-config';
 import { destinoDeVoltar } from '@/routes/route-config';
 import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 
 interface NavItem {
   id: string;

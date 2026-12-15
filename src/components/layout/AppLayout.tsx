@@ -1,8 +1,10 @@
-import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useRef, useCallback, useState, useMemo } from 'react';
 import { Loader2, Package, Users, AlertTriangle, Map, Settings, FileText, ClipboardCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { SaidaProtegidaProvider } from '@/components/layout/saida-protegida';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { MobileSidebar } from '@/components/layout/MobileSidebar';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Header } from '@/components/layout/Header';
@@ -75,10 +77,12 @@ export function tituloDaPagina(pathname: string): { title: string; subtitle?: st
   return pageConfig[pathname] ?? { title: menuTitleByPath[pathname] ?? 'Dashboard' };
 }
 
-export function AppLayout() {
+function AppLayoutInterno() {
   const { user, loading } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
+  // Item 278: troca de tela passa pelo provider, que pergunta antes de
+  // descartar formulario nao salvo.
+  const { sairPara } = useSaidaProtegida();
   const isMobile = useIsMobile();
   const config = tituloDaPagina(location.pathname);
   const fabRef = useRef<FloatingActionButtonRef>(null);
@@ -184,7 +188,7 @@ export function AppLayout() {
       .map(action => ({
         icon: action.icon,
         label: action.label,
-        onClick: () => navigate(action.path),
+        onClick: () => sairPara(action.path),
         ...(action.variant && { variant: action.variant }),
         ...(action.badgeKey && { badge: badgeCounts[action.badgeKey] }),
       }));
@@ -205,7 +209,7 @@ export function AppLayout() {
       const key = e.key.toLowerCase();
       if (navigationShortcuts[key]) {
         e.preventDefault();
-        navigate(navigationShortcuts[key]);
+        sairPara(navigationShortcuts[key]);
         announce(`Navegando para ${pageConfig[navigationShortcuts[key]]?.title || navigationShortcuts[key]}`);
         setGKeyPressed(false);
         if (gKeyTimeoutRef.current) {
@@ -402,5 +406,18 @@ export function AppLayout() {
       />
 
     </div>
+  );
+}
+
+/**
+ * Provider acima do menu e do conteudo: o menu (desktop e mobile), o FAB e os
+ * atalhos de teclado navegam por `sairPara`, que pergunta antes de perder
+ * dado digitado e nao salvo (item 278 / UX-125).
+ */
+export function AppLayout() {
+  return (
+    <SaidaProtegidaProvider>
+      <AppLayoutInterno />
+    </SaidaProtegidaProvider>
   );
 }

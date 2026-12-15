@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate, matchPath } from 'react-router-dom';
+import { Link, useLocation, matchPath } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import {
   ChevronLeft,
@@ -43,6 +43,7 @@ import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { BounceBadge } from '@/components/ui/micro-interactions';
 import { getDisplayName, getDisplayInitials } from '@/lib/user-display';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 
 export function Sidebar() {
   const location = useLocation();
