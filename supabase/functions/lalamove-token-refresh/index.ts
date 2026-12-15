@@ -15,6 +15,7 @@ import { buildUapiRefreshRequest, parseUapiRefreshResponse } from "./uapi-direct
 import { evaluateResourceFreshness, evaluateSnapshotHealth } from "./snapshot-watchdog.ts";
 import { hasUsableRefreshToken } from "./session-renewal.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { requireCronCaller } from "../_shared/dispatcher.ts";
 
 /**
  * Etapa 24 — Auto-refresh do token UAPI com fallback.
@@ -202,6 +203,13 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsFor(req) });
   }
+
+  // Item 769: o refresh da UAPI e de uso unico. Qualquer funcionario logado
+  // podia disparar a renovacao e queimar o token — derrubando carteira e
+  // extrato. So o agendador (ou service_role) chama, como ja acontece com as
+  // demais rotinas de cron.
+  const semPermissao = await requireCronCaller(req);
+  if (semPermissao) return semPermissao;
 
   const admin = createClient(
     Deno.env.get('SUPABASE_URL')!,
