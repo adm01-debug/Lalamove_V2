@@ -41,6 +41,7 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
   }, [navigate, telasSujas]);
 
   const confirmarDescarte = () => {
+    console.log('CONFIRMAR', destinoPendente, typeof registro.current.atual);
     const destino = destinoPendente;
     registro.current.atual?.();
     setDestinoPendente(null);

@@ -70,8 +70,12 @@ export function useBloqueioDeSaida(
 
   // Sem lista de dependencias de proposito: o formulario pode ter mudado desde
   // que ficou sujo e o clique tem que descartar o que esta na tela agora.
+  // Sem cleanup: trocar de tela desmonta esta tela antes da confirmacao
+  // resolver, e limpar a ref aqui deixaria o aviso sem o que descartar.
   useEffect(() => {
+    console.log('REG', sujo, Boolean(registro));
     if (!registro) return;
+    console.log('SET', sujo);
     // eslint-disable-next-line react-hooks/immutability -- `registro` e uma ref do provider, nao estado
     registro.atual = sujo
       ? () => {
@@ -79,7 +83,6 @@ export function useBloqueioDeSaida(
         if (destinoAoDescartar) navigate(destinoAoDescartar);
       }
       : null;
-    return () => { registro.atual = null; };
   });
 
   return {
