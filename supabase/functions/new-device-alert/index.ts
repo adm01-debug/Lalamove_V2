@@ -34,6 +34,27 @@ interface NewDeviceAlertRequest {
   locationCountry?: string;
 }
 
+/** Remetente da conta de teste do Resend: so entrega ao dono da conta. */
+const REMETENTE_DE_TESTE = /@resend\.dev\b/i;
+
+type Remetente = { ok: true; from: string } | { ok: false; motivo: "ausente" | "endereco_de_teste" };
+
+/**
+ * Remetente do e-mail de alerta: `EMAIL_FROM` no dominio oficial.
+ *
+ * Tarefa do coordenador (15/12): o `@resend.dev` entrega so ao dono da conta,
+ * entao endereco de teste nunca e remetente valido — nem como fallback quando a
+ * variavel falta. Sem configuracao boa o alerta falha de forma visivel.
+ */
+function resolveRemetente(valor: string | undefined): Remetente {
+  const from = valor?.trim();
+  if (!from) return { ok: false, motivo: "ausente" };
+  if (REMETENTE_DE_TESTE.test(from)) return { ok: false, motivo: "endereco_de_teste" };
+  return { ok: true, from };
+}
+
+const MENSAGEM_SEM_REMETENTE =
+  "Remetente de e-mail nao configurado (EMAIL_FROM no dominio oficial): envio bloqueado.";
 const handler = async (req: Request): Promise<Response> => {
   const contractRes = contractSchemaResponse(req, "new-device-alert");
   if (contractRes) return contractRes;
@@ -85,6 +106,20 @@ const handler = async (req: Request): Promise<Response> => {
       return jsonResponse(
         {
           error: "Servico de e-mail nao configurado",
+          code: "email_service_unavailable",
+          version,
+        },
+        503,
+        corsFor(req),
+        version,
+      );
+    }
+    const remetente = resolveRemetente(Deno.env.get("EMAIL_FROM"));
+    if (!remetente.ok) {
+      logger.error(MENSAGEM_SEM_REMETENTE, { motivo: remetente.motivo });
+      return jsonResponse(
+        {
+          error: MENSAGEM_SEM_REMETENTE,
           code: "email_service_unavailable",
           version,
         },
@@ -305,15 +340,22 @@ const handler = async (req: Request): Promise<Response> => {
       </html>
     `;
 
+    let emailEnviado = false;
+    let avisoEmail: string | undefined;
     try {
       const emailResponse = await resend.emails.send({
-        from: "Lalamove Guardian <onboarding@resend.dev>",
+        from: remetente.from,
         to: [userEmail],
         subject: "🔐 Alerta: Novo dispositivo detectado na sua conta",
         html: emailHtml,
       });
 
+      // O SDK devolve `error` em vez de lancar: sem checar, falha virava sucesso.
+      if (emailResponse?.error) {
+        throw new Error(emailResponse.error.message ?? "Resend recusou o envio");
+      }
       logger.log("Email sent successfully:", emailResponse);
+      emailEnviado = true;
 
       // Update alert record
       await supabase
@@ -321,6 +363,9 @@ const handler = async (req: Request): Promise<Response> => {
         .update({ email_sent: true, sent_at: new Date().toISOString() })
         .eq("device_id", newDevice.id);
     } catch (emailError) {
+      // Dispositivo e evento sao gravados mesmo assim; a resposta diz que o
+      // e-mail nao saiu em vez de anunciar "alert sent".
+      avisoEmail = emailError instanceof Error ? emailError.message : String(emailError);
       logger.error("Error sending email:", emailError);
     }
 
@@ -342,9 +387,13 @@ const handler = async (req: Request): Promise<Response> => {
 
     return new Response(
       JSON.stringify({
-        message: "New device registered and alert sent",
+        message: emailEnviado
+          ? "New device registered and alert sent"
+          : "New device registered; email alert failed",
         isNewDevice: true,
         deviceId: newDevice.id,
+        emailSent: emailEnviado,
+        ...(avisoEmail ? { emailError: avisoEmail } : {}),
       }),
       {
         status: 200,
