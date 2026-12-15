@@ -34,8 +34,6 @@ import { NOTIFICATION_TYPES } from './notificationTypes';
 import type { QuietHours } from './quietHours';
 import type { TypePreferences } from './typePreferences';
 
-export { isInQuietHours } from './quietHours';
-export { isTypeEnabled } from './typePreferences';
 import { isInQuietHours, getQuietHours, saveQuietHours } from './quietHours';
 import { getTypePreferences, saveTypePreferences } from './typePreferences';
 
