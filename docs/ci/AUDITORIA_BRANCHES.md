@@ -83,6 +83,34 @@ preservado.
   arquivos exclusivos (`login-guard/*`) entraram pelo PR do próprio autor,
   não por essas branches.
 
+## Varredura de 13/12/2026 — arquivos que existiam só em branch
+
+Rastreados pelo símbolo exportado e comparados com a `main`, um por um:
+
+| Arquivo exclusivo da branch | Onde a `main` cobre | Situação |
+| --- | --- | --- |
+| `service-type.ts` (#429) | `supabase/functions/_shared/vehicleType.ts` (`toServiceTypeColumn`/`toVehicleTypeEnum`, usado em `lalamove-api/index.ts:27,854`) | coberto |
+| `resposta-provedor.ts` (#442) | `lalamove-api/index.ts:1422-1430` (204 normalizado para 200) | coberto |
+| `test-notification/recipients.ts` (#445) | `test-notification/resolveDestino.ts` (allowlist por `alert_configurations`, dedup, ordem por `updated_at`) | coberto e mais completo |
+| `rule-config.ts` (#446) | `_shared/alert-rule.ts` (`ALERT_RULE_CHANNEL`, `pickAlertRuleRows` + teste) | coberto |
+| `evaluate-driver/score.ts` (#502) | `evaluate-driver/index.ts:526-563` (soma cheia da regra, `Math.min(10, …)`) | coberto e superado |
+| `sloCalculo.ts` (#494) | `src/hooks/useSLOMetrics.ts` | coberto e superado |
+| `navigationHistory.ts` | `src/hooks/navegacao.ts` | coberto |
+| `orderExportRows.ts` | `OrdersPage.tsx:138-178` | coberto |
+| `pontualidade.ts` | `src/lib/onTimeRate.ts` | coberto |
+| `guardianSignals.ts` | `ordersTable/config.ts:64-79` | coberto |
+| `edge_secrets` (#495, parte b) | — | **pendente**: a `main` já devolve 503 `email_service_unavailable` em `new-device-alert/index.ts:63-82`; falta só o aviso na UI |
+
+O `#537` (vocabulário de status do `geo_evaluate_tracking`) tinha delta real e
+virou migration própria — ver `20261228150000_geo_status_live_vocabulary.sql`.
+
+A varredura dos testes que existiam em branches revelou um bug de produção que
+**não** estava em nenhuma branch: o botão Retry da Fila de Jobs chamava
+`mark_job_failed`, RPC do job-worker que só aceita `PROCESSING`/`PENDING` e tem
+`EXECUTE` revogado de `authenticated` — e a tela renderiza o botão exatamente
+para `status === 'FAILED'`. Corrigido por `retry_job`
+(`20261228160000_retry_job_manual.sql`) com teste em `supabase/tests/retry_job.test.sql`.
+
 ## Veredito
 
 **Nenhuma branch contém trabalho de agente que não esteja na `main`.** As
