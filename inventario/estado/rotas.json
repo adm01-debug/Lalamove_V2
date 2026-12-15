@@ -303,7 +303,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useAnalyticsData",
@@ -701,7 +701,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -1198,7 +1198,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useDownloadReceipt",
@@ -1644,7 +1644,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 44,
+      "arquivos_lidos": 45,
       "hooks": [
         {
           "nome": "useDirtyTracker",
@@ -2040,7 +2040,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useReportData",
@@ -2082,7 +2082,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2795,7 +2795,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useSLOMetrics",
@@ -2981,7 +2981,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useDeleteWebhook",
