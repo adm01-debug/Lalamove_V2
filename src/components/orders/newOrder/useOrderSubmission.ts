@@ -190,7 +190,6 @@ export function useOrderSubmission({
       description: 'Revise o novo valor e confirme novamente para criar o pedido.',
     });
   };
-
   // Step 2: Create order from quotation
   const handleCreateOrder = async () => {
     if (!quotation) return;
