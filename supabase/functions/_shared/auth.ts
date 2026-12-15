@@ -136,7 +136,11 @@ export function requireAdmin(
   extraHeaders: Record<string, string> = {},
   options: { requireMfa?: boolean } = {},
 ): Promise<{ error: Response | null }> {
-  return requireRole(req, ["admin"], extraHeaders, options);
+  // Item 766: o comentario acima prometia MFA e o padrao entregue era nao
+  // exigir — `rotate-tokens` chamava sem opcao e rotacionava com AAL1. Acoes de
+  // admin pedem o segundo fator por padrao; quem realmente nao puder exigi
+  // passa `{ requireMfa: false }` de forma explicita.
+  return requireRole(req, ["admin"], extraHeaders, { requireMfa: options.requireMfa ?? true });
 }
 
 /**

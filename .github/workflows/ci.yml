@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push em main/develop e pull request para main
-#   prova: tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes e as suites SQL de geo passam; na main roda tambem o teste de I/O das edges e o deploy
+#   prova: tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes e as suites SQL de geo passam; na main roda tambem o teste de I/O das edges (o deploy de verdade sai pelo deploy-edges.yml e pelo Vercel/Lovable)
 #   falha: o job fica vermelho e o required check da PR bloqueia o merge enquanto nao ficar verde
 #   avisa: o autor do push pelo PR e pelo e-mail do GitHub Actions; o dono, pelo run vermelho em main
 name: CI/CD
@@ -12,7 +12,8 @@ on:
     branches: [main]
 
 # Mesma trava dos outros workflows: um push novo cancela o run anterior da
-# mesma branch, menos na main, onde o deploy roda neste mesmo arquivo.
+# mesma branch, menos na main, que e o resultado publicado e nao pode ser
+# cancelado no meio.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
@@ -295,6 +296,28 @@ jobs:
           fi
           [ -s "$LEDGER" ] || { echo "::error::$LEDGER vazio"; exit 1; }
 
+          # Versao repetida passa silenciosamente neste gate: o segundo arquivo da
+          # mesma versao casa com o ledger so porque o primeiro ja foi aplicado, e
+          # a producao fica sem o SQL dele. Foi assim que a guarda de rede do QA-143
+          # (20261228120000_network_access_guard.sql) nunca chegou ao banco.
+          duplicadas=$(basename -a supabase/migrations/*.sql | cut -d_ -f1 | sort | uniq -d \
+            | while read -r version; do
+              echo "$version: $(basename -a supabase/migrations/"${version}"_*.sql | tr '\n' ' ')"
+            done)
+          if [ -n "$duplicadas" ]; then
+            {
+              echo "### Versao de migration duplicada no repositorio"
+              echo ""
+              echo '```'
+              echo "$duplicadas"
+              echo '```'
+              echo ""
+              echo "Renomeie o arquivo mais novo dessa versao para um timestamp livre e maior que o ultimo do ledger antes de aplicar."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::versao de migration duplicada no repositorio — detalhes no resumo do job"
+            exit 1
+          fi
+
           pendentes=""
           for path in supabase/migrations/*.sql; do
             [ -e "$path" ] || continue
@@ -436,6 +459,11 @@ jobs:
             supabase/functions/send-notification/ \
             supabase/functions/lalamove-api/ \
             supabase/functions/lalamove-token-refresh/
+      # Produtor da fila de reset de senha (QA-040): normalizacao do e-mail e o
+      # limitador por IP/e-mail sao o que impede a edge publica de virar
+      # enumeracao de usuarios ou rajada de pedidos para o administrador.
+      - name: Run password-reset-request tests
+        run: deno test supabase/functions/password-reset-request/
       # Etapa 53 do plano Mapbox: replay deterministico do trajeto.
       - name: Run driver movement replay tests
         run: deno test --allow-net --allow-env --allow-read supabase/functions/simulate-driver-movement/

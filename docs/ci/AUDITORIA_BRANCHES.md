@@ -83,6 +83,34 @@ preservado.
   arquivos exclusivos (`login-guard/*`) entraram pelo PR do próprio autor,
   não por essas branches.
 
+## Varredura de 13/12/2026 — arquivos que existiam só em branch
+
+Rastreados pelo símbolo exportado e comparados com a `main`, um por um:
+
+| Arquivo exclusivo da branch | Onde a `main` cobre | Situação |
+| --- | --- | --- |
+| `service-type.ts` (#429) | `supabase/functions/_shared/vehicleType.ts` (`toServiceTypeColumn`/`toVehicleTypeEnum`, usado em `lalamove-api/index.ts:27,854`) | coberto |
+| `resposta-provedor.ts` (#442) | `lalamove-api/index.ts:1422-1430` (204 normalizado para 200) | coberto |
+| `test-notification/recipients.ts` (#445) | `test-notification/resolveDestino.ts` (allowlist por `alert_configurations`, dedup, ordem por `updated_at`) | coberto e mais completo |
+| `rule-config.ts` (#446) | `_shared/alert-rule.ts` (`ALERT_RULE_CHANNEL`, `pickAlertRuleRows` + teste) | coberto |
+| `evaluate-driver/score.ts` (#502) | `evaluate-driver/index.ts:526-563` (soma cheia da regra, `Math.min(10, …)`) | coberto e superado |
+| `sloCalculo.ts` (#494) | `src/hooks/useSLOMetrics.ts` | coberto e superado |
+| `navigationHistory.ts` | `src/hooks/navegacao.ts` | coberto |
+| `orderExportRows.ts` | `OrdersPage.tsx:138-178` | coberto |
+| `pontualidade.ts` | `src/lib/onTimeRate.ts` | coberto |
+| `guardianSignals.ts` | `ordersTable/config.ts:64-79` | coberto |
+| `edge_secrets` (#495, parte b) | — | **pendente**: a `main` já devolve 503 `email_service_unavailable` em `new-device-alert/index.ts:63-82`; falta só o aviso na UI |
+
+O `#537` (vocabulário de status do `geo_evaluate_tracking`) tinha delta real e
+virou migration própria — ver `20261228150000_geo_status_live_vocabulary.sql`.
+
+A varredura dos testes que existiam em branches revelou um bug de produção que
+**não** estava em nenhuma branch: o botão Retry da Fila de Jobs chamava
+`mark_job_failed`, RPC do job-worker que só aceita `PROCESSING`/`PENDING` e tem
+`EXECUTE` revogado de `authenticated` — e a tela renderiza o botão exatamente
+para `status === 'FAILED'`. Corrigido por `retry_job`
+(`20261228160000_retry_job_manual.sql`) com teste em `supabase/tests/retry_job.test.sql`.
+
 ## Veredito
 
 **Nenhuma branch contém trabalho de agente que não esteja na `main`.** As
@@ -456,3 +484,28 @@ Fechamento da varredura. A lista de partida compara **todo blob existente em qua
 | `src/__tests__/improvements-validation.test.tsx` | descartado com motivo | reimplementa as funções **dentro do próprio teste** (`getQueryClient`, `hasRequiredRole`) e testa as cópias, não o código do app — não protege nada |
 | `docs/REPORT_AUDITORIA_ENTERPRISE.md` | não portado | relatório de 14/05/2026 com status que já não corresponde ao código (diz MFA parcial, hoje há `mfa_sessions_auditoria` e `privilegedRoutesMfa`); os pendentes que lista são app mobile e chat, fora deste repositório |
 | testes órfãos de hooks com import quebrado (`useAlertSettings`, `useAnalyticsData`, `useLalamoveQuota`, `useMapSettings`, `useOfflineStorage`, `permissionKey`, `privilegedRoutesMfa`) | testes de módulos que não existem na `main` | cada um cobre um módulo da sua seção de origem; onde o módulo foi superado, o teste também — e onde foi recuperado (`useOfflineStorage`), o teste veio junto |
+## Trabalho parcial da #495, item (b): chave do e-mail (13/12)
+
+`docs/qa/05-PROGRESSO.md:583-584` (ref `origin-pull/495`) registra o item (b)
+como pendente do dono: aplicar `20261130120000_edge_secrets_resend.sql` e
+preencher a chave. A `main` só tinha o item (a) — a edge `new-device-alert`
+devolvendo 503 `email_service_unavailable` (`index.ts:63-86`) —, então o alerta
+de login em dispositivo novo continuava sem canal e sem ninguém ver a falha.
+
+Recuperado nesta rodada:
+
+- DDL do cofre `edge_secrets` (sem policy de SELECT, o valor nunca vai ao
+  navegador), `edge_secret(text)` só para `service_role` e
+  `alertas_email_sem_chave()` para `authenticated`: a migration desta branch
+  (`20261229100000_edge_secrets_resend.sql`) foi absorvida pela #1129 como
+  `20261231180000_edge_secrets_resend.sql` — não é duplicada aqui.
+- `supabase/functions/_shared/resend-key.ts` — a chave vem do secret e, se
+  faltar, do cofre; `new-device-alert/index.ts` passou a usar o helper.
+- `src/hooks/useEstadoChaveEmail.ts` — restaurado da ref (blob `58836b46`).
+- `SecurityDashboardPage.tsx` — card "Alerta de novo dispositivo não está sendo
+  enviado" quando `configurada = false`.
+
+Evidência (Postgres descartável `postgres:16-alpine`): migration aplicada duas
+vezes sem erro; `authenticated` recebe `permission denied` na tabela e em
+`edge_secret`; `anon` recebe `permission denied` na RPC nova; `service_role` lê
+o valor; valor vazio/branco → `configurada = false`, `re_abc` → `true`.

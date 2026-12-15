@@ -4,7 +4,9 @@ import {
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   isDeliverablePhone,
+  isWhatsAppGroupJid,
   maskPhone,
+  normalizeGroupJid,
   normalizePhone,
   resolveGeoRecipient,
 } from "./phone.ts";
@@ -135,4 +137,26 @@ Deno.test("etapa 142: mascara nao deixa vazar o numero completo", () => {
   const masked = maskPhone("+5541999998888")!;
   assertEquals(masked.includes("99999"), false);
   assertEquals(masked.includes("9999"), false);
+});
+
+Deno.test("zapp: reconhece JID de grupo de trabalho do WhatsApp", () => {
+  assertEquals(isWhatsAppGroupJid("120363021234567890@g.us"), true);
+  assertEquals(isWhatsAppGroupJid(" 120363021234567890@g.us "), true);
+  assertEquals(isWhatsAppGroupJid("5541999998888@s.whatsapp.net"), false);
+  assertEquals(isWhatsAppGroupJid("5541999998888"), false);
+  assertEquals(isWhatsAppGroupJid(null), false);
+});
+
+Deno.test("zapp: id de grupo colado sem sufixo vira JID `@g.us`", () => {
+  // O WhatsApp Web mostra o grupo pelo nome: o operador cola so o id numerico.
+  assertEquals(normalizeGroupJid("120363021234567890"), "120363021234567890@g.us");
+  assertEquals(normalizeGroupJid(" 120363021234567890@g.us "), "120363021234567890@g.us");
+  assertEquals(normalizeGroupJid("120363021234567890@g.us"), "120363021234567890@g.us");
+  // Conversa individual nunca vira grupo.
+  assertEquals(normalizeGroupJid("5541999998888@s.whatsapp.net"), null);
+  // Fora da faixa que o CHECK do banco aceita (10-25 digitos).
+  assertEquals(normalizeGroupJid("12345"), null);
+  assertEquals(normalizeGroupJid("12345678901234567890123456"), null);
+  assertEquals(normalizeGroupJid(""), null);
+  assertEquals(normalizeGroupJid(null), null);
 });

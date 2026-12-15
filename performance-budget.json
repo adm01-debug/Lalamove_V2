@@ -14,7 +14,7 @@
     },
     "total-assets": {
       "maxKB": 2036,
-      "description": "Medido em 2026-12-16 na main (40f4d898) com `npm run build` local: 2029,7 KB gzip sem maps, com o teto anterior de 2030 KB sobrando apenas 0,3 KB. Qualquer PR que somasse codigo reprovava por 0,1-0,6 KB. Historico anterior: 2028,5 KB medido no CI em 2026-12-12. Teto atual = 2029,7 medido + 1 KB de folga de medicao Regerado em 2026-12-29 na recuperacao do trabalho parcial (PR #1013): o build voltou a carregar circuitBreaker, SwipeableApprovalCard e useOfflineStorage, que a main nao tem. Teto = 2036 KB."
+      "description": "Medido em 2026-12-16 na main (40f4d898) com `npm run build` local: 2029,7 KB gzip sem maps, com o teto anterior de 2030 KB sobrando apenas 0,3 KB. Qualquer PR que somasse codigo reprovava por 0,1-0,6 KB. Historico anterior: 2028,5 KB medido no CI em 2026-12-12. Teto atual = 2029,7 medido + 1 KB de folga de medicao Regerado em 2026-12-29 na recuperacao do trabalho parcial (PR #1013): o build voltou a carregar circuitBreaker, SwipeableApprovalCard e useOfflineStorage, que a main nao tem. Teto = 2036 KB. Em 2026-12-18, no resgate #1197, a main ja estava em 2032,3 KB (remedida em 15/12 apos o resgate #1156, com a feature Zapp colaborador/grupo) — o teto de 2036 cobre os dois lados."
     }
   },
   "notes": "Teto = medicao local + 1 KB de folga (o teto exato reprovava com 0,1 KB de ruido entre builds). Regerar com: npm run build && node scripts/ci/bundle-budget.mjs --update-budget e SOMAR 1 KB no maxKB de cada chave."

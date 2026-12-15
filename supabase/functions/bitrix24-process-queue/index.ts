@@ -13,7 +13,11 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { requireCronCaller } from "../_shared/dispatcher.ts";
-import { gravarTokenSeNinguemRenovou, planejarAtividade } from "./concurrency.ts";
+import {
+  gravarTokenSeNinguemRenovou,
+  planejarAtividade,
+  reservarLinhaDeSync,
+} from "./concurrency.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -46,6 +50,23 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     logger.log("Processing Bitrix24 sync queue...");
+
+    // QA-199: linha reservada por uma execucao que morreu no meio (timeout,
+    // deploy) voltaria para a fila sozinha. Sem isso ela ficaria em
+    // 'processing' para sempre e o CRM pararia de receber aquele pedido.
+    try {
+      const { data: devolvidas, error: erroDevolucao } = await supabase
+        .rpc("devolver_bitrix24_sync_travado", { p_idade_minutos: 10 });
+      if (erroDevolucao) {
+        logger.error("Falha ao devolver reservas expiradas:", erroDevolucao);
+      } else if (Number(devolvidas) > 0) {
+        logger.log(`Reservas expiradas devolvidas para a fila: ${devolvidas}`);
+      }
+    } catch (erroDevolucao) {
+      // A funcao nasce na migration da mesma PR; se ela ainda nao estiver no
+      // banco, nao pode derrubar o dreno da fila.
+      logger.error("devolver_bitrix24_sync_travado indisponivel:", erroDevolucao);
+    }
 
     // Get pending sync records
     const { data: pendingSyncs, error: fetchError } = await supabase
@@ -87,7 +108,8 @@ serve(async (req) => {
             sync_status: "error", 
             last_error: "Bitrix24 not connected" 
           })
-          .eq("id", sync.id);
+          .eq("id", sync.id)
+          .eq("sync_status", "pending");
       }
       
       return new Response(
@@ -195,9 +217,26 @@ serve(async (req) => {
 
     let processed = 0;
     let errors = 0;
+    let skipped = 0;
 
     // Process each pending sync
     for (const sync of pendingSyncs) {
+      // QA-199: claim atomico. So processa quem conseguiu trocar a linha de
+      // 'pending' para 'processing'; quem perdeu a corrida para outra execucao
+      // (cron, botao da tela, dispatcher) pula — senao o mesmo deal recebia
+      // dois crm.deal.update iguais.
+      const { reservou, erro: erroReserva } = await reservarLinhaDeSync(supabase, sync.id);
+      if (erroReserva) {
+        logger.error(`Falha ao reservar sync ${sync.id}:`, erroReserva);
+        errors++;
+        continue;
+      }
+      if (!reservou) {
+        logger.log(`Sync ${sync.id} ja reservado por outra execucao; pulando`);
+        skipped++;
+        continue;
+      }
+
       try {
         const order = sync.lalamove_orders;
         if (!order) {
@@ -205,7 +244,8 @@ serve(async (req) => {
           await supabase
             .from("bitrix24_sync")
             .update({ sync_status: "error", last_error: "Order not found" })
-            .eq("id", sync.id);
+            .eq("id", sync.id)
+            .eq("sync_status", "processing");
           errors++;
           continue;
         }
@@ -308,7 +348,8 @@ serve(async (req) => {
             synced_fields: dealFields,
             last_synced_at: new Date().toISOString(),
           })
-          .eq("id", sync.id);
+          .eq("id", sync.id)
+          .eq("sync_status", "processing");
 
         // Save activity if created
         if (activityResult.result) {
@@ -335,7 +376,8 @@ serve(async (req) => {
             sync_status: "error", 
             last_error: syncError instanceof Error ? syncError.message : "Unknown error" 
           })
-          .eq("id", sync.id);
+          .eq("id", sync.id)
+          .eq("sync_status", "processing");
         
         errors++;
       }
@@ -344,7 +386,7 @@ serve(async (req) => {
     logger.log(`Processed ${processed} syncs, ${errors} errors`);
 
     return new Response(
-      JSON.stringify({ processed, errors, total: pendingSyncs.length }),
+      JSON.stringify({ processed, errors, skipped, total: pendingSyncs.length }),
       { headers: { ...corsFor(req), "Content-Type": "application/json" } }
     );
   } catch (error) {

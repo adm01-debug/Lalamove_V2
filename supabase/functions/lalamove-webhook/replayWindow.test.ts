@@ -13,6 +13,7 @@ import {
   validateTimestampFreshness,
   eventIdentity,
   isLegacyRetry,
+  decideDelivery,
   dedupeKey,
 } from "./index.ts";
 
@@ -86,4 +87,21 @@ Deno.test("[AI-B20] sem eventId a chave continua sendo o hash do corpo, separada
   assertEquals(porHash.length, 64);
   assertEquals(porHash.startsWith("event:"), false);
   assertEquals(porId === porHash, false);
+});
+
+Deno.test("[QA-186] a mesma entrega duas vezes tem um efeito: a segunda e duplicate", () => {
+  const primeira = decideDelivery(null);
+  assertEquals(primeira, "new");
+  const gravada = { processed: true, error_message: null };
+  assertEquals(decideDelivery(gravada), "duplicate");
+});
+
+Deno.test("[QA-186] linha gravada sem concluir e reprocessada, nao descartada como replay", () => {
+  assertEquals(decideDelivery({ processed: false, error_message: null }), "legacy-retry");
+  assertEquals(decideDelivery({ processed: false }), "legacy-retry");
+});
+
+Deno.test("[QA-186] erro registrado na linha nao vira reprocessamento silencioso", () => {
+  assertEquals(decideDelivery({ processed: false, error_message: "boom" }), "duplicate");
+  assertEquals(decideDelivery({ processed: true, error_message: null }), "duplicate");
 });

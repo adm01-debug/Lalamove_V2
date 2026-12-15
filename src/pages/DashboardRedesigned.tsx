@@ -43,6 +43,7 @@ import {
   PredictionCard,
   PredictiveAlerts,
   DashboardHeroSection,
+  QuickActionsPanel,
   WelcomeBanner,
 } from './dashboard/lazyComponents';
 import { defaultStats, KPI_LABELS } from './dashboard/constants';
@@ -141,6 +142,16 @@ export function DashboardRedesigned() {
       rejectMutation.mutate({ approvalId: approval.id, driverId: approval.driverId });
     },
     [rejectMutation],
+  );
+
+  // Item 730: o swipe "Ver" do painel de alertas no celular nao fazia nada —
+  // `AlertsPanel` so recebia `onDismiss`, entao `onView?.()` caia em undefined.
+  // Usa o deep link canonico (`?highlight=`), o mesmo que a busca global gera.
+  const handleViewAlert = useCallback(
+    (alert: Alert) => {
+      navigate(alert.orderId ? `/orders?highlight=${alert.orderId}` : `/alerts?highlight=${alert.id}`);
+    },
+    [navigate],
   );
 
   const handleDismissAlert = useCallback(
@@ -278,6 +289,13 @@ export function DashboardRedesigned() {
         </motion.div>
       </CardBoundary>
 
+      <CardBoundary name="acoes rapidas" height="h-40">
+        <QuickActionsPanel
+          pendingApprovals={displayStats.pendingApprovals}
+          activeAlerts={displayStats.alertsCount}
+        />
+      </CardBoundary>
+
       <CardBoundary name="carteira UAPI" height="h-32">
         <UAPIStatusCards />
       </CardBoundary>
@@ -407,7 +425,11 @@ export function DashboardRedesigned() {
           </CardBoundary>
 
           <CardBoundary name="alertas ativos" height="h-64">
-            <AlertsPanel alerts={alerts ?? []} onDismiss={handleDismissAlert} />
+            <AlertsPanel
+              alerts={alerts ?? []}
+              onDismiss={handleDismissAlert}
+              onView={handleViewAlert}
+            />
           </CardBoundary>
         </div>
       </div>

@@ -196,24 +196,33 @@ export const useAddJob = () => {
  * Hook para retry manual de job falhado
  *
  * Nao faz UPDATE direto: a policy de escrita de job_queue e so do service_role,
- * entao a tela falharia calada para admin/manager. mark_job_failed e a RPC que o
- * proprio job-worker usa: incrementa a tentativa, reagenda com backoff e devolve
- * o job para PENDING (ou o marca FAILED de vez, se esgotou as tentativas).
+ * entao a tela falharia calada para admin/manager. A RPC `retry_job` e a dona do
+ * reenvio manual: exige admin, aceita job FAILED/CANCELLED e reinicia o ciclo
+ * (attempts = 0) para PENDING.
+ *
+ * A versao anterior chamava `mark_job_failed`, que e a RPC do job-worker: ela so
+ * aceita status PROCESSING/PENDING (`WHERE status IN (...)`, devolvia false para
+ * FAILED) e tem EXECUTE revogado de `authenticated`. Ou seja, o botao de Retry -
+ * renderizado justamente para `status === 'FAILED'` - nunca funcionava.
  */
+const MENSAGEM_RETRY: Record<string, string> = {
+  sem_permissao: 'Apenas administradores podem reenviar um job.',
+  nao_encontrado: 'Job não encontrado.',
+  em_andamento: 'Este job ainda está em andamento e não precisa ser reenviado.',
+};
+
 export const useRetryJob = () => {
   const queryClient = useQueryClient();
 
   const retryJob = async (jobId: string): Promise<void> => {
-    const { data, error } = await supabase.rpc('mark_job_failed', {
-      p_job_id: jobId,
-      p_error_message: 'Reenvio manual solicitado pela tela de Fila de Jobs',
-      p_error_stack: undefined,
-    });
+    const { data, error } = await supabase.rpc('retry_job', { p_job_id: jobId });
 
     if (error) throw error;
-    if (!data) {
+
+    const resultado = data as { retried?: boolean; reason?: string } | null;
+    if (!resultado?.retried) {
       throw new Error(
-        'Este job não está mais aguardando processamento (já foi concluído ou cancelado).'
+        MENSAGEM_RETRY[resultado?.reason ?? ''] ?? 'Não foi possível reenviar o job.'
       );
     }
 

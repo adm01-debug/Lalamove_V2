@@ -8,7 +8,7 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
   return (
     <>
       {/* Guardian Intelligence Section */}
-      {(order.status === 'ON_GOING' || (order.pod_required && !order.pod_url)) && (
+      {(order.status === 'ON_GOING' || (order.requiresPod && !order.podReceived)) && (
         <div className="glass-card p-4 rounded-lg border-primary/20 bg-primary/5 animate-in zoom-in-95 duration-300">
           <h3 className="text-sm font-semibold text-primary mb-3 flex items-center gap-2">
             <Shield className="w-4 h-4" />
@@ -23,8 +23,8 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
                 <div className="flex-1">
                   <p className="text-sm font-medium">Monitoramento de Parada</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Motorista monitorado com limite de {order.stalled_threshold_minutes || 15} min.
-                    {order.auto_notify_supplier
+                    Motorista monitorado com limite de {order.stalledThresholdMinutes || 15} min.
+                    {order.autoNotifySupplier
                       ? ' Notificação automática de fornecedor ativa.'
                       : ' Notificação manual configurada.'}
                   </p>
@@ -34,7 +34,7 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
                 </Badge>
               </div>
             )}
-            {order.pod_required && !order.pod_url && (
+            {order.requiresPod && !order.podReceived && (
               <div className="flex items-start gap-3 p-2 rounded bg-background/50 border border-border/50">
                 <div className="p-2 rounded-full bg-destructive/20">
                   <Camera className="w-4 h-4 text-destructive" />
@@ -51,17 +51,17 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
                 </Badge>
               </div>
             )}
-            {order.supplier_contact && (
+            {order.supplierContact && (
               <div className="flex items-center justify-between p-2 rounded bg-secondary/20">
                 <div className="flex items-center gap-2">
                   <Phone className="w-3 h-3 text-muted-foreground" />
-                  <span className="text-xs font-medium">Fornecedor: {order.supplier_contact}</span>
+                  <span className="text-xs font-medium">Fornecedor: {order.supplierContact}</span>
                 </div>
                 <Button
                   variant="ghost"
                   size="sm"
                   className="h-6 text-xs px-2"
-                  onClick={() => toast.info(`Contatando fornecedor: ${order.supplier_contact}`)}
+                  onClick={() => toast.info(`Contatando fornecedor: ${order.supplierContact}`)}
                 >
                   Contatar via WhatsApp
                 </Button>
