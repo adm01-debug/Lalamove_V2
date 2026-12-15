@@ -970,3 +970,22 @@ html[data-focus-indicators='false'] :focus-visible {
   outline: none !important;
   box-shadow: none !important;
 }
+
+
+/* UX-146: destaque do item trazido por `?highlight=<id>` (busca global).
+   Usado em páginas sem modal de detalhe (approvals) — some sozinho depois de ~2,6 s. */
+.highlight-target {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+  border-radius: var(--radius);
+  animation: highlight-pulse 1.3s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-target { animation: none; }
+}
+
+@keyframes highlight-pulse {
+  0%, 100% { outline-color: hsl(var(--primary) / 0.35); }
+  50% { outline-color: hsl(var(--primary)); }
+}

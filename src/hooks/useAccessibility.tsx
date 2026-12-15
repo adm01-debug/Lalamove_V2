@@ -28,18 +28,9 @@ export function useAccessibility() {
     });
   }, [location.pathname]);
 
-  // Update aria-current on route change via React Router
-  useEffect(() => {
-    const currentPath = location.pathname;
-    document.querySelectorAll('nav a').forEach(link => {
-      const href = link.getAttribute('href');
-      if (href === currentPath) {
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  }, [location.pathname]);
+  // UX-055: quem marca a rota atual e o dono de cada item de navegacao
+  // (`aria-current` no Sidebar, MobileSidebar e MobileBottomNav). Este efeito
+  // varria `nav a` no DOM, entao nunca alcancava os botoes da barra inferior.
 }
 
 /**

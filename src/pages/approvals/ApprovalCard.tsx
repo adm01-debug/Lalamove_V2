@@ -63,6 +63,7 @@ export const ApprovalCard = memo(function ApprovalCard({
   onWhitelist,
   onBlacklist,
   isProcessing,
+  selecionado = false,
 }: {
   approval: DriverApproval;
   onApprove: (approval: DriverApproval, notes?: string) => void;
@@ -70,6 +71,8 @@ export const ApprovalCard = memo(function ApprovalCard({
   onWhitelist: (approval: DriverApproval) => void;
   onBlacklist: (approval: DriverApproval, reason?: string) => void;
   isProcessing: boolean;
+  /** UX-132: item atual da fila (guardado na URL como `?item=`). */
+  selecionado?: boolean;
 }) {
   const [notes, setNotes] = useState('');
   const risk = riskLevelFromScore(approval.riskScore);
@@ -83,9 +86,16 @@ export const ApprovalCard = memo(function ApprovalCard({
 
   return (
     <Card
+      id={`aprovacao-${approval.id}`}
+      tabIndex={-1}
+      data-selecionado={selecionado ? 'true' : undefined}
       variant="glass"
       hover="lift"
-      className={cn('overflow-hidden', riskColors[riskLevel].border)}
+      className={cn(
+        'overflow-hidden scroll-mt-24 outline-none',
+        riskColors[riskLevel].border,
+        selecionado && 'ring-2 ring-primary/60',
+      )}
     >
       <div
         className={cn(
