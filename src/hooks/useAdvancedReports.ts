@@ -2,8 +2,15 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { startOfDay, endOfDay, subDays } from 'date-fns';
 import { logger } from '@/utils/logger';
 import { useRegionResolution, type Coord } from '@/hooks/useRegionResolver';
-import { DEFAULT_FILTERS, type AdvancedReportFilters, type OrderRow } from './advancedReports/tipos';
+import {
+  DEFAULT_FILTERS,
+  type AdvancedReportFilters,
+  type ComparisonSummary,
+  type OrderRow,
+  type PerformanceSummary,
+} from './advancedReports/tipos';
 import { fetchPeriodRange } from './advancedReports/fetchPeriodRange';
+import { fetchPerformance } from './advancedReports/fetchPerformance';
 import {
   buildComparison,
   buildCostSummary,
@@ -43,6 +50,12 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
   const [refreshing, setRefreshing] = useState(false);
   const [rows, setRows] = useState<OrderRow[]>([]);
   const [prevRows, setPrevRows] = useState<OrderRow[]>([]);
+  // Item 358: cards de topo vêm da agregação do banco; null = ainda não chegou
+  // (ou a RPC não está aplicada), e nesse caso vale o cálculo em JS abaixo.
+  const [agregado, setAgregado] = useState<{
+    performance: PerformanceSummary;
+    comparison: ComparisonSummary;
+  } | null>(null);
   const [error, setError] = useState<Error | null>(null);
 
   const fetchData = useCallback(async () => {
@@ -67,6 +80,15 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
       ]);
       setRows(current);
       setPrevRows(previous);
+
+      // Fora do try principal: se a RPC ainda não existe em produção, os cards
+      // continuam pelo cálculo em JS — degradar, não quebrar o relatório.
+      fetchPerformance(
+        { fromISO: startDate.toISOString(), toISO: endDate.toISOString() },
+        { fromISO: prevStart.toISOString(), toISO: prevEnd.toISOString() },
+      )
+        .then(setAgregado)
+        .catch((err) => logger.error('Erro ao agregar performance no banco (usando cálculo local):', err));
     } catch (err) {
       logger.error('Erro ao carregar relatorios avancados:', err);
       setError(err instanceof Error ? err : new Error(String(err)));
@@ -91,7 +113,26 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
   const prevFiltered = useMemo(() => prevRows.filter(predicate), [prevRows, predicate]);
 
   const cost = useMemo(() => buildCostSummary(filtered), [filtered]);
-  const performance = useMemo(() => buildPerformanceSummary(filtered), [filtered]);
+  const performanceCalculada = useMemo(() => buildPerformanceSummary(filtered), [filtered]);
+
+  // Os filtros da tela (veículo, centro de custo, urgência) são aplicados só no
+  // navegador; a RPC descreve o período inteiro. Enquanto o painel não pedir
+  // essas opções ao banco, a agregação só é usada quando nenhum filtro está ativo
+  // — senão os cards descreveriam outro conjunto de pedidos.
+  const semFiltrosDeRecorte = useMemo(
+    () => {
+      const { period, ...recorte } = filters;
+      const { period: _p, ...padrao } = DEFAULT_FILTERS;
+      void period;
+      void _p;
+      return JSON.stringify(recorte) === JSON.stringify(padrao);
+    },
+    [filters],
+  );
+  const performance = useMemo(
+    () => (semFiltrosDeRecorte && agregado ? agregado.performance : performanceCalculada),
+    [semFiltrosDeRecorte, agregado, performanceCalculada],
+  );
 
   // Coordenadas de entrega para reverse geocoding (regiões precisas).
   const geoCoords = useMemo<Coord[]>(
@@ -107,7 +148,11 @@ export function useAdvancedReports(filters: AdvancedReportFilters) {
   const daily = useMemo(() => buildDaily(filtered, filters.period), [filtered, filters.period]);
 
   // Comparação período atual vs. período anterior (mesmos filtros/tamanho).
-  const comparison = useMemo(() => buildComparison(filtered, prevFiltered), [filtered, prevFiltered]);
+  const comparisonCalculada = useMemo(() => buildComparison(filtered, prevFiltered), [filtered, prevFiltered]);
+  const comparison = useMemo(
+    () => (semFiltrosDeRecorte && agregado ? agregado.comparison : comparisonCalculada),
+    [semFiltrosDeRecorte, agregado, comparisonCalculada],
+  );
 
   // Série diária sobreposta: período atual vs. anterior alinhados por deslocamento.
   const dailyComparison = useMemo(
