@@ -291,12 +291,26 @@ export function useOrderSubmission({
       });
 
       const response = typeof data === 'string' ? JSON.parse(data) : data;
+      const info = fnError ? await parseEdgeError(fnError) : null;
+
+      // Item 99: 409 nao traz `data`, so o body do erro — antes o throw engolia
+      // o codigo e o preco novo da recotacao nunca chegava a tela.
+      if (fnError && info?.code === 'QUOTATION_PRICE_CHANGED') {
+        aplicarPrecoRecotado(info.raw ?? {});
+        return;
+      }
+      if (fnError && info?.code === 'QUOTATION_EXPIRED') {
+        toast.error('A cotação venceu', {
+          description: 'Cote novamente para seguir com o pedido.',
+        });
+        setStep('quoted');
+        return;
+      }
 
       // Etapa 015: a Lalamove pode aceitar o pedido e a gravacao local falhar. O
       // operador NAO pode ver "sucesso" — o pedido existe, foi cobrado e nao esta
       // na lista. O ID vai na mensagem para ele conseguir localizar o chamado.
       if (fnError) {
-        const info = await parseEdgeError(fnError);
         if (info?.code === 'ORDER_NOT_PERSISTED') {
           const orderId = typeof info.raw?.orderId === 'string' ? info.raw.orderId : null;
           throw new Error(mensagemPedidoForaDoBanco(orderId));
