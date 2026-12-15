@@ -33,6 +33,13 @@ export type functions_t = {
         Returns: Database["public"]["Tables"]["user_roles"]["Row"]
       }
       acknowledge_alert: { Args: { p_alert_id: string }; Returns: boolean }
+      alertas_email_sem_chave: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          chave: string
+          configurada: boolean
+        }[]
+      }
       add_job: {
         Args: {
           p_dedup_key?: string
