@@ -1377,12 +1377,9 @@ async function sendWhatsApp(
     // sem `sendMedia` no canal, cai no texto puro.
     const zappResult = mediaDataUrl && zapp.sendMedia
       ? await zapp.sendMedia(number, mediaDataUrl, text, options)
-      // Motorista não é colaborador: a porta do Zapp separa o público para
-      // aplicar regra de sistema e opt-out próprios (item 3 do REPROVADO).
-      : await zapp.sendText(number, text, {
-        ...options,
-        audience: options?.audience ?? "collaborator",
-      });
+      // `collaboratorEmail` é o endereço que a porta aceita (item 5 do
+      // REPROVADO da #1088): sem ele a porta recusa o telefone cru.
+      : await zapp.sendText(number, text, options);
     if (zappResult.success) {
       logger.log(
         `[WhatsApp] Sent via Zapp to ${describirDestino(number)}${
@@ -1461,10 +1458,6 @@ async function sendWhatsApp(
  * configuração do alerta; sem ela, o próprio id canônico do grupo (`<digitos>`)
  * é usado — o sufixo `@g.us` é do WhatsApp, não do cadastro do Zapp.
  */
-function chaveDeGrupo(jid: string): string {
-  return jid.replace(/\@g\.us$/i, "");
-}
-
 // Mensagem em grupo de trabalho (regra do dono, 14/12/2026: aviso a equipe sai
 // no grupo do WhatsApp, pelo Zapp). Grupo nao tem fallback: o JID `<digitos>@g.us`
 // so existe no WhatsApp, entao sem canal Zapp o resultado e erro explicito — o
@@ -1490,14 +1483,15 @@ async function sendZappGroup(
     (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
     `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
-  // Grupo de trabalho sai pela porta por chave cadastrada (`group_keys`), não
-  // pelo JID cru digitado em tela (item 5 do REPROVADO da #1088).
+  // Grupo de trabalho sai pela porta. A chave cadastrada (`group_keys`) só vai
+  // quando foi configurada de propósito — derivá-la do JID, como antes, mandava
+  // ao Zapp uma chave inexistente; sem chave a porta roteia pelo `group_jids`.
   const jid = isWhatsAppGroupJid(groupId)
     ? groupId.trim()
     : (normalizeGroupJid(groupId) ?? groupId);
   const result = await zapp.sendGroup(jid, text, {
     ...options,
-    groupKey: chaveDeGrupo(jid),
+    ...(options?.groupKey ? { groupKey: options.groupKey } : {}),
   });
   if (result.success) {
     logger.log(
