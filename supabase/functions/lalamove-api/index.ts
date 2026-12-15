@@ -25,6 +25,7 @@ import { checkNetworkAccess, mensagemDeRecusa, type NetworkAccess } from "../_sh
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
+import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
