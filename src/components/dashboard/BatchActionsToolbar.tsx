@@ -72,11 +72,26 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
   };
 
   const handleShareTracking = () => {
-    const trackingLinks = selectedOrders
-      .map((o) => `${o.internalOrderId}: ${o.shareLink || `https://track.lalamove.com/${o.lalamoveId}`}`)
+    // FE-076: o link oficial so vem do `shareLink` da propria Lalamove. Montar
+    // `track.lalamove.com/<id>` na mao dava um endereco que nao abre; pedido
+    // sem link oficial fica de fora da copia e e contado no aviso.
+    const comLink = selectedOrders.filter((o) => Boolean(o.shareLink));
+    const semLink = selectedOrders.length - comLink.length;
+
+    if (comLink.length === 0) {
+      toast.error('Nenhum pedido selecionado tem link de rastreamento oficial.');
+      return;
+    }
+
+    const trackingLinks = comLink
+      .map((o) => `${o.internalOrderId}: ${o.shareLink}`)
       .join('\n');
     navigator.clipboard.writeText(trackingLinks).then(
-      () => toast.success('Links de rastreamento copiados para a área de transferência!'),
+      () => toast.success(
+        semLink > 0
+          ? `Links copiados: ${comLink.length}. Sem link oficial: ${semLink}.`
+          : 'Links de rastreamento copiados para a área de transferência!',
+      ),
     ).catch(() => toast.error('Não foi possível copiar: permissão de clipboard negada.'));
   };
 

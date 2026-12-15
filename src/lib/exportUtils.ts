@@ -4,6 +4,8 @@
  * CSV carregue a lib de planilha.
  */
 
+import { escapeHtml } from '@/lib/html';
+
 export function downloadFile(content: string, filename: string, mimeType: string) {
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
@@ -54,15 +56,11 @@ export function exportToJSON(data: unknown, filenameBase: string) {
  * Escapa texto vindo do banco antes de interpolar em HTML. O documento é
  * escrito numa janela `about:blank`, que herda a origem da aplicação e
  * portanto tem acesso ao localStorage onde fica a sessão.
+ *
+ * A implementação vive em `@/lib/html` (fonte única); reexportada aqui para
+ * não quebrar quem já importava deste módulo. FE-002.
  */
-export function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
+export { escapeHtml };
 
 /**
  * Export a simple text-based PDF-like report (HTML rendered as printable)
