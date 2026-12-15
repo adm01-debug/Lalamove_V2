@@ -212,7 +212,7 @@ export default function JobQueuePage() {
             <div className="space-y-2">
               <Label htmlFor="job-tipo">Tipo</Label>
               <Select value={novoTipo} onValueChange={setNovoTipo}>
-                <SelectTrigger id="job-tipo">
+                <SelectTrigger id="job-tipo" aria-label="Tipo do job">
                   <SelectValue placeholder="Tipo do job" />
                 </SelectTrigger>
                 <SelectContent>
