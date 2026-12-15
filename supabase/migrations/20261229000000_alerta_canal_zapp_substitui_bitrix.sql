@@ -60,5 +60,10 @@ AS $function$
     );
 $function$;
 
+-- Least privilege: SECURITY DEFINER executavel por anon vazaria alertas
+-- (titulo, mensagem, pedido) para quem tem so a chave do bundle.
+REVOKE ALL ON FUNCTION public.get_pending_escalations() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_pending_escalations() TO service_role;
+
 COMMENT ON FUNCTION public.get_pending_escalations() IS
   'P-15/PE-7: so devolve alertas das ultimas 24h com configuracao ligada E destinatario (notify_* + lista nao vazia). 20261229000000: canal bitrix24 trocado por notify_zapp_message.';
