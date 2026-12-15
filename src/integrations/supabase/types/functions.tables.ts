@@ -517,16 +517,16 @@ export type functions_t = {
       get_performance_por_periodo: {
         Args: { p_from: string; p_to: string }
         Returns: {
-          total: numbe
-          completed: numbe
-          cancelled: numbe
-          measured: numbe
-          on_time: numbe
+          total: number
+          completed: number
+          cancelled: number
+          measured: number
+          on_time: number
           avg_duration_minutes: number | null
           avg_delay_minutes: number | null
           total_cost: number | null
-          pod_required: numbe
-          pod_received: numbe
+          pod_required: number
+          pod_received: number
         }[]
       }
       web_vitals_resumo: {
