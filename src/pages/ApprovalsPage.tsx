@@ -21,6 +21,7 @@ import {
   TrendingUp,
   ChevronLeft,
   ChevronRight,
+  WifiOff,
 } from 'lucide-react';
 import {
   usePendingApprovals,
@@ -35,12 +36,16 @@ import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
 import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
+import { SwipeableApprovalCard } from '@/components/approvals/SwipeableApprovalCard';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { qk } from '@/lib/queryKeys';
 import { useHighlightParam } from '@/hooks/useHighlightParam';
 import { useHighlightScroll } from '@/hooks/useHighlightScroll';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { proximoDaFila } from '@/lib/filaAprovacoes';
 import { decidirAtalhoFila, vizinhoNaFila } from '@/lib/atalhosFila';
+import { toast } from 'sonner';
+import { useOfflineStorage, OfflineSyncManager } from '@/hooks/useOfflineStorage';
 
 const ABA_VALIDAS = ['pending', 'history'] as const;
 
@@ -100,10 +105,21 @@ export function ApprovalsPage() {
   const [itemFoco, setItemFoco] = useSearchParamsState<string>('item', '');
   const queryClient = useQueryClient();
   const { data: pendingData, isLoading, error, refetch, isFetching } = usePendingApprovals(page);
-  // A lista alimenta o efeito dos atalhos: sem memo ela vira identidade nova a
-  // cada render e o listener seria religado o tempo todo.
-  const pendingApprovals = useMemo(() => pendingData?.approvals ?? [], [pendingData]);
-  const totalPending = pendingData?.totalCount ?? 0;
+  // Fora de linha a query falha: a lista cacheada mantem a fila visivel e as
+  // decisoes passam a ser enfileiradas em vez de disparadas.
+  const [cachedApprovals, setCachedApprovals] = useState<DriverApproval[]>([]);
+  const {
+    isOnline: isOnlineNow,
+    pendingSync: pendingSyncCount,
+    cacheData,
+    getCachedData,
+    queueAction,
+  } = useOfflineStorage<DriverApproval>('pendingApprovals');
+  const pendingApprovals = useMemo(
+    () => (pendingData?.approvals?.length ? pendingData.approvals : cachedApprovals),
+    [pendingData, cachedApprovals],
+  );
+  const totalPending = pendingData?.totalCount ?? pendingApprovals.length;
   const totalPages = pendingData?.totalPages ?? 1;
 
   // UX-146: `?highlight=<id>` vem da busca global. Esta página não tem modal de
@@ -127,6 +143,7 @@ export function ApprovalsPage() {
   const { approveMutation, rejectMutation, whitelistMutation, blacklistMutation } =
     useApprovalActions();
   const { onApprovalSuccess, onRejectionSuccess } = useApprovalAchievements();
+  const isMobile = useIsMobile();
   useApprovalRealtime();
 
   const isProcessing =
@@ -164,6 +181,15 @@ export function ApprovalsPage() {
   );
   const handleApprove = useCallback(
     (approval: DriverApproval, notes?: string) => {
+      if (!isOnlineNow) {
+        void queueAction('approve', 'approval', approval.id, {
+          driverId: approval.driverId,
+          riskScore: approval.riskScore,
+          notes,
+        });
+        toast.info('Sem conexao: aprovacao guardada e sera enviada quando o sinal voltar.');
+        return;
+      }
       approveMutation.mutate(
         { approvalId: approval.id, driverId: approval.driverId, notes },
         {
@@ -174,10 +200,19 @@ export function ApprovalsPage() {
         },
       );
     },
-    [approveMutation, onApprovalSuccess, avancarNaFila],
+    [approveMutation, onApprovalSuccess, avancarNaFila, isOnlineNow, queueAction],
   );
   const handleReject = useCallback(
     (approval: DriverApproval, notes?: string) => {
+      if (!isOnlineNow) {
+        void queueAction('reject', 'approval', approval.id, {
+          driverId: approval.driverId,
+          riskScore: approval.riskScore,
+          notes,
+        });
+        toast.info('Sem conexao: reprovacao guardada e sera enviada quando o sinal voltar.');
+        return;
+      }
       rejectMutation.mutate(
         { approvalId: approval.id, driverId: approval.driverId, notes },
         {
@@ -188,7 +223,7 @@ export function ApprovalsPage() {
         },
       );
     },
-    [rejectMutation, onRejectionSuccess, avancarNaFila],
+    [rejectMutation, onRejectionSuccess, avancarNaFila, isOnlineNow, queueAction],
   );
   const handleWhitelist = (approval: DriverApproval) => {
     setPermanent({ kind: 'whitelist', approval });
@@ -200,6 +235,15 @@ export function ApprovalsPage() {
     if (!permanent) return;
     const { kind, approval } = permanent;
     setPermanent(null);
+    if (!isOnlineNow) {
+      void queueAction('update', 'approval', approval.id, {
+        driverId: approval.driverId,
+        kind,
+        reason,
+      });
+      toast.info('Sem conexao: decisao permanente guardada e sera enviada com o sinal.');
+      return;
+    }
     if (kind === 'whitelist')
       whitelistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId });
     else blacklistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, reason });
@@ -238,6 +282,86 @@ export function ApprovalsPage() {
     window.addEventListener('keydown', aoTeclar);
     return () => window.removeEventListener('keydown', aoTeclar);
   }, [aba, itemFoco, pendingApprovals, isProcessing, permanent, setItemFoco, handleApprove, handleReject]);
+  // Guarda a fila para leitura offline.
+  useEffect(() => {
+    if (pendingApprovals.length > 0) {
+      void cacheData(pendingApprovals.map((a) => ({ id: a.id, data: a })));
+    }
+  }, [pendingApprovals, cacheData]);
+
+  useEffect(() => {
+    if (!isOnlineNow && pendingApprovals.length === 0) {
+      void getCachedData().then(setCachedApprovals);
+    }
+  }, [isOnlineNow, pendingApprovals.length, getCachedData]);
+
+  // Ao voltar o sinal (ou ao abrir a pagina), drena as decisoes guardadas.
+  const drenarFila = () =>
+    OfflineSyncManager.getInstance().syncPendingActions(
+        async (action) => {
+          if (action.entityType !== 'approval') return false;
+          const payload = action.payload as {
+            driverId?: string;
+            riskScore?: number;
+            notes?: string;
+            kind?: 'whitelist' | 'blacklist';
+            reason?: string;
+          };
+          if (!payload.driverId) return false;
+          try {
+            if (action.type === 'approve') {
+              await approveMutation.mutateAsync({
+                approvalId: action.entityId,
+                driverId: payload.driverId,
+                notes: payload.notes,
+              });
+              onApprovalSuccess((payload.riskScore ?? 0) / 10);
+            } else if (action.type === 'reject') {
+              await rejectMutation.mutateAsync({
+                approvalId: action.entityId,
+                driverId: payload.driverId,
+                notes: payload.notes,
+              });
+              onRejectionSuccess((payload.riskScore ?? 0) / 10);
+            } else if (action.type === 'update' && payload.kind === 'whitelist') {
+              await whitelistMutation.mutateAsync({
+                approvalId: action.entityId,
+                driverId: payload.driverId,
+              });
+            } else if (action.type === 'update' && payload.kind === 'blacklist') {
+              await blacklistMutation.mutateAsync({
+                approvalId: action.entityId,
+                driverId: payload.driverId,
+                reason: payload.reason,
+              });
+            } else {
+              return false;
+            }
+            return true;
+          } catch {
+            return false;
+          }
+        },
+        (count) => {
+          if (count > 0) {
+            toast.success(`${count} decisao(oes) guardada(s) enviada(s) com sucesso.`);
+            void refetch();
+          }
+        },
+      );
+  // Os objetos de mutation trocam de identidade a cada render: o ref guarda a
+  // versao atual e o listener e registrado uma vez so.
+  const drenarFilaRef = useRef(drenarFila);
+  useEffect(() => {
+    drenarFilaRef.current = drenarFila;
+  });
+
+  useEffect(() => {
+    const drenar = () => void drenarFilaRef.current();
+    drenar();
+    window.addEventListener('online', drenar);
+    return () => window.removeEventListener('online', drenar);
+  }, []);
 
   const statsCards = [
     {
@@ -308,6 +432,16 @@ export function ApprovalsPage() {
               alimentado em handleApprove/handleReject, mas nenhuma tela exibia
               pontos nem progresso — o placar liga o sistema que ja funcionava. */}
           <AchievementPoints className="text-xs sm:text-sm whitespace-nowrap" />
+          {(!isOnlineNow || pendingSyncCount > 0) && (
+            <Badge variant="outline" className="gap-1 text-xs whitespace-nowrap">
+              <WifiOff className="w-3 h-3" />
+              {!isOnlineNow
+                ? pendingSyncCount > 0
+                  ? `${pendingSyncCount} guardada(s) - sem conexao`
+                  : 'Sem conexao - modo offline'
+                : `${pendingSyncCount} aguardando envio`}
+            </Badge>
+          )}
           <div className="sm:hidden">
             <DataRefreshIndicator
               lastUpdated={lastUpdated}
@@ -479,15 +613,26 @@ export function ApprovalsPage() {
                           if (itemFoco !== approval.id) setItemFoco(approval.id);
                         }}
                       >
-                        <ApprovalCard
-                          approval={approval}
-                          onApprove={handleApprove}
-                          onReject={handleReject}
-                          onWhitelist={handleWhitelist}
-                          onBlacklist={handleBlacklist}
-                          isProcessing={isProcessing}
-                          selecionado={itemFoco === approval.id}
-                        />
+                        {isMobile ? (
+                          <SwipeableApprovalCard
+                            approval={approval}
+                            onApprove={handleApprove}
+                            onReject={handleReject}
+                            onWhitelist={handleWhitelist}
+                            onBlacklist={handleBlacklist}
+                            isProcessing={isProcessing}
+                          />
+                        ) : (
+                          <ApprovalCard
+                            approval={approval}
+                            onApprove={handleApprove}
+                            onReject={handleReject}
+                            onWhitelist={handleWhitelist}
+                            onBlacklist={handleBlacklist}
+                            isProcessing={isProcessing}
+                            selecionado={itemFoco === approval.id}
+                          />
+                        )
                       </motion.div>
                     ))}
                   </AnimatePresence>

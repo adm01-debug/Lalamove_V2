@@ -45,7 +45,10 @@ def block(path, name):
 
 FOUNDATION = '20261122130100_geo_foundation.sql'
 JOBQUEUE = '20261122120200_job_queue_system.sql'
-ETA = '20261122131000_geo_eta_delay.sql'
+# geo_evaluate_tracking: a versao vigente e a de 20261128230000; a
+# 20261122131000 perdeu v_notify_del/v_driver_name na reescrita. Apontar para a
+# antiga fazia o harness validar codigo morto (a entrega virava 'skipped' sempre).
+ETA = '20261128230000_geo_evaluate_tracking_notify_delivery.sql'
 # Lockout de login (etapa 184): as duas RPCs que o front chama e o reset de sucesso.
 LOCKOUT = '20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql'
 # Etapa 234: versao canonica (ACTIVE/ENDED) do encerramento de tracking.

@@ -1,6 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import { parseEdgeError } from '@/lib/edge-error';
 import type { LalamoveRawResponse, WalletFlow } from '@/lib/lalamoveUapiPayload';
+import { withCircuitBreaker } from '@/utils/circuitBreaker';
 
 /**
  * Cliente Lalamove (proxy unificado v3 + UAPI).
@@ -62,7 +63,23 @@ function newRequestId(): string {
     : `req-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
+/**
+ * Toda chamada ao gateway passa pelo circuit breaker (regra de domínio:
+ * `src/utils/circuitBreaker.ts`). 5 falhas seguidas abrem o circuito por 30s e
+ * as chamadas falham rápido em vez de insistir no proxy que já está fora.
+ * Erro de negócio devolvido com status 4xx não conta como falha de integração.
+ */
 export async function callLalamoveGateway<T>(payload: GatewayPayload): Promise<T> {
+  return withCircuitBreaker(() => invokeGateway<T>(payload), {
+    name: `lalamove-gateway:${payload.target}`,
+    failureThreshold: 5,
+    cooldownPeriod: 30_000,
+    isFailure: (error) =>
+      !(error instanceof LalamoveGatewayError) || error.status === undefined || error.status >= 500,
+  });
+}
+
+async function invokeGateway<T>(payload: GatewayPayload): Promise<T> {
   const requestId = newRequestId();
 
   const { data, error } = await supabase.functions.invoke('lalamove-gateway', {
