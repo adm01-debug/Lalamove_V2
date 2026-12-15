@@ -52,7 +52,7 @@ Deno.test("preço novo vira 409 QUOTATION_PRICE_CHANGED em vez de cobrar sem avi
 
 Deno.test("sem recotacao possivel responde QUOTATION_EXPIRED sem chamar a Lalamove", () => {
   const inicio = fonte.indexOf("case 'order': {");
-  const bloco = fonte.slice(inicio, inicio + 3000);
+  const bloco = fonte.slice(inicio, inicio + 12000);
   const posExpired = bloco.indexOf("QUOTATION_EXPIRED");
   assert(posExpired > -1, "se a recotacao falhar o pedido nao pode seguir");
   assert(
@@ -69,7 +69,7 @@ Deno.test("recotacao nao envia coordenada 0,0 (422 ERR_OUT_OF_SERVICE_AREA)", ()
   assert(bloco.includes("ERR_OUT_OF_SERVICE_AREA"), "o porque fica registrado no codigo");
 });
 
-Deno.test("recotacao repete TODAS as paradas e o limite de idade e parametro", () => {
+Deno.test("recotacao repete TODAS as paradas e o limite de idade nao vem do cliente", () => {
   const inicio = fonte.indexOf("async function requeriedQuotation");
   const bloco = fonte.slice(inicio, inicio + 1600);
   assert(
@@ -82,5 +82,29 @@ Deno.test("recotacao repete TODAS as paradas e o limite de idade e parametro", (
     !/idade\s*>\s*QUOTATION_REVALIDATE_AFTER_MS/.test(guarda),
     "o limite de idade nao pode ficar cravado no codigo",
   );
-  assert(guarda.includes("limiteDeIdadeDaCotacao("), "o limite vem do body (quotationMaxAgeMs)");
+  assert(guarda.includes("limiteDeIdadeDaCotacao()"), "o limite vem do servidor");
+  assert(
+    !guarda.includes("quotationMaxAgeMs"),
+    "limite vindo do corpo da requisicao deixa o cliente inflar a idade da cotacao",
+  );
+});
+
+Deno.test("pedido recotado com o mesmo preco usa os stopId da cotacao nova", () => {
+  const inicio = fonte.indexOf("case 'order': {");
+  const bloco = fonte.slice(inicio, inicio + 12000);
+  const posNovoId = bloco.indexOf("effectiveQuotationId = recotacao.quotationId");
+  assert(posNovoId > -1, "a recotacao silenciosa precisa trocar a cotacao usada no pedido");
+  const aposTroca = bloco.slice(posNovoId);
+  assert(
+    /pedidoMutavel\.sender\.stopId = remetente/.test(aposTroca),
+    "remetente com stopId da cotacao velha e recusado pela Lalamove",
+  );
+  assert(
+    /destinatario\.stopId = novo/.test(aposTroca),
+    "destinatario com stopId da cotacao velha e recusado pela Lalamove",
+  );
+  assert(
+    aposTroca.indexOf("createOrder(") > aposTroca.indexOf("destinatario.stopId = novo"),
+    "os stopId precisam ser trocados antes de criar o pedido",
+  );
 });
