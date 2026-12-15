@@ -84,6 +84,13 @@ export const DashboardHeroSection = lazyWithRetry(() =>
     (typeof import('@/components/dashboard/DashboardHeroSection'))['DashboardHeroSection']
   >
 >;
+export const QuickActionsPanel = lazyWithRetry(() =>
+  import('@/components/dashboard/DashboardQuickActions').then((m) => ({
+    default: m.QuickActionsPanel as ComponentType<unknown>,
+  })),
+) as unknown as ComponentType<
+  ComponentProps<(typeof import('@/components/dashboard/DashboardQuickActions'))['QuickActionsPanel']>
+>;
 export const WelcomeBanner = lazyWithRetry(() =>
   import('@/components/dashboard/DashboardHeroSection').then((m) => ({
     default: m.WelcomeBanner as ComponentType<unknown>,
