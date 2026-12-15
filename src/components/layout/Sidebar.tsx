@@ -43,7 +43,7 @@ import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { BounceBadge } from '@/components/ui/micro-interactions';
 import { getDisplayName, getDisplayInitials } from '@/lib/user-display';
-import { useSaidaProtegida } from '@/components/layout/saida-protegida';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 
 export function Sidebar() {
   const location = useLocation();
