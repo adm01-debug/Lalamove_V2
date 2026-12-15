@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
+import { upsertDriverPosition } from './driverPosition.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
 import { AUTH_FAILURE_LABEL, isAuthFailureStatus } from './authFailure.ts';
 import {
@@ -562,6 +563,12 @@ async function syncOrderToDatabase(
     updated_at: new Date().toISOString(),
   };
 
+  // Item 840: getDriver e a UNICA chamada da API que traz `location` do motorista
+  // (coordenada, heading e speed). Ate aqui ela era descartada e o mapa ao vivo,
+  // o ETA e os alertas de motorista parado dependiam de um evento
+  // DRIVER_LOCATION_UPDATED que a v3 nao emite - nunca chegava posicao real.
+  let posicao: ReturnType<typeof lerPosicao> | null = null;
+
   // ERRATA: driverId is always string, "" when no driver, never null
   const driverIdStr = orderData.driverId as string;
   if (driverIdStr && driverIdStr !== "") {
@@ -590,6 +597,8 @@ async function syncOrderToDatabase(
         .select('id')
         .eq('lalamove_id', driverIdStr)
         .single();
+
+      posicao = lerPosicao(driverData?.location);
 
       if (driverRecord) {
         order.driver_id = driverRecord.id;
@@ -629,12 +638,48 @@ async function syncOrderToDatabase(
     orderData.stops as Array<Record<string, unknown>> | undefined,
   );
 
+  // A posicao so pode ser gravada depois que o pedido existe: active_tracking
+  // precisa do order_id em UUID.
+  if (posicao && updatedOrder?.id) {
+    await upsertDriverPosition(supabase, {
+      orderUuid: updatedOrder.id as string,
+      lalamoveOrderId: orderData.orderId as string,
+      driverId: (updatedOrder.driver_id as string | null) ?? null,
+      latitude: posicao.latitude,
+      longitude: posicao.longitude,
+      heading: posicao.heading,
+      speed: posicao.speed,
+      source: 'get-driver',
+    });
+  }
+
   return { order: updatedOrder, paradas };
 }
 
 // Resultado da gravação das paradas (coordinates.ts) e da sincronização do pedido.
+/** `location` da UAPI: coordenada chega como string e pode vir ausente. */
+function lerPosicao(location: unknown): {
+  latitude: number | null; longitude: number | null; heading: number | null; speed: number | null;
+} {
+  const loc = (location ?? {}) as Record<string, unknown>;
+  const num = (v: unknown): number | null => {
+    const n = Number.parseFloat(String(v));
+    return Number.isFinite(n) ? n : null;
+  };
+  const latitude = num(loc.lat);
+  const longitude = num(loc.lng);
+  // 0,0 e o placeholder que a Lalamove manda quando nao sabe onde esta o motorista.
+  const valido = latitude !== null && longitude !== null && !(latitude === 0 && longitude === 0);
+  return {
+    latitude: valido ? latitude : null,
+    longitude: valido ? longitude : null,
+    heading: num(loc.heading),
+    speed: num(loc.speed),
+  };
+}
+
 type ParadasResultado =
-  | { ok: true; paradas: number }
+  | { ok: true; paradas: number; posicao?: 'gravada' | null }
   | { ok: false; erro: string; mensagem: string };
 
 // Upsert order to database (for importing orders not yet in DB)
