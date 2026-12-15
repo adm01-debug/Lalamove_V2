@@ -18,6 +18,7 @@ import {
   type WebhookLookupClient,
 } from "./webhook.ts";
 import { resolveDestino } from "./resolveDestino.ts";
+import { TIMEOUT_CURTO_MS, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -188,6 +189,9 @@ async function testEmail(message: string, alertType: string, recipients?: string
           </div>
         `,
       }),
+      // Item 776: prazo. Provedor que aceita a conexao e nao responde prendia a
+      // tela de teste ate o limite da plataforma.
+      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
     });
 
     if (response.ok) {
@@ -219,6 +223,7 @@ async function testSlack(message: string, channels?: string[]): Promise<{ succes
         text: message,
         channel: channels?.[0] || undefined,
       }),
+      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
     });
 
     if (response.ok) {
@@ -295,6 +300,7 @@ async function testN8N(
         timestamp: new Date().toISOString(),
         isTest: true,
       }),
+      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
     });
 
     if (response.ok) {

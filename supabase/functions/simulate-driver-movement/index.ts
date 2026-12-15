@@ -10,6 +10,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -279,7 +280,10 @@ serve(async (req) => {
         headers: {
           'Authorization': `Bearer ${supabaseKey}`,
           'Content-Type': 'application/json'
-        }
+        },
+        // Item 776: sem prazo, a funcao do outro lado travada prende a rodada
+        // inteira de posicoes (o lote vale mais que o alerta da rodada).
+        signal: AbortSignal.timeout(TIMEOUT_CURTO_MS),
       });
       const alertsResult = await alertsResponse.json();
       console.log('Alerts check result:', alertsResult);
