@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 /**
  * UX-127: o estado e comparado com o valor inicial — o mesmo objeto usado por
@@ -28,51 +29,61 @@ export function useGuardDeSaida(sujo: boolean): void {
   }, [sujo]);
 }
 
-/** Item 278 / UX-125: quantas telas abertas ainda tem dado nao salvo. */
-const CtxBloqueio = createContext<{
+/** Item 278 / UX-125: telas abertas que ainda tem dado nao salvo. */
+const CtxBloqueio = createContext<ContextoBloqueio | null>(null);
+
+export interface ContextoBloqueio {
   marcar: (sujo: boolean) => void;
-  aoDescartar: { current: (() => void) | null };
-} | null>(null);
+  descartar: { current: (() => void) | null };
+}
 
 export interface BloqueioDeSaida {
-  /** Quantas telas da arvore declararam dado nao salvo (0 = pode sair). */
-  sujas: number;
-  /** Seguro para chamar de dentro do efeito: so muda o registro. */
-  marcar: (sujo: boolean) => void;
-  /** O que fazer se o usuario decidir descartar. */
-  guardarDescarte: (aoDescartar: () => void) => void;
+  /** `true` se algo na tela ainda pode se perder. */
+  pendente: boolean;
+  /** Descarta o que esta na tela (o mesmo "Descartar" do aviso). */
+  descartar: () => void;
 }
 
 /**
- * Item 278 / UX-125: a tela informa que tem alteracao pendente e registra como
- * descarta-la. Quem pergunta ao usuario e a `Sidebar`, porque `BrowserRouter`
- * nao intercepta navegacao — so o link e que pode.
+ * Item 278 / UX-125 / UX-126: a tela diz que tem alteracao pendente e como
+ * descarta-la. Quem pergunta ao usuario e a `Sidebar`: com `BrowserRouter`,
+ * `useBlocker` nao intercepta troca de rota — so o proprio link pode.
  */
 export function useBloqueioDeSaida(
   sujo: boolean,
-  aoDescartar?: () => void,
+  aoDescartar: () => void,
+  destinoAoDescartar?: string,
 ): BloqueioDeSaida {
   const ctx = useContext(CtxBloqueio);
   const marcar = ctx?.marcar;
-  const slot = ctx?.aoDescartar;
+  const descartar = ctx?.descartar;
+  const navigate = useNavigate();
+
   useEffect(() => {
-    if (!marcar) return;
-    if (!sujo) return;
-    marcar(true);
-    return () => marcar(false);
+    if (!sujo || !marcar) return;
+    return marcar(true);
   }, [sujo, marcar]);
-  // Sem deps: a funcao muda a cada render e precisa ser a mais fresca na hora
-  // do clique (o formulario pode ter mudado desde que ficou sujo).
+
+  // Sem lista de dependencias de proposito: o formulario pode ter mudado desde
+  // que ficou sujo e o clique tem que descartar o que esta na tela agora.
   useEffect(() => {
-    if (!slot) return;
-    if (!sujo || !aoDescartar) {
-      slot.current = null;
-      return;
-    }
-    slot.current = aoDescartar;
-    return () => { slot.current = null; };
+    if (!descartar) return;
+    descartar.current = sujo
+      ? () => {
+        aoDescartar();
+        if (destinoAoDescartar) navigate(destinoAoDescartar);
+      }
+      : null;
+    return () => { descartar.current = null; };
   });
-  return { sujas: 0, marcar: marcar ?? (() => {}), guardarDescarte: () => {} };
+
+  return {
+    pendente: sujo,
+    descartar: () => {
+      aoDescartar();
+      if (destinoAoDescartar) navigate(destinoAoDescartar);
+    },
+  };
 }
 
 export { CtxBloqueio };
