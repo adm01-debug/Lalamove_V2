@@ -23,6 +23,14 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
     expect(hook).toContain('export const useRetryJob');
   });
 
+  it('o retry chama a RPC do painel, nao a do job-worker', () => {
+    // mark_job_failed so aceita status PROCESSING/PENDING e tem EXECUTE revogado
+    // de authenticated: com ela o botao (renderizado para FAILED) nunca funcionava.
+    expect(hook).toContain("supabase.rpc('retry_job'");
+    expect(hook).not.toContain("supabase.rpc('mark_job_failed'");
+    expect(page).toContain("job.status === 'FAILED'");
+  });
+
   it('a assinatura de processQueue nao promete contagem que nao mede', () => {
     expect(hook).not.toContain('return { processed: 0, errors: 0 };');
   });
