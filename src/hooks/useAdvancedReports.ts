@@ -5,6 +5,7 @@ import { useRegionResolution, type Coord } from '@/hooks/useRegionResolver';
 import { DEFAULT_FILTERS, type AdvancedReportFilters, type OrderRow } from './advancedReports/tipos';
 import { fetchPeriodRange } from './advancedReports/fetchPeriodRange';
 import { fetchPerformance } from './advancedReports/fetchPerformance';
+import type { ComparisonSummary, PerformanceSummary } from './advancedReports/tipos';
 import {
   buildComparison,
   buildCostSummary,

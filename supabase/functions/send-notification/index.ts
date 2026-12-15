@@ -56,7 +56,11 @@ import {
 
 import { corsFor } from "../_shared/cors.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
-import { escalacaoAutorizada, isServiceRoleCaller, skipDedupAutorizado } from "./escalation.ts";
+import {
+  escalacaoAutorizada,
+  isServiceRoleCaller,
+  skipDedupAutorizado,
+} from "./escalation.ts";
 import { aplicarNomeDoContato } from "./quiet-hours-payload.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { remetenteObrigatorio } from "../_shared/emailSender.ts";
