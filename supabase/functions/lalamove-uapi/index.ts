@@ -28,6 +28,7 @@ import {
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
 
 const UAPI_BASE_URL = 'https://br-uapi.lalamove.com/index.php';
 const HCOUNTRY = '20000';
@@ -237,20 +238,44 @@ async function uapiRequest(
 
   logger.log(`UAPI Request: ${method}`);
 
-  const response = await fetchComTimeout(url, {
-    method: 'POST',
-    headers: UAPI_HEADERS,
-    body,
-    signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
-  });
+  // Item 803: carteira, extrato e cupons saem por aqui e nao deixavam rastro
+  // no painel de telemetria (so o gateway gravava).
+  const startedAt = Date.now();
+  try {
+    const response = await fetchComTimeout(url, {
+      method: 'POST',
+      headers: UAPI_HEADERS,
+      body,
+      signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
+    });
 
-  const result = await response.json();
-  
-  if (result.ret !== 0) {
-    logger.error(`UAPI ${method} error:`, result);
+    const result = await response.json();
+
+    if (result.ret !== 0) {
+      logger.error(`UAPI ${method} error:`, result);
+    }
+
+    recordQueryTelemetry({
+      operation: 'lalamove_uapi',
+      tableName: 'lalamove_uapi',
+      action: method,
+      durationMs: Date.now() - startedAt,
+      status: result.ret === 0 ? response.status : 400,
+      errorMessage: result.ret === 0 ? null : `ret ${result.ret}${result.msg ? `: ${result.msg}` : ''}`,
+    });
+
+    return result;
+  } catch (err) {
+    recordQueryTelemetry({
+      operation: 'lalamove_uapi',
+      tableName: 'lalamove_uapi',
+      action: method,
+      durationMs: Date.now() - startedAt,
+      status: 500,
+      errorMessage: err instanceof Error ? err.message : String(err),
+    });
+    throw err;
   }
-
-  return result;
 }
 
 // Ações cujo resultado pode ser servido do snapshot coletado por navegador
