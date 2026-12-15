@@ -1,13 +1,14 @@
 import { logger } from '@/utils/logger';
+import { NOTIFICATION_TYPES } from './notificationTypes';
 
-interface TypePreferences {
+export interface TypePreferences {
   [typeId: string]: boolean;
 }
 
 
-const TYPE_PREFS_KEY = 'notification_type_preferences';
+export const TYPE_PREFS_KEY = 'notification_type_preferences';
 
-const getTypePreferences = (): TypePreferences => {
+export const getTypePreferences = (): TypePreferences => {
   try {
     const stored = localStorage.getItem(TYPE_PREFS_KEY);
     if (stored) return JSON.parse(stored);
@@ -21,7 +22,7 @@ const getTypePreferences = (): TypePreferences => {
   return defaults;
 };
 
-const saveTypePreferences = (prefs: TypePreferences) => {
+export const saveTypePreferences = (prefs: TypePreferences) => {
   localStorage.setItem(TYPE_PREFS_KEY, JSON.stringify(prefs));
 };
 

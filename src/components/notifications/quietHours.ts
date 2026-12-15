@@ -1,18 +1,14 @@
 import { logger } from '@/utils/logger';
 
-const QUIET_HOURS_KEY = 'notification_quiet_hours';
+export const QUIET_HOURS_KEY = 'notification_quiet_hours';
 
-interface QuietHours {
+export interface QuietHours {
   enabled: boolean;
   startHour: number;
   endHour: number;
 }
 
-interface TypePreferences {
-  [typeId: string]: boolean;
-}
-
-const getQuietHours = (): QuietHours => {
+export const getQuietHours = (): QuietHours => {
   try {
     const stored = localStorage.getItem(QUIET_HOURS_KEY);
     if (stored) return JSON.parse(stored);
@@ -22,7 +18,7 @@ const getQuietHours = (): QuietHours => {
   return { enabled: false, startHour: 22, endHour: 7 };
 };
 
-const saveQuietHours = (hours: QuietHours) => {
+export const saveQuietHours = (hours: QuietHours) => {
   localStorage.setItem(QUIET_HOURS_KEY, JSON.stringify(hours));
 };
 

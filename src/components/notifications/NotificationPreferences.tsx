@@ -1,4 +1,3 @@
-import { logger } from '@/utils/logger';
 import { useState, useEffect } from 'react';
 import {
   Bell,
@@ -7,9 +6,6 @@ import {
   Volume2,
   VolumeX,
   Settings,
-  AlertTriangle,
-  AlertCircle,
-  Info,
   Clock,
   Moon,
   Sun,
@@ -34,43 +30,9 @@ import { useSoundSettings } from '@/hooks/useSoundSettings';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { SoundSettingsPanel } from './SoundSettingsPanel';
 
-const NOTIFICATION_TYPES = [
-  {
-    id: 'approval_request',
-    label: 'Solicitações de Aprovação',
-    description: 'Novas solicitações de aprovação de motoristas',
-    icon: AlertCircle,
-    defaultEnabled: true,
-  },
-  {
-    id: 'critical_alert',
-    label: 'Alertas Críticos',
-    description: 'Alertas de segurança e incidentes graves',
-    icon: AlertTriangle,
-    defaultEnabled: true,
-  },
-  {
-    id: 'driver_update',
-    label: 'Atualizações de Motoristas',
-    description: 'Mudanças de status e avaliações',
-    icon: Bell,
-    defaultEnabled: true,
-  },
-  {
-    id: 'order_status',
-    label: 'Status de Pedidos',
-    description: 'Atualizações de entregas em andamento',
-    icon: Info,
-    defaultEnabled: false,
-  },
-  {
-    id: 'system_notification',
-    label: 'Notificações do Sistema',
-    description: 'Manutenção e atualizações do sistema',
-    icon: Settings,
-    defaultEnabled: false,
-  },
-];
+import { NOTIFICATION_TYPES } from './notificationTypes';
+import type { QuietHours } from './quietHours';
+import type { TypePreferences } from './typePreferences';
 
 export { isInQuietHours } from './quietHours';
 export { isTypeEnabled } from './typePreferences';
