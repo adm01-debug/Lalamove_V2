@@ -25,7 +25,7 @@ import {
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
-import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
+import { useBloqueioDeSaida, useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 
 // FIELD_OPTIONS/OPERATOR_OPTIONS vêm de RiskRulesPage.dialogs (fonte única):
 // redeclarar aqui sombreava o import e deixava a tela e o formulário divergirem.
@@ -60,6 +60,12 @@ export function RiskRulesPage() {
   // UX-127: fecha o dialogo avisando quando ha dado digitado nao salvo.
   const sujo = useDirtyTracker(formData, initialFormData);
   useGuardDeSaida(sujo && isDialogOpen);
+  // Item 278: sair pelo menu com a regra em edicao tambem pede confirmacao.
+  useBloqueioDeSaida(sujo && isDialogOpen, () => {
+    setConfirmarDescarte(false);
+    setIsDialogOpen(false);
+    setFormData(initialFormData);
+  });
 
   const pedirFechamento = () => {
     if (sujo) {
