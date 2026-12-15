@@ -25,7 +25,11 @@ describe('payloads do formulario de notificacao (etapa 43)', () => {
   });
 
   it('todos os canais que o hook de teste usa existem no enum do contrato', () => {
+<<<<<<< HEAD
     const canais = ['whatsapp', 'email', 'slack', 'bitrix24', 'zapp_grupo', 'n8n'] as const;
+=======
+    const canais = ['whatsapp', 'email', 'slack', 'n8n'] as const;
+>>>>>>> origin/main
     for (const channel of canais) {
       expect(
         aceita(payloadTestNotification({ channel, alertType: 'TESTE_PAINEL' })),

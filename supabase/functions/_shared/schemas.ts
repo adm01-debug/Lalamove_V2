@@ -66,7 +66,11 @@ const sendNotificationV1 = z.object({
 
 const sendNotificationV2 = sendNotificationV1.extend({
   channels: z
+<<<<<<< HEAD
     .array(z.enum(["whatsapp", "email", "slack", "bitrix24", "n8n", "zapp_grupo"]))
+=======
+    .array(z.enum(["whatsapp", "email", "slack", "n8n"]))
+>>>>>>> origin/main
     .optional(),
   // Etapa 66: destinatários do pedido no corpo (o v1 só aceitava via
   // `metadata.recipients`). São **unidos** aos de `alert_configurations`,
@@ -143,7 +147,11 @@ const checkExternalApiV2 = checkExternalApiV1;
 // ── test-notification ────────────────────────────────────────────────────────
 
 const testNotificationV1 = z.object({
+<<<<<<< HEAD
   channel: z.enum(["whatsapp", "email", "slack", "bitrix24", "n8n", "zapp_grupo"]),
+=======
+  channel: z.enum(["whatsapp", "email", "slack", "n8n"]),
+>>>>>>> origin/main
   alertType: z.string().min(1, "alertType é obrigatório"),
   recipients: z.array(z.string()).optional(),
   webhookUrl: z.string().url().optional(),

@@ -87,7 +87,6 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
       sms: 'notify_sms',
       email: 'notify_email',
       slack: 'notify_slack',
-      bitrix24: 'notify_bitrix24_task',
       n8n: 'notify_n8n_webhook',
       zapp_grupo: 'notify_zapp_group',
     };
@@ -216,11 +215,6 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     { key: 'sms', enabled: config.notify_sms, recipients: config.sms_numbers },
     { key: 'email', enabled: config.notify_email, recipients: config.email_addresses },
     { key: 'slack', enabled: config.notify_slack, recipients: config.slack_channels },
-    {
-      key: 'bitrix24',
-      enabled: config.notify_bitrix24_task,
-      recipients: config.bitrix24_user_ids?.map(String),
-    },
     {
       key: 'n8n',
       enabled: config.notify_n8n_webhook,

@@ -9,7 +9,6 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
-import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
 import {
   escapeHtml,
   missingTemplateVars,
@@ -571,8 +570,11 @@ serve(async (req) => {
       sms: "notify_sms",
       email: "notify_email",
       slack: "notify_slack",
+<<<<<<< HEAD
       bitrix24: "notify_bitrix24_task",
       zapp_grupo: "notify_zapp_group",
+=======
+>>>>>>> origin/main
       n8n: "notify_n8n_webhook",
     };
     // A channel is "explicitly disabled" when configs exist for this alert type
@@ -885,10 +887,13 @@ serve(async (req) => {
         email_addresses?: string[];
         notify_slack?: boolean;
         slack_channels?: string[];
+<<<<<<< HEAD
         notify_bitrix24_task?: boolean;
         bitrix24_user_ids?: number[];
         notify_zapp_group?: boolean;
         zapp_group_jids?: string[];
+=======
+>>>>>>> origin/main
         notify_n8n_webhook?: boolean;
         n8n_webhook_url?: string;
         escalation_email_addresses?: string[];
@@ -1060,6 +1065,7 @@ serve(async (req) => {
         }
       }
 
+<<<<<<< HEAD
       // Grupos de trabalho do WhatsApp (regra do dono, 14/12/2026: aviso a
       // colaborador sai no contato e aviso a equipe sai no grupo, ambos pelo
       // Zapp). Substitui o Bitrix24 como canal de mensagem; `notify_bitrix24_task`
@@ -1133,6 +1139,11 @@ serve(async (req) => {
           anySucceeded = anySucceeded || result.success;
         }
       }
+=======
+      // Bitrix24 saiu do despacho: aviso a colaborador interno e mensagem de
+      // WhatsApp, entregue pelo Zapp Web V2 (`_shared/channels/zapp.ts`), nao
+      // tarefa no CRM. Ver PR de canal zapp.
+>>>>>>> origin/main
 
       // N8N Webhook
       if (cfg.notify_n8n_webhook && cfg.n8n_webhook_url) {
@@ -1156,15 +1167,14 @@ serve(async (req) => {
       const needFallback = deliveredCount === 0 && suppressedCount === 0;
       if (needFallback && cfg.fallback_channel) {
         const fallbackRecipients = cfg.fallback_recipients ?? [];
-        // O CHECK de fallback_channel aceita 'bitrix24' (migration 20260712221144),
-        // mas o Bitrix24 precisa de bitrix24_user_ids numericos, nao de um
-        // destinatario em texto: `dispatch` cairia no default com
-        // "Unsupported channel". Recusa aqui, com motivo, e registra em alerts_sent
-        // para o alerta nao sumir sem rastro.
+        // O CHECK de fallback_channel ainda aceita 'bitrix24' (migration
+        // 20260712221144), mas o canal Bitrix24 saiu do despacho: aviso interno
+        // agora e WhatsApp pelo Zapp Web V2. Recusa aqui, com motivo, e registra
+        // em alerts_sent para o alerta nao sumir sem rastro.
         if (!isFallbackChannelSuportado(cfg.fallback_channel)) {
           logger.error(
             `[Notification] fallback_channel '${cfg.fallback_channel}' nao e valido como canal de contingencia ` +
-              `(use notify_bitrix24_task + bitrix24_user_ids); nenhum fallback enviado`,
+              `(use WhatsApp via Zapp: notify_whatsapp + whatsapp_numbers); nenhum fallback enviado`,
           );
           await recordNotificationLog(
             supabase,
@@ -1679,6 +1689,7 @@ async function sendSlack(
   }
 }
 
+<<<<<<< HEAD
 // Bitrix24 — credencial do portal
 /**
  * Token mais recente do portal. Devolve `null` quando o Bitrix não está
@@ -1783,6 +1794,8 @@ async function sendBitrix24Task(
   }
 }
 
+=======
+>>>>>>> origin/main
 // N8N Webhook
 async function sendN8NWebhook(
   webhookUrl: string,
