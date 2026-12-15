@@ -1,9 +1,10 @@
-import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useRef, useCallback, useState, useMemo } from 'react';
 import { Loader2, Package, Users, AlertTriangle, Map, Settings, FileText, ClipboardCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { Sidebar } from '@/components/layout/Sidebar';
-import { SaidaProtegidaProvider, useSaidaProtegida } from '@/components/layout/saida-protegida';
+import { SaidaProtegidaProvider } from '@/components/layout/saida-protegida';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { MobileSidebar } from '@/components/layout/MobileSidebar';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Header } from '@/components/layout/Header';
@@ -79,7 +80,6 @@ export function tituloDaPagina(pathname: string): { title: string; subtitle?: st
 function AppLayoutInterno() {
   const { user, loading } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
   // Item 278: troca de tela passa pelo provider, que pergunta antes de
   // descartar formulario nao salvo.
   const { sairPara } = useSaidaProtegida();
@@ -192,7 +192,7 @@ function AppLayoutInterno() {
         ...(action.variant && { variant: action.variant }),
         ...(action.badgeKey && { badge: badgeCounts[action.badgeKey] }),
       }));
-  }, [location.pathname, navigate, sairPara, badgeCounts]);
+  }, [location.pathname, sairPara, badgeCounts, allActions]);
 
   const fabActions = getContextualActions();
 
@@ -264,7 +264,7 @@ function AppLayoutInterno() {
         fabRef.current?.close();
       }
     }
-  }, [fabOpen, fabActions, gKeyPressed, navigate, navigationShortcuts]);
+  }, [fabOpen, fabActions, gKeyPressed, navigationShortcuts, announce, sairPara]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
