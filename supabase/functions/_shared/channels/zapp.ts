@@ -122,9 +122,7 @@ const DEFAULT_TIMEOUT_MS = 15_000;
 /** TTL padrão de entrega: alerta de pedido não serve depois de 30 min. */
 const DEFAULT_TTL_MINUTES = 30;
 
-import { isWhatsAppGroupJid } from "../phone.ts";
 
-export { isWhatsAppGroupJid };
 
 /**
  * Normaliza para dígitos, como o Evolution faz hoje. O número de destino do Zapp
