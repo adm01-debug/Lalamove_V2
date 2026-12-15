@@ -13,6 +13,7 @@ function Sonda() {
       <span data-testid="previous">{previous ?? 'nenhum'}</span>
       <span data-testid="historico">{historico.join('|')}</span>
       <button type="button" onClick={() => navigate('/orders')}>ir-pedidos</button>
+      <button type="button" onClick={() => navigate('/orders?status=pendente&page=2')}>ir-pedidos-filtrados</button>
       <button type="button" onClick={() => navigate('/reports/advanced')}>ir-relatorio</button>
       <button type="button" onClick={() => navigate('/dashboard', { replace: true })}>ir-replace</button>
     </div>
@@ -60,6 +61,12 @@ describe('useNavigationHistory (UX-012 / UX-021)', () => {
     expect(screen.getByTestId('previous').textContent).toBe('nenhum');
   });
 
+  it('UX-034: guarda a URL com filtros para o Voltar devolver a mesma consulta', () => {
+    montar('/');
+    act(() => screen.getByText('ir-pedidos-filtrados').click());
+    expect(screen.getByTestId('historico').textContent).toBe('/|/orders?status=pendente&page=2');
+  });
+
   it('fora do provider devolve estado vazio em vez de quebrar', () => {
     render(<Sonda />, { wrapper: MemoryRouter });
     expect(screen.getByTestId('previous').textContent).toBe('nenhum');
@@ -83,5 +90,13 @@ describe('destinoDeVoltar (U1)', () => {
 
   it('nao devolve caminho inexistente para rota publica', () => {
     expect(destinoDeVoltar('/login', null)).toBe('/');
+  });
+
+  it('UX-034: mesma tela com outros filtros nao vira destino de Voltar', () => {
+    expect(destinoDeVoltar('/orders', '/orders?status=pendente')).toBe('/');
+  });
+
+  it('UX-034: Voltar devolve a URL anterior com os filtros aplicados', () => {
+    expect(destinoDeVoltar('/orders', '/dashboard?periodo=7d')).toBe('/dashboard?periodo=7d');
   });
 });

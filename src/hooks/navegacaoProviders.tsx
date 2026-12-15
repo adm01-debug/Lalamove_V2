@@ -9,7 +9,11 @@ import {
 } from '@/hooks/navegacao';
 
 export function NavigationHistoryProvider({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
+  // UX-034: empilha a URL inteira (caminho + filtros), senao o Voltar devolvia a
+  // tela sem os filtros que o dono tinha aplicado. `navegacao.ts` recorta o
+  // caminho de cada entrada pela chave de rota para comparar hierarquia.
+  const { pathname, search } = useLocation();
+  const navegacao = `${pathname}${search}`;
   const navigationType = useNavigationType();
   const [historico, setHistorico] = useState<string[]>([]);
 
@@ -20,12 +24,12 @@ export function NavigationHistoryProvider({ children }: { children: ReactNode })
       // POP = botao Voltar/Avancar do navegador: desfaz a ultima entrada antes de
       // empilhar o destino, senao a pilha cresceria andando para tras.
       // REPLACE troca a tela atual sem criar nivel novo.
-      if (base[base.length - 1] === pathname) return base;
+      if (base[base.length - 1] === navegacao) return base;
       if (navigationType === 'POP' && base.length > 1) base = base.slice(0, -1);
       if (navigationType === 'REPLACE' && base.length > 0) base = base.slice(0, -1);
-      return [...base, pathname].slice(-MAX_HISTORICO);
+      return [...base, navegacao].slice(-MAX_HISTORICO);
     });
-  }, [pathname, navigationType]);
+  }, [navegacao, navigationType]);
 
   const value = useMemo<NavigationHistory>(
     () => (historico.length > 1 ? [historico[historico.length - 2], historico] : [null, historico]),
