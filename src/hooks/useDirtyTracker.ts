@@ -61,7 +61,10 @@ export function useBloqueioDeSaida(
 
   useEffect(() => {
     if (!sujo || !marcar) return;
-    return marcar(true);
+    marcar(true);
+    // Desmarcar no cleanup: a tela deixou de estar suja (salvou, resetou) ou
+    // desmontou. Sem isso o contador do provider so cresceria.
+    return () => marcar(false);
   }, [sujo, marcar]);
 
   // Sem lista de dependencias de proposito: o formulario pode ter mudado desde
