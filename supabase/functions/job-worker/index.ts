@@ -1262,6 +1262,18 @@ async function processEtaRefresh(supabase: any, payload: any): Promise<any> {
 // PROCESSADOR PRINCIPAL
 // ============================================================================
 
+/**
+ * Texto de erro seguro para o corpo da resposta (item 771).
+ *
+ * Erro previsto do job (`JobError`) tem mensagem escrita para o operador; os
+ * demais viram texto generico, porque `message` de provedor/SDK expoe caminho
+ * de arquivo e nome de tabela.
+ */
+function erroPublico(error: unknown): string {
+  if (error instanceof Error && error.name === "JobError") return error.message;
+  return "Job falhou (detalhe no log interno)";
+}
+
 async function processJob(jobPayload: JobPayload): Promise<JobResult> {
   const startTime = Date.now();
   const supabase = createSupabaseClient();
@@ -1379,10 +1391,12 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
       p_error_stack: errorStack
     });
     
+    // Item 771: mensagem e pilha cruas ficam no log interno, nao no corpo da
+    // resposta - a edge e chamada por quem esta logado, e `error.message` de
+    // provedor carrega caminho de arquivo e detalhe de implementacao.
     return {
       success: false,
-      error: errorMessage,
-      stack: errorStack,
+      error: erroPublico(error),
       duration_ms: duration
     };
   }

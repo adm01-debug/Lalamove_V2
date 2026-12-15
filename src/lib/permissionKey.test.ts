@@ -30,6 +30,14 @@ describe('permissionKey / parsePermissionKey (A-041)', () => {
     expect(permissionKey('manager', UUID)).not.toBe(permissionKey('viewer', UUID));
   });
 
+  it('o separador nao pode aparecer no UUID (senao o parse trunca)', () => {
+    const key = permissionKey('manager', UUID);
+    // era '-': split('-')[1] devolvia '550e8400' e o insert ia com id invalido
+    expect(key.split('-')[1]).not.toBe(UUID);
+    expect(key.startsWith('manager-')).toBe(false);
+    expect(parsePermissionKey(key)?.permissionId).toBe(UUID);
+  });
+
   it('rejeita chave malformada em vez de gravar com papel errado', () => {
     expect(parsePermissionKey('semseparador')).toBeNull();
     expect(parsePermissionKey('|550e8400')).toBeNull();

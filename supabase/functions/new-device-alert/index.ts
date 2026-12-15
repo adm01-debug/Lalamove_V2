@@ -21,6 +21,7 @@ import { resolveResendKey } from "../_shared/resend-key.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
+import { REMETENTE_SEGURANCA_ENV, remetenteObrigatorio } from "../_shared/emailSender.ts";
 interface NewDeviceAlertRequest {
   userId: string;
   userEmail: string;
@@ -307,7 +308,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     try {
       const emailResponse = await resend.emails.send({
-        from: "Lalamove Guardian <onboarding@resend.dev>",
+        from: remetenteObrigatorio(REMETENTE_SEGURANCA_ENV),
         to: [userEmail],
         subject: "🔐 Alerta: Novo dispositivo detectado na sua conta",
         html: emailHtml,

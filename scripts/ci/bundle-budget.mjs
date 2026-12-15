@@ -74,7 +74,11 @@ export function measure(distDir, html) {
   const js = size(assets.js);
   const css = size(assets.css);
   const sum = (items) => items.reduce((total, item) => total + item.kb, 0);
-  const allAssets = allAssetFiles(distDir).map(({ file, href }) => ({
+  // So `dist/assets`: varrer `distDir` inteiro somava `index.html` (e qualque
+  // coisa que o Vite deixasse na raiz) numa metrica que se chama "assets",
+  // inflando o total e reprovando PRs por arquivos que nao sao bundle.
+  const assetsDir = path.join(distDir, "assets");
+  const allAssets = allAssetFiles(assetsDir).map(({ file, href }) => ({
     href,
     gzipKB: gzipKB(readFileSync(file)),
   }));

@@ -43,7 +43,12 @@ import {
 } from "../_shared/messaging/router.ts";
 
 import { buildClientMessageId, buildCorrelation } from "./message-id.ts";
-import { isWhatsAppGroupJid, maskPhone, normalizePhone } from "../_shared/phone.ts";
+import {
+  isWhatsAppGroupJid,
+  maskPhone,
+  normalizeGroupJid,
+  normalizePhone,
+} from "../_shared/phone.ts";
 import {
   normalizeRecipients,
   resolveChannelDestination,
@@ -58,8 +63,45 @@ import {
 
 import { corsFor } from "../_shared/cors.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
-import { escalacaoAutorizada, isServiceRoleCaller } from "./escalation.ts";
+import { escalacaoAutorizada, isServiceRoleCaller, skipDedupAutorizado } from "./escalation.ts";
+import {
+  aplicarNomeDoContato,
+  payloadDoReenvio,
+} from "./quiet-hours-payload.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { remetenteObrigatorio } from "../_shared/emailSender.ts";
+
+/**
+ * Nome do contato do pedido para o reenvio noturno (item 763).
+ *
+ * `geo_evaluate_tracking` (20261122130100:484-492) monta `metadata.recipients[0].name`
+ * com `pickup_contact_name`/`supplier_contact` (coleta) ou o nome da parada
+ * (entrega). O reenvio passa a recompor esse nome a partir do banco em vez de
+ * confiar no que o chamador mandou.
+ */
+async function nomeDoContatoDoPedido(
+  // `createClient` devolve SupabaseClient<any, "public">; anotar o tipo exato
+  // quebraria o check (schema "public" nao cabe em `never`).
+  supabase: { from: ReturnType<typeof createClient>["from"] },
+  metadata: Record<string, unknown> | null | undefined,
+): Promise<string | null> {
+  const md = (metadata ?? {}) as Record<string, unknown>;
+  const ref = typeof md.order_ref === "string" ? md.order_ref.trim() : "";
+  if (!ref) return null;
+
+  const { data: pedido } = await supabase
+    .from("lalamove_orders")
+    .select("pickup_contact_name, supplier_contact")
+    .eq("lalamove_id", ref)
+    .maybeSingle();
+  if (!pedido) return null;
+  const campos = pedido as Record<string, unknown>;
+  for (const campo of ["pickup_contact_name", "supplier_contact"]) {
+    const valor = campos[campo];
+    if (typeof valor === "string" && valor.trim()) return valor.trim();
+  }
+  return null;
+}
 
 /** Arredonda o resultado de um envio para o status persistido em `order_geo_events`. */
 function geoDeliveryStatus(results: Array<{ success: boolean }>): string {
@@ -159,6 +201,17 @@ serve(async (req) => {
       );
     }
 
+    // Item 16: `skip_dedup` tambem pula a deduplicacao, entao vale a mesma
+    // regra da escalacao — so o chamador de servico. Pedido de sessao comum e
+    // ignorado (o alerta segue com dedup normal em vez de virar 403: quem ja
+    // mandava alerta continua mandando, sem poder repetir).
+    const furaDedup = skipDedupAutorizado(extra.skip_dedup, req);
+    if (extra.skip_dedup === true && !furaDedup) {
+      logger.warn(
+        "[Notification] skip_dedup ignorado: chamador nao e service_role",
+      );
+    }
+
     logger.log(
       `[Notification] Sending ${severity} alert: ${type}${
         isEscalation ? " (ESCALATION)" : ""
@@ -167,7 +220,7 @@ serve(async (req) => {
 
     // ── Deduplication ──────────────────────────────────────────────────────
     // Escalations always bypass dedup (they are intentional re-sends).
-    if (!isEscalation && extra.skip_dedup !== true) {
+    if (!isEscalation && !furaDedup) {
       // Etapa 94: evento de rastreio nao leva a severidade na chave — o ETA
       // oscila entre WARNING e CRITICAL a cada atualizacao de posicao e cada
       // oscilacao abria uma mensagem nova para o mesmo pedido.
@@ -225,12 +278,29 @@ serve(async (req) => {
       const quietHours = await loadQuietHours(supabase);
       if (quietHours && !isWithinQuietHours(new Date(), quietHours)) {
         const runAt = nextAllowedTime(new Date(), quietHours);
+        const chamadorDeServico = isServiceRoleCaller(req);
+        // Item 763 (segunda parte): o nome do contato em metadata.recipients[0]
+        // e escrita do chamador e viaja no reenvio como service_role. Quando o
+        // chamador nao e servico, o nome vem do pedido no banco.
+        const nomeDoContato = chamadorDeServico
+          ? null
+          : await nomeDoContatoDoPedido(supabase, metadata);
+        const payload = payloadDoReenvio(
+          validation.data as Record<string, unknown>,
+          metadata as Record<string, unknown>,
+          chamadorDeServico,
+        );
+        if (!chamadorDeServico) {
+          aplicarNomeDoContato(payload, nomeDoContato);
+        }
         const { error: deferError } = await supabase.from("job_queue").insert({
           type: "notification",
           // Repassa o corpo validado inteiro: remontar campo a campo perdia
           // `recipients` (contrato v2), `dedup_key`, `skip_dedup` e `channels`,
           // então o aviso reenfileirado saía só para os destinatários fixos.
-          payload: { ...validation.data, metadata },
+          // Item 763: o worker reenvia como `service_role`, então `recipients`
+          // ad-hoc de chamador comum não podem viajar no payload.
+          payload,
           priority: 3,
           max_attempts: 3,
           dedup_key: `deferred:${alert_id}`,
@@ -336,6 +406,7 @@ serve(async (req) => {
       recipient: string,
       effectiveMessage: string = message,
       role: string = "recipient",
+      extra?: { collaboratorEmail?: string | null },
     ): Promise<{ success: boolean; error?: string }> => {
       // Etapa 174: o opt-out mora aqui, no ponto unico de saida — nao nos laços
       // de destinatario. O laço de `fallback_recipients` chama `dispatch` por
@@ -343,7 +414,7 @@ serve(async (req) => {
       // continuava sendo avisado pelo canal de contingencia (exposicao de LGPD).
       // Etapa 236: todo desfecho (inclusive supressao) passa por aqui.
       try {
-        const r = await dispatchUnaccounted(channel, recipient, effectiveMessage, role);
+        const r = await dispatchUnaccounted(channel, recipient, effectiveMessage, role, extra);
         acct(r.success, r.error);
         return r;
       } catch (e) {
@@ -357,6 +428,7 @@ serve(async (req) => {
       recipient: string,
       effectiveMessage: string,
       role: string = "recipient",
+      extra?: { collaboratorEmail?: string | null },
     ): Promise<{ success: boolean; error?: string }> => {
       const isGroupDestination = channel === "whatsapp" && isWhatsAppGroupJid(recipient);
       if (!isGroupDestination && (channel === "whatsapp" || channel === "sms")) {
@@ -414,11 +486,15 @@ serve(async (req) => {
                 event: type,
                 role,
                 phone: recipient,
+                alertId: alert_id,
               }),
               correlation: buildCorrelation(
                 { orderId: order_id, event: type, role, phone: recipient },
                 "whatsapp",
               ),
+              ...(extra?.collaboratorEmail
+                ? { collaboratorEmail: extra.collaboratorEmail }
+                : {}),
             },
           );
           break;
@@ -467,6 +543,7 @@ serve(async (req) => {
                 event: type,
                 role,
                 phone: recipient,
+                alertId: alert_id,
               }),
               correlation: buildCorrelation(
                 { orderId: order_id, event: type, role, phone: recipient },
@@ -946,7 +1023,13 @@ serve(async (req) => {
       // reenviado, e o mesmo destino repetido dentro da própria config também
       // não. Sem isso o contato da coleta podia receber o alerta duas vezes
       // quando estava nos dois lugares.
-      const dispatchIfNew = async (channel: string, rawDestination: string) => {
+      const dispatchIfNew = async (
+        channel: string,
+        rawDestination: string,
+        // E-mail do colaborador: e por ele que a porta do Zapp resolve o contato
+        // no espelho do DP (o telefone e o caminho legado).
+        extra?: { collaboratorEmail?: string | null },
+      ) => {
         anyAttempted = true;
         // Etapa 69: a configuração guarda o telefone como o operador digitou.
         // Antes, o normalizado só servia para dedup e opt-out — o valor cru ia
@@ -1017,6 +1100,7 @@ serve(async (req) => {
           destination,
           effectiveMessage,
           "config",
+          extra,
         );
         anySucceeded = anySucceeded || r.success;
       };
@@ -1082,7 +1166,9 @@ serve(async (req) => {
         }
 
         for (const destino of resolucao.destinos) {
-          await dispatchIfNew("whatsapp", destino.phone);
+          await dispatchIfNew("whatsapp", destino.phone, {
+            collaboratorEmail: destino.email,
+          });
         }
 
         // `recipient_unmapped`: sem telefone em nenhuma fonte, o motivo fica
@@ -1469,7 +1555,12 @@ async function sendZappGroup(
     (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
     `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
-  const result = await zapp.sendGroup(groupId, text, options);
+  // Sem `groupKey` cadastrada a porta roteia pelo JID (`group_jids`), que
+  // precisa ir completo: o operador pode ter colado so o id numerico.
+  const jid = isWhatsAppGroupJid(groupId)
+    ? groupId.trim()
+    : (normalizeGroupJid(groupId) ?? groupId);
+  const result = await zapp.sendGroup(jid, text, options);
   if (result.success) {
     logger.log(
       `[ZappGrupo] Sent to ${groupId}` +
@@ -1579,7 +1670,7 @@ async function sendEmail(
         "Authorization": `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: Deno.env.get("EMAIL_FROM") || "Alertas <noreply@resend.dev>",
+        from: remetenteObrigatorio(),
         to: [email],
         subject: `[${severity}] ${title}`,
         html,

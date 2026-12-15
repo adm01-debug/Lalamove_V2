@@ -68,6 +68,8 @@ JOBQUEUE = '20261122120200_job_queue_system.sql'
 # ETA aponta para a ultima migration que redefine geo_evaluate_tracking.
 # 20261122131000 e apenas a versao original; 20261231120000 traz o vocabulario
 # de status live; testar a antiga esconderia a regra que roda em producao.
+# (A recuperacao #1197 apontava para 20261128230000, que perdeu v_notify_del/
+# v_driver_name — a 20261231120000 e posterior e mantem ambos.)
 ETA = '20261231120000_geo_status_live_vocabulary.sql'
 PROCJOB = '20261231140000_process_job_queue_stale_attempts.sql'
 # Lockout de login (etapa 184): as duas RPCs que o front chama e o reset de sucesso.
@@ -255,6 +257,12 @@ fi
 
 echo "--- geo_functions.test.sql"
 run_sql < "$HERE/geo_functions.test.sql"
+
+# Casos do trigger geo que ficaram sem cobertura na etapa 225 (chegou exige 2
+# ciclos, aviso de entrega ligado/desligado, pedido sem coordenada, geometria
+# de rota e desvio). Ver docs/ci/AUDITORIA_BRANCHES.md, revisao 2026-12-13.
+echo "--- geo_trigger_recuperado.test.sql (geometria de rota e desvio)"
+run_sql < "$HERE/geo_trigger_recuperado.test.sql"
 
 # Retry manual da Fila de Jobs (retry_job). Roda aqui porque reaproveita o
 # Postgres descartavel e as tabelas de 00_stubs.sql.
