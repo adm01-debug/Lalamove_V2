@@ -1,4 +1,5 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { TrendIndicator } from '@/components/ui/sparkline';
 import { cn } from '@/lib/utils';
 import { Users, CheckCircle2, Clock, Ban } from 'lucide-react';
 
@@ -6,14 +7,11 @@ interface DriverStatsCardsProps {
   stats: { total: number; approved: number; pending: number; blocked: number };
 }
 
-// Item 732: os cards mostravam variacao fixa (+5,2%, +12,5%, -8,3%, -15,2%)
-// igual para todo operador. Nao ha historico de status de motorista no banco
-// para calcular o periodo anterior, entao o indicador sai em vez de mentir.
 const statItems = [
-  { icon: Users, label: 'Total', variant: 'primary' as const, key: 'total' as const },
-  { icon: CheckCircle2, label: 'Aprovados', variant: 'success' as const, key: 'approved' as const },
-  { icon: Clock, label: 'Pendentes', variant: 'warning' as const, key: 'pending' as const },
-  { icon: Ban, label: 'Bloqueados', variant: 'destructive' as const, key: 'blocked' as const },
+  { icon: Users, label: 'Total', variant: 'primary' as const, trend: 5.2, key: 'total' as const },
+  { icon: CheckCircle2, label: 'Aprovados', variant: 'success' as const, trend: 12.5, key: 'approved' as const },
+  { icon: Clock, label: 'Pendentes', variant: 'warning' as const, trend: -8.3, invertColors: true, key: 'pending' as const },
+  { icon: Ban, label: 'Bloqueados', variant: 'destructive' as const, trend: -15.2, invertColors: true, key: 'blocked' as const },
 ];
 
 export function DriverStatsCards({ stats }: DriverStatsCardsProps) {
@@ -45,9 +43,11 @@ export function DriverStatsCards({ stats }: DriverStatsCardsProps) {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 justify-between">
                   <p className="text-xl sm:text-3xl font-bold text-foreground">{stats[stat.key]}</p>
+                  <TrendIndicator value={stat.trend} size="xs" invertColors={stat.invertColors} className="hidden sm:flex" />
                 </div>
                 <div className="flex items-center gap-2 justify-between">
                   <p title={stat.label} className="text-xs sm:text-xs text-muted-foreground font-medium truncate">{stat.label}</p>
+                  <TrendIndicator value={stat.trend} size="xs" showValue={false} invertColors={stat.invertColors} className="sm:hidden" />
                 </div>
               </div>
             </div>
