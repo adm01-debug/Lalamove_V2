@@ -42,8 +42,8 @@ describe('etapa 78 — mutations de pedido invalidam as queries certas', () => {
   });
 
   it('usa a funcao unica em vez de repetir chaves dentro de cada onSuccess', () => {
-    // 3 chamadas dentro dos onSuccess + a definicao do helper (`= useCallback`)
-    expect((fonte.match(/invalidarPedido\(/g) ?? []).length).toBe(3);
+    // uma chamada por mutation (dentro do onSuccess), nunca chave literal repetida
+    expect((fonte.match(/invalidarPedido\(/g) ?? []).length).toBe(blocosOnSuccess(fonte).length);
     expect(fonte).toContain('const invalidarPedido = useCallback(');
     // as chaves vivem na factory `qk`, nunca como literal dentro do componente
     const helper = fonte.slice(fonte.indexOf('const invalidarPedido'), fonte.indexOf('[queryClient],'));

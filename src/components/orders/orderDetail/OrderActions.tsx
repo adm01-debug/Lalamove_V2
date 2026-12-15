@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Shield } from 'lucide-react';
 import { CancelOrderBox } from './CancelOrderBox';
 import { ChangeDriverBox } from './ChangeDriverBox';
+import { EditOrderBox } from './EditOrderBox';
 import { FleetActionsBox } from './FleetActionsBox';
 import { PriorityFeeBox } from './PriorityFeeBox';
 import { useOrderActionsController } from './useOrderActionsController';
@@ -42,6 +43,7 @@ export function OrderActions({
         </div>
       )}
 
+      <EditOrderBox c={c} />
       <PriorityFeeBox c={c} />
       <ChangeDriverBox c={c} />
       <FleetActionsBox c={c} />
