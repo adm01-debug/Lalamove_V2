@@ -56,7 +56,7 @@ Consequências práticas, não teóricas:
 
 ## Workflows
 
-Há **5** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
+Há **7** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
 Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 
 | Workflow | `name:` | Gatilho |
@@ -66,24 +66,34 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `contexto.yml` | `Contexto para agentes de IA (10 min)` | `push` em `main` (paths de contexto), `schedule` e `workflow_dispatch` |
 | `inventario-estado-semanal.yml` | `Inventário do estado real (semanal)` | `schedule` + `workflow_dispatch` (abre PR com `inventario/estado/*.json`) |
 | `apply-migrations.yml` | `Apply Migrations (manual)` | só `workflow_dispatch` (inputs: `files`) |
+| `migrations-pendentes.yml` | `Migrations pendentes (aviso no merge)` | `push` em `main` + `workflow_dispatch` — compara `supabase/migrations/` com o ledger de produção e abre PR com o `migrations-ledger.txt`; **não aplica DDL** |
+| `e2e-autenticado.yml` | `E2E autenticado por papel` | `push` em `main` + `workflow_dispatch` — roda o RBAC autenticado, onde o secret `E2E_*` é permitido |
 
 | Job | `name:` | O que roda | Depende de | Required |
 |---|---|---|---|---|
 | `lint-and-typecheck` | (id) | `npm ci`, `npm run lint`, `npx tsc --noEmit` | — | sim |
 | `test` | (id) | `npx vitest run --reporter=verbose` | `lint-and-typecheck` | sim |
 | `e2e` | `E2E (Playwright)` | Playwright chromium com `VITE_SUPABASE_*` dos secrets; sobe artifact `playwright-report` | `lint-and-typecheck` | sim |
+| `build` | (id) | `npm run build` (o `dist/` é consumido por `bundle-budget`, `check-bundle-secrets` e `check-sourcemap-publico`) | `test`, `contract-tests` | sim |
 | `guard-agents-md` | `Guarda AGENTS.md / docs/agentes` | `node scripts/ci/check-agents-md-integrity.mjs` | — | sim |
-| `contract-tests` | `Deno Contract Tests` | `deno test` em `_shared/contract.test.ts` + `lalamove-webhook/security.test.ts` | — | sim |
-| `sql-geo-tests` | `SQL Geo Trigger Tests` | testes SQL de trigger geo contra o banco | — | não |
-| `geo-sql-tests` | `Geo geometry SQL tests` | testes SQL de geometria geo | `lint-and-typecheck` | não |
-| `geo-trigger-sql-tests` | `Geo trigger SQL tests` | testes SQL de trigger geo | `lint-and-typecheck` | não |
-| `edge-integration-tests` | `Deno Edge Function I/O Integration Tests` | `deno test` de I/O **contra as edges implantadas**, só em `refs/heads/main` | `contract-tests` | não |
-| `build` | (id) | `npm run build` | `test`, `contract-tests` | sim |
+| `guards-seguranca` | `Guardas de seguranca (bundle, e2e, edge, workflow)` | `check-bundle-secrets`, `check-e2e-artifact-secrets`, `check-edge-error-exposure`, `check-pr-workflow-secrets` | — | não |
+| `guards-perimetro` | `Guardas de perimetro (pins, invariantes, matriz edge, settings)` | `check-workflow-pins(+resolvem)`, `workflow-invariants`, `gerar-matriz-edge-tabela --check`, `github-settings-guard` | — | não |
+| `guards-qualidade` | `Guardas de qualidade (lint, tipos, a11y, i18n, bundle)` | `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet`, `a11y-button-name-ratchet`, `check-i18n-parity`, `bundle-budget`, `check-edge-contracts`, `check-test-inventory` | — | não |
+| `migrations-gate` | `Migrations da PR ja estao em producao` | confere o `supabase/migrations-ledger.txt` contra os arquivos da PR | — | não |
 | `security` | (id) | `npm audit --audit-level=critical` | — | sim |
-| `deploy` | (id) | só `echo "Deploy automático via Lovable"` — **não implanta nada** | `build` | não |
+| `contract-tests` | `Deno Contract Tests` | `deno test` em `_shared/contract.test.ts` + `lalamove-webhook/security.test.ts` | — | sim |
+| `sql-geo-tests` | `SQL Geo Trigger Tests` | testes SQL de trigger geo contra o banco | — | sim |
+| `geo-sql-tests` | `Geo geometry SQL tests` | testes SQL de geometria geo | `lint-and-typecheck` | sim |
+| `geo-trigger-sql-tests` | `Geo trigger SQL tests` | testes SQL de trigger geo | `lint-and-typecheck` | sim |
+| `edge-integration-tests` | `Deno Edge Function I/O Integration Tests` | `deno test` de I/O **contra as edges implantadas**, só em `refs/heads/main` | `contract-tests` | não |
 
-**12 jobs** (conte com `grep -cE '^  [a-z0-9_-]+:$' .github/workflows/ci.yml`, descontando `on`/`concurrency`).
-Os 7 marcados como required são exatamente os contexts da branch protection (ver tabela acima).
+**15 jobs** — os 15 são jobs de verdade; conte com `grep -cE '^  [a-z0-9_-]+:$' .github/workflows/ci.yml` e desconte
+`push`/`pull_request` (blocos do `on:`). O job `deploy` foi apagado na PR #725: ele só imprimia
+`"Deploy automático via Lovable"` e não implantava nada. Quem entrega código hoje é o `deploy-edges.yml`
+(edge functions) e o Vercel/Lovable (front).
+
+Os **10** marcados como required são exatamente os contexts da branch protection (ver tabela acima) —
+confirmado por `gh api repos/:owner/:repo/branches/main/protection`.
 
 **Estado do CI na `main` (medido em 2026-11-30): verde no que a branch protection exige.** O ultimo merge
 (PR #496, 2026-11-29T01:00Z) passou por 10 required checks. O unico job que ainda falha e
