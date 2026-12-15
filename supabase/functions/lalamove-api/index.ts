@@ -488,6 +488,12 @@ async function syncOrderToDatabase(
     updated_at: new Date().toISOString(),
   };
 
+  // Item 840: getDriver e a UNICA chamada da API que traz `location` do motorista
+  // (coordenada, heading e speed). Ate aqui ela era descartada e o mapa ao vivo,
+  // o ETA e os alertas de motorista parado dependiam de um evento
+  // DRIVER_LOCATION_UPDATED que a v3 nao emite - nunca chegava posicao real.
+  let posicao: ReturnType<typeof lerPosicao> | null = null;
+
   // ERRATA: driverId is always string, "" when no driver, never null
   const driverIdStr = orderData.driverId as string;
   if (driverIdStr && driverIdStr !== "") {
@@ -517,11 +523,7 @@ async function syncOrderToDatabase(
         .eq('lalamove_id', driverIdStr)
         .single();
 
-      // Item 840: getDriver e a UNICA chamada da API que traz `location` do motorista
-      // (coordenada, heading e speed). Ate aqui ela era descartada e o mapa ao vivo,
-      // o ETA e os alertas de motorista parado dependiam de um evento
-      // DRIVER_LOCATION_UPDATED que a v3 nao emite - nunca chegava posicao real.
-      const posicao = lerPosicao(driverData?.location);
+      posicao = lerPosicao(driverData?.location);
 
       if (driverRecord) {
         order.driver_id = driverRecord.id;
