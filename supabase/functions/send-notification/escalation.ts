@@ -28,3 +28,14 @@ export function isServiceRoleCaller(req: Request): boolean {
 export function escalacaoAutorizada(pedido: unknown, req: Request): boolean {
   return pedido === true && isServiceRoleCaller(req);
 }
+
+/**
+ * Item 16 da auditoria de 14/12: `skip_dedup` fura a mesma deduplicacao da
+ * escalacao e continuava aceito de qualquer sessao autenticada (`verify_jwt`
+ * desta edge e a sessao comum). Quem realmente precisa pular a dedup e o
+ * chamador de servico — cron, edge com service_role, webhook. Usuario logado
+ * pode repetir mensagem pelo caminho normal (alerta novo), nao por esta flag.
+ */
+export function skipDedupAutorizado(pedido: unknown, req: Request): boolean {
+  return pedido === true && isServiceRoleCaller(req);
+}

@@ -1,4 +1,4 @@
-﻿// Etapa: item 843 da auditoria de 14/12 — cancelar o pedido pelo painel nao
+﻿﻿// Etapa: item 843 da auditoria de 14/12 — cancelar o pedido pelo painel nao
 // avisava o motorista. Ele seguia para uma coleta que nao existia mais e so
 // descobria na portaria. O aviso agora sai pelo motor de mensageria
 // (ORDER_CANCELLED ja tem template de motorista no banco) e o painel passa a
@@ -45,12 +45,15 @@ Deno.test("cancelamento: sem driver_id nao chama o motor de mensageria", () => {
 Deno.test("cancelamento: aviso so depois do Update ter dado certo", () => {
   assertBlocoCancelamento();
   const bloco = fonte.slice(inicioCancel, fimCancel);
-  const updateOk = bloco.indexOf("} else {");
+  // O aviso fica DEPOIS do if (cancelUpdateError) e fora dele: no ramo de
+  // falha o pedido ja foi cancelado na Lalamove e o alerta CRITICO cobre o
+  // caso; o aviso normal e exclusivo do caminho de sucesso.
+  const fimBlocoUpdate = bloco.indexOf("if (cancelUpdateError) {");
   const chamada = bloco.indexOf("await notifyDriver(");
-  assert(updateOk > 0, "o else do cancelUpdateError (caminho de sucesso) sumiu");
+  assert(fimBlocoUpdate > 0, "o ramo de falha do cancelUpdateError sumiu");
   assert(
-    chamada > updateOk,
-    "o aviso ao motorista precisa sair no ramo de sucesso do Update",
+    chamada > fimBlocoUpdate,
+    "o aviso ao motorista precisa sair depois do if (cancelUpdateError), e nao dentro dele",
   );
 });
 

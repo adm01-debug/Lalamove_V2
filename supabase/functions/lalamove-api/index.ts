@@ -465,6 +465,85 @@ async function getQuotation(quotationId: string) {
   return lalamoveRequest('GET', `/quotations/${quotationId}`);
 }
 
+/**
+ * Item 99 (AI-2.3): a Lalamove recusa pedido com cotacao vencida, mas o operador
+ * pode ficar minutos preenchendo remetente/destinatario depois de cotar. A tela
+ * revalida, porem a edge era o unico caminho sem guarda — e a tela pode estar
+ * aberta desde ontem. Aqui a cotacao e relida antes de criar o pedido.
+ */
+const QUOTATION_REVALIDATE_AFTER_MS = 4 * 60 * 1000;
+/**
+ * Item 99: o limite de idade da cotacao e do servidor. Antes vinha do corpo da
+ * requisicao, entao o cliente podia inflar o valor e mandar cotacao velha como
+ * se fosse nova. Env menor encurta o limite; env maior nunca passa do padrao.
+ */
+function limiteDeIdadeDaCotacao(): number {
+  const n = Number(Deno.env.get('QUOTATION_REVALIDATE_AFTER_MS'));
+  return Number.isFinite(n) && n > 0 ? Math.min(n, QUOTATION_REVALIDATE_AFTER_MS) : QUOTATION_REVALIDATE_AFTER_MS;
+}
+/**
+ * Validade default de uma cotacao Lalamove (5 min). A API nao informa quando a
+ * cotacao nasceu, so quando expira; a idade sai de `expiresAt - validade`.
+ */
+const QUOTATION_TTL_MS = 5 * 60 * 1000;
+
+function quotationAgeMs(expiresAt: unknown, now = Date.now()): number | null {
+  if (typeof expiresAt !== 'string' || expiresAt.length === 0) return null;
+  const target = Date.parse(expiresAt);
+  if (Number.isNaN(target)) return null;
+  const issuedAt = target - QUOTATION_TTL_MS;
+  // Relogio do cliente/servidor divergente nao pode virar "idade desconhecida".
+  return Math.max(0, now - issuedAt);
+}
+
+function quotationExpired(expiresAt: unknown, now = Date.now()): boolean {
+  if (typeof expiresAt !== 'string' || expiresAt.length === 0) return false;
+  const target = Date.parse(expiresAt);
+  if (Number.isNaN(target)) return false;
+  return target <= now;
+}
+
+interface OrderStop {
+  coordinates?: { lat: string | number; lng: string | number };
+  address?: string;
+}
+
+/** Repete a cotacao original com o que o pedido guardou, para o operador nao recotar na mao. */
+async function requeriedQuotation(previous: Record<string, unknown>): Promise<Record<string, unknown> | null> {
+  const itemAnterior = previous.item as QuotationRequest['item'] | undefined;
+  const stops = Array.isArray(previous.stops) ? (previous.stops as OrderStop[]) : [];
+  if (stops.length < 2) return null;
+  // A Lalamove responde 422 ERR_OUT_OF_SERVICE_AREA para coordenada 0,0
+  // (verificado em producao 21/11/2026) — sem coordenada real, nao recotiza.
+  // Item 99: todos os stops, nao so os dois primeiros — rota multi-parada perdia
+  // as paradas extras na recotacao.
+  const validas = stops.every((s) => {
+    const lat = Number(s.coordinates?.lat);
+    const lng = Number(s.coordinates?.lng);
+    return Number.isFinite(lat) && lat !== 0 && Number.isFinite(lng) && lng !== 0;
+  });
+  if (!validas) return null;
+  const serviceType = (previous.serviceType ?? previous.service_type) as string | undefined;
+  if (!serviceType) return null;
+  const result = await createQuotation({
+    serviceType,
+    language: typeof previous.language === 'string' ? previous.language : 'pt_BR',
+    ...(typeof previous.scheduleAt === 'string' && { scheduleAt: previous.scheduleAt }),
+    specialRequests: Array.isArray(previous.specialRequests) ? (previous.specialRequests as string[]) : undefined,
+    stops: stops.map((s) => ({
+      address: s.address ?? '',
+      coordinates: {
+        lat: String(s.coordinates?.lat ?? ''),
+        lng: String(s.coordinates?.lng ?? ''),
+      },
+    })),
+    ...(itemAnterior && typeof itemAnterior === 'object' && { item: itemAnterior }),
+  });
+  if (result.error || !result.data) return null;
+  const data = (result.data as Record<string, unknown>).data as Record<string, unknown> | undefined;
+  return data ?? null;
+}
+
 // ========== Orders (Doc Section 4) ==========
 // POST /v3/orders
 interface OrderRequest {
@@ -964,7 +1043,79 @@ serve(async (req) => {
 
       // --- Orders ---
       case 'order': {
-        result = await createOrder(body as unknown as OrderRequest);
+        // Item 99: cotacao velha/vencida nunca vira pedido — o operador recotiza
+        // com o mesmo trecho em um clique, e o preco novo aparece na tela.
+        let effectiveQuotationId = body.quotationId;
+        const cotacaoAnterior = effectiveQuotationId
+          ? await getQuotation(effectiveQuotationId).catch(() => null)
+          : null;
+        const cotacaoDados = (cotacaoAnterior?.data as Record<string, unknown> | undefined)?.data as
+          | Record<string, unknown>
+          | undefined;
+
+        if (cotacaoDados) {
+          const vencida = quotationExpired(cotacaoDados.expiresAt);
+          const idade = quotationAgeMs(cotacaoDados.expiresAt);
+          if (vencida || (idade !== null && idade > limiteDeIdadeDaCotacao())) {
+            const recotacao = await requeriedQuotation(cotacaoDados);
+            if (!recotacao?.quotationId) {
+              return new Response(
+                JSON.stringify({
+                  error: 'A cotacao venceu e nao foi possivel recotar automaticamente. Cote novamente para seguir.',
+                  code: 'QUOTATION_EXPIRED',
+                }),
+                { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+              );
+            }
+            const precoAntigo = (cotacaoDados.priceBreakdown as Record<string, string> | undefined)?.total ?? null;
+            const precoNovo = (recotacao.priceBreakdown as Record<string, string> | undefined)?.total ?? null;
+            logger.log('[lalamove-api] Cotacao recotada antes do pedido', {
+              de: effectiveQuotationId,
+              para: recotacao.quotationId,
+              vencida,
+              precoAntigo,
+              precoNovo,
+            });
+            if (precoAntigo !== null && precoNovo !== null && precoAntigo !== precoNovo) {
+              // Preco mudou: o operador precisa ver o novo valor antes de pagar.
+              return new Response(
+                JSON.stringify({
+                  error: 'O preco da cotacao mudou. Revise o novo valor e confirme de novo.',
+                  code: 'QUOTATION_PRICE_CHANGED',
+                  quotationId: recotacao.quotationId,
+                  stopIds: (recotacao.stops as Array<{ stopId?: string }> | undefined)?.map((s) => s.stopId) ?? [],
+                  previousTotal: precoAntigo,
+                  totalFee: precoNovo,
+                  totalFeeCurrency: (recotacao.priceBreakdown as Record<string, string> | undefined)?.currency ?? 'BRL',
+                  expiresAt: recotacao.expiresAt ?? null,
+                }),
+                { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+              );
+            }
+            effectiveQuotationId = recotacao.quotationId as string;
+            // O stopId e da cotacao: createOrder com o stopId da cotacao antiga
+            // aponta para parada que a Lalamove nao conhece na nova. Os stops
+            // recotados vem do que a cotacao guardou (remetente + destinatarios,
+            // na ordem), entao troca so o id de cada parada correspondente.
+            const stopsRecotados = Array.isArray(recotacao.stops)
+              ? (recotacao.stops as Array<{ stopId?: string }>)
+              : [];
+            if (stopsRecotados.length >= 2) {
+              const stopIdDe = (indice: number) =>
+                typeof stopsRecotados[indice]?.stopId === 'string' ? stopsRecotados[indice].stopId : null;
+              const pedidoMutavel = body as unknown as OrderRequest;
+              const remetente = stopIdDe(0);
+              if (remetente && pedidoMutavel.sender) pedidoMutavel.sender.stopId = remetente;
+              const destinatarios = Array.isArray(pedidoMutavel.recipients) ? pedidoMutavel.recipients : [];
+              destinatarios.forEach((destinatario, indice) => {
+                const novo = stopIdDe(indice + 1);
+                if (novo) destinatario.stopId = novo;
+              });
+            }
+          }
+        }
+
+        result = await createOrder({ ...(body as unknown as OrderRequest), quotationId: effectiveQuotationId });
         if (result.data && !result.error) {
           const orderData = (result.data as Record<string, unknown>).data as Record<string, unknown>;
           const priceBreakdown = orderData.priceBreakdown as Record<string, string> | undefined;
@@ -983,7 +1134,7 @@ serve(async (req) => {
           // enum recebe o equivalente valido.
           const { data: insertedOrder, error: insertError } = await supabase.from('lalamove_orders').insert({
             lalamove_id: orderData.orderId,
-            quotation_id: body.quotationId,
+            quotation_id: effectiveQuotationId,
             status: orderData.status, // ASSIGNING_DRIVER
             pickup_address: stops?.[0]?.address || 'N/A',
             delivery_address: stops?.[1]?.address || 'N/A',
@@ -1233,7 +1384,7 @@ serve(async (req) => {
           // Leitura separada porque `.update().select()` bate na RLS (item 856).
           const { data: pedidoCancelado } = await supabase
             .from('lalamove_orders')
-            .select('id, driver_id')
+            .select('id, driver_id, customer_name')
             .eq('lalamove_id', cancelOrderId)
             .maybeSingle();
 
@@ -1278,15 +1429,20 @@ serve(async (req) => {
               db_sync: false,
             };
           } else {
-            const pedido = pedidoCancelado as { id?: string | null; driver_id?: string | null } | null;
+            const pedido = pedidoCancelado as
+              { id?: string | null; driver_id?: string | null; customer_name?: string | null } | null;
             const pedidoId = pedido?.id ?? null;
             const motoristaId = pedido?.driver_id ?? null;
 
-            // 843: cancelar pelo painel nao avisava o motorista — ele seguia para
-            // uma coleta que nao existia mais. Aviso pelo motor de mensageria
-            // (rota do banco: WhatsApp via Zapp, SMS como reserva).
-            if (motoristaId) {
-              try {
+            // 843: cancelar pelo painel nao avisava o motorista nem a equipe. O
+            // aviso sai no caminho de sucesso do UPDATE; o ramo de falha ja
+            // registra o alerta CRITICO proprio para reconciliar depois.
+            const motivo = cancellationNotes
+              ? `${cancellationReason} - ${cancellationNotes}`
+              : cancellationReason;
+
+            try {
+              if (motoristaId) {
                 const aviso = await notifyDriver(supabase, {
                   event: 'ORDER_CANCELLED',
                   driverId: motoristaId,
@@ -1299,96 +1455,58 @@ serve(async (req) => {
                   reason: aviso.reason,
                   channel: aviso.channel,
                 });
-              } catch (erro) {
-                logger.error('Cancel: aviso ao motorista falhou', {
-                  orderId: cancelOrderId,
-                  erro: String(erro),
-                });
               }
+            } catch (erro) {
+              logger.error('Cancel: aviso ao motorista falhou', {
+                orderId: cancelOrderId,
+                erro: String(erro),
+              });
             }
 
             try {
-              await supabase.from('alerts').insert({
-                type: 'ORDER_CANCELLED',
-                severity: 'WARNING',
-                title: 'Pedido cancelado pelo painel',
-                message: `Pedido ${cancelOrderId} cancelado pelo painel. Motivo: ${cancellationReason}` +
-                  (cancellationNotes ? ` — ${cancellationNotes}` : ''),
-                driver_id: motoristaId,
-                metadata: {
-                  lalamove_id: cancelOrderId,
-                  cancellation_reason: cancellationReason,
-                  cancelled_by: cancelledBy,
-                  driver_id: motoristaId,
-                  db_sync: true,
-                },
-              });
-            } catch (_) { /* o alerta e best-effort; o cancelamento ja aconteceu */ }
-          }
-
-          // Cancelamento feito no painel nao passava pelos avisos: o webhook
-          // avisa motorista e equipe em efeitoCancelled, mas quando o operador
-          // cancelava aqui o motorista seguia para uma coleta que nao existia
-          // mais e ninguem da equipe ficava sabendo.
-          try {
-            const { data: cancelOrderRow } = await supabase
-              .from('lalamove_orders')
-              .select('id, customer_name, driver_id')
-              .eq('lalamove_id', cancelOrderId)
-              .maybeSingle();
-            const cancelRow = cancelOrderRow as
-              { id: string; customer_name: string | null; driver_id: string | null } | null;
-            const avisoMensagem =
-              `Pedido ${cancelOrderId} para ${cancelRow?.customer_name || 'cliente'} cancelado no painel. ` +
-              `Motivo: ${cancellationNotes || cancellationReason}`;
-
-            const { data: cancelAlert } = await supabase
-              .from('alerts')
-              .insert({
-                type: 'ORDER_CANCELLED',
-                severity: 'WARNING',
-                title: 'Pedido Cancelado',
-                message: avisoMensagem,
-                driver_id: cancelRow?.driver_id ?? null,
-                order_id: cancelRow?.id ?? null,
-              })
-              .select('id')
-              .single();
-
-            if (cancelAlert) {
-              // Mesmo contrato v1 de send-notification usado pelo webhook.
-              await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-notification`, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
-                },
-                body: JSON.stringify({
-                  alert_id: (cancelAlert as { id: string }).id,
+              const { data: alertaEquipe } = await supabase
+                .from('alerts')
+                .insert({
                   type: 'ORDER_CANCELLED',
                   severity: 'WARNING',
-                  title: 'Pedido Cancelado',
-                  message: avisoMensagem,
-                  driver_id: cancelRow?.driver_id ?? null,
-                  order_id: cancelRow?.id ?? null,
-                }),
-              });
-            }
+                  title: 'Pedido cancelado pelo painel',
+                  message: `Pedido ${cancelOrderId} para ${pedido?.customer_name || 'cliente'} ` +
+                    `cancelado pelo painel. Motivo: ${motivo}`,
+                  driver_id: motoristaId,
+                  metadata: {
+                    lalamove_id: cancelOrderId,
+                    cancellation_reason: cancellationReason,
+                    cancelled_by: cancelledBy,
+                    driver_id: motoristaId,
+                    db_sync: true,
+                  },
+                })
+                .select('id')
+                .maybeSingle();
 
-            if (cancelRow?.driver_id) {
-              const aviso = await notifyDriver(supabase, {
-                event: 'ORDER_CANCELLED',
-                driverId: cancelRow.driver_id,
-                orderId: cancelRow.id,
+              if (alertaEquipe) {
+                await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-notification`, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
+                  },
+                  body: JSON.stringify({
+                    alert_id: (alertaEquipe as { id: string }).id,
+                    type: 'ORDER_CANCELLED',
+                    severity: 'WARNING',
+                    title: 'Pedido cancelado pelo painel',
+                    message: `Pedido ${cancelOrderId} cancelado pelo painel. Motivo: ${motivo}`,
+                    driver_id: motoristaId,
+                  }),
+                });
+              }
+            } catch (alertaErro) {
+              logger.error('Cancel: alerta da equipe falhou', {
+                orderId: cancelOrderId,
+                erro: String(alertaErro),
               });
-              logger.log(
-                `Cancel: aviso ORDER_CANCELLED ao motorista: ${aviso.outcome}` +
-                `${aviso.reason ? ` (${aviso.reason})` : ''}`,
-              );
             }
-          } catch (avisoError) {
-            // Aviso e acessorio: nunca pode desfazer um cancelamento ja feito.
-            logger.error('Cancel: aviso ao motorista/equipe falhou', avisoError);
           }
         }
         break;
