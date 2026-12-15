@@ -12,6 +12,7 @@ import { useRateLimiting } from '@/hooks/useRateLimiting';
 import { useMFA } from '@/hooks/useMFA';
 import { useAuthLogs } from '@/hooks/useAuthLogs';
 import { useWebAuthn } from '@/hooks/useWebAuthn';
+import { useEstadoChaveEmail } from '@/hooks/useEstadoChaveEmail';
 import { MFASettings } from '@/components/auth/MFASettings';
 import { PushNotificationSettings } from '@/components/notifications/PushNotificationSettings';
 import { PasskeySettings } from '@/components/auth/PasskeySettings';
@@ -23,6 +24,8 @@ export default function SecurityDashboardPage() {
   const { isMFAEnabled, factors } = useMFA();
   const { stats: authStats, authLogs } = useAuthLogs({ limit: 10 });
   const { hasPasskeys } = useWebAuthn();
+  const { data: estadoChaveEmail } = useEstadoChaveEmail();
+  const chaveEmailAusente = (estadoChaveEmail ?? []).filter((c) => !c.configurada);
 
   // Calcular score de segurança
   const calculateSecurityScore = () => {
@@ -313,6 +316,30 @@ export default function SecurityDashboardPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Alerta de novo dispositivo sem canal de envio: a falha era silenciosa. */}
+      {chaveEmailAusente.length > 0 && (
+        <Card className="glass-card border-destructive/20 bg-destructive/5">
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5 text-destructive" />
+              Alerta de novo dispositivo não está sendo enviado
+            </CardTitle>
+            <CardDescription>
+              {chaveEmailAusente.map((c) => c.chave).join(', ')} não está cadastrada. Logins em
+              dispositivo desconhecido continuam sendo registrados, mas ninguém recebe o aviso por
+              e-mail — a falha não aparece em lugar nenhum.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">
+              Cadastre a chave no cofre <code className="text-xs">edge_secrets</code> (registro{' '}
+              <code className="text-xs">RESEND_API_KEY</code>) ou nos secrets da edge. O e-mail de
+              aviso volta a sair assim que o valor estiver preenchido.
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Security Recommendations */}
       {securityScore < 80 && (

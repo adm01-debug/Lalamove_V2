@@ -86,6 +86,7 @@ export const qk = {
       ['llm', 'driver-location', orderId, driverId] as const,
   },
   mfaAal: { all: () => ['mfa-aal'] as const },
+  estadoChaveEmail: { all: () => ['estado-chave-email'] as const },
   mfaFactors: { all: () => ['mfa-factors'] as const },
   notificationStats: { all: () => ['notification-stats'] as const },
   passkeys: { all: () => ['passkeys'] as const },
