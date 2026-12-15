@@ -37,6 +37,7 @@
 | `mfa-session-log` | `mfa_sessions` |
 | `new-device-alert` | `auth_logs`, `new_device_alerts`, `user_devices` |
 | `passkey-login` | `user_passkeys`, `webauthn_challenges` |
+| `password-reset-request` | `password_reset_requests` |
 | `rotate-tokens` | `alerts`, `bitrix24_tokens` |
 | `route-analyzer` | `alerts`, `drivers`, `lalamove_orders`, `user_roles` |
 | `send-manual-message` | `lalamove_orders` |
@@ -99,6 +100,7 @@
 | `notification_messages` | `bitrix24-spa-sync`, `job-worker`, `zapp-callback` |
 | `notification_optouts` | `zapp-callback` |
 | `order_geo_events` | `send-notification` |
+| `password_reset_requests` | `password-reset-request` |
 | `query_telemetry` | `external-db-bridge`, `geo-gateway`, `lalamove-gateway`, `mcp-query` |
 | `rate_limit_logs` | `evaluate-driver`, `lalamove-api` |
 | `risk_rules` | `evaluate-driver` |
