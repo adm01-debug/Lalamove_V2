@@ -72,7 +72,7 @@ export const getGuardianAlert = (order: Order, openAlerts?: OpenAlertsByOrder) =
       return { label: 'Desvio de Rota', variant: 'glow-destructive' as BadgeVariant };
     }
   }
-  if (order.status === 'COMPLETED' && order.pod_required && !order.pod_url) {
+  if (order.status === 'COMPLETED' && order.requiresPod && !order.podReceived) {
     return { label: 'Falta POD', variant: 'glow-warning' as BadgeVariant };
   }
   return null;

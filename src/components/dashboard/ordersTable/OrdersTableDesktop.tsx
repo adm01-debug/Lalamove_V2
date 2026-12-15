@@ -122,7 +122,7 @@ export function OrdersTableDesktop({
                       >
                         {status.label}
                       </Badge>
-                      {order.auto_notify_supplier && (
+                      {order.autoNotifySupplier && (
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Badge
