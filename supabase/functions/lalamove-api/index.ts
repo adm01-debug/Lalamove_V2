@@ -559,7 +559,7 @@ async function syncOrderToDatabase(
 
 // Resultado da gravação das paradas (coordinates.ts) e da sincronização do pedido.
 type ParadasResultado =
-  | { ok: true; paradas: number }
+  | { ok: true; paradas: number; posicao?: 'gravada' | null }
   | { ok: false; erro: string; mensagem: string };
 
 // Upsert order to database (for importing orders not yet in DB)
