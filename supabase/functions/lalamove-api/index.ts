@@ -17,6 +17,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { checkNetworkAccess, mensagemDeRecusa, type NetworkAccess } from "../_shared/networkGuard.ts";
@@ -1223,6 +1224,71 @@ serve(async (req) => {
                 },
               });
             } catch (_) { /* o alerta e best-effort; o cancelamento ja aconteceu */ }
+          }
+
+          // Cancelamento feito no painel nao passava pelos avisos: o webhook
+          // avisa motorista e equipe em efeitoCancelled, mas quando o operador
+          // cancelava aqui o motorista seguia para uma coleta que nao existia
+          // mais e ninguem da equipe ficava sabendo.
+          try {
+            const { data: cancelOrderRow } = await supabase
+              .from('lalamove_orders')
+              .select('id, customer_name, driver_id')
+              .eq('lalamove_id', cancelOrderId)
+              .maybeSingle();
+            const cancelRow = cancelOrderRow as
+              { id: string; customer_name: string | null; driver_id: string | null } | null;
+            const avisoMensagem =
+              `Pedido ${cancelOrderId} para ${cancelRow?.customer_name || 'cliente'} cancelado no painel. ` +
+              `Motivo: ${cancellationNotes || cancellationReason}`;
+
+            const { data: cancelAlert } = await supabase
+              .from('alerts')
+              .insert({
+                type: 'ORDER_CANCELLED',
+                severity: 'WARNING',
+                title: 'Pedido Cancelado',
+                message: avisoMensagem,
+                driver_id: cancelRow?.driver_id ?? null,
+                order_id: cancelRow?.id ?? null,
+              })
+              .select('id')
+              .single();
+
+            if (cancelAlert) {
+              // Mesmo contrato v1 de send-notification usado pelo webhook.
+              await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-notification`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
+                },
+                body: JSON.stringify({
+                  alert_id: (cancelAlert as { id: string }).id,
+                  type: 'ORDER_CANCELLED',
+                  severity: 'WARNING',
+                  title: 'Pedido Cancelado',
+                  message: avisoMensagem,
+                  driver_id: cancelRow?.driver_id ?? null,
+                  order_id: cancelRow?.id ?? null,
+                }),
+              });
+            }
+
+            if (cancelRow?.driver_id) {
+              const aviso = await notifyDriver(supabase, {
+                event: 'ORDER_CANCELLED',
+                driverId: cancelRow.driver_id,
+                orderId: cancelRow.id,
+              });
+              logger.log(
+                `Cancel: aviso ORDER_CANCELLED ao motorista: ${aviso.outcome}` +
+                `${aviso.reason ? ` (${aviso.reason})` : ''}`,
+              );
+            }
+          } catch (avisoError) {
+            // Aviso e acessorio: nunca pode desfazer um cancelamento ja feito.
+            logger.error('Cancel: aviso ao motorista/equipe falhou', avisoError);
           }
         }
         break;
