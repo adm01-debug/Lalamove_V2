@@ -10,6 +10,8 @@ export interface EdgeErrorInfo {
   code: string;
   message: string;
   fields: EdgeFieldError[];
+  /** Body cru da edge — algumas respostas trazem dados extras (`orderId`, `shareLink`). */
+  raw?: Record<string, unknown>;
 }
 
 /**
@@ -37,12 +39,18 @@ export async function parseEdgeError(error: unknown): Promise<EdgeErrorInfo | nu
   // (ex.: `lalamove-uapi` responde 401 com `error: 'No active UAPI session'`).
   // Sem tratar isso, o operador via só "Edge Function returned a non-2xx status code".
   if (typeof err === 'string' && err.trim()) {
-    const legacyMessage = (body as { message?: unknown }).message;
+    const legacy = body as { message?: unknown; code?: unknown };
     return {
-      code: 'LEGACY_ERROR',
+      // Item 844: algumas edges respondem `{ error: 'texto', code: 'X', orderId: 'Y' }`
+      // no topo do body. Antes o codigo virava sempre LEGACY_ERROR e o chamador
+      // perdia como tratar o caso (ex.: pedido cobrado e nao gravado).
+      code: typeof legacy.code === 'string' && legacy.code.trim() ? legacy.code : 'LEGACY_ERROR',
       message:
-        typeof legacyMessage === 'string' && legacyMessage.trim() ? legacyMessage : err.trim(),
+        typeof legacy.message === 'string' && legacy.message.trim()
+          ? legacy.message
+          : err.trim(),
       fields: [],
+      raw: body as Record<string, unknown>,
     };
   }
 
@@ -51,6 +59,7 @@ export async function parseEdgeError(error: unknown): Promise<EdgeErrorInfo | nu
   const e = err as { code?: unknown; message?: unknown; fields?: unknown };
   return {
     code: typeof e.code === 'string' ? e.code : 'UNKNOWN',
+    raw: body as Record<string, unknown>,
     message: typeof e.message === 'string' ? e.message : 'Erro na Edge Function',
     fields: Array.isArray(e.fields)
       ? (e.fields as EdgeFieldError[]).filter(

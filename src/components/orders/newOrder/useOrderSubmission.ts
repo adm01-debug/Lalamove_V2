@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useContacts } from '@/hooks/useContacts';
 import type { GeoAddress } from '@/hooks/useGeoSearch';
 import { parseOrderError } from '@/lib/orderErrors';
+import { mensagemDeErro, parseEdgeError } from '@/lib/edge-error';
 import { stopCoordinates } from './constantes';
 import type {
   NewOrderFormState,
@@ -18,6 +19,19 @@ import type { ApproachValidation, PhoneValidation } from './useNewOrderForm';
 // Etapa 10 — margem mínima de validade antes de enviar o pedido.
 // Cotações Lalamove v3 duram ~5 min; abaixo desta margem revalidamos.
 const QUOTE_SAFETY_MARGIN_MS = 45_000;
+
+/**
+ * Item 844: o body do 500 ja diz o ID, mas o `response?.code` nunca era lido
+ * porque `data` vem null em resposta nao-2xx. Esta mensagem e usada nos dois
+ * caminhos (200 com code e 500 com body).
+ */
+function mensagemPedidoForaDoBanco(orderId?: string | null): string {
+  const id = orderId ? ` ${orderId}` : '';
+  return (
+    `O pedido${id} foi criado e cobrado na Lalamove, mas nao foi gravado aqui. ` +
+    'Avise o suporte com este ID antes de fechar a tela.'
+  );
+}
 
 interface UseOrderSubmissionArgs {
   form: NewOrderFormState;
@@ -106,7 +120,12 @@ export function useOrderSubmission({
       },
     });
 
-    if (fnError) throw new Error(fnError.message);
+    if (fnError) {
+      // Item 844: em resposta nao-2xx o `data` e null, entao o motivo que a edge
+      // devolveu no body (ex.: endereco fora da area) se perdia e o operador via
+      // apenas "Edge Function returned a non-2xx status code".
+      throw new Error(await mensagemDeErro(fnError, 'Nao foi possivel cotar o pedido'));
+    }
 
     const response = typeof data === 'string' ? JSON.parse(data) : data;
     if (response.error) throw new Error(response.error);
@@ -258,11 +277,17 @@ export function useOrderSubmission({
       // Etapa 015: a Lalamove pode aceitar o pedido e a gravacao local falhar. O
       // operador NAO pode ver "sucesso" — o pedido existe, foi cobrado e nao esta
       // na lista. O ID vai na mensagem para ele conseguir localizar o chamado.
+      if (fnError) {
+        const info = await parseEdgeError(fnError);
+        if (info?.code === 'ORDER_NOT_PERSISTED') {
+          const orderId = typeof info.raw?.orderId === 'string' ? info.raw.orderId : null;
+          throw new Error(mensagemPedidoForaDoBanco(orderId));
+        }
+        throw new Error(await mensagemDeErro(fnError, 'Nao foi possivel criar o pedido'));
+      }
+
       if (response?.code === 'ORDER_NOT_PERSISTED') {
-        throw new Error(
-          `O pedido ${response.orderId} foi criado e cobrado na Lalamove, mas nao foi gravado aqui. ` +
-            'Avise o suporte com este ID antes de fechar a tela.'
-        );
+        throw new Error(mensagemPedidoForaDoBanco(response.orderId));
       }
 
       // Item 99: a edge recotou antes de criar o pedido. Se o preco mudou, nada foi
