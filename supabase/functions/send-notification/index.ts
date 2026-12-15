@@ -43,7 +43,12 @@ import {
 } from "../_shared/messaging/router.ts";
 
 import { buildClientMessageId, buildCorrelation } from "./message-id.ts";
-import { isWhatsAppGroupJid, maskPhone, normalizePhone } from "../_shared/phone.ts";
+import {
+  isWhatsAppGroupJid,
+  maskPhone,
+  normalizeGroupJid,
+  normalizePhone,
+} from "../_shared/phone.ts";
 import {
   normalizeRecipients,
   resolveChannelDestination,
@@ -421,6 +426,7 @@ serve(async (req) => {
                 event: type,
                 role,
                 phone: recipient,
+                alertId: alert_id,
               }),
               correlation: buildCorrelation(
                 { orderId: order_id, event: type, role, phone: recipient },
@@ -474,6 +480,7 @@ serve(async (req) => {
                 event: type,
                 role,
                 phone: recipient,
+                alertId: alert_id,
               }),
               correlation: buildCorrelation(
                 { orderId: order_id, event: type, role, phone: recipient },
@@ -1377,7 +1384,12 @@ async function sendWhatsApp(
     // sem `sendMedia` no canal, cai no texto puro.
     const zappResult = mediaDataUrl && zapp.sendMedia
       ? await zapp.sendMedia(number, mediaDataUrl, text, options)
-      : await zapp.sendText(number, text, options);
+      // Motorista não é colaborador: a porta do Zapp separa o público para
+      // aplicar regra de sistema e opt-out próprios (item 3 do REPROVADO).
+      : await zapp.sendText(number, text, {
+        ...options,
+        audience: options?.audience ?? "collaborator",
+      });
     if (zappResult.success) {
       logger.log(
         `[WhatsApp] Sent via Zapp to ${describirDestino(number)}${
@@ -1451,6 +1463,15 @@ async function sendWhatsApp(
   }
 }
 
+/**
+ * Chave do grupo na porta do Zapp. O operador cadastra a `group_key` na
+ * configuração do alerta; sem ela, o próprio id canônico do grupo (`<digitos>`)
+ * é usado — o sufixo `@g.us` é do WhatsApp, não do cadastro do Zapp.
+ */
+function chaveDeGrupo(jid: string): string {
+  return jid.replace(/\@g\.us$/i, "");
+}
+
 // Mensagem em grupo de trabalho (regra do dono, 14/12/2026: aviso a equipe sai
 // no grupo do WhatsApp, pelo Zapp). Grupo nao tem fallback: o JID `<digitos>@g.us`
 // so existe no WhatsApp, entao sem canal Zapp o resultado e erro explicito — o
@@ -1476,7 +1497,15 @@ async function sendZappGroup(
     (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
     `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
-  const result = await zapp.sendGroup(groupId, text, options);
+  // Grupo de trabalho sai pela porta por chave cadastrada (`group_keys`), não
+  // pelo JID cru digitado em tela (item 5 do REPROVADO da #1088).
+  const jid = isWhatsAppGroupJid(groupId)
+    ? groupId.trim()
+    : (normalizeGroupJid(groupId) ?? groupId);
+  const result = await zapp.sendGroup(jid, text, {
+    ...options,
+    groupKey: chaveDeGrupo(jid),
+  });
   if (result.success) {
     logger.log(
       `[ZappGrupo] Sent to ${groupId}` +

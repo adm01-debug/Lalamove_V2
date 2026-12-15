@@ -87,10 +87,16 @@ Implementado em `_shared/channels/zapp.ts` (`postViaPort`):
 | `ZAPP_EXTERNAL_SEND_SECRET` | `EXTERNAL_SEND_SECRET` do Zapp (>= 16 caracteres) |
 | `ZAPP_EXTERNAL_SEND_PROJECT` | slug do consumidor; padrao `lalamove` (ja aceito pelo CHECK) |
 
-Payload montado pelo Lalamove: `action: "send"`, `project`, `audience` (`collaborator` para
-telefone, `group` para JID `@g.us`), `text`, `recipients: [{phone}]` ou `group_jids: [jid]` e
-`request_id` = `clientMessageId` do ledger (idempotencia: retentativa do mesmo alerta nao
-duplica mensagem).
+Payload montado pelo Lalamove: `action: "send"`, `project`, `text`, `group_keys: [chave]`
+(grupo de trabalho) ou `audience: "collaborator" | "driver"` (colaborador/motorista, resolvido
+pelo Zapp) e `request_id` = `clientMessageId` do ledger — que agora inclui o **id do alerta**,
+para que dois alertas do mesmo tipo no mesmo pedido sejam dois avisos (antes o segundo voltava
+`duplicate` e contava como sucesso).
+
+Com a porta configurada **nao existe caminho alternativo**: porta fora do ar ou recusa e falha
+da entrega (registrada no ledger), nunca transporte direto. Telefone cru nao e endereco aceito
+pela porta — o consumidor manda chave de grupo ou o Zapp resolve o colaborador. Sem
+`ZAPP_EXTERNAL_SEND_URL`/`SECRET` (so desenvolvimento) o canal segue em `/messages/send-text`.
 
 Sem as duas variaveis o canal continua no transporte direto `/messages/send-text` — nenhum
 ambiente fica sem envio. Se a porta responder 401/403/404/503 ou cair, o texto cai no
