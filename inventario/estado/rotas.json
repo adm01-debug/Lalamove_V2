@@ -170,7 +170,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -709,7 +709,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -1033,7 +1033,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1869,7 +1869,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useAccessibilitySettings",
@@ -2169,7 +2169,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useCreateRiskRule",
@@ -2998,7 +2998,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useDeleteWebhook",

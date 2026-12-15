@@ -1233,7 +1233,7 @@ serve(async (req) => {
           // Leitura separada porque `.update().select()` bate na RLS (item 856).
           const { data: pedidoCancelado } = await supabase
             .from('lalamove_orders')
-            .select('id, driver_id')
+            .select('id, driver_id, customer_name')
             .eq('lalamove_id', cancelOrderId)
             .maybeSingle();
 
@@ -1278,15 +1278,20 @@ serve(async (req) => {
               db_sync: false,
             };
           } else {
-            const pedido = pedidoCancelado as { id?: string | null; driver_id?: string | null } | null;
+            const pedido = pedidoCancelado as
+              { id?: string | null; driver_id?: string | null; customer_name?: string | null } | null;
             const pedidoId = pedido?.id ?? null;
             const motoristaId = pedido?.driver_id ?? null;
 
-            // 843: cancelar pelo painel nao avisava o motorista — ele seguia para
-            // uma coleta que nao existia mais. Aviso pelo motor de mensageria
-            // (rota do banco: WhatsApp via Zapp, SMS como reserva).
-            if (motoristaId) {
-              try {
+            // 843: cancelar pelo painel nao avisava o motorista nem a equipe. O
+            // aviso sai no caminho de sucesso do UPDATE; o ramo de falha ja
+            // registra o alerta CRITICO proprio para reconciliar depois.
+            const motivo = cancellationNotes
+              ? `${cancellationReason} - ${cancellationNotes}`
+              : cancellationReason;
+
+            try {
+              if (motoristaId) {
                 const aviso = await notifyDriver(supabase, {
                   event: 'ORDER_CANCELLED',
                   driverId: motoristaId,
@@ -1299,96 +1304,58 @@ serve(async (req) => {
                   reason: aviso.reason,
                   channel: aviso.channel,
                 });
-              } catch (erro) {
-                logger.error('Cancel: aviso ao motorista falhou', {
-                  orderId: cancelOrderId,
-                  erro: String(erro),
-                });
               }
+            } catch (erro) {
+              logger.error('Cancel: aviso ao motorista falhou', {
+                orderId: cancelOrderId,
+                erro: String(erro),
+              });
             }
 
             try {
-              await supabase.from('alerts').insert({
-                type: 'ORDER_CANCELLED',
-                severity: 'WARNING',
-                title: 'Pedido cancelado pelo painel',
-                message: `Pedido ${cancelOrderId} cancelado pelo painel. Motivo: ${cancellationReason}` +
-                  (cancellationNotes ? ` — ${cancellationNotes}` : ''),
-                driver_id: motoristaId,
-                metadata: {
-                  lalamove_id: cancelOrderId,
-                  cancellation_reason: cancellationReason,
-                  cancelled_by: cancelledBy,
-                  driver_id: motoristaId,
-                  db_sync: true,
-                },
-              });
-            } catch (_) { /* o alerta e best-effort; o cancelamento ja aconteceu */ }
-          }
-
-          // Cancelamento feito no painel nao passava pelos avisos: o webhook
-          // avisa motorista e equipe em efeitoCancelled, mas quando o operador
-          // cancelava aqui o motorista seguia para uma coleta que nao existia
-          // mais e ninguem da equipe ficava sabendo.
-          try {
-            const { data: cancelOrderRow } = await supabase
-              .from('lalamove_orders')
-              .select('id, customer_name, driver_id')
-              .eq('lalamove_id', cancelOrderId)
-              .maybeSingle();
-            const cancelRow = cancelOrderRow as
-              { id: string; customer_name: string | null; driver_id: string | null } | null;
-            const avisoMensagem =
-              `Pedido ${cancelOrderId} para ${cancelRow?.customer_name || 'cliente'} cancelado no painel. ` +
-              `Motivo: ${cancellationNotes || cancellationReason}`;
-
-            const { data: cancelAlert } = await supabase
-              .from('alerts')
-              .insert({
-                type: 'ORDER_CANCELLED',
-                severity: 'WARNING',
-                title: 'Pedido Cancelado',
-                message: avisoMensagem,
-                driver_id: cancelRow?.driver_id ?? null,
-                order_id: cancelRow?.id ?? null,
-              })
-              .select('id')
-              .single();
-
-            if (cancelAlert) {
-              // Mesmo contrato v1 de send-notification usado pelo webhook.
-              await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-notification`, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
-                },
-                body: JSON.stringify({
-                  alert_id: (cancelAlert as { id: string }).id,
+              const { data: alertaEquipe } = await supabase
+                .from('alerts')
+                .insert({
                   type: 'ORDER_CANCELLED',
                   severity: 'WARNING',
-                  title: 'Pedido Cancelado',
-                  message: avisoMensagem,
-                  driver_id: cancelRow?.driver_id ?? null,
-                  order_id: cancelRow?.id ?? null,
-                }),
-              });
-            }
+                  title: 'Pedido cancelado pelo painel',
+                  message: `Pedido ${cancelOrderId} para ${pedido?.customer_name || 'cliente'} ` +
+                    `cancelado pelo painel. Motivo: ${motivo}`,
+                  driver_id: motoristaId,
+                  metadata: {
+                    lalamove_id: cancelOrderId,
+                    cancellation_reason: cancellationReason,
+                    cancelled_by: cancelledBy,
+                    driver_id: motoristaId,
+                    db_sync: true,
+                  },
+                })
+                .select('id')
+                .maybeSingle();
 
-            if (cancelRow?.driver_id) {
-              const aviso = await notifyDriver(supabase, {
-                event: 'ORDER_CANCELLED',
-                driverId: cancelRow.driver_id,
-                orderId: cancelRow.id,
+              if (alertaEquipe) {
+                await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-notification`, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
+                  },
+                  body: JSON.stringify({
+                    alert_id: (alertaEquipe as { id: string }).id,
+                    type: 'ORDER_CANCELLED',
+                    severity: 'WARNING',
+                    title: 'Pedido cancelado pelo painel',
+                    message: `Pedido ${cancelOrderId} cancelado pelo painel. Motivo: ${motivo}`,
+                    driver_id: motoristaId,
+                  }),
+                });
+              }
+            } catch (alertaErro) {
+              logger.error('Cancel: alerta da equipe falhou', {
+                orderId: cancelOrderId,
+                erro: String(alertaErro),
               });
-              logger.log(
-                `Cancel: aviso ORDER_CANCELLED ao motorista: ${aviso.outcome}` +
-                `${aviso.reason ? ` (${aviso.reason})` : ''}`,
-              );
             }
-          } catch (avisoError) {
-            // Aviso e acessorio: nunca pode desfazer um cancelamento ja feito.
-            logger.error('Cancel: aviso ao motorista/equipe falhou', avisoError);
           }
         }
         break;
