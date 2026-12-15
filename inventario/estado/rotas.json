@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 205,
+    "hooks_distintos": 206,
     "problemas": 0
   },
   "rotas": [
@@ -1161,6 +1161,10 @@
       "arquivos_lidos": 5,
       "hooks": [
         {
+          "nome": "useAddJob",
+          "arquivo": "src/hooks/useJobQueue.ts"
+        },
+        {
           "nome": "useJobQueue",
           "arquivo": "src/hooks/useJobQueue.ts"
         },
@@ -1180,6 +1184,7 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "enfileirar_job",
         "retry_job"
       ],
       "tabelas": [
@@ -3050,6 +3055,12 @@
       "rotas": [
         "/",
         "/alerts"
+      ]
+    },
+    "useAddJob": {
+      "arquivo": "src/hooks/useJobQueue.ts",
+      "rotas": [
+        "/job-queue"
       ]
     },
     "useAddNotificationOptout": {
