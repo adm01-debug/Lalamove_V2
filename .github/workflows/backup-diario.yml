@@ -1,0 +1,115 @@
+# docs:
+#   gatilho: agendado (diario 05:17 UTC) e dispatch
+#   prova:   pg_dump de public e gerado, comprimido e verificado (gzip integro, tabelas centrais presentes) e publicado como artefato backup-banco
+#   falha:   o job fica vermelho e o dump invalido e descartado — nenhum artefato e publicado
+#   avisa:   o resumo do run; no dispatch manual a falta do secret derruba o job
+# nao-e-bug:
+#   - sem-secret-verde: sem SUPABASE_DB_URL o job sai verde com aviso, para a falta do secret nao pintar 30 runs vermelhos por mes
+#   - auth-e-storage: o dump cobre so public; usuarios e arquivos voltam pelo backup nativo do Supabase
+# SC-15 / SC-D8: backup automatico diario do banco.
+#
+# `scripts/backup.sh` existia desde o inicio e NADA o executava. Este workflow e
+# o disparador. Ele NAO substitui o backup nativo do Supabase (esse cobre auth e
+# storage e depende do plano) — e uma segunda copia, off-site, em artefato do
+# GitHub, que sobrevive a perder o acesso ao painel.
+#
+# Secrets:
+#   SUPABASE_DB_URL  — obrigatorio. O job sai VERDE com aviso quando ele nao
+#                      existe (mesma convencao do job `banco` de contexto.yml),
+#                      para que a falta do secret nao vire 30 runs vermelhos por
+#                      mes; no dispatch manual falha, para a pessoa ver.
+#
+# Retencao: 35 dias (7 do script × 5 artefatos semanais na pratica = 35 dias
+# uteis). `BACKUP_RETENTION_DAYS` limpa o diretorio local; o artefato tem
+# `retention-days` proprio.
+name: Backup diario do banco
+
+on:
+  schedule:
+    # 05:17 UTC (02:17 BRT) — fora do minuto 0 (fila do GitHub) e do cron das
+    # 06:03 do contexto.yml, para nao competir por runner com o snapshot.
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: backup-diario
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  backup:
+    name: pg_dump + verificacao
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Versao do pg_dump
+        run: pg_dump --version
+
+      - name: Gerar e verificar o backup
+        id: dump
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          if [ -z "${SUPABASE_DB_URL:-}" ]; then
+            echo "::warning::Secret SUPABASE_DB_URL nao definido — backup pulado (ver docs/BACKUP_E_RESTORE.md)"
+            echo "BACKUP_SKIPPED=1" >> "$GITHUB_ENV"
+            if [ "$EVENTO" = "workflow_dispatch" ]; then exit 1; fi
+            exit 0
+          fi
+          bash scripts/backup.sh ./backups
+
+      - name: Guard — nenhuma credencial no arquivo
+        if: env.BACKUP_SKIPPED != '1'
+        run: |
+          # Um dump e plain-text comprimido; zcat para inspecionar. So procura
+          # DSN com senha e chave de servico — token JWT e dado legitimo de
+          # tabela (sessao, credencial antiga) e nao pode reprovar o backup.
+          # senha embutida no dump seria pior que nao ter backup.
+          if zcat ./backups/*.sql.gz | grep -qE 'postgres(ql)?://[^ ]*:[^ @]+@|sb_secret_'; then
+            echo "::error::Possivel credencial no dump — artefato NAO sera publicado"
+            rm -f ./backups/*.sql.gz
+            exit 1
+          fi
+
+      - name: Publicar o backup como artefato (retencao de 35 dias)
+        if: env.BACKUP_SKIPPED != '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backup-banco
+          path: backups/*.sql.gz
+          if-no-files-found: error
+          retention-days: 35
+
+      - name: Resumo do run
+        if: always() && env.BACKUP_SKIPPED != '1'
+        env:
+          ARQUIVO: ${{ steps.dump.outputs.arquivo }}
+          BYTES: ${{ steps.dump.outputs.bytes }}
+        run: |
+          {
+            echo "### Backup do banco"
+            echo ""
+            echo "- Arquivo: \`${ARQUIVO:-nao gerado}\`"
+            echo "- Tamanho: ${BYTES:-0} bytes"
+            echo "- Retencao do artefato: 35 dias"
+            echo "- Para restaurar: docs/BACKUP_E_RESTORE.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Falhar se o backup nao foi gerado
+        if: env.BACKUP_SKIPPED != '1' && steps.dump.outputs.arquivo == ''
+        run: |
+          echo "::error::O backup terminou sem gerar arquivo."
+          exit 1
