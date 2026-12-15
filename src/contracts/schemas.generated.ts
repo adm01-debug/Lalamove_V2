@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 f33e6b3f3ec0fb9fbd625f82aa4b09b5299da49397481a7c3d70d919d205cfb9)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 75859eb3d0c6073933cddf15f40a4cba4d011b4ed3253cd2e4b95b20cb8d10a4)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -147,8 +147,11 @@ const checkExternalApiV2 = checkExternalApiV1;
 
 // ── test-notification ────────────────────────────────────────────────────────
 
+// `zapp` e `zapp_grupo` ficam no enum: o hook `useTestNotification` manda
+// `zapp` e o teste de contrato cobre `zapp_grupo`. Sem os dois o operador
+// levava 422 ao testar o canal e o teste ficava vermelho.
 const testNotificationV1 = z.object({
-  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo"]),
+  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp", "zapp_grupo"]),
   alertType: z.string().min(1, "alertType é obrigatório"),
   recipients: z.array(z.string()).optional(),
   webhookUrl: z.string().url().optional(),

@@ -142,8 +142,11 @@ const checkExternalApiV2 = checkExternalApiV1;
 
 // ── test-notification ────────────────────────────────────────────────────────
 
+// `zapp` e `zapp_grupo` ficam no enum: o hook `useTestNotification` manda
+// `zapp` e o teste de contrato cobre `zapp_grupo`. Sem os dois o operador
+// levava 422 ao testar o canal e o teste ficava vermelho.
 const testNotificationV1 = z.object({
-  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo"]),
+  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp", "zapp_grupo"]),
   alertType: z.string().min(1, "alertType é obrigatório"),
   recipients: z.array(z.string()).optional(),
   webhookUrl: z.string().url().optional(),

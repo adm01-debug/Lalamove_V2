@@ -24,7 +24,7 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
 
 import { remetenteObrigatorio } from "../_shared/emailSender.ts";
 interface TestRequest {
-  channel: 'whatsapp' | 'email' | 'slack' | 'zapp' | 'n8n';
+  channel: 'whatsapp' | 'email' | 'slack' | 'zapp' | 'zapp_grupo' | 'n8n';
   alertType: string;
   recipients?: string[];
   webhookUrl?: string;
@@ -101,6 +101,7 @@ serve(async (req) => {
         result = await testSlack(testMessage, destinatarios);
         break;
       case 'zapp':
+      case 'zapp_grupo':
         result = await testZapp(testMessage, destinatarios);
         break;
       case 'n8n':
