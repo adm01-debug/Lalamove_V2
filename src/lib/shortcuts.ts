@@ -51,6 +51,13 @@ export const SHORTCUTS: readonly ShortcutEntry[] = [
   { id: "mostrar-atalhos", keys: ["?"], description: "Abrir esta ajuda de atalhos", category: "Ações" },
   { id: "fechar", keys: ["Esc"], description: "Fechar menu ou modal", category: "Ações" },
 
+  // UX-133: estes quatro estavam prometidos na ajuda e nao existiam no codigo.
+  // Quem os trata e `ApprovalsPage` (`decidirAtalhoFila`), na aba de pendentes.
+  { id: "fila-aprovar", keys: ["A"], description: "Aprovar o item em foco na fila", category: "Aprovações" },
+  { id: "fila-rejeitar", keys: ["X"], description: "Rejeitar o item em foco na fila", category: "Aprovações" },
+  { id: "fila-proximo", keys: ["J"], description: "Descer o foco para o proximo item da fila", category: "Aprovações" },
+  { id: "fila-anterior", keys: ["K"], description: "Subir o foco para o item anterior da fila", category: "Aprovações" },
+
   { id: "navegar-entre-elementos", keys: ["Tab"], description: "Navegar entre elementos", category: "Acessibilidade" },
   { id: "ativar-elemento", keys: ["Enter"], description: "Ativar o elemento focado", category: "Acessibilidade" },
   { id: "ativar-botao", keys: ["Space"], description: "Ativar o botão focado", category: "Acessibilidade" },

@@ -4,7 +4,6 @@ import {
   MessageCircle,
   MessageSquare,
   Hash,
-  Briefcase,
   Webhook,
   Clock,
   Zap,
@@ -113,7 +112,6 @@ export const channelIcons = {
   sms: MessageSquare,
   email: Mail,
   slack: Hash,
-  bitrix24: Briefcase,
   n8n: Webhook,
 };
 export const channelLabels = {
@@ -121,7 +119,6 @@ export const channelLabels = {
   sms: 'SMS',
   email: 'Email',
   slack: 'Slack',
-  bitrix24: 'Bitrix24',
   n8n: 'N8N Webhook',
 };
 

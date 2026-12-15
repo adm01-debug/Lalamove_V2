@@ -1,11 +1,9 @@
 // QA-143 (A-058): guarda de rede das edges sensiveis.
 //
-// `ip_whitelist`, `geo_blocks` e `blocked_ips` existiam no banco desde 2025 e
-// nenhuma edge as consultava. Este modulo e o ponto unico: le o IP e o pais que
-// o proxy encaminha, pergunta ao banco (`check_network_access`, migration
-// 20261230120000) e devolve 403 com motivo quando a requisicao nao pode seguir.
-// `blocked_ips` e o que o botao "Bloquear IP" da tela de Protecao grava: ate
-// esta versao ele nao impedia requisicao nenhuma.
+// `ip_whitelist` e `geo_blocks` existiam no banco desde 2025 e nenhuma edge as
+// consultava. Este modulo e o ponto unico: le o IP e o pais que o proxy
+// encaminha, pergunta ao banco (`check_network_access`, migration
+// 20261228120000) e devolve 403 com motivo quando a requisicao nao pode seguir.
 //
 // FAIL-OPEN em falha do banco: se a RPC der erro, a requisicao passa. A guarda e
 // defesa em profundidade, nao dependencia dura — derrubar o app inteiro porque a
@@ -24,8 +22,9 @@ export interface NetworkAccess {
   reason: NetworkGuardReason;
   whitelistActive: boolean;
   ipChecked: boolean;
-  /** Motivo cadastrado em `blocked_ips`, quando `reason` e `IP_BLOCKED`. */
-  blockedReason?: string | null;
+  /** IP e país que a decisão usou — a edge registra os mesmos valores em `rate_limit_logs`. */
+  ip?: string | null;
+  country?: string | null;
 }
 
 // Aceita o `rpc` do supabase-js, que devolve um query builder "thenable" e nao
@@ -72,7 +71,7 @@ export function clientCountry(headers: Headers): string | null {
   return null;
 }
 
-function normalizar(data: unknown): NetworkAccess | null {
+function normalizar(data: unknown, ip: string | null, country: string | null): NetworkAccess | null {
   if (!data || typeof data !== 'object') return null;
   const d = data as Record<string, unknown>;
   if (typeof d.allowed !== 'boolean') return null;
@@ -82,7 +81,8 @@ function normalizar(data: unknown): NetworkAccess | null {
     reason,
     whitelistActive: d.whitelist_active === true,
     ipChecked: d.ip_checked === true,
-    blockedReason: typeof d.blocked_reason === 'string' ? d.blocked_reason : null,
+    ip,
+    country,
   };
 }
 
@@ -113,7 +113,7 @@ export async function checkNetworkAccess(
       });
       return { allowed: true, reason: 'OK', whitelistActive: false, ipChecked: false };
     }
-    const acesso = normalizar(data);
+    const acesso = normalizar(data, ip, country);
     if (!acesso) {
       options.log?.('[network-guard] resposta inesperada, seguindo sem a guarda', { ip, country, data });
       return { allowed: true, reason: 'OK', whitelistActive: false, ipChecked: false };
@@ -124,14 +124,6 @@ export async function checkNetworkAccess(
         country,
         reason: acesso.reason,
       });
-      // A tela de protecao mostra "Tentativas" e "Ultima tentativa" por IP: sem
-      // este registro o numero ficava em 0 para sempre. Nao bloqueia a resposta
-      // (fire-and-forget) e nunca lanca: contar tentativa e telemetria.
-      if (acesso.reason === 'IP_BLOCKED' && ip) {
-        void Promise.resolve(
-          client.rpc('record_blocked_attempt', { p_ip: ip }),
-        ).catch(() => undefined);
-      }
     }
     return acesso;
   } catch (err) {

@@ -19,8 +19,10 @@ import { ReportsComparisonCard } from './advancedReports/ReportsComparisonCard';
 import { ReportsCostTab } from './advancedReports/ReportsCostTab';
 import { ReportsPerformanceTab } from './advancedReports/ReportsPerformanceTab';
 import { ReportsGeographyTab } from './advancedReports/ReportsGeographyTab';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 
 export default function AdvancedReportsPage() {
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'cost', ['cost', 'performance', 'geography'] as const);
   const [filters, setFilters] = useState<AdvancedReportFilters>(DEFAULT_FILTERS);
   const [presetName, setPresetName] = useState('');
   const [compareMetric, setCompareMetric] = useState<'deliveries' | 'cost'>('deliveries');
@@ -236,7 +238,7 @@ export default function AdvancedReportsPage() {
 
       {/* Tabs */}
       <motion.div variants={itemVariants}>
-        <Tabs defaultValue="cost" className="space-y-6">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
           <TabsList className="backdrop-blur-xl bg-card/50 border border-border/50 p-1">
             <TabsTrigger value="cost" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><DollarSign className="w-4 h-4" /> Custo</TabsTrigger>
             <TabsTrigger value="performance" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><Gauge className="w-4 h-4" /> Performance</TabsTrigger>
