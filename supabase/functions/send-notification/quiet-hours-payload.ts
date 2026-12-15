@@ -25,3 +25,41 @@ export function payloadDoReenvio(
   delete (corpo.metadata as Record<string, unknown>).recipients;
   return corpo;
 }
+
+/**
+ * O chamador comum tambem nao escolhe o *contato* do aviso: o reenvio volta
+ * como service_role (`evaluate-driver` chama este endpoint assim), e ali
+ * `metadata.recipients[0].name` alimenta o nome do contato enviado ao motorista
+ * (`index.ts:596-604`). Sem limpar, um usuario logado mandava um aviso
+ * legitimo com o texto do golpe (nome do contato falso) depois da janela.
+ *
+ * O contrato v2 diz que `metadata.recipients[0].name` e o nome do contato do
+ * alerta; por isso o helper recebe o nome resolvido no servidor e o repoe. Se
+ * nao houver nome de servidor, o campo sai.
+ */
+export function aplicarNomeDoContato(
+  corpo: Record<string, unknown>,
+  nomeDoServidor: string | null | undefined,
+): Record<string, unknown> {
+  const metadata = corpo.metadata;
+  if (!metadata || typeof metadata !== "object") return corpo;
+  const lista = (metadata as Record<string, unknown>).recipients;
+  if (!Array.isArray(lista) || lista.length === 0) return corpo;
+
+  const primeiro = lista[0];
+  if (!primeiro || typeof primeiro !== "object") return corpo;
+
+  const nome =
+    typeof nomeDoServidor === "string" && nomeDoServidor.trim()
+      ? nomeDoServidor.trim()
+      : null;
+  const restante = { ...(primeiro as Record<string, unknown>) };
+  if (nome) restante.name = nome;
+  else delete restante.name;
+
+  (metadata as Record<string, unknown>).recipients = [
+    restante,
+    ...lista.slice(1),
+  ];
+  return corpo;
+}

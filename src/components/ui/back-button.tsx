@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
-import { destinoDeVoltar } from '@/routes/route-config';
+import { destinoDeVoltar, rotaPorPath } from '@/routes/route-config';
 import { useNavigationHistory, useOverlayStack } from '@/hooks/navegacao';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -26,8 +26,9 @@ export function BackButton({
   const [previous] = useNavigationHistory();
   const { fecharTopo } = useOverlayStack();
 
-  // Root paths don't show the back button
-  const isRootPath = location.pathname === '/' || location.pathname === '/dashboard';
+  // UX-023: sem pai declarado no route-config a tela e raiz — o Voltar ali so
+  // serviria para sair do sistema, entao o botao nao aparece.
+  const isRootPath = !rotaPorPath(location.pathname)?.parent;
 
   const handleBack = () => {
     // UX-028: com overlay aberto o Voltar fecha o overlay; navegar por baixo
