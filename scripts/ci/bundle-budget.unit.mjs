@@ -58,6 +58,9 @@ test("soma gzip dos chunks iniciais e compara com o budget", () => {
   assert.ok(result.jsKB > 7.5 && result.jsKB < 9, `jsKB inesperado: ${result.jsKB}`);
   assert.ok(result.largestChunkKB > 7.5 && result.largestChunkKB < 9);
   assert.ok(result.totalAssetsKB > 20 && result.totalAssetsKB < 21);
+  // `dist/index.html` fica fora de `dist/assets` e nao entra no total.
+  writeFileSync(path.join(dir, "index.html"), `${html}\n${"x".repeat(2048)}`);
+  assert.equal(measure(dir, html).totalAssetsKB, result.totalAssetsKB, "index.html inflou o total-assets");
   assert.deepEqual(evaluate(result, {
     "initial-js": { maxKB: 10 },
     "initial-css": { maxKB: 1 },
