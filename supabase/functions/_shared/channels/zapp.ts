@@ -52,6 +52,12 @@ export interface SendOptions {
   expiresAt?: string | Date;
   /** Minutos até o Zapp desistir da entrega, quando `expiresAt` não é dado. */
   ttlMinutes?: number;
+  /**
+   * Chave de grupo cadastrada no Zapp (`group_keys`). É por ela que a mensagem
+   * para o grupo de trabalho sai da porta única: o JID cru é recusado (o
+   * endereço do grupo é do Zapp, como o telefone do colaborador é do DP).
+   */
+  groupKey?: string;
 }
 
 export interface TextChannelResult {
@@ -104,16 +110,22 @@ export interface ZappConfig {
   timeoutMs?: number;
   /**
    * Porta única do ecossistema Promo: edge `external-send-message` do Zapp Web.
-   * Quando configurada, o texto sai por ela (`project`, idempotência por
-   * `request_id` e auditoria de envio no Zapp). O transporte direto
-   * `/messages/send-text` continua como reserva — se a porta recusar ou não
-   * estiver publicada, o alerta não pode ficar sem saída.
+   * Quando configurada, TODO texto sai por ela (`project`, idempotência por
+   * `request_id` e auditoria de envio no Zapp).
+   *
+   * Não há reserva em `/messages/send-text`: cair no transporte direto quando a
+   * porta falha era caminho alternativo (REPROVADO da #1088, item 2) — dobra o
+   * envio, escapa da idempotência e esconde que a porta está fora. Sem o
+   * transporte direto, mensagem para telefone é recusada aqui (o endereço do
+   * colaborador é do Zapp) e só a porta entrega.
    */
   externalSend?: {
     url: string;
     secret: string;
     /** Slug do consumidor na lista do Zapp; o Lalamove é `lalamove`. */
     project?: string;
+    /** Público da porta para mensagem a colaborador. */
+    audience?: "collaborator" | "driver";
   };
 }
 
@@ -334,21 +346,25 @@ export function createZappChannel(config: ZappConfig): TextChannel {
   }
 
   /**
-   * Envia o texto pela porta única do ecossistema (`external-send-message`).
+   * Envia pela porta única do ecossistema (`external-send-message`).
    *
-   * `null` significa "a porta não deu resposta utilizável" e o chamador cai no
-   * transporte direto; um resultado com `success:false` é resposta da porta e
-   * vale como veredito (não se reenvia por baixo dela).
+   * `null` só significa "não há porta configurada" (ou o destino não tem
+   * endereço que a porta aceite) — nesse caso quem chama decide. Falha da porta
+   * é resultado, nunca convite para reenviar por outro caminho.
    */
   async function postViaPort(
-    formattedNumber: string,
+    formattedDestination: string,
     text: string,
     options: SendOptions | undefined,
   ): Promise<TextChannelResult | null> {
     const port = config.externalSend;
     if (!port) return null;
 
-    const isGroup = isWhatsAppGroupJid(formattedNumber);
+    const isGroup = isWhatsAppGroupJid(formattedDestination);
+    const groupKey = options?.groupKey ?? (isGroup ? formattedDestination : undefined);
+    // Telefone não é endereço aceito pela porta: quem resolve o número é o Zapp
+    // a partir do e-mail/DP do colaborador (decisão do coordenador 15/12).
+    if (!isGroup && !groupKey) return null;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -362,11 +378,13 @@ export function createZappChannel(config: ZappConfig): TextChannel {
         body: JSON.stringify({
           action: "send",
           project: port.project ?? "lalamove",
-          audience: isGroup ? "group" : "collaborator",
           text,
-          ...(isGroup
-            ? { group_jids: [formattedNumber] }
-            : { recipients: [{ phone: formattedNumber }] }),
+          ...(groupKey
+            ? { group_keys: [groupKey] }
+            : { group_jids: [formattedDestination] }),
+          // Grupo de trabalho não tem "audience" de colaborador: a porta separa
+          // os dois públicos para aplicar regra de sistema e de opt-out.
+          ...(isGroup ? {} : { audience: port.audience ?? "collaborator" }),
           // Idempotência do Zapp: repetir o mesmo alerta não duplica a mensagem.
           ...(options?.clientMessageId ? { request_id: options.clientMessageId } : {}),
         }),
@@ -375,12 +393,9 @@ export function createZappChannel(config: ZappConfig): TextChannel {
 
       const body = await response.text().catch(() => "");
       if (!response.ok) {
-        // Porta não publicada/segredo ausente ou recusado: não é veredito sobre
-        // o destinatário. Registra e deixa o transporte direto entregar.
-        console.warn(
-          `[zapp] porta external-send-message indisponível (${response.status}); usando transporte direto`,
-        );
-        return null;
+        // Porta recusou: é veredito, não motivo para tentar outro caminho.
+        // 401/403 = segredo errado (give_up + alerta); 5xx = porta fora (retry).
+        return failureResult(response.status, response.statusText, body);
       }
 
       let parsed: Record<string, unknown> = {};
@@ -408,8 +423,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
         error: `Zapp external-send-message recusou: ${errorCode}`,
       };
     } catch (error) {
-      console.warn(`[zapp] porta external-send-message falhou: ${error instanceof Error ? error.message : String(error)}`);
-      return null;
+      return networkFailure(error, timeoutMs);
     } finally {
       clearTimeout(timer);
     }
@@ -430,6 +444,18 @@ export function createZappChannel(config: ZappConfig): TextChannel {
 
       const viaPort = await postViaPort(formattedNumber, text, options);
       if (viaPort) return viaPort;
+
+      // Com porta configurada não existe outro caminho: telefone cru era o que
+      // a #1088 fazia de errado (item 5) e o transporte direto escapava da
+      // idempotência (item 2). Sem porta, o direto segue valendo (dev).
+      if (config.externalSend) {
+        return {
+          success: false,
+          error: "Destinatário sem endereço aceito pela porta do Zapp (use colaborador por e-mail/id)",
+          errorCode: "invalid_number",
+          action: "fallback",
+        };
+      }
 
       return await post("/messages/send-text", {
         number: formattedNumber,
@@ -472,6 +498,20 @@ export function createZappChannel(config: ZappConfig): TextChannel {
         return {
           success: false,
           error: "Grupo vazio ou JID inválido (esperado <digitos>@g.us)",
+          errorCode: "invalid_number",
+          action: "fallback",
+        };
+      }
+
+      // Grupo de trabalho sai pela porta (item 1 do REPROVADO da #1088). Com a
+      // porta configurada não existe caminho direto: sem chave de grupo
+      // cadastrada, a recusa é explícita.
+      if (config.externalSend) {
+        const viaPort = await postViaPort(jid, text, { ...options, groupKey: options?.groupKey ?? jid });
+        if (viaPort) return viaPort;
+        return {
+          success: false,
+          error: "Grupo sem chave cadastrada no Zapp (use group_keys)",
           errorCode: "invalid_number",
           action: "fallback",
         };
