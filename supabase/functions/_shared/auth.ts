@@ -1,4 +1,9 @@
-import { createClient, type SupabaseClient } from "jsr:@supabase/supabase-js@2";
+// Versao fixa de proposito: `jsr:@supabase/supabase-js@2` resolvia para a
+// ultima publicacao e, em 2026-12-15, a 2.120.1 do JSR trazia
+// `npm:@supabase/auth-js@2.120.1` que o bundler do CLI nao montava — o deploy
+// de TODAS as edges que importam este arquivo (14) falhava com
+// "failed to create the graph". Pin concreto e via esm.sh, igual aos irmaos.
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -136,7 +141,11 @@ export function requireAdmin(
   extraHeaders: Record<string, string> = {},
   options: { requireMfa?: boolean } = {},
 ): Promise<{ error: Response | null }> {
-  return requireRole(req, ["admin"], extraHeaders, options);
+  // Item 766: o comentario acima prometia MFA e o padrao entregue era nao
+  // exigir — `rotate-tokens` chamava sem opcao e rotacionava com AAL1. Acoes de
+  // admin pedem o segundo fator por padrao; quem realmente nao puder exigi
+  // passa `{ requireMfa: false }` de forma explicita.
+  return requireRole(req, ["admin"], extraHeaders, { requireMfa: options.requireMfa ?? true });
 }
 
 /**

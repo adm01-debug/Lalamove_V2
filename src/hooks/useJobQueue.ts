@@ -162,73 +162,34 @@ export const useJobQueue = (status?: string, limit = 50) => {
   });
 };
 
-/** Tipos aceitos por `job_queue.type` — espelha o CHECK (20261221103500). */
-export const JOB_TYPES = [
-  'notification',
-  'email',
-  'whatsapp',
-  'slack',
-  'bitrix_sync',
-  'bitrix_activity',
-  'lalamove_sync',
-  'pod_fetch',
-  'evaluation',
-  'webhook',
-  'message_fallback',
-  'geo_backfill',
-  'route_plan',
-  'eta_refresh',
-] as const;
-
-export type JobType = (typeof JOB_TYPES)[number];
-
 /**
  * Hook para adicionar job à fila
- *
- * Antes fazia INSERT direto em `job_queue` — a policy de escrita é só do
- * service_role (20261122120200:162-163), então a tela falharia calada — e
- * usava tipos ('sync_bitrix24', 'cleanup') que não existem no CHECK da tabela.
- * Nunca teve consumidor. Agora chama a RPC `enfileirar_job`, que valida o tipo
- * e o papel (admin/manager) no banco.
+ * Grava direto em job_queue, a fila que o job-worker consome.
  */
 export const useAddJob = () => {
   const queryClient = useQueryClient();
 
   const addJob = async (
-    type: JobType,
+    type: 'webhook' | 'notification' | 'evaluation' | 'sync_bitrix24' | 'cleanup',
     payload: JobPayload,
     priority = 5,
     maxAttempts = 3
   ): Promise<string> => {
-    const { data, error } = await supabase.rpc('enfileirar_job', {
-      p_type: type,
-      p_payload: payload as Json,
-      p_priority: priority,
-      p_max_attempts: maxAttempts,
-    });
+    const { data, error } = await supabase
+      .from('job_queue')
+      .insert({ type, payload: payload as Json, priority, max_attempts: maxAttempts })
+      .select('id')
+      .single();
 
     if (error) throw error;
-
-    const resultado = data as { created?: boolean; id?: string; reason?: string } | null;
-    if (!resultado?.created || !resultado.id) {
-      throw new Error(
-        MENSAGEM_ENFILEIRAR[resultado?.reason ?? ''] ?? 'Não foi possível enfileirar o job.'
-      );
-    }
 
     queryClient.invalidateQueries({ queryKey: qk.jobQueue.all() });
     queryClient.invalidateQueries({ queryKey: qk.queueStatistics.all() });
 
-    return resultado.id;
+    return data.id;
   };
 
   return { addJob };
-};
-
-const MENSAGEM_ENFILEIRAR: Record<string, string> = {
-  sem_permissao: 'Apenas administradores e gerentes podem enfileirar um job.',
-  tipo_invalido: 'Tipo de job não reconhecido pelo processador.',
-  payload_invalido: 'O conteúdo do job precisa ser um objeto JSON.',
 };
 
 /**
@@ -245,7 +206,7 @@ const MENSAGEM_ENFILEIRAR: Record<string, string> = {
  * renderizado justamente para `status === 'FAILED'` - nunca funcionava.
  */
 const MENSAGEM_RETRY: Record<string, string> = {
-  sem_permissao: 'Apenas administradores e gerentes podem reenviar um job.',
+  sem_permissao: 'Apenas administradores podem reenviar um job.',
   nao_encontrado: 'Job não encontrado.',
   em_andamento: 'Este job ainda está em andamento e não precisa ser reenviado.',
 };

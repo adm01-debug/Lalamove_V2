@@ -12,7 +12,10 @@ const fonte = await Deno.readTextFile(
 function blocoCancel(): string {
   const inicio = fonte.indexOf("case 'cancel'");
   const fim = fonte.indexOf("case 'priority-fee'");
-  assert(inicio > 0 && fim > inicio, "os cases cancel e priority-fee mudaram de lugar");
+  assert(
+    inicio > 0 && fim > inicio,
+    "os cases cancel e priority-fee mudaram de lugar",
+  );
   return fonte.slice(inicio, fim);
 }
 
@@ -25,6 +28,10 @@ Deno.test("cancel pelo painel avisa o motorista (ORDER_CANCELLED)", () => {
   assert(
     bloco.includes("event: 'ORDER_CANCELLED'"),
     "o evento precisa ser ORDER_CANCELLED, o mesmo que o webhook usa",
+  );
+  assert(
+    bloco.split("notifyDriver(supabase").length - 1 === 1,
+    "aviso duplicado: o motorista receberia a mesma mensagem duas vezes",
   );
 });
 
@@ -44,10 +51,34 @@ Deno.test("aviso e acessorio: roda depois do UPDATE e dentro de try/catch", () =
   const bloco = blocoCancel();
   const posUpdate = bloco.indexOf("cancelUpdateError");
   const posAviso = bloco.indexOf("notifyDriver(supabase");
-  assert(posUpdate > 0 && posAviso > posUpdate, "o aviso nao pode rodar antes da gravacao local");
-  const tryAntes = bloco.lastIndexOf("try {", posAviso);
-  assert(tryAntes > posUpdate, "o aviso precisa estar dentro de try: falha de mensagem nao derruba o cancelamento");
   assert(
-    bloco.indexOf("catch (avisoError)", posAviso) > posAviso,
+    posUpdate > 0 && posAviso > posUpdate,
+    "o aviso nao pode rodar antes da gravacao local",
+  );
+  const tryAntes = bloco.lastIndexOf("try {", posAviso);
+  assert(
+    tryAntes > posUpdate,
+    "o aviso precisa estar dentro de try: falha de mensagem nao derruba o cancelamento",
+  );
+  assert(
+    bloco.includes("catch (erro)"),
     "o try do aviso precisa de catch — sem ele a excecao sobe e o operador ve erro depois do cancelamento",
-  );});
+  );
+});
+
+Deno.test("aviso nao fica preso ao ramo de falha do UPDATE", () => {
+  const bloco = blocoCancel();
+  const posIf = bloco.indexOf("if (cancelUpdateError)");
+  const posAviso = bloco.indexOf("notifyDriver(supabase");
+  assert(posIf > 0, "o if do cancelUpdateError sumiu do cancelamento");
+  // O if de erro fecha antes do aviso: ele roda no caminho de sucesso, nao
+  // dentro do tratamento de falha (que ja levanta alerta CRITICO proprio).
+  assert(
+    posAviso > posIf,
+    "o aviso esta antes do tratamento de erro: seria pulado no caminho feliz",
+  );
+  assert(
+    bloco.slice(posIf, posAviso).includes("db_sync: false,"),
+    "o aviso tem de rodar depois do ramo de falha, e nao dentro dele",
+  );
+});

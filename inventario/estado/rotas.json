@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 204,
+    "hooks_distintos": 205,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -170,7 +170,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -340,7 +340,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -373,6 +373,14 @@
         {
           "nome": "useHighlightScroll",
           "arquivo": "src/hooks/useHighlightScroll.ts"
+        },
+        {
+          "nome": "useIsMobile",
+          "arquivo": "src/hooks/use-mobile.tsx"
+        },
+        {
+          "nome": "useOfflineStorage",
+          "arquivo": "src/hooks/useOfflineStorage.ts"
         },
         {
           "nome": "usePendingApprovals",
@@ -701,7 +709,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -1025,7 +1033,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1861,7 +1869,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useAccessibilitySettings",
@@ -2161,7 +2169,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useCreateRiskRule",
@@ -2405,7 +2413,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useLalamoveStatus",
@@ -2453,7 +2461,9 @@
         "lalamove-gateway",
         "lalamove-uapi"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [],
       "imports_quebrados": []
     },
@@ -2702,7 +2712,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useUAPIStatus",
@@ -2726,7 +2736,9 @@
         "lalamove-gateway",
         "lalamove-uapi"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [],
       "imports_quebrados": []
     },
@@ -2986,7 +2998,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useDeleteWebhook",
@@ -3592,7 +3604,8 @@
     "useIsMobile": {
       "arquivo": "src/hooks/use-mobile.tsx",
       "rotas": [
-        "/"
+        "/",
+        "/approvals"
       ]
     },
     "useJobQueue": {
@@ -3822,6 +3835,12 @@
       "arquivo": "src/hooks/useNotificationHistory.ts",
       "rotas": [
         "/notification-history"
+      ]
+    },
+    "useOfflineStorage": {
+      "arquivo": "src/hooks/useOfflineStorage.ts",
+      "rotas": [
+        "/approvals"
       ]
     },
     "useOrderActionsController": {

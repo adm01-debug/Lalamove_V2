@@ -27,7 +27,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
   if (count === 0) return null;
 
   const handleWhatsAppBatch = () => {
-    const ordersWithContact = selectedOrders.filter(o => o.supplier_contact || o.customerPhone);
+    const ordersWithContact = selectedOrders.filter(o => o.supplierContact || o.customerPhone);
     
     if (ordersWithContact.length === 0) {
       toast.error('Nenhum pedido selecionado possui contato de fornecedor/cliente.');
@@ -40,7 +40,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
     let abertos = 0;
     let invalidos = 0;
     ordersWithContact.forEach((order, index) => {
-      const phone = order.supplier_contact || order.customerPhone;
+      const phone = order.supplierContact || order.customerPhone;
       const message = `Olá! O motorista ${order.driverName || 'atribuído'} está a caminho para a coleta do pedido ${order.internalOrderId || order.lalamoveId}.`;
       const link = toConversaUrl(phone, message);
 

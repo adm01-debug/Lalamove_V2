@@ -59,7 +59,44 @@ import {
 import { corsFor } from "../_shared/cors.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
 import { escalacaoAutorizada, isServiceRoleCaller } from "./escalation.ts";
+import {
+  aplicarNomeDoContato,
+  payloadDoReenvio,
+} from "./quiet-hours-payload.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { remetenteObrigatorio } from "../_shared/emailSender.ts";
+
+/**
+ * Nome do contato do pedido para o reenvio noturno (item 763).
+ *
+ * `geo_evaluate_tracking` (20261122130100:484-492) monta `metadata.recipients[0].name`
+ * com `pickup_contact_name`/`supplier_contact` (coleta) ou o nome da parada
+ * (entrega). O reenvio passa a recompor esse nome a partir do banco em vez de
+ * confiar no que o chamador mandou.
+ */
+async function nomeDoContatoDoPedido(
+  // `createClient` devolve SupabaseClient<any, "public">; anotar o tipo exato
+  // quebraria o check (schema "public" nao cabe em `never`).
+  supabase: { from: ReturnType<typeof createClient>["from"] },
+  metadata: Record<string, unknown> | null | undefined,
+): Promise<string | null> {
+  const md = (metadata ?? {}) as Record<string, unknown>;
+  const ref = typeof md.order_ref === "string" ? md.order_ref.trim() : "";
+  if (!ref) return null;
+
+  const { data: pedido } = await supabase
+    .from("lalamove_orders")
+    .select("pickup_contact_name, supplier_contact")
+    .eq("lalamove_id", ref)
+    .maybeSingle();
+  if (!pedido) return null;
+  const campos = pedido as Record<string, unknown>;
+  for (const campo of ["pickup_contact_name", "supplier_contact"]) {
+    const valor = campos[campo];
+    if (typeof valor === "string" && valor.trim()) return valor.trim();
+  }
+  return null;
+}
 
 /** Arredonda o resultado de um envio para o status persistido em `order_geo_events`. */
 function geoDeliveryStatus(results: Array<{ success: boolean }>): string {
@@ -225,12 +262,29 @@ serve(async (req) => {
       const quietHours = await loadQuietHours(supabase);
       if (quietHours && !isWithinQuietHours(new Date(), quietHours)) {
         const runAt = nextAllowedTime(new Date(), quietHours);
+        const chamadorDeServico = isServiceRoleCaller(req);
+        // Item 763 (segunda parte): o nome do contato em metadata.recipients[0]
+        // e escrita do chamador e viaja no reenvio como service_role. Quando o
+        // chamador nao e servico, o nome vem do pedido no banco.
+        const nomeDoContato = chamadorDeServico
+          ? null
+          : await nomeDoContatoDoPedido(supabase, metadata);
+        const payload = payloadDoReenvio(
+          validation.data as Record<string, unknown>,
+          metadata as Record<string, unknown>,
+          chamadorDeServico,
+        );
+        if (!chamadorDeServico) {
+          aplicarNomeDoContato(payload, nomeDoContato);
+        }
         const { error: deferError } = await supabase.from("job_queue").insert({
           type: "notification",
           // Repassa o corpo validado inteiro: remontar campo a campo perdia
           // `recipients` (contrato v2), `dedup_key`, `skip_dedup` e `channels`,
           // então o aviso reenfileirado saía só para os destinatários fixos.
-          payload: { ...validation.data, metadata },
+          // Item 763: o worker reenvia como `service_role`, então `recipients`
+          // ad-hoc de chamador comum não podem viajar no payload.
+          payload,
           priority: 3,
           max_attempts: 3,
           dedup_key: `deferred:${alert_id}`,
@@ -1579,7 +1633,7 @@ async function sendEmail(
         "Authorization": `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: Deno.env.get("EMAIL_FROM") || "Alertas <noreply@resend.dev>",
+        from: remetenteObrigatorio(),
         to: [email],
         subject: `[${severity}] ${title}`,
         html,
