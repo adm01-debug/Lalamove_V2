@@ -37,20 +37,23 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
   // `useCallback` antigo ainda enxergaria o contador de antes do clique.
   const sujasRef = useRef(telasSujas);
   sujasRef.current = telasSujas;
+  const destinoPendenteRef = useRef<string | null>(null);
 
   const sairPara = useCallback((destino: string) => {
     if (sujasRef.current > 0) {
+      destinoPendenteRef.current = destino;
       setDestinoPendente(destino);
       return;
     }
     navigate(destino);
   }, [navigate]);
 
+  // Le tudo por ref, nao por estado: o `AlertDialogAction` e um `Close` do Radix
+  // e o clique chega antes do React repintar o provider, entao o `onDescartar`
+  // que ele ve e o do render anterior — que carrega o `destinoPendente` antigo.
   const confirmarDescarte = () => {
-    const destino = destinoPendente;
-    // Le pelo ref, nao pelo estado: o `AlertDialogAction` e um `Close` do Radix e
-    // o clique pode chegar antes do React repintar o provider.
-    console.log('CONF', typeof registro.current.atual, telasSujas, sujasRef.current);
+    const destino = destinoPendenteRef.current;
+    destinoPendenteRef.current = null;
     registro.current.atual?.();
     setDestinoPendente(null);
     if (destino) navigate(destino);

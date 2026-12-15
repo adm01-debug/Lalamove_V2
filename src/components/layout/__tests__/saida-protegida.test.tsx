@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
@@ -6,18 +5,13 @@ import { SaidaProtegidaProvider, useSaidaProtegida } from '../saida-protegida';
 import { useBloqueioDeSaida } from '@/hooks/useDirtyTracker';
 
 function Tela({ sujo, aoDescartar }: { sujo: boolean; aoDescartar: () => void }) {
+  console.log('TELA RENDER', (aoDescartar as any).mock?.calls?.length);
   useBloqueioDeSaida(sujo, aoDescartar);
   const { sairPara } = useSaidaProtegida();
-  const [contador, setContador] = useState(0);
   return (
-    <>
-      <button type="button" onClick={() => sairPara('/outra')}>
-        ir para outra
-      </button>
-      <button type="button" onClick={() => setContador((c) => c + 1)}>
-        redesenhar {contador}
-      </button>
-    </>
+    <button type="button" onClick={() => sairPara('/outra')}>
+      ir para outra
+    </button>
   );
 }
 
@@ -26,7 +20,8 @@ function Destino() {
   return <p>estou em {pathname}</p>;
 }
 
-function montar(sujo: boolean, aoDescartar = vi.fn()) {
+function montar(sujo: boolean) {
+  const aoDescartar = vi.fn();
   render(
     <MemoryRouter initialEntries={['/atual']}>
       <SaidaProtegidaProvider>
@@ -69,9 +64,10 @@ describe('SaidaProtegidaProvider (item 278)', () => {
     const descartar = montar(true);
     fireEvent.click(screen.getByRole('button', { name: /ir para outra/i }));
     fireEvent.click(screen.getByRole('button', { name: /sair sem salvar/i }));
-    // O `AlertDialogAction` e um `Close` do Radix: o provider le o "descartar"
-    // da tela pelo registro em ref, nao pelo estado do React (que ainda esta no
-    // render antigo na hora do clique). Aqui o descarte muda o documento.
+    // O `AlertDialogAction` e um `Close` do Radix e tira o alerta da tela antes
+    // de rodar o `onClick`; o provider le o "descartar" do registro em ref, para
+    // depender do que a tela gravou e nao do render antigo.
+    expect(screen.queryByText(/sair desta tela/i)).toBeNull();
     expect(descartar).toHaveBeenCalledTimes(1);
     expect(await screen.findByText('estou em /outra')).toBeTruthy();
   });
