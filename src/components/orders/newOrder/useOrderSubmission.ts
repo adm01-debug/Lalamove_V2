@@ -260,8 +260,26 @@ export function useOrderSubmission({
         );
       }
 
-      if (fnError) throw new Error(fnError.message);
+      // Item 99: a edge recotou antes de criar o pedido. Se o preco mudou, nada foi
+      // cobrado — mostra o valor novo e pede a confirmacao de novo.
+      if (response?.code === 'QUOTATION_PRICE_CHANGED') {
+        const novo: QuotationResult = {
+          quotationId: response.quotationId,
+          stopIds: Array.isArray(response.stopIds) ? response.stopIds : [],
+          totalFee: String(response.totalFee ?? '0'),
+          totalFeeCurrency: response.totalFeeCurrency ?? 'BRL',
+          expiresAt: response.expiresAt ?? '',
+        };
+        setQuotation(novo);
+        setPriceChange({ from: String(response.previousTotal ?? '0'), to: novo.totalFee });
+        setStep('quoted');
+        toast.warning('O preço da cotação mudou', {
+          description: 'Revise o novo valor e confirme novamente para criar o pedido.',
+        });
+        return;
+      }
 
+      if (fnError) throw new Error(fnError.message);
       if (response.error) {
         throw new Error(response.error);
       }

@@ -363,6 +363,75 @@ async function getQuotation(quotationId: string) {
   return lalamoveRequest('GET', `/quotations/${quotationId}`);
 }
 
+/**
+ * Item 99 (AI-2.3): a Lalamove recusa pedido com cotacao vencida, mas o operador
+ * pode ficar minutos preenchendo remetente/destinatario depois de cotar. A tela
+ * revalida, porem a edge era o unico caminho sem guarda — e a tela pode estar
+ * aberta desde ontem. Aqui a cotacao e relida antes de criar o pedido.
+ */
+const QUOTATION_REVALIDATE_AFTER_MS = 4 * 60 * 1000;
+/**
+ * Validade default de uma cotacao Lalamove (5 min). A API nao informa quando a
+ * cotacao nasceu, so quando expira; a idade sai de `expiresAt - validade`.
+ */
+const QUOTATION_TTL_MS = 5 * 60 * 1000;
+
+function quotationAgeMs(expiresAt: unknown, now = Date.now()): number | null {
+  if (typeof expiresAt !== 'string' || expiresAt.length === 0) return null;
+  const target = Date.parse(expiresAt);
+  if (Number.isNaN(target)) return null;
+  const issuedAt = target - QUOTATION_TTL_MS;
+  // Relogio do cliente/servidor divergente nao pode virar "idade desconhecida".
+  return Math.max(0, now - issuedAt);
+}
+
+function quotationExpired(expiresAt: unknown, now = Date.now()): boolean {
+  if (typeof expiresAt !== 'string' || expiresAt.length === 0) return false;
+  const target = Date.parse(expiresAt);
+  if (Number.isNaN(target)) return false;
+  return target <= now;
+}
+
+interface OrderStop {
+  coordinates?: { lat: string | number; lng: string | number };
+  address?: string;
+}
+
+/** Repete a cotacao original com o que o pedido guardou, para o operador nao recotar na mao. */
+async function requeriedQuotation(previous: Record<string, unknown>): Promise<Record<string, unknown> | null> {
+  const stops = Array.isArray(previous.stops) ? (previous.stops as OrderStop[]) : [];
+  if (stops.length < 2) return null;
+  // A Lalamove responde 422 ERR_OUT_OF_SERVICE_AREA para coordenada 0,0
+  // (verificado em producao 21/11/2026) — sem coordenada real, nao recotiza.
+  const validas = stops.slice(0, 2).every((s) => {
+    const lat = Number(s.coordinates?.lat);
+    const lng = Number(s.coordinates?.lng);
+    return Number.isFinite(lat) && lat !== 0 && Number.isFinite(lng) && lng !== 0;
+  });
+  if (!validas) return null;
+  const serviceType = (previous.serviceType ?? previous.service_type) as string | undefined;
+  if (!serviceType) return null;
+  const result = await createQuotation({
+    serviceType,
+    language: typeof previous.language === 'string' ? previous.language : 'pt_BR',
+    ...(typeof previous.scheduleAt === 'string' && { scheduleAt: previous.scheduleAt }),
+    specialRequests: Array.isArray(previous.specialRequests) ? (previous.specialRequests as string[]) : undefined,
+    stops: stops.slice(0, 2).map((s) => ({
+      address: s.address ?? '',
+      coordinates: {
+        lat: String(s.coordinates?.lat ?? ''),
+        lng: String(s.coordinates?.lng ?? ''),
+      },
+    })),
+    ...(previous.item && typeof previous.item === 'object' && {
+      item: previous.item as { quantity: string; weight: string },
+    }),
+  });
+  if (result.error || !result.data) return null;
+  const data = (result.data as Record<string, unknown>).data as Record<string, unknown> | undefined;
+  return data ?? null;
+}
+
 // ========== Orders (Doc Section 4) ==========
 // POST /v3/orders
 interface OrderRequest {
@@ -862,7 +931,60 @@ serve(async (req) => {
 
       // --- Orders ---
       case 'order': {
-        result = await createOrder(body as unknown as OrderRequest);
+        // Item 99: cotacao velha/vencida nunca vira pedido — o operador recotiza
+        // com o mesmo trecho em um clique, e o preco novo aparece na tela.
+        let effectiveQuotationId = body.quotationId;
+        const cotacaoAnterior = effectiveQuotationId
+          ? await getQuotation(effectiveQuotationId).catch(() => null)
+          : null;
+        const cotacaoDados = (cotacaoAnterior?.data as Record<string, unknown> | undefined)?.data as
+          | Record<string, unknown>
+          | undefined;
+
+        if (cotacaoDados) {
+          const vencida = quotationExpired(cotacaoDados.expiresAt);
+          const idade = quotationAgeMs(cotacaoDados.expiresAt);
+          if (vencida || (idade !== null && idade > QUOTATION_REVALIDATE_AFTER_MS)) {
+            const recotacao = await requeriedQuotation(cotacaoDados);
+            if (!recotacao?.quotationId) {
+              return new Response(
+                JSON.stringify({
+                  error: 'A cotacao venceu e nao foi possivel recotar automaticamente. Cote novamente para seguir.',
+                  code: 'QUOTATION_EXPIRED',
+                }),
+                { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+              );
+            }
+            const precoAntigo = (cotacaoDados.priceBreakdown as Record<string, string> | undefined)?.total ?? null;
+            const precoNovo = (recotacao.priceBreakdown as Record<string, string> | undefined)?.total ?? null;
+            logger.log('[lalamove-api] Cotacao recotada antes do pedido', {
+              de: effectiveQuotationId,
+              para: recotacao.quotationId,
+              vencida,
+              precoAntigo,
+              precoNovo,
+            });
+            if (precoAntigo !== null && precoNovo !== null && precoAntigo !== precoNovo) {
+              // Preco mudou: o operador precisa ver o novo valor antes de pagar.
+              return new Response(
+                JSON.stringify({
+                  error: 'O preco da cotacao mudou. Revise o novo valor e confirme de novo.',
+                  code: 'QUOTATION_PRICE_CHANGED',
+                  quotationId: recotacao.quotationId,
+                  stopIds: (recotacao.stops as Array<{ stopId?: string }> | undefined)?.map((s) => s.stopId) ?? [],
+                  previousTotal: precoAntigo,
+                  totalFee: precoNovo,
+                  totalFeeCurrency: (recotacao.priceBreakdown as Record<string, string> | undefined)?.currency ?? 'BRL',
+                  expiresAt: recotacao.expiresAt ?? null,
+                }),
+                { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+              );
+            }
+            effectiveQuotationId = recotacao.quotationId as string;
+          }
+        }
+
+        result = await createOrder({ ...(body as unknown as OrderRequest), quotationId: effectiveQuotationId });
         if (result.data && !result.error) {
           const orderData = (result.data as Record<string, unknown>).data as Record<string, unknown>;
           const priceBreakdown = orderData.priceBreakdown as Record<string, string> | undefined;
@@ -881,7 +1003,7 @@ serve(async (req) => {
           // enum recebe o equivalente valido.
           const { data: insertedOrder, error: insertError } = await supabase.from('lalamove_orders').insert({
             lalamove_id: orderData.orderId,
-            quotation_id: body.quotationId,
+            quotation_id: effectiveQuotationId,
             status: orderData.status, // ASSIGNING_DRIVER
             pickup_address: stops?.[0]?.address || 'N/A',
             delivery_address: stops?.[1]?.address || 'N/A',
