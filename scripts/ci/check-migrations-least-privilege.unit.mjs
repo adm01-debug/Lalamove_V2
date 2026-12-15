@@ -38,6 +38,34 @@ test('exige revoke de anon E de PUBLIC para a mesma funcao', () => {
   assert.equal(revogaAnonEPublic(DEFINER_SO_PUBLIC, 'listar_operadores_mensagem'), false);
 });
 
+// Forma que o repo usa em varias migrations novas: `REVOKE ALL ON FUNCTION`.
+// O guard so aceitava `revoke <nome>(` e reprovava esta, mesmo com a revogacao
+// correta (foi o vermelho de 20261229000000_alerta_canal_zapp_substitui_bitrix).
+const DEFINER_REVOKE_ALL = `
+create or replace function public.get_pending_escalations()
+returns table (alert_id uuid) language sql stable security definer
+set search_path to 'public'
+as $$ select null::uuid $$;
+revoke all on function public.get_pending_escalations() from public, anon, authenticated;
+grant execute on function public.get_pending_escalations() to service_role;
+`;
+
+test('aceita revoke na forma REVOKE ALL ON FUNCTION', () => {
+  assert.equal(revogaAnonEPublic(DEFINER_REVOKE_ALL, 'get_pending_escalations'), true);
+  assert.deepEqual(
+    auditar([{ caminho: 'supabase/migrations/20261229000000_zapp.sql', sql: DEFINER_REVOKE_ALL }], []),
+    [],
+  );
+});
+
+test('forma com ALL mas sem anon continua reprovada', () => {
+  const soPublic = DEFINER_REVOKE_ALL.replace(
+    'from public, anon, authenticated',
+    'from public',
+  );
+  assert.equal(revogaAnonEPublic(soPublic, 'get_pending_escalations'), false);
+});
+
 test('revoke de outra funcao nao cobre a funcao nova', () => {
   const sql = `
 create function public.nova() returns void language sql security definer as $$ select $$;
