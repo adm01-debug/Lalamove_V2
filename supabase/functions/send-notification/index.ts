@@ -22,7 +22,6 @@ import {
   type QuietHours,
 } from "./quiet-hours.ts";
 import {
-  isWhatsAppGroupJid,
   type SendOptions,
   zappChannelFromEnv,
 } from "../_shared/channels/zapp.ts";
