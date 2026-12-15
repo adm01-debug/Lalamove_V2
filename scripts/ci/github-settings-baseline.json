@@ -50,6 +50,7 @@
   "rulesets_count": 0,
   "environments": [
     "Preview",
+    "Preview – lalamove-v2",
     "Production",
     "Production – lalamove-v2",
     "copilot"
