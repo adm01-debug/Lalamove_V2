@@ -99,5 +99,8 @@ $fn$;
 COMMENT ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) IS
   'Enfileira um job pela tela Fila de Jobs (admin/manager). Tipo validado contra a lista do job-worker.';
 
+REVOKE ALL ON FUNCTION public.retry_job(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.retry_job(uuid) TO authenticated, service_role;
+
 REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) TO authenticated, service_role;
