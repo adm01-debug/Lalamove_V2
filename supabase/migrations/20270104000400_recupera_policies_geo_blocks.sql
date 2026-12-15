@@ -33,3 +33,13 @@ DROP POLICY IF EXISTS "Managers can view geo blocks" ON public.geo_blocks;
 CREATE POLICY "Managers can view geo blocks" ON public.geo_blocks
   FOR SELECT
   USING (public.has_role(auth.uid(), 'manager'));
+
+-- Trigger de `updated_at` que existe em producao e nao em nenhuma migration.
+-- A tabela `geo_blocks` tem a coluna `updated_at` (20251226015000:26) mas nada
+-- a mantinha atualizada num ambiente recriado do repo: toda edicao de bloqueio
+-- ficaria com a data de criacao. Mesmo padrao usado pelas demais tabelas
+-- (`public.update_updated_at_column()`).
+DROP TRIGGER IF EXISTS update_geo_blocks_updated_at ON public.geo_blocks;
+CREATE TRIGGER update_geo_blocks_updated_at
+  BEFORE UPDATE ON public.geo_blocks
+  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
