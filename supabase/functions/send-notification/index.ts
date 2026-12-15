@@ -1628,6 +1628,17 @@ async function sendEmail(
     return { success: false, error: "Resend API not configured" };
   }
 
+  // `remetenteObrigatorio` lanca: sem esta guarda a falta de `EMAIL_FROM` saia
+  // como "Erro desconhecido" em vez do motivo real.
+  let remetente: string;
+  try {
+    remetente = remetenteObrigatorio();
+  } catch (error) {
+    const motivo = error instanceof Error ? error.message : String(error);
+    logger.error("[Email] Remetente nao configurado:", motivo);
+    return { success: false, error: motivo };
+  }
+
   try {
     const colorMap: Record<string, string> = {
       "CRITICAL": "#dc2626",
@@ -1670,7 +1681,7 @@ async function sendEmail(
         "Authorization": `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: remetenteObrigatorio(),
+        from: remetente,
         to: [email],
         subject: `[${severity}] ${title}`,
         html,
