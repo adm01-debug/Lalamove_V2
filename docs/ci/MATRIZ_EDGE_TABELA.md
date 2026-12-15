@@ -27,7 +27,11 @@
 | `get-mapbox-token` | — |
 | `job-worker` | `active_tracking`, `alert_configurations`, `driver_locations`, `geo_defaults`, `lalamove_orders`, `lalamove_stops`, `notification_messages`, `tracking_events` |
 | `lalamove-api` | `active_tracking`, `alerts`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stops`, `rate_limit_logs` |
+<<<<<<< HEAD
 | `lalamove-gateway` | `alerts`, `lalamove_rate_limits` |
+=======
+| `lalamove-gateway` | `alerts`, `lalamove_rate_limits`, `query_telemetry` |
+>>>>>>> 8c65b249 (fix(lalamove-api): posicao real do motorista vinda do getDriver (item 840))
 | `lalamove-token-refresh` | `alerts`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot` |
 | `lalamove-uapi` | `lalamove_orders`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `lalamove_uapi_statement_item` |
 | `lalamove-webhook` | `active_tracking`, `alerts`, `driver_locations`, `drivers`, `feature_flags`, `lalamove_order_replacements`, `lalamove_orders`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `tracking_events`, `webhook_events` |
@@ -101,7 +105,7 @@
 | `notification_optouts` | `zapp-callback` |
 | `order_geo_events` | `send-notification` |
 | `password_reset_requests` | `password-reset-request` |
-| `query_telemetry` | `external-db-bridge`, `geo-gateway`, `mcp-query` |
+| `query_telemetry` | `external-db-bridge`, `geo-gateway`, `lalamove-gateway`, `mcp-query` |
 | `rate_limit_logs` | `evaluate-driver`, `lalamove-api` |
 | `risk_rules` | `evaluate-driver` |
 | `tracking_events` | `job-worker`, `lalamove-webhook`, `simulate-driver-movement`, `zapp-callback` |
