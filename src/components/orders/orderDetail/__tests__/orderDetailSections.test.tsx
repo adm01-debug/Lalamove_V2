@@ -101,7 +101,7 @@ describe('GuardianIntelligenceSection', () => {
 
   it('fornecedor presente permite contato', () => {
     toastInfo.mockReset();
-    render(<GuardianIntelligenceSection order={makeOrder({ supplier_contact: 'Fornecedor X' })} />);
+    render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: 'Fornecedor X' })} />);
     fireEvent.click(screen.getByRole('button', { name: 'Contatar via WhatsApp' }));
     expect(toastInfo).toHaveBeenCalledWith('Contatando fornecedor: Fornecedor X');
   });
