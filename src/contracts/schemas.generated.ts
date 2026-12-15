@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 76bcf90109ff1c4f1c087b3fd46367f116a33c725f832d239dcb0af655266586)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 9063241eb3c95325a29696afdee933a9d17f74e7d2ff3ac2edc4fb2096cee6e0)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -71,7 +71,11 @@ const sendNotificationV1 = z.object({
 
 const sendNotificationV2 = sendNotificationV1.extend({
   channels: z
+<<<<<<< HEAD
     .array(z.enum(["whatsapp", "email", "slack", "n8n"]))
+=======
+    .array(z.enum(["whatsapp", "email", "slack", "bitrix24", "n8n", "zapp_grupo"]))
+>>>>>>> 1626babe (feat(alertas): canal Zapp para grupos de trabalho e fim do Bitrix24 como transporte)
     .optional(),
   // Etapa 66: destinatários do pedido no corpo (o v1 só aceitava via
   // `metadata.recipients`). São **unidos** aos de `alert_configurations`,
@@ -148,7 +152,11 @@ const checkExternalApiV2 = checkExternalApiV1;
 // ── test-notification ────────────────────────────────────────────────────────
 
 const testNotificationV1 = z.object({
+<<<<<<< HEAD
   channel: z.enum(["whatsapp", "email", "slack", "n8n"]),
+=======
+  channel: z.enum(["whatsapp", "email", "slack", "bitrix24", "n8n", "zapp_grupo"]),
+>>>>>>> 1626babe (feat(alertas): canal Zapp para grupos de trabalho e fim do Bitrix24 como transporte)
   alertType: z.string().min(1, "alertType é obrigatório"),
   recipients: z.array(z.string()).optional(),
   webhookUrl: z.string().url().optional(),
