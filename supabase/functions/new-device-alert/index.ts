@@ -306,6 +306,8 @@ const handler = async (req: Request): Promise<Response> => {
       </html>
     `;
 
+    let emailEnviado = false;
+    let avisoEmail: string | undefined;
     try {
       const emailResponse = await resend.emails.send({
         from: remetenteObrigatorio(REMETENTE_SEGURANCA_ENV),
@@ -314,7 +316,14 @@ const handler = async (req: Request): Promise<Response> => {
         html: emailHtml,
       });
 
+      // O SDK devolve `error` em vez de lancar (ex.: remetente recusado pelo
+      // dominio): sem esta checagem a falha era gravada como envio bem-sucedido.
+      if (emailResponse?.error) {
+        throw new Error(emailResponse.error.message ?? "Resend recusou o envio");
+      }
+
       logger.log("Email sent successfully:", emailResponse);
+      emailEnviado = true;
 
       // Update alert record
       await supabase
@@ -322,6 +331,9 @@ const handler = async (req: Request): Promise<Response> => {
         .update({ email_sent: true, sent_at: new Date().toISOString() })
         .eq("device_id", newDevice.id);
     } catch (emailError) {
+      // Sem `EMAIL_FROM_SEGURANCA` o alerta de seguranca nao sai: o dispositivo
+      // e o evento continuam gravados, mas a resposta nao pode dizer "alert sent".
+      avisoEmail = emailError instanceof Error ? emailError.message : String(emailError);
       logger.error("Error sending email:", emailError);
     }
 
@@ -343,9 +355,13 @@ const handler = async (req: Request): Promise<Response> => {
 
     return new Response(
       JSON.stringify({
-        message: "New device registered and alert sent",
+        message: emailEnviado
+          ? "New device registered and alert sent"
+          : "New device registered; email alert failed",
         isNewDevice: true,
         deviceId: newDevice.id,
+        emailSent: emailEnviado,
+        ...(avisoEmail ? { emailError: avisoEmail } : {}),
       }),
       {
         status: 200,

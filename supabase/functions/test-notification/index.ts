@@ -169,6 +169,15 @@ async function testEmail(message: string, alertType: string, recipients?: string
     return { success: false, message: "Nenhum endereço de email configurado" };
   }
 
+  // `remetenteObrigatorio` lanca: resolvido antes do try para a tela receber o
+  // motivo real ("defina EMAIL_FROM...") em vez de "Erro ao conectar".
+  let remetente: string;
+  try {
+    remetente = remetenteObrigatorio();
+  } catch (error: any) {
+    return { success: false, message: error?.message || "Remetente de email nao configurado" };
+  }
+
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -177,7 +186,7 @@ async function testEmail(message: string, alertType: string, recipients?: string
         "Authorization": `Bearer ${resendApiKey}`,
       },
       body: JSON.stringify({
-        from: remetenteObrigatorio(),
+        from: remetente,
         to: recipients,
         subject: `[TESTE] Alerta: ${alertType}`,
         html: `
