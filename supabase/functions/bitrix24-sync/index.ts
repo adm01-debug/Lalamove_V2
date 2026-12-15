@@ -503,7 +503,8 @@ serve(async (req) => {
             auth: tokenData.access_token,
             select: JSON.stringify(["ID", "TITLE", "STAGE_ID", "DATE_CREATE"]),
             order: JSON.stringify({ DATE_CREATE: "DESC" }),
-          })
+          }),
+          { signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS) },
         );
 
         const result = await response.json();

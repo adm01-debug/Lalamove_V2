@@ -30,7 +30,7 @@ import {
  * disponibilidade real medida pelo `query_telemetry` e o painel de cron jobs.
  */
 export function SystemHealthPage() {
-  const { data: health, isLoading, isError, error, refetch, isFetching } = useSystemHealthExpanded(30000);
+  const { data: health, isLoading, isError, error, refetch, isFetching } = useSystemHealthExpanded();
   // Fonte real de disponibilidade (query_telemetry). Substitui o uptime fixo de 99,9%.
   const { data: slo } = useSLOMetrics('24h');
 

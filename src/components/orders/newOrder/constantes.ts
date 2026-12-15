@@ -1,11 +1,12 @@
 import { resolveDeliveryPoint, type GeoAddress } from '@/hooks/useGeoSearch';
-import { SERVICE_CATALOG, servicesForCity, CITY_LABELS } from '@/lib/lalamoveCatalog';
+import { SERVICE_CATALOG, servicesForCity, CITY_LABELS, getServiceDimensions } from '@/lib/lalamoveCatalog';
 import { SERVICE_EMOJI, ITEM_CATEGORY_LABELS, HANDLING_LABELS } from '@/lib/lalamoveLabels';
 import {
   CITY_CODES,
   ITEM_CATEGORIES,
   HANDLING_INSTRUCTIONS,
   type LalamoveCityCode,
+  type LalamoveServiceType,
 } from '@/types/lalamove';
 import type { NewOrderFormState } from './tipos';
 
@@ -16,12 +17,20 @@ export function toLocalInputValue(date: Date): string {
   return new Date(date.getTime() - tzOffset).toISOString().slice(0, 16);
 }
 
+const metros = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+
+/** Comprimento × largura × altura máximos da carga, já com a exceção da cidade (ex.: RIO). */
+function dimensoesDoVeiculo(value: LalamoveServiceType, city: LalamoveCityCode): string {
+  const d = getServiceDimensions(value, city);
+  return `${metros(d.length)} × ${metros(d.width)} × ${metros(d.height)} m`;
+}
+
 export function vehicleTypesForCity(city: LalamoveCityCode) {
   return servicesForCity(city).map(value => ({
     value,
     label: `${SERVICE_EMOJI[value]} ${SERVICE_CATALOG[value].label}`,
     description:
-      `até ${SERVICE_CATALOG[value].maxWeightKg} kg` +
+      `até ${SERVICE_CATALOG[value].maxWeightKg} kg · ${dimensoesDoVeiculo(value, city)}` +
       (SERVICE_CATALOG[value].cities === null
         ? ' — todas as cidades'
         : ` — ${SERVICE_CATALOG[value].cities!.length} cidades`),

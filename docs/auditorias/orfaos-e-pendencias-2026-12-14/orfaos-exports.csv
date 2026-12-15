@@ -1,0 +1,379 @@
+arquivo,linha,export,tipo,categoria,evidencia,destino
+src/i18n/index.ts,17,resources,exports,D,Uso interno em i18n/index.ts:57 (init) e no teste i18n/index.test.ts:25.,só relatório
+src/i18n/index.ts,23,loadLocale,exports,D,"Uso interno em i18n/index.ts:43,80 e no teste mapA11yNames.test.tsx:67.",só relatório
+src/i18n/index.ts,83,default,exports,D,"Default export redundante: main.tsx:6 só importa o módulo pelo efeito ('./i18n'). Os named exports changeLanguage e supportedLanguages estão em uso (language-selector.tsx:3, UserPreferencesPage.tsx:15). O default só aparece nos testes (index.test.ts:3).",só relatório
+src/utils/webVitals.ts,51,getStoredMetrics,exports,D,Usado no próprio arquivo: webVitals.ts:177 (getMetrics) e :198 (setMetrics(getStoredMetrics())).,só relatório
+src/components/ui/sonner.tsx,27,toast,exports,D,Re-export da lib 'sonner' (kit shadcn). O Toaster do mesmo arquivo é vivo (App.tsx:3); o app importa toast direto de 'sonner' (91 imports).,só relatório
+src/hooks/useAchievementsSystem.tsx,31,ACHIEVEMENTS,exports,D,Uso interno src/hooks/useAchievementsSystem.tsx:283 e :421,só relatório
+src/hooks/useAchievementsSystem.tsx,115,RARITY_COLORS,exports,D,Uso interno src/hooks/useAchievementsSystem.tsx:189,só relatório
+src/hooks/useAchievementsSystem.tsx,348,useAchievementsSystem,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/components/layout/AppLayout.tsx,73,tituloDaPagina,exports,D,Usado no próprio arquivo em AppLayout.tsx:82; testado em layout/__tests__/tituloDaPagina.test.ts:7.,só relatório
+src/components/ErrorBoundary.tsx,348,useErrorHandler,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/components/ErrorBoundary.tsx,369,withErrorBoundary,exports,C,HOC (:369) sem nenhum chamador. Os boundaries vivos usam a classe direto: src/components/dashboard/CardBoundary.tsx:5,só relatório
+src/components/ErrorBoundary.tsx,382,default,exports,D,Default redundante (:382) de ErrorBoundary. O named export está vivo: CardBoundary.tsx:5 e ErrorBoundary.rota.test.tsx:3,só relatório
+src/components/pwa/OfflineIndicator.tsx,66,ConnectionStatus,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/components/pwa/OfflineIndicator.tsx,86,OfflineStatusBadge,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/components/pwa/OfflineIndicator.tsx,100,ConnectionQuality,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/components/ui/keyboard-shortcuts-help.tsx,200,useKeyboardShortcuts,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/components/ui/keyboard-shortcuts-help.tsx,230,KeyCombo,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/contextual-hints.tsx,241,InlineHint,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/contextual-hints.tsx,354,FeatureSpotlight,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/page-loader.tsx,46,InlineLoader,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/command.tsx,138,CommandShortcut,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/badge.tsx,89,badgeVariants,exports,D,API pública do kit shadcn; usado internamente em src/components/ui/badge.tsx:61 e :71,só relatório
+src/hooks/useCommandPaletteSearch.ts,63,getRecentSearches,exports,D,"Uso interno em useCommandPaletteSearch.ts:73,80,133.",só relatório
+src/hooks/useCommandPaletteSearch.ts,71,saveRecentSearch,exports,D,Uso interno em useCommandPaletteSearch.ts:145.,só relatório
+src/hooks/useCommandPaletteSearch.ts,86,getFavorites,exports,D,"Uso interno em useCommandPaletteSearch.ts:95,134.",só relatório
+src/hooks/navegacao.ts,15,HISTORICO_VAZIO,exports,D,Usado no próprio arquivo como valor padrão do contexto: navegacao.ts:17 createContext(HISTORICO_VAZIO).,só relatório
+src/hooks/navegacao.ts,38,OVERLAY_VAZIO,exports,D,Usado no próprio arquivo: navegacao.ts:40 createContext(OVERLAY_VAZIO).,só relatório
+src/hooks/rateLimitChart.ts,14,JANELA_HORAS,exports,D,Usado no próprio arquivo como valor padrão em rateLimitChart.ts:54; testado em __tests__/rateLimitChart.test.ts:12.,só relatório
+src/hooks/rateLimitChart.ts,33,requestsDaLinha,exports,D,Usado no próprio arquivo em rateLimitChart.ts:76-77; testado em __tests__/rateLimitChart.test.ts:51-53.,só relatório
+src/hooks/themeSettings.ts,18,THEME_KEY,exports,D,Uso interno em themeSettings.ts:64 e :71; teste em themeSettings.test.ts:6,só relatório
+src/hooks/themeSettings.ts,20,LEGACY_THEME_KEY,exports,D,Uso interno em themeSettings.ts:54 e :72; teste em themeSettings.test.ts:5,só relatório
+src/hooks/themeSettings.ts,79,isInDarkModeSchedule,exports,D,Uso interno em themeSettings.ts:108; teste em themeSettings.test.ts:66,só relatório
+src/hooks/useAccessibility.tsx,107,useInputMethod,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/hooks/useRealtimeSubscriptions.ts,38,useRealtimeManager,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/hooks/useRealtimeSubscriptions.ts,439,useLiveMapRealtime,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/integrations/supabase/types.ts,226,Constants,exports,D,Arquivo gerado pelo supabase gen types: enums do banco em tempo de execução. Não se edita à mão.,só relatório
+src/hooks/useRegionResolver.ts,120,regionFromAddress,exports,D,Uso interno em useRegionResolver.ts:195; teste em useRegionResolver.test.ts:2,só relatório
+src/hooks/useRegionResolver.ts,136,useRegionResolver,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useAdvancedReports.ts,19,fetchPeriodRange,exports,D,"Re-export do módulo vivo advancedReports/fetchPeriodRange.ts:11, usado em useAdvancedReports.ts:61,63. O re-export só existe para o teste hooks/__tests__/useAdvancedReports.paginacao.test.ts:53.",só relatório
+src/hooks/useAlertConfigurations.ts,12,AlertConfigConflictError,exports,D,Lançado e capturado no próprio arquivo: useAlertConfigurations.ts:85 (throw) e :162 (instanceof),só relatório
+src/hooks/useAlertSettings.ts,23,normalizeStoppedPair,exports,D,Uso interno em useAlertSettings.ts:167 e no teste hooks/__tests__/normalizeStoppedPair.test.ts:15.,só relatório
+src/hooks/useAlertSettings.ts,38,defaultAlertSettings,exports,D,"Uso interno em useAlertSettings.ts:48,67,172.",só relatório
+src/lib/deliveryDuration.ts,12,MAX_DELIVERY_MINUTES,exports,D,Uso interno em deliveryDuration.ts:30 e no teste deliveryDuration.test.ts:22.,só relatório
+src/lib/localDay.ts,5,OPERATION_TIME_ZONE,exports,D,Usado no próprio arquivo: localDay.ts:20 e :21 (TZDate.tz).,só relatório
+src/hooks/useAnalyticsData.ts,28,calcChangePercent,exports,D,Uso interno src/hooks/useAnalyticsData.ts:34 e :117 + teste src/hooks/useAnalyticsData.test.ts:2,só relatório
+src/hooks/useAnalyticsData.ts,33,analyticsChange,exports,D,Uso interno src/hooks/useAnalyticsData.ts:118 + teste src/hooks/useAnalyticsData.test.ts:2,só relatório
+src/hooks/useAnalyticsData.ts,38,countDrivers,exports,D,Uso interno src/hooks/useAnalyticsData.ts:75,só relatório
+src/hooks/useAnalyticsData.ts,44,previousWindow,exports,D,Uso interno src/hooks/useAnalyticsData.ts:70 + teste src/hooks/useAnalyticsData.test.ts:2,só relatório
+src/hooks/useGlobalUndo.tsx,93,useGlobalUndo,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useCacheViews.ts,81,useCacheRefreshHistory,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useCacheViews.ts,111,toCacheViews,exports,D,"Usado no próprio arquivo em useCacheViews.ts:135; testado em useCacheViews.test.ts:2,17.",só relatório
+src/hooks/useCacheViews.ts,198,useCacheNeedsRefresh,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useCacheViews.ts,214,useAutoRefreshCache,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useCacheViews.ts,237,formatRefreshDuration,exports,B,Nenhum uso. A tela viva CacheMonitoringPage.tsx:249 mostra a duração direto como `{view.refresh_duration_ms}ms`.,só relatório
+src/hooks/useCacheViews.ts,248,formatLastRefresh,exports,B,"Nenhum uso (e os textos estão em inglês). A versão viva é CacheMonitoringPage.tsx:255, com formatDistanceToNow em pt-BR.",só relatório
+src/hooks/useCachedStats.ts,92,useDriverStatsCache,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useCachedStats.ts,134,useDeliveryMetricsCache,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useCachedStats.ts,180,useHourlyMetricsCache,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useCachedStats.ts,270,janelaDeDias,exports,D,Uso interno src/hooks/useCachedStats.ts:288 + teste src/hooks/__tests__/useCachedStats.janela.test.ts:3,só relatório
+src/hooks/useCachedStats.ts,314,useMetricsComparison,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useCachedStats.ts,345,formatRating,exports,B,Nenhum uso (nem interno). Telas vivas formatam rating inline: src/pages/AnalyticsDashboardPage.tsx:464 e src/pages/DeliveryMetricsPage.tsx:109 (`⭐ {rating.toFixed(1)}`),só relatório
+src/hooks/useCachedStats.ts,353,formatDuration,exports,B,Nenhum uso (nem interno). Formatador vivo de duração: src/lib/lalamoveTimeline.ts:190 (usado em src/components/orders/StatusTimeline.tsx:60); outros locais em AdminTelemetriaPage.tsx:160 e CronJobsHealthPanel.tsx:9,só relatório
+src/hooks/useTheme.ts,17,isInDarkModeSchedule,exports,D,Re-export redundante (useTheme.ts:17). O original está vivo em themeSettings.ts:79 e é usado em :108; o teste importa direto de themeSettings (src/hooks/__tests__/themeSettings.test.ts:8-12),só relatório
+src/lib/postgrest.ts,18,escapeIlike,exports,D,Uso interno em postgrest.ts:29 (buildOrIlike); teste em postgrest.test.ts:2,só relatório
+src/hooks/useFuseSearch.ts,27,useFuseSearch,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useFuseSearch.ts,131,useFuseSearchWithPreset,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/hooks/useFuseSearch.ts,144,fuseSearch,exports,B,"Nenhum uso. Versão viva em hook: useFuseSearchWithMatches (src/hooks/useFuseSearch.ts:69), usada em src/components/map/MapSearchPanel.tsx:6 e src/hooks/useCommandPaletteSearch.ts:9",só relatório
+src/lib/roles.ts,10,ROLE_ORDER,exports,D,Usado só em teste: src/lib/__tests__/roles.test.ts:12.,só relatório
+src/lib/roles.ts,20,roleLevel,exports,D,"Usado no próprio arquivo por meetsRole (roles.ts:28), que é vivo em sidebar-config.ts:1; testado em roles.test.ts:16-25.",só relatório
+src/lib/roles.ts,59,hasRole,exports,B,"Fora do teste roles.test.ts:2, ninguém usa. A versão viva é usePermissions.ts:110 (usada em PermissionGate.tsx:44); ela não confere expires_at como roles.ts:39-42 confere.",só relatório
+src/hooks/useContextualHints.ts,206,pageHints,exports,C,"Dicas para 'disparo manual' que nada dispara: os ids quick-actions, dashboard-metrics, approval-urgency e orders-search só aparecem em useContextualHints.ts:209-234. O onboarding vivo é o hook useContextualHints (AppLayout.tsx:102). São dicas cosméticas; não falta funcionalidade.",só relatório
+src/hooks/useContractVersionUsage.ts,66,SUSTAINED_MIN_DAYS,exports,D,"Uso interno em useContractVersionUsage.ts:83,96; teste src/hooks/__tests__/useContractVersionUsage.trend.test.ts:64",só relatório
+src/hooks/useContractVersionUsage.ts,79,detectSustainedReversal,exports,D,Uso interno em useContractVersionUsage.ts:126; teste useContractVersionUsage.trend.test.ts:70,só relatório
+src/hooks/useContractVersionUsage.ts,104,detectTrend,exports,D,Uso interno em useContractVersionUsage.ts:184; teste useContractVersionUsage.trend.test.ts:23,só relatório
+src/hooks/useContractVersionUsageMonthly.ts,31,aggregateMonthly,exports,D,Usado no próprio arquivo em useContractVersionUsageMonthly.ts:78; testado em __tests__/useContractVersionUsageMonthly.test.ts:3.,só relatório
+src/lib/onTimeRate.ts,31,isOnTimeMeasurable,exports,D,"Uso interno em onTimeRate.ts:37,57; teste src/lib/onTimeRate.test.ts:54",só relatório
+src/lib/onTimeRate.ts,36,isOnTime,exports,D,Uso interno em onTimeRate.ts:62; teste onTimeRate.test.ts:41,só relatório
+src/hooks/useDataRefresh.ts,23,useDataRefresh,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useDocumentTitle.ts,9,TITULO_BASE,exports,D,Uso interno em useDocumentTitle.ts:13; teste em useDocumentTitle.test.ts:3,só relatório
+src/hooks/useDocumentTitle.ts,11,formatarTituloDaAba,exports,D,Uso interno em useDocumentTitle.ts:19; teste em useDocumentTitle.test.ts:7,só relatório
+src/types/driver.ts,153,PRIORITY_COLORS,exports,B,"A versão viva é o PRIORITY_CONFIG de src/components/approvals/UrgencyIndicator.tsx:225, usado pelo PriorityBadge em ApprovalQueue.tsx:125.",só relatório
+src/types/driver.ts,161,OUTCOME_LABELS,exports,C,"Sem uso em src. Existe a coluna lalamove_orders.outcome (types/lalamove_pedido.tables.ts:100), mas nenhuma edge grava nela (o grep de 'outcome' em supabase/functions só acha mensageria) e nenhuma tela a lê.",só relatório
+src/types/driver.ts,171,OUTCOME_COLORS,exports,C,"Par de OUTCOME_LABELS, também sem uso. lalamove_orders.outcome não é gravado nem exibido.",só relatório
+src/hooks/useEvaluateDriver.ts,97,useEvaluateDriverOnAssignment,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useDriverEvaluations.ts,70,useDriverEvaluations,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useDriverEvaluations.ts,78,useLatestDriverEvaluation,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useDrivers.ts,277,useDriver,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useDrivers.ts,296,useUpdateDriver,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useErrorLogs.ts,44,sanitizeSearchTerm,exports,D,Uso interno em useErrorLogs.ts:65; teste em useErrorLogs.test.ts:12,só relatório
+src/hooks/useErrorLogs.ts,114,useDeleteErrorLog,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/lib/bitrix-config.ts,22,setBitrixConfigured,exports,D,"Só o teste bitrix-config.test.ts:14 usa. Desde a mudança, isBitrixConfigured fica ligado por padrão (bitrix-config.ts:16); ninguém perde funcionalidade, pois o leitor vivo é useExternalData.ts:64",só relatório
+src/hooks/useExternalData.ts,69,useExternalRecord,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/hooks/useFeatureFlags.ts,14,useFeatureFlags,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useGeoAdmin.ts,206,aggregateGeoLatency,exports,D,Uso interno em useGeoAdmin.ts:247 e no teste hooks/__tests__/useGeoAdmin.latency.test.ts:11.,só relatório
+src/hooks/useIncidents.ts,100,fetchIncidentCounts,exports,D,Uso interno como queryFn em useIncidents.ts:288,só relatório
+src/hooks/useIncidents.ts,292,useDriverIncidents,exports,A,feature feita para uso e sem consumidor,EM PR ABERTA #1028
+src/hooks/useIncidents.ts,317,useUpdateIncident,exports,A,feature feita para uso e sem consumidor,EM PR ABERTA #1029
+src/hooks/useJobQueue.ts,169,useAddJob,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/lib/lalamove-api.ts,46,LalamoveGatewayError,exports,D,"Lançado no próprio arquivo em lalamove-api.ts:75, 83 e 86. Ninguém faz instanceof; só o export sobra.",só relatório
+src/lib/lalamove-api.ts,168,fetchV3KeysStatus,exports,D,Usado no próprio arquivo em lalamove-api.ts:222 (lalamove.v3KeysStatus). Caminho vivo: useLalamove.ts:173 → LalamoveSettingsPage.tsx:32.,só relatório
+src/lib/lalamoveUapiPayload.ts,40,formatBRLFromFen,exports,D,Uso interno em lalamoveUapiPayload.ts:53 e no teste lalamoveUapiPayload.test.ts:154.,só relatório
+src/lib/lalamoveUapiPayload.ts,124,epochFromUapiDateTime,exports,D,Uso interno em lalamoveUapiPayload.ts:193 e no teste lalamoveUapiPayload.test.ts:184.,só relatório
+src/lib/lalamove-config.ts,23,setLalamoveConfigured,exports,C,"Nenhum chamador. isLalamoveConfigured (useLalamove.ts:64) passa a ser true por padrão quando o marcador não existe (lalamove-config.ts:15-20), e o erro real do backend aparece na tela. O comentário em :8 promete um desligamento que nenhum fluxo faz",só relatório
+src/hooks/useLalamove.ts,20,buildLalamoveStatus,exports,D,Usado no próprio arquivo em useLalamove.ts:60 e no teste src/hooks/useLalamoveStatus.test.ts:2.,só relatório
+src/hooks/useLalamove.ts,69,useLalamoveTest,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useLalamove.ts,104,useCities,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useLalamove.ts,117,useQuote,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useLalamove.ts,125,useOrderGet,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useLalamove.ts,136,useDriverLocation,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useLalamove.ts,147,useOrderCreate,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useLalamove.ts,155,useOrderCancel,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useLalamove.ts,231,useV3Call,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useLalamove.ts,249,useUAPIStatus,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useLalamove.ts,250,useUAPIUser,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/lib/uapiErrors.ts,20,UAPI_ERROR_MAP,exports,D,"Uso interno em uapiErrors.ts:88 (resolveUapiError, em uso em useLalamoveUapi.ts:10) e uapiErrors.ts:101. Também no teste uapiErrors.test.ts:31.",só relatório
+src/lib/uapiErrors.ts,100,isUapiAuthFailure,exports,B,"Só o teste usa (uapiErrors.test.ts:20). O alerta de falha de autenticação/token já roda no servidor: lalamove-token-refresh/index.ts:28,288 abre alerta CRITICAL INTEGRATION_FAILURE. A mensagem de 10007 também já existe em lib/lalamoveErrors.ts:82.",só relatório
+src/hooks/useLalamoveUapi.ts,155,extractOrderPage,exports,D,Uso interno em useLalamoveUapi.ts:205; teste src/hooks/useLalamoveUapi.test.ts:31,só relatório
+src/hooks/useLalamoveUapi.ts,380,fleetDriverMatches,exports,D,Uso interno em useLalamoveUapi.ts:408; teste useLalamoveUapi.test.ts:73,só relatório
+src/components/map/hooks/useGoogleMapsLoader.ts,50,isGoogleMapsConfigured,exports,D,Uso interno src/components/map/hooks/useGoogleMapsLoader.ts:121 + teste src/components/map/hooks/__tests__/useGoogleMapsLoader.test.ts:29,só relatório
+src/hooks/useMapProviderPolicy.ts,23,useTilesProvider,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useMapProviderPolicy.ts,51,allowedProvidersFor,exports,D,Usado no próprio arquivo em useMapProviderPolicy.ts:69; testado em __tests__/useMapProviderPolicy.test.ts:2.,só relatório
+src/hooks/useMapProviderPolicy.ts,66,useAllowedMapProviders,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useMapbox.ts,30,useMapboxGeocode,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useMapbox.ts,54,useMapboxReverseGeocode,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useMapbox.ts,275,geocodeAddress,exports,B,Só o teste useGeo.test.ts:164 usa. Geocodificação viva via hooks: useMapboxGeocode (useMapbox.ts:30) e useGeocode (useGeo.ts:130),só relatório
+src/hooks/useMessaging.ts,26,MESSAGING_ROLES,exports,D,Usado no próprio arquivo para derivar o tipo: src/hooks/useMessaging.ts:34 `type MessagingRole = (typeof MESSAGING_ROLES)[number]`,só relatório
+src/hooks/useMessaging.ts,255,normalizeOptoutPhone,exports,D,Uso interno em src/hooks/useMessaging.ts:263 (mutation de opt-out),só relatório
+src/hooks/useMessaging.ts,292,LEDGER_STATUSES,exports,B,"Sem uso interno; a lista viva está hardcoded no filtro do ledger em src/pages/messagingSettings/LedgerTab.tsx:34-40 (queued…expired, mesmos 7 status)",só relatório
+src/hooks/useMessaging.ts,347,summarizeChannelHealth,exports,D,Uso interno src/hooks/useMessaging.ts:397-398 + teste src/hooks/useMessaging.test.ts:2,só relatório
+src/hooks/useMessaging.ts,418,payloadTestWhatsApp,exports,D,Uso interno src/hooks/useMessaging.ts:430 + teste src/contracts/formularios.test.ts:12,só relatório
+src/hooks/useMessagingMetrics.ts,15,LIMITE_DE_METRICAS,exports,D,"Usado no próprio arquivo: useMessagingMetrics.ts:146, :152 (.limit) e :161 (flag truncado).",só relatório
+src/hooks/useMessagingMetrics.ts,84,calcularMetricas,exports,D,Usado no próprio arquivo em useMessagingMetrics.ts:158 e no teste src/hooks/__tests__/useMessagingMetrics.test.ts:2.,só relatório
+src/hooks/useMessagingOrderVariables.ts,13,LIMITE_PEDIDOS_PREVIA,exports,D,Uso interno em useMessagingOrderVariables.ts:127 (.limit),só relatório
+src/hooks/useMessagingOrderVariables.ts,58,janelaBrt,exports,D,Uso interno em useMessagingOrderVariables.ts:98-99; teste em useMessagingOrderVariables.test.ts:36,só relatório
+src/hooks/useMessagingOrderVariables.ts,82,variaveisDoPedido,exports,D,Uso interno em useMessagingOrderVariables.ts:153 (pelo hook vivo em TemplateDialog.tsx:35); teste em useMessagingOrderVariables.test.ts:24,só relatório
+src/hooks/useMetrics.ts,210,autoApprovalRate,exports,D,Uso interno src/hooks/useMetrics.ts:129 + teste src/hooks/useMetrics.test.ts:2,só relatório
+src/hooks/useNotificationHistory.ts,82,mapLedgerRow,exports,D,Usado no próprio arquivo em useNotificationHistory.ts:132; testado em useNotificationHistory.test.ts:36.,só relatório
+src/hooks/useNotificationHistory.ts,179,summarizeNotificationStatus,exports,D,Usado no próprio arquivo em useNotificationHistory.ts:229; testado em useNotificationHistory.test.ts:72.,só relatório
+src/hooks/usePendingApprovals.ts,96,PENDING_PAGE_SIZE,exports,D,"Uso interno em usePendingApprovals.ts:116,121,129,130 e no teste hooks/__tests__/usePendingApprovals.test.ts:192.",só relatório
+src/hooks/usePredictiveAnalysis.ts,92,fetchAnalysisData,exports,D,Uso interno em usePredictiveAnalysis.ts:224; teste src/hooks/__tests__/usePredictiveAnalysis.test.ts:43,só relatório
+src/hooks/usePushNotifications.ts,55,savePushSettings,exports,D,Usado no próprio arquivo em usePushNotifications.ts:267 (updateSettings do hook).,só relatório
+src/hooks/usePushNotifications.ts,65,isNotificationSupported,exports,D,"Usado no próprio arquivo em usePushNotifications.ts:71, 77, 102 e 245.",só relatório
+src/hooks/usePushNotifications.ts,76,requestNotificationPermission,exports,D,Usado no próprio arquivo em usePushNotifications.ts:259 (requestPermission do hook).,só relatório
+src/hooks/useQueryTelemetry.ts,35,calcularJanela,exports,D,Usado no próprio arquivo: useQueryTelemetry.ts:68.,só relatório
+src/hooks/useRateLimiting.ts,7,RATE_LIMIT_PAGE_SIZE,exports,D,Uso interno src/hooks/useRateLimiting.ts:106,só relatório
+src/hooks/useRateLimiting.ts,10,RATE_LIMIT_CHART_HOURS,exports,D,Uso interno src/hooks/useRateLimiting.ts:49 e :115,só relatório
+src/hooks/useRateLimiting.ts,11,RATE_LIMIT_CHART_MAX_ROWS,exports,D,Uso interno src/hooks/useRateLimiting.ts:55,só relatório
+src/utils/alertSounds.ts,98,playToneType,exports,D,"Usado no próprio arquivo: alertSounds.ts:130 e :140 (playAlertSound/previewTone, que são vivos).",só relatório
+src/utils/alertSounds.ts,181,isAudioEnabled,exports,C,"Getter de userInteracted que ninguém chama. userInteracted só é lido dentro de alertSounds.ts:162, e enableAudioOnInteraction já cobre o fluxo (AppLayout.tsx:16).",só relatório
+src/components/notifications/NotificationPreferences.tsx,288,NotificationPreferences,exports,A,feature feita para uso e sem consumidor,EM PR ABERTA #1027
+src/components/notifications/NotificationPreferences.tsx,396,default,exports,A,"O componente inteiro (o named :288 também) não é renderizado em lugar nenhum; só isInQuietHours/isTypeEnabled são importados, em useRealtimeSubscriptions.ts:18. A filtragem viva (useRealtimeSubscriptions.ts:204 e 309, usePushNotifications.ts:120) lê do localStorage as chaves 'notification_quiet_hours' e 'notification_type_preferences', que só este painel grava (:39). Nenhuma tela viva tem horário de silêncio nem liga/desliga por tipo, então o usuário não consegue configurar isso.",EM PR ABERTA #1027
+src/lib/orderSearch.ts,19,UNSUPPORTED_OPERATORS,exports,D,Usado no próprio arquivo: orderSearch.ts:45.,só relatório
+src/lib/orderSearch.ts,39,splitSearchTerms,exports,D,Usado no próprio arquivo: orderSearch.ts:58.,só relatório
+src/hooks/useRecentOrders.ts,179,fetchOrderStats,exports,D,Usado no próprio arquivo em useRecentOrders.ts:198 (queryFn); testado em __tests__/useRecentOrders.test.ts:221.,só relatório
+src/lib/roleAssignment.ts,22,validateUserId,exports,D,Uso interno src/lib/roleAssignment.ts:48 + teste src/lib/roleAssignment.test.ts:4,só relatório
+src/lib/roleAssignment.ts,35,isEmail,exports,D,Uso interno src/lib/roleAssignment.ts:47 + teste src/lib/roleAssignment.test.ts:9,só relatório
+src/hooks/useSLOMetrics.ts,20,SLO_TARGETS,exports,D,"Uso interno em useSLOMetrics.ts:128,250,253,260,269,276 e no teste useSLOMetrics.test.ts:4.",só relatório
+src/hooks/useSLOMetrics.ts,127,latencyBudgetConsumed,exports,D,Uso interno em useSLOMetrics.ts:256 e no teste useSLOMetrics.test.ts:15.,só relatório
+src/hooks/useSLOMetrics.ts,157,availabilityPercent,exports,D,Uso interno em useSLOMetrics.ts:246 e no teste useSLOAvailability.test.ts:8.,só relatório
+src/hooks/useSLOMetrics.ts,163,failureRatePercent,exports,D,Uso interno em useSLOMetrics.ts:247 e no teste useSLOAvailability.test.ts:25.,só relatório
+src/hooks/useSidebarCounts.ts,20,badgeCount,exports,D,Uso interno src/hooks/useSidebarCounts.ts:82-84 + teste src/hooks/__tests__/useSidebarCounts.test.ts:7,só relatório
+src/hooks/useSoundSettings.ts,53,getSoundSettings,exports,D,"Uso interno src/hooks/useSoundSettings.ts:83,88,93,98",só relatório
+src/hooks/useSoundSettings.ts,71,saveSoundSettings,exports,D,Uso interno src/hooks/useSoundSettings.ts:115 e :137,só relatório
+src/hooks/useTestNotification.ts,22,payloadTestNotification,exports,D,Uso interno em useTestNotification.ts:28 e no teste contracts/formularios.test.ts:31.,só relatório
+src/hooks/useUAPI.ts,19,useUAPITest,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useUAPI.ts,48,useWalletBalance,exports,D,"utilitário/infra intencional (triagem manual em grupo; ver README, seção 3.3)",só relatório
+src/hooks/useUAPI.ts,50,useUAPIOrders,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/hooks/useUAPI.ts,68,useUAPICall,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/lib/userPreferences.ts,31,IDIOMAS_SUPORTADOS,exports,D,"Uso interno em userPreferences.ts:71,101",só relatório
+src/lib/userPreferences.ts,32,CHAVE_IDIOMA,exports,D,"Uso interno em userPreferences.ts:100,133; teste src/lib/userPreferences.test.ts:47",só relatório
+src/hooks/useWebhookSecurityMetrics.ts,113,SECURITY_EVENT_TYPES,exports,C,A const (useWebhookSecurityMetrics.ts:25) não é usada nem dentro do arquivo: git grep só acha :25 e :113. O switch de fetchMetrics usa literais.,só relatório
+src/lib/activeDeliveries.ts,85,JANELA_EVENTOS_MS,exports,D,Uso interno em activeDeliveries.ts:146; teste src/lib/__tests__/activeDeliveries.test.ts:181,só relatório
+src/lib/activeDeliveries.ts,93,REDE_SEGURANCA_MS,exports,D,"Uso interno em activeDeliveries.ts:105,137,181,215; testes activeDeliveries.test.ts:266 e src/components/map/hooks/__tests__/useTrackingData.test.ts:138",só relatório
+src/lib/activeDeliveries.ts,102,REDE_SEGURANCA_CAIDA_MS,exports,D,Uso interno em activeDeliveries.ts:181-182; teste activeDeliveries.test.ts:263,só relatório
+src/lib/activeDeliveries.ts,129,resetActiveDeliveriesCache,exports,D,Helper de teste: activeDeliveries.test.ts:52 e useTrackingData.test.ts:63,só relatório
+src/lib/approach.ts,5,APPROACH_RADIUS_RANGE,exports,D,Uso interno em approach.ts:28.,só relatório
+src/lib/approach.ts,6,APPROACH_ETA_RANGE,exports,D,Uso interno em approach.ts:32.,só relatório
+src/lib/cep.ts,19,sanitizeCep,exports,D,Uso interno src/lib/cep.ts:24 e :30; também re-exportado em src/lib/masks.ts:11,só relatório
+src/components/drivers/AdvancedFilters.tsx,273,getActiveFilterCount,exports,B,"A versão viva é o activeFilterCount de src/pages/drivers/useDriversPageController.tsx:224, que compara com defaultFilters e é passado em DriversPage.tsx:178.",só relatório
+src/lib/exportUtils.ts,7,downloadFile,exports,D,"Uso interno em exportUtils.ts:42, :50 e :108",só relatório
+src/lib/exportUtils.ts,58,escapeHtml,exports,D,"Uso interno em exportUtils.ts:82, :93 e :95. É cópia de lib/html.ts:8, a versão que o resto do app importa (GoogleMapsCanvas.tsx:8)",só relatório
+src/lib/format.ts,9,LOCALE,exports,D,"Uso interno em format.ts:21,48,56,63",só relatório
+src/lib/format.ts,15,TIME_ZONE,exports,D,"Uso interno em format.ts:48,49,56,63",só relatório
+src/lib/ipValidation.ts,15,isValidIpv6,exports,D,"Usado no próprio arquivo em ipValidation.ts:71 e :76, e no teste src/lib/ipValidation.test.ts:4.",só relatório
+src/lib/ipValidation.ts,61,validateIpOrCidr,exports,D,"Usado no próprio arquivo em ipValidation.ts:87, :96 e :109, pelos exports vivos ipWhitelistFormSchema/toStoredIp (src/pages/IPWhitelistPage.tsx:18). Teste: ipValidation.test.ts:24.",só relatório
+src/types/lalamove.ts,222,UapiOrderStatus,exports,B,"Const e type sem uso em src/supabase. O mapa vivo dos códigos de status UAPI é UAPI_STATUS_PARA_LOCAL em supabase/functions/lalamove-uapi/import-status.ts:10, usado em lalamove-uapi/index.ts:638.",só relatório
+src/types/lalamove.ts,236,UapiPaymentType,exports,C,Espelho da doc UAPI; git grep só acha a definição (lalamove.ts:236/243). Nenhum fluxo de pagamento UAPI no app usa o enum; não falta feature.,só relatório
+src/types/lalamove.ts,245,UapiPaymentChannel,exports,C,Só a definição (lalamove.ts:245/250); nenhum uso em src/supabase.,só relatório
+src/types/lalamove.ts,252,UapiQuoteType,exports,C,"Só a definição (lalamove.ts:252/258); a cotação usa a API v3, não a UAPI.",só relatório
+src/types/lalamove.ts,260,UapiOrderPlan,exports,C,Só a definição (lalamove.ts:260/267); sem uso.,só relatório
+src/types/lalamove.ts,269,UapiPayStatus,exports,C,Só a definição (lalamove.ts:269/277); sem uso.,só relatório
+src/types/lalamove.ts,279,UapiPostpaidWalletStatus,exports,C,Só a definição (lalamove.ts:279/286). O caso 13001 (sem carteira pós-paga) já é tratado como erro em src/lib/uapiErrors.ts:42 e src/lib/lalamoveErrors.ts:92.,só relatório
+src/types/lalamove.ts,289,UapiProfileType,exports,C,Só a definição (lalamove.ts:289); sem uso.,só relatório
+src/types/lalamove.ts,290,UapiStaffRole,exports,C,Só a definição (lalamove.ts:290); sem uso.,só relatório
+src/types/lalamove.ts,291,UapiFleetType,exports,B,"Sem uso. A frota viva usa os códigos literais: supabase/functions/lalamove-uapi/index.ts:1005 (fleet_type_code: 1) e index.ts:330 ('get_fleet:2'), e o painel está em src/components/lalamove/UapiFleetPanel.tsx:131-140.",só relatório
+src/types/lalamove.ts,292,UapiOrderType,exports,C,Só a definição (lalamove.ts:292); sem uso.,só relatório
+src/types/lalamove.ts,293,UapiAddrOpMode,exports,C,Só a definição (lalamove.ts:293); sem uso.,só relatório
+src/types/lalamove.ts,300,UapiTerminal,exports,C,Só a definição (lalamove.ts:300); sem uso.,só relatório
+src/types/lalamove.ts,301,UapiPriorityLevel,exports,C,Só a definição (lalamove.ts:301); sem uso.,só relatório
+src/types/lalamove.ts,302,UapiVehicleWheel,exports,C,Só a definição (lalamove.ts:302); sem uso.,só relatório
+src/types/lalamove.ts,303,UapiSpecialRequestPriceType,exports,C,Só a definição (lalamove.ts:303); sem uso.,só relatório
+src/types/lalamove.ts,311,UAPI_POD_STATUS,exports,C,"Só a definição e o type derivado (lalamove.ts:311-312), que também não tem uso. O POD vem pela API v3, não pela UAPI.",só relatório
+src/types/lalamove.ts,314,UapiPodFeedback,exports,C,Só a definição (lalamove.ts:314); sem uso.,só relatório
+src/lib/lalamoveCatalog.ts,174,isCityCode,exports,D,Só usado em teste: src/lib/__tests__/lalamoveCanonical.test.ts:34-35. O type guard não faz falta: o formulário só oferece cidades de CITY_CODES (constantes.ts:31).,só relatório
+src/lib/lalamoveCatalog.ts,178,isServiceAvailableInCity,exports,B,"Cópia exata de serviceAvailableInCity (lalamoveCatalog.ts:259), que está em uso em useNewOrderForm.ts:70. Só o teste lalamoveCanonical.test.ts:39 usa a versão morta.",só relatório
+src/lib/lalamoveCatalog.ts,187,getServiceDimensions,exports,A,"Só teste usa (lalamoveCanonical.test.ts:46-47). Nenhuma tela mostra dimensionsM nem a exceção por cidade (TRUCK330/TRUCK_6H no RIO). O seletor de veículo (constantes.ts:19-28) mostra só o peso máximo, então o operador escolhe sem saber se a carga cabe.",EM PR ABERTA #1031
+src/lib/lalamoveCatalog.ts,200,validateSpecialRequest,exports,D,"Usado no próprio arquivo por filterValidSpecialRequests (lalamoveCatalog.ts:227), que está em uso em useNewOrderForm.ts:61,82. Fora dele, só o teste lalamoveCanonical.test.ts:51.",só relatório
+src/lib/lalamoveCatalog.ts,235,validateItemWeight,exports,B,"A versão viva restringe o peso na própria UI: as opções saem de ITEM_WEIGHT_RANGES (useNewOrderForm.ts:146) e há reset ao trocar o serviço (useNewOrderForm.ts:62-63,75-76). A função só aparece no teste lalamoveCanonical.test.ts:62.",só relatório
+src/lib/lalamoveErrors.ts,79,UAPI_RET_MAP,exports,D,Usado no próprio arquivo em lalamoveErrors.ts:127 e :135,só relatório
+src/lib/lalamoveErrors.ts,108,resolveV3Error,exports,B,"Só o teste lalamoveCanonical.test.ts:20 usa. A versão viva é parseOrderError (orderErrors.ts:30), que lê V3_ERROR_MAP diretamente (orderErrors.ts:7,35)",só relatório
+src/lib/lalamoveErrors.ts,133,resolveUapiRet,exports,B,"Só o teste lalamoveCanonical.test.ts:123 usa. A versão viva é resolveUapiError (uapiErrors.ts:87), chamada em useLalamoveUapi.ts:90",só relatório
+src/lib/lalamoveErrors.ts,139,requiresRequote,exports,C,"Sem uso interno nem em teste (só o campo homônimo, em :21/:41). Recotar já é manual pelo botão em QuotedStep.tsx:121, e a mensagem do erro diz 'Gere uma nova cotação'",só relatório
+src/lib/lalamoveLabels.ts,36,SPECIAL_REQUEST_LABELS,exports,D,Uso interno src/lib/lalamoveLabels.ts:69 (humanizeSpecialRequest),só relatório
+src/lib/lalamoveLabels.ts,78,WEIGHT_RANGE_LABELS,exports,D,Uso interno src/lib/lalamoveLabels.ts:91 (humanizeWeightRange),só relatório
+src/lib/lalamoveOrderEdit.ts,58,isTerminalStatus,exports,B,"Fora do teste (src/lib/__tests__/lalamoveOrderEdit.test.ts:25), ninguém usa. Já existe versão viva em src/lib/lalamoveGuards.ts:64, usada em :74",só relatório
+src/lib/lalamoveOrderEdit.ts,76,CHANGE_DRIVER_MIN_WAIT_MINUTES,exports,D,Uso interno em lalamoveOrderEdit.ts:167-168,só relatório
+src/lib/lalamoveOrderEdit.ts,79,MAX_PRIORITY_FEE_BRL,exports,D,"Uso interno em lalamoveOrderEdit.ts:216,220; teste lalamoveOrderEdit.test.ts:137",só relatório
+src/lib/lalamoveReasons.ts,11,CHANGE_DRIVER_REASONS,exports,D,Uso interno em lalamoveReasons.ts:71 (changeDriverReasonOptions) e :76; teste src/lib/__tests__/lalamoveReasons.test.ts:26,só relatório
+src/lib/lalamoveReasons.ts,22,CANCEL_ORDER_REASONS,exports,D,Uso interno em lalamoveReasons.ts:72 (cancelOrderReasonOptions) e :80; teste lalamoveReasons.test.ts:27,só relatório
+src/lib/lalamoveReasons.ts,63,reasonLabel,exports,D,"Uso interno em lalamoveReasons.ts:68 (toOptions); teste lalamoveReasons.test.ts:21,43",só relatório
+src/lib/lalamoveReasons.ts,75,isChangeDriverReason,exports,D,Usado só por teste: lalamoveReasons.test.ts:36-37. A validação de motivo também existe no backend (supabase/functions/lalamove-api/index.ts:443),só relatório
+src/lib/lalamoveReasons.ts,79,isCancelOrderReason,exports,D,Usado só por teste: lalamoveReasons.test.ts:38-39,só relatório
+src/lib/lalamoveTimeline.ts,16,CANONICAL_STAGES,exports,D,Uso interno em lalamoveTimeline.ts:154; teste em lalamoveTimeline.test.ts:43,só relatório
+src/lib/lalamoveTimeline.ts,24,STATUS_LABEL_PT,exports,D,Uso interno em lalamoveTimeline.ts:138 e :167,só relatório
+src/lib/lalamoveTimeline.ts,56,normalizeOrderStatus,exports,D,Uso interno em lalamoveTimeline.ts:113; teste em lalamoveContract.test.ts:68. Existe homônimo vivo em lalamoveOrderEdit.ts:50 (usado por useOrderActionsController.ts:8),só relatório
+src/lib/lalamoveValidation.ts,35,SPECIAL_REQUESTS_BY_VEHICLE,exports,B,"Só alimenta validateSpecialRequests (:63), que só o teste usa (lalamoveValidation.test.ts:5). A matriz viva é SPECIAL_REQUESTS_BY_SERVICE (lalamoveCatalog.ts:149, compartilhada com a edge), usada em useNewOrderForm.ts:136",só relatório
+src/lib/lalamoveValidation.ts,59,validateSpecialRequests,exports,B,"Só o teste lalamoveValidation.test.ts:60 usa. As versões vivas são validateSpecialRequest e filterValidSpecialRequests (lalamoveCatalog.ts:200 e :222), chamadas em useNewOrderForm.ts:61 e :82",só relatório
+src/lib/money.ts,8,cents,exports,D,"Usado no próprio arquivo em money.ts:16 (sumCents, vivo em advancedReports/resumos.ts:3) e em dominantCurrency.",só relatório
+src/lib/masks.ts,11,sanitizeCep,exports,B,"Re-export da fachada sem consumidor. A versão viva é src/lib/cep.ts:19, usada dentro de cep.ts:24 e :30.",só relatório
+src/lib/masks.ts,12,maskBRLInput,exports,B,Re-export sem consumidor. Quem usa importa direto de money.ts:52: src/components/orders/orderDetail/PriorityFeeBox.tsx:4/38. Teste: src/lib/money.test.ts:42.,só relatório
+src/lib/masks.ts,12,parseBRLInput,exports,B,Re-export sem consumidor. Quem usa importa direto de money.ts:61: src/components/orders/orderDetail/useOrderActionsController.ts:12/195.,só relatório
+src/lib/zappWeb.ts,24,zappBaseUrl,exports,D,Usado no próprio arquivo em zappWeb.ts:47 e no teste src/lib/__tests__/zappWeb.test.ts:4.,só relatório
+src/lib/riskLevel.ts,6,RISK_MEDIUM_FROM,exports,D,Usado no próprio arquivo em riskLevel.ts:13; testado em riskLevel.test.ts:7. O espelho do lado da edge é supabase/functions/_shared/risk.ts:6.,só relatório
+src/lib/riskLevel.ts,8,RISK_CRITICAL_FROM,exports,D,Usado no próprio arquivo em riskLevel.ts:11; testado em riskLevel.test.ts:7.,só relatório
+src/lib/shortcuts.ts,73,validarAtalhos,exports,D,Usado só por teste src/lib/__tests__/shortcuts.test.ts:7 (guarda de integridade dos atalhos),só relatório
+src/lib/uapiSnapshot.ts,24,SNAPSHOT_STALE_MINUTES,exports,D,"Uso interno em uapiSnapshot.ts:67 e no teste uapiSnapshot.test.ts:39. A edge lalamove-token-refresh/index.ts:39 tem a própria constante, com valor 120 em vez de 60.",só relatório
+src/lib/uapiStatement.ts,25,toIsoDate,exports,D,Uso interno em uapiStatement.ts:42; teste em lalamoveReasons.test.ts:49,só relatório
+src/lib/uapiStatement.ts,33,fenToDecimal,exports,D,Uso interno em uapiStatement.ts:45 e :50; teste em lalamoveReasons.test.ts:56,só relatório
+src/lib/urgency.ts,8,URGENCY_THRESHOLDS,exports,D,Uso interno em urgency.ts:11-13,só relatório
+src/components/ui/card.tsx,127,CardFooter,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/card.tsx,131,cardVariants,exports,D,"Variante cva de kit UI, usada no próprio arquivo em card.tsx:48,56; o export é a lista da linha 131. Não confundir com o cardVariants de framer em ui/motion-variants.ts:100, que é outro objeto e está em uso.",só relatório
+src/components/ui/select.tsx,142,SelectGroup,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/select.tsx,146,SelectLabel,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/select.tsx,148,SelectSeparator,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/select.tsx,149,SelectScrollUpButton,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/select.tsx,150,SelectScrollDownButton,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/popover.tsx,31,PopoverAnchor,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/alert-dialog.tsx,120,AlertDialogPortal,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/alert-dialog.tsx,121,AlertDialogOverlay,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dialog.tsx,93,DialogPortal,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dialog.tsx,94,DialogOverlay,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dialog.tsx,95,DialogClose,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/pull-to-refresh.tsx,160,usePullToRefresh,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/undo-toast.tsx,191,useOptimisticUpdate,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/undo-toast.tsx,266,useOptimisticList,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/undo-toast.tsx,324,undoableToast,exports,D,"Usado só por teste src/components/ui/__tests__/undo-toast.test.tsx:252; o desfazer vivo é useUndoableAction (undo-toast.tsx:21, usado em src/pages/AlertsPage.tsx:8) e useGlobalUndo (src/hooks/useGlobalUndo.tsx:93)",só relatório
+src/components/ui/data-refresh-indicator.tsx,13,useDataRefresh,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/data-refresh-indicator.tsx,14,LiveIndicator,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/data-refresh-indicator.tsx,15,SyncStatusBadge,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/table.tsx,73,TableFooter,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/table.tsx,73,TableCaption,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/accessible-card.tsx,26,AccessibleCard,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/accessible-card.tsx,121,AccessibleCardList,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/accessible-card.tsx,150,AccessibleCardListItem,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/search-help-tooltip.tsx,126,SearchHelpBadges,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/scroll-area.tsx,38,ScrollBar,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/highlight-match.tsx,22,HighlightMatch,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/highlight-match.tsx,91,getMatchIndices,exports,D,Uso interno em highlight-match.tsx:116,só relatório
+src/components/ui/motion.tsx,7,fadeVariants,exports,D,Re-export de barril de motion-variants.ts:5; usado dentro do próprio arquivo em motion.tsx:51 (MotionContainer) e via variantMap (motion-variants.ts:143). Só o re-export sobra.,só relatório
+src/components/ui/motion.tsx,8,fadeUpVariants,exports,D,"Re-export de motion-variants.ts:11; consumido via variantMap.fadeUp (motion-variants.ts:144), que motion.tsx:68/78 usa. Re-export redundante.",só relatório
+src/components/ui/motion.tsx,9,fadeDownVariants,exports,D,"Re-export de motion-variants.ts:21; consumido via variantMap.fadeDown (motion-variants.ts:145), usado em motion.tsx:78.",só relatório
+src/components/ui/motion.tsx,10,slideInLeftVariants,exports,D,"Re-export de motion-variants.ts:31; consumido via variantMap.slideLeft (motion-variants.ts:146), usado em motion.tsx:78.",só relatório
+src/components/ui/motion.tsx,11,slideInRightVariants,exports,D,"Re-export de motion-variants.ts:41; consumido via variantMap.slideRight (motion-variants.ts:147), usado em motion.tsx:78.",só relatório
+src/components/ui/motion.tsx,12,scaleVariants,exports,D,Re-export de motion-variants.ts:51; usado no próprio motion.tsx:112 e em variantMap (motion-variants.ts:148).,só relatório
+src/components/ui/motion.tsx,13,staggerContainerVariants,exports,D,Re-export de motion-variants.ts:61; usado em motion.tsx:51; o alias containerVariants (motion-variants.ts:79) é importado por HeatmapPage.tsx:5.,só relatório
+src/components/ui/motion.tsx,14,staggerItemVariants,exports,D,Re-export de motion-variants.ts:69; usado em motion.tsx:163; o alias itemVariants (motion-variants.ts:80) é importado por HeatmapPage.tsx:6.,só relatório
+src/components/ui/motion.tsx,17,headerVariants,exports,C,"Preset de animação (motion-variants.ts:82) que não é usado em lugar nenhum: o git grep só encontra a definição e o re-export. É enfeite visual, nenhuma funcionalidade se perde.",só relatório
+src/components/ui/motion.tsx,18,statsCardVariants,exports,C,"Preset (motion-variants.ts:91) sem nenhum uso; o equivalente vivo é statsVariants (motion-variants.ts:114, importado em heatmap/HeatmapStatsPanel.tsx:5).",só relatório
+src/components/ui/motion.tsx,19,cardVariants,exports,C,Preset (motion-variants.ts:100) sem uso. O único cardVariants vivo é outro: o cva em ui/card.tsx:6.,só relatório
+src/components/ui/motion.tsx,22,variantMap,exports,D,Re-export de motion-variants.ts:142; usado internamente: importado em motion.tsx:68 e usado em motion.tsx:78.,só relatório
+src/components/ui/motion.tsx,41,MotionContainer,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,70,MotionItem,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,96,MotionCard,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,130,MotionList,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,158,MotionListItem,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,180,MotionButton,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,205,MotionIcon,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,242,MotionPage,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,265,MotionStat,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,293,MotionBadge,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,322,MotionPanel,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/motion.tsx,360,MotionOverlay,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/pages/mapsSettings/constantes.ts,20,PROVIDER_LABEL,exports,D,"Uso interno em constantes.ts:58 (providerLabel, que é vivo em MapsSettingsPage.tsx:21)",só relatório
+src/routes/route-config.ts,112,rotaPorPath,exports,D,"Uso interno em route-config.ts:122,162,165; teste src/routes/__tests__/route-config.test.ts:36",só relatório
+src/components/ui/dropdown-menu.tsx,175,DropdownMenuRadioItem,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dropdown-menu.tsx,178,DropdownMenuShortcut,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dropdown-menu.tsx,179,DropdownMenuGroup,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dropdown-menu.tsx,180,DropdownMenuPortal,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dropdown-menu.tsx,181,DropdownMenuSub,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dropdown-menu.tsx,182,DropdownMenuSubContent,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dropdown-menu.tsx,183,DropdownMenuSubTrigger,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dropdown-menu.tsx,184,DropdownMenuRadioGroup,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/pages/reports/useReportData.ts,50,acumularAvgTimeDiario,exports,D,Uso interno src/pages/reports/useReportData.ts:135 + teste src/pages/reports/useReportData.avgTime.test.ts:3,só relatório
+src/components/auth/PasswordStrengthIndicator.tsx,22,getStrengthLabel,exports,D,Uso interno src/components/auth/PasswordStrengthIndicator.tsx:83,só relatório
+src/pages/RiskRulesPage.dialogs.tsx,39,RISK_RULE_FIELDS,exports,D,Usado só por teste: src/pages/__tests__/riskRuleFields.test.ts:4 (garante que todo campo da tela tem case no avaliador),só relatório
+src/pages/RiskRulesPage.dialogs.tsx,49,getFieldLabel,exports,D,Uso interno src/pages/RiskRulesPage.dialogs.tsx:116 (obs.: RiskRulesPage.tsx:152 redeclara cópia local em vez de importar),só relatório
+src/pages/RiskRulesPage.dialogs.tsx,52,getOperatorLabel,exports,D,Uso interno src/pages/RiskRulesPage.dialogs.tsx:116 (obs.: RiskRulesPage.tsx:155 redeclara cópia local),só relatório
+src/routes/acoes-primarias.ts,14,ACAO_PRIMARIA_POR_ROTA,exports,D,Uso interno em acoes-primarias.ts:19 (função de lookup do mesmo arquivo).,só relatório
+src/components/layout/sidebar-config.ts,125,roleHierarchy,exports,D,Reexport redundante (sidebar-config.ts:125) de @/lib/roles. O original é vivo: ProtectedRoute.tsx:7 e :91 importam direto de lib/roles,só relatório
+src/components/alerts/PredictiveAlerts.tsx,207,default,exports,D,Default export redundante. O named PredictiveAlerts (:42) é vivo via lazy em pages/dashboard/lazyComponents.ts:71-73 e é renderizado em DashboardRedesigned.tsx:388.,só relatório
+src/components/ui/swipeable-list.tsx,153,approveRejectActions,exports,B,"Preset com onAction no-op (:153-174). A versão viva monta aprovar/rejeitar com createSwipeAction em src/components/dashboard/ApprovalQueue.tsx:196,205",só relatório
+src/components/ui/swipeable-list.tsx,176,deleteArchiveActions,exports,C,"Preset com onAction vazio (:176-197) e sem nenhum import. As telas usam createSwipeAction (AlertsPanel.tsx:166, useDriversPageController.tsx:337)",só relatório
+src/components/ui/swipeable-list.tsx,199,viewEditActions,exports,C,Preset com onAction vazio (:199-220) e sem nenhum import,só relatório
+src/components/ui/swipeable-list.tsx,253,SwipeableList,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/swipeable-list.tsx,262,SwipeableListDemo,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/components/ui/sparkline.tsx,346,Comparison,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/components/dashboard/DashboardQuickActions.tsx,23,QuickActionsPanel,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/components/dashboard/DashboardHeroSection.tsx,22,QuickActionsPanel,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/components/ui/micro-interactions.tsx,15,AnimatedCounter,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,49,AnimatedPercentage,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,118,Pulse,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,153,Shimmer,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,182,StaggeredList,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,230,SuccessCheck,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,279,NumberTicker,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,311,RippleButton,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,356,TypingText,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,418,GlowEffect,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/micro-interactions.tsx,448,SkeletonShimmer,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/floating-action-button.tsx,8,ExtendedFAB,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/floating-action-button.tsx,8,MiniFAB,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/floating-action-button.tsx,8,SpeedDialFAB,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/smart-breadcrumbs.tsx,389,default,exports,D,Default export redundante. O named SmartBreadcrumbs (smart-breadcrumbs.tsx:51) é vivo e importado em src/components/layout/Header.tsx:5.,só relatório
+src/components/ui/drawer.tsx,78,DrawerPortal,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/drawer.tsx,79,DrawerOverlay,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/drawer.tsx,80,DrawerTrigger,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/drawer.tsx,81,DrawerClose,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/drawer.tsx,84,DrawerFooter,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/drawer.tsx,86,DrawerDescription,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/sheet.tsx,98,SheetClose,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/sheet.tsx,101,SheetFooter,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/sheet.tsx,103,SheetOverlay,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/sheet.tsx,104,SheetPortal,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/map/hooks/useTrackingData.ts,78,EVENT_BATCH_MS,exports,D,Uso interno em useTrackingData.ts:147 e no teste map/hooks/__tests__/useTrackingData.test.ts:156.,só relatório
+src/components/map/markerFactories.ts,341,createDriverPopupHTML,exports,D,Usado no próprio arquivo: markerFactories.ts:417 (root.innerHTML = createDriverPopupHTML(tracking)).,só relatório
+src/components/map/googleLayers.ts,13,TRAIL_MAX_POINTS,exports,D,Uso interno como default em googleLayers.ts:30; teste em googleLayers.test.ts:49,só relatório
+src/components/map/googleLayers.ts,62,haversineM,exports,D,Só o teste googleLayers.test.ts:102 usa. O cálculo de verdade roda no backend (job-worker; teste em eta-cadence.test.ts:2),só relatório
+src/components/map/hooks/useMapMarkers.ts,28,removeRouteLayer,exports,D,Re-export de mapLayerHelpers.ts:34; usado internamente em useMapMarkers.ts:190; re-export só serve ao teste useMapMarkers.route-cleanup.test.ts:4,só relatório
+src/components/map/hooks/useMapMarkers.ts,29,removeMarker,exports,D,"Re-export de mapLayerHelpers.ts:47; usado em useMapMarkers.ts:394,397; re-export só para teste useMapMarkers.route-cleanup.test.ts:4",só relatório
+src/components/map/hooks/useMapMarkers.ts,30,removePointMarkersFor,exports,D,Re-export de mapLayerHelpers.ts:59; usado em useMapMarkers.ts:189; re-export só para teste useMapMarkers.route-cleanup.test.ts:4,só relatório
+src/components/map/mapLayers.ts,237,setRiskZones,exports,C,"Só o teste chama (src/components/map/__tests__/mapLayers.test.ts:153). A source 'risk-zones' nasce vazia de propósito (mapLayers.ts:16-24) e não existe tabela de zonas de risco nos tipos nem nas migrations, então o usuário não perde nada que já tenha tido",só relatório
+src/components/notifications/SoundSettingsPanel.tsx,429,default,exports,D,Default export redundante. O named export SoundSettingsPanel (:186) é vivo: NotificationPreferences.tsx:35 e :367,só relatório
+src/components/orders/csvImport.ts,12,ID_COLUMNS,exports,D,Uso interno em csvImport.ts:33 (detectIdColumn).,só relatório
+src/components/orders/csvImport.ts,27,looksLikeLalamoveId,exports,D,"Uso interno em csvImport.ts:61,106 e no teste csvImport.test.ts:54.",só relatório
+src/components/orders/csvImport.ts,69,CSV_MIME_TIPOS,exports,D,Uso interno em csvImport.ts:80 (validarArquivo).,só relatório
+src/components/ui/timeline-item.tsx,120,priorityStyles,exports,D,Uso interno em timeline-item.tsx:223,só relatório
+src/components/ui/activity-timeline.tsx,11,eventStyles,exports,D,Re-export redundante (:11). O original está vivo em timeline-item.tsx:53 e é usado internamente em activity-timeline.tsx:97,só relatório
+src/components/ui/activity-timeline.tsx,11,formatEventTime,exports,D,Re-export redundante (:11). O original está vivo em timeline-item.tsx:127 e é usado em activity-timeline.tsx:103,só relatório
+src/components/ui/activity-timeline.tsx,93,CompactTimeline,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/activity-timeline.tsx,115,HorizontalTimeline,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dataRefreshIndicator/LiveIndicator.tsx,4,LiveIndicator,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/dataRefreshIndicator/SyncStatusBadge.tsx,10,SyncStatusBadge,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/fab-variants.tsx,57,ExtendedFAB,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/fab-variants.tsx,79,MiniFAB,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/fab-variants.tsx,96,SpeedDialFAB,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/hover-preview.tsx,113,EntityPreview,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/hover-preview.tsx,181,OrderPreview,exports,B,"existe versão viva que faz o mesmo (triagem manual + 2 agentes Explore; ver README, seção 3.3)",só relatório
+src/components/ui/hover-preview.tsx,218,DriverPreview,exports,C,"sem propósito atual nem consumidor (triagem manual; ver README, seção 3.3)",só relatório
+src/components/ui/motion-variants.ts,11,fadeUpVariants,exports,D,Usado no próprio arquivo em variantMap (motion-variants.ts:144); variantMap é consumido por motion.tsx:68,só relatório
+src/components/ui/motion-variants.ts,21,fadeDownVariants,exports,D,Usado no próprio arquivo em variantMap (motion-variants.ts:145),só relatório
+src/components/ui/motion-variants.ts,31,slideInLeftVariants,exports,D,Usado no próprio arquivo em variantMap (motion-variants.ts:146),só relatório
+src/components/ui/motion-variants.ts,41,slideInRightVariants,exports,D,Usado no próprio arquivo em variantMap (motion-variants.ts:147),só relatório
+src/components/ui/motion-variants.ts,82,headerVariants,exports,C,Nenhum uso interno; só reexportado pelo barrel motion.tsx:17 e ninguém importa de lá (git grep sem consumidores),só relatório
+src/components/ui/motion-variants.ts,91,statsCardVariants,exports,C,Nenhum uso interno; só reexportado em motion.tsx:18 sem consumidor. A versão em uso é statsVariants (HeatmapStatsPanel.tsx:5),só relatório
+src/components/ui/motion-variants.ts,100,cardVariants,exports,C,"Nenhum uso interno; reexportado em motion.tsx:19 sem consumidor. O cardVariants vivo é outro (cva em card.tsx:6), não este",só relatório
+src/components/ui/prediction-card.tsx,137,InsightCard,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/components/ui/toggle.tsx,37,Toggle,exports,D,sub-export de kit de UI (shadcn/motion/micro-interações): outras peças do mesmo arquivo estão em uso,só relatório
+src/pages/alert-configurations/alertConfigCard/constantes.ts,134,TEMPLATE_SAMPLE,exports,D,Usado no próprio arquivo em constantes.ts:151 (TEMPLATE_VARIABLES) e :156 (preview do template).,só relatório
