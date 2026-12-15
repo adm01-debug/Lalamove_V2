@@ -1,0 +1,10 @@
+{
+  "_nota": "Cancelamento. `reason` alimenta a mensagem de WARNING enviada ao cliente/motorista (com fallback para payload.reason quando data.reason falta).",
+  "event": "ORDER_CANCELLED",
+  "orderId": "3372194820221000001",
+  "timestamp": "2026-12-14T12:05:12.000Z",
+  "data": {
+    "reason": "Cliente solicitou o cancelamento",
+    "stopIndex": 0
+  }
+}

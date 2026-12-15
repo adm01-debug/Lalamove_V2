@@ -28,6 +28,40 @@ export interface SystemHealth {
   queue: ComponentHealth;
 }
 
+// FE-093: sonda de edge e de API de terceiro custa requisicao paga e conta no
+// rate limit do provedor. O painel de saude refaz a rodada a cada minuto; sem
+// memoria, uma aba deixada aberta vira milhares de probes por dia (Lalamove tem
+// limite de chamadas). Resultado bom vale 5 min; resultado ruim vale 1 min para
+// a recuperacao aparecer no ciclo seguinte.
+const SONDA_TTL_BOM_MS = 5 * 60 * 1000;
+const SONDA_TTL_RUIM_MS = 60 * 1000;
+
+interface SondaGuardada {
+  em: number;
+  ttlMs: number;
+  valor: ComponentHealth;
+}
+
+const sondas = new Map<string, SondaGuardada>();
+
+export async function comCacheDeSonda(
+  chave: string,
+  sonda: () => Promise<ComponentHealth>,
+): Promise<ComponentHealth> {
+  const agora = Date.now();
+  const guardada = sondas.get(chave);
+  if (guardada && agora - guardada.em < guardada.ttlMs) return guardada.valor;
+
+  const valor = await sonda();
+  const boa = valor.status === 'ok' || valor.status === 'degraded';
+  sondas.set(chave, { em: Date.now(), ttlMs: boa ? SONDA_TTL_BOM_MS : SONDA_TTL_RUIM_MS, valor });
+  return valor;
+}
+
+export function esquecerSondas(): void {
+  sondas.clear();
+}
+
 export async function checkDatabase(): Promise<ComponentHealth> {
   const startTime = performance.now();
   try {

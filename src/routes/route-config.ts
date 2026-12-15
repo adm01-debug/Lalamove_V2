@@ -94,6 +94,15 @@ function paiDoPath(path: string): string | undefined {
   return partes.length > 1 ? `/${partes.slice(0, -1).join('/')}` : undefined;
 }
 
+/**
+ * UX-050: telas cujo pai nao e prefixo de URL. Sem isso a lateral so acendia
+ * item por prefixo (`/reports/advanced` acendia `/reports`) e a cadeia de
+ * configuracao ficava apagada (`/alert-configurations` nao acendia `/alerts`).
+ */
+const PAIS_FORA_DO_PREFIXO: Record<string, string> = {
+  '/alert-configurations': '/alerts',
+};
+
 export const routeConfig: RouteConfig[] = [
   ...menuCategories.flatMap((categoria) =>
     categoria.items.map((item): RouteConfig => ({
@@ -101,7 +110,7 @@ export const routeConfig: RouteConfig[] = [
       label: ROTULOS_SEM_SUFIXO_DE_MENU[item.path] ?? item.label,
       description: DESCRICOES[segmentoDePath(item.path)] ?? '',
       section: categoria.label,
-      parent: paiDoPath(item.path),
+      parent: PAIS_FORA_DO_PREFIXO[item.path] ?? paiDoPath(item.path),
       requiredRole: item.requiredRole,
       menu: true,
     })),
@@ -111,6 +120,21 @@ export const routeConfig: RouteConfig[] = [
 
 export function rotaPorPath(path: string): RouteConfig | undefined {
   return routeConfig.find((rota) => rota.path === path);
+}
+
+/**
+ * UX-050: ancestrais declarados da rota atual (a cadeia de `parent`, sem ela
+ * mesma). A lateral acende esses itens para o dono ver onde esta dentro da
+ * configuracao, mas so a rota atual recebe `aria-current="page"`.
+ */
+export function cadeiaDeAncestrais(path: string): string[] {
+  const ancestrais: string[] = [];
+  let atual = rotaPorPath(path)?.parent;
+  while (atual && !ancestrais.includes(atual)) {
+    ancestrais.push(atual);
+    atual = rotaPorPath(atual)?.parent;
+  }
+  return ancestrais;
 }
 
 /**

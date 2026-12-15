@@ -37,7 +37,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       
       {/* Main header content */}
-      <div className="flex items-center justify-between h-14 md:h-16 px-3 md:px-6 gap-2">
+      <div className="flex items-center justify-between min-h-14 md:min-h-16 py-1 px-3 md:px-6 gap-2">
         {/* Left section: Menu + Title */}
         <div className="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
           {/* Mobile menu button */}

@@ -8,6 +8,7 @@ import {
   breadcrumbDoPath,
   segmentoDePath,
   rotaPorPath,
+  cadeiaDeAncestrais,
   ALIASES_DE_ROTA,
 } from '../route-config';
 import { sectionConfig } from '@/components/ui/breadcrumb-config';
@@ -62,5 +63,12 @@ describe('route-config e a fonte unica das rotas (UX-001 / UX-005 / UX-041)', ()
     expect(routeLabels.slo?.label).toBe('Dashboard SLO');
     expect(routeLabels.telemetria?.label).toBe('Telemetria BD');
     expect(routeToSection.advanced).toBe('Analytics');
+  });
+
+  it('a lateral acende os pais declarados, mesmo fora do prefixo da URL (UX-050)', () => {
+    expect(cadeiaDeAncestrais('/alert-configurations')).toEqual(['/alerts']);
+    expect(cadeiaDeAncestrais('/reports/advanced')).toEqual(['/reports']);
+    expect(cadeiaDeAncestrais('/orders')).toEqual([]);
+    expect(rotaPorPath('/alert-configurations')?.parent).toBe('/alerts');
   });
 });

@@ -13,6 +13,8 @@ export interface Order {
   estimatedDelivery?: Date;
   actualDelivery?: Date;
   driverId?: string;
+  /** `drivers.lalamove_id`: o único identificador que a Lalamove e a UAPI aceitam. */
+  driverLalamoveId?: string;
   driverName?: string;
   driverPhone?: string;
   vehicleType: VehicleType;
