@@ -18,29 +18,26 @@ const CtxSaida = createContext<SaidaProtegida | null>(null);
  */
 export function SaidaProtegidaProvider({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
-  const [telasSujas, setTelasSujas] = useState(0);
   const [destinoPendente, setDestinoPendente] = useState<string | null>(null);
-  // Mesma caixa para as duas pontas: a tela grava o "descartar" e o aviso lê.
-  const registro = useRef<{ atual: (() => void) | null }>({ atual: null });
+  // Contador de telas sujas: o clique do aviso e o do menu chegam antes do React
+  // repintar, entao a fonte de verdade e uma ref (nao alimenta o render).
+  const sujasRef = useRef(0);
+  // Mesma caixa para as duas pontas: a tela grava o "descartar" e o aviso le.
+  const descartarRef = useRef<(() => void) | null>(null);
+  const destinoPendenteRef = useRef<string | null>(null);
 
   const marcar = useCallback((sujo: boolean) => {
-    setTelasSujas((atual) => Math.max(0, atual + (sujo ? 1 : -1)));
+    sujasRef.current = Math.max(0, sujasRef.current + (sujo ? 1 : -1));
   }, []);
 
-  // `.current` (e nao o ref inteiro): a tela escreve em `registro.atual`, e o
-  // aviso le o mesmo objeto — passar o ref faria as duas pontas apontarem para
-  // caixas diferentes.
-  const bloqueio = useMemo<ContextoBloqueio>(
-    () => ({ marcar, registro: registro.current }),
-    [marcar],
-  );
+  const registrarDescartar = useCallback((descartar: (() => void) | null) => {
+    descartarRef.current = descartar;
+  }, []);
 
-  // `telasSujas` tambem em ref: o `AlertDialogAction` e um `Close` do Radix e
-  // dispara o `onDescartar` antes do React repintar este componente, entao o
-  // `useCallback` antigo ainda enxergaria o contador de antes do clique.
-  const sujasRef = useRef(telasSujas);
-  sujasRef.current = telasSujas;
-  const destinoPendenteRef = useRef<string | null>(null);
+  const bloqueio = useMemo<ContextoBloqueio>(
+    () => ({ marcar, registrarDescartar }),
+    [marcar, registrarDescartar],
+  );
 
   const sairPara = useCallback((destino: string) => {
     if (sujasRef.current > 0) {
@@ -57,7 +54,7 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
   const confirmarDescarte = () => {
     const destino = destinoPendenteRef.current;
     destinoPendenteRef.current = null;
-    registro.current.atual?.();
+    descartarRef.current?.();
     setDestinoPendente(null);
     if (destino) navigate(destino);
   };
@@ -69,7 +66,12 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
         <ConfirmarDescarte
           open={destinoPendente !== null}
           onOpenChange={(aberto) => {
-            if (!aberto) setDestinoPendente(null);
+            if (!aberto) {
+              // "Continuar editando": esquece tambem o destino pendente, senao a
+              // proxima navegacao reabriria o aviso mesmo sem nada sujo.
+              destinoPendenteRef.current = null;
+              setDestinoPendente(null);
+            }
           }}
           onDescartar={confirmarDescarte}
           titulo="Sair desta tela?"

@@ -34,8 +34,8 @@ const CtxBloqueio = createContext<ContextoBloqueio | null>(null);
 
 export interface ContextoBloqueio {
   marcar: (sujo: boolean) => void;
-  /** Caixa mutavel: cada tela grava aqui o proprio "descartar". */
-  registro: { atual: (() => void) | null };
+  /** A tela entrega aqui o proprio "descartar" (ou `null` quando nao ha nada pendente). */
+  registrarDescartar: (descartar: (() => void) | null) => void;
 }
 
 export interface BloqueioDeSaida {
@@ -57,7 +57,7 @@ export function useBloqueioDeSaida(
 ): BloqueioDeSaida {
   const ctx = useContext(CtxBloqueio);
   const marcar = ctx?.marcar;
-  const registro = ctx?.registro;
+  const registrarDescartar = ctx?.registrarDescartar;
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -71,16 +71,17 @@ export function useBloqueioDeSaida(
   // Sem lista de dependencias de proposito: o formulario pode ter mudado desde
   // que ficou sujo e o clique tem que descartar o que esta na tela agora.
   // Sem cleanup: trocar de tela desmonta esta tela antes da confirmacao
-  // resolver, e limpar a ref aqui deixaria o aviso sem o que descartar.
+  // resolver, e limpar aqui deixaria o aviso sem o que descartar.
   useEffect(() => {
-    if (!registro) return;
-    // eslint-disable-next-line react-hooks/immutability -- `registro` e uma ref do provider, nao estado
-    registro.atual = sujo
-      ? () => {
-        aoDescartar();
-        if (destinoAoDescartar) navigate(destinoAoDescartar);
-      }
-      : null;
+    if (!registrarDescartar) return;
+    registrarDescartar(
+      sujo
+        ? () => {
+          aoDescartar();
+          if (destinoAoDescartar) navigate(destinoAoDescartar);
+        }
+        : null,
+    );
   });
 
   return {
