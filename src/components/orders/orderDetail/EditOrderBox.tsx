@@ -22,12 +22,6 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
     );
   }
 
-  const updateStop = (stopIndex: number, field: 'address' | 'contactName' | 'contactPhone' | 'remarks', value: string) => {
-    c.setEditedStops((prev) =>
-      prev.map((s) => (s.stopIndex === stopIndex ? { ...s, [field]: value } : s)),
-    );
-  };
-
   return (
     <div className="space-y-3 rounded-md border border-border/60 bg-muted/30 p-3">
       <div>
@@ -60,21 +54,21 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
           </p>
           <Input
             value={stop.address}
-            onChange={(e) => updateStop(stop.stopIndex, 'address', e.target.value)}
+            onChange={(e) => c.updateStop(stop.stopIndex, 'address', e.target.value)}
             placeholder="Endere?o completo"
             aria-label={`Endere?o da parada ${stop.stopIndex + 1}`}
           />
           <div className="flex gap-2">
             <Input
               value={stop.contactName}
-              onChange={(e) => updateStop(stop.stopIndex, 'contactName', e.target.value)}
+              onChange={(e) => c.updateStop(stop.stopIndex, 'contactName', e.target.value)}
               placeholder="Nome do contato"
               className="flex-1"
               aria-label={`Contato da parada ${stop.stopIndex + 1}`}
             />
             <Input
               value={stop.contactPhone}
-              onChange={(e) => updateStop(stop.stopIndex, 'contactPhone', e.target.value)}
+              onChange={(e) => c.updateStop(stop.stopIndex, 'contactPhone', e.target.value)}
               placeholder="Telefone com DDD"
               inputMode="tel"
               className="w-40"
@@ -83,7 +77,7 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
           </div>
           <textarea
             value={stop.remarks}
-            onChange={(e) => updateStop(stop.stopIndex, 'remarks', e.target.value.slice(0, 200))}
+            onChange={(e) => c.updateStop(stop.stopIndex, 'remarks', e.target.value.slice(0, 200))}
             placeholder="Observa??o para o motorista (opcional, m?x. 200)"
             className="w-full min-h-14 rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`Observa??o da parada ${stop.stopIndex + 1}`}

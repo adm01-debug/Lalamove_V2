@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { Order } from '@/types';
@@ -33,7 +33,7 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
   const [cancelNotes, setCancelNotes] = useState<string>('');
   const [blockConfirmOpen, setBlockConfirmOpen] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
-  const [editedStops, setEditedStops] = useState<EditableStop[]>([]);
+  const [stopEdits, setStopEdits] = useState<Record<number, Partial<EditableStop>>>({});
 
   // Etapa 78: as chamadas de cancelar/trocar motorista/bonus mudam o pedido na
   // Lalamove, mas nenhuma query era invalidada — o modal e a lista seguiam
@@ -193,21 +193,28 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
   });
 
   const openEdit = () => {
-    setEditedStops([]);
+    setStopEdits({});
     setShowEdit(true);
   };
 
-  // O query so roda com showEdit=true; no primeiro clique ainda nao ha dado.
-  useEffect(() => {
-    if (showEdit && editStopsData && editedStops.length === 0) {
-      setEditedStops(editStopsData.map((s) => ({ ...s })));
-    }
-  }, [showEdit, editStopsData, editedStops.length]);
-
   const clearEdit = () => {
     setShowEdit(false);
-    setEditedStops([]);
+    setStopEdits({});
   };
+
+  // O rascunho e um overlay por parada: o formulario nao precisa de useEffect
+  // para semear estado, porque o dado vem do query (ja cacheado por order.id).
+  const editedStops = useMemo(
+    () => (editStopsData ?? []).map((s) => ({ ...s, ...stopEdits[s.stopIndex] })),
+    [editStopsData, stopEdits],
+  );
+
+  const updateStop = (
+    stopIndex: number,
+    field: 'address' | 'contactName' | 'contactPhone' | 'remarks',
+    value: string,
+  ) =>
+    setStopEdits((prev) => ({ ...prev, [stopIndex]: { ...prev[stopIndex], [field]: value } }));
 
   const editCheck = validateEditOrderStops(editStopsData ?? [], editedStops);
 
@@ -313,7 +320,7 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
     editStopsData,
     editStopsLoading,
     editedStops,
-    setEditedStops,
+    updateStop,
     editCheck,
     editMutation,
   };
