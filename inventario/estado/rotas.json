@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 205,
+    "hooks_distintos": 206,
     "problemas": 0
   },
   "rotas": [
@@ -175,6 +175,10 @@
         {
           "nome": "useAlertConfigurations",
           "arquivo": "src/hooks/useAlertConfigurations.ts"
+        },
+        {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useCreateAlertConfiguration",
@@ -1105,6 +1109,10 @@
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useDirtyTracker",
@@ -2172,6 +2180,10 @@
       "arquivos_lidos": 9,
       "hooks": [
         {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useCreateRiskRule",
           "arquivo": "src/hooks/useRiskRules.ts"
         },
@@ -2491,6 +2503,10 @@
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useDirtyTracker",
@@ -3211,6 +3227,15 @@
       "arquivo": "src/hooks/useDrivers.ts",
       "rotas": [
         "/drivers"
+      ]
+    },
+    "useBloqueioDeSaida": {
+      "arquivo": "src/hooks/useDirtyTracker.ts",
+      "rotas": [
+        "/alert-configurations",
+        "/ip-whitelist",
+        "/risk-rules",
+        "/settings/maps"
       ]
     },
     "useCacheStats": {
