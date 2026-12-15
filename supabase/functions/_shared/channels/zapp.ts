@@ -395,9 +395,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     const isGroup = isWhatsAppGroupJid(formattedDestination);
     // Chave do grupo no cadastro do Zapp: o sufixo `@g.us` é do WhatsApp, não
     // do `group_keys` (o JID cru é o que o item 5 do REPROVADO recusa).
-    const groupKey = isGroup
-      ? options?.groupKey ?? formattedDestination.replace(/@g\.us$/i, "")
-      : undefined;
+    const groupKey = isGroup ? options?.groupKey : undefined;
     // Telefone não é endereço aceito pela porta: quem resolve o número é o Zapp
     // a partir do e-mail do espelho do DP (decisão do coordenador 15/12). Sem
     // endereço aceito a recusa é explícita — `null` aqui viraria transporte
@@ -551,6 +549,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
       // direto escapava da resolução de destinatário e do registro de tentativa.
       const viaPort = await postViaPort(formattedNumber, caption ?? "", options, {
         dataUrl,
+        ...(caption ? { caption } : {}),
       });
       if (viaPort) return viaPort;
       if (config.externalSend) {
