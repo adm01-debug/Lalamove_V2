@@ -870,14 +870,15 @@ $test$;
 --
 -- A versao antiga de process_job_queue devolvia o job preso para PENDING sem
 -- somar a tentativa: o job que sempre morre em PROCESSING era redisparado
--- indefinidamente. Aqui a funcao real de 20261228140000 e exercitada com vault,
+-- indefinidamente. Aqui a funcao real de 20261231140000 e exercitada com vault,
 -- net.http_post e get_next_jobs stubados (o teste nao tem rede nem a extension).
 -- ============================================================================
 DO $test$
 DECLARE
-  v_job  uuid;
-  v_att  integer;
-  v_st   text;
+  v_job   uuid;
+  v_att   integer;
+  v_st    text;
+  v_start timestamptz;
 BEGIN
   CREATE SCHEMA IF NOT EXISTS vault;
   CREATE TABLE IF NOT EXISTS vault.decrypted_secrets (name text, decrypted_secret text);
@@ -927,16 +928,21 @@ BEGIN
 
   PERFORM process_job_queue(1);
 
-  SELECT attempts, status INTO v_att, v_st FROM job_queue WHERE id = v_job;
+  -- O dreno real redespacha o job reenfileirado na mesma rodada: ele fica
+  -- PENDING aguardando, ou volta a PROCESSING com started_at fresco. O que nao
+  -- pode acontecer e continuar travado com o started_at antigo.
+  SELECT attempts, status, started_at INTO v_att, v_st, v_start FROM job_queue WHERE id = v_job;
   ASSERT v_att = 1, format('job travado deveria sair com attempts=1, veio %s', v_att);
-  ASSERT v_st = 'PENDING', format('job travado com folga deveria voltar para PENDING, veio %s', v_st);
+  ASSERT v_st = 'PENDING' OR (v_st = 'PROCESSING' AND v_start > now() - interval '5 minutes'),
+    format('job travado com folga deveria voltar para PENDING ou ser redesparado, veio %s com started_at %s', v_st, v_start);
 
   -- Segunda rodada: agora ele ja foi executado (PENDING -> PROCESSING) e travou de novo.
   UPDATE job_queue SET status = 'PROCESSING', started_at = now() - interval '30 minutes' WHERE id = v_job;
   PERFORM process_job_queue(1);
-  SELECT attempts, status INTO v_att, v_st FROM job_queue WHERE id = v_job;
+  SELECT attempts, status, started_at INTO v_att, v_st, v_start FROM job_queue WHERE id = v_job;
   ASSERT v_att = 2, format('segunda travada deveria somar a 2a tentativa, veio %s', v_att);
-  ASSERT v_st = 'PENDING', format('com 2 de 3 tentativas ainda deveria ser PENDING, veio %s', v_st);
+  ASSERT v_st = 'PENDING' OR (v_st = 'PROCESSING' AND v_start > now() - interval '5 minutes'),
+    format('com 2 de 3 tentativas ainda deveria seguir rodando, veio %s com started_at %s', v_st, v_start);
 
   -- Terceira: atingiu max_attempts, para de rodar.
   UPDATE job_queue SET status = 'PROCESSING', started_at = now() - interval '30 minutes' WHERE id = v_job;
