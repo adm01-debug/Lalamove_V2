@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Hash, Mail, MessageCircle, MessageSquare, Save, Webhook, X } from "lucide-react";
+import { Hash, Mail, MessageCircle, MessageSquare, Save, Users, Webhook, X } from "lucide-react";
 import { TEMPLATE_VARIABLES, alertTypeLabels, renderPreview } from "./constantes";
 
 interface EditDialogProps {
@@ -30,6 +30,8 @@ interface EditDialogProps {
   onSlackChange: (value: string) => void;
   n8nUrl: string;
   onN8nUrlChange: (value: string) => void;
+  zappGroups: string;
+  onZappGroupsChange: (value: string) => void;
   onSave: () => void;
   saving: boolean;
 }
@@ -52,6 +54,8 @@ export function EditDialog({
   onSlackChange,
   n8nUrl,
   onN8nUrlChange,
+  zappGroups,
+  onZappGroupsChange,
   onSave,
   saving,
 }: EditDialogProps) {
@@ -159,6 +163,22 @@ export function EditDialog({
                   placeholder="https://n8n.example.com/webhook/..."
                 />
               </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor={`${uid}-zapp-grupos`} className="flex items-center gap-2">
+                <Users className="w-4 h-4 text-success" />
+                Grupos de trabalho (Zapp)
+              </Label>
+              <Input
+                id={`${uid}-zapp-grupos`}
+                value={zappGroups}
+                onChange={(e) => onZappGroupsChange(e.target.value)}
+                placeholder="120363000000000000@g.us, 120363000000000001@g.us"
+              />
+              <p className="text-xs text-muted-foreground">
+                JID do grupo no WhatsApp. Pode colar só o id numérico — o sistema
+                completa o <span className="font-mono">@g.us</span>.
+              </p>
             </div>
           </div>
           <div className="flex justify-end gap-2">

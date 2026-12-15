@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { toast } from "sonner";
-import { normalizePhone, isWhatsAppGroupJid } from "../../../supabase/functions/_shared/phone";
+import { normalizePhone, isWhatsAppGroupJid, normalizeGroupJid } from "../../../supabase/functions/_shared/phone";
 import {
   Bell,
   Edit,
@@ -45,6 +45,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
   const [editedSms, setEditedSms] = useState(config.sms_numbers?.join(', ') || '');
   const [editedSlack, setEditedSlack] = useState(config.slack_channels?.join(', ') || '');
   const [editedN8nUrl, setEditedN8nUrl] = useState(config.n8n_webhook_url || '');
+  const [editedZappGroups, setEditedZappGroups] = useState(config.zapp_group_jids?.join(', ') || '');
   const updateMutation = useUpdateAlertConfiguration();
   const deleteMutation = useDeleteAlertConfiguration();
   const testMutation = useTestNotification();
@@ -61,6 +62,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
     setEditedSms(config.sms_numbers?.join(', ') || '');
     setEditedSlack(config.slack_channels?.join(', ') || '');
     setEditedN8nUrl(config.n8n_webhook_url || '');
+    setEditedZappGroups(config.zapp_group_jids?.join(', ') || '');
     setVersaoCarregada(config.updated_at ?? null);
     setIsEditing(true);
   };
@@ -85,6 +87,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
       slack: 'notify_slack',
       bitrix24: 'notify_bitrix24_task',
       n8n: 'notify_n8n_webhook',
+      zapp_grupo: 'notify_zapp_group',
     };
     updateMutation.mutate({ id: config.id, updates: { [fieldMap[channel]]: !currentValue } });
   };
@@ -124,6 +127,29 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
       if (normalized) validSms.push(normalized);
       else invalidNumbers.push(typed);
     }
+    // Grupo de trabalho: aceita o JID colado ou só o id numérico e devolve o
+    // formato `<digitos>@g.us` que o Zapp exige. Fora do formato vira aviso ao
+    // operador, não gravação silenciosa de um destino que nunca entrega.
+    const typedGroups = editedZappGroups
+      ? editedZappGroups
+          .split(',')
+          .map((s: string) => s.trim())
+          .filter(Boolean)
+      : [];
+    const validGroups: string[] = [];
+    const invalidGroups: string[] = [];
+    for (const typed of typedGroups) {
+      const jid = normalizeGroupJid(typed);
+      if (jid) validGroups.push(jid);
+      else invalidGroups.push(typed);
+    }
+    if (invalidGroups.length > 0) {
+      toast.warning(
+        invalidGroups.length === 1
+          ? `Grupo ignorado por não ser um JID válido (<id>@g.us): ${invalidGroups[0]}`
+          : `${invalidGroups.length} grupos ignorados por não serem JIDs válidos: ${invalidGroups.join(', ')}`,
+      );
+    }
     if (invalidNumbers.length > 0) {
       toast.warning(
         invalidNumbers.length === 1
@@ -152,6 +178,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
                 .filter(Boolean)
             : null,
           n8n_webhook_url: editedN8nUrl || null,
+          zapp_group_jids: validGroups,
         },
         esperadoUpdatedAt: versaoCarregada,
       },
@@ -160,20 +187,28 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
         // e uma falha de rede descartava o que o gestor tinha digitado.
         onSuccess: () => {
           setEditedWhatsapp(validNumbers.join(', '));
+          setEditedZappGroups(validGroups.join(', '));
           setIsEditing(false);
         },
       },
     );
   };
   const handleTestChannel = (channelKey: TestNotificationChannel) => {
+    let channel: TestNotificationChannel = channelKey;
     let recipients: string[] | undefined;
     let webhookUrl: string | undefined;
     if (channelKey === 'whatsapp') recipients = config.whatsapp_numbers || [];
     else if (channelKey === 'email') recipients = config.email_addresses || [];
     else if (channelKey === 'slack') recipients = config.slack_channels || [];
     else if (channelKey === 'n8n') webhookUrl = config.n8n_webhook_url || undefined;
+    // Grupo de trabalho não tem canal próprio de teste: o teste sai pelo
+    // `whatsapp`, que é quem despacha JID `@g.us` no Zapp.
+    else if (channelKey === ('zapp_grupo' as TestNotificationChannel)) {
+      recipients = config.zapp_group_jids || [];
+      channel = 'whatsapp';
+    }
     testMutation.mutate({
-      channel: channelKey,
+      channel,
       alertType: config.alert_type,
       recipients,
       webhookUrl,
@@ -194,6 +229,11 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
       key: 'n8n',
       enabled: config.notify_n8n_webhook,
       recipients: config.n8n_webhook_url ? ['Webhook configurado'] : null,
+    },
+    {
+      key: 'zapp_grupo',
+      enabled: config.notify_zapp_group,
+      recipients: config.zapp_group_jids,
     },
   ];
   const activeChannels = channels.filter((c) => c.enabled);
@@ -347,6 +387,8 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
         onSlackChange={setEditedSlack}
         n8nUrl={editedN8nUrl}
         onN8nUrlChange={setEditedN8nUrl}
+        zappGroups={editedZappGroups}
+        onZappGroupsChange={setEditedZappGroups}
         onSave={handleSaveEdit}
         saving={updateMutation.isPending}
       />

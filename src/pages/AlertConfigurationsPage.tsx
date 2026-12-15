@@ -29,6 +29,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { AlertConfigCard } from './alert-configurations/AlertConfigCard';
+import { normalizePhone, normalizeGroupJid } from '../../supabase/functions/_shared/phone';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { useGuardDeSaida } from '@/hooks/useDirtyTracker';
 
@@ -162,6 +163,27 @@ export function AlertConfigurationsPage() {
 
   const handleCreate = () => {
     if (!newType) return;
+    // O campo rápido aceita telefone e grupo na mesma lista: o JID `@g.us` vai
+    // para `zapp_group_jids` (formato validado no banco) e o telefone para
+    // `whatsapp_numbers` — misturar os dois numa coluna só sujaria a lista de
+    // números que outras telas leem.
+    const digitados = newWhatsapp
+      ? newWhatsapp
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : [];
+    const numeros: string[] = [];
+    const grupos: string[] = [];
+    for (const item of digitados) {
+      const grupo = normalizeGroupJid(item);
+      if (grupo) {
+        grupos.push(grupo);
+        continue;
+      }
+      const numero = normalizePhone(item);
+      if (numero) numeros.push(numero);
+    }
     createMutation.mutate(
       {
         alert_type: newType as AlertConfigurationDbType,
@@ -169,19 +191,16 @@ export function AlertConfigurationsPage() {
         name: ALL_ALERT_TYPES.find((t) => t.value === newType)?.label ?? newType,
         is_enabled: true,
         message_template: null,
-        notify_whatsapp: newWhatsapp.trim().length > 0,
+        notify_whatsapp: numeros.length > 0,
         notify_email: newEmails.trim().length > 0,
         notify_slack: newSlack.trim().length > 0,
         notify_bitrix24_task: false,
+        notify_zapp_group: grupos.length > 0,
         notify_n8n_webhook: false,
         notify_sms: false,
         sms_numbers: [],
-        whatsapp_numbers: newWhatsapp
-          ? newWhatsapp
-              .split(',')
-              .map((s) => s.trim())
-              .filter(Boolean)
-          : [],
+        whatsapp_numbers: numeros,
+        zapp_group_jids: grupos,
         email_addresses: newEmails
           ? newEmails
               .split(',')

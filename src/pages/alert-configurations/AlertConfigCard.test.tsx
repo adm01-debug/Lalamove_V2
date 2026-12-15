@@ -32,6 +32,8 @@ function makeConfig(over: Partial<AlertConfiguration> = {}): AlertConfiguration 
     email_addresses: null,
     slack_channels: null,
     bitrix24_user_ids: null,
+    notify_zapp_group: false,
+    zapp_group_jids: [],
     n8n_webhook_url: null,
     min_interval_seconds: 300,
     dedup_window_seconds: 300,
@@ -139,6 +141,28 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
 
     const [variaveis] = mockMutate.mock.calls[0];
     expect(variaveis.updates.sms_numbers).toEqual(['+5541999998888']);
+  });
+
+  it('liga o canal de grupos de trabalho, que existia no banco sem entrada na tela', () => {
+    render(<AlertConfigCard config={makeConfig({ notify_zapp_group: false })} index={0} />);
+
+    const rotulo = screen.getByText('Zapp (grupos)');
+    const chip = rotulo.closest('.rounded-xl') as HTMLElement;
+    fireEvent.click(chip.querySelector('[role="switch"]') as HTMLElement);
+
+    expect(mockMutate).toHaveBeenCalledWith({ id: 'cfg-1', updates: { notify_zapp_group: true } });
+  });
+
+  it('grava o JID do grupo completo quando o operador cola só o id numérico', () => {
+    render(<AlertConfigCard config={makeConfig()} index={0} />);
+    abrirEdicao();
+    fireEvent.change(screen.getByLabelText(/Grupos de trabalho/), {
+      target: { value: '120363000000000000, invalido' },
+    });
+    fireEvent.click(screen.getByText('Salvar'));
+
+    const [payload] = mockMutate.mock.calls[0];
+    expect(payload.updates.zapp_group_jids).toEqual(['120363000000000000@g.us']);
   });
 
   it('envia a versão carregada como trava e descarta destinatário vazio de vírgula final', () => {

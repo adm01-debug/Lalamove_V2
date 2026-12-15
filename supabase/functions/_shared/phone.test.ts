@@ -5,6 +5,7 @@ import {
 import {
   isDeliverablePhone,
   maskPhone,
+  normalizeGroupJid,
   normalizePhone,
   resolveGeoRecipient,
 } from "./phone.ts";
@@ -136,3 +137,19 @@ Deno.test("etapa 142: mascara nao deixa vazar o numero completo", () => {
   assertEquals(masked.includes("99999"), false);
   assertEquals(masked.includes("9999"), false);
 });
+
+Deno.test("normalizeGroupJid completo e aceito sem alteracao", () => {
+  assertEquals(normalizeGroupJid("120363000000000000@g.us"), "120363000000000000@g.us");
+});
+
+Deno.test("normalizeGroupJid aceita o id numerico colado pelo operador", () => {
+  assertEquals(normalizeGroupJid("120363000000000000"), "120363000000000000@g.us");
+  assertEquals(normalizeGroupJid(" 120363000000000000 "), "120363000000000000@g.us");
+});
+
+Deno.test("normalizeGroupJid recusa chat individual e lixo", () => {
+  assertEquals(normalizeGroupJid("41999998888@s.whatsapp.net"), null);
+  assertEquals(normalizeGroupJid("1234"), null);
+  assertEquals(normalizeGroupJid(""), null);
+});
+

@@ -862,6 +862,8 @@ serve(async (req) => {
         slack_channels?: string[];
         notify_bitrix24_task?: boolean;
         bitrix24_user_ids?: number[];
+        notify_zapp_group?: boolean;
+        zapp_group_jids?: string[];
         notify_n8n_webhook?: boolean;
         n8n_webhook_url?: string;
         escalation_email_addresses?: string[];
@@ -1020,6 +1022,34 @@ serve(async (req) => {
       if (cfg.notify_slack && slackChannels.length > 0) {
         for (const channel of slackChannels) {
           await dispatchIfNew("slack", channel);
+        }
+      }
+
+      // Grupos de trabalho da Promo (decisão do dono, 14/12/2026): aviso à equipe
+      // sai no grupo de WhatsApp, pelo Zapp — o Bitrix24 deixa de ser canal de
+      // mensagem. A coluna própria (`zapp_group_jids`) separa grupo de telefone:
+      // `whatsapp_numbers` continua sendo lista de números e o grupo tem formato
+      // validado no banco (`zapp_group_jids_valid`). O despacho reusa o canal
+      // `whatsapp`, que já sabe mandar para JID `@g.us` e registra no ledger.
+      const zappGroupJids = cfg.notify_zapp_group ? (cfg.zapp_group_jids ?? []) : [];
+      if (cfg.notify_zapp_group && zappGroupJids.length > 0) {
+        anyAttempted = true;
+        for (const jid of zappGroupJids) {
+          // JID fora do formato não vira envio mudo: fica explícito no ledger.
+          if (!isWhatsAppGroupJid(jid)) {
+            logger.log(
+              `[Notification] Grupo de trabalho com JID inválido descartado: ${
+                JSON.stringify({ alert_type: type, channel: "whatsapp" })
+              }`,
+            );
+            results.push({
+              channel: "whatsapp:invalid_group_jid",
+              success: false,
+              error: "invalid_group_jid",
+            });
+            continue;
+          }
+          await dispatchIfNew("whatsapp", jid);
         }
       }
 

@@ -28,6 +28,27 @@ export function isWhatsAppGroupJid(raw: unknown): boolean {
 }
 
 /**
+ * Normaliza o id do grupo de trabalho para o JID `<digitos>@g.us`.
+ *
+ * O operador costuma colar só o id numérico (o WhatsApp Web mostra o grupo pelo
+ * nome, não pelo JID) e o Zapp recusa destino sem sufixo como se fosse telefone.
+ * Qualquer `@` que não seja `@g.us` é recusado: `@s.whatsapp.net` aqui viraria
+ * envio para uma conversa de grupo que não existe.
+ */
+export function normalizeGroupJid(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (trimmed === "") return null;
+  const at = trimmed.indexOf("@");
+  if (at >= 0 && !/^@g\.us$/i.test(trimmed.slice(at))) return null;
+  const digits = (at >= 0 ? trimmed.slice(0, at) : trimmed).replace(/\D/g, "");
+  // Mesmo limite do contrato do Zapp: id curto é digitação faltando dígito, id
+  // longo demais não é grupo do WhatsApp.
+  if (digits.length < 10 || digits.length > 25) return null;
+  return `${digits}@g.us`;
+}
+
+/**
  * Telefone brasileiro em E.164. Aceita fixo (10 dígitos) e celular (11), com ou
  * sem DDI 55 e com ou sem o `0` de discagem. Devolve `null` quando não há número
  * utilizável — quem chama decide o que fazer (log, `no_recipient`, fallback).
