@@ -166,7 +166,10 @@ export function useOrderSubmission({
     try {
       // Etapa 10 — revalidação automática da cotação antes de criar o pedido.
       let activeQuotation = quotation;
-      if (!isQuotationFresh(activeQuotation)) {
+      // Item 99: `expiresAt` ausente/vazio nao prova cotacao vencida — sem data a
+      // edge relê a cotacao na Lalamove. Bloquear aqui impedia pedido legitimo.
+      const cotacaoTemData = Boolean(activeQuotation.expiresAt);
+      if (cotacaoTemData && !isQuotationFresh(activeQuotation)) {
         const refreshed = await requestQuotation();
         setQuotation(refreshed);
 
@@ -248,6 +251,8 @@ export function useOrderSubmission({
         },
       });
 
+      if (fnError) throw new Error(fnError.message);
+
       const response = typeof data === 'string' ? JSON.parse(data) : data;
 
       // Etapa 015: a Lalamove pode aceitar o pedido e a gravacao local falhar. O
@@ -279,7 +284,6 @@ export function useOrderSubmission({
         return;
       }
 
-      if (fnError) throw new Error(fnError.message);
       if (response.error) {
         throw new Error(response.error);
       }
